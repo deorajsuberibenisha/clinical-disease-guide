@@ -374,7 +374,11 @@ const IMGS = {
   "images/pleural-effusion-cxr.jpg": ["e/e7/Pleural_effusion.jpg",475],
   "images/empyema-cxr-ct.jpg": ["2/20/Actinomyces_meyeri_67jm_mit_Pleuraempyem_-_Roe_pa_und_CT_WF_ax_-_001.jpg",2914],
   "images/coronary-atherosclerosis.png": ["d/d1/Blausen_0257_CoronaryArtery_Plaque.png",940],
-  "images/ncc-extraparenchymal-mri.jpg": ["e/e4/Extraparenchymal_neurocysticercosis_MRI.jpg",660]
+  "images/ncc-extraparenchymal-mri.jpg": ["e/e4/Extraparenchymal_neurocysticercosis_MRI.jpg",660],
+  "images/torsades.png": ["a/a5/Torsades_de_Pointes_TdP.png",765],
+  "images/bristol-stool.png": ["a/a7/BristolStoolChart_%28cropped%29.png",662],
+  "images/paraphimosis.jpg": ["e/e8/Paraphimosis.jpg",1533],
+  "images/mongolian-spot.jpg": ["9/90/Mongolianspotphoto.jpg",1024]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
