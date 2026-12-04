@@ -378,7 +378,9 @@ const IMGS = {
   "images/torsades.png": ["a/a5/Torsades_de_Pointes_TdP.png",765],
   "images/bristol-stool.png": ["a/a7/BristolStoolChart_%28cropped%29.png",662],
   "images/paraphimosis.jpg": ["e/e8/Paraphimosis.jpg",1533],
-  "images/mongolian-spot.jpg": ["9/90/Mongolianspotphoto.jpg",1024]
+  "images/mongolian-spot.jpg": ["9/90/Mongolianspotphoto.jpg",1024],
+  "images/anorectal-abscess-diagram.svg": ["2/29/Abscess_diag_02.svg",320,"svg"],
+  "images/anal-fistula-diagram.svg": ["e/ea/Fistula_diag_01.svg",308,"svg"]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };

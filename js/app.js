@@ -227,7 +227,7 @@
       <div class="spec-head" style="--h:215"><span class="sq xl" style="--h:215">${IC2.guide}</span><div><h1>Diseases A–Z</h1><small>${gs.length} diseases · ${PAGES.length} pages</small></div></div>
       <div class="az">${gs.map(g => { const l = g.name[0].toUpperCase(), h = l !== L ? `<h2 class="az-l">${l}</h2>` : ""; L = l;
         const all = PAGES.filter(p => baseId(p.id) === g.k).sort((x, y) => vOrder[variant(x)] - vOrder[variant(y)]);
-        return h + `<div class="az-row"><b>${esc(g.name)}</b><span>${all.map(p => `<a class="chip-l ${variant(p).toLowerCase()}" href="#/d/${p.id}">${variant(p)}</a>`).join("")}</span></div>`; }).join("")}</div></div>`;
+        return h + `<div class="az-row"><a class="az-name" href="#/d/${all[0].id}"><b>${esc(g.name)}</b></a><span>${all.map(p => `<a class="chip-l ${variant(p).toLowerCase()}" href="#/d/${p.id}">${variant(p)}</a>`).join("")}</span></div>`; }).join("")}</div></div>`;
   }
 
   function spec(id) {
@@ -248,6 +248,12 @@
       ${body}</div>`;
   }
 
+  /* Adults / Children / Pregnancy tabs when the same disease has more than one page */
+  const vtabs = p => {
+    const sib = PAGES.filter(x => baseId(x.id) === baseId(p.id)).sort((x, y) => vOrder[variant(x)] - vOrder[variant(y)]);
+    if (sib.length < 2) return "";
+    return `<nav class="vtabs no-print" role="tablist" aria-label="Choose patient group">${sib.map(x => `<a role="tab" class="vtab ${variant(x).toLowerCase()}${x.id === p.id ? " on" : ""}" aria-selected="${x.id === p.id}" href="#/d/${x.id}">${variant(x)}</a>`).join("")}</nav>`;
+  };
   let spy;
   function page(id, anchor) {
     const p = BY[id]; if (!p) return home();
@@ -269,6 +275,7 @@
         <header class="art-head">
           <div class="eyebrow">${esc(p.age)} · Disease chapter</div>
           <h1>${p.title}</h1>
+          ${vtabs(p)}
           <p class="sub">${p.subtitle}</p>
           <div class="meta"><span class="chip ok">Reviewed ${p.updated}</span><span class="chip">Evidence to ${p.evidenceTo}</span><span class="chip">Next review ${p.review}</span><span class="chip no-print">≈ ${mins} min read</span></div>
           <div class="art-actions">
