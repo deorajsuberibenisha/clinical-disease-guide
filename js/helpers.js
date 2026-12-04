@@ -380,7 +380,16 @@ const IMGS = {
   "images/paraphimosis.jpg": ["e/e8/Paraphimosis.jpg",1533],
   "images/mongolian-spot.jpg": ["9/90/Mongolianspotphoto.jpg",1024],
   "images/anorectal-abscess-diagram.svg": ["2/29/Abscess_diag_02.svg",320,"svg"],
-  "images/anal-fistula-diagram.svg": ["e/ea/Fistula_diag_01.svg",308,"svg"]
+  "images/anal-fistula-diagram.svg": ["e/ea/Fistula_diag_01.svg",308,"svg"],
+  "images/uterine-prolapse.jpg": ["a/ab/Uterine_prolapse.jpg",973],
+  "images/rectocele-diagram.png": ["5/5e/Rectocele_Diagram.png",1500],
+  "images/breastfeeding-infant.jpg": ["1/1e/Breastfeeding_infant.jpg",430],
+  "images/bitot-spot.jpg": ["4/4d/Bitot.jpg",700],
+  "images/tanner-female.svg": ["0/0c/Tanner_scale-female.svg",462,"svg"],
+  "images/peritonsillar-abscess.jpg": ["3/39/PeritonsilarAbsess.jpg",1786],
+  "images/varicose-veins-leg.jpg": ["1/16/Varicose_veins_affecting_the_lower_leg_Wellcome_L0061800.jpg",3788],
+  "images/carpal-tunnel-anatomy.jpg": ["c/c9/815_The_Carpal_Tunnel.jpg",639],
+  "images/pollen-sem.jpg": ["2/2a/Misc_pollen_colorized.jpg",1228]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
