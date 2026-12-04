@@ -227,7 +227,7 @@
       <div class="spec-head" style="--h:215"><span class="sq xl" style="--h:215">${IC2.guide}</span><div><h1>Diseases A–Z</h1><small>${gs.length} diseases · ${PAGES.length} pages</small></div></div>
       <div class="az">${gs.map(g => { const l = g.name[0].toUpperCase(), h = l !== L ? `<h2 class="az-l">${l}</h2>` : ""; L = l;
         const all = PAGES.filter(p => baseId(p.id) === g.k).sort((x, y) => vOrder[variant(x)] - vOrder[variant(y)]);
-        return h + `<div class="az-row"><a class="az-name" href="#/d/${all[0].id}"><b>${esc(g.name)}</b></a><span>${all.map(p => `<a class="chip-l ${variant(p).toLowerCase()}" href="#/d/${p.id}">${variant(p)}</a>`).join("")}</span></div>`; }).join("")}</div></div>`;
+        return h + `<div class="az-row"><a class="az-name" href="#/d/${all[0].id}"><b>${esc(g.name)}</b></a></div>`; }).join("")}</div></div>`;
   }
 
   function spec(id) {
