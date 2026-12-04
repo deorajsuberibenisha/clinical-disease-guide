@@ -389,7 +389,8 @@ const IMGS = {
   "images/peritonsillar-abscess.jpg": ["3/39/PeritonsilarAbsess.jpg",1786],
   "images/varicose-veins-leg.jpg": ["1/16/Varicose_veins_affecting_the_lower_leg_Wellcome_L0061800.jpg",3788],
   "images/carpal-tunnel-anatomy.jpg": ["c/c9/815_The_Carpal_Tunnel.jpg",639],
-  "images/pollen-sem.jpg": ["2/2a/Misc_pollen_colorized.jpg",1228]
+  "images/pollen-sem.jpg": ["2/2a/Misc_pollen_colorized.jpg",1228],
+  "images/anterior-uveitis.jpg": ["6/66/Anterior-uveitis.jpg",360]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
