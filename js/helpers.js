@@ -401,7 +401,13 @@ const IMGS = {
   "images/melasma-cheek.jpg": ["2/27/Melasmablemish.jpg",399],
   "images/sbo-upright-xray.jpg": ["d/dc/Upright_X-ray_demonstrating_small_bowel_obstruction.jpg",800],
   "images/costal-cartilages.png": ["7/73/Costal_cartilages_frontal.png",700],
-  "images/diaphragm-gray.png": ["7/71/Diaphragm_-_2.png",600]
+  "images/diaphragm-gray.png": ["7/71/Diaphragm_-_2.png",600],
+  "images/gastric-emptying.jpg": ["8/86/GastricEmptying.jpg",981],
+  "images/coated-tongue.jpg": ["9/98/Langue_saburrale.jpg",1600],
+  "images/hallux-valgus-xray.jpg": ["3/32/Hallux_valgus_Normwerte_%28only_X-ray%29.jpg",452],
+  "images/hallux-valgus-foot.jpg": ["2/26/Hallux_valgus_or_bunion_01.jpg",4476],
+  "images/osgood-xray.jpg": ["e/e5/Osgood.jpg",1120],
+  "images/pem-experiences.jpg": ["3/3f/Experiences_of_Post-exertional_Malaise.jpg",2008]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
