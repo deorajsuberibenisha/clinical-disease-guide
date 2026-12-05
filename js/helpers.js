@@ -407,7 +407,13 @@ const IMGS = {
   "images/hallux-valgus-xray.jpg": ["3/32/Hallux_valgus_Normwerte_%28only_X-ray%29.jpg",452],
   "images/hallux-valgus-foot.jpg": ["2/26/Hallux_valgus_or_bunion_01.jpg",4476],
   "images/osgood-xray.jpg": ["e/e5/Osgood.jpg",1120],
-  "images/pem-experiences.jpg": ["3/3f/Experiences_of_Post-exertional_Malaise.jpg",2008]
+  "images/pem-experiences.jpg": ["3/3f/Experiences_of_Post-exertional_Malaise.jpg",2008],
+  "images/plagiocephaly-vertex.jpg": ["a/a2/%D0%9F%D0%BB%D0%B0%D0%B3%D0%B8%D0%BE%D1%86%D0%B5%D1%84%D0%B0%D0%BB%D0%B8%D1%8F.jpg",300],
+  "images/diaper-irritant.jpg": ["b/bf/Irritant_diaper_dermatitis.jpg",2265],
+  "images/diaper-candida.png": ["8/80/DiaperRashCandida.png",912],
+  "images/crying-infant.jpg": ["a/a5/Crying_infant_%2843101898172%29.jpg",5184],
+  "images/motion-mismatch.png": ["3/3c/Neural_mismatch_model_of_motion_sickness.png",1275],
+  "images/ejaculation-anatomy.svg": ["8/88/Ejaculation_anatomy_en.svg",565,"svg"]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
