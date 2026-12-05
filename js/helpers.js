@@ -421,7 +421,14 @@ const IMGS = {
   "images/flat-foot-adult.jpg": ["3/33/Flat_feet_%28left%29.jpg",1200],
   "images/lichen-sclerosus-glans.jpg": ["8/8f/Lichen_sclerosus_of_the_glans.jpg",1152],
   "images/language-areas.jpg": ["b/b6/1605_Brocas_and_Wernickes_Areas-02.jpg",1200],
-  "images/basal-ganglia.svg": ["1/1b/Basal_Ganglia_and_Related_Structures.svg",490,"svg"]
+  "images/basal-ganglia.svg": ["1/1b/Basal_Ganglia_and_Related_Structures.svg",490,"svg"],
+  "images/mumps-child.jpg": ["5/5a/Mumps.jpg",640],
+  "images/sjogren-lip-biopsy.jpg": ["e/e2/Sjogren%27s_syndrome_1.jpg",600],
+  "images/hae-hand.jpg": ["1/17/Swollen_hand_during_a_hereditary_angioedema_attack..jpg",2112],
+  "images/burkholderia-gram.jpg": ["7/7a/Burkholderia_pseudomallei_gram_stain_safety_pin_apperance.jpg",894],
+  "images/melioidosis-signs.svg": ["a/a8/Signs_of_melioidosis.svg",1363,"svg"],
+  "images/salivary-stone.jpg": ["7/7a/Salivary_gland_stone_removed.jpeg",702],
+  "images/salivary-glands.svg": ["0/04/Salivary_glands_labeled.svg",820,"svg"]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
