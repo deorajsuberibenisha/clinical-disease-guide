@@ -428,7 +428,13 @@ const IMGS = {
   "images/burkholderia-gram.jpg": ["7/7a/Burkholderia_pseudomallei_gram_stain_safety_pin_apperance.jpg",894],
   "images/melioidosis-signs.svg": ["a/a8/Signs_of_melioidosis.svg",1363,"svg"],
   "images/salivary-stone.jpg": ["7/7a/Salivary_gland_stone_removed.jpeg",702],
-  "images/salivary-glands.svg": ["0/04/Salivary_glands_labeled.svg",820,"svg"]
+  "images/salivary-glands.svg": ["0/04/Salivary_glands_labeled.svg",820,"svg"],
+  "images/aps-livedo.jpg": ["f/fa/Livedo_reticularis_of_left_leg.jpg",600],
+  "images/pbc-xanthelasma.jpg": ["e/e3/Xanthelasma_palpebrarum.jpg",1200],
+  "images/nipah-pteropus.jpg": ["8/84/Pteropus_alecto_on_a_branch.jpg",2720],
+  "images/fifth-slapped-cheek.jpg": ["3/34/Erythema_infectiosum.jpg",2016],
+  "images/roseola-rash.jpg": ["5/5c/Sestamalattia_%282%29.JPG",2328],
+  "images/myocarditis-histology.jpg": ["d/da/Histopathology_of_lymphocytic_myocarditis_with_myocyte_necrosis%2C_annotated.jpg",1397]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
