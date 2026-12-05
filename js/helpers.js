@@ -390,7 +390,13 @@ const IMGS = {
   "images/varicose-veins-leg.jpg": ["1/16/Varicose_veins_affecting_the_lower_leg_Wellcome_L0061800.jpg",3788],
   "images/carpal-tunnel-anatomy.jpg": ["c/c9/815_The_Carpal_Tunnel.jpg",639],
   "images/pollen-sem.jpg": ["2/2a/Misc_pollen_colorized.jpg",1228],
-  "images/anterior-uveitis.jpg": ["6/66/Anterior-uveitis.jpg",360]
+  "images/anterior-uveitis.jpg": ["6/66/Anterior-uveitis.jpg",360],
+  "images/drowning-chain.jpg": ["d/d4/Drowning_chain_of_survival_2014.jpg",900],
+  "images/lightning-injury.jpg": ["b/b1/Lightning_injury.jpg",800],
+  "images/electrical-burn-hand.jpg": ["8/8c/Electrical_burn_on_hand.jpg",325],
+  "images/co-warning-label.svg": ["a/a0/16_CFR_1407_Figure_1_-_On-product_carbon_monoxide_poisoning_label.svg",500,"svg"],
+  "images/anal-fissure.jpg": ["b/b3/Anal_fissure_1.jpg",800],
+  "images/tmj-anatomy.svg": ["f/f3/Temporomandibular_joint_number.svg",482,"svg"]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
