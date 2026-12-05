@@ -396,7 +396,12 @@ const IMGS = {
   "images/electrical-burn-hand.jpg": ["8/8c/Electrical_burn_on_hand.jpg",325],
   "images/co-warning-label.svg": ["a/a0/16_CFR_1407_Figure_1_-_On-product_carbon_monoxide_poisoning_label.svg",500,"svg"],
   "images/anal-fissure.jpg": ["b/b3/Anal_fissure_1.jpg",800],
-  "images/tmj-anatomy.svg": ["f/f3/Temporomandibular_joint_number.svg",482,"svg"]
+  "images/tmj-anatomy.svg": ["f/f3/Temporomandibular_joint_number.svg",482,"svg"],
+  "images/keloid-surgical.jpg": ["0/05/Keloid%2C_Post_Surgical.JPG",800],
+  "images/melasma-cheek.jpg": ["2/27/Melasmablemish.jpg",399],
+  "images/sbo-upright-xray.jpg": ["d/dc/Upright_X-ray_demonstrating_small_bowel_obstruction.jpg",800],
+  "images/costal-cartilages.png": ["7/73/Costal_cartilages_frontal.png",700],
+  "images/diaphragm-gray.png": ["7/71/Diaphragm_-_2.png",600]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
