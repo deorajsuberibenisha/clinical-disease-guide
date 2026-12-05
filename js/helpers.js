@@ -417,7 +417,11 @@ const IMGS = {
   "images/raynaud-fingers.jpg": ["8/89/3_finger_raynauds.jpg",1200],
   "images/bartholin-cyst.svg": ["d/d6/Bartholin_cyst_svg_hariadhi.svg",512,"svg"],
   "images/cycle-hormones.svg": ["c/c8/Hormones_estradiol%2C_progesterone%2C_LH_and_FSH_during_menstrual_cycle.svg",831,"svg"],
-  "images/sleep-hypnogram.svg": ["3/3e/Sleep_Hypnogram.svg",639,"svg"]
+  "images/sleep-hypnogram.svg": ["3/3e/Sleep_Hypnogram.svg",639,"svg"],
+  "images/flat-foot-adult.jpg": ["3/33/Flat_feet_%28left%29.jpg",1200],
+  "images/lichen-sclerosus-glans.jpg": ["8/8f/Lichen_sclerosus_of_the_glans.jpg",1152],
+  "images/language-areas.jpg": ["b/b6/1605_Brocas_and_Wernickes_Areas-02.jpg",1200],
+  "images/basal-ganglia.svg": ["1/1b/Basal_Ganglia_and_Related_Structures.svg",490,"svg"]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
