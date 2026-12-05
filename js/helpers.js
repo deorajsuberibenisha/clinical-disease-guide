@@ -434,7 +434,14 @@ const IMGS = {
   "images/nipah-pteropus.jpg": ["8/84/Pteropus_alecto_on_a_branch.jpg",2720],
   "images/fifth-slapped-cheek.jpg": ["3/34/Erythema_infectiosum.jpg",2016],
   "images/roseola-rash.jpg": ["5/5c/Sestamalattia_%282%29.JPG",2328],
-  "images/myocarditis-histology.jpg": ["d/da/Histopathology_of_lymphocytic_myocarditis_with_myocyte_necrosis%2C_annotated.jpg",1397]
+  "images/myocarditis-histology.jpg": ["d/da/Histopathology_of_lymphocytic_myocarditis_with_myocyte_necrosis%2C_annotated.jpg",1397],
+  "images/rp-ear.jpg": ["5/5f/623158.fig.001.jpg",555],
+  "images/clm-track.jpg": ["7/73/Larva_Migrans_Cutanea.jpg",1205],
+  "images/tungiasis-flea.jpg": ["7/74/Tunga_penetrans_%281%29.JPG",2215],
+  "images/mycetoma-foot.jpg": ["6/6e/Madura_foot.jpg",1280],
+  "images/sporotrichosis-arm.jpg": ["7/7a/Sporotrichosis_by_the_fungus_Sporothrix_schenckii_PHIL_3940_lores.jpg",700],
+  "images/carcinoid-syndrome.jpg": ["4/41/Carcinoid_syndrome.jpg",2957],
+  "images/mesothelioma-ct.jpg": ["5/53/MesotheliomaCT.jpg",1024]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
