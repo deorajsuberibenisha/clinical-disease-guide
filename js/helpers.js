@@ -413,7 +413,11 @@ const IMGS = {
   "images/diaper-candida.png": ["8/80/DiaperRashCandida.png",912],
   "images/crying-infant.jpg": ["a/a5/Crying_infant_%2843101898172%29.jpg",5184],
   "images/motion-mismatch.png": ["3/3c/Neural_mismatch_model_of_motion_sickness.png",1275],
-  "images/ejaculation-anatomy.svg": ["8/88/Ejaculation_anatomy_en.svg",565,"svg"]
+  "images/ejaculation-anatomy.svg": ["8/88/Ejaculation_anatomy_en.svg",565,"svg"],
+  "images/raynaud-fingers.jpg": ["8/89/3_finger_raynauds.jpg",1200],
+  "images/bartholin-cyst.svg": ["d/d6/Bartholin_cyst_svg_hariadhi.svg",512,"svg"],
+  "images/cycle-hormones.svg": ["c/c8/Hormones_estradiol%2C_progesterone%2C_LH_and_FSH_during_menstrual_cycle.svg",831,"svg"],
+  "images/sleep-hypnogram.svg": ["3/3e/Sleep_Hypnogram.svg",639,"svg"]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
