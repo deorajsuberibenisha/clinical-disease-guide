@@ -463,7 +463,13 @@ const IMGS = {
   "images/anal-canal-ca.jpg": ["e/e2/Anal_canal_carcinoma_01.jpg",600],
   "images/culex-tritaeniorhynchus.jpg": ["f/fd/Culex_Tritaeniorhynchus_%2814854579477%29.jpg",720],
   "images/rubella-rash.jpg": ["b/be/Rash_of_rubella_on_skin_of_child%27s_back.JPG",527],
-  "images/crs-cataract.jpg": ["0/07/Cataracts_due_to_Congenital_Rubella_Syndrome_%28CRS%29_PHIL_4284_lores.jpg",700]
+  "images/crs-cataract.jpg": ["0/07/Cataracts_due_to_Congenital_Rubella_Syndrome_%28CRS%29_PHIL_4284_lores.jpg",700],
+  "images/giardia-sem.jpg": ["0/08/Giardia_lamblia_SEM_8698_lores.jpg",626],
+  "images/entamoeba-rbc.jpg": ["1/17/Micrograph_of_Entamoeba_histolytica.jpg",700],
+  "images/cholera-ricewater.jpg": ["e/ee/Cholera_patient_rice_water_stool.jpg",2448],
+  "images/listeria-tem.jpg": ["7/74/Listeria_monocytogenes_PHIL_2287_lores.jpg",2212],
+  "images/cmv-owleye.jpg": ["0/0e/CMV_encephalitis_owl_eye_inclusions_HE_stain.jpg",2080],
+  "images/cmv-retinitis.jpg": ["9/90/Fundus_photograph-CMV_retinitis_EDA07.JPG",1800]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
