@@ -469,7 +469,12 @@ const IMGS = {
   "images/cholera-ricewater.jpg": ["e/ee/Cholera_patient_rice_water_stool.jpg",2448],
   "images/listeria-tem.jpg": ["7/74/Listeria_monocytogenes_PHIL_2287_lores.jpg",2212],
   "images/cmv-owleye.jpg": ["0/0e/CMV_encephalitis_owl_eye_inclusions_HE_stain.jpg",2080],
-  "images/cmv-retinitis.jpg": ["9/90/Fundus_photograph-CMV_retinitis_EDA07.JPG",1800]
+  "images/cmv-retinitis.jpg": ["9/90/Fundus_photograph-CMV_retinitis_EDA07.JPG",1800],
+  "images/influenza-tem.jpg": ["8/8b/Influenza_A_virus_-_negative_stain_image_TEM.JPG",1200],
+  "images/coxiella-vacuole.jpg": ["4/48/Coxiella_burnetii%2C_the_bacteria_that_causes_Q_Fever.jpg",2424],
+  "images/lyme-bullseye.jpg": ["9/93/Bullseye_rash_linked_to_Lyme_disease.jpg",2608],
+  "images/cl-hand-ulcer.jpg": ["6/67/Skin_ulcer_due_to_leishmaniasis%2C_hand_of_Central_American_adult_3MG0037_lores.jpg",2852],
+  "images/vvc-speculum.jpg": ["9/9c/Speculum_exam_in_candidal_vulvovaginitis.jpg",350]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
