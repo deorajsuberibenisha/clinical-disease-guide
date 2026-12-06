@@ -10,7 +10,7 @@ registerPage({
 id: "oral-health",
 title: "Oral health — teething, tooth care, bleeding after extraction and jaw joint pain",
 subtitle: "Everyday dental problems seen in clinics: teething babies (paracetamol, cold teethers, no numbing gels), brushing advice for families and pregnant women, bleeding sockets (firm gauze pressure), dry socket, and jaw joint pain (self-care, soft diet, splint)",
-age: "All ages", specs: ["ent", "paeds", "obg", "medicine"],
+age: "All ages", specs: ["dental", "ent", "paeds", "obg", "medicine"],
 keywords: ["teething", "teething gel", "benzocaine", "oral hygiene", "tooth brushing", "fluoride toothpaste", "early childhood caries", "bottle caries", "pregnancy gingivitis", "pregnancy gum", "bleeding after extraction", "post extraction bleeding", "tooth socket bleeding", "dry socket", "alveolitis", "temporomandibular disorder", "TMD", "jaw pain", "jaw clicking", "bruxism", "teeth grinding"],
 related: ["toothache", "dental-trauma", "oral-lesions", "bleeding-adult", "ftt-child"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",

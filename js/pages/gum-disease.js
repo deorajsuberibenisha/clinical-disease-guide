@@ -20,7 +20,7 @@ registerPage({
 id: "gum-disease",
 title: "Gum Disease — Gingivitis and Periodontitis",
 subtitle: "Bleeding gums are plaque disease until proven otherwise; untreated gingivitis becomes periodontitis and tooth loss — scaling, home hygiene and risk-factor control (smoking, diabetes)",
-age: "All ages", specs: ["ent", "medicine", "paeds"],
+age: "All ages", specs: ["dental", "ent", "medicine", "paeds"],
 keywords: ["gum disease", "gingivitis", "periodontitis", "pyorrhoea", "pyorrhea", "bleeding gums", "loose teeth", "periodontal pocket", "periodontal abscess", "scaling and root planing", "necrotizing gingivitis", "ANUG", "trench mouth", "noma", "cancrum oris", "pericoronitis", "gingival hyperplasia", "pregnancy gingivitis", "chlorhexidine mouthwash", "bad breath"],
 related: ["oral-health", "toothache", "oral-lesions", "dental-trauma", "dm-adult", "hiv-adult", "leukaemia-lymphoma", "nutrition-adult", "deep-neck-infection"],
 updated: "4 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",

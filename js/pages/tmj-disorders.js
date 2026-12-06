@@ -10,7 +10,7 @@ registerPage({
 id: "tmj-disorders",
 title: "Temporomandibular Disorders (Jaw Pain)",
 subtitle: "Aching jaw muscles, pain on chewing, clicking or limited opening, often with clenching or grinding, is usually a self-limiting muscle problem. Explain, teach jaw rest and exercises, short simple analgesia — and do not miss giant cell arteritis, dental infection, angina or a locked jaw",
-age: "Adults and adolescents", specs: ["ent", "rheum", "medicine"],
+age: "Adults and adolescents", specs: ["dental", "ent", "rheum", "medicine"],
 keywords: ["temporomandibular disorder", "TMD", "TMJ pain", "jaw pain", "jaw clicking", "locked jaw", "bruxism", "teeth grinding", "clenching", "myofascial pain jaw", "trismus", "facial pain", "earache with normal ear", "occlusal splint"],
 related: ["headache-adult", "oral-health", "dental-trauma", "otitis-adult", "trigeminal-neuralgia", "fibromyalgia-adult", "angina-adult", "pmr-gca-adult"],
 updated: "5 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",

@@ -11,7 +11,7 @@ registerPage({
 id: "toothache",
 title: "Toothache and dental infection — all ages",
 subtitle: "Most toothache is caries or pulpitis that needs a dentist, not antibiotics; give analgesia, give antibiotics only when infection spreads beyond the tooth, and act fast on fever, floor-of-mouth swelling, trismus or eye signs",
-age: "All ages", specs: ["ent", "emerg", "medicine", "paeds", "surg"],
+age: "All ages", specs: ["dental", "ent", "emerg", "medicine", "paeds", "surg"],
 keywords: ["toothache", "dental pain", "dental caries", "tooth decay", "pulpitis", "dental abscess", "periapical abscess", "facial swelling", "pericoronitis", "wisdom tooth", "third molar", "Ludwig angina", "cellulitis face", "cavernous sinus thrombosis", "trismus", "amoxicillin dental", "salt water rinse"],
 related: ["oral-lesions", "dental-trauma", "oral-health", "ssti-adult", "sepsis-adult", "headache-adult"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",

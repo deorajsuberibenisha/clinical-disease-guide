@@ -10,7 +10,7 @@ registerPage({
 id: "oral-lesions",
 title: "Mouth ulcers, oral thrush and oral cancer",
 subtitle: "Most mouth ulcers heal in 1–2 weeks; any ulcer, white or red patch, or lump that lasts more than 3 weeks — especially in a doma or tobacco user — needs referral for biopsy to exclude oral cancer",
-age: "All ages", specs: ["ent", "medicine", "onc", "paeds"],
+age: "All ages", specs: ["dental", "ent", "medicine", "onc", "paeds"],
 keywords: ["mouth ulcer", "aphthous ulcer", "recurrent aphthous stomatitis", "canker sore", "oral thrush", "oral candidiasis", "angular cheilitis", "denture stomatitis", "leukoplakia", "erythroplakia", "oral lichen planus", "oral submucous fibrosis", "OSMF", "betel quid", "doma", "areca nut", "oral cancer", "mouth cancer", "squamous cell carcinoma mouth", "non-healing ulcer"],
 related: ["toothache", "oral-health", "viral-skin", "hiv-adult", "substance-use-adult", "fungal-skin"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",

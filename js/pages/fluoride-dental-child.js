@@ -19,7 +19,7 @@ registerPage({
 id: "fluoride-dental-child",
 title: "Fluoride and Preventive Dental Care in Children",
 subtitle: "Brush twice a day with fluoride toothpaste from the first tooth — a rice-grain smear under 3, a pea-size blob at 3–6 — cut sugary drinks and snacks, and see a dental worker for varnish and sealants",
-age: "Child", specs: ["paeds", "ph"],
+age: "Child", specs: ["dental", "paeds", "ph"],
 keywords: ["fluoride", "fluoride toothpaste", "toothpaste amount child", "rice grain toothpaste", "pea size toothpaste", "dental caries prevention", "tooth decay", "early childhood caries", "bottle caries", "fluoride varnish", "dental sealants", "silver diamine fluoride", "fluorosis", "brushing teeth child", "sugar and teeth", "oral health promotion"],
 related: ["oral-health", "toothache", "gum-disease", "dental-trauma", "nutrition-adult", "sam-child", "ftt-child", "breastfeeding", "immunisation-schedule"],
 updated: "4 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",

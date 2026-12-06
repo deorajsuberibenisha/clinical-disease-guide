@@ -11,7 +11,7 @@ registerPage({
 id: "dental-trauma",
 title: "Dental trauma — knocked-out and broken teeth, jaw fracture and dislocation",
 subtitle: "A knocked-out permanent tooth should go back in its socket within minutes: hold it by the crown, rinse briefly, replant or keep it in milk, saliva or saline, and get to a dentist — never replant a baby tooth",
-age: "All ages", specs: ["ent", "emerg", "paeds", "surg", "ortho"],
+age: "All ages", specs: ["dental", "ent", "emerg", "paeds", "surg", "ortho"],
 keywords: ["dental trauma", "avulsed tooth", "knocked out tooth", "tooth avulsion", "replantation", "tooth storage milk", "fractured tooth", "broken tooth", "dentine exposed", "pulp exposure", "jaw fracture", "mandible fracture", "step deformity", "malocclusion", "jaw dislocation", "mandibular dislocation", "mouth guard"],
 related: ["toothache", "oral-health", "headinjury-adult", "headinjury-child", "trauma-adult", "trauma-child", "wounds", "tetanus-adult"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",

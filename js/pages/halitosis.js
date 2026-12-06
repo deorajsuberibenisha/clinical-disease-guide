@@ -15,7 +15,7 @@ registerPage({
 id: "halitosis",
 title: "Halitosis — Bad Breath",
 subtitle: "Most bad breath comes from the mouth: tongue coating and gum disease. Smell the breath (mouth vs nose), look in the mouth and nose, and send to a dentist. Brush teeth and tongue, floss, and add an antibacterial or zinc rinse. Look further only if there are red flags — fever, pus from nose or chest, or a mouth lesion",
-age: "Adults and children", specs: ["ent", "medicine"],
+age: "Adults and children", specs: ["dental", "ent", "medicine"],
 keywords: ["halitosis", "bad breath", "mouth odour", "oral malodour", "foetor oris", "tongue coating", "tongue scraping", "volatile sulfur compounds", "pseudohalitosis", "halitophobia", "tonsil stones", "tonsillolith", "morning breath", "fishy breath", "trimethylaminuria"],
 related: ["gum-disease", "oral-health", "toothache", "oral-lesions", "rhinosinusitis-adult", "ent-foreignbody", "gerd-adult", "bronchiectasis-adult", "lung-abscess-adult", "dka-adult", "cirrhosis-adult", "ckd-adult"],
 updated: "5 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
