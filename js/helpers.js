@@ -155,6 +155,7 @@ const IMGS = {
   "images/pyloric-stenosis-us.jpg": ["7/72/PyloricStenosisUS.jpg",481],
   "images/double-bubble-xr.jpg": ["3/3d/Radiograph_with_Double_Bubble_Sign.jpg",643],
   "images/ascaris-barium.jpg": ["8/83/Ascaris_infection_in_the_x-ray_image-_ascaris_arranged_tidily_along_the_long_axis_of_the_small_bowel_%28South_Africa%29_%2816424840021%29.jpg",383],
+  "images/vulval-stage3a.svg": ["4/4e/Diagram_1_of_2_showing_stage_3A_vulval_cancer_CRUK_496.svg",425,"svg"],
   "images/intuss-diagram.svg": ["9/9e/Intussusception_EN.svg",800,"svg"],
   "images/gallstone-impacted-us.png": ["a/af/Gallstones.PNG",420],
   "images/cholecystitis-us.jpg": ["a/a1/Acute_cholecystitis_as_seen_on_ultrasound_axial_view.jpg",1024],
@@ -457,7 +458,12 @@ const IMGS = {
   "images/dupuytren-hand.jpg": ["6/6b/Hand_of_Morbus_Dupuytren_Patient.jpg",2680],
   "images/olecranon-bursitis.jpg": ["6/6e/Bursitis_Elbow_WC.JPG",1600],
   "images/osteonecrosis-femur.jpg": ["7/77/Osteonecrosis_femur_2img.jpg",603],
-  "images/paget-hip-xray.jpg": ["0/0c/Paget%27s_disease_of_Right_Hip_Bone.jpg",2840]
+  "images/paget-hip-xray.jpg": ["0/0c/Paget%27s_disease_of_Right_Hip_Bone.jpg",2840],
+  "images/penile-scc-histo.jpg": ["5/52/Squamous_carcinoma_of_the_penis_--_low_mag.jpg",2848],
+  "images/anal-canal-ca.jpg": ["e/e2/Anal_canal_carcinoma_01.jpg",600],
+  "images/culex-tritaeniorhynchus.jpg": ["f/fd/Culex_Tritaeniorhynchus_%2814854579477%29.jpg",720],
+  "images/rubella-rash.jpg": ["b/be/Rash_of_rubella_on_skin_of_child%27s_back.JPG",527],
+  "images/crs-cataract.jpg": ["0/07/Cataracts_due_to_Congenital_Rubella_Syndrome_%28CRS%29_PHIL_4284_lores.jpg",700]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
