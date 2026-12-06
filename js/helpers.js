@@ -441,7 +441,13 @@ const IMGS = {
   "images/mycetoma-foot.jpg": ["6/6e/Madura_foot.jpg",1280],
   "images/sporotrichosis-arm.jpg": ["7/7a/Sporotrichosis_by_the_fungus_Sporothrix_schenckii_PHIL_3940_lores.jpg",700],
   "images/carcinoid-syndrome.jpg": ["4/41/Carcinoid_syndrome.jpg",2957],
-  "images/mesothelioma-ct.jpg": ["5/53/MesotheliomaCT.jpg",1024]
+  "images/mesothelioma-ct.jpg": ["5/53/MesotheliomaCT.jpg",1024],
+  "images/en-shins.jpg": ["7/77/Erythema_nodosum_new_image.jpg",800],
+  "images/pr-back.jpg": ["c/cb/Pityriasis_rosea-4.jpg",2112],
+  "images/toxo-mri.png": ["4/4f/BrainToxoplasmosis_MRI_11_23.png",672],
+  "images/strongyloides-larva.jpg": ["3/37/Strongyloides_stercoralis_in_Stool_Wet_Mount_Microscopy.jpg",3264],
+  "images/mucor-orbit.jpg": ["5/58/Periorbital_fungal_infection_known_as_mucormycosis%2C_or_phycomycosis_PHIL_2831_lores.jpg",700],
+  "images/aspergilloma-ct.jpg": ["e/ea/Aspergilloma_CT_scan_%285390986264%29.jpg",509]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
