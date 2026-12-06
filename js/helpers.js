@@ -447,7 +447,17 @@ const IMGS = {
   "images/toxo-mri.png": ["4/4f/BrainToxoplasmosis_MRI_11_23.png",672],
   "images/strongyloides-larva.jpg": ["3/37/Strongyloides_stercoralis_in_Stool_Wet_Mount_Microscopy.jpg",3264],
   "images/mucor-orbit.jpg": ["5/58/Periorbital_fungal_infection_known_as_mucormycosis%2C_or_phycomycosis_PHIL_2831_lores.jpg",700],
-  "images/aspergilloma-ct.jpg": ["e/ea/Aspergilloma_CT_scan_%285390986264%29.jpg",509]
+  "images/aspergilloma-ct.jpg": ["e/ea/Aspergilloma_CT_scan_%285390986264%29.jpg",509],
+  "images/crypto-indiaink.jpg": ["6/6f/Cryptococcus_neoformans_using_a_light_India_ink_staining_preparation_PHIL_3771_lores.jpg",2855],
+  "images/histo-gms.jpg": ["2/2d/Histopathology_of_Histoplasma_capsulatum%2C_GMS_stain.jpg",1285],
+  "images/actino-gram.jpg": ["6/64/Actinomycosis_-_Gram_stain_%285286050280%29.jpg",1280],
+  "images/nocardia-mzn.jpg": ["c/c0/Nocardia_in_modified_Ziehl-Neelsen_staining.jpg",4000],
+  "images/csd-papule.jpg": ["c/c0/Cat-scratch_disease_lesion.jpg",700],
+  "images/toxocara-eye.png": ["3/38/Ocular_toxocariasis.png",1463],
+  "images/dupuytren-hand.jpg": ["6/6b/Hand_of_Morbus_Dupuytren_Patient.jpg",2680],
+  "images/olecranon-bursitis.jpg": ["6/6e/Bursitis_Elbow_WC.JPG",1600],
+  "images/osteonecrosis-femur.jpg": ["7/77/Osteonecrosis_femur_2img.jpg",603],
+  "images/paget-hip-xray.jpg": ["0/0c/Paget%27s_disease_of_Right_Hip_Bone.jpg",2840]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
