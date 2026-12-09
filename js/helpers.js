@@ -494,7 +494,12 @@ const IMGS = {
   "images/dacryocystitis-ct.png": ["6/63/Dacryocystitis2017.png",791],
   "images/intussusception-target.jpg": ["d/d9/Intussusception_on_ultrasound.jpg",635],
   "images/puv-vcug.jpg": ["4/4d/Urethralklappe.jpg",1024],
-  "images/biliary-atresia-op.jpg": ["b/be/Bilatresia.jpg",1200]
+  "images/biliary-atresia-op.jpg": ["b/be/Bilatresia.jpg",1200],
+  "images/occipital-nerves-gray.png": ["d/d8/Gray800.png",600],
+  "images/congenital-ptosis.jpg": ["e/e6/Congenitalptosis.JPG",1500],
+  "images/thyroglossal-cyst.jpg": ["2/29/Thyreoglossal_duct_cyst.jpg",3648],
+  "images/choledochal-types.jpg": ["e/ec/Types_of_Choledochal_Cysts.jpg",2000],
+  "images/cauda-equina-mri.jpg": ["b/bf/MRI_of_the_lumbar_spine_with_abscess_in_the_posterior_epidural_space%2C_causing_cauda_equina_syndrome.jpg",1183]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
