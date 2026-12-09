@@ -623,10 +623,12 @@
       if (r.err) return `<div class="yd-row muted">${lab}${clean(r.err)}</div>`;
       if (r.band) return `<div class="yd-row">${lab}<b>${esc(r.band)}</b></div>`;
       // a dose range shows the volume for both ends ("1.5 mL … to 3 mL …"), never just the low end
-      const vols = (b.formulations || []).map(f => { const a = fdbVolume(b, f, r.single, r.single2); if (!a || r.single2 == null) return a; const z = fdbVolume(b, f, r.single2, r.single2); return z ? `${a} to ${z}` : a; }).filter(Boolean);
+      // a range whose top end was capped down to the low end (e.g. 15–30 mg capped at 15) shows as one dose, not "15–15"
+      const s2 = r.single2 != null && r.single2 > r.single + 1e-9 ? r.single2 : null;
+      const vols = (b.formulations || []).map(f => { const a = fdbVolume(b, f, r.single, s2); if (!a || s2 == null) return a; const z = fdbVolume(b, f, s2, s2); return z ? `${a} to ${z}` : a; }).filter(Boolean);
       const I = b.infusion || {}, X = fdbInfusion(b, p, r.single); let inf = "";
       if (X) inf = ` · over ${X.duration} h${X.diluent != null ? ` in ${fnum(X.diluent)} mL` : X.minVol ? `, diluted to ≤${I.conc_max} mg/mL (≥${fnum(X.minVol)} mL)` : ""}${X.rate ? ` → ${fnum(X.rate)} mL/h` : ""}`;
-      const many = r.single2 ? `${fnum(r.single)}–${fnum(r.single2)}` : fnum(r.single);
+      const many = s2 ? `${fnum(r.single)}–${fnum(s2)}` : fnum(r.single);
       return `<div class="yd-row">${lab}<b>${many} ${esc(r.unit || "mg")}</b>${r.interval ? " " + every(r.interval) : ""}${vols.length ? ` <span class="yd-vol">= ${esc(vols.join(" or "))}</span>` : ""}${esc(inf)}${(b.flags || []).includes("HIGH_ALERT") ? ` <span class="ha">High-alert</span>` : ""}
         ${r.warn.length ? `<div class="yd-warn">${r.warn.map(clean).join("<br>")}</div>` : ""}
         <details class="yd-how"><summary>How calculated</summary><p>${r.lines.map(clean).join("<br>")}<br>Rounding: ${clean(b.rounding)}</p></details></div>`; }).join("");
