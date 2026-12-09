@@ -484,7 +484,12 @@ const IMGS = {
   "images/crvo-fundus.png": ["1/19/Fondo_de_ojo_Ostrucci%C3%B3n_Vena_central.png",1072],
   "images/crao-cherry.jpg": ["f/f6/Cherry_Red_Spot_Fiess.jpg",600],
   "images/orbital-cellulitis.jpg": ["b/bc/Orbital_cellulitis_-_no_watermark.jpg",360],
-  "images/hypopyon.jpg": ["6/65/Hypopyon_1.jpg",2497]
+  "images/hypopyon.jpg": ["6/65/Hypopyon_1.jpg",2497],
+  "images/keratoconus-fleischer.png": ["3/3d/Fleischer_ring_in_keratoconus.png",470],
+  "images/rp-fundus-mid.jpg": ["4/49/Fundus_of_patient_with_retinitis_pigmentosa%2C_mid_stage.jpg",871],
+  "images/vur-ultrasound.jpg": ["3/3f/Primary_VesicoUreteral_Reflux_%28VUR%29.jpg",637],
+  "images/hypospadias-types.png": ["e/e5/Diagram-of-commonly-used-classifications-of-hypospadias-based-on-location-of-urethral.png",850],
+  "images/vestibular-organs.jpg": ["2/29/Peripheral_vestibular_organs_in_the_inner_ear.jpg",850]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
