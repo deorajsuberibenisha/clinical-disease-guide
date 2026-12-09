@@ -40,6 +40,15 @@
       if (w == null) return { err: "Enter the weight." };
       const band = (b.bands || []).find(x => w >= x.min_weight_kg && (x.max_weight_kg == null || w < x.max_weight_kg));
       if (!band) return { err: "No weight band for this weight." };
+      // kidney rules apply to weight bands too (found 10 Dec: a band block ignored a CrCl "avoid" rule — tecovirimat IV)
+      if ((b.renal || []).length) {
+        if (p.crcl == null) warn.push("Kidney dosing applies — enter CrCl to adjust.");
+        else {
+          const r = b.renal.find(x => (x.crcl_min != null || x.crcl_max != null) && (x.crcl_min == null || p.crcl >= x.crcl_min) && (x.crcl_max == null || p.crcl <= x.crcl_max));
+          if (r && r.action === "avoid") return { err: "Kidney function: avoid — " + String(r.note || r.text || "see monograph").replace(/\.\s*$/, "") + "." };
+          if (r) warn.push(`Kidney (CrCl ${fnum(p.crcl)}): ${String(r.note || r.text || "dose change in the label").replace(/\.\s*$/, "")} — band dose above is the normal-kidney dose.`);
+        }
+      }
       return { band: band.text, daily: band.daily, lines: [`Weight band ${band.min_weight_kg}${band.max_weight_kg != null ? "–<" + band.max_weight_kg : " and over"} kg.`], warn };
     }
     let wd = w;
@@ -135,7 +144,11 @@
                  : `${fnum(x)} × ${fnum(s)} ${U} ${word} — cannot be split; use another strength`;
       }
       if (q === 0) return `${fnum(x)} × ${fnum(s)} ${U} ${word} (less than ¼ tablet — use a liquid form)`;
-      return Math.abs(q - x) < 0.005 ? `${fnum(x)} × ${fnum(s)} ${U} ${word}` : `${fnum(x)} × ${fnum(s)} ${U} ${word} (nearest ¼: ${fnum(q)} tablet = ${fnum(q * s)} ${U})`;
+      if (Math.abs(q - x) < 0.005) return `${fnum(x)} × ${fnum(s)} ${U} ${word}`;
+      // never offer a split that lands more than 20% outside the dose (or its range) — e.g. 0.5 mg as ¼ of a 4 mg tablet = 1 mg (found 9 Dec, trandolapril)
+      const lo10 = amt * 0.8, hi10 = (hi != null && hi > amt ? hi : amt) * 1.2;
+      if (q * s < lo10 - 1e-9 || q * s > hi10 + 1e-9) return `${fnum(x)} × ${fnum(s)} ${U} ${word} — not a practical split; use another strength`;
+      return `${fnum(x)} × ${fnum(s)} ${U} ${word} (nearest ¼: ${fnum(q)} tablet = ${fnum(q * s)} ${U})`;
     }
     return "";
   }
