@@ -504,7 +504,12 @@ const IMGS = {
   "images/fmd-renal-angio.jpg": ["6/6c/Renal_artery_angiography_in_a_patient_with_fibromuscular_dysplasia_%281%29.jpg",675],
   "images/nephrocalcinosis-xray.jpg": ["9/9b/Nephrocalcinosis.jpg",480],
   "images/cholestasis-histology.jpg": ["1/11/Cholestasis_high_mag.jpg",4272],
-  "images/slot-machines.jpg": ["f/f8/Slot_Machines_at_the_Rio_Casino_in_Las_Vegas_1.jpg",3024]
+  "images/slot-machines.jpg": ["f/f8/Slot_Machines_at_the_Rio_Casino_in_Las_Vegas_1.jpg",3024],
+  "images/wpw-ecg.png": ["a/a5/Wolff-Parkinson-White_syndrome_12_lead_EKG.png",1198],
+  "images/brugada-type1-ecg.png": ["1/1a/Brugada_syndrome_type1_example3_%28CardioNetworks_ECGpedia%29.png",3300],
+  "images/abpa-ct-bronchiectasis.png": ["d/d9/Article_river_a52123f05cfb11e9afb233c9de065d31-fig-3.png",986],
+  "images/microcephaly-features.png": ["e/e3/MICROCEPHALY.png",1429],
+  "images/penis-cross-section.png": ["8/82/Penis_cross_section.svg",0,"svg"]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
