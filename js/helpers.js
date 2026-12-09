@@ -532,7 +532,12 @@ const IMGS = {
   "images/lch-skull-eg.jpg": ["9/9d/Eosinophiles_Granulom_der_Schaedelkalotte_5W_-_MR_CR_US_-_001.jpg",2025],
   "images/hlh-marrow.jpg": ["f/f1/Haemophagocytic_lymphohistiocytosis_Bone_marrow.JPG",2048],
   "images/hes-eosinophils.jpg": ["3/36/Activated_Eosinophils_in_Idiopathic_Hypereosinophilic_Syndrome_%289125007255%29.jpg",606],
-  "images/basophilic-stippling.jpg": ["7/77/Basophilic_stippling_2.jpg",2560]
+  "images/basophilic-stippling.jpg": ["7/77/Basophilic_stippling_2.jpg",2560],
+  "images/merkel-ear.jpg": ["b/b9/Merkel_cell_cancer.jpg",3648],
+  "images/eb-legs.jpg": ["1/1e/Iraqi-boy-epidermolysis_bullosa-090216-M-8096M-00-legs.jpg",764],
+  "images/craniopharyngioma-mri.jpg": ["6/6e/Craniopharyngioma2.jpg",1200],
+  "images/noonan-girl.jpg": ["4/41/Girl_with_Noonan_syndrome.jpg",866],
+  "images/alport-lenticonus.jpg": ["6/6b/Anterior_lenticonus.jpg",743]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
