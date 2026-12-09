@@ -518,11 +518,16 @@ const IMGS = {
   "images/syphilis-palms.jpg": ["b/bd/Secondary_Syphilis_on_palms_CDC_6809_lores.rsh.jpg",2077],
   "images/amanita-phalloides.jpg": ["1/17/Amanita_phalloides_2011_G1.jpg",3200],
   "images/moyamoya-dsa.jpg": ["7/75/Moyamoya02.jpg",725],
-  "images/morphoea-back.jpg": ["7/71/MercMorphea.JPG",500],
+  "images/morphoea-back.jpg": ["7/71/MercMorphea.JPG",1205],
   "images/discoid-lupus-face.jpg": ["b/ba/Discoid_lupus_erythematosus.JPG",453],
   "images/methb-chocolate-blood.jpg": ["3/32/ChocolateBrownBlood.jpg",448],
-  "images/schistosoma-haematobium-egg.jpg": ["f/f2/Schistosoma_haematobium_egg_4843_lores.jpg",500],
-  "images/vulva-anatomy.jpg": ["4/45/Vulva_anatomy.jpg",500]
+  "images/schistosoma-haematobium-egg.jpg": ["f/f2/Schistosoma_haematobium_egg_4843_lores.jpg",700],
+  "images/vulva-anatomy.jpg": ["4/45/Vulva_anatomy.jpg",727],
+  "images/pcp-ct.jpg": ["3/32/CT_of_infiltrates_of_pneumocystis_pneumonia.jpg",1021],
+  "images/ichthyosis-legs.jpg": ["c/c9/Ichthyosis_%281%29.jpg",2515],
+  "images/chondrocalcinosis-knee.jpg": ["f/f6/Chondrocalcinosis_-_annotated.jpg",540],
+  "images/albinism-portrait.jpg": ["9/9a/Albinisitic_man_portrait.jpg",437],
+  "images/kidney-nephron.png": ["9/98/Kidney_Nephron.png",706]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
