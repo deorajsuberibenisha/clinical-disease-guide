@@ -474,7 +474,12 @@ const IMGS = {
   "images/coxiella-vacuole.jpg": ["4/48/Coxiella_burnetii%2C_the_bacteria_that_causes_Q_Fever.jpg",2424],
   "images/lyme-bullseye.jpg": ["9/93/Bullseye_rash_linked_to_Lyme_disease.jpg",2608],
   "images/cl-hand-ulcer.jpg": ["6/67/Skin_ulcer_due_to_leishmaniasis%2C_hand_of_Central_American_adult_3MG0037_lores.jpg",2852],
-  "images/vvc-speculum.jpg": ["9/9c/Speculum_exam_in_candidal_vulvovaginitis.jpg",350]
+  "images/vvc-speculum.jpg": ["9/9c/Speculum_exam_in_candidal_vulvovaginitis.jpg",350],
+  "images/amd-drusen.jpg": ["0/04/Intermediate_age_related_macular_degeneration.jpg",400],
+  "images/rd-horseshoe.jpg": ["5/5a/Rhegmatogene_amotio_retinae.jpg",900],
+  "images/corneal-ulcer-fluor.png": ["6/6e/Corneal_Ulcer.png",2576],
+  "images/torsion-us.jpg": ["4/44/Scrotal_ultrasonography_of_testicular_torsion.jpg",523],
+  "images/meniere-audiogram.png": ["0/00/Menieres-hearing-loss.png",1024]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
