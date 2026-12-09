@@ -71,7 +71,7 @@ FDB_M("pramlintide", {
 
 
 FDB_M("tetracosactide", {
-  inn: "Tetracosactide (cosyntropin)", atc: "H01AC01", cls: "Synthetic ACTH (1-24) — diagnostic",
+  inn: "Tetracosactide (cosyntropin)", atc: "H01AA02", cls: "Synthetic ACTH (1-24) — diagnostic",
   linked: ["hydrocortisone"],
   forms: ["Powder for injection 0.25 mg vial (0.25 mg/mL when reconstituted with 1 mL saline) [FDA]."],
   moa: "Stimulates the adrenal cortex to release cortisol; a poor rise suggests adrenal insufficiency [FDA].",
