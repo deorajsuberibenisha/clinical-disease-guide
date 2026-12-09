@@ -499,7 +499,12 @@ const IMGS = {
   "images/congenital-ptosis.jpg": ["e/e6/Congenitalptosis.JPG",1500],
   "images/thyroglossal-cyst.jpg": ["2/29/Thyreoglossal_duct_cyst.jpg",3648],
   "images/choledochal-types.jpg": ["e/ec/Types_of_Choledochal_Cysts.jpg",2000],
-  "images/cauda-equina-mri.jpg": ["b/bf/MRI_of_the_lumbar_spine_with_abscess_in_the_posterior_epidural_space%2C_causing_cauda_equina_syndrome.jpg",1183]
+  "images/cauda-equina-mri.jpg": ["b/bf/MRI_of_the_lumbar_spine_with_abscess_in_the_posterior_epidural_space%2C_causing_cauda_equina_syndrome.jpg",1183],
+  "images/adenomyosis-mri.jpg": ["f/f2/Adenomyosis_MRI.jpg",1662],
+  "images/fmd-renal-angio.jpg": ["6/6c/Renal_artery_angiography_in_a_patient_with_fibromuscular_dysplasia_%281%29.jpg",675],
+  "images/nephrocalcinosis-xray.jpg": ["9/9b/Nephrocalcinosis.jpg",480],
+  "images/cholestasis-histology.jpg": ["1/11/Cholestasis_high_mag.jpg",4272],
+  "images/slot-machines.jpg": ["f/f8/Slot_Machines_at_the_Rio_Casino_in_Las_Vegas_1.jpg",3024]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
