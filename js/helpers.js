@@ -509,7 +509,12 @@ const IMGS = {
   "images/brugada-type1-ecg.png": ["1/1a/Brugada_syndrome_type1_example3_%28CardioNetworks_ECGpedia%29.png",3300],
   "images/abpa-ct-bronchiectasis.png": ["d/d9/Article_river_a52123f05cfb11e9afb233c9de065d31-fig-3.png",986],
   "images/microcephaly-features.png": ["e/e3/MICROCEPHALY.png",1429],
-  "images/penis-cross-section.png": ["8/82/Penis_cross_section.svg",0,"svg"]
+  "images/penis-cross-section.png": ["8/82/Penis_cross_section.svg",0,"svg"],
+  "images/collagenous-colitis.jpg": ["e/e6/Collagenous_Colitis%2C_Trichrome_Stain_%283884931660%29.jpg",1698],
+  "images/hht-lips.jpg": ["2/2d/Case_115.jpg",728],
+  "images/em-target-lesion.jpg": ["8/84/Target_lesion_2.jpg",3648],
+  "images/subacute-thyroiditis-histo.jpg": ["2/22/Subacute_thyroiditis_-_intermed_mag.jpg",4272],
+  "images/hit-pathway.png": ["6/6b/Heparin-induced_Thrombocytopenia.png",720]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
