@@ -481,24 +481,37 @@
     .replace(/⚠ DISCREPANCY/g, `<mark class="fdisc">⚠ DISCREPANCY</mark>`);
   const fdbSlug = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   // index row → written monograph: exact key or INN first, then the slug of the index name or of its US name (e.g. "thiamine (vit b1)" → thiamine, "acetylsalicylic acid" US "aspirin" → aspirin)
-  const FDB_ALIAS = { "senna glycosides": "senna", "glucose": "dextrose", "vasopressin (argipressin)": "vasopressin", "tiotropium bromide": "tiotropium", "nitroprusside": "sodium-nitroprusside", "polystyrene sulfonate": "calcium-polystyrene-sulfonate", "4-aminosalicylic acid": "para-aminosalicylic-acid" };
+  const FDB_ALIAS = { "senna glycosides": "senna", "glucose": "dextrose", "vasopressin (argipressin)": "vasopressin", "tiotropium bromide": "tiotropium", "nitroprusside": "sodium-nitroprusside", "polystyrene sulfonate": "calcium-polystyrene-sulfonate", "4-aminosalicylic acid": "para-aminosalicylic-acid", "rocuronium bromide": "rocuronium", "thiamazole": "methimazole", "benzatropine": "benztropine" };
   const fdbKey = (n, us) => (FDB_ALIAS[n] && FDB[FDB_ALIAS[n]] ? FDB_ALIAS[n] : undefined) || Object.keys(FDB).find(k => k === n || (FDB[k].inn || "").toLowerCase() === n) || (FDB[fdbSlug(n)] ? fdbSlug(n) : (us && FDB[fdbSlug(us)] ? fdbSlug(us) : undefined));
   let fdbLetter = "A", fdbQ = "";
+  // Row → monograph key, cached (fdbKey scans every record). Rows added below carry their key in r.k.
+  const FDB_KC = new WeakMap();
+  const rk = r => { if (r.k) return r.k; if (!FDB_KC.has(r)) FDB_KC.set(r, fdbKey(r[0], r[3]) || ""); return FDB_KC.get(r) || undefined; };
+  // Monographs with no row in the WHO/NLM master list (combinations, vaccines, fluids, eye/topical forms, ispaghula…):
+  // added to their letter and to search, so every written monograph can be found from the A–Z.
+  let FDB_EXTRA = null;
+  const fdbExtra = () => { if (FDB_EXTRA) return FDB_EXTRA;
+    const linked = new Set(Object.values(FIDX.letters).flat().map(rk).filter(Boolean));
+    FDB_EXTRA = Object.keys(FDB).filter(k => !linked.has(k)).map(k => { const r = [String(FDB[k].inn || k), String(FDB[k].atc || ""), "", ""]; r.k = k; const c = r[0].charAt(0).toUpperCase(); r.l = /[A-Z]/.test(c) ? c : "#"; return r; });
+    return FDB_EXTRA; };
+  const fdbLetterRows = l => (FIDX.letters[l] || []).concat(fdbExtra().filter(r => r.l === l)).sort((a, b) => a[0].localeCompare(b[0]));
+  // search text: master-list name, US name, ATC, plus the monograph's own name (e.g. "hyoscine butylbromide" finds butylscopolamine)
+  const fdbHay = r => { const k = rk(r); return (r[0] + " " + (r[3] || "") + " " + r[1] + " " + (k ? FDB[k].inn || "" : "")).toLowerCase(); };
   function fdbIndex() {
     document.title = "Drug monograph database · Clinical Disease Guide";
     const letters = Object.keys(FIDX.letters).filter(l => l !== "#").sort();
     const doneAll = Object.keys(FDB).length, q = fdbQ.toLowerCase().trim();
-    const rows = q ? Object.values(FIDX.letters).flat().filter(r => (r[0] + " " + (r[3] || "") + " " + r[1]).toLowerCase().includes(q)) : (FIDX.letters[fdbLetter] || []);
+    const rows = q ? Object.values(FIDX.letters).flat().concat(fdbExtra()).filter(r => fdbHay(r).includes(q)) : fdbLetterRows(fdbLetter);
     view.innerHTML = `<div class="wrap lib fdb">
       <div class="crumb"><a href="#/">Home</a> › Drug monograph database</div>
       <div class="hero lib-hero"><h1>Drug monograph database</h1>
         <p>Worldwide master list A–Z: <b>${FIDX.total.toLocaleString()}</b> single-ingredient medicines from the WHO ATC classification (mapped by the US National Library of Medicine). Monographs follow the Build Prompt v2 — FDA label first, then WHO, NLM, with Bhutan STG/NEML as comparator. <b>${doneAll}</b> written so far (test set).</p>
         <div class="lib-tools"><input id="fdbQ" type="search" placeholder="Search any drug, US name or ATC code…" value="${esc(fdbQ)}" aria-label="Search the drug database"></div>
-        <div class="fdb-az" role="tablist">${letters.map(l => { const n = (FIDX.letters[l] || []).filter(r => fdbKey(r[0], r[3])).length;
+        <div class="fdb-az" role="tablist">${letters.map(l => { const n = fdbLetterRows(l).filter(rk).length;
           return `<button type="button" data-l="${l}" aria-pressed="${!q && l === fdbLetter}">${l}${n ? `<i>${n}</i>` : ""}</button>`; }).join("")}</div></div>
-      <p class="lib-count">${q ? `${rows.length} match${rows.length === 1 ? "" : "es"}` : `Block ${fdbLetter}: ${rows.length} medicines · ${rows.filter(r => fdbKey(r[0], r[3])).length} monographs written`}</p>
-      <div class="fdb-list">${rows.slice(0, 600).map(r => { const k = fdbKey(r[0], r[3]);
-        return k ? `<a class="fdb-row done" href="#/fdb/${k}"><b>${esc(title(r[0]))}</b><small>${esc(r[1])}${r[3] ? " · US: " + esc(r[3]) : ""}</small><span class="chip ok">Monograph ✓</span></a>`
+      <p class="lib-count">${q ? `${rows.length} match${rows.length === 1 ? "" : "es"}` : `Block ${fdbLetter}: ${rows.length} medicines · ${rows.filter(rk).length} monographs written`}</p>
+      <div class="fdb-list">${rows.slice(0, 600).map(r => { const k = rk(r);
+        return k ? `<a class="fdb-row done" href="#/fdb/${k}"><b>${esc(r.k ? r[0] : title(r[0]))}</b><small>${esc(r[1])}${r[3] ? " · US: " + esc(r[3]) : ""}</small><span class="chip ok">Monograph ✓</span></a>`
           : `<div class="fdb-row"><b>${esc(title(r[0]))}</b><small>${esc(r[1])}${r[3] ? " · US: " + esc(r[3]) : ""}</small><span class="chip">Pending</span></div>`; }).join("") || `<div class="note">No drug matches “${esc(fdbQ)}”.</div>`}</div>
       <p class="foot">Master list: WHO Collaborating Centre ATC classification via NLM RxClass (RxNorm ingredients), built ${esc(FIDX.built || "")}. Combination products are added as separate entries later.</p></div>`;
     const qi = $("#fdbQ"); qi.addEventListener("input", () => { fdbQ = qi.value; const p = qi.selectionStart; fdbIndex(); const n = $("#fdbQ"); n.focus(); n.setSelectionRange(p, p); });
@@ -607,7 +620,7 @@
     const shown = anyFit ? res.filter(([, r]) => !outBand(r.err)) : res, hidden = res.length - shown.length;
     const rows = shown.map(([b, r]) => {
       const lab = res.length > 1 ? `<span class="yd-lab">${esc((b.label || "").replace(/^.*?:\s*/, ""))}</span>` : "";
-      if (r.err) return `<div class="yd-row muted">${lab}${esc(r.err)}</div>`;
+      if (r.err) return `<div class="yd-row muted">${lab}${clean(r.err)}</div>`;
       if (r.band) return `<div class="yd-row">${lab}<b>${esc(r.band)}</b></div>`;
       // a dose range shows the volume for both ends ("1.5 mL … to 3 mL …"), never just the low end
       const vols = (b.formulations || []).map(f => { const a = fdbVolume(b, f, r.single, r.single2); if (!a || r.single2 == null) return a; const z = fdbVolume(b, f, r.single2, r.single2); return z ? `${a} to ${z}` : a; }).filter(Boolean);
@@ -615,8 +628,8 @@
       if (X) inf = ` · over ${X.duration} h${X.diluent != null ? ` in ${fnum(X.diluent)} mL` : X.minVol ? `, diluted to ≤${I.conc_max} mg/mL (≥${fnum(X.minVol)} mL)` : ""}${X.rate ? ` → ${fnum(X.rate)} mL/h` : ""}`;
       const many = r.single2 ? `${fnum(r.single)}–${fnum(r.single2)}` : fnum(r.single);
       return `<div class="yd-row">${lab}<b>${many} ${esc(r.unit || "mg")}</b>${r.interval ? " " + every(r.interval) : ""}${vols.length ? ` <span class="yd-vol">= ${esc(vols.join(" or "))}</span>` : ""}${esc(inf)}${(b.flags || []).includes("HIGH_ALERT") ? ` <span class="ha">High-alert</span>` : ""}
-        ${r.warn.length ? `<div class="yd-warn">${r.warn.map(esc).join("<br>")}</div>` : ""}
-        <details class="yd-how"><summary>How calculated</summary><p>${r.lines.map(esc).join("<br>")}<br>Rounding: ${clean(b.rounding)}</p></details></div>`; }).join("");
+        ${r.warn.length ? `<div class="yd-warn">${r.warn.map(clean).join("<br>")}</div>` : ""}
+        <details class="yd-how"><summary>How calculated</summary><p>${r.lines.map(clean).join("<br>")}<br>Rounding: ${clean(b.rounding)}</p></details></div>`; }).join("");
     const note = hidden ? `<div class="yd-row muted">${hidden} other weight or age band${hidden > 1 ? "s" : ""} not shown — ${hidden > 1 ? "they do" : "it does"} not fit this patient.</div>` : "";
     return `<div class="yd"><div class="yd-head">Your patient · ${esc(ptText(p))}</div>${rows}${note}</div>`;
   };
@@ -631,7 +644,7 @@
     const brands = brandList.map(([b, c, pr]) => `<span class="pill" title="${esc([c && c !== "—" ? c : "", pr || ""].filter(Boolean).join(" · "))}">${esc(b)}${c && c !== "—" ? `<small>${esc(c)}</small>` : ""}</span>`).join("");
     const used = (d.linked || []).map(([c, , pg]) => pg && PAGES.some(x => x.id === pg) ? `<a class="pill link" href="#/d/${pg}">${esc(c)}</a>` : `<span class="pill">${esc(c)}</span>`).join("");
     const highAlert = /high-alert|\bNTI\b/i.test(d.risk || "");
-    const SRC_KIND = { "CDC": "CDC guideline", "FDA": "FDA label", "WHO-EML": "WHO", "WHO-GL": "WHO", "NLM": "NLM", "BT-STG": "Bhutan guideline", "BT-NEML": "Bhutan NEML", "UK-SmPC": "UK SmPC", "ISMP": "ISMP", "BT-EPI": "Bhutan guideline", "BT-NIS": "Bhutan strategy", "BT-RAB": "Bhutan guideline", "IN-UIP": "India programme", "IN-NRCP": "India guideline", "AAP": "US schedule (AAP)" };
+    const SRC_KIND = { "CDC": "CDC guideline", "FDA": "FDA label", "WHO-EML": "WHO", "WHO-GL": "WHO", "NLM": "NLM", "BT-STG": "Bhutan guideline", "BT-NEML": "Bhutan NEML", "UK-SmPC": "UK SmPC", "EMA": "EU (EMA)", "ISMP": "ISMP", "BT-EPI": "Bhutan guideline", "BT-NIS": "Bhutan strategy", "BT-RAB": "Bhutan guideline", "IN-UIP": "India programme", "IN-NRCP": "India guideline", "AAP": "US schedule (AAP)" };
     const host = u => { try { return new URL(u).hostname.replace(/^www./, ""); } catch (e) { return u; } };
     const refs = d.sources.map(([t, s, u]) => { const [title, ...rest] = String(s).split(" — "); return { kind: SRC_KIND[t] || t, title, meta: rest.join(" — "), u }; });
     if ((Br.src || []).length) refs.push({ kind: "Brand listings", title: "Common trade names (India, Bangladesh)", meta: "Pharmacy and drug-index listings — confirm on the pack", links: [...new Set(Br.src.map(host))].map(h => [h, Br.src.find(u => host(u) === h)]) });
