@@ -514,7 +514,15 @@ const IMGS = {
   "images/hht-lips.jpg": ["2/2d/Case_115.jpg",728],
   "images/em-target-lesion.jpg": ["8/84/Target_lesion_2.jpg",3648],
   "images/subacute-thyroiditis-histo.jpg": ["2/22/Subacute_thyroiditis_-_intermed_mag.jpg",4272],
-  "images/hit-pathway.png": ["6/6b/Heparin-induced_Thrombocytopenia.png",720]
+  "images/hit-pathway.png": ["6/6b/Heparin-induced_Thrombocytopenia.png",720],
+  "images/syphilis-palms.jpg": ["b/bd/Secondary_Syphilis_on_palms_CDC_6809_lores.rsh.jpg",2077],
+  "images/amanita-phalloides.jpg": ["1/17/Amanita_phalloides_2011_G1.jpg",3200],
+  "images/moyamoya-dsa.jpg": ["7/75/Moyamoya02.jpg",725],
+  "images/morphoea-back.jpg": ["7/71/MercMorphea.JPG",500],
+  "images/discoid-lupus-face.jpg": ["b/ba/Discoid_lupus_erythematosus.JPG",453],
+  "images/methb-chocolate-blood.jpg": ["3/32/ChocolateBrownBlood.jpg",448],
+  "images/schistosoma-haematobium-egg.jpg": ["f/f2/Schistosoma_haematobium_egg_4843_lores.jpg",500],
+  "images/vulva-anatomy.jpg": ["4/45/Vulva_anatomy.jpg",500]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
