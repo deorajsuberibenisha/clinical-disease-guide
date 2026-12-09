@@ -537,7 +537,12 @@ const IMGS = {
   "images/eb-legs.jpg": ["1/1e/Iraqi-boy-epidermolysis_bullosa-090216-M-8096M-00-legs.jpg",764],
   "images/craniopharyngioma-mri.jpg": ["6/6e/Craniopharyngioma2.jpg",1200],
   "images/noonan-girl.jpg": ["4/41/Girl_with_Noonan_syndrome.jpg",866],
-  "images/alport-lenticonus.jpg": ["6/6b/Anterior_lenticonus.jpg",743]
+  "images/alport-lenticonus.jpg": ["6/6b/Anterior_lenticonus.jpg",743],
+  "images/gist-dog1.jpg": ["b/bd/Gastrointestinal_stromal_tumor_%28GIST%29_-_DOG1%2C_intermed._mag.jpg",4272],
+  "images/crypto-oocysts.jpg": ["2/22/Oocists_de_Cryptosporidium_parvum_2.jpg",1354],
+  "images/fasciola-egg.jpg": ["3/3b/Egg_of_Fasciola_hepatica_08G0041_lores.jpg",531],
+  "images/paragonimus-egg.jpg": ["f/ff/Paragonimus_westermani_01.jpg",1767],
+  "images/trichinella-muscle.jpg": ["e/ef/Trichinella_spiralis%2C_encysted_larva.jpg",600]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
