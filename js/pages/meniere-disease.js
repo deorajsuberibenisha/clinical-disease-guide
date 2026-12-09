@@ -21,7 +21,7 @@ title: "Ménière Disease",
 subtitle: "An inner-ear disorder with attacks of spinning vertigo lasting 20 minutes to 12 hours, together with fluctuating hearing loss, ringing (tinnitus) and a full feeling in one ear. It is caused by excess inner-ear fluid (endolymphatic hydrops). There is no cure, but attacks can be eased with anti-sickness medicines, and a low-salt diet with a diuretic may reduce them.",
 age: "Adults, most often 40–60 years; rare under 18", specs: ["ent", "neuro"],
 keywords: ["meniere disease", "menieres disease", "ménière", "endolymphatic hydrops", "episodic vertigo", "fluctuating hearing loss", "aural fullness", "tinnitus vertigo", "drop attack", "tumarkin", "betahistine", "intratympanic gentamicin", "low salt diet vertigo"],
-related: ["vertigo-adult", "tinnitus", "hearing-loss", "vestibular-schwannoma", "migraine-adult"],
+related: ["vertigo-adult", "tinnitus", "hearing-loss", "vestibular-schwannoma", "headache-adult"],
 updated: "9 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [
 

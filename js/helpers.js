@@ -479,7 +479,12 @@ const IMGS = {
   "images/rd-horseshoe.jpg": ["5/5a/Rhegmatogene_amotio_retinae.jpg",900],
   "images/corneal-ulcer-fluor.png": ["6/6e/Corneal_Ulcer.png",2576],
   "images/torsion-us.jpg": ["4/44/Scrotal_ultrasonography_of_testicular_torsion.jpg",523],
-  "images/meniere-audiogram.png": ["0/00/Menieres-hearing-loss.png",1024]
+  "images/meniere-audiogram.png": ["0/00/Menieres-hearing-loss.png",1024],
+  "images/optic-neuritis-fundus.png": ["a/a8/Optic_Neuritis.png",1257],
+  "images/crvo-fundus.png": ["1/19/Fondo_de_ojo_Ostrucci%C3%B3n_Vena_central.png",1072],
+  "images/crao-cherry.jpg": ["f/f6/Cherry_Red_Spot_Fiess.jpg",600],
+  "images/orbital-cellulitis.jpg": ["b/bc/Orbital_cellulitis_-_no_watermark.jpg",360],
+  "images/hypopyon.jpg": ["6/65/Hypopyon_1.jpg",2497]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
