@@ -527,7 +527,12 @@ const IMGS = {
   "images/ichthyosis-legs.jpg": ["c/c9/Ichthyosis_%281%29.jpg",2515],
   "images/chondrocalcinosis-knee.jpg": ["f/f6/Chondrocalcinosis_-_annotated.jpg",540],
   "images/albinism-portrait.jpg": ["9/9a/Albinisitic_man_portrait.jpg",437],
-  "images/kidney-nephron.png": ["9/98/Kidney_Nephron.png",706]
+  "images/kidney-nephron.png": ["9/98/Kidney_Nephron.png",706],
+  "images/rouleaux-smear.jpg": ["b/bb/Rouleaux.jpg",1280],
+  "images/lch-skull-eg.jpg": ["9/9d/Eosinophiles_Granulom_der_Schaedelkalotte_5W_-_MR_CR_US_-_001.jpg",2025],
+  "images/hlh-marrow.jpg": ["f/f1/Haemophagocytic_lymphohistiocytosis_Bone_marrow.JPG",2048],
+  "images/hes-eosinophils.jpg": ["3/36/Activated_Eosinophils_in_Idiopathic_Hypereosinophilic_Syndrome_%289125007255%29.jpg",606],
+  "images/basophilic-stippling.jpg": ["7/77/Basophilic_stippling_2.jpg",2560]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
