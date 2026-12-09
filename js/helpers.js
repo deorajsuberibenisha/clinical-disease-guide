@@ -489,7 +489,12 @@ const IMGS = {
   "images/rp-fundus-mid.jpg": ["4/49/Fundus_of_patient_with_retinitis_pigmentosa%2C_mid_stage.jpg",871],
   "images/vur-ultrasound.jpg": ["3/3f/Primary_VesicoUreteral_Reflux_%28VUR%29.jpg",637],
   "images/hypospadias-types.png": ["e/e5/Diagram-of-commonly-used-classifications-of-hypospadias-based-on-location-of-urethral.png",850],
-  "images/vestibular-organs.jpg": ["2/29/Peripheral_vestibular_organs_in_the_inner_ear.jpg",850]
+  "images/vestibular-organs.jpg": ["2/29/Peripheral_vestibular_organs_in_the_inner_ear.jpg",850],
+  "images/scleritis.png": ["4/43/Scleritis.png",485],
+  "images/dacryocystitis-ct.png": ["6/63/Dacryocystitis2017.png",791],
+  "images/intussusception-target.jpg": ["d/d9/Intussusception_on_ultrasound.jpg",635],
+  "images/puv-vcug.jpg": ["4/4d/Urethralklappe.jpg",1024],
+  "images/biliary-atresia-op.jpg": ["b/be/Bilatresia.jpg",1200]
 };
 function imgSources(key) {
   const e = IMGS[key]; if (!e) return { src: key, srcset: "", full: key, svg: false };
