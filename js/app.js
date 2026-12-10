@@ -177,7 +177,8 @@
     ["#/fdb", "drugs", 32, "Drug monographs A–Z", () => (window.FDB_INDEX ? window.FDB_INDEX.total.toLocaleString() : "0") + " drugs worldwide · " + Object.keys(window.FDB || {}).length + " written"],
     ["#/calcs", "calc", 150, "Calculators", () => calcIndex().length + " scores and dose tools"],
     ["#/az", "guide", 215, "Diseases A–Z", () => groupsFor(PAGES).length + " diseases · " + PAGES.length + " pages"],
-    ["#/spec/emerg", "ambul", 8, "Emergency", () => "Resuscitation and acute care"]];
+    ["#/spec/emerg", "ambul", 8, "Emergency", () => "Resuscitation and acute care"],
+    ["#/opd", "med", 280, "OPD consult", () => "History → note, approach, tests and medicines"]];
   function home() {
     document.title = "Clinical Disease Guide";
     const tileOf = s => { const n = nDis(s[0]); return `<a class="st${n ? "" : " empty"}" href="#/spec/${s[0]}" style="--h:${SPEC_HUE[s[0]] ?? 200}" title="${esc(s[1])}">
@@ -719,6 +720,7 @@
     else if (a === "calcs") { current = ""; calcsPage(); scrollTo(0, 0); }
     else if (a === "fdb") { current = ""; b ? fdbPage(decodeURIComponent(b)) : fdbIndex(); scrollTo(0, 0); }
     else if (a === "az") { current = ""; az(); scrollTo(0, 0); }
+    else if (a === "opd") { current = ""; OPD.render(view); scrollTo(0, 0); }
     else { current = ""; home(); scrollTo(0, 0); }
   }
   addEventListener("hashchange", () => { resEl.hidden = true; qEl.blur(); route(); });
