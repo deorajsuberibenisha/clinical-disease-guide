@@ -1,0 +1,67 @@
+OPD_DATA.add("ddx", {
+ "dengue": {
+  "name": "Dengue",
+  "page": "dengue-adult",
+  "ask": [
+   "Lives in or visited a dengue area (southern districts, India) in the monsoon?",
+   "Pain behind the eyes, severe body and joint aches?",
+   "Rash, or bleeding from gums or nose, or black stools?",
+   "Warning signs: abdominal pain, repeated vomiting, drowsiness or restlessness, passing less urine?",
+   "Which day of illness? The critical phase is around the time the fever settles (about days 3 to 7)."
+  ],
+  "exam": ["general", "skin", "tourniquet", "abdomen", "chest"],
+  "tests": [
+   {
+    "test": "dengue-rapid",
+    "supports": "NS1 positive in the first 5 days; IgM positive from about day 5",
+    "against": "NS1 and IgM both negative after day 5 make dengue less likely"
+   },
+   {
+    "test": "cbc",
+    "supports": "Low WBC and falling platelets; a rising haematocrit with falling platelets is a warning sign",
+    "against": "High neutrophils favour a bacterial cause"
+   },
+   {"test": "lft", "supports": "Raised AST more than ALT", "against": ""}
+  ],
+  "treatment": [
+   {
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 500mg tablet",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {"text": "1 g (2 tablets) every 6 hours when needed; maximum 4 g a day", "calc": null},
+    "note": "Also the antipyretic for the other causes of fever here.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "who-dengue2025"]
+   },
+   {
+    "formulary": "ORAL REHYDRATION SALT (ORS)",
+    "formulation": "Oral rehydration salts powder for dilution in 1L: containing (Glucose: 75 mEq; Sodium: 75 mEq or mmol/L; Chloride: 65 mEq or mmol/L; Potassium: 20 mEq or mmol/L; Citrate: 10 mmol/; osmolarity: 245 mOsm/L; Glucose: 13.5 g/L; Sodium chloride: 2.6 g/L; Potassium chloride: 1.5 g/L; Trisodium citrate dihydrate: 2.9 g/L) sachet",
+    "classes": ["ors"],
+    "role": "first-line",
+    "dose": {"text": "Plenty of oral fluids; 1 sachet in 1 litre of clean water, sipped through the day", "calc": null},
+    "note": "Ask the patient to watch the urine: passing less is a warning sign.",
+    "link": "#/drug/ors",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["dengue2020", "who-dengue2025"]
+   },
+   {
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "avoid",
+    "dose": {"text": "Do not give", "calc": null},
+    "note": "NSAIDs and aspirin raise the bleeding risk in dengue. Avoid intramuscular injections and steroids too.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "dengue2020", "murtagh-ch128"]
+   }
+  ],
+  "noFirstLineVerdict": null,
+  "sources": ["stg2024", "dengue2020", "who-dengue2025", "murtagh-ch128"]
+ }
+});

@@ -1,0 +1,114 @@
+OPD_DATA.add("allergyClasses", {
+ "penicillin": {
+  "label": "Penicillin",
+  "words": [
+   "penicillin",
+   "amoxicillin",
+   "amoxycillin",
+   "ampicillin",
+   "cloxacillin",
+   "flucloxacillin",
+   "benzylpenicillin",
+   "benzathine",
+   "augmentin",
+   "co amoxiclav",
+   "coamoxiclav",
+   "piperacillin"
+  ],
+  "hides": ["penicillin"],
+  "warns": ["cephalosporin"],
+  "warnText": "Penicillin allergy: cephalosporins can cross-react. Check what the reaction was; avoid if it was anaphylaxis.",
+  "sources": ["neml2025"]
+ },
+ "cephalosporin": {
+  "label": "Cephalosporin",
+  "words": [
+   "cephalosporin",
+   "ceftriaxone",
+   "cefixime",
+   "cefuroxime",
+   "cefalexin",
+   "cephalexin",
+   "cefotaxime",
+   "cefazolin",
+   "ceftazidime",
+   "cefadroxil",
+   "cefoperazone"
+  ],
+  "hides": ["cephalosporin"],
+  "warns": ["penicillin"],
+  "warnText": "Cephalosporin allergy: penicillins can cross-react. Check what the reaction was.",
+  "sources": ["neml2025"]
+ },
+ "sulfonamide": {
+  "label": "Sulfonamide",
+  "words": [
+   "sulfa",
+   "sulpha",
+   "sulfonamide",
+   "sulphonamide",
+   "cotrimoxazole",
+   "co trimoxazole",
+   "septran",
+   "bactrim",
+   "sulfamethoxazole",
+   "sulfadiazine"
+  ],
+  "hides": ["sulfonamide"],
+  "warns": [],
+  "warnText": "",
+  "sources": ["neml2025"]
+ },
+ "nsaid": {
+  "label": "NSAID",
+  "words": [
+   "nsaid",
+   "ibuprofen",
+   "diclofenac",
+   "aspirin",
+   "naproxen",
+   "indomethacin",
+   "mefenamic",
+   "ketorolac",
+   "piroxicam",
+   "aceclofenac"
+  ],
+  "hides": ["nsaid"],
+  "warns": [],
+  "warnText": "",
+  "sources": ["neml2025"]
+ },
+ "fluoroquinolone": {
+  "label": "Fluoroquinolone",
+  "words": [
+   "fluoroquinolone",
+   "quinolone",
+   "ciprofloxacin",
+   "cipro",
+   "levofloxacin",
+   "ofloxacin",
+   "norfloxacin",
+   "moxifloxacin"
+  ],
+  "hides": ["fluoroquinolone"],
+  "warns": [],
+  "warnText": "",
+  "sources": ["neml2025"]
+ },
+ "macrolide": {
+  "label": "Macrolide",
+  "words": ["macrolide", "azithromycin", "erythromycin", "clarithromycin"],
+  "hides": ["macrolide"],
+  "warns": [],
+  "warnText": "",
+  "sources": ["neml2025"]
+ },
+ "tetracycline": {
+  "label": "Tetracycline",
+  "words": ["tetracycline", "doxycycline", "minocycline"],
+  "hides": ["tetracycline"],
+  "warns": [],
+  "warnText": "",
+  "sources": ["neml2025"]
+ }
+});

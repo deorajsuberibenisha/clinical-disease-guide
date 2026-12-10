@@ -27,7 +27,7 @@ HSS_LEVELS = ["PHC", "THC", "H3", "H2", "H1", "RRH", "NRH"]
 # Drug classes that need no allergy class of their own (nobody is "allergic to ORS").
 OPD_FREE_CLASSES = ["tetracycline", "antimalarial", "analgesic", "ors", "fluoroquinolone", "macrolide"]
 NETWORK = ["fetch(", "XMLHttpRequest", "sendBeacon", "navigator.share"]
-LINK = re.compile(r"^#/(drug|fdb)/[a-z0-9-]+$")
+LINK = re.compile(r"^#/(drug|fdb)/[a-z0-9_-]+$")
 WRAPPER = re.compile(r'\s*OPD_DATA\.add\("([A-Za-z]+)",\s*(.*)\);\s*', re.S)
 
 
@@ -160,6 +160,8 @@ def check(root):
         for e in p.get("extraExam") or []:
             if e not in data["exam"]:
                 err(f"{w}: unknown exam {e}")
+        for n, b in enumerate(p.get("approach") or [], 1):
+            sources(f"{w} approach block {n}", b)
 
     # 7. script lists
     have = set(files)

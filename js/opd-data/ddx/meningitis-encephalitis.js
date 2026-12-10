@@ -1,0 +1,66 @@
+OPD_DATA.add("ddx", {
+ "meningitis-encephalitis": {
+  "name": "Meningitis or encephalitis",
+  "page": "meningitis-adult",
+  "ask": [
+   "Headache with neck stiffness, vomiting or dislike of light?",
+   "Confusion, drowsiness, fits or a change in behaviour?",
+   "A rash that does not fade on pressure?",
+   "Ear or sinus infection, head injury, HIV or steroid use?"
+  ],
+  "exam": ["general", "cns", "skin", "mouth-ears"],
+  "tests": [
+   {
+    "test": "csf",
+    "supports": "Bacterial: turbid, high neutrophils, low glucose, high protein. Viral: lymphocytes, normal glucose",
+    "against": "Normal CSF makes meningitis unlikely"
+   },
+   {"test": "blood-culture", "supports": "Organism grown", "against": ""},
+   {"test": "cbc", "supports": "High neutrophils", "against": ""},
+   {"test": "rbs", "supports": "Needed to read the CSF glucose (CSF to blood ratio)", "against": ""},
+   {"test": "malaria-rdt", "supports": "Positive: think of cerebral malaria", "against": ""}
+  ],
+  "treatment": [
+   {
+    "formulary": "CEFTRIAXONE",
+    "formulation": "Ceftriaxone 1g powder for injection vial",
+    "classes": ["cephalosporin"],
+    "role": "first-line",
+    "dose": {"text": "2 g IV 12-hourly", "calc": null},
+    "note": "Give within the first hour, with dexamethasone. Do not wait for the lumbar puncture.",
+    "link": "#/drug/ceftriaxone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 10, "action": "warn", "text": "NEMF: eGFR below 10, maximum ceftriaxone 2 g a day."}
+    ],
+    "sources": ["stg2024", "who-meningitis2025"]
+   },
+   {
+    "formulary": "DEXAMETHASONE",
+    "formulation": "Dexamethasone 4mg/mL injection (2mL) vial",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "10 mg IV (2.5 mL) just before or with the first antibiotic dose", "calc": null},
+    "note": "Stop it if the cause turns out not to be bacterial.",
+    "link": "#/drug/dexamethasone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "murtagh-ch20"]
+   },
+   {
+    "formulary": "CEFTRIAXONE",
+    "formulation": "Ceftriaxone 250mg powder for injection vial",
+    "classes": ["cephalosporin"],
+    "role": "severe",
+    "dose": {"text": "Pre-referral: 2 g (8 vials of 250 mg) IV or IM, once, before transfer", "calc": null},
+    "note": "Where only 250 mg vials are stocked. Murtagh advises giving the first antibiotic dose before the patient reaches hospital.",
+    "link": "#/drug/ceftriaxone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["murtagh-ch20", "stg2024"]
+   }
+  ],
+  "noFirstLineVerdict": null,
+  "sources": ["stg2024", "who-meningitis2025", "murtagh-ch20"]
+ }
+});

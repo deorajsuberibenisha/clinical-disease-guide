@@ -9,5 +9,38 @@ OPD_DATA.add("sources", {
  },
  "neml2025": {
   "cite": "Ministry of Health, Bhutan. National Essential Medicines Formulary 2022 and National Essential Medicines List 2025, as listed in this guide's Drug library."
- }
+ },
+ "stg2024": {
+  "cite": "Ministry of Health, Bhutan. Standard Treatment Guidelines, 2024.",
+  "url": "https://moh.gov.bt/wp-content/uploads/2026/03/Standard-Treatment-Guidelines-2024.pdf"
+ },
+ "zoonoses2025": {
+  "cite": "Department of Public Health, Ministry of Health, Bhutan. National Guidelines for the Management of Priority Zoonotic Diseases, 2025 (as cited in this guide's scrub typhus and leptospirosis chapters)."
+ },
+ "dengue2020": {
+  "cite": "Vector-borne Disease Control Programme, Ministry of Health, Bhutan. National Guideline on Clinical Management of Dengue in Bhutan, version 1, 2020 (as cited in this guide's dengue chapter)."
+ },
+ "who-dengue2025": {
+  "cite": "World Health Organization. WHO guidelines for clinical management of arboviral diseases: dengue, chikungunya, Zika and yellow fever, 2025.",
+  "url": "https://www.who.int/publications/i/item/9789240111110"
+ },
+ "who-meningitis2025": {
+  "cite": "World Health Organization. WHO guidelines on meningitis diagnosis, treatment and care, 2025.",
+  "url": "https://www.who.int/publications/i/item/9789240108042"
+ },
+ "who-aware2022": {
+  "cite": "World Health Organization. The WHO AWaRe (Access, Watch, Reserve) antibiotic book, 2022.",
+  "url": "https://www.who.int/publications/i/item/9789240062382"
+ },
+ "murtagh-ch42": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 42: Fever and chills."},
+ "murtagh-ch128": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 128: Travellers' health and tropical medicine (fever in the returned traveller)."
+ },
+ "murtagh-ch19": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 19: Baffling bacterial infections (zoonoses, leptospirosis)."
+ },
+ "murtagh-ch20": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 20: Infections of the central nervous system."
+ },
+ "guide": {"cite": "Clinical Disease Guide (this site): the chapter linked from each item."}
 });

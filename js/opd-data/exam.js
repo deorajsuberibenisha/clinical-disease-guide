@@ -1,0 +1,68 @@
+OPD_DATA.add("exam", {
+ "general": {
+  "label": "General",
+  "order": 10,
+  "normal": "Alert, not toxic, not pale, not icteric, well hydrated",
+  "placeholder": "e.g. toxic, dehydrated, pale, relative bradycardia"
+ },
+ "nodes": {
+  "label": "Lymph nodes",
+  "order": 20,
+  "normal": "No lymphadenopathy",
+  "placeholder": "e.g. tender left inguinal nodes"
+ },
+ "skin": {
+  "label": "Skin",
+  "order": 30,
+  "normal": "No rash, no petechiae; no eschar (axillae, groin, waistline, under the breasts checked)",
+  "placeholder": "e.g. 6 mm eschar left groin; maculopapular rash on trunk"
+ },
+ "tourniquet": {
+  "label": "Tourniquet test",
+  "order": 35,
+  "normal": "Negative",
+  "placeholder": "e.g. positive, 15 petechiae per square inch"
+ },
+ "eyes": {
+  "label": "Eyes",
+  "order": 40,
+  "normal": "No conjunctival suffusion, no icterus",
+  "placeholder": "e.g. conjunctival suffusion without discharge"
+ },
+ "mouth-ears": {
+  "label": "Mouth, throat and ears",
+  "order": 45,
+  "normal": "Throat and tonsils normal, no dental abscess, ear drums normal",
+  "placeholder": "e.g. tender upper molar, inflamed throat"
+ },
+ "chest": {
+  "label": "Chest",
+  "order": 50,
+  "normal": "Clear, no crackles, no signs of effusion",
+  "placeholder": "e.g. crackles right base"
+ },
+ "heart": {
+  "label": "Heart",
+  "order": 55,
+  "normal": "Heart sounds normal, no murmur or rub",
+  "placeholder": "e.g. new pansystolic murmur at apex"
+ },
+ "abdomen": {
+  "label": "Abdomen",
+  "order": 60,
+  "normal": "Soft, non-tender, no hepatomegaly or splenomegaly, no renal angle tenderness",
+  "placeholder": "e.g. liver 3 cm, tender; spleen tip palpable"
+ },
+ "cns": {
+  "label": "CNS",
+  "order": 70,
+  "normal": "GCS 15, no neck stiffness, Kernig and Brudzinski negative, no focal deficit",
+  "placeholder": "e.g. neck stiffness, GCS 13 (E3V4M6)"
+ },
+ "calves": {
+  "label": "Calves",
+  "order": 80,
+  "normal": "No calf tenderness",
+  "placeholder": "e.g. marked bilateral calf tenderness"
+ }
+});

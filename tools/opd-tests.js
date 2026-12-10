@@ -96,7 +96,8 @@ test("ddx shared by two complaints comes first", () => eq(OPD.assemble(["fever",
 test("red flags deduped", () => eq(OPD.assemble(["fever", "headache"], fx()).redFlags.length, 1));
 test("exam lines sorted with why", () => { const e = OPD.assemble(["fever"], fx()).exam; eq(e.map(x => x.id), ["general", "neck", "skin"]); eq(e[2].why, ["Scrub typhus", "Dengue"]); });
 test("unknown ddx reported, not thrown", () => eq(OPD.assemble(["headache"], fx()).missing, ["ddx/ghost"]));
-test("no complaints, empty approach", () => eq(OPD.assemble([], fx()), { redFlags: [], ddx: [], exam: [], missing: [] }));
+test("no complaints, empty approach", () => eq(OPD.assemble([], fx()), { redFlags: [], ddx: [], exam: [], approach: [], missing: [] }));
+test("approach blocks pass through, tagged with their complaint", () => { const r = fx(); r.presentations.fever.approach = [{ title: "Probability diagnosis", points: ["Viral"], sources: ["m"] }]; eq(OPD.assemble(["fever", "headache"], r).approach, [{ pres: "fever", presTitle: "Fever", title: "Probability diagnosis", points: ["Viral"], sources: ["m"] }]); });
 const examLines = () => OPD.assemble(["fever"], fx()).exam;
 test("exam note leaves blanks out", () => eq(OPD.buildExamNote({ T: "38.6", P: "104" }, { skin: "Eschar left axilla" }, examLines(), false), "O/E:\nVitals: T 38.6 °C, P 104/min\nSkin: Eschar left axilla"));
 test("exam note keeps blanks", () => { const n = OPD.buildExamNote({}, {}, examLines(), true); ok(n.includes("General: ___"), n); ok(n.includes("T ___ °C"), n); });
@@ -143,6 +144,13 @@ test("Rx lines", () => { eq(OPD.buildRxLines([{ formulation: "Doxycycline 100mg 
 /* ---------- Task 8: real test catalogue ---------- */
 test("real test catalogue: every row has 7 levels or null, and a source", () => { const t = window.OPD_DATA.tests; ok(Object.keys(t).length >= 15, "rows: " + Object.keys(t).length); for (const [id, x] of Object.entries(t)) { ok(x.levels === null || Object.keys(x.levels).length === 7, id); ok(x.sources.length > 0, id); } });
 test("scrub typhus IgM not at PHC", () => eq(OPD.testAvailability(window.OPD_DATA.tests["scrub-igm"], "PHC").status, "no"));
+
+/* ---------- Task 9: fever content ---------- */
+test("fever content assembles with nothing missing", () => { const a = OPD.assemble(["fever"], window.OPD_DATA); eq(a.missing, []); eq(a.redFlags.length, 8); ok(a.ddx.length >= 6, "ddx: " + a.ddx.length); });
+test("every fever medicine resolves in NEML", () => eq(OPD.treatmentFor(OPD.assemble(["fever"], window.OPD_DATA).ddx.map(d => d.id), window.OPD_DATA, window.FORMULARY, "NRH", { allergy: "", pregnant: false, breastfeeding: false, ageY: 40, crcl: 90 }, null).missing, []));
+test("ibuprofen is an avoid option under dengue", () => ok(window.OPD_DATA.ddx.dengue.treatment.some(o => o.formulary === "IBUPROFEN" && o.role === "avoid")));
+test("'temperature' matches fever", () => eq(OPD.matchComplaint("temperature", window.OPD_DATA.presentations).id, "fever"));
+test("fever carries Murtagh's diagnostic strategy", () => { const t = OPD.assemble(["fever"], window.OPD_DATA).approach.map(b => b.title); ["Probability diagnosis", "Serious, not to be missed", "Pitfalls (often missed)"].forEach(x => ok(t.includes(x), x)); });
 
 /* ---------- runner ---------- */
 addEventListener("DOMContentLoaded", async () => {

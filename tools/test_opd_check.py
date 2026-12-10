@@ -94,6 +94,18 @@ class OpdCheckTest(unittest.TestCase):
         self.raw["js/opd-data/exam.js"] = 'OPD_DATA.add("exam", {"skin": {"label": "Skin", "order": 30,}});\n'
         self.assertOneError(self.write(), "not strict JSON")
 
+    def test_approach_block_needs_known_sources(self):
+        fever = self.data["js/opd-data/presentations/fever.js"][1]["fever"]
+        fever["approach"] = [{"title": "Pitfalls", "points": ["Drug fever"], "sources": ["nope"]},
+                             {"title": "Duration", "points": ["Under 3 days"], "sources": []}]
+        errors = self.write()
+        self.assertOneError(errors, "approach block 1: unknown source nope")
+        self.assertOneError(errors, "approach block 2: no sources")
+
+    def test_drug_link_with_underscore_accepted(self):
+        self.data["js/opd-data/ddx/scrub.js"][1]["scrub"]["treatment"][0]["link"] = "#/drug/artemether_lumefantrine"
+        self.assertEqual(self.write(), [])
+
     def test_hss_levels_shape(self):
         del self.data["js/opd-data/tests.js"][1]["scrub-igm"]["levels"]["H2"]
         self.assertOneError(self.write(), "levels")

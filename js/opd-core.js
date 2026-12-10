@@ -217,7 +217,7 @@
     .filter(([, a]) => OPD.clueState((a.fields || []).map(f => consult[f] || "").join("\n"), a.words) === "yes")
     .map(([id, a]) => ({ id, text: a.text, sources: a.sources || [] }));
 
-  /* ---------- approach: red flags, differentials and exam lines from the matched presentations ---------- */
+  /* ---------- approach: red flags, differentials, exam lines and approach blocks from the matched presentations ---------- */
   OPD.assemble = (presIds, data) => {
     const redFlags = [], seenFlag = new Set(), byId = new Map(), missing = [];
     const miss = m => { if (!missing.includes(m)) missing.push(m); };
@@ -247,7 +247,10 @@
     const exam = [...why.entries()].map(([id, w]) => { const x = data.exam[id];
       return { id, label: x.label, normal: x.normal || "", placeholder: x.placeholder || "", order: x.order ?? 999, why: w }; })
       .sort((a, b) => a.order - b.order);
-    return { redFlags, ddx, exam, missing };
+    const approach = [];
+    (presIds || []).forEach(pid => { const p = data.presentations[pid];
+      if (p) (p.approach || []).forEach(b => approach.push({ pres: pid, presTitle: p.title, title: b.title, points: b.points || [], sources: b.sources || [] })); });
+    return { redFlags, ddx, exam, approach, missing };
   };
 
   /* ---------- notes: blank lines are left out unless the doctor asks to keep them ---------- */
