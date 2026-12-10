@@ -3,8 +3,11 @@ OPD_DATA.add("allergyClasses", {
   "label": "Penicillin",
   "words": [
    "penicillin",
+   "pcn",
    "amoxicillin",
    "amoxycillin",
+   "amox",
+   "amoxy",
    "ampicillin",
    "cloxacillin",
    "flucloxacillin",
@@ -97,7 +100,7 @@ OPD_DATA.add("allergyClasses", {
  },
  "macrolide": {
   "label": "Macrolide",
-  "words": ["macrolide", "azithromycin", "erythromycin", "clarithromycin"],
+  "words": ["macrolide", "azithromycin", "azithro", "erythromycin", "clarithromycin"],
   "hides": ["macrolide"],
   "warns": [],
   "warnText": "",
@@ -105,10 +108,18 @@ OPD_DATA.add("allergyClasses", {
  },
  "tetracycline": {
   "label": "Tetracycline",
-  "words": ["tetracycline", "doxycycline", "minocycline"],
+  "words": ["tetracycline", "doxycycline", "doxy", "minocycline"],
   "hides": ["tetracycline"],
   "warns": [],
   "warnText": "",
   "sources": ["neml2025"]
+ },
+ "artemisinin": {
+  "label": "Artemisinin",
+  "words": ["artemisinin", "artemether", "arthemether", "artesunate", "coartem"],
+  "hides": ["artemisinin"],
+  "warns": ["artemisinin-severe"],
+  "warnText": "Artemisinin allergy: check what the reaction was before giving artesunate, and discuss with the referral physician.",
+  "sources": ["neml2025", "malaria2024"]
  }
 });

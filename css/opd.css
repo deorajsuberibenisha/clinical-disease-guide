@@ -26,6 +26,8 @@
 /* patient bar and step bar */
 .opd-ptbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--green-soft);border:1px solid var(--line)}
 .opd-ptbar>b{color:var(--green)}
+.opd-ptcheck{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-radius:10px;background:var(--amber-soft);color:var(--amber);font-weight:600;font-size:14.5px}
+.opd-ptcheck[hidden]{display:none}
 .opd-preg{display:inline-flex;gap:6px}
 .opd-toggle{border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:999px;padding:5px 12px;font:600 13px var(--ui);cursor:pointer;min-height:34px}
 .opd-toggle[aria-pressed="true"]{background:var(--amber-soft);color:var(--amber);border-color:var(--amber)}

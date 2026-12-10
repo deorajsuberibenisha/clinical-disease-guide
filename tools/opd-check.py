@@ -45,6 +45,19 @@ def load_pages(root):
     return ids
 
 
+def load_drug_cards(root):
+    """Ids of the app's clinical drug cards (GUIDE.drugs), opened from OPD links "#/drug/<id>"."""
+    ids = set()
+    for p in (root / "js").glob("*.js"):
+        text = p.read_text(encoding="utf-8")
+        if "GUIDE.drugs" not in text:
+            continue
+        ids.update(re.findall(r'(?m)^\s*"?([a-z][a-z0-9_]*)"?\s*:\s*\{', text))
+        ids.update(re.findall(r'GUIDE\.drugs\.([a-z0-9_]+)\s*=', text))
+        ids.update(re.findall(r'GUIDE\.drugs\["([^"]+)"\]\s*=', text))
+    return ids
+
+
 def script_list(html, start=None, end=None, prefix=""):
     if start:
         i, j = html.find(start), html.find(end)
@@ -88,6 +101,7 @@ def check(root):
 
     formulary = load_formulary(root)
     pages = load_pages(root)
+    cards = load_drug_cards(root)
     classes = set(OPD_FREE_CLASSES)
     for a in data["allergyClasses"].values():
         classes.update(a.get("hides") or [])
@@ -145,6 +159,8 @@ def check(root):
                     err(f"{wo}: unknown class {c}")
             if o.get("link") is not None and not LINK.match(str(o.get("link"))):
                 err(f"{wo}: link must look like #/drug/<id> or #/fdb/<id>")
+            elif str(o.get("link") or "").startswith("#/drug/") and o["link"][7:] not in cards:
+                err(f"{wo}: {o['link']} is not a drug card (no GUIDE.drugs entry with that id)")
             sources(wo, o)
 
     # presentations

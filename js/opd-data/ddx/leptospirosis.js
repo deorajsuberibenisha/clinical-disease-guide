@@ -70,6 +70,18 @@ OPD_DATA.add("ddx", {
     "sources": ["guide", "zoonoses2025", "murtagh-ch19"]
    },
    {
+    "formulary": "CEFTRIAXONE",
+    "formulation": "Ceftriaxone 250mg powder for injection vial",
+    "classes": ["cephalosporin"],
+    "role": "severe",
+    "dose": {"text": "1 to 2 g (4 to 8 vials of 250 mg) IV once daily; or give the first dose and refer", "calc": null},
+    "note": "Where only 250 mg vials are stocked.",
+    "link": "#/drug/ceftriaxone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "zoonoses2025", "murtagh-ch19"]
+   },
+   {
     "formulary": "DOXYCYCLINE",
     "formulation": "Doxycycline 100mg injection IV",
     "classes": ["tetracycline"],

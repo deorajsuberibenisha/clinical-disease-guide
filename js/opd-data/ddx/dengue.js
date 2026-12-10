@@ -29,12 +29,15 @@ OPD_DATA.add("ddx", {
     "formulation": "Paracetamol 500mg tablet",
     "classes": ["analgesic"],
     "role": "first-line",
-    "dose": {"text": "1 g (2 tablets) every 6 hours when needed; maximum 4 g a day", "calc": null},
+    "dose": {
+     "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
+    },
     "note": "Also the antipyretic for the other causes of fever here.",
     "link": "#/drug/paracetamol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["stg2024", "guide", "who-dengue2025"]
+    "sources": ["stg2024", "neml2025", "guide", "who-dengue2025"]
    },
    {
     "formulary": "ORAL REHYDRATION SALT (ORS)",

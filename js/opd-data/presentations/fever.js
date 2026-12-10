@@ -25,9 +25,9 @@ OPD_DATA.add("presentations", {
     "id": "altered-consciousness",
     "text": "Confusion, drowsiness, fits or neck stiffness",
     "detail": "Meningitis, encephalitis or cerebral malaria.",
-    "action": "Give ceftriaxone 2 g IV with dexamethasone now, check RBS and a malaria RDT, and refer.",
+    "action": "Do a malaria RDT and RBS at once and give ceftriaxone 2 g IV now; add dexamethasone unless the RDT is positive (steroids harm cerebral malaria). Refer.",
     "page": "meningitis-adult",
-    "sources": ["stg2024", "who-meningitis2025"]
+    "sources": ["stg2024", "who-meningitis2025", "malaria2024", "guide"]
    },
    {
     "id": "bleeding",

@@ -60,7 +60,9 @@
   <div class="opd-ptbar"><b>Patient</b><span data-opd-patient></span><small class="opd-small">from the Patient panel</small>
     <span class="opd-preg" data-opd-pregwrap hidden><button type="button" class="opd-toggle" data-opd-preg aria-pressed="false">Pregnant</button><button type="button" class="opd-toggle" data-opd-bf aria-pressed="false">Breastfeeding</button></span>
     <span class="opd-grow"></span>
-    <button type="button" class="btn" data-opd-edit-pt>Edit patient</button><button type="button" class="btn primary" data-opd-new>New patient</button></div>
+    <button type="button" class="btn" data-opd-edit-pt>Edit patient</button><button type="button" class="btn primary" data-opd-new>New patient</button>
+    <div class="opd-ptcheck" data-opd-pt-check role="status" hidden><span>These are the previous patient's details. Update them in the Patient panel, or confirm they are right for this patient. Until then they are left out of the note and the doses.</span>
+      <button type="button" class="btn" data-opd-pt-ok>Same details</button></div></div>
   <nav class="opd-steps" aria-label="OPD steps">${STEPS.map(([id, t], i) => `<button type="button" data-opd-step="${id}">${i + 1} ${t}</button>`).join("")}</nav>
   <section class="opd-sec" id="opd-history"><div class="opd-cols">
     <div class="opd-card opd-main"><h2>History</h2>
@@ -109,7 +111,9 @@
     sizes.querySelectorAll("[data-opd-size]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.opdSize === size)));
     let line = OPD.patientLine(pt, c);
     if (line && pt.crcl != null) line += ` · CrCl ${pt.crcl} mL/min`;
+    if (S.ptStale) line = "Previous patient: " + OPD.patientLine(S.ptStale);
     R.querySelector("[data-opd-patient]").textContent = line || "Set patient";
+    R.querySelector("[data-opd-pt-check]").hidden = !S.ptStale;
     const preg = OPD.showPregnancyToggles(pt);
     R.querySelector("[data-opd-pregwrap]").hidden = !preg;
     R.querySelector("[data-opd-preg]").setAttribute("aria-pressed", String(!!c.pregnant));
@@ -172,7 +176,7 @@
         <span><b>${esc(f.text)}</b>${f.detail ? `<small>${esc(f.detail)}</small>` : ""}</span></label>`).join("")}</div>
       <div class="opd-banner" data-opd-banner role="alert" hidden></div></div>` : "";
     const many = V.ids.length > 1;
-    const blocks = A.approach.length ? `<details class="opd-card opd-murtagh" open><summary><h2>Diagnostic approach</h2><span class="opd-small">Murtagh's diagnostic strategy, adapted for Bhutan</span></summary>
+    const blocks = A.approach.length ? `<details class="opd-card opd-murtagh" data-opd-fold="murtagh"${S.fold.murtagh === false ? "" : " open"}><summary><h2>Diagnostic approach</h2><span class="opd-small">Murtagh's diagnostic strategy, adapted for Bhutan</span></summary>
       <div class="opd-blocks">${A.approach.map(b => `<div class="opd-block" data-opd-approach-block><h3>${esc(b.title)}${many ? ` <small>(${esc(b.presTitle)})</small>` : ""}</h3>
         <ul>${b.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div></details>` : "";
     const cards = A.ddx.map(d => {
@@ -266,6 +270,15 @@
     return OPD.treatmentFor(order, data, S.o.formulary, S.fac.fac, ctx, pt);
   }
 
+  // "#/drug/<id>" in the content names one of the app's clinical drug cards, opened through data-drug (app.js);
+  // without that card, link the medicine's entry in the drug library (#/drug/<NEML key>)
+  function drugLink(o, S) {
+    const x = o.option, m = /^#\/drug\/([a-z0-9_-]+)$/.exec(x.link || "");
+    if (m && S.o.cards[m[1]]) return `<a class="opd-dlink" href="#" data-drug="${esc(m[1])}">Drug card →</a>`;
+    if (o.drug) return `<a class="opd-dlink" href="#/drug/${esc(encodeURIComponent(o.drug.k))}">In the drug library →</a>`;
+    return x.link && !m ? `<a class="opd-dlink" href="${esc(x.link)}">Drug card →</a>` : "";
+  }
+
   function optionHtml(o, S, hidden) {
     const fac = S.fac.fac, x = o.option, role = x.role || "";
     const stock = o.avail.here ? `✓ Stocked at ${fac}` : `Not at ${fac}${o.avail.from ? " · from " + o.avail.from : ""}`;
@@ -279,7 +292,7 @@
         ${o.safety.info.length ? `<div class="opd-small">${o.safety.info.map(esc).join(" ")}</div>` : ""}
         ${x.note ? `<div class="opd-onote">${esc(x.note)}</div>` : ""}
         ${o.f && o.f.r ? `<div class="opd-small">NEML: ${esc(o.f.r)}</div>` : ""}
-        ${x.link ? `<a class="opd-dlink" href="${esc(x.link)}">Drug card →</a>` : ""}
+        ${drugLink(o, S)}
       </div></div>`;
   }
 
@@ -291,7 +304,7 @@
       return `<div class="opd-rxgroup" data-opd-group="${esc(g.ddx)}"><h3>${esc(g.name)}</h3>
         ${g.verdict ? `<p class="opd-verdict" data-opd-verdict="${esc(g.ddx)}">${esc(g.verdict)}</p>` : ""}
         ${shown.map(o => optionHtml(o, S, false)).join("")}
-        ${hid.length ? `<details class="opd-hidden"><summary>Not suitable for this patient (${hid.length})</summary>${hid.map(o => optionHtml(o, S, true)).join("")}</details>` : ""}
+        ${hid.length ? `<details class="opd-hidden" data-opd-fold="hid-${esc(g.ddx)}"${S.fold["hid-" + g.ddx] ? " open" : ""}><summary>Not suitable for this patient (${hid.length})</summary>${hid.map(o => optionHtml(o, S, true)).join("")}</details>` : ""}
       </div>`;
     }).join("");
     return `<div class="opd-card"><h2>Treatment</h2>
@@ -367,6 +380,13 @@
   }
 
   const save = S => OPD.saveConsult(S.o.store, S.consult, S.o.now());
+  const patientRaw = S => { try { return S.o.store.getItem("cdg-patient"); } catch (e) { return null; } };
+  function refreshPt(S) {
+    const raw = patientRaw(S), c = S.consult;
+    if (c.ptPrev != null && raw !== c.ptPrev) { delete c.ptPrev; save(S); }
+    S.ptStale = c.ptPrev != null && raw ? OPD.readPatient(S.o.store) : null;
+    S.pt = S.ptStale ? null : OPD.readPatient(S.o.store);
+  }
 
   function onInput(S, e) {
     const t = e.target;
@@ -390,10 +410,16 @@
     else if (d.opdSize) { S.fac = { fac: "DH", size: d.opdSize }; OPD.saveFacility(S.o.store, S.fac); }
     else if ("opdPreg" in d) { c.pregnant = !c.pregnant; save(S); }
     else if ("opdBf" in d) { c.breastfeeding = !c.breastfeeding; save(S); }
+    else if ("opdPtOk" in d) { delete c.ptPrev; save(S); refreshPt(S); }
     else if ("opdEditPt" in d) { const p = document.getElementById("ptBtn"); if (p) p.click(); return; }
     else if ("opdNew" in d) {
       if (!S.o.confirm("Start a new patient? This clears the whole consult on this device.")) return;
-      S.consult = OPD.emptyConsult(); save(S); drawInputs(S);
+      S.consult = OPD.emptyConsult();
+      const raw = patientRaw(S);
+      if (raw) S.consult.ptPrev = raw;
+      save(S); refreshPt(S); drawInputs(S);
+      const p = document.getElementById("ptBtn");
+      if (p && raw) p.click();
     } else if ("opdAddCc" in d) {
       c.cc.push({ c: "", d: "" }); save(S); drawComplaints(S);
       const rows = S.root.querySelectorAll('[data-opd-cc] [data-cc="c"]');
@@ -430,16 +456,20 @@
   function onPatientPanel(e) {
     if (!live || !document.contains(live.root)) return;
     if (!(e.target instanceof Element) || !e.target.closest("#ptWrap")) return;
-    live.pt = OPD.readPatient(live.o.store);
+    refreshPt(live);
     paint(live);
   }
 
   OPD.render = (el, opts) => {
     const o = Object.assign({ store: window.localStorage, data: window.OPD_DATA, formulary: window.FORMULARY,
-      now: () => Date.now(), confirm: m => window.confirm(m) }, opts);
-    const S = { o, consult: OPD.loadConsult(o.store, o.now()), fac: OPD.loadFacility(o.store), pt: OPD.readPatient(o.store) };
+      now: () => Date.now(), confirm: m => window.confirm(m), cards: (window.GUIDE && window.GUIDE.drugs) || {} }, opts);
+    const S = { o, consult: OPD.loadConsult(o.store, o.now()), fac: OPD.loadFacility(o.store), fold: {} };
+    if (S.consult.ptPrev != null) save(S);
+    refreshPt(S);
     el.innerHTML = shell();
     S.root = el.querySelector("[data-opd-root]");
+    // fold state of the collapsible cards survives redraws ("toggle" does not bubble: listen in the capture phase)
+    S.root.addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.opdFold) S.fold[d.dataset.opdFold] = d.open; }, true);
     drawInputs(S);
     paint(S);
     S.root.addEventListener("input", e => onInput(S, e));

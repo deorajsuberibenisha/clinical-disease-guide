@@ -55,6 +55,7 @@ class OpdCheckTest(unittest.TestCase):
         put("js/pages/scrub-adult.js", 'registerPage({\nid: "scrub-adult", sections: []});\n')
         put("js/opd-core.js", self.core)
         put("js/opd-ui.js", "(() => {})();\n")
+        put("js/drugs-test.js", 'Object.assign(GUIDE.drugs, {\ndoxycycline: { name: "Doxycycline" },\nartemether_lumefantrine: { name: "AL" }\n});\n')
         for rel, (cat, obj) in self.data.items():
             put(rel, f'OPD_DATA.add("{cat}", {json.dumps(obj, ensure_ascii=False, indent=1)});\n')
         for rel, text in self.raw.items():
@@ -105,6 +106,10 @@ class OpdCheckTest(unittest.TestCase):
     def test_drug_link_with_underscore_accepted(self):
         self.data["js/opd-data/ddx/scrub.js"][1]["scrub"]["treatment"][0]["link"] = "#/drug/artemether_lumefantrine"
         self.assertEqual(self.write(), [])
+
+    def test_drug_link_must_name_a_drug_card(self):
+        self.data["js/opd-data/ddx/scrub.js"][1]["scrub"]["treatment"][0]["link"] = "#/drug/nosuchcard"
+        self.assertOneError(self.write(), "not a drug card")
 
     def test_hss_levels_shape(self):
         del self.data["js/opd-data/tests.js"][1]["scrub-igm"]["levels"]["H2"]

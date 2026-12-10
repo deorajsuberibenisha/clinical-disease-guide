@@ -83,8 +83,10 @@
   };
 
   const ageYOf = pt => (pt.ageM != null ? Math.floor(pt.ageM / 12) : pt.ageY ?? null);
+  // shown unless the patient is known to be male or outside 10-55 years: an unset sex must not switch the pregnancy check off
   OPD.showPregnancyToggles = pt => {
-    if (!pt || pt.sex !== "f") return false;
+    if (!pt) return true;
+    if (pt.sex === "m") return false;
     const y = ageYOf(pt);
     return y == null || (y >= 10 && y <= 55);
   };
@@ -114,7 +116,10 @@
     const rec = getJSON(store, CONSULT_KEY);
     if (!rec || rec.v !== 1 || typeof rec.t !== "number" || !rec.c || nowMs - rec.t > KEEP_MS) {
       try { store.removeItem(CONSULT_KEY); } catch (e) {}
-      return OPD.emptyConsult();
+      const fresh = OPD.emptyConsult();
+      // an expired consult means a new patient: the details still in the Patient panel are the previous patient's until changed or confirmed
+      if (rec && typeof rec.t === "number") { let raw = null; try { raw = store.getItem("cdg-patient"); } catch (e) {} if (raw) fresh.ptPrev = raw; }
+      return fresh;
     }
     const c = Object.assign(OPD.emptyConsult(), rec.c);
     if (!Array.isArray(c.cc) || !c.cc.length) c.cc = [{ c: "", d: "" }];
@@ -189,13 +194,20 @@
 
   /* ---------- clues: "yes" when mentioned, "no" when only mentioned negated ("no rash"), null when not mentioned ---------- */
   const NEG = new Set(["no", "not", "denies", "denied", "without", "nil"]);
+  // the same history is checked against every clue on each keystroke: split and normalise each text once
+  let clauseCache = [];
+  const clausesOf = text => {
+    const s = String(text ?? "");
+    for (const e of clauseCache) if (e[0] === s) return e[1];
+    const cl = s.split(/[.,;:!?\n\r]+|\bbut\b/i).map(c => OPD.normalise(c).split(" ").filter(Boolean)).filter(w => w.length);
+    clauseCache = [[s, cl], ...clauseCache.slice(0, 5)];
+    return cl;
+  };
   OPD.clueState = (text, keywords) => {
     const kws = (keywords || []).map(k => OPD.normalise(k).split(" ").filter(Boolean)).filter(k => k.length);
     if (!kws.length) return null;
     let sawNeg = false;
-    for (const clause of String(text ?? "").split(/[.,;:!?\n\r]+|\bbut\b/i)) {
-      const w = OPD.normalise(clause).split(" ").filter(Boolean);
-      if (!w.length) continue;
+    for (const w of clausesOf(text)) {
       for (const k of kws) {
         const last = k.length - 1;
         for (let i = 0; i + last < w.length; i++) {
@@ -300,12 +312,21 @@
     const classes = option.classes || [], avoid = option.avoidIn || {};
     const al = String(ctx.allergy || "");
     if (al.trim()) {
+      // a negated mention ("no penicillin allergy", but also "do not give doxycycline") is never read as safe: it warns
       Object.values((data && data.allergyClasses) || {}).forEach(c => {
-        if (OPD.clueState(al, c.words) !== "yes") return;
-        if (classes.some(x => (c.hides || []).includes(x))) add("hide", "Allergy: " + c.label);
-        else if (classes.some(x => (c.warns || []).includes(x))) add("warn", c.warnText || "Allergy: " + c.label);
+        const st = OPD.clueState(al, c.words);
+        if (!st) return;
+        const hit = classes.some(x => (c.hides || []).includes(x)), near = classes.some(x => (c.warns || []).includes(x));
+        if (st === "no") { if (hit || near) add("warn", `Allergy box mentions ${c.label}: check`); }
+        else if (hit) add("hide", "Allergy: " + c.label);
+        else if (near) add("warn", c.warnText || "Allergy: " + c.label);
       });
-      if (drug && drug.n && OPD.clueState(al, [drug.n.toLowerCase()]) === "yes") add("hide", "Allergy: " + sentence(drug.n));
+      // each part of a combination medicine ("ARTEMETHER + LUMEFANTRINE") is checked on its own
+      if (drug && drug.n) String(drug.n).toLowerCase().split(/\s*(?:\+|\/|,|\band\b)\s*/).filter(Boolean).forEach(part => {
+        const st = OPD.clueState(al, [part]);
+        if (st === "yes") add("hide", "Allergy: " + sentence(part));
+        else if (st === "no") add("warn", `Allergy box mentions ${sentence(part)}: check`);
+      });
     }
     if (ctx.pregnant && avoid.pregnancy) add(avoid.pregnancy.action, avoid.pregnancy.text);
     if (ctx.breastfeeding && avoid.breastfeeding) add(avoid.breastfeeding.action, avoid.breastfeeding.text);

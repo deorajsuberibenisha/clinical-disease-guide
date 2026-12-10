@@ -27,7 +27,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "first-line",
     "dose": {"text": "2 g IV 12-hourly", "calc": null},
-    "note": "Give within the first hour, with dexamethasone. Do not wait for the lumbar puncture.",
+    "note": "Give within the first hour, with dexamethasone unless the malaria RDT is positive. Do not wait for the lumbar puncture.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -41,11 +41,11 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "10 mg IV (2.5 mL) just before or with the first antibiotic dose", "calc": null},
-    "note": "Stop it if the cause turns out not to be bacterial.",
+    "note": "Do a malaria RDT first: do not give it if the RDT is positive, as steroids harm cerebral malaria. Stop it if the cause turns out not to be bacterial.",
     "link": "#/drug/dexamethasone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["stg2024", "murtagh-ch20"]
+    "sources": ["stg2024", "murtagh-ch20", "malaria2024", "guide"]
    },
    {
     "formulary": "CEFTRIAXONE",
