@@ -81,10 +81,8 @@
 .opd-banner{padding:12px 14px;border-radius:10px;background:var(--red);color:var(--panel);font-weight:600}
 .opd-banner ul{margin:6px 0 0;padding-left:18px;font-weight:400}
 .opd-banner a{color:inherit;font-weight:600}
-.opd-murtagh summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;cursor:pointer;list-style:none}
-.opd-murtagh summary::-webkit-details-marker{display:none}
-.opd-murtagh summary::after{content:"▾";margin-left:auto;color:var(--muted)}
-.opd-murtagh:not([open]) summary::after{content:"▸"}
+.opd-murtagh>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:0 34px 0 0}
+.opd-murtagh>summary::after{right:6px}
 .opd-blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:12px}
 .opd-block{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .opd-block h3{font-size:16px}
@@ -150,7 +148,9 @@
 .opd-onote{color:var(--ink2);font-size:14px}
 .opd-dlink{font-size:13.5px;font-weight:600;color:var(--link)}
 .opd-opt[data-status="warn"]{border-color:var(--amber)}
-.opd-hidden summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:14px;padding:4px 0}
+.opd-hidden{margin:0;border:0;background:none}
+.opd-hidden>summary{color:var(--muted);font-size:14px;padding:4px 28px 4px 0;display:inline-block}
+.opd-hidden>summary::after{right:8px}
 .opd-hidden .opd-opt{opacity:.8;margin-top:6px}
 .opd-reflist{margin:0;padding-left:22px;font-size:13.5px;color:var(--ink2);line-height:1.55}
 .opd-reflist a{word-break:break-all;color:var(--link)}
@@ -158,7 +158,12 @@
 @media (max-width:640px){
   .opd-top,.opd-card{padding:16px}
   .opd-side{position:static}
-  .opd-steps{top:56px}
+  .opd-steps{top:56px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .opd-steps::-webkit-scrollbar{display:none}
+  .opd-steps button{flex:none;padding:8px 11px}
+  .opd-seg:not(.opd-seg-sm){flex-wrap:nowrap}
+  .opd-seg:not(.opd-seg-sm) button{flex:1 1 0;min-width:0;padding:6px 2px}
+  .opd-seg button small{font-size:10px}
 }
 @media print{
   .opd-steps,.opd-ptbar .btn,.opd-add,.opd-x,[data-opd-copy],.opd-mini{display:none!important}
