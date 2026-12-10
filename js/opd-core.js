@@ -216,4 +216,72 @@
   OPD.contextAlerts = (consult, alerts) => Object.entries(alerts || {})
     .filter(([, a]) => OPD.clueState((a.fields || []).map(f => consult[f] || "").join("\n"), a.words) === "yes")
     .map(([id, a]) => ({ id, text: a.text, sources: a.sources || [] }));
+
+  /* ---------- approach: red flags, differentials and exam lines from the matched presentations ---------- */
+  OPD.assemble = (presIds, data) => {
+    const redFlags = [], seenFlag = new Set(), byId = new Map(), missing = [];
+    const miss = m => { if (!missing.includes(m)) missing.push(m); };
+    let n = 0;
+    (presIds || []).forEach(pid => {
+      const p = data.presentations[pid];
+      if (!p) return miss("presentation/" + pid);
+      (p.redFlags || []).forEach(f => { if (!seenFlag.has(f.id)) { seenFlag.add(f.id); redFlags.push(f); } });
+      (p.ddx || []).forEach(x => {
+        const d = data.ddx[x.id];
+        if (!d) return miss("ddx/" + x.id);
+        let e = byId.get(x.id);
+        if (!e) { e = { id: x.id, name: d.name, page: d.page || null, tag: x.tag || "", clues: [], count: 0, first: n++ }; byId.set(x.id, e); }
+        e.count++;
+        (x.clues || []).forEach(c => { if (!e.clues.some(y => y.text === c.text)) e.clues.push(c); });
+      });
+    });
+    const ddx = [...byId.values()].sort((a, b) => b.count - a.count || a.first - b.first).map(({ first, ...d }) => d);
+    const why = new Map();
+    const addLine = (id, name) => {
+      if (!data.exam[id]) return miss("exam/" + id);
+      if (!why.has(id)) why.set(id, []);
+      if (name && !why.get(id).includes(name)) why.get(id).push(name);
+    };
+    ddx.forEach(d => (data.ddx[d.id].exam || []).forEach(id => addLine(id, d.name)));
+    (presIds || []).forEach(pid => ((data.presentations[pid] || {}).extraExam || []).forEach(id => addLine(id, null)));
+    const exam = [...why.entries()].map(([id, w]) => { const x = data.exam[id];
+      return { id, label: x.label, normal: x.normal || "", placeholder: x.placeholder || "", order: x.order ?? 999, why: w }; })
+      .sort((a, b) => a.order - b.order);
+    return { redFlags, ddx, exam, missing };
+  };
+
+  /* ---------- notes: blank lines are left out unless the doctor asks to keep them ---------- */
+  OPD.VITALS = [["T", "°C"], ["P", "/min"], ["BP", "mmHg"], ["RR", "/min"], ["SpO2", "%"], ["CRT", ""], ["RBS", ""]];
+  const vitalLabel = k => (k === "SpO2" ? "SpO₂" : k);
+  const withUnit = (v, u) => (!u ? v : /^[a-z°]/i.test(u) ? v + " " + u : v + u);
+
+  OPD.buildExamNote = (vitals, findings, lines, keepBlanks) => {
+    const vit = [];
+    OPD.VITALS.forEach(([k, u]) => {
+      const v = String((vitals || {})[k] || "").trim();
+      if (v) vit.push(vitalLabel(k) + " " + withUnit(v, u));
+      else if (keepBlanks) vit.push(vitalLabel(k) + " " + withUnit("___", u));
+    });
+    const out = [];
+    (lines || []).forEach(l => {
+      const f = String((findings || {})[l.id] || "").trim();
+      if (f) out.push(l.label + ": " + f);
+      else if (keepBlanks) out.push(l.label + ": ___");
+    });
+    if (!vit.length && !out.length) return "";
+    return ["O/E:", ...(vit.length ? ["Vitals: " + vit.join(", ")] : []), ...out].join("\n");
+  };
+
+  OPD.buildIxLine = (testIds, tests) => {
+    const names = (testIds || []).map(id => tests[id] && tests[id].name).filter(Boolean);
+    return names.length ? "Ix: " + names.join(", ") : "";
+  };
+
+  OPD.buildImpression = (imp, ddxList) => {
+    const pick = v => (ddxList || []).filter(d => (imp || {})[d.id] === v).map(d => d.name);
+    const w = pick("working"), c = pick("considering");
+    return [w.length ? "Imp: " + w.join(", ") : "", c.length ? "DDx: " + c.join(", ") : ""].filter(Boolean).join("; ");
+  };
+
+  OPD.buildFullNote = parts => (parts || []).filter(p => p && String(p).trim()).join("\n\n");
 })();

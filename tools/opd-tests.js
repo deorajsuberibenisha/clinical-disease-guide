@@ -81,6 +81,32 @@ const ALERTS = { "metformin-sickday": { words: ["metformin"], fields: ["pmh", "d
 test("context alert fires", () => eq(OPD.contextAlerts(Object.assign(OPD.emptyConsult(), { drug: "Metformin 500 mg BD" }), ALERTS).map(a => a.id), ["metformin-sickday"]));
 test("negated alert does not fire", () => eq(OPD.contextAlerts(Object.assign(OPD.emptyConsult(), { pmh: "not on metformin" }), ALERTS), []));
 
+/* ---------- Task 5: approach assembly and notes ---------- */
+function fx() {
+  const r = OPD.newRegistry();
+  r.add("exam", { skin: { label: "Skin", order: 30, normal: "No rash" }, neck: { label: "Neck", order: 20, normal: "Supple" }, general: { label: "General", order: 10, normal: "Well" } });
+  r.add("ddx", { scrub: { name: "Scrub typhus", exam: ["skin"] }, dengue: { name: "Dengue", exam: ["skin"] }, mening: { name: "Meningitis", exam: ["neck"] }, migraine: { name: "Migraine", exam: [] } });
+  r.add("presentations", {
+    fever: { title: "Fever", redFlags: [{ id: "neck-stiff", text: "Neck stiffness" }], ddx: [{ id: "scrub", tag: "Most likely" }, { id: "dengue" }, { id: "mening" }], extraExam: ["general"] },
+    headache: { title: "Headache", redFlags: [{ id: "neck-stiff", text: "Neck stiffness" }], ddx: [{ id: "mening" }, { id: "migraine" }, { id: "ghost" }] }
+  });
+  return r;
+}
+test("ddx shared by two complaints comes first", () => eq(OPD.assemble(["fever", "headache"], fx()).ddx.map(d => d.id), ["mening", "scrub", "dengue", "migraine"]));
+test("red flags deduped", () => eq(OPD.assemble(["fever", "headache"], fx()).redFlags.length, 1));
+test("exam lines sorted with why", () => { const e = OPD.assemble(["fever"], fx()).exam; eq(e.map(x => x.id), ["general", "neck", "skin"]); eq(e[2].why, ["Scrub typhus", "Dengue"]); });
+test("unknown ddx reported, not thrown", () => eq(OPD.assemble(["headache"], fx()).missing, ["ddx/ghost"]));
+test("no complaints, empty approach", () => eq(OPD.assemble([], fx()), { redFlags: [], ddx: [], exam: [], missing: [] }));
+const examLines = () => OPD.assemble(["fever"], fx()).exam;
+test("exam note leaves blanks out", () => eq(OPD.buildExamNote({ T: "38.6", P: "104" }, { skin: "Eschar left axilla" }, examLines(), false), "O/E:\nVitals: T 38.6 °C, P 104/min\nSkin: Eschar left axilla"));
+test("exam note keeps blanks", () => { const n = OPD.buildExamNote({}, {}, examLines(), true); ok(n.includes("General: ___"), n); ok(n.includes("T ___ °C"), n); });
+test("exam note SpO2 label", () => ok(OPD.buildExamNote({ SpO2: "97" }, {}, examLines(), false).includes("SpO₂ 97%")));
+test("empty exam gives empty string", () => eq(OPD.buildExamNote({}, {}, examLines(), false), ""));
+test("Ix line", () => { eq(OPD.buildIxLine(["cbc", "rdt"], { cbc: { name: "FBC" }, rdt: { name: "Malaria RDT" } }), "Ix: FBC, Malaria RDT"); eq(OPD.buildIxLine([], {}), ""); });
+const DL = [{ id: "scrub", name: "Scrub typhus" }, { id: "dengue", name: "Dengue" }, { id: "mening", name: "Meningitis" }];
+test("impression line", () => { eq(OPD.buildImpression({ scrub: "working", dengue: "considering", mening: "considering" }, DL), "Imp: Scrub typhus; DDx: Dengue, Meningitis"); eq(OPD.buildImpression({ dengue: "considering" }, DL), "DDx: Dengue"); eq(OPD.buildImpression({}, DL), ""); });
+test("full note skips empty parts", () => eq(OPD.buildFullNote(["A", "", "B"]), "A\n\nB"));
+
 /* ---------- runner ---------- */
 addEventListener("DOMContentLoaded", async () => {
   let passed = 0;
