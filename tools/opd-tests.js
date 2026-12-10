@@ -38,6 +38,27 @@ test("selected hospitals only", () => eq(OPD.testAvailability(cultLv, "DH", "40-
 test("unlisted test is unknown", () => eq(OPD.testAvailability({ levels: null }, "NRH"), { status: "unknown", from: null }));
 test("level labels", () => { eq(OPD.levelLabel("H2"), "20-bed hospital"); eq(OPD.levelLabel("H1"), "40–60 bed hospital"); eq(OPD.levelLabel("RRH"), "RRH"); });
 
+/* ---------- Task 3: patient, saved consult, history note ---------- */
+const man = { ageY: 42, ageM: 504, sex: "m", wt: 62 }, woman = { ageY: 28, ageM: 336, sex: "f", wt: 55 };
+const C = o => Object.assign(OPD.emptyConsult(), o);
+test("history note omits empty fields", () => eq(OPD.buildHistoryNote(C({ cc: [{ c: "Fever", d: "5 days" }], hpi: " Fever 5 days, chills ", allergy: "  " }), man), "42 y M, 62 kg\nC/O: Fever × 5 days.\nHPI: Fever 5 days, chills"));
+test("complaints joined, duration optional", () => ok(OPD.buildHistoryNote(C({ cc: [{ c: "Headache", d: "" }, { c: "Fever", d: "3 days" }] }), man).includes("C/O: Headache; Fever × 3 days.")));
+test("blank complaint rows dropped", () => eq(OPD.buildHistoryNote(C({ cc: [{ c: " ", d: "2 days" }] }), man), "42 y M, 62 kg"));
+test("no patient, no summary line", () => eq(OPD.buildHistoryNote(C({ hpi: "x" }), null), "HPI: x"));
+test("pregnant appended", () => eq(OPD.patientLine(woman, C({ pregnant: true })), "28 y F, 55 kg, pregnant"));
+test("infant age in months", () => eq(OPD.patientLine({ ageY: 1, ageM: 18, sex: "m", wt: 10 }, C({})), "18 mo M, 10 kg"));
+test("obstetric history hidden for men", () => ok(!OPD.buildHistoryNote(C({ obs: "G2P1" }), man).includes("Obs")));
+test("obstetric history shown for women", () => ok(OPD.buildHistoryNote(C({ obs: "G2P1" }), woman).includes("Menstrual/Obs Hx: G2P1")));
+test("pregnancy toggles", () => { ok(OPD.showPregnancyToggles(woman)); ok(!OPD.showPregnancyToggles({ ageY: 60, ageM: 720, sex: "f" })); ok(!OPD.showPregnancyToggles(man)); ok(OPD.showPregnancyToggles({ sex: "f", ageY: null, ageM: null })); });
+test("child boundary", () => { ok(OPD.isChild({ ageM: 155 })); ok(!OPD.isChild({ ageM: 156 })); ok(!OPD.isChild({ ageM: null })); });
+test("consult kept under 12 h, cleared after", () => { const s = memStore(); OPD.saveConsult(s, C({ hpi: "x" }), 0); eq(OPD.loadConsult(s, 43199999).hpi, "x"); eq(OPD.loadConsult(s, 43200001).hpi, ""); eq(s.getItem("cdg-opd-consult"), null); });
+test("corrupt consult gives empty", () => eq(OPD.loadConsult(memStore({ "cdg-opd-consult": "{bad" }), 0).hpi, ""));
+test("readPatient coerces and computes CrCl", () => { const p = OPD.readPatient(memStore({ "cdg-patient": JSON.stringify({ ay: "42", wt: "62", sex: "m", cr: "76", cru: "umol" }) })); eq(p.wt, 62); ok(Math.abs(p.crcl - 98.2) < 0.05, "crcl " + p.crcl); });
+test("readPatient measured CrCl wins", () => eq(OPD.readPatient(memStore({ "cdg-patient": JSON.stringify({ ay: 42, wt: 62, sex: "m", cr: 76, crclM: 40 }) })).crcl, 40));
+test("readPatient with nothing stored", () => eq(OPD.readPatient(memStore()), null));
+test("facility defaults and falls back", () => { eq(OPD.loadFacility(memStore()), { fac: "PHC", size: null }); eq(OPD.loadFacility(memStore({ "cdg-opd-facility": JSON.stringify({ fac: "BHU", size: "15" }) })), { fac: "PHC", size: null }); });
+test("facility round trip", () => { const s = memStore(); OPD.saveFacility(s, { fac: "DH", size: "20" }); eq(OPD.loadFacility(s), { fac: "DH", size: "20" }); });
+
 /* ---------- runner ---------- */
 addEventListener("DOMContentLoaded", async () => {
   let passed = 0;

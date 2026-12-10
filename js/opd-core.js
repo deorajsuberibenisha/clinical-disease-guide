@@ -63,4 +63,94 @@
     const status = v === true ? "yes" : v === "selected" ? "selected" : v === false ? "no" : "unknown";
     return { status, from };
   };
+
+  /* ---------- patient (read from the app's Patient panel; never written here) ---------- */
+  const PT_NUM = ["ay", "am", "wt", "ht", "cr", "crclM"];
+  const getJSON = (store, key) => { try { return JSON.parse(store.getItem(key) || "null"); } catch (e) { return null; } };
+
+  OPD.readPatient = store => {
+    const p = getJSON(store, "cdg-patient");
+    if (!p || typeof p !== "object") return null;
+    PT_NUM.forEach(k => { if (k in p) { const n = parseFloat(p[k]); if (isFinite(n)) p[k] = n; else delete p[k]; } });
+    const ageM = p.ay != null ? p.ay * 12 + (p.am || 0) : null;
+    let crcl = null, crclSrc = null;
+    if (p.crclM != null) { crcl = p.crclM; crclSrc = "measured"; }
+    else if (window.FDBCalc) {
+      const k = window.FDBCalc.kidney({ ...p, ageM });
+      if (k && !k.err) { crcl = Math.round(k.value * 10) / 10; crclSrc = k.method; }
+    }
+    return { ageY: ageM == null ? null : Math.floor(ageM / 12), ageM, sex: p.sex || null, wt: p.wt ?? null, crcl, crclSrc };
+  };
+
+  const ageYOf = pt => (pt.ageM != null ? Math.floor(pt.ageM / 12) : pt.ageY ?? null);
+  OPD.showPregnancyToggles = pt => {
+    if (!pt || pt.sex !== "f") return false;
+    const y = ageYOf(pt);
+    return y == null || (y >= 10 && y <= 55);
+  };
+  OPD.isChild = pt => !!pt && pt.ageM != null && pt.ageM < 156;
+
+  OPD.patientLine = (pt, consult) => {
+    if (!pt) return "";
+    const age = pt.ageM != null ? (pt.ageM < 24 ? pt.ageM + " mo" : Math.floor(pt.ageM / 12) + " y") : pt.ageY != null ? pt.ageY + " y" : "";
+    const sex = pt.sex === "m" ? "M" : pt.sex === "f" ? "F" : "";
+    const parts = [[age, sex].filter(Boolean).join(" "), pt.wt != null ? pt.wt + " kg" : ""];
+    if (consult && OPD.showPregnancyToggles(pt)) {
+      if (consult.pregnant) parts.push("pregnant");
+      if (consult.breastfeeding) parts.push("breastfeeding");
+    }
+    return parts.filter(Boolean).join(", ");
+  };
+
+  /* ---------- the consult (saved on this device; cleared 12 hours after the last edit) ---------- */
+  const CONSULT_KEY = "cdg-opd-consult", FAC_KEY = "cdg-opd-facility", KEEP_MS = 12 * 60 * 60 * 1000;
+
+  OPD.emptyConsult = () => ({
+    cc: [{ c: "", d: "" }], hpi: "", pmh: "", psh: "", drug: "", allergy: "", obs: "", fhx: "", social: "",
+    pregnant: false, breastfeeding: false, flags: {}, vitals: {}, exam: {}, keepBlanks: false, ix: {}, rx: {}, imp: {}
+  });
+
+  OPD.loadConsult = (store, nowMs) => {
+    const rec = getJSON(store, CONSULT_KEY);
+    if (!rec || rec.v !== 1 || typeof rec.t !== "number" || !rec.c || nowMs - rec.t > KEEP_MS) {
+      try { store.removeItem(CONSULT_KEY); } catch (e) {}
+      return OPD.emptyConsult();
+    }
+    const c = Object.assign(OPD.emptyConsult(), rec.c);
+    if (!Array.isArray(c.cc) || !c.cc.length) c.cc = [{ c: "", d: "" }];
+    return c;
+  };
+  OPD.saveConsult = (store, consult, nowMs) => {
+    try { store.setItem(CONSULT_KEY, JSON.stringify({ v: 1, t: nowMs, c: consult })); } catch (e) {}
+  };
+
+  OPD.loadFacility = store => {
+    const f = getJSON(store, FAC_KEY);
+    if (!f || !OPD.FACILITIES.some(([c]) => c === f.fac)) return { fac: "PHC", size: null };
+    return { fac: f.fac, size: OPD.DH_SIZES.includes(f.size) ? f.size : null };
+  };
+  OPD.saveFacility = (store, f) => {
+    try { store.setItem(FAC_KEY, JSON.stringify({ fac: f.fac, size: f.size ?? null })); } catch (e) {}
+  };
+
+  /* ---------- history note: an empty field produces nothing, not even its label ---------- */
+  OPD.HISTORY_FIELDS = [["hpi", "History of presenting illness", "HPI"], ["pmh", "Past medical history", "PMH"],
+    ["psh", "Past surgical history", "PSH"], ["drug", "Drug history", "Drug Hx"], ["allergy", "Allergies", "Allergy"],
+    ["obs", "Menstrual and obstetric history", "Menstrual/Obs Hx"], ["fhx", "Family history", "FHx"],
+    ["social", "Social history", "Social Hx"]];
+
+  OPD.buildHistoryNote = (consult, pt) => {
+    const lines = [];
+    const who = OPD.patientLine(pt, consult);
+    if (who) lines.push(who);
+    const cc = (consult.cc || []).filter(x => String(x.c || "").trim())
+      .map(x => String(x.c).trim() + (String(x.d || "").trim() ? " × " + String(x.d).trim() : ""));
+    if (cc.length) lines.push("C/O: " + cc.join("; ") + ".");
+    OPD.HISTORY_FIELDS.forEach(([k, , abbr]) => {
+      if (k === "obs" && !OPD.showPregnancyToggles(pt)) return;
+      const v = String(consult[k] || "").trim();
+      if (v) lines.push(abbr + ": " + v);
+    });
+    return lines.join("\n");
+  };
 })();
