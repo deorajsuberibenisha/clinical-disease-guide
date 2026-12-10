@@ -1,0 +1,107 @@
+OPD_DATA.add("tests", {
+ "cbc": {
+  "name": "CBC with ESR",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 3.1, p. 11",
+  "note": "",
+  "sources": ["hss2019"]
+ },
+ "malaria-rdt": {
+  "name": "Malaria rapid diagnostic test (RDT)",
+  "levels": {"PHC": true, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "Malaria guideline 2024, sections 1.3 (p. 3) and 2.4 (p. 5)",
+  "note": "The guideline says malaria diagnosis is offered at all levels, with RDT where there is no microscopy or laboratory staff. Send every positive RDT for microscopy.",
+  "sources": ["malaria2024"]
+ },
+ "malaria-smear": {
+  "name": "Malaria blood smear (thick and thin film)",
+  "levels": null,
+  "where": "Malaria guideline 2024, section 2.3 (p. 5)",
+  "note": "Needs a trained microscopist. The guideline gives no facility levels, and HSS 2019 has no malaria smear row (its PBS row, 3.7.5, is for blood cell morphology).",
+  "sources": ["malaria2024", "hss2019"]
+ },
+ "dengue-rapid": {
+  "name": "Dengue rapid test",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 5.30, p. 12",
+  "note": "The public health laboratory table (row 3.5, p. 14) lists rapid dengue tests only down to 20-bed hospitals.",
+  "sources": ["hss2019"]
+ },
+ "scrub-igm": {
+  "name": "Scrub typhus IgM",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 5.24 (rickettsial serology, at present scrub typhus only), p. 12",
+  "note": "",
+  "sources": ["hss2019"]
+ },
+ "lepto-serology": {
+  "name": "Leptospira serology",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": false, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 5.25, p. 12",
+  "note": "",
+  "sources": ["hss2019"]
+ },
+ "blood-culture": {
+  "name": "Blood culture and sensitivity",
+  "levels": {"PHC": false, "THC": false, "H3": "selected", "H2": "selected", "H1": "selected", "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 5.1, p. 12",
+  "note": "HSS 2019 says \"selected hospitals\" across the three district hospital sizes.",
+  "sources": ["hss2019"]
+ },
+ "urine-re": {
+  "name": "Urine routine examination",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, rows 1.2 and 1.5, p. 10",
+  "note": "At PHC the laboratory table lists urine sugar and albumin only (row 1.2). The general services table (row 10.2, p. 5) ticks urine routine examination at PHC as well.",
+  "sources": ["hss2019"]
+ },
+ "lft": {
+  "name": "Liver function tests (bilirubin, ALT, AST, ALP)",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.2, p. 10",
+  "note": "Albumin and GGT are in the full panel (row 2.1), which stops at 20-bed hospitals.",
+  "sources": ["hss2019"]
+ },
+ "rft": {
+  "name": "Urea, creatinine and electrolytes",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.2, p. 10",
+  "note": "",
+  "sources": ["hss2019"]
+ },
+ "rbs": {
+  "name": "Blood glucose by glucometer",
+  "levels": {"PHC": true, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.3, p. 10",
+  "note": "",
+  "sources": ["hss2019"]
+ },
+ "urine-ketones": {
+  "name": "Urine ketones",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "HSS 2019 lists urine sugar and albumin at every level (row 1.2, p. 10) but does not name ketones.",
+  "sources": ["hss2019"]
+ },
+ "csf": {
+  "name": "CSF analysis (cells, glucose, protein)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, rows 2.14 (p. 10) and 3.7.4 (p. 11)",
+  "note": "",
+  "sources": ["hss2019"]
+ },
+ "cxr": {
+  "name": "Chest X-ray",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.1 (X-ray services), p. 8",
+  "note": "",
+  "sources": ["hss2019"]
+ },
+ "hiv-rapid": {
+  "name": "HIV rapid test",
+  "levels": {"PHC": true, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Public health laboratory services, row 3.6, p. 14",
+  "note": "The clinical laboratory table (row 5.8, p. 12) lists the combined HIV, HBV and HCV rapid tests from THC upwards.",
+  "sources": ["hss2019"]
+ }
+});

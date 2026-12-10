@@ -140,6 +140,10 @@ test("no verdict when no first-line is written", () => { const r = OPD.newRegist
 test("verdict when stocked first-line is unsuitable", () => { const r = OPD.newRegistry(); r.add("allergyClasses", AR.allergyClasses); r.add("ddx", { x: { name: "X", treatment: [{ formulary: "AMOXICILLIN", formulation: "Amoxicillin 250mg capsule", classes: ["penicillin"], role: "first-line", dose: { text: "a", calc: null }, avoidIn: {}, renal: [] }] } }); eq(OPD.treatmentFor(["x"], r, window.FORMULARY, "PHC", ctx({ allergy: "penicillin" }), null).groups[0].verdict, "The first-line medicine stocked here is not suitable for this patient."); });
 test("Rx lines", () => { eq(OPD.buildRxLines([{ formulation: "Doxycycline 100mg capsule", dose: "100 mg twice daily for 7 days" }]), "Rx:\n- Doxycycline 100mg capsule: 100 mg twice daily for 7 days"); eq(OPD.buildRxLines([]), ""); });
 
+/* ---------- Task 8: real test catalogue ---------- */
+test("real test catalogue: every row has 7 levels or null, and a source", () => { const t = window.OPD_DATA.tests; ok(Object.keys(t).length >= 15, "rows: " + Object.keys(t).length); for (const [id, x] of Object.entries(t)) { ok(x.levels === null || Object.keys(x.levels).length === 7, id); ok(x.sources.length > 0, id); } });
+test("scrub typhus IgM not at PHC", () => eq(OPD.testAvailability(window.OPD_DATA.tests["scrub-igm"], "PHC").status, "no"));
+
 /* ---------- runner ---------- */
 addEventListener("DOMContentLoaded", async () => {
   let passed = 0;
