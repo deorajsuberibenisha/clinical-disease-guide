@@ -59,6 +59,28 @@ test("readPatient with nothing stored", () => eq(OPD.readPatient(memStore()), nu
 test("facility defaults and falls back", () => { eq(OPD.loadFacility(memStore()), { fac: "PHC", size: null }); eq(OPD.loadFacility(memStore({ "cdg-opd-facility": JSON.stringify({ fac: "BHU", size: "15" }) })), { fac: "PHC", size: null }); });
 test("facility round trip", () => { const s = memStore(); OPD.saveFacility(s, { fac: "DH", size: "20" }); eq(OPD.loadFacility(s), { fac: "DH", size: "20" }); });
 
+/* ---------- Task 4: matcher, clues, alerts ---------- */
+const PRES = { fever: { title: "Fever", synonyms: ["pyrexia", "febrile", "temperature"], alsoCovers: ["body ache", "chills"] } };
+test("exact complaint", () => eq(OPD.matchComplaint("Fever", PRES), { status: "match", id: "fever", title: "Fever" }));
+test("phrase in a sentence", () => eq(OPD.matchComplaint("high fever since Monday", PRES).status, "match"));
+test("one typo in a long word", () => { eq(OPD.matchComplaint("pyrexai", PRES).status, "match"); eq(OPD.matchComplaint("feverr", PRES).status, "match"); eq(OPD.matchComplaint("fver", PRES).status, "none"); });
+test("covered complaint", () => eq(OPD.matchComplaint("body ache", PRES), { status: "covered", id: "fever", title: "Fever" }));
+test("no partial-word match", () => eq(OPD.matchComplaint("feverfew tea", PRES).status, "none"));
+test("unknown complaint", () => eq(OPD.matchComplaint("itchy ear", PRES), { status: "none" }));
+test("empty complaint", () => eq(OPD.matchComplaint("  ", PRES), { status: "none" }));
+test("clue yes", () => eq(OPD.clueState("Fever with rash on arms", ["rash"]), "yes"));
+test("clue negated", () => { eq(OPD.clueState("No rash", ["rash"]), "no"); eq(OPD.clueState("fever, no cough or rash", ["rash"]), "no"); eq(OPD.clueState("has not had any rash", ["rash"]), "no"); });
+test("negation stops at clause", () => { eq(OPD.clueState("No cough. Rash on arms", ["rash"]), "yes"); eq(OPD.clueState("denies rash but has itch", ["itch"]), "yes"); });
+test("positive wins", () => eq(OPD.clueState("rash yesterday, no rash today", ["rash"]), "yes"));
+test("plural keyword", () => eq(OPD.clueState("rashes on legs", ["rash"]), "yes"));
+test("not mentioned", () => eq(OPD.clueState("fever 5 days", ["rash"]), null));
+test("multi-word keyword", () => eq(OPD.clueState("does field work daily", ["paddy", "field work"]), "yes"));
+test("negator far away does not count", () => eq(OPD.clueState("no cough for many days with rash", ["rash"]), "yes"));
+test("long pasted history stays fast", () => { const t = "fever with chills, no rash. ".repeat(750); const s = performance.now(); OPD.clueState(t, ["rash", "eschar", "jaundice"]); ok(performance.now() - s < 50, "took too long"); });
+const ALERTS = { "metformin-sickday": { words: ["metformin"], fields: ["pmh", "drug"], text: "Sick-day rule", sources: ["x"] } };
+test("context alert fires", () => eq(OPD.contextAlerts(Object.assign(OPD.emptyConsult(), { drug: "Metformin 500 mg BD" }), ALERTS).map(a => a.id), ["metformin-sickday"]));
+test("negated alert does not fire", () => eq(OPD.contextAlerts(Object.assign(OPD.emptyConsult(), { pmh: "not on metformin" }), ALERTS), []));
+
 /* ---------- runner ---------- */
 addEventListener("DOMContentLoaded", async () => {
   let passed = 0;

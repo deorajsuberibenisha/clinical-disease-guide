@@ -153,4 +153,67 @@
     });
     return lines.join("\n");
   };
+
+  /* ---------- complaint matching ---------- */
+  OPD.normalise = s => String(s ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const hasPhrase = (normText, phrase) => { const p = OPD.normalise(phrase); return !!p && (" " + normText + " ").includes(" " + p + " "); };
+  // true when a and b differ by at most one insertion, deletion, substitution or swap of neighbouring letters
+  function oneEdit(a, b) {
+    if (a === b) return true;
+    if (Math.abs(a.length - b.length) > 1) return false;
+    if (a.length === b.length) {
+      const diff = [];
+      for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) diff.push(i);
+      if (diff.length === 1) return true;
+      return diff.length === 2 && diff[1] === diff[0] + 1 && a[diff[0]] === b[diff[1]] && a[diff[1]] === b[diff[0]];
+    }
+    const [s, l] = a.length < b.length ? [a, b] : [b, a];
+    let i = 0;
+    while (i < s.length && s[i] === l[i]) i++;
+    return s.slice(i) === l.slice(i + 1);
+  }
+
+  OPD.matchComplaint = (text, presentations) => {
+    const t = OPD.normalise(text);
+    if (!t) return { status: "none" };
+    const all = Object.entries(presentations || {});
+    for (const [id, p] of all) if ([p.title, ...(p.synonyms || [])].some(x => hasPhrase(t, x))) return { status: "match", id, title: p.title };
+    for (const [id, p] of all) if ((p.alsoCovers || []).some(x => hasPhrase(t, x))) return { status: "covered", id, title: p.title };
+    const words = t.split(" ").filter(w => w.length >= 5);
+    for (const [id, p] of all) {
+      const targets = [p.title, ...(p.synonyms || [])].map(OPD.normalise).filter(x => x.length >= 5 && !x.includes(" "));
+      if (words.some(w => targets.some(x => oneEdit(w, x)))) return { status: "match", id, title: p.title };
+    }
+    return { status: "none" };
+  };
+
+  /* ---------- clues: "yes" when mentioned, "no" when only mentioned negated ("no rash"), null when not mentioned ---------- */
+  const NEG = new Set(["no", "not", "denies", "denied", "without", "nil"]);
+  OPD.clueState = (text, keywords) => {
+    const kws = (keywords || []).map(k => OPD.normalise(k).split(" ").filter(Boolean)).filter(k => k.length);
+    if (!kws.length) return null;
+    let sawNeg = false;
+    for (const clause of String(text ?? "").split(/[.,;:!?\n\r]+|\bbut\b/i)) {
+      const w = OPD.normalise(clause).split(" ").filter(Boolean);
+      if (!w.length) continue;
+      for (const k of kws) {
+        const last = k.length - 1;
+        for (let i = 0; i + last < w.length; i++) {
+          let hit = true;
+          for (let j = 0; j <= last && hit; j++) {
+            const x = w[i + j], y = k[j];
+            hit = x === y || (j === last && (x === y + "s" || x === y + "es"));
+          }
+          if (!hit) continue;
+          if (w.slice(Math.max(0, i - 3), i).some(x => NEG.has(x))) sawNeg = true;
+          else return "yes";
+        }
+      }
+    }
+    return sawNeg ? "no" : null;
+  };
+
+  OPD.contextAlerts = (consult, alerts) => Object.entries(alerts || {})
+    .filter(([, a]) => OPD.clueState((a.fields || []).map(f => consult[f] || "").join("\n"), a.words) === "yes")
+    .map(([id, a]) => ({ id, text: a.text, sources: a.sources || [] }));
 })();
