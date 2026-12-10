@@ -107,6 +107,39 @@ const DL = [{ id: "scrub", name: "Scrub typhus" }, { id: "dengue", name: "Dengue
 test("impression line", () => { eq(OPD.buildImpression({ scrub: "working", dengue: "considering", mening: "considering" }, DL), "Imp: Scrub typhus; DDx: Dengue, Meningitis"); eq(OPD.buildImpression({ dengue: "considering" }, DL), "DDx: Dengue"); eq(OPD.buildImpression({}, DL), ""); });
 test("full note skips empty parts", () => eq(OPD.buildFullNote(["A", "", "B"]), "A\n\nB"));
 
+/* ---------- Task 6: treatment safety, doses, Rx ---------- */
+const AR = OPD.newRegistry();
+AR.add("allergyClasses", { penicillin: { label: "Penicillin", words: ["penicillin", "amoxicillin"], hides: ["penicillin"], warns: ["cephalosporin"], warnText: "Penicillin allergy: check the reaction before a cephalosporin" } });
+const drug = k => window.FORMULARY.find(d => d.k === k);
+const amoxO = { classes: ["penicillin"], avoidIn: {}, renal: [] }, cefO = { classes: ["cephalosporin"], avoidIn: {}, renal: [] };
+const doxyO = { classes: ["tetracycline"], avoidIn: { pregnancy: { action: "hide", text: "Avoid in pregnancy" } }, renal: [{ belowCrcl: 30, action: "warn", text: "Reduce dose" }] };
+const ctx = o => Object.assign({ allergy: "", pregnant: false, breastfeeding: false, ageY: 40, crcl: 90 }, o);
+test("penicillin allergy hides amoxicillin", () => { const s = OPD.safetyCheck(amoxO, drug("AMOXICILLIN"), ctx({ allergy: "Penicillin - rash" }), AR); eq(s.status, "hide"); eq(s.reasons, ["Allergy: Penicillin"]); });
+test("penicillin allergy warns cephalosporin", () => { const s = OPD.safetyCheck(cefO, drug("CEFTRIAXONE"), ctx({ allergy: "penicillin" }), AR); eq(s.status, "warn"); eq(s.reasons, ["Penicillin allergy: check the reaction before a cephalosporin"]); });
+test("no known allergies", () => eq(OPD.safetyCheck(amoxO, drug("AMOXICILLIN"), ctx({ allergy: "No known drug allergies" }), AR).status, "ok"));
+test("negated allergy", () => eq(OPD.safetyCheck(amoxO, drug("AMOXICILLIN"), ctx({ allergy: "no penicillin allergy" }), AR).status, "ok"));
+test("named drug allergy", () => eq(OPD.safetyCheck(doxyO, drug("DOXYCYCLINE"), ctx({ allergy: "doxycycline: rash" }), AR).reasons[0], "Allergy: Doxycycline"));
+test("pregnancy hides", () => eq(OPD.safetyCheck(doxyO, drug("DOXYCYCLINE"), ctx({ pregnant: true }), AR).status, "hide"));
+test("breastfeeding warns", () => eq(OPD.safetyCheck({ classes: [], avoidIn: { breastfeeding: { action: "warn", text: "Caution" } }, renal: [] }, drug("DOXYCYCLINE"), ctx({ breastfeeding: true }), AR), { status: "warn", reasons: ["Caution"], info: [] }));
+test("minimum age hides", () => eq(OPD.safetyCheck({ classes: [], avoidIn: { minAgeY: 12 }, renal: [] }, drug("DOXYCYCLINE"), ctx({ ageY: 8 }), AR).status, "hide"));
+test("kidney rule", () => { eq(OPD.safetyCheck(doxyO, drug("DOXYCYCLINE"), ctx({ crcl: 25 }), AR).status, "warn"); eq(OPD.safetyCheck(doxyO, drug("DOXYCYCLINE"), ctx({ crcl: 40 }), AR).status, "ok"); eq(OPD.safetyCheck(doxyO, drug("DOXYCYCLINE"), ctx({ crcl: null }), AR).info, ["Kidney function not entered: check whether the dose needs reducing."]); });
+test("worst status wins, all reasons kept", () => { const s = OPD.safetyCheck(doxyO, drug("DOXYCYCLINE"), ctx({ pregnant: true, crcl: 20 }), AR); eq(s.status, "hide"); eq(s.reasons, ["Avoid in pregnancy", "Reduce dose"]); });
+const calcO = { dose: { text: "10 mg/kg", calc: { mgPerKg: 10, maxMg: 1000, per: "dose", roundTo: 50 } } };
+test("weight dose", () => eq(OPD.doseText(calcO, { wt: 62 }), "10 mg/kg (= 600 mg per dose for 62 kg)"));
+test("capped dose", () => eq(OPD.doseText(calcO, { wt: 120 }), "10 mg/kg (= 1000 mg per dose: maximum)"));
+test("dose without weight", () => eq(OPD.doseText(calcO, null), "10 mg/kg (set the patient's weight to calculate)"));
+test("fixed dose", () => eq(OPD.doseText({ dose: { text: "100 mg twice daily", calc: null } }, { wt: 62 }), "100 mg twice daily"));
+const TR = OPD.newRegistry();
+TR.add("ddx", { enteric: { name: "Enteric fever", treatment: [
+  { formulary: "CEFTRIAXONE", formulation: "Ceftriaxone 250mg powder for injection vial", classes: ["cephalosporin"], role: "severe", dose: { text: "x", calc: null }, avoidIn: {}, renal: [] },
+  { formulary: "CEFIXIME", formulation: "Cefixime 200mg tablet", classes: ["cephalosporin"], role: "first-line", dose: { text: "y", calc: null }, avoidIn: {}, renal: [] },
+  { formulary: "CEFIXIME", formulation: "Cefixime 999mg tablet", classes: [], role: "alternative", dose: { text: "z", calc: null }, avoidIn: {}, renal: [] }] } });
+test("treatment groups by role, verdict when first-line not stocked, missing reported", () => { const r = OPD.treatmentFor(["enteric"], TR, window.FORMULARY, "PHC", ctx({}), null); eq(r.groups[0].options.map(o => o.option.role), ["first-line", "severe"]); eq(r.groups[0].options.map(o => o.key), ["enteric:1", "enteric:0"]); eq(r.groups[0].verdict, "No first-line medicine for this is stocked at PHC."); eq(r.missing, ["enteric:CEFIXIME/Cefixime 999mg tablet"]); });
+test("no verdict when first-line stocked", () => eq(OPD.treatmentFor(["enteric"], TR, window.FORMULARY, "NRH", ctx({}), null).groups[0].verdict, ""));
+test("no verdict when no first-line is written", () => { const r = OPD.newRegistry(); r.add("ddx", { mening: { name: "Meningitis", treatment: [] } }); eq(OPD.treatmentFor(["mening"], r, window.FORMULARY, "PHC", ctx({}), null).groups[0].verdict, ""); });
+test("verdict when stocked first-line is unsuitable", () => { const r = OPD.newRegistry(); r.add("allergyClasses", AR.allergyClasses); r.add("ddx", { x: { name: "X", treatment: [{ formulary: "AMOXICILLIN", formulation: "Amoxicillin 250mg capsule", classes: ["penicillin"], role: "first-line", dose: { text: "a", calc: null }, avoidIn: {}, renal: [] }] } }); eq(OPD.treatmentFor(["x"], r, window.FORMULARY, "PHC", ctx({ allergy: "penicillin" }), null).groups[0].verdict, "The first-line medicine stocked here is not suitable for this patient."); });
+test("Rx lines", () => { eq(OPD.buildRxLines([{ formulation: "Doxycycline 100mg capsule", dose: "100 mg twice daily for 7 days" }]), "Rx:\n- Doxycycline 100mg capsule: 100 mg twice daily for 7 days"); eq(OPD.buildRxLines([]), ""); });
+
 /* ---------- runner ---------- */
 addEventListener("DOMContentLoaded", async () => {
   let passed = 0;

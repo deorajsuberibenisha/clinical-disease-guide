@@ -284,4 +284,73 @@
   };
 
   OPD.buildFullNote = parts => (parts || []).filter(p => p && String(p).trim()).join("\n\n");
+
+  /* ---------- treatment options: safety filters, doses, stock ---------- */
+  OPD.ROLES = ["first-line", "alternative", "severe", "avoid"];
+  const RANK = { ok: 0, warn: 1, hide: 2 }, STATUS = ["ok", "warn", "hide"];
+  const sentence = s => { const t = String(s || "").toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
+
+  OPD.safetyCheck = (option, drug, ctx, data) => {
+    const reasons = [], info = [];
+    let rank = 0;
+    const add = (action, text) => { rank = Math.max(rank, RANK[action] ?? 1); reasons.push(text); };
+    const classes = option.classes || [], avoid = option.avoidIn || {};
+    const al = String(ctx.allergy || "");
+    if (al.trim()) {
+      Object.values((data && data.allergyClasses) || {}).forEach(c => {
+        if (OPD.clueState(al, c.words) !== "yes") return;
+        if (classes.some(x => (c.hides || []).includes(x))) add("hide", "Allergy: " + c.label);
+        else if (classes.some(x => (c.warns || []).includes(x))) add("warn", c.warnText || "Allergy: " + c.label);
+      });
+      if (drug && drug.n && OPD.clueState(al, [drug.n.toLowerCase()]) === "yes") add("hide", "Allergy: " + sentence(drug.n));
+    }
+    if (ctx.pregnant && avoid.pregnancy) add(avoid.pregnancy.action, avoid.pregnancy.text);
+    if (ctx.breastfeeding && avoid.breastfeeding) add(avoid.breastfeeding.action, avoid.breastfeeding.text);
+    if (avoid.minAgeY != null && ctx.ageY != null && ctx.ageY < avoid.minAgeY) add("hide", `Not for patients under ${avoid.minAgeY} years`);
+    const renal = option.renal || [];
+    if (renal.length) {
+      if (ctx.crcl == null) info.push("Kidney function not entered: check whether the dose needs reducing.");
+      else renal.forEach(r => { if (ctx.crcl < r.belowCrcl) add(r.action, r.text); });
+    }
+    return { status: STATUS[rank], reasons, info };
+  };
+
+  OPD.doseText = (option, pt) => {
+    const d = option.dose || {}, t = d.text || "", c = d.calc;
+    if (!c) return t;
+    if (!pt || pt.wt == null) return t + " (set the patient's weight to calculate)";
+    const raw = pt.wt * c.mgPerKg;
+    if (c.maxMg != null && raw > c.maxMg) return `${t} (= ${c.maxMg} mg per ${c.per}: maximum)`;
+    const step = c.roundTo || 1;
+    let amt = Math.round(raw / step) * step;
+    if (c.maxMg != null) amt = Math.min(amt, c.maxMg);
+    return `${t} (= ${amt} mg per ${c.per} for ${pt.wt} kg)`;
+  };
+
+  OPD.treatmentFor = (ddxIds, data, formulary, fac, ctx, pt) => {
+    const groups = [], missing = [];
+    const ord = r => { const i = OPD.ROLES.indexOf(r); return i < 0 ? 99 : i; };
+    (ddxIds || []).forEach(id => {
+      const d = data.ddx[id];
+      if (!d) return;
+      const options = [];
+      (d.treatment || []).forEach((o, i) => {
+        const hit = OPD.findFormulation(formulary, o.formulary, o.formulation);
+        if (!hit) return missing.push(`${id}:${o.formulary}/${o.formulation}`);
+        options.push({ key: `${id}:${i}`, option: o, drug: hit.drug, f: hit.f, avail: OPD.drugAvailability(hit.f, fac),
+          safety: OPD.safetyCheck(o, hit.drug, ctx, data), dose: OPD.doseText(o, pt), i });
+      });
+      options.sort((a, b) => ord(a.option.role) - ord(b.option.role) || a.i - b.i);
+      const first = options.filter(o => o.option.role === "first-line");
+      let verdict = "";
+      if (first.length && !first.some(o => o.avail.here && o.safety.status !== "hide")) {
+        verdict = first.some(o => o.avail.here) ? "The first-line medicine stocked here is not suitable for this patient."
+          : d.noFirstLineVerdict || `No first-line medicine for this is stocked at ${fac}.`;
+      }
+      groups.push({ ddx: id, name: d.name, options: options.map(({ i, ...o }) => o), verdict });
+    });
+    return { groups, missing };
+  };
+
+  OPD.buildRxLines = items => (items && items.length ? "Rx:\n" + items.map(x => `- ${x.formulation}: ${x.dose}`).join("\n") : "");
 })();
