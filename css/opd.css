@@ -1,0 +1,79 @@
+/* OPD consult screen (js/opd-ui.js). Uses the guide's tint variables only, so every tint and reading style applies. */
+.opd{max-width:1220px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 80px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:16px;font-family:var(--ui);color:var(--ink)}
+.opd h1,.opd h2,.opd h3{font-family:var(--hf);color:var(--head);font-weight:600;margin:0}
+.opd h1{font-size:clamp(26px,3.4vw,34px);margin:4px 0 6px}
+.opd h2{font-size:20px}
+.opd h3{font-size:17px}
+.opd [hidden]{display:none!important}
+.opd-small{font-size:13px;color:var(--muted)}
+.opd-label{font:700 12px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.opd-grow{flex:1 1 auto}
+
+/* top: title and facility */
+.opd-top{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow)}
+.opd-intro{flex:1 1 420px}
+.opd-intro p{margin:0;color:var(--ink2);max-width:620px}
+.opd-facwrap{display:flex;flex-direction:column;gap:6px;max-width:100%}
+.opd-seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.opd-seg button{display:flex;flex-direction:column;align-items:center;min-width:64px;min-height:44px;justify-content:center;padding:6px 10px;border:0;border-radius:9px;background:none;color:var(--ink2);font:600 13px/1.2 var(--ui);cursor:pointer}
+.opd-seg button b{font-size:15px}
+.opd-seg button small{font-size:11px;opacity:.85}
+.opd-seg button[aria-pressed="true"]{background:var(--navy);color:var(--on-navy)}
+.opd-seg-sm button{min-width:0;min-height:36px;font-size:13px}
+.opd-sizes{display:flex;flex-direction:column;gap:4px}
+.opd-sizes:empty{display:none}
+
+/* patient bar and step bar */
+.opd-ptbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--green-soft);border:1px solid var(--line)}
+.opd-ptbar>b{color:var(--green)}
+.opd-preg{display:inline-flex;gap:6px}
+.opd-toggle{border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:999px;padding:5px 12px;font:600 13px var(--ui);cursor:pointer;min-height:34px}
+.opd-toggle[aria-pressed="true"]{background:var(--amber-soft);color:var(--amber);border-color:var(--amber)}
+.opd-steps{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:64px;z-index:5;padding:6px 0;background:var(--bg)}
+.opd-steps button{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px var(--ui);cursor:pointer;min-height:40px}
+.opd-steps button:hover{border-color:var(--accent)}
+
+/* sections and cards */
+.opd-sec{scroll-margin-top:120px;display:flex;flex-direction:column;gap:14px}
+.opd-sec:empty{display:none}
+.opd-cols{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.opd-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;min-width:0}
+.opd-main{flex:999 1 540px}
+.opd-side{flex:1 1 340px;position:sticky;top:120px}
+.opd-wide{flex:1 1 100%}
+.opd-field{display:flex;flex-direction:column;gap:6px}
+.opd-flabel{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.opd-flabel label,.opd-fl{font-weight:700;color:var(--ink)}
+.opd-flabel small{color:var(--muted)}
+.opd-mini{margin-left:auto;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 10px;font:600 13px var(--ui);cursor:pointer;min-height:32px}
+.opd textarea,.opd-in,.opd select{width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:400 15px/1.45 var(--ui);padding:9px 12px}
+.opd textarea{resize:vertical;min-height:44px}
+.opd textarea:focus,.opd-in:focus,.opd select:focus,.opd button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.opd textarea::placeholder,.opd-in::placeholder{color:var(--muted);opacity:.85}
+.opd-cclist{display:flex;flex-direction:column;gap:8px}
+.opd-ccrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opd-ccrow .opd-in{flex:2 1 200px;width:auto}
+.opd-ccrow .opd-dur{flex:1 1 110px}
+.opd-chip{flex:0 0 auto;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid transparent}
+.opd-chip-ok{background:var(--green-soft);color:var(--green)}
+.opd-chip-no{background:var(--amber-soft);color:var(--amber)}
+.opd-chip a{color:inherit}
+.opd-x{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:8px;width:34px;height:34px;font-size:18px;cursor:pointer}
+.opd-add{align-self:flex-start;background:none;border:1px dashed var(--line);color:var(--ink2);border-radius:10px;padding:7px 14px;font:600 14px var(--ui);cursor:pointer;min-height:40px}
+
+/* notes */
+.opd-outhead{display:flex;align-items:center;gap:10px}
+.opd-outhead h2{flex:1;font-size:18px}
+.opd-pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:400 15px/1.6 var(--ui);color:var(--ink);min-height:3em}
+.opd-pre:empty::before{content:"The note appears here as you type.";color:var(--muted)}
+.opd-foot{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 0}
+
+@media (max-width:640px){
+  .opd-top,.opd-card{padding:16px}
+  .opd-side{position:static}
+  .opd-steps{top:56px}
+}
+@media print{
+  .opd-steps,.opd-ptbar .btn,.opd-add,.opd-x,[data-opd-copy]{display:none!important}
+  .opd-side{position:static}
+}

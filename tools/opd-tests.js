@@ -152,6 +152,38 @@ test("ibuprofen is an avoid option under dengue", () => ok(window.OPD_DATA.ddx.d
 test("'temperature' matches fever", () => eq(OPD.matchComplaint("temperature", window.OPD_DATA.presentations).id, "fever"));
 test("fever carries Murtagh's diagnostic strategy", () => { const t = OPD.assemble(["fever"], window.OPD_DATA).approach.map(b => b.title); ["Probability diagnosis", "Serious, not to be missed", "Pitfalls (often missed)"].forEach(x => ok(t.includes(x), x)); });
 
+/* ---------- Task 10a: screen, part 1 ---------- */
+function uiFixture() {
+  const r = OPD.newRegistry();
+  r.add("sources", { s1: { cite: "Source one." } });
+  r.add("tests", { "scrub-igm": Object.assign({ name: "Scrub typhus IgM", where: "", note: "", sources: ["s1"] }, scrubLv) });
+  r.add("exam", { skin: { label: "Skin", order: 30, normal: "No rash", placeholder: "" } });
+  r.add("allergyClasses", AR.allergyClasses);
+  const o = (k, f, cl, role) => ({ formulary: k, formulation: f, classes: cl, role, dose: { text: "as directed", calc: null }, note: "", link: null, avoidIn: { pregnancy: null, breastfeeding: null, minAgeY: null }, renal: [], sources: ["s1"] });
+  r.add("ddx", { scrub: { name: "Scrub typhus", page: "scrub-adult", ask: ["Field work?"], exam: ["skin"],
+    tests: [{ test: "scrub-igm", supports: "Positive", against: "Negative after day 7" }],
+    treatment: [o("AMOXICILLIN", "Amoxicillin 250mg capsule", ["penicillin"], "first-line"), o("DOXYCYCLINE", "Doxycycline 100mg capsule", ["tetracycline"], "alternative")],
+    noFirstLineVerdict: null, sources: ["s1"] } });
+  r.add("presentations", { fever: { title: "Fever", synonyms: ["temperature"], alsoCovers: [], ages: ["adult"],
+    redFlags: [{ id: "shock", text: "Shock", detail: "", action: "Resuscitate", page: "sepsis-adult", sources: ["s1"] }],
+    ddx: [{ id: "scrub", tag: "Common", clues: [{ text: "Rash", keywords: ["rash"] }] }], extraExam: [], alsoConsider: "Also consider: UTI.", sources: ["s1"] } });
+  return r;
+}
+function mount(overrides) {
+  const el = document.getElementById("mount");
+  el.innerHTML = "";
+  OPD.render(el, Object.assign({ store: memStore(), data: uiFixture(), formulary: window.FORMULARY, now: () => 0, confirm: () => true }, overrides));
+  return el;
+}
+function type(sel, v) { const e = document.getElementById("mount").querySelector(sel); e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); }
+test("ui: empty fields never reach the note", () => { const m = mount(); type('[data-opd-field="hpi"]', "Fever 5 days"); const n = m.querySelector('[data-opd-out="history"]').textContent; ok(n.includes("HPI: Fever 5 days")); ok(!n.includes("PMH")); });
+test("ui: markup typed is shown as text", () => { const m = mount(); type('[data-opd-field="hpi"]', '<img src=x onerror="window.__x=1"> & ×'); ok(m.querySelector('[data-opd-out="history"]').textContent.includes('<img src=x')); eq(m.querySelectorAll("img").length, 0); });
+test("ui: DH shows hospital size", () => { const m = mount(); eq(m.querySelectorAll("[data-opd-size]").length, 0); m.querySelector('[data-opd-fac="DH"]').click(); eq(m.querySelectorAll("[data-opd-size]").length, 3); });
+test("ui: NKDA button", () => { const m = mount(); m.querySelector("[data-opd-nkda]").click(); ok(m.querySelector('[data-opd-out="history"]').textContent.includes("Allergy: No known drug allergies")); });
+test("ui: consult survives re-render", () => { const s = memStore(); mount({ store: s }); type('[data-opd-field="hpi"]', "x"); const m2 = mount({ store: s }); eq(m2.querySelector('[data-opd-field="hpi"]').value, "x"); });
+test("ui: New patient clears", () => { const m = mount(); type('[data-opd-field="hpi"]', "x"); m.querySelector("[data-opd-new]").click(); eq(m.querySelector('[data-opd-field="hpi"]').value, ""); });
+test("copy falls back without Clipboard API", async () => { let used = ""; const doc = { body: document.body, createElement: t => document.createElement(t), execCommand: c => { used = c; return true; } }; eq(await OPD.copyText("abc", { nav: {}, doc }), true); eq(used, "copy"); });
+
 /* ---------- runner ---------- */
 addEventListener("DOMContentLoaded", async () => {
   let passed = 0;
