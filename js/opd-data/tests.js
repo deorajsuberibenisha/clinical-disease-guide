@@ -124,5 +124,19 @@ OPD_DATA.add("tests", {
   "where": "HSS 2019, General services, row 11.6 (electrocardiogram), p. 5",
   "note": "",
   "sources": ["hss2019"]
+ },
+ "throat-swab": {
+  "name": "Throat swab for Gram stain and culture",
+  "levels": {"PHC": false, "THC": false, "H3": "selected", "H2": "selected", "H1": "selected", "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 5.1 (culture of all microbiological samples), p. 12",
+  "note": "Seldom needed for an ordinary sore throat: healthy carriers also grow group A strep (Murtagh). Send one when diphtheria is suspected (STG 2024) and tell the laboratory, so it looks for it.",
+  "sources": ["hss2019", "stg2024", "murtagh-ch61"]
+ },
+ "fnac": {
+  "name": "Fine-needle aspiration cytology (FNAC) of a neck lump",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 4.5, p. 12",
+  "note": "Done after ENT referral.",
+  "sources": ["hss2019", "guide"]
  }
 });

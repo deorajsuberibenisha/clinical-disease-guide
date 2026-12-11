@@ -88,5 +88,17 @@ OPD_DATA.add("exam", {
   "order": 57,
   "normal": "JVP not raised, no ankle oedema, calves soft and non-tender",
   "placeholder": "e.g. JVP raised 5 cm, pitting oedema to mid-shin"
+ },
+ "neck": {
+  "label": "Neck",
+  "order": 22,
+  "normal": "No swelling or tenderness, moves freely; thyroid not enlarged or tender; no stridor",
+  "placeholder": "e.g. tender swelling below the left jaw, tender thyroid, soft stridor"
+ },
+ "throat": {
+  "label": "Throat, mouth and ears",
+  "order": 46,
+  "normal": "Opens the mouth fully; tonsils not enlarged, no exudate or membrane; uvula central, no bulge beside a tonsil; no ulcers, blisters or white patches; ear drums normal",
+  "placeholder": "e.g. both tonsils red and swollen with white exudate; uvula pushed to the left; trismus"
  }
 });

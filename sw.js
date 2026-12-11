@@ -7,7 +7,7 @@
    - Content-stamped files (?v=h<hash>, chapters and monographs) live in FILES, which survives updates: a file is only
      downloaded again when its content changed. FILES is pruned to the current file list on each precache.
    Change VERSION to drop old caches (FILES is kept). */
-const VERSION = "cdg-20261223a";
+const VERSION = "cdg-20261223b";
 const FILES = "cdg-files";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 

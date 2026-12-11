@@ -1,0 +1,53 @@
+OPD_DATA.add("ddx", {
+ "infectious-mononucleosis": {
+  "name": "Glandular fever (infectious mononucleosis)",
+  "page": "infectious-mononucleosis",
+  "ask": [
+   "Age 15 to 25, with a sore throat that built up over about a week?",
+   "Very tired, feverish and achy, with little appetite?",
+   "Swollen glands at the back of the neck or elsewhere, or pain under the left ribs (a big spleen)?",
+   "A rash after amoxicillin or ampicillin? That is typical of glandular fever, not a true penicillin allergy.",
+   "Plays sport (including archery) or does heavy lifting? The swollen spleen can rupture."
+  ],
+  "exam": ["general", "throat", "nodes", "abdomen", "skin"],
+  "tests": [
+   {
+    "test": "cbc",
+    "supports": "More lymphocytes, with atypical lymphocytes on the film",
+    "against": "A normal count makes it less likely"
+   },
+   {"test": "lft", "supports": "A mildly raised ALT is common", "against": ""}
+  ],
+  "treatment": [
+   {
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 500mg tablet",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
+    },
+    "note": "Rest, fluids and pain relief. No contact sport, archery or heavy lifting for a month and until the spleen is normal (this guide's glandular fever chapter). Steroids only for a threatened airway, very low platelets or haemolysis, on specialist advice. A monospot or EBV test, where a referral laboratory offers one, confirms the diagnosis.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "murtagh-ch61", "neml2025"]
+   },
+   {
+    "formulary": "AMOXICILLIN",
+    "formulation": "Amoxicillin 250mg capsule",
+    "classes": ["penicillin"],
+    "role": "avoid",
+    "dose": {"text": "Do not give amoxicillin or ampicillin", "calc": null},
+    "note": "Most people with glandular fever get a widespread rash with amoxicillin or ampicillin (Murtagh: about 9 in 10; about half with penicillin). The rash is not a penicillin allergy. Antibiotics do not help.",
+    "link": "#/drug/amoxicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["murtagh-ch61", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": null,
+  "sources": ["guide", "murtagh-ch61"]
+ }
+});

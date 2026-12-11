@@ -195,6 +195,45 @@ test("fix: the viral cough card points to the 2-week TB test", () => { const d =
 test("fix: amlodipine is offered only where the ACE inhibitor was for blood pressure alone", () => { const o = window.OPD_DATA.ddx["ace-inhibitor-cough"].treatment.find(x => x.formulary === "AMLODIPINE"); ok(/heart failure/.test(o.note) && /losartan/i.test(o.note), o.note); });
 test("fix: no near-verbatim Murtagh lines", () => { const txt = JSON.stringify(window.OPD_DATA.presentations.cough); ok(!/until proved otherwise/i.test(txt) && !/slow to order a chest X-ray/i.test(txt)); });
 
+/* ---------- sore throat content ---------- */
+const stPres = () => window.OPD_DATA.presentations["sore-throat"];
+const stFlag = id => stPres().redFlags.find(f => f.id === id);
+test("sore throat content assembles with nothing missing", () => { const a = OPD.assemble(["sore-throat"], window.OPD_DATA); eq(a.missing, []); eq(a.redFlags.length, 9); eq(a.ddx.length, 8); });
+test("every sore throat medicine resolves in NEML", () => eq(coughT(OPD.assemble(["sore-throat"], window.OPD_DATA).ddx.map(d => d.id), "NRH").missing, []));
+test("sore throat complaints match", () => {
+  const P = window.OPD_DATA.presentations;
+  ["sore throat", "throat pain", "painful throat", "tonsillitis", "pharyngitis", "pain on swallowing"].forEach(t => eq(OPD.matchComplaint(t, P).id, "sore-throat", t));
+  eq(OPD.matchComplaints("sore throat with fever", P).map(m => m.id), ["fever", "sore-throat"]);
+  eq(OPD.matchComplaint("hoarse voice", P), { status: "covered", id: "sore-throat", title: "Sore throat" });
+  eq(OPD.matchComplaints("itchy ear", P), []);
+});
+test("sore throat carries Murtagh's diagnostic strategy", () => { const t = OPD.assemble(["sore-throat"], window.OPD_DATA).approach.map(b => b.title); ["Probability diagnosis", "Serious, not to be missed", "Pitfalls (often missed)", "Masquerades to check"].forEach(x => ok(t.includes(x), x)); });
+test("content: sore throat carries Murtagh's referral points and practice tips", () => { const b = stPres().approach.find(x => /refer/i.test(x.title)); ok(b, "no referral block"); const t = b.points.join(" "); ok(/tonsillectomy/i.test(t) && /diphtheria/i.test(t) && /herpes/i.test(t) && /ear pain/i.test(t), t); ok(b.sources.includes("murtagh-ch61")); });
+test("content: sore throat separates viral from strep with the Centor score", () => { const t = stPres().approach.flatMap(b => b.points).join(" "); ok(/Centor/.test(t) && /no cough/i.test(t) && /rheumatic/i.test(t), t); });
+test("content: PHC stocks a first-line penicillin for strep throat", () => ok(coughT(["strep-pharyngitis"], "PHC").groups[0].options.some(o => o.option.role === "first-line" && o.avail.here && o.option.classes.includes("penicillin"))));
+test("content: a penicillin allergy hides the penicillins for strep throat, warns on cefalexin and leaves erythromycin", () => {
+  const T = coughT(["strep-pharyngitis"], "NRH", { allergy: "penicillin: rash" }), st = k => coughOpt(T, k).safety.status;
+  eq([st("AMOXICILLIN"), st("PHENOXYMETHYLPENICILLIN (Penicillin V)"), st("BENZATHINE BENZYLPENICILLIN"), st("CEPHALEXIN"), st("ERYTHROMYCIN STEARATE")], ["hide", "hide", "hide", "warn", "ok"]);
+});
+test("content: amoxicillin is an avoid option in glandular fever", () => ok(window.OPD_DATA.ddx["infectious-mononucleosis"].treatment.some(o => o.formulary === "AMOXICILLIN" && o.role === "avoid" && /rash/i.test(o.note))));
+test("content: the strep amoxicillin note warns about glandular fever", () => { const o = window.OPD_DATA.ddx["strep-pharyngitis"].treatment.find(x => x.formulary === "AMOXICILLIN"); ok(/glandular fever/i.test(o.note), o.note); });
+test("content: pregnancy hides fluconazole and warns on ibuprofen and metronidazole", () => {
+  const preg = { pregnant: true };
+  eq(coughOpt(coughT(["oral-candidiasis"], "NRH", preg), "FLUCONAZOLE").safety.status, "hide");
+  eq(coughOpt(coughT(["viral-pharyngitis"], "NRH", preg), "IBUPROFEN").safety.status, "warn");
+  eq(coughOpt(coughT(["peritonsillar-abscess"], "NRH", preg), "METRONIDAZOLE").safety.status, "warn");
+});
+test("content: ibuprofen is flagged below eGFR 60 and withheld below 30", () => { const s = c => coughOpt(coughT(["viral-pharyngitis"], "PHC", { crcl: c }), "IBUPROFEN").safety.status; eq([s(90), s(45), s(20)], ["ok", "warn", "hide"]); });
+test("content: where erythromycin is not stocked, the diphtheria card says to isolate, notify and refer", () => { const g = coughT(["diphtheria"], "PHC").groups[0]; ok(/isolate/i.test(g.verdict) && /notify/i.test(g.verdict) && /antitoxin/i.test(g.verdict) && /refer/i.test(g.verdict), g.verdict); });
+test("content: the epiglottitis card does not ask for a throat examination", () => { const d = window.OPD_DATA.ddx.epiglottitis; ok(!d.exam.includes("throat") && !d.exam.includes("mouth-ears"), d.exam.join()); const a = stFlag("airway").action; ok(/do not/i.test(a) && /throat/i.test(a), a); });
+test("content: throat swab follows the HSS culture row and FNAC is referral-only", () => { const T = window.OPD_DATA.tests; eq(T["throat-swab"].levels, T["blood-culture"].levels); eq(Object.entries(T.fnac.levels).filter(([, v]) => v).map(([k]) => k), ["RRH", "NRH"]); });
+test("content: the exam catalogue has throat and neck lines that sore throat uses", () => { const E = window.OPD_DATA.exam; ok(E.throat && E.neck, "missing lines"); ok(stPres().extraExam.includes("throat") && stPres().extraExam.includes("neck")); });
+test("content: doma in the social history lights the throat cancer clue", () => { const d = stPres().ddx.find(x => x.id === "throat-cancer"); ok(d.clues.some(c => OPD.clueState("Chews doma daily, smokes 10 cigarettes", c.keywords) === "yes")); });
+test("content: a sore throat on carbimazole is a red flag for a blood count", () => { const f = stFlag("agranulocytosis"); ok(/carbimazole/i.test(f.text) && /blood count/i.test(f.action) && /stop/i.test(f.action), f.text + " | " + f.action); });
+test("content: the cefalexin note leaves supply to the NEML note (some DHs stock it)", () => { const o = window.OPD_DATA.ddx["strep-pharyngitis"].treatment.find(x => x.formulary === "CEPHALEXIN"); ok(!/NRH and RRH/.test(o.note), o.note); });
+test("content: no near-verbatim Murtagh lines in sore throat", () => { const txt = JSON.stringify(stPres()); ok(!/real trap/i.test(txt) && !/considerable respect/i.test(txt) && !/rather contentious/i.test(txt)); });
+test("ui: fever and sore throat typed in one box open both presentations", () => { const m = mount({ data: window.OPD_DATA }); type('[data-cc="c"]', "fever with sore throat"); ok(m.querySelector('[data-opd-flag="airway"]'), "sore throat flags missing"); ok(m.querySelector('[data-opd-flag="altered-consciousness"]'), "fever flags missing"); ok(m.querySelector('[data-opd-ddx="strep-pharyngitis"]'), "strep card missing"); });
+
 /* ---------- Task 10a: screen, part 1 ---------- */
 function uiFixture() {
   const r = OPD.newRegistry();

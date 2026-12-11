@@ -1,0 +1,61 @@
+OPD_DATA.add("ddx", {
+ "oral-candidiasis": {
+  "name": "Oral thrush (candida)",
+  "page": "oral-candidiasis",
+  "ask": [
+   "White patches on the tongue, cheeks or palate that wipe off and leave a raw surface?",
+   "A bad or metallic taste, or a burning, sore mouth?",
+   "Using a steroid inhaler, recently on antibiotics or steroids, or wearing dentures?",
+   "Diabetes or HIV? Thrush with none of these causes needs both tests (Murtagh)."
+  ],
+  "exam": ["throat", "nodes"],
+  "tests": [
+   {"test": "rbs", "supports": "High glucose: thrush can be the first sign of diabetes", "against": ""},
+   {"test": "hiv-rapid", "supports": "Test when there is no other cause", "against": ""}
+  ],
+  "treatment": [
+   {
+    "formulary": "NYSTATIN",
+    "formulation": "Nystatin 500,000IU Immediate-release tablet",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "100,000 IU (1 mL of a 100,000 IU/mL paste or suspension) in the mouth 4 times a day after food, held there before swallowing, for 7 to 14 days",
+     "calc": null
+    },
+    "note": "The STG 2024 regimen. The NEML 2025 lists nystatin as 500,000 IU tablets: check how your pharmacy prepares the paste and its strength. Rinse the mouth after a steroid inhaler; clean dentures and leave them out at night.",
+    "link": "#/drug/nystatin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "neml2025", "guide"]
+   },
+   {
+    "formulary": "FLUCONAZOLE",
+    "formulation": "Fluconazole 100mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "150 mg (1½ tablets) once daily for 7 days, for severe thrush or a weak immune system (STG 2024)",
+     "calc": null
+    },
+    "note": "Stocked from DH. Many medicines interact with it, and the NEMF warns against combining it with others that prolong the QT interval: check the drug list.",
+    "link": "#/drug/fluconazole",
+    "avoidIn": {
+     "pregnancy": {"action": "hide", "text": "Fluconazole: avoid in pregnancy (this guide's fluconazole card); use nystatin."},
+     "breastfeeding": {"action": "warn", "text": "Fluconazole: the NEMF does not recommend it in breastfeeding."},
+     "minAgeY": null
+    },
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "NEMF: CrCl 50 or under, after the first dose give half the dose (or the full dose every 48 hours)."
+     }
+    ],
+    "sources": ["stg2024", "neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": null,
+  "sources": ["stg2024", "guide", "murtagh-ch61"]
+ }
+});
