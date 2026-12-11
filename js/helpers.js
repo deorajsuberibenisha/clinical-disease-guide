@@ -3,7 +3,13 @@ window.GUIDE = { pages: [], drugs: {} };
 function registerPage(p) {
   // Owner rule (23 Nov 2026): an Images section without a real image is useless — keep it only if it holds a licensed figure (fig() → <figure>) or an <img>.
   p.sections = p.sections.filter(s => s.id !== "images" || /<figure|<img/i.test(s.html));
+  // Fast start (10 Dec 2026): the app first lists chapters from js/catalog.js as light "stubs"; when the chapter file
+  // loads, its full content is merged into the same object so every list and link keeps working.
+  const stub = GUIDE.byId && GUIDE.byId[p.id];
+  if (stub) { Object.assign(stub, p); delete stub.stub; return; }
   GUIDE.pages.push(p);
+  if (GUIDE.byId) GUIDE.byId[p.id] = p;
+  if (GUIDE.onNewPage) GUIDE.onNewPage(p);
 }
 
 /* drug link: opens the drug card */

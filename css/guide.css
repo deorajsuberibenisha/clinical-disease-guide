@@ -1011,3 +1011,42 @@ mark.fdisc{background:#ffe3b3;color:#6b3a00;font-weight:700;padding:0 3px;border
 .dref details.dh-more>.dh-meta{padding:2px 14px 14px}
 .dh{padding-bottom:16px}
 .dh-tag{margin-bottom:12px}
+
+/* ===== Fast start, Back and hero image (10 Dec 2026) ===== */
+.backbtn{flex:none;display:flex;align-items:center;gap:4px;max-width:34vw;border:1px solid var(--line);background:var(--panel);color:var(--head);border-radius:999px;padding:6px 12px 6px 7px;font:600 14px var(--ui);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,transform .1s}
+.backbtn svg{width:19px;height:19px;flex:none}
+.backbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.backbtn:active{transform:scale(.96)}
+.backbtn[hidden]{display:none}
+@media (max-width:760px){.backbtn{padding:7px 9px 7px 6px}.backbtn span{display:none}.topbar:has(.backbtn:not([hidden])) .brand-mark{display:none}}
+.back-chip{display:inline-flex;align-items:center;gap:4px;margin:0 0 10px;padding:6px 13px 6px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:600 14px var(--ui);text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.back-chip:hover{filter:brightness(.97)}
+.hero-fig{margin:14px 0 6px}
+.hero-fig figure.img{margin:0;box-shadow:0 6px 22px rgba(15,30,50,.08)}
+.hero-fig figure.img .pic img{max-height:min(34vh,300px);width:auto;max-width:100%;margin:0 auto;display:block;object-fit:contain}
+@media (max-width:600px){.hero-fig figure.img .pic img{max-height:min(30vh,240px)}}
+.hero-fig figure.img figcaption{font-size:.88em}
+.hero-fig figure.img .kf{display:none}
+.hero-more{display:inline-block;margin-top:7px;font:600 13.5px var(--ui);color:var(--link);text-decoration:none}
+.loading{display:flex;align-items:center;gap:10px;margin:26px 4px 16px;color:var(--muted);font:600 15px var(--ui)}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.skel i{display:block;height:14px;margin:12px 4px;border-radius:7px;background:linear-gradient(90deg,var(--line) 0,var(--panel) 50%,var(--line) 100%);background-size:200% 100%;animation:shimmer 1.2s ease infinite;opacity:.7}
+.skel i:nth-child(1){height:30px;width:62%}.skel i:nth-child(2){width:92%}.skel i:nth-child(3){width:84%}.skel i:nth-child(4){width:70%}
+@keyframes shimmer{to{background-position:-200% 0}}
+/* smoother feel: no grey tap flash, momentum scroll in pop-ups, no 300 ms tap delay */
+a,button,summary,.pic{-webkit-tap-highlight-color:transparent}
+html{touch-action:manipulation}
+.sheet,.panel-body,.toc ol,#tocList{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@media (prefers-reduced-motion:reduce){.fade-in,.fade-in article,.spin,.skel i{animation:none!important}}
+/* iPad / iPhone PDF builder */
+.pdfprog{margin:12px 0 4px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.pdfprog i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.pdfmsg{font:500 14px var(--ui);color:var(--muted);margin:8px 0 0}
+.upd-toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;display:flex;gap:12px;align-items:center;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:500 14px var(--ui);max-width:calc(100vw - 24px)}
+.pdfout .btn{display:block;width:100%}
+.sheet-links{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Touch targets (11 Dec 2026): WCAG 2.2 SC 2.5.8 asks for at least 24 × 24 CSS px; breadcrumbs, "See all images" and
+   small text buttons were 17–23 px tall on phones. Padding enlarges the tap area without changing the look. */
+.crumb a, .hero-more, .linkbtn { display: inline-block; min-height: 24px; padding-top: 3px; padding-bottom: 3px; line-height: 18px; }

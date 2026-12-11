@@ -1,9 +1,58 @@
 /* Clinical Disease Guide — app shell: routing, search, contents, drug cards, calculators, PDF */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
+  const jump = y => window.scrollTo({ top: y, left: 0, behavior: "instant" });   // page changes never animate (the CSS has smooth scrolling for in-page links)
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const view = $("#view");
-  const PAGES = GUIDE.pages, BY = Object.fromEntries(PAGES.map(p => [p.id, p]));
+  /* ---------- fast start (10 Dec 2026) ----------
+     index.html keeps chapter, drug-card, calculator and monograph scripts inside <template id="lazyjs">, so the browser
+     does not download or run them at start-up. js/catalog.js lists every chapter (title, sections) and monograph (name,
+     file); the app shows those at once and loads a file only when it is needed. Files the catalog does not know yet
+     (added after it was built) still load: chapters with the core files, monographs with every monograph request. */
+  window.FDB = window.FDB || {};
+  const CAT = window.CDG_CAT || null, TPL = document.getElementById("lazyjs");
+  const LZ = TPL ? [...TPL.content.querySelectorAll("script[src]")].map(x => x.getAttribute("src")) : [];
+  const bare = x => x.split("?")[0];
+  const V = ((document.querySelector('script[src*="js/app.js"]') || {}).src || "").split("?v=")[1] || "";
+  const withV = f => f + (V ? "?v=" + V : "");
+  const jsLoads = new Map();
+  const loadJs = src => {
+    if (!jsLoads.has(src)) jsLoads.set(src, new Promise((ok, no) => {
+      const el = document.createElement("script"); el.src = src; el.async = false;   // async=false keeps the original order
+      el.onload = ok; el.onerror = () => { jsLoads.delete(src); el.remove(); no(new Error("Could not load " + bare(src))); };
+      document.head.appendChild(el);
+    }));
+    return jsLoads.get(src);
+  };
+  const loadAll = list => Promise.all(list.map(loadJs));
+  const lzFile = f => LZ.find(x => bare(x) === f) || withV(f);
+  if (CAT && TPL) {
+    GUIDE.byId = Object.fromEntries(GUIDE.pages.map(p => [p.id, p]));
+    CAT.pages.forEach(c => { if (GUIDE.byId[c.id]) return;
+      const p = { ...c, stub: true, sections: c.s.map(([id, t]) => ({ id, title: CAT.T[t] })) }; delete p.s;
+      GUIDE.pages.push(p); GUIDE.byId[p.id] = p; });
+  }
+  const knownPages = new Set(CAT ? CAT.pageFiles : []), knownFdb = new Set(CAT ? CAT.fdbFiles : []);
+  const CORE = LZ.filter(x => !/js\/(pages\/|fdb-)/.test(x));
+  const NEWPAGES = LZ.filter(x => /js\/pages\//.test(x) && (!CAT || !knownPages.has(bare(x))));
+  const NEWFDB = LZ.filter(x => /js\/fdb-/.test(x) && (!CAT || !knownFdb.has(bare(x))));
+  let coreP = null;
+  const ensureCore = () => coreP || (coreP = loadAll(CORE).then(() => loadAll(NEWPAGES)).then(() => afterCore()));
+  const ensurePage = id => ensureCore().then(() => { const p = GUIDE.pages.find(x => x.id === id); return p && p.stub && p.f ? loadJs(lzFile(p.f)) : null; });
+  const fdbFilesFor = id => {
+    if (!LZ.length) return [];
+    const ix = id == null ? [] : CAT && CAT.ff[id], base = CAT ? CAT.base.map(i => CAT.fdbFiles[i]) : [];
+    if (id == null && !NEWFDB.length) return [];
+    const list = ix ? [...base, ...ix.map(i => CAT.fdbFiles[i])].map(lzFile) : LZ.filter(x => /js\/fdb-/.test(x));
+    return [...new Set([...list, ...NEWFDB])].sort((a, b) => LZ.indexOf(a) - LZ.indexOf(b));
+  };
+  const ensureFdb = id => loadAll(fdbFilesFor(id)).then(() => { if (syncFL()) resetFdbCache(); });
+  let useP = null;
+  const ensureUses = () => useP || (useP = Promise.all([ensureCore(), CAT && TPL ? loadJs(withV("js/catalog-uses.js")) : null]));
+  const PAGES = GUIDE.pages, BY = GUIDE.byId || Object.fromEntries(PAGES.map(p => [p.id, p]));
+  // chapters / drug cards a page uses: from its full HTML once loaded, otherwise from js/catalog-uses.js
+  const usesOf = p => { if (!p.stub) { const c = {}, d = []; p.sections.forEach(s => { for (const m of s.html.matchAll(/data-calc="([\w-]+)"/g)) if (!(m[1] in c)) c[m[1]] = s.id; for (const m of s.html.matchAll(/data-drug="([^"]+)"/g)) d.includes(m[1]) || d.push(m[1]); }); return { c, d }; }
+    return (window.CDG_USE || {})[p.id] || { c: {}, d: [] }; };
   const SPEC_BY = Object.fromEntries(SPECS.map(s => [s[0], s]));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const tile = (id, ic) => `<span class="ic-tile" style="--h:${SPEC_HUE[id] ?? 200}">${IC2[ic] || ""}</span>`;
@@ -13,16 +62,35 @@
 
   /* ---------- search index: pages, sections, drugs ---------- */
   const INDEX = [];
-  PAGES.forEach(p => {
+  const addPageIdx = p => {
     INDEX.push({ kind: "Disease", title: p.title, sub: p.subtitle, text: (p.keywords || []).join(" ") + " " + p.title, href: `#/d/${p.id}`, w: 3 });
     p.sections.forEach(s => {
-      INDEX.push({ kind: "Section", title: `${s.title}`, sub: p.title, text: strip(s.html), href: `#/d/${p.id}/${s.id}`, w: 1 });
+      INDEX.push({ kind: "Section", title: `${s.title}`, sub: p.title, text: s.html != null ? strip(s.html) : s.title, href: `#/d/${p.id}/${s.id}`, w: 1, pid: p.id, sid: s.id });
     });
-  });
-  (window.FORMULARY || []).forEach(d => INDEX.push({ kind: "Formulary", title: d.n.charAt(0) + d.n.slice(1).toLowerCase(), sub: d.g, text: d.n + " " + d.g + " " + (d.f25 || []).map(x => x.i).join(" "), href: `#/drug/${encodeURIComponent(d.k)}`, w: 1.5 }));
-  Object.entries(window.FDB || {}).forEach(([id, d]) => { const br = d.brands || {}, names = [...(Array.isArray(br.IN) ? br.IN : []), ...(Array.isArray(br.BD) ? br.BD : [])].map(x => x[0]);
-    INDEX.push({ kind: "Drug", title: d.inn, sub: d.cls + (names.length ? " · " + names.join(", ") : ""), text: [d.inn, d.cls, d.atc, ...names].join(" "), href: `#/fdb/${id}`, w: 4 }); });
-  Object.entries(GUIDE.drugs).forEach(([id, d]) => INDEX.push({ kind: "Drug", title: d.name, sub: d.cls, text: strip(Object.values(d).join(" ")), href: `drug:${id}`, w: 2 }));
+  };
+  PAGES.forEach(addPageIdx);
+  GUIDE.onNewPage = p => { if (!GUIDE.byId) BY[p.id] = p; addPageIdx(p); };
+  // full section text for search arrives with js/search-text.js, fetched the first time someone uses the search box
+  let txtP = null;
+  const ensureText = () => txtP || (txtP = !(CAT && TPL) ? Promise.resolve() : loadJs(withV("js/search-text.js")).then(() => {
+    const T = window.CDG_TXT || {}; INDEX.forEach(it => { if (it.kind === "Section" && T[it.pid] && T[it.pid][it.sid]) it.text = T[it.pid][it.sid]; });
+  }).catch(() => { txtP = null; }));
+  // monographs: names from the catalog until the record itself is loaded
+  const FL = {};
+  const addFL = (id, inn, atc, cls, names) => { const fresh = !FL[id]; FL[id] = { inn, atc, cls, names };
+    if (fresh) INDEX.push({ kind: "Drug", title: inn, sub: cls + (names ? " · " + names : ""), text: [inn, cls, atc, names].join(" "), href: `#/fdb/${id}`, w: 4 }); return fresh; };
+  if (CAT) Object.entries(CAT.fdb).forEach(([id, a]) => addFL(id, ...a));
+  const syncFL = () => { let n = 0; Object.entries(window.FDB || {}).forEach(([id, d]) => { if (FL[id]) return; const br = d.brands || {};
+    const names = [...(Array.isArray(br.IN) ? br.IN : []), ...(Array.isArray(br.BD) ? br.BD : [])].map(x => x[0]).join(", ");
+    if (addFL(id, String(d.inn || id), String(d.atc || ""), String(d.cls || ""), names)) n++; }); return n; };
+  syncFL();
+  let formIdx = false;
+  function afterCore() {   // drug cards and the Bhutan formulary join the search once loaded
+    if (formIdx) return; formIdx = true;
+    (window.FORMULARY || []).forEach(d => INDEX.push({ kind: "Formulary", title: d.n.charAt(0) + d.n.slice(1).toLowerCase(), sub: d.g, text: d.n + " " + d.g + " " + (d.f25 || []).map(x => x.i).join(" "), href: `#/drug/${encodeURIComponent(d.k)}`, w: 1.5 }));
+    Object.entries(GUIDE.drugs).forEach(([id, d]) => INDEX.push({ kind: "Drug", title: d.name, sub: d.cls, text: strip(Object.values(d).join(" ")), href: `drug:${id}`, w: 2 }));
+    if (!qEl.hidden && document.activeElement === qEl) showResults();
+  }
 
   const qEl = $("#q"), resEl = $("#results");
   let active = -1;
@@ -31,7 +99,10 @@
     if (!words.length) return [];
     const out = [];
     INDEX.forEach(it => {
-      const t = it.title.toLowerCase(), body = it.text.toLowerCase();
+      // lower-case copies are made once per entry (and again only when its text changes), not on every keystroke
+      const t = it._t || (it._t = String(it.title).toLowerCase());
+      if (it._bsrc !== it.text) { it._bsrc = it.text; it._b = String(it.text).toLowerCase(); }
+      const body = it._b;
       let score = 0;
       for (const w of words) {
         if (t.includes(w)) score += 10 * it.w;
@@ -52,11 +123,19 @@
     const res = search(q);
     active = -1;
     resEl.innerHTML = res.length ? res.map((x, i) => `<a class="res" data-i="${i}" href="${x.href.startsWith("drug:") ? "#" : x.href}" ${x.href.startsWith("drug:") ? `data-drugopen="${x.href.slice(5)}"` : ""}><span class="kind">${x.kind}</span><b>${hi(x.title, q)}</b><small>${esc(x.sub || "")}${x.snip ? " — …" + hi(x.snip, q) + "…" : ""}</small></a>`).join("")
-      : `<div class="res-empty">Nothing found for “${esc(q)}”. Only AKI and CKD are written so far.</div>`;
+      : `<div class="res-empty">${txtP && !window.CDG_TXT && CAT ? "Searching chapter text…" : `Nothing found for “${esc(q)}”.`}</div>`;
     resEl.hidden = false;
   }
-  qEl.addEventListener("input", showResults);
+  if (!LZ.length) afterCore();
+  // typing stays smooth: the typed letter paints first, then the search runs in its own task, only for the latest keystroke
+  // (web.dev INP guidance; a plain timer, because requestAnimationFrame is slowed to ~1/s in background or low-power windows)
+  let searchTimer = 0;
+  const queueResults = () => { clearTimeout(searchTimer); searchTimer = setTimeout(showResults, 50); };
+  qEl.addEventListener("input", queueResults);
   qEl.addEventListener("focus", showResults);
+  const warmSearch = () => { ensureCore(); ensureText().then(() => { if (qEl.value.trim() && document.activeElement === qEl) showResults(); }); };
+  qEl.addEventListener("focus", warmSearch, { once: true });
+  qEl.addEventListener("input", warmSearch, { once: true });
   qEl.addEventListener("keydown", e => {
     const items = $$(".res", resEl);
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -86,7 +165,8 @@
       ${row("Older adults", d.elderly)}${row("Immunocompromised & other situations", d.other)}
       ${row("Important interactions", d.inter)}${row("Adverse effects", d.ae)}${row("Monitoring", d.mon)}
       ${row("Overdose and toxicity", d.tox)}${row("Sources checked", d.src)}
-      ${(() => { const m = formFor(d.name); return m ? `<p><a class="btn" href="#/drug/${encodeURIComponent(m.k)}" data-close>Bhutan formulary monograph →</a></p>` : ""; })()}
+      ${(() => { const m = formFor(d.name), base = String(d.name).toLowerCase().replace(/\(.*?\)/g, "").trim(), w1 = base.split(/[\s,\/]+/)[0], fk = fdbKey(base) || (/^(sodium|potassium|calcium|magnesium|vitamin|iron|zinc|human|normal|oral|iv|low|high)$/.test(w1) ? undefined : fdbKey(w1));
+        return m || fk ? `<p class="sheet-links">${fk ? `<a class="btn primary" href="#/fdb/${fk}">Full drug monograph · dose calculator →</a>` : ""}${m ? `<a class="btn" href="#/drug/${encodeURIComponent(m.k)}">Bhutan formulary monograph →</a>` : ""}</p>` : ""; })()}
       <p class="foot">Check every dose against your current local formulary before prescribing.</p>`;
     wrap.hidden = false; document.body.style.overflow = "hidden";
     $(".sheet", wrap).scrollTop = 0; $(".sheet-x", wrap).focus();
@@ -173,9 +253,9 @@
   const names = id => groupsFor(chaptersIn(id)).map(x => x.name);
 
   const short = s => s[1].split(" · ")[0];
-  const QUICK = [["#/drugs", "drugs", 355, "Drug library", () => (window.FORMULARY || []).length + " medicines · Bhutan levels"],
-    ["#/fdb", "drugs", 32, "Drug monographs A–Z", () => (window.FDB_INDEX ? window.FDB_INDEX.total.toLocaleString() : "0") + " drugs worldwide · " + Object.keys(window.FDB || {}).length + " written"],
-    ["#/calcs", "calc", 150, "Calculators", () => calcIndex().length + " scores and dose tools"],
+  const QUICK = [["#/drugs", "drugs", 355, "Drug library", () => ((window.FORMULARY || []).length || 355) + " medicines · Bhutan levels"],
+    ["#/fdb", "drugs", 32, "Drug monographs A–Z", () => (window.FDB_INDEX ? window.FDB_INDEX.total.toLocaleString() : "0") + " drugs worldwide · " + Object.keys(FL).length + " written"],
+    ["#/calcs", "calc", 150, "Calculators", () => (CIDX ? CIDX.length : CAT && CAT.nCalc ? CAT.nCalc : calcIndex().length) + " scores and dose tools"],
     ["#/az", "guide", 215, "Diseases A–Z", () => groupsFor(PAGES).length + " diseases · " + PAGES.length + " pages"],
     ["#/spec/emerg", "ambul", 8, "Emergency", () => "Resuscitation and acute care"],
     ["#/opd", "med", 280, "OPD consult", () => "History → note, approach, tests and medicines"]];
@@ -199,7 +279,7 @@
   function calcIndex() {
     if (CIDX) return CIDX;
     const m = new Map();
-    PAGES.forEach(p => p.sections.forEach(s => { for (const x of s.html.matchAll(/data-calc="([\w-]+)"/g)) { if (!m.has(x[1])) m.set(x[1], []); if (!m.get(x[1]).some(u => u[0] === p)) m.get(x[1]).push([p, s]); } }));
+    PAGES.forEach(p => Object.entries(usesOf(p).c).forEach(([k, sid]) => { const sec = p.sections.find(x => x.id === sid) || p.sections[0]; if (!m.has(k)) m.set(k, []); if (!m.get(k).some(u => u[0] === p)) m.get(k).push([p, sec]); }));
     CIDX = [...m.entries()].map(([k, uses]) => {
       const el = document.createElement("div");
       try { (CALCS[k] || (window.EXTRA_CALCS || {})[k])?.(el, CALC_UTIL); } catch (e) {}
@@ -256,7 +336,7 @@
     return `<nav class="vtabs no-print" role="tablist" aria-label="Choose patient group">${sib.map(x => `<a role="tab" class="vtab ${variant(x).toLowerCase()}${x.id === p.id ? " on" : ""}" aria-selected="${x.id === p.id}" href="#/d/${x.id}">${variant(x)}</a>`).join("")}</nav>`;
   };
   let spy;
-  function page(id, anchor) {
+  function page(id, anchor, restoreY) {
     const p = BY[id]; if (!p) return home();
     document.title = p.title + " · Clinical Disease Guide";
     const secs = p.sections, leads = (window.LEADS && LEADS[p.id]) || {};
@@ -267,6 +347,10 @@
       const prev = secs[i - 1], next = secs[i + 1];
       return `<nav class="sec-nav" aria-label="Section navigation">${prev ? `<a href="#/d/${p.id}/${prev.id}"><small>← Previous</small>${prev.title}</a>` : ""}${next ? `<a class="next" href="#/d/${p.id}/${next.id}"><small>Next →</small>${next.title}</a>` : ""}</nav>`;
     };
+    // the chapter's first licensed image goes to the top, so readers see it first (owner, 10 Dec 2026)
+    const imgSec = secs.find(s => s.id === "images") || secs.find(s => /<figure class="img"/.test(s.html));
+    const heroFig = imgSec ? (imgSec.html.match(/<figure class="img">[\s\S]*?<\/figure>/) || [])[0] : "";
+    const nImg = imgSec ? (imgSec.html.match(/<figure class="img">/g) || []).length : 0;
     const mins = Math.max(5, Math.round(secs.reduce((n, s) => n + strip(s.html).split(" ").length, 0) / 230));
     view.innerHTML = `<div class="page">
       <nav class="toc" aria-label="Contents"><div class="toc-head"><h4>In this chapter</h4><button type="button" class="toc-x" id="tocHide" title="Hide contents" aria-label="Hide contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button></div><ol>${tocList}</ol><p class="toc-progress" id="tocProg"></p></nav>
@@ -278,6 +362,7 @@
           <h1>${p.title}</h1>
           ${vtabs(p)}
           <p class="sub">${p.subtitle}</p>
+          ${heroFig ? `<div class="hero-fig no-print">${heroFig}${nImg > 1 ? `<a class="hero-more" href="#/d/${p.id}/${imgSec.id}">See all ${nImg} images ›</a>` : ""}</div>` : ""}
           <div class="meta"><span class="chip ok">Reviewed ${p.updated}</span><span class="chip">Evidence to ${p.evidenceTo}</span><span class="chip">Next review ${p.review}</span><span class="chip no-print">≈ ${mins} min read</span></div>
           <div class="art-actions">
             <button class="btn primary" id="pdfBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Save as PDF</button>
@@ -313,8 +398,9 @@
       });
     }, { rootMargin: "-90px 0px -65% 0px" });
     $$("article section[id]").forEach(s => spy.observe(s));
-    if (anchor) setTimeout(() => { const t = document.getElementById(anchor); if (t) { t.scrollIntoView({ block: "start" }); if (t.tagName === "DETAILS") t.open = true; } }, 30);
-    else scrollTo(0, 0);
+    if (restoreY != null) restoreScroll(restoreY);
+    else if (anchor) setTimeout(() => { const t = document.getElementById(anchor); if (t) { t.scrollIntoView({ block: "start" }); if (t.tagName === "DETAILS") t.open = true; } }, 30);
+    else jump(0);
   }
 
   /* ---------- reading progress + focus-mode top bar ---------- */
@@ -380,15 +466,49 @@
   /* ---------- PDF options ---------- */
   const pdfWrap = $("#pdfWrap");
   const PDFOPT = [["images", "Images", "noImages"], ["flows", "Flowcharts", "noFlows"], ["qbank", "Question bank", "noQ"], ["refs", "References", "noRefs"], ["qc", "Quality-check table", "noQc"]];
+  // iPad / iPhone: the print window does not open from a home-screen app, so the app builds the PDF file itself
+  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let pdfPage = null, pdfFile = null;
   function openPdf(p) {
-    $("#pdfBody").innerHTML = `<p style="margin-top:12px">Choose what to include. Everything collapsed will be opened, and the layout switches to a compact A4 print style.</p>
+    pdfPage = p; pdfFile = null;
+    $("#pdfBody").innerHTML = `<p style="margin-top:12px">Choose what to include. Every section is opened and laid out on A4 pages.</p>
       ${PDFOPT.map(([id, l]) => `<label class="toggle">${l}<input type="checkbox" data-pdf="${id}" ${id === "qc" ? "" : "checked"}></label>`).join("")}
-      <div class="tips"><b>In the print window</b><ol><li>Destination: <b>Save as PDF</b></li><li>More settings → <b>untick “Headers and footers”</b></li><li><b>Tick “Background graphics”</b> so coloured boxes keep their tint</li></ol></div>
-      <button type="button" class="btn primary reset" data-go-pdf>Open print window</button>`;
+      ${IOS ? `<div class="tips"><b>On iPad and iPhone</b> the PDF is made here in the app (about 5–20 seconds), then you can save it to Files, AirDrop it or open it in Books.</div>
+      <button type="button" class="btn primary reset" data-make-pdf>Make PDF</button>`
+      : `<div class="tips"><b>In the print window</b><ol><li>Destination: <b>Save as PDF</b></li><li>More settings → <b>untick “Headers and footers”</b></li><li><b>Tick “Background graphics”</b> so coloured boxes keep their tint</li></ol></div>
+      <button type="button" class="btn primary reset" data-go-pdf>Open print window</button>
+      <button type="button" class="btn reset" data-make-pdf style="margin-top:8px">Or download a PDF file</button>`}
+      <div class="pdfout" hidden><div class="pdfprog"><i></i></div><p class="pdfmsg" aria-live="polite"></p></div>`;
     pdfWrap.hidden = false;
+  }
+  const PDF_LIBS = ["js/vendor/pdfmake.min.js", "js/vendor/vfs_fonts.js", "js/vendor/html-to-pdfmake.js", "js/pdf-make.js"];
+  async function makePdf() {
+    const p = pdfPage, art = $("article", view); if (!p || !art) return;
+    const out = $(".pdfout", pdfWrap), bar = $(".pdfprog i", pdfWrap), msg = $(".pdfmsg", pdfWrap);
+    const prog = (n, t) => { bar.style.width = n + "%"; msg.textContent = t; };
+    out.hidden = false; $$("[data-make-pdf],[data-go-pdf]", pdfWrap).forEach(b => b.disabled = true);
+    const skip = {}; $$("[data-pdf]", pdfWrap).forEach(c => { skip[c.dataset.pdf === "qbank" ? "qbank" : c.dataset.pdf] = !c.checked; });
+    try {
+      prog(2, "Loading the PDF maker…");
+      await loadAll(PDF_LIBS.map(withV));
+      const blob = await CDG_PDF.build(art, { title: p.title, sub: p.subtitle, meta: `${p.age} · Reviewed ${p.updated} · Evidence to ${p.evidenceTo} · Next review ${p.review}`, skip }, prog);
+      const name = p.title.replace(/[—–]/g, "-").replace(/[^\w\s()-]+/g, "").replace(/\s+/g, " ").trim().slice(0, 80) + ".pdf";
+      pdfFile = new File([blob], name, { type: "application/pdf" });
+      const url = URL.createObjectURL(pdfFile), kb = Math.round(blob.size / 1024);
+      const canShare = navigator.canShare && navigator.canShare({ files: [pdfFile] });
+      out.innerHTML = `<p class="pdfmsg"><b>PDF ready</b> · ${esc(name)} · ${kb > 1024 ? (kb / 1024).toFixed(1) + " MB" : kb + " KB"}</p>
+        ${canShare ? `<button type="button" class="btn primary reset" data-share-pdf>Save or share PDF…</button>` : ""}
+        <a class="btn ${canShare ? "" : "primary "}reset" href="${url}" download="${esc(name)}" target="_blank" rel="noopener" style="margin-top:8px;text-align:center">${canShare ? "Open PDF" : "Download PDF"}</a>`;
+    } catch (err) {
+      console.warn(err);
+      msg.textContent = "The PDF could not be made (" + (err && err.message || "error") + "). Check your connection once so the PDF maker can be saved, then try again.";
+      $$("[data-make-pdf],[data-go-pdf]", pdfWrap).forEach(b => b.disabled = false);
+    }
   }
   pdfWrap.addEventListener("click", e => {
     if (e.target.closest("[data-close-pdf]")) { pdfWrap.hidden = true; return; }
+    if (e.target.closest("[data-make-pdf]")) { makePdf(); return; }
+    if (e.target.closest("[data-share-pdf]") && pdfFile) { navigator.share({ files: [pdfFile], title: pdfFile.name }).catch(() => {}); return; }
     if (!e.target.closest("[data-go-pdf]")) return;
     const map = { images: "printNoImages", flows: "printNoFlows", qbank: "printNoQ", refs: "printNoRefs", qc: "printNoQc" };
     $$("[data-pdf]", pdfWrap).forEach(c => { c.checked ? delete root.dataset[map[c.dataset.pdf]] : root.dataset[map[c.dataset.pdf]] = "1"; });
@@ -429,16 +549,20 @@
   addEventListener("afterprint", () => { $$("article details").forEach((d, i) => d.open = wasOpen[i] ?? false); });
 
   /* ---------- Drug library (Bhutan formulary + NEML 2025) ---------- */
-  const FORM = window.FORMULARY || [], FORM_BY = Object.fromEntries(FORM.map(d => [d.k, d]));
+  let FORM = [], FORM_BY = {};   // js/formulary.js arrives with the core files
+  const syncForm = () => { if (FORM.length || !window.FORMULARY) return; FORM = window.FORMULARY; FORM_BY = Object.fromEntries(FORM.map(d => [d.k, d])); };
+  syncForm();
   const LEVELS = ["NRH", "RRH", "DH", "PHC"];
   const normName = s => String(s || "").toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z ]/g, " ").trim().split(/\s+/)[0];
   function formFor(cardName) {   // match a chapter drug card to its formulary monograph
+    syncForm();
     const n = normName(cardName); if (!n || n.length < 4) return null;
     return FORM.find(d => normName(d.n) === n) || FORM.find(d => d.n.toLowerCase().startsWith(n)) || null;
   }
   const title = s => String(s).toLowerCase().replace(/(^|[\s\-(/])([a-z])/g, (m, a, b) => a + b.toUpperCase());
   let libState = { q: "", lv: "" };
   function drugList() {
+    syncForm();
     document.title = "Drug library · Clinical Disease Guide";
     const q = libState.q.toLowerCase(), lv = libState.lv;
     const hits = FORM.filter(d => (!q || (d.n + " " + d.g + " " + d.sub + " " + (d.f25 || []).map(x => x.i).join(" ")).toLowerCase().includes(q)) && (!lv || (d.lv || []).includes(lv)));
@@ -457,10 +581,11 @@
     $$(".lib-lv button").forEach(b => b.onclick = () => { libState.lv = b.dataset.lv; drugList(); });
   }
   function drugPage(k) {
+    syncForm();
     const d = FORM_BY[decodeURIComponent(k)]; if (!d) return drugList();
     document.title = title(d.n) + " · Drug library";
     const card = Object.entries(GUIDE.drugs).find(([, c]) => formFor(c.name) === d);
-    const chapters = card ? PAGES.filter(p => p.sections.some(s => s.html.includes(`data-drug="${card[0]}"`))) : [];
+    const chapters = card ? PAGES.filter(p => usesOf(p).d.includes(card[0])) : [];
     view.innerHTML = `<div class="wrap lib"><div class="crumb"><a href="#/">Home</a> › <a href="#/drugs">Drug library</a> › ${esc(title(d.n))}</div>
       <article class="mono">
         <header class="art-head"><div class="eyebrow">${esc(title((d.sub || d.sec || "").replace(/^[\d.]+\s*/, "")))}</div><h1>${esc(title(d.n))}</h1><p class="sub">${esc(d.g || "")}</p>
@@ -476,32 +601,33 @@
   }
 
   /* ---------- Drug monograph database (A–Z, worldwide master list; monographs per Build Prompt v2) ---------- */
-  const FDB = window.FDB || {}, FIDX = window.FDB_INDEX || { letters: {}, total: 0 };
+  const FDB = window.FDB, FIDX = window.FDB_INDEX || { letters: {}, total: 0 };
   const TAGS = { "CDC": "who", "FDA": "fda", "WHO-EML": "who", "WHO-GL": "who", "NLM": "nlm", "BT-STG": "bt", "BT-NEML": "bt", "NEP": "nep", "UNVERIFIED-KNOWLEDGE": "unv" };
   const tagged = s => esc(s).replace(/\[([A-Z-]+)\]/g, (m, t) => TAGS[t] ? `<span class="ftag ft-${TAGS[t]}">${t === "UNVERIFIED-KNOWLEDGE" ? "UNVERIFIED" : t}</span>` : m)
     .replace(/⚠ DISCREPANCY/g, `<mark class="fdisc">⚠ DISCREPANCY</mark>`);
   const fdbSlug = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   // index row → written monograph: exact key or INN first, then the slug of the index name or of its US name (e.g. "thiamine (vit b1)" → thiamine, "acetylsalicylic acid" US "aspirin" → aspirin)
   const FDB_ALIAS = { "senna glycosides": "senna", "glucose": "dextrose", "vasopressin (argipressin)": "vasopressin", "tiotropium bromide": "tiotropium", "nitroprusside": "sodium-nitroprusside", "polystyrene sulfonate": "calcium-polystyrene-sulfonate", "4-aminosalicylic acid": "para-aminosalicylic-acid", "rocuronium bromide": "rocuronium", "thiamazole": "methimazole", "benzatropine": "benztropine" };
-  const fdbKey = (n, us) => (FDB_ALIAS[n] && FDB[FDB_ALIAS[n]] ? FDB_ALIAS[n] : undefined) || Object.keys(FDB).find(k => k === n || (FDB[k].inn || "").toLowerCase() === n) || (FDB[fdbSlug(n)] ? fdbSlug(n) : (us && FDB[fdbSlug(us)] ? fdbSlug(us) : undefined));
+  const fdbKey = (n, us) => (FDB_ALIAS[n] && FL[FDB_ALIAS[n]] ? FDB_ALIAS[n] : undefined) || Object.keys(FL).find(k => k === n || (FL[k].inn || "").toLowerCase() === n) || (FL[fdbSlug(n)] ? fdbSlug(n) : (us && FL[fdbSlug(us)] ? fdbSlug(us) : undefined));
   let fdbLetter = "A", fdbQ = "";
   // Row → monograph key, cached (fdbKey scans every record). Rows added below carry their key in r.k.
-  const FDB_KC = new WeakMap();
+  let FDB_KC = new WeakMap();
   const rk = r => { if (r.k) return r.k; if (!FDB_KC.has(r)) FDB_KC.set(r, fdbKey(r[0], r[3]) || ""); return FDB_KC.get(r) || undefined; };
   // Monographs with no row in the WHO/NLM master list (combinations, vaccines, fluids, eye/topical forms, ispaghula…):
   // added to their letter and to search, so every written monograph can be found from the A–Z.
   let FDB_EXTRA = null;
   const fdbExtra = () => { if (FDB_EXTRA) return FDB_EXTRA;
     const linked = new Set(Object.values(FIDX.letters).flat().map(rk).filter(Boolean));
-    FDB_EXTRA = Object.keys(FDB).filter(k => !linked.has(k)).map(k => { const r = [String(FDB[k].inn || k), String(FDB[k].atc || ""), "", ""]; r.k = k; const c = r[0].charAt(0).toUpperCase(); r.l = /[A-Z]/.test(c) ? c : "#"; return r; });
+    FDB_EXTRA = Object.keys(FL).filter(k => !linked.has(k)).map(k => { const r = [String(FL[k].inn || k), String(FL[k].atc || ""), "", ""]; r.k = k; const c = r[0].charAt(0).toUpperCase(); r.l = /[A-Z]/.test(c) ? c : "#"; return r; });
     return FDB_EXTRA; };
+  function resetFdbCache() { FDB_EXTRA = null; FDB_KC = new WeakMap(); }
   const fdbLetterRows = l => (FIDX.letters[l] || []).concat(fdbExtra().filter(r => r.l === l)).sort((a, b) => a[0].localeCompare(b[0]));
   // search text: master-list name, US name, ATC, plus the monograph's own name (e.g. "hyoscine butylbromide" finds butylscopolamine)
-  const fdbHay = r => { const k = rk(r); return (r[0] + " " + (r[3] || "") + " " + r[1] + " " + (k ? FDB[k].inn || "" : "")).toLowerCase(); };
+  const fdbHay = r => { const k = rk(r); return (r[0] + " " + (r[3] || "") + " " + r[1] + " " + (k ? FL[k].inn || "" : "")).toLowerCase(); };
   function fdbIndex() {
     document.title = "Drug monograph database · Clinical Disease Guide";
     const letters = Object.keys(FIDX.letters).filter(l => l !== "#").sort();
-    const doneAll = Object.keys(FDB).length, q = fdbQ.toLowerCase().trim();
+    const doneAll = Object.keys(FL).length, q = fdbQ.toLowerCase().trim();
     const rows = q ? Object.values(FIDX.letters).flat().concat(fdbExtra()).filter(r => fdbHay(r).includes(q)) : fdbLetterRows(fdbLetter);
     view.innerHTML = `<div class="wrap lib fdb">
       <div class="crumb"><a href="#/">Home</a> › Drug monograph database</div>
@@ -645,7 +771,7 @@
     const Br = d.brands || {}, brandList = [...(Array.isArray(Br.IN) ? Br.IN : []), ...(Array.isArray(Br.BD) ? Br.BD : [])]
       .filter((x, i, a) => a.findIndex(y => y[0].toLowerCase() === x[0].toLowerCase()) === i);   // one pill per brand name (same brand sold in India and Bangladesh)
     const brands = brandList.map(([b, c, pr]) => `<span class="pill" title="${esc([c && c !== "—" ? c : "", pr || ""].filter(Boolean).join(" · "))}">${esc(b)}${c && c !== "—" ? `<small>${esc(c)}</small>` : ""}</span>`).join("");
-    const used = (d.linked || []).map(([c, , pg]) => pg && PAGES.some(x => x.id === pg) ? `<a class="pill link" href="#/d/${pg}">${esc(c)}</a>` : `<span class="pill">${esc(c)}</span>`).join("");
+    const used = (d.linked || []).map(([c, , pg]) => pg && BY[pg] ? `<a class="pill link" href="#/d/${pg}">${esc(c)}</a>` : `<span class="pill">${esc(c)}</span>`).join("");
     const highAlert = /high-alert|\bNTI\b/i.test(d.risk || "");
     const SRC_KIND = { "CDC": "CDC guideline", "FDA": "FDA label", "WHO-EML": "WHO", "WHO-GL": "WHO", "NLM": "NLM", "BT-STG": "Bhutan guideline", "BT-NEML": "Bhutan NEML", "UK-SmPC": "UK SmPC", "EMA": "EU (EMA)", "ISMP": "ISMP", "BT-EPI": "Bhutan guideline", "BT-NIS": "Bhutan strategy", "BT-RAB": "Bhutan guideline", "IN-UIP": "India programme", "IN-NRCP": "India guideline", "AAP": "US schedule (AAP)" };
     const host = u => { try { return new URL(u).hostname.replace(/^www./, ""); } catch (e) { return u; } };
@@ -699,31 +825,140 @@
           <h3>Old entry vs primary source</h3>${tbl(["Field", "Old entry", "Primary source", "Verdict", "Action"], d.verify.map(r => [esc(r[0]), esc(r[1]), esc(r[2]), esc(r[3]), esc(r[4])]))}
           <h3>Calculator blocks (JSON)</h3><pre class="fjson">${esc(JSON.stringify(d.calc, null, 2))}</pre></details></section>
     </div>`;
-    $$(".dose-seg button").forEach(b => b.onclick = () => { fdbTab = b.dataset.tab; fdbPage(id); });
+    $$(".dose-seg button").forEach(b => b.onclick = () => { fdbTab = b.dataset.tab; const y = scrollY; fdbPage(id); jump(y); });
     $$("[data-open-pt]").forEach(b => b.onclick = ptPanel);
   }
 
-  /* ---------- router ---------- */
-  let current = "";
+  /* ---------- router ----------
+     Every screen is a history entry with a key (for its scroll position), a depth and the screen it came from, so
+     Back (button, swipe, Android key, or the in-app ‹ button — the only one on an iPad home-screen app) returns to the
+     exact place in the previous chapter. Pop-ups (drug card, image, settings, PDF, patient) are history entries too,
+     so Back closes them first instead of leaving the chapter. */
+  let current = "", navTok = 0, curKey = null, lastHash = null, lastTitle = "", lastDepth = 0;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  let SCR = {}; try { SCR = JSON.parse(sessionStorage.getItem("cdg-scroll") || "{}"); } catch (e) {}
+  addEventListener("scroll", () => { if (curKey && !navBusy) SCR[curKey] = Math.round(scrollY); }, { passive: true });
+  const saveScr = () => { try { const ks = Object.keys(SCR); ks.slice(0, Math.max(0, ks.length - 150)).forEach(k => delete SCR[k]); sessionStorage.setItem("cdg-scroll", JSON.stringify(SCR)); } catch (e) {} };
+  addEventListener("pagehide", saveScr);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveScr(); });
+  let navBusy = false;
+  function restoreScroll(y) {   // twice: once now, once after images above have taken their height
+    navBusy = true; jump(y);
+    requestAnimationFrame(() => { jump(y); setTimeout(() => { if (Math.abs(scrollY - y) > 4 && document.documentElement.scrollHeight > y) jump(y); navBusy = false; }, 250); });
+  }
+  const routeKey = hh => (hh || "").replace(/^#\/?/, "").split("/").slice(0, 2).join("/");
+  function stampEntry() {
+    const st = history.state;
+    if (st && st.k) return st;
+    const from = lastHash != null && routeKey(lastHash) !== routeKey(location.hash) ? { h: lastHash, t: lastTitle } : (st && st.from) || null;
+    const ns = { k: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), d: lastHash != null ? lastDepth + 1 : 0, from };
+    try { history.replaceState(ns, ""); } catch (e) {}
+    return Object.assign({ fresh: true }, ns);
+  }
+  const parentOf = hh => { const [a, b] = routeKey(hh).split("/");
+    if (a === "d" && BY[b]) return "#/spec/" + (isChild(BY[b]) ? "paeds" : BY[b].specs[0]);
+    return a === "fdb" && b ? "#/fdb" : a === "drug" && b ? "#/drugs" : "#/"; };
+  const backBtn = $("#backBtn"), backTxt = $("#backTxt");
+  function goBack(fallback) {
+    const st = history.state;
+    if (st && st.d > 0) history.back();
+    else location.hash = fallback || parentOf(location.hash);
+  }
+  function updateBack(st) {
+    if (!backBtn) return;
+    const home = routeKey(location.hash) === "";
+    backBtn.hidden = home;
+    const par = parentOf(location.hash), ps = par.match(/^#\/spec\/(.+)/);
+    const label = (st && st.from && st.from.t && st.from.t !== "Back" ? st.from.t : "") || ({ "#/": "Home", "#/fdb": "Drugs A–Z", "#/drugs": "Drug library" }[par]) || (ps && SPEC_BY[ps[1]] ? SPEC_BY[ps[1]][1].split(" · ")[0] : "Home");
+    backTxt.textContent = label; backBtn.title = "Back to " + label; backBtn.setAttribute("aria-label", "Back to " + label);
+  }
+  if (backBtn) backBtn.onclick = () => goBack();
+  document.addEventListener("click", e => { const b = e.target.closest("[data-back]"); if (b) { e.preventDefault(); goBack(b.getAttribute("href")); } });
+  const loadingView = () => { view.innerHTML = `<div class="wrap"><div class="loading" role="status"><span class="spin" aria-hidden="true"></span>Opening…</div><div class="skel"><i></i><i></i><i></i><i></i></div></div>`; };
+  const failView = err => { view.innerHTML = `<div class="wrap"><div class="note"><b>This page could not be opened.</b> You may be offline and it has not been saved on this device yet. <button type="button" class="btn" id="retryBtn">Try again</button></div></div>`; $("#retryBtn").onclick = () => route(); console.warn(err); };
   function route() {
+    const tok = ++navTok;
     closeToc(); dock.hidden = !location.hash.startsWith("#/d/");
     if (!location.hash.startsWith("#/d/")) { $("#brandSub").textContent = "Evidence-based · Bhutan & South Asia"; $("#progress").style.width = "0"; }
+    if (history.state && history.state.ov && !openOv()) { ovSkip = true; history.back(); return; }   // a stale pop-up entry: step over it
+    if (curKey && !navBusy) SCR[curKey] = Math.round(scrollY);   // where the reader was on the screen being left
+    const st = stampEntry(), y = st.fresh ? null : SCR[st.k];
+    curKey = st.k; lastDepth = st.d || 0;
+    updateBack(st);
     const h = location.hash.replace(/^#\/?/, "");
     const [a, b, c] = h.split("/");
+    const finish = () => {
+      lastHash = location.hash; lastTitle = a ? document.title.split(" · ")[0] : "Home";
+      const fr = st.from;   // "‹ Back to <chapter>" on a drug page opened from a chapter
+      if (fr && /^#\/d\//.test(fr.h) && a !== "d") { const cr = $(".crumb", view); if (cr) cr.insertAdjacentHTML("beforebegin", `<a class="back-chip no-print" href="${esc(fr.h)}" data-back>‹ Back to ${esc(fr.t)}</a>`); }
+      firstDone();
+    };
+    const show = (need, render, top = true) => {
+      const t = setTimeout(() => { if (tok === navTok) loadingView(); }, 160);
+      Promise.resolve(need).then(() => {
+        clearTimeout(t); if (tok !== navTok) return;
+        render();
+        if (top) { if (y != null) restoreScroll(y); else jump(0); }
+        view.classList.remove("fade-in"); void view.offsetWidth; view.classList.add("fade-in");
+        finish();
+      }, err => { clearTimeout(t); if (tok === navTok) failView(err); });
+    };
     if (a === "d" && b) {
-      if (current === b && c) { const t = document.getElementById(c); if (t) { t.scrollIntoView({ behavior: "smooth", block: "start" }); return; } }
-      current = b; page(b, c);
-      view.classList.remove("fade-in"); void view.offsetWidth; view.classList.add("fade-in");
-    } else if (a === "drugs") { current = ""; drugList(); scrollTo(0, 0); }
-    else if (a === "drug" && b) { current = ""; drugPage(b); scrollTo(0, 0); }
-    else if (a === "spec" && b) { current = ""; spec(b); scrollTo(0, 0); }
-    else if (a === "calcs") { current = ""; calcsPage(); scrollTo(0, 0); }
-    else if (a === "fdb") { current = ""; b ? fdbPage(decodeURIComponent(b)) : fdbIndex(); scrollTo(0, 0); }
-    else if (a === "az") { current = ""; az(); scrollTo(0, 0); }
-    else if (a === "opd") { current = ""; OPD.render(view); scrollTo(0, 0); }
-    else { current = ""; home(); scrollTo(0, 0); }
+      if (current === b && c && st.fresh) { const t = document.getElementById(c); if (t) { t.scrollIntoView({ behavior: "smooth", block: "start" }); if (t.tagName === "DETAILS") t.open = true; finish(); return; } }
+      show(ensurePage(b), () => { current = b; page(b, c, y); }, false);
+    } else if (a === "drugs") { current = ""; show(ensureCore(), drugList); }
+    else if (a === "drug" && b) { current = ""; show(ensureUses(), () => drugPage(b)); }   // ensureUses: the "chapters" buttons need catalog-uses.js
+    else if (a === "spec" && b) { current = ""; show(null, () => spec(b)); }
+    else if (a === "calcs") { current = ""; show(ensureUses(), calcsPage); }
+    else if (a === "fdb") { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? ensureFdb(id) : (NEWFDB.length ? ensureFdb(null) : null), () => id ? fdbPage(id) : fdbIndex()); }
+    else if (a === "az") { current = ""; show(null, az); }
+    else if (a === "opd" && window.OPD) { current = ""; show(ensureCore(), () => OPD.render(view)); }
+    else { current = ""; show(null, home); }
   }
   addEventListener("hashchange", () => { resEl.hidden = true; qEl.blur(); route(); });
+
+  /* ---------- pop-ups as history entries ---------- */
+  const OV_IDS = new Set(["sheetWrap", "lightbox", "prefsWrap", "pdfWrap", "ptWrap"]);
+  let ovEl = null, ovSkip = false, pendingHash = null;
+  const openOv = () => ovEl && !ovEl.hidden ? ovEl : null;
+  const closeOvEl = t => { const x = t.querySelector("[data-close],[data-close-lb],[data-close-prefs],[data-close-pdf],[data-close-pt]"); if (x) x.click(); if (!t.hidden) t.hidden = true; document.body.style.overflow = ""; };
+  new MutationObserver(recs => recs.forEach(r => {
+    const t = r.target; if (!OV_IDS.has(t.id)) return;
+    if (!t.hidden && ovEl !== t) {
+      if (ovEl && !ovEl.hidden) return;   // one pop-up at a time in history
+      ovEl = t; try { history.pushState(Object.assign({}, history.state, { ov: t.id }), ""); } catch (e) {}
+    } else if (t.hidden && ovEl === t) {
+      ovEl = null;
+      if (history.state && history.state.ov === t.id) { ovSkip = true; history.back(); }
+      else if (pendingHash) { const h = pendingHash; pendingHash = null; location.hash = h; }
+    }
+  })).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["hidden"] });
+  addEventListener("popstate", () => {
+    if (ovSkip) { ovSkip = false; if (pendingHash) { const h = pendingHash; pendingHash = null; location.hash = h; } return; }
+    if (ovEl && !ovEl.hidden && !(history.state && history.state.ov === ovEl.id)) { const t = ovEl; ovEl = null; closeOvEl(t); }
+  });
+  // a link inside a pop-up: close the pop-up's history entry first, then go
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#/"]'); const o = openOv();
+    if (!a || !o || !o.contains(a) || e.defaultPrevented) return;
+    e.preventDefault(); pendingHash = a.getAttribute("href");
+    setTimeout(() => { if (openOv()) closeOvEl(openOv()); else if (pendingHash && !ovSkip) { const h = pendingHash; pendingHash = null; location.hash = h; } }, 0);
+  }, true);
+
+  if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if ($("#updToast")) return;
+    document.body.insertAdjacentHTML("beforeend", `<div class="upd-toast" id="updToast" role="status">A new version of the guide is ready. <button type="button" class="btn primary" onclick="location.reload()">Update</button></div>`);
+  });
+  /* ---------- after the first screen: warm up quietly ---------- */
+  let warmed = false;
+  function firstDone() {
+    if (warmed) return; warmed = true;
+    const idle = fn => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 900));
+    idle(() => ensureCore().catch(() => {}));
+    // offline copy of every chapter and monograph, fetched by the service worker in the background (not run)
+    setTimeout(() => { const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+      if (sw && LZ.length && !(navigator.connection && navigator.connection.saveData)) sw.postMessage({ type: "precache", urls: [...LZ, withV("js/catalog-uses.js"), withV("js/search-text.js"), ...PDF_LIBS.map(withV)] }); }, 6000);
+  }
 
   const tt = $("#toTop");
   addEventListener("scroll", () => { tt.hidden = scrollY < 600; }, { passive: true });
