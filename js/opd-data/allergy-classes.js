@@ -121,5 +121,13 @@ OPD_DATA.add("allergyClasses", {
   "warns": ["artemisinin-severe"],
   "warnText": "Artemisinin allergy: check what the reaction was before giving artesunate, and discuss with the referral physician.",
   "sources": ["neml2025", "malaria2024"]
+ },
+ "aminoglycoside": {
+  "label": "Aminoglycoside",
+  "words": ["aminoglycoside", "gentamicin", "gentamycin", "amikacin", "streptomycin", "tobramycin", "kanamycin"],
+  "hides": ["aminoglycoside"],
+  "warns": [],
+  "warnText": "",
+  "sources": ["neml2025"]
  }
 });

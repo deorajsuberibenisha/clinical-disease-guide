@@ -42,5 +42,9 @@ OPD_DATA.add("sources", {
  "murtagh-ch20": {
   "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 20: Infections of the central nervous system."
  },
- "guide": {"cite": "Clinical Disease Guide (this site): the chapter linked from each item."}
+ "guide": {"cite": "Clinical Disease Guide (this site): the chapter linked from each item."},
+ "murtagh-ch32": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 32: Cough."},
+ "tb2024": {
+  "cite": "Ministry of Health, Bhutan. Integrated National Guidelines for Management of Tuberculosis, 2024 (as cited in this guide's TB chapter)."
+ }
 });

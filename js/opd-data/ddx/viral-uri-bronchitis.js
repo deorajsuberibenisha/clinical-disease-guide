@@ -1,0 +1,63 @@
+OPD_DATA.add("ddx", {
+ "viral-uri-bronchitis": {
+  "name": "Viral upper respiratory infection or acute bronchitis",
+  "page": "bronchitis-adult",
+  "ask": [
+   "Started with a cold: runny nose, sore throat, sneezing?",
+   "Cough for under 3 weeks, and getting better?",
+   "Sputum clear or yellow, with mild or no fever?",
+   "Breathless, chest pain on breathing, or high fever? These point to pneumonia instead."
+  ],
+  "exam": ["mouth-ears", "nodes", "chest"],
+  "tests": [
+   {
+    "test": "cxr",
+    "supports": "Normal. Needed only if there are chest signs or the cough is not settling",
+    "against": "Consolidation means pneumonia"
+   }
+  ],
+  "treatment": [
+   {
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 500mg tablet",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
+    },
+    "note": "With fluids, steam and honey. Antibiotics do not help acute bronchitis (Murtagh; this guide's bronchitis chapter), and the cough can last 3 weeks. STG 2024 keeps antibiotics for moderate and severe cases.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "neml2025", "guide", "murtagh-ch32"]
+   },
+   {
+    "formulary": "SALBUTAMOL",
+    "formulation": "Salbutamol 100µg inhaler (200 actuations)",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "2 puffs (100 µg each) up to 4 times a day for a few days", "calc": null},
+    "note": "Only if wheezing.",
+    "link": "#/drug/salbutamol_reliever",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "murtagh-ch32"]
+   },
+   {
+    "formulary": "CODEINE PHOSPHATE",
+    "formulation": "Codeine phosphate 15mg tablet",
+    "classes": [],
+    "role": "avoid",
+    "dose": {"text": "Do not give for cough", "calc": null},
+    "note": "Codeine and over-the-counter cough medicines have little or no evidence of benefit, and codeine causes dependence. Honey is safe and has some evidence.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "murtagh-ch32"]
+   }
+  ],
+  "noFirstLineVerdict": null,
+  "sources": ["stg2024", "guide", "murtagh-ch32"]
+ }
+});

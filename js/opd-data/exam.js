@@ -64,5 +64,29 @@ OPD_DATA.add("exam", {
   "order": 80,
   "normal": "No calf tenderness",
   "placeholder": "e.g. marked bilateral calf tenderness"
+ },
+ "hands": {
+  "label": "Hands",
+  "order": 15,
+  "normal": "No clubbing, no cyanosis, no nicotine staining",
+  "placeholder": "e.g. finger clubbing, central cyanosis"
+ },
+ "nose-sinuses": {
+  "label": "Nose and sinuses",
+  "order": 44,
+  "normal": "Nasal lining normal, no discharge or polyps, no sinus tenderness, no mucus at the back of the throat",
+  "placeholder": "e.g. pale swollen turbinates, mucus at the back of the throat, maxillary tenderness"
+ },
+ "pef": {
+  "label": "Peak expiratory flow",
+  "order": 52,
+  "normal": "Normal for age and height",
+  "placeholder": "e.g. 220 L/min (best 450, 49%)"
+ },
+ "jvp-legs": {
+  "label": "JVP and legs",
+  "order": 57,
+  "normal": "JVP not raised, no ankle oedema, calves soft and non-tender",
+  "placeholder": "e.g. JVP raised 5 cm, pitting oedema to mid-shin"
  }
 });

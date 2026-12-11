@@ -217,7 +217,8 @@
             hit = x === y || (j === last && (x === y + "s" || x === y + "es"));
           }
           if (!hit) continue;
-          if (w.slice(Math.max(0, i - 3), i).some(x => NEG.has(x))) sawNeg = true;
+          // "non" negates only the word right after it: "non-smoker" is negated, "non-blanching rash" is still a rash
+          if (w.slice(Math.max(0, i - 3), i).some(x => NEG.has(x)) || w[i - 1] === "non") sawNeg = true;
           else return "yes";
         }
       }

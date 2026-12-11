@@ -100,8 +100,29 @@ OPD_DATA.add("tests", {
  "hiv-rapid": {
   "name": "HIV rapid test",
   "levels": {"PHC": true, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
-  "where": "HSS 2019, Public health laboratory services, row 3.6, p. 14",
+  "where": "HSS 2019, Public health laboratory services, row 3.6, p. 15",
   "note": "The clinical laboratory table (row 5.8, p. 12) lists the combined HIV, HBV and HCV rapid tests from THC upwards.",
+  "sources": ["hss2019"]
+ },
+ "sputum-afb": {
+  "name": "Sputum smear for AFB (two samples)",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 5.3, p. 12",
+  "note": "The national TB guideline 2024 makes Xpert the first test. Where there is no GeneXpert, do two smears and send sputum to the nearest GeneXpert site.",
+  "sources": ["hss2019", "tb2024"]
+ },
+ "xpert": {
+  "name": "Xpert MTB/RIF on sputum (GeneXpert)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Public health laboratory services, row 6.4 (screening for MDR-TB by molecular technique), p. 15",
+  "note": "GeneXpert sites may have changed since 2019. Ship sputum within 48 hours.",
+  "sources": ["hss2019", "tb2024"]
+ },
+ "ecg": {
+  "name": "ECG",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 11.6 (electrocardiogram), p. 5",
+  "note": "",
   "sources": ["hss2019"]
  }
 });

@@ -74,6 +74,7 @@ test("negation stops at clause", () => { eq(OPD.clueState("No cough. Rash on arm
 test("positive wins", () => eq(OPD.clueState("rash yesterday, no rash today", ["rash"]), "yes"));
 test("plural keyword", () => eq(OPD.clueState("rashes on legs", ["rash"]), "yes"));
 test("not mentioned", () => eq(OPD.clueState("fever 5 days", ["rash"]), null));
+test("clue: a 'non-' prefix negates", () => { eq(OPD.clueState("Non-smoker", ["smoker"]), "no"); eq(OPD.clueState("non productive cough", ["productive cough"]), "no"); eq(OPD.clueState("smoker, 20 pack-years", ["smoker"]), "yes"); eq(OPD.clueState("non-blanching rash on the legs", ["rash"]), "yes"); eq(OPD.clueState("non tender lymph node", ["lymph node"]), "yes"); });
 test("multi-word keyword", () => eq(OPD.clueState("does field work daily", ["paddy", "field work"]), "yes"));
 test("negator far away does not count", () => eq(OPD.clueState("no cough for many days with rash", ["rash"]), "yes"));
 test("long pasted history stays fast", () => { const t = "fever with chills, no rash. ".repeat(750); const s = performance.now(); OPD.clueState(t, ["rash", "eschar", "jaundice"]); ok(performance.now() - s < 50, "took too long"); });
@@ -151,6 +152,22 @@ test("every fever medicine resolves in NEML", () => eq(OPD.treatmentFor(OPD.asse
 test("ibuprofen is an avoid option under dengue", () => ok(window.OPD_DATA.ddx.dengue.treatment.some(o => o.formulary === "IBUPROFEN" && o.role === "avoid")));
 test("'temperature' matches fever", () => eq(OPD.matchComplaint("temperature", window.OPD_DATA.presentations).id, "fever"));
 test("fever carries Murtagh's diagnostic strategy", () => { const t = OPD.assemble(["fever"], window.OPD_DATA).approach.map(b => b.title); ["Probability diagnosis", "Serious, not to be missed", "Pitfalls (often missed)"].forEach(x => ok(t.includes(x), x)); });
+
+/* ---------- cough content ---------- */
+const coughT = (ids, fac, c) => OPD.treatmentFor(ids, window.OPD_DATA, window.FORMULARY, fac, ctx(c || {}), null);
+const coughOpt = (T, k) => T.groups[0].options.find(o => o.option.formulary === k);
+test("cough content assembles with nothing missing", () => { const a = OPD.assemble(["cough"], window.OPD_DATA); eq(a.missing, []); eq(a.redFlags.length, 9); eq(a.ddx.length, 9); });
+test("every cough medicine resolves in NEML", () => eq(coughT(OPD.assemble(["cough"], window.OPD_DATA).ddx.map(d => d.id), "NRH").missing, []));
+test("cough complaints match", () => { const P = window.OPD_DATA.presentations; ["cough", "dry cough", "productive cough", "coughing"].forEach(t => eq(OPD.matchComplaint(t, P).id, "cough", t)); eq(OPD.matchComplaint("coughing blood", P).id, "cough"); eq(OPD.matchComplaint("haemoptysis", P), { status: "covered", id: "cough", title: "Cough" }); });
+test("cough carries Murtagh's diagnostic strategy", () => { const t = OPD.assemble(["cough"], window.OPD_DATA).approach.map(b => b.title); ["Probability diagnosis", "Serious, not to be missed", "Pitfalls (often missed)"].forEach(x => ok(t.includes(x), x)); });
+test("content: cough for 2 weeks asks for Xpert and a chest X-ray", () => { const f = window.OPD_DATA.presentations.cough.redFlags.find(x => x.id === "tb-symptoms"); ok(/2 weeks/.test(f.text) && /Xpert/.test(f.action) && /chest X-ray/.test(f.action), f.action); });
+test("content: fever with cough shows the breathing flag once", () => eq(OPD.assemble(["fever", "cough"], window.OPD_DATA).redFlags.filter(f => f.id === "breathing").length, 1));
+test("content: PHC stocks a first-line antibiotic for pneumonia", () => ok(coughT(["pneumonia"], "PHC").groups[0].options.some(o => o.option.role === "first-line" && o.avail.here)));
+test("content: pregnancy hides losartan, gentamicin and co-trimoxazole", () => { const preg = { pregnant: true }; eq(coughOpt(coughT(["ace-inhibitor-cough"], "NRH", preg), "LOSARTAN").safety.status, "hide"); const T = coughT(["pneumonia"], "NRH", preg); eq(coughOpt(T, "GENTAMICIN").safety.status, "hide"); eq(coughOpt(T, "SULFAMETHOXAZOLE + TRIMETHOPRIM (Co-trimoxazole)").safety.status, "hide"); });
+test("content: gentamicin allergy hides gentamicin", () => eq(coughOpt(coughT(["pneumonia"], "NRH", { allergy: "gentamicin: deafness" }), "GENTAMICIN").safety.status, "hide"));
+test("content: a fluoroquinolone is an avoid option while TB is possible", () => ok(window.OPD_DATA.ddx["pulmonary-tb"].treatment.some(o => o.formulary === "CIPROFLOXACIN" && o.role === "avoid")));
+test("content: enalapril in the drug history lights the ACE-inhibitor clue", () => { const d = window.OPD_DATA.presentations.cough.ddx.find(x => x.id === "ace-inhibitor-cough"); ok(d.clues.some(c => OPD.clueState("Enalapril 5 mg once daily", c.keywords) === "yes")); });
+test("content: TB tests follow HSS 2019", () => { const T = window.OPD_DATA.tests; eq([T.xpert.levels.H2, T.xpert.levels.H3, T["sputum-afb"].levels.THC, T["sputum-afb"].levels.PHC, T.ecg.levels.H2, T.ecg.levels.H3], [true, false, true, false, true, false]); });
 
 /* ---------- Task 10a: screen, part 1 ---------- */
 function uiFixture() {
