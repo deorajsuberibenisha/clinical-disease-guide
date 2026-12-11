@@ -201,6 +201,34 @@ OPD_DATA.add("presentations", {
       "keywords": ["purpura", "purpuric", "petechiae", "non blanching"]
      }
     ]
+   },
+   {
+    "id": "pneumonia",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Cough or breathlessness",
+      "keywords": ["cough", "sputum", "breathless", "breathlessness", "shortness of breath"]
+     },
+     {
+      "text": "Pain on breathing",
+      "keywords": ["pleuritic", "chest pain", "pain on breathing"]
+     }
+    ]
+   },
+   {
+    "id": "pulmonary-tb",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever or cough for 2 weeks or more",
+      "keywords": ["2 weeks", "two weeks", "3 weeks", "three weeks", "1 month", "one month", "2 months"]
+     },
+     {
+      "text": "Night sweats or weight loss",
+      "keywords": ["night sweat", "weight loss", "lost weight", "losing weight"]
+     }
+    ]
    }
   ],
   "extraExam": ["general", "mouth-ears", "chest", "heart", "abdomen"],
@@ -295,7 +323,7 @@ OPD_DATA.add("presentations", {
     "sources": ["murtagh-ch42"]
    }
   ],
-  "alsoConsider": "Also consider: urinary tract infection or pyelonephritis (check the urine), pneumonia, influenza or COVID-19, hepatitis A or E, tuberculosis, an abscess (liver, dental, pelvic), infective endocarditis, HIV seroconversion, and drug fever.",
+  "alsoConsider": "Also consider: urinary tract infection or pyelonephritis (check the urine), influenza or COVID-19, hepatitis A or E, an abscess (liver, dental, pelvic), infective endocarditis, HIV seroconversion, and drug fever.",
   "sources": ["stg2024", "malaria2024", "dengue2020", "zoonoses2025", "murtagh-ch42", "murtagh-ch128"],
   "updated": "2026-12-10",
   "review": "2027-12-10"

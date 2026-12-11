@@ -87,7 +87,7 @@ OPD_DATA.add("ddx", {
     "sources": ["guide"]
    }
   ],
-  "noFirstLineVerdict": null,
+  "noFirstLineVerdict": "TB medicines are not stocked here: they come through the national TB programme. Collect sputum (and send it for Xpert), test for HIV, and refer to start treatment.",
   "sources": ["tb2024", "stg2024", "guide", "murtagh-ch32"]
  }
 });
