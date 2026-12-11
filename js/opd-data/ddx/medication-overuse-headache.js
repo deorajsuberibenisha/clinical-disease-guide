@@ -17,8 +17,8 @@ OPD_DATA.add("ddx", {
     "classes": ["analgesic"],
     "role": "avoid",
     "dose": {
-     "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
-     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
+     "text": "Stop it if taken on 15 or more days a month: no painkillers for headache for at least a month",
+     "calc": null
     },
     "note": "Stop all the overused painkillers for at least a month. Warn that the headache gets worse for a while before it improves, and review after 4 to 8 weeks (this guide's headache chapter). Refer if an opioid is being overused or stopping has failed.",
     "link": "#/drug/paracetamol",
@@ -47,7 +47,7 @@ OPD_DATA.add("ddx", {
      "text": "To prevent the underlying headache while painkillers are stopped: 12.5 mg (half a tablet) at night, increased slowly to 25 to 75 mg",
      "calc": null
     },
-    "note": "Stocked from DH. Drowsiness and a dry mouth are common; it is dangerous in overdose, so ask about mood and give small supplies (this guide's headache chapter).",
+    "note": "Stocked from DH. Not after a recent heart attack, or with an irregular heart rhythm, heart block, mania or severe liver disease; best avoided in older people (falls, confusion). Drowsiness and a dry mouth are common; it is dangerous in overdose, so ask about mood and give small supplies (this guide's amitriptyline card and headache chapter).",
     "link": "#/drug/amitriptyline",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],

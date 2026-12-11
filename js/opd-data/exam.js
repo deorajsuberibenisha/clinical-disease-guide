@@ -26,7 +26,7 @@ OPD_DATA.add("exam", {
  "eyes": {
   "label": "Eyes",
   "order": 40,
-  "normal": "Not red; no conjunctival suffusion or icterus; pupils equal and reacting to light; visual acuity normal",
+  "normal": "Not red; no conjunctival suffusion or icterus; pupils equal and reacting to light",
   "placeholder": "e.g. conjunctival suffusion without discharge; right eye red, cornea hazy, pupil mid-dilated and sluggish"
  },
  "mouth-ears": {
@@ -102,9 +102,9 @@ OPD_DATA.add("exam", {
   "placeholder": "e.g. left temporal artery thick and tender with a weak pulse; tender over the right C2 joint"
  },
  "fundi": {
-  "label": "Fundi",
+  "label": "Vision and fundi",
   "order": 41,
-  "normal": "Optic disc margins sharp; no papilloedema, haemorrhages or exudates",
-  "placeholder": "e.g. both discs swollen with blurred margins; flame haemorrhages"
+  "normal": "Visual acuity normal; optic disc margins sharp; no papilloedema, haemorrhages or exudates",
+  "placeholder": "e.g. acuity 6/18 right, 6/6 left; both discs swollen with blurred margins; flame haemorrhages"
  }
 });

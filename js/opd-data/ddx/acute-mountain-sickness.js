@@ -51,10 +51,10 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "8 mg (2 mL) IM or IV once, then 4 mg (1 mL) every 6 hours, for cerebral oedema or severe mountain sickness",
+     "text": "Severe mountain sickness: 4 mg (1 mL) IM or IV every 6 hours. Cerebral oedema: 8 mg (2 mL) once, then 4 mg every 6 hours",
      "calc": null
     },
-    "note": "With immediate descent and oxygen (STG 2024). Tablets are stocked only at NRH and RRH.",
+    "note": "With descent and oxygen (STG 2024; this guide's altitude chapter). Tablets are stocked only at NRH and RRH.",
     "link": "#/drug/dexamethasone",
     "avoidIn": {
      "pregnancy": null,

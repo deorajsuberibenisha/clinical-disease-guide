@@ -21,7 +21,7 @@ OPD_DATA.add("ddx", {
      "text": "100% oxygen at 12 to 15 L/min through a non-rebreather mask, sitting up, for 15 to 20 minutes",
      "calc": null
     },
-    "note": "Stops most attacks within 15 minutes; every health centre has oxygen (this guide's cluster headache chapter). Injected or nasal sumatriptan also works but is not on the NEML 2025.",
+    "note": "Stops most attacks within 15 minutes (this guide's cluster headache chapter), and oxygen is on the NEML down to PHC. Injected or nasal sumatriptan also works but is not on the NEML 2025.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -33,7 +33,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "To bridge a bout while prevention starts: 50 mg (2½ tablets) once daily for 10 days, then reduce over 3 weeks",
+     "text": "To bridge a bout while prevention starts: 50 mg (two 20 mg and two 5 mg tablets) once daily for 10 days, then reduce over 3 weeks",
      "calc": null
     },
     "note": "Short course only; check the glucose in diabetes. Stocked from DH.",
@@ -48,10 +48,10 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "Prevention during a bout, started by a specialist: 160 mg a day in divided doses (4 tablets), up to 320 mg, with an ECG before each increase",
+     "text": "Prevention during a bout, started by a specialist: 240 to 960 mg a day, every 6 to 8 hours (NEMF), starting low (for example 80 mg, 2 tablets, every 8 hours) with an ECG before each increase",
      "calc": null
     },
-    "note": "The first-choice preventive (this guide's chapter; dose from Murtagh). Not with heart block, a slow pulse or heart failure (NEMF). Stocked at NRH and RRH.",
+    "note": "The first-choice preventive (this guide's chapter). Not with heart block, a slow pulse or heart failure (NEMF). Stocked at NRH and RRH.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -68,7 +68,7 @@ OPD_DATA.add("ddx", {
     "avoidIn": {
      "pregnancy": {
       "action": "warn",
-      "text": "Ibuprofen: not in the third trimester (this guide's card; NEMF category C). Paracetamol is the safer choice in pregnancy."
+      "text": "Ibuprofen: not in the third trimester (this guide's card; NEMF category C), and the guide's headache chapter advises against regular NSAIDs after 20 weeks. Paracetamol is the safer choice in pregnancy."
      },
      "breastfeeding": null,
      "minAgeY": null

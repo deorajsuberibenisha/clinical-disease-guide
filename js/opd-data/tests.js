@@ -150,8 +150,8 @@ OPD_DATA.add("tests", {
   "name": "CT scan of the head",
   "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
   "where": "HSS 2019, General services, row 18.5 (CT plain and contrast), p. 8",
-  "note": "MRI is at NRH only (row 18.6).",
-  "sources": ["hss2019"]
+  "note": "MRI is at NRH only (row 18.6). Some district hospitals now have CT (this guide's stroke chapter): check locally.",
+  "sources": ["hss2019", "guide"]
  },
  "iop": {
   "name": "Eye pressure (tonometry)",

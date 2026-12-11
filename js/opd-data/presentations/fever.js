@@ -24,8 +24,8 @@ OPD_DATA.add("presentations", {
    {
     "id": "altered-consciousness",
     "text": "Confusion, drowsiness, fits or neck stiffness",
-    "detail": "With fever: meningitis, encephalitis or cerebral malaria. Without fever: also a bleed, a stroke, a tumour or carbon monoxide.",
-    "action": "Check the RBS. With fever, do a malaria RDT and give ceftriaxone 2 g IV now, adding dexamethasone unless the RDT is positive (steroids harm cerebral malaria). Refer urgently; without fever, for a CT scan.",
+    "detail": "With fever: meningitis, encephalitis or cerebral malaria. Without fever, meningitis is still possible (paracetamol can hide a fever); also a bleed, a stroke, a tumour or carbon monoxide.",
+    "action": "Check the RBS. If meningitis is possible (any fever, or neck stiffness or confusion without a thunderclap start), give ceftriaxone 2 g IV now. Where there is fever, do a malaria RDT first; add dexamethasone unless the RDT is positive (steroids harm cerebral malaria). Refer urgently; for a CT scan if the start was sudden, or with focal signs or papilloedema.",
     "page": "meningitis-adult",
     "sources": ["stg2024", "who-meningitis2025", "malaria2024", "guide"]
    },

@@ -3,7 +3,7 @@ OPD_DATA.add("ddx", {
   "name": "Subarachnoid haemorrhage",
   "page": "sah-adult",
   "ask": [
-   "How fast did it start: seconds or minutes from the first pain to the worst? Peaking within about a minute is a thunderclap.",
+   "How fast did it start: seconds or minutes from the first pain to the worst? Peaking within 5 minutes (most within a minute) is a thunderclap.",
    "The worst headache ever, often at the back of the head and then all over, with neck pain or stiffness?",
    "Collapse, a fit, vomiting or confusion at the start?",
    "Started on exertion, straining or during sex? It still needs a scan.",
@@ -71,7 +71,7 @@ OPD_DATA.add("ddx", {
     "avoidIn": {
      "pregnancy": {
       "action": "warn",
-      "text": "Ibuprofen: not in the third trimester (this guide's card; NEMF category C). Paracetamol is the safer choice in pregnancy."
+      "text": "Ibuprofen: not in the third trimester (this guide's card; NEMF category C), and the guide's headache chapter advises against regular NSAIDs after 20 weeks. Paracetamol is the safer choice in pregnancy."
      },
      "breastfeeding": null,
      "minAgeY": null

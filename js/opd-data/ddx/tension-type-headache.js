@@ -39,12 +39,12 @@ OPD_DATA.add("ddx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {"text": "400 mg (1 tablet) three times daily after food, when needed", "calc": null},
-    "note": "Not with a stomach ulcer or bleeding, heart failure, or asthma made worse by aspirin (this guide's ibuprofen card).",
+    "note": "Not with a stomach ulcer or bleeding, heart failure, or asthma made worse by NSAIDs (this guide's ibuprofen card); avoid with heart disease, a past stroke, uncontrolled BP or poor leg circulation (NEMF).",
     "link": "#/drug/ibuprofen",
     "avoidIn": {
      "pregnancy": {
       "action": "warn",
-      "text": "Ibuprofen: not in the third trimester (this guide's card; NEMF category C). Paracetamol is the safer choice in pregnancy."
+      "text": "Ibuprofen: not in the third trimester (this guide's card; NEMF category C), and the guide's headache chapter advises against regular NSAIDs after 20 weeks. Paracetamol is the safer choice in pregnancy."
      },
      "breastfeeding": null,
      "minAgeY": null
@@ -97,7 +97,7 @@ OPD_DATA.add("ddx", {
      "text": "For chronic tension-type headache (15 or more days a month): 12.5 mg (half a tablet) at night, increased slowly to 25 to 75 mg",
      "calc": null
     },
-    "note": "Stocked from DH. Drowsiness and a dry mouth are common; it is dangerous in overdose, so ask about mood and give small supplies (this guide's headache chapter).",
+    "note": "Stocked from DH. Not after a recent heart attack, or with an irregular heart rhythm, heart block, mania or severe liver disease; best avoided in older people (falls, confusion). Drowsiness and a dry mouth are common; it is dangerous in overdose, so ask about mood and give small supplies (this guide's amitriptyline card and headache chapter).",
     "link": "#/drug/amitriptyline",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],

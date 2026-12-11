@@ -6,7 +6,7 @@ OPD_DATA.add("ddx", {
    "Often one-sided and throbbing, moderate to severe, worse with activity, lasting 4 to 72 hours?",
    "Nausea or vomiting, or dislike of light and noise during attacks?",
    "An aura first: flashing lights, zigzag lines, a blind spot or tingling that spreads over 5 to 60 minutes?",
-   "Family history; triggers such as stress, missed meals, poor or too much sleep, periods, red wine, chocolate or cheese (STG 2024)?",
+   "Family history? Triggers: the STG 2024 lists red wine, chocolate, some cheeses, missed meals, irregular sleep and glare or flashing lights; stress and periods are common too.",
    "How many headache days a month, and on how many days are painkillers taken? 10 or more points to overuse headache.",
    "Migraine with aura and on the combined pill? Advise another contraceptive (stroke risk)."
   ],
@@ -22,12 +22,12 @@ OPD_DATA.add("ddx", {
      "text": "400 mg (1 tablet) at the first sign of an attack (aura or headache), with metoclopramide; repeat after 8 hours if needed",
      "calc": null
     },
-    "note": "The STG 2024 attack treatment. Take it early, and rest in a dark, quiet room. Not with a stomach ulcer or asthma made worse by NSAIDs.",
+    "note": "The STG 2024 attack treatment. Take it early, and rest in a dark, quiet room. Not with a stomach ulcer or bleeding, heart failure, or asthma made worse by NSAIDs (this guide's ibuprofen card); avoid with heart disease, a past stroke, uncontrolled BP or poor leg circulation (NEMF).",
     "link": "#/drug/ibuprofen",
     "avoidIn": {
      "pregnancy": {
       "action": "warn",
-      "text": "Ibuprofen: not in the third trimester (this guide's card; NEMF category C). Paracetamol is the safer choice in pregnancy."
+      "text": "Ibuprofen: not in the third trimester (this guide's card; NEMF category C), and the guide's headache chapter advises against regular NSAIDs after 20 weeks. Paracetamol is the safer choice in pregnancy."
      },
      "breastfeeding": null,
      "minAgeY": null
@@ -125,7 +125,7 @@ OPD_DATA.add("ddx", {
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Ergotamine: contraindicated in pregnancy (NEMF category X)."},
      "breastfeeding": {"action": "hide", "text": "Ergotamine: contraindicated in breastfeeding (NEMF)."},
-     "minAgeY": null
+     "minAgeY": 18
     },
     "renal": [
      {"belowCrcl": 60, "action": "warn", "text": "NEMF: avoid ergotamine in kidney impairment."},
@@ -168,10 +168,13 @@ OPD_DATA.add("ddx", {
     "classes": ["nsaid"],
     "role": "severe",
     "dose": {"text": "75 mg (3 mL) deep IM once, with metoclopramide", "calc": null},
-    "note": "An injected NSAID (this guide's headache chapter); deep IM into the buttock, at most 2 days (NEMF). Not with asthma made worse by NSAIDs, a stomach ulcer or bleeding, or any suspicion of a bleed in the brain (NEMF).",
+    "note": "An injected NSAID (this guide's headache chapter); deep IM into the buttock, at most 2 days (NEMF). Not with any history of asthma, heart failure, heart disease or a past stroke, a stomach ulcer or bleeding, or any suspicion of a bleed in the brain (NEMF; this guide's diclofenac card).",
     "link": "#/drug/diclofenac",
     "avoidIn": {
-     "pregnancy": {"action": "warn", "text": "Diclofenac: NEMF category C; avoid in the third trimester."},
+     "pregnancy": {
+      "action": "warn",
+      "text": "Diclofenac: avoid in pregnancy, especially from 20 weeks (this guide's diclofenac card; NEMF category C)."
+     },
      "breastfeeding": null,
      "minAgeY": null
     },
@@ -195,7 +198,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "For prevention: 40 mg (1 tablet) twice daily, increased every 3 to 4 weeks up to 160 to 240 mg a day in 2 or 3 doses; stop if no better 6 weeks after the full dose",
+     "text": "For prevention: 40 mg (1 tablet) twice daily, increased every 3 to 4 weeks as needed up to 160 to 240 mg a day in divided doses; stop if no better after 6 weeks at the full dose",
      "calc": null
     },
     "note": "For frequent or disabling attacks (as a rule, 2 or more bad attacks a month). Not with asthma, heart block or a slow pulse. Ask about mood: it is dangerous in overdose (this guide's headache chapter). Stocked from DH.",
@@ -210,7 +213,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "For prevention: 12.5 mg (half a tablet) at night, increased slowly to 25 to 75 mg", "calc": null},
-    "note": "The STG 2024 alternative to propranolol; useful with poor sleep or tension-type headache too. Stocked from DH. Drowsiness and a dry mouth are common; it is dangerous in overdose, so ask about mood and give small supplies (this guide's headache chapter).",
+    "note": "The STG 2024 alternative to propranolol; useful with poor sleep or tension-type headache too. Stocked from DH. Not after a recent heart attack, or with an irregular heart rhythm, heart block, mania or severe liver disease; best avoided in older people (falls, confusion). Drowsiness and a dry mouth are common; it is dangerous in overdose, so ask about mood and give small supplies (this guide's amitriptyline card and headache chapter).",
     "link": "#/drug/amitriptyline",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],

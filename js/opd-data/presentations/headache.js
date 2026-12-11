@@ -5,8 +5,11 @@ OPD_DATA.add("presentations", {
    "headaches",
    "head ache",
    "head pain",
+   "headpain",
+   "head paining",
    "pain in the head",
    "pain in head",
+   "pain over the head",
    "migraine",
    "migraines",
    "cephalgia"
@@ -14,6 +17,7 @@ OPD_DATA.add("presentations", {
   "alsoCovers": [
    "heavy head",
    "heaviness of head",
+   "heaviness of the head",
    "heaviness in the head",
    "head heaviness",
    "sinus pain",
@@ -27,7 +31,7 @@ OPD_DATA.add("presentations", {
   "redFlags": [
    {
     "id": "thunderclap",
-    "text": "A sudden severe headache that reaches its worst within about a minute (thunderclap), or 'the worst headache ever'; with or without collapse, vomiting or neck stiffness",
+    "text": "A sudden severe headache that reaches its worst within 5 minutes, most within a minute (thunderclap), or 'the worst headache ever'; with or without collapse, vomiting or neck stiffness",
     "detail": "Subarachnoid haemorrhage until proved otherwise; also a bleed into the brain, cerebral venous thrombosis, a tear in a neck artery (dissection) or pituitary bleeding. About a third have a smaller warning headache in the weeks before (Murtagh).",
     "action": "Refer at once for a CT scan (NRH or RRH), within 6 hours of onset if possible. Paracetamol for the pain; no aspirin or NSAIDs. Do not wait to see if it settles.",
     "page": "sah-adult",
@@ -36,16 +40,24 @@ OPD_DATA.add("presentations", {
    {
     "id": "altered-consciousness",
     "text": "Confusion, drowsiness, fits or neck stiffness",
-    "detail": "With fever: meningitis, encephalitis or cerebral malaria. Without fever: also a bleed, a stroke, a tumour or carbon monoxide.",
-    "action": "Check the RBS. With fever, do a malaria RDT and give ceftriaxone 2 g IV now, adding dexamethasone unless the RDT is positive (steroids harm cerebral malaria). Refer urgently; without fever, for a CT scan.",
+    "detail": "With fever: meningitis, encephalitis or cerebral malaria. Without fever, meningitis is still possible (paracetamol can hide a fever); also a bleed, a stroke, a tumour or carbon monoxide.",
+    "action": "Check the RBS. If meningitis is possible (any fever, or neck stiffness or confusion without a thunderclap start), give ceftriaxone 2 g IV now. Where there is fever, do a malaria RDT first; add dexamethasone unless the RDT is positive (steroids harm cerebral malaria). Refer urgently; for a CT scan if the start was sudden, or with focal signs or papilloedema.",
     "page": "meningitis-adult",
     "sources": ["stg2024", "who-meningitis2025", "malaria2024", "guide"]
+   },
+   {
+    "id": "fever-headache",
+    "text": "Fever with the headache",
+    "detail": "Meningitis, or a fever common in Bhutan: malaria, scrub typhus, dengue, enteric fever or leptospirosis (NICE, in this guide's headache chapter; Murtagh).",
+    "action": "Add Fever as a complaint, if it is not one already, to open its differentials and tests (malaria RDT, scrub typhus, dengue). With neck stiffness, confusion or a purpuric rash, give ceftriaxone 2 g IV now and refer.",
+    "page": "meningitis-adult",
+    "sources": ["guide", "murtagh-ch45"]
    },
    {
     "id": "focal",
     "text": "New weakness or numbness of the face, arm or leg, slurred speech, double vision, loss of vision, unsteadiness, or unequal pupils",
     "detail": "A stroke or TIA, a bleed, a tumour or abscess, or arterial dissection. A large pupil with a drooping lid suggests an aneurysm pressing on the third nerve.",
-    "action": "Check the BP and blood glucose. Refer urgently for a CT scan; if the weakness began in the last few hours, refer as a stroke emergency.",
+    "action": "Check the BP and blood glucose. No aspirin until a CT has excluded a bleed (this guide's stroke chapter). Refer urgently for a CT scan; if the weakness began in the last few hours, refer as a stroke emergency.",
     "page": "stroke-adult",
     "sources": ["murtagh-ch45", "guide"]
    },
@@ -83,8 +95,8 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "bp-crisis",
-    "text": "BP 180/120 or higher with confusion, fits, blurred vision, chest pain, breathlessness or little urine",
-    "detail": "A hypertensive emergency (encephalopathy, stroke, heart failure, kidney injury). A raised BP alone seldom causes headache, so look for another cause (Murtagh).",
+    "text": "BP 180/110 or higher with confusion, fits, blurred vision, swollen discs (papilloedema) or retinal haemorrhages, chest pain, breathlessness or little urine",
+    "detail": "A hypertensive emergency (encephalopathy, malignant hypertension, stroke, heart failure, kidney injury). On its own, a raised BP is an uncommon cause of headache (Murtagh).",
     "action": "Refer urgently for admission and controlled lowering. No sublingual nifedipine. Without these features: rest 30 minutes and recheck, start or step up tablets, and review within a week (this guide's hypertension chapter).",
     "page": "htn-adult",
     "sources": ["guide", "murtagh-ch45"]
@@ -121,7 +133,18 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Pressing or tight band, both sides",
-      "keywords": ["tight", "band", "pressing", "pressure", "both sides", "bilateral", "heaviness", "heavy head", "squeezing"]
+      "keywords": [
+       "tight",
+       "band",
+       "pressing",
+       "head pressure",
+       "pressure in the head",
+       "both sides",
+       "bilateral",
+       "heaviness",
+       "heavy head",
+       "squeezing"
+      ]
      },
      {
       "text": "Stress, worry or low mood",
@@ -155,9 +178,9 @@ OPD_DATA.add("presentations", {
        "throbbing",
        "pulsating",
        "pounding",
-       "one side",
        "one sided",
-       "unilateral",
+       "one side of the head",
+       "unilateral headache",
        "half of the head",
        "hemicranial"
       ]
@@ -173,7 +196,10 @@ OPD_DATA.add("presentations", {
        "phonophobia",
        "light hurts",
        "dislikes light",
-       "noise"
+       "sensitive to light",
+       "light sensitivity",
+       "sensitive to noise",
+       "noise sensitivity"
       ]
      },
      {
@@ -202,7 +228,12 @@ OPD_DATA.add("presentations", {
        "combiflam",
        "ergotamine",
        "every day",
-       "daily headache"
+       "most days",
+       "daily headache",
+       "paracetamol daily",
+       "daily paracetamol",
+       "ibuprofen daily",
+       "painkillers daily"
       ]
      }
     ]
@@ -223,7 +254,8 @@ OPD_DATA.add("presentations", {
        "sinus",
        "sinusitis",
        "catarrh",
-       "cold"
+       "common cold",
+       "head cold"
       ]
      },
      {
@@ -242,16 +274,7 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Pain around one eye, with a watering eye or runny nostril",
-      "keywords": [
-       "around the eye",
-       "behind the eye",
-       "watering",
-       "tearing",
-       "lacrimation",
-       "runny nostril",
-       "drooping eyelid",
-       "ptosis"
-      ]
+      "keywords": ["around the eye", "behind the eye", "watering", "tearing", "lacrimation", "runny nostril"]
      },
      {
       "text": "Restless during attacks",
@@ -259,7 +282,7 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Same time each day, waking from sleep",
-      "keywords": ["same time", "every night", "wakes", "waking", "clusters", "bouts", "alarm clock"]
+      "keywords": ["same time", "every night", "clusters", "bouts", "alarm clock"]
      }
     ]
    },
@@ -304,7 +327,17 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Collapse, a fit or vomiting at the start",
-      "keywords": ["collapse", "collapsed", "fainted", "passed out", "loss of consciousness", "seizure", "fit"]
+      "keywords": [
+       "collapse",
+       "collapsed",
+       "fainted",
+       "passed out",
+       "loss of consciousness",
+       "seizure",
+       "had a fit",
+       "fitting",
+       "convulsion"
+      ]
      },
      {
       "text": "Neck pain or stiffness",
@@ -318,7 +351,7 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Tender scalp or temple",
-      "keywords": ["scalp", "temple", "temporal", "combing", "tender scalp"]
+      "keywords": ["scalp", "temple pain", "pain in the temple", "tender temple", "temporal", "combing", "tender scalp"]
      },
      {
       "text": "Jaw pain on chewing",
@@ -352,7 +385,16 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "HIV, cancer or TB",
-      "keywords": ["hiv", "cancer", "tb", "tuberculosis", "chemotherapy"]
+      "keywords": [
+       "hiv",
+       "known cancer",
+       "lung cancer",
+       "breast cancer",
+       "cancer treatment",
+       "chemotherapy",
+       "tb",
+       "tuberculosis"
+      ]
      }
     ]
    },
@@ -406,7 +448,20 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Others at home also ill",
-      "keywords": ["others at home", "whole family", "family also", "others also", "roommate", "everyone at home"]
+      "keywords": [
+       "others at home",
+       "whole family",
+       "family also",
+       "others also",
+       "roommate",
+       "everyone at home",
+       "also has headache",
+       "also has a headache",
+       "also have headache",
+       "wife also",
+       "husband also",
+       "children also"
+      ]
      },
      {
       "text": "Better outside",
@@ -422,7 +477,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "Most headaches are primary: tension-type headache, migraine, or a mixture of these with medication overuse. Name them with confidence, and look for the few with a dangerous cause (this guide's headache chapter).",
      "The time course is the strongest clue. A sudden, a new or a steadily worsening headache needs its cause found (Murtagh).",
-     "Always measure the BP, but where a raised BP and headache occur together, assume the headache has another cause; only a hypertensive emergency causes it (Murtagh).",
+     "Always measure the BP. A raised BP is rarely the cause of a headache by itself: keep looking for another cause unless the BP is very high with signs of organ damage (Murtagh; this guide's hypertension chapter).",
      "Primary headaches are diagnosed by history and examination: do not order a CT scan just to reassure (this guide's headache chapter)."
     ],
     "sources": ["murtagh-ch45", "guide"]
@@ -519,7 +574,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "Tension-type: reassurance, relaxation, regular meals and sleep, and paracetamol, aspirin or an NSAID for bad days; ask about depression (STG 2024). Neck exercises for a stiff neck.",
      "Migraine attack: treat early with ibuprofen and metoclopramide (STG 2024), or aspirin 900 mg or paracetamol 1 g with metoclopramide, and rest in a dark, quiet room. No opioids. No triptan is on the NEML 2025.",
-     "Migraine prevention when attacks are frequent or disabling: propranolol or amitriptyline (STG 2024), each given 6 to 8 weeks at a full dose before judging it.",
+     "Migraine prevention when attacks are frequent or disabling: propranolol or amitriptyline (STG 2024), each given about 6 weeks at a full dose before judging it.",
      "Migraine with aura: avoid the combined pill and offer another method (Murtagh; this guide's chapter).",
      "For any headache, keep painkillers to fewer than 10 to 15 days a month, to prevent medication-overuse headache."
     ],
@@ -531,7 +586,7 @@ OPD_DATA.add("presentations", {
      "Refer: a thunderclap headache or any suspicion of a bleed; new or lasting neurological symptoms; migraine with an unusual or long aura; signs that do not fit a primary headache; an uncertain diagnosis; or attack treatment needed on more than 8 to 10 days a month (Murtagh).",
      "A new kind of headache in an older person (over 50 to 55): look for giant cell arteritis, a tumour or a subdural haematoma, and check the ESR.",
      "Back within 24 hours with headache and vomiting: rethink the diagnosis before calling it migraine.",
-     "Severe attacks that are always on the same side: consider a vascular malformation.",
+     "A one-sided headache that never switches sides needs a scan for a structural cause, such as a malformed blood vessel.",
      "Headache at the back of the head with neck pain often comes from the neck: once serious causes are excluded, treat with exercises and physiotherapy.",
      "Treat a sudden severe headache as a subarachnoid haemorrhage until a scan says otherwise."
     ],

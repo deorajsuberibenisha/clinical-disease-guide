@@ -32,8 +32,8 @@ OPD_DATA.add("ddx", {
     "formulation": "Oxymetazoline 0.05% nasal drop (5mL)",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "2 to 3 drops in each nostril every 8 to 12 hours, for no more than 3 to 5 days", "calc": null},
-    "note": "Longer use causes rebound blockage. Stocked from DH.",
+    "dose": {"text": "1 to 2 drops in each nostril twice daily, for up to 3 days (NEMF)", "calc": null},
+    "note": "Longer use causes rebound blockage. Caution with high BP, heart disease, diabetes, an overactive thyroid and angle-closure glaucoma (NEMF). Stocked from DH.",
     "link": "#/drug/oxymetazoline",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -66,7 +66,9 @@ OPD_DATA.add("ddx", {
     "note": "The NICE choice in this guide's sinusitis chapter. Oral co-amoxiclav, the alternative there, is not on the NEML 2025 (only the injection). Review after 2 to 3 days: if no better, think of a dental cause or a complication.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [],
+    "renal": [
+     {"belowCrcl": 10, "action": "warn", "text": "NEMF: CrCl under 10, give it every 12 to 16 hours."}
+    ],
     "sources": ["guide", "neml2025"]
    },
    {
