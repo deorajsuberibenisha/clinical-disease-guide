@@ -16,8 +16,8 @@ OPD_DATA.add("presentations", {
    {
     "id": "breathing",
     "text": "Breathless, respiratory rate 24 or more, or SpO₂ below 94%",
-    "detail": "Pneumonia, or lung involvement in scrub typhus or leptospirosis.",
-    "action": "Oxygen, chest X-ray, treat as severe and refer.",
+    "detail": "Pneumonia (or lung involvement in scrub typhus or leptospirosis), a severe asthma or COPD attack, heart failure, a pneumothorax or a pulmonary embolism.",
+    "action": "Oxygen (in COPD aim for 88 to 92%), chest X-ray, treat the cause as severe and refer.",
     "page": "pneumonia-adult",
     "sources": ["stg2024", "guide"]
    },

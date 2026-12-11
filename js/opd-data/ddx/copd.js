@@ -107,7 +107,12 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 15, "action": "warn", "text": "NEMF: contraindicated if CrCl is under 15."}
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: CrCl 15 to 30, give half the dose (480 mg, 1 tablet, twice daily)."
+     },
+     {"belowCrcl": 15, "action": "hide", "text": "NEMF: contraindicated if CrCl is under 15."}
     ],
     "sources": ["stg2024"]
    },

@@ -125,12 +125,11 @@
   function paintComplaints(S) {
     S.root.querySelectorAll("[data-opd-cc]").forEach(row => {
       const x = S.consult.cc[+row.dataset.i] || {}, chip = row.querySelector("[data-opd-chip]");
-      const m = String(x.c || "").trim() ? OPD.matchComplaint(x.c, S.o.data.presentations) : null;
-      chip.hidden = !m;
-      if (!m) { chip.textContent = ""; return; }
-      chip.className = "opd-chip " + (m.status === "none" ? "opd-chip-no" : "opd-chip-ok");
-      chip.innerHTML = m.status === "match" ? `${esc(m.title)} ✓`
-        : m.status === "covered" ? `Covered under ${esc(m.title)}`
+      const ms = String(x.c || "").trim() ? OPD.matchComplaints(x.c, S.o.data.presentations) : null;
+      chip.hidden = !ms;
+      if (!ms) { chip.textContent = ""; return; }
+      chip.className = "opd-chip " + (ms.length ? "opd-chip-ok" : "opd-chip-no");
+      chip.innerHTML = ms.length ? ms.map(m => m.status === "match" ? `${esc(m.title)} ✓` : `Covered under ${esc(m.title)}`).join(" · ")
         : `Not written yet · <a href="#/az">search Diseases A–Z</a>`;
     });
   }
@@ -155,8 +154,7 @@
     const data = S.o.data, ids = [];
     S.consult.cc.forEach(x => {
       if (!String(x.c || "").trim()) return;
-      const m = OPD.matchComplaint(x.c, data.presentations);
-      if (m.status !== "none" && !ids.includes(m.id)) ids.push(m.id);
+      OPD.matchComplaints(x.c, data.presentations).forEach(m => { if (!ids.includes(m.id)) ids.push(m.id); });
     });
     const A = OPD.assemble(ids, data);
     const histText = [...S.consult.cc.map(x => `${x.c || ""} ${x.d || ""}`), ...CLUE_FIELDS.map(k => S.consult[k] || "")].join("\n");

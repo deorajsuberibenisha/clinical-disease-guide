@@ -44,7 +44,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "5 mg once daily in place of the ACE inhibitor", "calc": null},
-    "note": "",
+    "note": "Only when the ACE inhibitor was for blood pressure alone. For heart failure, or kidney protection in diabetes or with protein in the urine, use losartan instead.",
     "link": "#/drug/amlodipine",
     "avoidIn": {
      "pregnancy": null,

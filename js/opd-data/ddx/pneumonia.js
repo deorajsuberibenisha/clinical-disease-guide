@@ -59,7 +59,12 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 15, "action": "warn", "text": "NEMF: contraindicated if CrCl is under 15."}
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: CrCl 15 to 30, give half the dose (480 mg, 1 tablet, twice daily)."
+     },
+     {"belowCrcl": 15, "action": "hide", "text": "NEMF: contraindicated if CrCl is under 15."}
     ],
     "sources": ["stg2024", "neml2025"]
    },
@@ -124,8 +129,8 @@ OPD_DATA.add("ddx", {
     "formulation": "Ceftriaxone 1g powder for injection vial",
     "classes": ["cephalosporin"],
     "role": "severe",
-    "dose": {"text": "1 to 2 g IV once daily, with doxycycline", "calc": null},
-    "note": "For severe pneumonia this guide's chapter and Murtagh pair ceftriaxone with a macrolide; oral azithromycin is not on the NEML 2025.",
+    "dose": {"text": "1 to 2 g IV once daily, with azithromycin or doxycycline", "calc": null},
+    "note": "For severe pneumonia this guide's chapter and Murtagh pair ceftriaxone with a macrolide (IV azithromycin, stocked from DH) or doxycycline.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -142,6 +147,18 @@ OPD_DATA.add("ddx", {
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
     "sources": ["guide", "murtagh-ch32"]
+   },
+   {
+    "formulary": "AZITHROMYCIN",
+    "formulation": "Azithromycin 500 mg injection IV",
+    "classes": ["macrolide"],
+    "role": "severe",
+    "dose": {"text": "500 mg IV once daily, with ceftriaxone", "calc": null},
+    "note": "This guide's pneumonia chapter pairs ceftriaxone with a macrolide for severe pneumonia; a macrolide is the safe choice in pregnancy, where doxycycline is not. The NEML 2025 lists IV azithromycin for severe scrub typhus or leptospirosis in pregnant women and children, so check local supply. Oral azithromycin is not on the NEML 2025.",
+    "link": "#/drug/azithromycin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
    }
   ],
   "noFirstLineVerdict": null,

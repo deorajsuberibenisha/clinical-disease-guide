@@ -178,19 +178,23 @@
     return s.slice(i) === l.slice(i + 1);
   }
 
-  OPD.matchComplaint = (text, presentations) => {
+  // every presentation a complaint box names ("fever with cough" opens both): exact matches first, then "covered",
+  // and a one-typo match only when nothing matched exactly
+  OPD.matchComplaints = (text, presentations) => {
     const t = OPD.normalise(text);
-    if (!t) return { status: "none" };
-    const all = Object.entries(presentations || {});
-    for (const [id, p] of all) if ([p.title, ...(p.synonyms || [])].some(x => hasPhrase(t, x))) return { status: "match", id, title: p.title };
-    for (const [id, p] of all) if ((p.alsoCovers || []).some(x => hasPhrase(t, x))) return { status: "covered", id, title: p.title };
+    if (!t) return [];
+    const all = Object.entries(presentations || {}), out = [];
+    for (const [id, p] of all) if ([p.title, ...(p.synonyms || [])].some(x => hasPhrase(t, x))) out.push({ status: "match", id, title: p.title });
+    for (const [id, p] of all) if (!out.some(m => m.id === id) && (p.alsoCovers || []).some(x => hasPhrase(t, x))) out.push({ status: "covered", id, title: p.title });
+    if (out.length) return out;
     const words = t.split(" ").filter(w => w.length >= 5);
     for (const [id, p] of all) {
       const targets = [p.title, ...(p.synonyms || [])].map(OPD.normalise).filter(x => x.length >= 5 && !x.includes(" "));
-      if (words.some(w => targets.some(x => oneEdit(w, x)))) return { status: "match", id, title: p.title };
+      if (words.some(w => targets.some(x => oneEdit(w, x)))) return [{ status: "match", id, title: p.title }];
     }
-    return { status: "none" };
+    return [];
   };
+  OPD.matchComplaint = (text, presentations) => OPD.matchComplaints(text, presentations)[0] || { status: "none" };
 
   /* ---------- clues: "yes" when mentioned, "no" when only mentioned negated ("no rash"), null when not mentioned ---------- */
   const NEG = new Set(["no", "not", "denies", "denied", "without", "nil"]);
@@ -304,6 +308,7 @@
   /* ---------- treatment options: safety filters, doses, stock ---------- */
   OPD.ROLES = ["first-line", "alternative", "severe", "avoid"];
   const RANK = { ok: 0, warn: 1, hide: 2 }, STATUS = ["ok", "warn", "hide"];
+  const FORM_WORDS = new Set(["nasal", "oral", "topical", "eye", "ear", "injection", "inhaler"]);
   const sentence = s => { const t = String(s || "").toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
 
   OPD.safetyCheck = (option, drug, ctx, data) => {
@@ -322,8 +327,11 @@
         else if (hit) add("hide", "Allergy: " + c.label);
         else if (near) add("warn", c.warnText || "Allergy: " + c.label);
       });
-      // each part of a combination medicine ("ARTEMETHER + LUMEFANTRINE") is checked on its own
-      if (drug && drug.n) String(drug.n).toLowerCase().split(/\s*(?:\+|\/|,|\band\b)\s*/).filter(Boolean).forEach(part => {
+      // each part of a combination medicine ("ARTEMETHER + LUMEFANTRINE") is checked on its own; bracketed text is a part
+      // too ("RIFAMPICIN(R) [4 FDC]" gives "rifampicin" and "4 fdc", "... (Co-trimoxazole)" gives "co-trimoxazole"),
+      // but not single letters or dosage-form words ("(E)", "(nasal)")
+      if (drug && drug.n) String(drug.n).toLowerCase().replace(/[()[\]]/g, "+").split(/\s*(?:\+|\/|,|\band\b)\s*/)
+        .map(x => x.trim()).filter(x => x.length >= 3 && !FORM_WORDS.has(x)).forEach(part => {
         const st = OPD.clueState(al, [part]);
         if (st === "yes") add("hide", "Allergy: " + sentence(part));
         else if (st === "no") add("warn", `Allergy box mentions ${sentence(part)}: check`);

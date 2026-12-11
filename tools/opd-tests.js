@@ -170,6 +170,28 @@ test("content: enalapril in the drug history lights the ACE-inhibitor clue", () 
 test("content: where TB medicines are not stocked, the screen says to send sputum and refer", () => { const g = coughT(["pulmonary-tb"], "PHC").groups[0]; ok(/sputum/i.test(g.verdict) && /refer/i.test(g.verdict) && /TB programme/i.test(g.verdict), g.verdict); });
 test("content: fever with cough puts pneumonia and TB first, in either order of complaints", () => { [["cough", "fever"], ["fever", "cough"]].forEach(ids => eq(OPD.assemble(ids, window.OPD_DATA).ddx.slice(0, 2).map(d => d.id).sort(), ["pneumonia", "pulmonary-tb"])); });
 test("content: TB tests follow HSS 2019", () => { const T = window.OPD_DATA.tests; eq([T.xpert.levels.H2, T.xpert.levels.H3, T["sputum-afb"].levels.THC, T["sputum-afb"].levels.PHC, T.ecg.levels.H2, T.ecg.levels.H3], [true, false, true, false, true, false]); });
+/* ---------- cough review fixes ---------- */
+const FDC4 = "ETHAMBUTOL(E) + ISONIAZID(H) + PYRAZINAMIDE(Z) + RIFAMPICIN(R) [4 FDC]", FDC2 = "ISONIAZID + RIFAMPICIN (2 FDC)", COT = "SULFAMETHOXAZOLE + TRIMETHOPRIM (Co-trimoxazole)";
+const coughFlag = id => window.OPD_DATA.presentations.cough.redFlags.find(f => f.id === id);
+test("fix: an allergy to one part of a bracketed combination hides it", () => {
+  const st = (ddx, fac, allergy, k) => coughOpt(coughT([ddx], fac, { allergy }), k).safety.status;
+  eq([st("pulmonary-tb", "NRH", "rifampicin: rash", FDC4), st("pulmonary-tb", "NRH", "rifampicin: rash", FDC2), st("pulmonary-tb", "NRH", "ethambutol", FDC4), st("pneumonia", "PHC", "trimethoprim", COT)], ["hide", "hide", "hide", "hide"]);
+  eq(st("pulmonary-tb", "NRH", "vitamin E tablets", FDC4), "ok");
+});
+test("fix: co-trimoxazole is halved below CrCl 30 and hidden below 15", () => {
+  const s = c => coughOpt(coughT(["pneumonia"], "PHC", { crcl: c }), COT).safety;
+  eq([s(40).status, s(20).status, s(10).status], ["ok", "warn", "hide"]); ok(/half|480/i.test(s(20).reasons.join(" ")), s(20).reasons.join(" "));
+});
+test("fix: one box naming two complaints matches both", () => { const P = window.OPD_DATA.presentations; eq(OPD.matchComplaints("fever with cough", P).map(m => m.id), ["fever", "cough"]); eq(OPD.matchComplaints("cough and fever", P).map(m => m.id), ["fever", "cough"]); eq(OPD.matchComplaints("itchy ear", P), []); eq(OPD.matchComplaints("feverr", P).map(m => m.id), ["fever"]); });
+test("ui: fever and cough typed in one box open both presentations", () => { const m = mount({ data: window.OPD_DATA }); type('[data-cc="c"]', "fever with cough"); ok(m.querySelector('[data-opd-flag="tb-symptoms"]'), "cough flags missing"); ok(m.querySelector('[data-opd-flag="altered-consciousness"]'), "fever flags missing"); const chip = m.querySelector("[data-opd-chip]").textContent; ok(/Fever/.test(chip) && /Cough/.test(chip), chip); });
+test("fix: the shared breathing flag reads the same whichever complaint comes first", () => { const a = OPD.assemble(["fever", "cough"], window.OPD_DATA).redFlags.find(f => f.id === "breathing"), b = OPD.assemble(["cough", "fever"], window.OPD_DATA).redFlags.find(f => f.id === "breathing"); eq([a.text, a.detail, a.action], [b.text, b.detail, b.action]); ok(/88 to 92/.test(a.action), a.action); ok(/scrub typhus/.test(a.detail) && /COPD/.test(a.detail), a.detail); });
+test("fix: severe pneumonia in pregnancy keeps a macrolide at DH", () => { const o = coughOpt(coughT(["pneumonia"], "DH", { pregnant: true }), "AZITHROMYCIN"); ok(o, "no azithromycin option"); ok(o.avail.here, "not stocked at DH"); eq(o.safety.status, "ok"); eq(o.option.role, "severe"); });
+test("fix: the severe pneumonia flag does not need a fever and uses CRB-65", () => { const f = coughFlag("severe-pneumonia"); ok(!/fever/i.test(f.text), f.text); ok(/60/.test(f.text) && /65/.test(f.text + f.detail), f.text); });
+test("fix: the severe asthma flag includes peak flow", () => ok(/peak flow/i.test(coughFlag("severe-asthma").text), coughFlag("severe-asthma").text));
+test("fix: the TB flag follows the national presumptive-TB definition and fits a PHC", () => { const f = coughFlag("tb-symptoms"); ok(/chest pain/.test(f.text) && /chest X-ray/.test(f.text), f.text); ok(/send/i.test(f.action) && !/^.*Without GeneXpert: two sputum smears/.test(f.action), f.action); });
+test("fix: the viral cough card points to the 2-week TB test", () => { const d = window.OPD_DATA.ddx["viral-uri-bronchitis"]; ok(!d.ask.some(a => /under 3 weeks/.test(a)), d.ask.join(" | ")); ok(d.ask.some(a => /2 weeks/.test(a) && /TB/.test(a)), d.ask.join(" | ")); });
+test("fix: amlodipine is offered only where the ACE inhibitor was for blood pressure alone", () => { const o = window.OPD_DATA.ddx["ace-inhibitor-cough"].treatment.find(x => x.formulary === "AMLODIPINE"); ok(/heart failure/.test(o.note) && /losartan/i.test(o.note), o.note); });
+test("fix: no near-verbatim Murtagh lines", () => { const txt = JSON.stringify(window.OPD_DATA.presentations.cough); ok(!/until proved otherwise/i.test(txt) && !/slow to order a chest X-ray/i.test(txt)); });
 
 /* ---------- Task 10a: screen, part 1 ---------- */
 function uiFixture() {

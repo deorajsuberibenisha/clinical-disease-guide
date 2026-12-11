@@ -26,14 +26,14 @@ OPD_DATA.add("presentations", {
    {
     "id": "breathing",
     "text": "Breathless, respiratory rate 24 or more, or SpO₂ below 94%",
-    "detail": "Pneumonia, a severe asthma or COPD attack, heart failure, a pneumothorax or a pulmonary embolism.",
+    "detail": "Pneumonia (or lung involvement in scrub typhus or leptospirosis), a severe asthma or COPD attack, heart failure, a pneumothorax or a pulmonary embolism.",
     "action": "Oxygen (in COPD aim for 88 to 92%), chest X-ray, treat the cause as severe and refer.",
     "page": "pneumonia-adult",
     "sources": ["stg2024", "guide"]
    },
    {
     "id": "severe-asthma",
-    "text": "Severe asthma: talks in words, respiratory rate over 30, pulse over 120, SpO₂ below 90%; or a silent chest, drowsiness or confusion",
+    "text": "Severe asthma: talks in words, respiratory rate over 30, pulse over 120, SpO₂ below 90% or peak flow 50% or less of best; or a silent chest, drowsiness or confusion",
     "detail": "A severe or life-threatening attack (STG 2024 table 3.1).",
     "action": "Oxygen, nebulised salbutamol, and hydrocortisone 200 mg IV or dexamethasone 4 mg IV; refer if not improving. Never sedate.",
     "page": "asthma-adult",
@@ -41,17 +41,17 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "severe-pneumonia",
-    "text": "Fever and cough with confusion, systolic BP below 90 mmHg or respiratory rate 30 or more",
-    "detail": "Severe pneumonia or sepsis (CURB-65 features).",
+    "text": "Cough with confusion, respiratory rate 30 or more, or BP below 90 systolic or 60 or less diastolic",
+    "detail": "Severe pneumonia or sepsis. Each of these is a CRB-65 point, and so is age 65 or over (2 or more: consider hospital; 3 or more: severe). Older people may have little fever.",
     "action": "Give the first antibiotic dose (ampicillin with gentamicin, or ceftriaxone), oxygen, and refer.",
     "page": "pneumonia-adult",
     "sources": ["stg2024", "guide", "murtagh-ch32"]
    },
    {
     "id": "tb-symptoms",
-    "text": "Cough for 2 weeks or more, or any cough with fever, night sweats or weight loss",
-    "detail": "Presumptive TB under the national TB programme.",
-    "action": "Sputum for Xpert MTB/RIF and a chest X-ray, and an HIV test. Without GeneXpert: two sputum smears, and send sputum to the nearest GeneXpert site.",
+    "text": "Cough for 2 weeks or more; or any cough with fever, night sweats, weight loss, blood in the sputum or chest pain; or a chest X-ray that suggests TB",
+    "detail": "Presumptive TB (national TB guideline 2024, as in this guide's TB chapter).",
+    "action": "Sputum for Xpert MTB/RIF with a chest X-ray, and an HIV test. Where there is no GeneXpert, send sputum to the nearest GeneXpert site (and do smears where the laboratory does them).",
     "page": "tb-adult",
     "sources": ["tb2024", "guide"]
    },
@@ -66,7 +66,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "lung-cancer",
     "text": "Over 50 or a smoker, with a new or changed cough, hoarseness, weight loss or finger clubbing",
-    "detail": "Lung cancer (also TB). Murtagh: an unexplained cough after 50 is cancer until proved otherwise.",
+    "detail": "Lung cancer (also TB). Murtagh stresses that an unexplained cough in anyone over 50 needs lung cancer ruled out.",
     "action": "Chest X-ray now, and refer if it is abnormal or the cough persists.",
     "page": "lung-cancer-adult",
     "sources": ["murtagh-ch32", "guide"]
@@ -312,7 +312,7 @@ OPD_DATA.add("presentations", {
      "Eosinophilic bronchitis and vocal cord dysfunction",
      "Calling a smoker's lung cancer a 'smoker's cough'",
      "Missing TB in older people by blaming age, bronchitis or smoking",
-     "Being slow to order a chest X-ray"
+     "Delaying the chest X-ray"
     ],
     "sources": ["murtagh-ch32"]
    },

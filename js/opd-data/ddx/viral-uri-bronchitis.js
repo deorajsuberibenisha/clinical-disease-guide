@@ -4,7 +4,7 @@ OPD_DATA.add("ddx", {
   "page": "bronchitis-adult",
   "ask": [
    "Started with a cold: runny nose, sore throat, sneezing?",
-   "Cough for under 3 weeks, and getting better?",
+   "Cough for under 2 weeks, and getting better? At 2 weeks, test sputum for TB.",
    "Sputum clear or yellow, with mild or no fever?",
    "Breathless, chest pain on breathing, or high fever? These point to pneumonia instead."
   ],
@@ -26,7 +26,7 @@ OPD_DATA.add("ddx", {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
      "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
     },
-    "note": "With fluids, steam and honey. Antibiotics do not help acute bronchitis (Murtagh; this guide's bronchitis chapter), and the cough can last 3 weeks. STG 2024 keeps antibiotics for moderate and severe cases.",
+    "note": "With fluids, steam and honey. Antibiotics do not help acute bronchitis (Murtagh; this guide's bronchitis chapter). The cough can take up to 3 weeks to settle, but test sputum for TB once it has lasted 2 weeks. STG 2024 keeps antibiotics for moderate and severe cases.",
     "link": "#/drug/paracetamol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
