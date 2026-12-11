@@ -356,12 +356,24 @@ OPD_DATA.add("presentations", {
    {
     "title": "Relieving the cough",
     "points": [
-     "Over-the-counter cough medicines (antihistamines, decongestants, expectorants, codeine) have little or no evidence. Honey is safe and has some evidence.",
+     "Over-the-counter cough medicines (antihistamines, decongestants, expectorants, codeine) have little or no evidence (Murtagh). Honey is safe and has some evidence (this guide's bronchitis chapter).",
      "Inhaled asthma medicines help only if the airways are over-sensitive: for a suspected asthma cough, try a steroid inhaler for 2 to 4 weeks.",
      "Reflux cough: a PPI trial of 8 to 12 weeks with diet advice, but only when there are reflux symptoms.",
      "Avoid cold air, tobacco and stove smoke."
     ],
     "sources": ["murtagh-ch32", "guide"]
+   },
+   {
+    "title": "When to refer, and practice tips",
+    "points": [
+     "Refer for bronchoscopy when lung cancer has to be excluded: a normal chest X-ray does not rule it out.",
+     "Hoarseness that persists needs the larynx examined by ENT.",
+     "Evidence of pulmonary TB: refer into the national TB programme.",
+     "Think of TB with an unusual cough, with or without wheeze. Bright red blood in the sputum of a young person can be the first sign of TB.",
+     "Do not accept bronchitis as the cause of haemoptysis until lung cancer has been excluded. A large bleed is usually bronchiectasis or TB.",
+     "Bouts of coughing can end in vomiting or fainting (cough syncope)."
+    ],
+    "sources": ["murtagh-ch32"]
    },
    {
     "title": "Murtagh's red flag pointers for cough",
