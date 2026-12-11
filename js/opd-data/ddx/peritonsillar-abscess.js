@@ -8,7 +8,7 @@ OPD_DATA.add("ddx", {
    "A muffled 'hot potato' voice, and pain going to the ear on that side?",
    "Diabetes or a weak immune system? These make it more likely and more serious."
   ],
-  "exam": ["general", "throat", "neck", "nodes"],
+  "exam": ["general", "mouth-ears", "neck", "nodes"],
   "tests": [],
   "treatment": [
    {
@@ -24,6 +24,11 @@ OPD_DATA.add("ddx", {
     "link": "#/drug/benzylpenicillin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "NEMF: CrCl 10 to 50, a full first dose, then half that dose every 4 to 5 hours."
+     },
      {
       "belowCrcl": 10,
       "action": "warn",

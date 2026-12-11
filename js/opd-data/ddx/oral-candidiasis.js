@@ -8,7 +8,7 @@ OPD_DATA.add("ddx", {
    "Using a steroid inhaler, recently on antibiotics or steroids, or wearing dentures?",
    "Diabetes or HIV? Thrush with none of these causes needs both tests (Murtagh)."
   ],
-  "exam": ["throat", "nodes"],
+  "exam": ["mouth-ears", "nodes"],
   "tests": [
    {"test": "rbs", "supports": "High glucose: thrush can be the first sign of diabetes", "against": ""},
    {"test": "hiv-rapid", "supports": "Test when there is no other cause", "against": ""}
@@ -20,10 +20,10 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "100,000 IU (1 mL of a 100,000 IU/mL paste or suspension) in the mouth 4 times a day after food, held there before swallowing, for 7 to 14 days",
+     "text": "Paste of 4 tablets crushed in 10 mL glycerin (200,000 IU per mL): 0.5 mL (100,000 IU) in the mouth 4 times a day after food, held there before swallowing, for 7 to 14 days",
      "calc": null
     },
-    "note": "The STG 2024 regimen. The NEML 2025 lists nystatin as 500,000 IU tablets: check how your pharmacy prepares the paste and its strength. Rinse the mouth after a steroid inhaler; clean dentures and leave them out at night.",
+    "note": "STG 2024 dose (100,000 IU 6-hourly). The NEML 2025 lists only 500,000 IU tablets: swallowed whole they do not treat the mouth, so make the paste (the Bhutan IMNCI recipe on this guide's nystatin card). Rinse the mouth after a steroid inhaler; clean dentures and leave them out at night.",
     "link": "#/drug/nystatin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],

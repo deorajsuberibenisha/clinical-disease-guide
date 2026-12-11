@@ -9,7 +9,7 @@ OPD_DATA.add("ddx", {
    "Could it be glandular fever instead: a teenager or young adult, very tired, with glands at the back of the neck? Then avoid amoxicillin.",
    "How many throat infections this year? Frequent ones may need an ENT opinion on tonsillectomy."
   ],
-  "exam": ["general", "throat", "nodes", "skin", "heart"],
+  "exam": ["general", "mouth-ears", "nodes", "skin", "heart"],
   "tests": [
    {
     "test": "throat-swab",
@@ -29,7 +29,7 @@ OPD_DATA.add("ddx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {"text": "500 mg (2 capsules) three times daily for 10 days (STG 2024: 7 to 10 days)", "calc": null},
-    "note": "The STG 2024 choice. Finish the course: it prevents rheumatic fever. Murtagh avoids amoxicillin for tonsillitis because, if the illness is really glandular fever, most patients get a widespread rash: use penicillin V when glandular fever is possible.",
+    "note": "The STG 2024 choice. Finish the course: it prevents rheumatic fever. Murtagh prefers penicillin V for tonsillitis, because if the illness is really glandular fever most patients get a widespread rash with amoxicillin (about half with penicillin). When glandular fever is likely, check a blood count before giving any antibiotic.",
     "link": "#/drug/amoxicillin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [

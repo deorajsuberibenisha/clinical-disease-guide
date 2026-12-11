@@ -32,8 +32,8 @@ OPD_DATA.add("exam", {
  "mouth-ears": {
   "label": "Mouth, throat and ears",
   "order": 45,
-  "normal": "Throat and tonsils normal, no dental abscess, ear drums normal",
-  "placeholder": "e.g. tender upper molar, inflamed throat"
+  "normal": "Opens the mouth fully; throat and tonsils normal (no exudate, membrane or bulge, uvula central); no ulcers, blisters or white patches; no dental abscess; ear drums normal",
+  "placeholder": "e.g. both tonsils red and swollen with white exudate; uvula pushed to the left; tender upper molar"
  },
  "chest": {
   "label": "Chest",
@@ -94,11 +94,5 @@ OPD_DATA.add("exam", {
   "order": 22,
   "normal": "No swelling or tenderness, moves freely; thyroid not enlarged or tender; no stridor",
   "placeholder": "e.g. tender swelling below the left jaw, tender thyroid, soft stridor"
- },
- "throat": {
-  "label": "Throat, mouth and ears",
-  "order": 46,
-  "normal": "Opens the mouth fully; tonsils not enlarged, no exudate or membrane; uvula central, no bulge beside a tonsil; no ulcers, blisters or white patches; ear drums normal",
-  "placeholder": "e.g. both tonsils red and swollen with white exudate; uvula pushed to the left; trismus"
  }
 });

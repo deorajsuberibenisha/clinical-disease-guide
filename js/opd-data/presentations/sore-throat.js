@@ -16,8 +16,6 @@ OPD_DATA.add("presentations", {
    "odynophagia"
   ],
   "alsoCovers": [
-   "hoarse voice",
-   "hoarseness",
    "scratchy throat",
    "itchy throat",
    "throat irritation",
@@ -64,13 +62,13 @@ OPD_DATA.add("presentations", {
     "id": "agranulocytosis",
     "text": "Sore throat or fever in someone on carbimazole, chemotherapy or another medicine that can stop the bone marrow; or with mouth ulcers, bleeding gums, bruising or pallor",
     "detail": "Agranulocytosis (no neutrophils), aplastic anaemia or leukaemia.",
-    "action": "Stop carbimazole (or the suspected medicine) and get an urgent blood count. Fever with no neutrophils is an emergency: refer.",
+    "action": "Stop carbimazole (or the suspected medicine) and get an urgent blood count. With fever, treat as neutropenic sepsis: start IV broad-spectrum antibiotics and refer urgently.",
     "page": "thyroid-adult",
     "sources": ["guide", "murtagh-ch61"]
    },
    {
     "id": "throat-cancer",
-    "text": "Over 45, a smoker or doma chewer, with a sore throat for over 3 weeks, especially one-sided; or with ear pain, hoarseness, a neck lump or weight loss",
+    "text": "A sore throat for over 3 weeks, especially one-sided or with ear pain, hoarseness, a neck lump or weight loss; above all over 45, or in a smoker or doma chewer",
     "detail": "Cancer of the throat, tongue or mouth. Pain on swallowing, ear pain and hoarseness together suggest throat cancer (Murtagh).",
     "action": "Examine the mouth and neck and refer to ENT. Do not keep repeating antibiotics.",
     "page": "oropharyngeal-cancer",
@@ -253,7 +251,7 @@ OPD_DATA.add("presentations", {
     ]
    }
   ],
-  "extraExam": ["general", "nodes", "neck", "nose-sinuses", "throat", "chest"],
+  "extraExam": ["general", "nodes", "neck", "nose-sinuses", "mouth-ears", "chest"],
   "approach": [
    {
     "title": "Viral or strep?",
@@ -361,7 +359,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "Penicillin V or amoxicillin for 10 days (STG 2024: amoxicillin for 7 to 10 days). Symptoms settle in a day or two, but the full course clears the streptococcus and protects against rheumatic fever.",
      "One injection of benzathine penicillin when the course is unlikely to be finished.",
-     "Murtagh avoids amoxicillin for tonsillitis, because glandular fever can look the same and amoxicillin then causes a rash in most patients.",
+     "Murtagh prefers penicillin V: glandular fever can look the same, and amoxicillin then causes a rash in most patients (penicillin in about half). When glandular fever is likely, check a blood count before any antibiotic.",
      "Recurrent tonsillitis: refer for a tonsillectomy opinion after 7 or more episodes in a year, 5 a year for 2 years, or 3 a year for 3 years (STG 2024)."
     ],
     "sources": ["stg2024", "murtagh-ch61", "guide"]
@@ -370,10 +368,10 @@ OPD_DATA.add("presentations", {
     "title": "When to refer, and practice tips",
     "points": [
      "Refer: epiglottitis, a foreign body you cannot reach, a quinsy or other throat abscess, recurrent tonsillitis for a tonsillectomy opinion, suspected diphtheria or HIV, no response to treatment, or a wider illness not yet diagnosed.",
-     "Tonsillitis with a membrane over the tonsils: think of glandular fever.",
-     "An adult with a very painful throat, heavy exudate and a toxic look: think of herpes simplex as well as strep.",
-     "Keep throat swabs for when the result matters: suspected diphtheria, TB or another serious infection, or proving strep.",
-     "Hoarseness, pain on swallowing and ear pain together in an adult suggest throat cancer.",
+     "A creamy membrane coating both tonsils points to glandular fever; a grey one that bleeds, to diphtheria.",
+     "Primary herpes simplex can mimic a severe strep throat in adults: look for ulcers spreading beyond the tonsils.",
+     "A throat swab is worth taking only when the result changes care: possible diphtheria or TB, or when strep must be proved (an outbreak in a boarding school, for example).",
+     "Hoarseness with painful swallowing and ear pain (referred from the throat): look for throat cancer in any adult.",
      "In an older person a sore throat may still be viral, but rule out cancer."
     ],
     "sources": ["murtagh-ch61", "stg2024"]
@@ -381,14 +379,14 @@ OPD_DATA.add("presentations", {
    {
     "title": "Murtagh's red flag pointers for sore throat",
     "points": [
-     "A high fever that persists",
-     "Antibiotics have failed",
-     "Agranulocytosis from a medicine",
-     "Drooling: think of epiglottitis, and do not examine the throat",
-     "Stridor or other trouble breathing",
-     "Sharp pain on swallowing (a foreign body)",
-     "Marked swelling of a quinsy",
-     "Thrush: check for diabetes or a weak immune system"
+     "Fever that stays high",
+     "No better despite antibiotics",
+     "A medicine that can cause agranulocytosis",
+     "Drooling, which may mean epiglottitis: leave the throat unexamined",
+     "Stridor or laboured breathing",
+     "Sudden sharp pain when swallowing, as from a bone",
+     "A large, tense quinsy",
+     "Thrush, which may point to diabetes or a weak immune system"
     ],
     "sources": ["murtagh-ch61"]
    }

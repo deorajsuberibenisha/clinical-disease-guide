@@ -8,7 +8,7 @@ OPD_DATA.add("ddx", {
    "Others at home or work with a cold or flu?",
    "Not better after 2 to 3 days, or getting worse? Think again of strep or an abscess (STG 2024)."
   ],
-  "exam": ["throat", "nodes", "nose-sinuses", "chest"],
+  "exam": ["mouth-ears", "nodes", "nose-sinuses", "chest"],
   "tests": [],
   "treatment": [
    {

@@ -8,7 +8,7 @@ OPD_DATA.add("ddx", {
    "Pain on swallowing with ear pain and a hoarse voice? Together these suggest throat cancer (Murtagh).",
    "A lump in the neck, an ulcer that will not heal, blood in the saliva, or weight loss?"
   ],
-  "exam": ["general", "throat", "neck", "nodes"],
+  "exam": ["general", "mouth-ears", "neck", "nodes"],
   "tests": [
    {
     "test": "fnac",

@@ -6,10 +6,10 @@ OPD_DATA.add("ddx", {
    "Age 15 to 25, with a sore throat that built up over about a week?",
    "Very tired, feverish and achy, with little appetite?",
    "Swollen glands at the back of the neck or elsewhere, or pain under the left ribs (a big spleen)?",
-   "A rash after amoxicillin or ampicillin? That is typical of glandular fever, not a true penicillin allergy.",
+   "A rash after amoxicillin or ampicillin? That is typical of glandular fever, and usually not a true penicillin allergy.",
    "Plays sport (including archery) or does heavy lifting? The swollen spleen can rupture."
   ],
-  "exam": ["general", "throat", "nodes", "abdomen", "skin"],
+  "exam": ["general", "mouth-ears", "nodes", "abdomen", "skin"],
   "tests": [
    {
     "test": "cbc",
@@ -40,7 +40,7 @@ OPD_DATA.add("ddx", {
     "classes": ["penicillin"],
     "role": "avoid",
     "dose": {"text": "Do not give amoxicillin or ampicillin", "calc": null},
-    "note": "Most people with glandular fever get a widespread rash with amoxicillin or ampicillin (Murtagh: about 9 in 10; about half with penicillin). The rash is not a penicillin allergy. Antibiotics do not help.",
+    "note": "Most people with glandular fever get a widespread rash with amoxicillin or ampicillin (Murtagh: about 9 in 10; about half with penicillin). The rash is usually not a true penicillin allergy. Antibiotics do not help.",
     "link": "#/drug/amoxicillin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
