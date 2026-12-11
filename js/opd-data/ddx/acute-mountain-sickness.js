@@ -1,0 +1,98 @@
+OPD_DATA.add("ddx", {
+ "acute-mountain-sickness": {
+  "name": "Acute mountain sickness (altitude)",
+  "page": "altitude-adult",
+  "ask": [
+   "Gone up to 2,400 m or higher in the last few days (STG 2024)? From where, how fast, and how high are they sleeping?",
+   "Headache with poor appetite, nausea, poor sleep, dizziness or tiredness?",
+   "Unsteady walking, confusion or drowsiness (cerebral oedema), or breathless at rest with a cough (pulmonary oedema)? Descend now.",
+   "Mountain sickness on an earlier trip?"
+  ],
+  "exam": ["general", "cns", "chest"],
+  "tests": [],
+  "treatment": [
+   {
+    "formulary": "ACETAZOLAMIDE",
+    "formulation": "Acetazolamide 250mg tablet",
+    "classes": ["sulfonamide"],
+    "role": "first-line",
+    "dose": {"text": "250 mg (1 tablet) twice daily, for about 3 days", "calc": null},
+    "note": "With no further ascent, rest and fluids; no alcohol or sleeping tablets. Go down if it is getting worse or no better in 24 hours (this guide's altitude chapter). Stocked from DH only: people trekking or posted to high places can take 125 to 250 mg twice daily from 1 to 2 days before the climb (NEMF). Not with a sulfonamide allergy.",
+    "link": "#/drug/acetazolamide",
+    "avoidIn": {
+     "pregnancy": {"action": "warn", "text": "Acetazolamide: the NEMF lists pregnancy as a caution (category C)."},
+     "breastfeeding": null,
+     "minAgeY": null
+    },
+    "renal": [
+     {"belowCrcl": 50, "action": "warn", "text": "NEMF: CrCl 10 to 50, give acetazolamide every 12 hours."},
+     {"belowCrcl": 10, "action": "hide", "text": "NEMF: avoid acetazolamide under CrCl 10 (it does not work)."}
+    ],
+    "sources": ["stg2024", "neml2025", "guide"]
+   },
+   {
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 500mg tablet",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
+    },
+    "note": "For the headache (or ibuprofen).",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "formulary": "DEXAMETHASONE",
+    "formulation": "Dexamethasone 4mg/mL injection (2mL) vial",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "8 mg (2 mL) IM or IV once, then 4 mg (1 mL) every 6 hours, for cerebral oedema or severe mountain sickness",
+     "calc": null
+    },
+    "note": "With immediate descent and oxygen (STG 2024). Tablets are stocked only at NRH and RRH.",
+    "link": "#/drug/dexamethasone",
+    "avoidIn": {
+     "pregnancy": null,
+     "breastfeeding": {
+      "action": "warn",
+      "text": "Dexamethasone: the NEMF advises avoiding it in breastfeeding; this guide's card calls it compatible."
+     },
+     "minAgeY": null
+    },
+    "renal": [],
+    "sources": ["stg2024", "guide", "neml2025"]
+   },
+   {
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "Oxygen to keep the SpO₂ above 90% while arranging descent", "calc": null},
+    "note": "Can save a life on its own in a health centre (this guide's altitude chapter).",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "formulary": "NIFEDIPINE",
+    "formulation": "Nifedipine 20mg sustained release tablet",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "20 mg (1 sustained-release tablet) every 8 hours, for pulmonary oedema", "calc": null},
+    "note": "With descent and oxygen (STG 2024). Swallow whole; never under the tongue.",
+    "link": "#/drug/nifedipine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Acetazolamide is stocked from DH up. Stop the ascent, rest, and give paracetamol; go down if it is getting worse. With confusion, unsteadiness or breathlessness at rest, descend now and give dexamethasone and oxygen.",
+  "sources": ["stg2024", "guide"]
+ }
+});

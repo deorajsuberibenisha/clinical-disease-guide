@@ -247,6 +247,65 @@ test("fix: Murtagh's red flag list and practice tips are reworded", () => { cons
 test("fix: a rash with amoxicillin in glandular fever is usually, not always, a non-allergic rash", () => { const txt = JSON.stringify(window.OPD_DATA.ddx["infectious-mononucleosis"]); ok(!/(?<!usually )not a true penicillin allergy|is not a penicillin allergy/.test(txt), "absolute wording"); ok(/usually not|often not/.test(txt), "no qualified wording"); });
 test("ui: fever and sore throat typed in one box open both presentations", () => { const m = mount({ data: window.OPD_DATA }); type('[data-cc="c"]', "fever with sore throat"); ok(m.querySelector('[data-opd-flag="airway"]'), "sore throat flags missing"); ok(m.querySelector('[data-opd-flag="altered-consciousness"]'), "fever flags missing"); ok(m.querySelector('[data-opd-ddx="strep-pharyngitis"]'), "strep card missing"); });
 
+/* ---------- headache content ---------- */
+const hdPres = () => window.OPD_DATA.presentations.headache;
+const hdFlag = id => hdPres().redFlags.find(f => f.id === id);
+const hdOpt = (ddx, fac, k, c) => coughOpt(coughT([ddx], fac, c), k);
+test("headache content assembles with nothing missing", () => { const a = OPD.assemble(["headache"], window.OPD_DATA); eq(a.missing, []); eq(a.redFlags.length, 11); eq(a.ddx.length, 12); });
+test("every headache medicine resolves in NEML", () => eq(coughT(OPD.assemble(["headache"], window.OPD_DATA).ddx.map(d => d.id), "NRH").missing, []));
+test("headache complaints match", () => {
+  const P = window.OPD_DATA.presentations;
+  ["headache", "headaches", "head ache", "head pain", "pain in the head", "migraine", "headach"].forEach(t => eq(OPD.matchComplaint(t, P).id, "headache", t));
+  eq(OPD.matchComplaints("fever with headache", P).map(m => m.id), ["fever", "headache"]);
+  eq(OPD.matchComplaints("cough and headache", P).map(m => m.id), ["cough", "headache"]);
+  eq(OPD.matchComplaint("heavy head", P), { status: "covered", id: "headache", title: "Headache" });
+  eq(OPD.matchComplaints("itchy scalp", P), []);
+});
+test("headache carries Murtagh's diagnostic strategy", () => { const t = OPD.assemble(["headache"], window.OPD_DATA).approach.map(b => b.title); ["Probability diagnosis", "Serious, not to be missed", "Pitfalls (often missed)", "Masquerades to check"].forEach(x => ok(t.includes(x), x)); });
+test("content: headache carries Murtagh's referral points and practice tips", () => { const b = hdPres().approach.find(x => /refer/i.test(x.title)); ok(b, "no referral block"); const s = b.points.join(" "); ok(/thunderclap/i.test(s) && /aura/i.test(s) && /24 hours/.test(s) && /same side/i.test(s), s); });
+test("content: a thunderclap headache is sent for a CT scan without aspirin or NSAIDs", () => { const f = hdFlag("thunderclap"); ok(/CT/.test(f.action) && /refer/i.test(f.action) && /aspirin/i.test(f.action) && /NSAID/.test(f.action), f.action); });
+test("content: fever and headache share one confusion and neck stiffness flag that covers both", () => {
+  const a = OPD.assemble(["fever", "headache"], window.OPD_DATA); eq(a.redFlags.filter(f => f.id === "altered-consciousness").length, 1);
+  ok(hdFlag("altered-consciousness"), "headache lacks the flag"); const f = hdFlag("altered-consciousness"); ok(/without fever/i.test(f.action) && /CT/.test(f.action), f.action);
+  eq(f, window.OPD_DATA.presentations.fever.redFlags.find(x => x.id === "altered-consciousness"));
+});
+test("content: meningitis leads the list when fever and headache are typed together", () => eq(OPD.assemble(["fever", "headache"], window.OPD_DATA).ddx[0].id, "meningitis-encephalitis"));
+test("content: PHC stocks the STG migraine pair, ibuprofen with metoclopramide", () => { const g = coughT(["migraine"], "PHC").groups[0].options; ["IBUPROFEN", "METOCLOPRAMIDE"].forEach(k => ok(g.some(o => o.option.formulary === k && o.option.role === "first-line" && o.avail.here), k)); });
+test("content: ergotamine is hidden in pregnancy and breastfeeding and warns that NICE and the guide advise against it", () => {
+  eq(hdOpt("migraine", "NRH", "ERGOTAMINE + CAFFEINE", { pregnant: true }).safety.status, "hide"); eq(hdOpt("migraine", "NRH", "ERGOTAMINE + CAFFEINE", { breastfeeding: true }).safety.status, "hide");
+  ok(/NICE/.test(window.OPD_DATA.ddx.migraine.treatment.find(o => o.formulary === "ERGOTAMINE + CAFFEINE").note));
+});
+test("content: aspirin is withheld under 16 and with an NSAID allergy", () => { eq(hdOpt("migraine", "NRH", "ASPIRIN", { ageY: 14 }).safety.status, "hide"); eq(hdOpt("migraine", "NRH", "ASPIRIN", { allergy: "NSAID: wheeze" }).safety.status, "hide"); });
+test("content: propranolol and amitriptyline are offered for migraine prevention with their warnings", () => { const T = window.OPD_DATA.ddx.migraine.treatment; const pr = T.find(o => o.formulary === "PROPRANOLOL"), am = T.find(o => o.formulary === "AMITRIPTYLINE"); ok(pr && /prevent/i.test(pr.dose.text) && /asthma/i.test(pr.note), "propranolol"); ok(am && /prevent/i.test(am.dose.text) && /overdose/i.test(am.note), "amitriptyline"); });
+test("content: opioids are an avoid option for migraine and medication overuse", () => ["migraine", "medication-overuse-headache"].forEach(d => ok(window.OPD_DATA.ddx[d].treatment.some(o => o.formulary === "CODEINE PHOSPHATE" && o.role === "avoid"), d)));
+test("content: medication-overuse headache gives the overuse thresholds", () => { const t = JSON.stringify(window.OPD_DATA.ddx["medication-overuse-headache"]); ok(/15 or more days/.test(t) && /10 or more days/.test(t), "thresholds"); });
+test("content: oxygen is first-line for cluster headache down to PHC", () => { const o = hdOpt("cluster-headache", "PHC", "OXYGEN"); ok(o && o.option.role === "first-line" && o.avail.here); });
+test("content: aspirin and ibuprofen are avoid options in subarachnoid haemorrhage", () => ["ASPIRIN", "IBUPROFEN"].forEach(k => ok(window.OPD_DATA.ddx["subarachnoid-haemorrhage"].treatment.some(o => o.formulary === k && o.role === "avoid"), k)));
+test("content: where prednisolone is not stocked, the GCA card says to refer the same day", () => { const g = coughT(["giant-cell-arteritis"], "PHC").groups[0]; ok(/same day/i.test(g.verdict) && /refer/i.test(g.verdict), g.verdict); eq(hdOpt("giant-cell-arteritis", "DH", "PREDNISOLONE").avail.here, true); });
+test("content: the GCA flag asks for an ESR today and prednisolone without waiting", () => { const f = hdFlag("gca"); ok(/over 50/i.test(f.text) && /jaw/i.test(f.text) && /ESR/.test(f.action) && /prednisolone/i.test(f.action) && /without waiting/i.test(f.action), f.action); });
+test("content: acute glaucoma gets acetazolamide and timolol, and a referral at PHC", () => {
+  ["ACETAZOLAMIDE", "TIMOLOL MALEATE"].forEach(k => eq(hdOpt("acute-angle-closure-glaucoma", "DH", k).option.role, "first-line"));
+  const g = coughT(["acute-angle-closure-glaucoma"], "PHC").groups[0]; ok(/eye/i.test(g.verdict) && /today/i.test(g.verdict), g.verdict);
+  eq(hdOpt("acute-angle-closure-glaucoma", "NRH", "ACETAZOLAMIDE", { allergy: "sulfa drugs: rash" }).safety.status, "hide");
+});
+test("content: acetazolamide follows the NEMF kidney steps", () => { const s = c => hdOpt("acute-mountain-sickness", "NRH", "ACETAZOLAMIDE", { crcl: c }).safety.status; eq([s(60), s(30), s(5)], ["ok", "warn", "hide"]); });
+test("content: altitude sickness follows STG 2024 and the altitude flag says descend", () => {
+  const T = window.OPD_DATA.ddx["acute-mountain-sickness"].treatment; ok(T.some(o => o.formulary === "ACETAZOLAMIDE" && o.role === "first-line" && /250 mg/.test(o.dose.text)), "acetazolamide"); ok(T.some(o => o.formulary === "DEXAMETHASONE" && /8 mg/.test(o.dose.text)), "dexamethasone");
+  ok(/descend/i.test(hdFlag("altitude").action) && /2,400 m/.test(hdFlag("altitude").text), hdFlag("altitude").text);
+});
+test("content: a bukhari in the history lights carbon monoxide, and oxygen is first-line", () => { const d = hdPres().ddx.find(x => x.id === "carbon-monoxide"); ok(d.clues.some(c => OPD.clueState("Sleeps with the bukhari burning in a closed room", c.keywords) === "yes")); ok(window.OPD_DATA.ddx["carbon-monoxide"].treatment.some(o => o.formulary === "OXYGEN" && o.role === "first-line")); });
+test("content: pregnancy hides ergotamine and warns on ibuprofen, aspirin and acetazolamide", () => {
+  const preg = { pregnant: true }; eq(hdOpt("migraine", "NRH", "IBUPROFEN", preg).safety.status, "warn"); eq(hdOpt("migraine", "NRH", "ASPIRIN", preg).safety.status, "warn"); eq(hdOpt("acute-mountain-sickness", "NRH", "ACETAZOLAMIDE", preg).safety.status, "warn");
+});
+test("content: the pregnancy flag checks BP and urine protein and gives magnesium sulphate", () => { const f = hdFlag("pregnancy"); ok(/20 weeks/.test(f.text) && /protein/i.test(f.action) && /magnesium/i.test(f.action), f.action); });
+test("content: CRP, CT and eye pressure follow HSS 2019", () => { const T = window.OPD_DATA.tests, on = k => Object.entries(T[k].levels).filter(([, v]) => v).map(([x]) => x); eq(on("crp"), ["H2", "H1", "RRH", "NRH"]); eq(on("ct-head"), ["RRH", "NRH"]); eq(on("iop"), ["H3", "H2", "H1", "RRH", "NRH"]); });
+test("content: headache examines the fundi, temporal arteries and eyes, with one eyes line beside fever", () => {
+  const E = window.OPD_DATA.exam; ok(E.fundi && E["head-scalp"], "missing lines"); ["fundi", "head-scalp", "eyes"].forEach(k => ok(hdPres().extraExam.includes(k), k));
+  const l = OPD.assemble(["fever", "headache"], window.OPD_DATA).exam.filter(e => /eye/i.test(e.label)); eq(l.length, 1); ok(/suffusion/.test(l[0].normal) && /pupils/.test(l[0].normal), l[0].normal);
+});
+test("content: a thunderclap description lights subarachnoid haemorrhage and a negated one does not", () => { const d = hdPres().ddx.find(x => x.id === "subarachnoid-haemorrhage"); ok(d.clues.some(c => OPD.clueState("Sudden worst headache of my life while lifting", c.keywords) === "yes")); ok(!d.clues.some(c => OPD.clueState("Gradual onset, not sudden", c.keywords) === "yes")); });
+test("content: no near-verbatim Murtagh lines in headache", () => { const txt = JSON.stringify(hdPres()); ["out of tune", "one only sees what they know", "tickets of entry", "until proved otherwise. It is overlooked", "unaccustomed headache has an organic disorder", "consider other causes apart from migraine before discharging"].forEach(x => ok(!txt.includes(x), x)); });
+test("ui: fever and headache typed in one box open both presentations", () => { const m = mount({ data: window.OPD_DATA }); type('[data-cc="c"]', "fever with headache"); ok(m.querySelector('[data-opd-flag="thunderclap"]'), "headache flags missing"); ok(m.querySelector('[data-opd-flag="shock"]'), "fever flags missing"); ok(m.querySelector('[data-opd-ddx="migraine"]'), "migraine card missing"); });
 /* ---------- Task 10a: screen, part 1 ---------- */
 function uiFixture() {
   const r = OPD.newRegistry();

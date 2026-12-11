@@ -138,5 +138,26 @@ OPD_DATA.add("tests", {
   "where": "HSS 2019, Clinical laboratory services, row 4.5, p. 12",
   "note": "Done after ENT referral.",
   "sources": ["hss2019", "guide"]
+ },
+ "crp": {
+  "name": "C-reactive protein (CRP)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.1, p. 10",
+  "note": "",
+  "sources": ["hss2019"]
+ },
+ "ct-head": {
+  "name": "CT scan of the head",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.5 (CT plain and contrast), p. 8",
+  "note": "MRI is at NRH only (row 18.6).",
+  "sources": ["hss2019"]
+ },
+ "iop": {
+  "name": "Eye pressure (tonometry)",
+  "levels": {"PHC": false, "THC": false, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 12.2 (general ophthalmology services), p. 6",
+  "note": "Measured by the eye team. Without a tonometer, an eye in an acute attack feels stony hard through the closed lid (STG 2024).",
+  "sources": ["hss2019", "stg2024"]
  }
 });

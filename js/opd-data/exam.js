@@ -26,8 +26,8 @@ OPD_DATA.add("exam", {
  "eyes": {
   "label": "Eyes",
   "order": 40,
-  "normal": "No conjunctival suffusion, no icterus",
-  "placeholder": "e.g. conjunctival suffusion without discharge"
+  "normal": "Not red; no conjunctival suffusion or icterus; pupils equal and reacting to light; visual acuity normal",
+  "placeholder": "e.g. conjunctival suffusion without discharge; right eye red, cornea hazy, pupil mid-dilated and sluggish"
  },
  "mouth-ears": {
   "label": "Mouth, throat and ears",
@@ -94,5 +94,17 @@ OPD_DATA.add("exam", {
   "order": 22,
   "normal": "No swelling or tenderness, moves freely; thyroid not enlarged or tender; no stridor",
   "placeholder": "e.g. tender swelling below the left jaw, tender thyroid, soft stridor"
+ },
+ "head-scalp": {
+  "label": "Head, temporal arteries and jaw",
+  "order": 18,
+  "normal": "Temporal arteries pulsating and not tender; scalp not tender; jaw joints and teeth not tender; upper neck (C2 to C3) not tender",
+  "placeholder": "e.g. left temporal artery thick and tender with a weak pulse; tender over the right C2 joint"
+ },
+ "fundi": {
+  "label": "Fundi",
+  "order": 41,
+  "normal": "Optic disc margins sharp; no papilloedema, haemorrhages or exudates",
+  "placeholder": "e.g. both discs swollen with blurred margins; flame haemorrhages"
  }
 });
