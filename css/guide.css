@@ -780,6 +780,9 @@ svg{shape-rendering:geometricPrecision}
 .ios-card ol{margin:10px 0 6px;padding-left:20px;line-height:1.6}
 .ios-card p{margin:4px 0 12px;color:var(--muted);font-size:14.5px}
 @media print{.ios-tip,#installBtn{display:none!important}}
+#installBtn{border-color:var(--accent);color:var(--accent)}
+@media (max-width:760px){#installBtn .aa-txt{display:inline}}
+@media (max-width:440px){#installBtn .aa-txt{display:none}.topbar{gap:6px}.aa{padding:7px 8px}}
 
 /* ===== Drug monograph database (#/fdb) ===== */
 .fdb-az{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
