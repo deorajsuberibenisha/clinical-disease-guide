@@ -254,25 +254,122 @@
 
   const short = s => s[1].split(" · ")[0];
   const QUICK = [["#/drugs", "drugs", 355, "Drug library", () => ((window.FORMULARY || []).length || 355) + " medicines · Bhutan levels"],
-    ["#/fdb", "drugs", 32, "Drug monographs A–Z", () => (window.FDB_INDEX ? window.FDB_INDEX.total.toLocaleString() : "0") + " drugs worldwide · " + Object.keys(FL).length + " written"],
+    ["#/fdb", "drugs", 32, "Drug monographs A\u2060–\u2060Z", () => (window.FDB_INDEX ? window.FDB_INDEX.total.toLocaleString() : "0") + " medicines · " + Object.keys(FL).length.toLocaleString() + " written"],
     ["#/calcs", "calc", 150, "Calculators", () => (CIDX ? CIDX.length : CAT && CAT.nCalc ? CAT.nCalc : calcIndex().length) + " scores and dose tools"],
-    ["#/az", "guide", 215, "Diseases A–Z", () => groupsFor(PAGES).length + " diseases · " + PAGES.length + " pages"],
+    ["#/az", "guide", 215, "Diseases A–Z", () => groupsFor(PAGES).length + " diseases · " + PAGES.length + " chapters"],
     ["#/spec/emerg", "ambul", 8, "Emergency", () => "Resuscitation and acute care"],
-    ["#/opd", "med", 280, "OPD consult", () => "History → note, approach, tests and medicines"]];
+    ["#/opd", "med", 280, "OPD consult", () => "History, approach, tests, medicines"]];
+  /* ----- home layout: tiles can be dragged into any order (saved on this device) ----- */
+  const LAY_KEY = "cdg-layout-v1";
+  const layGet = () => { try { return JSON.parse(localStorage.getItem(LAY_KEY) || "{}") || {}; } catch (e) { return {}; } };
+  const laySet = o => { try { localStorage.setItem(LAY_KEY, JSON.stringify(o)); } catch (e) {} };
+  const ordered = (list, key, idOf) => { const o = layGet()[key]; if (!Array.isArray(o)) return list; const pos = new Map(o.map((k, i) => [k, i]));
+    return list.map((x, i) => [x, pos.has(idOf(x)) ? pos.get(idOf(x)) : 1e4 + i]).sort((a, b) => a[1] - b[1]).map(x => x[0]); };
+  const IC_ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>';
   function home() {
     document.title = "Clinical Disease Guide";
-    const tileOf = s => { const n = nDis(s[0]); return `<a class="st${n ? "" : " empty"}" href="#/spec/${s[0]}" style="--h:${SPEC_HUE[s[0]] ?? 200}" title="${esc(s[1])}">
+    const tileOf = s => { const n = nDis(s[0]); return `<a class="st${n ? "" : " empty"}" data-id="${s[0]}" href="#/spec/${s[0]}" style="--h:${SPEC_HUE[s[0]] ?? 200}" title="${esc(s[1])}${n ? " · " + n + (n === 1 ? " disease" : " diseases") : ""}">
       <span class="st-ic">${IC2[s[2]] || ""}</span><b>${esc(short(s))}</b>${n ? `<em>${n}</em>` : `<i>Soon</i>`}</a>`; };
-    view.innerHTML = `<div class="wrap home2">
-      <section class="hero2">
-        <div class="hero2-t"><h1>Clinical Disease Guide</h1>
-        <p>Referenced disease chapters for clinicians and students in Bhutan and South Asia: Bhutan's STG and NEML read side by side with Indian and international guidelines, with separate adult, child and pregnancy pages where care differs.</p></div>
+    view.innerHTML = `<div class="wrap home2 home3">
+      <section class="hero3">
+        <div class="hero3-t"><span class="hero3-k">Evidence-based</span><h1>Clinical Disease Guide</h1>
+        <p>Bhutan, South Asia and international guidelines</p></div>
+        <button type="button" class="arr-btn" id="arrBtn" aria-pressed="false" title="Rearrange the tiles">${IC_ARR}<span>Arrange</span></button>
       </section>
-      <div class="quick">${QUICK.map(([h, ic, hue, t, sub]) => `<a class="qk" href="${h}" style="--h:${hue}"><span class="qk-ic">${IC2[ic]}</span><span><b>${t}</b><small>${sub()}</small></span></a>`).join("")}</div>
-      <div class="sec-h"><h2>Clinical specialties</h2><small>Numbers show diseases written so far</small></div>
-      <div class="spec-grid">${SPECS.map(tileOf).join("")}</div>
-      <p class="foot">For qualified health professionals and students. This guide supports clinical judgement; it does not replace it. Check doses against your current local formulary.</p></div>`;
+      <div class="quick" data-lay="quick">${ordered(QUICK, "quick", q => q[0]).map(([h, ic, hue, t, sub]) => `<a class="qk" data-id="${h}" href="${h}" style="--h:${hue}"><span class="qk-ic">${IC2[ic]}</span><span><b>${t}</b><small>${sub()}</small></span></a>`).join("")}</div>
+      <div class="sec-h"><h2>Specialties</h2></div>
+      <div class="spec-grid" data-lay="spec">${ordered(SPECS, "spec", x => x[0]).map(tileOf).join("")}</div>
+      <p class="foot">For health professionals. Supports clinical judgement — check doses against your local formulary.</p></div>
+      <div class="arr-bar no-print" id="arrBar" hidden><span>Drag tiles to rearrange</span><button type="button" class="arr-reset" id="arrReset">Reset</button><button type="button" class="arr-done" id="arrDone">Done</button></div>`;
+    arrangeInit();
   }
+  let arranging = false, drag = null, lpTimer = 0, suppressClick = false;
+  const setArrange = on => {
+    arranging = on; document.documentElement.classList.toggle("arranging", on);
+    const b = $("#arrBtn"), bar = $("#arrBar");
+    if (b) { b.setAttribute("aria-pressed", String(on)); b.querySelector("span").textContent = on ? "Done" : "Arrange"; }
+    if (bar) bar.hidden = !on;
+    $$("[data-lay] [data-id]").forEach(t => t.setAttribute("draggable", "false"));
+  };
+  // where a tile sits in the layout, ignoring the FLIP transform it may be animating with
+  const layoutRect = el => { const r = el.getBoundingClientRect(), t = getComputedStyle(el).transform; let x = 0, y = 0;
+    if (t && t !== "none") { const m = new DOMMatrixReadOnly(t); x = m.m41; y = m.m42; } return { left: r.left - x, top: r.top - y, right: r.right - x, bottom: r.bottom - y, width: r.width, height: r.height }; };
+  const rectsOf = g => new Map($$("[data-id]", g).map(el => [el.dataset.id, layoutRect(el)]));
+  function flip(g, before) {
+    $$("[data-id]", g).forEach(el => { const b = before.get(el.dataset.id); if (!b) return; const a = layoutRect(el), cur = el.getBoundingClientRect();
+      const dx = cur.left - a.left, dy = cur.top - a.top;        // start from where it is on screen now (mid-animation included)
+      const fx = b.left - a.left, fy = b.top - a.top;
+      const sx = Math.abs(dx) > .5 || Math.abs(dy) > .5 ? dx : fx, sy = Math.abs(dx) > .5 || Math.abs(dy) > .5 ? dy : fy;
+      if (Math.abs(sx) < .5 && Math.abs(sy) < .5) return;
+      el.style.transition = "none"; el.style.transform = `translate(${sx}px,${sy}px)`; void el.offsetWidth;
+      el.style.transition = "transform .46s cubic-bezier(.2,.95,.25,1.12)"; el.style.transform = "";
+      clearTimeout(el._ft); el._ft = setTimeout(() => { el.style.transition = ""; }, 480); });
+  }
+  const saveLayout = g => { const o = layGet(); o[g.dataset.lay] = $$("[data-id]", g).map(x => x.dataset.id); laySet(o); };
+  function dragStart(x, y, g, el) {
+    const r = el.getBoundingClientRect();
+    const ghost = el.cloneNode(true); ghost.classList.add("arr-ghost"); ghost.removeAttribute("href"); ghost.removeAttribute("data-id"); ghost.setAttribute("aria-hidden", "true");
+    Object.assign(ghost.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+    (g.closest(".home3") || document.body).appendChild(ghost); el.classList.add("arr-hole");
+    drag = { g, el, ghost, r0: r, ox: x - r.left, oy: y - r.top, x, y, last: 0 };
+    requestAnimationFrame(() => ghost.classList.add("lift"));
+    if (navigator.vibrate) try { navigator.vibrate(10); } catch (e) {}
+    addEventListener("pointermove", dragMove, { passive: false }); addEventListener("pointerup", dragEnd); addEventListener("pointercancel", dragEnd);
+    const tick = () => { if (!drag) return; const m = 70, v = drag.y < m ? -(m - drag.y) / 4 : drag.y > innerHeight - m ? (drag.y - innerHeight + m) / 4 : 0;
+      if (v) { scrollBy(0, v); dragPlace(); } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  function dragMove(e) { if (!drag) return; if (e.cancelable) e.preventDefault(); drag.x = e.clientX; drag.y = e.clientY; dragPlace(); }
+  function dragPlace() {
+    const d = drag; d.ghost.style.translate = `${d.x - d.ox - d.r0.left}px ${d.y - d.oy - d.r0.top}px`;
+    if (performance.now() - d.last < 90) return;
+    const tiles = $$("[data-id]", d.g);
+    const t = tiles.find(el => { if (el === d.el) return false; const r = layoutRect(el), ix = r.width * .14, iy = r.height * .14;
+      return d.x > r.left + ix && d.x < r.right - ix && d.y > r.top + iy && d.y < r.bottom - iy; });
+    if (!t) return;
+    const from = tiles.indexOf(d.el), to = tiles.indexOf(t), before = rectsOf(d.g);
+    d.g.insertBefore(d.el, from < to ? t.nextSibling : t);
+    d.last = performance.now(); flip(d.g, before);
+  }
+  function dragEnd() {
+    removeEventListener("pointermove", dragMove); removeEventListener("pointerup", dragEnd); removeEventListener("pointercancel", dragEnd);
+    const d = drag; drag = null; if (!d) return;
+    const r = layoutRect(d.el);
+    d.ghost.classList.remove("lift"); d.ghost.classList.add("drop");
+    d.ghost.style.translate = `${r.left - d.r0.left}px ${r.top - d.r0.top}px`;
+    setTimeout(() => { d.ghost.remove(); d.el.classList.remove("arr-hole"); }, 300);
+    saveLayout(d.g);
+  }
+  function arrangeInit() {
+    setArrange(arranging);
+    $("#arrBtn").onclick = () => setArrange(!arranging);
+    $("#arrDone").onclick = () => setArrange(false);
+    $("#arrReset").onclick = () => { const before = new Map($$("[data-lay]").map(g => [g.dataset.lay, rectsOf(g)])); laySet({}); const y = scrollY; home(); jump(y);
+      $$("[data-lay]").forEach(g => flip(g, before.get(g.dataset.lay))); };
+    $$("[data-lay]").forEach(g => {
+      g.addEventListener("contextmenu", e => { if (e.target.closest("[data-id]")) e.preventDefault(); });
+      g.addEventListener("pointerdown", e => {
+        const el = e.target.closest("[data-id]"); if (!el || e.button > 0) return;
+        if (arranging) { e.preventDefault(); dragStart(e.clientX, e.clientY, g, el); return; }
+        const sx = e.clientX, sy = e.clientY;   // press and hold a tile to start arranging
+        const stop = () => { clearTimeout(lpTimer); removeEventListener("pointermove", mv); removeEventListener("pointerup", stop); removeEventListener("pointercancel", stop); };
+        const mv = ev => { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) stop(); };
+        addEventListener("pointermove", mv); addEventListener("pointerup", stop); addEventListener("pointercancel", stop);
+        lpTimer = setTimeout(() => { stop(); suppressClick = true; setArrange(true); dragStart(sx, sy, g, el); }, 450);
+      });
+      g.addEventListener("keydown", e => {   // keyboard: arrows move the focused tile while arranging
+        if (!arranging) return; const el = e.target.closest("[data-id]"); if (!el) return;
+        const k = e.key, back = k === "ArrowLeft" || k === "ArrowUp", fwd = k === "ArrowRight" || k === "ArrowDown"; if (!back && !fwd) return;
+        e.preventDefault(); const before = rectsOf(g);
+        if (back && el.previousElementSibling) g.insertBefore(el, el.previousElementSibling);
+        else if (fwd && el.nextElementSibling) g.insertBefore(el.nextElementSibling, el);
+        flip(g, before); el.focus(); saveLayout(g);
+      });
+    });
+  }
+  document.addEventListener("click", e => { if ((arranging || suppressClick) && e.target.closest("[data-lay] [data-id]")) { e.preventDefault(); e.stopPropagation(); } suppressClick = false; }, true);
+  document.addEventListener("touchmove", e => { if (drag && e.cancelable) e.preventDefault(); }, { passive: false });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && arranging) setArrange(false); });
 
   /* every calculator used in any chapter, found by scanning the chapter HTML */
   let CIDX;
@@ -303,12 +400,23 @@
   function az() {
     document.title = "Diseases A–Z · Clinical Disease Guide";
     const gs = groupsFor(PAGES).sort((a, b) => a.name.localeCompare(b.name));
-    let L = "";
-    view.innerHTML = `<div class="wrap"><div class="crumb"><a href="#/">Home</a> › Diseases A–Z</div>
-      <div class="spec-head" style="--h:215"><span class="sq xl" style="--h:215">${IC2.guide}</span><div><h1>Diseases A–Z</h1><small>${gs.length} diseases · ${PAGES.length} pages</small></div></div>
-      <div class="az">${gs.map(g => { const l = g.name[0].toUpperCase(), h = l !== L ? `<h2 class="az-l">${l}</h2>` : ""; L = l;
-        const all = PAGES.filter(p => baseId(p.id) === g.k).sort((x, y) => vOrder[variant(x)] - vOrder[variant(y)]);
-        return h + `<div class="az-row"><a class="az-name" href="#/d/${all[0].id}"><b>${esc(g.name)}</b></a></div>`; }).join("")}</div></div>`;
+    const by = new Map();
+    gs.forEach(g => { const l = /[a-z]/i.test(g.name[0]) ? g.name[0].toUpperCase() : "#"; if (!by.has(l)) by.set(l, []); by.get(l).push(g); });
+    const vl = { Adults: "Adult", Children: "Child", Pregnancy: "Pregnancy" };
+    const card = g => { const all = PAGES.filter(p => baseId(p.id) === g.k).sort((x, y) => vOrder[variant(x)] - vOrder[variant(y)]);
+      return `<div class="azc" data-n="${esc(g.name.toLowerCase())}"><a class="azc-name" href="#/d/${all[0].id}">${esc(g.name)}</a>${all.length > 1 ? `<span class="azc-v">${all.map(p => `<a class="vtag v-${variant(p).toLowerCase()}" href="#/d/${p.id}">${vl[variant(p)]}</a>`).join("")}</span>` : ""}</div>`; };
+    view.innerHTML = `<div class="wrap azp"><div class="crumb"><a href="#/">Home</a> › Diseases A–Z</div>
+      <header class="azp-head"><div><h1>Diseases A–Z</h1><p>${gs.length} diseases · ${PAGES.length} chapters</p></div>
+        <label class="azp-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="azQ" type="search" placeholder="Filter diseases" aria-label="Filter diseases" autocomplete="off"></label></header>
+      <nav class="azp-jump" aria-label="Jump to letter">${[...by.keys()].map(l => `<button type="button" data-l="${l}">${l}</button>`).join("")}</nav>
+      ${[...by.entries()].map(([l, list]) => `<section class="azp-sec" id="az-${l}"><h2>${l}</h2><div class="azp-grid">${list.map(card).join("")}</div></section>`).join("")}
+      <p class="azp-none" hidden>No disease matches that name.</p></div>`;
+    $$(".azp-jump button").forEach(b => b.onclick = () => { const t = document.getElementById("az-" + b.dataset.l); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    const qi = $("#azQ");
+    qi.addEventListener("input", () => { const q = qi.value.toLowerCase().trim(); let any = false;
+      $$(".azp-sec").forEach(sec => { let n = 0; $$(".azc", sec).forEach(c => { const ok = !q || c.dataset.n.includes(q); c.hidden = !ok; if (ok) n++; }); sec.hidden = !n; if (n) any = true; });
+      $$(".azp-jump button").forEach(b => { const sec = document.getElementById("az-" + b.dataset.l); b.disabled = !!(sec && sec.hidden); });
+      $(".azp-none").hidden = any; });
   }
 
   function spec(id) {
@@ -632,15 +740,15 @@
     view.innerHTML = `<div class="wrap lib fdb">
       <div class="crumb"><a href="#/">Home</a> › Drug monograph database</div>
       <div class="hero lib-hero"><h1>Drug monograph database</h1>
-        <p>Worldwide master list A–Z: <b>${FIDX.total.toLocaleString()}</b> single-ingredient medicines from the WHO ATC classification (mapped by the US National Library of Medicine). Monographs follow the Build Prompt v2 — FDA label first, then WHO, NLM, with Bhutan STG/NEML as comparator. <b>${doneAll}</b> written so far (test set).</p>
+        <p><b>${doneAll.toLocaleString()}</b> of ${FIDX.total.toLocaleString()} medicines written · WHO ATC master list</p>
         <div class="lib-tools"><input id="fdbQ" type="search" placeholder="Search any drug, US name or ATC code…" value="${esc(fdbQ)}" aria-label="Search the drug database"></div>
         <div class="fdb-az" role="tablist">${letters.map(l => { const n = fdbLetterRows(l).filter(rk).length;
           return `<button type="button" data-l="${l}" aria-pressed="${!q && l === fdbLetter}">${l}${n ? `<i>${n}</i>` : ""}</button>`; }).join("")}</div></div>
-      <p class="lib-count">${q ? `${rows.length} match${rows.length === 1 ? "" : "es"}` : `Block ${fdbLetter}: ${rows.length} medicines · ${rows.filter(rk).length} monographs written`}</p>
+      <p class="lib-count">${q ? `${rows.length} match${rows.length === 1 ? "" : "es"}` : `${fdbLetter} · ${rows.filter(rk).length} of ${rows.length} written`}</p>
       <div class="fdb-list">${rows.slice(0, 600).map(r => { const k = rk(r);
-        return k ? `<a class="fdb-row done" href="#/fdb/${k}"><b>${esc(r.k ? r[0] : title(r[0]))}</b><small>${esc(r[1])}${r[3] ? " · US: " + esc(r[3]) : ""}</small><span class="chip ok">Monograph ✓</span></a>`
-          : `<div class="fdb-row"><b>${esc(title(r[0]))}</b><small>${esc(r[1])}${r[3] ? " · US: " + esc(r[3]) : ""}</small><span class="chip">Pending</span></div>`; }).join("") || `<div class="note">No drug matches “${esc(fdbQ)}”.</div>`}</div>
-      <p class="foot">Master list: WHO Collaborating Centre ATC classification via NLM RxClass (RxNorm ingredients), built ${esc(FIDX.built || "")}. Combination products are added as separate entries later.</p></div>`;
+        return k ? `<a class="fdb-row done" href="#/fdb/${k}"><b>${esc(r.k ? r[0] : title(r[0]))}</b><small>${esc(r[1])}${r[3] ? " · US: " + esc(r[3]) : ""}</small><span class="fdb-ok" title="Monograph available" aria-label="Monograph available"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a>`
+          : `<div class="fdb-row"><b>${esc(title(r[0]))}</b><small>${esc(r[1])}${r[3] ? " · US: " + esc(r[3]) : ""}</small><span class="fdb-soon">Coming</span></div>`; }).join("") || `<div class="note">No drug matches “${esc(fdbQ)}”.</div>`}</div>
+      <p class="foot">Master list: WHO ATC classification via NLM RxClass${FIDX.built ? ", " + esc(FIDX.built) : ""}.</p></div>`;
     const qi = $("#fdbQ"); qi.addEventListener("input", () => { fdbQ = qi.value; const p = qi.selectionStart; fdbIndex(); const n = $("#fdbQ"); n.focus(); n.setSelectionRange(p, p); });
     $$(".fdb-az button").forEach(b => b.onclick = () => { fdbLetter = b.dataset.l; fdbQ = ""; fdbIndex(); });
   }
@@ -730,8 +838,9 @@
   { const b = document.getElementById("ptBtn"); if (b) b.addEventListener("click", ptPanel); ptLabel(); }
 
   /* ----- clean text for reading: the database keeps every source tag; the page shows plain sentences ----- */
+  const EDITOR = (() => { try { return /[?&]editor\b/.test(location.search) || localStorage.getItem("cdg-editor") === "1"; } catch (e) { return false; } })();
   const clean = s => esc(String(s || ""))
-    .replace(/\s*\[UNVERIFIED-KNOWLEDGE\]/g, ` <span class="unv" title="Not yet checked against a primary source">(to be verified)</span>`)
+    .replace(/\s*\[UNVERIFIED-KNOWLEDGE\]/g, `<sup class="unv" title="Not yet checked against a primary source">†</sup>`)
     .replace(/\s*\[(FDA|WHO-EML|WHO-GL|NLM|CDC|ISMP|PubChem|NEP|UK-SmPC|EMA|IN-UIP|IN-NRCP|AAP|BT-[A-Z]+)\](\s*\[(FDA|WHO-EML|WHO-GL|NLM|CDC|ISMP|PubChem|NEP|UK-SmPC|EMA|IN-UIP|IN-NRCP|AAP|BT-[A-Z]+)\])*/g, "")
     .replace(/Not established in primary source\.?/g, "Not established.")
     .replace(/⚠ DISCREPANCY:?\s*/g, `<span class="diff">Note:</span> `);
@@ -813,18 +922,19 @@
       ${fold("contra", "Contraindications & warnings", li(d.contra.filter(x => !/^Boxed warning: none/.test(x)).map(x => x.replace(/^BOXED WARNING:\s*/, "Boxed warning: "))))}
       ${fold("ae", "Adverse effects", `<h3>Common</h3>${li(d.ae.common)}<h3>Serious</h3>${li(d.ae.serious)}`)}
       ${fold("mon", "Monitoring", li(d.monitor))}
-      ${fold("tox", "Overdose & toxicity", kv([["In humans", T.human], ["Animal data (LD50)", T.animal], ["Management", T.manage]]))}
+      ${fold("tox", "Overdose & toxicity", kv([["In humans", T.human], ["Animal data (LD50)", /not established|^\s*$|\[NEP\]/i.test(String(T.animal || "")) ? "" : T.animal], ["Management", T.manage]]))}
       ${fold("local", "Availability in Bhutan", kv([["NEML 2025", d.local.neml], ["Strengths", d.local.strengths], ["Bhutan STG", d.local.stg]]))}
       ${d.compare && (d.compare.rows || []).length ? fold("cmp", d.compare.title || "Bhutan vs international schedules", `<div class="tbl-wrap">${tbl(d.compare.cols.map(esc), d.compare.rows.map(r => r.map(x => clean(x))))}</div>${d.compare.note ? `<p>${clean(d.compare.note)}</p>` : ""}`) : ""}
       <details class="fold refs2" id="f-refs"><summary><span>References (${refs.length})</span></summary><div class="fold-b">
         <ol>${refs.map(r => `<li><span class="rk">${esc(r.kind)}</span><div class="rt">${r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)}${r.meta ? `<small>${esc(r.meta)}</small>` : ""}${r.links ? `<small>${r.links.map(([h, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>`).join(" · ")}</small>` : ""}</div></li>`).join("")}</ol>
       </div></details>
       <p class="dref-note">For health professionals. Confirm every dose against the product label and your local protocol.</p>
-      <section class="dref-ed">
+      ${EDITOR ? `<section class="dref-ed">
         <details class="audit"><summary>Editor view — source check and calculator data</summary>
           <h3>Old entry vs primary source</h3>${tbl(["Field", "Old entry", "Primary source", "Verdict", "Action"], d.verify.map(r => [esc(r[0]), esc(r[1]), esc(r[2]), esc(r[3]), esc(r[4])]))}
-          <h3>Calculator blocks (JSON)</h3><pre class="fjson">${esc(JSON.stringify(d.calc, null, 2))}</pre></details></section>
+          <h3>Calculator blocks (JSON)</h3><pre class="fjson">${esc(JSON.stringify(d.calc, null, 2))}</pre></details></section>` : ""}
     </div>`;
+    if ($(".unv", view)) { const n = $(".dref-note", view); if (n) n.insertAdjacentHTML("beforeend", ` <span class="unv-key">† Not yet checked against a primary source.</span>`); }
     $$(".dose-seg button").forEach(b => b.onclick = () => { fdbTab = b.dataset.tab; const y = scrollY; fdbPage(id); jump(y); });
     $$("[data-open-pt]").forEach(b => b.onclick = ptPanel);
   }
@@ -859,6 +969,26 @@
     if (a === "d" && BY[b]) return "#/spec/" + (isChild(BY[b]) ? "paeds" : BY[b].specs[0]);
     return a === "fdb" && b ? "#/fdb" : a === "drug" && b ? "#/drugs" : "#/"; };
   const backBtn = $("#backBtn"), backTxt = $("#backTxt");
+  const homeBtn = document.createElement("a");
+  homeBtn.className = "homebtn"; homeBtn.href = "#/"; homeBtn.title = "Home"; homeBtn.setAttribute("aria-label", "Home"); homeBtn.hidden = true;
+  homeBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.8 9v10.2h4.4v-5.6h3.6v5.6h4.4V9"/></svg>';
+  if (backBtn) backBtn.after(homeBtn);
+  const ORI_KEY = "cdg-origin", ORI_KEEP = new Set(["fdb", "drug", "drugs", "calcs"]);
+  let ORI = (() => { try { return JSON.parse(sessionStorage.getItem(ORI_KEY) || "null"); } catch (e) { return null; } })();
+  const oriPill = document.createElement("a");
+  oriPill.className = "ori-pill no-print"; oriPill.hidden = true; document.body.appendChild(oriPill);
+  oriPill.addEventListener("click", e => { e.preventDefault(); const o = ORI; if (!o) return; const st = history.state;
+    if (st && st.d > o.d) { history.go(o.d - st.d); setTimeout(() => { if (routeKey(location.hash) !== routeKey(o.h)) location.hash = o.h; }, 700); }
+    else location.hash = o.h; });
+  function setOrigin(a, b, st) {
+    if (a === "d" && b) ORI = { h: "#/d/" + b, t: document.title.split(" · ")[0], d: (st && st.d) || 0 };
+    else if (!ORI_KEEP.has(a)) ORI = null;
+    try { ORI ? sessionStorage.setItem(ORI_KEY, JSON.stringify(ORI)) : sessionStorage.removeItem(ORI_KEY); } catch (e) {}
+    const show = !!ORI && a !== "d";
+    oriPill.hidden = !show;
+    if (show) { oriPill.href = ORI.h; oriPill.title = "Back to " + ORI.t;
+      oriPill.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg><span><small>Back to</small><b>${esc(ORI.t)}</b></span>`; }
+  }
   function goBack(fallback) {
     const st = history.state;
     if (st && st.d > 0) history.back();
@@ -867,7 +997,7 @@
   function updateBack(st) {
     if (!backBtn) return;
     const home = routeKey(location.hash) === "";
-    backBtn.hidden = home;
+    backBtn.hidden = home; homeBtn.hidden = home;
     const par = parentOf(location.hash), ps = par.match(/^#\/spec\/(.+)/);
     const label = (st && st.from && st.from.t && st.from.t !== "Back" ? st.from.t : "") || ({ "#/": "Home", "#/fdb": "Drugs A–Z", "#/drugs": "Drug library" }[par]) || (ps && SPEC_BY[ps[1]] ? SPEC_BY[ps[1]][1].split(" · ")[0] : "Home");
     backTxt.textContent = label; backBtn.title = "Back to " + label; backBtn.setAttribute("aria-label", "Back to " + label);
@@ -878,6 +1008,7 @@
   const failView = err => { view.innerHTML = `<div class="wrap"><div class="note"><b>This page could not be opened.</b> You may be offline and it has not been saved on this device yet. <button type="button" class="btn" id="retryBtn">Try again</button></div></div>`; $("#retryBtn").onclick = () => route(); console.warn(err); };
   function route() {
     const tok = ++navTok;
+    if (arranging) setArrange(false);
     closeToc(); dock.hidden = !location.hash.startsWith("#/d/");
     if (!location.hash.startsWith("#/d/")) { $("#brandSub").textContent = "Evidence-based · Bhutan & South Asia"; $("#progress").style.width = "0"; }
     if (history.state && history.state.ov && !openOv()) { ovSkip = true; history.back(); return; }   // a stale pop-up entry: step over it
@@ -889,8 +1020,7 @@
     const [a, b, c] = h.split("/");
     const finish = () => {
       lastHash = location.hash; lastTitle = a ? document.title.split(" · ")[0] : "Home";
-      const fr = st.from;   // "‹ Back to <chapter>" on a drug page opened from a chapter
-      if (fr && /^#\/d\//.test(fr.h) && a !== "d") { const cr = $(".crumb", view); if (cr) cr.insertAdjacentHTML("beforebegin", `<a class="back-chip no-print" href="${esc(fr.h)}" data-back>‹ Back to ${esc(fr.t)}</a>`); }
+      setOrigin(a, b, st);   // "Back to <disease>" pill on drug pages opened from a chapter, kept across further drug pages
       firstDone();
     };
     const show = (need, render, top = true) => {
