@@ -232,7 +232,7 @@ td.c,th.c{text-align:center}
 .pass{color:var(--green);font-weight:700}.flag{color:var(--amber);font-weight:700}
 @media (max-width:600px){
   .tbl.cardwrap{overflow:visible}
-  table.cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.cards thead{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   table.cards tr{display:block;border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:4px 13px;background:var(--panel)}
   table.cards td,table.cards tbody tr:last-child td{display:block;border:0;border-bottom:1px dashed var(--rule);padding:7px 0}
   table.cards td:last-child{border-bottom:0}
@@ -1233,3 +1233,57 @@ html{touch-action:manipulation}
 sup.unv{font:700 11px var(--ui);color:var(--amber);cursor:help;margin-left:1px;font-style:normal}
 .unv-key{display:block;margin-top:4px;color:var(--muted)}
 @media (max-width:640px){.topbar:has(.homebtn:not([hidden])) #installBtn,.topbar:has(.homebtn:not([hidden])) a.aa[href="#/drugs"]{display:none}}
+
+/* ===================== 13 Dec 2026: foldable chapter sections, labelled Home, crisper icons ===================== */
+article .fold-sec{padding-top:0;padding-bottom:0;transition:box-shadow .25s,border-color .25s}
+article .fold-sec>h2{margin:0;padding:0;border-bottom:0}
+.sec-tg{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:calc(var(--pad) - 4px) 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;border-radius:10px}
+.sec-tg .sec-tt{flex:1;min-width:0}
+.sec-chev{flex:none;width:30px;height:30px;padding:6px;border-radius:50%;color:var(--muted);background:var(--panel2);transition:transform .35s var(--ease-spring),background .2s,color .2s}
+.sec-tg:hover .sec-chev{background:var(--accent-soft);color:var(--accent)}
+.sec-tg:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.fold-sec:not(.shut) .sec-chev{transform:rotate(180deg);color:var(--accent);background:var(--accent-soft)}
+.fold-sec:not(.shut)>h2{border-bottom:1px solid var(--rule);margin-bottom:12px}
+.sec-body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;transition:grid-template-rows .38s var(--ease-out)}
+.fold-sec.shut .sec-body{grid-template-rows:0fr}
+.sec-in{min-height:0;padding-bottom:var(--pad)}
+.fold-sec.shut .sec-in,.fold-sec.opening .sec-in{overflow:hidden}
+.fold-sec.shut .sec-in{padding-bottom:0;visibility:hidden;transition:visibility 0s .38s}
+.fold-sec.noanim .sec-body,.fold-sec.noanim .sec-chev{transition:none}
+.fold-sec.shut{box-shadow:var(--card-sh)}
+.fold-sec.shut:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:var(--card-sh-hi)}
+article .fold-sec+.fold-sec{margin-top:10px}
+article .fold-sec>h2 .n{width:32px;height:32px;background:var(--accent-soft);border-color:transparent}
+.fold-sec:not(.shut)>h2 .n{background:var(--accent);color:#fff}
+:root[data-style="minimal"] article .fold-sec+.fold-sec{margin-top:0}
+@media print{.sec-body{display:block!important}.sec-in{overflow:visible!important;visibility:visible!important;padding-bottom:0}.sec-chev{display:none}.sec-tg{padding:0}}
+
+/* long content never pushes the page sideways */
+article{min-width:0}
+article .sec-in img,article .sec-in svg,article .sec-in video{max-width:100%;height:auto}
+article .sec-in pre{white-space:pre-wrap;overflow-wrap:anywhere}
+article .sec-in p,article .sec-in li,article .sec-in td{overflow-wrap:break-word}
+article .sec-in table{max-width:100%}
+
+/* Home button: icon + name on desktop, icon only on phones */
+.homebtn{width:auto;padding:0 14px 0 11px;gap:6px;display:inline-flex;align-items:center;border-radius:999px;font:600 14px var(--ui)}
+.homebtn span{line-height:1}
+@media (max-width:760px){.homebtn{width:38px;padding:0;justify-content:center}.homebtn span{display:none}}
+
+/* crisper icon tiles */
+.st-ic svg,.qk-ic svg,.sq svg{shape-rendering:geometricPrecision}
+.home3 .st-ic{background:linear-gradient(165deg,hsl(var(--h) 85% 98%),hsl(var(--h) 70% 91%));color:hsl(var(--h) 62% 32%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px hsl(var(--h) 55% 84%),0 6px 14px -6px hsl(var(--h) 55% 45%/.35)}
+.home3 .st-ic svg{stroke-width:1.65}
+.home3 .st:hover .st-ic{transform:translateY(-1px) scale(1.04)}
+.home3 .st-ic,.home3 .qk-ic{transition:transform .3s var(--ease-spring)}
+.home3 .qk:hover .qk-ic{transform:scale(1.05) rotate(-3deg)}
+.home3 .qk-ic{background:linear-gradient(160deg,hsl(var(--h) 75% 62%),hsl(var(--h) 65% 42%) 70%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.08),0 8px 16px -6px hsl(var(--h) 60% 38%/.5)}
+.home3 .qk-ic svg{stroke-width:1.8}
+:root[data-tint="sepia"] .home3 .st-ic{background:linear-gradient(160deg,hsl(var(--h) 28% 27%),hsl(var(--h) 24% 20%));color:hsl(var(--h) 65% 78%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px hsl(var(--h) 25% 33%)}
+.tbl.cardwrap{position:relative}
+@media screen and (max-width:600px){table.cards thead,table.cards thead tr,table.cards thead th{display:block;width:1px;height:1px;overflow:hidden;padding:0;border:0}}
+.calc label.chk{white-space:normal;overflow-wrap:anywhere}.calc .checks{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}.calc .checks>*{min-width:0}
+@media (max-width:640px){.topbar a.aa[href="#/drugs"],.topbar a.aa[href="#/opd"]{display:none}}

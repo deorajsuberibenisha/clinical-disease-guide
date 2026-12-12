@@ -176,7 +176,7 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !wrap.hidden) closeDrug(); });
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-drug]"); if (b) { e.preventDefault(); openDrug(b.dataset.drug); return; }
-    const j = e.target.closest("[data-to]"); if (j) { e.preventDefault(); const t = document.getElementById(j.dataset.to); if (t) { t.scrollIntoView({ behavior: "smooth", block: "start" }); if (t.tagName === "DETAILS") t.open = true; } }
+    const j = e.target.closest("[data-to]"); if (j) { e.preventDefault(); const t = document.getElementById(j.dataset.to); if (t) { revealEl(t).scrollIntoView({ behavior: "smooth", block: "start" }); if (t.tagName === "DETAILS") t.open = true; } }
   });
 
   /* ---------- floating contents button ---------- */
@@ -202,7 +202,7 @@
     const b = e.target.closest("button[data-sec]"); if (!b) return;
     closeToc();
     const t = document.getElementById(b.dataset.sec);
-    if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (t) revealEl(t).scrollIntoView({ behavior: "smooth", block: "start" });
   });
   $("#tocTop").addEventListener("click", () => { closeToc(); scrollTo({ top: 0, behavior: "smooth" }); });
   document.addEventListener("click", e => { if (!e.target.closest("#tocDock")) closeToc(); });
@@ -253,12 +253,18 @@
   const names = id => groupsFor(chaptersIn(id)).map(x => x.name);
 
   const short = s => s[1].split(" · ")[0];
+  // two app-only tile icons, so each home tile is distinct (icons.js is shared with the other app and left alone)
+  if (typeof IC2 === "object") {
+    const SV = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>";
+    IC2.mono = IC2.mono || SV('<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H18v-3"/><rect x="9" y="6.5" width="5" height="8.5" rx="2.5" transform="rotate(35 11.5 10.75)"/><path d="m10.2 11.9 2.6-1.8"/>');
+    IC2.opd = IC2.opd || SV('<rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9 4V3h6v1"/><path d="M9 2.8h6v2.4H9z"/><path d="M12 9.5v5M9.5 12h5"/><path d="M9 17.5h6"/>');
+  }
   const QUICK = [["#/drugs", "drugs", 355, "Drug library", () => ((window.FORMULARY || []).length || 355) + " medicines · Bhutan levels"],
-    ["#/fdb", "drugs", 32, "Drug monographs A\u2060–\u2060Z", () => (window.FDB_INDEX ? window.FDB_INDEX.total.toLocaleString() : "0") + " medicines · " + Object.keys(FL).length.toLocaleString() + " written"],
+    ["#/fdb", "mono", 32, "Drug monographs A\u2060–\u2060Z", () => (window.FDB_INDEX ? window.FDB_INDEX.total.toLocaleString() : "0") + " medicines · " + Object.keys(FL).length.toLocaleString() + " written"],
     ["#/calcs", "calc", 150, "Calculators", () => (CIDX ? CIDX.length : CAT && CAT.nCalc ? CAT.nCalc : calcIndex().length) + " scores and dose tools"],
     ["#/az", "guide", 215, "Diseases A–Z", () => groupsFor(PAGES).length + " diseases · " + PAGES.length + " chapters"],
     ["#/spec/emerg", "ambul", 8, "Emergency", () => "Resuscitation and acute care"],
-    ["#/opd", "med", 280, "OPD consult", () => "History, approach, tests, medicines"]];
+    ["#/opd", "opd", 280, "OPD consult", () => "History, approach, tests, medicines"]];
   /* ----- home layout: tiles can be dragged into any order (saved on this device) ----- */
   const LAY_KEY = "cdg-layout-v1";
   const layGet = () => { try { return JSON.parse(localStorage.getItem(LAY_KEY) || "{}") || {}; } catch (e) { return {}; } };
@@ -411,7 +417,7 @@
       <nav class="azp-jump" aria-label="Jump to letter">${[...by.keys()].map(l => `<button type="button" data-l="${l}">${l}</button>`).join("")}</nav>
       ${[...by.entries()].map(([l, list]) => `<section class="azp-sec" id="az-${l}"><h2>${l}</h2><div class="azp-grid">${list.map(card).join("")}</div></section>`).join("")}
       <p class="azp-none" hidden>No disease matches that name.</p></div>`;
-    $$(".azp-jump button").forEach(b => b.onclick = () => { const t = document.getElementById("az-" + b.dataset.l); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    $$(".azp-jump button").forEach(b => b.onclick = () => { const t = document.getElementById("az-" + b.dataset.l); if (t) revealEl(t).scrollIntoView({ behavior: "smooth", block: "start" }); });
     const qi = $("#azQ");
     qi.addEventListener("input", () => { const q = qi.value.toLowerCase().trim(); let any = false;
       $$(".azp-sec").forEach(sec => { let n = 0; $$(".azc", sec).forEach(c => { const ok = !q || c.dataset.n.includes(q); c.hidden = !ok; if (ok) n++; }); sec.hidden = !n; if (n) any = true; });
@@ -444,6 +450,21 @@
     return `<nav class="vtabs no-print" role="tablist" aria-label="Choose patient group">${sib.map(x => `<a role="tab" class="vtab ${variant(x).toLowerCase()}${x.id === p.id ? " on" : ""}" aria-selected="${x.id === p.id}" href="#/d/${x.id}">${variant(x)}</a>`).join("")}</nav>`;
   };
   let spy;
+  /* ----- foldable chapter sections (13 Dec 2026): the first section starts open, the rest folded; the state is kept per chapter for this visit ----- */
+  const CHEV = '<svg class="sec-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const FOLD_KEY = id => "cdg-fold:" + id;
+  const foldGet = id => { try { return JSON.parse(sessionStorage.getItem(FOLD_KEY(id)) || "null"); } catch (e) { return null; } };
+  const foldOpen = (p, sid, i) => { const st = foldGet(p.id); return st ? st.includes(sid) : i === 0; };
+  const foldSave = p => { try { sessionStorage.setItem(FOLD_KEY(p.id), JSON.stringify($$("article .fold-sec:not(.shut)").map(x => x.id))); } catch (e) {} };
+  function setFold(sec, open, anim) {
+    if (!sec || sec.classList.contains("shut") === !open) return;
+    const b = sec.querySelector(".sec-tg");
+    if (anim && open) { sec.classList.add("opening"); clearTimeout(sec._ot); sec._ot = setTimeout(() => sec.classList.remove("opening"), 420); }
+    if (!anim) { sec.classList.add("noanim"); requestAnimationFrame(() => requestAnimationFrame(() => sec.classList.remove("noanim"))); }
+    sec.classList.toggle("shut", !open); if (b) b.setAttribute("aria-expanded", String(open));
+  }
+  // anything that jumps to an element inside a folded section opens that section first
+  const revealEl = t => { const sec = t && t.closest && t.closest("article .fold-sec"); if (sec && sec.classList.contains("shut")) { setFold(sec, true, false); const p = BY[current]; if (p) foldSave(p); } return t; };
   function page(id, anchor, restoreY) {
     const p = BY[id]; if (!p) return home();
     document.title = p.title + " · Clinical Disease Guide";
@@ -480,14 +501,15 @@
           ${rel ? `<div class="related">Related chapters ${rel}</div>` : ""}
         </header>
         <section class="mobile-toc" aria-label="Contents"><h2>Contents</h2><ol>${tocList}</ol></section>
-        ${secs.map((s, i) => `<section id="${s.id}" data-title="${esc(s.title)}"><h2><span class="n">${i + 1}</span>${s.title}</h2>${leads[s.id] ? `<p class="sec-lead">${leads[s.id]}</p>` : ""}${s.html}${nav(i)}</section>`).join("")}
+        ${secs.map((s, i) => { const o = foldOpen(p, s.id, i); return `<section id="${s.id}" class="fold-sec${o ? "" : " shut"}" data-title="${esc(s.title)}"><h2><button type="button" class="sec-tg" aria-expanded="${o}" aria-controls="sb-${s.id}"><span class="n">${i + 1}</span><span class="sec-tt">${s.title}</span>${CHEV}</button></h2><div class="sec-body" id="sb-${s.id}"><div class="sec-in">${leads[s.id] ? `<p class="sec-lead">${leads[s.id]}</p>` : ""}${s.html}${nav(i)}</div></div></section>`; }).join("")}
         <p class="foot">${p.title} · Clinical Disease Guide · Reviewed ${p.updated}. For qualified health professionals. Verify doses against your current local formulary before prescribing.</p>
       </article></div>`;
     $("#tocHide").onclick = () => { prefs.toc = "closed"; applyPrefs(); };
     $("#tocShow").onclick = () => { prefs.toc = "open"; applyPrefs(); };
     $("#pdfBtn").onclick = () => openPdf(p);
-    $("#openAll").onclick = () => $$("article details").forEach(d => d.open = true);
-    $("#closeAll").onclick = () => $$("article details").forEach(d => d.open = false);
+    $("#openAll").onclick = () => { $$("article details").forEach(d => d.open = true); $$("article .fold-sec").forEach(x => setFold(x, true)); foldSave(p); };
+    $("#closeAll").onclick = () => { $$("article details").forEach(d => d.open = false); $$("article .fold-sec").forEach(x => setFold(x, false)); foldSave(p); };
+    $$("article .sec-tg").forEach(b => b.onclick = () => { const x = b.closest(".fold-sec"); setFold(x, x.classList.contains("shut"), true); foldSave(p); });
     initCalcs();
     setupToc(p);
     if (/[?&]pdf=1/.test(location.search)) $$("article details").forEach(d => d.open = true);   // used for automated PDF checks
@@ -507,7 +529,7 @@
     }, { rootMargin: "-90px 0px -65% 0px" });
     $$("article section[id]").forEach(s => spy.observe(s));
     if (restoreY != null) restoreScroll(restoreY);
-    else if (anchor) setTimeout(() => { const t = document.getElementById(anchor); if (t) { t.scrollIntoView({ block: "start" }); if (t.tagName === "DETAILS") t.open = true; } }, 30);
+    else if (anchor) setTimeout(() => { const t = document.getElementById(anchor); if (t) { revealEl(t).scrollIntoView({ block: "start" }); if (t.tagName === "DETAILS") t.open = true; } }, 30);
     else jump(0);
   }
 
@@ -971,7 +993,7 @@
   const backBtn = $("#backBtn"), backTxt = $("#backTxt");
   const homeBtn = document.createElement("a");
   homeBtn.className = "homebtn"; homeBtn.href = "#/"; homeBtn.title = "Home"; homeBtn.setAttribute("aria-label", "Home"); homeBtn.hidden = true;
-  homeBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.8 9v10.2h4.4v-5.6h3.6v5.6h4.4V9"/></svg>';
+  homeBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.8 9v10.2h4.4v-5.6h3.6v5.6h4.4V9"/></svg><span>Home</span>';
   if (backBtn) backBtn.after(homeBtn);
   const ORI_KEY = "cdg-origin", ORI_KEEP = new Set(["fdb", "drug", "drugs", "calcs"]);
   let ORI = (() => { try { return JSON.parse(sessionStorage.getItem(ORI_KEY) || "null"); } catch (e) { return null; } })();
@@ -1000,6 +1022,7 @@
     backBtn.hidden = home; homeBtn.hidden = home;
     const par = parentOf(location.hash), ps = par.match(/^#\/spec\/(.+)/);
     const label = (st && st.from && st.from.t && st.from.t !== "Back" ? st.from.t : "") || ({ "#/": "Home", "#/fdb": "Drugs A–Z", "#/drugs": "Drug library" }[par]) || (ps && SPEC_BY[ps[1]] ? SPEC_BY[ps[1]][1].split(" · ")[0] : "Home");
+    backBtn.hidden = home || label === "Home";   // the Home button already covers it
     backTxt.textContent = label; backBtn.title = "Back to " + label; backBtn.setAttribute("aria-label", "Back to " + label);
   }
   if (backBtn) backBtn.onclick = () => goBack();
@@ -1034,7 +1057,7 @@
       }, err => { clearTimeout(t); if (tok === navTok) failView(err); });
     };
     if (a === "d" && b) {
-      if (current === b && c && st.fresh) { const t = document.getElementById(c); if (t) { t.scrollIntoView({ behavior: "smooth", block: "start" }); if (t.tagName === "DETAILS") t.open = true; finish(); return; } }
+      if (current === b && c && st.fresh) { const t = document.getElementById(c); if (t) { revealEl(t).scrollIntoView({ behavior: "smooth", block: "start" }); if (t.tagName === "DETAILS") t.open = true; finish(); return; } }
       show(ensurePage(b), () => { current = b; page(b, c, y); }, false);
     } else if (a === "drugs") { current = ""; show(ensureCore(), drugList); }
     else if (a === "drug" && b) { current = ""; show(ensureUses(), () => drugPage(b)); }   // ensureUses: the "chapters" buttons need catalog-uses.js
@@ -1042,7 +1065,7 @@
     else if (a === "calcs") { current = ""; show(ensureUses(), calcsPage); }
     else if (a === "fdb") { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? ensureFdb(id) : (NEWFDB.length ? ensureFdb(null) : null), () => id ? fdbPage(id) : fdbIndex()); }
     else if (a === "az") { current = ""; show(null, az); }
-    else if (a === "opd" && window.OPD) { current = ""; show(ensureCore(), () => OPD.render(view)); }
+    else if (a === "opd" && window.OPD) { current = ""; show(ensureCore(), () => { document.title = "OPD consult · Clinical Disease Guide"; OPD.render(view); }); }
     else { current = ""; show(null, home); }
   }
   addEventListener("hashchange", () => { resEl.hidden = true; qEl.blur(); route(); });
