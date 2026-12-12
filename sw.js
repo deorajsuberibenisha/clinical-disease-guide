@@ -6,8 +6,9 @@
    - Fonts and Wikimedia images: served from cache, refreshed in the background.
    - Content-stamped files (?v=h<hash>, chapters and monographs) live in FILES, which survives updates: a file is only
      downloaded again when its content changed. FILES is pruned to the current file list on each precache.
-   Change VERSION to drop old caches (FILES is kept). */
-const VERSION = "cdg-20261224c";
+   Change VERSION to drop old caches (FILES is kept). Only cdg-* caches are ever deleted: Clinical Reference and
+   Aexyron Notes live on the same web address and keep their own caches. */
+const VERSION = "cdg-20261224d";
 const FILES = "cdg-files";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
@@ -15,7 +16,7 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== VERSION + "-ext" && k !== FILES).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("cdg-") && k !== VERSION && k !== VERSION + "-ext" && k !== FILES).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("message", e => {
   const d = e.data || {};
