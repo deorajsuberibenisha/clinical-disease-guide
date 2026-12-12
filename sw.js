@@ -8,7 +8,7 @@
      downloaded again when its content changed. FILES is pruned to the current file list on each precache.
    Change VERSION to drop old caches (FILES is kept). Only cdg-* caches are ever deleted: Clinical Reference and
    Aexyron Notes live on the same web address and keep their own caches. */
-const VERSION = "cdg-20261224d";
+const VERSION = "cdg-20261224o";
 const FILES = "cdg-files";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
