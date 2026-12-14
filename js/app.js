@@ -260,7 +260,7 @@
     IC2.opd = IC2.opd || SV('<rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9 4V3h6v1"/><path d="M9 2.8h6v2.4H9z"/><path d="M12 9.5v5M9.5 12h5"/><path d="M9 17.5h6"/>');
   }
   const QUICK = [["#/drugs", "drugs", 355, "Drug library", () => ((window.FORMULARY || []).length || 355) + " medicines · Bhutan levels"],
-    ["#/fdb", "mono", 32, "Drug monographs A\u2060–\u2060Z", () => (window.FDB_INDEX ? window.FDB_INDEX.total.toLocaleString() : "0") + " medicines · " + Object.keys(FL).length.toLocaleString() + " written"],
+    ["#/fdb", "mono", 32, "Drug monographs A\u2060–\u2060Z", () => (window.FDB_INDEX ? window.FDB_INDEX.total.toLocaleString() : "0") + " medicines · " + fdbDoneCount().toLocaleString() + " written"],
     ["#/calcs", "calc", 150, "Calculators", () => (CIDX ? CIDX.length : CAT && CAT.nCalc ? CAT.nCalc : calcIndex().length) + " scores and dose tools"],
     ["#/az", "guide", 215, "Diseases A–Z", () => groupsFor(PAGES).length + " diseases · " + PAGES.length + " chapters"],
     ["#/spec/emerg", "ambul", 8, "Emergency", () => "Resuscitation and acute care"],
@@ -750,7 +750,10 @@
     const linked = new Set(Object.values(FIDX.letters).flat().map(rk).filter(Boolean));
     FDB_EXTRA = Object.keys(FL).filter(k => !linked.has(k)).map(k => { const r = [String(FL[k].inn || k), String(FL[k].atc || ""), "", ""]; r.k = k; const c = r[0].charAt(0).toUpperCase(); r.l = /[A-Z]/.test(c) ? c : "#"; return r; });
     return FDB_EXTRA; };
-  function resetFdbCache() { FDB_EXTRA = null; FDB_KC = new WeakMap(); }
+  function resetFdbCache() { FDB_EXTRA = null; FDB_KC = new WeakMap(); FDB_DONE = null; }
+  // index rows (WHO ATC master list) that have a written monograph — the honest "written" count; extra pages (combinations, brands, forms) are counted apart
+  let FDB_DONE = null;
+  function fdbDoneCount() { const n = Object.keys(FL).length; if (FDB_DONE && FDB_DONE.n === n) return FDB_DONE.v; const v = Object.values(FIDX.letters).flat().filter(rk).length; FDB_DONE = { n, v }; return v; }
   const fdbLetterRows = l => (FIDX.letters[l] || []).concat(fdbExtra().filter(r => r.l === l)).sort((a, b) => a[0].localeCompare(b[0]));
   // search text: master-list name, US name, ATC, plus the monograph's own name (e.g. "hyoscine butylbromide" finds butylscopolamine)
   const fdbHay = r => { const k = rk(r); return (r[0] + " " + (r[3] || "") + " " + r[1] + " " + (k ? FL[k].inn || "" : "")).toLowerCase(); };
@@ -762,7 +765,7 @@
     view.innerHTML = `<div class="wrap lib fdb">
       <div class="crumb"><a href="#/">Home</a> › Drug monograph database</div>
       <div class="hero lib-hero"><h1>Drug monograph database</h1>
-        <p><b>${doneAll.toLocaleString()}</b> of ${FIDX.total.toLocaleString()} medicines written · WHO ATC master list</p>
+        <p><b>${fdbDoneCount().toLocaleString()}</b> of ${FIDX.total.toLocaleString()} medicines written · WHO ATC master list${fdbExtra().length ? ` · plus ${fdbExtra().length.toLocaleString()} combination and other pages` : ""}</p>
         <div class="lib-tools"><input id="fdbQ" type="search" placeholder="Search any drug, US name or ATC code…" value="${esc(fdbQ)}" aria-label="Search the drug database"></div>
         <div class="fdb-az" role="tablist">${letters.map(l => { const n = fdbLetterRows(l).filter(rk).length;
           return `<button type="button" data-l="${l}" aria-pressed="${!q && l === fdbLetter}">${l}${n ? `<i>${n}</i>` : ""}</button>`; }).join("")}</div></div>
