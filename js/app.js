@@ -296,7 +296,13 @@
     if (b) { b.setAttribute("aria-pressed", String(on)); b.querySelector("span").textContent = on ? "Done" : "Arrange"; }
     if (bar) bar.hidden = !on;
     $$("[data-lay] [data-id]").forEach(t => t.setAttribute("draggable", "false"));
+    pinState();
   };
+  // a "Pinned" box shows when it holds something, and always while arranging (so items can be dropped into it)
+  const pinState = () => $$(".pin-sec").forEach(x => x.classList.toggle("empty", !$("[data-id]", x)));
+  const ARR_BTN = (t = "Arrange") => `<button type="button" class="arr-btn list-arr" id="arrBtn" aria-pressed="false" title="Pin and reorder">${IC_ARR}<span>${t}</span></button>`;
+  const ARR_BAR = hint => `<div class="arr-bar no-print" id="arrBar" hidden><span>${hint}</span><button type="button" class="arr-reset" id="arrReset">Reset</button><button type="button" class="arr-done" id="arrDone">Done</button></div>`;
+  const GRIP = '<span class="grip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span>';
   // where a tile sits in the layout, ignoring the FLIP transform it may be animating with
   const layoutRect = el => { const r = el.getBoundingClientRect(), t = getComputedStyle(el).transform; let x = 0, y = 0;
     if (t && t !== "none") { const m = new DOMMatrixReadOnly(t); x = m.m41; y = m.m42; } return { left: r.left - x, top: r.top - y, right: r.right - x, bottom: r.bottom - y, width: r.width, height: r.height }; };
@@ -316,8 +322,8 @@
     const r = el.getBoundingClientRect();
     const ghost = el.cloneNode(true); ghost.classList.add("arr-ghost"); ghost.removeAttribute("href"); ghost.removeAttribute("data-id"); ghost.setAttribute("aria-hidden", "true");
     Object.assign(ghost.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
-    (g.closest(".home3") || document.body).appendChild(ghost); el.classList.add("arr-hole");
-    drag = { g, el, ghost, r0: r, ox: x - r.left, oy: y - r.top, x, y, last: 0 };
+    (g.closest(".home3, .lay-list") || document.body).appendChild(ghost); el.classList.add("arr-hole");
+    drag = { g, el, ghost, r0: r, ox: x - r.left, oy: y - r.top, x, y, last: 0, touched: new Set([g]) };
     requestAnimationFrame(() => ghost.classList.add("lift"));
     if (navigator.vibrate) try { navigator.vibrate(10); } catch (e) {}
     addEventListener("pointermove", dragMove, { passive: false }); addEventListener("pointerup", dragEnd); addEventListener("pointercancel", dragEnd);
@@ -329,13 +335,20 @@
   function dragPlace() {
     const d = drag; d.ghost.style.translate = `${d.x - d.ox - d.r0.left}px ${d.y - d.oy - d.r0.top}px`;
     if (performance.now() - d.last < 90) return;
-    const tiles = $$("[data-id]", d.g);
+    // list items (data-home) may also move into the Pinned box and back to their own letter
+    const pool = d.el.dataset.home ? $$("[data-lay]").filter(c => c === d.g || c.hasAttribute("data-pin") || c.dataset.lay === d.el.dataset.home) : [d.g];
+    const tiles = pool.flatMap(c => $$("[data-id]", c));
     const t = tiles.find(el => { if (el === d.el) return false; const r = layoutRect(el), ix = r.width * .14, iy = r.height * .14;
       return d.x > r.left + ix && d.x < r.right - ix && d.y > r.top + iy && d.y < r.bottom - iy; });
-    if (!t) return;
-    const from = tiles.indexOf(d.el), to = tiles.indexOf(t), before = rectsOf(d.g);
-    d.g.insertBefore(d.el, from < to ? t.nextSibling : t);
-    d.last = performance.now(); flip(d.g, before);
+    const to = t ? t.closest("[data-lay]") : pool.find(c => { if (c === d.g || $("[data-id]", c)) return false; const r = c.getBoundingClientRect();
+      return d.x > r.left && d.x < r.right && d.y > r.top - 12 && d.y < r.bottom + 12; });   // an empty box: drop straight in
+    if (!to) return;
+    const gs = to === d.g ? [d.g] : [d.g, to], before = new Map(gs.flatMap(c => [...rectsOf(c)]));
+    if (!t) to.appendChild(d.el);
+    else if (to === d.g) { const from = tiles.indexOf(d.el), i = tiles.indexOf(t); d.g.insertBefore(d.el, from < i ? t.nextSibling : t); }
+    else { const r = layoutRect(t); to.insertBefore(d.el, d.y > r.top + r.height / 2 ? t.nextSibling : t); }
+    if (to !== d.g) { d.g = to; d.touched.add(to); to.closest(".pin-sec")?.classList.remove("empty"); }
+    d.last = performance.now(); gs.forEach(c => flip(c, before));
   }
   function dragEnd() {
     removeEventListener("pointermove", dragMove); removeEventListener("pointerup", dragEnd); removeEventListener("pointercancel", dragEnd);
@@ -344,19 +357,20 @@
     d.ghost.classList.remove("lift"); d.ghost.classList.add("drop");
     d.ghost.style.translate = `${r.left - d.r0.left}px ${r.top - d.r0.top}px`;
     setTimeout(() => { d.ghost.remove(); d.el.classList.remove("arr-hole"); }, 300);
-    saveLayout(d.g);
+    d.touched.forEach(saveLayout);
   }
-  function arrangeInit() {
+  function arrangeInit(onReset) {
     setArrange(arranging);
     $("#arrBtn").onclick = () => setArrange(!arranging);
     $("#arrDone").onclick = () => setArrange(false);
-    $("#arrReset").onclick = () => { const before = new Map($$("[data-lay]").map(g => [g.dataset.lay, rectsOf(g)])); laySet({}); const y = scrollY; home(); jump(y);
+    $("#arrReset").onclick = onReset ? () => onReset() : () => { const before = new Map($$("[data-lay]").map(g => [g.dataset.lay, rectsOf(g)])); const o = layGet(); delete o.quick; delete o.spec; laySet(o); const y = scrollY; home(); jump(y);
       $$("[data-lay]").forEach(g => flip(g, before.get(g.dataset.lay))); };
     $$("[data-lay]").forEach(g => {
       g.addEventListener("contextmenu", e => { if (e.target.closest("[data-id]")) e.preventDefault(); });
       g.addEventListener("pointerdown", e => {
         const el = e.target.closest("[data-id]"); if (!el || e.button > 0) return;
-        if (arranging) { e.preventDefault(); dragStart(e.clientX, e.clientY, g, el); return; }
+        if (arranging) { if (g.closest(".lay-list") && e.pointerType !== "mouse" && !e.target.closest(".grip")) return;   // lists: touch drags by the handle, so the page still scrolls
+          e.preventDefault(); dragStart(e.clientX, e.clientY, g, el); return; }
         const sx = e.clientX, sy = e.clientY;   // press and hold a tile to start arranging
         const stop = () => { clearTimeout(lpTimer); removeEventListener("pointermove", mv); removeEventListener("pointerup", stop); removeEventListener("pointercancel", stop); };
         const mv = ev => { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) stop(); };
@@ -373,6 +387,7 @@
       });
     });
   }
+  const listReset = (prefix, render) => () => { const o = layGet(); Object.keys(o).forEach(k => { if (k.startsWith(prefix)) delete o[k]; }); laySet(o); const y = scrollY; render(); jump(y); };
   document.addEventListener("click", e => { if ((arranging || suppressClick) && e.target.closest("[data-lay] [data-id]")) { e.preventDefault(); e.stopPropagation(); } suppressClick = false; }, true);
   document.addEventListener("touchmove", e => { if (drag && e.cancelable) e.preventDefault(); }, { passive: false });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && arranging) setArrange(false); });
@@ -409,18 +424,23 @@
     const by = new Map();
     gs.forEach(g => { const l = /[a-z]/i.test(g.name[0]) ? g.name[0].toUpperCase() : "#"; if (!by.has(l)) by.set(l, []); by.get(l).push(g); });
     const vl = { Adults: "Adult", Children: "Child", Pregnancy: "Pregnancy" };
+    const letOf = g => /[a-z]/i.test(g.name[0]) ? g.name[0].toUpperCase() : "#";
+    const pinIds = (layGet()["az-pin"] || []).filter(k => gs.some(g => g.k === k)), pinned = pinIds.map(k => gs.find(g => g.k === k));
     const card = g => { const all = PAGES.filter(p => baseId(p.id) === g.k).sort((x, y) => vOrder[variant(x)] - vOrder[variant(y)]);
-      return `<div class="azc" data-n="${esc(g.name.toLowerCase())}"><a class="azc-name" href="#/d/${all[0].id}">${esc(g.name)}</a>${all.length > 1 ? `<span class="azc-v">${all.map(p => `<a class="vtag v-${variant(p).toLowerCase()}" href="#/d/${p.id}">${vl[variant(p)]}</a>`).join("")}</span>` : ""}</div>`; };
-    view.innerHTML = `<div class="wrap azp"><div class="crumb"><a href="#/">Home</a> › Diseases A–Z</div>
-      <header class="azp-head"><div><h1>Diseases A–Z</h1><p>${gs.length} diseases · ${PAGES.length} chapters</p></div>
-        <label class="azp-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="azQ" type="search" placeholder="Filter diseases" aria-label="Filter diseases" autocomplete="off"></label></header>
+      return `<div class="azc" data-id="${esc(g.k)}" data-home="az-${letOf(g)}" data-n="${esc(g.name.toLowerCase())}">${GRIP}<a class="azc-name" href="#/d/${all[0].id}">${esc(g.name)}</a>${all.length > 1 ? `<span class="azc-v">${all.map(p => `<a class="vtag v-${variant(p).toLowerCase()}" href="#/d/${p.id}">${vl[variant(p)]}</a>`).join("")}</span>` : ""}</div>`; };
+    view.innerHTML = `<div class="wrap azp lay-list"><div class="crumb"><a href="#/">Home</a> › Diseases A–Z</div>
+      <header class="azp-head"><div><h1>Diseases A–Z</h1><p>${gs.length} diseases</p></div>
+        <label class="azp-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="azQ" type="search" placeholder="Filter diseases" aria-label="Filter diseases" autocomplete="off"></label>${ARR_BTN()}</header>
       <nav class="azp-jump" aria-label="Jump to letter">${[...by.keys()].map(l => `<button type="button" data-l="${l}">${l}</button>`).join("")}</nav>
-      ${[...by.entries()].map(([l, list]) => `<section class="azp-sec" id="az-${l}"><h2>${l}</h2><div class="azp-grid">${list.map(card).join("")}</div></section>`).join("")}
-      <p class="azp-none" hidden>No disease matches that name.</p></div>`;
+      <section class="azp-sec pin-sec${pinned.length ? "" : " empty"}" data-pinsec><h2>Pinned<small>Drag a disease here to keep it at the top</small></h2><div class="azp-grid" data-lay="az-pin" data-pin>${pinned.map(card).join("")}</div></section>
+      ${[...by.entries()].map(([l, list]) => `<section class="azp-sec" id="az-${l}"><h2>${l}</h2><div class="azp-grid" data-lay="az-${l}">${ordered(list.filter(g => !pinIds.includes(g.k)), "az-" + l, g => g.k).map(card).join("")}</div></section>`).join("")}
+      <p class="azp-none" hidden>No disease matches that name.</p></div>
+      ${ARR_BAR("Drag ⠿ to pin or reorder")}`;
+    arrangeInit(listReset("az-", az));
     $$(".azp-jump button").forEach(b => b.onclick = () => { const t = document.getElementById("az-" + b.dataset.l); if (t) revealEl(t).scrollIntoView({ behavior: "smooth", block: "start" }); });
     const qi = $("#azQ");
     qi.addEventListener("input", () => { const q = qi.value.toLowerCase().trim(); let any = false;
-      $$(".azp-sec").forEach(sec => { let n = 0; $$(".azc", sec).forEach(c => { const ok = !q || c.dataset.n.includes(q); c.hidden = !ok; if (ok) n++; }); sec.hidden = !n; if (n) any = true; });
+      $$(".azp-sec").forEach(sec => { let n = 0; $$(".azc", sec).forEach(c => { const ok = !q || c.dataset.n.includes(q); c.hidden = !ok; if (ok) n++; }); sec.hidden = sec.hasAttribute("data-pinsec") && !q ? false : !n; if (n) any = true; });
       $$(".azp-jump button").forEach(b => { const sec = document.getElementById("az-" + b.dataset.l); b.disabled = !!(sec && sec.hidden); });
       $(".azp-none").hidden = any; });
   }
@@ -502,6 +522,8 @@
         </header>
         <section class="mobile-toc" aria-label="Contents"><h2>Contents</h2><ol>${tocList}</ol></section>
         ${secs.map((s, i) => { const o = foldOpen(p, s.id, i); return `<section id="${s.id}" class="fold-sec${o ? "" : " shut"}" data-title="${esc(s.title)}"><h2><button type="button" class="sec-tg" aria-expanded="${o}" aria-controls="sb-${s.id}"><span class="n">${i + 1}</span><span class="sec-tt">${s.title}</span>${CHEV}</button></h2><div class="sec-body" id="sb-${s.id}"><div class="sec-in">${leads[s.id] ? `<p class="sec-lead">${leads[s.id]}</p>` : ""}${s.html}${nav(i)}</div></div></section>`; }).join("")}
+        ${(() => { const meds = [...new Set(usesOf(p).d.map(cardFk).filter(f => f && FL[f]))];
+          return meds.length ? `<section class="conn chap-meds no-print" aria-label="Medicines in this chapter"><div class="conn-row"><h3>Medicines in this chapter</h3><div class="conn-pills">${moreCap(meds.map(f => `<a class="cpill" href="#/fdb/${f}">${esc(FL[f].inn || f)}</a>`), 16)}</div></div></section>` : ""; })()}
         <p class="foot">${p.title} · Clinical Disease Guide · Reviewed ${p.updated}. For qualified health professionals. Verify doses against your current local formulary before prescribing.</p>
       </article></div>`;
     $("#tocHide").onclick = () => { prefs.toc = "closed"; applyPrefs(); };
@@ -758,28 +780,55 @@
   let FDB_SHOWN = null;
   const fdbShown = () => { const n = Object.keys(FL).length; if (FDB_SHOWN && FDB_SHOWN.n === n) return FDB_SHOWN.letters; const letters = {}; for (const l of Object.keys(FIDX.letters)) letters[l] = FIDX.letters[l].filter(rk); FDB_SHOWN = { n, letters }; return letters; };
   const fdbShownCount = () => fdbDoneCount() + fdbExtra().length;
+  // chapter drug card (GUIDE.drugs id) → drug monograph key, by the same rule as the drug sheet's "Full drug monograph" button
+  const CFK = new Map();
+  const cardFk = id => { if (CFK.has(id)) return CFK.get(id); const d = window.GUIDE && GUIDE.drugs && GUIDE.drugs[id]; if (!d) return undefined;
+    const base = String(d.name).toLowerCase().replace(/\(.*?\)/g, "").trim(), w1 = base.split(/[\s,\/]+/)[0];
+    const k = fdbKey(base) || (/^(sodium|potassium|calcium|magnesium|vitamin|iron|zinc|human|normal|oral|iv|low|high)$/.test(w1) ? undefined : fdbKey(w1));
+    CFK.set(id, k); return k; };
+  // monograph key → disease chapters whose drug cards point to it
+  let FK2CH = null;
+  const chaptersFor = k => { if (!FK2CH || FK2CH.n !== PAGES.length) { const m = new Map();
+      PAGES.forEach(p => usesOf(p).d.forEach(id => { const f = cardFk(id); if (!f) return; if (!m.has(f)) m.set(f, []); const a = m.get(f); if (!a.includes(p)) a.push(p); }));
+      FK2CH = { n: PAGES.length, m }; }
+    return FK2CH.m.get(k) || []; };
+  // related monographs: the ones a monograph names, then others in the same ATC chemical subgroup (first 5 characters)
+  const relatedFor = (id, d) => { const out = (d.linked || []).filter(x => typeof x === "string" && FL[x] && x !== id);
+    const a5 = String(d.atc || "").trim().slice(0, 5);
+    if (a5.length === 5) Object.keys(FL).forEach(k => { if (out.length < 14 && k !== id && !out.includes(k) && String(FL[k].atc || "").split(/[\s;,]+/).some(c => c.startsWith(a5))) out.push(k); });
+    return out.slice(0, 14); };
+  // long pill lists show the first few, the rest behind a "+N more" button (wired once, below)
+  const moreCap = (pills, n = 12) => pills.length <= n + 2 ? pills.join("") : pills.slice(0, n).join("") + `<span class="conn-rest" hidden>${pills.slice(n).join("")}</span><button type="button" class="cpill conn-more">+${pills.length - n} more</button>`;
+  document.addEventListener("click", e => { const b = e.target.closest(".conn-more"); if (!b) return; const r = b.previousElementSibling; if (r) r.hidden = false; b.remove(); });
   const fdbLetterRows = l => (fdbShown()[l] || []).concat(fdbExtra().filter(r => r.l === l)).sort((a, b) => a[0].localeCompare(b[0]));
   // search text: master-list name, US name, ATC, plus the monograph's own name (e.g. "hyoscine butylbromide" finds butylscopolamine)
   const fdbHay = r => { const k = rk(r); return (r[0] + " " + (r[3] || "") + " " + r[1] + " " + (k ? FL[k].inn || "" : "")).toLowerCase(); };
   function fdbIndex() {
-    document.title = "Drug monograph database · Clinical Disease Guide";
+    document.title = "Drugs A–Z · Clinical Disease Guide";
     const letters = Object.keys(fdbShown()).filter(l => l !== "#" && fdbLetterRows(l).length).sort();
     const doneAll = Object.keys(FL).length, q = fdbQ.toLowerCase().trim();
-    const rows = q ? Object.values(fdbShown()).flat().concat(fdbExtra()).filter(r => fdbHay(r).includes(q)) : fdbLetterRows(fdbLetter);
-    view.innerHTML = `<div class="wrap lib fdb">
-      <div class="crumb"><a href="#/">Home</a> › Drug monograph database</div>
-      <div class="hero lib-hero"><h1>Drug monograph database</h1>
+    const rid = r => (rk(r) || "") + "|" + r[0], all = Object.values(fdbShown()).flat().concat(fdbExtra());
+    const pinIds = q ? [] : (layGet()["fdb-pin"] || []), pinned = pinIds.map(k => all.find(r => rid(r) === k)).filter(Boolean);
+    const rows = q ? all.filter(r => fdbHay(r).includes(q)) : ordered(fdbLetterRows(fdbLetter).filter(r => !pinIds.includes(rid(r))), "fdb-" + fdbLetter, rid);
+    const homeOf = r => { const c = (r.l || r[0].charAt(0)).toUpperCase(); return "fdb-" + (/[A-Z]/.test(c) ? c : "#"); };
+    const rowHtml = r => { const k = rk(r), at = `data-id="${esc(rid(r))}" data-home="${homeOf(r)}"`;
+        return k ? `<a class="fdb-row done" ${at} href="#/fdb/${k}">${GRIP}<b>${esc(r.k ? r[0] : title(r[0]))}</b><small>${esc(r[1])}${r[3] ? " · US: " + esc(r[3]) : ""}</small><span class="fdb-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a>`
+          : `<div class="fdb-row" ${at}><b>${esc(title(r[0]))}</b><small>${esc(r[1])}</small></div>`; };
+    view.innerHTML = `<div class="wrap lib fdb lay-list">
+      <div class="crumb"><a href="#/">Home</a> › Drugs A–Z</div>
+      <div class="hero lib-hero"><div class="lib-top"><h1>Drugs A–Z</h1>${q ? "" : ARR_BTN()}</div>
         <p><b>${fdbShownCount().toLocaleString()}</b> medicines</p>
         <div class="lib-tools"><input id="fdbQ" type="search" placeholder="Search any drug, US name or ATC code…" value="${esc(fdbQ)}" aria-label="Search the drug database"></div>
         <div class="fdb-az" role="tablist">${letters.map(l => { const n = fdbLetterRows(l).filter(rk).length;
           return `<button type="button" data-l="${l}" aria-pressed="${!q && l === fdbLetter}">${l}${n ? `<i>${n}</i>` : ""}</button>`; }).join("")}</div></div>
+      ${q ? "" : `<section class="pin-sec${pinned.length ? "" : " empty"}"><h2>Pinned<small>Drag a medicine here to keep it at the top</small></h2><div class="fdb-list" data-lay="fdb-pin" data-pin>${pinned.map(rowHtml).join("")}</div></section>`}
       <p class="lib-count">${q ? `${rows.length} match${rows.length === 1 ? "" : "es"}` : `${fdbLetter} · ${rows.length} medicine${rows.length === 1 ? "" : "s"}`}</p>
-      <div class="fdb-list">${rows.slice(0, 600).map(r => { const k = rk(r);
-        return k ? `<a class="fdb-row done" href="#/fdb/${k}"><b>${esc(r.k ? r[0] : title(r[0]))}</b><small>${esc(r[1])}${r[3] ? " · US: " + esc(r[3]) : ""}</small><span class="fdb-ok" title="Monograph available" aria-label="Monograph available"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a>`
-          : `<div class="fdb-row"><b>${esc(title(r[0]))}</b><small>${esc(r[1])}${r[3] ? " · US: " + esc(r[3]) : ""}</small><span class="fdb-soon">Coming</span></div>`; }).join("") || `<div class="note">No drug matches “${esc(fdbQ)}”.</div>`}</div>
+      <div class="fdb-list"${q ? "" : ` data-lay="fdb-${fdbLetter}"`}>${rows.slice(0, 600).map(rowHtml).join("") || `<div class="note">No drug matches “${esc(fdbQ)}”.</div>`}</div>
       <p class="foot">Master list: WHO ATC classification via NLM RxClass${FIDX.built ? ", " + esc(FIDX.built) : ""}.</p></div>`;
     const qi = $("#fdbQ"); qi.addEventListener("input", () => { fdbQ = qi.value; const p = qi.selectionStart; fdbIndex(); const n = $("#fdbQ"); n.focus(); n.setSelectionRange(p, p); });
     $$(".fdb-az button").forEach(b => b.onclick = () => { fdbLetter = b.dataset.l; fdbQ = ""; fdbIndex(); });
+    view.insertAdjacentHTML("beforeend", ARR_BAR("Drag ⠿ to pin or reorder"));
+    if (q) { if (arranging) setArrange(false); $("#arrBar").hidden = true; } else arrangeInit(listReset("fdb-", fdbIndex));
   }
   const { fnum, compute: fdbCompute, volume: fdbVolume, infusion: fdbInfusion } = window.FDBCalc;   // engine: js/fdb-calc.js (tested by _work/tools/fdb-calc-test.js)
   /* ----- patient bar: one entry doses every drug in the app (stored on this device only) ----- */
@@ -909,7 +958,8 @@
     const Br = d.brands || {}, brandList = [...(Array.isArray(Br.IN) ? Br.IN : []), ...(Array.isArray(Br.BD) ? Br.BD : [])]
       .filter((x, i, a) => a.findIndex(y => y[0].toLowerCase() === x[0].toLowerCase()) === i);   // one pill per brand name (same brand sold in India and Bangladesh)
     const brands = brandList.map(([b, c, pr]) => `<span class="pill" title="${esc([c && c !== "—" ? c : "", pr || ""].filter(Boolean).join(" · "))}">${esc(b)}${c && c !== "—" ? `<small>${esc(c)}</small>` : ""}</span>`).join("");
-    const used = (d.linked || []).map(([c, , pg]) => pg && BY[pg] ? `<a class="pill link" href="#/d/${pg}">${esc(c)}</a>` : `<span class="pill">${esc(c)}</span>`).join("");
+    const tuples = (d.linked || []).filter(Array.isArray);
+    const used = tuples.map(([c, , pg]) => pg && BY[pg] ? `<a class="pill link" href="#/d/${pg}">${esc(c)}</a>` : `<span class="pill">${esc(c)}</span>`).join("");
     const highAlert = /high-alert|\bNTI\b/i.test(d.risk || "");
     const SRC_KIND = { "CDC": "CDC guideline", "FDA": "FDA label", "WHO-EML": "WHO", "WHO-GL": "WHO", "NLM": "NLM", "BT-STG": "Bhutan guideline", "BT-NEML": "Bhutan NEML", "UK-SmPC": "UK SmPC", "EMA": "EU (EMA)", "ISMP": "ISMP", "BT-EPI": "Bhutan guideline", "BT-NIS": "Bhutan strategy", "BT-RAB": "Bhutan guideline", "IN-UIP": "India programme", "IN-NRCP": "India guideline", "AAP": "US schedule (AAP)" };
     const host = u => { try { return new URL(u).hostname.replace(/^www./, ""); } catch (e) { return u; } };
@@ -927,7 +977,7 @@
         <div class="dh-eyebrow"><span>Drug reference</span>${String(d.atc || "").split(/[s;(]/)[0] ? `<span>ATC ${esc(String(d.atc).split(/[s;(]/)[0])}</span>` : ""}${highAlert ? `<span class="ha">High-alert medicine</span>` : ""}</div>
         <h1>${esc(d.inn)}</h1>
         ${D.tagline ? `<p class="dh-tag">${esc(D.tagline)}</p>` : ""}
-        <details class="dh-more"><summary><span>Class, brands &amp; uses</span><small>${esc([brandList.slice(0, 3).map(x => x[0]).join(", "), (d.linked || []).length ? (d.linked.length + " condition" + (d.linked.length === 1 ? "" : "s")) : ""].filter(Boolean).join(" · "))}</small></summary>
+        <details class="dh-more"><summary><span>Class, brands &amp; uses</span><small>${esc([brandList.slice(0, 3).map(x => x[0]).join(", "), tuples.length ? (tuples.length + " condition" + (tuples.length === 1 ? "" : "s")) : ""].filter(Boolean).join(" · "))}</small></summary>
         <dl class="dh-meta">
           <div><dt>Class</dt><dd>${esc(d.cls)}</dd></div>
           ${brands ? `<div><dt>Brands</dt><dd class="pills">${brands}</dd></div>` : ""}
@@ -942,6 +992,14 @@
         <div class="dose-body">${doseRows(tab === "child" ? D.child : D.adult) || `<p class="muted">No ${tab} dose in the primary source.</p>`}</div>
         ${tab === "child" && d.paed && d.paed.transition ? `<p class="dose-foot">Adult dose from: ${clean(d.paed.transition)}</p>` : ""}
       </section>
+      ${(() => { const chs = chaptersFor(id).concat(tuples.map(t => BY[t[2]]).filter(Boolean)).filter((p, i, a) => a.indexOf(p) === i);
+        const rel = relatedFor(id, d), lib = formFor(d.inn);
+        if (!chs.length && !rel.length && !lib) return "";
+        return `<section class="conn" aria-label="Connected pages">
+          ${chs.length ? `<div class="conn-row"><h3>Disease chapters</h3><div class="conn-pills">${moreCap(chs.map(p => `<a class="cpill dz-pill" href="#/d/${p.id}">${esc(p.title)}</a>`))}</div></div>` : ""}
+          ${rel.length ? `<div class="conn-row"><h3>Related medicines</h3><div class="conn-pills">${rel.map(k => `<a class="cpill" href="#/fdb/${k}">${esc(FL[k].inn || k)}</a>`).join("")}</div></div>` : ""}
+          ${lib ? `<div class="conn-row"><h3>Bhutan drug library</h3><div class="conn-pills"><a class="cpill bt-pill" href="#/drug/${encodeURIComponent(lib.k)}">${esc(lib.n || d.inn)} · Bhutan formulary</a></div></div>` : ""}
+        </section>`; })()}
       ${fold("adj", "Dose adjustments — kidney, liver, pregnancy", kv([["Kidney", A.renal], ["Liver", A.hepatic], ["Pregnancy & breastfeeding", A.preg || A.pregnancy], ["Elderly & other", A.other], ["Metabolic / diabetes", A.metabolic], ["Immunocompromised", A.immuno], ["ICU / sedation", A.icu]].filter(r => !/^Not applicable/.test(r[1] || ""))))}
       ${D.caution ? `<details class="warnfold caution"><summary><b>Caution</b><span>${esc(D.cautionTitle || "Read before giving")}</span></summary><p>${clean(D.caution)}</p></details>` : ""}
       ${fold("forms", "Formulations & administration", li(d.forms))}
@@ -1070,7 +1128,7 @@
     else if (a === "drug" && b) { current = ""; show(ensureUses(), () => drugPage(b)); }   // ensureUses: the "chapters" buttons need catalog-uses.js
     else if (a === "spec" && b) { current = ""; show(null, () => spec(b)); }
     else if (a === "calcs") { current = ""; show(ensureUses(), calcsPage); }
-    else if (a === "fdb") { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? ensureFdb(id) : (NEWFDB.length ? ensureFdb(null) : null), () => id ? fdbPage(id) : fdbIndex()); }
+    else if (a === "fdb") { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? Promise.all([ensureFdb(id), ensureUses()]) : (NEWFDB.length ? ensureFdb(null) : null), () => id ? fdbPage(id) : fdbIndex()); }
     else if (a === "az") { current = ""; show(null, az); }
     else if (a === "opd" && window.OPD) { current = ""; show(ensureCore(), () => { document.title = "OPD consult · Clinical Disease Guide"; OPD.render(view); }); }
     else { current = ""; show(null, home); }

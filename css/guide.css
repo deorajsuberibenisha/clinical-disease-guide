@@ -1287,3 +1287,72 @@ article .sec-in table{max-width:100%}
 @media screen and (max-width:600px){table.cards thead,table.cards thead tr,table.cards thead th{display:block;width:1px;height:1px;overflow:hidden;padding:0;border:0}}
 .calc label.chk{white-space:normal;overflow-wrap:anywhere}.calc .checks{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}.calc .checks>*{min-width:0}
 @media (max-width:640px){.topbar a.aa[href="#/drugs"],.topbar a.aa[href="#/opd"]{display:none}}
+
+/* ===== Bubble layer (14 Dec 2026): glossy cards, springy touch, pinned lists, linked pages ===== */
+:root{--gloss:rgba(255,255,255,.72);--gloss-edge:rgba(255,255,255,.9);--bub-r:18px}
+:root[data-tint="sepia"]{--gloss:rgba(255,255,255,.045);--gloss-edge:rgba(255,255,255,.07)}
+/* cards: soft top sheen + inner highlight, lift on hover, squish on press */
+.home3 .qk,.home3 .st,.azc,.fdb-row.done,.fold-sec,.dose-card,.conn,.azp-jump,.lib-hero{
+  background-image:linear-gradient(180deg,var(--gloss),transparent 58%);
+  box-shadow:inset 0 1px 0 var(--gloss-edge),var(--card-sh)}
+.home3 .qk:hover,.home3 .st:hover,.azc:hover,.fdb-row.done:hover{box-shadow:inset 0 1px 0 var(--gloss-edge),var(--card-sh-hi)}
+.home3 .qk,.home3 .st,.azc,.fdb-row.done,.cpill,.related a,.pill.link,.vtag{transition:transform .32s var(--ease-spring),box-shadow .28s var(--ease-out),border-color .2s,background-color .2s}
+.home3 .qk:active,.home3 .st:active,.azc:active,.fdb-row.done:active{transform:scale(.97);transition-duration:.12s}
+.azc,.fdb-row{border-radius:var(--bub-r)}
+.azc{position:relative}
+/* pages glide in; list sections rise one after another */
+.fade-in .azp-sec,.fade-in .fdb-list,.fade-in .conn,.fade-in .quick,.fade-in .spec-grid{animation:rise .5s var(--ease-out) backwards}
+.fade-in .azp-sec:nth-of-type(2),.fade-in .spec-grid{animation-delay:.05s}
+.fade-in .azp-sec:nth-of-type(3){animation-delay:.09s}
+.fade-in .azp-sec:nth-of-type(n+4){animation-delay:.12s}
+/* link chips: drugs ⇄ diseases */
+.conn{margin:16px 0;padding:16px 18px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:var(--r2);background-color:var(--panel)}
+.conn-row+.conn-row{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+.conn h3{margin:0 0 9px;font:700 11.5px var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.conn-pills{display:flex;flex-wrap:wrap;gap:7px}
+.cpill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;text-decoration:none;font:600 13.5px/1.25 var(--ui);color:var(--head);
+  background:linear-gradient(180deg,var(--gloss),transparent 70%),var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+  box-shadow:inset 0 1px 0 var(--gloss-edge),0 1px 2px rgba(16,24,40,.06)}
+.cpill:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:inset 0 1px 0 var(--gloss-edge),0 8px 18px -8px rgba(16,24,40,.28)}
+.cpill:active{transform:scale(.95)}
+.cpill.dz-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.75}
+.cpill.bt-pill{background:linear-gradient(180deg,var(--gloss),transparent 70%),color-mix(in srgb,#C9A227 16%,var(--panel));border-color:color-mix(in srgb,#C9A227 40%,transparent)}
+.chap-meds{margin-top:22px}
+.related a:hover,.pill.link:hover{transform:translateY(-1px)}
+/* list headers with an Arrange button */
+.azp-head{align-items:center}
+.lib-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lib-top h1{margin:0}
+.arr-btn.list-arr{color:var(--head);background:linear-gradient(180deg,var(--gloss),transparent 70%),var(--panel);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--gloss-edge),var(--card-sh)}
+.arr-btn.list-arr:hover{background-color:var(--accent-soft)}
+.arr-btn.list-arr[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (max-width:760px){.arr-btn.list-arr{position:static;padding:9px 13px}.arr-btn.list-arr span{display:inline}}
+/* pinned box */
+.pin-sec{margin-top:18px}
+.pin-sec.empty{display:none}
+.arranging .pin-sec.empty{display:block}
+.pin-sec h2{display:flex;align-items:baseline;gap:10px;margin:0 2px 10px;font:600 22px var(--serif);color:var(--head)}
+.pin-sec h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.pin-sec h2 small{font:500 13px var(--ui);color:var(--muted);display:none}
+.arranging .pin-sec h2 small{display:inline}
+.pin-sec [data-lay]{min-height:58px;border-radius:calc(var(--bub-r) + 6px)}
+.arranging .pin-sec [data-lay]{padding:8px;background:color-mix(in srgb,var(--accent) 7%,transparent);outline:2px dashed color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:0}
+.pin-sec .azc,.pin-sec .fdb-row.done{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+/* grip handle: only while arranging */
+.lay-list [data-id]{-webkit-touch-callout:none}
+.grip{display:none;position:absolute;left:4px;top:50%;translate:0 -50%;width:26px;height:40px;place-items:center;color:var(--muted);border-radius:10px;touch-action:none;cursor:grab}
+.grip svg{width:16px;height:16px}
+.arranging .lay-list .grip{display:grid}
+.arranging .lay-list [data-id]{padding-left:34px;-webkit-user-select:none;user-select:none}
+.arranging .lay-list [data-id]:hover .grip{color:var(--accent);background:var(--accent-soft)}
+.arranging .lay-list [data-lay]:not([data-pin]){outline:1px dashed color-mix(in srgb,var(--accent) 25%,transparent);outline-offset:6px;border-radius:calc(var(--bub-r) + 6px)}
+.lay-list .arr-ghost{list-style:none}
+@media (pointer:fine){.arranging .lay-list [data-id]{cursor:grab}}
+@media (prefers-reduced-motion:reduce){.fade-in .azp-sec,.fade-in .fdb-list,.fade-in .conn,.fade-in .quick,.fade-in .spec-grid{animation:none}
+  .home3 .qk,.home3 .st,.azc,.fdb-row.done,.cpill{transition:none}}
+@media print{.conn,.pin-sec,.grip{display:none!important}}
+/* top bar never spills sideways: when the Back pill shows on mid-size screens, buttons go icon-only */
+@media (min-width:761px) and (max-width:1180px){.topbar:has(.backbtn:not([hidden])) .aa-txt{display:none}.topbar:has(.backbtn:not([hidden])) .aa{padding:7px 10px}}
+body{overflow-x:clip}
+.azp-head .azp-q{margin-left:auto}.azp-head{justify-content:flex-start}
+.conn-rest:not([hidden]){display:contents}.cpill.conn-more{cursor:pointer;color:var(--accent);background:var(--panel);border-style:dashed}
