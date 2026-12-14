@@ -260,9 +260,9 @@
     IC2.opd = IC2.opd || SV('<rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9 4V3h6v1"/><path d="M9 2.8h6v2.4H9z"/><path d="M12 9.5v5M9.5 12h5"/><path d="M9 17.5h6"/>');
   }
   const QUICK = [["#/drugs", "drugs", 355, "Drug library", () => ((window.FORMULARY || []).length || 355) + " medicines · Bhutan levels"],
-    ["#/fdb", "mono", 32, "Drug monographs A\u2060–\u2060Z", () => (window.FDB_INDEX ? window.FDB_INDEX.total.toLocaleString() : "0") + " medicines · " + fdbDoneCount().toLocaleString() + " written"],
+    ["#/fdb", "mono", 32, "Drugs", () => fdbShownCount().toLocaleString() + " medicines"],
     ["#/calcs", "calc", 150, "Calculators", () => (CIDX ? CIDX.length : CAT && CAT.nCalc ? CAT.nCalc : calcIndex().length) + " scores and dose tools"],
-    ["#/az", "guide", 215, "Diseases A–Z", () => groupsFor(PAGES).length + " diseases · " + PAGES.length + " chapters"],
+    ["#/az", "guide", 215, "Diseases", () => groupsFor(PAGES).length + " diseases"],
     ["#/spec/emerg", "ambul", 8, "Emergency", () => "Resuscitation and acute care"],
     ["#/opd", "opd", 280, "OPD consult", () => "History, approach, tests, medicines"]];
   /* ----- home layout: tiles can be dragged into any order (saved on this device) ----- */
@@ -737,7 +737,7 @@
     .replace(/⚠ DISCREPANCY/g, `<mark class="fdisc">⚠ DISCREPANCY</mark>`);
   const fdbSlug = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   // index row → written monograph: exact key or INN first, then the slug of the index name or of its US name (e.g. "thiamine (vit b1)" → thiamine, "acetylsalicylic acid" US "aspirin" → aspirin)
-  const FDB_ALIAS = { "senna glycosides": "senna", "glucose": "dextrose", "vasopressin (argipressin)": "vasopressin", "tiotropium bromide": "tiotropium", "nitroprusside": "sodium-nitroprusside", "polystyrene sulfonate": "calcium-polystyrene-sulfonate", "4-aminosalicylic acid": "para-aminosalicylic-acid", "rocuronium bromide": "rocuronium", "thiamazole": "methimazole", "benzatropine": "benztropine", "etynodiol": "ethynodiol-ethinylestradiol", "sodium aminosalicylate": "para-aminosalicylic-acid", "potassium clorazepate": "clorazepate", "orphenadrine (chloride)": "orphenadrine", "retinol (vit a)": "retinol" };
+  const FDB_ALIAS = { "thyrotropin": "thyrotropin-alfa", "senna glycosides": "senna", "glucose": "dextrose", "vasopressin (argipressin)": "vasopressin", "tiotropium bromide": "tiotropium", "nitroprusside": "sodium-nitroprusside", "polystyrene sulfonate": "calcium-polystyrene-sulfonate", "4-aminosalicylic acid": "para-aminosalicylic-acid", "rocuronium bromide": "rocuronium", "thiamazole": "methimazole", "benzatropine": "benztropine", "etynodiol": "ethynodiol-ethinylestradiol", "sodium aminosalicylate": "para-aminosalicylic-acid", "potassium clorazepate": "clorazepate", "orphenadrine (chloride)": "orphenadrine", "retinol (vit a)": "retinol" };
   const fdbKey = (n, us) => (FDB_ALIAS[n] && FL[FDB_ALIAS[n]] ? FDB_ALIAS[n] : undefined) || Object.keys(FL).find(k => k === n || (FL[k].inn || "").toLowerCase() === n) || (FL[fdbSlug(n)] ? fdbSlug(n) : (us && FL[fdbSlug(us)] ? fdbSlug(us) : undefined));
   let fdbLetter = "A", fdbQ = "";
   // Row → monograph key, cached (fdbKey scans every record). Rows added below carry their key in r.k.
@@ -750,26 +750,30 @@
     const linked = new Set(Object.values(FIDX.letters).flat().map(rk).filter(Boolean));
     FDB_EXTRA = Object.keys(FL).filter(k => !linked.has(k)).map(k => { const r = [String(FL[k].inn || k), String(FL[k].atc || ""), "", ""]; r.k = k; const c = r[0].charAt(0).toUpperCase(); r.l = /[A-Z]/.test(c) ? c : "#"; return r; });
     return FDB_EXTRA; };
-  function resetFdbCache() { FDB_EXTRA = null; FDB_KC = new WeakMap(); FDB_DONE = null; }
+  function resetFdbCache() { FDB_EXTRA = null; FDB_KC = new WeakMap(); FDB_DONE = null; FDB_SHOWN = null; }
   // index rows (WHO ATC master list) that have a written monograph — the honest "written" count; extra pages (combinations, brands, forms) are counted apart
   let FDB_DONE = null;
   function fdbDoneCount() { const n = Object.keys(FL).length; if (FDB_DONE && FDB_DONE.n === n) return FDB_DONE.v; const v = Object.values(FIDX.letters).flat().filter(rk).length; FDB_DONE = { n, v }; return v; }
-  const fdbLetterRows = l => (FIDX.letters[l] || []).concat(fdbExtra().filter(r => r.l === l)).sort((a, b) => a[0].localeCompare(b[0]));
+  // Owner decision 14 Dec 2026: master-list rows with no written monograph (rarely used, not used or available in Bhutan/South Asia) are excluded — the A–Z lists written drugs only
+  let FDB_SHOWN = null;
+  const fdbShown = () => { const n = Object.keys(FL).length; if (FDB_SHOWN && FDB_SHOWN.n === n) return FDB_SHOWN.letters; const letters = {}; for (const l of Object.keys(FIDX.letters)) letters[l] = FIDX.letters[l].filter(rk); FDB_SHOWN = { n, letters }; return letters; };
+  const fdbShownCount = () => fdbDoneCount() + fdbExtra().length;
+  const fdbLetterRows = l => (fdbShown()[l] || []).concat(fdbExtra().filter(r => r.l === l)).sort((a, b) => a[0].localeCompare(b[0]));
   // search text: master-list name, US name, ATC, plus the monograph's own name (e.g. "hyoscine butylbromide" finds butylscopolamine)
   const fdbHay = r => { const k = rk(r); return (r[0] + " " + (r[3] || "") + " " + r[1] + " " + (k ? FL[k].inn || "" : "")).toLowerCase(); };
   function fdbIndex() {
     document.title = "Drug monograph database · Clinical Disease Guide";
-    const letters = Object.keys(FIDX.letters).filter(l => l !== "#").sort();
+    const letters = Object.keys(fdbShown()).filter(l => l !== "#" && fdbLetterRows(l).length).sort();
     const doneAll = Object.keys(FL).length, q = fdbQ.toLowerCase().trim();
-    const rows = q ? Object.values(FIDX.letters).flat().concat(fdbExtra()).filter(r => fdbHay(r).includes(q)) : fdbLetterRows(fdbLetter);
+    const rows = q ? Object.values(fdbShown()).flat().concat(fdbExtra()).filter(r => fdbHay(r).includes(q)) : fdbLetterRows(fdbLetter);
     view.innerHTML = `<div class="wrap lib fdb">
       <div class="crumb"><a href="#/">Home</a> › Drug monograph database</div>
       <div class="hero lib-hero"><h1>Drug monograph database</h1>
-        <p><b>${fdbDoneCount().toLocaleString()}</b> of ${FIDX.total.toLocaleString()} medicines written · WHO ATC master list${fdbExtra().length ? ` · plus ${fdbExtra().length.toLocaleString()} combination and other pages` : ""}</p>
+        <p><b>${fdbShownCount().toLocaleString()}</b> medicines</p>
         <div class="lib-tools"><input id="fdbQ" type="search" placeholder="Search any drug, US name or ATC code…" value="${esc(fdbQ)}" aria-label="Search the drug database"></div>
         <div class="fdb-az" role="tablist">${letters.map(l => { const n = fdbLetterRows(l).filter(rk).length;
           return `<button type="button" data-l="${l}" aria-pressed="${!q && l === fdbLetter}">${l}${n ? `<i>${n}</i>` : ""}</button>`; }).join("")}</div></div>
-      <p class="lib-count">${q ? `${rows.length} match${rows.length === 1 ? "" : "es"}` : `${fdbLetter} · ${rows.filter(rk).length} of ${rows.length} written`}</p>
+      <p class="lib-count">${q ? `${rows.length} match${rows.length === 1 ? "" : "es"}` : `${fdbLetter} · ${rows.length} medicine${rows.length === 1 ? "" : "s"}`}</p>
       <div class="fdb-list">${rows.slice(0, 600).map(r => { const k = rk(r);
         return k ? `<a class="fdb-row done" href="#/fdb/${k}"><b>${esc(r.k ? r[0] : title(r[0]))}</b><small>${esc(r[1])}${r[3] ? " · US: " + esc(r[3]) : ""}</small><span class="fdb-ok" title="Monograph available" aria-label="Monograph available"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a>`
           : `<div class="fdb-row"><b>${esc(title(r[0]))}</b><small>${esc(r[1])}${r[3] ? " · US: " + esc(r[3]) : ""}</small><span class="fdb-soon">Coming</span></div>`; }).join("") || `<div class="note">No drug matches “${esc(fdbQ)}”.</div>`}</div>
