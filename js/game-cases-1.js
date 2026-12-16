@@ -13,6 +13,7 @@
     chigger: { src: "images/chigger-mites.jpg", cap: "Chigger mites (Leptotrombidium)", by: "Michael Wunderli", lic: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Leptotrombidium,_chigger_mites_(14854410979).jpg" },
     rll: { src: "images/pneumonia-rll.jpg", cap: "Lateral chest X-ray: right lower lobe consolidation", by: "James Heilman, MD", lic: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:RLLpneumonia.PNG" },
     gram: { src: "images/spneumoniae-gram.jpg", cap: "Sputum Gram stain", by: "CDC / Arnold Kaufman (PHIL #21340)", lic: "Public domain (CC0)", page: "https://commons.wikimedia.org/wiki/File:Gram_stain_of_Streptococcus_pneumoniae.jpg" },
+    miSchematic: { src: "images/acs-mi-schematic.png", cap: "A clot blocks a coronary artery and the muscle it supplies starts to die", by: "Blausen Medical Communications, via Wikimedia Commons", lic: "CC BY 3.0", page: "https://commons.wikimedia.org/wiki/File:Blausen_0463_HeartAttack.png" },
     stemi: { src: "images/acs-inferior-stemi.jpg", cap: "12-lead ECG on arrival", by: "Glenlarson, via Wikimedia Commons", lic: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:ECG_001.jpg" }
   };
 
@@ -352,126 +353,211 @@
       <li><b>Smoker over 50:</b> repeat the X-ray at 6 weeks.</li></ul>`
   });
 
-  /* ===================== 4. Inferior STEMI at a district hospital ===================== */
+  /* ===================== 4. Inferior STEMI with right ventricular involvement (deepened, v2, 16 Dec 2026) =====================
+     Every finding, threshold and dose is from the chapter acs-adult (js/pages/acs-adult.js) or its drug cards (js/drugs-acs.js:
+     tenecteplase weight bands, contraindications, reperfusion arrhythmia, monitoring). ESC 2023 / Bhutan STG 2024 §2.1 / NEML 2025. */
   add({
     id: "stemi-inferior", chapter: "acs-adult", chapterTitle: "Acute Coronary Syndromes — Adults",
     title: "Crushing chest pain", teaser: "90 minutes of chest pain and sweating, five hours from the cath lab.", specialty: "Cardiology", hue: 350, level: 3, diff: 4, band: 5,
-    badge: "Heart Saver", diagnosis: "Inferior ST-elevation myocardial infarction (STEMI)",
-    patient: "Man, 52 years, smoker with diabetes", setting: "District hospital emergency room",
-    vitals: { Pulse: "88", BP: "132/80", SpO2: "97%" }, start: 60, target: 25,
+    badge: "Heart Saver", diagnosis: "Inferior ST-elevation myocardial infarction (STEMI) with right ventricular involvement",
+    patient: "Man, 52 years, 70 kg, smoker with diabetes", setting: "District hospital emergency room, five hours by road from the JDWNRH Heart Centre",
+    vitals: { Pulse: "72", BP: "112/70", SpO2: "97%" }, start: 60, target: 25,
     decay: { grace: 20, every: 10, drop: 7, why: "Time is muscle: heart muscle kept dying while the artery stayed shut." },
-    intro: "<p>A 52-year-old man who smokes and has diabetes arrives with <b>90 minutes of crushing central chest pain and sweating</b>. The nearest primary PCI centre, the JDWNRH Heart Centre in Thimphu, is about five hours away by road.</p>",
+    objectives: [
+      { t: "Read an inferior STEMI and look for right ventricular involvement with V4R", stages: [4, 5] },
+      { t: "Choose reperfusion by the time to PCI, and give tenecteplase safely: checklist, weight-based dose, antithrombotics", stages: [7, 8, 9, 10] },
+      { t: "Treat right ventricular infarction with fluid, not nitrates or diuretics", stages: [6, 11] },
+      { t: "Judge whether lysis worked and plan the transfer to the Heart Centre", stages: [12, 13] },
+      { t: "Recognise the early complications: heart block, pericarditis, mechanical rupture", stages: [14, 15, 16] },
+      { t: "Start the full secondary prevention plan before discharge", stages: [17, 18] }
+    ],
+    pitfalls: [
+      { id: "wait-trop", t: "Waiting for troponin before reperfusing a STEMI: muscle dies while you wait." },
+      { id: "nitrate-rv", t: "Giving a nitrate in right ventricular infarction: profound hypotension. Record V4R first." },
+      { id: "diuretic-rv", t: "Giving a diuretic when an RV infarct drops the BP: the RV needs preload, so give fluid." },
+      { id: "tnk-dose", t: "Wrong tenecteplase dose: use the weight band (half at 75 or over), never the stroke table, and check the decimal point." },
+      { id: "lysis-done", t: "Thinking a lysed patient is finished: fibrinolysis leaves the culprit plaque, so every lysed patient needs angiography." },
+      { id: "statin10", t: "Discharging on one atorvastatin 10 mg tablet: the dose is 80 mg, eight NEML tablets." },
+      { id: "omeprazole", t: "Omeprazole with clopidogrel: weaker antiplatelet effect. Pantoprazole where available." }
+    ],
+    intro: "<p>A 52-year-old man who smokes and has diabetes arrives with <b>90 minutes of crushing central chest pain and sweating</b>. The nearest primary PCI centre, the JDWNRH Heart Centre in Thimphu, is about five hours away by road. A nurse puts him on the monitor as you walk in.</p>",
     stages: [
       { type: "history", q: "Take a fast, focused history. Every minute counts.", hint: "Each question takes about 1 minute. The clock is running.", items: [
-        { t: "Describe the pain and how long it has lasted.", a: "Crushing, like a weight on the chest, for 90 minutes. It came on at rest.", k: "key", min: 1, why: "More than 20 minutes of pressure-like pain at rest suggests MI or unstable angina.", sec: "presentation" },
+        { t: "Describe the pain and how long it has lasted.", a: "Crushing, like a weight on the chest, for 90 minutes. It came on at rest.", k: "key", min: 1, why: "More than 20 minutes of pressure-like pain at rest suggests MI or unstable angina. The duration also matters for reperfusion: fibrinolysis is for symptoms under 12 hours, best in the first 2–3.", sec: "presentation" },
         { t: "Any sweating, nausea or breathlessness?", a: "Drenched in sweat and nauseated.", k: "key", min: 1, why: "Sweating with chest pain should be treated as MI until proven otherwise.", sec: "presentation" },
-        { t: "Is the pain tearing, and does it go through to the back?", a: "No. It is pressing, not tearing, and not in the back.", k: "key", min: 1, why: "Tearing pain to the back suggests aortic dissection. Never thrombolyse until it is reasonably excluded.", sec: "ddx" },
-        { t: "Any bleeding, stroke, recent surgery or head injury?", a: "None.", k: "key", min: 1, why: "Checks for fibrinolysis contraindications before tenecteplase.", sec: "manage" },
-        { t: "Has he taken sildenafil in the past days?", a: "No.", k: "ok", min: 1, why: "Nitrates are contraindicated after recent sildenafil.", sec: "manage" },
+        { t: "Is the pain tearing, and does it go through to the back?", a: "No. It is pressing, not tearing, and not in the back.", k: "key", min: 1, why: "Tearing pain to the back, maximal at onset, suggests aortic dissection, which can itself cause an inferior STEMI. Never thrombolyse until dissection is reasonably excluded.", sec: "ddx" },
+        { t: "Any bleeding, stroke, recent surgery, injury or head injury?", a: "None. No stomach bleeding, no stroke, no operation.", k: "key", min: 1, why: "These are absolute contraindications to tenecteplase: ask before you need the answer.", sec: "drugs" },
+        { t: "Does he take warfarin or another blood thinner?", a: "No. Only metformin.", k: "key", min: 1, why: "An oral anticoagulant is a relative contraindication to fibrinolysis; with an INR over 2.5 or a recent DOAC dose, aim for PCI instead.", sec: "scenarios" },
+        { t: "Has he taken sildenafil in the past days?", a: "No.", k: "ok", min: 1, why: "Nitrates are contraindicated after recent sildenafil: profound hypotension.", sec: "manage" },
         { t: "Is it worse lying flat and better sitting forward?", a: "No.", k: "ok", min: 1, why: "That would suggest pericarditis.", sec: "ddx" },
-        { t: "What are his risk factors?", a: "Smokes; diabetes for 8 years.", k: "ok", min: 1, why: "Smoking and diabetes are major risk factors. South Asians develop heart disease a decade younger.", sec: "overview" },
+        { t: "What are his risk factors? Any chewing tobacco?", a: "Smokes 15 a day and chews tobacco; diabetes for 8 years.", k: "ok", min: 1, why: "Smoking, chewing tobacco and diabetes are major risk factors; South Asians develop coronary disease about a decade younger.", sec: "overview" },
         { t: "Any recent viral illness?", a: "No.", k: "low", min: 1, why: "Relevant to myocarditis, but it does not change the next 10 minutes." },
         { t: "Full family and social history", a: "Married with two children; father died at 70 of a stroke.", k: "low", min: 4, why: "Not now. History-taking must not delay the ECG and reperfusion." }
       ] },
       { type: "exam", q: "Examine him quickly.", hint: "Each step takes about 1 minute.", items: [
-        { t: "Blood pressure in both arms", a: "132/80 right, 130/78 left: equal.", k: "key", min: 1, why: "A difference between the arms suggests aortic dissection.", sec: "presentation" },
-        { t: "Chest: crackles?", a: "Clear lungs. No S3. Killip class I.", k: "key", min: 1, why: "Signs of heart failure set the Killip class, which strongly predicts death.", sec: "presentation" },
-        { t: "Heart sounds: new murmur?", a: "No murmur.", k: "ok", min: 1, why: "A new murmur suggests a mechanical complication." },
-        { t: "Jugular venous pressure", a: "Not raised.", k: "ok", min: 1, why: "Hypotension with a raised JVP and clear lungs suggests right ventricular infarction." },
+        { t: "Blood pressure in both arms, and both radial pulses", a: "112/70 right, 110/68 left; pulses equal.", k: "key", min: 1, why: "A pulse or BP difference between the arms suggests aortic dissection: check it before any fibrinolytic.", sec: "presentation" },
+        { t: "Chest: crackles? third heart sound?", a: "Clear lungs. No S3. Killip class I.", k: "key", min: 1, why: "Signs of heart failure set the Killip class, which strongly predicts death (class I about 6% historically).", sec: "presentation" },
+        { t: "Jugular venous pressure", a: "<b>Raised</b>, with clear lungs.", k: "key", min: 1, why: "With an inferior STEMI, a raised JVP and clear lungs point to right ventricular infarction. Hypotension would complete the picture.", sec: "presentation" },
+        { t: "Heart sounds: new murmur?", a: "No murmur.", k: "ok", min: 1, why: "A new murmur suggests a mechanical complication; record the baseline now.", sec: "presentation" },
         { t: "Full neurological examination", a: "Normal.", k: "low", min: 5, why: "Useful before lysis only if there is a neurological complaint. Five minutes lost." },
         { t: "Abdominal examination", a: "Soft, non-tender.", k: "low", min: 1, why: "Low yield here." }
       ] },
       { type: "tests", q: "Choose your investigations.", hint: "Times show how long each takes. In STEMI you never wait for troponin.", items: [
         { t: "12-lead ECG", tier: 1, tat: 5, a: "<b>ST elevation in II, III and aVF</b>, with ST depression in I and aVL.", img: IMG.stemi, k: "key", why: "Required within 10 minutes of arrival. Inferior ST elevation with reciprocal changes is an inferior STEMI.", sec: "invest" },
-        { t: "Right-sided lead V4R", tier: 1, tat: 3, a: "No ST elevation in V4R.", k: "key", why: "With inferior STEMI, record V4R before nitrates. ST elevation there means right ventricular infarction: give fluids and avoid nitrates.", sec: "invest" },
-        { t: "Bloods: troponin, FBC, creatinine, electrolytes, glucose (sent, not awaited)", tier: 2, tat: 5, a: "Sent. You do not wait for the results.", k: "ok", why: "Bloods belong in the first 10 minutes, but reperfusion never waits for troponin.", sec: "invest" },
-        { t: "Portable chest X-ray", tier: 2, tat: 15, a: "Normal mediastinum; no pulmonary oedema.", k: "ok", why: "Looks for a wide mediastinum and pulmonary oedema.", sec: "invest" },
+        { t: "Right-sided lead V4R", tier: 1, tat: 3, a: "<b>ST elevation of 1.5 mm in V4R.</b>", k: "key", why: "With inferior STEMI, record V4R before any nitrate. ST elevation of 1 mm or more there means right ventricular infarction: give fluids, avoid nitrates and diuretics.", sec: "invest" },
+        { t: "Posterior leads V7–V9", tier: 1, tat: 3, a: "No ST elevation.", k: "ok", why: "Used when V1–V3 show ST depression with tall R waves (posterior MI). Reasonable, but not essential here.", sec: "invest" },
+        { t: "Bloods: troponin, FBC, creatinine, electrolytes, glucose, lipids (sent, not awaited)", tier: 2, tat: 5, a: "Sent. You do not wait for the results.", k: "ok", why: "Bloods belong in the first 10 minutes (creatinine for enoxaparin, platelets before antithrombotics), but reperfusion never waits for them.", sec: "invest" },
+        { t: "Portable chest X-ray", tier: 2, tat: 15, a: "Normal mediastinum; no pulmonary oedema.", k: "ok", why: "Looks for a wide mediastinum (dissection) and pulmonary oedema.", sec: "invest" },
         { t: "Wait for the troponin result before deciding", tier: 2, tat: 60, a: "Troponin raised, an hour later.", k: "harm", harm: 15, why: "Never delay reperfusion in STEMI to wait for troponin. An hour of muscle has died.", sec: "invest" },
-        { t: "Echocardiography", tier: 2, tat: 30, a: "Inferior wall hypokinesia.", k: "low", why: "Essential in shock or a new murmur; here it delays reperfusion.", sec: "invest" },
+        { t: "Echocardiography before treatment", tier: 2, tat: 30, a: "Inferior wall hypokinesia; dilated, poorly moving right ventricle.", k: "low", why: "Essential in shock or a new murmur, and before discharge; here it delays reperfusion.", sec: "invest" },
         { t: "CT aortogram", tier: 3, tat: 300, a: "No dissection.", k: "low", why: "No features of dissection, and transfer for CT would destroy the reperfusion window." },
         { t: "Exercise stress test", tier: 2, tat: 30, a: "Stopped at once: chest pain worsened.", k: "harm", harm: 20, why: "Stress testing during an evolving MI is dangerous." }
       ] },
-      { type: "choose", tag: "Differential diagnosis", multi: true, q: "Which chest pains must you not miss here? Select all that apply.", sec: "ddx", options: [
-        { t: "Acute coronary syndrome", ok: true, why: "The working diagnosis." },
-        { t: "Aortic dissection", ok: true, why: "Can show inferior STEMI if it involves the right coronary artery. Exclude before thrombolysis." },
-        { t: "Pulmonary embolism", ok: true, why: "Pleuritic pain, breathlessness, hypoxia." },
-        { t: "Acute pericarditis", ok: true, why: "Widespread concave ST elevation without reciprocal changes." },
-        { t: "Tension pneumothorax", ok: true, why: "Absent breath sounds, tracheal shift." },
-        { t: "Migraine", ok: false, why: "Not a cause of chest pain." },
-        { t: "Gout", ok: false, why: "Not a cause of chest pain." }
+      { type: "choose", tag: "Differential diagnosis", multi: true, q: "Which chest pains must you not miss here? Select all that apply.", sec: "ddx",
+        teach: "Before any fibrinolytic, think of the mimics that it would harm or that need a different treatment: aortic dissection above all, then pulmonary embolism, pericarditis and tension pneumothorax.", options: [
+        { t: "Acute coronary syndrome", ok: true, why: "The working diagnosis: pressing pain at rest, sweating, risk factors." },
+        { t: "Aortic dissection", ok: true, why: "It can cause an inferior STEMI if it involves the right coronary artery, and lysis would be often fatal. Exclude it before thrombolysis.", ref: "ESC 2023; chapter mistakes table" },
+        { t: "Pulmonary embolism", ok: true, why: "Pleuritic pain, breathlessness, tachycardia and hypoxia; troponin can rise modestly." },
+        { t: "Acute pericarditis", ok: true, why: "Widespread concave ST elevation with PR depression and no reciprocal changes; better sitting forward." },
+        { t: "Tension pneumothorax", ok: true, why: "Sudden pleuritic pain, absent breath sounds, tracheal shift; the ECG is normal." },
+        { t: "Migraine", ok: false, why: "Migraine does not cause central crushing chest pain with ST elevation." },
+        { t: "Gout", ok: false, why: "Gout affects joints, not the chest in this way." }
       ] },
-      { type: "choose", tag: "Diagnosis", q: "What is the diagnosis?", sec: "invest", heal: 5, options: [
-        { t: "Inferior STEMI", ok: true, why: "ST elevation in II, III and aVF with reciprocal depression in I and aVL." },
+      { type: "choose", tag: "Diagnosis", q: "What is the diagnosis?", sec: "invest", heal: 5,
+        teach: "Inferior STEMI = ST elevation in II, III and aVF with reciprocal depression in I and aVL. Always add V4R: 1 mm or more of ST elevation there means the right ventricle is involved, and that changes the drugs you give.", options: [
+        { t: "Inferior STEMI with right ventricular involvement", ok: true, why: "ST elevation in II, III and aVF with reciprocal change, plus 1.5 mm ST elevation in V4R (threshold 1 mm) and a raised JVP with clear lungs.", ref: "Fourth Universal Definition 2018; ESC 2023" },
+        { t: "Inferior STEMI; the right ventricle is not involved", ok: false, harm: 5, pit: "nitrate-rv", why: "V4R shows 1.5 mm ST elevation, above the 1 mm threshold. Missing RV involvement leads straight to the nitrate that drops the BP." },
         { t: "NSTEMI", ok: false, harm: 15, why: "There is persistent ST elevation. Calling it NSTEMI withholds reperfusion." },
-        { t: "Acute pericarditis", ok: false, harm: 15, why: "Pericarditis gives widespread ST elevation with PR depression and no reciprocal changes." },
-        { t: "Anterior STEMI", ok: false, why: "Anterior means V1–V4." }
+        { t: "Acute pericarditis", ok: false, harm: 15, why: "Pericarditis gives widespread concave ST elevation with PR depression and no reciprocal changes; here the changes are territorial with reciprocal depression." }
       ] },
-      { type: "choose", tag: "Anatomy", q: "Which artery is most likely blocked?", sec: "invest", options: [
-        { t: "Right coronary artery (sometimes the circumflex)", ok: true, why: "II, III and aVF are the inferior leads." },
-        { t: "Left anterior descending artery", ok: false, why: "That gives anterior changes in V1–V4." },
-        { t: "Left main stem", ok: false, why: "Left main ischaemia shows widespread ST depression with ST elevation in aVR." },
-        { t: "Pulmonary artery", ok: false, why: "Not a coronary artery." }
+      { type: "choose", tag: "Anatomy", q: "Which artery is most likely blocked?", sec: "invest", img: IMG.miSchematic,
+        teach: "Leads map to territory: II, III, aVF inferior (right coronary artery, sometimes circumflex); V1–V4 anterior/septal (LAD); I, aVL, V5–V6 lateral (circumflex or diagonal).", options: [
+        { t: "Right coronary artery (sometimes the circumflex)", ok: true, why: "II, III and aVF are the inferior leads, usually supplied by the right coronary artery, which also supplies the right ventricle." },
+        { t: "Left anterior descending artery", ok: false, why: "LAD occlusion gives ST elevation in V1–V4." },
+        { t: "Left main stem", ok: false, why: "Left main or multivessel ischaemia shows ST depression in 8 or more leads with ST elevation in aVR." },
+        { t: "Pulmonary artery", ok: false, why: "The pulmonary artery is not a coronary artery; pulmonary embolism gives right-heart strain, not territorial ST elevation." }
       ] },
-      { type: "choose", tag: "Classification", q: "What separates STEMI, NSTEMI and unstable angina?", sec: "overview", options: [
-        { t: "STEMI has persistent ST elevation; NSTEMI has a troponin rise without it; unstable angina has neither ST elevation nor a troponin rise", ok: true, why: "One disease, three labels describing how complete the blockage is and whether muscle has died." },
-        { t: "The severity of the pain", ok: false, why: "Pain does not classify ACS." },
-        { t: "Age of the patient", ok: false, why: "No." },
-        { t: "Whether the chest X-ray is abnormal", ok: false, why: "No." }
+      { type: "choose", tag: "Immediate care", multi: true, q: "In the first 10 minutes, what do you do? Select all that apply.", sec: "manage", heal: 10,
+        teach: "Every suspected ACS: monitor with a defibrillator, IV access, bloods, aspirin 300 mg chewed and atorvastatin 80 mg. Oxygen only if SpO₂ is under 90%. A nitrate only if SBP is over 90, there is no RV infarction and no recent sildenafil.", options: [
+        { t: "Aspirin 300 mg chewed", ok: true, why: "It blocks thromboxane on the ruptured plaque; ISIS-2 cut vascular deaths by about a fifth.", ref: "Bhutan STG 2024 §2.1; ISIS-2" },
+        { t: "Atorvastatin 80 mg (eight 10 mg tablets on NEML)", ok: true, why: "A high-intensity statin as early as possible. NEML lists only the 10 mg tablet, so 80 mg is eight tablets.", ref: "NEML 2025; PROVE-IT" },
+        { t: "Cardiac monitor with a defibrillator nearby, and IV access", ok: true, why: "VF is the main cause of early death after MI." },
+        { t: "Send bloods (troponin, FBC, creatinine, electrolytes, glucose) without waiting for them", ok: true, why: "Creatinine guides enoxaparin; platelets before antithrombotics; but nothing waits for the results." },
+        { t: "Sublingual isosorbide dinitrate 5 mg for the pain", ok: false, harm: 15, pit: "nitrate-rv", why: "V4R shows right ventricular infarction. The RV depends on preload, and a nitrate removes it: profound hypotension.", ref: "ESC 2023" },
+        { t: "Oxygen by mask for everyone", ok: false, why: "His SpO₂ is 97%. In non-hypoxic patients oxygen does not reduce death and may enlarge the infarct (AVOID, DETO2X). Give it only if SpO₂ is under 90%.", ref: "AVOID; DETO2X" },
+        { t: "Morphine 10 mg IV straight away", ok: false, harm: 5, why: "Morphine is for pain not relieved otherwise, in small titrated doses (2.5–5 mg) with metoclopramide. It slows oral P2Y12 absorption and, in RV infarction, can drop the BP." }
       ] },
-      { type: "choose", tag: "Immediate care", multi: true, q: "What do you give now? Select all that apply.", sec: "manage", heal: 10, options: [
-        { t: "Aspirin 300 mg chewed", ok: true, why: "Unless truly allergic." },
-        { t: "Atorvastatin 80 mg (eight 10 mg tablets on NEML)", ok: true, why: "As early as possible." },
-        { t: "Sublingual nitrate for pain (SBP over 90 and V4R negative)", ok: true, why: "Avoid in right ventricular infarction or after recent sildenafil." },
-        { t: "Cardiac monitor with a defibrillator nearby, and IV access", ok: true, why: "VF is the main cause of early death." },
-        { t: "Oxygen by mask for everyone", ok: false, why: "Oxygen only if SpO₂ is below 90%. His is 97%." },
-        { t: "Morphine before trying a nitrate", ok: false, why: "Morphine (with metoclopramide) only if pain persists despite nitrates. It slows P2Y12 absorption." }
+      { type: "choose", tag: "Reperfusion", q: "Primary PCI cannot be done within 120 minutes of diagnosis. How will you open the artery?", sec: "manage", heal: 20,
+        teach: "STEMI under 12 hours: primary PCI if it can be done within 120 minutes of diagnosis; otherwise tenecteplase within 10 minutes of the diagnosis, then transfer every patient to the PCI centre. Most salvageable muscle is lost in the first 2–3 hours.", options: [
+        { t: "Tenecteplase within 10 minutes of diagnosis, with aspirin, clopidogrel and enoxaparin, then transfer to the Heart Centre", ok: true, why: "Symptoms 90 minutes, no PCI within 120 minutes: fibrinolysis now, then transfer. STREAM supports this strategy when PCI is delayed.", ref: "ESC 2023; STREAM; ICMR STW" },
+        { t: "Drive five hours for primary PCI without lysis", ok: false, harm: 25, why: "Primary PCI is preferred only when it can be done within 120 minutes of diagnosis. Five hours of a shut artery loses most of the muscle." },
+        { t: "Wait for the troponin result, then decide", ok: false, harm: 15, pit: "wait-trop", why: "In STEMI the ECG decides. Waiting for troponin only lets muscle die." },
+        { t: "Heparin only; no reperfusion", ok: false, harm: 30, why: "A blocked artery with transmural injury needs reperfusion now; heparin alone does not open it." },
+        { t: "Streptokinase", ok: false, why: "NEML 2025 replaced streptokinase with tenecteplase (down to district hospital level) because of major bleeding and frequent allergic reactions.", ref: "NEML 2025" }
       ] },
-      { type: "choose", tag: "Reperfusion", q: "Primary PCI cannot be done within 120 minutes. How will you open the artery?", sec: "manage", heal: 20, options: [
-        { t: "Tenecteplase within 10 minutes of diagnosis, with aspirin, clopidogrel 300 mg and enoxaparin, then transfer to the PCI centre", ok: true, why: "Symptoms under 12 hours and no PCI within 120 minutes: fibrinolysis, then transfer every patient." },
-        { t: "Drive five hours for primary PCI without lysis", ok: false, harm: 25, why: "Primary PCI is preferred only when it can be done within 120 minutes of diagnosis." },
-        { t: "Heparin only; no reperfusion", ok: false, harm: 30, why: "A blocked artery with transmural injury needs reperfusion now." },
-        { t: "Streptokinase", ok: false, why: "NEML 2025 replaced streptokinase with tenecteplase, down to district hospital level." }
+      { type: "choose", tag: "Before lysis", multi: true, q: "Before you give tenecteplase, which of these are ABSOLUTE contraindications? Select all that apply.", sec: "drugs",
+        teach: "Check the absolute contraindications before every fibrinolytic: previous intracranial bleed, recent ischaemic stroke, CNS lesion, major trauma, surgery or head injury in the last month, GI bleeding in the last month, a bleeding disorder, suspected aortic dissection, and non-compressible punctures in the last 24 hours. Relative ones are weighed, not absolute.", options: [
+        { t: "Any previous intracranial haemorrhage", ok: true, why: "Absolute: the highest risk of a fatal bleed.", ref: "Tenecteplase drug card; ESC 2023" },
+        { t: "Ischaemic stroke in the last 6 months (NEMF: 3 months)", ok: true, why: "Absolute. The Bhutan NEMF uses 3 months; ESC uses 6." },
+        { t: "Gastrointestinal bleeding in the last month", ok: true, why: "Absolute: a recent bleeding source." },
+        { t: "Major surgery, trauma or head injury in the last month", ok: true, why: "Absolute: fresh wounds bleed." },
+        { t: "Suspected aortic dissection", ok: true, why: "Absolute, and often fatal if missed: check the pain, pulses and BP in both arms, and the mediastinum." },
+        { t: "Systolic BP over 180 mmHg", ok: false, why: "Refractory hypertension (SBP over 180 or DBP over 110) is a RELATIVE contraindication: control it and weigh the risk." },
+        { t: "Age over 70", ok: false, why: "Age is not a contraindication. At 75 or over you give HALF the dose (STREAM-2)." },
+        { t: "Menstruation", ok: false, why: "The drug card excludes menses from the 'bleeding disorder' contraindication." }
       ] },
-      { type: "choose", tag: "Drug dose", q: "He is 52 and weighs 70 kg. Which enoxaparin regimen goes with tenecteplase?", sec: "manage", options: [
-        { t: "30 mg IV bolus, then 70 mg SC every 12 hours (1 mg/kg)", ok: true, why: "Under 75: 30 mg IV, then 1 mg/kg SC 12-hourly." },
-        { t: "0.75 mg/kg SC 12-hourly with no bolus", ok: false, why: "That is the regimen for age 75 or more." },
-        { t: "40 mg SC once daily", ok: false, harm: 10, why: "That is a prophylaxis dose; it under-treats ACS." },
-        { t: "1 mg/kg SC once daily", ok: false, why: "Once-daily dosing is for creatinine clearance under 30 in NSTE-ACS." }
+      { type: "choose", tag: "Drug dose", q: "He weighs 70 kg and is 52. What tenecteplase dose do you give (5 mg/mL)?", sec: "drugs",
+        teach: "Tenecteplase is one IV bolus over 5–10 seconds by weight: under 60 kg 30 mg; 60–69 kg 35 mg; 70–79 kg 40 mg; 80–89 kg 45 mg; 90 kg or more 50 mg. Half the dose at 75 or over. The stroke dose (0.25 mg/kg, max 25 mg) is a different table.", options: [
+        { t: "40 mg (8 mL) as a single IV bolus over 5–10 seconds", ok: true, why: "70 kg falls in the 70–79 kg band = 40 mg; he is under 75, so the full dose.", ref: "Tenecteplase drug card; Bhutan NEMF" },
+        { t: "50 mg (10 mL)", ok: false, harm: 10, pit: "tnk-dose", why: "50 mg is for 90 kg or more. Overdosing raises the intracranial bleeding risk." },
+        { t: "20 mg (4 mL)", ok: false, why: "Half dose is for patients aged 75 or over (STREAM-2). At 52 it under-treats." },
+        { t: "4 mg (0.8 mL)", ok: false, harm: 15, pit: "tnk-dose", why: "A tenfold error: the artery stays shut. Always say the dose and the volume aloud." },
+        { t: "0.25 mg/kg = 17.5 mg", ok: false, harm: 5, pit: "tnk-dose", why: "That is the ischaemic STROKE dose. Never mix the MI and stroke tables." }
       ] },
-      { type: "choose", tag: "After lysis", scene: "<p><b>90 minutes after tenecteplase</b> the pain continues and the ST elevation has fallen by less than half.</p>",
-        q: "What next?", sec: "manage", options: [
-        { t: "Failed lysis: rescue PCI immediately. Transfer now", ok: true, why: "Under 50% ST resolution at 60–90 minutes means rescue PCI." },
-        { t: "Wait 24 hours and repeat the ECG", ok: false, harm: 25, why: "The artery is still shut." },
-        { t: "Repeat the tenecteplase", ok: false, harm: 15, why: "Failed lysis is treated with rescue PCI." },
-        { t: "Stop all antithrombotics", ok: false, harm: 20, why: "This invites re-occlusion." }
+      { type: "choose", tag: "Antithrombotics", q: "Which antiplatelet and anticoagulant go with the tenecteplase?", sec: "manage",
+        teach: "With fibrinolysis the P2Y12 inhibitor is clopidogrel (CLARITY, COMMIT): 300 mg loading under 75, 75 mg without loading at 75 or over. Enoxaparin under 75: 30 mg IV, then 1 mg/kg SC 12-hourly; at 75 or over: 0.75 mg/kg SC 12-hourly with no IV bolus.", options: [
+        { t: "Clopidogrel 300 mg, and enoxaparin 30 mg IV then 70 mg SC 12-hourly (1 mg/kg)", ok: true, why: "Under 75 with lysis: clopidogrel 300 mg loading; enoxaparin 30 mg IV bolus then 1 mg/kg SC every 12 hours = 70 mg.", ref: "ESC 2023; CLARITY; Bhutan NEMF" },
+        { t: "Ticagrelor 180 mg, and enoxaparin as above", ok: false, harm: 10, why: "Ticagrelor and prasugrel were not studied with fibrinolysis and carry more bleeding risk; clopidogrel is the choice with lysis (ticagrelor is not on NEML anyway)." },
+        { t: "Clopidogrel 600 mg, and enoxaparin as above", ok: false, harm: 5, why: "600 mg is the loading dose before primary PCI, not with fibrinolysis." },
+        { t: "Clopidogrel 300 mg, and enoxaparin 40 mg SC once daily", ok: false, harm: 10, why: "40 mg daily is a prophylaxis dose; it under-treats ACS and invites re-occlusion." },
+        { t: "Clopidogrel 300 mg, and enoxaparin 0.75 mg/kg SC with no bolus", ok: false, why: "That is the regimen for age 75 or over." }
       ] },
-      { type: "choose", tag: "Complications", scene: "<p><b>Day 1.</b> His pulse is 38. He is dizzy, BP 86/50, and the ECG shows complete heart block.</p>",
-        q: "What do you do?", sec: "complications", options: [
-        { t: "Atropine, and temporary pacing", ok: true, why: "Bradycardia and AV block are common early, especially after inferior MI." },
+      { type: "choose", tag: "Right ventricle", scene: "<p><b>20 minutes after the tenecteplase.</b> He is pale and light-headed. BP <b>84/52</b>, pulse 58. The JVP is higher; the lungs are still clear.</p>",
+        vitals: { Pulse: "58", BP: "84/52" }, q: "What do you do?", sec: "scenarios", heal: 10,
+        teach: "Hypotension with a raised JVP and clear lungs in inferior STEMI is right ventricular infarction. The RV needs preload: give saline boluses of 250–500 mL, repeated while the BP and lungs allow, and stop nitrates, diuretics and morphine.", options: [
+        { t: "IV saline 250–500 mL bolus, repeated while BP and lungs allow; no nitrates, diuretics or morphine", ok: true, why: "The failing right ventricle depends on filling pressure; fluid restores its output.", ref: "Chapter hard cases; ESC 2023" },
+        { t: "Furosemide 40 mg IV for the raised JVP", ok: false, harm: 20, pit: "diuretic-rv", why: "The raised JVP is the RV failing, not fluid overload. A diuretic removes the preload it depends on and deepens the shock." },
+        { t: "Sublingual nitrate for the pain", ok: false, harm: 20, pit: "nitrate-rv", why: "Nitrates are dangerous in RV infarction: profound hypotension." },
+        { t: "Morphine 5 mg IV to calm him", ok: false, harm: 10, why: "Morphine lowers BP further; stop it in RV infarction with hypotension." }
+      ] },
+      { type: "choose", tag: "Monitor", scene: "<p><b>40 minutes after lysis</b>, after the fluid, his BP is 104/66. The monitor now shows a <b>regular wide-complex rhythm at 70 per minute</b>. He is alert and his pain is easing.</p>",
+        vitals: { Pulse: "70", BP: "104/66" }, q: "What is this, and what do you do?", sec: "drugs",
+        teach: "Accelerated idioventricular rhythm after fibrinolysis is a reperfusion arrhythmia: usually benign, and a sign the artery has opened. Defibrillation is for VF or pulseless VT.", options: [
+        { t: "A reperfusion arrhythmia (accelerated idioventricular rhythm): usually benign; keep monitoring and continue treatment", ok: true, why: "It is a sign of reperfusion, in a perfusing, alert patient.", ref: "Tenecteplase drug card" },
+        { t: "Defibrillate now", ok: false, harm: 15, why: "Shocks are for VF or pulseless VT. He has a pulse and a BP, and he is talking." },
+        { t: "Stop the enoxaparin and clopidogrel", ok: false, harm: 10, why: "The antithrombotics keep the newly opened artery open; stopping them invites re-occlusion." },
+        { t: "Lysis has failed: rescue PCI now", ok: false, why: "This rhythm suggests the opposite: the artery has opened. Judge lysis by ST resolution and pain at 60–90 minutes." }
+      ] },
+      { type: "choose", tag: "After lysis", scene: "<p><b>90 minutes after tenecteplase</b> the pain has gone and the ST elevation has fallen by more than half.</p>",
+        q: "What next?", sec: "manage",
+        teach: "Judge lysis at 60–90 minutes: under 50% ST resolution, ongoing pain or instability = failed, so rescue PCI immediately. Successful lysis still needs angiography within 2–24 hours, because fibrinolysis leaves the culprit plaque behind.", options: [
+        { t: "Successful lysis: transfer to the JDWNRH Heart Centre for angiography within 24 hours (2–24 h)", ok: true, why: "Every lysed patient goes to the PCI centre: urgently if lysis fails, within 24 hours if it succeeds.", ref: "ESC 2023; ICMR STW; chapter Bhutan adaptation" },
+        { t: "The artery is open: no further treatment or transfer needed", ok: false, harm: 10, pit: "lysis-done", why: "Fibrinolysis opens the artery but leaves the culprit plaque; re-occlusion is a real risk without angiography." },
+        { t: "Rescue PCI immediately", ok: false, why: "Rescue PCI is for FAILED lysis (under 50% ST resolution, ongoing pain or instability). Here lysis worked: angiography within 2–24 hours." },
+        { t: "Repeat the tenecteplase to be sure", ok: false, harm: 15, why: "There is no indication for a second dose, and it multiplies the bleeding risk." }
+      ] },
+      { type: "choose", tag: "Complications", scene: "<p><b>Day 1, before transfer.</b> His pulse is 38. He is dizzy, BP 86/50, and the ECG shows complete heart block.</p>",
+        vitals: { Pulse: "38", BP: "86/50" }, q: "What do you do?", sec: "complications", heal: 5,
+        teach: "Complete heart block in inferior MI is often transient (AV nodal ischaemia): atropine, and temporary pacing if unstable. In anterior MI it signals a large infarct and needs pacing.", options: [
+        { t: "Atropine, and temporary pacing because he is unstable", ok: true, why: "Bradycardia and AV block are common early, especially after inferior MI; he is hypotensive, so treat now.", ref: "Chapter complications table" },
         { t: "Metoprolol to protect the heart", ok: false, harm: 25, why: "A beta-blocker in heart block and hypotension can be fatal." },
-        { t: "Sublingual nitrate", ok: false, harm: 20, why: "Nitrates drop the BP further." },
-        { t: "Observe: it always settles", ok: false, harm: 15, why: "Symptomatic block with hypotension needs treatment now." }
+        { t: "Sublingual nitrate", ok: false, harm: 20, why: "Nitrates drop the BP further, especially with RV involvement." },
+        { t: "Observe: it always settles", ok: false, harm: 15, why: "It often settles, but symptomatic block with hypotension needs treatment now." }
       ] },
-      { type: "choose", tag: "Complications", scene: "<p><b>Day 4.</b> Sudden severe breathlessness and shock, with a <b>new loud murmur</b>.</p>",
-        q: "What is the most likely cause?", sec: "complications", options: [
-        { t: "A mechanical complication (papillary muscle rupture or ventricular septal rupture): urgent echo and emergency surgery", ok: true, why: "A new murmur with sudden pulmonary oedema or shock on day 2–7 is a surgical emergency." },
+      { type: "choose", tag: "Complications", scene: "<p><b>Day 2.</b> The heart block has resolved. He now has sharp chest pain, worse lying flat and better sitting forward, and you hear a <b>rub</b>. ECG: no new ST elevation; troponin falling.</p>",
+        vitals: { Pulse: "76", BP: "118/72" }, q: "What is it, and how do you treat it?", sec: "complications",
+        teach: "Pericarditis on day 1–3 after MI (or weeks later, Dressler's) gives positional pleuritic pain and a rub. Treat with high-dose aspirin; avoid other NSAIDs and steroids early after MI.", options: [
+        { t: "Early post-infarct pericarditis: high-dose aspirin; avoid other NSAIDs and steroids", ok: true, why: "Positional pain and a rub without new ST elevation on day 2 fit early pericarditis.", ref: "Chapter complications table" },
+        { t: "Re-infarction: give tenecteplase again", ok: false, harm: 20, why: "There is no new ST elevation and the troponin is falling. Recurrent ischaemia with ECG change needs urgent angiography, not repeat lysis." },
+        { t: "Diclofenac 50 mg three times daily", ok: false, harm: 10, why: "Other NSAIDs are avoided early after MI; aspirin is the anti-inflammatory used." },
+        { t: "Prednisolone 40 mg daily", ok: false, harm: 10, why: "Steroids are avoided early after MI." }
+      ] },
+      { type: "choose", tag: "Complications", scene: "<p><b>Day 4, at the Heart Centre.</b> Sudden severe breathlessness and shock, with a <b>new loud pansystolic murmur</b>.</p>",
+        vitals: { Pulse: "118", BP: "82/50", SpO2: "86%" }, q: "What is the most likely cause, and what do you do?", sec: "complications",
+        teach: "A new murmur with sudden pulmonary oedema or shock on day 2–7 is a mechanical complication (papillary muscle rupture or ventricular septal rupture): urgent echo, afterload reduction and emergency surgery.", options: [
+        { t: "Papillary muscle or ventricular septal rupture: urgent echo and emergency surgery", ok: true, why: "A new pansystolic murmur with sudden pulmonary oedema or shock on day 2–7 is a surgical emergency.", ref: "Chapter complications table" },
         { t: "Dressler's pericarditis", ok: false, why: "Pericarditis gives positional pain and a rub, not shock with a new murmur." },
-        { t: "Anxiety", ok: false, why: "No." },
-        { t: "Pneumonia", ok: false, why: "Does not explain a new murmur and shock." }
+        { t: "Anxiety after the heart attack", ok: false, harm: 10, why: "Shock, hypoxia and a new murmur are never anxiety." },
+        { t: "Pneumonia", ok: false, why: "Pneumonia does not explain a new loud murmur with sudden shock." }
       ] },
-      { type: "choose", tag: "Secondary prevention", multi: true, q: "Which belong in his long-term treatment? Select all that apply.", sec: "manage", options: [
-        { t: "Aspirin 75–100 mg daily for life", ok: true, why: "Everyone." },
-        { t: "A P2Y12 inhibitor for 12 months", ok: true, why: "Dual antiplatelet therapy for 12 months by default." },
-        { t: "Atorvastatin 80 mg", ok: true, why: "High-intensity statin for everyone." },
-        { t: "Stop smoking and cardiac rehabilitation", ok: true, why: "Reduces death and readmission." },
-        { t: "Stop aspirin after one month", ok: false, why: "Aspirin is lifelong." },
-        { t: "NSAIDs such as diclofenac for chest-wall pain", ok: false, why: "Other NSAIDs are avoided early after MI. Even for post-MI pericarditis the chapter uses aspirin, not other NSAIDs." }
+      { type: "choose", tag: "Secondary prevention", multi: true, scene: "<p><b>Discharge, two weeks later.</b> After PCI and surgical repair he is well. Echo: <b>LVEF 35%</b>. Potassium and creatinine are normal.</p>",
+        q: "Which belong in his long-term treatment? Select all that apply.", sec: "manage",
+        teach: "After MI: aspirin for life, a P2Y12 inhibitor for 12 months, atorvastatin 80 mg, a beta-blocker (essential when LVEF is 40% or less), an ACE inhibitor, an MRA when LVEF is 40% or less with heart failure or diabetes, a sublingual nitrate, no tobacco in any form, and cardiac rehabilitation. The LVEF decides the drug list.", options: [
+        { t: "Aspirin 75–100 mg daily for life", ok: true, why: "Everyone after MI.", ref: "ISIS-2; ESC 2023" },
+        { t: "Clopidogrel 75 mg daily for 12 months", ok: true, why: "Dual antiplatelet therapy for 12 months by default; clopidogrel is the NEML P2Y12 inhibitor." },
+        { t: "Atorvastatin 80 mg (eight 10 mg tablets), lipids rechecked at 4–6 weeks", ok: true, why: "High-intensity statin; target LDL-C under 1.4 mmol/L (55 mg/dL) with a 50% fall.", ref: "PROVE-IT; ESC 2023" },
+        { t: "Metoprolol succinate, starting 25 mg daily and titrated", ok: true, why: "A beta-blocker is essential with LVEF 40% or less; his heart block has resolved." },
+        { t: "Enalapril 2.5 mg twice daily, titrated", ok: true, why: "An ACE inhibitor for LVEF 40% or less, diabetes and hypertension.", ref: "SAVE; HOPE" },
+        { t: "Spironolactone 25 mg daily", ok: true, why: "An MRA when LVEF is 40% or less with diabetes or heart failure, if potassium and creatinine allow.", ref: "EPHESUS" },
+        { t: "Stop smoking and chewing tobacco; cardiac rehabilitation", ok: true, why: "Stopping tobacco is the single most powerful step; rehabilitation reduces death and readmission." },
+        { t: "Atorvastatin 10 mg (one tablet) daily", ok: false, pit: "statin10", why: "This undertreats LDL and leads to recurrent events. The dose is 80 mg: eight 10 mg tablets, explained clearly." },
+        { t: "Omeprazole 20 mg daily with the clopidogrel", ok: false, pit: "omeprazole", why: "Omeprazole weakens clopidogrel. If a PPI is needed, use pantoprazole where available." },
+        { t: "Stop aspirin after one month", ok: false, harm: 10, why: "Aspirin is lifelong after MI." }
+      ] },
+      { type: "choose", tag: "Discharge advice", q: "What do you tell him to do if the chest pain comes back at home?", sec: "followup",
+        teach: "Patients must know the plan: sit down, one sublingual nitrate tablet, and if not better in 5 minutes call 112 or come to hospital, never driving themselves. And never stop the blood thinners on their own.", options: [
+        { t: "Sit down and put one tablet under your tongue; if not better in 5 minutes, call 112 or come to hospital. Do not drive yourself", ok: true, why: "This is the chapter's advice to patients and families.", ref: "Chapter follow-up section" },
+        { t: "Take three tablets and wait an hour to see if it settles", ok: false, why: "Waiting an hour repeats the delay that kills heart muscle. Call for help after 5 minutes." },
+        { t: "Drive yourself to the hospital", ok: false, why: "He may collapse at the wheel. Call 112 or have someone take him." },
+        { t: "Stop the clopidogrel if you need a dental extraction", ok: false, why: "Stopping the blood thinners without asking the heart team risks stent thrombosis, which is often fatal." }
       ] }
     ],
     debrief: `<ul><li><b>ECG within 10 minutes.</b> Never wait for troponin in STEMI.</li>
-      <li><b>Inferior STEMI: record V4R</b> before a nitrate. ST elevation there means RV infarction: fluids, no nitrates.</li>
-      <li><b>Exclude dissection</b> (tearing pain to the back, unequal arm BPs) before thrombolysis.</li>
-      <li><b>No PCI within 120 minutes?</b> Tenecteplase within 10 minutes of diagnosis, with aspirin, clopidogrel 300 mg and enoxaparin, then transfer.</li>
-      <li><b>Failed lysis</b> (pain continuing, ST resolution under 50% at 60–90 minutes): rescue PCI.</li></ul>`
+      <li><b>Inferior STEMI: record V4R</b> before a nitrate. ST elevation of 1 mm or more there means RV infarction: fluid boluses; no nitrates, diuretics or morphine.</li>
+      <li><b>Exclude dissection</b> (tearing pain to the back, unequal arm pulses or BPs, wide mediastinum) and check the absolute contraindications before lysis.</li>
+      <li><b>No PCI within 120 minutes?</b> Tenecteplase within 10 minutes of diagnosis, by weight band (70–79 kg = 40 mg; half at 75 or over), with aspirin, clopidogrel 300 mg and enoxaparin (30 mg IV, then 1 mg/kg SC 12-hourly under 75).</li>
+      <li><b>Judge lysis at 60–90 minutes.</b> Failed: rescue PCI now. Successful: angiography within 2–24 hours. Every lysed patient goes to the Heart Centre.</li>
+      <li><b>Accelerated idioventricular rhythm</b> after lysis is usually benign: a sign of reperfusion.</li>
+      <li><b>Before discharge:</b> echo (the LVEF sets the list), aspirin for life, clopidogrel 12 months, atorvastatin 80 mg (eight tablets), beta-blocker, ACE inhibitor, MRA if LVEF ≤40% with diabetes, no tobacco, cardiac rehabilitation.</li></ul>`
   });
 })();
