@@ -123,7 +123,7 @@
   add({
     id: "pph-atony", chapter: "pph-preg", chapterTitle: "Postpartum Haemorrhage — Pregnancy",
     title: "Twenty minutes after the baby", teaser: "A big baby after a long labour. Now the drape is filling with blood.", specialty: "Obstetrics", hue: 345, level: 2,
-    badge: "Mother's Shield", diagnosis: "Primary postpartum haemorrhage from uterine atony, with shock",
+    badge: "Bleed Stopper", diagnosis: "Primary postpartum haemorrhage from uterine atony, with shock",
     patient: "Woman, 31 years, fourth baby", setting: "District hospital, Samdrup Jongkhar",
     vitals: { Pulse: "122", BP: "98/64", Loss: "~900 mL" }, start: 55, target: 70,
     decay: { grace: 65, every: 10, drop: 6, why: "She kept bleeding while the first-response bundle was delayed." },
