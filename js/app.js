@@ -257,6 +257,7 @@
   if (typeof IC2 === "object") {
     const SV = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>";
     IC2.mono = IC2.mono || SV('<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H18v-3"/><rect x="9" y="6.5" width="5" height="8.5" rx="2.5" transform="rotate(35 11.5 10.75)"/><path d="m10.2 11.9 2.6-1.8"/>');
+    IC2.game = IC2.game || SV('<path d="M7 7.5h10a4.5 4.5 0 0 1 4.4 5.4l-.9 4.5a2.4 2.4 0 0 1-4.1 1.2L14 16h-4l-2.4 2.6a2.4 2.4 0 0 1-4.1-1.2l-.9-4.5A4.5 4.5 0 0 1 7 7.5z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="17" cy="13" r=".6" fill="currentColor"/>');
     IC2.opd = IC2.opd || SV('<rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9 4V3h6v1"/><path d="M9 2.8h6v2.4H9z"/><path d="M12 9.5v5M9.5 12h5"/><path d="M9 17.5h6"/>');
   }
   const QUICK = [["#/drugs", "drugs", 355, "Drug library", () => ((window.FORMULARY || []).length || 355) + " medicines · Bhutan levels"],
@@ -264,7 +265,8 @@
     ["#/calcs", "calc", 150, "Calculators", () => (CIDX ? CIDX.length : CAT && CAT.nCalc ? CAT.nCalc : calcIndex().length) + " scores and dose tools"],
     ["#/az", "guide", 215, "Diseases", () => groupsFor(PAGES).length + " diseases"],
     ["#/spec/emerg", "ambul", 8, "Emergency", () => "Resuscitation and acute care"],
-    ["#/opd", "opd", 280, "OPD consult", () => "History, approach, tests, medicines"]];
+    ["#/opd", "opd", 280, "OPD consult", () => "History, approach, tests, medicines"],
+    ["#/game", "game", 250, "Clinical Quest", () => (window.CDG_GAME ? CDG_GAME.cases.length : 0) + " cases · decide, treat, rank up"]];
   /* ----- home layout: tiles can be dragged into any order (saved on this device) ----- */
   const LAY_KEY = "cdg-layout-v1";
   const layGet = () => { try { return JSON.parse(localStorage.getItem(LAY_KEY) || "{}") || {}; } catch (e) { return {}; } };
@@ -1130,6 +1132,7 @@
     else if (a === "calcs") { current = ""; show(ensureUses(), calcsPage); }
     else if (a === "fdb") { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? Promise.all([ensureFdb(id), ensureUses()]) : (NEWFDB.length ? ensureFdb(null) : null), () => id ? fdbPage(id) : fdbIndex()); }
     else if (a === "az") { current = ""; show(null, az); }
+    else if (a === "game" && window.CDG_GAME) { current = ""; show(null, () => CDG_GAME.render(view, b ? decodeURIComponent(b) : null)); }   // Clinical Quest game
     else if (a === "opd" && window.OPD) { current = ""; show(ensureCore(), () => { document.title = "OPD consult · Clinical Disease Guide"; OPD.render(view); }); }
     else { current = ""; show(null, home); }
   }
