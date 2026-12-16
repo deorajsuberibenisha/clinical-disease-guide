@@ -355,9 +355,9 @@
           { t: "Traditional herbal liver tonic", ok: false, harm: 15, pit: "liver-toxic", why: "Herbal remedies can cause liver injury." }
         ] },
       { type: "choose", tag: "Danger", scene: "<p><b>A neighbour</b>, 45, is now drowsy and confused, bleeding from the gums, INR 2.1, glucose 3.0 mmol/L.</p>", vitals: { GCS: "13" }, q: "What now?", sec: "manage",
-        teach: "Acute liver failure (confusion, bleeding, INR ≥1.5, low glucose): refer urgently to ICU. Meanwhile: glucose monitoring (10% dextrose if low), vitamin K 10 mg IV, lactulose, avoid sedatives, treat infection, careful fluids.",
+        teach: "Acute liver failure (confusion, bleeding, INR ≥1.5, low glucose): refer urgently to ICU. Meanwhile: 10% dextrose with frequent glucose checks, vitamin K 10 mg IV once, head up 30°, no sedatives, antibiotics at the first sign of infection, careful fluids. Lactulose is for encephalopathy in cirrhosis, not acute liver failure.",
         options: [
-          { t: "Acute liver failure: 10% dextrose, vitamin K 10 mg IV, lactulose, no sedatives; urgent referral to ICU", ok: true, why: "Encephalopathy and INR 2.1 mean liver failure.", ref: "Bhutan STG 2024 §4.5" },
+          { t: "Acute liver failure: 10% dextrose, vitamin K 10 mg IV, head up 30°, no sedatives; urgent referral to ICU", ok: true, why: "Encephalopathy and INR 2.1 mean liver failure.", ref: "Bhutan STG 2024 §4.5; Merck ALF 2025" },
           { t: "Home with paracetamol", ok: false, harm: 30, pit: "miss-alf", why: "Liver failure can kill within days." },
           { t: "Diazepam for the confusion", ok: false, harm: 25, pit: "miss-alf", why: "Sedatives worsen encephalopathy." },
           { t: "Vitamin K 100 mg IV", ok: false, harm: 15, why: "Tenfold the 10 mg vitamin K dose." }
@@ -389,7 +389,7 @@
     ],
     debrief: `<ul><li><b>A and E:</b> faecal–oral, acute; IgM antibodies; supportive care at home.</li>
       <li><b>Paracetamol up to 2 g/day;</b> no NSAIDs, alcohol or herbal remedies.</li>
-      <li><b>Acute liver failure:</b> confusion, bleeding, INR ≥1.5, low glucose → dextrose, vitamin K 10 mg, lactulose, no sedatives, ICU.</li>
+      <li><b>Acute liver failure:</b> confusion, bleeding, INR ≥1.5, low glucose → dextrose, vitamin K 10 mg, head up, no sedatives, early ICU (no lactulose in ALF).</li>
       <li><b>Hepatitis E in pregnancy</b> (3rd trimester) is dangerous — warn and check.</li>
       <li><b>Chronic B:</b> tenofovir 300 mg lifelong; never stop in cirrhosis. Notify outbreaks.</li></ul>`
   });
