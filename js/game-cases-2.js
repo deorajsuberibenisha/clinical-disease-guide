@@ -15,7 +15,7 @@
   /* ===================== 5. Diabetic ketoacidosis ===================== */
   add({
     id: "dka-young", chapter: "dka-adult", chapterTitle: "Diabetic Ketoacidosis (DKA) and HHS — Adults",
-    title: "She stopped her insulin", teaser: "Vomiting, drowsy and breathing deeply: a young woman with type 1 diabetes.", specialty: "Endocrine", hue: 40, level: 2,
+    title: "She stopped her insulin", teaser: "Vomiting, drowsy and breathing deeply: a young woman with type 1 diabetes.", specialty: "Endocrine", hue: 40, level: 2, diff: 3, band: 3,
     badge: "Insulin Master", diagnosis: "Severe diabetic ketoacidosis, triggered by insulin omission and a probable UTI",
     patient: "Woman, 22 years, type 1 diabetes", setting: "District hospital, Wangdue Phodrang",
     vitals: { Pulse: "118", BP: "96/60", Weight: "50 kg" }, start: 50, target: 75,
@@ -139,7 +139,7 @@
   /* ===================== 6. Organophosphate poisoning ===================== */
   add({
     id: "op-poisoning", chapter: "poisoning-adult", chapterTitle: "Poisoning — Adults: Approach, Organophosphates, Aconite and Paracetamol",
-    title: "Wet, pinpoint and slow", teaser: "A farmer drank pesticide after a family quarrel an hour ago.", specialty: "Toxicology", hue: 280, level: 3,
+    title: "Wet, pinpoint and slow", teaser: "A farmer drank pesticide after a family quarrel an hour ago.", specialty: "Toxicology", hue: 280, level: 3, diff: 3, band: 3,
     badge: "Antidote Ace", diagnosis: "Organophosphate poisoning (cholinergic toxidrome), intentional",
     patient: "Man, 24 years, farmer", setting: "District hospital, Tsirang",
     vitals: { Pulse: "50", BP: "94/60" }, start: 45, target: 30,
@@ -249,7 +249,7 @@
   /* ===================== 7. Pre-eclampsia with severe features, then eclampsia ===================== */
   add({
     id: "eclampsia", chapter: "preeclampsia-preg", chapterTitle: "Pre-eclampsia & Eclampsia — Pregnancy",
-    title: "Headache at 35 weeks", teaser: "First pregnancy, blurred vision and a BP of 166/112.", specialty: "Obstetrics", hue: 320, level: 2,
+    title: "Headache at 35 weeks", teaser: "First pregnancy, blurred vision and a BP of 166/112.", specialty: "Obstetrics", hue: 320, level: 2, diff: 3, band: 3,
     badge: "Mother's Shield", diagnosis: "Pre-eclampsia with severe features, complicated by eclampsia",
     patient: "Woman, 22 years, first pregnancy, 35 weeks", setting: "District hospital, Mongar",
     vitals: { BP: "166/112" }, start: 55, target: 105,
@@ -362,7 +362,7 @@
   /* ===================== 8. Russell's viper bite ===================== */
   add({
     id: "viper-bite", chapter: "snakebite-adult", chapterTitle: "Snakebite — Adults & Children",
-    title: "Bitten in the grass", teaser: "A farmer from Samtse with a swollen leg and bleeding gums.", specialty: "Emergency", hue: 15, level: 2,
+    title: "Bitten in the grass", teaser: "A farmer from Samtse with a swollen leg and bleeding gums.", specialty: "Emergency", hue: 15, level: 2, diff: 3, band: 3,
     badge: "Venom Vanquisher", diagnosis: "Haemotoxic envenoming, probably Russell's viper",
     patient: "Man, 35 years, farmer", setting: "District hospital, Samtse",
     vitals: { Pulse: "104", BP: "112/72" }, start: 50, target: 90,

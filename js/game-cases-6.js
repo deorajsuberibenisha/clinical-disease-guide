@@ -15,7 +15,7 @@
   /* ===================== 21. Acute appendicitis ===================== */
   add({
     id: "appendix-woman", chapter: "appendicitis-adult", chapterTitle: "Acute Appendicitis — Adults",
-    title: "The pain moved", teaser: "Pain round the navel last night, now low on the right. She lives six hours from the hospital.", specialty: "Surgery", hue: 120, level: 1,
+    title: "The pain moved", teaser: "Pain round the navel last night, now low on the right. She lives six hours from the hospital.", specialty: "Surgery", hue: 120, level: 1, diff: 2, band: 2,
     badge: "Sharp Surgeon", diagnosis: "Acute uncomplicated appendicitis",
     patient: "Woman, 26 years", setting: "District hospital with a surgeon and ultrasound",
     vitals: { Temp: "37.8 °C", Pulse: "96", BP: "118/74", Weight: "58 kg" }, start: 80, target: 95,
@@ -118,7 +118,7 @@
   /* ===================== 22. Convulsive status epilepticus in a child ===================== */
   add({
     id: "status-child", chapter: "statusep-child", chapterTitle: "Status Epilepticus in Children",
-    title: "Still fitting", teaser: "A feverish 3-year-old has been fitting for 8 minutes. You cannot find a vein.", specialty: "Paediatrics", hue: 300, level: 2,
+    title: "Still fitting", teaser: "A feverish 3-year-old has been fitting for 8 minutes. You cannot find a vein.", specialty: "Paediatrics", hue: 300, level: 2, diff: 4, band: 5,
     badge: "Seizure Stopper", diagnosis: "Convulsive status epilepticus with fever (febrile status; meningitis to be excluded)",
     patient: "Child, 3 years", setting: "District hospital emergency room",
     vitals: { Temp: "39.5 °C", SpO2: "88%", Weight: "14 kg" }, start: 50, target: 30,
@@ -207,7 +207,7 @@
   /* ===================== 23. Bronchiolitis ===================== */
   add({
     id: "bronchiolitis-baby", chapter: "bronchiolitis-child", chapterTitle: "Bronchiolitis — Infants",
-    title: "Half her feeds", teaser: "A 4-month-old with a cold now breathes fast and will not finish her feeds.", specialty: "Paediatrics", hue: 190, level: 1,
+    title: "Half her feeds", teaser: "A 4-month-old with a cold now breathes fast and will not finish her feeds.", specialty: "Paediatrics", hue: 190, level: 1, diff: 2, band: 2,
     badge: "Gentle Hands", diagnosis: "Bronchiolitis needing admission (hypoxia and poor feeding)",
     patient: "Girl, 4 months", setting: "District hospital, Punakha",
     vitals: { Temp: "37.8 °C", RR: "62", SpO2: "89%", Weight: "6 kg" }, start: 70, target: 30,
@@ -299,7 +299,7 @@
   /* ===================== 24. Major burn ===================== */
   add({
     id: "burn-bukhari", chapter: "burns-adult", chapterTitle: "Burns — Adults",
-    title: "She fell against the bukhari", teaser: "Blisters and white patches over her arm and chest, two hours ago.", specialty: "Surgery", hue: 25, level: 2,
+    title: "She fell against the bukhari", teaser: "Blisters and white patches over her arm and chest, two hours ago.", specialty: "Surgery", hue: 25, level: 2, diff: 3, band: 3,
     badge: "Parkland Pro", diagnosis: "Major partial- and full-thickness burn, about 27% TBSA",
     patient: "Woman, 42 years", setting: "District hospital, winter",
     vitals: { Pulse: "112", BP: "112/72", Weight: "55 kg" }, start: 65, target: 30,

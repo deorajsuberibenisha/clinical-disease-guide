@@ -15,7 +15,7 @@
   /* ===================== 25. Ruptured ectopic pregnancy ===================== */
   add({
     id: "ectopic-rupture", chapter: "ectopic-preg", chapterTitle: "Ectopic Pregnancy",
-    title: "She fainted at work", teaser: "A young woman collapses. Her period is late, and her abdomen is swelling.", specialty: "Obstetrics", hue: 340, level: 2,
+    title: "She fainted at work", teaser: "A young woman collapses. Her period is late, and her abdomen is swelling.", specialty: "Obstetrics", hue: 340, level: 2, diff: 4, band: 5,
     badge: "Tube Rescuer", diagnosis: "Ruptured tubal ectopic pregnancy with haemorrhagic shock",
     patient: "Woman, 27 years", setting: "District hospital, Wangdue",
     vitals: { Pulse: "124", BP: "80/50", Weight: "55 kg" }, start: 40, target: 40,
@@ -106,7 +106,7 @@
   /* ===================== 26. Extradural haematoma ===================== */
   add({
     id: "head-edh", chapter: "headinjury-adult", chapterTitle: "Head Injury — Adults",
-    title: "He was talking in the ambulance", teaser: "A motorcyclist was knocked out, woke up, chatted, and is now slipping away.", specialty: "Trauma", hue: 270, level: 3,
+    title: "He was talking in the ambulance", teaser: "A motorcyclist was knocked out, woke up, chatted, and is now slipping away.", specialty: "Trauma", hue: 270, level: 3, diff: 4, band: 5,
     badge: "Lucid Interval", diagnosis: "Right extradural haematoma with early herniation",
     patient: "Man, 26 years, motorcyclist without a helmet", setting: "District hospital near Wangdue",
     vitals: { GCS: "11", Pulse: "64", BP: "168/94", Weight: "70 kg" }, start: 45, target: 20,
@@ -195,7 +195,7 @@
   /* ===================== 27. Postpartum pulmonary embolism ===================== */
   add({
     id: "pe-postpartum", chapter: "vte-adult", chapterTitle: "DVT & Pulmonary Embolism — Adults",
-    title: "Two weeks after the caesarean", teaser: "A new mother is suddenly breathless. One calf is swollen.", specialty: "Medicine", hue: 200, level: 2,
+    title: "Two weeks after the caesarean", teaser: "A new mother is suddenly breathless. One calf is swollen.", specialty: "Medicine", hue: 200, level: 2, diff: 3, band: 4,
     badge: "Clot Hunter", diagnosis: "Pulmonary embolism with left leg DVT, 2 weeks after caesarean section",
     patient: "Woman, 34 years, breastfeeding", setting: "Regional hospital, Phuentsholing",
     vitals: { Pulse: "118", SpO2: "90%", BP: "112/70", Weight: "60 kg" }, start: 60, target: 90,
@@ -282,7 +282,7 @@
   /* ===================== 28. Alcohol-related acute pancreatitis ===================== */
   add({
     id: "pancreatitis-ara", chapter: "pancreatitis-adult", chapterTitle: "Acute Pancreatitis — Adults",
-    title: "The morning after the festival", teaser: "Pain boring through to his back and vomiting since dawn.", specialty: "Surgery", hue: 40, level: 2,
+    title: "The morning after the festival", teaser: "Pain boring through to his back and vomiting since dawn.", specialty: "Surgery", hue: 40, level: 2, diff: 3, band: 4,
     badge: "Fluid Wise", diagnosis: "Acute alcohol-related pancreatitis, predicted mild (BISAP 1)",
     patient: "Man, 42 years", setting: "District hospital, Trongsa",
     vitals: { Pulse: "112", BP: "118/76", Temp: "37.9 °C", SpO2: "95%", Weight: "60 kg" }, start: 70, target: 100,

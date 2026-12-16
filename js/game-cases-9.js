@@ -13,7 +13,7 @@
   /* ===================== 33. Pre-renal AKI with hyperkalaemia ===================== */
   add({
     id: "aki-potassium", chapter: "aki-adult", chapterTitle: "Acute Kidney Injury — Adults",
-    title: "Three tablets and three days of diarrhoea", teaser: "An older woman on BP pills and painkillers is weak, dry, and her ECG looks wrong.", specialty: "Medicine", hue: 45, level: 3,
+    title: "Three tablets and three days of diarrhoea", teaser: "An older woman on BP pills and painkillers is weak, dry, and her ECG looks wrong.", specialty: "Medicine", hue: 45, level: 3, diff: 3, band: 4,
     badge: "Potassium Tamer", diagnosis: "Stage 3 pre-renal AKI (diarrhoea, enalapril, furosemide, diclofenac) with severe hyperkalaemia",
     patient: "Woman, 74 years, hypertension", setting: "District hospital, Punakha",
     vitals: { Pulse: "56", BP: "96/60", Weight: "50 kg" }, start: 45, target: 50,
@@ -113,7 +113,7 @@
   /* ===================== 34. Neonatal sepsis with meningitis ===================== */
   add({
     id: "neosepsis-tsirang", chapter: "neosepsis-child", chapterTitle: "Neonatal Sepsis & Serious Infection in Young Infants",
-    title: "He stopped feeding this morning", teaser: "A 6-day-old baby is sleepy and breathing fast. His mother had a fever in labour.", specialty: "Neonatology", hue: 320, level: 2,
+    title: "He stopped feeding this morning", teaser: "A 6-day-old baby is sleepy and breathing fast. His mother had a fever in labour.", specialty: "Neonatology", hue: 320, level: 2, diff: 3, band: 4,
     badge: "Newborn Guardian", diagnosis: "Early-onset neonatal sepsis with meningitis",
     patient: "Boy, 6 days, 2.9 kg", setting: "District hospital, Tsirang",
     vitals: { Temp: "38.2 °C", RR: "68", Weight: "2.9 kg" }, start: 55, target: 130,
@@ -206,7 +206,7 @@
   /* ===================== 35. AF with rheumatic mitral stenosis ===================== */
   add({
     id: "af-mitral", chapter: "af-adult", chapterTitle: "Atrial fibrillation — adults",
-    title: "A racing, irregular heart", teaser: "A woman with an old heart murmur has palpitations and breathlessness for 4 days.", specialty: "Cardiology", hue: 0, level: 2,
+    title: "A racing, irregular heart", teaser: "A woman with an old heart murmur has palpitations and breathlessness for 4 days.", specialty: "Cardiology", hue: 0, level: 2, diff: 3, band: 4,
     badge: "Rhythm Keeper", diagnosis: "Persistent AF with rheumatic mitral stenosis",
     patient: "Woman, 48 years", setting: "Regional hospital",
     vitals: { Pulse: "138 irregular", BP: "118/76", SpO2: "96%" }, start: 70, target: 90,
@@ -296,7 +296,7 @@
   /* ===================== 36. Adrenal crisis ===================== */
   add({
     id: "adrenal-crisis", chapter: "adrenal-insufficiency", chapterTitle: "Adrenal Insufficiency & Adrenal Crisis",
-    title: "She stopped her steroids last week", teaser: "Vomiting, very low blood pressure, and a box of prednisolone at home.", specialty: "Endocrinology", hue: 280, level: 2,
+    title: "She stopped her steroids last week", teaser: "Vomiting, very low blood pressure, and a box of prednisolone at home.", specialty: "Endocrinology", hue: 280, level: 2, diff: 3, band: 4,
     badge: "Steroid Saviour", diagnosis: "Adrenal crisis from sudden withdrawal of long-term prednisolone",
     patient: "Woman, 45 years, asthma", setting: "District hospital, Samtse",
     vitals: { Pulse: "122", BP: "75/40", Weight: "55 kg" }, start: 45, target: 45,

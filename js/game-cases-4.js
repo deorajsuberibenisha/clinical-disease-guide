@@ -16,7 +16,7 @@
   /* ===================== 13. Acute asthma in a child ===================== */
   add({
     id: "asthma-child-attack", chapter: "asthma-child", chapterTitle: "Asthma — Children",
-    title: "Wheezing every winter", teaser: "A 6-year-old who wheezes with every cold can only say a few words tonight.", specialty: "Paediatrics", hue: 175, level: 1,
+    title: "Wheezing every winter", teaser: "A 6-year-old who wheezes with every cold can only say a few words tonight.", specialty: "Paediatrics", hue: 175, level: 1, diff: 2, band: 2,
     badge: "Spacer Champion", diagnosis: "Severe acute asthma attack in a child with asthma (not just viral wheeze)",
     patient: "Boy, 6 years", setting: "District hospital, Thimphu, winter night",
     vitals: { RR: "40", SpO2: "89%", Weight: "20 kg" }, start: 60, target: 25,
@@ -122,7 +122,7 @@
   /* ===================== 14. Postpartum haemorrhage ===================== */
   add({
     id: "pph-atony", chapter: "pph-preg", chapterTitle: "Postpartum Haemorrhage — Pregnancy",
-    title: "Twenty minutes after the baby", teaser: "A big baby after a long labour. Now the drape is filling with blood.", specialty: "Obstetrics", hue: 345, level: 2,
+    title: "Twenty minutes after the baby", teaser: "A big baby after a long labour. Now the drape is filling with blood.", specialty: "Obstetrics", hue: 345, level: 2, diff: 3, band: 3,
     badge: "Bleed Stopper", diagnosis: "Primary postpartum haemorrhage from uterine atony, with shock",
     patient: "Woman, 31 years, fourth baby", setting: "District hospital, Samdrup Jongkhar",
     vitals: { Pulse: "122", BP: "98/64", Loss: "~900 mL" }, start: 55, target: 70,
@@ -239,7 +239,7 @@
   /* ===================== 15. Variceal upper GI bleed ===================== */
   add({
     id: "ugib-varices", chapter: "ugib-adult", chapterTitle: "Upper GI Bleeding — Adults",
-    title: "A cup of fresh blood", teaser: "A man who drinks ara every day vomits blood. He is yellow, and his belly is swollen.", specialty: "Gastroenterology", hue: 10, level: 2,
+    title: "A cup of fresh blood", teaser: "A man who drinks ara every day vomits blood. He is yellow, and his belly is swollen.", specialty: "Gastroenterology", hue: 10, level: 2, diff: 3, band: 3,
     badge: "Variceal Vanquisher", diagnosis: "Acute variceal upper GI bleeding in alcohol-related cirrhosis",
     patient: "Man, 46 years", setting: "District hospital, Bumthang (no endoscopy)",
     vitals: { Pulse: "118", BP: "94/60" }, start: 55, target: 95,
@@ -357,7 +357,7 @@
   /* ===================== 16. Drug anaphylaxis ===================== */
   add({
     id: "anaphylaxis-ceftriaxone", chapter: "anaphylaxis-adult", chapterTitle: "Anaphylaxis — Adults",
-    title: "Five minutes into the drip", teaser: "His throat is closing and his BP is falling. You have minutes.", specialty: "Emergency", hue: 0, level: 2,
+    title: "Five minutes into the drip", teaser: "His throat is closing and his BP is falling. You have minutes.", specialty: "Emergency", hue: 0, level: 2, diff: 3, band: 3,
     badge: "Adrenaline First", diagnosis: "Anaphylaxis to IV ceftriaxone, refractory because of beta-blockade",
     patient: "Man, 38 years, on atenolol", setting: "Medical ward, regional referral hospital, Mongar",
     vitals: { Pulse: "128", BP: "70/40", SpO2: "91%", Weight: "70 kg" }, start: 45, target: 15,

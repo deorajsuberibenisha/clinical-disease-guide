@@ -19,7 +19,7 @@
   /* ===================== 1. Dengue: the fever has gone ===================== */
   add({
     id: "dengue-shock", chapter: "dengue-adult", chapterTitle: "Dengue — Adults & Pregnancy",
-    title: "The fever has gone", teaser: "Day 4 of fever in Phuentsholing. Today he feels better, but he is dizzy.", specialty: "Infection", hue: 150, level: 2,
+    title: "The fever has gone", teaser: "Day 4 of fever in Phuentsholing. Today he feels better, but he is dizzy.", specialty: "Infection", hue: 150, level: 2, diff: 3, band: 3,
     badge: "Dengue Defender", diagnosis: "Dengue, critical phase, with compensated shock (Group C)",
     patient: "Man, 26 years, shopkeeper", setting: "General hospital, Phuentsholing · monsoon season",
     vitals: { Pulse: "112", BP: "108/90" }, start: 55, target: 60,
@@ -142,7 +142,7 @@
   /* ===================== 2. Scrub typhus: amoxicillin did not help ===================== */
   add({
     id: "scrub-eschar", chapter: "scrub-adult", chapterTitle: "Scrub Typhus & Rickettsial Fevers — Adults",
-    title: "Amoxicillin did not help", teaser: "Eight days of fever after the cardamom harvest in Dagana.", specialty: "Infection", hue: 95, level: 1,
+    title: "Amoxicillin did not help", teaser: "Eight days of fever after the cardamom harvest in Dagana.", specialty: "Infection", hue: 95, level: 1, diff: 2, band: 2,
     badge: "Eschar Hunter", diagnosis: "Scrub typhus, mild to moderate",
     patient: "Woman, 45 years, farmer", setting: "District hospital, Dagana · October",
     vitals: { Temp: "39 °C" }, start: 70, target: 95,
@@ -243,7 +243,7 @@
   /* ===================== 3. Community-acquired pneumonia ===================== */
   add({
     id: "cap-smoker", chapter: "pneumonia-adult", chapterTitle: "Pneumonia — Adults",
-    title: "Rusty sputum", teaser: "Fever, rigors and right-sided chest pain in a 62-year-old smoker.", specialty: "Respiratory", hue: 200, level: 1,
+    title: "Rusty sputum", teaser: "Fever, rigors and right-sided chest pain in a 62-year-old smoker.", specialty: "Respiratory", hue: 200, level: 1, diff: 2, band: 2,
     badge: "Lung Guardian", diagnosis: "Community-acquired pneumonia, right lower lobe, CURB-65 score 0",
     patient: "Man, 62 years, smoker", setting: "District hospital OPD",
     vitals: { Temp: "38.6 °C" }, start: 70, target: 100,
@@ -355,7 +355,7 @@
   /* ===================== 4. Inferior STEMI at a district hospital ===================== */
   add({
     id: "stemi-inferior", chapter: "acs-adult", chapterTitle: "Acute Coronary Syndromes — Adults",
-    title: "Crushing chest pain", teaser: "90 minutes of chest pain and sweating, five hours from the cath lab.", specialty: "Cardiology", hue: 350, level: 3,
+    title: "Crushing chest pain", teaser: "90 minutes of chest pain and sweating, five hours from the cath lab.", specialty: "Cardiology", hue: 350, level: 3, diff: 4, band: 5,
     badge: "Heart Saver", diagnosis: "Inferior ST-elevation myocardial infarction (STEMI)",
     patient: "Man, 52 years, smoker with diabetes", setting: "District hospital emergency room",
     vitals: { Pulse: "88", BP: "132/80", SpO2: "97%" }, start: 60, target: 25,

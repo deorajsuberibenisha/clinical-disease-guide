@@ -15,7 +15,7 @@
   /* ===================== 37. Generalised tetanus ===================== */
   add({
     id: "tetanus-farmer", chapter: "tetanus-adult", chapterTitle: "Tetanus — Adults",
-    title: "He cannot open his mouth", teaser: "A farmer cut his foot on a bamboo stake 9 days ago. Now his jaw is locked, and a door bang sends him into spasm.", specialty: "Infection", hue: 100, level: 2,
+    title: "He cannot open his mouth", teaser: "A farmer cut his foot on a bamboo stake 9 days ago. Now his jaw is locked, and a door bang sends him into spasm.", specialty: "Infection", hue: 100, level: 2, diff: 3, band: 3,
     badge: "Lockjaw Breaker", diagnosis: "Generalised tetanus from a neglected foot wound, never vaccinated",
     patient: "Man, 55 years, farmer", setting: "District hospital, Wangdue",
     vitals: { Pulse: "108", BP: "150/95", Temp: "37.0 °C", Weight: "60 kg" }, start: 60, target: 30,
@@ -107,7 +107,7 @@
   /* ===================== 38. Severe paediatric DKA with cerebral oedema ===================== */
   add({
     id: "dka-girl", chapter: "dka-child", chapterTitle: "Diabetic Ketoacidosis (DKA) — Children and Adolescents",
-    title: "Not just stomach flu", teaser: "An 8-year-old treated for 'stomach flu' is now vomiting, breathing deeply, and drowsy.", specialty: "Paediatrics", hue: 210, level: 3,
+    title: "Not just stomach flu", teaser: "An 8-year-old treated for 'stomach flu' is now vomiting, breathing deeply, and drowsy.", specialty: "Paediatrics", hue: 210, level: 3, diff: 4, band: 5,
     badge: "Brain Guard", diagnosis: "Severe DKA at onset of type 1 diabetes, complicated by cerebral oedema",
     patient: "Girl, 8 years, 20 kg", setting: "Regional hospital (from Samtse)",
     vitals: { Pulse: "132", GCS: "14", Weight: "20 kg" }, start: 55, target: 75,
@@ -203,7 +203,7 @@
   /* ===================== 39. Dengue with compensated shock in a child ===================== */
   add({
     id: "dengue-boy", chapter: "dengue-child", chapterTitle: "Dengue — Children, Infants & Neonates",
-    title: "The fever has gone, but he is worse", teaser: "Day 4 of dengue: the fever broke this morning, and now he is quiet with tummy pain.", specialty: "Paediatrics", hue: 350, level: 2,
+    title: "The fever has gone, but he is worse", teaser: "Day 4 of dengue: the fever broke this morning, and now he is quiet with tummy pain.", specialty: "Paediatrics", hue: 350, level: 2, diff: 3, band: 3,
     badge: "Leak Watcher", diagnosis: "Dengue with compensated shock (Group C) in the critical phase",
     patient: "Boy, 7 years, 22 kg", setting: "District hospital, Samtse",
     vitals: { Pulse: "128", BP: "100/84", Weight: "22 kg" }, start: 55, target: 45,
@@ -293,7 +293,7 @@
   /* ===================== 40. Febrile UTI in an infant ===================== */
   add({
     id: "uti-infant", chapter: "uti-child", chapterTitle: "Urinary Tract Infection — Children & Neonates",
-    title: "Fever without a focus", teaser: "A 9-month-old has had high fever for two days. Ears, throat and chest are normal.", specialty: "Paediatrics", hue: 55, level: 1,
+    title: "Fever without a focus", teaser: "A 9-month-old has had high fever for two days. Ears, throat and chest are normal.", specialty: "Paediatrics", hue: 55, level: 1, diff: 2, band: 2,
     badge: "Clean Catch", diagnosis: "Febrile UTI (presumed pyelonephritis) in an infant",
     patient: "Girl, 9 months, 8 kg", setting: "District hospital, Wangdue",
     vitals: { Temp: "39.4 °C", Pulse: "150", Weight: "8 kg" }, start: 85, target: 50,

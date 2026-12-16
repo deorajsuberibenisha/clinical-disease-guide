@@ -12,7 +12,7 @@
   /* ===================== 41. Bacterial meningitis in an infant ===================== */
   add({
     id: "meningitis-infant", chapter: "meningitis-child", chapterTitle: "Meningitis & Encephalitis — Children & Neonates",
-    title: "She screams when picked up", teaser: "An 11-month-old with fever cries harder when her mother lifts her. Her neck is not stiff.", specialty: "Paediatrics", hue: 280, level: 2,
+    title: "She screams when picked up", teaser: "An 11-month-old with fever cries harder when her mother lifts her. Her neck is not stiff.", specialty: "Paediatrics", hue: 280, level: 2, diff: 3, band: 4,
     badge: "Fontanelle Reader", diagnosis: "Probable bacterial meningitis in an infant (pneumococcal on culture)",
     patient: "Girl, 11 months, 10 kg", setting: "District hospital, Wangdue",
     vitals: { Temp: "39.6 °C", Pulse: "168", Weight: "10 kg" }, start: 55, target: 75,
@@ -96,7 +96,7 @@
   /* ===================== 42. Severe falciparum malaria in a child ===================== */
   add({
     id: "malaria-boy", chapter: "malaria-child", chapterTitle: "Malaria — Children",
-    title: "Back from the border, too weak to sit", teaser: "A 4-year-old back from India has fever, two fits today, and cannot sit up.", specialty: "Paediatrics", hue: 30, level: 3,
+    title: "Back from the border, too weak to sit", teaser: "A 4-year-old back from India has fever, two fits today, and cannot sit up.", specialty: "Paediatrics", hue: 30, level: 3, diff: 3, band: 3,
     badge: "Ring Spotter", diagnosis: "Severe falciparum malaria (prostration, convulsions, hypoglycaemia, severe anaemia, acidotic breathing)",
     patient: "Boy, 4 years, 14 kg", setting: "District hospital, Sarpang",
     vitals: { Temp: "39.8 °C", Pulse: "156", RR: "48", Weight: "14 kg" }, start: 50, target: 45,
@@ -188,7 +188,7 @@
   /* ===================== 43. Secondary pneumothorax turning to tension ===================== */
   add({
     id: "ptx-copd", chapter: "pneumothorax-adult", chapterTitle: "Pneumothorax — adults",
-    title: "A thin rim of air", teaser: "A 63-year-old with old TB and COPD is suddenly breathless. The X-ray rim is small; he is not.", specialty: "Respiratory", hue: 195, level: 2,
+    title: "A thin rim of air", teaser: "A 63-year-old with old TB and COPD is suddenly breathless. The X-ray rim is small; he is not.", specialty: "Respiratory", hue: 195, level: 2, diff: 4, band: 4,
     badge: "Needle Ready", diagnosis: "Secondary spontaneous pneumothorax (COPD, old TB) progressing to tension",
     patient: "Man, 63 years, smoker, old TB and COPD", setting: "Regional referral hospital, Mongar",
     vitals: { SpO2: "86%", Pulse: "112", BP: "128/80", RR: "30" }, start: 55, target: 35,
@@ -267,7 +267,7 @@
   /* ===================== 44. Pertussis in a young infant ===================== */
   add({
     id: "pertussis-baby", chapter: "pertussis", chapterTitle: "Pertussis (Whooping Cough)",
-    title: "Blue during feeds", teaser: "A 3-month-old has blue spells while coughing. Her older brother has coughed for three weeks.", specialty: "Paediatrics", hue: 175, level: 2,
+    title: "Blue during feeds", teaser: "A 3-month-old has blue spells while coughing. Her older brother has coughed for three weeks.", specialty: "Paediatrics", hue: 175, level: 2, diff: 3, band: 3,
     badge: "Whoop Hunter", diagnosis: "Pertussis in a young infant with apnoea and cyanosis",
     patient: "Girl, 3 months, 5 kg", setting: "District hospital, Trongsa",
     vitals: { SpO2: "93%", RR: "44", Weight: "5 kg" }, start: 60, target: 15,

@@ -15,7 +15,7 @@
   /* ===================== 17. Urosepsis with septic shock ===================== */
   add({
     id: "sepsis-kidney", chapter: "sepsis-adult", chapterTitle: "Sepsis & Septic Shock — Adults",
-    title: "Flank pain and falling pressure", teaser: "A man with diabetes, three days of fever and flank pain, and now he is drowsy.", specialty: "Emergency", hue: 15, level: 3,
+    title: "Flank pain and falling pressure", teaser: "A man with diabetes, three days of fever and flank pain, and now he is drowsy.", specialty: "Emergency", hue: 15, level: 3, diff: 3, band: 4,
     badge: "Hour-One Hero", diagnosis: "Septic shock from an obstructed, infected right kidney",
     patient: "Man, 58 years, diabetes", setting: "District hospital, Trongsa",
     vitals: { Temp: "39.4 °C", Pulse: "124", BP: "82/50", Weight: "70 kg" }, start: 45, target: 80,
@@ -133,7 +133,7 @@
   /* ===================== 18. Pulmonary tuberculosis ===================== */
   add({
     id: "tb-cough", chapter: "tb-adult", chapterTitle: "Tuberculosis — Adults",
-    title: "A month of coughing", teaser: "Weight loss, night sweats, and a cough that antibiotics did not touch.", specialty: "Infection", hue: 60, level: 2,
+    title: "A month of coughing", teaser: "Weight loss, night sweats, and a cough that antibiotics did not touch.", specialty: "Infection", hue: 60, level: 2, diff: 2, band: 3,
     badge: "Last Tablet", diagnosis: "Bacteriologically confirmed, rifampicin-susceptible pulmonary TB in a man with new diabetes",
     patient: "Man, 34 years, farmer", setting: "District hospital with GeneXpert",
     vitals: { Temp: "37.9 °C", Weight: "50 kg", SpO2: "96%" }, start: 75, target: 160,
@@ -240,7 +240,7 @@
   /* ===================== 19. Acute heart failure ===================== */
   add({
     id: "hf-oedema", chapter: "hf-adult", chapterTitle: "Heart Failure — Adults",
-    title: "Drowning at midnight", teaser: "He woke gasping, bringing up pink froth. He stopped his BP tablets two weeks ago.", specialty: "Cardiology", hue: 220, level: 2,
+    title: "Drowning at midnight", teaser: "He woke gasping, bringing up pink froth. He stopped his BP tablets two weeks ago.", specialty: "Cardiology", hue: 220, level: 2, diff: 3, band: 4,
     badge: "Four Pillars", diagnosis: "Acute pulmonary oedema from decompensated HFrEF (LVEF 30%), triggered by stopping medicines",
     patient: "Man, 68 years, hypertension and diabetes", setting: "District hospital",
     vitals: { Pulse: "116", BP: "172/100", SpO2: "86%", RR: "34" }, start: 50, target: 90,
@@ -345,7 +345,7 @@
   /* ===================== 20. COPD exacerbation with CO2 retention ===================== */
   add({
     id: "copd-co2", chapter: "copd-adult", chapterTitle: "COPD — Adults",
-    title: "Too much oxygen", teaser: "A breathless grandmother arrives on high-flow oxygen, pink and sleepy.", specialty: "Respiratory", hue: 150, level: 3,
+    title: "Too much oxygen", teaser: "A breathless grandmother arrives on high-flow oxygen, pink and sleepy.", specialty: "Respiratory", hue: 150, level: 3, diff: 4, band: 5,
     badge: "Controlled Oxygen", diagnosis: "Infective COPD exacerbation with hypercapnic respiratory failure worsened by uncontrolled oxygen",
     patient: "Woman, 66 years, never smoked", setting: "District hospital, Haa",
     vitals: { RR: "30", SpO2: "98% on 15 L", Pulse: "108" }, start: 50, target: 50,

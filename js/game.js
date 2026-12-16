@@ -6,6 +6,8 @@
 (function () {
   "use strict";
   const CASES = [], BY = {};
+  // Inside the "Read the guide" sheet the app runs in an iframe named gq-guide: hide its own top bar there.
+  try { if (window.name === "gq-guide" && window.self !== window.top) document.documentElement.classList.add("gq-embed"); } catch (e) {}
   const KEY = "cdg-game-v1", RUN = "cdg-game-run";
   const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -14,25 +16,65 @@
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const dayNo = s => Math.floor(Date.parse(s + "T00:00:00Z") / 864e5);
 
-  /* ---------- ranks, tiers, scoring ---------- */
-  const RANKS = [[0, "Intern"], [250, "House Officer"], [700, "Medical Officer"], [1400, "Senior Medical Officer"], [2400, "Registrar"],
-    [3600, "Specialist"], [5500, "Consultant"], [8000, "Professor"], [12000, "Clinical Warrior"], [18000, "Legend of Medicine"]];
+  /* ---------- v2 (16 Dec 2026): career ladder, difficulty bands, mastery ---------- */
+  // While the owner tests the game every level stays open. Set to false when the game is complete: a band then opens
+  // once 80% of the cases in the band before it have silver or better.
+  const DEV_OPEN = true;
+  // [XP needed, rank, what this level of thinking means, mastered cases needed]
+  const RANKS = [
+    [0, "Medical Student", "Recognise the common illness, take a focused history and know the red flags."],
+    [300, "Intern", "Work up and start first-line treatment of common ward and emergency problems under supervision."],
+    [900, "Medical Officer", "Run a district hospital alone: emergencies, weight-based doses, and when to refer."],
+    [2000, "Resident", "Manage complex inpatients: several organs, complications and the meaning of each test."],
+    [3600, "Senior Resident", "Make time-critical decisions in deteriorating patients and catch the dangerous mimics."],
+    [6000, "Consultant", "Handle ambiguity and limited resources, and avoid over-investigation."],
+    [9500, "Head of Department", "Lead the system: triage, outbreaks, audit and the team.", 3],
+    [14000, "Professor", "Teach it: explain the logic of every step without a mistake.", 10]];
+  // Career bands group the cases on the hub, from simple to hard (case.band; default from case.diff).
+  const BANDS = { 1: ["Student year", "One common OPD illness, a clear story, the first-line treatment"],
+    2: ["Internship", "Common ward and emergency problems with one key decision or a weight-based dose"],
+    3: ["District Medical Officer", "Emergencies at a district hospital: resuscitate, then a definitive plan"],
+    4: ["Resident", "Complex inpatients, complications, several organs, reading the tests"],
+    5: ["Senior Resident", "Time-critical, several systems, dangerous mimics, a deteriorating patient"],
+    6: ["Consultant", "Ambiguity, limited resources, more than one patient"],
+    7: ["Head of Department", "Systems, outbreaks, audit and teaching"] };
+  const diffOf = c => c.diff || c.level || 1;
+  const bandOf = c => c.band || ({ 1: 1, 2: 2, 3: 3, 4: 5, 5: 6 })[diffOf(c)] || 3;
+  const GUIDE_MIN = 3;                 // reading the guide mid-case costs 3 minutes of the patient's time
+  const BOXES = [1, 3, 7, 14, 30];     // spaced review: a flawless case comes back after 1, 3, 7, 14, 30 days
+  const MASTER_RUNS = 10, MASTER_DAYS = 5, PROF_RUNS = 3, PROF_DAYS = 3;
+  const LEVELS = ["Learner", "Competent", "Proficient", "Master"];
+  const addDays = (s, n) => { const d = new Date(Date.parse(s + "T00:00:00Z") + n * 864e5); return d.toISOString().slice(0, 10); };
+  const mLevel = m => !m ? -1 : m.flaw >= MASTER_RUNS && m.days.length >= MASTER_DAYS ? 3 : m.flaw >= PROF_RUNS && m.days.length >= PROF_DAYS ? 2 : m.flaw >= 1 ? 1 : 0;
+  const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
   const TIERS = { 1: ["BHU / PHC", "Available at primary care"], 2: ["District hospital", "Available at most district hospitals"],
     3: ["Referral centre", "Regional or national referral hospital or RCDC: usually means transfer or a long wait"] };
   const PTS = { key: 10, ok: 0, low: -4, harm: -10, right: 20, part: 10, mRight: 6, mWrong: -4, safe: 30, eff: 40 };
   const STAGE_ICON = { history: "Ask", exam: "Examine", tests: "Investigate", choose: "Decide" };
 
-  const rankOf = xp => { let i = 0; RANKS.forEach((r, j) => { if (xp >= r[0]) i = j; }); return i; };
-  const prof = () => Object.assign({ xp: 0, best: {}, badges: {}, tags: {}, streak: { day: "", n: 0, max: 0 }, daily: {}, plays: 0, saves: 0 }, load(KEY, {}));
+  const mastered = p => Object.values(p.mastery || {}).filter(m => mLevel(m) === 3).length;
+  // A rank needs its XP and, for the top two, mastered cases; ranks are climbed in order.
+  const rankOf = (xp, nm = 0) => { let i = 0; for (let j = 1; j < RANKS.length; j++) { if (xp >= RANKS[j][0] && nm >= (RANKS[j][3] || 0)) i = j; else break; } return i; };
+  // Profile schema 2 adds mastery, review and settings. Older profiles are migrated, never wiped.
+  const prof = () => {
+    const p = Object.assign({ xp: 0, best: {}, badges: {}, tags: {}, streak: { day: "", n: 0, max: 0 }, daily: {}, plays: 0, saves: 0 }, load(KEY, {}));
+    if (!p.v || p.v < 2) { p.v = 2; p.mastery = p.mastery || {}; p.profMode = !!p.profMode; }
+    p.mastery = p.mastery || {};
+    return p;
+  };
 
   const SPECIAL = {
     noharm: ["First, do no harm", "Finish a case without a single harmful decision"],
     frugal: ["Fast and frugal", "Reach every key finding with only tests a district hospital can do, and no wasted test"],
-    perfect: ["Flawless", "Score 100% on a case"],
+    perfect: ["Perfect score", "Score 100% on a case"],
+    flawless: ["Flawless", "100%, no harm, no guide, no second try, inside the target time"],
     life5: ["Lifesaver", "Bring five different patients through alive"],
     streak3: ["Three-day streak", "Play on three days in a row"],
     streak7: ["Seven-day streak", "Play on seven days in a row"],
-    allgold: ["Clinical Warrior", "Win gold on every case in the game"]
+    allgold: ["Gold standard", "Win gold on every case in the game"],
+    reasoner: ["Clear reasoner", "Professor mode: pick the right reason at every decision of a case"],
+    warrior: ["Clinical Warrior", "Master ten cases (" + MASTER_RUNS + " flawless runs each)"],
+    legend: ["Legend of Medicine", "Master every case in the game"]
   };
 
   /* ---------- small icons ---------- */
@@ -53,6 +95,9 @@
     chat: SV('<path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16.5h-8.5L6 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z"/>'),
     steth: SV('<path d="M6 3.5v5a4.5 4.5 0 0 0 9 0v-5"/><path d="M10.5 13v2.5a4.5 4.5 0 0 0 9 0V13"/><circle cx="19.5" cy="11" r="2"/>'),
     brain: SV('<path d="M9 4.5a3 3 0 0 0-3 3 3 3 0 0 0-1.5 5.3A3 3 0 0 0 7.5 17.5 2.5 2.5 0 0 0 12 19V5.5A2.5 2.5 0 0 0 9 4.5z"/><path d="M15 4.5a3 3 0 0 1 3 3 3 3 0 0 1 1.5 5.3 3 3 0 0 1-3 4.7A2.5 2.5 0 0 1 12 19"/>'),
+    lock: SV('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
+    retry: SV('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>'),
+    cap: SV('<path d="m2.5 9.5 9.5-5 9.5 5-9.5 5z"/><path d="M6.5 11.6V16c1.5 1.6 3.4 2.5 5.5 2.5s4-.9 5.5-2.5v-4.4"/><path d="M21.5 9.5v5"/>'),
     trophy: SV('<path d="M8 4.5h8v4a4 4 0 0 1-8 0z"/><path d="M8 6.5H5a2.5 2.5 0 0 0 3 3.5M16 6.5h3a2.5 2.5 0 0 1-3 3.5"/><path d="M12 12.5v3.5M8.5 20h7M9.5 16h5v4h-5z"/>')
   };
   const TYPE_IC = { history: I.chat, exam: I.steth, tests: I.flask, choose: I.brain };
@@ -61,7 +106,28 @@
   let run = null, view = null, flash = "", lastKey = "";
   function newRun(c) {
     return { id: c.id, i: 0, score: 0, max: 0, cond: c.start || 60, clock: 0, decayed: 0, harms: [], seen: {}, done: {}, pick: {}, log: [],
-      tests: [], startedAt: Date.now(), dead: false, deathWhy: "", tags: {}, vit: Object.assign({}, c.vitals || {}) };
+      tests: [], startedAt: Date.now(), dead: false, deathWhy: "", tags: {}, vit: Object.assign({}, c.vitals || {}),
+      v: 2, perm: {}, retry: {}, guide: {}, reason: {}, rset: {}, pits: [], profMode: !!prof().profMode };
+  }
+  // v1 runs saved before the update lack the v2 fields: add them so a resumed case keeps working.
+  const upRun = r => { ["perm", "retry", "guide", "reason", "rset"].forEach(k => { if (!r[k]) r[k] = {}; }); if (!r.pits) r.pits = []; return r; };
+  // Options are shown in a new random order on every run, so mastery is real and not memorised positions.
+  const permOf = (s, i) => { if (!run.perm[i] || run.perm[i].length !== s.options.length) run.perm[i] = shuffle(s.options.map((_, j) => j)); return run.perm[i]; };
+  const guideSec = s => s.sec || ((s.items || []).find(x => x.sec) || {}).sec || "";
+  // Professor mode: before acting, pick the principle behind the decision. The right reason is the stage's teaching
+  // line (or the correct option's explanation); the distractors are true principles from the case's other decisions.
+  const reasonOf = s => s.teach || ((s.options || []).find(o => o.ok === true) || {}).why || "";
+  // A reason must be a real principle, not a short label like "Without antipyretics.": steps without one skip the reasoning question.
+  const hasReason = s => s.type === "choose" && reasonOf(s).replace(/<[^>]+>/g, "").trim().length >= 45;
+  function reasonSet(c, i) {
+    if (run.rset[i]) return run.rset[i];
+    const right = reasonOf(c.stages[i]);
+    let pool = c.stages.map((s, j) => j !== i && hasReason(s) ? reasonOf(s) : "").filter(t => t && t !== right);
+    if (pool.length < 3) CASES.forEach(k => { if (k.id !== c.id) k.stages.forEach(s => { if (hasReason(s) && pool.length < 12) { const t = reasonOf(s); if (t && t !== right) pool.push(t); } }); });
+    pool = shuffle([...new Set(pool)]).slice(0, 3);
+    const list = shuffle([right].concat(pool));
+    run.rset[i] = { list, right: list.indexOf(right) }; saveRun();   // keep the same set if the player leaves and resumes
+    return run.rset[i];
   }
   const saveRun = () => { if (run) save(RUN, run); };
   const caseOf = id => BY[id];
@@ -121,7 +187,9 @@
     let body = "";
     const kind = s.type === "choose" ? (s.tag || "Decision") : s.label || STAGE_ICON[s.type];
     body += `<div class="gq-stage-h"><span class="gq-stage-ic">${TYPE_IC[s.type] || I.brain}</span><span class="gq-stage-k">${esc(kind)}</span><span class="gq-stage-n">Step ${run.i + 1} of ${c.stages.length}</span></div>`;
-    if (run.i === 0 && !answered) body += `<div class="gq-intro">${c.intro}</div>`;
+    if (run.i === 0 && !answered) body += `<div class="gq-intro">${c.intro}</div>` + (c.objectives && c.objectives.length ?
+      `<div class="gq-obj"><b>${I.cap} In this case you will learn to</b><ul>${c.objectives.map(o => `<li>${typeof o === "string" ? o : o.t}</li>`).join("")}</ul></div>` : "");
+    if (run.profMode) body += `<p class="gq-profchip">${I.cap} Professor mode: choose the reason first, then the action</p>`;
     if (s.scene) body += `<div class="gq-scene">${s.scene}</div>`;
     if (s.img) body += picture(s.img);
     body += `<h2 class="gq-q">${s.q}</h2>`;
@@ -151,27 +219,55 @@
     }).join("");
     const nSeen = s.items.filter((x, j) => run.seen[run.i + ":" + j]).length;
     const foot = answered ? stageFeedback(c, s) + nextBtn(c) :
-      `<div class="gq-act"><span class="gq-count">${nSeen} chosen</span><button type="button" class="gq-btn pri" id="gqDone">${s.type === "tests" ? "I have enough results" : "Move on"}</button></div>`;
+      `<div class="gq-act"><span class="gq-count">${nSeen} chosen</span>${guideBtn(s, false)}<button type="button" class="gq-btn pri" id="gqDone">${s.type === "tests" ? "I have enough results" : "Move on"}</button></div>`;
     return `<p class="gq-hint">${hint}</p><ul class="gq-items${isTest ? " tests" : ""}">${items}</ul>${foot}`;
   }
 
+  const guideBtn = (s, answered) => answered || !guideSec(s) ? "" : run.guide[run.i] ?
+    `<button type="button" class="gq-btn ghost gq-guide" id="gqGuide">${I.book}<span>Open the guide again</span><small>+${GUIDE_MIN} min</small></button>` :
+    `<button type="button" class="gq-btn ghost gq-guide" id="gqGuide">${I.book}<span>Read the guide</span><small>+${GUIDE_MIN} min</small></button>`;
+  const refLine = o => o.ref ? `<span class="gq-ref">${I.book}${esc(o.ref)}</span>` : "";
+
   function chooseBody(c, s, answered) {
-    const sel = run.pick[run.i] || [];
-    const opts = s.options.map((o, j) => {
-      const on = sel.includes(j);
+    const rs = run.retry[run.i], asking = rs && rs.phase === "ask", again = rs && rs.phase === "again";
+    // Professor mode: the reasoning question comes first.
+    if (run.profMode && hasReason(s) && !answered && !asking && !again && run.reason[run.i] == null) {
+      const R = reasonSet(c, run.i);
+      return `<p class="gq-hint">${I.cap} First, the logic. Which principle should decide this step? The actions appear after you choose.</p>
+        <ul class="gq-opts gq-reasons">${R.list.map((t, r) => `<li><button type="button" class="gq-opt gq-rsn" data-r="${r}">${t}</button></li>`).join("")}</ul>
+        <div class="gq-act">${guideBtn(s, false)}</div>`;
+    }
+    const sel = run.pick[run.i] || [], first = rs ? rs.first : [];
+    const order = permOf(s, run.i);
+    const opts = order.map(j => {
+      const o = s.options[j], on = sel.includes(j), crossed = (again || asking) && first.includes(j) && o.ok !== true;
       let cls = on ? " sel" : "", mark = "";
       if (answered) {
-        const good = o.ok === true || o.ok === 0.5;
-        cls += good ? (o.ok === 0.5 ? " part" : " right") : on ? " wrong" : " dim";
-        if (o.harm && on) cls += " harm";
-        mark = good ? `<span class="gq-mk ok">${I.ok}</span>` : on ? `<span class="gq-mk no">${I.no}</span>` : "";
+        const good = o.ok === true || o.ok === 0.5, was = on || first.includes(j);
+        cls += good ? (o.ok === 0.5 ? " part" : " right") : was ? " wrong" : " dim";
+        if (o.harm && was) cls += " harm";
+        mark = good ? `<span class="gq-mk ok">${I.ok}</span>` : was ? `<span class="gq-mk no">${I.no}</span>` : "";
+      } else if (asking && first.includes(j)) {
+        // single choice: the pick was wrong; select-all: do not reveal which picks were right until the end
+        if (!s.multi) { cls = " wrong"; mark = `<span class="gq-mk no">${I.no}</span>`; } else cls = " sel";
       }
-      return `<li><button type="button" class="gq-opt${cls}" data-j="${j}" aria-pressed="${on}"${answered ? " disabled" : ""}>${mark}<span>${o.t}</span></button>
-        ${answered && (on || o.ok === true || o.ok === 0.5) && o.why ? `<p class="gq-why${o.harm && on ? " harm" : ""}">${o.harm && on ? `<b>Harm:</b> ` : ""}${o.why}</p>` : ""}</li>`;
+      else if (crossed) cls += " crossed";
+      const showWhy = answered && (on || first.includes(j) || o.ok === true || o.ok === 0.5) && o.why;
+      const hm = o.harm && (on || first.includes(j));
+      return `<li><button type="button" class="gq-opt${cls}" data-j="${j}" aria-pressed="${on}"${answered || asking || crossed ? " disabled" : ""}>${mark}<span>${o.t}</span></button>
+        ${showWhy ? `<p class="gq-why${hm ? " harm" : ""}">${hm ? `<b>Harm:</b> ` : ""}${o.why}${refLine(o)}</p>` : ""}</li>`;
     }).join("");
-    const foot = answered ? stageFeedback(c, s) + nextBtn(c) :
-      `<div class="gq-act"><span class="gq-count">${s.multi ? "Select all that apply" : "Choose one"}</span><button type="button" class="gq-btn pri" id="gqConfirm"${sel.length ? "" : " disabled"}>Confirm</button></div>`;
-    return `<ul class="gq-opts${s.multi ? " multi" : ""}">${opts}</ul>${foot}`;
+    let pre = "";
+    if (run.profMode && hasReason(s) && run.reason[run.i] != null) {
+      const R = reasonSet(c, run.i), ok = run.reason[run.i] === R.right;
+      pre = `<div class="gq-rsn-res ${ok ? "ok" : "no"}">${ok ? I.ok : I.no}<span><b>${ok ? "Right reason." : "Not the deciding principle."}</b>${answered || ok ? "" : " Now choose the action."}${answered && !ok ? ` The principle here: ${R.list[R.right]}` : ""}</span></div>`;
+    }
+    let foot;
+    if (answered) foot = stageFeedback(c, s) + nextBtn(c);
+    else if (asking) foot = `<div class="gq-retry"><p><b>${I.warn} Not the best choice.</b> ${rs.hurt ? `The patient felt it (condition −${rs.hurt}). ` : ""}You may read the guide and try once more, for half the points, or see the answer now.</p>
+      <div class="gq-act">${guideBtn(s, false)}<button type="button" class="gq-btn" id="gqReveal">Show the answer</button><button type="button" class="gq-btn pri" id="gqRetry">${I.retry}<span>Try again</span></button></div></div>`;
+    else foot = `<div class="gq-act"><span class="gq-count">${again ? "Second try · " : ""}${s.multi ? "Select all that apply" : "Choose one"}</span>${guideBtn(s, false)}<button type="button" class="gq-btn pri" id="gqConfirm"${sel.length ? "" : " disabled"}>Confirm</button></div>`;
+    return `${pre}<ul class="gq-opts${s.multi ? " multi" : ""}">${opts}</ul>${foot}`;
   }
 
   function stageFeedback(c, s) {
@@ -180,7 +276,9 @@
     if (L.gained != null) bits.push(`<span class="gq-pts${L.gained > 0 ? " up" : ""}">${L.gained > 0 ? "+" : ""}${L.gained} points</span>`);
     if (L.hurt) bits.push(`<span class="gq-pts down">${I.heart} Patient condition −${L.hurt}</span>`);
     if (L.healed) bits.push(`<span class="gq-pts up">${I.heart} Patient condition +${L.healed}</span>`);
-    return `<div class="gq-fb">${bits.join("")}${s.teach ? `<div class="gq-teach">${s.teach}</div>` : ""}${secLink(c, s.sec)}</div>`;
+    if (L.retried) bits.push(`<span class="gq-pts">${I.retry} Second try: half points</span>`);
+    if (run.guide[L.i]) bits.push(`<span class="gq-pts">${I.book} Guide used</span>`);
+    return `<div class="gq-fb">${bits.join("")}${s.teach ? `<div class="gq-teach"><b>Teaching point</b> ${s.teach}</div>` : ""}${secLink(c, s.sec)}</div>`;
   }
   const nextBtn = c => run.dead ? `<div class="gq-act"><button type="button" class="gq-btn danger" id="gqNext">See what happened</button></div>` :
     `<div class="gq-act"><button type="button" class="gq-btn pri" id="gqNext">${run.i + 1 < c.stages.length ? "Next" : "Finish the case"}</button></div>`;
@@ -199,6 +297,8 @@
         if (run.dead) finishStage(c, s);
         return;
       }
+      const rsn = e.target.closest(".gq-rsn");
+      if (rsn) { run.reason[run.i] = +rsn.dataset.r; saveRun(); const y = scrollY; caseView(c); scrollTo(0, y); return; }
       const opt = e.target.closest(".gq-opt");
       if (opt && !opt.disabled) {
         const j = +opt.dataset.j; let sel = run.pick[run.i] || [];
@@ -208,6 +308,9 @@
         const cf = card.querySelector("#gqConfirm"); if (cf) cf.disabled = !sel.length;
         return;
       }
+      if (e.target.closest("#gqGuide")) { openGuide(c, s); return; }
+      if (e.target.closest("#gqRetry")) { const rs = run.retry[run.i]; rs.phase = "again"; run.pick[run.i] = []; saveRun(); const y = scrollY; caseView(c); scrollTo(0, y); return; }
+      if (e.target.closest("#gqReveal")) { const rs = run.retry[run.i]; rs.phase = "shown"; run.pick[run.i] = rs.first.slice(); finishStage(c, s); return; }
       if (e.target.closest("#gqDone") || e.target.closest("#gqConfirm")) { finishStage(c, s); return; }
       if (e.target.closest("#gqNext")) {
         if (run.dead || run.i + 1 >= c.stages.length) { endCase(c); return; }
@@ -215,26 +318,69 @@
       }
     });
   }
+  /* Read the guide: the chapter section opens in a sheet over the case (the case itself stays put). It costs the
+     patient GUIDE_MIN minutes, does not cost points, but a run that used the guide cannot count as flawless. */
+  function openGuide(c, s) {
+    const sec = guideSec(s);
+    run.guide[run.i] = (run.guide[run.i] || 0) + 1;
+    tick(c, GUIDE_MIN); saveRun();
+    const old = document.getElementById("gqSheet"); if (old) old.remove();
+    const base = location.href.split("#")[0];
+    const sh = document.createElement("div");
+    sh.id = "gqSheet"; sh.className = "gq gq-sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-label", "Guide: " + c.chapterTitle);
+    sh.innerHTML = `<div class="gq-sheet-box"><div class="gq-sheet-bar"><span>${I.book}<b>${esc(c.chapterTitle)}</b><small>Reading costs the patient ${GUIDE_MIN} minutes</small></span>
+      <button type="button" class="gq-btn pri" id="gqSheetClose" aria-label="Back to the patient">${I.back}<span>Back to the patient</span></button></div>
+      <iframe src="${esc(base)}#/d/${esc(c.chapter)}${sec ? "/" + esc(sec) : ""}" name="gq-guide" title="${esc(c.chapterTitle)}" loading="eager"></iframe></div>`;
+    document.body.appendChild(sh); document.documentElement.classList.add("gq-noscroll");
+    const close = () => {
+      sh.remove(); document.documentElement.classList.remove("gq-noscroll"); document.removeEventListener("keydown", onKey);
+      if (!run || run.id !== c.id) return;
+      const y = scrollY; caseView(c); scrollTo(0, y);
+      if (run.dead && !run.done[run.i]) finishStage(c, c.stages[run.i]);   // the delay itself may have cost the patient
+    };
+    const onKey = e => { if (e.key === "Escape") close(); };
+    sh.querySelector("#gqSheetClose").addEventListener("click", close);
+    sh.addEventListener("click", e => { if (e.target === sh) close(); });
+    document.addEventListener("keydown", onKey);
+    sh.querySelector("#gqSheetClose").focus();
+  }
   const jumpTop = () => { const t = view.querySelector(".gq-hud"); scrollTo({ top: t ? Math.max(0, t.getBoundingClientRect().top + scrollY - 70) : 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
 
   function finishStage(c, s) {
     if (run.done[run.i]) return;
-    const before = run.cond; let gained = 0;
+    let rs = run.retry[run.i];
+    const before = rs ? rs.before : run.cond; let gained = 0, retried = false;
     if (s.type === "choose") {
-      const sel = run.pick[run.i] || [];
+      let sel = run.pick[run.i] || [];
+      const isRight = sl => s.multi ? s.options.every((o, j) => (o.ok === true) === sl.includes(j)) : (s.options[sl[0]] || {}).ok === true;
+      const isPart = sl => !s.multi && (s.options[sl[0]] || {}).ok === 0.5;
+      const wrongHarm = (sl, skip) => sl.forEach(j => { const o = s.options[j]; if (o && o.ok !== true && o.ok !== 0.5 && o.harm && !skip.includes(j)) hurt(o.harm, o.why || o.t); });
+      if (!rs && !isRight(sel) && !isPart(sel)) {
+        // First wrong answer: the patient feels the harm now. Offer one more try (or the answer) unless the patient died.
+        const b0 = run.cond;
+        wrongHarm(sel, []);
+        rs = run.retry[run.i] = { first: sel.slice(), phase: "ask", before: b0, hurt: b0 - run.cond };
+        (run.pits || (run.pits = [])).push(...sel.map(j => s.options[j].pit).filter(Boolean));
+        if (!run.dead) { saveRun(); const y = scrollY; caseView(c); scrollTo(0, y); return; }
+        rs.phase = "shown";
+      }
+      if (rs && rs.phase === "again") {
+        retried = true;
+        wrongHarm(sel, rs.first);                       // harm is felt once per wrong option
+        (run.pits || (run.pits = [])).push(...sel.filter(j => !rs.first.includes(j)).map(j => s.options[j].pit).filter(Boolean));
+      } else if (rs) sel = rs.first;                     // revealed: score the first answer; its harm was already applied
       if (s.multi) {
-        s.options.forEach((o, j) => { if (!sel.includes(j)) return; if (o.ok === true) gained += PTS.mRight; else { gained += PTS.mWrong; if (o.harm) hurt(o.harm, o.why || o.t); } });
+        sel.forEach(j => { gained += s.options[j].ok === true ? PTS.mRight : PTS.mWrong; });
         gained = Math.max(0, gained);
-        const allRight = s.options.every((o, j) => (o.ok === true) === sel.includes(j));
-        tagHit(s.tag, allRight);
-        if (allRight && s.heal) heal(s.heal);
       } else {
         const o = s.options[sel[0]];
-        if (o) {
-          if (o.ok === true) { gained = PTS.right; heal(s.heal); } else if (o.ok === 0.5) gained = PTS.part; else if (o.harm) hurt(o.harm, o.why || o.t);
-          tagHit(s.tag, o.ok === true);
-        }
+        gained = !o ? 0 : o.ok === true ? PTS.right : o.ok === 0.5 ? PTS.part : 0;
       }
+      if (retried) gained = Math.floor(gained / 2);
+      const right = isRight(sel);
+      if (right && s.heal) heal(s.heal);
+      tagHit(s.tag, right && !rs);
+      run.pick[run.i] = sel;
       tick(c, s.min || 0);
     } else {
       s.items.forEach((x, j) => { if (!run.seen[run.i + ":" + j]) return; gained += x.k === "key" ? PTS.key : x.k === "low" ? PTS.low : x.k === "harm" ? PTS.harm : 0; });
@@ -245,7 +391,7 @@
     if (s.vitals && !run.dead) Object.assign(run.vit, s.vitals);
     run.score += gained; run.max += stageMax(s); run.done[run.i] = 1;
     const d = run.cond - before;
-    run.log.push({ i: run.i, gained, hurt: d < 0 ? -d : 0, healed: d > 0 ? d : 0 });
+    run.log.push({ i: run.i, gained, hurt: d < 0 ? -d : 0, healed: d > 0 ? d : 0, retried, revealed: !!(rs && rs.phase === "shown") });
     flash = d < 0 ? "hit" : d > 0 ? "lift" : "";
     saveRun(); const y = scrollY; caseView(c); scrollTo(0, y);
     const fb = view.querySelector(".gq-fb"); if (fb && fb.getBoundingClientRect().top > innerHeight - 80) fb.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -270,7 +416,23 @@
     const isDaily = dailyCase() && dailyCase().id === c.id && !p.daily[today()];
     const dailyBonus = isDaily && alive ? 25 : 0;
     const xpGain = Math.max(0, (alive ? total : Math.round(total * 0.1)) - prev.score) + 10 + dailyBonus;
-    const rankBefore = rankOf(p.xp);
+    const rankBefore = rankOf(p.xp, mastered(p));
+    // Flawless: survived, 100%, no harm, no guide, no second try, inside the target time (Professor mode also needs every reason right).
+    const guided = Object.keys(run.guide || {}).length > 0, retried = Object.keys(run.retry || {}).length > 0;
+    const chooseIdx = c.stages.map((s, i) => hasReason(s) ? i : -1).filter(i => i >= 0);
+    const reasons = run.profMode ? chooseIdx.map(i => run.rset[i] && run.reason[i] === run.rset[i].right) : [];
+    const reasonsOk = !run.profMode || reasons.every(Boolean);
+    const flawless = alive && pct === 100 && run.harms.length === 0 && !guided && !retried && run.clock <= (c.target || 60) && reasonsOk;
+    const td0 = today(), m = p.mastery[c.id] || { plays: 0, flaw: 0, days: [], box: 0, due: "", prof: 0 };
+    const lvBefore = mLevel(p.mastery[c.id]);
+    m.plays++; m.last = td0;
+    if (flawless) {
+      m.flaw++; if (!m.days.includes(td0)) m.days.push(td0); m.days = m.days.slice(-MASTER_RUNS);
+      m.box = Math.min(m.box + 1, BOXES.length); m.due = addDays(td0, BOXES[m.box - 1]);
+      if (run.profMode) m.prof = (m.prof || 0) + 1;
+    } else if (m.flaw > 0) { m.box = 0; m.due = addDays(td0, 1); }
+    p.mastery[c.id] = m;
+    const lvAfter = mLevel(m);
     p.xp += xpGain; p.plays++;
     if (alive) p.saves++;
     if (total > prev.score || stars > prev.stars) p.best[c.id] = { score: Math.max(total, prev.score), stars: Math.max(stars, prev.stars), pct: Math.max(pct, prev.pct || 0), alive: alive || !!prev.alive, at: today() };
@@ -293,10 +455,50 @@
     if (p.streak.n >= 3) give("streak3", SPECIAL.streak3[0]);
     if (p.streak.n >= 7) give("streak7", SPECIAL.streak7[0]);
     if (CASES.length && CASES.every(k => (p.best[k.id] || {}).stars === 3)) give("allgold", SPECIAL.allgold[0]);
+    if (flawless) give("flawless", SPECIAL.flawless[0]);
+    if (run.profMode && reasons.length && reasons.every(Boolean)) give("reasoner", SPECIAL.reasoner[0]);
+    if (lvAfter > lvBefore && lvAfter >= 1) got.push(c.badge + " — " + LEVELS[lvAfter]);
+    const nm = mastered(p);
+    if (nm >= 10) give("warrior", SPECIAL.warrior[0]);
+    if (CASES.length && nm >= CASES.length) give("legend", SPECIAL.legend[0]);
     save(KEY, p);
-    const res = { alive, total, mx, pct, stars, eff, safe, frugal, xpGain, dailyBonus, rankUp: rankOf(p.xp) > rankBefore, rank: RANKS[rankOf(p.xp)][1], got, clock: run.clock, harms: run.harms.slice(), deathWhy: run.deathWhy };
+    const ri = rankOf(p.xp, nm);
+    const res = { alive, total, mx, pct, stars, eff, safe, frugal, xpGain, dailyBonus, rankUp: ri > rankBefore, rank: RANKS[ri][1], got, clock: run.clock, harms: run.harms.slice(), deathWhy: run.deathWhy,
+      flawless, guided, retried, m, lv: lvAfter, reasons, profMode: run.profMode };
     const r = run; drop(RUN); run = null;
     endView(c, res, r);
+  }
+
+  const stageName = s => s.type === "choose" ? (s.tag || "Decision") : (s.label || STAGE_ICON[s.type]);
+  function masteryLine(res) {
+    const m = res.m, lv = res.lv;
+    const next = lv < 1 ? "1 flawless run makes you Competent" : lv < 2 ? `${PROF_RUNS} flawless runs on ${PROF_DAYS} different days make you Proficient` :
+      lv < 3 ? `${MASTER_RUNS} flawless runs, on at least ${MASTER_DAYS} different days, make you a Master of this case` : "You have mastered this case";
+    const due = m.due ? (m.due <= today() ? "due again today" : "review again on " + m.due) : "";
+    return `<div class="gq-mastery"><span class="gq-mlv l${Math.max(0, lv)}">${I.medal}${LEVELS[Math.max(0, lv)]}</span>
+      <span>${m.flaw} of ${MASTER_RUNS} flawless runs · ${m.days.length} day${m.days.length === 1 ? "" : "s"}${due ? " · " + due : ""}<small>${next}.</small></span></div>`;
+  }
+  function learnNotes(c, res, r) {
+    const L = [];
+    const g = Object.keys(r.guide || {}).map(i => stageName(c.stages[i]));
+    if (g.length) L.push(`<li>${I.book} You used the guide on: <b>${g.map(esc).join(", ")}</b>. Replay the case to do it from memory.</li>`);
+    const t = Object.keys(r.retry || {}).map(i => stageName(c.stages[i]));
+    if (t.length) L.push(`<li>${I.retry} Second try needed on: <b>${t.map(esc).join(", ")}</b>. Read why the first choice was wrong before you replay.</li>`);
+    if (res.profMode && res.reasons.length) { const n = res.reasons.filter(Boolean).length; L.push(`<li>${I.cap} Professor mode: you chose the right reason at <b>${n} of ${res.reasons.length}</b> decisions.</li>`); }
+    let obj = "";
+    if (c.objectives && c.objectives.length) {
+      const stageOk = i => { const l = r.log.find(x => x.i === i); return l && !l.retried && !l.revealed && l.gained >= stageMax(c.stages[i]); };
+      obj = `<h3>Learning objectives</h3><ul class="gq-objlist">${c.objectives.map(o => {
+        const met = typeof o === "string" ? res.alive && res.pct >= 85 : (o.stages || []).every(stageOk);
+        return `<li class="${met ? "met" : ""}">${met ? I.ok : I.no}<span>${typeof o === "string" ? o : o.t}</span></li>`; }).join("")}</ul>`;
+    }
+    let pit = "";
+    if (c.pitfalls && c.pitfalls.length) {
+      pit = `<h3>Classic pitfalls</h3><ul class="gq-objlist">${c.pitfalls.map(p => { const id = typeof p === "string" ? "" : p.id, made = id && (r.pits || []).includes(id);
+        return `<li class="${made ? "made" : ""}">${made ? I.warn : I.ok}<span>${typeof p === "string" ? p : p.t}${made ? " <b>— you fell into this one</b>" : ""}</span></li>`; }).join("")}</ul>`;
+    }
+    if (!L.length && !obj && !pit) return "";
+    return `<section class="gq-card gq-debrief"><h2>${I.cap} Your learning</h2>${L.length ? `<ul class="gq-notes">${L.join("")}</ul>` : ""}${obj}${pit}</section>`;
   }
 
   function endView(c, res, r) {
@@ -322,11 +524,14 @@
           <span class="${res.safe ? "on" : ""}">${res.safe ? I.ok : I.no} No harmful decisions</span>
           <span class="${res.frugal ? "on" : ""}">${res.frugal ? I.ok : I.no} Fast and frugal tests</span>
           <span class="${res.eff >= 30 ? "on" : ""}">${res.eff >= 30 ? I.ok : I.no} Efficient (${res.eff}/${PTS.eff})</span>
+          <span class="${res.flawless ? "on" : ""}">${res.flawless ? I.ok : I.no} Flawless run</span>
         </div>
+        ${masteryLine(res)}
         ${res.got.length ? `<div class="gq-newbadges"><p>New badge${res.got.length > 1 ? "s" : ""}</p>${res.got.map(g => `<span class="gq-badge new">${I.medal}${esc(g)}</span>`).join("")}</div>` : ""}
       </section>
       ${res.harms.length ? `<section class="gq-card gq-debrief"><h2>${I.warn} What harmed the patient</h2><ul>${res.harms.map(h => `<li>${h}</li>`).join("")}</ul></section>` : ""}
       ${missed.length ? `<section class="gq-card gq-debrief"><h2>${I.warn} Key findings you missed</h2><ul>${missed.join("")}</ul></section>` : ""}
+      ${learnNotes(c, res, r)}
       <section class="gq-card gq-debrief"><h2>${I.brain} Debrief</h2>${c.debrief}
         <p class="gq-reflect"><b>Reflect:</b> what was the single finding that made the diagnosis, and when did you first suspect it? What would you do differently next time?</p>
         <p class="gq-src">${I.book} Built from the chapter <a href="#/d/${esc(c.chapter)}">${esc(c.chapterTitle)}</a>, which lists the guidelines and references behind every answer.</p></section>
@@ -334,58 +539,96 @@
     </div>`;
     view.querySelector("#gqAgain").addEventListener("click", () => { run = newRun(c); saveRun(); caseView(c); scrollTo(0, 0); });
   }
-  const nextCase = c => { const p = prof(); return CASES.find(k => k.id !== c.id && !(p.best[k.id] || {}).alive) || null; };
+  // Cases in curriculum order: career band, then difficulty, then the order they were added (common before rare).
+  const ordered = () => CASES.map((k, n) => [k, n]).sort((a, b) => bandOf(a[0]) - bandOf(b[0]) || diffOf(a[0]) - diffOf(b[0]) || a[1] - b[1]).map(x => x[0]);
+  const bandOpen = (b, p) => {
+    if (DEV_OPEN) return true;
+    const bands = [...new Set(ordered().map(bandOf))], at = bands.indexOf(b);
+    if (at <= 0) return true;
+    const prev = CASES.filter(k => bandOf(k) === bands[at - 1]);
+    return prev.filter(k => ((p.best[k.id] || {}).stars || 0) >= 2).length >= Math.ceil(prev.length * 0.8);
+  };
+  const nextCase = c => { const p = prof(); return ordered().find(k => k.id !== c.id && bandOpen(bandOf(k), p) && !(p.best[k.id] || {}).alive) || null; };
   const dailyCase = () => CASES.length ? CASES[((dayNo(today()) % CASES.length) + CASES.length) % CASES.length] : null;
 
   /* ---------- the hub ---------- */
   function hub() {
     document.title = "Clinical Quest · Clinical Disease Guide";
-    const p = prof(), ri = rankOf(p.xp), r = RANKS[ri], nx = RANKS[ri + 1];
-    const prog = nx ? Math.round((p.xp - r[0]) / (nx[0] - r[0]) * 100) : 100;
+    const p = prof(), nm = mastered(p), ri = rankOf(p.xp, nm), r = RANKS[ri], nx = RANKS[ri + 1];
+    const prog = nx ? Math.max(0, Math.min(100, Math.round((p.xp - r[0]) / (nx[0] - r[0]) * 100))) : 100;
+    const nxNeed = nx ? (p.xp < nx[0] ? (nx[0] - p.xp).toLocaleString() + " XP" : "") + (nx[3] && nm < nx[3] ? (p.xp < nx[0] ? " and " : "") + (nx[3] - nm) + " more mastered case" + (nx[3] - nm === 1 ? "" : "s") : "") : "";
     const dc = dailyCase(), doneToday = !!p.daily[today()];
     const resume = load(RUN, null), rc = resume && caseOf(resume.id);
     const streakLive = p.streak.day && dayNo(today()) - dayNo(p.streak.day) <= 1 ? p.streak.n : 0;
+    const due = ordered().filter(k => { const m = p.mastery[k.id]; return m && m.due && m.due <= today(); });
     const card = k => {
-      const b = p.best[k.id] || {}, st = b.stars || 0;
-      return `<a class="gq-case-card" href="#/game/${esc(k.id)}" style="--h:${k.hue || 200}">
-        <span class="gq-cc-top"><span class="gq-cc-spec">${esc(k.specialty)}</span><span class="gq-cc-lvl">${"●".repeat(k.level || 1)}${"○".repeat(3 - (k.level || 1))}</span></span>
+      const b = p.best[k.id] || {}, st = b.stars || 0, d = diffOf(k), lv = mLevel(p.mastery[k.id]), open = bandOpen(bandOf(k), p);
+      const inner = `<span class="gq-cc-top"><span class="gq-cc-spec">${esc(k.specialty)}</span><span class="gq-cc-lvl" title="Difficulty ${d} of 5">${"●".repeat(d)}${"○".repeat(5 - d)}</span></span>
         <b>${esc(k.title)}</b><small>${esc(k.teaser)}</small>
-        <span class="gq-cc-foot"><span class="gq-cc-stars">${[1, 2, 3].map(n => `<i class="${n <= st ? "on" : ""}">${I.star}</i>`).join("")}</span>${b.pct != null ? `<em>Best ${b.pct}%</em>` : `<em>New</em>`}</span></a>`;
+        <span class="gq-cc-foot"><span class="gq-cc-stars">${[1, 2, 3].map(n => `<i class="${n <= st ? "on" : ""}">${I.star}</i>`).join("")}</span>${lv >= 1 ? `<span class="gq-mlv sm l${lv}">${esc(LEVELS[lv])}</span>` : ""}${b.pct != null ? `<em>Best ${b.pct}%</em>` : `<em>New</em>`}</span>`;
+      return open ? `<a class="gq-case-card" href="#/game/${esc(k.id)}" style="--h:${k.hue || 200}">${inner}</a>` :
+        `<div class="gq-case-card locked" style="--h:${k.hue || 200}" aria-disabled="true">${inner}<span class="gq-lockic">${I.lock}</span></div>`;
     };
-    const caseBadges = CASES.map(k => { const st = (p.best[k.id] || {}).stars || 0; return `<span class="gq-badge${st ? " m" + st : " off"}" title="${esc(k.badge)}${st ? "" : " — not yet earned"}">${I.medal}${esc(k.badge)}</span>`; }).join("");
+    const bands = [...new Set(ordered().map(bandOf))];
+    const groups = bands.map(b => {
+      const ks = ordered().filter(k => bandOf(k) === b), open = bandOpen(b, p), bn = BANDS[b] || ["Level " + b, ""];
+      const gold = ks.filter(k => ((p.best[k.id] || {}).stars || 0) >= 2).length;
+      return `<div class="gq-group"><div class="gq-group-h"><span class="gq-group-n">${b}</span><div><h3>${esc(bn[0])}${open ? "" : ` ${I.lock}`}</h3><p>${esc(bn[1])}${open ? "" : " · opens when 80% of the previous level's cases have silver or better"}</p></div><span class="gq-group-c">${gold}/${ks.length} silver+</span></div>
+        <div class="gq-grid">${ks.map(card).join("")}</div></div>`;
+    }).join("");
+    const caseBadges = ordered().map(k => { const st = (p.best[k.id] || {}).stars || 0; return `<span class="gq-badge${st ? " m" + st : " off"}" title="${esc(k.badge)}${st ? "" : " — not yet earned"}">${I.medal}${esc(k.badge)}</span>`; }).join("");
     const special = Object.entries(SPECIAL).map(([k, v]) => `<span class="gq-badge${p.badges[k] ? " sp" : " off"}" title="${esc(v[1])}">${I.trophy}${esc(v[0])}</span>`).join("");
     const tags = Object.entries(p.tags).filter(t => t[1][1] >= 2).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1]);
+    const profOpen = DEV_OPEN || Object.values(p.mastery).some(m => mLevel(m) === 3);
     view.innerHTML = `<div class="wrap gq gq-hub">
       <section class="gq-hero">
         <div class="gq-hero-t"><span class="gq-kicker">Clinical decision game</span><h1>Clinical Quest</h1>
-        <p>Take the history, examine, choose tests that South Asian hospitals actually have, make the diagnosis, and treat. Every answer comes from the guide's own sourced chapters. One unsafe decision can cost the patient's life.</p></div>
+        <p>Take the history, examine, choose tests that South Asian hospitals actually have, make the diagnosis, and treat. Climb from medical student to professor. Every answer comes from the guide's own sourced chapters. One unsafe decision can cost the patient's life.</p></div>
         <div class="gq-rank">
           <span class="gq-rank-ic">${I.medal}</span>
           <div class="gq-rank-t"><small>Rank ${ri + 1} of ${RANKS.length}</small><b>${esc(r[1])}</b>
-          <span class="gq-xpbar"><i style="width:${prog}%"></i></span><em>${p.xp.toLocaleString()} XP${nx ? " · " + (nx[0] - p.xp).toLocaleString() + " to " + esc(nx[1]) : " · top rank"}</em></div>
-          <div class="gq-rank-stats"><span>${I.fire}<b>${streakLive}</b><small>day streak</small></span><span>${I.heart}<b>${Object.values(p.best).filter(b => b.alive).length}</b><small>patients saved</small></span><span>${I.trophy}<b>${Object.keys(p.badges).length}</b><small>badges</small></span></div>
+          <span class="gq-xpbar"><i style="width:${prog}%"></i></span><em>${p.xp.toLocaleString()} XP${nx ? (nxNeed ? " · " + nxNeed + " to " + esc(nx[1]) : " · " + esc(nx[1]) + " next") : " · top rank"}</em></div>
+          <p class="gq-rank-d">${esc(r[2])}</p>
+          <div class="gq-rank-stats"><span>${I.fire}<b>${streakLive}</b><small>day streak</small></span><span>${I.heart}<b>${Object.values(p.best).filter(b => b.alive).length}</b><small>patients saved</small></span><span>${I.medal}<b>${nm}</b><small>mastered</small></span></div>
         </div>
       </section>
+      ${DEV_OPEN ? `<p class="gq-devchip">${I.lock} Developer mode: all levels are open for testing</p>` : ""}
       ${rc ? `<a class="gq-resume" href="#/game/${esc(rc.id)}">${I.play}<span><b>Resume your patient</b><small>${esc(rc.title)} · step ${resume.i + 1} of ${rc.stages.length}</small></span></a>` : ""}
+      ${due.length ? `<div class="gq-due"><span class="gq-daily-k">${I.retry} Due for review today (${due.length})</span><div class="gq-due-l">${due.map(k => `<a href="#/game/${esc(k.id)}">${esc(k.title)}</a>`).join("")}</div><small>Spaced review: a flawless case comes back after ${BOXES.join(", ")} days, so it stays in long-term memory.</small></div>` : ""}
       ${dc ? `<a class="gq-daily${doneToday ? " done" : ""}" href="#/game/${esc(dc.id)}" style="--h:${dc.hue || 200}"><span class="gq-daily-k">${I.fire} Today's case${doneToday ? " · done" : " · +25 XP bonus"}</span><b>${esc(dc.title)}</b><small>${esc(dc.teaser)}</small></a>` : ""}
-      <div class="sec-h"><h2>Cases</h2><span class="gq-sub">${CASES.length} patients · more added as the guide grows</span></div>
-      <div class="gq-grid">${CASES.map(card).join("")}</div>
+      <div class="gq-mode${p.profMode ? " on" : ""}">
+        <span>${I.cap}<b>Professor mode</b><small>${profOpen ? "Before every decision, choose the reason that should drive it. Trains the logic, not just the answer." : "Opens when you master a case."}</small></span>
+        <button type="button" class="gq-switch" id="gqProf" role="switch" aria-checked="${!!p.profMode}"${profOpen ? "" : " disabled"}><i></i><span class="sr">Professor mode</span></button>
+      </div>
+      <div class="sec-h"><h2>Your career</h2><span class="gq-sub">${CASES.length} patients, simple to hard · more added as the guide grows</span></div>
+      ${groups}
       <div class="sec-h"><h2>Badges</h2></div>
       <div class="gq-badges">${caseBadges}</div>
       <div class="gq-badges sp-row">${special}</div>
       ${tags.length ? `<div class="sec-h"><h2>Your strengths</h2></div><div class="gq-tags">${tags.map(([t, v]) => { const pc = Math.round(v[0] / v[1] * 100); return `<div class="gq-tagrow"><span>${esc(t)}</span><span class="gq-tagbar"><i style="width:${pc}%"></i></span><b>${pc}%</b></div>`; }).join("")}</div>` : ""}
       <details class="gq-how"><summary>How scoring works</summary><div>
         <p><b>Ask, examine, investigate:</b> each key finding scores ${PTS.key}. A low-yield choice costs ${-PTS.low} and wastes time. Tests show where they are available (BHU/PHC, district hospital, referral centre) and how long the result takes.</p>
-        <p><b>Decisions:</b> the right answer scores ${PTS.right} (a reasonable second choice ${PTS.part}). In "select all" questions each right choice scores ${PTS.mRight} and each wrong one costs ${-PTS.mWrong}.</p>
+        <p><b>Decisions:</b> the right answer scores ${PTS.right} (a reasonable second choice ${PTS.part}). In "select all" questions each right choice scores ${PTS.mRight} and each wrong one costs ${-PTS.mWrong}. Options come in a new order every time.</p>
+        <p><b>Second try:</b> after a wrong decision the patient feels the harm, but you may read the guide and try once more for half the points, or see the answer.</p>
+        <p><b>Read the guide:</b> opens the chapter section beside the patient. It costs the patient ${GUIDE_MIN} minutes and no points, but the run cannot be flawless.</p>
         <p><b>The patient:</b> harmful decisions and delay lower the patient's condition. If it reaches zero, the patient dies and the case ends.</p>
         <p><b>Bonuses:</b> ${PTS.safe} for no harmful decision, up to ${PTS.eff} for finishing within the target time. Stars: 85% or more is gold, 65% silver, otherwise bronze.</p>
+        <p><b>Mastery:</b> a flawless run is 100%, no harm, no guide, no second try, inside the target time. 1 flawless run = Competent; ${PROF_RUNS} on ${PROF_DAYS} different days = Proficient; ${MASTER_RUNS} flawless runs on at least ${MASTER_DAYS} different days = Master. Head of Department needs ${RANKS[6][3]} mastered cases and Professor ${RANKS[7][3]}.</p>
         <p><b>Fast and frugal:</b> find every key result using only tests a district hospital can do, with no wasted test: the simplest, cheapest and quickest route used in Bhutan, India, Nepal, Bangladesh and Sri Lanka.</p>
         <p>XP counts your best score on each case, plus 10 for every finished case and 25 for today's case. Your progress stays on this device.</p>
         <p class="gq-note">This is a learning game. Real decisions must follow your local guidelines and senior advice.</p></div></details>
+      <details class="gq-how"><summary>How this game teaches</summary><div>
+        <p><b>Practise to a fixed standard.</b> Mastery learning (practise until a set standard is met) with simulation gives large gains in clinical skills over no training: a meta-analysis of 82 studies found a pooled effect size of about 1.3 (Cook et al., Acad Med 2013). Hence the ${MASTER_RUNS}-flawless-run standard.</p>
+        <p><b>Virtual patients.</b> Case-based virtual patients improve clinical reasoning, most consistently data gathering (systematic review, BMC Med Educ 2022). Hence history, examination and test choices score separately.</p>
+        <p><b>Reflection.</b> Most serious games for clinical reasoning leave out reflection (scoping review, 2024). Hence a reason on every option, a teaching point after decisions, Professor mode and the debrief.</p>
+        <p><b>Spacing.</b> Cases you have done flawlessly come back after growing gaps (${BOXES.join(", ")} days).</p>
+        <p class="gq-note">Sources: <a href="https://bpb-us-e2.wpmucdn.com/sites.uci.edu/dist/2/2095/files/2019/02/McGaghie_et_al-2014-Simulation-based-Mastery-Learning.pdf" target="_blank" rel="noopener">McGaghie et al. 2014</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9098350/" target="_blank" rel="noopener">BMC Med Educ 2022</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10896137/" target="_blank" rel="noopener">Scoping review 2024</a></p></div></details>
       ${p.plays ? `<p class="gq-reset"><button type="button" id="gqReset">Reset my game progress</button></p>` : ""}
     </div>`;
     const rs = view.querySelector("#gqReset");
     if (rs) rs.addEventListener("click", () => { if (confirm("Delete all your Clinical Quest progress on this device?")) { drop(KEY); drop(RUN); hub(); } });
+    const pm = view.querySelector("#gqProf");
+    if (pm) pm.addEventListener("click", () => { const q = prof(); q.profMode = !q.profMode; save(KEY, q); hub(); });
   }
 
   /* ---------- entry ---------- */
@@ -393,10 +636,11 @@
     view = el;
     if (!id) { hub(); return; }
     const c = caseOf(id);
-    if (!c) { hub(); return; }
+    if (!c || !bandOpen(bandOf(c), prof())) { hub(); return; }
     const saved = load(RUN, null);
     if (run && run.id === id) { /* keep */ } else if (saved && saved.id === id) run = saved; else run = newRun(c);
-    saveRun(); caseView(c);
+    upRun(run); saveRun(); caseView(c);
   }
-  window.CDG_GAME = { add(c) { if (!BY[c.id]) { CASES.push(c); BY[c.id] = c; } }, cases: CASES, render, _max: caseMax };
+  window.CDG_GAME = { add(c) { if (!BY[c.id]) { CASES.push(c); BY[c.id] = c; } }, cases: CASES, render, _max: caseMax,
+    v: 2, DEV_OPEN, RANKS, BANDS, diffOf, bandOf, mLevel, GUIDE_MIN };
 })();

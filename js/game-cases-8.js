@@ -14,7 +14,7 @@
   /* ===================== 29. Severe pneumonia in an infant ===================== */
   add({
     id: "pneumonia-infant", chapter: "pneumonia-child", chapterTitle: "Pneumonia — Children",
-    title: "She stopped breastfeeding", teaser: "A 10-month-old with cough and fever is breathing fast and will not feed.", specialty: "Paediatrics", hue: 170, level: 2,
+    title: "She stopped breastfeeding", teaser: "A 10-month-old with cough and fever is breathing fast and will not feed.", specialty: "Paediatrics", hue: 170, level: 2, diff: 2, band: 3,
     badge: "Breath Counter", diagnosis: "Severe pneumonia (unable to breastfeed, SpO₂ 86%), later complicated by empyema",
     patient: "Girl, 10 months", setting: "District hospital",
     vitals: { Temp: "39.2 °C", RR: "64", SpO2: "86%", Weight: "8 kg" }, start: 55, target: 60,
@@ -100,7 +100,7 @@
   /* ===================== 30. Complicated severe acute malnutrition ===================== */
   add({
     id: "sam-gasa", chapter: "sam-child", chapterTitle: "Severe Acute Malnutrition — Children",
-    title: "Cold, small and sleepy", teaser: "A toddler from a remote village with 10 days of diarrhoea refuses food.", specialty: "Paediatrics", hue: 90, level: 3,
+    title: "Cold, small and sleepy", teaser: "A toddler from a remote village with 10 days of diarrhoea refuses food.", specialty: "Paediatrics", hue: 90, level: 3, diff: 4, band: 5,
     badge: "Ten Steps", diagnosis: "Complicated severe acute malnutrition (marasmus) with hypothermia, hypoglycaemia and probable infection",
     patient: "Girl, 16 months", setting: "District hospital",
     vitals: { Temp: "34.8 °C", Weight: "6.2 kg", MUAC: "108 mm" }, start: 45, target: 45,
@@ -198,7 +198,7 @@
   /* ===================== 31. Category III dog bite ===================== */
   add({
     id: "rabies-bite", chapter: "rabies-adult", chapterTitle: "Dog Bites and Rabies Prevention — Adults & Children",
-    title: "Bitten on the way to school", teaser: "A stray dog bit a girl's cheek and hand three hours ago.", specialty: "Infection", hue: 30, level: 1,
+    title: "Bitten on the way to school", teaser: "A stray dog bit a girl's cheek and hand three hours ago.", specialty: "Infection", hue: 30, level: 1, diff: 1, band: 2,
     badge: "Rabies Shield", diagnosis: "Category III dog-bite exposure at high-risk sites",
     patient: "Girl, 7 years", setting: "Hospital, Gelephu",
     vitals: { Weight: "22 kg" }, start: 85, target: 30,
@@ -285,7 +285,7 @@
   /* ===================== 32. Guillain–Barré syndrome ===================== */
   add({
     id: "gbs-farmer", chapter: "gbs-adult", chapterTitle: "Guillain–Barré Syndrome",
-    title: "His legs gave way", teaser: "Two weeks after diarrhoea, a farmer's legs are failing, and he can only count to 12 in one breath.", specialty: "Neurology", hue: 250, level: 3,
+    title: "His legs gave way", teaser: "Two weeks after diarrhoea, a farmer's legs are failing, and he can only count to 12 in one breath.", specialty: "Neurology", hue: 250, level: 3, diff: 3, band: 4,
     badge: "Nerve Watch", diagnosis: "Guillain–Barré syndrome with threatened respiratory failure",
     patient: "Man, 34 years, farmer", setting: "District hospital, Dagana",
     vitals: { Pulse: "104", BP: "150/90", Weight: "60 kg" }, start: 65, target: 90,

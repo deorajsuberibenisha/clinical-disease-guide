@@ -22,7 +22,7 @@
   /* ===================== 9. Severe falciparum malaria ===================== */
   add({
     id: "malaria-severe", chapter: "malaria-adult", chapterTitle: "Malaria — Adults",
-    title: "Fever after Assam", teaser: "A worker back from a building site has fever, dark urine, and now he will not wake properly.", specialty: "Infection", hue: 95, level: 2,
+    title: "Fever after Assam", teaser: "A worker back from a building site has fever, dark urine, and now he will not wake properly.", specialty: "Infection", hue: 95, level: 2, diff: 3, band: 3,
     badge: "Parasite Hunter", diagnosis: "Severe imported P. falciparum malaria (impaired consciousness, hypoglycaemia, acute kidney injury)",
     patient: "Man, 34 years, construction worker", setting: "District hospital, Sarpang",
     vitals: { Temp: "39.4 °C", Pulse: "120", BP: "108/70", Weight: "60 kg" }, start: 55, target: 95,
@@ -151,7 +151,7 @@
   /* ===================== 10. Enteric fever ===================== */
   add({
     id: "typhoid-perf", chapter: "enteric-adult", chapterTitle: "Enteric (Typhoid) Fever — Adults",
-    title: "The roadside meal", teaser: "Six days of rising fever in a student. Then, in week two, her abdomen changes.", specialty: "Infection", hue: 30, level: 1,
+    title: "The roadside meal", teaser: "Six days of rising fever in a student. Then, in week two, her abdomen changes.", specialty: "Infection", hue: 30, level: 1, diff: 2, band: 2,
     badge: "Culture First", diagnosis: "Enteric fever (S. Typhi), complicated by ileal perforation in week 2",
     patient: "Woman, 24 years, college student", setting: "District hospital, Gelephu",
     vitals: { Temp: "39.6 °C", Pulse: "88", BP: "112/72", Weight: "52 kg" }, start: 80, target: 60,
@@ -256,7 +256,7 @@
   /* ===================== 11. Meningococcal meningitis ===================== */
   add({
     id: "meningitis-monk", chapter: "meningitis-adult", chapterTitle: "Meningitis & Encephalitis — Adults",
-    title: "Spots on the legs", teaser: "A young monk with fever, a terrible headache and a rash that does not fade.", specialty: "Neurology", hue: 280, level: 3,
+    title: "Spots on the legs", teaser: "A young monk with fever, a terrible headache and a rash that does not fade.", specialty: "Neurology", hue: 280, level: 3, diff: 3, band: 4,
     badge: "Golden Hour", diagnosis: "Meningococcal meningitis with early septicaemia",
     patient: "Man, 22 years, monk", setting: "Emergency department, regional referral hospital",
     vitals: { Temp: "39.6 °C", Pulse: "118", BP: "104/66", GCS: "13" }, start: 50, target: 85,
@@ -370,7 +370,7 @@
   /* ===================== 12. Acute ischaemic stroke ===================== */
   add({
     id: "stroke-af", chapter: "stroke-adult", chapterTitle: "Stroke & TIA — Adults",
-    title: "She cannot speak", teaser: "Seventy minutes ago she was normal. Now her words are gone and her arm will not move.", specialty: "Neurology", hue: 200, level: 3,
+    title: "She cannot speak", teaser: "Seventy minutes ago she was normal. Now her words are gone and her arm will not move.", specialty: "Neurology", hue: 200, level: 3, diff: 4, band: 5,
     badge: "Brain Saver", diagnosis: "Acute left MCA ischaemic stroke from atrial fibrillation, thrombolysed within 4.5 hours",
     patient: "Woman, 64 years, untreated hypertension", setting: "Regional referral hospital with CT",
     vitals: { Pulse: "104 irregular", BP: "196/104", Weight: "60 kg" }, start: 60, target: 50,
