@@ -641,6 +641,29 @@
     if (run && run.id === id) { /* keep */ } else if (saved && saved.id === id) run = saved; else run = newRun(c);
     upRun(run); saveRun(); caseView(c);
   }
-  window.CDG_GAME = { add(c) { if (!BY[c.id]) { CASES.push(c); BY[c.id] = c; } }, cases: CASES, render, _max: caseMax,
+  /* Upgrade layer (17 Dec 2026): js/game-upgrades-*.js add teaching content to older cases without rewriting them.
+     CDG_GAME.upgrade(caseId, { objectives, pitfalls, stages: { <index>: { teach, opts: { "<start of option text>": { why, ref, pit } } } } }).
+     Options are matched by the start of their visible text, so a reordered or reworded case fails loudly (MISSES) instead of
+     silently attaching the wrong explanation; the validator treats any miss as an error. */
+  const PENDING = [], MISSES = [];
+  const plain = h => String(h || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  function applyUpgrade(c, u) {
+    if (u.objectives) c.objectives = u.objectives;
+    if (u.pitfalls) c.pitfalls = u.pitfalls;
+    Object.entries(u.stages || {}).forEach(([i, su]) => {
+      const s = c.stages[+i];
+      if (!s) { MISSES.push(c.id + "#" + i + ": no stage"); return; }
+      if (su.q && plain(s.q).indexOf(su.q) !== 0) { MISSES.push(c.id + "#" + i + ": stage text changed"); return; }
+      if (su.teach) s.teach = su.teach;
+      Object.entries(su.opts || {}).forEach(([start, f]) => {
+        const list = (s.options || []).filter(o => plain(o.t).indexOf(start) === 0);
+        if (list.length !== 1) { MISSES.push(c.id + "#" + i + ": option '" + start + "' matched " + list.length); return; }
+        Object.assign(list[0], f);
+      });
+    });
+  }
+  function upgrade(id, u) { if (BY[id]) applyUpgrade(BY[id], u); else PENDING.push([id, u]); }
+  window.CDG_GAME = { add(c) { if (!BY[c.id]) { CASES.push(c); BY[c.id] = c; PENDING.filter(p => p[0] === c.id).forEach(p => applyUpgrade(c, p[1])); } },
+    upgrade, cases: CASES, render, _max: caseMax, _misses: MISSES, _pending: PENDING,
     v: 2, DEV_OPEN, RANKS, BANDS, diffOf, bandOf, mLevel, GUIDE_MIN };
 })();
