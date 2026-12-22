@@ -60,14 +60,19 @@ test("facility defaults and falls back", () => { eq(OPD.loadFacility(memStore())
 test("facility round trip", () => { const s = memStore(); OPD.saveFacility(s, { fac: "DH", size: "20" }); eq(OPD.loadFacility(s), { fac: "DH", size: "20" }); });
 
 /* ---------- Task 4: matcher, clues, alerts ---------- */
+// what a text opens, in catalogue order; and the first of them
+const opens = (t, P) => { const f = OPD.parseComplaints(t, P).found; return Object.keys(P).map(id => f.find(m => m.id === id)).filter(Boolean).map(({ status, id, title }) => ({ status, id, title })); };
+const open1 = (t, P) => opens(t, P)[0] || { status: "none" };
+const said = (t, P) => OPD.parseComplaints(t, P || window.OPD_DATA.presentations).found.map(m => [m.id, m.days]);
+const planned = t => OPD.parseComplaints(t, window.OPD_DATA.presentations).planned;
 const PRES = { fever: { title: "Fever", synonyms: ["pyrexia", "febrile", "temperature"], alsoCovers: ["body ache", "chills"] } };
-test("exact complaint", () => eq(OPD.matchComplaint("Fever", PRES), { status: "match", id: "fever", title: "Fever" }));
-test("phrase in a sentence", () => eq(OPD.matchComplaint("high fever since Monday", PRES).status, "match"));
-test("one typo in a long word", () => { eq(OPD.matchComplaint("pyrexai", PRES).status, "match"); eq(OPD.matchComplaint("feverr", PRES).status, "match"); eq(OPD.matchComplaint("fver", PRES).status, "none"); });
-test("covered complaint", () => eq(OPD.matchComplaint("body ache", PRES), { status: "covered", id: "fever", title: "Fever" }));
-test("no partial-word match", () => eq(OPD.matchComplaint("feverfew tea", PRES).status, "none"));
-test("unknown complaint", () => eq(OPD.matchComplaint("itchy ear", PRES), { status: "none" }));
-test("empty complaint", () => eq(OPD.matchComplaint("  ", PRES), { status: "none" }));
+test("exact complaint", () => eq(open1("Fever", PRES), { status: "match", id: "fever", title: "Fever" }));
+test("phrase in a sentence", () => eq(open1("high fever since Monday", PRES).status, "match"));
+test("one typo in a long word", () => { eq(open1("pyrexai", PRES).status, "match"); eq(open1("feverr", PRES).status, "match"); eq(open1("fver", PRES).status, "match"); });
+test("covered complaint", () => eq(open1("body ache", PRES), { status: "covered", id: "fever", title: "Fever" }));
+test("no partial-word match", () => eq(open1("feverfew tea", PRES).status, "none"));
+test("unknown complaint", () => eq(open1("itchy ear", PRES), { status: "none" }));
+test("empty complaint", () => eq(open1("  ", PRES), { status: "none" }));
 test("clue yes", () => eq(OPD.clueState("Fever with rash on arms", ["rash"]), "yes"));
 test("clue negated", () => { eq(OPD.clueState("No rash", ["rash"]), "no"); eq(OPD.clueState("fever, no cough or rash", ["rash"]), "no"); eq(OPD.clueState("has not had any rash", ["rash"]), "no"); });
 test("negation stops at clause", () => { eq(OPD.clueState("No cough. Rash on arms", ["rash"]), "yes"); eq(OPD.clueState("denies rash but has itch", ["itch"]), "yes"); });
@@ -150,7 +155,7 @@ test("scrub typhus IgM not at PHC", () => eq(OPD.testAvailability(window.OPD_DAT
 test("fever content assembles with nothing missing", () => { const a = OPD.assemble(["fever"], window.OPD_DATA); eq(a.missing, []); eq(a.redFlags.length, 8); ok(a.ddx.length >= 6, "ddx: " + a.ddx.length); });
 test("every fever medicine resolves in NEML", () => eq(OPD.treatmentFor(OPD.assemble(["fever"], window.OPD_DATA).ddx.map(d => d.id), window.OPD_DATA, window.FORMULARY, "NRH", { allergy: "", pregnant: false, breastfeeding: false, ageY: 40, crcl: 90 }, null).missing, []));
 test("ibuprofen is an avoid option under dengue", () => ok(window.OPD_DATA.ddx.dengue.treatment.some(o => o.formulary === "IBUPROFEN" && o.role === "avoid")));
-test("'temperature' matches fever", () => eq(OPD.matchComplaint("temperature", window.OPD_DATA.presentations).id, "fever"));
+test("'temperature' matches fever", () => eq(open1("temperature", window.OPD_DATA.presentations).id, "fever"));
 test("fever carries Murtagh's diagnostic strategy", () => { const t = OPD.assemble(["fever"], window.OPD_DATA).approach.map(b => b.title); ["Probability diagnosis", "Serious, not to be missed", "Pitfalls (often missed)"].forEach(x => ok(t.includes(x), x)); });
 
 /* ---------- cough content ---------- */
@@ -158,7 +163,7 @@ const coughT = (ids, fac, c) => OPD.treatmentFor(ids, window.OPD_DATA, window.FO
 const coughOpt = (T, k) => T.groups[0].options.find(o => o.option.formulary === k);
 test("cough content assembles with nothing missing", () => { const a = OPD.assemble(["cough"], window.OPD_DATA); eq(a.missing, []); eq(a.redFlags.length, 9); eq(a.ddx.length, 9); });
 test("every cough medicine resolves in NEML", () => eq(coughT(OPD.assemble(["cough"], window.OPD_DATA).ddx.map(d => d.id), "NRH").missing, []));
-test("cough complaints match", () => { const P = window.OPD_DATA.presentations; ["cough", "dry cough", "productive cough", "coughing"].forEach(t => eq(OPD.matchComplaint(t, P).id, "cough", t)); eq(OPD.matchComplaint("coughing blood", P).id, "cough"); eq(OPD.matchComplaint("haemoptysis", P), { status: "covered", id: "cough", title: "Cough" }); });
+test("cough complaints match", () => { const P = window.OPD_DATA.presentations; ["cough", "dry cough", "productive cough", "coughing"].forEach(t => eq(open1(t, P).id, "cough", t)); eq(open1("coughing blood", P).id, "cough"); eq(open1("haemoptysis", P), { status: "covered", id: "cough", title: "Cough" }); });
 test("cough carries Murtagh's diagnostic strategy", () => { const t = OPD.assemble(["cough"], window.OPD_DATA).approach.map(b => b.title); ["Probability diagnosis", "Serious, not to be missed", "Pitfalls (often missed)"].forEach(x => ok(t.includes(x), x)); });
 test("content: cough carries Murtagh's referral points and practice tips", () => { const b = window.OPD_DATA.presentations.cough.approach.find(x => /refer/i.test(x.title)); ok(b, "no referral block"); const t = b.points.join(" "); ok(/bronchoscopy/i.test(t) && /hoarse/i.test(t) && /bright red/i.test(t) && /bronchiectasis or TB/.test(t), t); eq(b.sources, ["murtagh-ch32"]); });
 test("content: the honey advice cites this guide's bronchitis chapter", () => { const pts = window.OPD_DATA.presentations.cough.approach.flatMap(x => x.points).filter(x => /honey/i.test(x)); ok(pts.length && pts.every(x => /bronchitis chapter/.test(x)), pts.join(" | ")); });
@@ -184,7 +189,7 @@ test("fix: co-trimoxazole is halved below CrCl 30 and hidden below 15", () => {
   const s = c => coughOpt(coughT(["pneumonia"], "PHC", { crcl: c }), COT).safety;
   eq([s(40).status, s(20).status, s(10).status], ["ok", "warn", "hide"]); ok(/half|480/i.test(s(20).reasons.join(" ")), s(20).reasons.join(" "));
 });
-test("fix: one box naming two complaints matches both", () => { const P = window.OPD_DATA.presentations; eq(OPD.matchComplaints("fever with cough", P).map(m => m.id), ["fever", "cough"]); eq(OPD.matchComplaints("cough and fever", P).map(m => m.id), ["fever", "cough"]); eq(OPD.matchComplaints("itchy ear", P), []); eq(OPD.matchComplaints("feverr", P).map(m => m.id), ["fever"]); });
+test("fix: one box naming two complaints matches both", () => { const P = window.OPD_DATA.presentations; eq(opens("fever with cough", P).map(m => m.id), ["fever", "cough"]); eq(opens("cough and fever", P).map(m => m.id), ["fever", "cough"]); eq(opens("itchy ear", P), []); eq(opens("feverr", P).map(m => m.id), ["fever"]); });
 test("ui: fever and cough typed in one box open both presentations", () => { const m = mount({ data: window.OPD_DATA }); type('[data-cc="c"]', "fever with cough"); ok(m.querySelector('[data-opd-flag="tb-symptoms"]'), "cough flags missing"); ok(m.querySelector('[data-opd-flag="altered-consciousness"]'), "fever flags missing"); const chip = m.querySelector("[data-opd-chip]").textContent; ok(/Fever/.test(chip) && /Cough/.test(chip), chip); });
 test("fix: the shared breathing flag reads the same whichever complaint comes first", () => { const a = OPD.assemble(["fever", "cough"], window.OPD_DATA).redFlags.find(f => f.id === "breathing"), b = OPD.assemble(["cough", "fever"], window.OPD_DATA).redFlags.find(f => f.id === "breathing"); eq([a.text, a.detail, a.action], [b.text, b.detail, b.action]); ok(/88 to 92/.test(a.action), a.action); ok(/scrub typhus/.test(a.detail) && /COPD/.test(a.detail), a.detail); });
 test("fix: severe pneumonia in pregnancy keeps a macrolide at DH", () => { const o = coughOpt(coughT(["pneumonia"], "DH", { pregnant: true }), "AZITHROMYCIN"); ok(o, "no azithromycin option"); ok(o.avail.here, "not stocked at DH"); eq(o.safety.status, "ok"); eq(o.option.role, "severe"); });
@@ -202,10 +207,10 @@ test("sore throat content assembles with nothing missing", () => { const a = OPD
 test("every sore throat medicine resolves in NEML", () => eq(coughT(OPD.assemble(["sore-throat"], window.OPD_DATA).ddx.map(d => d.id), "NRH").missing, []));
 test("sore throat complaints match", () => {
   const P = window.OPD_DATA.presentations;
-  ["sore throat", "throat pain", "painful throat", "tonsillitis", "pharyngitis", "pain on swallowing"].forEach(t => eq(OPD.matchComplaint(t, P).id, "sore-throat", t));
-  eq(OPD.matchComplaints("sore throat with fever", P).map(m => m.id), ["fever", "sore-throat"]);
-  eq(OPD.matchComplaint("swollen tonsils", P), { status: "covered", id: "sore-throat", title: "Sore throat" });
-  eq(OPD.matchComplaints("itchy ear", P), []);
+  ["sore throat", "throat pain", "painful throat", "tonsillitis", "pharyngitis", "pain on swallowing"].forEach(t => eq(open1(t, P).id, "sore-throat", t));
+  eq(opens("sore throat with fever", P).map(m => m.id), ["fever", "sore-throat"]);
+  eq(open1("swollen tonsils", P), { status: "covered", id: "sore-throat", title: "Sore throat" });
+  eq(opens("itchy ear", P), []);
 });
 test("sore throat carries Murtagh's diagnostic strategy", () => { const t = OPD.assemble(["sore-throat"], window.OPD_DATA).approach.map(b => b.title); ["Probability diagnosis", "Serious, not to be missed", "Pitfalls (often missed)", "Masquerades to check"].forEach(x => ok(t.includes(x), x)); });
 test("content: sore throat carries Murtagh's referral points and practice tips", () => { const b = stPres().approach.find(x => /refer/i.test(x.title)); ok(b, "no referral block"); const t = b.points.join(" "); ok(/tonsillectomy/i.test(t) && /diphtheria/i.test(t) && /herpes/i.test(t) && /ear pain/i.test(t), t); ok(b.sources.includes("murtagh-ch61")); });
@@ -242,7 +247,7 @@ test("fix: the nystatin dose says how to use the NEML tablets", () => { const o 
 test("fix: the strep amoxicillin note does not promise penicillin V is safe in glandular fever", () => { const n = window.OPD_DATA.ddx["strep-pharyngitis"].treatment.find(x => x.formulary === "AMOXICILLIN").note; ok(!/use penicillin V when glandular fever is possible/.test(n) && /blood count/i.test(n), n); });
 test("fix: the throat cancer flag needs the 3-week sore throat", () => { const t = stFlag("throat-cancer").text; ok(/^A sore throat for over 3 weeks/.test(t) && !/; or with ear pain/.test(t), t); });
 test("fix: benzylpenicillin is halved from CrCl 50", () => { const s = c => coughOpt(coughT(["peritonsillar-abscess"], "NRH", { crcl: c }), "BENZYLPENICILLIN (Penicillin G)").safety; eq([s(60).status, s(30).status, s(5).status], ["ok", "warn", "warn"]); ok(/half/i.test(s(30).reasons.join(" ")), s(30).reasons.join(" ")); });
-test("fix: a hoarse voice does not open the sore throat screen", () => { const P = window.OPD_DATA.presentations; eq(OPD.matchComplaint("hoarse voice", P), { status: "none" }); eq(OPD.matchComplaint("hoarseness", P), { status: "none" }); });
+test("fix: a hoarse voice does not open the sore throat screen", () => { const P = window.OPD_DATA.presentations; eq(open1("hoarse voice", P), { status: "none" }); eq(open1("hoarseness", P), { status: "none" }); });
 test("fix: Murtagh's red flag list and practice tips are reworded", () => { const txt = JSON.stringify(stPres()); ["Marked swelling of a quinsy", "Sharp pain on swallowing (a foreign body)", "Drooling: think of epiglottitis", "as well as strep", "Keep throat swabs", "membrane over the tonsils: think of glandular fever"].forEach(x => ok(!txt.includes(x), x)); });
 test("fix: a rash with amoxicillin in glandular fever is usually, not always, a non-allergic rash", () => { const txt = JSON.stringify(window.OPD_DATA.ddx["infectious-mononucleosis"]); ok(!/(?<!usually )not a true penicillin allergy|is not a penicillin allergy/.test(txt), "absolute wording"); ok(/usually not|often not/.test(txt), "no qualified wording"); });
 test("ui: fever and sore throat typed in one box open both presentations", () => { const m = mount({ data: window.OPD_DATA }); type('[data-cc="c"]', "fever with sore throat"); ok(m.querySelector('[data-opd-flag="airway"]'), "sore throat flags missing"); ok(m.querySelector('[data-opd-flag="altered-consciousness"]'), "fever flags missing"); ok(m.querySelector('[data-opd-ddx="strep-pharyngitis"]'), "strep card missing"); });
@@ -255,11 +260,11 @@ test("headache content assembles with nothing missing", () => { const a = OPD.as
 test("every headache medicine resolves in NEML", () => eq(coughT(OPD.assemble(["headache"], window.OPD_DATA).ddx.map(d => d.id), "NRH").missing, []));
 test("headache complaints match", () => {
   const P = window.OPD_DATA.presentations;
-  ["headache", "headaches", "head ache", "head pain", "pain in the head", "migraine", "headach"].forEach(t => eq(OPD.matchComplaint(t, P).id, "headache", t));
-  eq(OPD.matchComplaints("fever with headache", P).map(m => m.id), ["fever", "headache"]);
-  eq(OPD.matchComplaints("cough and headache", P).map(m => m.id), ["cough", "headache"]);
-  eq(OPD.matchComplaint("heavy head", P), { status: "covered", id: "headache", title: "Headache" });
-  eq(OPD.matchComplaints("itchy scalp", P), []);
+  ["headache", "headaches", "head ache", "head pain", "pain in the head", "migraine", "headach"].forEach(t => eq(open1(t, P).id, "headache", t));
+  eq(opens("fever with headache", P).map(m => m.id), ["fever", "headache"]);
+  eq(opens("cough and headache", P).map(m => m.id), ["cough", "headache"]);
+  eq(open1("heavy head", P), { status: "covered", id: "headache", title: "Headache" });
+  eq(opens("itchy scalp", P), []);
 });
 test("headache carries Murtagh's diagnostic strategy", () => { const t = OPD.assemble(["headache"], window.OPD_DATA).approach.map(b => b.title); ["Probability diagnosis", "Serious, not to be missed", "Pitfalls (often missed)", "Masquerades to check"].forEach(x => ok(t.includes(x), x)); });
 test("content: headache carries Murtagh's referral points and practice tips", () => { const b = hdPres().approach.find(x => /refer/i.test(x.title)); ok(b, "no referral block"); const s = b.points.join(" "); ok(/thunderclap/i.test(s) && /aura/i.test(s) && /24 hours/.test(s) && /never switches sides/i.test(s), s); });
@@ -333,7 +338,7 @@ test("fix: clue keywords do not light on common unrelated phrases, and catch com
   [["subarachnoid-haemorrhage", "Previously fit and well"], ["tension-type-headache", "Known high blood pressure on amlodipine"], ["migraine", "Weakness on one side of the body"], ["giant-cell-arteritis", "Visited the temple yesterday"], ["acute-sinusitis", "Slept in a cold room"], ["cluster-headache", "Worst on waking"], ["cluster-headache", "Drooping eyelid with a large pupil"], ["space-occupying-lesion", "Family history of cancer"]].forEach(([id, s]) => ok(!lit(id, s), id + ": " + s));
   [["medication-overuse-headache", "Taking paracetamol daily"], ["medication-overuse-headache", "Ibuprofen most days"], ["migraine", "Sensitive to light"], ["migraine", "Light sensitivity"], ["carbon-monoxide", "Wife also has headache"], ["subarachnoid-haemorrhage", "Had a fit at onset"]].forEach(([id, s]) => ok(lit(id, s), id + ": " + s));
 });
-test("fix: local phrasings open the headache screen", () => { const P = window.OPD_DATA.presentations; ["head paining", "headpain", "pain over the head", "heaviness of the head"].forEach(s => eq(OPD.matchComplaint(s, P).id, "headache", s)); });
+test("fix: local phrasings open the headache screen", () => { const P = window.OPD_DATA.presentations; ["head paining", "headpain", "pain over the head", "heaviness of the head"].forEach(s => eq(open1(s, P).id, "headache", s)); });
 test("fix: the shared eyes line does not write an unchecked visual acuity; headache asks for it with the fundi", () => { const E = window.OPD_DATA.exam; ok(!/acuity/.test(E.eyes.normal), E.eyes.normal); ok(/acuity/i.test(E.fundi.normal) && /vision/i.test(E.fundi.label), E.fundi.label); });
 test("fix: doses follow the sources (dexamethasone in mountain sickness, verapamil, propranolol, prednisolone)", () => {
   const dx = window.OPD_DATA.ddx["acute-mountain-sickness"].treatment.find(o => o.formulary === "DEXAMETHASONE").dose.text; ok(/severe mountain sickness: 4 mg/i.test(dx) && /cerebral oedema: 8 mg/i.test(dx), dx);
@@ -414,6 +419,57 @@ test("ui: New patient asks to check the previous patient's details", () => { con
 test("ui: editing the patient after New patient clears the check", () => { const s = memStore({ "cdg-patient": JSON.stringify({ ay: 42, wt: 62, sex: "m" }) }); const m = mount({ store: s }); m.querySelector("[data-opd-new]").click(); s.setItem("cdg-patient", JSON.stringify({ ay: 30, wt: 50, sex: "f" })); const w = document.createElement("div"); w.id = "ptWrap"; const i = document.createElement("input"); w.appendChild(i); document.body.appendChild(w); i.dispatchEvent(new Event("input", { bubbles: true })); w.remove(); eq(m.querySelector("[data-opd-pt-check]").hidden, true); ok(m.querySelector("[data-opd-patient]").textContent.includes("50 kg")); });
 test("ui: pregnancy toggles show when sex is not set", () => { const s = memStore({ "cdg-patient": JSON.stringify({ ay: 28, wt: 55 }) }); const m = mount({ store: s }); eq(m.querySelector("[data-opd-pregwrap]").hidden, false); });
 test("ui: folded Murtagh card stays folded when the approach redraws", async () => { const r = uiFixture(); r.presentations.fever.approach = [{ title: "Probability diagnosis", points: ["Viral"], sources: ["s1"] }]; const m = mount({ data: r }); type('[data-cc="c"]', "fever"); const d = m.querySelector(".opd-murtagh"); d.open = false; await new Promise(res => setTimeout(res, 0)); type('[data-opd-field="hpi"]', "rash"); const d2 = m.querySelector(".opd-murtagh"); ok(d2 !== d, "approach did not redraw"); eq(d2.open, false); });
+
+/* ---------- redesign: complaints written any way ---------- */
+test("parse: short forms and no commas", () => {
+  eq(said("fever x5d cough x2d"), [["fever", 5], ["cough", 2]]); eq(said("Fever X5D"), [["fever", 5]]); eq(said("feverx5days"), [["fever", 5]]);
+  eq(said("fever for 5 days cough for 2 days headache"), [["fever", 5], ["cough", 2], ["headache", null]]);
+  eq(said("fever 5/7, cough 2/52"), [["fever", 5], ["cough", 14]]); eq(said("c/o fever × 3/7"), [["fever", 3]]);
+  eq(said("fvr 5d ST 2d"), [["fever", 5], ["sore-throat", 2]]); eq(said("HA x3d"), [["headache", 3]]); eq(said("H/A 3 days"), [["headache", 3]]);
+  eq(said("cough 1wk fever 3 dys"), [["cough", 7], ["fever", 3]]); eq(said("sorethroat 2d"), [["sore-throat", 2]]);
+});
+test("parse: one duration for several complaints", () => {
+  eq(said("fever and cough for 3 days"), [["fever", 3], ["cough", 3]]); eq(said("fever, cough, headache x 4 days"), [["fever", 4], ["cough", 4], ["headache", 4]]);
+  eq(said("fever+cough 3d"), [["fever", 3], ["cough", 3]]);
+});
+test("parse: duration written first", () => {
+  eq(said("5 days fever, 2 days cough"), [["fever", 5], ["cough", 2]]); eq(said("5 days fever 2 days cough"), [["fever", 5], ["cough", 2]]);
+  eq(said("5 day h/o fever and cough"), [["fever", 5], ["cough", 5]]); eq(said("5 days h/o fever, cough, headache"), [["fever", 5], ["cough", 5], ["headache", 5]]);
+  eq(said("2 weeks history of cough"), [["cough", 14]]); eq(said("day 5 of fever"), [["fever", 5]]); eq(said("fever D5"), [["fever", 5]]);
+});
+test("parse: words for numbers, ranges, since", () => {
+  eq(said("cough for two weeks"), [["cough", 14]]); eq(said("fever for a week"), [["fever", 7]]); eq(said("fever 3-4 days"), [["fever", 4]]); eq(said("fever 3 to 4 days"), [["fever", 4]]);
+  eq(said("fever since yesterday"), [["fever", 1]]); eq(said("fever since this morning"), [["fever", 1]]); eq(said("cough since last week"), [["cough", 7]]); eq(said("cough 1.5 months"), [["cough", 45]]);
+  eq(said("headache on and off for 1 yr"), [["headache", 365]]); eq(said("fever for few days"), [["fever", 3]]);
+});
+test("parse: lines, and an age is not a duration", () => {
+  eq(said("fever 5 days\ncough"), [["fever", 5], ["cough", null]]); eq(said("fever\ncough 2 days"), [["fever", null], ["cough", 2]]);
+  eq(said("45 y male fever 5d"), [["fever", 5]]); eq(said("45 year old farmer with fever"), [["fever", null]]); eq(said("fever 3 times a day, cough 2 days"), [["fever", 2], ["cough", 2]]);
+  eq(said("temp 102 for 3 days"), [["fever", 3]]); eq(said("asthma for 5 years, cough 2d"), [["cough", 2]]);
+});
+test("parse: spelling slips open the complaint, real words do not", () => {
+  ["feverr", "fver", "feaver", "fevar"].forEach(t => eq(said(t), [["fever", null]], t)); ["coguh", "caugh", "coug"].forEach(t => eq(said(t), [["cough", null]], t));
+  ["hedache", "headach", "headeche"].forEach(t => eq(said(t), [["headache", null]], t)); ["sore throt", "sore thorat", "soar throat"].forEach(t => eq(said(t), [["sore-throat", null]], t));
+  eq(said("feverr and coguh 3d"), [["fever", 3], ["cough", 3]]);
+  ["never seen before", "fewer meals", "rough skin", "sleeps on a couch", "ate chilli", "feverfew tea", "a head injury"].forEach(t => eq(said(t), [], t));
+});
+test("parse: a complaint that is denied is not opened", () => {
+  eq(said("fever 5 days, no cough"), [["fever", 5]]); eq(said("fever 5 days, no cough, headache or sore throat"), [["fever", 5]]); eq(said("denies fever, cough 2d"), [["cough", 2]]);
+  eq(said("cough without fever"), [["cough", null]]); eq(said("fever. no cough/headache"), [["fever", null]]); eq(said("fever 2d, cough absent"), [["fever", 2]]); eq(said("fever 2d cough -ve"), [["fever", 2]]);
+  eq(said("no improvement in cough, 3 weeks"), [["cough", 21]]); eq(said("fever not relieved by PCM, cough 2d"), [["fever", 2], ["cough", 2]]); eq(said("no fever but cough 2d"), [["cough", 2]]);
+  eq(said("could not sleep due to cough"), [["cough", null]]); eq(said("denies fever has cough"), [["cough", null]]);
+});
+test("parse: the same complaint twice is one complaint", () => eq(said("fever, high grade fever x5d"), [["fever", 5]]));
+test("parse: planned complaints are named, not ignored", () => {
+  eq(planned("loose motion 2 days, vomiting"), ["Diarrhoea or vomiting"]); eq(planned("snake bite 1 hour ago"), ["Snake bite"]); eq(planned("fever x5d SOB"), ["Breathlessness"]); eq(planned("fever, no rash"), []); eq(planned("fever 5d"), []);
+  eq(OPD.parseComplaints("rash", { rash: { title: "Rash or itch", synonyms: ["rash"] } }), { found: [{ id: "rash", title: "Rash or itch", status: "match", days: null }], planned: [] });
+});
+test("days label", () => eq([5, 1, 7, 14, 21, 10, 45, 60, 365, 730, null].map(OPD.daysLabel), ["5 days", "1 day", "7 days", "2 weeks", "3 weeks", "10 days", "6 weeks", "2 months", "1 year", "2 years", ""]));
+test("clue: a denied list stays denied to its end", () => {
+  const t = "Fever 5 days. No cough, rash or bleeding."; eq([OPD.clueState(t, ["cough"]), OPD.clueState(t, ["rash"]), OPD.clueState(t, ["bleeding"])], ["no", "no", "no"]);
+  eq(OPD.clueState("no fever or severe headache", ["headache"]), "no"); eq(OPD.clueState("throat normal (no exudate, membrane or bulge)", ["membrane"]), "no");
+  eq(OPD.clueState("no cough, rash on the arms", ["rash"]), "yes"); eq(OPD.clueState("no cough, has rash or itch", ["rash"]), "yes"); eq(OPD.clueState("no improvement in rash", ["rash"]), "yes");
+});
 
 /* ---------- runner ---------- */
 addEventListener("DOMContentLoaded", async () => {

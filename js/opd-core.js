@@ -159,9 +159,42 @@
     return lines.join("\n");
   };
 
-  /* ---------- complaint matching ---------- */
+  /* ---------- reading what the doctor types ----------
+     A sentence ends at . ; : ! ? a new line or "but"; commas cut it into parts. A word is denied when "no", "denies"...
+     stands in the 3 words before it, or when it belongs to a denied list ("no cough, rash or bleeding"). */
   OPD.normalise = s => String(s ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-  const hasPhrase = (normText, phrase) => { const p = OPD.normalise(phrase); return !!p && (" " + normText + " ").includes(" " + p + " "); };
+  const wordsOf = s => OPD.normalise(s).split(" ").filter(Boolean);
+  const NEG = new Set(["no", "not", "denies", "denied", "without", "nil", "never"]);
+  const OR = new Set(["or", "nor"]), HAS = new Set(["has", "have", "having"]);
+  // "no improvement in cough": the cough is still there
+  const STILL = new Set(["improvement", "improving", "relief", "relieved", "change", "better", "response", "settling"]);
+
+  function deniedIn(words) {
+    let cover = 0;
+    return words.map((w, i) => {
+      if (NEG.has(w)) { cover = STILL.has(words[i + 1]) ? 0 : 3; return false; }
+      if (HAS.has(w) && !NEG.has(words[i + 1])) { cover = 0; return false; }
+      const denied = cover > 0;
+      cover = denied && OR.has(w) ? 3 : cover - 1;
+      return denied;
+    });
+  }
+  // parts: the word lists of one sentence. Returns the same shape, true where the word is denied.
+  function deniedMask(parts) {
+    const mask = parts.map(deniedIn);
+    const opensList = w => w.some((x, i) => NEG.has(x) && !STILL.has(w[i + 1]) && (x !== "not" || ["had", "have", "having", "any"].includes(w[i + 1])));
+    parts.forEach((w, i) => {
+      if (!opensList(w)) return;
+      for (let j = i + 1; j < parts.length; j++) {
+        if (parts[j].some(x => NEG.has(x) || HAS.has(x) || x === "with")) return;
+        if (!parts[j].some(x => OR.has(x))) continue;
+        for (let k = i + 1; k <= j; k++) mask[k] = mask[k].map(() => true);
+        return;
+      }
+    });
+    return mask;
+  }
+
   // true when a and b differ by at most one insertion, deletion, substitution or swap of neighbouring letters
   function oneEdit(a, b) {
     if (a === b) return true;
@@ -177,41 +210,157 @@
     while (i < s.length && s[i] === l[i]) i++;
     return s.slice(i) === l.slice(i + 1);
   }
+  // a spelling slip keeps the first letter ("never" is not "fever"); these are real words one letter away
+  const REAL_WORDS = new Set(["fewer", "fiver", "couch", "conch", "chilli", "chilly"]);
+  const slip = (w, target) => target.length >= 5 && w.length >= 4 && !REAL_WORDS.has(w) && w[0] === target[0] && oneEdit(w, target);
 
-  // every presentation a complaint box names ("fever with cough" opens both): exact matches first, then "covered",
-  // and a one-typo match only when nothing matched exactly
-  OPD.matchComplaints = (text, presentations) => {
-    const t = OPD.normalise(text);
-    if (!t) return [];
-    const all = Object.entries(presentations || {}), out = [];
-    for (const [id, p] of all) if ([p.title, ...(p.synonyms || [])].some(x => hasPhrase(t, x))) out.push({ status: "match", id, title: p.title });
-    for (const [id, p] of all) if (!out.some(m => m.id === id) && (p.alsoCovers || []).some(x => hasPhrase(t, x))) out.push({ status: "covered", id, title: p.title });
-    if (out.length) return out;
-    const words = t.split(" ").filter(w => w.length >= 5);
-    for (const [id, p] of all) {
-      const targets = [p.title, ...(p.synonyms || [])].map(OPD.normalise).filter(x => x.length >= 5 && !x.includes(" "));
-      if (words.some(w => targets.some(x => oneEdit(w, x)))) return [{ status: "match", id, title: p.title }];
-    }
-    return [];
+  /* ---------- complaints: free text in, complaints with their duration out ---------- */
+  // named as "not written yet" instead of being ignored, until each gets its own presentation file
+  OPD.PLANNED = {
+    "Abdominal pain": ["abdominal pain", "stomach pain", "stomach ache", "stomachache", "belly pain", "tummy pain", "pain abdomen", "pain in abdomen", "pain in the abdomen", "abd pain", "abdo pain"],
+    "Epigastric pain or dyspepsia": ["epigastric pain", "dyspepsia", "heartburn", "indigestion", "gastritis", "acidity"],
+    "Diarrhoea or vomiting": ["diarrhoea", "diarrhea", "loose motion", "loose stool", "loose stools", "vomiting", "vomitting"],
+    "Burning urine": ["dysuria", "burning urine", "burning urination", "burning micturition", "pain passing urine", "painful urination"],
+    "Back pain": ["back pain", "backache", "back ache", "lbp"],
+    "Joint pain": ["joint pain", "knee pain", "arthralgia"],
+    "Chest pain": ["chest pain"],
+    "Breathlessness": ["breathlessness", "breathless", "shortness of breath", "short of breath", "difficulty breathing", "difficulty in breathing", "sob", "dyspnoea", "dyspnea"],
+    "Dizziness": ["dizziness", "dizzy", "giddiness", "giddy", "vertigo"],
+    "Rash or itch": ["rash", "itch", "itching", "itchy", "pruritus"],
+    "Vaginal discharge": ["vaginal discharge", "white discharge", "leucorrhoea", "leukorrhea"],
+    "Snake bite": ["snake bite", "snakebite", "snake bitten", "bitten by a snake", "bitten by snake"]
   };
-  OPD.matchComplaint = (text, presentations) => OPD.matchComplaints(text, presentations)[0] || { status: "none" };
 
-  /* ---------- clues: "yes" when mentioned, "no" when only mentioned negated ("no rash"), null when not mentioned ---------- */
-  const NEG = new Set(["no", "not", "denies", "denied", "without", "nil"]);
+  const NUMBER = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, couple: 2, few: 3 };
+  const UNIT = {};
+  [[1 / 24, "h hr hrs hour hours"], [1, "d day days dy dys night nights"], [7, "w wk wks week weeks"], [14, "fortnight fortnights"],
+    [30, "m mo mth mths mnth mnths month months"], [365, "y yr yrs year years"]].forEach(([n, ws]) => ws.split(" ").forEach(w => { UNIT[w] = n; }));
+  const RATE = new Set(["times", "twice", "once", "thrice", "per", "every", "each", "episodes"]);   // "3 times a day" is not a duration
+  const numberOf = w => (/^\d/.test(w || "") ? parseFloat(w) : NUMBER[w] ?? null);
+
+  // {days, len} when a duration starts at word i
+  function durationAt(w, i) {
+    const x = w[i], prev = w[i - 1], n = numberOf(x);
+    if (n != null && !(NUMBER[x] && RATE.has(prev))) {
+      let j = i + 1;
+      if (w[j] === "of" && x === "couple") j++;
+      if (UNIT[w[j]]) return { days: n * UNIT[w[j]], len: j - i + 1 };
+    }
+    if ((x === "day" || x === "d") && /^\d/.test(w[i + 1] || "") && !UNIT[w[i + 2]]) return { days: parseFloat(w[i + 1]), len: 2 };
+    if (x === "yesterday") return { days: 1, len: 1 };
+    if (["today", "morning", "afternoon", "evening", "night"].includes(x) && ["since", "this", "last", "from"].includes(prev)) return { days: 1, len: 1 };
+    if ((prev === "last" || prev === "past") && UNIT[x] && x.length > 3) return { days: UNIT[x], len: 1 };
+    if (x === "fortnight") return { days: 14, len: 1 };
+    return null;
+  }
+
+  function sentencesOf(text) {
+    return String(text ?? "").toLowerCase()
+      .replace(/\b(?:k\/c\/o|c\/o|h\/o|s\/o|p\/w)\b/g, " ").replace(/\bh\/a\b/g, " ha ").replace(/\bs\/t\b/g, " st ")
+      .replace(/\(\s*-\s*\)|[-–]\s*ve\b/g, " absent ").replace(/\+\s*ve\b/g, " ")
+      .replace(/\d+(?:\.\d+)?\s*(?:-|–|\bto\b|\bor\b)\s*(?=\d)/g, "")                                  // 3-4 days: 4
+      .replace(/(\d+)\s*\/\s*(7|52|12)(?![\d/])/g, (m, n, u) => ` ${n} ${{ 7: "days", 52: "weeks", 12: "months" }[u]} `)   // 5/7, 2/52, 3/12
+      .replace(/[x×*]\s*(?=\d)/g, " ").replace(/(\d)(?=\p{L})/gu, "$1 ").replace(/(\p{L})(?=\d)/gu, "$1 ")                 // x5d
+      .replace(/[+&]/g, " and ").replace(/\//g, " or ").replace(/:/g, " ")
+      .split(/[;!?\n\r]+|\.(?!\d)|\bbut\b/)
+      .map(s => s.split(",").map(p => p.match(/\d+(?:\.\d+)?|\p{L}+/gu) || []).filter(w => w.length)).filter(s => s.length);
+  }
+
+  function phraseList(presentations, planned) {
+    const list = [];
+    const add = (text, entry) => { const words = wordsOf(text); if (words.length) list.push({ words, ...entry }); };
+    Object.entries(presentations || {}).forEach(([id, p]) => {
+      [p.title, ...(p.synonyms || []), ...(p.abbr || [])].forEach(t => add(t, { id, title: p.title, status: "match" }));
+      const own = wordsOf(p.title);   // "fever with headache" names two complaints: it must not swallow the second
+      (p.alsoCovers || []).filter(t => { const w = wordsOf(t); return !own.every(x => w.includes(x)); })
+        .forEach(t => add(t, { id, title: p.title, status: "covered" }));
+    });
+    const written = new Set(Object.values(presentations || {}).map(p => p.title));
+    Object.entries(planned || {}).filter(([t]) => !written.has(t)).forEach(([title, ps]) => ps.forEach(t => add(t, { title, status: "planned" })));
+    return list.sort((a, b) => b.words.length - a.words.length);
+  }
+
+  function phraseAt(w, i, list) {
+    const same = (x, y, last) => x === y || (last && y.length > 3 && (x === y + "s" || x === y + "es"));   // "has" is not two HAs
+    const exact = list.find(p => p.words.every((y, j) => same(w[i + j], y, j === p.words.length - 1)));
+    if (exact) return exact;
+    return list.find(p => p.status === "match" && i + p.words.length <= w.length && p.words.every((y, j) => w[i + j] === y || slip(w[i + j], y))
+      && (p.words.length === 1 || p.words.some((y, j) => w[i + j] === y))) || null;
+  }
+
+  /* {found: [{id, title, status, days}], planned: [title]} in the order written. A duration belongs to the complaints
+     before it that have none yet ("fever and cough for 3 days"), or to those after it ("5 days fever, 2 days cough"). */
+  OPD.parseComplaints = (text, presentations, planned = OPD.PLANNED) => {
+    const list = phraseList(presentations, planned), found = [], later = [];
+    sentencesOf(text).forEach(parts => {
+      const mask = deniedMask(parts), ev = [];
+      parts.forEach((w, pi) => {
+        if (pi) ev.push({ t: "," });
+        for (let i = 0; i < w.length;) {
+          const p = phraseAt(w, i, list);
+          if (p) {
+            const n = p.words.length;
+            if (!mask[pi][i] && w[i + n] !== "absent") ev.push({ t: "c", p, days: null });
+            i += n;
+            continue;
+          }
+          const d = durationAt(w, i);
+          if (d) { ev.push({ t: "d", days: d.days }); i += d.len; } else i++;
+        }
+      });
+      let open = [], ahead = null, last = null;
+      ev.forEach((e, k) => {
+        if (e.t === "c") {
+          if (ahead != null) { e.days = ahead; e.fromAhead = true; } else open.push(e);
+          last = e;
+        } else if (e.t === ",") {
+          if (ev.slice(k).some(x => x.t === "d")) ahead = null;   // "5 days fever, 2 days cough"
+        } else if (open.length) {
+          open.forEach(c => { c.days = e.days; });
+          open = []; ahead = null;
+        } else if (ev[k + 1] && ev[k + 1].t === "c") {
+          if (e.days < 365) ahead = e.days;                       // "45 y male with fever": an age, not a duration
+        } else if (last && last.fromAhead) last.days = e.days;
+      });
+      ev.filter(e => e.t === "c").forEach(({ p, days }) => {
+        if (p.status === "planned") { if (!later.includes(p.title)) later.push(p.title); return; }
+        const had = found.find(f => f.id === p.id);
+        if (!had) found.push({ id: p.id, title: p.title, status: p.status, days });
+        else { if (had.days == null) had.days = days; if (p.status === "match") had.status = "match"; }
+      });
+    });
+    return { found, planned: later };
+  };
+
+  OPD.daysLabel = d => {
+    if (d == null) return "";
+    const say = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"}`;
+    if (d < 1) return "under a day";
+    if (d >= 365) return say(Math.round(d / 365), "year");
+    if (d % 30 === 0) return say(d / 30, "month");
+    return d >= 14 ? say(Math.round(d / 7), "week") : say(Math.round(d), "day");
+  };
+
+  /* ---------- clues: "yes" when mentioned, "no" when only mentioned denied ("no rash"), null when not mentioned ---------- */
   // the same history is checked against every clue on each keystroke: split and normalise each text once
   let clauseCache = [];
   const clausesOf = text => {
     const s = String(text ?? "");
     for (const e of clauseCache) if (e[0] === s) return e[1];
-    const cl = s.split(/[.,;:!?\n\r]+|\bbut\b/i).map(c => OPD.normalise(c).split(" ").filter(Boolean)).filter(w => w.length);
+    const cl = [];
+    s.split(/[.;:!?\n\r]+|\bbut\b/i).forEach(sentence => {
+      const parts = sentence.split(",").map(wordsOf).filter(w => w.length);
+      const mask = deniedMask(parts);
+      parts.forEach((words, i) => cl.push({ words, denied: mask[i] }));
+    });
     clauseCache = [[s, cl], ...clauseCache.slice(0, 5)];
     return cl;
   };
   OPD.clueState = (text, keywords) => {
-    const kws = (keywords || []).map(k => OPD.normalise(k).split(" ").filter(Boolean)).filter(k => k.length);
+    const kws = (keywords || []).map(wordsOf).filter(k => k.length);
     if (!kws.length) return null;
     let sawNeg = false;
-    for (const w of clausesOf(text)) {
+    for (const { words: w, denied } of clausesOf(text)) {
       for (const k of kws) {
         const last = k.length - 1;
         for (let i = 0; i + last < w.length; i++) {
@@ -222,7 +371,7 @@
           }
           if (!hit) continue;
           // "non" negates only the word right after it: "non-smoker" is negated, "non-blanching rash" is still a rash
-          if (w.slice(Math.max(0, i - 3), i).some(x => NEG.has(x)) || w[i - 1] === "non") sawNeg = true;
+          if (denied[i] || w[i - 1] === "non") sawNeg = true;
           else return "yes";
         }
       }

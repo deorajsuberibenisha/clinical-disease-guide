@@ -395,6 +395,7 @@ OPD_DATA.add("presentations", {
   "alsoConsider": "Also consider: lung abscess (copious foul sputum), bronchiectasis, pleural effusion, interstitial lung disease, pulmonary embolism, pneumocystis pneumonia in HIV, influenza or COVID-19, smoker's cough, habit cough, and lung disease from work (dust, smoke, mouldy hay, birds).",
   "sources": ["stg2024", "tb2024", "neml2025", "murtagh-ch32", "guide"],
   "updated": "2026-12-11",
-  "review": "2027-12-11"
+  "review": "2027-12-11",
+  "abbr": ["cgh"]
  }
 });

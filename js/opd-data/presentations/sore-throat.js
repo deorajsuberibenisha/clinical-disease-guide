@@ -394,6 +394,7 @@ OPD_DATA.add("presentations", {
   "alsoConsider": "Also consider: herpangina or herpes simplex (blisters and ulcers), gonorrhoea or syphilis of the throat, the first illness of HIV, Vincent angina (ulcerated, bleeding gums), aphthous ulcers, subacute thyroiditis (a tender thyroid), reflux, angioedema, tonsil stones, a dry throat from mouth breathing, and TB of the throat.",
   "sources": ["stg2024", "neml2025", "murtagh-ch61", "guide"],
   "updated": "2026-12-11",
-  "review": "2027-12-11"
+  "review": "2027-12-11",
+  "abbr": ["st", "sorethroat", "soar throat", "throat sore", "throat soreness", "pain throat"]
  }
 });

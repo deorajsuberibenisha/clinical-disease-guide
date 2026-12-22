@@ -326,6 +326,7 @@ OPD_DATA.add("presentations", {
   "alsoConsider": "Also consider: urinary tract infection or pyelonephritis (check the urine), influenza or COVID-19, hepatitis A or E, an abscess (liver, dental, pelvic), infective endocarditis, HIV seroconversion, and drug fever.",
   "sources": ["stg2024", "malaria2024", "dengue2020", "zoonoses2025", "murtagh-ch42", "murtagh-ch128"],
   "updated": "2026-12-10",
-  "review": "2027-12-10"
+  "review": "2027-12-10",
+  "abbr": ["fvr", "temp", "high temp", "puo", "fuo"]
  }
 });

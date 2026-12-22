@@ -620,6 +620,7 @@ OPD_DATA.add("presentations", {
   "alsoConsider": "Also consider: headache from the neck (cervicogenic) and occipital neuralgia, dental pain and jaw joint (TMJ) problems, eye strain from uncorrected vision, shingles of the forehead before the rash, trigeminal neuralgia (brief electric-shock pains in the face), idiopathic intracranial hypertension, cerebral venous thrombosis, a tear in a neck artery (neck pain after a twist or minor injury), a pituitary tumour, a hangover or caffeine withdrawal, low blood glucose, sleep apnoea, anaemia, low CSF pressure after a lumbar puncture (better lying flat), and headaches brought on by coughing, exertion or sex (scan the first one).",
   "sources": ["stg2024", "neml2025", "murtagh-ch45", "guide"],
   "updated": "2026-12-11",
-  "review": "2027-12-11"
+  "review": "2027-12-11",
+  "abbr": ["ha", "ceph", "pain head"]
  }
 });

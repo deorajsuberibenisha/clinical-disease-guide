@@ -125,7 +125,7 @@
   function paintComplaints(S) {
     S.root.querySelectorAll("[data-opd-cc]").forEach(row => {
       const x = S.consult.cc[+row.dataset.i] || {}, chip = row.querySelector("[data-opd-chip]");
-      const ms = String(x.c || "").trim() ? OPD.matchComplaints(x.c, S.o.data.presentations) : null;
+      const ms = String(x.c || "").trim() ? OPD.parseComplaints(x.c, S.o.data.presentations).found : null;
       chip.hidden = !ms;
       if (!ms) { chip.textContent = ""; return; }
       chip.className = "opd-chip " + (ms.length ? "opd-chip-ok" : "opd-chip-no");
@@ -154,7 +154,7 @@
     const data = S.o.data, ids = [];
     S.consult.cc.forEach(x => {
       if (!String(x.c || "").trim()) return;
-      OPD.matchComplaints(x.c, data.presentations).forEach(m => { if (!ids.includes(m.id)) ids.push(m.id); });
+      OPD.parseComplaints(x.c, data.presentations).found.forEach(m => { if (!ids.includes(m.id)) ids.push(m.id); });
     });
     const A = OPD.assemble(ids, data);
     const histText = [...S.consult.cc.map(x => `${x.c || ""} ${x.d || ""}`), ...CLUE_FIELDS.map(k => S.consult[k] || "")].join("\n");
