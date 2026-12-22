@@ -1495,6 +1495,9 @@ OPD_DATA.add("presentations", {
    {
     "id": "kidney-stone",
     "tag": "Common",
+    "people": [
+     {"who": "f", "add": -0.3}
+    ],
     "clues": [
      {
       "text": "Loin to groin",
@@ -1874,7 +1877,7 @@ OPD_DATA.add("presentations", {
     ],
     "days": [
      {"to": 13, "add": -0.5},
-     {"from": 28, "add": 1.4}
+     {"from": 28, "add": 1}
     ]
    },
    {
@@ -2150,7 +2153,7 @@ OPD_DATA.add("presentations", {
     "days": [
      {"to": 6, "add": -0.6},
      {"from": 14, "to": 27, "add": 0.6},
-     {"from": 28, "add": 1.4}
+     {"from": 28, "add": 1}
     ]
    },
    {
@@ -4059,7 +4062,12 @@ OPD_DATA.add("presentations", {
    },
    {
     "from": 0,
-    "sites": ["discharge", "sore", "itch"],
+    "sites": ["sore"],
+    "text": "herpes or syphilis until shown otherwise, and both can be there; a sore that lasts needs a biopsy"
+   },
+   {
+    "from": 0,
+    "sites": ["discharge", "itch"],
     "text": "an STI until shown otherwise in men; in women look, as thrush and BV are common"
    },
    {
@@ -4100,13 +4108,18 @@ OPD_DATA.add("presentations", {
    {
     "text": "HIV and syphilis tests; treat the partner; no sex until 7 days after both are treated",
     "who": "m",
-    "sites": ["discharge", "burn-discharge", "sore"],
+    "sites": ["discharge", "burn-discharge"],
+    "named": true
+   },
+   {
+    "text": "HIV and syphilis tests; treat the partner; no sex until 7 days after both are treated",
+    "sites": ["sore"],
     "named": true
    },
    {
     "text": "Thrush and BV: the partner is not usually treated. Anything else: HIV and syphilis tests, and treat the partner",
     "who": "f",
-    "sites": ["discharge", "burn-discharge", "sore", "itch"],
+    "sites": ["discharge", "burn-discharge", "itch"],
     "named": true
    },
    {
