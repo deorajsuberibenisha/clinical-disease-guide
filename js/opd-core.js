@@ -108,9 +108,19 @@
   const CONSULT_KEY = "cdg-opd-consult", FAC_KEY = "cdg-opd-facility", KEEP_MS = 12 * 60 * 60 * 1000;
 
   OPD.emptyConsult = () => ({
-    cc: [{ c: "", d: "" }], hpi: "", pmh: "", psh: "", drug: "", allergy: "", obs: "", fhx: "", social: "",
-    pregnant: false, breastfeeding: false, flags: {}, vitals: {}, exam: {}, keepBlanks: false, ix: {}, rx: {}, imp: {}
+    cc: "", hpi: "", pmh: "", psh: "", drug: "", allergy: "", obs: "", fhx: "", social: "",
+    pregnant: false, breastfeeding: false, vitals: {}, exam: {}, dx: {}, ix: {}, rx: {}, note: { text: "", prev: [], missed: false }
   });
+
+  // a consult saved by the first version of this tab (rows of complaints, an impression menu, RBS among the vitals)
+  const fromOld = c => {
+    if (Array.isArray(c.cc)) c.cc = c.cc.filter(x => x && String(x.c || "").trim()).map(x => x.c + (x.d ? " × " + x.d : "")).join(", ");
+    if (c.imp) { c.dx = {}; ["working", "considering"].forEach(v => Object.keys(c.imp).forEach(id => { if (c.imp[id] === v) c.dx[id] = true; })); }
+    if (c.vitals && c.vitals.RBS) c.exam = { ...c.exam, general: [(c.exam || {}).general, "RBS " + c.vitals.RBS].filter(Boolean).join("; ") };
+    if (c.vitals) delete c.vitals.RBS;
+    ["imp", "flags", "keepBlanks"].forEach(k => delete c[k]);
+    return c;
+  };
 
   OPD.loadConsult = (store, nowMs) => {
     const rec = getJSON(store, CONSULT_KEY);
@@ -121,9 +131,7 @@
       if (rec && typeof rec.t === "number") { let raw = null; try { raw = store.getItem("cdg-patient"); } catch (e) {} if (raw) fresh.ptPrev = raw; }
       return fresh;
     }
-    const c = Object.assign(OPD.emptyConsult(), rec.c);
-    if (!Array.isArray(c.cc) || !c.cc.length) c.cc = [{ c: "", d: "" }];
-    return c;
+    return Object.assign(OPD.emptyConsult(), fromOld(rec.c));
   };
   OPD.saveConsult = (store, consult, nowMs) => {
     try { store.setItem(CONSULT_KEY, JSON.stringify({ v: 1, t: nowMs, c: consult })); } catch (e) {}
@@ -138,26 +146,11 @@
     try { store.setItem(FAC_KEY, JSON.stringify({ fac: f.fac, size: f.size ?? null })); } catch (e) {}
   };
 
-  /* ---------- history note: an empty field produces nothing, not even its label ---------- */
+  /* ---------- history: key, name on the screen, label in the note ---------- */
   OPD.HISTORY_FIELDS = [["hpi", "History of presenting illness", "HPI"], ["pmh", "Past medical history", "PMH"],
     ["psh", "Past surgical history", "PSH"], ["drug", "Drug history", "Drug Hx"], ["allergy", "Allergies", "Allergy"],
     ["obs", "Menstrual and obstetric history", "Menstrual/Obs Hx"], ["fhx", "Family history", "FHx"],
     ["social", "Social history", "Social Hx"]];
-
-  OPD.buildHistoryNote = (consult, pt) => {
-    const lines = [];
-    const who = OPD.patientLine(pt, consult);
-    if (who) lines.push(who);
-    const cc = (consult.cc || []).filter(x => String(x.c || "").trim())
-      .map(x => String(x.c).trim() + (String(x.d || "").trim() ? " × " + String(x.d).trim() : ""));
-    if (cc.length) lines.push("C/O: " + cc.join("; ") + ".");
-    OPD.HISTORY_FIELDS.forEach(([k, , abbr]) => {
-      if (k === "obs" && !OPD.showPregnancyToggles(pt)) return;
-      const v = String(consult[k] || "").trim();
-      if (v) lines.push(abbr + ": " + v);
-    });
-    return lines.join("\n");
-  };
 
   /* ---------- reading what the doctor types ----------
      A sentence ends at . ; : ! ? a new line or "but"; commas cut it into parts. A word is denied when "no", "denies"...
@@ -534,40 +527,197 @@
     return [...rows.values()].sort((a, b) => TEST_ORDER.indexOf(a.avail.status) - TEST_ORDER.indexOf(b.avail.status));
   };
 
-  /* ---------- notes: blank lines are left out unless the doctor asks to keep them ---------- */
-  OPD.VITALS = [["T", "°C"], ["P", "/min"], ["BP", "mmHg"], ["RR", "/min"], ["SpO2", "%"], ["CRT", ""], ["RBS", ""]];
-  const vitalLabel = k => (k === "SpO2" ? "SpO₂" : k);
+  /* ---------- the one note ----------
+     The note is made of blocks {k, s: section, g: group, head, t: text, items?}. A blank line separates the groups
+     (history, examination, plan). Nothing typed, nothing written. */
+  OPD.VITALS = [["T", "°C"], ["P", "/min"], ["BP", "mmHg"], ["RR", "/min"], ["SpO2", "%"], ["CRT", ""]];
+  OPD.vitalLabel = k => (k === "SpO2" ? "SpO₂" : k);
   const withUnit = (v, u) => (!u ? v : /^[a-z°]/i.test(u) ? v + " " + u : v + u);
+  const clean = v => String(v || "").replace(/[ \t]+$/gm, "").replace(/\n{2,}/g, "\n").trim();
+  // "Oral rehydration salts powder ... 1L: containing (Glucose: 75 mEq; ...) sachet": the note needs the name only
+  OPD.shortFormulation = f => String(f).replace(/:\s*containing\b.*$/i, "");
 
-  OPD.buildExamNote = (vitals, findings, lines, keepBlanks) => {
-    const vit = [];
-    OPD.VITALS.forEach(([k, u]) => {
-      const v = String((vitals || {})[k] || "").trim();
-      if (v) vit.push(vitalLabel(k) + " " + withUnit(v, u));
-      else if (keepBlanks) vit.push(vitalLabel(k) + " " + withUnit("___", u));
+  OPD.noteBlocks = (consult, pt, view) => {
+    const out = [], put = (k, s, g, t, more) => { if (t) out.push({ k, s, g, t, ...more }); };
+    const list = (k, g, label, items) => { const v = Object.values(items); put(k, k === "vitals" ? "oe" : k, g, v.length ? label + " " + v.join(", ") : "", { items, ...(k === "vitals" ? { head: "O/E:" } : {}) }); };
+    put("pt", "hx", "hx", OPD.patientLine(pt, consult));
+    const cc = clean(consult.cc).split("\n").map(x => x.trim()).filter(Boolean).join("; ");
+    if (cc) put("cc", "hx", "hx", "C/O: " + cc);
+    OPD.HISTORY_FIELDS.forEach(([k, , label]) => {
+      const v = clean(consult[k]);
+      if (v && (k !== "obs" || OPD.showPregnancyToggles(pt))) put(k, "hx", "hx", label + ": " + v);
     });
+    const vit = {}, dx = {}, ix = {};
+    OPD.VITALS.forEach(([k, u]) => { const v = clean((consult.vitals || {})[k]); if (v) vit[k] = OPD.vitalLabel(k) + " " + withUnit(v, u); });
+    list("vitals", "oe", "Vitals:", vit);
+    (view.exam || []).forEach(l => { const v = clean((consult.exam || {})[l.id]); if (v) put("exam:" + l.id, "oe", "oe", l.label + ": " + v, { head: "O/E:" }); });
+    Object.keys(consult.dx || {}).forEach(id => { const d = (view.ddx || []).find(x => x.id === id); if (d && consult.dx[id]) dx[id] = d.short; });
+    list("dx", "plan", "DDx:", dx);
+    Object.keys(consult.ix || {}).forEach(id => { const t = (view.tests || {})[id]; if (t && consult.ix[id]) ix[id] = t.short; });
+    list("ix", "plan", "Ix:", ix);
+    (view.rx || []).filter(x => (consult.rx || {})[x.key]).forEach(x => put("rx:" + x.key, "rx", "plan", `- ${OPD.shortFormulation(x.formulation)}: ${x.dose}`, { head: "Rx:" }));
+    return out;
+  };
+
+  OPD.noteText = blocks => {
     const out = [];
-    (lines || []).forEach(l => {
-      const f = String((findings || {})[l.id] || "").trim();
-      if (f) out.push(l.label + ": " + f);
-      else if (keepBlanks) out.push(l.label + ": ___");
+    (blocks || []).forEach((b, i) => {
+      const last = blocks[i - 1];
+      if (last && last.g !== b.g) out.push("");
+      if (b.head && !(last && last.s === b.s)) out.push(b.head);
+      out.push(b.t);
     });
-    if (!vit.length && !out.length) return "";
-    return ["O/E:", ...(vit.length ? ["Vitals: " + vit.join(", ")] : []), ...out].join("\n");
+    return out.join("\n");
   };
 
-  OPD.buildIxLine = (testIds, tests) => {
-    const names = (testIds || []).map(id => tests[id] && tests[id].name).filter(Boolean);
-    return names.length ? "Ix: " + names.join(", ") : "";
-  };
+  /* Bring the note from prev to next. A note nobody touched is written again. In a note changed by hand, only the
+     parts that changed on the left are changed in it, line by line and tick by tick; where both sides changed the
+     same words the hand edit stays, the block is marked held, and missed is true. */
+  OPD.mergeNote = (text, prev, next) => {
+    const old = prev || [], fresh = OPD.noteText(next);
+    text = String(text ?? "");
+    if (text === OPD.noteText(old)) {
+      const a = text.split("\n"), b = fresh.split("\n");
+      let i = 0;
+      while (i < b.length - 1 && a[i] === b[i]) i++;
+      return { text: fresh, prev: next, missed: false, line: i };
+    }
+    const L = text ? text.split("\n") : [];
+    const now = next.map(b => ({ ...b })), P = new Map(old.map(b => [b.k, b])), X = new Map(now.map(b => [b.k, b]));
+    let line = -1, clash = false;
+    const labelOf = b => { const m = /^(?:- .+?|[^:\n]+):(?=\s)/.exec(b.t); return b.k === "pt" || !m ? null : m[0]; };
+    const labels = new Set([...old, ...now].flatMap(b => [labelOf(b), b.head]).filter(Boolean));
+    const isKnown = l => { const m = /^(?:- .+?|[^:]+):/.exec(l); return !!m && labels.has(m[0]); };
 
-  OPD.buildImpression = (imp, ddxList) => {
-    const pick = v => (ddxList || []).filter(d => (imp || {})[d.id] === v).map(d => d.name);
-    const w = pick("working"), c = pick("considering");
-    return [w.length ? "Imp: " + w.join(", ") : "", c.length ? "DDx: " + c.join(", ") : ""].filter(Boolean).join("; ");
-  };
+    const find = b => {
+      const t = b.t.split("\n");
+      for (let i = 0; i + t.length <= L.length; i++) if (t.every((x, j) => L[i + j] === x)) return { i, n: t.length, exact: true };
+      const label = labelOf(b);
+      if (!label) {
+        const parts = b.t.split(", ");
+        return b.k === "pt" && L.length && !isKnown(L[0]) && parts.some(x => L[0].includes(x)) ? { i: 0, n: 1 } : null;
+      }
+      const i = L.findIndex(l => l.startsWith(label));
+      if (i < 0) return null;
+      let n = 1;
+      while (n < t.length && i + n < L.length && L[i + n] && !isKnown(L[i + n])) n++;
+      return { i, n };
+    };
 
-  OPD.buildFullNote = parts => (parts || []).filter(p => p && String(p).trim()).join("\n\n");
+    const cut = (at, n, b) => {
+      L.splice(at, n);
+      if (b.head && at > 0 && L[at - 1] === b.head && !L[at]) { L.splice(at - 1, 1); at--; }
+      if (!L[at] && (at === 0 || !L[at - 1]) && at < L.length) L.splice(at, 1);
+      while (L.length && !L[L.length - 1] && at >= L.length - 1) L.pop();
+      line = Math.min(at, L.length - 1);
+    };
+
+    const insert = b => {
+      const t = b.t.split("\n"), at = now.findIndex(x => x.k === b.k);
+      const near = (list, ok) => { for (const x of list) if (ok(x)) { const f = find(x); if (f) return { ...f, b: x }; } return null; };
+      const before = now.slice(0, at).reverse(), behind = now.slice(at + 1), headAt = b.head ? L.indexOf(b.head) : -1;
+      const add = (i, rows) => { L.splice(i, 0, ...rows); line = i + rows.length - 1; };
+      let f = near(before, x => x.s === b.s);
+      if (f) return add(f.i + f.n, t);
+      if (headAt >= 0) return add(headAt + 1, t);
+      f = near(behind, x => x.s === b.s);
+      if (f) return add(f.i, t);
+      const rows = b.head ? [b.head, ...t] : t;
+      f = near(before, x => x.g === b.g);
+      if (f) return add(f.i + f.n, rows);
+      f = near(behind, x => x.g === b.g);
+      if (f) { const h = f.b.head ? L.lastIndexOf(f.b.head, f.i) : -1; return add(h >= 0 ? h : f.i, rows); }
+      f = near(before, () => true);
+      if (f) {
+        let i = f.i + f.n;
+        while (i < L.length && L[i]) i++;
+        return add(i, ["", ...rows]);
+      }
+      f = near(behind, () => true);
+      if (f) { let i = f.i; while (i > 0 && L[i - 1]) i--; add(i, [...rows, ""]); line--; return; }
+      return add(L.length, L.length && L[L.length - 1] ? ["", ...rows] : rows);
+    };
+
+    // an item in its line, bounded by the commas (whole), or with something written after it (not whole)
+    const itemAt = (l, item) => {
+      for (let i = l.indexOf(item); i >= 0; i = l.indexOf(item, i + 1)) {
+        const a = l.slice(0, i), z = l[i + item.length];
+        if (/(^|[,:]\s*)$/.test(a) && (z === undefined || !/[\p{L}\p{N}]/u.test(z))) return { i, whole: z === undefined || z === "," };
+      }
+      return null;
+    };
+    const append = (l, item) => l.replace(/\s+$/, "") + (/[:,]\s*$/.test(l) ? " " : ", ") + item;
+
+    const mergeItems = (f, p, n) => {
+      const label = labelOf(p || n), a = (p && p.items) || {}, b = (n && n.items) || {};
+      let l = L[f.i];
+      Object.keys(a).filter(k => !(k in b)).forEach(k => {
+        const x = itemAt(l, a[k]);
+        if (!x) return;
+        if (!x.whole) { clash = true; return; }
+        l = l.slice(0, x.i) + l.slice(x.i + a[k].length).replace(/^,\s*/, "");
+        l = l.replace(/,\s*$/, "").replace(/\s+$/, "");
+      });
+      Object.keys(b).forEach(k => {
+        if (a[k] === b[k] || itemAt(l, b[k])) return;
+        const x = a[k] != null && itemAt(l, a[k]);
+        if (x) { l = l.slice(0, x.i) + b[k] + l.slice(x.i + a[k].length); return; }
+        const own = a[k] != null && a[k].split(" ")[0] + " ";          // "T 38.6 °C" changed by hand to "T 37 °C"
+        if (own && itemAt(l, own.trim())) { n.held = clash = true; return; }
+        l = append(l, b[k]);
+      });
+      if (l === label || !l.slice(label.length).trim()) return cut(f.i, 1, p || n);
+      if (l !== L[f.i]) { L[f.i] = l; line = f.i; }
+    };
+
+    // the same change made to a line the doctor has edited, or null when it does not fit there
+    const patch = (l, a, b) => {
+      if (b.startsWith(a)) return l + b.slice(a.length);
+      if (a.startsWith(b) && l.endsWith(a.slice(b.length))) return l.slice(0, l.length - (a.length - b.length));
+      let i = 0, j = 0;
+      while (i < a.length && i < b.length && a[i] === b[i]) i++;
+      while (j < a.length - i && j < b.length - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++;
+      const was = a.slice(i, a.length - j), is = b.slice(i, b.length - j);
+      const pre = a.slice(Math.max(0, i - 12), i), post = a.slice(a.length - j, a.length - j + 12);
+      const spot = pre + was + post, at = l.indexOf(spot);
+      return at >= 0 && l.indexOf(spot, at + 1) < 0 ? l.slice(0, at) + pre + is + post + l.slice(at + spot.length) : null;
+    };
+
+    old.forEach(p => {
+      const n = X.get(p.k);
+      if (n && n.t === p.t) { if (p.held) n.held = true; return; }
+      const f = find(p);
+      if (!n) {
+        if (!f) return;
+        if (f.exact) cut(f.i, f.n, p);
+        else if (p.items) mergeItems(f, p, null);
+        else clash = true;                                             // cleared on the left, edited by hand: keep it
+        return;
+      }
+      if (!f) return;
+      if (f.exact) { L.splice(f.i, f.n, ...n.t.split("\n")); line = f.i; return; }
+      if (p.items) return mergeItems(f, p, n);
+      const was = L.slice(f.i, f.i + f.n).join("\n"), got = p.held ? null : patch(was, p.t, n.t);
+      if (got == null) n.held = true;
+      else { L.splice(f.i, f.n, ...got.split("\n")); line = f.i; }
+    });
+
+    now.forEach(n => {
+      const p = P.get(n.k);
+      if (p && p.t === n.t) return;                                    // not changed: if it is gone, the doctor deleted it
+      const f = find(n);
+      if (p && (f || find(p))) return;                                 // done above
+      if (f && f.exact) return;
+      if (f && n.items) return mergeItems(f, null, n);
+      if (f) { L[f.i + f.n - 1] = append(L[f.i + f.n - 1], n.t.slice(labelOf(n).length + 1)); line = f.i; return; }
+      if (!p || !n.items) return insert(n);
+      const items = Object.entries(n.items).filter(([k, v]) => p.items[k] !== v).map(([, v]) => v);
+      if (items.length) insert({ ...n, t: labelOf(n) + " " + items.join(", ") });
+    });
+
+    text = L.join("\n");
+    return { text, prev: now, missed: clash || now.some(b => b.held), line: Math.max(0, line) };
+  };
 
   /* ---------- treatment options: safety filters, doses, stock ---------- */
   OPD.ROLES = ["first-line", "alternative", "severe", "avoid"];
@@ -648,6 +798,4 @@
     });
     return { groups, missing };
   };
-
-  OPD.buildRxLines = items => (items && items.length ? "Rx:\n" + items.map(x => `- ${x.formulation}: ${x.dose}`).join("\n") : "");
 })();
