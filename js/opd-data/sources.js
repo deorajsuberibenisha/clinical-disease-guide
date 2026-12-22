@@ -76,5 +76,15 @@ OPD_DATA.add("sources", {
   "cite": "Centers for Disease Control and Prevention. Sexually Transmitted Infections Treatment Guidelines, 2021: Epididymitis.",
   "url": "https://www.cdc.gov/std/treatment-guidelines/epididymitis.htm"
  },
- "murtagh-ch27": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 27: Back pain."}
+ "murtagh-ch27": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 27: Back pain."},
+ "murtagh-ch25": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 25: Arthritis."},
+ "murtagh-ch51": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 51: Shoulder pain."},
+ "murtagh-ch52": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 52: Pain in the arm and hand."},
+ "murtagh-ch53": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 53: Hip, buttock and groin pain."
+ },
+ "murtagh-ch55": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 55: The painful knee."},
+ "murtagh-ch56": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 56: Pain in the foot and ankle."
+ }
 });

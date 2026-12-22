@@ -219,8 +219,9 @@ def check(root):
             err(f"{w}: against needs the words that speak against it")
         if d.get("test") is not None and not words(d["test"]):
             err(f"{w}: test needs the names a result is written under")
-        if d.get("fromAge") is not None and not number(d["fromAge"]):
-            err(f"{w}: fromAge is not a number")
+        for k in ("fromAge", "toAge"):
+            if d.get(k) is not None and not number(d[k]):
+                err(f"{w}: {k} is not a number")
         for e in d.get("exam") or []:
             if e not in data["exam"]:
                 err(f"{w}: unknown exam {e}")
@@ -257,6 +258,8 @@ def check(root):
                 err(f"{w}: unknown ddx {x.get('id')}")
             elif (data["ddx"][x["id"]].get("weights") or {}).get(pid, 2) <= 0:
                 err(f"{w} lists {x['id']}, whose weight for it is 0 or less")
+            if x.get("onlyHere", True) is not True:
+                err(f"{w} {x.get('id')}: onlyHere is true or left out")
             who(f"{w}: {x.get('id')}", x)
             for r in x.get("people") or []:
                 who(f"{w}: {x.get('id')}", r)
@@ -296,6 +299,9 @@ def check(root):
         ask = p.get("sitesAsk")
         if ask is not None and not (p.get("sites") and ask.get("label") and ask.get("aria")):
             err(f"{w}: sitesAsk needs sites, a label and an aria text")
+        for x in p.get("patterns") or []:
+            if not (words(x.get("before")) and words(x.get("at")) and words(x.get("after"))) or set(x) - {"before", "at", "after"}:
+                err(f"{w}: patterns need before, at and after words, and nothing else")
         if p.get("alone") is not None and not words(p["alone"]):
             err(f"{w}: alone must be words")
         if p.get("notSites") is not None and not words(p["notSites"]):

@@ -197,5 +197,19 @@ OPD_DATA.add("exam", {
   "normal": "Straight leg raise free on both sides; walks on heels and toes; knee and ankle jerks equal; feels touch in the feet and between the legs",
   "placeholder": "e.g. leg raise 40° on the left; big toe weak going up; ankle jerk absent; numb between the legs",
   "system": "cns"
+ },
+ "joint": {
+  "label": "The painful joint",
+  "order": 72,
+  "normal": "No swelling, heat or redness; not tender; full movement, by the patient and by the examiner; ligaments firm; skin over it whole",
+  "placeholder": "e.g. right knee swollen, hot and very tender, bends to 30° only; or tender at the outer elbow on gripping",
+  "system": "msk"
+ },
+ "limb": {
+  "label": "Pulse, feeling and power beyond the joint",
+  "order": 73,
+  "normal": "Pulses felt, skin warm, colour returns in under 2 seconds; feels light touch; moves fingers and toes with full power",
+  "placeholder": "e.g. foot cool, no pulse at the ankle; numb over the outer shoulder; cannot lift the wrist",
+  "system": "msk"
  }
 });

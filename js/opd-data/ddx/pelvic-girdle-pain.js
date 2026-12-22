@@ -63,7 +63,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "A pelvic belt or a firm cloth binder, the knees together when turning in bed, no heavy loads, physiotherapy.",
   "sources": ["guide", "murtagh-ch27"],
   "short": "Pelvic joint pain of pregnancy",
-  "weights": {"back-pain": 0.9, "fever": -2},
+  "weights": {"back-pain": 0.9, "fever": -2, "joint-pain": 0.4},
   "signs": [],
   "look": [
    {"sys": "msk", "text": "Sacroiliac joints and pubis sore; lifting one straight leg hurts"},

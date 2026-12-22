@@ -154,7 +154,7 @@
     paintSites(S, V);
   }
 
-  const siteNames = (p, ids) => p.sites.filter(s => ids.includes(s.id)).map(s => s.label.toLowerCase()).join(", ");
+  const siteNames = (p, ids) => [...new Set(p.sites.filter(s => ids.includes(s.id)).flatMap(s => s.label.toLowerCase().split(", ")))].join(", ");     // "after an injury" once, for two joints
   // one line of buttons, only while the complaint needs a site and none is written; sitesAsk: what the line is called
   function paintSites(S, V) {
     const el = S.root.querySelector("[data-opd-sites]"), f = V.found.find(x => x.sites && !x.sites.length), on = f ? f.id : "";

@@ -107,7 +107,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Exercise and stretching every day for life, and no smoking. Refer to confirm it. A red painful eye: eye team the same day.",
   "sources": ["guide", "murtagh-ch27"],
   "short": "Ankylosing spondylitis",
-  "weights": {"back-pain": 1.2, "fever": -0.5},
+  "weights": {"back-pain": 1.2, "fever": -0.5, "joint-pain": 0.8},
   "signs": [],
   "look": [
    {"sys": "msk", "text": "Sacroiliac joints sore, bending forward limited"},

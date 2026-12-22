@@ -253,14 +253,13 @@
     return s.slice(i) === l.slice(i + 1);
   }
   // a spelling slip keeps the first letter ("never" is not "fever"); these are real words one letter away
-  const REAL_WORDS = new Set(["fewer", "fiver", "couch", "conch", "chilli", "chilly"]);
+  const REAL_WORDS = new Set(["fewer", "fiver", "couch", "conch", "chilli", "chilly", "waist", "waists", "wrist", "wrists"]);
   const slip = (w, target) => target.length >= 5 && w.length >= 4 && !REAL_WORDS.has(w) && w[0] === target[0] && oneEdit(w, target);
 
   /* ---------- complaints: free text in, complaints with their duration out ---------- */
   // named as "not written yet" instead of being ignored, until each gets its own presentation file
   OPD.PLANNED = {
     "Diarrhoea or vomiting": ["diarrhoea", "diarrhea", "loose motion", "loose stool", "loose stools", "vomiting", "vomitting"],
-    "Joint pain": ["joint pain", "knee pain", "arthralgia"],
     "Chest pain": ["chest pain"],
     "Breathlessness": ["breathlessness", "breathless", "shortness of breath", "short of breath", "difficulty breathing", "difficulty in breathing", "sob", "dyspnoea", "dyspnea"],
     "Dizziness": ["dizziness", "dizzy", "giddiness", "giddy", "vertigo"],
@@ -270,7 +269,7 @@
   };
 
   // these hold the name of a complaint but are not one
-  const NOT_COMPLAINTS = ["rheumatic fever", "hay fever", "yellow fever",
+  const NOT_COMPLAINTS = ["rheumatic fever", "hay fever", "yellow fever", "cut injury", "burn injury",
     ...["pain back of", "pain in back of", "pain in the back of", "pain over back of", "pain over the back of", "pain on the back of", "pain at the back of"]     // "pain in the back of the neck" is not back pain
       .flatMap(a => ["neck", "head", "throat", "knee", "thigh", "leg", "calf", "hand", "arm", "ear"].flatMap(b => [`${a} ${b}`, `${a} the ${b}`]))];
 
@@ -330,6 +329,27 @@
       .map(s => s.split(",").map(p => p.match(/\d+(?:\.\d+)?|\p{L}+/gu) || []).filter(w => w.length)).filter(s => s.length);
   }
 
+  /* names put together from short lists, for a complaint that can be in many places: "pain in" + "the left" + "knee",
+     or "knee" + "pain". patterns: [{ before, at, after }] in the presentation file; the longest reading wins. */
+  const longFirst = texts => (texts || []).map(wordsOf).filter(x => x.length).sort((a, b) => b.length - a.length);
+  const SIDE_WORDS = new Set(["the", "his", "her", "my", "left", "right", "both", "lt", "rt", "l", "r", "b", "or", "bilateral", "one"]);
+  const fitsAt = (w, i, x) => x.every((y, j) => w[i + j] === y || slip(w[i + j] || "", y));
+  function builtAt(w, i, patterns) {
+    let best = null;
+    const take = (p, end) => { if (end - i > (best ? best.words.length : 0)) best = { id: p.id, title: p.title, status: "match", words: w.slice(i, end) }; };
+    (patterns || []).forEach(p => {
+      p.before.filter(b => fitsAt(w, i, b)).forEach(b => {
+        for (let j = i + b.length, k = 0; k < 5 && j < w.length; j++, k++) {
+          const at = p.at.find(x => fitsAt(w, j, x));
+          if (at) { take(p, j + at.length); break; }
+          if (!SIDE_WORDS.has(w[j])) break;
+        }
+      });
+      p.at.filter(x => fitsAt(w, i, x)).forEach(x => { const y = p.after.find(z => fitsAt(w, i + x.length, z)); if (y) take(p, i + x.length + y.length); });
+    });
+    return best;
+  }
+
   function phraseList(presentations, planned) {
     const list = [];
     const add = (text, entry) => { const words = wordsOf(text); if (words.length) list.push({ words, ...entry }); };
@@ -340,6 +360,7 @@
         .forEach(t => add(t, { id, title: p.title, status: "covered" }));
       (p.alone || []).forEach(t => add(t, { id, title: p.title, status: "alone" }));     // "dark urine": the complaint when nothing else is, a clue beside a fever
     });
+    list.patterns = Object.entries(presentations || {}).flatMap(([id, p]) => (p.patterns || []).map(x => ({ id, title: p.title, ...Object.fromEntries(["before", "at", "after"].map(k => [k, longFirst(x[k])])) })));
     const written = new Set(Object.values(presentations || {}).map(p => p.title));
     Object.entries(planned || {}).filter(([t]) => !written.has(t)).forEach(([title, ps]) => ps.forEach(t => add(t, { title, status: "planned" })));
     NOT_COMPLAINTS.forEach(t => add(t, { status: "ignore" }));
@@ -368,6 +389,10 @@
   };
 
   function phraseAt(w, i, list) {
+    const listed = listedAt(w, i, list), built = builtAt(w, i, list.patterns);
+    return built && (!listed || built.words.length > listed.words.length || (listed.status === "ignore" && built.words.length === listed.words.length)) ? built : listed;
+  }
+  function listedAt(w, i, list) {
     const same = (x, y, last) => x === y || (last && y.length > 3 && (x === y + "s" || x === y + "es"));   // "has" is not two HAs
     const exact = startingWith(list, w[i], "=", p => same(w[i], p.words[0], p.words.length === 1)).find(p => p.words.every((y, j) => same(w[i + j], y, j === p.words.length - 1)));
     if (exact) return exact;
@@ -652,10 +677,11 @@
       (p.ddx || []).forEach(x => {
         const d = data.ddx[x.id];
         if (!d) return miss("ddx/" + x.id);
-        if (!OPD.fitsPatient(d.who, pt) || !OPD.fitsPatient(x.who, pt)) return;
+        if (!OPD.fitsPatient(d.who, pt) || !OPD.fitsPatient(x.who, pt) || (d.toAge != null && pt && pt.ageY != null && pt.ageY > d.toAge)) return;     // toAge: a slipped hip belongs to the growing years
         let e = byId.get(x.id);
         if (!e) { e = { id: x.id, name: d.name, short: d.short || d.name, page: d.page || null, tag: x.tag || "", clues: [], listed: new Set(), add: 0, first: byId.size }; byId.set(x.id, e); }
         if (x.tag === NOT_TO_MISS) e.tag = x.tag;
+        if (x.onlyHere) e.onlyHere = true;     // a dead hip bone: alcohol does not bring it in for a sore toe; its own name typed does
         e.listed.add(pid);
         // the days count for a cause that belongs to the kind that is named, not for one that only a clue brings in
         const elsewhere = sites && sites.length && siteWeight(p, sites, x.id) == null;
@@ -680,9 +706,9 @@
       const young = d.fromAge != null && pt && pt.ageY != null && pt.ageY < d.fromAge;
       const older = d.ageUp && pt && pt.ageY != null && pt.ageY >= d.ageUp.from && w.some(x => x > 0) ? d.ageUp.add : 0, out = ruledOut(d, text), against = !!d.against && OPD.clueState(text, d.against) === "yes";
       const score = w.reduce((a, b) => a + b, 0) + Math.min(3, lit.length) + (sign ? 3 : 0) + e.add + older - (young ? 2 : 0) - (out ? 2 : 0) - (against ? 2 : 0);
-      return { ...e, score, least: Math.max(0, Math.min(...w)), lit: !out && (sign || lit.length > 0), young: !!young, off: placed.some(Boolean) && !w.some(x => x > 0), out, fits: found.filter((f, i) => w[i] > 0).map(f => f.id) };
-    }).filter(e => !e.off || e.lit).sort((a, b) => b.score - a.score || b.least - a.least || a.first - b.first)
-      .map(({ listed, add, first, least, off, out, ...d }) => (out ? { ...d, out } : d));
+      return { ...e, score, least: Math.max(0, Math.min(...w)), lit: !out && (sign || lit.length > 0), young: !!young, off: placed.some(Boolean) && !w.some(x => x > 0) && (out || !(sign || (lit.length && !e.onlyHere))), out, fits: found.filter((f, i) => w[i] > 0).map(f => f.id) };
+    }).filter(e => !e.off).sort((a, b) => b.score - a.score || b.least - a.least || a.first - b.first)
+      .map(({ listed, add, first, least, off, onlyHere, out, ...d }) => (out ? { ...d, out } : d));
     // "ectopic pregnancy stays in the first four for lower abdominal pain in a woman of childbearing age"; when she is
     // pregnant, also while no site has been given (pinned with pregnant: only when she is)
     if (pt && pt.sex === "f") found.forEach(f => ((data.presentations[f.id] || {}).pinned || []).forEach(x => {

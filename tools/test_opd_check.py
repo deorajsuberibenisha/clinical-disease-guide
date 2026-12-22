@@ -332,6 +332,18 @@ class OpdCheckTest(unittest.TestCase):
         self.fever()["alone"] = []
         self.assertOneError(self.write(), "alone must be words")
 
+    def test_patterns(self):
+        self.fever()["patterns"] = [{"before": ["pain in"], "at": [], "after": ["pain"]}]
+        self.assertOneError(self.write(), "patterns need before, at and after")
+
+    def test_ages_are_numbers(self):
+        self.scrub()["toAge"] = "18"
+        self.assertOneError(self.write(), "toAge")
+
+    def test_only_here_is_yes_or_left_out(self):
+        self.fever()["ddx"][0]["onlyHere"] = "yes"
+        self.assertOneError(self.write(), "onlyHere")
+
     def test_first_test_words(self):
         self.scrub()["first"] = [{"test": "scrub-igm", "when": None, "needs": []}]
         self.assertOneError(self.write(), "needs")

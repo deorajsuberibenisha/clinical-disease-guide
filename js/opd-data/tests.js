@@ -473,5 +473,85 @@ OPD_DATA.add("tests", {
   "note": "At JDWNRH (this guide's osteoporosis chapter): check first.",
   "sources": ["guide"],
   "short": "DXA scan"
+ },
+ "joint-fluid": {
+  "name": "Joint fluid: look, cell count, Gram stain, culture",
+  "levels": {"PHC": false, "THC": false, "H3": "selected", "H2": "selected", "H1": "selected", "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, rows 3.7.4 (body fluid cell count) and 5.1 (culture)",
+  "note": "Before the antibiotic, and never through infected skin. Over 50,000 white cells, mostly neutrophils: infected. Crystals need the special microscope at JDWNRH.",
+  "sources": ["hss2019", "guide"],
+  "short": "Joint fluid"
+ },
+ "xray-joint": {
+  "name": "X-ray of the joint, two views (both sides for hands, feet and knees)",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.1 (X-ray services)",
+  "note": "Normal in the first weeks of infection, TB and rheumatoid arthritis. Not in pregnancy unless it changes what is done today.",
+  "sources": ["hss2019", "guide"],
+  "short": "X-ray of the joint"
+ },
+ "uric-acid": {
+  "name": "Uric acid",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": null},
+  "where": "HSS 2019, Clinical laboratory services, row 2.1",
+  "note": "Can be normal during an attack: repeat after 2 to 4 weeks. High without gout is common. The JDWNRH cell is blank in HSS 2019: check locally.",
+  "sources": ["hss2019", "guide"],
+  "short": "Uric acid"
+ },
+ "rheumatoid-factor": {
+  "name": "Rheumatoid factor",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.9",
+  "note": "Negative in about a third of rheumatoid arthritis, and positive in some healthy older people.",
+  "sources": ["hss2019", "guide"],
+  "short": "Rheumatoid factor"
+ },
+ "anti-ccp": {
+  "name": "Anti-CCP antibody",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "Check with JDWNRH.",
+  "sources": ["guide"],
+  "short": "Anti-CCP"
+ },
+ "ana": {
+  "name": "ANA (antinuclear antibody)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.12 (ANA, dsDNA)",
+  "note": "Only when lupus looks likely: a weak positive is common in healthy people.",
+  "sources": ["hss2019", "guide"],
+  "short": "ANA"
+ },
+ "echo": {
+  "name": "Echocardiogram",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 11.7 (echocardiography)",
+  "note": "For everyone with possible rheumatic fever: it finds valve disease that cannot be heard.",
+  "sources": ["hss2019", "guide"],
+  "short": "Echocardiogram"
+ },
+ "chikungunya-test": {
+  "name": "Chikungunya test (RT-PCR in week 1, IgM later)",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "Ask RCDC.",
+  "sources": ["guide"],
+  "short": "Chikungunya test"
+ },
+ "mri-joint": {
+  "name": "MRI of the joint",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": false, "NRH": true},
+  "where": "HSS 2019, General services, row 18.6 (MRI plain and contrast)",
+  "note": "JDWNRH only.",
+  "sources": ["hss2019", "guide"],
+  "short": "MRI of the joint"
+ },
+ "aptt": {
+  "name": "APTT (clotting)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": false, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 3.7.2",
+  "note": "JDWNRH only. Long with a normal PT: haemophilia.",
+  "sources": ["hss2019", "guide"],
+  "short": "APTT"
  }
 });

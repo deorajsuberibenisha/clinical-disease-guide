@@ -76,7 +76,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
   "short": "Heart attack",
-  "weights": {"abdominal-pain": 0.8, "diarrhoea-vomiting": 0.4, "back-pain": 0.1},
+  "weights": {"abdominal-pain": 0.8, "diarrhoea-vomiting": 0.4, "back-pain": 0.1, "joint-pain": 0.1},
   "signs": [],
   "look": [
    {"sys": "general", "text": "Sweating, grey, BP"},

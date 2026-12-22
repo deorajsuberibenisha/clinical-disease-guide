@@ -59,10 +59,10 @@ OPD_DATA.add("ddx", {
     "sources": ["guide"]
    }
   ],
-  "noFirstLineVerdict": "Explain that the back is strong and that movement is safe. A little more exercise each week, better sleep, work changed rather than stopped, help for the mood.",
+  "noFirstLineVerdict": "Explain that the body is strong and that movement is safe. A little more exercise each week, better sleep, work changed rather than stopped, help for the mood.",
   "sources": ["guide", "murtagh-ch27"],
   "short": "Chronic pain, stress",
-  "weights": {"back-pain": 0.9, "fever": -1, "headache": 0.3},
+  "weights": {"back-pain": 0.9, "fever": -1, "headache": 0.3, "joint-pain": 1},
   "signs": [],
   "look": [
    {"sys": "general", "text": "Mood, sleep, how they move when not watched"}
