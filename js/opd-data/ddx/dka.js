@@ -46,7 +46,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
   "short": "DKA",
-  "weights": {"abdominal-pain": 0.8, "diarrhoea-vomiting": 1, "urine-symptoms": 0.5},
+  "weights": {"abdominal-pain": 0.8, "diarrhoea-vomiting": 1, "urine-symptoms": 0.5, "breathlessness": 0.3},
   "signs": ["deep breathing", "kussmaul", "fruity breath", "acidotic breathing"],
   "look": [
    {"sys": "resp", "text": "Deep, fast breathing"},
@@ -65,7 +65,7 @@ OPD_DATA.add("ddx", {
     ["vomiting", "vomitting", "vomited", "vomits", "vomit", "nausea", "throwing up", "threw up"]
    ],
    "only": {
-    "complaints": ["diarrhoea-vomiting", "urine-symptoms"]
+    "complaints": ["diarrhoea-vomiting", "urine-symptoms", "breathlessness"]
    }
   }
  }

@@ -27,7 +27,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Keep the patient sitting up with oxygen, do not examine the throat, and transfer at once with someone who can manage the airway.",
   "sources": ["guide", "murtagh-ch61"],
   "short": "Epiglottitis",
-  "weights": {"sore-throat": 2, "fever": 1},
+  "weights": {"sore-throat": 2, "fever": 1, "breathlessness": 0.2},
   "signs": ["drooling", "stridor"],
   "look": [
    {"sys": "general", "text": "Drooling, stridor, sitting forward"}
@@ -36,7 +36,9 @@ OPD_DATA.add("ddx", {
   "avoid": "A spatula in the throat if drooling or stridor",
   "act": {
    "text": "Airway at risk: keep them sitting up with oxygen, do not look in the throat, transfer now",
-   "words": ["drooling", "stridor"]
+   "words": ["drooling", "stridor"],
+   "unless": ["pesticide", "insecticide", "small pupils", "pinpoint pupils"],
+   "sameAs": "airway-block"
   }
  }
 });

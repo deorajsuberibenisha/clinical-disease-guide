@@ -119,7 +119,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Never strap the chest. Deep breaths and coughing every hour with a pillow held to the ribs. Refer with breathlessness, 3 or more ribs, or from 65.",
   "sources": ["guide", "stg2024", "murtagh-ch30"],
   "short": "Broken rib or chest injury",
-  "weights": {"chest-pain": 0.5},
+  "weights": {"chest-pain": 0.5, "breathlessness": 0.1},
   "signs": [
    "flail",
    "flail chest",
@@ -202,7 +202,7 @@ OPD_DATA.add("ddx", {
    ],
    "sites": ["injury"],
    "only": {
-    "complaints": ["chest-pain"]
+    "complaints": ["chest-pain", "breathlessness"]
    }
   }
  }

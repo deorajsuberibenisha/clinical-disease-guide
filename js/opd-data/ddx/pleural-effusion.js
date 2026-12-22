@@ -121,7 +121,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Chest X-ray, then a tap guided by ultrasound, before any TB treatment. No more than 1.5 L at a time. Refer: TB through the TB programme, pus for a chest drain.",
   "sources": ["stg2024", "guide", "tb2024", "murtagh-ch30"],
   "short": "Fluid round the lung",
-  "weights": {"chest-pain": 1.3},
+  "weights": {"chest-pain": 1.3, "breathlessness": 1},
   "signs": [
    "stony dull",
    "pleural effusion",

@@ -159,7 +159,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch32"],
   "short": "COPD or chronic bronchitis",
-  "weights": {"cough": 2, "chest-pain": 0.5},
+  "weights": {"cough": 2, "chest-pain": 0.5, "breathlessness": 1.7},
   "signs": [],
   "look": [
    {"sys": "resp", "text": "Wheeze, poor air entry"},

@@ -78,7 +78,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Explain: the alarm of the body, frightening but not dangerous. Breathe in for 4 seconds and out for 6, for 5 minutes. PEMA helpline 1098, day and night. See them again in a week.",
   "sources": ["stg2024", "guide", "neml2025", "murtagh-ch30"],
   "short": "Panic or anxiety",
-  "weights": {"chest-pain": 1.5},
+  "weights": {"chest-pain": 1.5, "breathlessness": 1.3},
   "signs": ["panic attack", "panic attacks", "fear of dying"],
   "look": [
    {"sys": "general", "text": "Fast breathing, tremor, sweaty hands"},

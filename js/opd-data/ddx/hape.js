@@ -78,7 +78,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Go down 300 to 1,000 m now, carried if possible, and refer.",
   "sources": ["stg2024", "guide"],
   "short": "Altitude: water in the lungs",
-  "weights": {"chest-pain": 0.3},
+  "weights": {"chest-pain": 0.3, "breathlessness": 0.3},
   "signs": ["hape"],
   "look": [
    {"sys": "resp", "text": "Crackles, breathless at rest, SpO₂"},
@@ -123,8 +123,9 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["chest-pain"]
-   }
+    "complaints": ["chest-pain", "breathlessness"]
+   },
+   "settled": ["lives at", "lives in", "living at", "living in", "resident of", "highlander", "yak herder"]
   }
  }
 });

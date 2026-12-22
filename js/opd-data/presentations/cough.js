@@ -10,17 +10,7 @@ OPD_DATA.add("presentations", {
    "cough with sputum",
    "expectoration"
   ],
-  "alsoCovers": [
-   "coughing blood",
-   "blood in sputum",
-   "haemoptysis",
-   "hemoptysis",
-   "phlegm",
-   "sputum",
-   "wheeze",
-   "wheezing",
-   "chest congestion"
-  ],
+  "alsoCovers": ["coughing blood", "blood in sputum", "haemoptysis", "hemoptysis", "phlegm", "sputum", "chest congestion"],
   "ages": ["adult"],
   "redFlags": [
    {

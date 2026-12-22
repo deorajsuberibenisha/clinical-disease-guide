@@ -98,7 +98,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Tension: a large cannula in the 4th or 5th space just in front of the mid-armpit line, or the 2nd space in the mid-collarbone line, then a chest drain. All others: oxygen, pain relief, a chest X-ray, and refer for a drain (STG 2024). The hospital may only watch a young person with few symptoms.",
   "sources": ["stg2024", "guide", "murtagh-ch30"],
   "short": "Collapsed lung",
-  "weights": {"chest-pain": 0.9},
+  "weights": {"chest-pain": 0.9, "breathlessness": 0.8},
   "signs": [
    "pneumothorax",
    "absent breath sounds",
@@ -161,7 +161,7 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["chest-pain"]
+    "complaints": ["chest-pain", "breathlessness"]
    }
   }
  }

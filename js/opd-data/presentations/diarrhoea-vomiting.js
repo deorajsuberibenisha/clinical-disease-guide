@@ -3277,7 +3277,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "text": "ECG when vomiting from 40",
-    "notBeside": ["chest-pain"],
+    "notBeside": ["chest-pain", "breathlessness"],
     "minAgeY": 40,
     "sites": ["vomit", "both"],
     "test": "ecg",

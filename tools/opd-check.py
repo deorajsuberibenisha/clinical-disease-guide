@@ -158,6 +158,8 @@ def check(root):
         if not t.get("short"):
             err(f"tests/{tid}: no short name")
         who(f"tests/{tid}", t)
+        if t.get("known") is not None and not words(t["known"]):
+            err(f"tests/{tid}: known must be a list of words")
         lv = t.get("levels")
         ok_shape = lv is None or (isinstance(lv, dict) and sorted(lv) == sorted(HSS_LEVELS)
                                   and all(v in (True, False, "selected", None) for v in lv.values()))
@@ -210,6 +212,11 @@ def check(root):
             err(f"{w}: act.only needs known complaints or words")
         if act is not None and act.get("sex") not in (None, "f", "m"):
             err(f"{w}: act.sex must be f or m")
+        for k in ("settled", "unless"):
+            if act is not None and act.get(k) is not None and not words(act[k]):
+                err(f"{w}: act.{k} must be a list of words")
+        if act is not None and act.get("sameAs") is not None and act["sameAs"] not in data["ddx"]:
+            err(f"{w}: act.sameAs: unknown ddx {act['sameAs']}")
         who(w, d)
         if d.get("ageUp") is not None and not (number(d["ageUp"].get("from")) and number(d["ageUp"].get("add"))):
             err(f"{w}: ageUp needs from and add")
@@ -260,12 +267,14 @@ def check(root):
                 err(f"{w} lists {x['id']}, whose weight for it is 0 or less")
             if x.get("onlyHere", True) is not True:
                 err(f"{w} {x.get('id')}: onlyHere is true or left out")
+            if x.get("pregnant", True) is not True or any(r.get("pregnant", True) is not True for r in x.get("people") or []):
+                err(f"{w} {x.get('id')}: pregnant is true or left out")
             who(f"{w}: {x.get('id')}", x)
             for r in x.get("people") or []:
                 who(f"{w}: {x.get('id')}", r)
                 ages = r.get("from") is not None or r.get("to") is not None
-                if not number(r.get("add")) or not (ages or r.get("who")) or (ages and not day_range(r)):
-                    err(f"{w}: people rule of {x.get('id')} needs who and/or from and to (years), and add")
+                if not number(r.get("add")) or not (ages or r.get("who") or r.get("pregnant")) or (ages and not day_range(r)):
+                    err(f"{w}: people rule of {x.get('id')} needs who, pregnant and/or from and to (years), and add")
             for r in x.get("days") or []:
                 if not day_range(r) or not number(r.get("add")):
                     err(f"{w}: day rule of {x.get('id')} needs from and/or to (days), and add")
@@ -354,8 +363,10 @@ def check(root):
             for other in r.get("notBeside") or []:
                 if other not in data["presentations"]:
                     err(f"{w}: do line: unknown complaint {other}")
-            if r.get("notWith") is not None and r["notWith"] not in data["ddx"]:
-                err(f"{w}: do line: unknown ddx {r['notWith']}")
+            nw = r.get("notWith") or []
+            for x in [nw] if isinstance(nw, str) else nw:
+                if x not in data["ddx"]:
+                    err(f"{w}: do line: unknown ddx {x}")
         for e in p.get("extraExam") or []:
             if e not in data["exam"]:
                 err(f"{w}: unknown exam {e}")

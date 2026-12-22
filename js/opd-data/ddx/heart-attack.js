@@ -217,7 +217,14 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Lie them down, IV line, ECG, defibrillator near, and refer now. Ring the cardiologist while the ambulance is made ready.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch30", "murtagh-ch24"],
   "short": "Heart attack",
-  "weights": {"abdominal-pain": 0.8, "diarrhoea-vomiting": 0.4, "back-pain": 0.1, "joint-pain": 0.1, "chest-pain": 2.2},
+  "weights": {
+   "abdominal-pain": 0.8,
+   "diarrhoea-vomiting": 0.4,
+   "back-pain": 0.1,
+   "joint-pain": 0.1,
+   "chest-pain": 2.2,
+   "breathlessness": 1.1
+  },
   "signs": [
    "st elevation",
    "st segment elevation",
@@ -289,7 +296,7 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["chest-pain"],
+    "complaints": ["chest-pain", "breathlessness"],
     "words": [
      "st elevation",
      "st segment elevation",

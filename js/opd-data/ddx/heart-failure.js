@@ -141,7 +141,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Sit them up with the legs down, give oxygen if the SpO₂ is under 90%, and refer now.",
   "sources": ["stg2024", "guide", "neml2025", "murtagh-ch30"],
   "short": "Heart failure",
-  "weights": {"chest-pain": 0.6},
+  "weights": {"chest-pain": 0.6, "breathlessness": 1.8},
   "signs": ["orthopnoea", "orthopnea", "pnd", "raised jvp", "jvp raised", "pulmonary oedema", "pulmonary edema"],
   "look": [
    {"sys": "cvs", "text": "Full neck veins, swollen legs, extra heart sound"},
@@ -182,7 +182,7 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["chest-pain"]
+    "complaints": ["chest-pain", "breathlessness"]
    }
   }
  }

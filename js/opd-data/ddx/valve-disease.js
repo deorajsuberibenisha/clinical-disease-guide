@@ -64,7 +64,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer for an echocardiogram: within 2 weeks; today with a faint, breathlessness at rest, a fever or a pregnancy. No heavy work before it.",
   "sources": ["guide", "stg2024", "murtagh-ch30"],
   "short": "Valve disease",
-  "weights": {"chest-pain": 0.6},
+  "weights": {"chest-pain": 0.6, "breathlessness": 0.8},
   "signs": [
    "murmur",
    "systolic murmur",

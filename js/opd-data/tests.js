@@ -117,7 +117,8 @@ OPD_DATA.add("tests", {
   "where": "HSS 2019, Public health laboratory services, row 3.6, p. 15",
   "note": "The clinical laboratory table (row 5.8, p. 12) lists the combined HIV, HBV and HCV rapid tests from THC upwards.",
   "sources": ["hss2019"],
-  "short": "HIV rapid test"
+  "short": "HIV rapid test",
+  "known": ["hiv positive", "hiv reactive", "plhiv", "known hiv", "on art", "on arv", "stopped art", "defaulted art"]
  },
  "sputum-afb": {
   "name": "Sputum smear for AFB (two samples)",
@@ -617,5 +618,37 @@ OPD_DATA.add("tests", {
   "note": "Check that someone trained is there. Mammography: JDWNRH and regional hospitals.",
   "sources": ["hss2019", "guide"],
   "short": "Ultrasound breast"
+ },
+ "hb": {
+  "name": "Haemoglobin (Hb)",
+  "levels": {"PHC": true, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 10.4, and Clinical laboratory services, row 1.4",
+  "note": "Can be done at every post. Anaemia: under 12 g/dL in a woman, 13 in a man, 11 in pregnancy; about 1.4 higher at the height of Thimphu or Paro.",
+  "sources": ["hss2019", "guide"],
+  "short": "Hb"
+ },
+ "ferritin": {
+  "name": "Ferritin (iron stores)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 3.4",
+  "note": "Low means iron is short. An infection or inflammation pushes it up. Do not wait for it before giving iron.",
+  "sources": ["hss2019", "guide"],
+  "short": "Ferritin"
+ },
+ "blood-film": {
+  "name": "Blood film (peripheral smear)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 3.7.5",
+  "note": "",
+  "sources": ["hss2019", "guide"],
+  "short": "Blood film"
+ },
+ "bnp": {
+  "name": "BNP (heart failure blood test)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": false, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.8",
+  "note": "JDWNRH only. A normal result makes heart failure unlikely.",
+  "sources": ["hss2019", "guide"],
+  "short": "BNP"
  }
 });

@@ -110,7 +110,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "No heavy work or climbs until seen. Refer this week for an ECG, an echocardiogram and treatment; at once if it comes at rest.",
   "sources": ["guide", "neml2025", "stg2024", "murtagh-ch30"],
   "short": "Angina",
-  "weights": {"chest-pain": 1.8},
+  "weights": {"chest-pain": 1.8, "breathlessness": 0.6},
   "signs": ["known angina", "stable angina"],
   "look": [
    {"sys": "cvs", "text": "Murmur of a tight aortic valve"},
@@ -125,7 +125,7 @@ OPD_DATA.add("ddx", {
    "text": "Angina that is new, worse or at rest: treat it as a heart attack. ECG now, refer now",
    "words": ["unstable angina", "crescendo angina", "angina at rest", "rest angina", "pain at rest"],
    "only": {
-    "complaints": ["chest-pain"]
+    "complaints": ["chest-pain", "breathlessness"]
    }
   }
  }

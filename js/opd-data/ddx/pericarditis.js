@@ -102,7 +102,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Rest from hard work, and refer for an echocardiogram this week; today with a fever, breathlessness, a faint, full neck veins or a blood thinner.",
   "sources": ["guide", "neml2025", "murtagh-ch30"],
   "short": "Pericarditis",
-  "weights": {"chest-pain": 0.8},
+  "weights": {"chest-pain": 0.8, "breathlessness": 0.3},
   "signs": ["pericardial rub", "friction rub", "rub", "pericardial effusion", "muffled heart sounds"],
   "look": [
    {"sys": "cvs", "text": "Rub (sitting forward), full neck veins, quiet heart sounds"}
@@ -141,7 +141,7 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["chest-pain"]
+    "complaints": ["chest-pain", "breathlessness"]
    }
   }
  }

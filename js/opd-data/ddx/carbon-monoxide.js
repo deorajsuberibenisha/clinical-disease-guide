@@ -47,7 +47,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide"],
   "short": "Carbon monoxide poisoning",
-  "weights": {"headache": 2},
+  "weights": {"headache": 2, "breathlessness": 0.1},
   "signs": [],
   "look": [
    {"sys": "cns", "text": "Drowsy or confused"},
@@ -57,7 +57,24 @@ OPD_DATA.add("ddx", {
   "avoid": null,
   "act": {
    "text": "Fresh air and 100% oxygen now; check the others at home",
-   "words": ["bukhari", "charcoal", "brazier", "generator", "others at home", "whole family", "others also"]
+   "words": ["carbon monoxide", "charcoal", "brazier", "generator", "others at home", "whole family", "others also"],
+   "all": [
+    ["bukhari", "heater", "stove"],
+    [
+     "headache",
+     "head ache",
+     "ha",
+     "ceph",
+     "pain head",
+     "migraine",
+     "head",
+     "closed room",
+     "dizzy",
+     "drowsy",
+     "confused",
+     "vomiting"
+    ]
+   ]
   }
  }
 });

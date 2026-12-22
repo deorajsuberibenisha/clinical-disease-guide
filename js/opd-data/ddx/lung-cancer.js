@@ -59,7 +59,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Chest X-ray today, sputum for TB, and refer within 2 weeks. A negative TB test with a shadow that stays needs a CT, not TB treatment. Stop smoking now.",
   "sources": ["stg2024", "guide", "murtagh-ch30"],
   "short": "Lung cancer",
-  "weights": {"chest-pain": 0.5},
+  "weights": {"chest-pain": 0.5, "breathlessness": 0.5},
   "signs": ["hoarse", "hoarseness", "hoarse voice", "lung mass", "clubbing", "finger clubbing"],
   "look": [
    {"sys": "general", "text": "Clubbed fingers, wasting"},

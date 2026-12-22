@@ -198,6 +198,8 @@
 
   // the ways of writing no, with and history that the splitting into words would lose
   const tidy = s => String(s ?? "")
+    // "Hb: 5", "SpO₂ is 82%", "BP = 80/50": the figure stays with its name
+    .replace(/₂/g, "2").replace(/\b(hb|haemoglobin|hemoglobin|spo2|sats?|saturation|bp|rr|pr|hr|pulse|temp|rbs|grbs)\s*(?:[:=]|\b(?:is|of|at|only)\b)\s*(?=\d)/gi, "$1 ")
     .replace(/\b(?:k\/c\/o|c\/o|h\/o|s\/o|p\/w)\b/gi, " ").replace(/\bw\/o(?:ut)?\b/gi, " without ").replace(/\bw\/(?=\s|\p{L})/giu, " with ")
     .replace(/\(\s*[-–]\s*\)|[-–]\s*ve\b/gi, " absent ").replace(/\(\s*\+\s*\)|\+\s*ve\b/gi, " positive ")
     .replace(/\s[-–]\s*(?=[,;.\n]|$)/g, " absent ")                                                     // "cough -"
@@ -260,7 +262,6 @@
   // named as "not written yet" instead of being ignored, until each gets its own presentation file
   OPD.PLANNED = {
     "Diarrhoea or vomiting": ["diarrhoea", "diarrhea", "loose motion", "loose stool", "loose stools", "vomiting", "vomitting"],
-    "Breathlessness": ["breathlessness", "breathless", "shortness of breath", "short of breath", "difficulty breathing", "difficulty in breathing", "sob", "dyspnoea", "dyspnea"],
     "Dizziness": ["dizziness", "dizzy", "giddiness", "giddy", "vertigo"],
     "Rash or itch": ["rash", "itch", "itching", "itchy", "pruritus"],
     "Vaginal discharge": ["vaginal discharge", "white discharge", "leucorrhoea", "leukorrhea"],
@@ -268,7 +269,8 @@
   };
 
   // these hold the name of a complaint but are not one
-  const NOT_COMPLAINTS = ["rheumatic fever", "hay fever", "yellow fever", "cut injury", "burn injury",
+  const NOT_COMPLAINTS = [...["difficulty breathing", "difficulty in breathing", "breathing difficulty", "unable to breathe", "cannot breathe", "trouble breathing"].flatMap(a => [`${a} through nose`, `${a} through the nose`, `${a} from nose`]),
+    "rheumatic fever", "hay fever", "yellow fever", "cut injury", "burn injury",
     ...["pain back of", "pain in back of", "pain in the back of", "pain over back of", "pain over the back of", "pain on the back of", "pain at the back of"]     // "pain in the back of the neck" is not back pain
       .flatMap(a => ["neck", "head", "throat", "knee", "thigh", "leg", "calf", "hand", "arm", "ear"].flatMap(b => [`${a} ${b}`, `${a} the ${b}`]))];
 
@@ -484,7 +486,7 @@
           let hit = true;
           for (let j = 0; j <= last && hit; j++) {
             const x = w[i + j], y = k[j];
-            hit = x === y || (j === last && (x === y + "s" || x === y + "es"));
+            hit = x === y || (j === last && (x === y + "s" || (x === y + "es" && /(?:s|x|z|ch|sh|o)$/.test(y))));     // rashes, but not "hives" for HIV
           }
           if (!hit) continue;
           if (denied[i] === "maybe") continue;
@@ -670,6 +672,8 @@
     const found = (complaints || []).map(asFound), byId = new Map(), missing = [], approach = [], own = new Set();
     const miss = m => { if (!missing.includes(m)) missing.push(m); };
     found.forEach(({ id }) => { const p = data.presentations[id]; if (p) phrasesOf(p).forEach(x => own.add(x)); });
+    // pregnant: ticked, or said in the history; for a cause that belongs to pregnancy only, and for what pregnancy makes likelier
+    const carrying = pregnant || (OPD.showPregnancyToggles(pt) && OPD.clueState(text, ["pregnant", "in pregnancy"]) === "yes");     // not "pregnancy": a pregnancy test can be negative
     found.forEach(({ id: pid, days, sites }) => {
       const p = data.presentations[pid];
       if (!p) return miss("presentation/" + pid);
@@ -677,6 +681,7 @@
         const d = data.ddx[x.id];
         if (!d) return miss("ddx/" + x.id);
         if (!OPD.fitsPatient(d.who, pt) || !OPD.fitsPatient(x.who, pt) || (d.toAge != null && pt && pt.ageY != null && pt.ageY > d.toAge)) return;     // toAge: a slipped hip belongs to the growing years
+        if (x.pregnant && !carrying) return;
         let e = byId.get(x.id);
         if (!e) { e = { id: x.id, name: d.name, short: d.short || d.name, page: d.page || null, tag: x.tag || "", clues: [], listed: new Set(), add: 0, first: byId.size }; byId.set(x.id, e); }
         if (x.tag === NOT_TO_MISS) e.tag = x.tag;
@@ -686,7 +691,7 @@
         const elsewhere = sites && sites.length && siteWeight(p, sites, x.id) == null;
         if (days != null && !elsewhere) (x.days || []).forEach(r => { if (inRange(r, days)) e.add += r.add; });
         // people: likelier, or less likely, in men up to 44; counts only what is known of the patient
-        if (pt && !elsewhere) (x.people || []).forEach(r => { if ((!r.who || (!!pt.sex && OPD.fitsPatient(r.who, pt))) && ((r.from == null && r.to == null) || (pt.ageY != null && inRange(r, pt.ageY)))) e.add += r.add; });
+        if (pt && !elsewhere) (x.people || []).forEach(r => { if ((!r.pregnant || carrying) && (!r.who || (!!pt.sex && OPD.fitsPatient(r.who, pt))) && ((r.from == null && r.to == null) || (pt.ageY != null && inRange(r, pt.ageY)))) e.add += r.add; });
         (x.clues || []).forEach(c => { if (!e.clues.some(y => y.text === c.text)) e.clues.push(pregnant && c.pregnant ? { ...c, state: "yes", told: true } : clueWithState(c, days, text)); });
       });
       (p.approach || []).forEach(b => approach.push({ pres: pid, presTitle: p.title, title: b.title, points: b.points || [], sources: b.sources || [] }));
@@ -740,10 +745,12 @@
     // something said or found makes this urgent: do it first
     const says = words => OPD.clueState(text, words) === "yes", sites = found.flatMap(f => f.sites || []);
     // act.words: any of them; act.all: one from every list, at one of act.sites, in a patient of the sex act.sex
+    // act.settled: not when one of these is said and every complaint is 2 weeks old or more ("lives in Laya", breathless for a year)
     // act.only: and only with one of these complaints open, one of these words said, or (pregnant) in a woman marked pregnant
     const allowed = o => (o.complaints || []).some(id => found.some(f => f.id === id)) || (!!o.words && says(o.words)) || (!!o.pregnant && !!ctx.pregnant);
-    const pressing = a => (!a.only || allowed(a.only)) && (says(a.words) || (!!a.all && a.all.every(says) && (!a.sites || a.sites.some(s => sites.includes(s))) && (!a.sex || (!!pt && pt.sex === a.sex))));
-    const urgent = A.ddx.filter(d => d.score > 0 && !d.out && entry(d).act && pressing(entry(d).act)).slice(0, 3), act = urgent.map(d => entry(d).act.text);
+    const pressing = a => (!a.only || allowed(a.only)) && !(a.unless && says(a.unless)) && !(a.settled && says(a.settled) && found.every(f => f.days != null && f.days >= 14)) && (says(a.words) || (!!a.all && a.all.every(says) && (!a.sites || a.sites.some(s => sites.includes(s))) && (!a.sex || (!!pt && pt.sex === a.sex))));
+    // act.unless: not once one of these is said (drooling from pesticide is not epiglottitis); act.sameAs: that cause's line already says it
+    const urgent = A.ddx.filter(d => d.score > 0 && !d.out && entry(d).act && pressing(entry(d).act)).filter((d, i, all) => !all.some(o => o.id === entry(d).act.sameAs)).slice(0, 3), act = urgent.map(d => entry(d).act.text);
     // calm: a reassuring line, left out once something urgent is suspected; unless: left out once one of these words is said
     const quiet = x => !(x.calm && urgent.length) && !(x.unless && says(x.unless));
 
@@ -792,13 +799,14 @@
     // a line for some sites shows while none is named, unless it says named; a line with words waits until one of them is said
     const fits = (x, at) => OPD.fitsPatient(x.who, pt) && (x.minAgeY == null || !pt || pt.ageY == null || pt.ageY >= x.minAgeY) && (!x.sites || (at.length ? x.sites.some(s => at.includes(s)) : !x.named)) && (!x.words || x.pregnant || says(x.words)) &&
       (!x.untested || (OPD.showPregnancyToggles(pt) && !ctx.pregnant && OPD.testResult(text, x.untested) == null));
+    const known = id => !!(data.tests[id] || {}).known && says(data.tests[id].known);     // no HIV test for someone on HIV medicines
     const inTime = (x, days) => (x.from == null || (days != null && days >= x.from)) && (x.to == null || days == null || days <= x.to);
-    const steps = found.flatMap(f => (data.presentations[f.id].do || []).filter(x => inTime(x, f.days) && quiet(x) &&
-      (!x.pregnant || (OPD.showPregnancyToggles(pt) && (ctx.pregnant || OPD.clueState(text, x.words) === "yes"))) && fits(x, f.sites || []) && !urgent.some(d => d.id === x.notWith) && !(x.notBeside || []).some(id => found.some(o => o.id === id))).map(x => ({ t: x.test && !here(x.test) ? x.away : x.text, lead: !!x.lead })));
+    const steps = found.flatMap(f => (data.presentations[f.id].do || []).filter(x => inTime(x, f.days) && quiet(x) && !known(x.test) &&
+      (!x.pregnant || (OPD.showPregnancyToggles(pt) && (ctx.pregnant || OPD.clueState(text, x.words) === "yes"))) && fits(x, f.sites || []) && !urgent.some(d => [].concat(x.notWith || []).includes(d.id)) && !(x.notBeside || []).some(id => found.some(o => o.id === id))).map(x => ({ t: x.test && !here(x.test) ? x.away : x.text, lead: !!x.lead })));
     // tests worth naming: for the causes that are likely enough, or pointed to. needs: only once one of these words is said ("fever")
     // testsFrom: how likely a cause must be before its tests are named (no tests for an ordinary upset stomach); 1 where nothing is said
     const bar = Math.min(...found.map(f => ((data.presentations[f.id].testsFrom || []).find(r => inRange(r, f.days == null ? 0 : f.days)) || { score: 1 }).score));
-    const wanted = OPD.splitDdx(A.ddx).top.filter(d => d.score >= bar || (d.lit && !d.young)).flatMap(d => (entry(d).first || []).filter(x => data.tests[x.test] && here(x.test) && (!x.needs || says(x.needs)))
+    const wanted = OPD.splitDdx(A.ddx).top.filter(d => d.score >= bar || (d.lit && !d.young)).flatMap(d => (entry(d).first || []).filter(x => data.tests[x.test] && here(x.test) && (!x.needs || says(x.needs)) && !known(x.test))
       .map(x => [data.tests[x.test].short, x.when])).filter(([t]) => ![...act, ...steps.map(x => x.t)].some(s => s.toLowerCase().includes(t.toLowerCase())));
     // each test once, with what it is for; no reason given when one of the causes needs none
     const tests = uniq(wanted.map(([t]) => t)).map(t => { const why = wanted.filter(x => x[0] === t).map(x => x[1]); return t + (why.every(Boolean) ? ` (${uniq(why).join("; ")})` : ""); }).slice(0, 7);
@@ -807,7 +815,7 @@
     const meant = o => !o || (o.complaints || []).some(id => found.some(f => f.id === id)) || (o.sites || []).some(s => sites.includes(s));
     const avoid = uniq([...lead.map(d => (meant(entry(d).avoidOnly) ? entry(d).avoid : null)),
       ...found.flatMap(f => [].concat(data.presentations[f.id].avoid || []).filter(x => typeof x === "string" || (inTime(x, f.days) && quiet(x) && fits(x, f.sites || []))).map(x => x.text || x))]).slice(0, 4);
-    return { course, likely, miss: danger.slice(0, 6), more: danger.slice(6), ask: asked.map(c => c.text), look, act, do: uniq([...steps.filter(x => x.lead).map(x => x.t), ...tests, ...steps.map(x => x.t)]).filter((t, i, all) => !all.some(o => o.startsWith(t + ","))), avoid };     // lead: before the tests (the ECG in chest pain)
+    return { course, likely, miss: danger.slice(0, 6), more: danger.slice(6), ask: asked.map(c => c.text), look, act, do: uniq([...steps.filter(x => x.lead).map(x => x.t), ...tests, ...steps.map(x => x.t)]).filter((t, i, all) => !all.some(o => o.startsWith(t + ",") || o.startsWith(t + " with "))), avoid };     // lead: before the tests (the ECG in chest pain)
   };
 
   /* ---------- examination: one row per system, in a fixed order ---------- */
