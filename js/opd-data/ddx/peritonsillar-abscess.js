@@ -106,7 +106,7 @@ OPD_DATA.add("ddx", {
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Quinsy: first dose of IV benzylpenicillin with metronidazole, and refer for drainage",
+   "text": "Quinsy: first dose of IV antibiotics (see Treatment), and refer for drainage",
    "words": ["trismus", "cannot open", "can t open", "unable to open"]
   }
  }

@@ -73,7 +73,7 @@ OPD_DATA.add("ddx", {
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Possible meningitis: ceftriaxone 2 g IV now, check the RBS and a malaria RDT, and refer",
+   "text": "Possible meningitis: first antibiotic dose now (see Treatment), check the RBS and a malaria RDT, and refer",
    "words": [
     "neck stiffness",
     "stiff neck",

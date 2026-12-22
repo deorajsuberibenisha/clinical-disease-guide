@@ -109,8 +109,8 @@
   };
   OPD.isChild = pt => !!pt && pt.ageM != null && pt.ageM < 156;
 
-  OPD.patientLine = (pt, consult) => {
-    if (!pt) return "";
+  OPD.patientLine = (known, consult) => {
+    const pt = known || {};
     const age = pt.ageM != null ? (pt.ageM < 24 ? pt.ageM + " mo" : Math.floor(pt.ageM / 12) + " y") : pt.ageY != null ? pt.ageY + " y" : "";
     const sex = pt.sex === "m" ? "M" : pt.sex === "f" ? "F" : "";
     const parts = [[age, sex].filter(Boolean).join(" "), pt.wt != null ? pt.wt + " kg" : ""];
@@ -182,8 +182,8 @@
   // these say nothing themselves, so they do not use up a denial: "no history of contact with TB"
   const FILL = new Set(["history", "of", "any", "known", "significant", "obvious", "evidence", "sign", "signs"]);
   const SEEN = new Set(["present", "seen", "there", "found", "noted", "palpable", "felt", "elicited", "visible"]);
-  // a list without "or" is read as denied only when nothing in it says otherwise
-  const PRESENT = new Set(["present", "positive", "severe", "marked", "worse", "since", "now", "started", "developed", "also", "complains", "feels"]);
+  // words that say a part of a list is there, whatever stood before it
+  const PRESENT = new Set(["present", "positive", "severe", "marked", "worse", "since", "now", "started", "developed", "also", "complains", "feels", "once", "twice", "after", "for", "on"]);
 
   // the ways of writing no, with and history that the splitting into words would lose
   const tidy = s => String(s ?? "")
@@ -208,17 +208,18 @@
     });
   }
   // parts: the word lists of one sentence. Returns the same shape, true where the word is denied.
-  // loose: in a history "no vomiting, photophobia, neck stiffness" is a denied list; among complaints it may not be.
+  // loose: in a history "no vomiting, photophobia, neck stiffness" is probably a denied list, but "no fever, headache,
+  // neck stiffness" is not: such parts are "maybe", which counts neither way, so the question stays open.
   function deniedMask(parts, loose) {
-    const mask = parts.map(deniedIn), bare = w => w.length <= 3 && !w.some(x => PRESENT.has(x));
+    const mask = parts.map(deniedIn), bare = w => w.length <= 3 && !w.some(x => PRESENT.has(x) || /...ed$/.test(x));
     const opensList = w => w.some((x, i) => NEG.has(x) && !STILL.has(w[i + 1]) && (x !== "not" || ["had", "have", "having", "any"].includes(w[i + 1])));
     parts.forEach((w, i) => {
       if (!opensList(w)) return;
       for (let j = i + 1; j < parts.length; j++) {
         if (parts[j].some(x => NEG.has(x) || HAS.has(x) || x === "with" || /^\d/.test(x))) return;
-        const list = parts[j].some(x => OR.has(x)) || (loose && j === parts.length - 1 && j > i + 1 && parts.slice(i + 1).every(bare));
-        if (!list) continue;
-        for (let k = i + 1; k <= j; k++) mask[k] = mask[k].map(() => true);
+        const list = parts[j].some(x => OR.has(x)), maybe = !list && loose && j === parts.length - 1 && j > i + 1 && parts.slice(i + 1).every(bare);
+        if (!list && !maybe) continue;
+        for (let k = i + 1; k <= j; k++) mask[k] = mask[k].map(() => (list ? true : "maybe"));
         return;
       }
     });
@@ -426,6 +427,7 @@
             hit = x === y || (j === last && (x === y + "s" || x === y + "es"));
           }
           if (!hit) continue;
+          if (denied[i] === "maybe") continue;
           // "non" negates only the word right after it: "non-smoker" is negated, "non-blanching rash" is still a rash
           if (denied[i] || w[i - 1] === "non" || deniedAfter(w, i + last + 1)) sawNeg = true;
           else return "yes";

@@ -21,6 +21,7 @@
   const STEPS = [["history", "History"], ["approach", "Approach"], ["ddx", "Differentials"], ["exam", "Examination"], ["ix", "Investigations"], ["rx", "Treatment"]];
   const NKDA = "No known drug allergies";
 
+  const ANCHORS = !!(window.CSS && CSS.supports && CSS.supports("overflow-anchor", "auto"));
   let live = null;          // the screen mounted last: the Patient panel listener acts on it
   let ptListening = false;  // that listener is attached once per page load
 
@@ -123,7 +124,7 @@
     }
     sizes.querySelectorAll("[data-opd-size]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.opdSize === size)));
     let line = OPD.patientLine(pt, c);
-    if (line && pt.crcl != null) line += ` · CrCl ${pt.crcl} mL/min`;
+    if (pt && line && pt.crcl != null) line += ` · CrCl ${pt.crcl} mL/min`;
     if (S.ptStale) line += (line ? " · previous patient: " : "Previous patient: ") + (OPD.patientLine(S.ptStale) || S.stale.join(", "));
     R.querySelector("[data-opd-patient]").textContent = line || "Set patient";
     R.querySelector("[data-opd-pt-check]").hidden = !S.ptStale;
@@ -399,7 +400,8 @@
     const R = S.root, n = S.consult.note, lines = n.text.split("\n").filter(l => l.trim()).length;
     R.querySelector("[data-opd-rebuild]").hidden = n.text === OPD.noteText(n.prev);
     const say = (sel, t) => { const el = R.querySelector(sel); el.hidden = !t; if (el.textContent !== t) el.textContent = t; };
-    const list = a => a.map(x => (x.why ? `${x.name} (${x.why.replace(/\.$/, "")})` : x.name)).join("; "), kept = n.kept || [];
+    const why = x => String(x.why || "").replace(/\.$/, ""), named = x => why(x).toLowerCase().startsWith(x.name.split(" ")[0].toLowerCase());
+    const list = a => a.map(x => (!why(x) ? x.name : named(x) ? why(x) : `${x.name} (${why(x)})`)).join("; "), kept = n.kept || [];
     const bad = OPD.noteWarnings(n.text, n.prev, S.bad), out = n.prev.filter(b => b.s === "rx" && b.off && b.was === "out");
     say("[data-opd-notebad]", bad.length ? `Not suitable for this patient, but still in the note: ${list(bad)}. Change that line, or check the patient's details.` : "");
     say("[data-opd-noteout]", out.length ? `Taken out of the note: ${list(out)}.` : "");
@@ -470,7 +472,10 @@
     else return;
     if (t.matches("textarea")) grow(t);
     save(S);
+    const y = t.getBoundingClientRect().top;
     paint(S);
+    // the box being typed in stays put when a card above it grows; other browsers than Safari do this themselves
+    if (!ANCHORS) window.scrollBy({ top: t.getBoundingClientRect().top - y, behavior: "instant" });
   }
 
   function onClick(S, e) {

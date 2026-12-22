@@ -94,7 +94,7 @@ OPD_DATA.add("ddx", {
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Acute glaucoma: acetazolamide and timolol drops if stocked, eye team today",
+   "text": "Acute glaucoma: lower the pressure now (see Treatment), eye team today",
    "words": ["haloes", "halos"]
   }
  }

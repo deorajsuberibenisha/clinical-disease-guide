@@ -81,7 +81,7 @@ OPD_DATA.add("ddx", {
   "first": [],
   "avoid": null,
   "act": {
-   "text": "If giant cell arteritis is likely: prednisolone today, before the results, and refer within 24 hours",
+   "text": "If giant cell arteritis is likely: start the steroid today (see Treatment), before the results, and refer within 24 hours",
    "words": ["jaw claudication", "tender temple", "tender scalp"]
   },
   "fromAge": 50
