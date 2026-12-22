@@ -160,7 +160,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
   "short": "Kidney stone",
-  "weights": {"abdominal-pain": 2.2, "urine-symptoms": 1.5},
+  "weights": {"abdominal-pain": 2.2, "urine-symptoms": 1.5, "back-pain": 1.4},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Tender loin, soft abdomen"},

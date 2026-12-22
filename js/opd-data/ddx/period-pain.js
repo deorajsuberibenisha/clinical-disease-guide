@@ -96,7 +96,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025", "murtagh-ch94"],
   "short": "Period pain or endometriosis",
-  "weights": {"abdominal-pain": 1},
+  "weights": {"abdominal-pain": 1, "back-pain": 0.9},
   "signs": [],
   "look": [],
   "first": [],

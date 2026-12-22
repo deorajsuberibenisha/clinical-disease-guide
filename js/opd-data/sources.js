@@ -75,5 +75,6 @@ OPD_DATA.add("sources", {
  "cdc-sti2021": {
   "cite": "Centers for Disease Control and Prevention. Sexually Transmitted Infections Treatment Guidelines, 2021: Epididymitis.",
   "url": "https://www.cdc.gov/std/treatment-guidelines/epididymitis.htm"
- }
+ },
+ "murtagh-ch27": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 27: Back pain."}
 });

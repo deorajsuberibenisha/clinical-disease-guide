@@ -334,6 +334,11 @@ def check(root):
             who(f"{w} do line", r)
             if r.get("named") and not r.get("sites"):
                 err(f"{w}: do line: named needs sites")
+        for r in [x for part in ("course", "do", "avoid") if isinstance(p.get(part), list) for x in p[part] if isinstance(x, dict)]:
+            if r.get("unless") is not None and not words(r["unless"]):
+                err(f"{w}: unless must be words")
+            if r.get("calm") not in (None, True):
+                err(f"{w}: calm is true or left out")
         for r in p.get("testsFrom") or []:
             if not day_range(r) or not number(r.get("score")):
                 err(f"{w}: testsFrom lines need from and/or to (days), and a score")

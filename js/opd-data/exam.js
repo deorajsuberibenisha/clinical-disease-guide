@@ -183,5 +183,19 @@ OPD_DATA.add("exam", {
   "normal": "No discharge, sores or redness; foreskin goes back easily; opening not narrow",
   "placeholder": "e.g. thick yellow discharge on milking the urethra; two shallow ulcers; tight foreskin",
   "system": "abdomen"
+ },
+ "back": {
+  "label": "Back and spine",
+  "order": 74,
+  "normal": "No hump, swelling or bruise; spine not tender when tapped; bends forward and back freely; hips and sacroiliac joints not painful",
+  "placeholder": "e.g. tender over T10 with a small hump; muscle spasm on the left; bending forward limited",
+  "system": "msk"
+ },
+ "leg-nerves": {
+  "label": "Leg raise and leg nerves",
+  "order": 71,
+  "normal": "Straight leg raise free on both sides; walks on heels and toes; knee and ankle jerks equal; feels touch in the feet and between the legs",
+  "placeholder": "e.g. leg raise 40° on the left; big toe weak going up; ankle jerk absent; numb between the legs",
+  "system": "cns"
  }
 });

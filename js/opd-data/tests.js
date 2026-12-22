@@ -401,5 +401,77 @@ OPD_DATA.add("tests", {
   "note": "At JDWNRH and the regional referral hospitals (this guide's haematuria chapter): check locally.",
   "sources": ["guide"],
   "short": "Cystoscopy"
+ },
+ "xray-spine": {
+  "name": "X-ray of the spine, front and side",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.1 (X-ray services)",
+  "note": "A normal film does not exclude TB, infection, cancer or pressure on the cord. Not in pregnancy unless it changes what is done today.",
+  "sources": ["hss2019", "guide"],
+  "short": "Spine X-ray"
+ },
+ "xray-pelvis": {
+  "name": "X-ray of the pelvis (sacroiliac joints)",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.1 (X-ray services)",
+  "note": "Normal for the first years of ankylosing spondylitis.",
+  "sources": ["hss2019", "guide"],
+  "short": "Pelvis X-ray"
+ },
+ "mri-spine": {
+  "name": "MRI of the spine",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": false, "NRH": true},
+  "where": "HSS 2019, General services, row 18.6 (MRI plain and contrast)",
+  "note": "JDWNRH only. CT at a regional referral hospital if MRI cannot be reached.",
+  "sources": ["hss2019", "guide"],
+  "short": "MRI spine"
+ },
+ "ct-aorta": {
+  "name": "CT angiogram of the aorta",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.5 (CT plain and contrast)",
+  "note": "HSS 2019 does not name angiography: ring before sending.",
+  "sources": ["hss2019", "guide"],
+  "short": "CT angiogram"
+ },
+ "calcium": {
+  "name": "Calcium, phosphate and ALP",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": null},
+  "where": "HSS 2019, Clinical laboratory services, row 2.1",
+  "note": "The JDWNRH cell is blank in HSS 2019: check locally.",
+  "sources": ["hss2019"],
+  "short": "Calcium and ALP"
+ },
+ "brucella-serology": {
+  "name": "Brucella serology",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "Send serum to RCDC (this guide's brucellosis chapter).",
+  "sources": ["zoonoses2025", "guide"],
+  "short": "Brucella serology"
+ },
+ "hla-b27": {
+  "name": "HLA-B27",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "Not needed to start treatment. Check with JDWNRH.",
+  "sources": ["guide"],
+  "short": "HLA-B27"
+ },
+ "protein-electrophoresis": {
+  "name": "Protein electrophoresis (blood and urine)",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "Check with JDWNRH.",
+  "sources": ["guide"],
+  "short": "Protein electrophoresis"
+ },
+ "dxa": {
+  "name": "DXA scan (bone density)",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "At JDWNRH (this guide's osteoporosis chapter): check first.",
+  "sources": ["guide"],
+  "short": "DXA scan"
  }
 });

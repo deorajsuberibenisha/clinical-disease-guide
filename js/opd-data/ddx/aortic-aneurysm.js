@@ -81,7 +81,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch24"],
   "short": "Aortic aneurysm",
-  "weights": {"abdominal-pain": 0.5},
+  "weights": {"abdominal-pain": 0.5, "back-pain": 0.5},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Pulsating mass above the navel"},
@@ -91,6 +91,13 @@ OPD_DATA.add("ddx", {
    {"test": "ultrasound-abdomen", "when": null}
   ],
   "avoid": null,
+  "act": {
+   "text": "Possible leaking aneurysm: two IV lines, blood group and cross-match, keep the systolic BP near 90, surgeon now",
+   "words": ["pulsatile mass", "pulsating mass", "pulsatile abdominal mass", "known aneurysm"],
+   "only": {
+    "complaints": ["back-pain"]
+   }
+  },
   "fromAge": 50,
   "ageUp": {"from": 60, "add": 0.6}
  }

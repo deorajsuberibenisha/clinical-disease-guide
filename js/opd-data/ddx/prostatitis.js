@@ -147,7 +147,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer for an antibiotic that reaches the prostate and suits this patient. Feel the prostate gently, once; do not massage it.",
   "sources": ["guide", "murtagh-ch105"],
   "short": "Prostatitis",
-  "weights": {"urine-symptoms": 1.4, "fever": 1.6, "abdominal-pain": 0.5},
+  "weights": {"urine-symptoms": 1.4, "fever": 1.6, "abdominal-pain": 0.5, "back-pain": 0.3},
   "signs": ["tender prostate", "prostate tender", "boggy prostate", "pain in the perineum", "perineal pain"],
   "look": [
    {"sys": "abdomen", "text": "Prostate tender, hot (one gentle examination)"}
