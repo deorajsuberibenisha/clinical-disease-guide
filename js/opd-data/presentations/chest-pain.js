@@ -2196,7 +2196,7 @@ OPD_DATA.add("presentations", {
      {"id": "pneumothorax", "weight": 1.5},
      {"id": "pericarditis", "weight": 1.2},
      {"id": "pulmonary-tb", "weight": 1.2},
-     {"id": "heart-attack", "weight": 0.9},
+     {"id": "heart-attack", "weight": 1},
      {"id": "viral-uri-bronchitis", "weight": 0.8},
      {"id": "chest-injury", "weight": 0.7},
      {"id": "lung-cancer", "weight": 0.5},
@@ -2775,7 +2775,7 @@ OPD_DATA.add("presentations", {
    {
     "from": 0,
     "sites": ["breast"],
-    "text": "both breasts before the period is common and is not cancer; any lump needs tests within 2 weeks"
+    "text": "both breasts before the period is common and is not cancer; hot and red while breastfeeding is mastitis: keep feeding; any lump needs tests within 2 weeks"
    },
    {
     "from": 0,
