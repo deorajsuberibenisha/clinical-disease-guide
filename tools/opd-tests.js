@@ -724,6 +724,17 @@ test("content: IV ceftriaxone for the abdomen says to keep it out of the Ringer'
 test("safety: the line shown when no first-line medicine fits never names a medicine that may be hidden for this patient", () => { const meds = ["amoxicillin", "ampicillin", "trimoxazole", "gentamicin", "doxycycline", "diclofenac", "ibuprofen", "ciprofloxacin", "metronidazole", "ceftriaxone"];
   AP.ddx.map(d => [d.id, String(D.ddx[d.id].noFirstLineVerdict || "").toLowerCase()]).forEach(([id, t]) => eq([id, meds.filter(k => t.includes(k))], [id, []])); });
 
+test("abdominal pain is read however the place is written", () => { const site = t => { const f = OPD.readComplaints(t, "", D).found.find(y => y.id === "abdominal-pain"); return f ? f.sites.join() : "not read"; };
+  eq(["pain all over the abdomen", "pain all over abdomen 2d", "pain lower abdomen", "pain upper abdomen", "pain in the right side of abdomen", "pain right side of the abdomen", "pain stomach", "pain belly", "pain in epigastrium", "epigastric discomfort", "burning epigastrium",
+    "pain in right iliac fossa", "pain in RIF", "pain at RIF", "pain in left flank", "pain in pelvis", "gas pain", "acute abdomen", "abdomen paining", "paining in stomach"].map(t => [t, site(t) === "not read"]).filter(y => y[1]), []);
+  eq([site("pain in RIF"), site("pain all over the abdomen"), site("pain in epigastrium")], [site("RIF pain"), "navel", "upper"]);
+  eq(["chest pain", "pain in the right leg", "pain all over the body", "pain in the left side of the chest", "pain in the throat"].map(site), Array(5).fill("not read")); });
+test("Bhutan: enteric fever leads fever with abdominal pain from day 4; TB leads long pain with weight loss and night sweats", () => { const top = (cc, x) => OPD.assemble(OPD.readComplaints(cc, x || "", D).found, D, cc + "\n" + (x || ""), { ageY: 35, ageM: 420, sex: "m" }, {}).ddx.map(d => d.short);
+  eq(top("abdominal pain 5d, fever 5d")[0], "Enteric fever"); eq(top("abdominal pain x 2 months", "weight loss, night sweats")[0], "Abdominal TB"); ok(top("abdominal pain 5d").indexOf("Enteric fever") > 2); ok(top("abdominal pain x 2 months")[0] !== "Abdominal TB"); });
+
+test("complaints: the list of phrases is kept, and made again when a complaint is added or the planned list differs", () => { const pr = { a: { title: "Alpha pain" } }; const r = (t, pl) => { const o = OPD.parseComplaints(t, pr, pl); return [o.found.map(f => f.id), o.planned]; };
+  eq(r("alpha pain, beta pain", {}), [["a"], []]); pr.b = { title: "Beta pain" }; eq(r("alpha pain, beta pain", {}), [["a", "b"], []]); eq(r("gamma pain", { Gamma: ["gamma pain"] }), [[], ["Gamma"]]); eq(r("gamma pain", {}), [[], []]); });
+
 /* ---------- runner ---------- */
 addEventListener("DOMContentLoaded", async () => {
   let passed = 0;

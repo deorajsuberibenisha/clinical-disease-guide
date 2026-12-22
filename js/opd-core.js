@@ -344,6 +344,17 @@
     return list.sort((a, b) => b.words.length - a.words.length);
   }
 
+  // built once for the same content: it is read on every keystroke, also on slow phones
+  const phraseLists = new WeakMap();
+  function phrasesOnce(presentations, planned) {
+    if (!presentations) return phraseList(presentations, planned);
+    const n = Object.keys(presentations).length, had = phraseLists.get(presentations);
+    if (had && had.planned === planned && had.n === n) return had.list;
+    const list = phraseList(presentations, planned);
+    phraseLists.set(presentations, { planned, n, list });
+    return list;
+  }
+
   function phraseAt(w, i, list) {
     const same = (x, y, last) => x === y || (last && y.length > 3 && (x === y + "s" || x === y + "es"));   // "has" is not two HAs
     const exact = list.find(p => p.words.every((y, j) => same(w[i + j], y, j === p.words.length - 1)));
@@ -355,7 +366,7 @@
   /* {found: [{id, title, status, days}], planned: [title]} in the order written. A duration belongs to the complaints
      before it that have none yet ("fever and cough for 3 days"), or to those after it ("5 days fever, 2 days cough"). */
   OPD.parseComplaints = (text, presentations, planned = OPD.PLANNED) => {
-    const list = phraseList(presentations, planned), found = [], later = [];
+    const list = phrasesOnce(presentations, planned), found = [], later = [];
     sentencesOf(text).forEach(parts => {
       const mask = deniedMask(parts), ev = [];
       parts.forEach((w, pi) => {

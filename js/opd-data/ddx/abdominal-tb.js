@@ -60,7 +60,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "TB medicines come through the national TB programme, not from here. Send sputum for Xpert if there is a cough, test for HIV, and refer for fluid or tissue tests: the usual course is 6 months (this guide's TB chapter).",
   "sources": ["tb2024", "guide", "murtagh-ch24"],
   "short": "Abdominal TB",
-  "weights": {"abdominal-pain": 1, "fever": 1},
+  "weights": {"abdominal-pain": 1, "fever": 2},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Ascites, doughy feel, a mass on the right"},
