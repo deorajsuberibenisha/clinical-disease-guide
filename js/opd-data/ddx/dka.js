@@ -1,0 +1,61 @@
+OPD_DATA.add("ddx", {
+ "dka": {
+  "name": "Diabetic ketoacidosis (DKA)",
+  "page": "dka-adult",
+  "ask": [
+   "Known diabetes, or weeks of thirst, passing much urine and weight loss?",
+   "Missed insulin, or an infection?",
+   "Vomiting, deep fast breathing, sleepy?"
+  ],
+  "exam": ["general", "abdomen", "chest", "cns"],
+  "tests": [
+   {
+    "test": "rbs",
+    "supports": "Usually 200 mg/dL or more",
+    "against": "A normal glucose makes it very unlikely, except on an SGLT2 inhibitor"
+   },
+   {"test": "urine-ketones", "supports": "Moderate or large", "against": "No ketones"},
+   {"test": "rft", "supports": "Potassium, before any insulin", "against": ""}
+  ],
+  "treatment": [
+   {
+    "formulary": "SODIUM CHLORIDE",
+    "formulation": "Sodium chloride 0.9% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "20 mL/kg IV, then maintenance, and refer (STG 2024)", "calc": null},
+    "note": "Less, and slower, if old or with heart or kidney failure. No insulin until the potassium is known. The abdominal pain should settle as the DKA does; if not, look for a surgical cause.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "neml2025", "guide"]
+   },
+   {
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "20 mL/kg IV, then maintenance", "calc": null},
+    "note": "If saline is not at hand.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": null,
+  "sources": ["stg2024", "guide", "murtagh-ch24"],
+  "short": "DKA",
+  "weights": {"abdominal-pain": 0.8},
+  "signs": ["deep breathing", "kussmaul", "fruity breath", "acidotic breathing"],
+  "look": [
+   {"sys": "resp", "text": "Deep, fast breathing"},
+   {"sys": "general", "text": "Dry, drowsy"}
+  ],
+  "first": [
+   {"test": "rbs", "when": null},
+   {"test": "urine-ketones", "when": null}
+  ],
+  "avoid": null
+ }
+});

@@ -48,5 +48,9 @@ OPD_DATA.add("sources", {
   "cite": "Ministry of Health, Bhutan. Integrated National Guidelines for Management of Tuberculosis, 2024 (as cited in this guide's TB chapter)."
  },
  "murtagh-ch61": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 61: Sore throat."},
- "murtagh-ch45": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 45: Headache."}
+ "murtagh-ch45": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 45: Headache."},
+ "murtagh-ch24": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 24: Abdominal pain."},
+ "murtagh-ch94": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 94: Lower abdominal and pelvic pain in women."
+ }
 });

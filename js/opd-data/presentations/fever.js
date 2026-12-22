@@ -246,7 +246,7 @@ OPD_DATA.add("presentations", {
     ]
    }
   ],
-  "extraExam": ["general", "mouth-ears", "chest", "heart", "abdomen"],
+  "extraExam": ["general", "mouth-ears", "chest", "heart", "abdomen", "loin"],
   "approach": [
    {
     "title": "How long has the fever lasted?",

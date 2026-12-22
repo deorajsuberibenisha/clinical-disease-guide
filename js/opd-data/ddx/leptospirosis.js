@@ -101,7 +101,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "zoonoses2025", "guide", "murtagh-ch19"],
   "short": "Leptospirosis",
-  "weights": {"fever": 2, "headache": 1},
+  "weights": {"fever": 2, "headache": 1, "abdominal-pain": 1},
   "signs": [],
   "look": [
    {"sys": "eyes", "text": "Red eyes without discharge, jaundice"},

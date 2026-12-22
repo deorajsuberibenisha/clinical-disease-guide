@@ -182,5 +182,101 @@ OPD_DATA.add("tests", {
   "note": "Measured by the eye team. Without a tonometer, an eye in an acute attack feels stony hard through the closed lid (STG 2024).",
   "sources": ["hss2019", "stg2024"],
   "short": "Eye pressure"
+ },
+ "pregnancy-test": {
+  "name": "Urine pregnancy test (rapid)",
+  "levels": {"PHC": true, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 10.3",
+  "note": "A positive test with pain or bleeding is an ectopic pregnancy until an ultrasound shows a pregnancy in the womb.",
+  "sources": ["hss2019", "guide"],
+  "short": "Pregnancy test"
+ },
+ "stool-re": {
+  "name": "Stool routine examination (ova, cysts, blood, pus cells)",
+  "levels": {"PHC": true, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 10.1",
+  "note": "",
+  "sources": ["hss2019"],
+  "short": "Stool RE"
+ },
+ "stool-occult-blood": {
+  "name": "Stool occult blood",
+  "levels": {"PHC": true, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 1.1",
+  "note": "",
+  "sources": ["hss2019"],
+  "short": "Stool occult blood"
+ },
+ "ultrasound-abdomen": {
+  "name": "Ultrasound of the abdomen and pelvis",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.2 (ultrasound services)",
+  "note": "Depends on a trained person being there: check locally.",
+  "sources": ["hss2019"],
+  "short": "Ultrasound abdomen"
+ },
+ "xray-abdomen": {
+  "name": "Abdominal X-ray, erect and supine",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.1 (X-ray services)",
+  "note": "",
+  "sources": ["hss2019"],
+  "short": "Abdominal X-ray"
+ },
+ "amylase-lipase": {
+  "name": "Serum amylase or lipase",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.10",
+  "note": "Lipase is preferred.",
+  "sources": ["hss2019", "guide"],
+  "short": "Amylase or lipase"
+ },
+ "troponin": {
+  "name": "Troponin",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.7",
+  "note": "Do not wait for it when the ECG shows a heart attack.",
+  "sources": ["hss2019", "guide"],
+  "short": "Troponin"
+ },
+ "ct-abdomen": {
+  "name": "CT scan of the abdomen",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.5 (CT plain and contrast)",
+  "note": "Some district hospitals now have CT (this guide's stroke chapter): check locally.",
+  "sources": ["hss2019", "guide"],
+  "short": "CT abdomen"
+ },
+ "h-pylori-stool": {
+  "name": "H. pylori stool antigen",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "STG 2024 asks for it (4.1.2, 4.1.3), but no HSS row names it: check locally. Omeprazole in the last 2 weeks, or an antibiotic in the last 4, can make it falsely negative.",
+  "sources": ["stg2024", "guide"],
+  "short": "H. pylori stool antigen"
+ },
+ "endoscopy": {
+  "name": "Upper GI endoscopy, with a rapid urease test for H. pylori",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.19 (rapid urease test)",
+  "note": "The national screening programme also offers H. pylori testing and endoscopy from age 40 through district hospitals (this guide's stomach cancer chapter).",
+  "sources": ["hss2019", "guide"],
+  "short": "Endoscopy"
+ },
+ "hbsag": {
+  "name": "HBsAg (rapid)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Public health laboratory services, row 3.5",
+  "note": "",
+  "sources": ["hss2019"],
+  "short": "HBsAg"
+ },
+ "inr": {
+  "name": "Prothrombin time (INR)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 3.2",
+  "note": "",
+  "sources": ["hss2019"],
+  "short": "PT/INR"
  }
 });

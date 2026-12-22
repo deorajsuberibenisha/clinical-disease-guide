@@ -58,8 +58,8 @@ OPD_DATA.add("exam", {
  "abdomen": {
   "label": "Abdomen",
   "order": 60,
-  "normal": "Soft, non-tender, no hepatomegaly or splenomegaly, no renal angle tenderness",
-  "placeholder": "e.g. liver 3 cm, tender; spleen tip palpable",
+  "normal": "Soft, non-tender, no guarding, no mass, no hepatomegaly or splenomegaly, bowel sounds heard",
+  "placeholder": "e.g. tender at McBurney's point with guarding; Murphy positive; liver 3 cm; distended; mass",
   "system": "abdomen"
  },
  "cns": {
@@ -131,5 +131,42 @@ OPD_DATA.add("exam", {
   "normal": "No joint swelling or tenderness, moves all limbs fully",
   "placeholder": "e.g. right knee swollen, warm and tender",
   "system": "msk"
+ },
+ "hernia-scars": {
+  "label": "Hernia sites and scars",
+  "order": 61,
+  "normal": "No lump at the groins, navel or scars, lying and standing; no surgical scars",
+  "placeholder": "e.g. tender right groin lump that does not go back; midline scar",
+  "system": "abdomen"
+ },
+ "loin": {
+  "label": "Loins",
+  "order": 62,
+  "normal": "No renal angle tenderness, no loin mass",
+  "placeholder": "e.g. right renal angle tender",
+  "system": "abdomen"
+ },
+ "testes": {
+  "label": "Testes",
+  "order": 63,
+  "who": "m",
+  "normal": "Both testes normal in position and size, not tender; no scrotal swelling",
+  "placeholder": "e.g. left testis high, swollen and very tender",
+  "system": "abdomen"
+ },
+ "rectal": {
+  "label": "Rectal examination",
+  "order": 64,
+  "normal": "No tenderness or mass; normal stool on the glove, no blood or black stool",
+  "placeholder": "e.g. black stool; hard impacted stool; tender on the right; empty rectum",
+  "system": "abdomen"
+ },
+ "pelvic": {
+  "label": "Pelvic examination",
+  "order": 65,
+  "who": "f",
+  "normal": "No cervical motion tenderness, no adnexal tenderness or mass, no discharge or bleeding",
+  "placeholder": "e.g. cervical motion tenderness, right adnexal tenderness, purulent discharge",
+  "system": "abdomen"
  }
 });

@@ -1,0 +1,179 @@
+OPD_DATA.add("ddx", {
+ "bowel-obstruction": {
+  "name": "Bowel obstruction (hernia, adhesions, volvulus)",
+  "page": "bowel-obstruction-adult",
+  "ask": [
+   "Cramps that come and go, with vomiting and a swollen belly?",
+   "Last stool, and last flatus?",
+   "An operation before, or a groin lump that no longer goes back?",
+   "Older man with sudden great distension? Think of sigmoid volvulus.",
+   "Now a constant pain, fever or tenderness? The bowel may be dying."
+  ],
+  "exam": ["general", "abdomen", "hernia-scars", "rectal"],
+  "tests": [
+   {
+    "test": "xray-abdomen",
+    "supports": "Wide loops with fluid levels; one huge bent loop in sigmoid volvulus",
+    "against": "A normal film early does not exclude it"
+   },
+   {"test": "rft", "supports": "Low potassium, kidney injury", "against": ""},
+   {"test": "cbc", "supports": "A high WBC suggests dying bowel", "against": ""},
+   {"test": "ultrasound-abdomen", "supports": "Wide moving loops, a hernia, worms", "against": ""},
+   {"test": "ct-abdomen", "supports": "Shows the level, the cause and the blood supply", "against": ""}
+  ],
+  "treatment": [
+   {
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "500 mL at a time, fast, if in shock; then replace what the tube drains, and what they need for the day",
+     "calc": null
+    },
+    "note": "Nil by mouth, a nasogastric tube on free drainage, a urinary catheter, correct the potassium, and a surgeon now (this guide's bowel obstruction chapter).",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "2.5 to 5 mg IV slowly, repeated every 5 to 15 minutes until comfortable", "calc": null},
+    "note": "For severe pain, while arranging the transfer.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+     }
+    ],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "formulary": "AMPICILLIN",
+    "formulation": "Ampicillin 500mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "severe",
+    "dose": {"text": "1 g (2 vials of 500 mg) IV 6-hourly", "calc": null},
+    "note": "If there is fever, tenderness or shock: with metronidazole (STG 2024 for the acute abdomen).",
+    "link": "#/drug/ampicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "NEMF: CrCl 10 to 50, every 6 to 12 hours; under 10, every 12 to 24 hours."
+     }
+    ],
+    "sources": ["stg2024", "neml2025"]
+   },
+   {
+    "formulary": "METRONIDAZOLE",
+    "formulation": "Metronidazole 5mg/mL solution (100mL) single-dose plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "500 mg (one 100 mL bottle) IV over 20 minutes, 8-hourly", "calc": null},
+    "note": "With the ampicillin, if there is fever, tenderness or shock.",
+    "link": "#/drug/metronidazole",
+    "avoidIn": {
+     "pregnancy": {
+      "action": "warn",
+      "text": "Metronidazole: the NEMF lists the first trimester of pregnancy as a contraindication."
+     },
+     "breastfeeding": {"action": "warn", "text": "Metronidazole: the NEMF advises avoiding it in breastfeeding."},
+     "minAgeY": null
+    },
+    "renal": [
+     {"belowCrcl": 10, "action": "warn", "text": "NEMF: CrCl under 10, half the dose or every 12 hours."}
+    ],
+    "sources": ["stg2024", "neml2025"]
+   },
+   {
+    "formulary": "METOCLOPRAMIDE",
+    "formulation": "Metoclopramide 5mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "avoid",
+    "dose": {"text": "No metoclopramide", "calc": null},
+    "note": "Contraindicated in obstruction (NEMF).",
+    "link": "#/drug/metoclopramide",
+    "avoidIn": {
+     "pregnancy": null,
+     "breastfeeding": {"action": "warn", "text": "Metoclopramide: the NEMF advises avoiding it in breastfeeding."},
+     "minAgeY": null
+    },
+    "renal": [
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: in severe kidney impairment avoid metoclopramide or use small doses (more abnormal movements)."
+     }
+    ],
+    "sources": ["neml2025"]
+   },
+   {
+    "formulary": "SENNA",
+    "formulation": "Senna 15mg tablet",
+    "classes": [],
+    "role": "avoid",
+    "dose": {"text": "No laxatives, dicyclomine or albendazole", "calc": null},
+    "note": "Contraindicated in obstruction (NEMF). Worms are treated after the obstruction has settled.",
+    "link": "#/drug/senna",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": null,
+  "sources": ["stg2024", "guide", "murtagh-ch24"],
+  "short": "Bowel obstruction",
+  "weights": {"abdominal-pain": 1.4},
+  "signs": [
+   "no stool or flatus",
+   "no stools or flatus",
+   "no flatus",
+   "not passing flatus",
+   "not passed flatus",
+   "not passing gas",
+   "not passing wind",
+   "unable to pass flatus",
+   "absolute constipation",
+   "obstipation",
+   "tinkling bowel sounds",
+   "visible peristalsis"
+  ],
+  "look": [
+   {"sys": "abdomen", "text": "Distension, scars, hernia sites, tinkling bowel sounds"}
+  ],
+  "first": [
+   {"test": "xray-abdomen", "when": null}
+  ],
+  "avoid": null,
+  "act": {
+   "text": "Possible obstruction: nil by mouth, nasogastric tube, IV fluids, abdominal X-ray, refer",
+   "words": [
+    "no stool or flatus",
+    "no stools or flatus",
+    "no flatus",
+    "not passing flatus",
+    "not passed flatus",
+    "not passing gas",
+    "not passing wind",
+    "unable to pass flatus",
+    "absolute constipation",
+    "obstipation",
+    "tinkling bowel sounds",
+    "visible peristalsis"
+   ],
+   "all": [
+    ["distended", "distension", "distention", "swollen belly", "swollen abdomen", "bloated abdomen"],
+    ["vomiting", "vomited", "vomits", "vomit"]
+   ]
+  }
+ }
+});

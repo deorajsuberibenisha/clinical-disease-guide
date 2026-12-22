@@ -67,7 +67,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "dengue2020", "who-dengue2025", "murtagh-ch128"],
   "short": "Dengue",
-  "weights": {"fever": 2, "headache": 2},
+  "weights": {"fever": 2, "headache": 2, "abdominal-pain": 1},
   "signs": [],
   "look": [
    {"sys": "skin", "text": "Rash, petechiae, bleeding gums"},
@@ -84,6 +84,11 @@ OPD_DATA.add("ddx", {
    "text": "If this is dengue, a warning sign is present: admit for IV fluids and close monitoring",
    "words": [
     "abdominal pain",
+    "stomach pain",
+    "belly pain",
+    "epigastric pain",
+    "pain abdomen",
+    "pain in the abdomen",
     "persistent vomiting",
     "repeated vomiting",
     "vomiting repeatedly",

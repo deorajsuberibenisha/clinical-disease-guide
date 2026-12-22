@@ -94,7 +94,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "who-aware2022", "murtagh-ch128"],
   "short": "Enteric fever",
-  "weights": {"fever": 2, "headache": 1},
+  "weights": {"fever": 2, "headache": 1, "abdominal-pain": 1.5},
   "signs": [],
   "look": [
    {"sys": "general", "text": "Pulse slow for the fever"},
@@ -102,7 +102,11 @@ OPD_DATA.add("ddx", {
    {"sys": "skin", "text": "Rose spots"}
   ],
   "first": [
-   {"test": "blood-culture", "when": null},
+   {
+    "test": "blood-culture",
+    "when": null,
+    "needs": ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo"]
+   },
    {"test": "cbc", "when": null}
   ],
   "avoid": null

@@ -46,24 +46,28 @@ OPD_DATA.add("ddx", {
     "sources": ["stg2024", "guide", "murtagh-ch32"]
    },
    {
-    "formulary": "RANITIDINE",
-    "formulation": "Ranitidine 150mg tablet",
+    "formulary": "FAMOTIDINE",
+    "formulation": "Famotidine 20mg tablet",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "150 mg twice daily for 1 month", "calc": null},
-    "note": "STG 2024 alternative to omeprazole; stocked at PHC.",
-    "link": null,
+    "dose": {"text": "20 mg once or twice daily", "calc": null},
+    "note": "Stocked from PHC (NEML 2025).",
+    "link": "#/drug/famotidine",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
-     {"belowCrcl": 50, "action": "warn", "text": "NEMF: CrCl under 50, 150 mg once a day."}
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "Famotidine: CrCl under 50, give half the dose (this guide's famotidine card)."
+     }
     ],
-    "sources": ["stg2024", "neml2025"]
+    "sources": ["neml2025", "guide"]
    }
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch32"],
   "short": "Reflux (GORD)",
-  "weights": {"cough": 2, "sore-throat": 1},
+  "weights": {"cough": 2, "sore-throat": 1, "abdominal-pain": 1.2},
   "signs": [],
   "look": [],
   "first": [],
