@@ -68,9 +68,10 @@
   const PT_NUM = ["ay", "am", "wt", "ht", "cr", "crclM"];
   const getJSON = (store, key) => { try { return JSON.parse(store.getItem(key) || "null"); } catch (e) { return null; } };
 
-  OPD.readPatient = store => {
-    const p = getJSON(store, "cdg-patient");
-    if (!p || typeof p !== "object") return null;
+  OPD.readPatient = store => OPD.patientFrom(getJSON(store, "cdg-patient"));
+  OPD.patientFrom = raw => {
+    if (!raw || typeof raw !== "object") return null;
+    const p = { ...raw };
     PT_NUM.forEach(k => { if (k in p) { const n = parseFloat(p[k]); if (isFinite(n)) p[k] = n; else delete p[k]; } });
     const ageM = p.ay != null ? p.ay * 12 + (p.am || 0) : null;
     let crcl = null, crclSrc = null;
@@ -80,6 +81,22 @@
       if (k && !k.err) { crcl = Math.round(k.value * 10) / 10; crclSrc = k.method; }
     }
     return { ageY: ageM == null ? null : Math.floor(ageM / 12), ageM, sex: p.sex || null, wt: p.wt ?? null, crcl, crclSrc };
+  };
+
+  /* After "New patient" the Patient panel still holds the last patient. A detail counts for the new patient once it has
+     been changed (own); the others (stale) are left out until they are changed too, or confirmed. */
+  const PT_PARTS = { age: ["ay", "am"], sex: ["sex"], weight: ["wt"], height: ["ht"], creatinine: ["cr"], "measured CrCl": ["crclM"] };
+  OPD.splitPatient = (raw, prevRaw, own) => {
+    const parse = x => { try { return JSON.parse(x || "null") || {}; } catch (e) { return {}; } };
+    const cur = parse(raw), prev = parse(prevRaw), mine = new Set(own || []), stale = [], now = { ...cur }, old = { cru: cur.cru };
+    Object.entries(PT_PARTS).forEach(([part, keys]) => {
+      if (keys.some(k => cur[k] !== prev[k])) mine.add(part);
+      if (mine.has(part) || keys.every(k => cur[k] == null)) return;
+      stale.push(part);
+      keys.forEach(k => { old[k] = cur[k]; delete now[k]; });
+    });
+    const any = Object.values(PT_PARTS).flat().some(k => now[k] != null);
+    return { pt: any ? OPD.patientFrom(now) : null, old: stale.length ? OPD.patientFrom(old) : null, stale, own: [...mine] };
   };
 
   const ageYOf = pt => (pt.ageM != null ? Math.floor(pt.ageM / 12) : pt.ageY ?? null);
@@ -109,7 +126,7 @@
 
   OPD.emptyConsult = () => ({
     cc: "", hpi: "", pmh: "", psh: "", drug: "", allergy: "", obs: "", fhx: "", social: "",
-    pregnant: false, breastfeeding: false, vitals: {}, exam: {}, dx: {}, ix: {}, rx: {}, note: { text: "", prev: [], missed: false }
+    pregnant: false, breastfeeding: false, vitals: {}, exam: {}, dx: {}, ix: {}, rx: {}, note: { text: "", prev: [], kept: [] }
   });
 
   // a consult saved by the first version of this tab (rows of complaints, an impression menu, RBS among the vitals)
@@ -134,7 +151,7 @@
     return Object.assign(OPD.emptyConsult(), fromOld(rec.c));
   };
   OPD.saveConsult = (store, consult, nowMs) => {
-    try { store.setItem(CONSULT_KEY, JSON.stringify({ v: 1, t: nowMs, c: consult })); } catch (e) {}
+    try { store.setItem(CONSULT_KEY, JSON.stringify({ v: 1, t: nowMs, c: consult })); return true; } catch (e) { return false; }
   };
 
   OPD.loadFacility = store => {
@@ -154,33 +171,53 @@
 
   /* ---------- reading what the doctor types ----------
      A sentence ends at . ; : ! ? a new line or "but"; commas cut it into parts. A word is denied when "no", "denies"...
-     stands in the 3 words before it, or when it belongs to a denied list ("no cough, rash or bleeding"). */
+     stands in the 3 words before it, when "absent", "nil", "not seen"... follows it, or when it belongs to a denied
+     list ("no cough, rash or bleeding"). */
   OPD.normalise = s => String(s ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   const wordsOf = s => OPD.normalise(s).split(" ").filter(Boolean);
   const NEG = new Set(["no", "not", "denies", "denied", "without", "nil", "never"]);
   const OR = new Set(["or", "nor"]), HAS = new Set(["has", "have", "having"]);
   // "no improvement in cough": the cough is still there
   const STILL = new Set(["improvement", "improving", "relief", "relieved", "change", "better", "response", "settling"]);
+  // these say nothing themselves, so they do not use up a denial: "no history of contact with TB"
+  const FILL = new Set(["history", "of", "any", "known", "significant", "obvious", "evidence", "sign", "signs"]);
+  const SEEN = new Set(["present", "seen", "there", "found", "noted", "palpable", "felt", "elicited", "visible"]);
+  // a list without "or" is read as denied only when nothing in it says otherwise
+  const PRESENT = new Set(["present", "positive", "severe", "marked", "worse", "since", "now", "started", "developed", "also", "complains", "feels"]);
+
+  // the ways of writing no, with and history that the splitting into words would lose
+  const tidy = s => String(s ?? "")
+    .replace(/\b(?:k\/c\/o|c\/o|h\/o|s\/o|p\/w)\b/gi, " ").replace(/\bw\/o(?:ut)?\b/gi, " without ").replace(/\bw\/(?=\s|\p{L})/giu, " with ")
+    .replace(/\(\s*[-–]\s*\)|[-–]\s*ve\b/gi, " absent ").replace(/\(\s*\+\s*\)|\+\s*ve\b/gi, " ")
+    .replace(/\s[-–]\s*(?=[,;.\n]|$)/g, " absent ")                                                     // "cough -"
+    .replace(/[:=]\s*(?=(?:absent|nil|no|none|negative|not\s+\p{L}+)\s*(?:[,;.\n]|$))/giu, " ");      // "Eschar: absent"
+  const deniedAfter = (w, i) => {
+    while (["is", "was", "are", "were"].includes(w[i])) i++;
+    return w[i] === "absent" || w[i] === "negative" || (["nil", "no", "none"].includes(w[i]) && i === w.length - 1) || (w[i] === "not" && SEEN.has(w[i + 1]));
+  };
 
   function deniedIn(words) {
     let cover = 0;
     return words.map((w, i) => {
       if (NEG.has(w)) { cover = STILL.has(words[i + 1]) ? 0 : 3; return false; }
-      if (HAS.has(w) && !NEG.has(words[i + 1])) { cover = 0; return false; }
+      if (HAS.has(w)) { if (!NEG.has(words[i - 1])) cover = 0; return false; }      // "has cough", but "does not have cough"
+      if (cover > 0 && FILL.has(w)) return true;
       const denied = cover > 0;
       cover = denied && OR.has(w) ? 3 : cover - 1;
       return denied;
     });
   }
   // parts: the word lists of one sentence. Returns the same shape, true where the word is denied.
-  function deniedMask(parts) {
-    const mask = parts.map(deniedIn);
+  // loose: in a history "no vomiting, photophobia, neck stiffness" is a denied list; among complaints it may not be.
+  function deniedMask(parts, loose) {
+    const mask = parts.map(deniedIn), bare = w => w.length <= 3 && !w.some(x => PRESENT.has(x));
     const opensList = w => w.some((x, i) => NEG.has(x) && !STILL.has(w[i + 1]) && (x !== "not" || ["had", "have", "having", "any"].includes(w[i + 1])));
     parts.forEach((w, i) => {
       if (!opensList(w)) return;
       for (let j = i + 1; j < parts.length; j++) {
-        if (parts[j].some(x => NEG.has(x) || HAS.has(x) || x === "with")) return;
-        if (!parts[j].some(x => OR.has(x))) continue;
+        if (parts[j].some(x => NEG.has(x) || HAS.has(x) || x === "with" || /^\d/.test(x))) return;
+        const list = parts[j].some(x => OR.has(x)) || (loose && j === parts.length - 1 && j > i + 1 && parts.slice(i + 1).every(bare));
+        if (!list) continue;
         for (let k = i + 1; k <= j; k++) mask[k] = mask[k].map(() => true);
         return;
       }
@@ -224,10 +261,14 @@
     "Snake bite": ["snake bite", "snakebite", "snake bitten", "bitten by a snake", "bitten by snake"]
   };
 
-  const NUMBER = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, couple: 2, few: 3 };
+  // these hold the name of a complaint but are not one
+  const NOT_COMPLAINTS = ["rheumatic fever", "hay fever", "yellow fever"];
+
+  const NUMBER = { half: 0.5, a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, couple: 2, few: 3 };
   const UNIT = {};
-  [[1 / 24, "h hr hrs hour hours"], [1, "d day days dy dys night nights"], [7, "w wk wks week weeks"], [14, "fortnight fortnights"],
+  [[1 / 24, "h hr hrs hour hours"], [1, "d day days dayz dy dys night nights"], [7, "w wk wks week weeks"], [14, "fortnight fortnights"],
     [30, "m mo mth mths mnth mnths month months"], [365, "y yr yrs year years"]].forEach(([n, ws]) => ws.split(" ").forEach(w => { UNIT[w] = n; }));
+  const OVER = new Set(["settled", "resolved", "subsided", "gone", "stopped"]);
   const RATE = new Set(["times", "twice", "once", "thrice", "per", "every", "each", "episodes"]);   // "3 times a day" is not a duration
   const numberOf = w => (/^\d/.test(w || "") ? parseFloat(w) : NUMBER[w] ?? null);
 
@@ -236,7 +277,8 @@
     const x = w[i], prev = w[i - 1], n = numberOf(x);
     if (n != null && !(NUMBER[x] && RATE.has(prev))) {
       let j = i + 1;
-      if (w[j] === "of" && x === "couple") j++;
+      if ((w[j] === "of" && x === "couple") || (w[j] === "a" && x === "half")) j++;
+      if (UNIT[w[j]] === 365 && n > 30) return null;                   // "cough, 65 y": an age
       if (UNIT[w[j]]) return { days: n * UNIT[w[j]], len: j - i + 1 };
     }
     if ((x === "day" || x === "d") && /^\d/.test(w[i + 1] || "") && !UNIT[w[i + 2]]) return { days: parseFloat(w[i + 1]), len: 2 };
@@ -247,10 +289,28 @@
     return null;
   }
 
+  // ages, weeks of pregnancy, dates and "3 days a week" are numbers with a unit too, but not how long it has lasted
+  const WEEKS = "(?:w|wks?|weeks?|m|months?)", PREGNANT = "(?:pregnan\\w*|gestation\\w*|gravid|pog|ga|amenorrh?oea|post\\s*partum|post\\s*natal|post\\s*delivery)";
+  const NOT_DURATIONS = [
+    /\bh?ba1c\b|\bha1c\b/gi,
+    /\bage[d:]?\s*\d{1,3}(?:\s*(?:y(?:ea)?rs?|y))?\b/gi,
+    /\b\d{1,3}\s*-?\s*(?:y(?:ea)?rs?|y)[\s.\/-]*(?:o(?:ld)?|m|f|male|female|man|woman|boy|girl|lady)\b/gi,     // 45 y/o, 65 y F
+    /\b\d{1,3}[\s\/-]*(?:male|female)\b/gi,
+    new RegExp(`\\b\\d{1,2}(?:\\s*\\+\\s*\\d)?\\s*${WEEKS}\\s*(?:of\\s+)?${PREGNANT}\\b`, "gi"),
+    new RegExp(`\\b(?:${PREGNANT}|g\\d\\s*p\\d\\w*)[\\s,:=-]*(?:at|of|for|x)?\\s*\\d{1,2}(?:\\s*\\+\\s*\\d)?\\s*${WEEKS}\\b`, "gi"),
+    /\b\d+\s*(?:d|days?|nights?|times)\s+(?:a|per|every|each|in\s+a)\s+(?:d|day|wk|week|month|year)\b/gi
+  ];
+  const WORD_N = { one: 1, two: 2, three: 3, four: 4 };
+
   function sentencesOf(text) {
-    return String(text ?? "").toLowerCase()
-      .replace(/\b(?:k\/c\/o|c\/o|h\/o|s\/o|p\/w)\b/g, " ").replace(/\bh\/a\b/g, " ha ").replace(/\bs\/t\b/g, " st ")
-      .replace(/\(\s*-\s*\)|[-–]\s*ve\b/g, " absent ").replace(/\+\s*ve\b/g, " ")
+    return NOT_DURATIONS.reduce((t, re) => t.replace(re, " "), tidy(text))
+      .replace(/\b(\d{1,3})[\s\/-]*([mf])\b/gi, (m, n, x) => ((/[MF]/.test(x) ? n >= 13 : n > 24) ? " " : m))                    // 45M, 30/F
+      .toLowerCase()
+      .replace(/\b(since|from|on)\s+\d{1,2}\s*\/\s*12\b(?!\s*\/)/g, "$1 ")                                             // since 18/12: a date
+      .replace(/\b(\d+)(?:st|nd|rd|th)\s+day\b/g, "$1 days").replace(/\b\d+(?:st|nd|rd|th)\b/g, " ")                     // 5th day; 1st episode
+      .replace(/\b1\s*\/\s*2\b(?!\s*\/)/g, " half ")
+      .replace(/\b(\d+|one|two|three|four)\s+(?:and\s+)?(?:a\s+)?half\s+(?=(?:d|days?|w|wks?|weeks?|m|months?|y|years?)\b)/g, (m, n) => ` ${(WORD_N[n] || +n) + 0.5} `)
+      .replace(/\bh\/a\b/g, " ha ").replace(/\bs\/t\b/g, " st ")
       .replace(/\d+(?:\.\d+)?\s*(?:-|–|\bto\b|\bor\b)\s*(?=\d)/g, "")                                  // 3-4 days: 4
       .replace(/(\d+)\s*\/\s*(7|52|12)(?![\d/])/g, (m, n, u) => ` ${n} ${{ 7: "days", 52: "weeks", 12: "months" }[u]} `)   // 5/7, 2/52, 3/12
       .replace(/[x×*]\s*(?=\d)/g, " ").replace(/(\d)(?=\p{L})/gu, "$1 ").replace(/(\p{L})(?=\d)/gu, "$1 ")                 // x5d
@@ -270,6 +330,7 @@
     });
     const written = new Set(Object.values(presentations || {}).map(p => p.title));
     Object.entries(planned || {}).filter(([t]) => !written.has(t)).forEach(([title, ps]) => ps.forEach(t => add(t, { title, status: "planned" })));
+    NOT_COMPLAINTS.forEach(t => add(t, { status: "ignore" }));
     return list.sort((a, b) => b.words.length - a.words.length);
   }
 
@@ -293,7 +354,8 @@
           const p = phraseAt(w, i, list);
           if (p) {
             const n = p.words.length;
-            if (!mask[pi][i] && w[i + n] !== "absent") ev.push({ t: "c", p, days: null });
+            const over = OVER.has(w[["is", "was", "has", "now"].includes(w[i + n]) ? i + n + 1 : i + n]);
+            if (p.status !== "ignore" && !mask[pi][i] && !deniedAfter(w, i + n)) ev.push({ t: "c", p, days: null, over });
             i += n;
             continue;
           }
@@ -304,6 +366,7 @@
       let open = [], ahead = null, last = null;
       ev.forEach((e, k) => {
         if (e.t === "c") {
+          if (e.over) return;                                     // "fever settled, cough persisting 2 weeks"
           if (ahead != null) { e.days = ahead; e.fromAhead = true; } else open.push(e);
           last = e;
         } else if (e.t === ",") {
@@ -341,9 +404,9 @@
     const s = String(text ?? "");
     for (const e of clauseCache) if (e[0] === s) return e[1];
     const cl = [];
-    s.split(/[.;:!?\n\r]+|\bbut\b/i).forEach(sentence => {
+    tidy(s).split(/[.;:!?\n\r]+|\bbut\b/i).forEach(sentence => {
       const parts = sentence.split(",").map(wordsOf).filter(w => w.length);
-      const mask = deniedMask(parts);
+      const mask = deniedMask(parts, true);
       parts.forEach((words, i) => cl.push({ words, denied: mask[i] }));
     });
     clauseCache = [[s, cl], ...clauseCache.slice(0, 5)];
@@ -364,12 +427,76 @@
           }
           if (!hit) continue;
           // "non" negates only the word right after it: "non-smoker" is negated, "non-blanching rash" is still a rash
-          if (denied[i] || w[i - 1] === "non") sawNeg = true;
+          if (denied[i] || w[i - 1] === "non" || deniedAfter(w, i + last + 1)) sawNeg = true;
           else return "yes";
         }
       }
     }
     return sawNeg ? "no" : null;
+  };
+
+  // what an examination line adds to the history: the ready-made normal words, and parts that say normal, are left out
+  const NORMAL_WORDS = /\b(?:normal|nad|unremarkable|soft|supple|clear|non[- ]?tender|not tender)\b/i;
+  OPD.findingText = (value, normal) => {
+    const cut = t => String(t || "").split(/[,;.\n]+/).map(x => x.trim()).filter(Boolean), ready = new Set(cut(normal).map(OPD.normalise));
+    return cut(value).filter(x => !ready.has(OPD.normalise(x)) && !NORMAL_WORDS.test(x)).join(". ");
+  };
+
+  /* ---------- the allergy box ----------
+     Read with more suspicion than the history: a medicine named there is an allergy ("yes") unless the words around it
+     say plainly that it is not ("no allergy to penicillin, sulfa or aspirin"): then "no". One wrong letter still counts. */
+  const ALLERGY = new Set(["allergy", "allergies", "allergic", "reaction", "reactions"]);
+  const ALLERGY_FILL = new Set([...ALLERGY, "known", "history", "of", "to", "be", "any", "drug", "drugs", "medicine", "medicines"]);
+  const once = make => { const seen = new WeakMap(); return x => { if (!x || typeof x !== "object") return make(x); if (!seen.has(x)) seen.set(x, make(x)); return seen.get(x); }; };
+  const allergyVocabulary = once(data => Object.values((data && data.allergyClasses) || {}).flatMap(c => c.words || []));
+  const wordList = once(list => list.flatMap(wordsOf));
+  OPD.allergyState = (text, words, vocabulary) => {
+    const kws = words.map(wordsOf).filter(k => k.length), all = [...wordList(vocabulary), ...kws.flat()];
+    const same = (x, y) => x === y || x === y + "s" || slip(x, y), named = x => all.some(y => same(x, y));
+    let state = null;
+    tidy(text).split(/[.;:!?\n\r]+|\bbut\b/i).forEach(sentence => {
+      const parts = sentence.split(",").map(wordsOf).filter(w => w.length);
+      const plain = w => w.every(x => ALLERGY_FILL.has(x) || OR.has(x) || x === "and" || named(x));
+      const no = parts.map(w => { const i = w.findIndex(x => NEG.has(x)); return i >= 0 && !w.slice(0, i).some(named) && plain(w.slice(i + 1)); });
+      parts.forEach((w, i) => {                                         // "no allergy to penicillin, sulfa or aspirin"
+        if (!no[i] || !named(w[w.length - 1])) return;
+        for (let j = i + 1; j < parts.length && plain(parts[j]) && !parts[j].some(x => ALLERGY.has(x)); j++) {
+          if (parts[j].some(x => OR.has(x))) { for (let k = i + 1; k <= j; k++) no[k] = true; return; }
+        }
+      });
+      parts.forEach((w, i) => {
+        if (state !== "yes" && kws.some(k => w.some((x, a) => k.every((y, b) => w[a + b] != null && same(w[a + b], y))))) state = no[i] ? "no" : "yes";
+      });
+    });
+    return state;
+  };
+  // something is written, but no medicine in it was recognised and it does not say "none"
+  OPD.allergyUnread = (text, data, formulary) => {
+    const none = p => /^(?:nkda|nka|nil|none|no|not|denies|unknown)\b/.test(p) && !/\b(?:except|apart|other|only|but)\b/.test(p);
+    if (!String(text || "").split(/[,.;:!?\n]+/).map(OPD.normalise).some(p => p.length > 2 && !none(p))) return false;
+    return OPD.allergyState(text, [...allergyVocabulary(data), ...allParts(formulary || [])], []) == null;
+  };
+  const allParts = once(formulary => [...new Set(formulary.flatMap(drugParts))]);
+
+  /* medicines that must not stand in this patient's note, for OPD.noteWarnings: those this tab knows with no suitable
+     option left, everything the allergy box names or its class, and what is ticked but was reworded in the note */
+  OPD.unsuitable = (data, formulary, ctx, blocks) => {
+    const out = [], parts = new Map(), al = String(ctx.allergy || "");
+    const add = (name, words, why) => { if (words.length && !out.some(b => b.name === name)) out.push({ name, words, why }); };
+    (blocks || []).filter(b => b.s === "rx" && b.off && b.was === "kept").forEach(b => add(b.name, [wordsOf(b.name)[0]], b.why));
+    Object.values(data.ddx).forEach(d => (d.treatment || []).filter(o => o.role !== "avoid").forEach(o => {
+      const hit = OPD.findFormulation(formulary, o.formulary, o.formulation);
+      if (!hit) return;
+      const s = OPD.safetyCheck(o, hit.drug, { ...ctx, child: false }, data);
+      drugParts(hit.drug).forEach(p => { const x = parts.get(p) || { fits: false, why: "" }; if (s.status === "hide") x.why = x.why || s.why; else x.fits = true; parts.set(p, x); });
+    }));
+    parts.forEach((x, p) => { if (!x.fits) add(sentence(p), [p], x.why); });
+    if (al.trim()) {
+      const typed = wordsOf(al), vocabulary = allergyVocabulary(data);
+      Object.values(data.allergyClasses || {}).forEach(c => { if (OPD.allergyState(al, c.words, vocabulary) === "yes") c.words.filter(w => w.length > 3).forEach(w => add(sentence(w), [w], "Allergy: " + c.label)); });
+      allParts(formulary || []).filter(p => wordsOf(p).some(y => typed.some(x => x === y || slip(x, y)))).forEach(p => { if (OPD.allergyState(al, [p], vocabulary) === "yes") add(sentence(p), [p], "Allergy: " + sentence(p)); });
+    }
+    return out;
   };
 
   OPD.contextAlerts = (consult, alerts) => Object.entries(alerts || {})
@@ -516,7 +643,8 @@
 
   /* ---------- investigations: one row per test, those done here first ---------- */
   const TEST_ORDER = ["yes", "selected", "unknown", "no"];
-  OPD.testRows = (ddx, data, fac, size) => {
+  // ticked: tests already ordered stay, even when the differential that asked for them is gone
+  OPD.testRows = (ddx, data, fac, size, ticked) => {
     const rows = new Map();
     (ddx || []).forEach(d => (data.ddx[d.id].tests || []).forEach(t => {
       const test = data.tests[t.test];
@@ -525,12 +653,14 @@
       const r = rows.get(t.test);
       if (!r.names.includes(d.short)) r.names.push(d.short);
     }));
+    (ticked || []).filter(id => data.tests[id] && !rows.has(id)).forEach(id => rows.set(id, { id, test: data.tests[id], names: [], avail: OPD.testAvailability(data.tests[id], fac, size) }));
     return [...rows.values()].sort((a, b) => TEST_ORDER.indexOf(a.avail.status) - TEST_ORDER.indexOf(b.avail.status));
   };
 
   /* ---------- the one note ----------
-     The note is made of blocks {k, s: section, g: group, head, t: text, items?}. A blank line separates the groups
-     (history, examination, plan). Nothing typed, nothing written. */
+     The note is made of blocks {k, s: section, g: group, name, head, t: text, items?}. A blank line separates the
+     groups (history, examination, plan). Nothing typed, nothing written. A block that does not fit this patient (a
+     medicine that is not suitable, the menstrual history of a man) is there but off: it is not written. */
   OPD.VITALS = [["T", "°C"], ["P", "/min"], ["BP", "mmHg"], ["RR", "/min"], ["SpO2", "%"], ["CRT", ""]];
   OPD.vitalLabel = k => (k === "SpO2" ? "SpO₂" : k);
   const withUnit = (v, u) => (!u ? v : /^[a-z°]/i.test(u) ? v + " " + u : v + u);
@@ -538,105 +668,173 @@
   // "Oral rehydration salts powder ... 1L: containing (Glucose: 75 mEq; ...) sachet": the note needs the name only
   OPD.shortFormulation = f => String(f).replace(/:\s*containing\b.*$/i, "");
 
+  // view: {exam: [{id, label}], ddx: [{id, short}], tests: {id: test}, rx: [{key, short, formulation, dose, off?, why?}]}
   OPD.noteBlocks = (consult, pt, view) => {
-    const out = [], put = (k, s, g, t, more) => { if (t) out.push({ k, s, g, t, ...more }); };
-    const list = (k, g, label, items) => { const v = Object.values(items); put(k, k === "vitals" ? "oe" : k, g, v.length ? label + " " + v.join(", ") : "", { items, ...(k === "vitals" ? { head: "O/E:" } : {}) }); };
-    put("pt", "hx", "hx", OPD.patientLine(pt, consult));
+    const out = [], put = (k, s, g, name, t, more) => { if (t) out.push({ k, s, g, name, t, ...more }); };
+    const list = (k, g, name, label, items) => { const v = Object.values(items); put(k, k === "vitals" ? "oe" : k, g, name, v.length ? label + " " + v.join(", ") : "", { items, ...(k === "vitals" ? { head: "O/E:" } : {}) }); };
+    put("pt", "hx", "hx", "patient", OPD.patientLine(pt, consult));
     const cc = clean(consult.cc).split("\n").map(x => x.trim()).filter(Boolean).join("; ");
-    if (cc) put("cc", "hx", "hx", "C/O: " + cc);
+    if (cc) put("cc", "hx", "hx", "complaints", "C/O: " + cc);
     OPD.HISTORY_FIELDS.forEach(([k, , label]) => {
       const v = clean(consult[k]);
-      if (v && (k !== "obs" || OPD.showPregnancyToggles(pt))) put(k, "hx", "hx", label + ": " + v);
+      if (v) put(k, "hx", "hx", label, label + ": " + v, k === "obs" && !OPD.showPregnancyToggles(pt) ? { off: true } : {});
     });
     const vit = {}, dx = {}, ix = {};
     OPD.VITALS.forEach(([k, u]) => { const v = clean((consult.vitals || {})[k]); if (v) vit[k] = OPD.vitalLabel(k) + " " + withUnit(v, u); });
-    list("vitals", "oe", "Vitals:", vit);
-    (view.exam || []).forEach(l => { const v = clean((consult.exam || {})[l.id]); if (v) put("exam:" + l.id, "oe", "oe", l.label + ": " + v, { head: "O/E:" }); });
+    list("vitals", "oe", "vitals", "Vitals:", vit);
+    (view.exam || []).forEach(l => { const v = clean((consult.exam || {})[l.id]); if (v) put("exam:" + l.id, "oe", "oe", l.label, l.label + ": " + v, { head: "O/E:" }); });
     Object.keys(consult.dx || {}).forEach(id => { const d = (view.ddx || []).find(x => x.id === id); if (d && consult.dx[id]) dx[id] = d.short; });
-    list("dx", "plan", "DDx:", dx);
+    list("dx", "plan", "differentials", "DDx:", dx);
     Object.keys(consult.ix || {}).forEach(id => { const t = (view.tests || {})[id]; if (t && consult.ix[id]) ix[id] = t.short || t.name; });
-    list("ix", "plan", "Ix:", ix);
-    (view.rx || []).filter(x => (consult.rx || {})[x.key]).forEach(x => put("rx:" + x.key, "rx", "plan", `- ${OPD.shortFormulation(x.formulation)}: ${x.dose}`, { head: "Rx:" }));
+    list("ix", "plan", "investigations", "Ix:", ix);
+    // one line per medicine, even when it is ticked under two differentials; two different doses are both named
+    const meds = new Map();
+    Object.keys(consult.rx || {}).filter(k => consult.rx[k]).forEach(k => {
+      const x = (view.rx || []).find(y => y.key === k);
+      if (x) meds.set(x.formulation, [...(meds.get(x.formulation) || []), x]);
+    });
+    meds.forEach((all, formulation) => {
+      const name = OPD.shortFormulation(formulation), on = all.filter(x => !x.off), doses = [...new Set((on.length ? on : all).map(x => x.dose))];
+      const said = doses.length === 1 ? doses[0] : doses.map(d => `${d} (${on.filter(x => x.dose === d).map(x => x.short).filter(Boolean).join(", ")})`).join("; ");
+      put("rx:" + formulation, "rx", "plan", name, `- ${name}: ${said}`, { head: "Rx:", of: on.map(x => x.key), ...(on.length ? {} : { off: true, why: all[0].why || "" }) });
+    });
     return out;
   };
 
   OPD.noteText = blocks => {
     const out = [];
-    (blocks || []).forEach((b, i) => {
-      const last = blocks[i - 1];
+    let last = null;
+    (blocks || []).filter(b => !b.off).forEach(b => {
       if (last && last.g !== b.g) out.push("");
       if (b.head && !(last && last.s === b.s)) out.push(b.head);
       out.push(b.t);
+      last = b;
     });
     return out.join("\n");
   };
 
+  // the doctor's own headings for the same line
+  const ALIAS = { cc: /^(?:c\/?o|cc|chief complaints?|presenting(?: with| complaints?)?|complain(?:s|ts?|ing)(?: of)?)\b[\s:]*/i,
+    vitals: /^(?:vitals?|vs|v\/s)\b[\s:]*/i, dx: /^(?:d{0,2}x|d\/d|imp|impression|(?:provisional |working |differential )?diagnos[ie]s|differentials?|assessment)\b[\s:]*/i,
+    ix: /^(?:ix|inv|investigations?|labs?|tests?)\b[\s:]*/i };
+  const HEADS = { "O/E:": /^(?:o\/e|on examination|examination|exam)\s*:?\s*$/i, "Rx:": /^(?:rx|treatment|tx|management|medicines?|plan)\s*:?\s*$/i };
+  const MEDICINE_LINE = /\b(?:tabs?|caps?|inj|syp|syr|iv|im|po|mg|ml|gm?|bd|tds|tid|qid|qds|od|hs|sos|prn|stat)\b/i;
+  const mentions = (l, name) => { const w = wordsOf(l), n = wordsOf(name); return n.length > 0 && w.some((x, i) => n.every((y, j) => w[i + j] === y)); };
+
+  // lines that tell the history (a medicine or an illness named there is not an order), judged by their heading
+  const HX_LINE = new RegExp("^(?:" + ["C/O", "PMHx?", "PSHx?", "HPI", "HOPI", "Allerg(?:y|ies)", "Drug (?:Hx|history)", "Menstrual/Obs Hx", "FHx?", "Social (?:Hx|history)", "Past (?:medical|surgical) history", "Family history"].join("|") + ")\\s*:", "i");
+  const historyLines = (lines, blocks) => {
+    const more = new Set((blocks || []).filter(b => b.g === "hx").flatMap(b => b.t.split("\n").slice(1)));
+    return lines.map(l => HX_LINE.test(l) || more.has(l));
+  };
+
   /* Bring the note from prev to next. A note nobody touched is written again. In a note changed by hand, only the
-     parts that changed on the left are changed in it, line by line and tick by tick; where both sides changed the
-     same words the hand edit stays, the block is marked held, and missed is true. */
+     parts that changed on the left are changed in it, line by line and tick by tick. Each line of the note is first
+     given to the block it came from: the same words, then the same heading (or the doctor's own: "Imp:" for "DDx:"),
+     then the most similar line in the same place. Where both sides changed the same words the hand edit stays; kept
+     lists what was not followed. A block that goes off remembers what became of its line (was): "out" (taken out
+     here, so it can come back), "kept" (reworded by hand) or "gone" (deleted by hand). */
   OPD.mergeNote = (text, prev, next) => {
-    const old = prev || [], fresh = OPD.noteText(next);
+    const old = prev || [], now = next.map(b => ({ ...b })), P = new Map(old.map(b => [b.k, b])), X = new Map(now.map(b => [b.k, b]));
     text = String(text ?? "");
-    if (text === OPD.noteText(old)) {
-      const a = text.split("\n"), b = fresh.split("\n");
+    if (text === OPD.noteText(old) && !old.some(b => b.off && b.was !== "out")) {
+      const fresh = OPD.noteText(next), a = text.split("\n"), b = fresh.split("\n");
       let i = 0;
       while (i < b.length - 1 && a[i] === b[i]) i++;
-      return { text: fresh, prev: next, missed: false, line: i };
+      now.forEach(n => { if (n.off) n.was = "out"; });
+      return { text: fresh, prev: now, kept: [], missed: false, line: i };
     }
-    const L = text ? text.split("\n") : [];
-    const now = next.map(b => ({ ...b })), P = new Map(old.map(b => [b.k, b])), X = new Map(now.map(b => [b.k, b]));
-    let line = -1, clash = false;
+    const L = text ? text.split("\n").map(t => ({ t })) : [];              // {t, k: the block it came from, same: untouched}
+    const kept = new Set();
+    let line = -1;
     const labelOf = b => { const m = /^(?:- .+?|[^:\n]+):(?=\s)/.exec(b.t); return b.k === "pt" || !m ? null : m[0]; };
     const labels = new Set([...old, ...now].flatMap(b => [labelOf(b), b.head]).filter(Boolean));
-    const isKnown = l => { const m = /^(?:- .+?|[^:]+):/.exec(l); return !!m && labels.has(m[0]); };
+    const isHead = l => Object.values(HEADS).some(re => re.test(l));
+    const isKnown = l => { const m = /^(?:- .+?|[^:]+):/.exec(l); return isHead(l) || (!!m && labels.has(m[0])); };
 
-    const find = b => {
-      const t = b.t.split("\n");
-      for (let i = 0; i + t.length <= L.length; i++) if (t.every((x, j) => L[i + j] === x)) return { i, n: t.length, exact: true };
-      const label = labelOf(b);
-      if (!label) {
-        const parts = b.t.split(", ");
-        return b.k === "pt" && L.length && !isKnown(L[0]) && parts.some(x => L[0].includes(x)) ? { i: 0, n: 1 } : null;
-      }
-      const i = L.findIndex(l => l.startsWith(label));
-      if (i < 0) return null;
-      let n = 1;
-      while (n < t.length && i + n < L.length && L[i + n] && !isKnown(L[i + n])) n++;
-      return { i, n };
+    /* ---- whose line is it ---- */
+    const span = k => { const at = L.flatMap((x, i) => (x.k === k ? [i] : [])); return at.length ? { i: at[0], n: at[at.length - 1] - at[0] + 1, same: at.every(i => L[i].same) } : null; };
+    const claim = (b, i, n, same) => { for (let j = i; j < i + n; j++) Object.assign(L[j], { k: b.k, same }); };
+    const pickLine = (b, ok) => {                                          // the history comes first, the plan last
+      const at = L.flatMap((x, i) => (!x.k && ok(x.t, i) ? [i] : []));
+      return at.length ? (b.g === "hx" ? at[0] : at[at.length - 1]) : -1;
     };
+    const claimSame = b => {
+      const t = b.t.split("\n"), i = pickLine(b, (_, i) => t.every((x, j) => L[i + j] && !L[i + j].k && L[i + j].t === x));
+      if (i >= 0) claim(b, i, t.length, true);
+      return i >= 0;
+    };
+    const claimLabel = b => {
+      const label = labelOf(b), re = ALIAS[b.k], want = b.t.split("\n").length;
+      let i = -1;
+      if (!label) i = b.k === "pt" && L.length && !L[0].k && !isKnown(L[0].t) && b.t.split(", ").some(x => L[0].t.includes(x)) ? 0 : -1;
+      else {
+        i = pickLine(b, t => t.startsWith(label));
+        if (i < 0 && re) i = pickLine(b, t => re.test(t) && !isKnown(t));
+      }
+      if (i < 0) return false;
+      let n = 1;
+      while (n < want && L[i + n] && !L[i + n].k && L[i + n].t && !isKnown(L[i + n].t)) n++;
+      claim(b, i, n, false);
+      return true;
+    };
+    const bits = s => new Set(wordsOf(s).filter(x => x.length > 2 || /\d/.test(x)));
+    const alike = (b, l) => {
+      const a = bits(b.t.slice((labelOf(b) || "").length)), c = bits(l), n = [...a].filter(x => c.has(x)).length;
+      if (b.items && Object.values(b.items).some(x => mentions(l, x))) return 1;
+      return a.size && c.size ? n / Math.min(a.size, c.size) : 0;
+    };
+    const claimPlace = (b, at) => {
+      const end = list => { for (const x of list) { const s = span(x.k); if (s) return s; } return null; };
+      const a = end(old.slice(0, at).reverse()), z = end(old.slice(at + 1));
+      let best = -1, top = 0;
+      for (let i = a ? a.i + a.n : 0; i < (z ? z.i : L.length); i++) {
+        if (L[i].k || !L[i].t || isKnown(L[i].t)) continue;
+        const s = b.s === "rx" ? alike(b, L[i].t) + (MEDICINE_LINE.test(L[i].t) ? 0.5 : 0) : alike(b, L[i].t);
+        if (s >= 0.5 && s > top) { best = i; top = s; }
+      }
+      if (best >= 0) claim(b, best, 1, false);
+    };
+    const written = old.filter(b => !b.off), left = () => written.filter(b => !span(b.k));
+    written.forEach(claimSame);
+    left().forEach(claimLabel);
+    left().forEach(b => claimPlace(b, old.indexOf(b)));
 
-    const cut = (at, n, b) => {
-      L.splice(at, n);
-      if (b.head && at > 0 && L[at - 1] === b.head && !L[at]) { L.splice(at - 1, 1); at--; }
-      if (!L[at] && (at === 0 || !L[at - 1]) && at < L.length) L.splice(at, 1);
-      while (L.length && !L[L.length - 1] && at >= L.length - 1) L.pop();
-      line = Math.min(at, L.length - 1);
+    /* ---- changes ---- */
+    const cut = (i, n, b) => {
+      L.splice(i, n);
+      const at = j => (L[j] ? L[j].t : "");
+      if (b.head && i > 0 && at(i - 1) === b.head && !at(i)) { L.splice(i - 1, 1); i--; }
+      if (i < L.length && !at(i) && (i === 0 || !at(i - 1))) L.splice(i, 1);
+      while (L.length && !at(L.length - 1) && i >= L.length - 1) L.pop();
+      line = Math.min(i, L.length - 1);
     };
 
     const insert = b => {
-      const t = b.t.split("\n"), at = now.findIndex(x => x.k === b.k);
-      const near = (list, ok) => { for (const x of list) if (ok(x)) { const f = find(x); if (f) return { ...f, b: x }; } return null; };
-      const before = now.slice(0, at).reverse(), behind = now.slice(at + 1), headAt = b.head ? L.indexOf(b.head) : -1;
+      const own = b.t.split("\n").map(t => ({ t, k: b.k, same: true })), at = now.findIndex(x => x.k === b.k), blank = () => ({ t: "" });
+      const near = (list, ok) => { for (const x of list) if (ok(x)) { const f = span(x.k); if (f) return { ...f, b: x }; } return null; };
+      const before = now.slice(0, at).reverse(), behind = now.slice(at + 1);
+      const headAt = b.head ? L.findIndex(x => !x.k && HEADS[b.head].test(x.t)) : -1;
       const add = (i, rows) => { L.splice(i, 0, ...rows); line = i + rows.length - 1; };
       let f = near(before, x => x.s === b.s);
-      if (f) return add(f.i + f.n, t);
-      if (headAt >= 0) return add(headAt + 1, t);
+      if (f) return add(f.i + f.n, own);
+      if (headAt >= 0) return add(headAt + 1, own);
       f = near(behind, x => x.s === b.s);
-      if (f) return add(f.i, t);
-      const rows = b.head ? [b.head, ...t] : t;
+      if (f) return add(f.i, own);
+      const rows = b.head ? [{ t: b.head }, ...own] : own;
       f = near(before, x => x.g === b.g);
       if (f) return add(f.i + f.n, rows);
       f = near(behind, x => x.g === b.g);
-      if (f) { const h = f.b.head ? L.lastIndexOf(f.b.head, f.i) : -1; return add(h >= 0 ? h : f.i, rows); }
+      if (f) { let h = f.i; while (h > 0 && !(f.b.head && HEADS[f.b.head].test(L[h].t))) h--; return add(f.b.head && HEADS[f.b.head].test(L[h].t) ? h : f.i, rows); }
       f = near(before, () => true);
       if (f) {
         let i = f.i + f.n;
-        while (i < L.length && L[i]) i++;
-        return add(i, ["", ...rows]);
+        while (i < L.length && L[i].t) i++;
+        return add(i, [blank(), ...rows]);
       }
       f = near(behind, () => true);
-      if (f) { let i = f.i; while (i > 0 && L[i - 1]) i--; add(i, [...rows, ""]); line--; return; }
-      return add(L.length, L.length && L[L.length - 1] ? ["", ...rows] : rows);
+      if (f) { let i = f.i; while (i > 0 && L[i - 1].t) i--; add(i, [...rows, blank()]); line--; return; }
+      return add(L.length, L.length && L[L.length - 1].t ? [blank(), ...rows] : rows);
     };
 
     // an item in its line, bounded by the commas (whole), or with something written after it (not whole)
@@ -647,28 +845,30 @@
       }
       return null;
     };
-    const append = (l, item) => l.replace(/\s+$/, "") + (/[:,]\s*$/.test(l) ? " " : ", ") + item;
+    const append = (l, item) => l.replace(/\s+$/, "") + (!l.trim() || /[:,]\s*$/.test(l) ? " " : ", ") + item;
 
     const mergeItems = (f, p, n) => {
-      const label = labelOf(p || n), a = (p && p.items) || {}, b = (n && n.items) || {};
-      let l = L[f.i];
-      Object.keys(a).filter(k => !(k in b)).forEach(k => {
-        const x = itemAt(l, a[k]);
-        if (!x) return;
-        if (!x.whole) { clash = true; return; }
-        l = l.slice(0, x.i) + l.slice(x.i + a[k].length).replace(/^,\s*/, "");
+      const b = p || n, was = (p && p.items) || {}, is = (n && n.items) || {}, row = L[f.i];
+      let l = row.t;
+      const start = (/^[^:,]{0,40}:/.exec(l) || (ALIAS[b.k] && ALIAS[b.k].exec(l)) || [""])[0].trim().length;    // the heading, the doctor's own too
+      Object.keys(was).filter(k => !(k in is)).forEach(k => {
+        const x = itemAt(l, was[k]);
+        if (!x) { if (mentions(l, was[k])) kept.add(was[k]); return; }
+        if (!x.whole) { kept.add(was[k]); return; }
+        l = l.slice(0, x.i) + l.slice(x.i + was[k].length).replace(/^,\s*/, "");
         l = l.replace(/,\s*$/, "").replace(/\s+$/, "");
       });
-      Object.keys(b).forEach(k => {
-        if (a[k] === b[k] || itemAt(l, b[k])) return;
-        const x = a[k] != null && itemAt(l, a[k]);
-        if (x) { l = l.slice(0, x.i) + b[k] + l.slice(x.i + a[k].length); return; }
-        const own = a[k] != null && a[k].split(" ")[0] + " ";          // "T 38.6 °C" changed by hand to "T 37 °C"
-        if (own && itemAt(l, own.trim())) { n.held = clash = true; return; }
-        l = append(l, b[k]);
+      Object.keys(is).forEach(k => {
+        if (was[k] === is[k] || itemAt(l, is[k])) return;
+        const x = was[k] != null && itemAt(l, was[k]);
+        if (x) { l = l.slice(0, x.i) + is[k] + l.slice(x.i + was[k].length); return; }
+        const own = was[k] != null && was[k].split(" ")[0] + " ";         // "T 38.6 °C" changed by hand to "T 37 °C"
+        if (own && itemAt(l, own.trim())) { n.held = true; kept.add(own.trim()); return; }
+        l = append(l, is[k]);
       });
-      if (l === label || !l.slice(label.length).trim()) return cut(f.i, 1, p || n);
-      if (l !== L[f.i]) { L[f.i] = l; line = f.i; }
+      if (!l.slice(start).trim()) return cut(f.i, 1, b);
+      if (l !== row.t) { row.t = l; line = f.i; }
+      if (n) row.same = l === n.t;
     };
 
     // the same change made to a line the doctor has edited, or null when it does not fit there
@@ -683,71 +883,123 @@
       const spot = pre + was + post, at = l.indexOf(spot);
       return at >= 0 && l.indexOf(spot, at + 1) < 0 ? l.slice(0, at) + pre + is + post + l.slice(at + spot.length) : null;
     };
+    const rewrite = (f, t, b, same) => { L.splice(f.i, f.n, ...t.split("\n").map(x => ({ t: x, k: b.k, same }))); line = f.i; };
 
     old.forEach(p => {
-      const n = X.get(p.k);
-      if (n && n.t === p.t) { if (p.held) n.held = true; return; }
-      const f = find(p);
-      if (!n) {
-        if (!f) return;
-        if (f.exact) cut(f.i, f.n, p);
-        else if (p.items) mergeItems(f, p, null);
-        else clash = true;                                             // cleared on the left, edited by hand: keep it
+      const n = X.get(p.k), f = p.off ? null : span(p.k);
+      if (p.off) {
+        if (n && n.off) n.was = p.was;
+        else if (n && p.was === "kept") n.held = true;
         return;
       }
+      if (n && n.off) {
+        if (!f) n.was = "gone";
+        else if (f.same) { cut(f.i, f.n, p); n.was = "out"; }
+        else n.was = "kept";
+        return;
+      }
+      if (n && n.t === p.t) { if (p.held) n.held = true; return; }
       if (!f) return;
-      if (f.exact) { L.splice(f.i, f.n, ...n.t.split("\n")); line = f.i; return; }
+      if (!n) {
+        if (p.items) mergeItems(f, p, null);
+        else if (f.same) cut(f.i, f.n, p);
+        else kept.add(p.name);                                         // cleared on the left, edited by hand: keep it
+        return;
+      }
+      if (f.same) return rewrite(f, n.t, n, true);
       if (p.items) return mergeItems(f, p, n);
-      const was = L.slice(f.i, f.i + f.n).join("\n"), got = p.held ? null : patch(was, p.t, n.t);
-      if (got == null) n.held = true;
-      else { L.splice(f.i, f.n, ...got.split("\n")); line = f.i; }
+      // a dose is never pieced together from two sources
+      const got = p.held || p.s === "rx" ? null : patch(L.slice(f.i, f.i + f.n).map(x => x.t).join("\n"), p.t, n.t);
+      if (got == null) { n.held = true; kept.add(n.name); }
+      else rewrite(f, got, n, false);
     });
 
     now.forEach(n => {
       const p = P.get(n.k);
-      if (p && p.t === n.t) return;                                    // not changed: if it is gone, the doctor deleted it
-      const f = find(n);
-      if (p && (f || find(p))) return;                                 // done above
-      if (f && f.exact) return;
-      if (f && n.items) return mergeItems(f, null, n);
-      if (f) { L[f.i + f.n - 1] = append(L[f.i + f.n - 1], n.t.slice(labelOf(n).length + 1)); line = f.i; return; }
+      if (n.off) { if (!p) n.was = "out"; return; }
+      if (p && p.off) { if (p.was === "out") insert(n); return; }
+      const more = n.of && p && n.of.some(k => !p.of.includes(k));     // ticked under another differential as well
+      if (p && p.t === n.t && !more) return;                           // not changed: if it is gone, the doctor deleted it
+      if (span(n.k)) return;                                           // done above
+      if (p && n.s === "rx" && !more) return;                          // a new dose does not bring back a deleted medicine
+      if (!p) {
+        if (claimSame(n)) return;
+        if (claimLabel(n)) {
+          const f = span(n.k), row = L[f.i + f.n - 1];
+          if (n.items) return mergeItems(f, null, n);
+          row.t = append(row.t, n.t.slice(labelOf(n) ? labelOf(n).length + 1 : 0));
+          line = f.i;
+          return;
+        }
+      }
       if (!p || !n.items) return insert(n);
       const items = Object.entries(n.items).filter(([k, v]) => p.items[k] !== v).map(([, v]) => v);
       if (items.length) insert({ ...n, t: labelOf(n) + " " + items.join(", ") });
     });
 
-    text = L.join("\n");
-    return { text, prev: now, missed: clash || now.some(b => b.held), line: Math.max(0, line) };
+    // taken off on the left, but the doctor's own lines still name it
+    const hist = historyLines(L.map(x => x.t), old), free = L.filter((x, i) => !x.k && !hist[i]).map(x => x.t);
+    const first = b => wordsOf(b.name)[0], drugs = new Set(now.filter(b => b.s === "rx" && !b.off).map(first));
+    old.filter(b => !b.off).forEach(p => {
+      const n = X.get(p.k);
+      if (p.s === "rx" && !n && !drugs.has(first(p)) && free.some(l => mentions(l, first(p)))) kept.add(p.name);
+      if (p.k === "dx") Object.keys(p.items).filter(k => !(n && k in n.items)).forEach(k => { if (free.some(l => mentions(l, p.items[k]))) kept.add(p.items[k]); });
+    });
+
+    text = L.map(x => x.t).join("\n");
+    return { text, prev: now, kept: text === OPD.noteText(now) ? [] : [...kept], missed: kept.size > 0 && text !== OPD.noteText(now), line: Math.max(0, line) };
+  };
+
+  /* Medicines named in the note's own lines (not in the history) that do not suit this patient: [{name, why}].
+     bad: [{name, words: [...], why}]. "doxy" counts for doxycycline; "avoid doxycycline" does not count. */
+  const NOT_GIVEN = new Set(["avoid", "avoided", "stop", "stopped", "allergic", "allergy", "not", "no", "without", "withhold", "withheld", "contraindicated"]);
+  OPD.noteWarnings = (text, blocks, bad) => {
+    const lines = String(text || "").split("\n"), hist = historyLines(lines, blocks), out = new Map();
+    const names = (bad || []).flatMap(b => b.words.map(x => ({ b, n: wordsOf(x) })));
+    if (names.length) lines.forEach((l, i) => {
+      if (hist[i]) return;
+      l.split(/[.;]\s|,/).map(wordsOf).forEach(w => w.forEach((_, a) => {
+        const at = n => n.length > 0 && n.every((y, j) => { const x = w[a + j]; return x != null && (x === y || x === y + "s" || slip(x, y) || (n.length === 1 && x.length >= 4 && y.length > 5 && y.startsWith(x))); });
+        const hit = names.find(x => at(x.n));
+        if (!hit || w.slice(Math.max(0, a - 4), a).some(x => NOT_GIVEN.has(x)) || w.slice(a + hit.n.length, a + hit.n.length + 2).some(x => NOT_GIVEN.has(x))) return;
+        out.set(hit.b.name, { name: hit.b.name, why: hit.b.why });
+      }));
+    });
+    return [...out.values()];
   };
 
   /* ---------- treatment options: safety filters, doses, stock ---------- */
   OPD.ROLES = ["first-line", "alternative", "severe", "avoid"];
   const RANK = { ok: 0, warn: 1, hide: 2 }, STATUS = ["ok", "warn", "hide"];
   const FORM_WORDS = new Set(["nasal", "oral", "topical", "eye", "ear", "injection", "inhaler"]);
+  /* each part of a combination medicine ("ARTEMETHER + LUMEFANTRINE") on its own; bracketed text is a part too
+     ("RIFAMPICIN(R) [4 FDC]" gives "rifampicin" and "4 fdc", "... (Co-trimoxazole)" gives "co-trimoxazole"), but not
+     single letters or dosage-form words ("(E)", "(nasal)") */
+  const drugParts = drug => String((drug && drug.n) || "").toLowerCase().replace(/[()[\]]/g, "+").split(/\s*(?:\+|\/|,|\band\b)\s*/)
+    .map(x => x.trim()).filter(x => x.length >= 3 && !FORM_WORDS.has(x));
   const sentence = s => { const t = String(s || "").toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
 
   OPD.safetyCheck = (option, drug, ctx, data) => {
     const reasons = [], info = [];
     let rank = 0;
-    const add = (action, text) => { rank = Math.max(rank, RANK[action] ?? 1); reasons.push(text); };
+    let why = "";                                                      // the first reason that rules it out
+    const add = (action, text) => { rank = Math.max(rank, RANK[action] ?? 1); reasons.push(text); if (action === "hide" && !why) why = text; };
     const classes = option.classes || [], avoid = option.avoidIn || {};
     const al = String(ctx.allergy || "");
+    if (ctx.child) add("hide", "Adult doses only: this patient is a child");
     if (al.trim()) {
-      // a negated mention ("no penicillin allergy", but also "do not give doxycycline") is never read as safe: it warns
+      const vocabulary = allergyVocabulary(data);
+      // a medicine named as "no allergy to..." is never silently safe: it warns
       Object.values((data && data.allergyClasses) || {}).forEach(c => {
-        const st = OPD.clueState(al, c.words);
-        if (!st) return;
         const hit = classes.some(x => (c.hides || []).includes(x)), near = classes.some(x => (c.warns || []).includes(x));
-        if (st === "no") { if (hit || near) add("warn", `Allergy box mentions ${c.label}: check`); }
+        const st = hit || near ? OPD.allergyState(al, c.words, vocabulary) : null;
+        if (!st) return;
+        if (st === "no") add("warn", `Allergy box mentions ${c.label}: check`);
         else if (hit) add("hide", "Allergy: " + c.label);
-        else if (near) add("warn", c.warnText || "Allergy: " + c.label);
+        else add("warn", c.warnText || "Allergy: " + c.label);
       });
-      // each part of a combination medicine ("ARTEMETHER + LUMEFANTRINE") is checked on its own; bracketed text is a part
-      // too ("RIFAMPICIN(R) [4 FDC]" gives "rifampicin" and "4 fdc", "... (Co-trimoxazole)" gives "co-trimoxazole"),
-      // but not single letters or dosage-form words ("(E)", "(nasal)")
-      if (drug && drug.n) String(drug.n).toLowerCase().replace(/[()[\]]/g, "+").split(/\s*(?:\+|\/|,|\band\b)\s*/)
-        .map(x => x.trim()).filter(x => x.length >= 3 && !FORM_WORDS.has(x)).forEach(part => {
-        const st = OPD.clueState(al, [part]);
+      drugParts(drug).forEach(part => {
+        const st = OPD.allergyState(al, [part], vocabulary);
         if (st === "yes") add("hide", "Allergy: " + sentence(part));
         else if (st === "no") add("warn", `Allergy box mentions ${sentence(part)}: check`);
       });
@@ -760,7 +1012,7 @@
       if (ctx.crcl == null) info.push("Kidney function not entered: check whether the dose needs reducing.");
       else renal.forEach(r => { if (ctx.crcl < r.belowCrcl) add(r.action, r.text); });
     }
-    return { status: STATUS[rank], reasons, info };
+    return { status: STATUS[rank], reasons, info, ...(why && { why }) };
   };
 
   OPD.doseText = (option, pt) => {
@@ -768,6 +1020,7 @@
     if (!c) return t;
     if (!pt || pt.wt == null) return t + " (set the patient's weight to calculate)";
     const raw = pt.wt * c.mgPerKg;
+    if (c.maxMg != null && c.maxFromKg != null && pt.wt >= c.maxFromKg) return `${t} (= ${c.maxMg} mg per ${c.per} for ${pt.wt} kg)`;
     if (c.maxMg != null && raw > c.maxMg) return `${t} (= ${c.maxMg} mg per ${c.per}: maximum)`;
     const step = c.roundTo || 1;
     let amt = Math.round(raw / step) * step;

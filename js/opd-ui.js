@@ -49,6 +49,9 @@
       <textarea id="opd-f-${k}" rows="2" data-opd-field="${k}" placeholder="${esc(ph)}"></textarea></div>`;
   };
 
+  const SAVED = "Saved on this device only. The consult clears itself 12 hours after the last edit.";
+  const NOT_SAVED = "This device is not saving the consult (its storage is full or switched off). Copy the note before you leave this page.";
+
   const shell = () => `<div class="opd" data-opd-root>
   <section class="opd-top">
     <div class="opd-intro"><div class="crumb"><a href="#/">Home</a> › OPD</div><h1>OPD consult</h1></div>
@@ -60,7 +63,7 @@
     <span class="opd-preg" data-opd-pregwrap hidden><button type="button" class="opd-toggle" data-opd-preg aria-pressed="false">Pregnant</button><button type="button" class="opd-toggle" data-opd-bf aria-pressed="false">Breastfeeding</button></span>
     <span class="opd-grow"></span>
     <button type="button" class="btn" data-opd-edit-pt>Edit patient</button><button type="button" class="btn primary" data-opd-new>New patient</button>
-    <div class="opd-ptcheck" data-opd-pt-check role="status" hidden><span>These are the previous patient's details. Update them in the Patient panel, or confirm they are right for this patient. Until then they are left out of the note and the doses.</span>
+    <div class="opd-ptcheck" data-opd-pt-check role="status" hidden><span data-opd-pt-stale></span>
       <button type="button" class="btn" data-opd-pt-ok>Same details</button></div></div>
   <nav class="opd-steps" aria-label="OPD steps">${STEPS.map(([id, t]) => `<button type="button" data-opd-step="${id}">${t}</button>`).join("")}</nav>
   <div class="opd-grid">
@@ -79,13 +82,15 @@
         <button type="button" class="opd-notetoggle" data-opd-notetoggle aria-expanded="false" aria-controls="opd-notebody"><b>EMR note</b> <small data-opd-notelines></small></button>
         <button type="button" class="opd-mini" data-opd-rebuild hidden title="Write the note again from the left side">Rebuild</button>
         <button type="button" class="btn primary" data-opd-copy>Copy</button></div>
+      <p class="opd-notebad" data-opd-notebad role="alert" hidden></p>
+      <p class="opd-noteout" data-opd-noteout role="status" hidden></p>
       <div class="opd-notebody" id="opd-notebody">
         <textarea data-opd-note-text rows="3" aria-label="EMR note: fills itself in, and you can edit it" placeholder="Fills in as you go. You can edit it."></textarea>
-        <p class="opd-missed" data-opd-missed role="status" hidden>A change on the left did not fit your own wording, so your wording was kept. Edit the note, or press Rebuild.</p>
+        <p class="opd-missed" data-opd-missed role="status" hidden></p>
       </div>
     </aside>
   </div>
-  <p class="opd-foot">Saved on this device only. The consult clears itself 12 hours after the last edit.</p>
+  <p class="opd-foot" data-opd-foot>${SAVED}</p>
 </div>`;
 
   // a box as tall as its text; the note stops at the window's height (css) and scrolls inside
@@ -119,9 +124,11 @@
     sizes.querySelectorAll("[data-opd-size]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.opdSize === size)));
     let line = OPD.patientLine(pt, c);
     if (line && pt.crcl != null) line += ` · CrCl ${pt.crcl} mL/min`;
-    if (S.ptStale) line = "Previous patient: " + OPD.patientLine(S.ptStale);
+    if (S.ptStale) line += (line ? " · previous patient: " : "Previous patient: ") + (OPD.patientLine(S.ptStale) || S.stale.join(", "));
     R.querySelector("[data-opd-patient]").textContent = line || "Set patient";
     R.querySelector("[data-opd-pt-check]").hidden = !S.ptStale;
+    if (S.ptStale) R.querySelector("[data-opd-pt-stale]").textContent = (pt ? `Still the previous patient's: ${S.stale.join(", ")}. Change this` : "These are the previous patient's details. Update them") +
+      " in the Patient panel, or confirm it is right for this patient. Until then it is left out of the note and the doses.";
     const preg = OPD.showPregnancyToggles(pt);
     R.querySelector("[data-opd-pregwrap]").hidden = !preg;
     R.querySelector("[data-opd-preg]").setAttribute("aria-pressed", String(!!c.pregnant));
@@ -176,12 +183,16 @@
     const data = S.o.data, c = S.consult, child = OPD.isChild(S.pt);
     const parsed = OPD.parseComplaints(c.cc, data.presentations), found = child ? [] : parsed.found;
     // what was found on examination counts as a clue too; the ready-made normal sentences do not
-    const findings = Object.keys(c.exam).filter(id => data.exam[id] && c.exam[id] !== data.exam[id].normal).map(id => c.exam[id]);
+    const findings = Object.keys(c.exam).filter(id => data.exam[id]).map(id => OPD.findingText(c.exam[id], data.exam[id].normal));
     const text = [c.cc, ...CLUE_FIELDS.map(k => c[k]), ...findings].filter(Boolean).join("\n");
     const A = OPD.assemble(found, data, text);
     const typed = Object.keys(c.exam).filter(id => String(c.exam[id] || "").trim());
     const any = !!String(c.cc || "").trim() || typed.length > 0 || Object.values(c.vitals).some(v => String(v || "").trim());
-    return { parsed, found, A, text, child, any, split: OPD.splitDdx(A.ddx), exam: any ? OPD.examPlan(A, found, data, typed) : [] };
+    // a differential that is ticked, or whose medicine is, stays on the left when the complaint no longer asks for it
+    const asked = new Set([...Object.keys(c.dx), ...Object.keys(c.rx).map(k => k.slice(0, k.lastIndexOf(":")))].filter(id => data.ddx[id] && !A.ddx.some(d => d.id === id)));
+    const extra = [...asked].map(id => ({ id, name: data.ddx[id].name, short: data.ddx[id].short || data.ddx[id].name, page: data.ddx[id].page || null, tag: "", clues: [], extra: true }));
+    const split = OPD.splitDdx(A.ddx);
+    return { parsed, found, A, text, child, any, ddx: [...A.ddx, ...extra], split: { top: [...split.top, ...extra], more: split.more }, exam: any ? OPD.examPlan(A, found, data, typed) : [] };
   }
 
   const BRIEF = [["course", "Time course"], ["likely", "Likely"], ["miss", "Don't miss"], ["ask", "Ask"], ["look", "Look for"], ["do", "Do"], ["avoid", "Avoid"]];
@@ -220,7 +231,7 @@
     const look = (full.look || []).map(x => `<li>${esc(SYS[x.sys] || "")}: ${esc(x.text)}</li>`).join("");
     return `<div class="opd-row" data-opd-ddx="${esc(d.id)}">
       <input type="checkbox" class="opd-tick" data-opd-dx="${esc(d.id)}" aria-label="Add ${esc(d.short)} to the note">
-      <details data-opd-fold="ddx-${esc(d.id)}"><summary><b>${esc(d.short)}</b>${/miss/i.test(d.tag) ? ` <span class="opd-tag opd-tag-miss">${esc(d.tag)}</span>` : ""}</summary>
+      <details data-opd-fold="ddx-${esc(d.id)}"><summary><b>${esc(d.short)}</b>${/miss/i.test(d.tag) ? ` <span class="opd-tag opd-tag-miss">${esc(d.tag)}</span>` : ""}${d.extra ? ` <span class="opd-tag">Ticked earlier</span>` : ""}</summary>
         <div class="opd-rowbody">${chips ? `<div class="opd-clues">${chips}</div>` : ""}
           ${(full.ask || []).length ? `<div><b class="opd-label">Ask</b><ul class="opd-ask">${full.ask.map(q => `<li>${esc(q)}</li>`).join("")}</ul></div>` : ""}
           ${look ? `<div><b class="opd-label">Look for</b><ul class="opd-ask">${look}</ul></div>` : ""}
@@ -228,7 +239,7 @@
   }
 
   function ddxHtml(S, V) {
-    if (!V.A.ddx.length) return "";
+    if (!V.ddx.length) return "";
     const { top, more } = V.split;
     return `<div class="opd-card"><div class="opd-cardhead"><h2>Differentials</h2><span class="opd-small">Tick to add to the note</span></div>
       <div class="opd-rows opd-rows2">${top.map(d => ddxRow(S, d)).join("")}</div>
@@ -252,8 +263,8 @@
 
   /* tests of the differentials shown, plus those of any other differential ticked and any test already ticked */
   function testList(S, V) {
-    const c = S.consult, all = OPD.testRows(V.A.ddx, S.o.data, S.fac.fac, S.fac.size);
-    const near = new Set(OPD.testRows(V.A.ddx.filter(d => V.split.top.includes(d) || c.dx[d.id]), S.o.data, S.fac.fac, S.fac.size).map(r => r.id));
+    const c = S.consult, all = OPD.testRows(V.ddx, S.o.data, S.fac.fac, S.fac.size, Object.keys(c.ix));
+    const near = new Set(OPD.testRows(V.ddx.filter(d => V.split.top.includes(d) || c.dx[d.id]), S.o.data, S.fac.fac, S.fac.size).map(r => r.id));
     return all.filter(r => near.has(r.id) || c.ix[r.id]);
   }
 
@@ -279,9 +290,9 @@
 
   function rxView(S, V) {
     const data = S.o.data, pt = S.pt, c = S.consult, preg = OPD.showPregnancyToggles(pt);
-    const ctx = { allergy: c.allergy, pregnant: preg && !!c.pregnant, breastfeeding: preg && !!c.breastfeeding,
-      ageY: pt ? pt.ageY : null, crcl: pt ? pt.crcl : null };
-    const ids = V.A.ddx.map(d => d.id), mine = Object.keys(c.dx).filter(id => ids.includes(id));   // ticked first, as ticked
+    const ctx = S.ctx = { allergy: c.allergy, pregnant: preg && !!c.pregnant, breastfeeding: preg && !!c.breastfeeding,
+      ageY: pt ? pt.ageY : null, crcl: pt ? pt.crcl : null, child: V.child };
+    const ids = V.ddx.map(d => d.id), mine = Object.keys(c.dx).filter(id => ids.includes(id));   // ticked first, as ticked
     return OPD.treatmentFor([...mine, ...ids.filter(id => !mine.includes(id))], data, S.o.formulary, S.fac.fac, ctx, pt);
   }
 
@@ -297,7 +308,8 @@
   function optionHtml(o, S, hidden) {
     const fac = S.fac.fac, x = o.option, role = x.role || "";
     const stock = o.avail.here ? `✓ Stocked at ${fac}` : `Not at ${fac}${o.avail.from ? " · from " + o.avail.from : ""}`;
-    const tick = hidden || role === "avoid" ? "" : `<input type="checkbox" class="opd-tick" data-opd-tick="${esc(o.key)}" aria-label="Add ${esc(x.formulation)} to the note">`;
+    // one that no longer suits the patient can only be taken off
+    const tick = role === "avoid" || (hidden && !S.consult.rx[o.key]) ? "" : `<input type="checkbox" class="opd-tick" data-opd-tick="${esc(o.key)}" aria-label="Add ${esc(x.formulation)} to the note">`;
     return `<div class="opd-opt opd-role-${esc(role)}" data-opd-opt="${esc(o.key)}" data-status="${o.safety.status}">
       ${tick}<div class="opd-optbody">
         <div class="opd-opttop"><span class="opd-role">${ROLE_LABEL[role] || esc(role)}</span><b>${esc(x.formulation)}</b>
@@ -312,7 +324,7 @@
   }
 
   function rxRow(S, V, g) {
-    const d = V.A.ddx.find(x => x.id === g.ddx), shown = g.options.filter(o => o.safety.status !== "hide"), hid = g.options.filter(o => o.safety.status === "hide");
+    const d = V.ddx.find(x => x.id === g.ddx), shown = g.options.filter(o => o.safety.status !== "hide"), hid = g.options.filter(o => o.safety.status === "hide");
     return `<details class="opd-row" data-opd-group="${esc(g.ddx)}" data-opd-fold="rx-${esc(g.ddx)}"><summary><b>${esc(d.short)}</b> <span class="opd-sum" data-opd-chosen="${esc(g.ddx)}"></span></summary><div class="opd-rowbody">
       ${g.verdict ? `<p class="opd-verdict" data-opd-verdict="${esc(g.ddx)}">${esc(g.verdict)}</p>` : ""}
       ${shown.map(o => optionHtml(o, S, false)).join("")}
@@ -327,6 +339,7 @@
     const top = T.groups.filter(g => near.has(g.ddx) || S.consult.dx[g.ddx]), more = T.groups.filter(g => !top.includes(g));
     const alerts = OPD.contextAlerts(S.consult, S.o.data.alerts);
     return `<div class="opd-card"><h2>Treatment</h2>
+      ${OPD.allergyUnread(S.consult.allergy, S.o.data, S.o.formulary) ? `<div class="opd-alert" data-opd-allergy-unread>No medicine was recognised in the allergy box, so nothing is held back for it. Check the medicines yourself.</div>` : ""}
       ${alerts.map(a => `<div class="opd-alert" data-opd-alert="${esc(a.id)}">${esc(a.text)}</div>`).join("")}
       <div class="opd-rows">${top.map(g => rxRow(S, V, g)).join("")}</div>
       ${more.length ? `<details class="opd-more" data-opd-fold="rxmore"><summary>More (${more.length})</summary><div class="opd-rows">${more.map(g => rxRow(S, V, g)).join("")}</div></details>` : ""}</div>`;
@@ -337,7 +350,7 @@
     const add = list => (list || []).forEach(id => { if (data.sources[id] && !ids.includes(id)) ids.push(id); });
     V.found.forEach(f => add(data.presentations[f.id].sources));
     V.A.approach.forEach(b => add(b.sources));
-    V.A.ddx.forEach(d => add((data.ddx[d.id] || {}).sources));
+    V.ddx.forEach(d => add((data.ddx[d.id] || {}).sources));
     testList(S, V).forEach(r => add(r.test.sources));
     T.groups.forEach(g => g.options.forEach(o => add(o.option.sources)));
     if (V.found.length) OPD.contextAlerts(S.consult, data.alerts).forEach(a => add(a.sources));
@@ -363,18 +376,19 @@
   /* ---------- the note ---------- */
   function paintNote(S, V, T) {
     const c = S.consult, ta = S.root.querySelector("[data-opd-note-text]");
-    const rx = T.groups.flatMap(g => g.options).filter(o => o.safety.status !== "hide" && o.option.role !== "avoid")
-      .map(o => ({ key: o.key, formulation: o.option.formulation, dose: o.dose }));
-    const next = OPD.noteBlocks(c, S.pt, { exam: V.exam.flatMap(x => x.lines), ddx: V.A.ddx, tests: V.A.ddx.length ? S.o.data.tests : {}, rx });
+    const rx = T.groups.flatMap(g => g.options.filter(o => o.option.role !== "avoid").map(o => ({ key: o.key, short: V.ddx.find(d => d.id === g.ddx).short,
+      formulation: o.option.formulation, dose: o.dose, ...(o.safety.status === "hide" ? { off: true, why: o.safety.why } : {}) })));
+    const next = OPD.noteBlocks(c, S.pt, { exam: V.exam.flatMap(x => x.lines), ddx: V.ddx, tests: S.o.data.tests, rx });
     const vit = next.find(b => b.k === "vitals");
     V.vitals = vit ? Object.values(vit.items).join(", ") : "";
-    if (JSON.stringify(next) !== JSON.stringify(c.note.prev.map(({ held, ...b }) => b))) {
-      const was = c.note.text, m = OPD.mergeNote(was, c.note.prev, next);
-      c.note = { text: m.text, prev: m.prev, missed: m.missed };
+    if (JSON.stringify(next) !== JSON.stringify(c.note.prev.map(({ held, was, ...b }) => b))) {
+      const was = c.note.text, m = OPD.mergeNote(was, c.note.prev, next), same = m.text === OPD.noteText(m.prev);
+      c.note = { text: m.text, prev: m.prev, kept: same ? [] : [...new Set([...(c.note.kept || []), ...m.kept])] };   // said until the doctor edits the note
       save(S);
       if (m.text !== was) S.noteLine = m.line;
     }
     if (ta.value !== c.note.text) ta.value = c.note.text;
+    S.bad = OPD.unsuitable(S.o.data, S.o.formulary, S.ctx, c.note.prev);
     noteState(S);
     if (S.noteLine != null && ta !== document.activeElement && ta.scrollHeight > ta.clientHeight + 4)
       ta.scrollTop = (S.noteLine / Math.max(1, c.note.text.split("\n").length)) * ta.scrollHeight - ta.clientHeight / 2;
@@ -384,8 +398,13 @@
   function noteState(S) {
     const R = S.root, n = S.consult.note, lines = n.text.split("\n").filter(l => l.trim()).length;
     R.querySelector("[data-opd-rebuild]").hidden = n.text === OPD.noteText(n.prev);
-    R.querySelector("[data-opd-missed]").hidden = !n.missed;
-    R.querySelector("[data-opd-notelines]").textContent = lines ? `${lines} line${lines === 1 ? "" : "s"}` : "empty";
+    const say = (sel, t) => { const el = R.querySelector(sel); el.hidden = !t; if (el.textContent !== t) el.textContent = t; };
+    const list = a => a.map(x => (x.why ? `${x.name} (${x.why.replace(/\.$/, "")})` : x.name)).join("; "), kept = n.kept || [];
+    const bad = OPD.noteWarnings(n.text, n.prev, S.bad), out = n.prev.filter(b => b.s === "rx" && b.off && b.was === "out");
+    say("[data-opd-notebad]", bad.length ? `Not suitable for this patient, but still in the note: ${list(bad)}. Change that line, or check the patient's details.` : "");
+    say("[data-opd-noteout]", out.length ? `Taken out of the note: ${list(out)}.` : "");
+    say("[data-opd-missed]", kept.length ? `Changed on the left, but your own wording was kept in the note: ${kept.join(", ")}. Check it, or press Rebuild.` : "");
+    R.querySelector("[data-opd-notelines]").textContent = (lines ? `${lines} line${lines === 1 ? "" : "s"}` : "empty") + (kept.length ? " · check the wording" : "");
     grow(R.querySelector("[data-opd-note-text]"));
   }
 
@@ -405,13 +424,25 @@
   }
 
   /* ---------- listening ---------- */
-  const save = S => OPD.saveConsult(S.o.store, S.consult, S.o.now());
+  const save = S => {
+    const ok = OPD.saveConsult(S.o.store, S.consult, S.o.now()), foot = S.root && S.root.querySelector("[data-opd-foot]");
+    if (foot) { foot.textContent = ok ? SAVED : NOT_SAVED; foot.dataset.bad = String(!ok); }
+  };
   const patientRaw = S => { try { return S.o.store.getItem("cdg-patient"); } catch (e) { return null; } };
   function refreshPt(S) {
     const raw = patientRaw(S), c = S.consult;
-    if (c.ptPrev != null && raw !== c.ptPrev) { delete c.ptPrev; save(S); }
-    S.ptStale = c.ptPrev != null && raw ? OPD.readPatient(S.o.store) : null;
-    S.pt = S.ptStale ? null : OPD.readPatient(S.o.store);
+    S.ptStale = null; S.stale = [];
+    if (c.ptPrev != null) {
+      const x = raw ? OPD.splitPatient(raw, c.ptPrev, c.ptOwn) : { stale: [] };
+      if (x.stale.length) {
+        if (String(c.ptOwn || "") !== String(x.own)) { c.ptOwn = x.own; save(S); }
+        S.ptStale = x.old; S.stale = x.stale; S.pt = x.pt;
+        return;
+      }
+      delete c.ptPrev; delete c.ptOwn;
+      save(S);
+    }
+    S.pt = OPD.readPatient(S.o.store);
   }
 
   function onChange(S, e) {
@@ -427,7 +458,7 @@
     const t = e.target, c = S.consult;
     if (t.matches("[data-opd-note-text]")) {
       c.note.text = t.value;
-      if (t.value === OPD.noteText(c.note.prev)) c.note.missed = false;
+      c.note.kept = [];
       save(S);
       noteState(S);
       return;
@@ -450,7 +481,7 @@
     else if (d.opdSize) { S.fac = { fac: "DH", size: d.opdSize }; OPD.saveFacility(S.o.store, S.fac); }
     else if ("opdPreg" in d) { c.pregnant = !c.pregnant; save(S); }
     else if ("opdBf" in d) { c.breastfeeding = !c.breastfeeding; save(S); }
-    else if ("opdPtOk" in d) { delete c.ptPrev; save(S); refreshPt(S); }
+    else if ("opdPtOk" in d) { delete c.ptPrev; delete c.ptOwn; save(S); refreshPt(S); }
     else if ("opdEditPt" in d) { const p = document.getElementById("ptBtn"); if (p) p.click(); return; }
     else if ("opdNew" in d) {
       if (!S.o.confirm("Start a new patient? This clears the whole consult and the note on this device.")) return;
@@ -485,7 +516,7 @@
       return;
     } else if ("opdRebuild" in d) {
       if (!S.o.confirm("Write the note again from the left side? What you changed in the note by hand will be lost.")) return;
-      c.note = { text: "", prev: [], missed: false };
+      c.note = { text: "", prev: [], kept: [] };
     } else if ("opdNotetoggle" in d) {
       setNoteOpen(S, S.root.querySelector("[data-opd-note]").dataset.open !== "true");
       return;
@@ -526,12 +557,17 @@
     S.root.addEventListener("input", e => onInput(S, e));
     S.root.addEventListener("click", e => onClick(S, e));
     S.root.addEventListener("change", e => onChange(S, e));
-    S.root.addEventListener("focusout", () => { if (S.waiting) setTimeout(() => { if (S.waiting && S.root.isConnected) paint(S); }, 0); });
+    // redrawing between pressing and letting go would swallow the click that ended the typing
+    const later = () => { if (S.waiting) setTimeout(() => { if (S.waiting && !S.pressing && S.root.isConnected) paint(S); }, 0); };
+    S.root.addEventListener("focusout", later);
+    S.root.addEventListener("pointerdown", () => { S.pressing = true; });
+    S.release = () => { S.pressing = false; later(); };
     live = S;
     if (!ptListening) {
       ptListening = true;
       document.addEventListener("input", onPatientPanel);
       document.addEventListener("click", onPatientPanel);
+      ["pointerup", "pointercancel", "dragend"].forEach(t => document.addEventListener(t, () => { if (live) live.release(); }, true));
     }
     return S.root;
   };
