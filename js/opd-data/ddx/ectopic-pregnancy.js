@@ -107,7 +107,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch94"],
   "short": "Ectopic pregnancy",
-  "weights": {"abdominal-pain": 1.4},
+  "weights": {"abdominal-pain": 1.4, "diarrhoea-vomiting": 0.5},
   "signs": [
    "missed period",
    "missed periods",
@@ -152,7 +152,25 @@ OPD_DATA.add("ddx", {
     ["pain", "ache", "cramps", "cramp"],
     ["collapse", "collapsed", "fainted", "fainting", "syncope", "passed out", "loss of consciousness"]
    ],
-   "sex": "f"
+   "sex": "f",
+   "only": {
+    "complaints": ["abdominal-pain"],
+    "words": [
+     "pain",
+     "ache",
+     "cramps",
+     "cramp",
+     "bleeding",
+     "spotting",
+     "collapse",
+     "collapsed",
+     "fainted",
+     "fainting",
+     "syncope",
+     "passed out",
+     "shoulder tip"
+    ]
+   }
   },
   "who": "fertile",
   "test": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"]

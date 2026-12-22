@@ -108,7 +108,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "An injection comes first: see those below that suit this patient. Admit or refer if vomiting, pregnant, or very ill.",
   "sources": ["stg2024", "guide"],
   "short": "Kidney infection",
-  "weights": {"abdominal-pain": 1.2, "fever": 2},
+  "weights": {"abdominal-pain": 1.2, "fever": 2, "diarrhoea-vomiting": 0.6},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Renal angle tenderness"}

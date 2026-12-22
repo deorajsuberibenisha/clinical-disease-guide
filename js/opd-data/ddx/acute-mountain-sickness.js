@@ -95,7 +95,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Acetazolamide is stocked from DH up. Stop the ascent, rest, and give paracetamol; go down if it is getting worse. With confusion, unsteadiness or breathlessness at rest, descend now and give dexamethasone and oxygen.",
   "sources": ["stg2024", "guide"],
   "short": "Acute mountain sickness",
-  "weights": {"headache": 2},
+  "weights": {"headache": 2, "diarrhoea-vomiting": 0.3},
   "signs": [],
   "look": [
    {"sys": "cns", "text": "Unsteady walking, confusion"},

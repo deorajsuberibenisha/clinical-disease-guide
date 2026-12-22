@@ -60,7 +60,7 @@
 .opd-pill[aria-expanded="true"]{border-color:var(--accent);color:var(--accent);background:var(--panel)}
 .opd-pill[data-filled="true"]{background:var(--green-soft);color:var(--green)}
 .opd-pill[data-filled="true"]::before{content:"✓ "}
-.opd-chip{flex:0 0 auto;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid transparent}
+.opd-chip{flex:0 1 auto;max-width:100%;font-size:13px;font-weight:600;padding:4px 10px;border-radius:14px;border:1px solid transparent}
 .opd-chip-ok{background:var(--green-soft);color:var(--green)}
 .opd-chip-no{background:var(--amber-soft);color:var(--amber)}
 .opd-chip a{color:inherit}

@@ -46,7 +46,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
   "short": "DKA",
-  "weights": {"abdominal-pain": 0.8},
+  "weights": {"abdominal-pain": 0.8, "diarrhoea-vomiting": 1},
   "signs": ["deep breathing", "kussmaul", "fruity breath", "acidotic breathing"],
   "look": [
    {"sys": "resp", "text": "Deep, fast breathing"},
@@ -56,6 +56,17 @@ OPD_DATA.add("ddx", {
    {"test": "rbs", "when": null},
    {"test": "urine-ketones", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "act": {
+   "text": "Diabetes with vomiting: RBS and urine ketones now; if both are high, start fluids and refer",
+   "words": ["kussmaul", "acidotic breathing", "fruity breath"],
+   "all": [
+    ["diabetes", "diabetic", "dm", "t1dm", "t2dm", "insulin"],
+    ["vomiting", "vomitting", "vomited", "vomits", "vomit", "nausea", "throwing up", "threw up"]
+   ],
+   "only": {
+    "complaints": ["diarrhoea-vomiting"]
+   }
+  }
  }
 });

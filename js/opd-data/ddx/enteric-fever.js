@@ -94,7 +94,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "who-aware2022", "murtagh-ch128"],
   "short": "Enteric fever",
-  "weights": {"fever": 2, "headache": 1, "abdominal-pain": 1.5},
+  "weights": {"fever": 2, "headache": 1, "abdominal-pain": 1.5, "diarrhoea-vomiting": 1.3},
   "signs": [],
   "look": [
    {"sys": "general", "text": "Pulse slow for the fever"},

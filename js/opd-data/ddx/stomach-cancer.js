@@ -60,7 +60,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
   "short": "Stomach cancer",
-  "weights": {"abdominal-pain": 1},
+  "weights": {"abdominal-pain": 1, "diarrhoea-vomiting": 0.3},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Epigastric mass"},

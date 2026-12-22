@@ -74,7 +74,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "zoonoses2025", "murtagh-ch128"],
   "short": "Scrub typhus",
-  "weights": {"fever": 2, "headache": 2, "cough": 1, "abdominal-pain": 0.5},
+  "weights": {"fever": 2, "headache": 2, "cough": 1, "abdominal-pain": 0.5, "diarrhoea-vomiting": 0.3},
   "signs": ["eschar", "black scab"],
   "look": [
    {"sys": "skin", "text": "Eschar: groin, armpits, waistline, under the breasts"},

@@ -65,7 +65,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch45"],
   "short": "Raised intracranial pressure",
-  "weights": {"headache": 2},
+  "weights": {"headache": 2, "diarrhoea-vomiting": 0.4},
   "signs": [],
   "look": [
    {"sys": "eyes", "text": "Papilloedema"},

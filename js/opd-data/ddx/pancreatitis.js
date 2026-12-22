@@ -111,7 +111,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Ringer's lactate is stocked everywhere, stronger pain relief from DH. Start the fluid, treat the pain and refer. Antibiotics are not needed unless infection is proven (this guide's pancreatitis chapter).",
   "sources": ["stg2024", "guide", "murtagh-ch24"],
   "short": "Pancreatitis",
-  "weights": {"abdominal-pain": 1.2},
+  "weights": {"abdominal-pain": 1.2, "diarrhoea-vomiting": 0.7},
   "signs": [],
   "look": [
    {"sys": "general", "text": "Fast pulse, low BP, little urine"},

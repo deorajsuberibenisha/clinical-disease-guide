@@ -63,7 +63,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "who-meningitis2025", "murtagh-ch20"],
   "short": "Meningitis or encephalitis",
-  "weights": {"fever": 2, "headache": 2},
+  "weights": {"fever": 2, "headache": 2, "diarrhoea-vomiting": 0.4},
   "signs": ["neck stiffness", "stiff neck", "purpura", "purpuric", "non blanching"],
   "look": [
    {"sys": "cns", "text": "Neck stiffness, GCS, Kernig, focal signs"},
@@ -91,7 +91,27 @@ OPD_DATA.add("ddx", {
     "altered consciousness",
     "altered sensorium",
     "altered mental"
-   ]
+   ],
+   "only": {
+    "complaints": ["fever", "headache"],
+    "words": [
+     "fever",
+     "febrile",
+     "fvr",
+     "temp",
+     "high temp",
+     "pyrexia",
+     "puo",
+     "fuo",
+     "headache",
+     "neck stiffness",
+     "stiff neck",
+     "photophobia",
+     "purpura",
+     "purpuric",
+     "non blanching"
+    ]
+   }
   }
  }
 });

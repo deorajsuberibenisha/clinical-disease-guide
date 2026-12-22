@@ -1346,11 +1346,7 @@ OPD_DATA.add("presentations", {
        "diarrhoea",
        "diarrhea",
        "watery stool",
-       "watery stools",
-       "dysentery",
-       "blood in stool",
-       "bloody stool",
-       "mucus in stool"
+       "watery stools"
       ]
      },
      {
@@ -1365,6 +1361,71 @@ OPD_DATA.add("presentations", {
     "days": [
      {"to": 3, "add": 0.5},
      {"from": 28, "add": -1.5}
+    ]
+   },
+   {
+    "id": "dysentery",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Blood or mucus in the stool",
+      "keywords": [
+       "blood in stool",
+       "blood in stools",
+       "blood in the stool",
+       "bloody stool",
+       "bloody stools",
+       "bloody diarrhoea",
+       "blood and mucus",
+       "mucus in stool",
+       "dysentery"
+      ]
+     },
+     {
+      "text": "Loose stools",
+      "keywords": [
+       "loose stool",
+       "loose stools",
+       "loose motion",
+       "loose motions",
+       "diarrhoea",
+       "diarrhea",
+       "watery stool",
+       "watery stools"
+      ]
+     },
+     {
+      "text": "Fever or shaking chills",
+      "keywords": ["fever", "febrile", "rigors", "chills", "shivering", "high temperature"]
+     },
+     {
+      "text": "Straining, small and often",
+      "keywords": ["tenesmus", "urgency"]
+     }
+    ]
+   },
+   {
+    "id": "amoebic-dysentery",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Blood or mucus in the stool",
+      "keywords": [
+       "blood in stool",
+       "blood in stools",
+       "blood in the stool",
+       "bloody stool",
+       "bloody stools",
+       "bloody diarrhoea",
+       "blood and mucus",
+       "mucus in stool",
+       "dysentery"
+      ]
+     },
+     {
+      "text": "Came on slowly, or no better on an antibiotic",
+      "keywords": ["gradual", "gradually", "no better", "not improved", "not improving", "after ciprofloxacin"]
+     }
     ]
    },
    {
@@ -2209,6 +2270,20 @@ OPD_DATA.add("presentations", {
       "keywords": ["pesticide", "insecticide", "sprayed", "spraying", "weedicide", "rat poison"]
      },
      {
+      "text": "Wild plants, roots or honey; tingling mouth",
+      "keywords": [
+       "aconite",
+       "tshendu",
+       "wild honey",
+       "mad honey",
+       "wild root",
+       "wild roots",
+       "wild plant",
+       "wild plants",
+       "tingling mouth"
+      ]
+     },
+     {
       "text": "Lead at work",
       "keywords": [
        "battery recycling",
@@ -2513,6 +2588,8 @@ OPD_DATA.add("presentations", {
      {"id": "peritonitis", "weight": 2.0},
      {"id": "abdominal-tb", "weight": 1.8},
      {"id": "dka", "weight": 1.6},
+     {"id": "dysentery", "weight": 0.4},
+     {"id": "amoebic-dysentery", "weight": 0.4},
      {"id": "gastritis-ulcer", "weight": 0.4},
      {"id": "pancreatitis", "weight": 0.4},
      {"id": "constipation", "weight": 0.4},
@@ -2596,6 +2673,7 @@ OPD_DATA.add("presentations", {
      {"id": "abdominal-tb", "weight": 1.6},
      {"id": "peritonitis", "weight": 0.4},
      {"id": "gastroenteritis", "weight": 0.4},
+     {"id": "amoebic-dysentery", "weight": 0.4},
      {"id": "constipation", "weight": 0.4},
      {"id": "worms", "weight": 0.4},
      {"id": "testicular-torsion", "weight": 0.4},
@@ -2679,6 +2757,8 @@ OPD_DATA.add("presentations", {
      {"id": "bowel-obstruction", "weight": 1.8},
      {"id": "uti", "weight": 0.4},
      {"id": "gastroenteritis", "weight": 0.4},
+     {"id": "dysentery", "weight": 0.4},
+     {"id": "amoebic-dysentery", "weight": 0.4},
      {"id": "peritonitis", "weight": 0.4},
      {"id": "testicular-torsion", "weight": 0.4},
      {"id": "aortic-aneurysm", "weight": 0.4},
@@ -2740,6 +2820,8 @@ OPD_DATA.add("presentations", {
      {"id": "appendicitis", "weight": 0.4},
      {"id": "ovarian-cyst-torsion", "weight": 0.4},
      {"id": "gastroenteritis", "weight": 0.4},
+     {"id": "dysentery", "weight": 0.4},
+     {"id": "amoebic-dysentery", "weight": 0.4},
      {"id": "ibs", "weight": 0.4},
      {"id": "bowel-obstruction", "weight": 0.4},
      {"id": "peritonitis", "weight": 0.4},

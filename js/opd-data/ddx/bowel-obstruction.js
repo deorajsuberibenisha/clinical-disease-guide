@@ -132,7 +132,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
   "short": "Bowel obstruction",
-  "weights": {"abdominal-pain": 1.4},
+  "weights": {"abdominal-pain": 1.4, "diarrhoea-vomiting": 0.9},
   "signs": [
    "no stool or flatus",
    "no stools or flatus",
@@ -145,7 +145,11 @@ OPD_DATA.add("ddx", {
    "absolute constipation",
    "obstipation",
    "tinkling bowel sounds",
-   "visible peristalsis"
+   "visible peristalsis",
+   "faeculent",
+   "feculent",
+   "faecal vomiting",
+   "fecal vomiting"
   ],
   "look": [
    {"sys": "abdomen", "text": "Distension, scars, hernia sites, tinkling bowel sounds"}
@@ -168,7 +172,11 @@ OPD_DATA.add("ddx", {
     "absolute constipation",
     "obstipation",
     "tinkling bowel sounds",
-    "visible peristalsis"
+    "visible peristalsis",
+    "faeculent",
+    "feculent",
+    "faecal vomiting",
+    "fecal vomiting"
    ],
    "all": [
     ["distended", "distension", "distention", "swollen belly", "swollen abdomen", "bloated abdomen"],

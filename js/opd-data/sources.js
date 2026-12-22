@@ -52,5 +52,15 @@ OPD_DATA.add("sources", {
  "murtagh-ch24": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 24: Abdominal pain."},
  "murtagh-ch94": {
   "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 94: Lower abdominal and pelvic pain in women."
+ },
+ "murtagh-ch34": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 34: Diarrhoea."},
+ "murtagh-ch49": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 49: Nausea and vomiting."},
+ "gtfcc-cholera": {
+  "cite": "Global Task Force on Cholera Control (WHO). Technical note: use of antibiotics for the treatment of cholera.",
+  "url": "https://www.gtfcc.org/wp-content/uploads/2025/02/gtfcc-technical-note-on-use-of-antibiotics-for-the-treatment-of-cholera.pdf"
+ },
+ "msf-shigellosis": {
+  "cite": "Médecins Sans Frontières. Clinical guidelines: Shigellosis.",
+  "url": "https://medicalguidelines.msf.org/en/viewport/CG/english/shigellosis-16689596.html"
  }
 });

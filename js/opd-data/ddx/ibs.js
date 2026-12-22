@@ -51,7 +51,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch24"],
   "short": "IBS",
-  "weights": {"abdominal-pain": 1.2, "fever": -2},
+  "weights": {"abdominal-pain": 1.2, "fever": -2, "diarrhoea-vomiting": 0.6},
   "signs": [],
   "look": [],
   "first": [],

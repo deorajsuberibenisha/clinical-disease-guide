@@ -40,7 +40,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Without antivenom here: support the breathing and transfer now to a hospital that has it.",
   "sources": ["stg2024", "guide"],
   "short": "Krait bite",
-  "weights": {"abdominal-pain": 0.5},
+  "weights": {"abdominal-pain": 0.5, "diarrhoea-vomiting": 0.6},
   "signs": [
    "ptosis",
    "drooping eyelid",

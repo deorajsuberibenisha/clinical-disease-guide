@@ -218,8 +218,51 @@ class OpdCheckTest(unittest.TestCase):
     def test_site_needs_words_and_buttons(self):
         self.fever()["sites"] = [self.site(words=[])]
         self.assertOneError(self.write(), "needs a label and words")
-        self.fever()["sites"] = [self.site(buttons=[])]
+        self.fever()["sites"] = [self.site(buttons=[{"label": "A"}])]
         self.assertOneError(self.write(), "needs buttons")
+        self.fever()["sites"] = [self.site(buttons=[])]
+        self.assertOneError(self.write(), "none of its sites has a button")
+
+    def test_combined_site(self):
+        ab = {"id": "ab", "label": "Both", "all": ["a", "b"], "ddx": [{"id": "scrub", "weight": 1}]}
+        self.fever().update(sites=[self.site(), self.site(id="b", words=["right arm"], buttons=[]), ab], sitesAsk={"label": "Which?", "aria": "Which arm?"})
+        self.assertEqual(self.write(), [])
+        ab["all"] = ["a", "c"]
+        self.assertOneError(self.write(), "all needs two or more other sites")
+
+    def test_sites_question_needs_both_texts(self):
+        self.fever().update(sites=[self.site()], sitesAsk={"label": "Which?"})
+        self.assertOneError(self.write(), "sitesAsk needs")
+
+    def test_lines_for_one_site(self):
+        self.fever().update(sites=[self.site()], course=[{"from": 0, "to": 3, "text": "x", "sites": ["z"]}])
+        self.assertOneError(self.write(), "course line: unknown site")
+
+    def test_do_line_words(self):
+        self.fever()["do"] = [{"text": "Pause the tablet", "words": []}]
+        self.assertOneError(self.write(), "words must be words")
+
+    def test_lines_that_wait_for_a_site_tests_and_avoid_lines(self):
+        self.fever().update(sites=[self.site()], do=[{"text": "x", "sites": ["a"], "named": True}], testsFrom=[{"to": 6, "score": 2}], avoid=[{"text": "y", "sites": ["a"]}])
+        self.scrub().update(avoid="z", avoidOnly={"complaints": ["fever"]})
+        self.assertEqual(self.write(), [])
+        self.fever().update(do=[{"text": "x", "named": True}], testsFrom=[{"to": 6}], avoid=[{"text": "y", "sites": ["q"]}])
+        self.scrub()["avoidOnly"] = {"complaints": ["ghost"]}
+        errors = self.write()
+        for part in ("named needs sites", "testsFrom lines need", "avoid lines need text", "avoidOnly needs"):
+            self.assertTrue(any(part in e for e in errors), part)
+
+    def test_act_only(self):
+        act = self.scrub()["act"] = {"text": "Refer", "words": ["eschar"], "only": {"complaints": ["fever"], "words": ["fever"]}}
+        self.assertEqual(self.write(), [])
+        act["only"] = {"complaints": ["ghost"]}
+        self.assertOneError(self.write(), "act.only needs")
+
+    def test_words_against(self):
+        self.scrub()["against"] = ["jaundice"]
+        self.assertEqual(self.write(), [])
+        self.scrub()["against"] = []
+        self.assertOneError(self.write(), "against needs the words")
 
     def test_two_sites_with_one_id(self):
         self.fever()["sites"] = [self.site(), self.site()]

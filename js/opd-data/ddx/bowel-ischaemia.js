@@ -103,7 +103,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch24"],
   "short": "Bowel ischaemia",
-  "weights": {"abdominal-pain": 0.5},
+  "weights": {"abdominal-pain": 0.5, "diarrhoea-vomiting": 0.4},
   "signs": [],
   "look": [
    {"sys": "cvs", "text": "Irregular pulse"},

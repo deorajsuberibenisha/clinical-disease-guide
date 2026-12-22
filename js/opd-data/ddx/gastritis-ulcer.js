@@ -224,7 +224,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch24"],
   "short": "Gastritis or ulcer",
-  "weights": {"abdominal-pain": 3, "fever": -1},
+  "weights": {"abdominal-pain": 3, "fever": -1, "diarrhoea-vomiting": 1.2},
   "signs": [
    "black stool",
    "black stools",
@@ -240,7 +240,14 @@ OPD_DATA.add("ddx", {
    "haematemesis",
    "hematemesis",
    "coffee ground",
-   "coffee grounds"
+   "coffee grounds",
+   "vomiting with blood",
+   "blood in vomitus",
+   "blood in the vomit",
+   "black motion",
+   "black motions",
+   "black loose stool",
+   "black loose stools"
   ],
   "look": [
    {"sys": "abdomen", "text": "Epigastric tenderness; black stool on the glove"},
@@ -267,7 +274,14 @@ OPD_DATA.add("ddx", {
     "haematemesis",
     "hematemesis",
     "coffee ground",
-    "coffee grounds"
+    "coffee grounds",
+    "vomiting with blood",
+    "blood in vomitus",
+    "blood in the vomit",
+    "black motion",
+    "black motions",
+    "black loose stool",
+    "black loose stools"
    ]
   }
  }

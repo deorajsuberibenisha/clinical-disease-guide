@@ -163,7 +163,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
   "short": "Perforation or peritonitis",
-  "weights": {"abdominal-pain": 1, "fever": 1},
+  "weights": {"abdominal-pain": 1, "fever": 1, "diarrhoea-vomiting": 0.6},
   "signs": [
    "rigid",
    "rigid abdomen",

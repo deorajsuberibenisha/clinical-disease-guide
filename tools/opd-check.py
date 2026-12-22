@@ -203,11 +203,19 @@ def check(root):
             err(f"{w}: act needs text and words")
         if act is not None and act.get("all") is not None and not (isinstance(act["all"], list) and len(act["all"]) > 1 and all(words(x) for x in act["all"])):
             err(f"{w}: act.all needs two or more lists of words")
+        only = act.get("only") if act is not None else None
+        if only is not None and not (set(only) <= {"complaints", "words", "pregnant"} and set(only.get("complaints") or []) <= set(data["presentations"])
+                                     and (only.get("complaints") or words(only.get("words")))):
+            err(f"{w}: act.only needs known complaints or words")
         if act is not None and act.get("sex") not in (None, "f", "m"):
             err(f"{w}: act.sex must be f or m")
         who(w, d)
         if d.get("ageUp") is not None and not (number(d["ageUp"].get("from")) and number(d["ageUp"].get("add"))):
             err(f"{w}: ageUp needs from and add")
+        if d.get("avoidOnly") is not None and not (d.get("avoid") and set(d["avoidOnly"].get("complaints") or []) <= set(data["presentations"]) and (d["avoidOnly"].get("complaints") or words(d["avoidOnly"].get("sites")))):
+            err(f"{w}: avoidOnly needs an avoid line, and known complaints or sites")
+        if d.get("against") is not None and not words(d["against"]):
+            err(f"{w}: against needs the words that speak against it")
         if d.get("test") is not None and not words(d["test"]):
             err(f"{w}: test needs the names a result is written under")
         if d.get("fromAge") is not None and not number(d["fromAge"]):
@@ -257,11 +265,13 @@ def check(root):
             err(f"{w}: two sites with one id")
         for s in p.get("sites") or []:
             ws = f"{w} site {s.get('id')}"
-            if not s.get("label") or not words(s.get("words")):
+            if not s.get("label") or not (words(s.get("words")) or s.get("all")):
                 err(f"{ws}: needs a label and words")
+            if s.get("all") is not None and not (words(s["all"]) and len(set(s["all"])) > 1 and set(s["all"]) <= {x.get("id") for x in p["sites"] if not x.get("all")}):
+                err(f"{ws}: all needs two or more other sites of {pid}")
             if s.get("ccWords") is not None and not words(s["ccWords"]):
                 err(f"{ws}: ccWords must be words")
-            if not s.get("buttons") or not all(b.get("label") and b.get("text") for b in s["buttons"]):
+            if not all(b.get("label") and b.get("text") for b in s.get("buttons") or []):
                 err(f"{ws}: needs buttons with a label and a text")
             ids = [x.get("id") for x in s.get("ddx") or []]
             for x in s.get("ddx") or []:
@@ -274,6 +284,11 @@ def check(root):
         if p.get("sites"):
             for i in sorted(listed - {x.get("id") for s in p["sites"] for x in s.get("ddx") or []}):
                 err(f"{w}: {i} is at none of the sites")
+        if p.get("sites") and not any(s.get("buttons") for s in p["sites"]):
+            err(f"{w}: none of its sites has a button")
+        ask = p.get("sitesAsk")
+        if ask is not None and not (p.get("sites") and ask.get("label") and ask.get("aria")):
+            err(f"{w}: sitesAsk needs sites, a label and an aria text")
         if p.get("notSites") is not None and not words(p["notSites"]):
             err(f"{w}: notSites must be words")
         for x in p.get("pinned") or []:
@@ -293,6 +308,9 @@ def check(root):
         for r in p.get("course") or []:
             if not day_range(r) or not r.get("text"):
                 err(f"{w}: course lines need from and/or to (days), and text")
+            if not set(r.get("sites") or []) <= set(site_ids):
+                err(f"{w}: course line: unknown site")
+            who(f"{w} course line", r)
         for r in p.get("do") or []:
             if not r.get("text"):
                 err(f"{w}: do lines need text")
@@ -300,6 +318,16 @@ def check(root):
                 err(f"{w}: do line with a test needs a known test, and away (what to do where it is not done)")
             if not set(r.get("sites") or []) <= set(site_ids):
                 err(f"{w}: do line: unknown site")
+            if r.get("words") is not None and not words(r["words"]):
+                err(f"{w}: do line: words must be words")
+            if r.get("named") and not r.get("sites"):
+                err(f"{w}: do line: named needs sites")
+        for r in p.get("testsFrom") or []:
+            if not day_range(r) or not number(r.get("score")):
+                err(f"{w}: testsFrom lines need from and/or to (days), and a score")
+        for r in p["avoid"] if isinstance(p.get("avoid"), list) else []:
+            if not isinstance(r, dict) or not r.get("text") or not set(r.get("sites") or []) <= set(site_ids):
+                err(f"{w}: avoid lines need text and known sites")
             if r.get("notWith") is not None and r["notWith"] not in data["ddx"]:
                 err(f"{w}: do line: unknown ddx {r['notWith']}")
         for e in p.get("extraExam") or []:

@@ -278,5 +278,45 @@ OPD_DATA.add("tests", {
   "note": "",
   "sources": ["hss2019"],
   "short": "PT/INR"
+ },
+ "stool-culture": {
+  "name": "Stool culture and sensitivity",
+  "levels": {"PHC": false, "THC": false, "H3": "selected", "H2": "selected", "H1": "selected", "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 5.1 (culture of all microbiological samples)",
+  "note": "HSS 2019 says \"selected hospitals\" across the three district hospital sizes. Suspected cholera or an outbreak: the sample goes to the Royal Centre for Disease Control through the district health officer.",
+  "sources": ["hss2019", "guide"],
+  "short": "Stool culture"
+ },
+ "tsh": {
+  "name": "TSH (and free T4)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.20.1",
+  "note": "",
+  "sources": ["hss2019"],
+  "short": "TSH"
+ },
+ "colonoscopy": {
+  "name": "Colonoscopy",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "At JDWNRH and the regional referral hospitals (this guide's bowel cancer chapter): check locally.",
+  "sources": ["guide"],
+  "short": "Colonoscopy"
+ },
+ "c-difficile": {
+  "name": "Stool for C. difficile toxin",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "Check with the referral laboratory.",
+  "sources": ["guide"],
+  "short": "C. difficile toxin"
+ },
+ "coeliac-serology": {
+  "name": "Coeliac blood test (tTG-IgA with total IgA)",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "At JDWNRH (this guide's coeliac chapter): check locally. Only counts while the patient still eats wheat or barley.",
+  "sources": ["guide"],
+  "short": "Coeliac blood test"
  }
 });

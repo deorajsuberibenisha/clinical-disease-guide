@@ -168,5 +168,12 @@ OPD_DATA.add("exam", {
   "normal": "No cervical motion tenderness, no adnexal tenderness or mass, no discharge or bleeding",
   "placeholder": "e.g. cervical motion tenderness, right adnexal tenderness, purulent discharge",
   "system": "abdomen"
+ },
+ "hydration": {
+  "label": "Hydration",
+  "order": 12,
+  "normal": "Eyes not sunken, mouth moist, skin pinch goes back at once, warm hands, no fall in BP on standing",
+  "placeholder": "e.g. eyes sunken, mouth dry, skin pinch slow, BP 100/60 lying and 80/50 standing",
+  "system": "general"
  }
 });

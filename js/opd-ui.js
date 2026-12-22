@@ -73,7 +73,7 @@
         <div class="opd-field"><label class="opd-fl" for="opd-cc">Chief complaints</label>
           <textarea id="opd-cc" rows="1" data-opd-cc placeholder="Type it your way, e.g. fever x5d cough 2 days"></textarea>
           <div class="opd-found" data-opd-found aria-live="polite"></div>
-          <div class="opd-sites" data-opd-sites role="group" aria-label="Where is the pain?" hidden></div></div>
+          <div class="opd-sites" data-opd-sites role="group" hidden></div></div>
         <div class="opd-pills" role="group" aria-label="More history">${OPD.HISTORY_FIELDS.map(pill).join("")}</div>
         ${OPD.HISTORY_FIELDS.map(fieldBlock).join("")}
       </div></section>
@@ -155,14 +155,17 @@
   }
 
   const siteNames = (p, ids) => p.sites.filter(s => ids.includes(s.id)).map(s => s.label.toLowerCase()).join(", ");
-  // one line of buttons, only while the complaint needs a site and none is written
+  // one line of buttons, only while the complaint needs a site and none is written; sitesAsk: what the line is called
   function paintSites(S, V) {
     const el = S.root.querySelector("[data-opd-sites]"), f = V.found.find(x => x.sites && !x.sites.length), on = f ? f.id : "";
     if (el.dataset.for === on) return;
     el.dataset.for = on;
     el.hidden = !f;
-    el.innerHTML = f ? `<b class="opd-label">Where?</b>${S.o.data.presentations[f.id].sites.flatMap(s => s.buttons).map(b =>
-      `<button type="button" class="opd-toggle" data-opd-site="${esc(b.text)}">${esc(b.label)}</button>`).join("")}` : "";
+    if (!f) { el.innerHTML = ""; return; }
+    const p = S.o.data.presentations[f.id], ask = p.sitesAsk || { label: "Where?", aria: "Where is the pain?" };
+    el.setAttribute("aria-label", ask.aria);
+    el.innerHTML = `<b class="opd-label">${esc(ask.label)}</b>${p.sites.flatMap(s => s.buttons || []).map(b =>
+      `<button type="button" class="opd-toggle" data-opd-site="${esc(b.text)}">${esc(b.label)}</button>`).join("")}`;
   }
 
   /* ---------- sections ---------- */
@@ -323,10 +326,10 @@
     const fac = S.fac.fac, x = o.option, role = x.role || "";
     const stock = o.avail.here ? `✓ Stocked at ${fac}` : `Not at ${fac}${o.avail.from ? " · from " + o.avail.from : ""}`;
     // one that no longer suits the patient can only be taken off
-    const tick = role === "avoid" || (hidden && !S.consult.rx[o.key]) ? "" : `<input type="checkbox" class="opd-tick" data-opd-tick="${esc(o.key)}" aria-label="Add ${esc(x.formulation)} to the note">`;
+    const tick = role === "avoid" || (hidden && !S.consult.rx[o.key]) ? "" : `<input type="checkbox" class="opd-tick" data-opd-tick="${esc(o.key)}" aria-label="Add ${esc(OPD.shortFormulation(x.formulation))} to the note">`;
     return `<div class="opd-opt opd-role-${esc(role)}" data-opd-opt="${esc(o.key)}" data-status="${o.safety.status}">
       ${tick}<div class="opd-optbody">
-        <div class="opd-opttop"><span class="opd-role">${ROLE_LABEL[role] || esc(role)}</span><b>${esc(x.formulation)}</b>
+        <div class="opd-opttop"><span class="opd-role">${ROLE_LABEL[role] || esc(role)}</span><b>${esc(OPD.shortFormulation(x.formulation))}</b>
           <span class="opd-stock ${o.avail.here ? "opd-stock-ok" : "opd-stock-no"}" data-opd-stock>${esc(stock)}</span></div>
         <div class="opd-dose">${esc(o.dose)}</div>
         ${o.safety.reasons.length ? `<div class="${hidden ? "opd-why" : "opd-warn"}">${o.safety.reasons.map(esc).join("<br>")}</div>` : ""}
