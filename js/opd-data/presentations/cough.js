@@ -109,6 +109,11 @@ OPD_DATA.add("presentations", {
       "text": "Wheeze with the cold",
       "keywords": ["wheeze", "wheezing", "wheezy"]
      }
+    ],
+    "days": [
+     {"to": 13, "add": 1},
+     {"from": 14, "add": -1},
+     {"from": 22, "add": -1}
     ]
    },
    {
@@ -139,7 +144,8 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Cough for 2 weeks or more",
-      "keywords": ["2 weeks", "two weeks", "3 weeks", "three weeks", "1 month", "one month", "2 months"]
+      "keywords": ["2 weeks", "two weeks", "3 weeks", "three weeks", "1 month", "one month", "2 months"],
+      "minDays": 14
      },
      {
       "text": "Night sweats or weight loss",
@@ -153,6 +159,10 @@ OPD_DATA.add("presentations", {
       "text": "TB contact or TB before",
       "keywords": ["tb", "tuberculosis", "dots"]
      }
+    ],
+    "days": [
+     {"from": 14, "add": 3},
+     {"to": 13, "add": -2}
     ]
    },
    {
@@ -175,6 +185,9 @@ OPD_DATA.add("presentations", {
       "text": "Hay fever, eczema or asthma before",
       "keywords": ["hay fever", "eczema", "atopy", "allergic rhinitis", "asthma", "inhaler"]
      }
+    ],
+    "days": [
+     {"from": 57, "add": 1}
     ]
    },
    {
@@ -193,6 +206,9 @@ OPD_DATA.add("presentations", {
       "text": "Known COPD",
       "keywords": ["copd", "emphysema", "tiotropium"]
      }
+    ],
+    "days": [
+     {"from": 57, "add": 1}
     ]
    },
    {
@@ -211,6 +227,9 @@ OPD_DATA.add("presentations", {
       "text": "Facial pain",
       "keywords": ["facial pain", "sinus pain"]
      }
+    ],
+    "days": [
+     {"from": 57, "add": 1}
     ]
    },
    {
@@ -229,6 +248,9 @@ OPD_DATA.add("presentations", {
       "text": "Hoarse voice",
       "keywords": ["hoarse", "hoarseness"]
      }
+    ],
+    "days": [
+     {"from": 57, "add": 1}
     ]
    },
    {
@@ -247,6 +269,9 @@ OPD_DATA.add("presentations", {
       "text": "On a beta-blocker",
       "keywords": ["atenolol", "propranolol", "metoprolol", "bisoprolol", "carvedilol", "timolol"]
      }
+    ],
+    "days": [
+     {"from": 57, "add": 1}
     ]
    },
    {
@@ -396,6 +421,33 @@ OPD_DATA.add("presentations", {
   "sources": ["stg2024", "tb2024", "neml2025", "murtagh-ch32", "guide"],
   "updated": "2026-12-11",
   "review": "2027-12-11",
-  "abbr": ["cgh"]
+  "abbr": ["cgh"],
+  "danger": [
+   {
+    "id": "severe-chest",
+    "text": "Severe pneumonia or asthma: fast breathing, SpO₂ below 94%, cannot finish sentences"
+   },
+   {
+    "id": "tb",
+    "ddx": "pulmonary-tb",
+    "text": "TB: 2 weeks or more, night sweats, weight loss, blood in the sputum"
+   },
+   {"id": "lung-cancer", "text": "Lung cancer: smoker or over 50 with a new or changed cough", "minDays": 14},
+   {"id": "heart-failure", "text": "Heart failure: worse lying flat, swollen ankles"},
+   {"id": "pe-pneumothorax", "text": "Pulmonary embolism or pneumothorax: sudden breathlessness, one-sided pain"},
+   {"id": "inhaled-object", "text": "Inhaled object: began with choking, stridor"}
+  ],
+  "course": [
+   {"from": 0, "to": 13, "text": "usually viral; it should settle within 2 weeks"},
+   {"from": 14, "to": 56, "text": "too long for a simple viral cough; think of TB"},
+   {
+    "from": 57,
+    "text": "exclude TB and lung cancer, then postnasal drip, asthma, reflux, COPD, an ACE inhibitor"
+   }
+  ],
+  "do": [
+   {"from": 14, "text": "Chest X-ray, and sputum for TB (send it if it is not done here)"}
+  ],
+  "avoid": "Codeine and cough syrups (little benefit)"
  }
 });

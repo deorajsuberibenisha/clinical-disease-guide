@@ -89,6 +89,15 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["guide", "murtagh-ch45"]
+  "sources": ["guide", "murtagh-ch45"],
+  "short": "Acute sinusitis",
+  "weights": {"headache": 2, "fever": 1, "cough": 1},
+  "signs": [],
+  "look": [
+   {"sys": "ent", "text": "Tender cheeks or forehead, thick nasal discharge"},
+   {"sys": "eyes", "text": "Swelling around the eye"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

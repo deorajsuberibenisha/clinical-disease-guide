@@ -48,6 +48,16 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["guide", "murtagh-ch61"]
+  "sources": ["guide", "murtagh-ch61"],
+  "short": "Glandular fever",
+  "weights": {"sore-throat": 2, "fever": 1},
+  "signs": ["rash after amoxicillin", "amoxicillin rash"],
+  "look": [
+   {"sys": "ent", "text": "Creamy coat over both tonsils"},
+   {"sys": "nodes", "text": "Nodes at the back of the neck"},
+   {"sys": "abdomen", "text": "Large spleen"}
+  ],
+  "first": [],
+  "avoid": "Amoxicillin if glandular fever is possible (rash)"
  }
 });

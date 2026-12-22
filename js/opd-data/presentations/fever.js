@@ -87,6 +87,9 @@ OPD_DATA.add("presentations", {
       "text": "Swollen lymph nodes",
       "keywords": ["lymph node", "lymphadenopathy", "swollen gland"]
      }
+    ],
+    "days": [
+     {"from": 5, "add": 1}
     ]
    },
    {
@@ -109,6 +112,9 @@ OPD_DATA.add("presentations", {
       "text": "Southern district or travel to India",
       "keywords": ["phuentsholing", "gelephu", "samtse", "sarpang", "samdrup jongkhar", "india", "travel"]
      }
+    ],
+    "days": [
+     {"from": 15, "add": -2}
     ]
    },
    {
@@ -131,6 +137,9 @@ OPD_DATA.add("presentations", {
       "text": "Unsafe water or outside food",
       "keywords": ["street food", "outside food", "unsafe water", "unboiled", "stream water"]
      }
+    ],
+    "days": [
+     {"from": 15, "add": 1}
     ]
    },
    {
@@ -222,12 +231,17 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Fever or cough for 2 weeks or more",
-      "keywords": ["2 weeks", "two weeks", "3 weeks", "three weeks", "1 month", "one month", "2 months"]
+      "keywords": ["2 weeks", "two weeks", "3 weeks", "three weeks", "1 month", "one month", "2 months"],
+      "minDays": 14
      },
      {
       "text": "Night sweats or weight loss",
       "keywords": ["night sweat", "weight loss", "lost weight", "losing weight"]
      }
+    ],
+    "days": [
+     {"from": 14, "add": 3},
+     {"to": 13, "add": -1}
     ]
    }
   ],
@@ -327,6 +341,42 @@ OPD_DATA.add("presentations", {
   "sources": ["stg2024", "malaria2024", "dengue2020", "zoonoses2025", "murtagh-ch42", "murtagh-ch128"],
   "updated": "2026-12-10",
   "review": "2027-12-10",
-  "abbr": ["fvr", "temp", "high temp", "puo", "fuo"]
+  "abbr": ["fvr", "temp", "high temp", "puo", "fuo"],
+  "danger": [
+   {"id": "sepsis", "text": "Sepsis: low BP, cold hands, fast breathing"},
+   {"id": "meningitis", "ddx": "meningitis-encephalitis", "text": "Meningitis: neck stiffness, confusion, fits"},
+   {
+    "id": "severe-dengue",
+    "ddx": "dengue",
+    "text": "Severe dengue: abdominal pain, repeated vomiting, bleeding, drowsiness"
+   },
+   {"id": "malaria", "ddx": "malaria", "text": "Malaria: risk area or travel, rigors"},
+   {"id": "severe-lepto", "ddx": "leptospirosis", "text": "Severe leptospirosis: jaundice, little urine"},
+   {
+    "id": "tb",
+    "ddx": "pulmonary-tb",
+    "text": "TB: 2 weeks or more, night sweats, weight loss, blood in the sputum",
+    "minDays": 14
+   },
+   {
+    "id": "dka",
+    "text": "DKA: diabetes with vomiting or a high RBS",
+    "words": ["diabetes", "diabetic", "dm", "t2dm", "t1dm"]
+   }
+  ],
+  "course": [
+   {"from": 0, "to": 3, "text": "usually viral; look for a focus (urine, chest, ears, throat, skin)"},
+   {
+    "from": 4,
+    "to": 14,
+    "text": "past most viral fevers; think of scrub typhus, dengue, enteric fever, leptospirosis, malaria"
+   },
+   {"from": 15, "text": "think of TB, enteric fever, an abscess, endocarditis, HIV, lymphoma"}
+  ],
+  "do": [
+   {"text": "Urine test if there is no focus"},
+   {"from": 15, "text": "Chest X-ray, and sputum for TB if there is a cough"}
+  ],
+  "avoid": null
  }
 });

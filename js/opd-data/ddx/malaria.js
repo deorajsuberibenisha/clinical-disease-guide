@@ -138,6 +138,19 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["malaria2024", "neml2025", "murtagh-ch128"]
+  "sources": ["malaria2024", "neml2025", "murtagh-ch128"],
+  "short": "Malaria",
+  "weights": {"fever": 2, "headache": 1},
+  "signs": [],
+  "look": [
+   {"sys": "general", "text": "Pallor"},
+   {"sys": "abdomen", "text": "Large spleen"},
+   {"sys": "cns", "text": "Drowsy or confused"},
+   {"sys": "eyes", "text": "Jaundice"}
+  ],
+  "first": [
+   {"test": "malaria-rdt", "when": null}
+  ],
+  "avoid": null
  }
 });

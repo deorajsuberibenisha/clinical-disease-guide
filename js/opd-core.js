@@ -338,7 +338,7 @@
     if (d < 1) return "under a day";
     if (d >= 365) return say(Math.round(d / 365), "year");
     if (d % 30 === 0) return say(d / 30, "month");
-    return d >= 14 ? say(Math.round(d / 7), "week") : say(Math.round(d), "day");
+    return d >= 14 && (d > 30 || d % 7 === 0) ? say(Math.round(d / 7), "week") : say(Math.round(d), "day");
   };
 
   /* ---------- clues: "yes" when mentioned, "no" when only mentioned denied ("no rash"), null when not mentioned ---------- */
@@ -383,40 +383,155 @@
     .filter(([, a]) => OPD.clueState((a.fields || []).map(f => consult[f] || "").join("\n"), a.words) === "yes")
     .map(([id, a]) => ({ id, text: a.text, sources: a.sources || [] }));
 
-  /* ---------- approach: red flags, differentials, exam lines and approach blocks from the matched presentations ---------- */
-  OPD.assemble = (presIds, data) => {
-    const redFlags = [], seenFlag = new Set(), byId = new Map(), missing = [];
+  /* ---------- one picture from all the complaints: differentials ranked together ----------
+     score = how well it explains each complaint (weights) + clues in the history and findings (up to 3)
+     + 3 for a telling sign ("eschar") + what the number of days says. Ties go to the one that explains every
+     complaint better, then to the order the complaint file lists them in (what is common in Bhutan first). */
+  const NOT_TO_MISS = "Don't miss";
+  const asFound = f => (typeof f === "string" ? { id: f, days: null } : f);
+  const inRange = (r, days) => (r.from == null || days >= r.from) && (r.to == null || days <= r.to);
+  const phrasesOf = p => [p.title, ...(p.synonyms || []), ...(p.abbr || [])].map(OPD.normalise);
+
+  function clueWithState(c, days, text) {
+    const kws = c.keywords || [];
+    if (c.minDays == null || days == null) return { ...c, state: OPD.clueState(text, kws) };
+    if (days >= c.minDays) return { ...c, state: "yes" };
+    return { ...c, state: OPD.clueState(text, kws.filter(k => !/week|month/.test(k))) || "no" };
+  }
+
+  OPD.assemble = (complaints, data, text = "") => {
+    const found = (complaints || []).map(asFound), byId = new Map(), missing = [], approach = [], own = new Set();
     const miss = m => { if (!missing.includes(m)) missing.push(m); };
-    let n = 0;
-    (presIds || []).forEach(pid => {
+    found.forEach(({ id }) => { const p = data.presentations[id]; if (p) phrasesOf(p).forEach(x => own.add(x)); });
+    found.forEach(({ id: pid, days }) => {
       const p = data.presentations[pid];
       if (!p) return miss("presentation/" + pid);
-      (p.redFlags || []).forEach(f => { if (!seenFlag.has(f.id)) { seenFlag.add(f.id); redFlags.push(f); } });
       (p.ddx || []).forEach(x => {
         const d = data.ddx[x.id];
         if (!d) return miss("ddx/" + x.id);
         let e = byId.get(x.id);
-        if (!e) { e = { id: x.id, name: d.name, page: d.page || null, tag: x.tag || "", clues: [], count: 0, first: n++ }; byId.set(x.id, e); }
-        e.count++;
-        (x.clues || []).forEach(c => { if (!e.clues.some(y => y.text === c.text)) e.clues.push(c); });
+        if (!e) { e = { id: x.id, name: d.name, short: d.short || d.name, page: d.page || null, tag: x.tag || "", clues: [], listed: new Set(), add: 0, first: byId.size }; byId.set(x.id, e); }
+        if (x.tag === NOT_TO_MISS) e.tag = x.tag;
+        e.listed.add(pid);
+        if (days != null) (x.days || []).forEach(r => { if (inRange(r, days)) e.add += r.add; });
+        (x.clues || []).forEach(c => { if (!e.clues.some(y => y.text === c.text)) e.clues.push(clueWithState(c, days, text)); });
       });
+      (p.approach || []).forEach(b => approach.push({ pres: pid, presTitle: p.title, title: b.title, points: b.points || [], sources: b.sources || [] }));
     });
-    const ddx = [...byId.values()].sort((a, b) => b.count - a.count || a.first - b.first).map(({ first, ...d }) => d);
-    const why = new Map();
-    const addLine = (id, name) => {
-      if (!data.exam[id]) return miss("exam/" + id);
-      if (!why.has(id)) why.set(id, []);
-      if (name && !why.get(id).includes(name)) why.get(id).push(name);
-    };
-    ddx.forEach(d => (data.ddx[d.id].exam || []).forEach(id => addLine(id, d.name)));
-    (presIds || []).forEach(pid => ((data.presentations[pid] || {}).extraExam || []).forEach(id => addLine(id, null)));
-    const exam = [...why.entries()].map(([id, w]) => { const x = data.exam[id];
-      return { id, label: x.label, normal: x.normal || "", placeholder: x.placeholder || "", order: x.order ?? 999, why: w }; })
-      .sort((a, b) => a.order - b.order);
-    const approach = [];
-    (presIds || []).forEach(pid => { const p = data.presentations[pid];
-      if (p) (p.approach || []).forEach(b => approach.push({ pres: pid, presTitle: p.title, title: b.title, points: b.points || [], sources: b.sources || [] })); });
-    return { redFlags, ddx, exam, approach, missing };
+    const ddx = [...byId.values()].map(e => {
+      const d = data.ddx[e.id];
+      const w = found.map(f => (d.weights && d.weights[f.id] != null ? d.weights[f.id] : e.listed.has(f.id) ? 2 : 0));
+      // "cough" typed as the complaint must not count again as the clue "cough or breathlessness"
+      const lit = e.clues.filter(c => c.state === "yes" && (c.minDays != null || OPD.clueState(text, (c.keywords || []).filter(k => !own.has(OPD.normalise(k)))) === "yes"));
+      const sign = OPD.clueState(text, d.signs) === "yes";
+      const score = w.reduce((a, b) => a + b, 0) + Math.min(3, lit.length) + (sign ? 3 : 0) + e.add;
+      return { ...e, score, least: Math.min(...w), lit: sign || lit.length > 0, fits: found.filter((f, i) => w[i] > 0).map(f => f.id) };
+    }).sort((a, b) => b.score - a.score || b.least - a.least || a.first - b.first)
+      .map(({ listed, add, first, least, ...d }) => d);
+    return { ddx, approach, missing };
+  };
+
+  // the first 8, plus any "Don't miss" that something in the history points to; one or two left over are shown too
+  OPD.splitDdx = ddx => {
+    const keep = (d, i) => i < 8 || (d.tag === NOT_TO_MISS && (d.lit || (d.clues || []).some(c => c.state === "yes")));
+    const more = ddx.filter((d, i) => !keep(d, i));
+    return more.length > 2 ? { top: ddx.filter(keep), more } : { top: ddx, more: [] };
+  };
+
+  /* ---------- the approach card: a few words per row, for all the complaints together ---------- */
+  const uniq = a => [...new Set(a.filter(Boolean))];
+  // one from each list in turn, until there are n
+  const inTurn = (lists, n) => {
+    const out = [];
+    for (let k = 0; out.length < n && lists.some(l => l.length > k); k++) lists.forEach(l => { if (l[k] != null && out.length < n && !out.includes(l[k])) out.push(l[k]); });
+    return out;
+  };
+
+  OPD.buildBrief = (A, complaints, data, ctx = {}) => {
+    const found = (complaints || []).map(asFound).filter(f => data.presentations[f.id]), text = ctx.text || "", pt = ctx.pt || null;
+    const lead = A.ddx.slice(0, 6), entry = d => data.ddx[d.id];
+
+    const course = found.filter(f => f.days != null).map(f => {
+      const p = data.presentations[f.id], r = (p.course || []).find(x => inRange(x, f.days));
+      return r && `${p.title}, ${OPD.daysLabel(f.days)}: ${r.text}`;
+    }).filter(Boolean);
+
+    const firstCommon = A.ddx.findIndex(d => d.tag !== NOT_TO_MISS);
+    const likely = A.ddx.filter((d, i) => d.tag !== NOT_TO_MISS || i < firstCommon).slice(0, 4).map(d => d.short);
+
+    const dangers = new Map();
+    found.forEach(f => (data.presentations[f.id].danger || []).forEach((x, i) => {
+      if (x.minAgeY != null && pt && pt.ageY != null && pt.ageY < x.minAgeY) return;
+      if (x.female && !OPD.showPregnancyToggles(pt)) return;
+      if (x.minDays != null && f.days != null && f.days < x.minDays) return;
+      if (x.words && OPD.clueState(text, x.words) !== "yes") return;
+      const own = A.ddx.find(d => d.id === x.ddx);
+      if (own && own.score <= 0) return;                  // dengue after 3 weeks of fever
+      const had = dangers.get(x.id);
+      if (had) had.n++;
+      else dangers.set(x.id, { text: x.text, n: 1, i, lit: !!x.words || !!(own && own.lit) });
+    }));
+    // something in the history points to it, then shared by the complaints, then each complaint's in turn
+    const danger = [...dangers.values()].sort((a, b) => b.lit - a.lit || b.n - a.n || a.i - b.i).map(x => x.text);
+
+    // what is still unanswered; two questions about the same thing (travel, for dengue and for malaria) are asked once
+    const asked = [];
+    const own = new Set(found.flatMap(f => phrasesOf(data.presentations[f.id])));
+    const open = lead.map(d => d.clues.filter(c => c.state == null && !(c.keywords || []).some(k => own.has(OPD.normalise(k)))));
+    for (let k = 0; asked.length < 6 && open.some(l => l.length > k); k++) open.forEach(l => {
+      const c = l[k];
+      if (!c || asked.length >= 6) return;
+      const kws = c.keywords || [];
+      const same = asked.some(a => { const n = kws.filter(x => (a.keywords || []).includes(x)).length; return a.text === c.text || (n > 0 && n * 2 >= Math.min(kws.length, (a.keywords || []).length)); });
+      if (!same) asked.push(c);
+    });
+
+    const look = inTurn(lead.map(d => (entry(d).look || []).map(x => x.text)), 6);
+
+    const here = id => { const s = OPD.testAvailability(data.tests[id], ctx.fac, ctx.size).status; return s === "yes" || s === "selected"; };
+    const steps = found.flatMap(f => (data.presentations[f.id].do || []).filter(x => x.from == null || (f.days != null && f.days >= x.from)).map(x => x.text));
+    const tests = uniq(lead.flatMap(d => (entry(d).first || []).filter(x => data.tests[x.test] && here(x.test))
+      .map(x => [data.tests[x.test].short, x.when]))
+      .filter(([t]) => !steps.some(s => s.includes(t))).map(([t, when]) => t + (when ? ` (${when})` : ""))).slice(0, 5);
+
+    const avoid = uniq([...lead.map(d => entry(d).avoid), ...found.map(f => data.presentations[f.id].avoid)]).slice(0, 4);
+    return { course, likely, miss: danger.slice(0, 6), more: danger.slice(6), ask: asked.map(c => c.text), look, do: uniq([...tests, ...steps]), avoid };
+  };
+
+  /* ---------- examination: one row per system, in a fixed order ---------- */
+  OPD.EXAM_SYSTEMS = [["general", "General"], ["cvs", "CVS"], ["resp", "Respiratory"], ["cns", "CNS"], ["abdomen", "Abdomen"], ["msk", "Musculoskeletal"],
+    ["skin", "Skin"], ["nodes", "Lymph nodes and neck"], ["ent", "Ears, nose and throat"], ["eyes", "Eyes"], ["head", "Head"]];
+  const ALWAYS = ["general", "heart", "chest", "cns", "abdomen", "msk", "skin", "nodes"];
+
+  OPD.examPlan = (A, complaints, data) => {
+    const want = new Set(ALWAYS);
+    A.ddx.forEach(d => (data.ddx[d.id].exam || []).forEach(id => want.add(id)));
+    (complaints || []).map(asFound).forEach(f => ((data.presentations[f.id] || {}).extraExam || []).forEach(id => want.add(id)));
+    return OPD.EXAM_SYSTEMS.map(([sys, label]) => {
+      const lines = Object.keys(data.exam).filter(id => want.has(id) && data.exam[id].system === sys)
+        .sort((a, b) => ALWAYS.includes(b) - ALWAYS.includes(a) || data.exam[a].order - data.exam[b].order)
+        .map(id => ({ id, label: data.exam[id].label, normal: data.exam[id].normal || "", placeholder: data.exam[id].placeholder || "" }));
+      const look = [];
+      A.ddx.forEach(d => (data.ddx[d.id].look || []).filter(x => x.sys === sys).forEach(x => {
+        const had = look.find(y => y.text === x.text);
+        if (had) had.names.push(d.short); else look.push({ text: x.text, names: [d.short] });
+      }));
+      return { id: sys, label, hint: uniq(look.flatMap(x => x.names)), look, lines };
+    }).filter(x => x.lines.length);
+  };
+
+  /* ---------- investigations: one row per test, those done here first ---------- */
+  const TEST_ORDER = ["yes", "selected", "unknown", "no"];
+  OPD.testRows = (ddx, data, fac, size) => {
+    const rows = new Map();
+    (ddx || []).forEach(d => (data.ddx[d.id].tests || []).forEach(t => {
+      const test = data.tests[t.test];
+      if (!test) return;
+      if (!rows.has(t.test)) rows.set(t.test, { id: t.test, test, names: [], avail: OPD.testAvailability(test, fac, size) });
+      const r = rows.get(t.test);
+      if (!r.names.includes(d.short)) r.names.push(d.short);
+    }));
+    return [...rows.values()].sort((a, b) => TEST_ORDER.indexOf(a.avail.status) - TEST_ORDER.indexOf(b.avail.status));
   };
 
   /* ---------- notes: blank lines are left out unless the doctor asks to keep them ---------- */

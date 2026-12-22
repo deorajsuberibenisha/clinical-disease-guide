@@ -14,7 +14,8 @@ Every content file is exactly one statement:  OPD_DATA.add("<category>", <strict
  6. roles, test levels and drug links have the allowed shapes;
  7. index.html (between <!-- OPD start --> and <!-- OPD end -->) and tools/opd-tests.html load exactly
     the content files that exist;
- 8. the OPD code makes no network calls (patient data stays on the device).
+ 8. the OPD code makes no network calls (patient data stays on the device);
+ 9. the short wording of the screen (docs/opd-tools/gen_brief.py) is there and points at things that exist.
 """
 import json
 import pathlib
@@ -26,6 +27,7 @@ ROLES = ["first-line", "alternative", "severe", "avoid"]
 HSS_LEVELS = ["PHC", "THC", "H3", "H2", "H1", "RRH", "NRH"]
 # Drug classes that need no allergy class of their own (nobody is "allergic to ORS").
 OPD_FREE_CLASSES = ["tetracycline", "antimalarial", "analgesic", "ors", "fluoroquinolone", "macrolide"]
+EXAM_SYSTEMS = ["general", "cvs", "resp", "cns", "abdomen", "msk", "skin", "nodes", "ent", "eyes", "head"]
 NETWORK = ["fetch(", "XMLHttpRequest", "sendBeacon", "navigator.share"]
 LINK = re.compile(r"^#/(drug|fdb)/[a-z0-9_-]+$")
 WRAPPER = re.compile(r'\s*OPD_DATA\.add\("([A-Za-z]+)",\s*(.*)\);\s*', re.S)
@@ -120,14 +122,28 @@ def check(root):
         if p is not None and p not in pages:
             err(f"{where}: unknown page {p}")
 
+    def number(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+    def day_range(x):
+        """from/to in days, either may be missing, in the right order"""
+        a, b = x.get("from"), x.get("to")
+        return (a is not None or b is not None) and all(v is None or number(v) for v in (a, b)) and (a is None or b is None or a <= b)
+
     # tests
     for tid, t in data["tests"].items():
+        if not t.get("short"):
+            err(f"tests/{tid}: no short name")
         lv = t.get("levels")
         ok_shape = lv is None or (isinstance(lv, dict) and sorted(lv) == sorted(HSS_LEVELS)
                                   and all(v in (True, False, "selected", None) for v in lv.values()))
         if not ok_shape:
             err(f'tests/{tid}: levels must be null or have exactly {", ".join(HSS_LEVELS)} with true/false/"selected"/null')
         sources(f"tests/{tid}", t)
+
+    for eid, e in data["exam"].items():
+        if e.get("system") not in EXAM_SYSTEMS:
+            err(f"exam/{eid}: unknown system {e.get('system')}")
 
     for cid, c in data["allergyClasses"].items():
         sources(f"allergyClasses/{cid}", c)
@@ -139,6 +155,23 @@ def check(root):
         w = f"ddx/{did}"
         page(w, d.get("page"))
         sources(w, d)
+        if not d.get("short"):
+            err(f"{w}: no short name")
+        if not d.get("weights"):
+            err(f"{w}: no weights")
+        for pid, n in (d.get("weights") or {}).items():
+            if pid not in data["presentations"]:
+                err(f"{w}: weight for unknown complaint {pid}")
+            if not number(n):
+                err(f"{w}: weight for {pid} is not a number")
+        for x in d.get("look") or []:
+            if x.get("sys") not in EXAM_SYSTEMS:
+                err(f"{w}: look for: unknown system {x.get('sys')}")
+            if not x.get("text"):
+                err(f"{w}: look for: empty text")
+        for x in d.get("first") or []:
+            if x.get("test") not in data["tests"]:
+                err(f"{w}: first tests: unknown test {x.get('test')}")
         for e in d.get("exam") or []:
             if e not in data["exam"]:
                 err(f"{w}: unknown exam {e}")
@@ -173,6 +206,25 @@ def check(root):
         for x in p.get("ddx") or []:
             if x.get("id") not in data["ddx"]:
                 err(f"{w}: unknown ddx {x.get('id')}")
+            elif (data["ddx"][x["id"]].get("weights") or {}).get(pid, 2) <= 0:
+                err(f"{w} lists {x['id']}, whose weight for it is 0 or less")
+            for r in x.get("days") or []:
+                if not day_range(r) or not number(r.get("add")):
+                    err(f"{w}: day rule of {x.get('id')} needs from and/or to (days), and add")
+        if not p.get("danger"):
+            err(f"{w}: no danger list (Don't miss)")
+        for x in p.get("danger") or []:
+            wd = f"{w} danger {x.get('id')}"
+            if x.get("ddx") is not None and x["ddx"] not in data["ddx"]:
+                err(f"{wd}: unknown ddx {x['ddx']}")
+            if not re.match(r"[^:]+: \S", x.get("text") or ""):
+                err(f'{wd}: text must read "Name: signs"')
+        for r in p.get("course") or []:
+            if not day_range(r) or not r.get("text"):
+                err(f"{w}: course lines need from and/or to (days), and text")
+        for r in p.get("do") or []:
+            if not r.get("text"):
+                err(f"{w}: do lines need text")
         for e in p.get("extraExam") or []:
             if e not in data["exam"]:
                 err(f"{w}: unknown exam {e}")

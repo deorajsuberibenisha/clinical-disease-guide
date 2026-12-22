@@ -56,6 +56,12 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["guide", "murtagh-ch32"]
+  "sources": ["guide", "murtagh-ch32"],
+  "short": "ACE inhibitor cough",
+  "weights": {"cough": 2},
+  "signs": ["enalapril", "ramipril", "lisinopril", "captopril", "perindopril", "ace inhibitor"],
+  "look": [],
+  "first": [],
+  "avoid": null
  }
 });

@@ -96,6 +96,14 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": "Quinsy needs the pus drained: give the first antibiotic dose you have and refer to a hospital with an ENT surgeon.",
-  "sources": ["stg2024", "guide", "murtagh-ch61"]
+  "sources": ["stg2024", "guide", "murtagh-ch61"],
+  "short": "Quinsy",
+  "weights": {"sore-throat": 2, "fever": 1},
+  "signs": ["trismus", "cannot open", "can t open", "unable to open"],
+  "look": [
+   {"sys": "ent", "text": "Cannot open the mouth fully; bulge beside one tonsil, uvula pushed across"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

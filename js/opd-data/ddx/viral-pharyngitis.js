@@ -58,6 +58,14 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "guide", "murtagh-ch61"]
+  "sources": ["stg2024", "guide", "murtagh-ch61"],
+  "short": "Viral sore throat",
+  "weights": {"sore-throat": 3, "cough": 2, "fever": 2},
+  "signs": [],
+  "look": [
+   {"sys": "ent", "text": "Red throat without pus on the tonsils"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

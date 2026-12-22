@@ -162,6 +162,17 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "guide", "murtagh-ch32"]
+  "sources": ["stg2024", "guide", "murtagh-ch32"],
+  "short": "Pneumonia",
+  "weights": {"fever": 2, "cough": 2},
+  "signs": [],
+  "look": [
+   {"sys": "resp", "text": "Crackles, fast breathing, low SpO₂"},
+   {"sys": "general", "text": "New confusion"}
+  ],
+  "first": [
+   {"test": "cxr", "when": "if there are chest signs"}
+  ],
+  "avoid": null
  }
 });

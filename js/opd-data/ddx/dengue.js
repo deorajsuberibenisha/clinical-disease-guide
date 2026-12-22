@@ -65,6 +65,20 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "dengue2020", "who-dengue2025", "murtagh-ch128"]
+  "sources": ["stg2024", "dengue2020", "who-dengue2025", "murtagh-ch128"],
+  "short": "Dengue",
+  "weights": {"fever": 2, "headache": 2},
+  "signs": [],
+  "look": [
+   {"sys": "skin", "text": "Rash, petechiae, bleeding gums"},
+   {"sys": "general", "text": "Cold hands, drowsy or restless"},
+   {"sys": "abdomen", "text": "Tender liver, over 2 cm"},
+   {"sys": "resp", "text": "Effusion"}
+  ],
+  "first": [
+   {"test": "cbc", "when": null},
+   {"test": "dengue-rapid", "when": null}
+  ],
+  "avoid": "NSAIDs, aspirin and IM injections while dengue is possible"
  }
 });

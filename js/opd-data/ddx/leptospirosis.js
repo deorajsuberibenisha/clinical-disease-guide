@@ -99,6 +99,19 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "zoonoses2025", "guide", "murtagh-ch19"]
+  "sources": ["stg2024", "zoonoses2025", "guide", "murtagh-ch19"],
+  "short": "Leptospirosis",
+  "weights": {"fever": 2, "headache": 1},
+  "signs": [],
+  "look": [
+   {"sys": "eyes", "text": "Red eyes without discharge, jaundice"},
+   {"sys": "msk", "text": "Calf tenderness"},
+   {"sys": "resp", "text": "Crackles"},
+   {"sys": "abdomen", "text": "Tender liver"}
+  ],
+  "first": [
+   {"test": "rft", "when": null}
+  ],
+  "avoid": null
  }
 });

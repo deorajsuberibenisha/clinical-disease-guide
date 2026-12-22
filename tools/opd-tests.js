@@ -63,6 +63,9 @@ test("facility round trip", () => { const s = memStore(); OPD.saveFacility(s, { 
 // what a text opens, in catalogue order; and the first of them
 const opens = (t, P) => { const f = OPD.parseComplaints(t, P).found; return Object.keys(P).map(id => f.find(m => m.id === id)).filter(Boolean).map(({ status, id, title }) => ({ status, id, title })); };
 const open1 = (t, P) => opens(t, P)[0] || { status: "none" };
+// the danger list and the examination lines of some complaints, each once (the first complaint's wording wins)
+const flagsOf = ids => { const m = new Map(); ids.forEach(id => window.OPD_DATA.presentations[id].redFlags.forEach(f => { if (!m.has(f.id)) m.set(f.id, f); })); return [...m.values()]; };
+const linesOf = ids => OPD.examPlan(OPD.assemble(ids, window.OPD_DATA), ids, window.OPD_DATA).flatMap(x => x.lines);
 const said = (t, P) => OPD.parseComplaints(t, P || window.OPD_DATA.presentations).found.map(m => [m.id, m.days]);
 const planned = t => OPD.parseComplaints(t, window.OPD_DATA.presentations).planned;
 const PRES = { fever: { title: "Fever", synonyms: ["pyrexia", "febrile", "temperature"], alsoCovers: ["body ache", "chills"] } };
@@ -99,10 +102,8 @@ function fx() {
   return r;
 }
 test("ddx shared by two complaints comes first", () => eq(OPD.assemble(["fever", "headache"], fx()).ddx.map(d => d.id), ["mening", "scrub", "dengue", "migraine"]));
-test("red flags deduped", () => eq(OPD.assemble(["fever", "headache"], fx()).redFlags.length, 1));
-test("exam lines sorted with why", () => { const e = OPD.assemble(["fever"], fx()).exam; eq(e.map(x => x.id), ["general", "neck", "skin"]); eq(e[2].why, ["Scrub typhus", "Dengue"]); });
 test("unknown ddx reported, not thrown", () => eq(OPD.assemble(["headache"], fx()).missing, ["ddx/ghost"]));
-test("no complaints, empty approach", () => eq(OPD.assemble([], fx()), { redFlags: [], ddx: [], exam: [], approach: [], missing: [] }));
+test("no complaints, empty approach", () => eq(OPD.assemble([], fx()), { ddx: [], approach: [], missing: [] }));
 test("approach blocks pass through, tagged with their complaint", () => { const r = fx(); r.presentations.fever.approach = [{ title: "Probability diagnosis", points: ["Viral"], sources: ["m"] }]; eq(OPD.assemble(["fever", "headache"], r).approach, [{ pres: "fever", presTitle: "Fever", title: "Probability diagnosis", points: ["Viral"], sources: ["m"] }]); });
 const examLines = () => OPD.assemble(["fever"], fx()).exam;
 test("exam note leaves blanks out", () => eq(OPD.buildExamNote({ T: "38.6", P: "104" }, { skin: "Eschar left axilla" }, examLines(), false), "O/E:\nVitals: T 38.6 °C, P 104/min\nSkin: Eschar left axilla"));
@@ -152,7 +153,7 @@ test("real test catalogue: every row has 7 levels or null, and a source", () => 
 test("scrub typhus IgM not at PHC", () => eq(OPD.testAvailability(window.OPD_DATA.tests["scrub-igm"], "PHC").status, "no"));
 
 /* ---------- Task 9: fever content ---------- */
-test("fever content assembles with nothing missing", () => { const a = OPD.assemble(["fever"], window.OPD_DATA); eq(a.missing, []); eq(a.redFlags.length, 8); ok(a.ddx.length >= 6, "ddx: " + a.ddx.length); });
+test("fever content assembles with nothing missing", () => { const a = OPD.assemble(["fever"], window.OPD_DATA); eq(a.missing, []); eq(flagsOf(["fever"]).length, 8); ok(a.ddx.length >= 6, "ddx: " + a.ddx.length); });
 test("every fever medicine resolves in NEML", () => eq(OPD.treatmentFor(OPD.assemble(["fever"], window.OPD_DATA).ddx.map(d => d.id), window.OPD_DATA, window.FORMULARY, "NRH", { allergy: "", pregnant: false, breastfeeding: false, ageY: 40, crcl: 90 }, null).missing, []));
 test("ibuprofen is an avoid option under dengue", () => ok(window.OPD_DATA.ddx.dengue.treatment.some(o => o.formulary === "IBUPROFEN" && o.role === "avoid")));
 test("'temperature' matches fever", () => eq(open1("temperature", window.OPD_DATA.presentations).id, "fever"));
@@ -161,14 +162,14 @@ test("fever carries Murtagh's diagnostic strategy", () => { const t = OPD.assemb
 /* ---------- cough content ---------- */
 const coughT = (ids, fac, c) => OPD.treatmentFor(ids, window.OPD_DATA, window.FORMULARY, fac, ctx(c || {}), null);
 const coughOpt = (T, k) => T.groups[0].options.find(o => o.option.formulary === k);
-test("cough content assembles with nothing missing", () => { const a = OPD.assemble(["cough"], window.OPD_DATA); eq(a.missing, []); eq(a.redFlags.length, 9); eq(a.ddx.length, 9); });
+test("cough content assembles with nothing missing", () => { const a = OPD.assemble(["cough"], window.OPD_DATA); eq(a.missing, []); eq(flagsOf(["cough"]).length, 9); eq(a.ddx.length, 9); });
 test("every cough medicine resolves in NEML", () => eq(coughT(OPD.assemble(["cough"], window.OPD_DATA).ddx.map(d => d.id), "NRH").missing, []));
 test("cough complaints match", () => { const P = window.OPD_DATA.presentations; ["cough", "dry cough", "productive cough", "coughing"].forEach(t => eq(open1(t, P).id, "cough", t)); eq(open1("coughing blood", P).id, "cough"); eq(open1("haemoptysis", P), { status: "covered", id: "cough", title: "Cough" }); });
 test("cough carries Murtagh's diagnostic strategy", () => { const t = OPD.assemble(["cough"], window.OPD_DATA).approach.map(b => b.title); ["Probability diagnosis", "Serious, not to be missed", "Pitfalls (often missed)"].forEach(x => ok(t.includes(x), x)); });
 test("content: cough carries Murtagh's referral points and practice tips", () => { const b = window.OPD_DATA.presentations.cough.approach.find(x => /refer/i.test(x.title)); ok(b, "no referral block"); const t = b.points.join(" "); ok(/bronchoscopy/i.test(t) && /hoarse/i.test(t) && /bright red/i.test(t) && /bronchiectasis or TB/.test(t), t); eq(b.sources, ["murtagh-ch32"]); });
 test("content: the honey advice cites this guide's bronchitis chapter", () => { const pts = window.OPD_DATA.presentations.cough.approach.flatMap(x => x.points).filter(x => /honey/i.test(x)); ok(pts.length && pts.every(x => /bronchitis chapter/.test(x)), pts.join(" | ")); });
 test("content: cough for 2 weeks asks for Xpert and a chest X-ray", () => { const f = window.OPD_DATA.presentations.cough.redFlags.find(x => x.id === "tb-symptoms"); ok(/2 weeks/.test(f.text) && /Xpert/.test(f.action) && /chest X-ray/.test(f.action), f.action); });
-test("content: fever with cough shows the breathing flag once", () => eq(OPD.assemble(["fever", "cough"], window.OPD_DATA).redFlags.filter(f => f.id === "breathing").length, 1));
+test("content: fever with cough shows the breathing flag once", () => eq(flagsOf(["fever", "cough"]).filter(f => f.id === "breathing").length, 1));
 test("content: PHC stocks a first-line antibiotic for pneumonia", () => ok(coughT(["pneumonia"], "PHC").groups[0].options.some(o => o.option.role === "first-line" && o.avail.here)));
 test("content: pregnancy hides losartan, gentamicin and co-trimoxazole", () => { const preg = { pregnant: true }; eq(coughOpt(coughT(["ace-inhibitor-cough"], "NRH", preg), "LOSARTAN").safety.status, "hide"); const T = coughT(["pneumonia"], "NRH", preg); eq(coughOpt(T, "GENTAMICIN").safety.status, "hide"); eq(coughOpt(T, "SULFAMETHOXAZOLE + TRIMETHOPRIM (Co-trimoxazole)").safety.status, "hide"); });
 test("content: gentamicin allergy hides gentamicin", () => eq(coughOpt(coughT(["pneumonia"], "NRH", { allergy: "gentamicin: deafness" }), "GENTAMICIN").safety.status, "hide"));
@@ -191,7 +192,7 @@ test("fix: co-trimoxazole is halved below CrCl 30 and hidden below 15", () => {
 });
 test("fix: one box naming two complaints matches both", () => { const P = window.OPD_DATA.presentations; eq(opens("fever with cough", P).map(m => m.id), ["fever", "cough"]); eq(opens("cough and fever", P).map(m => m.id), ["fever", "cough"]); eq(opens("itchy ear", P), []); eq(opens("feverr", P).map(m => m.id), ["fever"]); });
 test("ui: fever and cough typed in one box open both presentations", () => { const m = mount({ data: window.OPD_DATA }); type('[data-cc="c"]', "fever with cough"); ok(m.querySelector('[data-opd-flag="tb-symptoms"]'), "cough flags missing"); ok(m.querySelector('[data-opd-flag="altered-consciousness"]'), "fever flags missing"); const chip = m.querySelector("[data-opd-chip]").textContent; ok(/Fever/.test(chip) && /Cough/.test(chip), chip); });
-test("fix: the shared breathing flag reads the same whichever complaint comes first", () => { const a = OPD.assemble(["fever", "cough"], window.OPD_DATA).redFlags.find(f => f.id === "breathing"), b = OPD.assemble(["cough", "fever"], window.OPD_DATA).redFlags.find(f => f.id === "breathing"); eq([a.text, a.detail, a.action], [b.text, b.detail, b.action]); ok(/88 to 92/.test(a.action), a.action); ok(/scrub typhus/.test(a.detail) && /COPD/.test(a.detail), a.detail); });
+test("fix: the shared breathing flag reads the same whichever complaint comes first", () => { const a = flagsOf(["fever", "cough"]).find(f => f.id === "breathing"), b = flagsOf(["cough", "fever"]).find(f => f.id === "breathing"); eq([a.text, a.detail, a.action], [b.text, b.detail, b.action]); ok(/88 to 92/.test(a.action), a.action); ok(/scrub typhus/.test(a.detail) && /COPD/.test(a.detail), a.detail); });
 test("fix: severe pneumonia in pregnancy keeps a macrolide at DH", () => { const o = coughOpt(coughT(["pneumonia"], "DH", { pregnant: true }), "AZITHROMYCIN"); ok(o, "no azithromycin option"); ok(o.avail.here, "not stocked at DH"); eq(o.safety.status, "ok"); eq(o.option.role, "severe"); });
 test("fix: the severe pneumonia flag does not need a fever and uses CRB-65", () => { const f = coughFlag("severe-pneumonia"); ok(!/fever/i.test(f.text), f.text); ok(/60/.test(f.text) && /65/.test(f.text + f.detail), f.text); });
 test("fix: the severe asthma flag includes peak flow", () => ok(/peak flow/i.test(coughFlag("severe-asthma").text), coughFlag("severe-asthma").text));
@@ -203,7 +204,7 @@ test("fix: no near-verbatim Murtagh lines", () => { const txt = JSON.stringify(w
 /* ---------- sore throat content ---------- */
 const stPres = () => window.OPD_DATA.presentations["sore-throat"];
 const stFlag = id => stPres().redFlags.find(f => f.id === id);
-test("sore throat content assembles with nothing missing", () => { const a = OPD.assemble(["sore-throat"], window.OPD_DATA); eq(a.missing, []); eq(a.redFlags.length, 9); eq(a.ddx.length, 8); });
+test("sore throat content assembles with nothing missing", () => { const a = OPD.assemble(["sore-throat"], window.OPD_DATA); eq(a.missing, []); eq(flagsOf(["sore-throat"]).length, 9); eq(a.ddx.length, 8); });
 test("every sore throat medicine resolves in NEML", () => eq(coughT(OPD.assemble(["sore-throat"], window.OPD_DATA).ddx.map(d => d.id), "NRH").missing, []));
 test("sore throat complaints match", () => {
   const P = window.OPD_DATA.presentations;
@@ -240,7 +241,7 @@ test("content: no near-verbatim Murtagh lines in sore throat", () => { const txt
 /* ---------- sore throat review fixes ---------- */
 test("fix: one throat exam line when sore throat is combined with fever or cough", () => {
   ok(!window.OPD_DATA.exam.throat, "a second throat line still exists");
-  [["fever", "sore-throat"], ["cough", "sore-throat"], ["sore-throat"]].forEach(ids => { const l = OPD.assemble(ids, window.OPD_DATA).exam.filter(e => /throat/i.test(e.label)); eq(l.length, 1, ids.join("+")); ok(/membrane/.test(l[0].normal) && /ear drums/.test(l[0].normal), l[0].normal); });
+  [["fever", "sore-throat"], ["cough", "sore-throat"], ["sore-throat"]].forEach(ids => { const l = linesOf(ids).filter(e => /throat/i.test(e.label)); eq(l.length, 1, ids.join("+")); ok(/membrane/.test(l[0].normal) && /ear drums/.test(l[0].normal), l[0].normal); });
 });
 test("fix: the agranulocytosis flag starts antibiotics for fever", () => ok(/antibiotic/i.test(stFlag("agranulocytosis").action), stFlag("agranulocytosis").action));
 test("fix: the nystatin dose says how to use the NEML tablets", () => { const o = window.OPD_DATA.ddx["oral-candidiasis"].treatment.find(x => x.formulary === "NYSTATIN"); ok(/glycerin/.test(o.dose.text) && /0\.5 mL/.test(o.dose.text) && !/1 mL of a 100,000/.test(o.dose.text), o.dose.text); ok(/whole/i.test(o.note), o.note); });
@@ -256,7 +257,7 @@ test("ui: fever and sore throat typed in one box open both presentations", () =>
 const hdPres = () => window.OPD_DATA.presentations.headache;
 const hdFlag = id => hdPres().redFlags.find(f => f.id === id);
 const hdOpt = (ddx, fac, k, c) => coughOpt(coughT([ddx], fac, c), k);
-test("headache content assembles with nothing missing", () => { const a = OPD.assemble(["headache"], window.OPD_DATA); eq(a.missing, []); eq(a.redFlags.length, 12); eq(a.ddx.length, 12); });
+test("headache content assembles with nothing missing", () => { const a = OPD.assemble(["headache"], window.OPD_DATA); eq(a.missing, []); eq(flagsOf(["headache"]).length, 12); eq(a.ddx.length, 12); });
 test("every headache medicine resolves in NEML", () => eq(coughT(OPD.assemble(["headache"], window.OPD_DATA).ddx.map(d => d.id), "NRH").missing, []));
 test("headache complaints match", () => {
   const P = window.OPD_DATA.presentations;
@@ -270,11 +271,11 @@ test("headache carries Murtagh's diagnostic strategy", () => { const t = OPD.ass
 test("content: headache carries Murtagh's referral points and practice tips", () => { const b = hdPres().approach.find(x => /refer/i.test(x.title)); ok(b, "no referral block"); const s = b.points.join(" "); ok(/thunderclap/i.test(s) && /aura/i.test(s) && /24 hours/.test(s) && /never switches sides/i.test(s), s); });
 test("content: a thunderclap headache is sent for a CT scan without aspirin or NSAIDs", () => { const f = hdFlag("thunderclap"); ok(/CT/.test(f.action) && /refer/i.test(f.action) && /aspirin/i.test(f.action) && /NSAID/.test(f.action), f.action); });
 test("content: fever and headache share one confusion and neck stiffness flag that covers both", () => {
-  const a = OPD.assemble(["fever", "headache"], window.OPD_DATA); eq(a.redFlags.filter(f => f.id === "altered-consciousness").length, 1);
+  const a = flagsOf(["fever", "headache"]); eq(a.filter(f => f.id === "altered-consciousness").length, 1);
   ok(hdFlag("altered-consciousness"), "headache lacks the flag"); const f = hdFlag("altered-consciousness"); ok(/thunderclap/i.test(f.action) && /CT/.test(f.action), f.action);
   eq(f, window.OPD_DATA.presentations.fever.redFlags.find(x => x.id === "altered-consciousness"));
 });
-test("content: meningitis leads the list when fever and headache are typed together", () => eq(OPD.assemble(["fever", "headache"], window.OPD_DATA).ddx[0].id, "meningitis-encephalitis"));
+test("content: meningitis is in the top 3 and heads Don't miss when fever and headache are typed together", () => { const { ids } = see("fever, headache"); ok(ids.indexOf("meningitis-encephalitis") < 3, ids.join()); ok(/^Meningitis/.test(brief("fever, headache").miss[0])); });
 test("content: PHC stocks the STG migraine pair, ibuprofen with metoclopramide", () => { const g = coughT(["migraine"], "PHC").groups[0].options; ["IBUPROFEN", "METOCLOPRAMIDE"].forEach(k => ok(g.some(o => o.option.formulary === k && o.option.role === "first-line" && o.avail.here), k)); });
 test("content: ergotamine is hidden in pregnancy and breastfeeding and warns that NICE and the guide advise against it", () => {
   eq(hdOpt("migraine", "NRH", "ERGOTAMINE + CAFFEINE", { pregnant: true }).safety.status, "hide"); eq(hdOpt("migraine", "NRH", "ERGOTAMINE + CAFFEINE", { breastfeeding: true }).safety.status, "hide");
@@ -306,7 +307,7 @@ test("content: the pregnancy flag checks BP and urine protein and gives magnesiu
 test("content: CRP, CT and eye pressure follow HSS 2019", () => { const T = window.OPD_DATA.tests, on = k => Object.entries(T[k].levels).filter(([, v]) => v).map(([x]) => x); eq(on("crp"), ["H2", "H1", "RRH", "NRH"]); eq(on("ct-head"), ["RRH", "NRH"]); eq(on("iop"), ["H3", "H2", "H1", "RRH", "NRH"]); });
 test("content: headache examines the fundi, temporal arteries and eyes, with one eyes line beside fever", () => {
   const E = window.OPD_DATA.exam; ok(E.fundi && E["head-scalp"], "missing lines"); ["fundi", "head-scalp", "eyes"].forEach(k => ok(hdPres().extraExam.includes(k), k));
-  const l = OPD.assemble(["fever", "headache"], window.OPD_DATA).exam.filter(e => /eye/i.test(e.label)); eq(l.length, 1); ok(/suffusion/.test(l[0].normal) && /pupils/.test(l[0].normal), l[0].normal);
+  const l = linesOf(["fever", "headache"]).filter(e => /eye/i.test(e.label)); eq(l.length, 1); ok(/suffusion/.test(l[0].normal) && /pupils/.test(l[0].normal), l[0].normal);
 });
 test("content: a thunderclap description lights subarachnoid haemorrhage and a negated one does not", () => { const d = hdPres().ddx.find(x => x.id === "subarachnoid-haemorrhage"); ok(d.clues.some(c => OPD.clueState("Sudden worst headache of my life while lifting", c.keywords) === "yes")); ok(!d.clues.some(c => OPD.clueState("Gradual onset, not sudden", c.keywords) === "yes")); });
 test("content: no near-verbatim Murtagh lines in headache", () => { const txt = JSON.stringify([hdPres(), ...hdPres().ddx.map(d => window.OPD_DATA.ddx[d.id])]); ["out of tune", "one only sees what they know", "tickets of entry", "until proved otherwise. It is overlooked", "unaccustomed headache has an organic disorder", "consider other causes apart from migraine before discharging"].forEach(x => ok(!txt.includes(x), x)); });
@@ -464,12 +465,49 @@ test("parse: planned complaints are named, not ignored", () => {
   eq(planned("loose motion 2 days, vomiting"), ["Diarrhoea or vomiting"]); eq(planned("snake bite 1 hour ago"), ["Snake bite"]); eq(planned("fever x5d SOB"), ["Breathlessness"]); eq(planned("fever, no rash"), []); eq(planned("fever 5d"), []);
   eq(OPD.parseComplaints("rash", { rash: { title: "Rash or itch", synonyms: ["rash"] } }), { found: [{ id: "rash", title: "Rash or itch", status: "match", days: null }], planned: [] });
 });
-test("days label", () => eq([5, 1, 7, 14, 21, 10, 45, 60, 365, 730, null].map(OPD.daysLabel), ["5 days", "1 day", "7 days", "2 weeks", "3 weeks", "10 days", "6 weeks", "2 months", "1 year", "2 years", ""]));
+test("days label", () => eq([5, 1, 7, 14, 21, 20, 10, 45, 60, 365, 730, null].map(OPD.daysLabel), ["5 days", "1 day", "7 days", "2 weeks", "3 weeks", "20 days", "10 days", "6 weeks", "2 months", "1 year", "2 years", ""]));
 test("clue: a denied list stays denied to its end", () => {
   const t = "Fever 5 days. No cough, rash or bleeding."; eq([OPD.clueState(t, ["cough"]), OPD.clueState(t, ["rash"]), OPD.clueState(t, ["bleeding"])], ["no", "no", "no"]);
   eq(OPD.clueState("no fever or severe headache", ["headache"]), "no"); eq(OPD.clueState("throat normal (no exudate, membrane or bulge)", ["membrane"]), "no");
   eq(OPD.clueState("no cough, rash on the arms", ["rash"]), "yes"); eq(OPD.clueState("no cough, has rash or itch", ["rash"]), "yes"); eq(OPD.clueState("no improvement in rash", ["rash"]), "yes");
 });
+
+/* ---------- redesign: one integrated picture ---------- */
+const D = window.OPD_DATA;
+const see = (text, extra = "") => { const f = OPD.parseComplaints(text, D.presentations).found, A = OPD.assemble(f, D, text + "\n" + extra); return { f, A, ids: A.ddx.map(d => d.id) }; };
+const brief = (text, extra = "", o = {}) => { const { f, A } = see(text, extra); return OPD.buildBrief(A, f, D, { text: text + "\n" + extra, pt: o.pt || null, fac: o.fac || "DH", size: o.size || "20" }); };
+test("rank: fever 5 days with cough 2 days reads as one illness", () => { const { A, ids } = see("fever x5d cough x2d");
+  eq(ids.slice(0, 4), ["viral-uri-bronchitis", "pneumonia", "scrub-typhus", "dengue"]); ok(ids.indexOf("dengue") < ids.indexOf("leptospirosis") && ids.indexOf("dengue") < ids.indexOf("malaria"), "dengue below lepto or malaria: " + ids);
+  eq(ids.length, new Set(ids).size); eq(A.missing, []); });
+test("rank: fever alone keeps the order for Bhutan", () => eq(see("fever 3 days").ids.slice(0, 5), ["scrub-typhus", "dengue", "enteric-fever", "leptospirosis", "malaria"]));
+test("rank: days decide", () => { eq(see("cough 3 weeks").ids[0], "pulmonary-tb"); eq(see("cough 2 days").ids[0], "viral-uri-bronchitis"); eq(see("fever 3 weeks").ids[0], "pulmonary-tb"); eq(see("sore throat 1 month").ids[0], "throat-cancer"); eq(see("cough for 2 weeks").ids[0], "pulmonary-tb"); });
+test("rank: fever with headache", () => eq(see("fever and headache 4 days").ids.slice(0, 3).sort(), ["dengue", "meningitis-encephalitis", "scrub-typhus"]));
+test("rank: headache alone starts with the common ones", () => eq(see("headache 2 days").ids.slice(0, 3), ["tension-type-headache", "migraine", "medication-overuse-headache"]));
+test("rank: sore throat: viral first; cough counts against strep", () => { eq(see("sore throat 2 days fever 2 days").ids.slice(0, 2), ["viral-pharyngitis", "strep-pharyngitis"]); ok(see("sore throat, cough 2d").ids.indexOf("strep-pharyngitis") > 3, "strep too high"); });
+test("rank: a telling sign outranks what is common", () => { eq(see("fever x5d cough x2d", "eschar in the groin").ids[0], "scrub-typhus"); eq(see("fever 5d", "works in the paddy field, calf pain, jaundice").ids[0], "leptospirosis");
+  eq(see("headache 1 day", "thunderclap, worst ever").ids[0], "subarachnoid-haemorrhage"); eq(see("dry cough 2 months", "on enalapril").ids[0], "ace-inhibitor-cough"); eq(see("fever x5d", "no eschar").ids[0], "scrub-typhus"); eq(see("fever 3d", "no eschar").A.ddx[0].score, see("fever 3d").A.ddx[0].score); });
+test("rank: the complaint itself is not counted again as a clue", () => { const { A } = see("fever 2d cough 2d"); eq(A.ddx.find(d => d.id === "pneumonia").score, 4); });
+test("clues carry their state, and the days answer the weeks question", () => { const c = (t, x) => see(t, x).A.ddx.find(d => d.id === "pulmonary-tb").clues; eq(c("cough 3 weeks")[0].state, "yes"); eq(c("cough 3 days")[0].state, "no"); eq(c("cough")[0].state, null); eq(c("cough 3 days", "no weight loss")[1].state, "no"); });
+test("split: 8 shown, a lit danger never hidden, no fold for one or two", () => { const mk = (n, x = {}) => Array.from({ length: n }, (_, i) => ({ id: "d" + i, tag: "", clues: [], ...(x[i] || {}) }));
+  const s = OPD.splitDdx(mk(12, { 10: { tag: "Don't miss", clues: [{ state: "yes" }] } })); eq(s.top.map(d => d.id), ["d0", "d1", "d2", "d3", "d4", "d5", "d6", "d7", "d10"]); eq(s.more.length, 3); eq(OPD.splitDdx(mk(10)).more, []); eq(OPD.splitDdx(mk(10)).top.length, 10); });
+test("brief: one card for all complaints, nothing said twice", () => { ["fever x5d cough x2d", "fever, headache 4 days", "fever cough headache sore throat 3 days", "sore throat 2d", "headache"].forEach(t => { const b = brief(t); ["likely", "miss", "more", "ask", "look", "do", "avoid"].forEach(k => eq(b[k].length, new Set(b[k]).size, t + " " + k)); ok(b.likely.length >= 2 && b.miss.length >= 4 && b.miss.length <= 6 && b.ask.length <= 6 && b.look.length <= 6 && b.avoid.length <= 4, t + JSON.stringify(b)); }); });
+test("brief: time course follows the days", () => { eq(brief("fever x5d").course.length, 1); ok(/^Fever, 5 days: /.test(brief("fever x5d").course[0]), brief("fever x5d").course[0]); eq(brief("fever").course, []); ok(/TB/.test(brief("cough 3 weeks").course[0])); });
+test("brief: likely leaves the must-exclude ones to Don't miss unless they lead", () => { eq(brief("fever 3 days").likely, ["Scrub typhus", "Dengue", "Enteric fever", "Leptospirosis"]); eq(brief("cough 3 weeks").likely[0], "Pulmonary TB"); });
+test("brief: a question answered in the history goes away", () => { const q = "Field, forest or grass exposure"; ok(brief("fever 3d").ask.includes(q)); ok(!brief("fever 3d", "works in the field").ask.includes(q)); ok(!brief("fever 3d", "no field or forest work").ask.includes(q)); });
+test("brief: never asks two travel questions, or about the complaint itself", () => { const a = brief("fever 3d", "field work, no eschar, no swollen glands. no myalgia, no rash or bleeding").ask; ok(a.filter(x => /travel/i.test(x)).length <= 1, a.join("|")); ok(!brief("fever 3d cough 2d headache 1d").ask.some(x => /^(Fever|Cough|Fever or rigors|Cough or breathlessness)$/.test(x)), "asks the complaint"); });
+test("brief: only tests done here are named", () => { ok(brief("fever 5d", "", { fac: "DH", size: "20" }).do.includes("Scrub typhus IgM")); ok(!brief("fever 5d", "", { fac: "DH", size: "10" }).do.includes("Scrub typhus IgM")); eq(brief("fever 5d", "", { fac: "PHC" }).do.filter(x => /CBC|Dengue|IgM/.test(x)), []); });
+test("brief: sputum for TB from 2 weeks", () => { ok(brief("cough 2 weeks").do.some(x => /TB/.test(x))); ok(!brief("cough 3 days").do.some(x => /TB/.test(x))); });
+test("brief: dangers fit the patient", () => { const all = o => { const b = brief("headache 2d", "", o); return [...b.miss, ...b.more].join("|"); }; const m = { ageY: 30, ageM: 360, sex: "m" };
+  ok(/Giant cell/.test(all({}))); ok(!/Giant cell/.test(all({ pt: m }))); ok(/Giant cell/.test(all({ pt: { ageY: 60, ageM: 720, sex: "f" } }))); ok(/Pre-eclampsia/.test(all({}))); ok(!/Pre-eclampsia/.test(all({ pt: m }))); ok(!/Pre-eclampsia/.test(all({ pt: { ageY: 70, ageM: 840, sex: "f" } })));
+  const f = (t, x) => { const b = brief(t, x); return [...b.miss, ...b.more].join("|"); }; ok(!/DKA/.test(f("fever 2d"))); ok(/DKA/.test(f("fever 2d", "k/c/o diabetes"))); ok(!/TB:/.test(f("fever 2d"))); ok(/TB:/.test(f("fever"))); });
+test("brief: dangers fit the duration, and each complaint gets its turn", () => { ok(!/cancer/.test(brief("sore throat 2 days").miss.join())); ok(/Throat cancer/.test(brief("sore throat 1 month").miss.join())); ok(!/dengue/i.test(brief("fever 20 days").miss.join())); const m = brief("fever 2d sore throat 2d").miss.join("|"); ok(/Sepsis/.test(m) && /Epiglottitis/.test(m), m); });
+test("brief: a chest X-ray is named once", () => eq(brief("cough 3 weeks").do.filter(x => /X-ray/.test(x)).length, 1));
+test("brief: a lit danger comes first", () => ok(/^Meningitis/.test(brief("headache 2d", "neck stiffness").miss[0])));
+test("exam plan: fixed order, core systems always there", () => { const core = ["general", "cvs", "resp", "cns", "abdomen", "msk", "skin", "nodes"]; eq(OPD.examPlan({ ddx: [] }, [], D).map(x => x.id), core);
+  const { A, f } = see("sore throat fever 2d"), p = OPD.examPlan(A, f, D); eq(p.map(x => x.id).slice(0, 9), [...core, "ent"]); ok(p.find(x => x.id === "ent").lines.some(l => l.id === "mouth-ears")); eq(p.map(x => x.label).slice(1, 6), ["CVS", "Respiratory", "CNS", "Abdomen", "Musculoskeletal"]); });
+test("exam plan: what to look for, and for what", () => { const { A, f } = see("fever 3d"), skin = OPD.examPlan(A, f, D).find(x => x.id === "skin"); eq(skin.look[0].names, ["Scrub typhus"]); ok(/Eschar/.test(skin.look[0].text)); eq(skin.hint.slice(0, 2), ["Scrub typhus", "Dengue"]); eq(skin.lines.map(l => l.id), ["skin", "tourniquet"]); });
+test("exam plan: every examination line of a differential has a row", () => Object.keys(D.presentations).forEach(id => { const { A, f } = see(D.presentations[id].title), have = new Set(OPD.examPlan(A, f, D).flatMap(x => x.lines.map(l => l.id))); A.ddx.forEach(d => (D.ddx[d.id].exam || []).forEach(e => ok(have.has(e), id + " lacks " + e))); D.presentations[id].extraExam.forEach(e => ok(have.has(e), id + " lacks " + e)); }));
+test("test rows: once each, done here first, not done here last", () => { const { A } = see("fever 5d"), r = OPD.testRows(A.ddx, D, "DH", "20"), rank = { yes: 0, selected: 1, unknown: 2, no: 3 }, o = r.map(x => rank[x.avail.status]); eq(o, o.slice().sort()); eq(r.length, new Set(r.map(x => x.id)).size); ok(o.includes(0) && o.includes(3), o.join()); ok(r.find(x => x.id === "cbc").names.length > 1); eq(r[0].names.every(n => A.ddx.some(d => d.short === n)), true); });
 
 /* ---------- runner ---------- */
 addEventListener("DOMContentLoaded", async () => {

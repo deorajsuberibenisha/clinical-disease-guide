@@ -157,6 +157,16 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "guide", "murtagh-ch32"]
+  "sources": ["stg2024", "guide", "murtagh-ch32"],
+  "short": "COPD or chronic bronchitis",
+  "weights": {"cough": 2},
+  "signs": [],
+  "look": [
+   {"sys": "resp", "text": "Wheeze, poor air entry"},
+   {"sys": "cvs", "text": "Raised JVP, ankle oedema"},
+   {"sys": "general", "text": "Nicotine stains, cyanosis"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

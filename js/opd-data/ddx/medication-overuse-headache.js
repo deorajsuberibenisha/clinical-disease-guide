@@ -70,6 +70,12 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["guide", "murtagh-ch45"]
+  "sources": ["guide", "murtagh-ch45"],
+  "short": "Medication-overuse headache",
+  "weights": {"headache": 2, "fever": -1},
+  "signs": [],
+  "look": [],
+  "first": [],
+  "avoid": null
  }
 });

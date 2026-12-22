@@ -92,6 +92,19 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "guide", "who-aware2022", "murtagh-ch128"]
+  "sources": ["stg2024", "guide", "who-aware2022", "murtagh-ch128"],
+  "short": "Enteric fever",
+  "weights": {"fever": 2, "headache": 1},
+  "signs": [],
+  "look": [
+   {"sys": "general", "text": "Pulse slow for the fever"},
+   {"sys": "abdomen", "text": "Tender abdomen, large liver or spleen"},
+   {"sys": "skin", "text": "Rose spots"}
+  ],
+  "first": [
+   {"test": "blood-culture", "when": null},
+   {"test": "cbc", "when": null}
+  ],
+  "avoid": null
  }
 });

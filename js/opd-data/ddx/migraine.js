@@ -233,6 +233,12 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "guide", "murtagh-ch45"]
+  "sources": ["stg2024", "guide", "murtagh-ch45"],
+  "short": "Migraine",
+  "weights": {"headache": 2, "fever": -1},
+  "signs": ["aura", "zigzag", "zig zag"],
+  "look": [],
+  "first": [],
+  "avoid": "Codeine or other opioids, or a CT scan just to reassure, in a typical primary headache"
  }
 });

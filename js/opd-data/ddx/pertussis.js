@@ -59,6 +59,14 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "guide", "murtagh-ch32"]
+  "sources": ["stg2024", "guide", "murtagh-ch32"],
+  "short": "Whooping cough",
+  "weights": {"cough": 2},
+  "signs": ["whoop", "whooping"],
+  "look": [
+   {"sys": "resp", "text": "Watch a bout of coughing if you can"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

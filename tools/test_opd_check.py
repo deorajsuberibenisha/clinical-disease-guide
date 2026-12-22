@@ -14,12 +14,13 @@ LEVELS = {"PHC": False, "THC": False, "H3": False, "H2": True, "H1": True, "RRH"
 
 BASE = {
     "js/opd-data/sources.js": ("sources", {"s1": {"cite": "Source one."}}),
-    "js/opd-data/tests.js": ("tests", {"scrub-igm": {"name": "Scrub typhus IgM", "levels": LEVELS, "where": "HSS 2019, p. 1", "note": "", "sources": ["s1"]}}),
-    "js/opd-data/exam.js": ("exam", {"skin": {"label": "Skin", "order": 30, "normal": "No rash", "placeholder": ""}}),
+    "js/opd-data/tests.js": ("tests", {"scrub-igm": {"name": "Scrub typhus IgM", "short": "Scrub IgM", "levels": LEVELS, "where": "HSS 2019, p. 1", "note": "", "sources": ["s1"]}}),
+    "js/opd-data/exam.js": ("exam", {"skin": {"label": "Skin", "order": 30, "system": "skin", "normal": "No rash", "placeholder": ""}}),
     "js/opd-data/allergy-classes.js": ("allergyClasses", {"tetracycline": {"label": "Tetracycline", "words": ["tetracycline"], "hides": ["tetracycline"], "warns": [], "warnText": "", "sources": ["s1"]}}),
     "js/opd-data/alerts.js": ("alerts", {"metformin": {"words": ["metformin"], "fields": ["drug"], "text": "Sick-day rule", "sources": ["s1"]}}),
     "js/opd-data/ddx/scrub.js": ("ddx", {"scrub": {
-        "name": "Scrub typhus", "page": "scrub-adult", "ask": ["Field work?"], "exam": ["skin"],
+        "name": "Scrub typhus", "short": "Scrub typhus", "weights": {"fever": 2}, "look": [{"sys": "skin", "text": "Eschar"}],
+        "first": [{"test": "scrub-igm", "when": None}], "avoid": None, "page": "scrub-adult", "ask": ["Field work?"], "exam": ["skin"],
         "tests": [{"test": "scrub-igm", "supports": "Positive", "against": "Negative after day 7"}],
         "treatment": [{"formulary": "DOXYCYCLINE", "formulation": "Doxycycline 100mg capsule", "classes": ["tetracycline"],
                        "role": "first-line", "dose": {"text": "100 mg twice daily", "calc": None}, "note": "", "link": None,
@@ -28,7 +29,9 @@ BASE = {
     "js/opd-data/presentations/fever.js": ("presentations", {"fever": {
         "title": "Fever", "synonyms": ["pyrexia"], "alsoCovers": [], "ages": ["adult"],
         "redFlags": [{"id": "shock", "text": "Shock", "detail": "", "action": "Resuscitate", "page": "scrub-adult", "sources": ["s1"]}],
-        "ddx": [{"id": "scrub", "tag": "Most likely", "clues": []}], "extraExam": ["skin"], "alsoConsider": "",
+        "danger": [{"id": "sepsis", "text": "Sepsis: low BP", "ddx": "scrub"}], "course": [{"from": 0, "to": 3, "text": "usually viral"}],
+        "do": [{"text": "Urine test"}], "avoid": None, "abbr": ["fvr"],
+        "ddx": [{"id": "scrub", "tag": "Most likely", "clues": [], "days": [{"from": 5, "add": 1}]}], "extraExam": ["skin"], "alsoConsider": "",
         "sources": ["s1"], "updated": "2026-12-10", "review": "2027-12-10"}}),
 }
 FORMULARY = 'window.FORMULARY = [{"k":"DOXYCYCLINE","n":"DOXYCYCLINE","f25":[{"i":"Doxycycline 100mg capsule","l":"NRH/RRH/DH/PHC"}]}];\n'
@@ -134,6 +137,59 @@ class OpdCheckTest(unittest.TestCase):
     def test_network_call_flagged(self):
         self.core = "(() => { fetch('/x'); })();\n"
         self.assertOneError(self.write(), "network")
+
+    # the short wording of the redesigned screen (docs/opd-tools/gen_brief.py)
+    def scrub(self):
+        return self.data["js/opd-data/ddx/scrub.js"][1]["scrub"]
+
+    def fever(self):
+        return self.data["js/opd-data/presentations/fever.js"][1]["fever"]
+
+    def test_differential_needs_short_name_and_weights(self):
+        del self.scrub()["short"], self.scrub()["weights"]
+        errors = self.write()
+        self.assertOneError(errors, "ddx/scrub: no short name")
+        self.assertOneError(errors, "ddx/scrub: no weights")
+
+    def test_weights_name_known_complaints(self):
+        self.scrub()["weights"]["fevr"] = 1
+        self.assertOneError(self.write(), "unknown complaint fevr")
+
+    def test_listed_differential_must_explain_its_complaint(self):
+        self.scrub()["weights"]["fever"] = 0
+        self.assertOneError(self.write(), "presentations/fever lists scrub")
+
+    def test_look_uses_known_systems(self):
+        self.scrub()["look"] = [{"sys": "lungs", "text": "Crackles"}]
+        self.assertOneError(self.write(), "unknown system lungs")
+
+    def test_first_tests_exist(self):
+        self.scrub()["first"] = [{"test": "nope", "when": None}]
+        self.assertOneError(self.write(), "unknown test nope")
+
+    def test_exam_line_needs_a_system_and_test_a_short_name(self):
+        del self.data["js/opd-data/exam.js"][1]["skin"]["system"]
+        del self.data["js/opd-data/tests.js"][1]["scrub-igm"]["short"]
+        errors = self.write()
+        self.assertOneError(errors, "exam/skin: unknown system None")
+        self.assertOneError(errors, "tests/scrub-igm: no short name")
+
+    def test_complaint_needs_dangers(self):
+        self.fever()["danger"] = []
+        self.assertOneError(self.write(), "presentations/fever: no danger")
+
+    def test_danger_shape(self):
+        self.fever()["danger"] = [{"id": "x", "text": "Sepsis", "ddx": "ghost"}]
+        errors = self.write()
+        self.assertOneError(errors, "danger x: unknown ddx ghost")
+        self.assertOneError(errors, 'danger x: text must read "Name: signs"')
+
+    def test_day_rules_shape(self):
+        self.fever()["ddx"][0]["days"] = [{"from": 5}]
+        self.fever()["course"] = [{"from": 9, "to": 3, "text": "x"}]
+        errors = self.write()
+        self.assertOneError(errors, "day rule")
+        self.assertOneError(errors, "course")
 
 
 if __name__ == "__main__":

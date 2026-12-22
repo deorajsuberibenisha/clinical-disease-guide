@@ -108,6 +108,15 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["guide", "murtagh-ch45"]
+  "sources": ["guide", "murtagh-ch45"],
+  "short": "Subarachnoid haemorrhage",
+  "weights": {"headache": 2},
+  "signs": ["thunderclap", "worst headache", "worst ever", "worst of my life"],
+  "look": [
+   {"sys": "cns", "text": "Neck stiffness, GCS, focal signs"},
+   {"sys": "eyes", "text": "Drooping lid with a large pupil"}
+  ],
+  "first": [],
+  "avoid": "Aspirin and NSAIDs if the headache was sudden and severe"
  }
 });

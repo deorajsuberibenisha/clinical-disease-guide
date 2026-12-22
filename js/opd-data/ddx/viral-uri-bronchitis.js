@@ -58,6 +58,14 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "guide", "murtagh-ch32"]
+  "sources": ["stg2024", "guide", "murtagh-ch32"],
+  "short": "Viral URTI or bronchitis",
+  "weights": {"cough": 3, "fever": 1, "sore-throat": 2},
+  "signs": [],
+  "look": [
+   {"sys": "ent", "text": "Runny nose, red throat"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

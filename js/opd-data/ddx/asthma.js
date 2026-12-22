@@ -104,6 +104,14 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "guide", "murtagh-ch32"]
+  "sources": ["stg2024", "guide", "murtagh-ch32"],
+  "short": "Asthma",
+  "weights": {"cough": 2},
+  "signs": [],
+  "look": [
+   {"sys": "resp", "text": "Wheeze, peak flow"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

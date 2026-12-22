@@ -84,6 +84,14 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": "Acetazolamide and timolol are stocked from DH. Give pain relief and an anti-emetic, and send the patient to the eye team today (STG 2024: refer). Sight can be lost within hours.",
-  "sources": ["stg2024", "guide"]
+  "sources": ["stg2024", "guide"],
+  "short": "Acute glaucoma",
+  "weights": {"headache": 2},
+  "signs": ["haloes", "halos"],
+  "look": [
+   {"sys": "eyes", "text": "Red eye, hazy cornea, mid-sized pupil that reacts poorly"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

@@ -122,6 +122,9 @@ OPD_DATA.add("presentations", {
       "text": "Red eyes",
       "keywords": ["red eyes", "red eye", "conjunctivitis"]
      }
+    ],
+    "days": [
+     {"from": 15, "add": -2}
     ]
    },
    {
@@ -144,6 +147,9 @@ OPD_DATA.add("presentations", {
       "text": "Rheumatic fever or RHD before",
       "keywords": ["rheumatic", "rhd", "benzathine", "penidure"]
      }
+    ],
+    "days": [
+     {"from": 15, "add": -1}
     ]
    },
    {
@@ -242,12 +248,17 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Over 3 weeks, or one-sided",
-      "keywords": ["3 weeks", "three weeks", "4 weeks", "1 month", "one month", "months", "one sided"]
+      "keywords": ["3 weeks", "three weeks", "4 weeks", "1 month", "one month", "months", "one sided"],
+      "minDays": 22
      },
      {
       "text": "Ear pain, hoarseness, a neck lump or weight loss",
       "keywords": ["ear pain", "earache", "hoarse", "hoarseness", "neck lump", "lump in the neck", "weight loss", "lost weight"]
      }
+    ],
+    "days": [
+     {"from": 22, "add": 3},
+     {"to": 21, "add": -2}
     ]
    }
   ],
@@ -395,6 +406,29 @@ OPD_DATA.add("presentations", {
   "sources": ["stg2024", "neml2025", "murtagh-ch61", "guide"],
   "updated": "2026-12-11",
   "review": "2027-12-11",
-  "abbr": ["st", "sorethroat", "soar throat", "throat sore", "throat soreness", "pain throat"]
+  "abbr": ["st", "sorethroat", "soar throat", "throat sore", "throat soreness", "pain throat"],
+  "danger": [
+   {"id": "airway", "ddx": "epiglottitis", "text": "Epiglottitis: drooling, stridor, muffled voice"},
+   {"id": "quinsy", "ddx": "peritonsillar-abscess", "text": "Quinsy: one-sided pain, cannot open the mouth"},
+   {"id": "diphtheria", "ddx": "diphtheria", "text": "Diphtheria: grey membrane, swollen neck, not vaccinated"},
+   {"id": "agranulocytosis", "text": "Agranulocytosis: on carbimazole or chemotherapy (urgent blood count)"},
+   {
+    "id": "throat-cancer",
+    "ddx": "throat-cancer",
+    "text": "Throat cancer: over 3 weeks, neck lump, doma or tobacco",
+    "minDays": 22
+   },
+   {"id": "cardiac", "text": "Heart attack: throat tightness on exertion, sweating"}
+  ],
+  "course": [
+   {"from": 4, "to": 21, "text": "a viral sore throat should be settling; think of strep or an abscess"},
+   {"from": 22, "text": "think of throat cancer and refer to ENT"}
+  ],
+  "do": [
+   {
+    "text": "Centor score (fever, pus on the tonsils, tender front neck nodes, no cough): consider an antibiotic at 3 or 4"
+   }
+  ],
+  "avoid": "Antibiotics when the Centor score is 0 to 2"
  }
 });

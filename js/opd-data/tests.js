@@ -4,160 +4,183 @@ OPD_DATA.add("tests", {
   "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "HSS 2019, Clinical laboratory services, row 3.1, p. 11",
   "note": "",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "CBC with ESR"
  },
  "malaria-rdt": {
   "name": "Malaria rapid diagnostic test (RDT)",
   "levels": {"PHC": true, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "Malaria guideline 2024, sections 1.3 (p. 3) and 2.4 (p. 5)",
   "note": "The guideline says malaria diagnosis is offered at all levels, with RDT where there is no microscopy or laboratory staff. Send every positive RDT for microscopy.",
-  "sources": ["malaria2024"]
+  "sources": ["malaria2024"],
+  "short": "Malaria RDT"
  },
  "malaria-smear": {
   "name": "Malaria blood smear (thick and thin film)",
   "levels": null,
   "where": "Malaria guideline 2024, section 2.3 (p. 5)",
   "note": "Needs a trained microscopist. The guideline gives no facility levels, and HSS 2019 has no malaria smear row (its PBS row, 3.7.5, is for blood cell morphology).",
-  "sources": ["malaria2024", "hss2019"]
+  "sources": ["malaria2024", "hss2019"],
+  "short": "Malaria blood smear"
  },
  "dengue-rapid": {
   "name": "Dengue rapid test",
   "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "HSS 2019, Clinical laboratory services, row 5.30, p. 12",
   "note": "The public health laboratory table (row 3.5, p. 14) lists rapid dengue tests only down to 20-bed hospitals.",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "Dengue rapid test"
  },
  "scrub-igm": {
   "name": "Scrub typhus IgM",
   "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "HSS 2019, Clinical laboratory services, row 5.24 (rickettsial serology, at present scrub typhus only), p. 12",
   "note": "",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "Scrub typhus IgM"
  },
  "lepto-serology": {
   "name": "Leptospira serology",
   "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": false, "NRH": true},
   "where": "HSS 2019, Clinical laboratory services, row 5.25, p. 12",
   "note": "",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "Leptospira serology"
  },
  "blood-culture": {
   "name": "Blood culture and sensitivity",
   "levels": {"PHC": false, "THC": false, "H3": "selected", "H2": "selected", "H1": "selected", "RRH": true, "NRH": true},
   "where": "HSS 2019, Clinical laboratory services, row 5.1, p. 12",
   "note": "HSS 2019 says \"selected hospitals\" across the three district hospital sizes.",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "Blood culture"
  },
  "urine-re": {
   "name": "Urine routine examination",
   "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "HSS 2019, Clinical laboratory services, rows 1.2 and 1.5, p. 10",
   "note": "At PHC the laboratory table lists urine sugar and albumin only (row 1.2). The general services table (row 10.2, p. 5) ticks urine routine examination at PHC as well.",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "Urine RE"
  },
  "lft": {
   "name": "Liver function tests (bilirubin, ALT, AST, ALP)",
   "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "HSS 2019, Clinical laboratory services, row 2.2, p. 10",
   "note": "Albumin and GGT are in the full panel (row 2.1), which stops at 20-bed hospitals.",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "LFT"
  },
  "rft": {
   "name": "Urea, creatinine and electrolytes",
   "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "HSS 2019, Clinical laboratory services, row 2.2, p. 10",
   "note": "",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "RFT"
  },
  "rbs": {
   "name": "Blood glucose by glucometer",
   "levels": {"PHC": true, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "HSS 2019, Clinical laboratory services, row 2.3, p. 10",
   "note": "",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "RBS"
  },
  "urine-ketones": {
   "name": "Urine ketones",
   "levels": null,
   "where": "Not named in HSS 2019",
   "note": "HSS 2019 lists urine sugar and albumin at every level (row 1.2, p. 10) but does not name ketones.",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "Urine ketones"
  },
  "csf": {
   "name": "CSF analysis (cells, glucose, protein)",
   "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
   "where": "HSS 2019, Clinical laboratory services, rows 2.14 (p. 10) and 3.7.4 (p. 11)",
   "note": "",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "CSF analysis"
  },
  "cxr": {
   "name": "Chest X-ray",
   "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "HSS 2019, General services, row 18.1 (X-ray services), p. 8",
   "note": "",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "Chest X-ray"
  },
  "hiv-rapid": {
   "name": "HIV rapid test",
   "levels": {"PHC": true, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "HSS 2019, Public health laboratory services, row 3.6, p. 15",
   "note": "The clinical laboratory table (row 5.8, p. 12) lists the combined HIV, HBV and HCV rapid tests from THC upwards.",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "HIV rapid test"
  },
  "sputum-afb": {
   "name": "Sputum smear for AFB (two samples)",
   "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "HSS 2019, Clinical laboratory services, row 5.3, p. 12",
   "note": "The national TB guideline 2024 makes Xpert the first test. Where there is no GeneXpert, do two smears and send sputum to the nearest GeneXpert site.",
-  "sources": ["hss2019", "tb2024"]
+  "sources": ["hss2019", "tb2024"],
+  "short": "Sputum AFB (2 samples)"
  },
  "xpert": {
   "name": "Xpert MTB/RIF on sputum (GeneXpert)",
   "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "HSS 2019, Public health laboratory services, row 6.4 (screening for MDR-TB by molecular technique), p. 15",
   "note": "GeneXpert sites may have changed since 2019. Ship sputum within 48 hours.",
-  "sources": ["hss2019", "tb2024"]
+  "sources": ["hss2019", "tb2024"],
+  "short": "Sputum Xpert MTB/RIF"
  },
  "ecg": {
   "name": "ECG",
   "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "HSS 2019, General services, row 11.6 (electrocardiogram), p. 5",
   "note": "",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "ECG"
  },
  "throat-swab": {
   "name": "Throat swab for Gram stain and culture",
   "levels": {"PHC": false, "THC": false, "H3": "selected", "H2": "selected", "H1": "selected", "RRH": true, "NRH": true},
   "where": "HSS 2019, Clinical laboratory services, row 5.1 (culture of all microbiological samples), p. 12",
   "note": "Seldom needed for an ordinary sore throat: healthy carriers also grow group A strep (Murtagh). Send one when diphtheria is suspected (STG 2024) and tell the laboratory, so it looks for it.",
-  "sources": ["hss2019", "stg2024", "murtagh-ch61"]
+  "sources": ["hss2019", "stg2024", "murtagh-ch61"],
+  "short": "Throat swab culture"
  },
  "fnac": {
   "name": "Fine-needle aspiration cytology (FNAC) of a neck lump",
   "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
   "where": "HSS 2019, Clinical laboratory services, row 4.5, p. 12",
   "note": "Done after ENT referral.",
-  "sources": ["hss2019", "guide"]
+  "sources": ["hss2019", "guide"],
+  "short": "FNAC of a neck lump"
  },
  "crp": {
   "name": "C-reactive protein (CRP)",
   "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "HSS 2019, Clinical laboratory services, row 2.1, p. 10",
   "note": "",
-  "sources": ["hss2019"]
+  "sources": ["hss2019"],
+  "short": "CRP"
  },
  "ct-head": {
   "name": "CT scan of the head",
   "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
   "where": "HSS 2019, General services, row 18.5 (CT plain and contrast), p. 8",
   "note": "MRI is at NRH only (row 18.6). Some district hospitals now have CT (this guide's stroke chapter): check locally.",
-  "sources": ["hss2019", "guide"]
+  "sources": ["hss2019", "guide"],
+  "short": "CT head"
  },
  "iop": {
   "name": "Eye pressure (tonometry)",
   "levels": {"PHC": false, "THC": false, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
   "where": "HSS 2019, General services, row 12.2 (general ophthalmology services), p. 6",
   "note": "Measured by the eye team. Without a tonometer, an eye in an acute attack feels stony hard through the closed lid (STG 2024).",
-  "sources": ["hss2019", "stg2024"]
+  "sources": ["hss2019", "stg2024"],
+  "short": "Eye pressure"
  }
 });

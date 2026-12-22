@@ -61,6 +61,12 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "guide", "murtagh-ch32"]
+  "sources": ["stg2024", "guide", "murtagh-ch32"],
+  "short": "Reflux (GORD)",
+  "weights": {"cough": 2, "sore-throat": 1},
+  "signs": [],
+  "look": [],
+  "first": [],
+  "avoid": null
  }
 });

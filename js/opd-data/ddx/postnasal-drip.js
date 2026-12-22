@@ -65,6 +65,14 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["guide", "murtagh-ch32"]
+  "sources": ["guide", "murtagh-ch32"],
+  "short": "Postnasal drip",
+  "weights": {"cough": 2, "sore-throat": 1},
+  "signs": [],
+  "look": [
+   {"sys": "ent", "text": "Mucus at the back of the throat, swollen turbinates"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

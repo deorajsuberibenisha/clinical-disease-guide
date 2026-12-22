@@ -118,6 +118,16 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "guide", "murtagh-ch61"]
+  "sources": ["stg2024", "guide", "murtagh-ch61"],
+  "short": "Strep throat",
+  "weights": {"sore-throat": 2, "fever": 2, "cough": -2},
+  "signs": [],
+  "look": [
+   {"sys": "ent", "text": "Swollen tonsils with pus"},
+   {"sys": "nodes", "text": "Tender nodes at the front of the neck"},
+   {"sys": "cvs", "text": "Murmur of old rheumatic heart disease"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

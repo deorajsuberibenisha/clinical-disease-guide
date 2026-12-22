@@ -31,6 +31,15 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["guide", "murtagh-ch61"]
+  "sources": ["guide", "murtagh-ch61"],
+  "short": "Throat or mouth cancer",
+  "weights": {"sore-throat": 2},
+  "signs": [],
+  "look": [
+   {"sys": "ent", "text": "Ulcer or lump in the mouth or throat"},
+   {"sys": "nodes", "text": "Neck lump"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

@@ -56,6 +56,14 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "guide", "murtagh-ch61"]
+  "sources": ["stg2024", "guide", "murtagh-ch61"],
+  "short": "Oral thrush",
+  "weights": {"sore-throat": 2, "fever": -1},
+  "signs": ["thrush", "white patches"],
+  "look": [
+   {"sys": "ent", "text": "White patches that wipe off to a raw surface"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

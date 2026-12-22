@@ -65,6 +65,16 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": "Erythromycin is stocked from DH up. Isolate the patient, notify the district health officer and the Vaccine Preventable Disease Programme now (diphtheria antitoxin is not on the NEML 2025), give benzylpenicillin, and refer.",
-  "sources": ["stg2024", "guide", "murtagh-ch61"]
+  "sources": ["stg2024", "guide", "murtagh-ch61"],
+  "short": "Diphtheria",
+  "weights": {"sore-throat": 2, "fever": 1},
+  "signs": ["membrane", "pseudomembrane", "bull neck"],
+  "look": [
+   {"sys": "ent", "text": "Grey membrane that bleeds if lifted"},
+   {"sys": "nodes", "text": "Swollen bull neck"},
+   {"sys": "cvs", "text": "Irregular pulse"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

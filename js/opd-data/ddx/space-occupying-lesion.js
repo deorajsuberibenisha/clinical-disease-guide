@@ -63,6 +63,15 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["guide", "murtagh-ch45"]
+  "sources": ["guide", "murtagh-ch45"],
+  "short": "Raised intracranial pressure",
+  "weights": {"headache": 2},
+  "signs": [],
+  "look": [
+   {"sys": "eyes", "text": "Papilloedema"},
+   {"sys": "cns", "text": "Weakness, unsteady walking"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

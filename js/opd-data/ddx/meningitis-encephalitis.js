@@ -61,6 +61,16 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "who-meningitis2025", "murtagh-ch20"]
+  "sources": ["stg2024", "who-meningitis2025", "murtagh-ch20"],
+  "short": "Meningitis or encephalitis",
+  "weights": {"fever": 2, "headache": 2},
+  "signs": ["neck stiffness", "stiff neck", "purpura", "purpuric", "non blanching"],
+  "look": [
+   {"sys": "cns", "text": "Neck stiffness, GCS, Kernig, focal signs"},
+   {"sys": "skin", "text": "Rash that does not fade on pressure"},
+   {"sys": "ent", "text": "Ear infection"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

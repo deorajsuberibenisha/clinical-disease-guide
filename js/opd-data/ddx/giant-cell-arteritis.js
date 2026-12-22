@@ -70,6 +70,15 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": "Prednisolone is stocked from DH up. If giant cell arteritis is likely, refer the same day so the steroid starts today; if vision is affected, transfer at once.",
-  "sources": ["guide", "murtagh-ch45"]
+  "sources": ["guide", "murtagh-ch45"],
+  "short": "Giant cell arteritis",
+  "weights": {"headache": 2},
+  "signs": ["jaw claudication", "tender temple", "tender scalp"],
+  "look": [
+   {"sys": "head", "text": "Thick, tender temporal artery with a weak pulse"},
+   {"sys": "eyes", "text": "Reduced vision"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

@@ -89,6 +89,14 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["guide", "murtagh-ch45"]
+  "sources": ["guide", "murtagh-ch45"],
+  "short": "Cluster headache",
+  "weights": {"headache": 2, "fever": -1},
+  "signs": [],
+  "look": [
+   {"sys": "eyes", "text": "Red watering eye, drooping lid on the painful side"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

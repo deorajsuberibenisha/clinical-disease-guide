@@ -3,108 +3,133 @@ OPD_DATA.add("exam", {
   "label": "General",
   "order": 10,
   "normal": "Alert, not toxic, not pale, not icteric, well hydrated",
-  "placeholder": "e.g. toxic, dehydrated, pale, relative bradycardia"
+  "placeholder": "e.g. toxic, dehydrated, pale, relative bradycardia",
+  "system": "general"
  },
  "nodes": {
   "label": "Lymph nodes",
   "order": 20,
   "normal": "No lymphadenopathy",
-  "placeholder": "e.g. tender left inguinal nodes"
+  "placeholder": "e.g. tender left inguinal nodes",
+  "system": "nodes"
  },
  "skin": {
   "label": "Skin",
   "order": 30,
   "normal": "No rash, no petechiae; no eschar (axillae, groin, waistline, under the breasts checked)",
-  "placeholder": "e.g. 6 mm eschar left groin; maculopapular rash on trunk"
+  "placeholder": "e.g. 6 mm eschar left groin; maculopapular rash on trunk",
+  "system": "skin"
  },
  "tourniquet": {
   "label": "Tourniquet test",
   "order": 35,
   "normal": "Negative",
-  "placeholder": "e.g. positive, 15 petechiae per square inch"
+  "placeholder": "e.g. positive, 15 petechiae per square inch",
+  "system": "skin"
  },
  "eyes": {
   "label": "Eyes",
   "order": 40,
   "normal": "Not red; no conjunctival suffusion or icterus; pupils equal and reacting to light",
-  "placeholder": "e.g. conjunctival suffusion without discharge; right eye red, cornea hazy, pupil mid-dilated and sluggish"
+  "placeholder": "e.g. conjunctival suffusion without discharge; right eye red, cornea hazy, pupil mid-dilated and sluggish",
+  "system": "eyes"
  },
  "mouth-ears": {
   "label": "Mouth, throat and ears",
   "order": 45,
   "normal": "Opens the mouth fully; throat and tonsils normal (no exudate, membrane or bulge, uvula central); no ulcers, blisters or white patches; no dental abscess; ear drums normal",
-  "placeholder": "e.g. both tonsils red and swollen with white exudate; uvula pushed to the left; tender upper molar"
+  "placeholder": "e.g. both tonsils red and swollen with white exudate; uvula pushed to the left; tender upper molar",
+  "system": "ent"
  },
  "chest": {
-  "label": "Chest",
+  "label": "Respiratory",
   "order": 50,
   "normal": "Clear, no crackles, no signs of effusion",
-  "placeholder": "e.g. crackles right base"
+  "placeholder": "e.g. crackles right base",
+  "system": "resp"
  },
  "heart": {
-  "label": "Heart",
+  "label": "CVS",
   "order": 55,
   "normal": "Heart sounds normal, no murmur or rub",
-  "placeholder": "e.g. new pansystolic murmur at apex"
+  "placeholder": "e.g. new pansystolic murmur at apex",
+  "system": "cvs"
  },
  "abdomen": {
   "label": "Abdomen",
   "order": 60,
   "normal": "Soft, non-tender, no hepatomegaly or splenomegaly, no renal angle tenderness",
-  "placeholder": "e.g. liver 3 cm, tender; spleen tip palpable"
+  "placeholder": "e.g. liver 3 cm, tender; spleen tip palpable",
+  "system": "abdomen"
  },
  "cns": {
   "label": "CNS",
   "order": 70,
   "normal": "GCS 15, no neck stiffness, Kernig and Brudzinski negative, no focal deficit",
-  "placeholder": "e.g. neck stiffness, GCS 13 (E3V4M6)"
+  "placeholder": "e.g. neck stiffness, GCS 13 (E3V4M6)",
+  "system": "cns"
  },
  "calves": {
   "label": "Calves",
   "order": 80,
   "normal": "No calf tenderness",
-  "placeholder": "e.g. marked bilateral calf tenderness"
+  "placeholder": "e.g. marked bilateral calf tenderness",
+  "system": "msk"
  },
  "hands": {
   "label": "Hands",
   "order": 15,
   "normal": "No clubbing, no cyanosis, no nicotine staining",
-  "placeholder": "e.g. finger clubbing, central cyanosis"
+  "placeholder": "e.g. finger clubbing, central cyanosis",
+  "system": "general"
  },
  "nose-sinuses": {
   "label": "Nose and sinuses",
   "order": 44,
   "normal": "Nasal lining normal, no discharge or polyps, no sinus tenderness, no mucus at the back of the throat",
-  "placeholder": "e.g. pale swollen turbinates, mucus at the back of the throat, maxillary tenderness"
+  "placeholder": "e.g. pale swollen turbinates, mucus at the back of the throat, maxillary tenderness",
+  "system": "ent"
  },
  "pef": {
   "label": "Peak expiratory flow",
   "order": 52,
   "normal": "Normal for age and height",
-  "placeholder": "e.g. 220 L/min (best 450, 49%)"
+  "placeholder": "e.g. 220 L/min (best 450, 49%)",
+  "system": "resp"
  },
  "jvp-legs": {
   "label": "JVP and legs",
   "order": 57,
   "normal": "JVP not raised, no ankle oedema, calves soft and non-tender",
-  "placeholder": "e.g. JVP raised 5 cm, pitting oedema to mid-shin"
+  "placeholder": "e.g. JVP raised 5 cm, pitting oedema to mid-shin",
+  "system": "cvs"
  },
  "neck": {
   "label": "Neck",
   "order": 22,
   "normal": "No swelling or tenderness, moves freely; thyroid not enlarged or tender; no stridor",
-  "placeholder": "e.g. tender swelling below the left jaw, tender thyroid, soft stridor"
+  "placeholder": "e.g. tender swelling below the left jaw, tender thyroid, soft stridor",
+  "system": "nodes"
  },
  "head-scalp": {
   "label": "Head, temporal arteries and jaw",
   "order": 18,
   "normal": "Temporal arteries pulsating and not tender; scalp not tender; jaw joints and teeth not tender; upper neck (C2 to C3) not tender",
-  "placeholder": "e.g. left temporal artery thick and tender with a weak pulse; tender over the right C2 joint"
+  "placeholder": "e.g. left temporal artery thick and tender with a weak pulse; tender over the right C2 joint",
+  "system": "head"
  },
  "fundi": {
   "label": "Vision and fundi",
   "order": 41,
   "normal": "Visual acuity normal; optic disc margins sharp; no papilloedema, haemorrhages or exudates",
-  "placeholder": "e.g. acuity 6/18 right, 6/6 left; both discs swollen with blurred margins; flame haemorrhages"
+  "placeholder": "e.g. acuity 6/18 right, 6/6 left; both discs swollen with blurred margins; flame haemorrhages",
+  "system": "eyes"
+ },
+ "msk": {
+  "label": "Musculoskeletal",
+  "order": 75,
+  "normal": "No joint swelling or tenderness, moves all limbs fully",
+  "placeholder": "e.g. right knee swollen, warm and tender",
+  "system": "msk"
  }
 });

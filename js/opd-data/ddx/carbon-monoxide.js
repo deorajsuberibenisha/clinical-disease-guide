@@ -45,6 +45,15 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "guide"]
+  "sources": ["stg2024", "guide"],
+  "short": "Carbon monoxide poisoning",
+  "weights": {"headache": 2},
+  "signs": [],
+  "look": [
+   {"sys": "cns", "text": "Drowsy or confused"},
+   {"sys": "general", "text": "SpO₂ can read falsely normal"}
+  ],
+  "first": [],
+  "avoid": null
  }
 });

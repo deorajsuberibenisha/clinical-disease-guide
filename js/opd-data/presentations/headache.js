@@ -621,6 +621,48 @@ OPD_DATA.add("presentations", {
   "sources": ["stg2024", "neml2025", "murtagh-ch45", "guide"],
   "updated": "2026-12-11",
   "review": "2027-12-11",
-  "abbr": ["ha", "ceph", "pain head"]
+  "abbr": ["ha", "ceph", "pain head"],
+  "danger": [
+   {"id": "meningitis", "ddx": "meningitis-encephalitis", "text": "Meningitis: neck stiffness, confusion, fits"},
+   {
+    "id": "sah",
+    "ddx": "subarachnoid-haemorrhage",
+    "text": "Subarachnoid haemorrhage: sudden, worst ever (CT today)"
+   },
+   {
+    "id": "raised-pressure",
+    "ddx": "space-occupying-lesion",
+    "text": "Raised intracranial pressure: worst on waking, vomiting, fits"
+   },
+   {"id": "stroke", "text": "Stroke: weakness, slurred speech, loss of vision"},
+   {
+    "id": "gca",
+    "ddx": "giant-cell-arteritis",
+    "minAgeY": 50,
+    "text": "Giant cell arteritis: over 50, jaw pain, tender temple"
+   },
+   {
+    "id": "pre-eclampsia",
+    "female": true,
+    "text": "Pre-eclampsia: after 20 weeks or just delivered, BP 140/90 or more"
+   },
+   {"id": "glaucoma", "ddx": "acute-angle-closure-glaucoma", "text": "Acute glaucoma: red painful eye, haloes"},
+   {
+    "id": "carbon-monoxide",
+    "ddx": "carbon-monoxide",
+    "text": "Carbon monoxide: bukhari or charcoal, others ill"
+   },
+   {
+    "id": "altitude",
+    "ddx": "acute-mountain-sickness",
+    "text": "Altitude sickness: recent ascent, unsteady, confused or breathless (descend)"
+   },
+   {"id": "subdural", "text": "Subdural: head injury in the last 3 months"}
+  ],
+  "course": [],
+  "do": [
+   {"text": "BP, and look at the fundi"}
+  ],
+  "avoid": null
  }
 });
