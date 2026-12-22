@@ -366,11 +366,7 @@ OPD_DATA.add("presentations", {
   ],
   "course": [
    {"from": 0, "to": 3, "text": "usually viral; look for a focus (urine, chest, ears, throat, skin)"},
-   {
-    "from": 4,
-    "to": 14,
-    "text": "past most viral fevers; think of scrub typhus, dengue, enteric fever, leptospirosis, malaria"
-   },
+   {"from": 4, "to": 14, "text": "past most viral fevers; think of the tropical fevers"},
    {"from": 15, "text": "think of TB, enteric fever, an abscess, endocarditis, HIV, lymphoma"}
   ],
   "do": [

@@ -1,21 +1,24 @@
 /* Clinical Disease Guide — OPD consult screen. The logic is in js/opd-core.js; this file only draws and listens.
-   Inputs are drawn once. Every edit saves the consult on this device and repaints the outputs (notes, chips,
-   lists) in place, so the box being typed in never loses focus. Anything the doctor types reaches the page
-   only through .value or .textContent, never as markup. */
+   Left: history, one approach, differentials, examination, investigations, treatment. Right: the one EMR note,
+   which follows the left side and can be edited by hand (OPD.mergeNote keeps those edits).
+   Each section is redrawn only when its markup changes. The markup never holds what the doctor typed, ticked or
+   opened: values, ticks and open rows are put back after a redraw (syncControls), and a section is never redrawn
+   while the doctor is typing in it. Anything typed reaches the page only through .value or .textContent. */
 (() => {
   const OPD = window.OPD;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const FAC_SUB = { PHC: "BHU", THC: "Thromde HC", DH: "District", RRH: "Regional", NRH: "National" };
-  const SIZE_LABEL = { "10": "10 bed", "20": "20 bed", "40-60": "40–60 bed" };
+  const SIZE_LABEL = { "10": "10", "20": "20", "40-60": "40–60" };
+  const SHORT = { hpi: "HPI", pmh: "Past medical", psh: "Past surgical", drug: "Drugs", allergy: "Allergies", obs: "Menstrual and obstetric", fhx: "Family", social: "Social" };
   const HINTS = {
-    hpi: ["onset, pattern, associated symptoms, negatives", "e.g. High-grade fever with chills for 5 days, worse in the evenings. No rash or cough."],
+    hpi: ["onset, pattern, associated symptoms, negatives", "e.g. High-grade fever with chills, worse in the evenings. No rash or cough."],
     pmh: ["", "e.g. Type 2 diabetes for 3 years"], psh: ["", "e.g. Appendicectomy 2015"],
     drug: ["current medicines", "e.g. Metformin 500 mg twice daily"],
     allergy: ["checked against every medicine suggested", "e.g. Penicillin (rash)"],
     obs: ["LMP, cycle, pregnancies", "e.g. LMP 12 days ago, regular cycles, G2P2"],
     fhx: ["", "e.g. Mother: diabetes"], social: ["occupation, smoking, alcohol, doma, travel", "e.g. Farmer, works in paddy fields; chews doma"]
   };
-  const STEPS = [["history", "History"], ["approach", "Approach"], ["exam", "Examination"], ["ix", "Investigations"], ["rx", "Treatment"]];
+  const STEPS = [["history", "History"], ["approach", "Approach"], ["ddx", "Differentials"], ["exam", "Examination"], ["ix", "Investigations"], ["rx", "Treatment"]];
   const NKDA = "No known drug allergies";
 
   let live = null;          // the screen mounted last: the Patient panel listener acts on it
@@ -38,74 +41,79 @@
   const facButtons = () => OPD.FACILITIES.map(([c, label]) =>
     `<button type="button" data-opd-fac="${c}" aria-pressed="false" title="${esc(label)}"><b>${c}</b><small>${FAC_SUB[c] || ""}</small></button>`).join("");
 
+  const pill = ([k]) => `<button type="button" class="opd-pill" data-opd-open="${k}" aria-expanded="false" aria-controls="opd-w-${k}">${esc(SHORT[k])}</button>`;
   const fieldBlock = ([k, label]) => {
     const [hint, ph] = HINTS[k] || ["", ""];
     const quick = k === "allergy" ? `<button type="button" class="opd-mini" data-opd-nkda>No known drug allergy</button>` : "";
-    return `<div class="opd-field" data-opd-fwrap="${k}"><div class="opd-flabel"><label for="opd-f-${k}">${esc(label)}</label>${hint ? `<small>${esc(hint)}</small>` : ""}${quick}</div>
+    return `<div class="opd-field" id="opd-w-${k}" data-opd-fwrap="${k}" hidden><div class="opd-flabel"><label for="opd-f-${k}">${esc(label)}</label>${hint ? `<small>${esc(hint)}</small>` : ""}${quick}</div>
       <textarea id="opd-f-${k}" rows="2" data-opd-field="${k}" placeholder="${esc(ph)}"></textarea></div>`;
   };
 
-  const outBox = (part, title, foot) => `<div class="opd-outhead"><h2>${title}</h2><button type="button" class="btn primary" data-opd-copy="${part}">Copy</button></div>
-    <pre class="opd-pre" data-opd-out="${part}"></pre>${foot ? `<p class="opd-small">${foot}</p>` : ""}`;
-
   const shell = () => `<div class="opd" data-opd-root>
   <section class="opd-top">
-    <div class="opd-intro"><div class="crumb"><a href="#/">Home</a> › OPD</div><h1>OPD consult</h1>
-      <p>Type the history once. Get a copy-ready note, an approach with red flags, an examination template, tests, and the medicines your facility stocks.</p></div>
+    <div class="opd-intro"><div class="crumb"><a href="#/">Home</a> › OPD</div><h1>OPD consult</h1></div>
     <div class="opd-facwrap"><span class="opd-label" id="opd-fac-l">My facility</span>
       <div class="opd-seg" role="group" aria-labelledby="opd-fac-l">${facButtons()}</div>
-      <div class="opd-sizes" data-opd-sizes></div>
-      <small class="opd-small">Medicines follow the NEML 2025 level lists; tests follow the Health Service Standard 2019.</small></div>
+      <div class="opd-sizes" data-opd-sizes></div></div>
   </section>
-  <div class="opd-ptbar"><b>Patient</b><span data-opd-patient></span><small class="opd-small">from the Patient panel</small>
+  <div class="opd-ptbar"><b>Patient</b><span data-opd-patient></span>
     <span class="opd-preg" data-opd-pregwrap hidden><button type="button" class="opd-toggle" data-opd-preg aria-pressed="false">Pregnant</button><button type="button" class="opd-toggle" data-opd-bf aria-pressed="false">Breastfeeding</button></span>
     <span class="opd-grow"></span>
     <button type="button" class="btn" data-opd-edit-pt>Edit patient</button><button type="button" class="btn primary" data-opd-new>New patient</button>
     <div class="opd-ptcheck" data-opd-pt-check role="status" hidden><span>These are the previous patient's details. Update them in the Patient panel, or confirm they are right for this patient. Until then they are left out of the note and the doses.</span>
       <button type="button" class="btn" data-opd-pt-ok>Same details</button></div></div>
-  <nav class="opd-steps" aria-label="OPD steps">${STEPS.map(([id, t], i) => `<button type="button" data-opd-step="${id}">${i + 1} ${t}</button>`).join("")}</nav>
-  <section class="opd-sec" id="opd-history"><div class="opd-cols">
-    <div class="opd-card opd-main"><h2>History</h2>
-      <div class="opd-field"><div class="opd-flabel"><span class="opd-fl">Chief complaints</span><small>each one is matched to a written presentation</small></div>
-        <div class="opd-cclist" data-opd-cclist></div>
-        <button type="button" class="opd-add" data-opd-add-cc>+ Add complaint</button></div>
-      ${OPD.HISTORY_FIELDS.map(fieldBlock).join("")}
+  <nav class="opd-steps" aria-label="OPD steps">${STEPS.map(([id, t]) => `<button type="button" data-opd-step="${id}">${t}</button>`).join("")}</nav>
+  <div class="opd-grid">
+    <div class="opd-left">
+      <section class="opd-sec" id="opd-history"><div class="opd-card"><h2>History</h2>
+        <div class="opd-field"><label class="opd-fl" for="opd-cc">Chief complaints</label>
+          <textarea id="opd-cc" rows="1" data-opd-cc placeholder="Type it your way, e.g. fever x5d cough 2 days"></textarea>
+          <div class="opd-found" data-opd-found aria-live="polite"></div></div>
+        <div class="opd-pills" role="group" aria-label="More history">${OPD.HISTORY_FIELDS.map(pill).join("")}</div>
+        ${OPD.HISTORY_FIELDS.map(fieldBlock).join("")}
+      </div></section>
+      ${["approach", "ddx", "exam", "ix", "rx", "refs"].map(id => `<section class="opd-sec" id="opd-${id}" data-opd-sec="${id}"></section>`).join("\n      ")}
     </div>
-    <aside class="opd-card opd-side">${outBox("history", "EMR note · History", "Only filled boxes appear. Clear a box and its line disappears.")}</aside>
-  </div></section>
-  <section class="opd-sec" id="opd-approach" data-opd-sec="approach"></section>
-  <section class="opd-sec" id="opd-exam" data-opd-sec="exam"></section>
-  <section class="opd-sec" id="opd-ix" data-opd-sec="ix"></section>
-  <section class="opd-sec" id="opd-rx" data-opd-sec="rx"></section>
-  <section class="opd-sec" id="opd-full"><div class="opd-card">${outBox("full", "Full EMR note", "History, examination, tests, impression and prescription, in that order. Empty parts are left out.")}</div></section>
-  <section class="opd-sec" data-opd-sec="refs"></section>
+    <aside class="opd-note" data-opd-note data-open="false" aria-label="EMR note">
+      <div class="opd-notehead"><h2>EMR note</h2>
+        <button type="button" class="opd-notetoggle" data-opd-notetoggle aria-expanded="false" aria-controls="opd-notebody"><b>EMR note</b> <small data-opd-notelines></small></button>
+        <button type="button" class="opd-mini" data-opd-rebuild hidden title="Write the note again from the left side">Rebuild</button>
+        <button type="button" class="btn primary" data-opd-copy>Copy</button></div>
+      <div class="opd-notebody" id="opd-notebody">
+        <textarea data-opd-note-text rows="3" aria-label="EMR note: fills itself in, and you can edit it" placeholder="Fills in as you go. You can edit it."></textarea>
+        <p class="opd-missed" data-opd-missed role="status" hidden>A change on the left did not fit your own wording, so your wording was kept. Edit the note, or press Rebuild.</p>
+      </div>
+    </aside>
+  </div>
   <p class="opd-foot">Saved on this device only. The consult clears itself 12 hours after the last edit.</p>
 </div>`;
 
-  /* ---------- inputs: drawn when the screen opens, on New patient, and when complaint rows change ---------- */
-  function drawComplaints(S) {
-    const list = S.root.querySelector("[data-opd-cclist]");
-    const many = S.consult.cc.length > 1;
-    list.innerHTML = S.consult.cc.map((x, i) => `<div class="opd-ccrow" data-opd-cc data-i="${i}">
-      <input class="opd-in" data-cc="c" aria-label="Complaint ${i + 1}" placeholder="e.g. Fever" value="${esc(x.c)}">
-      <input class="opd-in opd-dur" data-cc="d" aria-label="Duration of complaint ${i + 1}" placeholder="e.g. 5 days" value="${esc(x.d)}">
-      <span class="opd-chip" data-opd-chip hidden></span>
-      ${many ? `<button type="button" class="opd-x" data-opd-del-cc aria-label="Remove complaint ${i + 1}">×</button>` : ""}</div>`).join("");
+  // a box as tall as its text; the note stops at the window's height (css) and scrolls inside
+  function grow(t) {
+    if (!t.offsetParent && t.offsetHeight === 0) return;
+    const y = t.scrollTop;
+    t.style.overflowY = "hidden";                  // measured without a scroll bar taking up width
+    t.style.height = "auto";
+    t.style.height = t.scrollHeight + t.offsetHeight - t.clientHeight + "px";
+    if (t.scrollHeight > t.clientHeight + 2) t.style.overflowY = "auto";
+    t.scrollTop = y;
   }
 
   function drawInputs(S) {
-    drawComplaints(S);
+    const cc = S.root.querySelector("[data-opd-cc]");
+    cc.value = S.consult.cc || "";
+    grow(cc);
     S.root.querySelectorAll("[data-opd-field]").forEach(t => { t.value = S.consult[t.dataset.opdField] || ""; });
   }
 
-  /* ---------- outputs: repainted after every edit ---------- */
+  /* ---------- top bar, detected complaints, history buttons ---------- */
   function paintTop(S) {
     const R = S.root, { fac, size } = S.fac, pt = S.pt, c = S.consult;
     R.querySelectorAll("[data-opd-fac]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.opdFac === fac)));
     const sizes = R.querySelector("[data-opd-sizes]");
     if (fac !== "DH") sizes.innerHTML = "";
     else if (!sizes.childElementCount) {
-      sizes.innerHTML = `<span class="opd-small" id="opd-size-l">Hospital size (for tests)</span><div class="opd-seg opd-seg-sm" role="group" aria-labelledby="opd-size-l">${
+      sizes.innerHTML = `<span class="opd-small" id="opd-size-l">Beds</span><div class="opd-seg opd-seg-sm" role="group" aria-labelledby="opd-size-l">${
         OPD.DH_SIZES.map(z => `<button type="button" data-opd-size="${z}" aria-pressed="false">${SIZE_LABEL[z]}</button>`).join("")}</div>`;
     }
     sizes.querySelectorAll("[data-opd-size]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.opdSize === size)));
@@ -118,154 +126,163 @@
     R.querySelector("[data-opd-pregwrap]").hidden = !preg;
     R.querySelector("[data-opd-preg]").setAttribute("aria-pressed", String(!!c.pregnant));
     R.querySelector("[data-opd-bf]").setAttribute("aria-pressed", String(!!c.breastfeeding));
-    const obs = R.querySelector('[data-opd-fwrap="obs"]');
-    if (obs) obs.hidden = !preg;
-  }
-
-  function paintComplaints(S) {
-    S.root.querySelectorAll("[data-opd-cc]").forEach(row => {
-      const x = S.consult.cc[+row.dataset.i] || {}, chip = row.querySelector("[data-opd-chip]");
-      const ms = String(x.c || "").trim() ? OPD.parseComplaints(x.c, S.o.data.presentations).found : null;
-      chip.hidden = !ms;
-      if (!ms) { chip.textContent = ""; return; }
-      chip.className = "opd-chip " + (ms.length ? "opd-chip-ok" : "opd-chip-no");
-      chip.innerHTML = ms.length ? ms.map(m => m.status === "match" ? `${esc(m.title)} ✓` : `Covered under ${esc(m.title)}`).join(" · ")
-        : `Not written yet · <a href="#/az">search Diseases A–Z</a>`;
+    OPD.HISTORY_FIELDS.forEach(([k]) => {
+      const b = R.querySelector(`[data-opd-open="${k}"]`), w = R.querySelector(`[data-opd-fwrap="${k}"]`), show = k !== "obs" || preg;
+      b.hidden = !show;
+      b.dataset.filled = String(!!String(c[k] || "").trim());
+      b.setAttribute("aria-expanded", String(!!S.open[k]));
+      w.hidden = !show || !S.open[k];
     });
   }
 
-  /* ---------- part 2: approach, examination, investigations, treatment, full note ----------
-     Each section is redrawn only when its markup changes. The markup never holds what the doctor typed or ticked:
-     those values are put back into the controls after a redraw (syncControls), so typing never rebuilds its own box. */
+  function paintFound(S, V) {
+    const el = S.root.querySelector("[data-opd-found]"), chip = (cls, html) => `<span class="opd-chip opd-chip-${cls}">${html}</span>`;
+    const parts = V.parsed.found.map(f => chip("ok", esc((f.status === "covered" ? "Covered under " : "") + f.title + (f.days != null ? " · " + OPD.daysLabel(f.days) : ""))));
+    if (V.parsed.planned.length) parts.push(chip("no", esc("Not written yet: " + V.parsed.planned.join(", "))));
+    if (!parts.length && String(S.consult.cc || "").trim().length > 2) parts.push(chip("no", `Not recognised · <a href="#/az">search Diseases A–Z</a>`));
+    const html = parts.join("");
+    if (S.found !== html) { S.found = html; el.innerHTML = html; }
+  }
+
+  /* ---------- sections ---------- */
   const ROLE_LABEL = { "first-line": "First-line", alternative: "Alternative", severe: "Severe or pre-referral", avoid: "Avoid" };
   const CLUE_FIELDS = ["hpi", "pmh", "psh", "drug", "obs", "fhx", "social"];
+  const isTyping = el => !!el && el.matches("textarea, input:not([type=checkbox])");
+
+  // how to find the same control again after its section is redrawn
+  function handleOf(el) {
+    const fold = el.matches("summary") && el.parentElement.dataset.opdFold;
+    if (fold) return `[data-opd-fold="${CSS.escape(fold)}"]>summary`;
+    const a = [...el.attributes].find(x => x.name.startsWith("data-opd-"));
+    return a ? `[${a.name}="${CSS.escape(a.value)}"]` : null;
+  }
 
   function setSec(S, name, html) {
-    S.keys = S.keys || {};
-    if (S.keys[name] === html) return false;
+    if (S.keys[name] === html) return;
+    const sec = S.root.querySelector(`[data-opd-sec="${name}"]`), on = sec.contains(document.activeElement) ? document.activeElement : null;
+    if (isTyping(on)) { S.waiting = true; return; }        // redrawn when the doctor leaves the box
+    const back = on && handleOf(on);
+    sec.querySelectorAll("details[data-opd-fold]").forEach(d => { S.fold[d.dataset.opdFold] = d.open; });   // open rows stay open
     S.keys[name] = html;
-    S.root.querySelector(`[data-opd-sec="${name}"]`).innerHTML = html;
-    return true;
+    sec.innerHTML = html;
+    sec.querySelectorAll("details[data-opd-fold]").forEach(d => { d.open = !!S.fold[d.dataset.opdFold]; });
+    const again = back && sec.querySelector(back);
+    if (again) again.focus({ preventScroll: true });
   }
 
   const pageLink = (page, text) => (page ? `<a href="#/d/${esc(page)}">${esc(text)}</a>` : "");
 
   function viewOf(S) {
-    const data = S.o.data, ids = [];
-    S.consult.cc.forEach(x => {
-      if (!String(x.c || "").trim()) return;
-      OPD.parseComplaints(x.c, data.presentations).found.forEach(m => { if (!ids.includes(m.id)) ids.push(m.id); });
-    });
-    const A = OPD.assemble(ids, data);
-    const histText = [...S.consult.cc.map(x => `${x.c || ""} ${x.d || ""}`), ...CLUE_FIELDS.map(k => S.consult[k] || "")].join("\n");
-    return { ids, A, histText, child: OPD.isChild(S.pt) };
+    const data = S.o.data, c = S.consult, child = OPD.isChild(S.pt);
+    const parsed = OPD.parseComplaints(c.cc, data.presentations), found = child ? [] : parsed.found;
+    // what was found on examination counts as a clue too; the ready-made normal sentences do not
+    const findings = Object.keys(c.exam).filter(id => data.exam[id] && c.exam[id] !== data.exam[id].normal).map(id => c.exam[id]);
+    const text = [c.cc, ...CLUE_FIELDS.map(k => c[k]), ...findings].filter(Boolean).join("\n");
+    const A = OPD.assemble(found, data, text);
+    const typed = Object.keys(c.exam).filter(id => String(c.exam[id] || "").trim());
+    const any = !!String(c.cc || "").trim() || typed.length > 0 || Object.values(c.vitals).some(v => String(v || "").trim());
+    return { parsed, found, A, text, child, any, split: OPD.splitDdx(A.ddx), exam: any ? OPD.examPlan(A, found, data, typed) : [] };
   }
+
+  const BRIEF = [["course", "Time course"], ["likely", "Likely"], ["miss", "Don't miss"], ["ask", "Ask"], ["look", "Look for"], ["do", "Do"], ["avoid", "Avoid"]];
 
   function approachHtml(S, V) {
-    const data = S.o.data, A = V.A;
+    const data = S.o.data, written = Object.values(data.presentations).map(p => esc(p.title)).join(", ") || "none";
     if (V.child) return `<div class="opd-card opd-notice" data-opd-child-notice>Child presentations are not written yet. Use the disease chapters for children: <a href="#/az">Diseases A–Z</a>.</div>`;
-    if (!V.ids.length) {
-      const titles = Object.values(data.presentations).map(p => esc(p.title)).join(", ");
-      return `<div class="opd-card opd-notice">Type a chief complaint to see the approach. Written so far: ${titles || "none"}.</div>`;
-    }
-    const flags = A.redFlags.length ? `<div class="opd-card opd-flags"><div class="opd-outhead"><h2>Red flags: check these first</h2></div>
-      <p class="opd-small">Tick any that are present.</p>
-      <div class="opd-flaggrid">${A.redFlags.map(f => `<label class="opd-flag"><input type="checkbox" data-opd-flag="${esc(f.id)}">
-        <span><b>${esc(f.text)}</b>${f.detail ? `<small>${esc(f.detail)}</small>` : ""}</span></label>`).join("")}</div>
-      <div class="opd-banner" data-opd-banner role="alert" hidden></div></div>` : "";
-    const many = V.ids.length > 1;
-    const blocks = A.approach.length ? `<details class="opd-card opd-murtagh" data-opd-fold="murtagh"${S.fold.murtagh === false ? "" : " open"}><summary><h2>Diagnostic approach</h2><span class="opd-small">Murtagh's diagnostic strategy, adapted for Bhutan</span></summary>
-      <div class="opd-blocks">${A.approach.map(b => `<div class="opd-block" data-opd-approach-block><h3>${esc(b.title)}${many ? ` <small>(${esc(b.presTitle)})</small>` : ""}</h3>
-        <ul>${b.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div></details>` : "";
-    const cards = A.ddx.map(d => {
-      const full = data.ddx[d.id] || {};
-      const chips = d.clues.map(c => [c, OPD.clueState(V.histText, c.keywords)]).filter(([, st]) => st)
-        .map(([c, st]) => `<span class="opd-clue" data-clue="${st}">${st === "yes" ? "✓" : "✗"} ${esc(c.text)}</span>`).join("");
-      const look = (full.exam || []).map(id => data.exam[id] && data.exam[id].label).filter(Boolean);
-      const tagCls = /miss/i.test(d.tag) ? " opd-tag-miss" : "";
-      return `<article class="opd-card opd-ddx" data-opd-ddx="${esc(d.id)}">
-        <div class="opd-ddxtop"><h3>${esc(d.name)}</h3>${d.tag ? `<span class="opd-tag${tagCls}">${esc(d.tag)}</span>` : ""}</div>
-        ${chips ? `<div class="opd-clues">${chips}</div>` : ""}
-        ${(full.ask || []).length ? `<div><b class="opd-label">Ask</b><ul class="opd-ask">${full.ask.map(q => `<li>${esc(q)}</li>`).join("")}</ul></div>` : ""}
-        ${look.length ? `<div><b class="opd-label">Look for on examination</b><p class="opd-look">${look.map(esc).join(" · ")}</p></div>` : ""}
-        <div class="opd-ddxfoot">${pageLink(d.page, `Open the chapter: ${d.name} →`)}
-          <label class="opd-imp">Impression <select data-opd-imp="${esc(d.id)}"><option value="">—</option><option value="working">Working diagnosis</option><option value="considering">Also considering</option></select></label></div>
-      </article>`;
+    if (!V.found.length) return `<div class="opd-card opd-notice">${V.any ? "No approach is written for this yet; the examination and the note still work." : "Type a complaint to see the approach."} Written so far: ${written}.</div>`;
+    const b = OPD.buildBrief(V.A, V.found, data, { text: V.text, pt: S.pt, fac: S.fac.fac, size: S.fac.size });
+    const danger = t => { const i = t.indexOf(": "); return `<li><b>${esc(t.slice(0, i))}</b>: ${esc(t.slice(i + 2))}</li>`; };
+    const rows = BRIEF.filter(([k]) => b[k].length).map(([k, label]) => {
+      const body = k === "miss" ? `<ul class="opd-miss">${b.miss.map(danger).join("")}</ul>${b.more.length ? `<details class="opd-more" data-opd-fold="missmore"><summary>${b.more.length} more</summary><ul class="opd-miss">${b.more.map(danger).join("")}</ul></details>` : ""}`
+        : `<ul class="${k === "course" ? "opd-lines" : "opd-inl"}">${b[k].map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+      return `<div class="opd-brow" data-opd-brief="${k}"><dt>${label}</dt><dd>${body}</dd></div>`;
     }).join("");
-    const also = V.ids.map(id => data.presentations[id] && data.presentations[id].alsoConsider).filter(Boolean);
-    return `${flags}${blocks}
-      <div class="opd-ddxhead"><h2>Differentials</h2><span class="opd-small">Ranked by how many of the complaints each explains</span></div>
-      <div class="opd-ddxgrid">${cards}</div>
-      ${also.length ? `<p class="opd-also" data-opd-also>${also.map(esc).join(" ")}</p>` : ""}`;
+    return `<div class="opd-card opd-brief"><h2>Approach</h2><dl>${rows}</dl>${fullApproach(S, V)}</div>`;
   }
 
-  function paintBanner(S, V) {
-    const b = S.root.querySelector("[data-opd-banner]");
-    if (!b) return;
-    const on = V.A.redFlags.filter(f => S.consult.flags[f.id]);
-    b.hidden = !on.length;
-    b.innerHTML = on.length ? `<b>Red flag present. Treat as an emergency now; the rest of the page still applies.</b><ul>${on.map(f =>
-      `<li><b>${esc(f.text)}:</b> ${esc(f.action || "")} ${pageLink(f.page, "Open the chapter →")}</li>`).join("")}</ul>` : "";
+  // Murtagh's longer approach: the same heading in two complaints becomes one block
+  function fullApproach(S, V) {
+    const byTitle = new Map(), many = V.found.length > 1;
+    V.A.approach.filter(b => !/red flag/i.test(b.title)).forEach(b => { if (!byTitle.has(b.title)) byTitle.set(b.title, []); byTitle.get(b.title).push(b); });
+    const also = V.found.map(f => S.o.data.presentations[f.id].alsoConsider).filter(Boolean);
+    if (!byTitle.size && !also.length) return "";
+    const list = pts => `<ul>${pts.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    const blocks = [...byTitle].map(([title, bs]) => `<div class="opd-block" data-opd-approach-block><h3>${esc(title)}</h3>${
+      bs.map(b => (many ? `<h4>${esc(b.presTitle)}</h4>` : "") + list(b.points)).join("")}</div>`).join("");
+    return `<details class="opd-more" data-opd-fold="full"><summary>Full approach <small>Murtagh, adapted for Bhutan</small></summary>
+      <div class="opd-blocks">${blocks}</div>${also.length ? `<p class="opd-also" data-opd-also>${also.map(esc).join(" ")}</p>` : ""}</details>`;
   }
 
+  const SYS = Object.fromEntries(OPD.EXAM_SYSTEMS);
+  function ddxRow(S, d) {
+    const full = S.o.data.ddx[d.id] || {};
+    const chips = d.clues.filter(c => c.state).map(c => `<span class="opd-clue" data-clue="${c.state}">${c.state === "yes" ? "✓" : "✗"} ${esc(c.text)}</span>`).join("");
+    const look = (full.look || []).map(x => `<li>${esc(SYS[x.sys] || "")}: ${esc(x.text)}</li>`).join("");
+    return `<div class="opd-row" data-opd-ddx="${esc(d.id)}">
+      <input type="checkbox" class="opd-tick" data-opd-dx="${esc(d.id)}" aria-label="Add ${esc(d.short)} to the note">
+      <details data-opd-fold="ddx-${esc(d.id)}"><summary><b>${esc(d.short)}</b>${/miss/i.test(d.tag) ? ` <span class="opd-tag opd-tag-miss">${esc(d.tag)}</span>` : ""}</summary>
+        <div class="opd-rowbody">${chips ? `<div class="opd-clues">${chips}</div>` : ""}
+          ${(full.ask || []).length ? `<div><b class="opd-label">Ask</b><ul class="opd-ask">${full.ask.map(q => `<li>${esc(q)}</li>`).join("")}</ul></div>` : ""}
+          ${look ? `<div><b class="opd-label">Look for</b><ul class="opd-ask">${look}</ul></div>` : ""}
+          ${pageLink(d.page, `Open the chapter: ${d.name} →`)}</div></details></div>`;
+  }
+
+  function ddxHtml(S, V) {
+    if (!V.A.ddx.length) return "";
+    const { top, more } = V.split;
+    return `<div class="opd-card"><div class="opd-cardhead"><h2>Differentials</h2><span class="opd-small">Tick to add to the note</span></div>
+      <div class="opd-rows opd-rows2">${top.map(d => ddxRow(S, d)).join("")}</div>
+      ${more.length ? `<details class="opd-more" data-opd-fold="ddxmore"><summary>More differentials (${more.length})</summary><div class="opd-rows opd-rows2">${more.map(d => ddxRow(S, d)).join("")}</div></details>` : ""}</div>`;
+  }
+
+  const VITAL_PH = { T: "°C", P: "/min", BP: "mmHg", RR: "/min", SpO2: "%", CRT: "e.g. 2 s" };
   function examHtml(S, V) {
-    if (V.child) return "";
-    const PH = { T: "°C", P: "/min", BP: "mmHg", RR: "/min", SpO2: "%", CRT: "e.g. 2 s", RBS: "e.g. 110 mg/dL" };
-    const lines = V.A.exam.map(l => `<div class="opd-field opd-exline"><div class="opd-flabel"><label for="opd-x-${esc(l.id)}">${esc(l.label)}</label>
-        <small>${l.why.length ? "For " + esc(l.why.join(", ")) : "Routine for this complaint"}</small>
-        <button type="button" class="opd-mini" data-opd-normal="${esc(l.id)}" title="${esc(l.normal)}">Normal</button></div>
-      <input class="opd-in" id="opd-x-${esc(l.id)}" data-opd-exam="${esc(l.id)}" placeholder="${esc(l.placeholder || l.normal)}"></div>`).join("");
-    return `<div class="opd-cols"><div class="opd-card opd-main"><h2>Examination</h2>
-      <div class="opd-vitals">${OPD.VITALS.map(([k]) => `<label class="opd-vital"><span>${k === "SpO2" ? "SpO₂" : k}</span><input class="opd-in" data-opd-vital="${k}" placeholder="${esc(PH[k] || "")}"></label>`).join("")}</div>
-      ${lines || `<p class="opd-small">Examination lines appear once a complaint is matched.</p>`}
-      <label class="opd-check"><input type="checkbox" data-opd-keep-blanks> Keep blank lines (___) in the note</label></div>
-      <aside class="opd-card opd-side">${outBox("exam", "EMR note · Examination", "The Normal button fills in the usual normal finding; edit it to what you found.")}</aside></div>`;
+    if (!V.exam.length) return "";
+    const row = (id, label, hint, body) => `<details class="opd-row" data-opd-sys="${id}" data-opd-fold="ex-${id}"><summary><b>${esc(label)}</b> <span class="opd-sum" data-opd-sum="${id}"></span><span class="opd-hint" data-opd-hint="${id}">${esc(hint)}</span></summary><div class="opd-rowbody">${body}</div></details>`;
+    const vitals = `<div class="opd-vitals">${OPD.VITALS.map(([k]) => `<label class="opd-vital"><span>${OPD.vitalLabel(k)}</span><input class="opd-in" data-opd-vital="${k}" autocomplete="off" placeholder="${esc(VITAL_PH[k] || "")}"></label>`).join("")}</div>`;
+    const rows = V.exam.map(x => {
+      const look = x.look.length ? `<ul class="opd-looklist">${x.look.map(l => `<li>${esc(l.text)} <small>${esc(l.names.join(", "))}</small></li>`).join("")}</ul>` : "";
+      const lines = x.lines.map(l => `<div class="opd-exline"><label for="opd-x-${esc(l.id)}">${esc(l.label)}</label>
+        <input class="opd-in" id="opd-x-${esc(l.id)}" data-opd-exam="${esc(l.id)}" autocomplete="off" placeholder="${esc(l.placeholder || l.normal)}">
+        <button type="button" class="opd-mini" data-opd-normal="${esc(l.id)}" title="${esc(l.normal)}" aria-label="${esc(l.label)}: normal">Normal</button></div>`).join("");
+      return row(x.id, x.label, x.hint.slice(0, 3).join(", "), look + lines);
+    }).join("");
+    return `<div class="opd-card"><div class="opd-cardhead"><h2>Examination</h2><span class="opd-small">Open a row to see what to look for</span></div><div class="opd-rows">${row("vitals", "Vitals", "T, P, BP, RR, SpO₂, CRT", vitals)}${rows}</div></div>`;
   }
 
-  function testRows(S, V) {
-    const data = S.o.data, rows = new Map();
-    V.A.ddx.forEach(d => ((data.ddx[d.id] || {}).tests || []).forEach(t => {
-      if (!data.tests[t.test]) return;
-      if (!rows.has(t.test)) rows.set(t.test, { id: t.test, test: data.tests[t.test], why: [], sup: [], ag: [] });
-      const r = rows.get(t.test);
-      r.why.push(d.name);
-      if (t.supports) r.sup.push([d.name, t.supports]);
-      if (t.against) r.ag.push([d.name, t.against]);
-    }));
-    return [...rows.values()];
+  /* tests of the differentials shown, plus those of any other differential ticked and any test already ticked */
+  function testList(S, V) {
+    const c = S.consult, all = OPD.testRows(V.A.ddx, S.o.data, S.fac.fac, S.fac.size);
+    const near = new Set(OPD.testRows(V.A.ddx.filter(d => V.split.top.includes(d) || c.dx[d.id]), S.o.data, S.fac.fac, S.fac.size).map(r => r.id));
+    return all.filter(r => near.has(r.id) || c.ix[r.id]);
   }
 
-  function availText(test, S) {
-    const { fac, size } = S.fac, a = OPD.testAvailability(test, fac, size);
-    if (a.status === "yes") return ["yes", "✓ Done here"];
-    if (a.status === "selected") return ["sel", `Selected ${OPD.levelLabel(OPD.testLevel(fac, size))} only: check locally`];
-    if (a.status === "no") return ["no", a.from ? `Not here · from ${OPD.levelLabel(a.from)}` : "Not here"];
-    return ["unk", "Not listed in HSS 2019"];
+  function availText(r, S) {
+    const { status, from } = r.avail;
+    if (status === "yes") return "✓ Done here";
+    if (status === "selected") return "Some hospitals: check";
+    if (status === "no") return from ? `From ${OPD.levelLabel(from)}` : "Not here";
+    return "Check locally";
   }
 
   function ixHtml(S, V) {
-    if (V.child || !V.ids.length) return "";
-    const rows = testRows(S, V);
+    const rows = testList(S, V);
     if (!rows.length) return "";
-    const list = (xs, many) => xs.map(([n, t]) => `<div>${many ? `<b>${esc(n)}:</b> ` : ""}${esc(t)}</div>`).join("");
     return `<div class="opd-card"><h2>Investigations</h2>
-      <div class="opd-tablewrap"><table class="opd-table"><thead><tr><th scope="col">Order</th><th scope="col">Test</th><th scope="col">Why here</th><th scope="col">Supports</th><th scope="col">Argues against</th><th scope="col">At your facility</th></tr></thead>
-      <tbody>${rows.map(r => { const [cls, txt] = availText(r.test, S), many = r.why.length > 1;
-        return `<tr><td><input type="checkbox" data-opd-test="${esc(r.id)}" aria-label="Order ${esc(r.test.name)}"></td>
-          <td><b>${esc(r.test.name)}</b>${r.test.note ? `<small class="opd-tnote">${esc(r.test.note)}</small>` : ""}</td>
-          <td>${esc(r.why.join(", "))}</td><td>${list(r.sup, many)}</td><td>${list(r.ag, many)}</td>
-          <td><span class="opd-avail opd-avail-${cls}" data-opd-avail="${esc(r.id)}" title="${esc(r.test.where || "")}">${esc(txt)}</span></td></tr>`; }).join("")}</tbody></table></div>
-      <p class="opd-small">Availability per MoH Health Service Standard 2019. Your lab may differ.</p>
-      ${outBox("ix", "EMR note · Investigations", "")}</div>`;
+      <table class="opd-table"><thead><tr><th scope="col">Order</th><th scope="col">Test</th><th scope="col">For differential</th><th scope="col">At your facility</th></tr></thead>
+      <tbody>${rows.map(r => { const name = r.test.short || r.test.name, more = r.names.length - 3;
+        return `<tr><td><input type="checkbox" id="opd-t-${esc(r.id)}" data-opd-test="${esc(r.id)}" aria-label="Order ${esc(name)}"></td>
+          <td><label for="opd-t-${esc(r.id)}" title="${esc(r.test.name)}">${esc(name)}</label></td>
+          <td title="${esc(r.names.join(", "))}">${esc(r.names.slice(0, 3).join(", "))}${more > 0 ? ` <small>+${more}</small>` : ""}</td>
+          <td><span class="opd-avail opd-avail-${r.avail.status}" data-opd-avail="${esc(r.id)}" data-status="${r.avail.status}" title="${esc(r.test.where || "")}">${esc(availText(r, S))}</span></td></tr>`; }).join("")}</tbody></table></div>`;
   }
 
   function rxView(S, V) {
     const data = S.o.data, pt = S.pt, c = S.consult, preg = OPD.showPregnancyToggles(pt);
     const ctx = { allergy: c.allergy, pregnant: preg && !!c.pregnant, breastfeeding: preg && !!c.breastfeeding,
       ageY: pt ? pt.ageY : null, crcl: pt ? pt.crcl : null };
-    const rank = id => (c.imp[id] === "working" ? 0 : c.imp[id] === "considering" ? 1 : 2);
-    const order = V.A.ddx.map((d, i) => [d.id, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
-    return OPD.treatmentFor(order, data, S.o.formulary, S.fac.fac, ctx, pt);
+    const ids = V.A.ddx.map(d => d.id), mine = Object.keys(c.dx).filter(id => ids.includes(id));   // ticked first, as ticked
+    return OPD.treatmentFor([...mine, ...ids.filter(id => !mine.includes(id))], data, S.o.formulary, S.fac.fac, ctx, pt);
   }
 
   // "#/drug/<id>" in the content names one of the app's clinical drug cards, opened through data-drug (app.js);
@@ -280,7 +297,7 @@
   function optionHtml(o, S, hidden) {
     const fac = S.fac.fac, x = o.option, role = x.role || "";
     const stock = o.avail.here ? `✓ Stocked at ${fac}` : `Not at ${fac}${o.avail.from ? " · from " + o.avail.from : ""}`;
-    const tick = hidden || role === "avoid" ? "" : `<input type="checkbox" class="opd-tick" data-opd-tick="${esc(o.key)}" aria-label="Add ${esc(x.formulation)} to the prescription">`;
+    const tick = hidden || role === "avoid" ? "" : `<input type="checkbox" class="opd-tick" data-opd-tick="${esc(o.key)}" aria-label="Add ${esc(x.formulation)} to the note">`;
     return `<div class="opd-opt opd-role-${esc(role)}" data-opd-opt="${esc(o.key)}" data-status="${o.safety.status}">
       ${tick}<div class="opd-optbody">
         <div class="opd-opttop"><span class="opd-role">${ROLE_LABEL[role] || esc(role)}</span><b>${esc(x.formulation)}</b>
@@ -294,89 +311,100 @@
       </div></div>`;
   }
 
+  function rxRow(S, V, g) {
+    const d = V.A.ddx.find(x => x.id === g.ddx), shown = g.options.filter(o => o.safety.status !== "hide"), hid = g.options.filter(o => o.safety.status === "hide");
+    return `<details class="opd-row" data-opd-group="${esc(g.ddx)}" data-opd-fold="rx-${esc(g.ddx)}"><summary><b>${esc(d.short)}</b> <span class="opd-sum" data-opd-chosen="${esc(g.ddx)}"></span></summary><div class="opd-rowbody">
+      ${g.verdict ? `<p class="opd-verdict" data-opd-verdict="${esc(g.ddx)}">${esc(g.verdict)}</p>` : ""}
+      ${shown.map(o => optionHtml(o, S, false)).join("")}
+      ${g.options.length ? "" : `<p class="opd-small">No medicine is listed for this here. ${pageLink(d.page, "Open the chapter →")}</p>`}
+      ${hid.length ? `<details class="opd-hidden" data-opd-fold="hid-${esc(g.ddx)}"><summary>Not suitable for this patient (${hid.length})</summary>${hid.map(o => optionHtml(o, S, true)).join("")}</details>` : ""}
+    </div></details>`;
+  }
+
   function rxHtml(S, V, T) {
-    if (V.child || !V.ids.length) return "";
+    if (!T.groups.length) return "";
+    const near = new Set(V.split.top.map(d => d.id));
+    const top = T.groups.filter(g => near.has(g.ddx) || S.consult.dx[g.ddx]), more = T.groups.filter(g => !top.includes(g));
     const alerts = OPD.contextAlerts(S.consult, S.o.data.alerts);
-    const groups = T.groups.map(g => {
-      const shown = g.options.filter(o => o.safety.status !== "hide"), hid = g.options.filter(o => o.safety.status === "hide");
-      return `<div class="opd-rxgroup" data-opd-group="${esc(g.ddx)}"><h3>${esc(g.name)}</h3>
-        ${g.verdict ? `<p class="opd-verdict" data-opd-verdict="${esc(g.ddx)}">${esc(g.verdict)}</p>` : ""}
-        ${shown.map(o => optionHtml(o, S, false)).join("")}
-        ${hid.length ? `<details class="opd-hidden" data-opd-fold="hid-${esc(g.ddx)}"${S.fold["hid-" + g.ddx] ? " open" : ""}><summary>Not suitable for this patient (${hid.length})</summary>${hid.map(o => optionHtml(o, S, true)).join("")}</details>` : ""}
-      </div>`;
-    }).join("");
     return `<div class="opd-card"><h2>Treatment</h2>
-      <p class="opd-small">Options for each differential, checked against this patient's allergies, pregnancy, age and kidney function, and against your facility's stock. The choice is yours.</p>
-      ${S.fac.fac === "THC" ? `<p class="opd-small">THC uses the PHC medicines list (NEML 2025 has no THC level).</p>` : ""}
       ${alerts.map(a => `<div class="opd-alert" data-opd-alert="${esc(a.id)}">${esc(a.text)}</div>`).join("")}
-      ${groups}
-      ${outBox("rx", "EMR note · Prescription", "Tick the medicines you choose.")}</div>`;
+      <div class="opd-rows">${top.map(g => rxRow(S, V, g)).join("")}</div>
+      ${more.length ? `<details class="opd-more" data-opd-fold="rxmore"><summary>More (${more.length})</summary><div class="opd-rows">${more.map(g => rxRow(S, V, g)).join("")}</div></details>` : ""}</div>`;
   }
 
   function refsHtml(S, V, T) {
     const data = S.o.data, ids = [];
     const add = list => (list || []).forEach(id => { if (data.sources[id] && !ids.includes(id)) ids.push(id); });
-    if (!V.child) {
-      V.ids.forEach(id => add((data.presentations[id] || {}).sources));
-      V.A.redFlags.forEach(f => add(f.sources));
-      V.A.approach.forEach(b => add(b.sources));
-      V.A.ddx.forEach(d => add((data.ddx[d.id] || {}).sources));
-      testRows(S, V).forEach(r => add(r.test.sources));
-      T.groups.forEach(g => g.options.forEach(o => add(o.option.sources)));
-      OPD.contextAlerts(S.consult, data.alerts).forEach(a => add(a.sources));
-    }
+    V.found.forEach(f => add(data.presentations[f.id].sources));
+    V.A.approach.forEach(b => add(b.sources));
+    V.A.ddx.forEach(d => add((data.ddx[d.id] || {}).sources));
+    testList(S, V).forEach(r => add(r.test.sources));
+    T.groups.forEach(g => g.options.forEach(o => add(o.option.sources)));
+    if (V.found.length) OPD.contextAlerts(S.consult, data.alerts).forEach(a => add(a.sources));
     if (!ids.length) return "";
-    return `<div class="opd-card"><h2>Sources</h2><ol class="opd-reflist" data-opd-sources>${ids.map(id => { const s = data.sources[id];
-      return `<li>${esc(s.cite)}${s.url ? ` <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>` : ""}</li>`; }).join("")}</ol></div>`;
+    return `<details class="opd-card opd-refs" data-opd-fold="refs"><summary>Sources</summary>
+      <p class="opd-small">Medicines follow the NEML 2025 level lists${S.fac.fac === "THC" ? " (it has no THC level, so THC uses the PHC list)" : ""}; tests follow the MoH Health Service Standard 2019. Your own store or laboratory may differ.</p>
+      <ol class="opd-reflist" data-opd-sources>${ids.map(id => { const s = data.sources[id];
+        return `<li>${esc(s.cite)}${s.url ? ` <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>` : ""}</li>`; }).join("")}</ol></details>`;
   }
 
-  function syncControls(S) {
-    const R = S.root, c = S.consult;
-    R.querySelectorAll("[data-opd-flag]").forEach(x => { x.checked = !!c.flags[x.dataset.opdFlag]; });
-    R.querySelectorAll("[data-opd-imp]").forEach(x => { x.value = c.imp[x.dataset.opdImp] || ""; });
-    R.querySelectorAll("[data-opd-test]").forEach(x => { x.checked = !!c.ix[x.dataset.opdTest]; });
-    R.querySelectorAll("[data-opd-tick]").forEach(x => { x.checked = !!c.rx[x.dataset.opdTick]; });
+  /* ---------- what the doctor typed and ticked goes back into the controls ---------- */
+  function syncControls(S, V, T) {
+    const R = S.root, c = S.consult, text = (sel, t) => { const el = R.querySelector(sel); if (el && el.textContent !== t) el.textContent = t; };
+    [["dx", "Dx"], ["ix", "Test"], ["rx", "Tick"]].forEach(([k, d]) => R.querySelectorAll(`[data-opd-${d.toLowerCase()}]`).forEach(x => { x.checked = !!c[k][x.dataset["opd" + d]]; }));
     R.querySelectorAll("[data-opd-vital]").forEach(x => { if (x !== document.activeElement) x.value = c.vitals[x.dataset.opdVital] || ""; });
     R.querySelectorAll("[data-opd-exam]").forEach(x => { if (x !== document.activeElement) x.value = c.exam[x.dataset.opdExam] || ""; });
-    const kb = R.querySelector("[data-opd-keep-blanks]");
-    if (kb) kb.checked = !!c.keepBlanks;
+    const sum = (id, t) => { text(`[data-opd-sum="${id}"]`, t); const h = R.querySelector(`[data-opd-hint="${id}"]`); if (h) h.hidden = !!t; };
+    sum("vitals", V.vitals);
+    V.exam.forEach(x => sum(x.id, x.lines.map(l => String(c.exam[l.id] || "").trim()).filter(Boolean).join("; ")));
+    T.groups.forEach(g => { const n = g.options.filter(o => c.rx[o.key] && o.safety.status !== "hide").length; text(`[data-opd-chosen="${CSS.escape(g.ddx)}"]`, n ? `✓ ${n} in the note` : ""); });
+  }
+
+  /* ---------- the note ---------- */
+  function paintNote(S, V, T) {
+    const c = S.consult, ta = S.root.querySelector("[data-opd-note-text]");
+    const rx = T.groups.flatMap(g => g.options).filter(o => o.safety.status !== "hide" && o.option.role !== "avoid")
+      .map(o => ({ key: o.key, formulation: o.option.formulation, dose: o.dose }));
+    const next = OPD.noteBlocks(c, S.pt, { exam: V.exam.flatMap(x => x.lines), ddx: V.A.ddx, tests: V.A.ddx.length ? S.o.data.tests : {}, rx });
+    const vit = next.find(b => b.k === "vitals");
+    V.vitals = vit ? Object.values(vit.items).join(", ") : "";
+    if (JSON.stringify(next) !== JSON.stringify(c.note.prev.map(({ held, ...b }) => b))) {
+      const was = c.note.text, m = OPD.mergeNote(was, c.note.prev, next);
+      c.note = { text: m.text, prev: m.prev, missed: m.missed };
+      save(S);
+      if (m.text !== was) S.noteLine = m.line;
+    }
+    if (ta.value !== c.note.text) ta.value = c.note.text;
+    noteState(S);
+    if (S.noteLine != null && ta !== document.activeElement && ta.scrollHeight > ta.clientHeight + 4)
+      ta.scrollTop = (S.noteLine / Math.max(1, c.note.text.split("\n").length)) * ta.scrollHeight - ta.clientHeight / 2;
+    S.noteLine = null;
+  }
+
+  function noteState(S) {
+    const R = S.root, n = S.consult.note, lines = n.text.split("\n").filter(l => l.trim()).length;
+    R.querySelector("[data-opd-rebuild]").hidden = n.text === OPD.noteText(n.prev);
+    R.querySelector("[data-opd-missed]").hidden = !n.missed;
+    R.querySelector("[data-opd-notelines]").textContent = lines ? `${lines} line${lines === 1 ? "" : "s"}` : "empty";
+    grow(R.querySelector("[data-opd-note-text]"));
   }
 
   function paint(S) {
+    const V = viewOf(S), T = rxView(S, V);
+    S.waiting = false;
     paintTop(S);
-    paintComplaints(S);
-    const R = S.root, c = S.consult, V = viewOf(S), T = rxView(S, V);
+    paintFound(S, V);
     setSec(S, "approach", approachHtml(S, V));
+    setSec(S, "ddx", ddxHtml(S, V));
     setSec(S, "exam", examHtml(S, V));
     setSec(S, "ix", ixHtml(S, V));
     setSec(S, "rx", rxHtml(S, V, T));
     setSec(S, "refs", refsHtml(S, V, T));
-    syncControls(S);
-    paintBanner(S, V);
-    const out = (part, text) => { const el = R.querySelector(`[data-opd-out="${part}"]`); if (el) el.textContent = text; };
-    const history = OPD.buildHistoryNote(c, S.pt);
-    const exam = V.child ? "" : OPD.buildExamNote(c.vitals, c.exam, V.A.exam, c.keepBlanks);
-    const ix = V.child ? "" : OPD.buildIxLine(testRows(S, V).map(r => r.id).filter(id => c.ix[id]), S.o.data.tests);
-    const imp = V.child ? "" : OPD.buildImpression(c.imp, V.A.ddx);
-    const rx = V.child ? "" : OPD.buildRxLines(T.groups.flatMap(g => g.options)
-      .filter(o => c.rx[o.key] && o.safety.status !== "hide" && o.option.role !== "avoid")
-      .map(o => ({ formulation: o.option.formulation, dose: o.dose })));
-    out("history", history); out("exam", exam); out("ix", ix); out("rx", rx);
-    out("full", OPD.buildFullNote([history, exam, ix, imp, rx]));
+    paintNote(S, V, T);
+    syncControls(S, V, T);
   }
 
-  function onChange(S, e) {
-    const t = e.target, c = S.consult, d = t.dataset;
-    if (d.opdFlag) c.flags[d.opdFlag] = t.checked;
-    else if (d.opdTest) c.ix[d.opdTest] = t.checked;
-    else if (d.opdTick) c.rx[d.opdTick] = t.checked;
-    else if (d.opdImp) { if (t.value) c.imp[d.opdImp] = t.value; else delete c.imp[d.opdImp]; }
-    else if ("opdKeepBlanks" in d) c.keepBlanks = t.checked;
-    else return;
-    save(S);
-    paint(S);
-  }
-
+  /* ---------- listening ---------- */
   const save = S => OPD.saveConsult(S.o.store, S.consult, S.o.now());
   const patientRaw = S => { try { return S.o.store.getItem("cdg-patient"); } catch (e) { return null; } };
   function refreshPt(S) {
@@ -386,16 +414,30 @@
     S.pt = S.ptStale ? null : OPD.readPatient(S.o.store);
   }
 
+  function onChange(S, e) {
+    const t = e.target, d = t.dataset;
+    const [part, id] = d.opdDx ? ["dx", d.opdDx] : d.opdTest ? ["ix", d.opdTest] : d.opdTick ? ["rx", d.opdTick] : [];
+    if (!part) return;
+    if (t.checked) S.consult[part][id] = true; else delete S.consult[part][id];
+    save(S);
+    paint(S);
+  }
+
   function onInput(S, e) {
-    const t = e.target;
-    if (t.matches("[data-opd-field]")) S.consult[t.dataset.opdField] = t.value;
-    else if (t.matches("[data-cc]")) {
-      const row = t.closest("[data-opd-cc]"), x = S.consult.cc[+row.dataset.i];
-      if (!x) return;
-      x[t.dataset.cc] = t.value;
-    } else if (t.matches("[data-opd-vital]")) S.consult.vitals[t.dataset.opdVital] = t.value;
-    else if (t.matches("[data-opd-exam]")) S.consult.exam[t.dataset.opdExam] = t.value;
+    const t = e.target, c = S.consult;
+    if (t.matches("[data-opd-note-text]")) {
+      c.note.text = t.value;
+      if (t.value === OPD.noteText(c.note.prev)) c.note.missed = false;
+      save(S);
+      noteState(S);
+      return;
+    }
+    if (t.matches("[data-opd-cc]")) c.cc = t.value;
+    else if (t.matches("[data-opd-field]")) c[t.dataset.opdField] = t.value;
+    else if (t.matches("[data-opd-vital]")) c.vitals[t.dataset.opdVital] = t.value;
+    else if (t.matches("[data-opd-exam]")) c.exam[t.dataset.opdExam] = t.value;
     else return;
+    if (t.matches("textarea")) grow(t);
     save(S);
     paint(S);
   }
@@ -411,43 +453,56 @@
     else if ("opdPtOk" in d) { delete c.ptPrev; save(S); refreshPt(S); }
     else if ("opdEditPt" in d) { const p = document.getElementById("ptBtn"); if (p) p.click(); return; }
     else if ("opdNew" in d) {
-      if (!S.o.confirm("Start a new patient? This clears the whole consult on this device.")) return;
+      if (!S.o.confirm("Start a new patient? This clears the whole consult and the note on this device.")) return;
       S.consult = OPD.emptyConsult();
+      S.root.querySelectorAll("details[data-opd-fold]").forEach(d => { d.open = false; });
+      S.open = {}; S.fold = {};
+      setNoteOpen(S, false);
       const raw = patientRaw(S);
       if (raw) S.consult.ptPrev = raw;
-      save(S); refreshPt(S); drawInputs(S);
+      save(S); refreshPt(S); drawInputs(S); paint(S);
       const p = document.getElementById("ptBtn");
       if (p && raw) p.click();
-    } else if ("opdAddCc" in d) {
-      c.cc.push({ c: "", d: "" }); save(S); drawComplaints(S);
-      const rows = S.root.querySelectorAll('[data-opd-cc] [data-cc="c"]');
-      rows[rows.length - 1].focus();
-    } else if ("opdDelCc" in d) {
-      c.cc.splice(+b.closest("[data-opd-cc]").dataset.i, 1);
-      if (!c.cc.length) c.cc.push({ c: "", d: "" });
-      save(S); drawComplaints(S);
+      return;
+    } else if (d.opdOpen) {
+      const k = d.opdOpen;
+      S.open[k] = !S.open[k];
+      paintTop(S);
+      if (S.open[k]) { const f = S.root.querySelector(`[data-opd-field="${k}"]`); grow(f); f.focus(); }
+      return;
     } else if (d.opdNormal) {
       const line = S.o.data.exam[d.opdNormal];
       if (!line) return;
       c.exam[d.opdNormal] = line.normal || "";
-      const inp = S.root.querySelector(`[data-opd-exam="${d.opdNormal}"]`);
-      if (inp) inp.value = c.exam[d.opdNormal];
       save(S);
     } else if ("opdNkda" in d) {
       c.allergy = NKDA; S.root.querySelector('[data-opd-field="allergy"]').value = NKDA; save(S);
-    } else if (d.opdCopy) {
-      const out = S.root.querySelector(`[data-opd-out="${d.opdCopy}"]`);
-      OPD.copyText(out ? out.textContent : "").then(ok => {
+    } else if ("opdCopy" in d) {
+      OPD.copyText(S.root.querySelector("[data-opd-note-text]").value).then(ok => {
         b.textContent = ok ? "Copied" : "Copy failed: select the text";
         setTimeout(() => { b.textContent = "Copy"; }, 1500);
       });
       return;
+    } else if ("opdRebuild" in d) {
+      if (!S.o.confirm("Write the note again from the left side? What you changed in the note by hand will be lost.")) return;
+      c.note = { text: "", prev: [], missed: false };
+    } else if ("opdNotetoggle" in d) {
+      setNoteOpen(S, S.root.querySelector("[data-opd-note]").dataset.open !== "true");
+      return;
     } else if (d.opdStep) {
       const sec = S.root.querySelector("#opd-" + d.opdStep);
-      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (sec) (sec.childElementCount ? sec : S.root.querySelector("#opd-history")).scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     } else return;
     paint(S);
+  }
+
+  // under 900 px the note is a bar at the bottom of the window; this opens and closes it
+  function setNoteOpen(S, open) {
+    const n = S.root.querySelector("[data-opd-note]");
+    n.dataset.open = String(open);
+    n.querySelector("[data-opd-notetoggle]").setAttribute("aria-expanded", String(open));
+    if (open) grow(n.querySelector("[data-opd-note-text]"));
   }
 
   /* ---------- the Patient panel lives outside the screen: listen at document level, once ---------- */
@@ -461,18 +516,17 @@
   OPD.render = (el, opts) => {
     const o = Object.assign({ store: window.localStorage, data: window.OPD_DATA, formulary: window.FORMULARY,
       now: () => Date.now(), confirm: m => window.confirm(m), cards: (window.GUIDE && window.GUIDE.drugs) || {} }, opts);
-    const S = { o, consult: OPD.loadConsult(o.store, o.now()), fac: OPD.loadFacility(o.store), fold: {} };
+    const S = { o, consult: OPD.loadConsult(o.store, o.now()), fac: OPD.loadFacility(o.store), open: {}, fold: {}, keys: {} };
     if (S.consult.ptPrev != null) save(S);
     refreshPt(S);
     el.innerHTML = shell();
     S.root = el.querySelector("[data-opd-root]");
-    // fold state of the collapsible cards survives redraws ("toggle" does not bubble: listen in the capture phase)
-    S.root.addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.opdFold) S.fold[d.dataset.opdFold] = d.open; }, true);
     drawInputs(S);
     paint(S);
     S.root.addEventListener("input", e => onInput(S, e));
     S.root.addEventListener("click", e => onClick(S, e));
     S.root.addEventListener("change", e => onChange(S, e));
+    S.root.addEventListener("focusout", () => { if (S.waiting) setTimeout(() => { if (S.waiting && S.root.isConnected) paint(S); }, 0); });
     live = S;
     if (!ptListening) {
       ptListening = true;

@@ -496,8 +496,9 @@
     ["skin", "Skin"], ["nodes", "Lymph nodes and neck"], ["ent", "Ears, nose and throat"], ["eyes", "Eyes"], ["head", "Head"]];
   const ALWAYS = ["general", "heart", "chest", "cns", "abdomen", "msk", "skin", "nodes"];
 
-  OPD.examPlan = (A, complaints, data) => {
-    const want = new Set(ALWAYS);
+  // typed: lines already filled in stay, even when the complaint that asked for them is gone
+  OPD.examPlan = (A, complaints, data, typed) => {
+    const want = new Set([...ALWAYS, ...(typed || [])]);
     A.ddx.forEach(d => (data.ddx[d.id].exam || []).forEach(id => want.add(id)));
     (complaints || []).map(asFound).forEach(f => ((data.presentations[f.id] || {}).extraExam || []).forEach(id => want.add(id)));
     return OPD.EXAM_SYSTEMS.map(([sys, label]) => {
@@ -553,7 +554,7 @@
     (view.exam || []).forEach(l => { const v = clean((consult.exam || {})[l.id]); if (v) put("exam:" + l.id, "oe", "oe", l.label + ": " + v, { head: "O/E:" }); });
     Object.keys(consult.dx || {}).forEach(id => { const d = (view.ddx || []).find(x => x.id === id); if (d && consult.dx[id]) dx[id] = d.short; });
     list("dx", "plan", "DDx:", dx);
-    Object.keys(consult.ix || {}).forEach(id => { const t = (view.tests || {})[id]; if (t && consult.ix[id]) ix[id] = t.short; });
+    Object.keys(consult.ix || {}).forEach(id => { const t = (view.tests || {})[id]; if (t && consult.ix[id]) ix[id] = t.short || t.name; });
     list("ix", "plan", "Ix:", ix);
     (view.rx || []).filter(x => (consult.rx || {})[x.key]).forEach(x => put("rx:" + x.key, "rx", "plan", `- ${OPD.shortFormulation(x.formulation)}: ${x.dose}`, { head: "Rx:" }));
     return out;
