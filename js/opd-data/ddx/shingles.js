@@ -96,7 +96,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Keep the blisters clean and covered; away from pregnant women and babies until they are dry.",
   "sources": ["stg2024", "neml2025", "guide"],
   "short": "Shingles",
-  "weights": {"back-pain": 0.5, "abdominal-pain": 0.3, "fever": 0, "joint-pain": 0.1},
+  "weights": {"back-pain": 0.5, "abdominal-pain": 0.3, "fever": 0, "joint-pain": 0.1, "chest-pain": 0.6},
   "signs": ["shingles", "herpes zoster", "zoster", "blisters in a band", "band of blisters", "dermatomal"],
   "look": [
    {"sys": "skin", "text": "Blisters in a band on one side"}

@@ -2422,6 +2422,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "text": "ECG: a heart attack can be felt only in the back",
+    "notBeside": ["chest-pain"],
     "minAgeY": 40,
     "sites": ["upper"],
     "named": true,

@@ -102,7 +102,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Short rest, then up and walking within days. Refer with weak legs, or pain that stays bad after 6 weeks.",
   "sources": ["stg2024", "guide", "murtagh-ch27"],
   "short": "Osteoporotic fracture",
-  "weights": {"back-pain": 0.9, "fever": -1},
+  "weights": {"back-pain": 0.9, "fever": -1, "chest-pain": 0.3},
   "signs": ["lost height", "loss of height", "wedge", "compression fracture", "vertebral fracture"],
   "look": [
    {"sys": "msk", "text": "One tender vertebra, new curve, lost height"}

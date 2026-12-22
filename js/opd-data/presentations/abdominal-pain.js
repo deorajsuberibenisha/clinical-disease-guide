@@ -3244,6 +3244,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "text": "ECG over 40 with upper abdominal pain",
+    "notBeside": ["chest-pain"],
     "minAgeY": 40,
     "sites": ["upper", "ruq", "luq"],
     "test": "ecg",

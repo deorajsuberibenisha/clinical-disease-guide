@@ -86,5 +86,6 @@ OPD_DATA.add("sources", {
  "murtagh-ch55": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 55: The painful knee."},
  "murtagh-ch56": {
   "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 56: Pain in the foot and ankle."
- }
+ },
+ "murtagh-ch30": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 30: Chest pain."}
 });

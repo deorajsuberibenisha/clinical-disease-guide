@@ -553,5 +553,69 @@ OPD_DATA.add("tests", {
   "note": "JDWNRH only. Long with a normal PT: haemophilia.",
   "sources": ["hss2019", "guide"],
   "short": "APTT"
+ },
+ "d-dimer": {
+  "name": "D-dimer",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": false, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.17",
+  "note": "JDWNRH only. Useful only to rule out a clot that is already unlikely; raised by infection, pregnancy, injury and age.",
+  "sources": ["hss2019", "guide"],
+  "short": "D-dimer"
+ },
+ "ct-lungs": {
+  "name": "CT angiogram of the lungs (CTPA)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.5 (CT plain and contrast)",
+  "note": "HSS 2019 does not name angiography: ring before sending.",
+  "sources": ["hss2019", "guide"],
+  "short": "CT of the lung vessels"
+ },
+ "ct-chest": {
+  "name": "CT scan of the chest",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.5 (CT plain and contrast)",
+  "note": "",
+  "sources": ["hss2019", "guide"],
+  "short": "CT chest"
+ },
+ "leg-ultrasound": {
+  "name": "Ultrasound of the leg veins",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.3 (advanced sonography)",
+  "note": "A clot in the leg is reason enough to treat. Check that someone trained is there.",
+  "sources": ["hss2019", "guide"],
+  "short": "Ultrasound of the leg veins"
+ },
+ "ultrasound-chest": {
+  "name": "Ultrasound of the chest",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.2 (ultrasound services)",
+  "note": "Shows fluid that the X-ray misses, and marks where to tap. Check that someone trained is there.",
+  "sources": ["hss2019", "guide", "stg2024"],
+  "short": "Ultrasound chest"
+ },
+ "pleural-fluid": {
+  "name": "Pleural fluid: look, protein, LDH, glucose, cells, Gram stain, culture, Xpert, ADA",
+  "levels": {"PHC": false, "THC": false, "H3": "selected", "H2": "selected", "H1": "selected", "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, rows 2.14 (sterile fluid), 3.7.4 (cell count) and 5.1 (culture)",
+  "note": "Protein or LDH over half to two thirds of the blood level: an exudate. Pus, or a pH of 7.2 or less: drain. ADA at JDWNRH and regional hospitals: check locally.",
+  "sources": ["hss2019", "guide", "stg2024"],
+  "short": "Pleural fluid"
+ },
+ "lipids": {
+  "name": "Cholesterol (total, HDL, LDL) and triglycerides",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.2",
+  "note": "Do not wait for it before treating.",
+  "sources": ["hss2019", "stg2024", "guide"],
+  "short": "Cholesterol"
+ },
+ "ultrasound-breast": {
+  "name": "Ultrasound of the breast",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.2 (ultrasound services)",
+  "note": "Check that someone trained is there. Mammography: JDWNRH and regional hospitals.",
+  "sources": ["hss2019", "guide"],
+  "short": "Ultrasound breast"
  }
 });

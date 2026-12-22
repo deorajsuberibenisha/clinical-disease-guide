@@ -106,7 +106,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch32"],
   "short": "Asthma",
-  "weights": {"cough": 2},
+  "weights": {"cough": 2, "chest-pain": 0.8},
   "signs": [],
   "look": [
    {"sys": "resp", "text": "Wheeze, peak flow"}

@@ -91,7 +91,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "neml2025"],
   "short": "Liver abscess",
-  "weights": {"abdominal-pain": 0.9, "fever": 1.5},
+  "weights": {"abdominal-pain": 0.9, "fever": 1.5, "chest-pain": 0.3},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Tender liver, or tender between the lower right ribs"},

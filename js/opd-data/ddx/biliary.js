@@ -150,7 +150,14 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
   "short": "Gallstones or cholecystitis",
-  "weights": {"abdominal-pain": 2.6, "fever": 1.2, "diarrhoea-vomiting": 0.5, "back-pain": 0.5, "joint-pain": 0.1},
+  "weights": {
+   "abdominal-pain": 2.6,
+   "fever": 1.2,
+   "diarrhoea-vomiting": 0.5,
+   "back-pain": 0.5,
+   "joint-pain": 0.1,
+   "chest-pain": 0.7
+  },
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Murphy sign"},

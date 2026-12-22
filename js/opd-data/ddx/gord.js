@@ -67,10 +67,25 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch32"],
   "short": "Reflux (GORD)",
-  "weights": {"cough": 2, "sore-throat": 1, "abdominal-pain": 1.2},
+  "weights": {"cough": 2, "sore-throat": 1, "abdominal-pain": 1.2, "chest-pain": 2.2},
   "signs": [],
   "look": [],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "against": [
+   "cold sweat",
+   "clammy",
+   "swollen calf",
+   "st elevation",
+   "pleuritic",
+   "fever",
+   "febrile",
+   "fvr",
+   "temp",
+   "high temp",
+   "pyrexia",
+   "puo",
+   "fuo"
+  ]
  }
 });

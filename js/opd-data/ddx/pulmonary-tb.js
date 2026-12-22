@@ -90,7 +90,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "TB medicines are not stocked here: they come through the national TB programme. Collect sputum (and send it for Xpert), test for HIV, and refer to start treatment.",
   "sources": ["tb2024", "stg2024", "guide", "murtagh-ch32"],
   "short": "Pulmonary TB",
-  "weights": {"fever": 2, "cough": 2},
+  "weights": {"fever": 2, "cough": 2, "chest-pain": 0.9},
   "signs": ["haemoptysis", "hemoptysis", "blood in sputum", "blood stained", "coughing blood"],
   "look": [
    {"sys": "resp", "text": "Coarse crackles or an effusion"},

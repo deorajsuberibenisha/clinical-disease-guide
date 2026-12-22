@@ -91,7 +91,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer; the same day with protein in the urine, fits, breathlessness or a low blood count. Hat, long sleeves and shade.",
   "sources": ["guide", "murtagh-ch25"],
   "short": "Lupus",
-  "weights": {"joint-pain": 0.8, "fever": 0.5},
+  "weights": {"joint-pain": 0.8, "fever": 0.5, "chest-pain": 0.2},
   "signs": ["malar rash", "butterfly rash", "rash on the cheeks", "rash on cheeks", "discoid"],
   "look": [
    {"sys": "skin", "text": "Rash on the cheeks, hair loss"},

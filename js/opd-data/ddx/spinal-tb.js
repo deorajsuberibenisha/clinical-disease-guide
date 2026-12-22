@@ -53,7 +53,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer for an MRI and a biopsy; the TB programme starts the treatment (12 months for the spine). Weak legs or a hump: a spine surgeon, today.",
   "sources": ["tb2024", "guide", "murtagh-ch27"],
   "short": "TB of the spine",
-  "weights": {"back-pain": 1.3, "fever": 1.5, "cough": 0.3},
+  "weights": {"back-pain": 1.3, "fever": 1.5, "cough": 0.3, "chest-pain": 0.3},
   "signs": ["gibbus", "hump", "potts", "pott s", "psoas abscess", "cold abscess"],
   "look": [
    {"sys": "msk", "text": "Hump, or one tender vertebra"},

@@ -131,7 +131,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Keep moving, heat, and exercises from the physiotherapist. Most are better in 2 to 6 weeks.",
   "sources": ["stg2024", "guide", "murtagh-ch27"],
   "short": "Mechanical back pain",
-  "weights": {"back-pain": 3, "abdominal-pain": 0.7, "fever": -1},
+  "weights": {"back-pain": 3, "abdominal-pain": 0.7, "fever": -1, "chest-pain": 0.4},
   "signs": [],
   "look": [
    {"sys": "msk", "text": "Spine: tender on one bone? Muscle spasm"},

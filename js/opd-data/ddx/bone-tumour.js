@@ -78,7 +78,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "X-ray within days, and refer. No needle or biopsy before talking to the orthopaedic surgeon. Crutches: the bone can break.",
   "sources": ["guide", "murtagh-ch25"],
   "short": "Bone tumour",
-  "weights": {"joint-pain": 0.4, "fever": 0},
+  "weights": {"joint-pain": 0.4, "fever": 0, "chest-pain": 0.2},
   "signs": [
    "osteosarcoma",
    "sarcoma",

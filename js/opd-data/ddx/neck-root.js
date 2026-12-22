@@ -101,7 +101,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Most settle in 6 to 12 weeks. Keep the neck moving; no collar beyond a few days; no load on the head or neck strap.",
   "sources": ["guide", "murtagh-ch51", "murtagh-ch52"],
   "short": "Pain from the neck",
-  "weights": {"joint-pain": 0.5, "fever": -1},
+  "weights": {"joint-pain": 0.5, "fever": -1, "chest-pain": 0.3},
   "signs": ["radiculopathy", "spurling"],
   "look": [
    {"sys": "msk", "text": "Neck movement brings it on"},

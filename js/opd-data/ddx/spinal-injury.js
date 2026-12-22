@@ -108,7 +108,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Collar if the neck may be hurt, a firm board for moving only, log roll. Refer with weak legs, a broken vertebra, or pain that stops them walking.",
   "sources": ["stg2024", "guide"],
   "short": "Spine injury",
-  "weights": {"back-pain": 0.3, "fever": -2},
+  "weights": {"back-pain": 0.3, "fever": -2, "chest-pain": 0.2},
   "signs": [],
   "look": [
    {"sys": "msk", "text": "Log roll: tender spine, a step, bruises; heels and pelvis"},

@@ -211,5 +211,27 @@ OPD_DATA.add("exam", {
   "normal": "Pulses felt, skin warm, colour returns in under 2 seconds; feels light touch; moves fingers and toes with full power",
   "placeholder": "e.g. foot cool, no pulse at the ankle; numb over the outer shoulder; cannot lift the wrist",
   "system": "msk"
+ },
+ "arms-bp": {
+  "label": "BP and pulses in both arms",
+  "order": 56,
+  "normal": "BP the same in both arms (within 20 mmHg); both radial and both femoral pulses equal",
+  "placeholder": "e.g. right arm 170/100, left arm 130/80; left radial pulse weak",
+  "system": "cvs"
+ },
+ "chest-wall": {
+  "label": "Chest wall",
+  "order": 73.5,
+  "normal": "Not tender over the ribs, rib joints or breastbone; no bruise, blisters or crackling under the skin; both sides move equally",
+  "placeholder": "e.g. pressing the 3rd left rib joint gives the same pain; bruise over ribs 7 to 9 on the right",
+  "system": "msk"
+ },
+ "breasts": {
+  "label": "Breasts",
+  "order": 31,
+  "normal": "No lump, redness, dimpling or nipple discharge; armpit glands not felt",
+  "placeholder": "e.g. left breast red, hot and hard in the outer upper part, nipple cracked",
+  "who": "f",
+  "system": "skin"
  }
 });

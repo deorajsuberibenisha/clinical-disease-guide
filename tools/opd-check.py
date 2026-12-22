@@ -351,6 +351,9 @@ def check(root):
         for r in p["avoid"] if isinstance(p.get("avoid"), list) else []:
             if not isinstance(r, dict) or not r.get("text") or not set(r.get("sites") or []) <= set(site_ids):
                 err(f"{w}: avoid lines need text and known sites")
+            for other in r.get("notBeside") or []:
+                if other not in data["presentations"]:
+                    err(f"{w}: do line: unknown complaint {other}")
             if r.get("notWith") is not None and r["notWith"] not in data["ddx"]:
                 err(f"{w}: do line: unknown ddx {r['notWith']}")
         for e in p.get("extraExam") or []:
