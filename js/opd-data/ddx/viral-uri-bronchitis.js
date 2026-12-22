@@ -24,7 +24,7 @@ OPD_DATA.add("ddx", {
     "role": "first-line",
     "dose": {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
-     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
     },
     "note": "With fluids, steam and honey. Antibiotics do not help acute bronchitis (Murtagh; this guide's bronchitis chapter). The cough can take up to 3 weeks to settle, but test sputum for TB once it has lasted 2 weeks. STG 2024 keeps antibiotics for moderate and severe cases.",
     "link": "#/drug/paracetamol",

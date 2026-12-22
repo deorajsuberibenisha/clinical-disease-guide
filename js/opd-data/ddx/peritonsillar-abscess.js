@@ -104,6 +104,10 @@ OPD_DATA.add("ddx", {
    {"sys": "ent", "text": "Cannot open the mouth fully; bulge beside one tonsil, uvula pushed across"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "act": {
+   "text": "Quinsy: first dose of IV benzylpenicillin with metronidazole, and refer for drainage",
+   "words": ["trismus", "cannot open", "can t open", "unable to open"]
+  }
  }
 });

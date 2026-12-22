@@ -120,7 +120,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch61"],
   "short": "Strep throat",
-  "weights": {"sore-throat": 2, "fever": 2, "cough": -2},
+  "weights": {"sore-throat": 2, "fever": 2, "cough": -1},
   "signs": [],
   "look": [
    {"sys": "ent", "text": "Swollen tonsils with pus"},

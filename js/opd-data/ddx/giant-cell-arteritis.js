@@ -79,6 +79,11 @@ OPD_DATA.add("ddx", {
    {"sys": "eyes", "text": "Reduced vision"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "act": {
+   "text": "If giant cell arteritis is likely: prednisolone today, before the results, and refer within 24 hours",
+   "words": ["jaw claudication", "tender temple", "tender scalp"]
+  },
+  "fromAge": 50
  }
 });

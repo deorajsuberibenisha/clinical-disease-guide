@@ -112,6 +112,10 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "rft", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "act": {
+   "text": "Jaundice or little urine with a fever: LFT, RFT and a malaria RDT, and refer",
+   "words": ["jaundice", "jaundiced", "icterus", "yellow eyes", "oliguria", "anuria", "little urine", "dark urine"]
+  }
  }
 });

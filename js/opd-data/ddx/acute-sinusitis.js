@@ -19,7 +19,7 @@ OPD_DATA.add("ddx", {
     "role": "first-line",
     "dose": {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
-     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
     },
     "note": "With steam inhalation, warm compresses and salt-water nasal rinses. Most sinusitis is viral and settles in 2 to 3 weeks; antibiotics make little difference for most (this guide's sinusitis chapter).",
     "link": "#/drug/paracetamol",

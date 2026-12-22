@@ -75,6 +75,10 @@ OPD_DATA.add("ddx", {
    {"sys": "cvs", "text": "Irregular pulse"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "act": {
+   "text": "Possible diphtheria: isolate, notify, start the antibiotic, and refer for antitoxin",
+   "words": ["membrane", "pseudomembrane", "bull neck"]
+  }
  }
 });

@@ -247,9 +247,9 @@ OPD_DATA.add("presentations", {
       "keywords": ["smoker", "smokes", "smoking", "doma", "betel", "areca", "tobacco", "khaini", "alcohol"]
      },
      {
-      "text": "Over 3 weeks, or one-sided",
+      "text": "3 weeks or more, or one-sided",
       "keywords": ["3 weeks", "three weeks", "4 weeks", "1 month", "one month", "months", "one sided"],
-      "minDays": 22
+      "minDays": 21
      },
      {
       "text": "Ear pain, hoarseness, a neck lump or weight loss",
@@ -257,8 +257,8 @@ OPD_DATA.add("presentations", {
      }
     ],
     "days": [
-     {"from": 22, "add": 3},
-     {"to": 21, "add": -2}
+     {"from": 21, "add": 3},
+     {"to": 20, "add": -2}
     ]
    }
   ],
@@ -415,14 +415,14 @@ OPD_DATA.add("presentations", {
    {
     "id": "throat-cancer",
     "ddx": "throat-cancer",
-    "text": "Throat cancer: over 3 weeks, neck lump, doma or tobacco",
-    "minDays": 22
+    "text": "Throat cancer: 3 weeks or more, neck lump, doma or tobacco",
+    "minDays": 21
    },
    {"id": "cardiac", "text": "Heart attack: throat tightness on exertion, sweating"}
   ],
   "course": [
-   {"from": 4, "to": 21, "text": "a viral sore throat should be settling; think of strep or an abscess"},
-   {"from": 22, "text": "think of throat cancer and refer to ENT"}
+   {"from": 4, "to": 20, "text": "a viral sore throat should be settling; think of strep or an abscess"},
+   {"from": 21, "text": "think of throat cancer and refer to ENT"}
   ],
   "do": [
    {

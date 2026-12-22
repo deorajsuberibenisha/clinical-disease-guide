@@ -519,7 +519,7 @@
     return { ...c, state: OPD.clueState(text, kws.filter(k => !/week|month/.test(k))) || "no" };
   }
 
-  OPD.assemble = (complaints, data, text = "") => {
+  OPD.assemble = (complaints, data, text = "", pt = null) => {
     const found = (complaints || []).map(asFound), byId = new Map(), missing = [], approach = [], own = new Set();
     const miss = m => { if (!missing.includes(m)) missing.push(m); };
     found.forEach(({ id }) => { const p = data.presentations[id]; if (p) phrasesOf(p).forEach(x => own.add(x)); });
@@ -544,8 +544,9 @@
       // "cough" typed as the complaint must not count again as the clue "cough or breathlessness"
       const lit = e.clues.filter(c => c.state === "yes" && (c.minDays != null || OPD.clueState(text, (c.keywords || []).filter(k => !own.has(OPD.normalise(k)))) === "yes"));
       const sign = OPD.clueState(text, d.signs) === "yes";
-      const score = w.reduce((a, b) => a + b, 0) + Math.min(3, lit.length) + (sign ? 3 : 0) + e.add;
-      return { ...e, score, least: Math.min(...w), lit: sign || lit.length > 0, fits: found.filter((f, i) => w[i] > 0).map(f => f.id) };
+      const young = d.fromAge != null && pt && pt.ageY != null && pt.ageY < d.fromAge;
+      const score = w.reduce((a, b) => a + b, 0) + Math.min(3, lit.length) + (sign ? 3 : 0) + e.add - (young ? 2 : 0);
+      return { ...e, score, least: Math.max(0, Math.min(...w)), lit: sign || lit.length > 0, fits: found.filter((f, i) => w[i] > 0).map(f => f.id) };
     }).sort((a, b) => b.score - a.score || b.least - a.least || a.first - b.first)
       .map(({ listed, add, first, least, ...d }) => d);
     return { ddx, approach, missing };
@@ -585,11 +586,11 @@
       if (x.female && !OPD.showPregnancyToggles(pt)) return;
       if (x.minDays != null && f.days != null && f.days < x.minDays) return;
       if (x.words && OPD.clueState(text, x.words) !== "yes") return;
-      const own = A.ddx.find(d => d.id === x.ddx);
+      const own = A.ddx.find(d => d.id === x.ddx), said = !!x.lit && ((x.female && ctx.pregnant) || OPD.clueState(text, x.lit) === "yes");
       if (own && own.score <= 0) return;                  // dengue after 3 weeks of fever
       const had = dangers.get(x.id);
       if (had) had.n++;
-      else dangers.set(x.id, { text: x.text, n: 1, i, lit: !!x.words || !!(own && own.lit) });
+      else dangers.set(x.id, { text: x.text, n: 1, i, lit: !!x.words || said || !!(own && own.lit) });
     }));
     // something in the history points to it, then shared by the complaints, then each complaint's in turn
     const danger = [...dangers.values()].sort((a, b) => b.lit - a.lit || b.n - a.n || a.i - b.i).map(x => x.text);
@@ -609,13 +610,16 @@
     const look = inTurn(lead.map(d => (entry(d).look || []).map(x => x.text)), 6);
 
     const here = id => { const s = OPD.testAvailability(data.tests[id], ctx.fac, ctx.size).status; return s === "yes" || s === "selected"; };
-    const steps = found.flatMap(f => (data.presentations[f.id].do || []).filter(x => x.from == null || (f.days != null && f.days >= x.from)).map(x => x.text));
-    const tests = uniq(lead.flatMap(d => (entry(d).first || []).filter(x => data.tests[x.test] && here(x.test))
+    // something said or found makes this urgent: do it first
+    const urgent = A.ddx.filter(d => d.score > 0 && entry(d).act && OPD.clueState(text, entry(d).act.words) === "yes").slice(0, 3), act = urgent.map(d => entry(d).act.text);
+    const steps = found.flatMap(f => (data.presentations[f.id].do || []).filter(x => (x.from == null || (f.days != null && f.days >= x.from)) &&
+      (!x.pregnant || (OPD.showPregnancyToggles(pt) && (ctx.pregnant || OPD.clueState(text, x.words) === "yes"))) && !urgent.some(d => d.id === x.notWith)).map(x => x.text));
+    const tests = uniq(OPD.splitDdx(A.ddx).top.flatMap(d => (entry(d).first || []).filter(x => data.tests[x.test] && here(x.test))
       .map(x => [data.tests[x.test].short, x.when]))
-      .filter(([t]) => !steps.some(s => s.includes(t))).map(([t, when]) => t + (when ? ` (${when})` : ""))).slice(0, 5);
+      .filter(([t]) => ![...act, ...steps].some(s => s.toLowerCase().includes(t.toLowerCase()))).map(([t, when]) => t + (when ? ` (${when})` : ""))).slice(0, 7);
 
     const avoid = uniq([...lead.map(d => entry(d).avoid), ...found.map(f => data.presentations[f.id].avoid)]).slice(0, 4);
-    return { course, likely, miss: danger.slice(0, 6), more: danger.slice(6), ask: asked.map(c => c.text), look, do: uniq([...tests, ...steps]), avoid };
+    return { course, likely, miss: danger.slice(0, 6), more: danger.slice(6), ask: asked.map(c => c.text), look, act, do: uniq([...tests, ...steps]), avoid };
   };
 
   /* ---------- examination: one row per system, in a fixed order ---------- */

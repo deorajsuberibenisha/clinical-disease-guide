@@ -236,6 +236,9 @@ OPD_DATA.add("presentations", {
        "painkillers daily"
       ]
      }
+    ],
+    "days": [
+     {"to": 30, "add": -1}
     ]
    },
    {
@@ -644,6 +647,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "pre-eclampsia",
     "female": true,
+    "lit": ["pregnant", "pregnancy", "postpartum", "post partum", "postnatal", "delivered", "gestation"],
     "text": "Pre-eclampsia: after 20 weeks or just delivered, BP 140/90 or more"
    },
    {"id": "glaucoma", "ddx": "acute-angle-closure-glaucoma", "text": "Acute glaucoma: red painful eye, haloes"},
@@ -661,6 +665,11 @@ OPD_DATA.add("presentations", {
   ],
   "course": [],
   "do": [
+   {
+    "text": "Pregnant or just delivered: BP and urine protein now",
+    "pregnant": true,
+    "words": ["pregnant", "pregnancy", "postpartum", "post partum", "postnatal", "delivered", "gestation"]
+   },
    {"text": "BP, and look at the fundi"}
   ],
   "avoid": null

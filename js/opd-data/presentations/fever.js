@@ -77,7 +77,7 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Field, forest or grass exposure",
-      "keywords": ["field", "forest", "grass", "farm", "farming", "firewood", "jungle", "trek", "trekking", "picnic"]
+      "keywords": ["field", "forest", "grass", "farm", "farming", "farmer", "firewood", "jungle", "trek", "trekking", "picnic"]
      },
      {
       "text": "Eschar (painless black scab)",
@@ -114,6 +114,7 @@ OPD_DATA.add("presentations", {
      }
     ],
     "days": [
+     {"to": 4, "add": 1},
      {"from": 15, "add": -2}
     ]
    },
@@ -365,13 +366,17 @@ OPD_DATA.add("presentations", {
    }
   ],
   "course": [
-   {"from": 0, "to": 3, "text": "usually viral; look for a focus (urine, chest, ears, throat, skin)"},
+   {
+    "from": 0,
+    "to": 3,
+    "text": "often viral, but dengue, scrub typhus and malaria begin the same way; look for a focus (urine, chest, ears, throat, skin)"
+   },
    {"from": 4, "to": 14, "text": "past most viral fevers; think of the tropical fevers"},
    {"from": 15, "text": "think of TB, enteric fever, an abscess, endocarditis, HIV, lymphoma"}
   ],
   "do": [
    {"text": "Urine test if there is no focus"},
-   {"from": 15, "text": "Chest X-ray, and sputum for TB if there is a cough"}
+   {"from": 15, "text": "Chest X-ray, and sputum for TB if there is a cough", "notWith": "pulmonary-tb"}
   ],
   "avoid": null
  }

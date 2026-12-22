@@ -3,6 +3,7 @@ OPD_DATA.add("allergyClasses", {
   "label": "Penicillin",
   "words": [
    "penicillin",
+   "pen",
    "pcn",
    "amoxicillin",
    "amoxycillin",
@@ -67,7 +68,9 @@ OPD_DATA.add("allergyClasses", {
   "words": [
    "nsaid",
    "ibuprofen",
+   "brufen",
    "diclofenac",
+   "voveran",
    "aspirin",
    "naproxen",
    "indomethacin",

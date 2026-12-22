@@ -35,7 +35,7 @@ OPD_DATA.add("ddx", {
     "role": "alternative",
     "dose": {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
-     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
     },
     "note": "For the headache, once the patient is on oxygen.",
     "link": "#/drug/paracetamol",
@@ -54,6 +54,10 @@ OPD_DATA.add("ddx", {
    {"sys": "general", "text": "SpO₂ can read falsely normal"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "act": {
+   "text": "Fresh air and 100% oxygen now; check the others at home",
+   "words": ["bukhari", "charcoal", "brazier", "generator", "others at home", "whole family", "others also"]
+  }
  }
 });

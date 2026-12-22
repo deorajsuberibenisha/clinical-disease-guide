@@ -71,6 +71,27 @@ OPD_DATA.add("ddx", {
    {"sys": "ent", "text": "Ear infection"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "act": {
+   "text": "Possible meningitis: ceftriaxone 2 g IV now, check the RBS and a malaria RDT, and refer",
+   "words": [
+    "neck stiffness",
+    "stiff neck",
+    "purpura",
+    "purpuric",
+    "non blanching",
+    "confusion",
+    "confused",
+    "drowsy",
+    "drowsiness",
+    "fits",
+    "seizure",
+    "seizures",
+    "convulsion",
+    "altered consciousness",
+    "altered sensorium",
+    "altered mental"
+   ]
+  }
  }
 });

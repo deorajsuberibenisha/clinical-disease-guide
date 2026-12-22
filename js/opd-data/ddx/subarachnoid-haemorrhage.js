@@ -30,7 +30,7 @@ OPD_DATA.add("ddx", {
     "role": "first-line",
     "dose": {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
-     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
     },
     "note": "For pain while arranging urgent transfer for a CT scan; keep the patient lying quietly. Hospitals give stronger pain relief, such as morphine (this guide's SAH chapter).",
     "link": "#/drug/paracetamol",
@@ -111,12 +111,50 @@ OPD_DATA.add("ddx", {
   "sources": ["guide", "murtagh-ch45"],
   "short": "Subarachnoid haemorrhage",
   "weights": {"headache": 2},
-  "signs": ["thunderclap", "worst headache", "worst ever", "worst of my life"],
+  "signs": [
+   "thunderclap",
+   "worst headache",
+   "worst ever",
+   "worst of my life",
+   "worst of life",
+   "sudden severe",
+   "severe sudden",
+   "sudden and severe",
+   "severe and sudden",
+   "suddenly severe",
+   "sudden onset severe",
+   "sudden headache",
+   "sudden onset headache",
+   "sudden onset of headache",
+   "headache of sudden onset",
+   "headache sudden"
+  ],
   "look": [
    {"sys": "cns", "text": "Neck stiffness, GCS, focal signs"},
    {"sys": "eyes", "text": "Drooping lid with a large pupil"}
   ],
   "first": [],
-  "avoid": "Aspirin and NSAIDs if the headache was sudden and severe"
+  "avoid": "Aspirin and NSAIDs if the headache was sudden and severe",
+  "act": {
+   "text": "Sudden severe headache: refer now for a CT head, within 6 hours if possible",
+   "words": [
+    "thunderclap",
+    "worst headache",
+    "worst ever",
+    "worst of my life",
+    "worst of life",
+    "sudden severe",
+    "severe sudden",
+    "sudden and severe",
+    "severe and sudden",
+    "suddenly severe",
+    "sudden onset severe",
+    "sudden headache",
+    "sudden onset headache",
+    "sudden onset of headache",
+    "headache of sudden onset",
+    "headache sudden"
+   ]
+  }
  }
 });

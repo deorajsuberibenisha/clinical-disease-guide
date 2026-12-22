@@ -33,6 +33,10 @@ OPD_DATA.add("ddx", {
    {"sys": "general", "text": "Drooling, stridor, sitting forward"}
   ],
   "first": [],
-  "avoid": "A spatula in the throat if drooling or stridor"
+  "avoid": "A spatula in the throat if drooling or stridor",
+  "act": {
+   "text": "Airway at risk: keep them sitting up with oxygen, do not look in the throat, transfer now",
+   "words": ["drooling", "stridor"]
+  }
  }
 });

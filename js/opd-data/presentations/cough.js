@@ -438,15 +438,23 @@ OPD_DATA.add("presentations", {
    {"id": "inhaled-object", "text": "Inhaled object: began with choking, stridor"}
   ],
   "course": [
-   {"from": 0, "to": 13, "text": "usually viral; it should settle within 2 weeks"},
-   {"from": 14, "to": 56, "text": "too long for a simple viral cough; think of TB"},
+   {
+    "from": 0,
+    "to": 13,
+    "text": "usually viral, and most settle within 2 weeks; with weight loss, night sweats or blood in the sputum, test for TB now"
+   },
+   {"from": 14, "to": 56, "text": "test for TB from 2 weeks, although a viral cough can last 3 to 4 weeks"},
    {
     "from": 57,
     "text": "exclude TB and lung cancer, then postnasal drip, asthma, reflux, COPD, an ACE inhibitor"
    }
   ],
   "do": [
-   {"from": 14, "text": "Chest X-ray, and sputum for TB (send it if it is not done here)"}
+   {
+    "from": 14,
+    "text": "Chest X-ray, and sputum for TB (send it if it is not done here)",
+    "notWith": "pulmonary-tb"
+   }
   ],
   "avoid": "Codeine and cough syrups (little benefit)"
  }

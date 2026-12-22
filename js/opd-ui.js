@@ -185,7 +185,7 @@
     // what was found on examination counts as a clue too; the ready-made normal sentences do not
     const findings = Object.keys(c.exam).filter(id => data.exam[id]).map(id => OPD.findingText(c.exam[id], data.exam[id].normal));
     const text = [c.cc, ...CLUE_FIELDS.map(k => c[k]), ...findings].filter(Boolean).join("\n");
-    const A = OPD.assemble(found, data, text);
+    const A = OPD.assemble(found, data, text, S.pt);
     const typed = Object.keys(c.exam).filter(id => String(c.exam[id] || "").trim());
     const any = !!String(c.cc || "").trim() || typed.length > 0 || Object.values(c.vitals).some(v => String(v || "").trim());
     // a differential that is ticked, or whose medicine is, stays on the left when the complaint no longer asks for it
@@ -201,11 +201,11 @@
     const data = S.o.data, written = Object.values(data.presentations).map(p => esc(p.title)).join(", ") || "none";
     if (V.child) return `<div class="opd-card opd-notice" data-opd-child-notice>Child presentations are not written yet. Use the disease chapters for children: <a href="#/az">Diseases A–Z</a>.</div>`;
     if (!V.found.length) return `<div class="opd-card opd-notice">${V.any ? "No approach is written for this yet; the examination and the note still work." : "Type a complaint to see the approach."} Written so far: ${written}.</div>`;
-    const b = OPD.buildBrief(V.A, V.found, data, { text: V.text, pt: S.pt, fac: S.fac.fac, size: S.fac.size });
+    const b = OPD.buildBrief(V.A, V.found, data, { text: V.text, pt: S.pt, fac: S.fac.fac, size: S.fac.size, pregnant: OPD.showPregnancyToggles(S.pt) && !!S.consult.pregnant });
     const danger = t => { const i = t.indexOf(": "); return `<li><b>${esc(t.slice(0, i))}</b>: ${esc(t.slice(i + 2))}</li>`; };
     const rows = BRIEF.filter(([k]) => b[k].length).map(([k, label]) => {
       const body = k === "miss" ? `<ul class="opd-miss">${b.miss.map(danger).join("")}</ul>${b.more.length ? `<details class="opd-more" data-opd-fold="missmore"><summary>${b.more.length} more</summary><ul class="opd-miss">${b.more.map(danger).join("")}</ul></details>` : ""}`
-        : `<ul class="${k === "course" ? "opd-lines" : "opd-inl"}">${b[k].map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+        : (k === "do" && b.act.length ? `<ul class="opd-lines opd-act" data-opd-act>${b.act.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "") + `<ul class="${k === "course" ? "opd-lines" : "opd-inl"}">${b[k].map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
       return `<div class="opd-brow" data-opd-brief="${k}"><dt>${label}</dt><dd>${body}</dd></div>`;
     }).join("");
     return `<div class="opd-card opd-brief"><h2>Approach</h2><dl>${rows}</dl>${fullApproach(S, V)}</div>`;

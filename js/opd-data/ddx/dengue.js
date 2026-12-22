@@ -31,7 +31,7 @@ OPD_DATA.add("ddx", {
     "role": "first-line",
     "dose": {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
-     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
     },
     "note": "Also the antipyretic for the other causes of fever here.",
     "link": "#/drug/paracetamol",
@@ -79,6 +79,28 @@ OPD_DATA.add("ddx", {
    {"test": "cbc", "when": null},
    {"test": "dengue-rapid", "when": null}
   ],
-  "avoid": "NSAIDs, aspirin and IM injections while dengue is possible"
+  "avoid": "NSAIDs, aspirin and IM injections while dengue is possible",
+  "act": {
+   "text": "If this is dengue, a warning sign is present: admit for IV fluids and close monitoring",
+   "words": [
+    "abdominal pain",
+    "persistent vomiting",
+    "repeated vomiting",
+    "vomiting repeatedly",
+    "bleeding gums",
+    "gum bleeding",
+    "nose bleed",
+    "nosebleed",
+    "epistaxis",
+    "vomiting blood",
+    "haematemesis",
+    "hematemesis",
+    "melaena",
+    "melena",
+    "restless",
+    "drowsy",
+    "drowsiness"
+   ]
+  }
  }
 });

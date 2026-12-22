@@ -78,7 +78,7 @@ OPD_DATA.add("ddx", {
     "role": "alternative",
     "dose": {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
-     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
     },
     "note": "1 g at the start of the attack, with metoclopramide. The choice in pregnancy (this guide's headache chapter).",
     "link": "#/drug/paracetamol",

@@ -98,6 +98,20 @@ OPD_DATA.add("ddx", {
    {"sys": "general", "text": "Weight loss, pallor"}
   ],
   "first": [],
-  "avoid": "Ciprofloxacin and levofloxacin while TB is possible"
+  "avoid": "Ciprofloxacin and levofloxacin while TB is possible",
+  "act": {
+   "text": "Test for TB now, however short the illness: sputum (Xpert), chest X-ray, HIV test",
+   "words": [
+    "haemoptysis",
+    "hemoptysis",
+    "blood in sputum",
+    "blood stained",
+    "coughing blood",
+    "night sweat",
+    "weight loss",
+    "lost weight",
+    "losing weight"
+   ]
+  }
  }
 });

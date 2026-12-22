@@ -92,6 +92,10 @@ OPD_DATA.add("ddx", {
    {"sys": "eyes", "text": "Red eye, hazy cornea, mid-sized pupil that reacts poorly"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "act": {
+   "text": "Acute glaucoma: acetazolamide and timolol drops if stocked, eye team today",
+   "words": ["haloes", "halos"]
+  }
  }
 });

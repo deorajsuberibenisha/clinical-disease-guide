@@ -31,7 +31,7 @@ OPD_DATA.add("ddx", {
     "role": "first-line",
     "dose": {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
-     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
     },
     "note": "For pain while arranging a CT scan. No lumbar puncture until a scan has excluded a mass: it can cause the brain to herniate (Murtagh; this guide's IIH chapter).",
     "link": "#/drug/paracetamol",
@@ -72,6 +72,10 @@ OPD_DATA.add("ddx", {
    {"sys": "cns", "text": "Weakness, unsteady walking"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "act": {
+   "text": "Refer for a CT head; no lumbar puncture before it",
+   "words": ["papilloedema", "papilledema", "worst on waking", "worse on waking"]
+  }
  }
 });

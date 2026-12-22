@@ -172,6 +172,11 @@ def check(root):
         for x in d.get("first") or []:
             if x.get("test") not in data["tests"]:
                 err(f"{w}: first tests: unknown test {x.get('test')}")
+        act = d.get("act")
+        if act is not None and not (act.get("text") and act.get("words")):
+            err(f"{w}: act needs text and words")
+        if d.get("fromAge") is not None and not number(d["fromAge"]):
+            err(f"{w}: fromAge is not a number")
         for e in d.get("exam") or []:
             if e not in data["exam"]:
                 err(f"{w}: unknown exam {e}")
@@ -225,6 +230,8 @@ def check(root):
         for r in p.get("do") or []:
             if not r.get("text"):
                 err(f"{w}: do lines need text")
+            if r.get("notWith") is not None and r["notWith"] not in data["ddx"]:
+                err(f"{w}: do line: unknown ddx {r['notWith']}")
         for e in p.get("extraExam") or []:
             if e not in data["exam"]:
                 err(f"{w}: unknown exam {e}")

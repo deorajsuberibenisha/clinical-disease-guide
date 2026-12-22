@@ -26,7 +26,7 @@ OPD_DATA.add("ddx", {
     "role": "first-line",
     "dose": {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
-     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
     },
     "note": "Rest, fluids and pain relief. No contact sport, archery or heavy lifting for a month and until the spleen is normal (this guide's glandular fever chapter). Steroids only for a threatened airway, very low platelets or haemolysis, on specialist advice. A monospot or EBV test, where a referral laboratory offers one, confirms the diagnosis.",
     "link": "#/drug/paracetamol",

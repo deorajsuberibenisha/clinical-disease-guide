@@ -18,7 +18,7 @@ OPD_DATA.add("ddx", {
     "role": "first-line",
     "dose": {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
-     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
     },
     "note": "With salt-water gargles (1 teaspoon of salt in a glass of warm water) 2 to 3 times a day and plenty of fluids (STG 2024). No antibiotic: it does not help a viral sore throat. Review in 2 to 3 days if not better.",
     "link": "#/drug/paracetamol",
