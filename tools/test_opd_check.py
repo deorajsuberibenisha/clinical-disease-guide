@@ -303,6 +303,35 @@ class OpdCheckTest(unittest.TestCase):
         med["NEWDRUG"]["f25"][0]["l"] = "BHU"
         self.assertOneError(self.write(), "each formulation needs i")
 
+    def test_sex_and_age_rule_of_a_differential(self):
+        x = self.fever()["ddx"][0]
+        x["people"] = [{"who": "m", "to": 44, "add": 1.4}, {"from": 70, "add": -1}]
+        self.assertEqual(self.write(), [])
+        for bad in ({"who": "m"}, {"add": 1}, {"who": "m", "from": 50, "to": 40, "add": 1}):
+            x["people"] = [bad]
+            self.assertOneError(self.write(), "people")
+        x["people"] = [{"who": "men", "add": 1}]
+        self.assertOneError(self.write(), "who is men")
+
+    def test_who_of_a_listed_differential_and_of_a_do_line(self):
+        self.fever()["ddx"][0]["who"] = "women"
+        self.assertOneError(self.write(), "who is women")
+        self.fever()["ddx"][0]["who"] = "f"
+        self.fever()["do"] = [{"text": "Look", "who": "women"}]
+        self.assertOneError(self.write(), "who is women")
+
+    def test_who_a_test_is_for(self):
+        self.data["js/opd-data/tests.js"][1]["scrub-igm"]["who"] = "women"
+        self.assertOneError(self.write(), "who is women")
+
+    def test_danger_line_for_some_sites(self):
+        self.fever()["danger"][0]["sites"] = ["nowhere"]
+        self.assertOneError(self.write(), "unknown site")
+
+    def test_words_that_open_a_complaint_alone(self):
+        self.fever()["alone"] = []
+        self.assertOneError(self.write(), "alone must be words")
+
     def test_first_test_words(self):
         self.scrub()["first"] = [{"test": "scrub-igm", "when": None, "needs": []}]
         self.assertOneError(self.write(), "needs")

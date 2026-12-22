@@ -189,7 +189,8 @@ OPD_DATA.add("tests", {
   "where": "HSS 2019, General services, row 10.3",
   "note": "A positive test with pain or bleeding is an ectopic pregnancy until an ultrasound shows a pregnancy in the womb.",
   "sources": ["hss2019", "guide"],
-  "short": "Pregnancy test"
+  "short": "Pregnancy test",
+  "who": "fertile"
  },
  "stool-re": {
   "name": "Stool routine examination (ova, cysts, blood, pus cells)",
@@ -318,5 +319,87 @@ OPD_DATA.add("tests", {
   "note": "At JDWNRH (this guide's coeliac chapter): check locally. Only counts while the patient still eats wheat or barley.",
   "sources": ["guide"],
   "short": "Coeliac blood test"
+ },
+ "urine-culture": {
+  "name": "Urine culture and sensitivity",
+  "levels": {"PHC": false, "THC": false, "H3": "selected", "H2": "selected", "H1": "selected", "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 5.1 (culture of all microbiological samples)",
+  "note": "Midstream sample, before the antibiotic. HSS 2019 says \"selected hospitals\" across the three district hospital sizes.",
+  "sources": ["hss2019", "stg2024"],
+  "short": "Urine culture"
+ },
+ "urine-afb": {
+  "name": "Urine for AFB (3 early-morning samples)",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 5.4",
+  "note": "Ask the TB programme about Xpert on the same sample: better than the smear.",
+  "sources": ["hss2019", "guide"],
+  "short": "Urine AFB on 3 mornings"
+ },
+ "vaginal-swab": {
+  "name": "High vaginal swab (trichomonas, Candida)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 5.5",
+  "note": "Do not wait for it to treat.",
+  "sources": ["hss2019", "stg2024"],
+  "short": "Vaginal swab",
+  "who": "f"
+ },
+ "syphilis": {
+  "name": "Syphilis test (RPR, TPHA or rapid test)",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 5.19",
+  "note": "HSS 2019 does not name it for a PHC; the rapid test may be stocked: check locally. Free.",
+  "sources": ["hss2019", "guide"],
+  "short": "Syphilis test"
+ },
+ "urethral-swab": {
+  "name": "Urethral swab, Gram stain",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "Check with your laboratory. Do not wait for it to treat.",
+  "sources": ["guide"],
+  "short": "Urethral swab"
+ },
+ "psa": {
+  "name": "PSA",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": false, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.21.3",
+  "note": "Not during a urine infection, prostatitis or retention: all of them raise it.",
+  "sources": ["hss2019", "guide"],
+  "short": "PSA",
+  "who": "m"
+ },
+ "hba1c": {
+  "name": "HbA1c",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, rows 2.4 and 2.5",
+  "note": "",
+  "sources": ["hss2019"],
+  "short": "HbA1c"
+ },
+ "ck": {
+  "name": "CK (creatine kinase)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": null},
+  "where": "HSS 2019, Clinical laboratory services, row 2.1",
+  "note": "The JDWNRH cell is blank in HSS 2019: check locally.",
+  "sources": ["hss2019"],
+  "short": "CK"
+ },
+ "aso": {
+  "name": "ASO titre",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": null},
+  "where": "HSS 2019, Clinical laboratory services, row 2.1",
+  "note": "The JDWNRH cell is blank in HSS 2019: check locally.",
+  "sources": ["hss2019"],
+  "short": "ASO titre"
+ },
+ "cystoscopy": {
+  "name": "Cystoscopy",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "At JDWNRH and the regional referral hospitals (this guide's haematuria chapter): check locally.",
+  "sources": ["guide"],
+  "short": "Cystoscopy"
  }
 });

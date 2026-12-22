@@ -101,7 +101,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "zoonoses2025", "guide", "murtagh-ch19"],
   "short": "Leptospirosis",
-  "weights": {"fever": 2, "headache": 1, "abdominal-pain": 1, "diarrhoea-vomiting": 0.4},
+  "weights": {"fever": 2, "headache": 1, "abdominal-pain": 1, "diarrhoea-vomiting": 0.4, "urine-symptoms": 0.2},
   "signs": [],
   "look": [
    {"sys": "eyes", "text": "Red eyes without discharge, jaundice"},
@@ -115,7 +115,11 @@ OPD_DATA.add("ddx", {
   "avoid": null,
   "act": {
    "text": "Jaundice or little urine with a fever: LFT, RFT and a malaria RDT, and refer",
-   "words": ["jaundice", "jaundiced", "icterus", "yellow eyes", "oliguria", "anuria", "little urine", "dark urine"]
+   "words": ["jaundice", "jaundiced", "icterus", "yellow eyes", "oliguria", "anuria", "little urine", "dark urine"],
+   "only": {
+    "complaints": ["fever", "headache", "abdominal-pain"],
+    "words": ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo", "chills", "rigors"]
+   }
   }
  }
 });

@@ -108,7 +108,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "An injection comes first: see those below that suit this patient. Admit or refer if vomiting, pregnant, or very ill.",
   "sources": ["stg2024", "guide"],
   "short": "Kidney infection",
-  "weights": {"abdominal-pain": 1.2, "fever": 2, "diarrhoea-vomiting": 0.6},
+  "weights": {"abdominal-pain": 1.2, "fever": 2, "diarrhoea-vomiting": 0.6, "urine-symptoms": 1.5},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Renal angle tenderness"}
@@ -116,6 +116,34 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "urine-re", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "act": {
+   "text": "Infection with possible sepsis: culture, IV fluids and IV antibiotic now (see Treatment), ultrasound for a blocked kidney, refer",
+   "words": ["urosepsis"],
+   "all": [
+    ["fever", "febrile", "rigors", "chills", "shivering"],
+    [
+     "confused",
+     "confusion",
+     "drowsy",
+     "drowsiness",
+     "hypotension",
+     "hypotensive",
+     "low bp",
+     "bp low",
+     "in shock",
+     "shock",
+     "collapse",
+     "collapsed",
+     "cold extremities",
+     "cold peripheries",
+     "fast breathing",
+     "tachypnoea"
+    ]
+   ],
+   "only": {
+    "complaints": ["urine-symptoms"]
+   }
+  }
  }
 });

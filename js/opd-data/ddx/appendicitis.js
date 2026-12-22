@@ -173,7 +173,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
   "short": "Appendicitis",
-  "weights": {"abdominal-pain": 2.4, "fever": 1, "diarrhoea-vomiting": 1.3},
+  "weights": {"abdominal-pain": 2.4, "fever": 1, "diarrhoea-vomiting": 1.3, "urine-symptoms": 0.2},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Tender with guarding at McBurney point; Rovsing sign"}

@@ -157,6 +157,7 @@ def check(root):
     for tid, t in data["tests"].items():
         if not t.get("short"):
             err(f"tests/{tid}: no short name")
+        who(f"tests/{tid}", t)
         lv = t.get("levels")
         ok_shape = lv is None or (isinstance(lv, dict) and sorted(lv) == sorted(HSS_LEVELS)
                                   and all(v in (True, False, "selected", None) for v in lv.values()))
@@ -256,6 +257,12 @@ def check(root):
                 err(f"{w}: unknown ddx {x.get('id')}")
             elif (data["ddx"][x["id"]].get("weights") or {}).get(pid, 2) <= 0:
                 err(f"{w} lists {x['id']}, whose weight for it is 0 or less")
+            who(f"{w}: {x.get('id')}", x)
+            for r in x.get("people") or []:
+                who(f"{w}: {x.get('id')}", r)
+                ages = r.get("from") is not None or r.get("to") is not None
+                if not number(r.get("add")) or not (ages or r.get("who")) or (ages and not day_range(r)):
+                    err(f"{w}: people rule of {x.get('id')} needs who and/or from and to (years), and add")
             for r in x.get("days") or []:
                 if not day_range(r) or not number(r.get("add")):
                     err(f"{w}: day rule of {x.get('id')} needs from and/or to (days), and add")
@@ -289,6 +296,8 @@ def check(root):
         ask = p.get("sitesAsk")
         if ask is not None and not (p.get("sites") and ask.get("label") and ask.get("aria")):
             err(f"{w}: sitesAsk needs sites, a label and an aria text")
+        if p.get("alone") is not None and not words(p["alone"]):
+            err(f"{w}: alone must be words")
         if p.get("notSites") is not None and not words(p["notSites"]):
             err(f"{w}: notSites must be words")
         for x in p.get("pinned") or []:
@@ -302,6 +311,8 @@ def check(root):
                 err(f"{wd}: unknown ddx {x['ddx']}")
             if x.get("ddx") is not None and x["ddx"] in data["ddx"] and x["ddx"] not in listed:
                 err(f"{wd}: {x['ddx']} is not a differential of {pid}, so it would never show")
+            if not set(x.get("sites") or []) <= set(site_ids):
+                err(f"{wd}: unknown site")
             who(wd, x)
             if not re.match(r"[^:]+: \S", x.get("text") or ""):
                 err(f'{wd}: text must read "Name: signs"')
@@ -320,6 +331,7 @@ def check(root):
                 err(f"{w}: do line: unknown site")
             if r.get("words") is not None and not words(r["words"]):
                 err(f"{w}: do line: words must be words")
+            who(f"{w} do line", r)
             if r.get("named") and not r.get("sites"):
                 err(f"{w}: do line: named needs sites")
         for r in p.get("testsFrom") or []:

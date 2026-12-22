@@ -175,5 +175,13 @@ OPD_DATA.add("exam", {
   "normal": "Eyes not sunken, mouth moist, skin pinch goes back at once, warm hands, no fall in BP on standing",
   "placeholder": "e.g. eyes sunken, mouth dry, skin pinch slow, BP 100/60 lying and 80/50 standing",
   "system": "general"
+ },
+ "penis": {
+  "label": "Penis",
+  "order": 63.5,
+  "who": "m",
+  "normal": "No discharge, sores or redness; foreskin goes back easily; opening not narrow",
+  "placeholder": "e.g. thick yellow discharge on milking the urethra; two shallow ulcers; tight foreskin",
+  "system": "abdomen"
  }
 });

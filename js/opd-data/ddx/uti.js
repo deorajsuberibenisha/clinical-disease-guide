@@ -95,8 +95,17 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Nitrofurantoin is stocked from DH. Give one of the others here if it suits this patient, and review in 2 days, because resistance is common. Pregnant, or none suits: refer.",
   "sources": ["stg2024", "guide"],
   "short": "Bladder infection (UTI)",
-  "weights": {"abdominal-pain": 2, "fever": 0},
-  "signs": [],
+  "weights": {"abdominal-pain": 2, "fever": 0, "urine-symptoms": 2.8},
+  "signs": [
+   "uti",
+   "utis",
+   "recurrent uti",
+   "urinary tract infection",
+   "urinary infection",
+   "urine infection",
+   "bladder infection",
+   "cystitis"
+  ],
   "look": [
    {"sys": "abdomen", "text": "Tender above the pubis, loins not tender"}
   ],

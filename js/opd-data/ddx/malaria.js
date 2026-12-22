@@ -140,7 +140,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["malaria2024", "neml2025", "murtagh-ch128"],
   "short": "Malaria",
-  "weights": {"fever": 2, "headache": 1, "abdominal-pain": 0.5, "diarrhoea-vomiting": 0.9},
+  "weights": {"fever": 2, "headache": 1, "abdominal-pain": 0.5, "diarrhoea-vomiting": 0.9, "urine-symptoms": 0.2},
   "signs": [],
   "look": [
    {"sys": "general", "text": "Pallor"},

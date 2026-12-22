@@ -103,7 +103,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
   "short": "Hepatitis",
-  "weights": {"abdominal-pain": 1.2, "fever": 1, "diarrhoea-vomiting": 1},
+  "weights": {"abdominal-pain": 1.2, "fever": 1, "diarrhoea-vomiting": 1, "urine-symptoms": 0.2},
   "signs": [],
   "look": [
    {"sys": "eyes", "text": "Jaundice"},

@@ -65,7 +65,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "The treatment is surgery, within 6 hours if possible. Treat the pain and send them now.",
   "sources": ["guide", "murtagh-ch24"],
   "short": "Testicular torsion",
-  "weights": {"abdominal-pain": 0.6},
+  "weights": {"abdominal-pain": 0.6, "urine-symptoms": 0.3},
   "signs": [
    "testicular pain",
    "testis pain",

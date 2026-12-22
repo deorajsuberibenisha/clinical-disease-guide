@@ -56,7 +56,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025", "murtagh-ch24"],
   "short": "Constipation",
-  "weights": {"abdominal-pain": 1.6, "fever": -1, "diarrhoea-vomiting": 0.3},
+  "weights": {"abdominal-pain": 1.6, "fever": -1, "diarrhoea-vomiting": 0.3, "urine-symptoms": 0.2},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Hard stool on the left or in the rectum"}

@@ -107,7 +107,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch94"],
   "short": "Ectopic pregnancy",
-  "weights": {"abdominal-pain": 1.4, "diarrhoea-vomiting": 0.5},
+  "weights": {"abdominal-pain": 1.4, "diarrhoea-vomiting": 0.5, "urine-symptoms": 0.4},
   "signs": [
    "missed period",
    "missed periods",

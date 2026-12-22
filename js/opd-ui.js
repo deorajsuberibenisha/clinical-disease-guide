@@ -280,8 +280,8 @@
 
   /* tests of the differentials shown, plus those of any other differential ticked and any test already ticked */
   function testList(S, V) {
-    const c = S.consult, all = OPD.testRows(V.ddx, S.o.data, S.fac.fac, S.fac.size, Object.keys(c.ix));
-    const near = new Set(OPD.testRows(V.ddx.filter(d => V.split.top.includes(d) || c.dx[d.id]), S.o.data, S.fac.fac, S.fac.size).map(r => r.id));
+    const c = S.consult, all = OPD.testRows(V.ddx, S.o.data, S.fac.fac, S.fac.size, Object.keys(c.ix), S.pt);
+    const near = new Set(OPD.testRows(V.ddx.filter(d => V.split.top.includes(d) || c.dx[d.id]), S.o.data, S.fac.fac, S.fac.size, null, S.pt).map(r => r.id));
     return all.filter(r => near.has(r.id) || c.ix[r.id]);
   }
 

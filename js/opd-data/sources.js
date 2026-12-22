@@ -62,5 +62,18 @@ OPD_DATA.add("sources", {
  "msf-shigellosis": {
   "cite": "Médecins Sans Frontières. Clinical guidelines: Shigellosis.",
   "url": "https://medicalguidelines.msf.org/en/viewport/CG/english/shigellosis-16689596.html"
+ },
+ "murtagh-ch16": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 16: Urinary tract infection."},
+ "murtagh-ch64": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 64: Urinary disorders."},
+ "murtagh-ch102": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 102: Scrotal pain."},
+ "murtagh-ch105": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 105: Disorders of the prostate."
+ },
+ "murtagh-ch108": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 108: Sexually transmitted infections."
+ },
+ "cdc-sti2021": {
+  "cite": "Centers for Disease Control and Prevention. Sexually Transmitted Infections Treatment Guidelines, 2021: Epididymitis.",
+  "url": "https://www.cdc.gov/std/treatment-guidelines/epididymitis.htm"
  }
 });

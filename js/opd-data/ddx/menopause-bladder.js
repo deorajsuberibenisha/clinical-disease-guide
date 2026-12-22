@@ -1,0 +1,33 @@
+OPD_DATA.add("ddx", {
+ "menopause-bladder": {
+  "name": "Dryness after the menopause",
+  "page": "menopause-adult",
+  "ask": [
+   "Have the periods stopped? Hot flushes?",
+   "Dry, sore, or pain on sex, with burning and frequency?",
+   "Bladder infections that keep coming back?",
+   "Any bleeding after the menopause? Refer: cancer has to be excluded."
+  ],
+  "exam": ["general", "abdomen", "pelvic"],
+  "tests": [
+   {"test": "urine-re", "supports": "Clean urine points here", "against": "Infection is common with it"},
+   {"test": "rbs", "supports": "Diabetes", "against": ""},
+   {"test": "ultrasound-abdomen", "supports": "If there was bleeding", "against": ""}
+  ],
+  "treatment": [],
+  "noFirstLineVerdict": "A water-based lubricant, and no soap. Hormone treatment put into the vagina works best; it is not on the NEML 2025, so ask a gynaecologist.",
+  "sources": ["guide", "murtagh-ch64"],
+  "short": "Dryness after the menopause",
+  "weights": {"urine-symptoms": 1, "fever": -1},
+  "signs": [],
+  "look": [
+   {"sys": "abdomen", "text": "Vagina pale and dry; any bleeding"}
+  ],
+  "first": [
+   {"test": "urine-re", "when": null}
+  ],
+  "avoid": null,
+  "fromAge": 45,
+  "who": "f"
+ }
+});

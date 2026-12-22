@@ -4,6 +4,8 @@ Edge or Chrome browser. No Node or other installs are needed.
 
 Usage (from the repository root):
   python -I tools/opd-run-tests.py                       run tools/opd-tests.html
+  python -I tools/opd-run-tests.py "tools/opd-tests.html#1of3"
+                                                         run every third test (run 1of3, 2of3 and 3of3 together)
   python -I tools/opd-run-tests.py index.html#/opd data-opd-root
                                                          pass if the rendered page contains the text
 
