@@ -7,7 +7,8 @@ Prints each problem, then "opd-check: OK" or "opd-check: <n> problem(s)". Exit 0
 Every content file is exactly one statement:  OPD_DATA.add("<category>", <strict JSON>);
 (double quotes, no comments, no trailing commas). Checks:
  1. every file parses, with a known category and no duplicate ids;
- 2. every medicine is in NEML 2025 (js/formulary.js), with its formulation spelled exactly as listed;
+ 2. every medicine is in NEML 2025 (js/formulary.js, or js/opd-data/medicines.js for what that list lacks), with its
+    formulation spelled exactly as listed;
  3. every chapter link ("page") is a registered page in js/pages/;
  4. every exam line, test, differential and allergy class referred to exists;
  5. every clinical item has sources, and every source id is in sources.js;
@@ -22,8 +23,10 @@ import pathlib
 import re
 import sys
 
-CATEGORIES = ["sources", "tests", "exam", "allergyClasses", "alerts", "ddx", "presentations"]
+CATEGORIES = ["sources", "tests", "exam", "allergyClasses", "alerts", "medicines", "ddx", "presentations"]
 ROLES = ["first-line", "alternative", "severe", "avoid"]
+MED_LEVELS = ["PHC", "DH", "RRH", "NRH"]
+PATIENTS = [None, "f", "fertile", "m"]          # who a differential, danger or exam line is for
 HSS_LEVELS = ["PHC", "THC", "H3", "H2", "H1", "RRH", "NRH"]
 # Drug classes that need no allergy class of their own (nobody is "allergic to ORS").
 OPD_FREE_CLASSES = ["tetracycline", "antimalarial", "analgesic", "ors", "fluoroquinolone", "macrolide"]
@@ -130,6 +133,26 @@ def check(root):
         a, b = x.get("from"), x.get("to")
         return (a is not None or b is not None) and all(v is None or number(v) for v in (a, b)) and (a is None or b is None or a <= b)
 
+    def who(where, x):
+        if x.get("who") not in PATIENTS:
+            err(f"{where}: who is {x['who']}, not one of f, fertile, m")
+
+    def words(v):
+        return isinstance(v, list) and bool(v) and all(isinstance(x, str) and x.strip() for x in v)
+
+    # medicines this tab adds to the drug list: the same shape as a row of js/formulary.js
+    for mid, m in data["medicines"].items():
+        w = f"medicines/{mid}"
+        sources(w, m)
+        if m.get("k") != mid or not m.get("n"):
+            err(f"{w}: k must repeat the id, and n must be the name")
+        for f in m.get("f25") or [{}]:
+            if not f.get("i") or not f.get("l") or not all(x in MED_LEVELS for x in f["l"].split("/")):
+                err(f"{w}: each formulation needs i, and l made of {'/'.join(MED_LEVELS)}")
+        if mid in formulary:
+            err(f"{w}: now in js/formulary.js, so delete it here")
+        formulary.setdefault(mid, m)
+
     # tests
     for tid, t in data["tests"].items():
         if not t.get("short"):
@@ -144,6 +167,7 @@ def check(root):
     for eid, e in data["exam"].items():
         if e.get("system") not in EXAM_SYSTEMS:
             err(f"exam/{eid}: unknown system {e.get('system')}")
+        who(f"exam/{eid}", e)
 
     for cid, c in data["allergyClasses"].items():
         sources(f"allergyClasses/{cid}", c)
@@ -172,9 +196,20 @@ def check(root):
         for x in d.get("first") or []:
             if x.get("test") not in data["tests"]:
                 err(f"{w}: first tests: unknown test {x.get('test')}")
+            if x.get("needs") is not None and not words(x["needs"]):
+                err(f"{w}: first tests: needs must be the words that call for {x.get('test')}")
         act = d.get("act")
         if act is not None and not (act.get("text") and act.get("words")):
             err(f"{w}: act needs text and words")
+        if act is not None and act.get("all") is not None and not (isinstance(act["all"], list) and len(act["all"]) > 1 and all(words(x) for x in act["all"])):
+            err(f"{w}: act.all needs two or more lists of words")
+        if act is not None and act.get("sex") not in (None, "f", "m"):
+            err(f"{w}: act.sex must be f or m")
+        who(w, d)
+        if d.get("ageUp") is not None and not (number(d["ageUp"].get("from")) and number(d["ageUp"].get("add"))):
+            err(f"{w}: ageUp needs from and add")
+        if d.get("test") is not None and not words(d["test"]):
+            err(f"{w}: test needs the names a result is written under")
         if d.get("fromAge") is not None and not number(d["fromAge"]):
             err(f"{w}: fromAge is not a number")
         for e in d.get("exam") or []:
@@ -216,12 +251,43 @@ def check(root):
             for r in x.get("days") or []:
                 if not day_range(r) or not number(r.get("add")):
                     err(f"{w}: day rule of {x.get('id')} needs from and/or to (days), and add")
+        listed = {x.get("id") for x in p.get("ddx") or []}
+        site_ids = [s.get("id") for s in p.get("sites") or []]
+        if len(set(site_ids)) != len(site_ids):
+            err(f"{w}: two sites with one id")
+        for s in p.get("sites") or []:
+            ws = f"{w} site {s.get('id')}"
+            if not s.get("label") or not words(s.get("words")):
+                err(f"{ws}: needs a label and words")
+            if s.get("ccWords") is not None and not words(s["ccWords"]):
+                err(f"{ws}: ccWords must be words")
+            if not s.get("buttons") or not all(b.get("label") and b.get("text") for b in s["buttons"]):
+                err(f"{ws}: needs buttons with a label and a text")
+            ids = [x.get("id") for x in s.get("ddx") or []]
+            for x in s.get("ddx") or []:
+                if x.get("id") not in listed:
+                    err(f"{ws}: {x.get('id')} is not a differential of {pid}")
+                if not number(x.get("weight")) or x["weight"] <= 0:
+                    err(f"{ws}: {x.get('id')} needs a weight above 0")
+            if not ids or len(set(ids)) != len(ids):
+                err(f"{ws}: needs differentials, each once")
+        if p.get("sites"):
+            for i in sorted(listed - {x.get("id") for s in p["sites"] for x in s.get("ddx") or []}):
+                err(f"{w}: {i} is at none of the sites")
+        if p.get("notSites") is not None and not words(p["notSites"]):
+            err(f"{w}: notSites must be words")
+        for x in p.get("pinned") or []:
+            if x.get("id") not in listed or not number(x.get("top")) or not set(x.get("sites") or [""]) <= set(site_ids):
+                err(f"{w}: pinned needs a listed differential, top and known sites")
         if not p.get("danger"):
             err(f"{w}: no danger list (Don't miss)")
         for x in p.get("danger") or []:
             wd = f"{w} danger {x.get('id')}"
             if x.get("ddx") is not None and x["ddx"] not in data["ddx"]:
                 err(f"{wd}: unknown ddx {x['ddx']}")
+            if x.get("ddx") is not None and x["ddx"] in data["ddx"] and x["ddx"] not in listed:
+                err(f"{wd}: {x['ddx']} is not a differential of {pid}, so it would never show")
+            who(wd, x)
             if not re.match(r"[^:]+: \S", x.get("text") or ""):
                 err(f'{wd}: text must read "Name: signs"')
         for r in p.get("course") or []:
@@ -230,6 +296,10 @@ def check(root):
         for r in p.get("do") or []:
             if not r.get("text"):
                 err(f"{w}: do lines need text")
+            if r.get("test") is not None and (r["test"] not in data["tests"] or not r.get("away")):
+                err(f"{w}: do line with a test needs a known test, and away (what to do where it is not done)")
+            if not set(r.get("sites") or []) <= set(site_ids):
+                err(f"{w}: do line: unknown site")
             if r.get("notWith") is not None and r["notWith"] not in data["ddx"]:
                 err(f"{w}: do line: unknown ddx {r['notWith']}")
         for e in p.get("extraExam") or []:

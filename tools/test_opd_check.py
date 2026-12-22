@@ -192,5 +192,78 @@ class OpdCheckTest(unittest.TestCase):
         self.assertOneError(errors, "course")
 
 
+
+    # ---- where it hurts, who it is for, medicines added by this tab
+    def fever(self):
+        return self.data["js/opd-data/presentations/fever.js"][1]["fever"]
+
+    def scrub(self):
+        return self.data["js/opd-data/ddx/scrub.js"][1]["scrub"]
+
+    def site(self, **more):
+        return dict({"id": "a", "label": "A", "words": ["left arm"], "buttons": [{"label": "A", "text": "left arm"}], "ddx": [{"id": "scrub", "weight": 1}]}, **more)
+
+    def test_sites_accepted(self):
+        self.fever().update(sites=[self.site()], notSites=["left armpit"], pinned=[{"id": "scrub", "top": 4, "sites": ["a"]}])
+        self.assertEqual(self.write(), [])
+
+    def test_site_differential_must_be_listed(self):
+        self.fever()["sites"] = [self.site(ddx=[{"id": "scrub", "weight": 1}, {"id": "other", "weight": 1}])]
+        self.assertOneError(self.write(), "other is not a differential of fever")
+
+    def test_site_weight_above_zero(self):
+        self.fever()["sites"] = [self.site(ddx=[{"id": "scrub", "weight": 0}])]
+        self.assertOneError(self.write(), "needs a weight above 0")
+
+    def test_site_needs_words_and_buttons(self):
+        self.fever()["sites"] = [self.site(words=[])]
+        self.assertOneError(self.write(), "needs a label and words")
+        self.fever()["sites"] = [self.site(buttons=[])]
+        self.assertOneError(self.write(), "needs buttons")
+
+    def test_two_sites_with_one_id(self):
+        self.fever()["sites"] = [self.site(), self.site()]
+        self.assertOneError(self.write(), "two sites with one id")
+
+    def test_pinned_needs_a_known_site(self):
+        self.fever().update(sites=[self.site()], pinned=[{"id": "scrub", "top": 4, "sites": ["b"]}])
+        self.assertOneError(self.write(), "pinned needs")
+
+    def test_who_is_known(self):
+        self.scrub()["who"] = "women"
+        self.assertOneError(self.write(), "who is women")
+
+    def test_act_all_needs_two_lists(self):
+        self.scrub()["act"] = {"text": "Refer", "words": ["eschar"], "all": [["fever"]]}
+        self.assertOneError(self.write(), "act.all needs two or more")
+
+    def test_age_rule_shape(self):
+        self.scrub()["ageUp"] = {"from": 40}
+        self.assertOneError(self.write(), "ageUp needs from and add")
+
+    def test_do_line_with_a_test_says_what_to_do_without_it(self):
+        self.fever()["do"] = [{"text": "Scrub IgM", "test": "scrub-igm"}]
+        self.assertOneError(self.write(), "and away")
+
+    def test_danger_must_belong_to_the_complaint(self):
+        self.data["js/opd-data/ddx/other.js"] = ("ddx", {"other": dict(copy.deepcopy(self.scrub()), name="Other", weights={"fever": 1})})
+        self.fever()["danger"] = [{"id": "x", "text": "Other: signs", "ddx": "other"}]
+        self.assertOneError(self.write(), "other is not a differential of fever")
+
+    def test_added_medicine_counts_as_listed_and_needs_levels(self):
+        med = {"NEWDRUG": {"k": "NEWDRUG", "n": "NEWDRUG", "f25": [{"i": "Newdrug 5mg tablet", "l": "NRH/RRH/DH/PHC"}], "sources": ["s1"]}}
+        self.data["js/opd-data/medicines.js"] = ("medicines", med)
+        o = copy.deepcopy(self.scrub()["treatment"][0])
+        o.update(formulary="NEWDRUG", formulation="Newdrug 5mg tablet")
+        self.scrub()["treatment"].append(o)
+        self.assertEqual(self.write(), [])
+        med["NEWDRUG"]["f25"][0]["l"] = "BHU"
+        self.assertOneError(self.write(), "each formulation needs i")
+
+    def test_first_test_words(self):
+        self.scrub()["first"] = [{"test": "scrub-igm", "when": None, "needs": []}]
+        self.assertOneError(self.write(), "needs")
+
+
 if __name__ == "__main__":
     unittest.main()

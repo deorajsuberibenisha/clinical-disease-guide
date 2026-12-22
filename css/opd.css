@@ -52,6 +52,9 @@
 .opd textarea::placeholder,.opd-in::placeholder{color:var(--muted);opacity:.85}
 .opd-found{display:flex;flex-wrap:wrap;gap:6px}
 .opd-found:empty{display:none}
+.opd-sites{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.opd-sites[hidden]{display:none}
+.opd-sites button{padding-left:7px;padding-right:7px;white-space:nowrap}
 .opd-pills{display:flex;flex-wrap:wrap;gap:6px}
 .opd-pill{border:1px solid var(--line);background:var(--panel2);color:var(--ink2);border-radius:999px;padding:5px 12px;font:600 13px var(--ui);cursor:pointer;min-height:34px}
 .opd-pill[aria-expanded="true"]{border-color:var(--accent);color:var(--accent);background:var(--panel)}

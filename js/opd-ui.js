@@ -72,7 +72,8 @@
       <section class="opd-sec" id="opd-history"><div class="opd-card"><h2>History</h2>
         <div class="opd-field"><label class="opd-fl" for="opd-cc">Chief complaints</label>
           <textarea id="opd-cc" rows="1" data-opd-cc placeholder="Type it your way, e.g. fever x5d cough 2 days"></textarea>
-          <div class="opd-found" data-opd-found aria-live="polite"></div></div>
+          <div class="opd-found" data-opd-found aria-live="polite"></div>
+          <div class="opd-sites" data-opd-sites role="group" aria-label="Where is the pain?" hidden></div></div>
         <div class="opd-pills" role="group" aria-label="More history">${OPD.HISTORY_FIELDS.map(pill).join("")}</div>
         ${OPD.HISTORY_FIELDS.map(fieldBlock).join("")}
       </div></section>
@@ -145,11 +146,23 @@
 
   function paintFound(S, V) {
     const el = S.root.querySelector("[data-opd-found]"), chip = (cls, html) => `<span class="opd-chip opd-chip-${cls}">${html}</span>`;
-    const parts = V.parsed.found.map(f => chip("ok", esc((f.status === "covered" ? "Covered under " : "") + f.title + (f.days != null ? " · " + OPD.daysLabel(f.days) : ""))));
+    const parts = V.parsed.found.map(f => chip("ok", esc((f.status === "covered" ? "Covered under " : "") + f.title + (f.sites && f.sites.length ? " · " + siteNames(S.o.data.presentations[f.id], f.sites) : "") + (f.days != null ? " · " + OPD.daysLabel(f.days) : ""))));
     if (V.parsed.planned.length) parts.push(chip("no", esc("Not written yet: " + V.parsed.planned.join(", "))));
     if (!parts.length && String(S.consult.cc || "").trim().length > 2) parts.push(chip("no", `Not recognised · <a href="#/az">search Diseases A–Z</a>`));
     const html = parts.join("");
     if (S.found !== html) { S.found = html; el.innerHTML = html; }
+    paintSites(S, V);
+  }
+
+  const siteNames = (p, ids) => p.sites.filter(s => ids.includes(s.id)).map(s => s.label.toLowerCase()).join(", ");
+  // one line of buttons, only while the complaint needs a site and none is written
+  function paintSites(S, V) {
+    const el = S.root.querySelector("[data-opd-sites]"), f = V.found.find(x => x.sites && !x.sites.length), on = f ? f.id : "";
+    if (el.dataset.for === on) return;
+    el.dataset.for = on;
+    el.hidden = !f;
+    el.innerHTML = f ? `<b class="opd-label">Where?</b>${S.o.data.presentations[f.id].sites.flatMap(s => s.buttons).map(b =>
+      `<button type="button" class="opd-toggle" data-opd-site="${esc(b.text)}">${esc(b.label)}</button>`).join("")}` : "";
   }
 
   /* ---------- sections ---------- */
@@ -182,18 +195,18 @@
 
   function viewOf(S) {
     const data = S.o.data, c = S.consult, child = OPD.isChild(S.pt);
-    const parsed = OPD.parseComplaints(c.cc, data.presentations), found = child ? [] : parsed.found;
     // what was found on examination counts as a clue too; the ready-made normal sentences do not
-    const findings = Object.keys(c.exam).filter(id => data.exam[id]).map(id => OPD.findingText(c.exam[id], data.exam[id].normal));
+    const found1 = id => OPD.findingText(c.exam[id], data.exam[id].normal), lines = Object.keys(c.exam).filter(id => data.exam[id]), findings = lines.map(found1);
+    const parsed = OPD.readComplaints(c.cc, [c.hpi, ...lines.filter(id => data.exam[id].system === "abdomen").map(found1)].filter(Boolean).join("\n"), data), found = child ? [] : parsed.found;
     const text = [c.cc, ...CLUE_FIELDS.map(k => c[k]), ...findings].filter(Boolean).join("\n");
-    const A = OPD.assemble(found, data, text, S.pt);
+    const A = OPD.assemble(found, data, text, S.pt, { pregnant: OPD.showPregnancyToggles(S.pt) && !!c.pregnant });
     const typed = Object.keys(c.exam).filter(id => String(c.exam[id] || "").trim());
     const any = !!String(c.cc || "").trim() || typed.length > 0 || Object.values(c.vitals).some(v => String(v || "").trim());
     // a differential that is ticked, or whose medicine is, stays on the left when the complaint no longer asks for it
     const asked = new Set([...Object.keys(c.dx), ...Object.keys(c.rx).map(k => k.slice(0, k.lastIndexOf(":")))].filter(id => data.ddx[id] && !A.ddx.some(d => d.id === id)));
     const extra = [...asked].map(id => ({ id, name: data.ddx[id].name, short: data.ddx[id].short || data.ddx[id].name, page: data.ddx[id].page || null, tag: "", clues: [], extra: true }));
     const split = OPD.splitDdx(A.ddx);
-    return { parsed, found, A, text, child, any, ddx: [...A.ddx, ...extra], split: { top: [...split.top, ...extra], more: split.more }, exam: any ? OPD.examPlan(A, found, data, typed) : [] };
+    return { parsed, found, A, text, child, any, ddx: [...A.ddx, ...extra], split: { top: [...split.top, ...extra], more: split.more }, exam: any ? OPD.examPlan(A, found, data, typed, S.pt) : [] };
   }
 
   const BRIEF = [["course", "Time course"], ["likely", "Likely"], ["miss", "Don't miss"], ["ask", "Ask"], ["look", "Look for"], ["do", "Do"], ["avoid", "Avoid"]];
@@ -506,6 +519,13 @@
       paintTop(S);
       if (S.open[k]) { const f = S.root.querySelector(`[data-opd-field="${k}"]`); grow(f); f.focus(); }
       return;
+    } else if (d.opdSite) {
+      const box = S.root.querySelector("[data-opd-cc]");
+      c.cc = box.value = OPD.addSite(c.cc, d.opdSite, S.o.data);
+      grow(box);
+      save(S);
+      box.focus({ preventScroll: true });          // the button just pressed is gone
+      box.setSelectionRange(box.value.length, box.value.length);
     } else if (d.opdNormal) {
       const line = S.o.data.exam[d.opdNormal];
       if (!line) return;
