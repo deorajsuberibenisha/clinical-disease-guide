@@ -628,7 +628,7 @@ test("ui: four complaints: at most 8 names and the lit dangers show, the rest ar
 
 /* ---------- abdominal pain: where it hurts steers the list ---------- */
 const AP = D.presentations["abdominal-pain"] || { sites: [], ddx: [], danger: [] };
-const pain = (cc, more = "", o = {}) => { const f = OPD.readComplaints(cc, more, D).found, text = cc + "\n" + more, A = OPD.assemble(f, D, text, o.pt || null, { pregnant: o.pregnant });
+const pain = (cc, more = "", o = {}) => { const f = OPD.readComplaints(cc, more, D, o.pt || null).found, text = cc + "\n" + more, A = OPD.assemble(f, D, text, o.pt || null, { pregnant: o.pregnant });
   return { f, A, ids: A.ddx.map(d => d.id), at: id => A.ddx.findIndex(d => d.id === id), sites: (f.find(x => x.id === "abdominal-pain") || {}).sites || null,
     b: OPD.buildBrief(A, f, D, { text, pt: o.pt || null, fac: o.fac || "DH", size: o.size || "20", pregnant: o.pregnant }) }; };
 const F30 = { ageY: 30, ageM: 360, sex: "f" }, M30 = { ageY: 30, ageM: 360, sex: "m" }, M60 = { ageY: 60, ageM: 720, sex: "m" }, F60 = { ageY: 60, ageM: 720, sex: "f" };
@@ -1364,6 +1364,12 @@ test("discharge: the emergency pill up to 120 hours, and pain of weeks is still 
   ["3 days", "2 weeks", "2 months"].forEach(d => ok(/PID/.test(c("vaginal discharge (pain low down) " + d)), d)); ok(/thrush/.test(c("vulval itching 3 weeks")) && !/comes back/.test(c("vulval itching 3 weeks"))); });
 test("discharge: loose words light no clue", () => { const lit = (x, id) => { const d = vag("vulval itching 1 week", x, { pt: F48 }).A.ddx.find(y => y.id === id), n = vag("vulval itching 1 week", "", { pt: F48 }).A.ddx.find(y => y.id === id); return (d ? d.score : -9) > (n ? n.score : -9); };
   eq([lit("constant itching", "vaginal-fistula"), lit("hot flushes", "bartholin"), lit("thin built", "bacterial-vaginosis"), lit("uses pads for bleeding", "contact-dermatitis")], [false, false, false, false]); });
+
+test("discharge: bleeding after the menopause, the way it is written", () => { const w = a => ({ ageY: a, ageM: a * 12, sex: "f" }), r = (cc, a, x = "") => { const v = vag(cc, x, { pt: w(a) }); return [v.sites, v.f.map(y => y.id), v.A.ddx[0] && v.A.ddx[0].id, (v.b.urgent || []).concat(v.b.act || []).length, v]; };
+  ["bleeding PV x2d", "vaginal bleeding", "PV spotting on and off", "bleeding from private part", "bleeding per vaginum x1 week"].forEach(t => { const v = r(t, 63); ok(v[0] && v[0].includes("menopause") && v[2] === "cervix-womb-cancer", t + " " + v.slice(0, 3)); eq(r(t, 34)[1], [], t + " at 34"); });
+  ["menopause 5 years ago, bleeding PV x3d", "bleeding PV, menopause 2 years back", "attained menopause, now spotting PV"].forEach(t => { const v = r(t, 52); ok(v[0] && v[0].includes("menopause") && v[2] === "cervix-womb-cancer", t + " " + v.slice(0, 3)); ok(/biopsy and ultrasound within 2 weeks/.test(JSON.stringify(v[4].b)), "red line: " + t); });
+  ok((r("bleeding PV x2d", 52, "menopause 3 years ago")[0] || []).includes("menopause")); eq(r("bleeding PV, not attained menopause", 50)[1], []); eq(r("bleeding PV", 50)[1], []);
+  eq(r("vaginal bleeding after sex", 34)[0], ["blood"]); eq(OPD.readComplaints("bleeding PV", "", D, { ageY: 63, ageM: 756, sex: "m" }).found, []); eq(OPD.readComplaints("bleeding PV", "", D).found, []); });
 
 /* ---------- runner ---------- */
 addEventListener("DOMContentLoaded", async () => {

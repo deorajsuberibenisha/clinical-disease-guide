@@ -362,6 +362,7 @@
       const own = wordsOf(p.title);   // "fever with headache" names two complaints: it must not swallow the second
       (p.alsoCovers || []).filter(t => { const w = wordsOf(t); return !own.every(x => w.includes(x)); })
         .forEach(t => add(t, { id, title: p.title, status: "covered" }));
+      ((p.afterAge || {}).words || []).forEach(t => add(t, { id, title: p.title, status: "aged" }));
       (p.alone || []).forEach(t => add(t, { id, title: p.title, status: "alone" }));     // "dark urine": the complaint when nothing else is, a clue beside a fever
     });
     list.patterns = Object.entries(presentations || {}).flatMap(([id, p]) => (p.patterns || []).map(x => ({ id, title: p.title, ...Object.fromEntries(["before", "at", "after"].map(k => [k, longFirst(x[k])])) })));
@@ -412,21 +413,22 @@
      notBefore: not this complaint when one of these follows ("yellow discharge" + "from the ear")
      aloneUnless: its "alone" words count beside another complaint too, but never when one of these is written ("ear pain, yellow discharge")
      men: in a man its words with men.has in them are the complaint men.to, and its other words are not read
+     afterAge: words that open it only from an age, or once one of its said words is written, and the site they stand for ("bleeding PV" at 60)
      takes: words of another complaint that are part of this one when both are written ("white discharge with itching") */
-  OPD.parseComplaints = (text, presentations, planned = OPD.PLANNED, pt = null) => {
+  OPD.parseComplaints = (text, presentations, planned = OPD.PLANNED, pt = null, more = "") => {
     const list = phrasesOnce(presentations, planned, !!pt && pt.sex === "m"), found = [], later = [], named = [], all = new Set(wordsOf(text));
     const follows = (p, w, i) => ((list.rules.get(p.id) || {}).notBefore || []).some(x => x.every((y, j) => w[i + j] === y));
-    const meant = p => { const r = p.status === "alone" && (list.rules.get(p.id) || {}).aloneUnless; return r ? { ...p, status: [...r].some(x => all.has(x)) ? "ignore" : "match" } : p; };
+    const aged = once(p => { const a = presentations[p.id].afterAge; return (!!pt && pt.ageY != null && pt.ageY >= a.from) || (!!pt && pt.sex === "f" && OPD.clueState(text + "\n" + more, a.said) === "yes") ? { ...p, status: "match", site: a.site } : null; });
+    const meant = p => { if (p.status === "aged") return aged(p); const r = p.status === "alone" && (list.rules.get(p.id) || {}).aloneUnless; return r ? { ...p, status: [...r].some(x => all.has(x)) ? "ignore" : "match" } : p; };
     sentencesOf(text).forEach(parts => {
       const mask = deniedMask(parts), ev = [];
       parts.forEach((w, pi) => {
         if (pi) ev.push({ t: "," });
         for (let i = 0; i < w.length;) {
-          const p = phraseAt(w, i, list);
-          if (p) {
+          const p = phraseAt(w, i, list), q = p && meant(p);
+          if (q) {
             const n = p.words.length;
             const over = OVER.has(w[["is", "was", "has", "now"].includes(w[i + n]) ? i + n + 1 : i + n]);
-            const q = meant(p);
             if (q.status !== "ignore" && !mask[pi][i] && !deniedAfter(w, i + n) && !follows(p, w, i + n)) ev.push({ t: "c", p: q, days: null, over });
             i += n;
             continue;
@@ -458,8 +460,8 @@
       const by = takenBy(p);
       if (by) { if (by.days == null) by.days = days; const f = found.find(x => x.id === by.p.id); if (f && f.days == null) f.days = days; return; }
       const had = found.find(f => f.id === p.id);
-      if (!had) found.push({ id: p.id, title: p.title, status: p.status, days });
-      else { if (had.days == null) had.days = days; if (p.status === "match" || had.status === "alone") had.status = p.status; }
+      if (!had) found.push({ id: p.id, title: p.title, status: p.status, days, ...(p.site ? { site: p.site } : {}) });
+      else { if (p.site) had.site = p.site; if (had.days == null) had.days = days; if (p.status === "match" || had.status === "alone") had.status = p.status; }
     });
     const sure = found.filter(f => f.status !== "alone");
     return { found: sure.length ? sure : found.map(f => ({ ...f, status: "match" })), planned: later };
@@ -566,8 +568,8 @@
 
   // the complaints typed, each with the sites named for it when its file has any. more: the history and findings a site may be in
   OPD.readComplaints = (cc, more, data, pt = null) => {
-    const r = OPD.parseComplaints(cc, data.presentations, OPD.PLANNED, pt);
-    r.found.forEach(f => { const p = data.presentations[f.id]; if (p.sites) f.sites = OPD.sitesOf(p, cc, more); });
+    const r = OPD.parseComplaints(cc, data.presentations, OPD.PLANNED, pt, more);
+    r.found.forEach(f => { const p = data.presentations[f.id]; if (p.sites) f.sites = OPD.sitesOf(p, cc, more); if (f.site) { if (!f.sites.includes(f.site)) f.sites.push(f.site); delete f.site; } });
     return r;
   };
 

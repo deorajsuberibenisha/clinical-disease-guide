@@ -331,6 +331,9 @@ def check(root):
         for k in ("notBefore", "takes", "aloneUnless"):
             if p.get(k) is not None and not words(p[k]):
                 err(f"{w}: {k} must be words")
+        a = p.get("afterAge")
+        if a is not None and not (set(a) == {"from", "said", "words", "site"} and number(a["from"]) and words(a["said"]) and words(a["words"]) and a["site"] in site_ids):
+            err(f"{w}: afterAge needs from (an age), said and words, and a known site")
         if p.get("men") is not None and not (p["men"].get("to") in data["presentations"] and p["men"]["to"] != pid and p["men"].get("has") and set(p["men"]) == {"to", "has"}):
             err(f"{w}: men needs to (another complaint) and has (a word)")
         if p.get("notSites") is not None and not words(p["notSites"]):
