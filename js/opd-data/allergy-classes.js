@@ -132,5 +132,25 @@ OPD_DATA.add("allergyClasses", {
   "warns": [],
   "warnText": "",
   "sources": ["neml2025"]
+ },
+ "antivenom": {
+  "label": "Antivenom or horse serum",
+  "words": [
+   "antivenom",
+   "antivenin",
+   "anti venom",
+   "antisnake",
+   "anti snake",
+   "asv",
+   "horse serum",
+   "horse",
+   "equine",
+   "sheep serum",
+   "erig"
+  ],
+  "hides": [],
+  "warns": ["antivenom"],
+  "warnText": "Reacted to antivenom or horse serum before: give it only for clear signs of venom, with adrenaline drawn up, and ring the specialist.",
+  "sources": ["snakebite-bt2024", "who-snake2016"]
  }
 });

@@ -3,7 +3,7 @@ OPD_DATA.add("ddx", {
   "name": "Insect bites and stings",
   "page": "insect-stings",
   "ask": [
-   "What was it, when, how many?",
+   "What was it, when, how many? Not seen, at night or in the field: a snake is possible. Type \"snake bite\".",
    "Hives all over, short of breath, a tight throat, faint? Anaphylaxis: treat now.",
    "Bumps in a line or a group, new each morning, a guest house or a new mattress? Bed bugs.",
    "A thin winding line that moves each day, after barefoot on wet soil or sand? Creeping worm.",
@@ -80,7 +80,7 @@ OPD_DATA.add("ddx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {"text": "400 mg every 8 hours with food, for a day or two", "calc": null},
-    "note": "For the pain of a sting. Not after many stings, or while dengue is possible. Not with an ulcer or bleeding, heart failure, heart disease or a past stroke, or asthma made worse by NSAIDs (NEMF).",
+    "note": "Only if the insect was seen: after a bite nobody saw, a snake is possible, and it makes bleeding worse. Not after many stings, or while dengue is possible. Not with an ulcer or bleeding, heart failure, heart disease or a past stroke, or asthma made worse by NSAIDs (NEMF).",
     "link": "#/drug/ibuprofen",
     "avoidIn": {
      "pregnancy": {
@@ -155,7 +155,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Cold cloth, wash, do not scratch. Leech: slide a nail under the thin end, then press for 10 to 15 minutes. Bed bugs: hot wash (60 °C or more) and sun for the bedding, seal the cracks. A black scab with a fever is scrub typhus.",
   "sources": ["stg2024", "guide", "cdc-creeping"],
   "short": "Bites and stings",
-  "weights": {"rash-itch": 2.0},
+  "weights": {"rash-itch": 2.0, "snake-bite": 1.0},
   "signs": [
    "insect bite",
    "insect bites",

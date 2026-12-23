@@ -200,6 +200,7 @@
   const tidy = s => String(s ?? "")
     // "Hb: 5", "SpO₂ is 82%", "BP = 80/50": the figure stays with its name
     .replace(/₂/g, "2").replace(/\b(hb|haemoglobin|hemoglobin|spo2|sats?|saturation|bp|rr|pr|hr|pulse|temp|rbs|grbs)\s*(?:[:=]|\b(?:is|of|at|only)\b)\s*(?=\d)/gi, "$1 ")
+    .replace(/\?\s*(?=(?:snake|cobra|krait|viper|pit viper)\b)/gi, " ")                                             // "bite ?snake" is one thing
     .replace(/\b(?:k\/c\/o|c\/o|h\/o|s\/o|p\/w)\b/gi, " ").replace(/\bw\/o(?:ut)?\b/gi, " without ").replace(/\bw\/(?=\s|\p{L})/giu, " with ")
     .replace(/\(\s*[-–]\s*\)|[-–]\s*ve\b/gi, " absent ").replace(/\(\s*\+\s*\)|\+\s*ve\b/gi, " positive ")
     .replace(/\s[-–]\s*(?=[,;.\n]|$)/g, " absent ")                                                     // "cough -"
@@ -261,11 +262,14 @@
   /* ---------- complaints: free text in, complaints with their duration out ---------- */
   // named as "not written yet" instead of being ignored, until each gets its own presentation file
   OPD.PLANNED = {
-    "Snake bite": ["snake bite", "snakebite", "snake bitten", "bitten by a snake", "bitten by snake"]
+    "Animal bite": ["animal bite", "animal bites", ...["dog", "cat", "monkey", "rat", "mouse", "bear", "bat", "jackal", "fox", "wild boar", "wild animal", "leopard", "horse", "pig", "cow", "squirrel", "human"].flatMap(a => [`${a} bite`, `${a} bites`, `${a} bit`, `${a} attack`, `${a} scratch`,
+      ...["bitten by", "bit by", "bite by", "bite of", "attacked by", "scratched by"].flatMap(b => [`${b} ${a}`, `${b} a ${a}`, `${b} the ${a}`])])]
   };
 
   // these hold the name of a complaint but are not one
-  const NOT_COMPLAINTS = [...["difficulty breathing", "difficulty in breathing", "breathing difficulty", "unable to breathe", "cannot breathe", "trouble breathing"].flatMap(a => [`${a} through nose`, `${a} through the nose`, `${a} from nose`]),
+  const NOT_COMPLAINTS = ["snake like", "snake shaped", "like a snake", "snake phobia", "snake gourd",
+    ...["fear of", "afraid of", "scared of", "scared by", "frightened of", "frightened by", "chased by", "phobia of", "dreams of", "saw", "killed"].flatMap(a => ["", "a ", "the "].flatMap(b => ["snake", "snakes", "cobra", "krait", "viper"].map(c => `${a} ${b}${c}`))),     // a snake that did not bite
+    ...["difficulty breathing", "difficulty in breathing", "breathing difficulty", "unable to breathe", "cannot breathe", "trouble breathing"].flatMap(a => [`${a} through nose`, `${a} through the nose`, `${a} from nose`]),
     "fit for", "fit to", "fit and well", "medically fit", "physically fit", "not fit", "keep fit", "keeps fit", "rheumatic fever", "hay fever", "yellow fever", "cut injury", "burn injury", "rectal prolapse", "rectum prolapse", "prolapse rectum", "prolapse of rectum", "prolapse of the rectum", "prolapsed rectum", "prolapsed piles", "prolapse piles", "mitral valve prolapse", "collapsed lung", "collapse of lung", "lung collapse", "electrolyte imbalance", "hormonal imbalance",
     ...["throat", "eye", "eyes", "nose", "ear", "ears"].flatMap(a => [`itchy ${a}`, `itching ${a}`, `itch in the ${a}`, `itching in ${a}`, `itching in the ${a}`, `itching of ${a}`, `itching of the ${a}`, `${a} itching`, `${a} itchy`, `${a} itch`]),     // not of the skin
     "nappy rash", "rash driving", "spots before the eyes", "spots in front of eyes", "spots in front of the eyes", "black spots in front of eyes", "dark spots in front of eyes", "black spots before the eyes",
@@ -369,8 +373,8 @@
     const written = new Set(Object.values(presentations || {}).map(p => p.title));
     Object.entries(planned || {}).filter(([t]) => !written.has(t)).forEach(([title, ps]) => ps.forEach(t => push(t, { title, status: "planned" })));
     NOT_COMPLAINTS.forEach(t => push(t, { status: "ignore" }));
-    list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.takes || p.aloneUnless).map(([id, p]) => [id,
-      { notBefore: longFirst(p.notBefore), takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), aloneUnless: p.aloneUnless && new Set(p.aloneUnless) }]));
+    list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.takes || p.takesFrom || p.aloneUnless).map(([id, p]) => [id,
+      { notBefore: longFirst(p.notBefore), takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), takesFrom: new Set(p.takesFrom || []), aloneUnless: p.aloneUnless && new Set(p.aloneUnless) }]));
     return list.sort((a, b) => b.words.length - a.words.length);
   }
 
@@ -414,7 +418,9 @@
      aloneUnless: its "alone" words count beside another complaint too, but never when one of these is written ("ear pain, yellow discharge")
      men: in a man its words with men.has in them are the complaint men.to, and its other words are not read
      afterAge: words that open it only from an age, or once one of its said words is written, and the site they stand for ("bleeding PV" at 60)
-     takes: words of another complaint that are part of this one when both are written ("white discharge with itching") */
+     takes: words of another complaint that are part of this one when both are written ("white discharge with itching")
+     takesFrom: whole complaints that are part of this one when both are written ("snake bite, vomiting"), unless they
+       have lasted longer than it has, or longer than 2 weeks where it has no days ("knee pain for years, snake bite today") */
   OPD.parseComplaints = (text, presentations, planned = OPD.PLANNED, pt = null, more = "") => {
     const list = phrasesOnce(presentations, planned, !!pt && pt.sex === "m"), found = [], later = [], named = [], all = new Set(wordsOf(text));
     const follows = (p, w, i) => ((list.rules.get(p.id) || {}).notBefore || []).some(x => x.every((y, j) => w[i + j] === y));
@@ -446,7 +452,8 @@
         } else if (e.t === ",") {
           if (ev.slice(k).some(x => x.t === "d")) ahead = null;   // "5 days fever, 2 days cough"
         } else if (open.length) {
-          open.forEach(c => { c.days = e.days; });
+          const once = c => e.days > 14 && !!((list.rules.get(c.p.id) || {}).takesFrom || new Set()).size && open.some(o => o.p.id !== c.p.id);     // "snake bite, knee pain 2 years": not a bite of 2 years ago
+          open.forEach(c => { if (!once(c)) c.days = e.days; });
           open = []; ahead = null;
         } else if (ev[k + 1] && ev[k + 1].t === "c") {
           if (e.days < 365) ahead = e.days;                       // "45 y male with fever": an age, not a duration
@@ -454,10 +461,11 @@
       });
       named.push(...ev.filter(e => e.t === "c"));
     });
-    const takenBy = p => named.find(e => e.p.id !== p.id && ((list.rules.get(e.p.id) || {}).takes || new Set()).has(p.words.join(" ")));
+    const ruleOf = (e, k) => (list.rules.get(e.p.id) || {})[k] || new Set(), since = id => named.filter(e => e.p.id === id).reduce((a, e) => (e.days == null ? a : Math.max(a ?? 0, e.days)), null);
+    const takenBy = (p, days) => named.find(e => e.p.id !== p.id && (ruleOf(e, "takes").has(p.words.join(" ")) || (e.p.status === "match" && ruleOf(e, "takesFrom").has(p.id) && (days == null || days <= (since(e.p.id) ?? 14)))));
     named.forEach(({ p, days }) => {
       if (p.status === "planned") { if (!later.includes(p.title)) later.push(p.title); return; }
-      const by = takenBy(p);
+      const by = takenBy(p, days);
       if (by) { if (by.days == null) by.days = days; const f = found.find(x => x.id === by.p.id); if (f && f.days == null) f.days = days; return; }
       const had = found.find(f => f.id === p.id);
       if (!had) found.push({ id: p.id, title: p.title, status: p.status, days, ...(p.site ? { site: p.site } : {}) });
@@ -545,11 +553,12 @@
      The longest words win and are used up ("right lower" is not also "lower"); notSites are words that hold the name of
      a site but are not one ("right lower limb"). ccWords count only in the complaint box ("gastritis" in the history is old).
      A complaint can use this for kinds instead of places ("loose stools", "vomiting"): a site with all: ["loose", "vomit"]
-     is the list for the two together, and stands in place of its parts when every one of them is named. */
+     is the list for the two together, and stands in place of its parts when every one of them is named.
+     notSitesWith: words that name no site once this one is named ("venom in the eye, blurred vision" is not a weak nerve). */
   const siteList = once(p => [...(p.sites || []).flatMap(s => [...(s.words || []).map(t => [t, s.id]), ...(s.ccWords || []).map(t => [t, s.id, true])]), ...(p.notSites || []).map(t => [t, null])]
     .map(([t, id, box]) => ({ words: wordsOf(t), id, box: !!box })).sort((a, b) => b.words.length - a.words.length));
-  OPD.sitesOf = (p, cc, more = "") => {
-    const list = siteList(p), hits = new Set(), same = (x, y) => x === y || (y.length >= 8 && !!x && slip(x, y));
+  OPD.sitesOf = (p, cc, more = "", off = null) => {
+    const list = off ? siteList(p).filter(s => !off.has(s.words.join(" "))) : siteList(p), hits = new Set(), same = (x, y) => x === y || (y.length >= 8 && !!x && slip(x, y));
     const read = (text, inBox) => clausesOf(text).forEach(({ words: w, denied }) => {
       for (let i = 0; i < w.length;) {
         const at = startingWith(list, w[i], "=", s => same(w[i], s.words[0])).filter(s => (inBox || !s.box) && s.words.every((y, j) => same(w[i + j], y)));
@@ -561,6 +570,8 @@
     });
     read(cc, true);
     read(more, false);
+    const drop = off ? [] : Object.entries(p.notSitesWith || {}).filter(([id]) => hits.has(id)).flatMap(([, w]) => w.map(t => wordsOf(t).join(" ")));
+    if (drop.length) return OPD.sitesOf(p, cc, more, new Set(drop));
     const whole = (p.sites || []).filter(s => s.all && s.all.every(x => hits.has(x)));
     whole.forEach(s => s.all.forEach(x => hits.delete(x)));
     return (p.sites || []).filter(s => hits.has(s.id) || whole.includes(s)).map(s => s.id);
@@ -714,6 +725,8 @@
         if (pt && !elsewhere) (x.people || []).forEach(r => { if ((!r.pregnant || carrying) && (!r.who || (!!pt.sex && OPD.fitsPatient(r.who, pt))) && ((r.from == null && r.to == null) || (pt.ageY != null && inRange(r, pt.ageY)))) e.add += r.add; });
         // beside: likelier, or less likely, when another complaint is there too (vertigo of the ear with a fever); sites: only for that kind
         if (!elsewhere) (x.beside || []).forEach(r => { if (r.with.some(o => found.some(f => f.id === o)) && (!r.sites || r.sites.some(s => (sites || []).includes(s)))) e.add += r.add; });
+        // said: likelier, or less likely, for this complaint once one of its words is said (a krait far above the plains); unless: not once one of these is
+        (x.said || []).forEach(r => { if (OPD.clueState(text, r.words) === "yes" && !(r.unless && OPD.clueState(text, r.unless) === "yes")) e.add += r.add; });
         (x.clues || []).forEach(c => { if (!e.clues.some(y => y.text === c.text)) e.clues.push(pregnant && c.pregnant ? { ...c, state: "yes", told: true } : clueWithState(c, days, text)); });
       });
       (p.approach || []).forEach(b => approach.push({ pres: pid, presTitle: p.title, title: b.title, points: b.points || [], sources: b.sources || [] }));
@@ -790,7 +803,9 @@
     }).filter(Boolean);
 
     const firstCommon = A.ddx.findIndex(d => d.tag !== NOT_TO_MISS);
-    const likely = A.ddx.filter((d, i) => d.tag !== NOT_TO_MISS || i < firstCommon).slice(0, 4).map(d => d.short);
+    // likelyFrom: [half, near], shares of the first cause's score: a weaker cause than half is not called likely, and one not to miss is, once it is that near (the vipers after a bite)
+    const [half, near] = (found.map(f => data.presentations[f.id].likelyFrom).find(Boolean)) || [0, Infinity], best = A.ddx.length ? A.ddx[0].score : 0;
+    const likely = A.ddx.filter((d, i) => (d.tag !== NOT_TO_MISS || i < firstCommon || d.score >= near * best) && d.score >= half * best).slice(0, 4).map(d => d.short);
 
     const dangers = new Map();
     found.forEach(f => (data.presentations[f.id].danger || []).forEach((x, i) => {

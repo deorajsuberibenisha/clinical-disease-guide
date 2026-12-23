@@ -73,7 +73,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide"],
   "short": "Poisoning",
-  "weights": {"abdominal-pain": 0.6, "diarrhoea-vomiting": 1.4, "breathlessness": 0.2, "dizziness": 0.4},
+  "weights": {"abdominal-pain": 0.6, "diarrhoea-vomiting": 1.4, "breathlessness": 0.2, "dizziness": 0.4, "snake-bite": 0.1},
   "signs": [
    "aconite",
    "tshendu",

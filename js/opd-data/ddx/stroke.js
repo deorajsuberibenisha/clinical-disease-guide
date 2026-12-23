@@ -137,7 +137,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "neml2025", "murtagh-ch35"],
   "short": "Stroke or TIA",
-  "weights": {"dizziness": 1.4},
+  "weights": {"dizziness": 1.4, "snake-bite": 0.1},
   "signs": [
    "weakness of one side",
    "weakness on one side",
@@ -341,7 +341,20 @@ OPD_DATA.add("ddx", {
     ["stroke", "mini stroke", "tia", "cva", "brain attack"],
     ["stroke", "mini stroke", "tia", "cva", "brain attack"]
    ],
-   "sites": ["stroke"]
+   "sites": ["stroke"],
+   "unless": [
+    "snake",
+    "cobra",
+    "krait",
+    "viper",
+    "snakebite",
+    "snake bitten",
+    "fang mark",
+    "fang marks",
+    "envenomation",
+    "antivenom",
+    "asv"
+   ]
   },
   "avoidOnly": {
    "sites": ["stroke", "spinning", "unsteady"],

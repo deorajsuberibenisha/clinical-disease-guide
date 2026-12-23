@@ -131,5 +131,34 @@ OPD_DATA.add("sources", {
  "acog-bv2025": {
   "cite": "American College of Obstetricians and Gynecologists. Concurrent partner treatment for recurrent bacterial vaginosis. 17 October 2025.",
   "url": "https://www.acog.org/news/2025/10/acog-recommends-concurrent-sexual-partner-treatment-recurrent-bacterial-vaginosis-first-time/"
- }
+ },
+ "snakebite-bt2024": {
+  "cite": "Ministry of Health, Royal Government of Bhutan. National Guideline for the Management of Snakebites. 2024.",
+  "url": "https://moh.gov.bt/wp-content/uploads/2025/05/National-Guideline-for-the-Management-of-Snakebite-2024_Designed.pdf"
+ },
+ "who-snake2016": {
+  "cite": "World Health Organization, Regional Office for South-East Asia. Guidelines for the management of snakebites, 2nd edition. 2016.",
+  "url": "https://www.who.int/publications/i/item/9789290225300"
+ },
+ "tshokey2025": {
+  "cite": "Tshokey T, Jamtsho R, Rinchen S. The epidemiology of snakebite in Bhutan: a retrospective study. Public Health Challenges 2025;4(3):e70077.",
+  "url": "https://doi.org/10.1002/puh2.70077"
+ },
+ "koirala2018": {
+  "cite": "Koirala BK, Koirala J, Sapkota S. Retrospective study on epidemiology of snakebites in Sarpang District, southern Bhutan. Journal of Threatened Taxa 2018;10(13):12749-12754.",
+  "url": "https://doi.org/10.11609/jott.3882.10.13.12749-12754"
+ },
+ "sapkota2020": {
+  "cite": "Sapkota S, Pandey DP, Dhakal GP, Gurung DB. Knowledge of health workers on snakes and snakebite management and treatment seeking behavior of snakebite victims in Bhutan. PLoS Neglected Tropical Diseases 2020;14(11):e0008793.",
+  "url": "https://doi.org/10.1371/journal.pntd.0008793"
+ },
+ "bijukchhe2025": {
+  "cite": "Bijukchhe S, Adhikari S, Sanjel A, Banjade P. Successful management of pit viper envenoming without antivenom in an intensive care unit of a peripheral district hospital of inner terai: a case series (20 patients, Nepal). J Gen Pract Emerg Med Nepal 2025;12(19):76-78.",
+  "url": "https://doi.org/10.59284/jgpeman327"
+ },
+ "bhatt2020": {
+  "cite": "Bhatt N, Singh A, Sharma SK. Case report: management of pit viper envenoming without antivenom: a case series (15 patients, Nepal; abstract read). Am J Trop Med Hyg 2020;102(6):1440-1442.",
+  "url": "https://doi.org/10.4269/ajtmh.20-0035"
+ },
+ "murtagh-ch119": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 119: Emergency care."}
 });

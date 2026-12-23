@@ -757,5 +757,13 @@ OPD_DATA.add("tests", {
   "sources": ["guide"],
   "who": "f",
   "short": "Biopsy (cervix, womb or vulva)"
+ },
+ "clotting-20": {
+  "name": "20-minute clotting test (20WBCT)",
+  "levels": {"PHC": true, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "Not listed in HSS 2019; the national snake bite guideline asks for it at every level that can do it",
+  "note": "2 mL of blood in a new or clean, dry, plain glass tube; leave it still for 20 minutes; tip it once. Liquid, or a weak clot that breaks: positive. Not plastic, and not a tube washed with soap. In doubt, run a healthy person's blood beside it. A normal early test does not clear the patient: repeat it every 6 hours.",
+  "sources": ["snakebite-bt2024", "who-snake2016", "stg2024"],
+  "short": "20-minute clotting test"
  }
 });

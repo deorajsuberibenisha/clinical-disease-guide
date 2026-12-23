@@ -132,7 +132,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Raise the limb; treat the cracks between the toes. Pus needs to be let out. If nothing stocked here suits them, send them the same day.",
   "sources": ["stg2024", "guide"],
   "short": "Cellulitis",
-  "weights": {"joint-pain": 0.6, "fever": 1.5, "rash-itch": 0.9},
+  "weights": {"joint-pain": 0.6, "fever": 1.5, "rash-itch": 0.9, "snake-bite": 0.45},
   "signs": ["cellulitis", "erysipelas", "out of proportion", "necrotising", "necrotizing"],
   "look": [
    {"sys": "skin", "text": "Edge of the redness, blisters, purple or numb skin, cracks between the toes"},

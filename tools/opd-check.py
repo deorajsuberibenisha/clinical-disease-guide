@@ -290,6 +290,9 @@ def check(root):
                 ages = r.get("from") is not None or r.get("to") is not None
                 if not number(r.get("add")) or not (ages or r.get("who") or r.get("pregnant")) or (ages and not day_range(r)):
                     err(f"{w}: people rule of {x.get('id')} needs who, pregnant and/or from and to (years), and add")
+            for r in x.get("said") or []:
+                if not words(r.get("words")) or not number(r.get("add")) or (r.get("unless") is not None and not words(r["unless"])) or set(r) - {"words", "unless", "add"}:
+                    err(f"{w}: said rule of {x.get('id')} needs words and add; unless must be words")
             for r in x.get("days") or []:
                 if not day_range(r) or not number(r.get("add")):
                     err(f"{w}: day rule of {x.get('id')} needs from and/or to (days), and add")
@@ -331,6 +334,13 @@ def check(root):
         for k in ("notBefore", "takes", "aloneUnless"):
             if p.get(k) is not None and not words(p[k]):
                 err(f"{w}: {k} must be words")
+        if p.get("takesFrom") is not None and not (words(p["takesFrom"]) and pid not in p["takesFrom"] and set(p["takesFrom"]) <= set(data["presentations"])):
+            err(f"{w}: takesFrom names other complaints")
+        if p.get("notSitesWith") is not None and not (isinstance(p["notSitesWith"], dict) and set(p["notSitesWith"]) <= {s.get("id") for s in p.get("sites") or []} and all(words(x) for x in p["notSitesWith"].values())):
+            err(f"{w}: notSitesWith: a site, and the words that name no other site beside it")
+        n = p.get("likelyFrom")
+        if n is not None and not (isinstance(n, list) and len(n) == 2 and all(isinstance(x, (int, float)) and 0 < x <= 1 for x in n) and n[0] <= n[1]):
+            err(f"{w}: likelyFrom: two shares of the first score, the smaller one first")
         a = p.get("afterAge")
         if a is not None and not (set(a) == {"from", "said", "words", "site"} and number(a["from"]) and words(a["said"]) and words(a["words"]) and a["site"] in site_ids):
             err(f"{w}: afterAge needs from (an age), said and words, and a known site")

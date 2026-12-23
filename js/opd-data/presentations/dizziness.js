@@ -4123,7 +4123,12 @@ OPD_DATA.add("presentations", {
      "carbon-monoxide",
      "poisoning",
      "krait-bite",
-     "adrenal-crisis"
+     "adrenal-crisis",
+     "russells-viper-bite",
+     "pit-viper-bite",
+     "cobra-bite",
+     "antivenom-reaction",
+     "bite-kidney"
     ]
    },
    {
@@ -4149,7 +4154,12 @@ OPD_DATA.add("presentations", {
      "carbon-monoxide",
      "poisoning",
      "krait-bite",
-     "adrenal-crisis"
+     "adrenal-crisis",
+     "russells-viper-bite",
+     "pit-viper-bite",
+     "cobra-bite",
+     "antivenom-reaction",
+     "bite-kidney"
     ]
    },
    {

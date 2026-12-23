@@ -313,5 +313,19 @@ OPD_DATA.add("exam", {
   "normal": "No pain on moving the cervix; womb of normal size, not tender; no mass or tenderness at the sides",
   "placeholder": "e.g. pain on moving the cervix, tender on both sides; not done: waters may be leaking",
   "system": "abdomen"
+ },
+ "bite-limb": {
+  "label": "Bite and limb",
+  "order": 28,
+  "normal": "Marks seen and drawn; no swelling, blisters or black skin; pulses felt, limb soft; no tender nodes; no tight band",
+  "placeholder": "e.g. two marks on the left foot; swelling to the ankle, edge marked at 21:10; band tied at the calf since 19:00, still on",
+  "system": "skin"
+ },
+ "bleeding-points": {
+  "label": "Bleeding points",
+  "order": 28.5,
+  "normal": "No bleeding from the gums, nose, bite, needle sites or old wounds; urine clear",
+  "placeholder": "e.g. gums ooze; the needle site bled for 15 minutes; urine red",
+  "system": "ent"
  }
 });
