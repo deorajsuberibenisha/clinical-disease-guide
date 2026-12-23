@@ -3396,7 +3396,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "text": "ECG: a heart attack can be felt only in the shoulder",
-    "notBeside": ["chest-pain", "breathlessness"],
+    "notBeside": ["chest-pain", "breathlessness", "dizziness"],
     "minAgeY": 40,
     "sites": ["shoulder"],
     "named": true,

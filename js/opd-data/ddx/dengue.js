@@ -67,7 +67,15 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "dengue2020", "who-dengue2025", "murtagh-ch128"],
   "short": "Dengue",
-  "weights": {"fever": 2, "headache": 2, "abdominal-pain": 1, "diarrhoea-vomiting": 0.5, "back-pain": 0.4, "joint-pain": 1},
+  "weights": {
+   "fever": 2,
+   "headache": 2,
+   "abdominal-pain": 1,
+   "diarrhoea-vomiting": 0.5,
+   "back-pain": 0.4,
+   "joint-pain": 1,
+   "dizziness": 0.3
+  },
   "signs": [],
   "look": [
    {"sys": "skin", "text": "Rash, petechiae, bleeding gums"},

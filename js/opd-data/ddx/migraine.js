@@ -235,7 +235,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch45"],
   "short": "Migraine",
-  "weights": {"headache": 2, "fever": -1, "diarrhoea-vomiting": 0.5},
+  "weights": {"headache": 2, "fever": -1, "diarrhoea-vomiting": 0.5, "dizziness": 1.5},
   "signs": ["aura", "zigzag", "zig zag"],
   "look": [],
   "first": [],

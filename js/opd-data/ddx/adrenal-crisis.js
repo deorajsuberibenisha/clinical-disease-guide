@@ -55,7 +55,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Saline fast, glucose if the RBS is low, and transfer now to a hospital that has the steroid injection.",
   "sources": ["guide", "murtagh-ch49"],
   "short": "Adrenal crisis",
-  "weights": {"diarrhoea-vomiting": 0.7, "abdominal-pain": 0.4, "fever": 0.2},
+  "weights": {"diarrhoea-vomiting": 0.7, "abdominal-pain": 0.4, "fever": 0.2, "dizziness": 0.3},
   "signs": [
    "stopped steroids",
    "stopped steroid",

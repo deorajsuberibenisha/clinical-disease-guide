@@ -107,7 +107,14 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch94"],
   "short": "Ectopic pregnancy",
-  "weights": {"abdominal-pain": 1.4, "diarrhoea-vomiting": 0.5, "urine-symptoms": 0.4, "back-pain": 0.4, "joint-pain": 0.2},
+  "weights": {
+   "abdominal-pain": 1.4,
+   "diarrhoea-vomiting": 0.5,
+   "urine-symptoms": 0.4,
+   "back-pain": 0.4,
+   "joint-pain": 0.2,
+   "dizziness": 0.5
+  },
   "signs": [
    "missed period",
    "missed periods",
@@ -168,6 +175,12 @@ OPD_DATA.add("ddx", {
      "fainting",
      "syncope",
      "passed out",
+     "blackout",
+     "blacked out",
+     "loss of consciousness",
+     "lost consciousness",
+     "loc",
+     "unconscious",
      "shoulder tip"
     ]
    }

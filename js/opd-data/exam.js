@@ -233,5 +233,26 @@ OPD_DATA.add("exam", {
   "placeholder": "e.g. left breast red, hot and hard in the outer upper part, nipple cracked",
   "who": "f",
   "system": "skin"
+ },
+ "standing-bp": {
+  "label": "BP lying and standing",
+  "order": 55,
+  "normal": "BP and pulse after 5 minutes lying, then after 1 and 3 minutes standing: no fall of 20/10 or more, no dizziness",
+  "placeholder": "e.g. lying 130/80, pulse 78; standing 3 minutes 102/64, pulse 104, light-headed",
+  "system": "cvs"
+ },
+ "balance": {
+  "label": "Balance and eye movements",
+  "order": 70.5,
+  "normal": "No nystagmus; eyes move fully, no double vision; walks and turns well, heel to toe steady, stands with eyes closed; finger to nose accurate; speech clear; Dix-Hallpike negative on both sides",
+  "placeholder": "e.g. Dix-Hallpike right: spinning and twisting nystagmus after 5 seconds, gone in 30; or cannot stand without help, nystagmus changes direction",
+  "system": "cns"
+ },
+ "ears": {
+  "label": "Ears and hearing",
+  "order": 44,
+  "normal": "Both canals clear, no wax or discharge, both drums whole; hears a whisper on each side; no swelling behind the ear",
+  "placeholder": "e.g. wax filling the left canal; or foul discharge from a hole high in the right drum, whisper not heard",
+  "system": "ent"
  }
 });

@@ -130,7 +130,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "No blood thinner is stocked here: oxygen, an IV line, no walking about, and refer now.",
   "sources": ["guide", "neml2025", "murtagh-ch30"],
   "short": "Clot in the lung",
-  "weights": {"chest-pain": 0.9, "breathlessness": 1.1},
+  "weights": {"chest-pain": 0.9, "breathlessness": 1.1, "dizziness": 0.3},
   "signs": [
    "pulmonary embolism",
    "dvt",
@@ -205,7 +205,7 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["chest-pain", "breathlessness"]
+    "complaints": ["chest-pain", "breathlessness", "dizziness"]
    }
   }
  }

@@ -224,7 +224,14 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch24"],
   "short": "Gastritis or ulcer",
-  "weights": {"abdominal-pain": 3, "fever": -1, "diarrhoea-vomiting": 1.2, "back-pain": 0.6, "chest-pain": 0.9},
+  "weights": {
+   "abdominal-pain": 3,
+   "fever": -1,
+   "diarrhoea-vomiting": 1.2,
+   "back-pain": 0.6,
+   "chest-pain": 0.9,
+   "dizziness": 0.5
+  },
   "signs": [
    "black stool",
    "black stools",

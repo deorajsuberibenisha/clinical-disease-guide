@@ -4142,7 +4142,8 @@ OPD_DATA.add("presentations", {
    {
     "text": "RBS",
     "sites": ["lots"],
-    "named": true
+    "named": true,
+    "notBeside": ["dizziness"]
    },
    {
     "text": "Rectal examination: size of the prostate, hard lumps, tenderness",

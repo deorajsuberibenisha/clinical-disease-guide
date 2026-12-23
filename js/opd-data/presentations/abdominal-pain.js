@@ -3244,13 +3244,16 @@ OPD_DATA.add("presentations", {
    },
    {
     "text": "ECG over 40 with upper abdominal pain",
-    "notBeside": ["chest-pain", "breathlessness"],
+    "notBeside": ["chest-pain", "breathlessness", "dizziness"],
     "minAgeY": 40,
     "sites": ["upper", "ruq", "luq"],
     "test": "ecg",
     "away": "Over 40 with upper abdominal pain: refer for an ECG"
    },
-   {"text": "RBS when vomiting or unwell"},
+   {
+    "text": "RBS when vomiting or unwell",
+    "notBeside": ["dizziness"]
+   },
    {"text": "Give pain relief; it does not hide surgical signs"}
   ],
   "avoid": "Laxatives, dicyclomine and albendazole while obstruction is possible"

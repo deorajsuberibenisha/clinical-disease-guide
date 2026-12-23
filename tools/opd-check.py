@@ -207,6 +207,8 @@ def check(root):
         if act is not None and act.get("all") is not None and not (isinstance(act["all"], list) and len(act["all"]) > 1 and all(words(x) for x in act["all"])):
             err(f"{w}: act.all needs two or more lists of words")
         only = act.get("only") if act is not None else None
+        if act is not None and act.get("needs") is not None and not (act["needs"] and set(act["needs"]) <= set(data["presentations"]) and all(words(x) for x in act["needs"].values())):
+            err(f"{w}: act.needs is words for each complaint")
         if only is not None and not (set(only) <= {"complaints", "words", "pregnant"} and set(only.get("complaints") or []) <= set(data["presentations"])
                                      and (only.get("complaints") or words(only.get("words")))):
             err(f"{w}: act.only needs known complaints or words")
@@ -267,6 +269,11 @@ def check(root):
                 err(f"{w} lists {x['id']}, whose weight for it is 0 or less")
             if x.get("onlyHere", True) is not True:
                 err(f"{w} {x.get('id')}: onlyHere is true or left out")
+            if any(o not in data["presentations"] or o == pid for o in x.get("notBeside") or []):
+                err(f"{w} {x.get('id')}: notBeside names other complaints")
+            for r in x.get("beside") or []:
+                if not (r.get("with") and pid not in r["with"] and set(r["with"]) <= set(data["presentations"]) and number(r.get("add")) and set(r.get("sites") or []) <= {s.get("id") for s in p.get("sites") or []}):
+                    err(f"{w} {x.get('id')}: a beside rule needs with (other complaints), add, and known sites")
             if x.get("pregnant", True) is not True or any(r.get("pregnant", True) is not True for r in x.get("people") or []):
                 err(f"{w} {x.get('id')}: pregnant is true or left out")
             who(f"{w}: {x.get('id')}", x)
@@ -350,6 +357,8 @@ def check(root):
             if r.get("named") and not r.get("sites"):
                 err(f"{w}: do line: named needs sites")
         for r in [x for part in ("course", "do", "avoid") if isinstance(p.get(part), list) for x in p[part] if isinstance(x, dict)]:
+            if not set(r.get("notSites") or []) <= set(site_ids):
+                err(f"{w}: notSites: unknown site")
             if r.get("unless") is not None and not words(r["unless"]):
                 err(f"{w}: unless must be words")
             if r.get("calm") not in (None, True):
@@ -363,6 +372,8 @@ def check(root):
             for other in r.get("notBeside") or []:
                 if other not in data["presentations"]:
                     err(f"{w}: do line: unknown complaint {other}")
+            if not set(r.get("onlyWith") or []) <= set(data["ddx"]):
+                err(f"{w}: do line: unknown ddx in onlyWith")
             nw = r.get("notWith") or []
             for x in [nw] if isinstance(nw, str) else nw:
                 if x not in data["ddx"]:

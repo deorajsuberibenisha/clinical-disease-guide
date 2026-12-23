@@ -223,7 +223,8 @@ OPD_DATA.add("ddx", {
    "back-pain": 0.1,
    "joint-pain": 0.1,
    "chest-pain": 2.2,
-   "breathlessness": 1.1
+   "breathlessness": 1.1,
+   "dizziness": 0.7
   },
   "signs": [
    "st elevation",
@@ -296,7 +297,7 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["chest-pain", "breathlessness"],
+    "complaints": ["chest-pain", "breathlessness", "dizziness"],
     "words": [
      "st elevation",
      "st segment elevation",

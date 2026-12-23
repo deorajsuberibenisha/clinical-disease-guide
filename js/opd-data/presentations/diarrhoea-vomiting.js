@@ -1006,6 +1006,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "vertigo-motion",
     "tag": "Common",
+    "notBeside": ["dizziness"],
     "clues": [
      {
       "text": "Room spinning, or worse on turning the head",
@@ -3273,11 +3274,12 @@ OPD_DATA.add("presentations", {
    },
    {
     "text": "RBS when vomiting or unwell",
+    "notBeside": ["dizziness"],
     "sites": ["vomit", "both"]
    },
    {
     "text": "ECG when vomiting from 40",
-    "notBeside": ["chest-pain", "breathlessness"],
+    "notBeside": ["chest-pain", "breathlessness", "dizziness"],
     "minAgeY": 40,
     "sites": ["vomit", "both"],
     "test": "ecg",

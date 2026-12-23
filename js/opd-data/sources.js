@@ -88,5 +88,9 @@ OPD_DATA.add("sources", {
   "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 56: Pain in the foot and ankle."
  },
  "murtagh-ch30": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 30: Chest pain."},
- "murtagh-ch38": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 38: Dyspnoea."}
+ "murtagh-ch38": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 38: Dyspnoea."},
+ "murtagh-ch35": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 35: Dizziness/vertigo."},
+ "murtagh-ch43": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 43: Faints, fits and funny turns."
+ }
 });

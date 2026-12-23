@@ -110,7 +110,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch45"],
   "short": "Subarachnoid haemorrhage",
-  "weights": {"headache": 2},
+  "weights": {"headache": 2, "dizziness": 0.2},
   "signs": [
    "thunderclap",
    "worst headache",

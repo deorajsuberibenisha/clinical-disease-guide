@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "alcohol-vomiting": {
-  "name": "Alcohol (gastritis or withdrawal)",
+  "name": "Alcohol (gastritis, withdrawal or Wernicke)",
   "page": "alcohol-adult",
   "ask": [
    "How much, how often, and when was the last drink?",
@@ -96,17 +96,32 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "100 mg (1 ampoule) IV slowly, before any glucose", "calc": null},
-    "note": "STG 2024. Give it before glucose, or it can bring on Wernicke encephalopathy. Suspected Wernicke: refer, for higher doses.",
+    "note": "STG 2024. Give it before glucose, or it can bring on Wernicke encephalopathy.",
     "link": "#/drug/thiamine",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
     "sources": ["stg2024", "guide", "neml2025"]
+   },
+   {
+    "formulary": "THIAMINE (VITAMIN B1)",
+    "formulation": "Thiamine (Vitamin B1) 100mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Suspected Wernicke (confused, eyes that jerk, or unsteady): 500 mg (5 ampoules) in 100 mL saline IV over 30 minutes, every 8 hours for 3 to 5 days, then 250 mg a day",
+     "calc": null
+    },
+    "note": "Start it, then refer. This guide's dose; the NEMF gives less (100 mg, then 50 to 100 mg a day). Any of the three signs is enough to treat.",
+    "link": "#/drug/thiamine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
    }
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch49"],
   "short": "Alcohol",
-  "weights": {"diarrhoea-vomiting": 1, "abdominal-pain": 0.6, "fever": -1},
+  "weights": {"diarrhoea-vomiting": 1, "abdominal-pain": 0.6, "fever": -1, "dizziness": 1},
   "signs": [],
   "look": [
    {"sys": "cns", "text": "Tremor, confusion, jerking eyes, unsteady"},
@@ -115,6 +130,26 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "rbs", "when": null}
   ],
-  "avoid": "Glucose before thiamine in a heavy drinker"
+  "avoid": "Glucose before thiamine in a heavy drinker",
+  "act": {
+   "text": "Possible Wernicke: the injection now, before any sugar (see Treatment). RBS, and refer",
+   "words": ["wernicke", "wernickes"],
+   "all": [
+    ["alcohol", "alcoholic", "ara", "drinks heavily", "heavy drinker"],
+    [
+     "confused",
+     "confusion",
+     "nystagmus",
+     "jerking eyes",
+     "eyes jerk",
+     "double vision",
+     "squint",
+     "ophthalmoplegia"
+    ]
+   ],
+   "only": {
+    "complaints": ["dizziness", "diarrhoea-vomiting"]
+   }
+  }
  }
 });

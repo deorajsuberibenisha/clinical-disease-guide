@@ -56,7 +56,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Send the TSH and refer if it is low.",
   "sources": ["stg2024", "guide", "murtagh-ch34"],
   "short": "Overactive thyroid",
-  "weights": {"diarrhoea-vomiting": 0.3, "abdominal-pain": 0.1, "fever": 0.1, "breathlessness": 0.3},
+  "weights": {"diarrhoea-vomiting": 0.3, "abdominal-pain": 0.1, "fever": 0.1, "breathlessness": 0.3, "dizziness": 0.3},
   "signs": [],
   "look": [
    {"sys": "cvs", "text": "Fast or irregular pulse"},

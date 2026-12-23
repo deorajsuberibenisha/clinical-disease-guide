@@ -650,5 +650,37 @@ OPD_DATA.add("tests", {
   "note": "JDWNRH only. A normal result makes heart failure unlikely.",
   "sources": ["hss2019", "guide"],
   "short": "BNP"
+ },
+ "mri-brain": {
+  "name": "MRI of the brain",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": false, "NRH": true},
+  "where": "HSS 2019, General services, row 18.6 (MRI plain and contrast)",
+  "note": "JDWNRH only. The best test for a stroke at the back of the brain, and for a tumour on the hearing nerve (with contrast).",
+  "sources": ["hss2019", "guide"],
+  "short": "MRI brain"
+ },
+ "audiogram": {
+  "name": "Hearing test (audiogram)",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "At the ENT units of the referral hospitals (this guide). Until then: whisper behind each ear, and a tuning fork.",
+  "sources": ["guide"],
+  "short": "Hearing test"
+ },
+ "eeg": {
+  "name": "EEG (brain waves)",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "At JDWNRH (KGUMSB), STG 2024 7.7. A normal EEG does not exclude epilepsy.",
+  "sources": ["stg2024", "guide"],
+  "short": "EEG"
+ },
+ "holter": {
+  "name": "24-hour ECG (Holter)",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "At JDWNRH and the regional referral hospitals (this guide's chapter on fainting).",
+  "sources": ["guide"],
+  "short": "24-hour ECG"
  }
 });

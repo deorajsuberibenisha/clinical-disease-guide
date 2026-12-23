@@ -73,7 +73,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide"],
   "short": "Poisoning",
-  "weights": {"abdominal-pain": 0.6, "diarrhoea-vomiting": 1.4, "breathlessness": 0.2},
+  "weights": {"abdominal-pain": 0.6, "diarrhoea-vomiting": 1.4, "breathlessness": 0.2, "dizziness": 0.4},
   "signs": [
    "aconite",
    "tshendu",
@@ -112,7 +112,7 @@ OPD_DATA.add("ddx", {
     "drank poison"
    ],
    "only": {
-    "complaints": ["diarrhoea-vomiting", "breathlessness"]
+    "complaints": ["diarrhoea-vomiting", "breathlessness", "dizziness"]
    }
   }
  }

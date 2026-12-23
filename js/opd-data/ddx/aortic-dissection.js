@@ -65,7 +65,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Two IV lines, oxygen if the SpO₂ is low, blood group and cross-match, and refer now: surgery or close BP control at a referral hospital.",
   "sources": ["guide", "neml2025"],
   "short": "Aortic dissection",
-  "weights": {"back-pain": 0.4, "abdominal-pain": 0.3, "fever": -2, "chest-pain": 0.6},
+  "weights": {"back-pain": 0.4, "abdominal-pain": 0.3, "fever": -2, "chest-pain": 0.6, "dizziness": 0.1},
   "signs": [
    "tearing",
    "ripping",
@@ -93,7 +93,7 @@ OPD_DATA.add("ddx", {
     "pulse deficit"
    ],
    "only": {
-    "complaints": ["back-pain", "chest-pain"]
+    "complaints": ["back-pain", "chest-pain", "dizziness"]
    }
   },
   "avoidOnly": {

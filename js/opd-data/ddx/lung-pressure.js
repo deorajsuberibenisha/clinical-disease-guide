@@ -55,7 +55,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer for an echocardiogram: now with a faint, this week with swollen legs. Treat what lies behind it. Mountain sickness of years: assess and live lower down if it can be done. Pregnancy is dangerous: talk about contraception.",
   "sources": ["guide", "murtagh-ch38"],
   "short": "High pressure in the lungs",
-  "weights": {"breathlessness": 0.2},
+  "weights": {"breathlessness": 0.2, "dizziness": 0.2},
   "signs": ["dark red face", "plethoric", "plethora", "loud p2", "pulmonary hypertension", "chronic mountain sickness"],
   "look": [
    {"sys": "cvs", "text": "Loud second sound, full neck veins, swollen legs"},

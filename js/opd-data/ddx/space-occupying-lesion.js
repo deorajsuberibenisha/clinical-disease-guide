@@ -65,7 +65,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch45"],
   "short": "Raised intracranial pressure",
-  "weights": {"headache": 2, "diarrhoea-vomiting": 0.4},
+  "weights": {"headache": 2, "diarrhoea-vomiting": 0.4, "dizziness": 0.4},
   "signs": [],
   "look": [
    {"sys": "eyes", "text": "Papilloedema"},
@@ -75,7 +75,23 @@ OPD_DATA.add("ddx", {
   "avoid": null,
   "act": {
    "text": "Refer for a CT head; no lumbar puncture before it",
-   "words": ["papilloedema", "papilledema", "worst on waking", "worse on waking"]
+   "words": ["papilloedema", "papilledema", "worst on waking", "worse on waking"],
+   "all": [
+    ["headache", "ha", "head ache"],
+    [
+     "vomiting in the morning",
+     "morning vomiting",
+     "vomiting on waking",
+     "morning headache",
+     "worse each week",
+     "getting worse",
+     "progressive",
+     "hiv",
+     "tb",
+     "cancer"
+    ]
+   ],
+   "sites": ["unsteady"]
   }
  }
 });

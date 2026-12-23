@@ -47,7 +47,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide"],
   "short": "Carbon monoxide poisoning",
-  "weights": {"headache": 2, "breathlessness": 0.1},
+  "weights": {"headache": 2, "breathlessness": 0.1, "dizziness": 1.1},
   "signs": [],
   "look": [
    {"sys": "cns", "text": "Drowsy or confused"},
