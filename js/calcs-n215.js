@@ -1,4 +1,4 @@
-/* Calculators for batch N-215 (23 Dec 2026): iapcalc, poicalc, mrccalc, padiscalc, mdrgncalc.
+/* Calculators for batch N-215 (23 Dec 2026): iapcalc, poilcalc, mrccalc, padiscalc, mdrgncalc.
    Sources as named on each page: WSACS 2013; POI reviews; ICUAW reviews; SCCM PADIS 2018/2025; IDSA AMR guidance 2024/2026. */
 (function () {
   const chk = (k, t) => `<label class="chk"><input type="checkbox" data-k="${k}">${t}</label>`;
@@ -32,7 +32,7 @@
         });
     },
 
-    poicalc(el, U) {
+    poilcalc(el, U) {
       build(el, U, "Postoperative ileus check", [["pod", "Postoperative day", "e.g. 5"], ["k", "Potassium (mmol/L)", "e.g. 3.2"], ["mg", "Magnesium (mmol/L)", "e.g. 0.6"]],
         [["vomit", "Vomiting"], ["flatus", "Passing flatus/stool"], ["oral", "Tolerating oral diet"], ["fever", "Fever / tachycardia / rising CRP"], ["colic", "Colicky pain, high-pitched bowel sounds"], ["opioid", "Regular opioids"], ["anast", "Bowel anastomosis"]],
         (v, g) => {

@@ -1,4 +1,4 @@
-/* Postoperative ileus — NEW (batch N-215, 22 Dec 2026). Related: bowel-obstruction-adult, acute-postoperative-pain, perioperative-care, potassium-adult, enteral-tube-feeding, nutrition-adult, refeeding-syndrome, abdominal-compartment-syndrome, colorectal-cancer-adult, nausea-vomiting-adult. Sources (search summaries): POI reviews (Cureus prevention and management PMC8963477; Clin Colon Rectal Surg 2019 PMC6494613; Langenbecks/Int J Colorectal Dis 2021 PMC8346406 and s00384-021-03939-1; Thieme s-0038-1677003; 2024 intestinal obstruction and POI review PMC11537669; PMC5686231; PubMed 33977334): no consensus definition — systematic review/survey 1–7 days (median 4) until exhaust/defecation and oral tolerance; prolonged POI beyond day 4; non-standard definitions; ERAS causal effect not established; multimodal opioid-sparing analgesia reduces POI; opioids reduce motility and acetylcholine release, delay gastric emptying; minimally invasive surgery, early enteral nutrition, chewing gum, laxatives, alvimopan shorten/prevent ileus; alvimopan meta-analysis of 9 RCTs shorter time to bowel movement; many therapies failed in meta-analyses. Mechanisms, differential, NG use, electrolytes, PN recalled, marked. Calculator: poicalc. */
+/* Postoperative ileus — NEW (batch N-215, 22 Dec 2026). Related: bowel-obstruction-adult, acute-postoperative-pain, perioperative-care, potassium-adult, enteral-tube-feeding, nutrition-adult, refeeding-syndrome, abdominal-compartment-syndrome, colorectal-cancer-adult, nausea-vomiting-adult. Sources (search summaries): POI reviews (Cureus prevention and management PMC8963477; Clin Colon Rectal Surg 2019 PMC6494613; Langenbecks/Int J Colorectal Dis 2021 PMC8346406 and s00384-021-03939-1; Thieme s-0038-1677003; 2024 intestinal obstruction and POI review PMC11537669; PMC5686231; PubMed 33977334): no consensus definition — systematic review/survey 1–7 days (median 4) until exhaust/defecation and oral tolerance; prolonged POI beyond day 4; non-standard definitions; ERAS causal effect not established; multimodal opioid-sparing analgesia reduces POI; opioids reduce motility and acetylcholine release, delay gastric emptying; minimally invasive surgery, early enteral nutrition, chewing gum, laxatives, alvimopan shorten/prevent ileus; alvimopan meta-analysis of 9 RCTs shorter time to bowel movement; many therapies failed in meta-analyses. Mechanisms, differential, NG use, electrolytes, PN recalled, marked. Calculator: poilcalc. */
 registerPage({
 id: "postoperative-ileus",
 title: "Postoperative ileus",
@@ -47,7 +47,7 @@ ${box("bt", "Bhutan note", `<p>Encourage early sips, chewing gum (sugar-free) an
 
 { id: "staging", title: "POI tool", html: `
 <p>Enter details: the tool flags prolonged ileus and red flags.</p>
-<div class="calc" data-calc="poicalc"></div>
+<div class="calc" data-calc="poilcalc"></div>
 ` },
 
 { id: "manage", title: "Management", html: `
@@ -99,7 +99,7 @@ ${qa("Specialist", "Peripheral μ-antagonist?", "Alvimopan.")}
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `
-${tbl(["Check", "Result", "Note"], [["Definition, ERAS, opioid-sparing, interventions, alvimopan", "<span class='warn'>Search summary</span>", "Reviews"],["Mechanisms, differential, NG, PN", "<span class='warn'>Recalled</span>", "Marked"],["Calculator", "<span class='pass'>Tested</span>", "poicalc"]], "qc")}
+${tbl(["Check", "Result", "Note"], [["Definition, ERAS, opioid-sparing, interventions, alvimopan", "<span class='warn'>Search summary</span>", "Reviews"],["Mechanisms, differential, NG, PN", "<span class='warn'>Recalled</span>", "Marked"],["Calculator", "<span class='pass'>Tested</span>", "poilcalc"]], "qc")}
 ` }
 ]
 });

@@ -1,4 +1,4 @@
-/* Calculators for batch N-217 (23 Dec 2026): amencalc, spirocalc, ctheadcalc, hapcalc, abgcalc.
+/* Calculators for batch N-217 (23 Dec 2026): amencalc, spirocalc, ctheadcalc, hapcalc. (abgcalc removed 23 Dec: duplicate of calcs-batchr abgcalc; page abg-interpretation retired as duplicate of acidbase-adult)
    Sources as named on each page: AAFP/Patient amenorrhoea; ERS/ATS 2022; CT head resources; WHO HAP; blood gas resources. */
 (function () {
   const chk = (k, t) => `<label class="chk"><input type="checkbox" data-k="${k}">${t}</label>`;
@@ -97,43 +97,6 @@
           if (g("preg")) L.push("Pregnancy: low birthweight/stillbirth risk — reduce exposure.");
           if (g("coheat")) L.push("<b>Charcoal heater in closed room: CO poisoning risk.</b>");
           L.push(g("indoor") ? "Advise: switch to LPG/electric (induction), chimney or outdoor cooking, ventilation, dry fuel." : "Advise: move to clean fuels (LPG/electric); maintain ventilation.");
-          return L;
-        });
-    },
-
-    abgcalc(el, U) {
-      build(el, U, "Blood gas stepwise interpreter", [["ph", "pH", "e.g. 7.21"], ["pco2", "PaCO₂ (mmHg; kPa × 7.5)", "e.g. 25"], ["hco3", "HCO₃⁻ (mmol/L)", "e.g. 10"], ["na", "Na⁺ (mmol/L)", "e.g. 138"], ["cl", "Cl⁻ (mmol/L)", "e.g. 104"], ["alb", "Albumin (g/L)", "e.g. 30"]],
-        [["chronic", "Chronic respiratory disease (for compensation)"]],
-        (v, g) => {
-          const ph = v("ph"), c = v("pco2"), h = v("hco3"), na = v("na"), cl = v("cl"), al = v("alb"), L = [];
-          if ((!isNaN(ph) && (ph < 6.5 || ph > 8)) || (!isNaN(c) && (c < 5 || c > 200)) || (!isNaN(h) && (h < 1 || h > 70)) || (!isNaN(na) && (na < 90 || na > 200)) || (!isNaN(cl) && (cl < 50 || cl > 150)) || (!isNaN(al) && (al < 5 || al > 70))) return null;
-          if (isNaN(ph) || isNaN(c) || isNaN(h)) return ["Enter pH, PaCO₂ and HCO₃⁻."];
-          const acid = ph < 7.35, alk = ph > 7.45;
-          let prim = "";
-          if (acid) prim = h < 22 ? "metabolic acidosis" : c > 45 ? "respiratory acidosis" : "acidaemia (check values)";
-          else if (alk) prim = h > 26 ? "metabolic alkalosis" : c < 35 ? "respiratory alkalosis" : "alkalaemia (check values)";
-          else prim = (h < 22 && c < 35) ? "normal pH with low HCO₃⁻ and CO₂ (mixed or compensated)" : (h > 26 && c > 45) ? "normal pH with high HCO₃⁻ and CO₂ (mixed or compensated)" : "normal acid-base";
-          L.push(`pH ${ph}: <b>${prim}</b>.`);
-          if (h < 22) {
-            const exp = 1.5 * h + 8;
-            L.push(`Winter's expected PaCO₂ ${exp.toFixed(1)} ± 2: ${c > exp + 2 ? "<b>additional respiratory acidosis</b>" : c < exp - 2 ? "<b>additional respiratory alkalosis</b>" : "appropriate compensation"}.`);
-          } else if (prim === "metabolic alkalosis") {
-            const exp = 40 + 0.7 * (h - 24); L.push(`Expected PaCO₂ ≈ ${exp.toFixed(0)} mmHg.`);
-          } else if (prim === "respiratory acidosis") {
-            const exp = 24 + (g("chronic") ? 3.5 : 1) * (c - 40) / 10; L.push(`Expected HCO₃⁻ ≈ ${exp.toFixed(0)} (${g("chronic") ? "chronic" : "acute"}): ${h > exp + 2 ? "additional metabolic alkalosis" : h < exp - 2 ? "additional metabolic acidosis" : "appropriate"}.`);
-          } else if (prim === "respiratory alkalosis") {
-            const exp = 24 - (g("chronic") ? 5 : 2) * (40 - c) / 10; L.push(`Expected HCO₃⁻ ≈ ${exp.toFixed(0)} (${g("chronic") ? "chronic" : "acute"}).`);
-          }
-          if (!isNaN(na) && !isNaN(cl)) {
-            let ag = na - (cl + h); const raw = ag;
-            if (!isNaN(al)) ag = ag + 0.25 * (40 - al);
-            L.push(`Anion gap ${raw.toFixed(0)}${!isNaN(al) ? " (albumin-corrected " + ag.toFixed(0) + ")" : ""}: ${ag > 16 ? "<b>high</b>" : "normal"}.`);
-            if (ag > 16 && h < 24) {
-              const dr = (ag - 12) / (24 - h);
-              L.push(`Delta ratio ${dr.toFixed(2)}: ${dr < 0.4 ? "hyperchloraemic NAGMA" : dr < 0.8 ? "mixed HAGMA + NAGMA" : dr <= 2 ? "pure HAGMA" : "HAGMA + metabolic alkalosis"}.`);
-              L.push("HAGMA causes: lactate, ketones, renal failure, toxins (methanol, ethylene glycol, salicylate, metformin) — check osmolar gap.");
-            } else if (h < 22) L.push("NAGMA causes: diarrhoea, RTA, saline, acetazolamide.");
-          }
           return L;
         });
     }
