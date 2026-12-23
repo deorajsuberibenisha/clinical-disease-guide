@@ -47,7 +47,14 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Food advice and walking for everyone; refer for a medicine that suits this patient.",
   "sources": ["stg2024", "guide"],
   "short": "Diabetes",
-  "weights": {"urine-symptoms": 1.4, "fever": 0, "abdominal-pain": 0.1, "dizziness": 0.3, "rash-itch": 0.3},
+  "weights": {
+   "urine-symptoms": 1.4,
+   "fever": 0,
+   "abdominal-pain": 0.1,
+   "dizziness": 0.3,
+   "rash-itch": 0.3,
+   "vaginal-discharge": 0.4
+  },
   "signs": [],
   "look": [
    {"sys": "general", "text": "Weight, dry mouth"},

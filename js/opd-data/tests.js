@@ -730,5 +730,32 @@ OPD_DATA.add("tests", {
   "note": "STG 2024: at JDWNRH dermatology.",
   "sources": ["stg2024"],
   "short": "Patch test"
+ },
+ "cervical-swab": {
+  "name": "Cervical swab, Gram stain (gonorrhoea)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 5.6",
+  "note": "Do not wait for it to treat. A clean smear does not rule out gonorrhoea. HSS 2019 names no test for chlamydia: treat for both.",
+  "sources": ["hss2019", "stg2024"],
+  "who": "f",
+  "short": "Cervical swab"
+ },
+ "cervical-screening": {
+  "name": "Cervical screening (HPV test or Pap smear)",
+  "levels": null,
+  "where": "HSS 2019, Clinical laboratory services, row 4.6 (Pap smear); the HPV test through the national screening programme",
+  "note": "From 30, or 25 with HIV, if none in the last 5 years. A clear test does not rule out cancer in a cervix that looks wrong. Check locally.",
+  "sources": ["hss2019", "guide"],
+  "who": "f",
+  "short": "HPV or Pap test"
+ },
+ "cervix-biopsy": {
+  "name": "Biopsy of the cervix, womb lining or vulva",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "Taken by a gynaecologist where there is a pathologist: refer.",
+  "sources": ["guide"],
+  "who": "f",
+  "short": "Biopsy (cervix, womb or vulva)"
  }
 });

@@ -216,6 +216,9 @@ def check(root):
                 err(f"{w}: act.only needs known complaints or words")
             if act.get("sex") not in (None, "f", "m"):
                 err(f"{w}: act.sex must be f or m")
+            for k in ("fromAge", "toAge"):
+                if act.get(k) is not None and not number(act[k]):
+                    err(f"{w}: act.{k} is not a number")
             for k in ("settled", "unless"):
                 if act.get(k) is not None and not words(act[k]):
                     err(f"{w}: act.{k} must be a list of words")
@@ -325,6 +328,11 @@ def check(root):
                 err(f"{w}: patterns need before, at and after words, and nothing else")
         if p.get("alone") is not None and not words(p["alone"]):
             err(f"{w}: alone must be words")
+        for k in ("notBefore", "takes", "aloneUnless"):
+            if p.get(k) is not None and not words(p[k]):
+                err(f"{w}: {k} must be words")
+        if p.get("men") is not None and not (p["men"].get("to") in data["presentations"] and p["men"]["to"] != pid and p["men"].get("has") and set(p["men"]) == {"to", "has"}):
+            err(f"{w}: men needs to (another complaint) and has (a word)")
         if p.get("notSites") is not None and not words(p["notSites"]):
             err(f"{w}: notSites must be words")
         for x in p.get("pinned") or []:

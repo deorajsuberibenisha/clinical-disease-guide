@@ -113,7 +113,8 @@ OPD_DATA.add("ddx", {
    "urine-symptoms": 0.4,
    "back-pain": 0.4,
    "joint-pain": 0.2,
-   "dizziness": 0.5
+   "dizziness": 0.5,
+   "vaginal-discharge": 0.5
   },
   "signs": [
    "missed period",
@@ -183,7 +184,36 @@ OPD_DATA.add("ddx", {
      "unconscious",
      "shoulder tip"
     ]
-   }
+   },
+   "more": [
+    {
+     "text": "Possible ectopic: two IV lines, blood group, ultrasound, refer now",
+     "words": ["ruptured ectopic"],
+     "sex": "f",
+     "only": {
+      "complaints": ["vaginal-discharge"]
+     },
+     "all": [
+      ["blood stained", "blood tinged", "bloody", "brownish", "brown discharge"],
+      [
+       "missed period",
+       "missed periods",
+       "missed her period",
+       "missed my period",
+       "period is late",
+       "period late",
+       "late period",
+       "overdue period",
+       "amenorrhoea",
+       "amenorrhea",
+       "positive pregnancy test",
+       "pregnancy test positive",
+       "upt positive",
+       "positive upt"
+      ]
+     ]
+    }
+   ]
   },
   "who": "fertile",
   "test": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"]

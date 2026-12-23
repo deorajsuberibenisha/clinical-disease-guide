@@ -18,7 +18,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "A water-based lubricant, and no soap. Hormone treatment put into the vagina works best; it is not on the NEML 2025, so ask a gynaecologist.",
   "sources": ["guide", "murtagh-ch64"],
   "short": "Dryness after the menopause",
-  "weights": {"urine-symptoms": 1, "fever": -1},
+  "weights": {"urine-symptoms": 1, "fever": -1, "vaginal-discharge": 0.5},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Vagina pale and dry; any bleeding"}

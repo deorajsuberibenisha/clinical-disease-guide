@@ -110,5 +110,26 @@ OPD_DATA.add("sources", {
  "leish-bhutan": {"cite": "Ministry of Health, Bhutan. National guideline for leishmaniasis."},
  "fluconazole-weekly": {
   "cite": "Suchil P, et al. Once-weekly oral fluconazole 150 mg in tinea corporis, tinea cruris and candida of the skin. 1992."
+ },
+ "murtagh-ch97": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 97: Vaginal discharge."},
+ "who-sti2024": {
+  "cite": "World Health Organization. Recommendations for the treatment of Trichomonas vaginalis, Mycoplasma genitalium, Candida albicans, bacterial vaginosis and human papillomavirus (anogenital warts). 2024.",
+  "url": "https://www.who.int/publications/i/item/9789240096370"
+ },
+ "who-sti2021": {
+  "cite": "World Health Organization. Guidelines for the management of symptomatic sexually transmitted infections. 2021. Section 8: vaginal discharge.",
+  "url": "https://www.who.int/publications/i/item/9789240024168"
+ },
+ "cdc-discharge2021": {
+  "cite": "Workowski KA, et al. Sexually Transmitted Infections Treatment Guidelines, 2021. MMWR Recomm Rep 2021;70(4):1-187: cervicitis, vaginal discharge, PID.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8344968/"
+ },
+ "phuentsholing2022": {
+  "cite": "Dorjey Y, et al. Vaginal discharge in 400 women at Phuentsholing hospital, Bhutan, May to October 2021. Health Science Reports 2022;5:e793.",
+  "url": "https://doi.org/10.1002/hsr2.793"
+ },
+ "acog-bv2025": {
+  "cite": "American College of Obstetricians and Gynecologists. Concurrent partner treatment for recurrent bacterial vaginosis. 17 October 2025.",
+  "url": "https://www.acog.org/news/2025/10/acog-recommends-concurrent-sexual-partner-treatment-recurrent-bacterial-vaginosis-first-time/"
  }
 });

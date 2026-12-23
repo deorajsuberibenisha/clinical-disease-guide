@@ -36,7 +36,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Bladder training for 6 weeks comes first: pass urine by the clock, and add half an hour every few days. Less tea, coffee and alcohol; little to drink in the evening.",
   "sources": ["guide", "neml2025", "murtagh-ch64"],
   "short": "Overactive bladder",
-  "weights": {"urine-symptoms": 1, "fever": -2},
+  "weights": {"urine-symptoms": 1, "fever": -2, "vaginal-discharge": 0.35},
   "signs": [],
   "look": [
    {"sys": "cns", "text": "Leg power and reflexes"}

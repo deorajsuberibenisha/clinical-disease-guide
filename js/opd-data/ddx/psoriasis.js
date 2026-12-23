@@ -80,7 +80,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "For life, not catching, and it can be kept quiet. Refer: over a tenth of the skin, face, hands or genitals, painful joints, or no better after 4 weeks. Less ara, no smoking.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch112"],
   "short": "Psoriasis",
-  "weights": {"rash-itch": 1.4, "joint-pain": 0.3},
+  "weights": {"rash-itch": 1.4, "joint-pain": 0.3, "vaginal-discharge": 0.1},
   "signs": [
    "psoriasis",
    "psoriatic",

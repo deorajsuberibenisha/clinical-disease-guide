@@ -261,14 +261,12 @@
   /* ---------- complaints: free text in, complaints with their duration out ---------- */
   // named as "not written yet" instead of being ignored, until each gets its own presentation file
   OPD.PLANNED = {
-    "Diarrhoea or vomiting": ["diarrhoea", "diarrhea", "loose motion", "loose stool", "loose stools", "vomiting", "vomitting"],
-    "Vaginal discharge": ["vaginal discharge", "white discharge", "leucorrhoea", "leukorrhea"],
     "Snake bite": ["snake bite", "snakebite", "snake bitten", "bitten by a snake", "bitten by snake"]
   };
 
   // these hold the name of a complaint but are not one
   const NOT_COMPLAINTS = [...["difficulty breathing", "difficulty in breathing", "breathing difficulty", "unable to breathe", "cannot breathe", "trouble breathing"].flatMap(a => [`${a} through nose`, `${a} through the nose`, `${a} from nose`]),
-    "fit for", "fit to", "fit and well", "medically fit", "physically fit", "not fit", "keep fit", "keeps fit", "rheumatic fever", "hay fever", "yellow fever", "cut injury", "burn injury", "collapsed lung", "collapse of lung", "lung collapse", "electrolyte imbalance", "hormonal imbalance",
+    "fit for", "fit to", "fit and well", "medically fit", "physically fit", "not fit", "keep fit", "keeps fit", "rheumatic fever", "hay fever", "yellow fever", "cut injury", "burn injury", "rectal prolapse", "rectum prolapse", "prolapse rectum", "prolapse of rectum", "prolapse of the rectum", "prolapsed rectum", "prolapsed piles", "prolapse piles", "mitral valve prolapse", "collapsed lung", "collapse of lung", "lung collapse", "electrolyte imbalance", "hormonal imbalance",
     ...["throat", "eye", "eyes", "nose", "ear", "ears"].flatMap(a => [`itchy ${a}`, `itching ${a}`, `itch in the ${a}`, `itching in ${a}`, `itching in the ${a}`, `itching of ${a}`, `itching of the ${a}`, `${a} itching`, `${a} itchy`, `${a} itch`]),     // not of the skin
     "nappy rash", "rash driving", "spots before the eyes", "spots in front of eyes", "spots in front of the eyes", "black spots in front of eyes", "dark spots in front of eyes", "black spots before the eyes",
     ...["dental", "tooth", "gum", "peritonsillar", "tonsillar", "liver", "lung", "brain", "psoas"].map(a => `${a} abscess`), "mouth sore", "mouth sores", "sore in mouth", "sores in mouth", "sore in the mouth", "sores in the mouth",
@@ -327,7 +325,7 @@
       .replace(/\bh\/a\b/g, " ha ").replace(/\bs\/t\b/g, " st ")
       .replace(/\d+(?:\.\d+)?\s*(?:-|–|\bto\b|\bor\b)\s*(?=\d)/g, "")                                  // 3-4 days: 4
       .replace(/(\d+)\s*\/\s*(7|52|12)(?![\d/])/g, (m, n, u) => ` ${n} ${{ 7: "days", 52: "weeks", 12: "months" }[u]} `)   // 5/7, 2/52, 3/12
-      .replace(/[x×*]\s*(?=\d)/g, " ").replace(/(\d)(?=\p{L})/gu, "$1 ").replace(/(\p{L})(?=\d)/gu, "$1 ")                 // x5d
+      .replace(/(?<!\bse)[x×*]\s*(?=\d)/g, " ").replace(/(\d)(?=\p{L})/gu, "$1 ").replace(/(\p{L})(?=\d)/gu, "$1 ")                 // x5d
       .replace(/[+&]/g, " and ").replace(/\//g, " or ").replace(/:/g, " ")
       .split(/[;!?\n\r]+|\.(?!\d)|\bbut\b/)
       .map(s => s.split(",").map(p => p.match(/\d+(?:\.\d+)?|\p{L}+/gu) || []).filter(w => w.length)).filter(s => s.length);
@@ -354,10 +352,12 @@
     return best;
   }
 
-  function phraseList(presentations, planned) {
+  function phraseList(presentations, planned, man) {
     const list = [];
-    const add = (text, entry) => { const words = wordsOf(text); if (words.length) list.push({ words, ...entry }); };
+    const push = (text, entry) => { const words = wordsOf(text); if (words.length) list.push({ words, ...entry }); };
     Object.entries(presentations || {}).forEach(([id, p]) => {
+      const his = man && p.men && presentations[p.men.to] ? p.men : null;
+      const add = (t, entry) => { if (!his) push(t, entry); else if (wordsOf(t).includes(his.has)) push(t, { ...entry, id: his.to, title: presentations[his.to].title }); };
       [p.title, ...(p.synonyms || []), ...(p.abbr || [])].forEach(t => add(t, { id, title: p.title, status: "match" }));
       const own = wordsOf(p.title);   // "fever with headache" names two complaints: it must not swallow the second
       (p.alsoCovers || []).filter(t => { const w = wordsOf(t); return !own.every(x => w.includes(x)); })
@@ -366,19 +366,21 @@
     });
     list.patterns = Object.entries(presentations || {}).flatMap(([id, p]) => (p.patterns || []).map(x => ({ id, title: p.title, ...Object.fromEntries(["before", "at", "after"].map(k => [k, longFirst(x[k])])) })));
     const written = new Set(Object.values(presentations || {}).map(p => p.title));
-    Object.entries(planned || {}).filter(([t]) => !written.has(t)).forEach(([title, ps]) => ps.forEach(t => add(t, { title, status: "planned" })));
-    NOT_COMPLAINTS.forEach(t => add(t, { status: "ignore" }));
+    Object.entries(planned || {}).filter(([t]) => !written.has(t)).forEach(([title, ps]) => ps.forEach(t => push(t, { title, status: "planned" })));
+    NOT_COMPLAINTS.forEach(t => push(t, { status: "ignore" }));
+    list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.takes || p.aloneUnless).map(([id, p]) => [id,
+      { notBefore: longFirst(p.notBefore), takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), aloneUnless: p.aloneUnless && new Set(p.aloneUnless) }]));
     return list.sort((a, b) => b.words.length - a.words.length);
   }
 
   // built once for the same content: it is read on every keystroke, also on slow phones
   const phraseLists = new WeakMap();
-  function phrasesOnce(presentations, planned) {
-    if (!presentations) return phraseList(presentations, planned);
-    const n = Object.keys(presentations).length, had = phraseLists.get(presentations);
+  function phrasesOnce(presentations, planned, man) {
+    if (!presentations) return phraseList(presentations, planned, man);
+    const n = Object.keys(presentations).length, all = phraseLists.get(presentations) || {}, had = all[man ? "m" : "any"];
     if (had && had.planned === planned && had.n === n) return had.list;
-    const list = phraseList(presentations, planned);
-    phraseLists.set(presentations, { planned, n, list });
+    const list = phraseList(presentations, planned, man);
+    phraseLists.set(presentations, { ...all, [man ? "m" : "any"]: { planned, n, list } });
     return list;
   }
 
@@ -405,9 +407,16 @@
   }
 
   /* {found: [{id, title, status, days}], planned: [title]} in the order written. A duration belongs to the complaints
-     before it that have none yet ("fever and cough for 3 days"), or to those after it ("5 days fever, 2 days cough"). */
-  OPD.parseComplaints = (text, presentations, planned = OPD.PLANNED) => {
-    const list = phrasesOnce(presentations, planned), found = [], later = [];
+     before it that have none yet ("fever and cough for 3 days"), or to those after it ("5 days fever, 2 days cough").
+     Rules a complaint's file can hold, for words that belong to it only sometimes:
+     notBefore: not this complaint when one of these follows ("yellow discharge" + "from the ear")
+     aloneUnless: its "alone" words count beside another complaint too, but never when one of these is written ("ear pain, yellow discharge")
+     men: in a man its words with men.has in them are the complaint men.to, and its other words are not read
+     takes: words of another complaint that are part of this one when both are written ("white discharge with itching") */
+  OPD.parseComplaints = (text, presentations, planned = OPD.PLANNED, pt = null) => {
+    const list = phrasesOnce(presentations, planned, !!pt && pt.sex === "m"), found = [], later = [], named = [], all = new Set(wordsOf(text));
+    const follows = (p, w, i) => ((list.rules.get(p.id) || {}).notBefore || []).some(x => x.every((y, j) => w[i + j] === y));
+    const meant = p => { const r = p.status === "alone" && (list.rules.get(p.id) || {}).aloneUnless; return r ? { ...p, status: [...r].some(x => all.has(x)) ? "ignore" : "match" } : p; };
     sentencesOf(text).forEach(parts => {
       const mask = deniedMask(parts), ev = [];
       parts.forEach((w, pi) => {
@@ -417,7 +426,8 @@
           if (p) {
             const n = p.words.length;
             const over = OVER.has(w[["is", "was", "has", "now"].includes(w[i + n]) ? i + n + 1 : i + n]);
-            if (p.status !== "ignore" && !mask[pi][i] && !deniedAfter(w, i + n)) ev.push({ t: "c", p, days: null, over });
+            const q = meant(p);
+            if (q.status !== "ignore" && !mask[pi][i] && !deniedAfter(w, i + n) && !follows(p, w, i + n)) ev.push({ t: "c", p: q, days: null, over });
             i += n;
             continue;
           }
@@ -440,15 +450,19 @@
           if (e.days < 365) ahead = e.days;                       // "45 y male with fever": an age, not a duration
         } else if (last && last.fromAhead) last.days = e.days;
       });
-      ev.filter(e => e.t === "c").forEach(({ p, days }) => {
-        if (p.status === "planned") { if (!later.includes(p.title)) later.push(p.title); return; }
-        const had = found.find(f => f.id === p.id);
-        if (!had) found.push({ id: p.id, title: p.title, status: p.status, days });
-        else { if (had.days == null) had.days = days; if (p.status === "match" || had.status === "alone") had.status = p.status; }
-      });
+      named.push(...ev.filter(e => e.t === "c"));
     });
-    const named = found.filter(f => f.status !== "alone");
-    return { found: named.length ? named : found.map(f => ({ ...f, status: "match" })), planned: later };
+    const takenBy = p => named.find(e => e.p.id !== p.id && ((list.rules.get(e.p.id) || {}).takes || new Set()).has(p.words.join(" ")));
+    named.forEach(({ p, days }) => {
+      if (p.status === "planned") { if (!later.includes(p.title)) later.push(p.title); return; }
+      const by = takenBy(p);
+      if (by) { if (by.days == null) by.days = days; const f = found.find(x => x.id === by.p.id); if (f && f.days == null) f.days = days; return; }
+      const had = found.find(f => f.id === p.id);
+      if (!had) found.push({ id: p.id, title: p.title, status: p.status, days });
+      else { if (had.days == null) had.days = days; if (p.status === "match" || had.status === "alone") had.status = p.status; }
+    });
+    const sure = found.filter(f => f.status !== "alone");
+    return { found: sure.length ? sure : found.map(f => ({ ...f, status: "match" })), planned: later };
   };
 
   OPD.daysLabel = d => {
@@ -551,19 +565,19 @@
   };
 
   // the complaints typed, each with the sites named for it when its file has any. more: the history and findings a site may be in
-  OPD.readComplaints = (cc, more, data) => {
-    const r = OPD.parseComplaints(cc, data.presentations);
+  OPD.readComplaints = (cc, more, data, pt = null) => {
+    const r = OPD.parseComplaints(cc, data.presentations, OPD.PLANNED, pt);
     r.found.forEach(f => { const p = data.presentations[f.id]; if (p.sites) f.sites = OPD.sitesOf(p, cc, more); });
     return r;
   };
 
   /* a tapped site goes right after the complaint it belongs to: "abdominal pain (right lower) x3d". When the complaint
      is misspelt, or the words around it would then be read differently, it goes at the end instead. */
-  OPD.addSite = (cc, siteText, data) => {
-    const cur = String(cc || "").trimEnd(), was = OPD.readComplaints(cur, "", data).found;
+  OPD.addSite = (cc, siteText, data, pt = null) => {
+    const cur = String(cc || "").trimEnd(), was = OPD.readComplaints(cur, "", data, pt).found;
     const owns = f => ((data.presentations[f.id] || {}).sites || []).some(s => (s.buttons || []).some(b => b.text === siteText)), mine = was.find(f => owns(f) && !f.sites.length) || was.find(owns);
     if (!mine) return `${cur}, ${siteText}`;
-    const good = t => { const now = OPD.readComplaints(t, "", data).found;
+    const good = t => { const now = OPD.readComplaints(t, "", data, pt).found;
       return now.some(f => f.id === mine.id && f.sites.length) && now.length === was.length && now.every((f, i) => f.id === was[i].id && f.days === was[i].days); };
     const p = data.presentations[mine.id], names = [p.title, ...(p.synonyms || []), ...(p.abbr || []), ...(p.alsoCovers || [])]
       .map(wordsOf).filter(w => w.length).sort((a, b) => b.length - a.length);
@@ -756,7 +770,9 @@
     const allowed = o => (o.complaints || []).some(id => found.some(f => f.id === id)) || (!!o.words && says(o.words)) || (!!o.pregnant && !!ctx.pregnant);
     // act.needs: when nothing but these complaints is open, one of that complaint's words too (a fit after a headache is meningitis only with a fever or a stiff neck)
     const lacks = n => !!n && found.every(f => n[f.id]) && !found.some(f => says(n[f.id]));
-    const pressing = a => (!a.only || allowed(a.only)) && !lacks(a.needs) && !(a.unless && says(a.unless)) && !(a.settled && says(a.settled) && found.every(f => f.days != null && f.days >= 14)) && (says(a.words) || (!!a.all && a.all.every(says) && (!a.sites || a.sites.some(s => sites.includes(s))) && (!a.sex || (!!pt && pt.sex === a.sex))));
+    // act.fromAge, act.toAge: only in a patient known to be of that age (an infection from sex in a girl of 16)
+    const ofAge = a => (a.fromAge == null && a.toAge == null) || (!!pt && pt.ageY != null && (a.fromAge == null || pt.ageY >= a.fromAge) && (a.toAge == null || pt.ageY <= a.toAge));
+    const pressing = a => (!a.only || allowed(a.only)) && ofAge(a) && !lacks(a.needs) && !(a.unless && says(a.unless)) && !(a.settled && says(a.settled) && found.every(f => f.days != null && f.days >= 14)) && (says(a.words) || (!!a.all && a.all.every(says) && (!a.sites || a.sites.some(s => sites.includes(s))) && (!a.sex || (!!pt && pt.sex === a.sex))));
     // act.unless: not once one of these is said (drooling from pesticide is not epiglottitis); act.sameAs: that cause's line already says it
     // act.more: other urgent lines of the same cause, each with its own words; the first that is met is shown
     const lineOf = d => { const a = entry(d).act; return a && [a, ...(a.more || [])].find(pressing); };
@@ -806,13 +822,13 @@
     const look = inTurn(lead.map(d => (entry(d).look || []).map(x => x.text)), 6);
 
     const here = id => { if (!OPD.fitsPatient(data.tests[id].who, pt)) return false; const s = OPD.testAvailability(data.tests[id], ctx.fac, ctx.size).status; return s === "yes" || s === "selected"; };
+    const carrying = x => OPD.showPregnancyToggles(pt) && (ctx.pregnant || says(x.words));     // a line for pregnancy only
     // a line for some sites shows while none is named, unless it says named; a line with words waits until one of them is said
-    const fits = (x, at) => OPD.fitsPatient(x.who, pt) && (x.minAgeY == null || !pt || pt.ageY == null || pt.ageY >= x.minAgeY) && (!x.sites || (at.length ? x.sites.some(s => at.includes(s)) : !x.named)) && !(x.notSites || []).some(s => at.includes(s)) && (!x.words || x.pregnant || says(x.words)) &&
+    const fits = (x, at) => OPD.fitsPatient(x.who, pt) && (!x.pregnant || carrying(x)) && (x.minAgeY == null || !pt || pt.ageY == null || pt.ageY >= x.minAgeY) && (x.maxAgeY == null || !pt || pt.ageY == null || pt.ageY <= x.maxAgeY) && (!x.sites || (at.length ? x.sites.some(s => at.includes(s)) : !x.named)) && !(x.notSites || []).some(s => at.includes(s)) && (!x.words || x.pregnant || says(x.words)) &&
       (!x.untested || (OPD.showPregnancyToggles(pt) && !ctx.pregnant && OPD.testResult(text, x.untested) == null));
     const known = id => !!(data.tests[id] || {}).known && says(data.tests[id].known);     // no HIV test for someone on HIV medicines
     const inTime = (x, days) => (x.from == null || (days != null && days >= x.from)) && (x.to == null || days == null || days <= x.to);
-    const steps = found.flatMap(f => (data.presentations[f.id].do || []).filter(x => inTime(x, f.days) && quiet(x) && !known(x.test) &&
-      (!x.pregnant || (OPD.showPregnancyToggles(pt) && (ctx.pregnant || OPD.clueState(text, x.words) === "yes"))) && fits(x, f.sites || []) && !urgent.some(d => [].concat(x.notWith || []).includes(d.id)) && (!x.onlyWith || urgent.some(d => x.onlyWith.includes(d.id))) && !(x.notBeside || []).some(id => found.some(o => o.id === id))).map(x => ({ t: x.test && !here(x.test) ? x.away : x.text, lead: !!x.lead })));
+    const steps = found.flatMap(f => (data.presentations[f.id].do || []).filter(x => inTime(x, f.days) && quiet(x) && !known(x.test) && fits(x, f.sites || []) && !urgent.some(d => [].concat(x.notWith || []).includes(d.id)) && (!x.onlyWith || urgent.some(d => x.onlyWith.includes(d.id))) && !(x.notBeside || []).some(id => found.some(o => o.id === id))).map(x => ({ t: x.test && !here(x.test) ? x.away : x.text, lead: !!x.lead })));
     // tests worth naming: for the causes that are likely enough, or pointed to. needs: only once one of these words is said ("fever")
     // testsFrom: how likely a cause must be before its tests are named (no tests for an ordinary upset stomach); 1 where nothing is said
     const bar = Math.min(...found.map(f => ((data.presentations[f.id].testsFrom || []).find(r => inRange(r, f.days == null ? 0 : f.days)) || { score: 1 }).score));
@@ -1257,7 +1273,7 @@
       const first = options.filter(o => o.option.role === "first-line");
       let verdict = "";
       if (first.length && !first.some(o => o.avail.here && o.safety.status !== "hide")) {
-        verdict = first.some(o => o.avail.here) ? "The first-line medicine stocked here is not suitable for this patient."
+        verdict = first.some(o => o.avail.here) ? d.unsuitedVerdict || "The first-line medicine stocked here is not suitable for this patient."
           : d.noFirstLineVerdict || `No first-line medicine for this is stocked at ${fac}.`;
       } else if (!first.length) verdict = d.noFirstLineVerdict || "";       // no medicine leads: what to do instead
       groups.push({ ddx: id, name: d.name, options: options.map(({ i, ...o }) => o), verdict });

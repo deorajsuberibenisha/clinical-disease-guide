@@ -38,7 +38,7 @@ OPD_DATA.add("ddx", {
     "avoidIn": {
      "pregnancy": {
       "action": "hide",
-      "text": "Fluconazole: NEMF pregnancy category C, and STG 2024 does not use it in pregnancy. Use the vaginal tablet for 7 nights."
+      "text": "Fluconazole: NEMF pregnancy category C, and STG 2024 does not use it in pregnancy. Use the vaginal tablet for 6 nights."
      },
      "breastfeeding": {"action": "warn", "text": "Fluconazole: the NEMF does not recommend it in breastfeeding."},
      "minAgeY": null

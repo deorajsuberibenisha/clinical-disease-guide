@@ -129,7 +129,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Grease every day, short lukewarm baths, cotton next to the skin, no soap on the patches. Step the steroid cream down as it clears. No better after 2 weeks: is it a fungus, scabies or contact? Then dermatology.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch112"],
   "short": "Eczema",
-  "weights": {"rash-itch": 2.8},
+  "weights": {"rash-itch": 2.8, "vaginal-discharge": 0.15},
   "signs": [
    "eczema",
    "exzema",

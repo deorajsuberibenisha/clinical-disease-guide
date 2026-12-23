@@ -107,7 +107,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Find the cause and stop it: nothing else keeps it away. Wash it off, cotton gloves under rubber gloves, barrier and grease at work. If the work causes it, write that in the notes and ask who else at work has it.",
   "sources": ["stg2024", "guide", "murtagh-ch112"],
   "short": "Contact dermatitis",
-  "weights": {"rash-itch": 2.2},
+  "weights": {"rash-itch": 2.2, "vaginal-discharge": 0.6},
   "signs": [
    "contact dermatitis",
    "contact allergy",

@@ -2214,13 +2214,6 @@ OPD_DATA.add("presentations", {
    "genital rash",
    "rash on penis",
    "rash on the penis",
-   "vaginal itching",
-   "itching in vagina",
-   "itching of vagina",
-   "itching in the vagina",
-   "vulval itching",
-   "itching of vulva",
-   "itching vulva",
    "sunburn",
    "sun burn",
    "sun burnt",
@@ -4828,6 +4821,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "vaginitis",
     "tag": "Common",
+    "notBeside": ["vaginal-discharge"],
     "onlyHere": true,
     "beside": [
      {

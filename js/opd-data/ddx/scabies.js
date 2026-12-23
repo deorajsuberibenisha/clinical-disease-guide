@@ -99,7 +99,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Everyone on the same night, twice, one week apart. Wash clothes and bedding in hot water and dry them in the sun, or shut them in a bag for 3 days. The itch can go on for 2 to 4 weeks after a cure: look for new burrows before treating again. With pus on it, treat that too. Crusted scabies: separate and refer.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch111"],
   "short": "Scabies",
-  "weights": {"rash-itch": 2.9},
+  "weights": {"rash-itch": 2.9, "vaginal-discharge": 0.2},
   "signs": ["scabies", "scabes", "scabbies", "burrow", "burrows", "finger webs", "web spaces", "crusted scabies"],
   "look": [
    {"sys": "skin", "text": "Burrows and bumps: webs, wrists, waist, buttocks, nipples, genitals"},

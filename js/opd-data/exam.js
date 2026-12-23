@@ -289,5 +289,29 @@ OPD_DATA.add("exam", {
   "normal": "Feels cotton wool in every patch; ulnar, common peroneal and great auricular nerves not thick or tender",
   "placeholder": "e.g. no feeling in the pale patch on the left forearm; right ulnar nerve thick",
   "system": "cns"
+ },
+ "vulva": {
+  "label": "Vulva and groin",
+  "order": 64,
+  "who": "f",
+  "normal": "No redness, sores, warts, swelling or white patches; nothing comes down on straining; no swollen glands in the groin",
+  "placeholder": "e.g. red with scratch marks; tender swelling on the left at 5 o'clock; white crinkled skin; cervix at the opening on straining",
+  "system": "abdomen"
+ },
+ "speculum": {
+  "label": "Speculum: discharge, walls and cervix",
+  "order": 64.5,
+  "who": "f",
+  "normal": "Discharge scanty, clear or white; walls not red; cervix smooth, no pus, growth or bleeding on touch; nothing left inside",
+  "placeholder": "e.g. frothy yellow-green discharge, red walls; pus at the os, bleeds on touch; growth on the cervix; not done: has never had sex",
+  "system": "abdomen"
+ },
+ "bimanual": {
+  "label": "Two-finger examination",
+  "order": 65.5,
+  "who": "f",
+  "normal": "No pain on moving the cervix; womb of normal size, not tender; no mass or tenderness at the sides",
+  "placeholder": "e.g. pain on moving the cervix, tender on both sides; not done: waters may be leaking",
+  "system": "abdomen"
  }
 });

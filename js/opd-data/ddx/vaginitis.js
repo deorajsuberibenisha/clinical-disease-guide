@@ -28,7 +28,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "Thrush: 200 mg (2 vaginal tablets) high in the vagina at night, for 3 nights", "calc": null},
-    "note": "Pregnant: 1 tablet each night for 7 nights.",
+    "note": "Pregnant: 1 tablet each night for 6 nights, one pack (NEMF); WHO and CDC give 7.",
     "link": "#/drug/clotrimazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -66,7 +66,7 @@ OPD_DATA.add("ddx", {
     "avoidIn": {
      "pregnancy": {
       "action": "hide",
-      "text": "Fluconazole: NEMF pregnancy category C, and STG 2024 does not use it in pregnancy. Use the vaginal tablet for 7 nights."
+      "text": "Fluconazole: NEMF pregnancy category C, and STG 2024 does not use it in pregnancy. Use the vaginal tablet for 6 nights."
      },
      "breastfeeding": {"action": "warn", "text": "Fluconazole: the NEMF does not recommend it in breastfeeding."},
      "minAgeY": null

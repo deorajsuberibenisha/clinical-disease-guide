@@ -59,7 +59,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Comb wet, soapy hair with a fine comb from the scalp out, every 3 to 4 days for 2 weeks, until none are found twice. Look at everyone in the house and treat those with live lice. No need to shave. Body lice live in the clothes: hot wash, iron the seams, clean clothes. Never kerosene or insecticide.",
   "sources": ["cdc-lice", "murtagh-ch112", "neml2025"],
   "short": "Lice",
-  "weights": {"rash-itch": 1.0},
+  "weights": {"rash-itch": 1.0, "vaginal-discharge": 0.15},
   "signs": ["lice", "louse", "nits", "pediculosis"],
   "look": [
    {"sys": "head", "text": "Nits behind the ears and at the nape"},

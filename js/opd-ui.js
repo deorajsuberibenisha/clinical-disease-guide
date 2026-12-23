@@ -200,7 +200,7 @@
     const data = S.o.data, c = S.consult, child = OPD.isChild(S.pt);
     // what was found on examination counts as a clue too; the ready-made normal sentences do not
     const found1 = id => OPD.findingText(c.exam[id], data.exam[id].normal), lines = Object.keys(c.exam).filter(id => data.exam[id]), findings = lines.map(found1);
-    const parsed = OPD.readComplaints(c.cc, [c.hpi, ...lines.filter(id => data.exam[id].system === "abdomen").map(found1)].filter(Boolean).join("\n"), data), found = child ? [] : parsed.found;
+    const parsed = OPD.readComplaints(c.cc, [c.hpi, ...lines.filter(id => data.exam[id].system === "abdomen").map(found1)].filter(Boolean).join("\n"), data, S.pt), found = child ? [] : parsed.found;
     const text = [c.cc, ...CLUE_FIELDS.map(k => c[k]), ...findings].filter(Boolean).join("\n");
     const A = OPD.assemble(found, data, text, S.pt, { pregnant: OPD.showPregnancyToggles(S.pt) && !!c.pregnant });
     const typed = Object.keys(c.exam).filter(id => String(c.exam[id] || "").trim());
@@ -524,7 +524,7 @@
       return;
     } else if (d.opdSite) {
       const box = S.root.querySelector("[data-opd-cc]");
-      c.cc = box.value = OPD.addSite(c.cc, d.opdSite, S.o.data);
+      c.cc = box.value = OPD.addSite(c.cc, d.opdSite, S.o.data, S.pt);
       grow(box);
       save(S);
       box.focus({ preventScroll: true });          // the button just pressed is gone
