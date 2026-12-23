@@ -50,7 +50,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025"],
   "short": "Balanitis",
-  "weights": {"urine-symptoms": 0.5, "fever": -1},
+  "weights": {"urine-symptoms": 0.5, "fever": -1, "rash-itch": 0.2},
   "signs": ["foreskin", "phimosis", "red glans", "balanitis"],
   "look": [
    {"sys": "abdomen", "text": "Under the foreskin: red, white patches, sores"}

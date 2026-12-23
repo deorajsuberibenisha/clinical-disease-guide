@@ -74,7 +74,8 @@ OPD_DATA.add("ddx", {
    "diarrhoea-vomiting": 0.5,
    "back-pain": 0.4,
    "joint-pain": 1,
-   "dizziness": 0.3
+   "dizziness": 0.3,
+   "rash-itch": 0.6
   },
   "signs": [],
   "look": [

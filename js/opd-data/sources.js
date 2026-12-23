@@ -92,5 +92,23 @@ OPD_DATA.add("sources", {
  "murtagh-ch35": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 35: Dizziness/vertigo."},
  "murtagh-ch43": {
   "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 43: Faints, fits and funny turns."
+ },
+ "murtagh-ch110": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 110: A diagnostic and management approach to skin problems."
+ },
+ "murtagh-ch111": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 111: Pruritus."},
+ "murtagh-ch112": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 112: Common skin problems."},
+ "murtagh-ch113": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 113: Acute skin eruptions."},
+ "murtagh-ch114": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 114: Skin ulcers."},
+ "murtagh-ch116": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 116: Pigmented skin lesions."},
+ "cdc-lice": {"cite": "CDC. Clinical care of lice (head, body and pubic). Read Dec 2026."},
+ "cdc-creeping": {"cite": "CDC. Clinical care of zoonotic hookworm (creeping worm). Reviewed Dec 2026."},
+ "cdc-syphilis2021": {
+  "cite": "Centers for Disease Control and Prevention. Sexually Transmitted Infections Treatment Guidelines, 2021: Syphilis.",
+  "url": "https://www.cdc.gov/std/treatment-guidelines/syphilis.htm"
+ },
+ "leish-bhutan": {"cite": "Ministry of Health, Bhutan. National guideline for leishmaniasis."},
+ "fluconazole-weekly": {
+  "cite": "Suchil P, et al. Once-weekly oral fluconazole 150 mg in tinea corporis, tinea cruris and candida of the skin. 1992."
  }
 });

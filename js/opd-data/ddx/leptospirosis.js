@@ -107,7 +107,8 @@ OPD_DATA.add("ddx", {
    "abdominal-pain": 1,
    "diarrhoea-vomiting": 0.4,
    "urine-symptoms": 0.2,
-   "joint-pain": 0.5
+   "joint-pain": 0.5,
+   "rash-itch": 0.2
   },
   "signs": [],
   "look": [

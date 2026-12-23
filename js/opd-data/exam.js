@@ -254,5 +254,40 @@ OPD_DATA.add("exam", {
   "normal": "Both canals clear, no wax or discharge, both drums whole; hears a whisper on each side; no swelling behind the ear",
   "placeholder": "e.g. wax filling the left canal; or foul discharge from a hole high in the right drum, whisper not heard",
   "system": "ent"
+ },
+ "rash": {
+  "label": "Rash",
+  "order": 29,
+  "normal": "Spots fade on pressing; skin not painful, no blisters or peeling, no pus, no black scab (armpits, groin, waistline, under the breasts checked); under a tenth of the skin",
+  "placeholder": "e.g. itchy red bumps, wrists and finger webs, 5% of the skin; or ring with a scaly edge, 6 cm, left groin",
+  "system": "skin"
+ },
+ "scabies-places": {
+  "label": "Scabies places",
+  "order": 31,
+  "normal": "No burrows or bumps: finger webs, wrists, elbows, armpits, waist, buttocks, nipples, genitals, feet",
+  "placeholder": "e.g. burrows in the webs of both hands; bumps on the penis",
+  "system": "skin"
+ },
+ "mouth-genitals": {
+  "label": "Mouth, lips, eyes and genitals",
+  "order": 46,
+  "normal": "No sores or blisters in the mouth, on the lips or genitals; eyes not red; lips and tongue not swollen",
+  "placeholder": "e.g. raw lips, red eyes; white patches in the mouth; painless sore on the penis",
+  "system": "ent"
+ },
+ "scalp-nails": {
+  "label": "Scalp and nails",
+  "order": 19,
+  "normal": "No nits, lice, scales or bald patches; nails smooth, not thick or pitted",
+  "placeholder": "e.g. nits behind the ears; pitted nails; thick yellow big toenails",
+  "system": "head"
+ },
+ "skin-nerves": {
+  "label": "Feeling in the patch, and nerves",
+  "order": 71,
+  "normal": "Feels cotton wool in every patch; ulnar, common peroneal and great auricular nerves not thick or tender",
+  "placeholder": "e.g. no feeling in the pale patch on the left forearm; right ulnar nerve thick",
+  "system": "cns"
  }
 });

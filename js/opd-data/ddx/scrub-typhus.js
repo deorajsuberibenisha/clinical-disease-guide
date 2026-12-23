@@ -81,7 +81,8 @@ OPD_DATA.add("ddx", {
    "abdominal-pain": 0.5,
    "diarrhoea-vomiting": 0.3,
    "joint-pain": 0.5,
-   "breathlessness": 0.3
+   "breathlessness": 0.3,
+   "rash-itch": 0.6
   },
   "signs": ["eschar", "black scab"],
   "look": [
@@ -95,6 +96,63 @@ OPD_DATA.add("ddx", {
    {"test": "cbc", "when": null},
    {"test": "scrub-igm", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "act": {
+   "text": "Fever with a black scab: scrub typhus. Treat today (see Treatment), do not wait for the test",
+   "words": ["tsutsugamushi"],
+   "all": [
+    ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo"],
+    ["eschar", "black scab", "black crust"]
+   ],
+   "only": {
+    "complaints": ["rash-itch"]
+   },
+   "unless": [
+    "dead animal",
+    "dead cow",
+    "dead yak",
+    "dead cattle",
+    "dead ox",
+    "dead horse",
+    "dead sheep",
+    "dead goat",
+    "dead pig",
+    "sick animal",
+    "sick cow",
+    "sick yak",
+    "sick cattle",
+    "sick ox",
+    "sick horse",
+    "sick sheep",
+    "sick goat",
+    "sick pig",
+    "died animal",
+    "died cow",
+    "died yak",
+    "died cattle",
+    "died ox",
+    "died horse",
+    "died sheep",
+    "died goat",
+    "died pig",
+    "animal died",
+    "cow died",
+    "yak died",
+    "cattle died",
+    "ox died",
+    "horse died",
+    "sheep died",
+    "goat died",
+    "pig died",
+    "skinned a",
+    "skinned the",
+    "skinning",
+    "slaughtered",
+    "butchered",
+    "carcass",
+    "raw hide",
+    "hides"
+   ]
+  }
  }
 });

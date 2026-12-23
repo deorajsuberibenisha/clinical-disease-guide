@@ -682,5 +682,53 @@ OPD_DATA.add("tests", {
   "note": "At JDWNRH and the regional referral hospitals (this guide's chapter on fainting).",
   "sources": ["guide"],
   "short": "24-hour ECG"
+ },
+ "skin-scraping": {
+  "name": "Skin scraping for fungus (KOH)",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 5.7, p. 12 (fungal scraping for microscopy)",
+  "note": "Scrape the edge of the patch, or clip the nail, before any cream is used. A normal result does not rule it out.",
+  "sources": ["hss2019", "guide"],
+  "short": "Skin scraping"
+ },
+ "measles-igm": {
+  "name": "Measles and rubella IgM",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": false, "NRH": true},
+  "where": "HSS 2019, Public health laboratory, row 3.2 (ELISA for measles and rubella)",
+  "note": "Done at the national public health laboratory (RCDC). Take the blood at the first visit and send it through the DHO. In the first 3 days of the rash it can still be negative.",
+  "sources": ["hss2019", "guide"],
+  "short": "Measles IgM"
+ },
+ "pus-swab": {
+  "name": "Pus swab, culture and sensitivity",
+  "levels": {"PHC": false, "THC": false, "H3": "selected", "H2": "selected", "H1": "selected", "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 5.1, p. 12 (all microbiological samples)",
+  "note": "HSS 2019 says \"selected hospitals\" across the three district hospital sizes. For pus that comes back, or does not clear. For possible anthrax ring the laboratory first.",
+  "sources": ["hss2019", "guide"],
+  "short": "Pus swab"
+ },
+ "slit-skin-smear": {
+  "name": "Slit-skin smear (leprosy, leishmaniasis)",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "Ask the leprosy or vector-borne disease programme, or dermatology, where it is done.",
+  "sources": ["stg2024", "guide"],
+  "short": "Slit-skin smear"
+ },
+ "skin-biopsy": {
+  "name": "Skin biopsy",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "Done where there is a dermatologist or surgeon and a pathologist: refer.",
+  "sources": ["stg2024", "guide"],
+  "short": "Skin biopsy"
+ },
+ "patch-test": {
+  "name": "Patch test",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "STG 2024: at JDWNRH dermatology.",
+  "sources": ["stg2024"],
+  "short": "Patch test"
  }
 });

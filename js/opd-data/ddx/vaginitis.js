@@ -90,7 +90,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch64"],
   "short": "Vaginitis (thrush, BV, trichomonas)",
-  "weights": {"urine-symptoms": 1.7, "fever": -1, "abdominal-pain": 0.2},
+  "weights": {"urine-symptoms": 1.7, "fever": -1, "abdominal-pain": 0.2, "rash-itch": 0.3},
   "signs": ["curdy", "curdy white discharge", "fishy smell", "vulval itching"],
   "look": [
    {"sys": "abdomen", "text": "Vulva and discharge: curdy, thin and grey, or frothy"}

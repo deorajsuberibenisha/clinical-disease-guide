@@ -7,7 +7,9 @@ OPD_DATA.add("ddx", {
    "A wound, bite, thorn, or cracks between the toes?",
    "Pain far worse than the skin looks, blisters, purple or numb skin, very ill? Flesh-eating infection: surgeon now.",
    "Diabetes, swollen legs, HIV?",
-   "Red over a joint that will not move? The joint is infected."
+   "One calf bigger, no fever, after bed rest, surgery, a long journey or a birth? A clot in the leg: scan it today.",
+   "Red over a joint that will not move? The joint is infected.",
+   "Hot swollen eyelid: does the eye move without pain, see well and sit level? If not, the infection is behind the eye: refer now."
   ],
   "exam": ["general", "skin", "joint", "limb", "nodes"],
   "tests": [
@@ -93,7 +95,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {"text": "2 g (2 vials of 1 g) IV once daily", "calc": null},
-    "note": "In place of cloxacillin. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
+    "note": "In place of cloxacillin. Infection behind the eye: 2 g every 12 hours, as for meningitis; first dose before the journey. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -130,7 +132,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Raise the limb; treat the cracks between the toes. Pus needs to be let out. If nothing stocked here suits them, send them the same day.",
   "sources": ["stg2024", "guide"],
   "short": "Cellulitis",
-  "weights": {"joint-pain": 0.6, "fever": 1.5},
+  "weights": {"joint-pain": 0.6, "fever": 1.5, "rash-itch": 0.9},
   "signs": ["cellulitis", "erysipelas", "out of proportion", "necrotising", "necrotizing"],
   "look": [
    {"sys": "skin", "text": "Edge of the redness, blisters, purple or numb skin, cracks between the toes"},
@@ -178,7 +180,45 @@ OPD_DATA.add("ddx", {
    ],
    "only": {
     "complaints": ["joint-pain"]
-   }
+   },
+   "more": [
+    {
+     "text": "Hot swollen eyelid with a bulging eye, pain on moving it or poor sight: infection behind the eye. First antibiotic into the vein now (see Treatment), refer now to the eye and ENT doctors",
+     "words": ["orbital cellulitis"],
+     "only": {
+      "complaints": ["rash-itch"]
+     },
+     "all": [
+      [
+       "swollen eyelid",
+       "swollen eyelids",
+       "eyelid swelling",
+       "eyelid swollen",
+       "swelling of eyelid",
+       "swelling of the eyelid",
+       "round the eye",
+       "around the eye"
+      ],
+      [
+       "bulging",
+       "bulging eye",
+       "proptosis",
+       "pain on moving the eye",
+       "painful eye movement",
+       "painful eye movements",
+       "cannot move the eye",
+       "eye does not move",
+       "poor sight",
+       "blurred vision",
+       "double vision",
+       "loss of vision",
+       "reduced vision",
+       "vision reduced",
+       "cannot see"
+      ]
+     ]
+    }
+   ]
   }
  }
 });

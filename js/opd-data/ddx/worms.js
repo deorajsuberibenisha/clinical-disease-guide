@@ -47,7 +47,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "neml2025", "guide"],
   "short": "Worms",
-  "weights": {"abdominal-pain": 1.8, "diarrhoea-vomiting": 0.6},
+  "weights": {"abdominal-pain": 1.8, "diarrhoea-vomiting": 0.6, "rash-itch": 0.3},
   "signs": [],
   "look": [
    {"sys": "general", "text": "Pallor"},

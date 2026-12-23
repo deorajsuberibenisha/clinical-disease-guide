@@ -63,7 +63,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "who-meningitis2025", "murtagh-ch20"],
   "short": "Meningitis or encephalitis",
-  "weights": {"fever": 2, "headache": 2, "diarrhoea-vomiting": 0.4, "dizziness": 0.2},
+  "weights": {"fever": 2, "headache": 2, "diarrhoea-vomiting": 0.4, "dizziness": 0.2, "rash-itch": 0.3},
   "signs": ["neck stiffness", "stiff neck", "purpura", "purpuric", "non blanching"],
   "look": [
    {"sys": "cns", "text": "Neck stiffness, GCS, Kernig, focal signs"},
@@ -130,8 +130,71 @@ OPD_DATA.add("ddx", {
      "purpuric",
      "non blanching",
      "meningitis"
+    ],
+    "rash-itch": [
+     "fever",
+     "febrile",
+     "fvr",
+     "temp",
+     "high temp",
+     "pyrexia",
+     "puo",
+     "fuo",
+     "neck stiffness",
+     "stiff neck",
+     "photophobia",
+     "meningitis"
     ]
-   }
+   },
+   "more": [
+    {
+     "text": "Purple spots with a fever: possible meningococcal infection. First antibiotic now, before the journey (see Treatment), mask, refer now",
+     "words": ["meningococcal", "meningococcaemia", "meningococcemia"],
+     "only": {
+      "complaints": ["rash-itch"]
+     },
+     "all": [
+      [
+       "purple",
+       "purple spots",
+       "purple rash",
+       "purple spot",
+       "purpura",
+       "purpuric",
+       "do not fade",
+       "does not fade",
+       "not fading",
+       "non blanching",
+       "do not blanch",
+       "does not blanch"
+      ],
+      [
+       "fever",
+       "febrile",
+       "fvr",
+       "temp",
+       "high temp",
+       "pyrexia",
+       "puo",
+       "fuo",
+       "drowsy",
+       "confused",
+       "neck stiffness",
+       "stiff neck",
+       "hypotension",
+       "hypotensive",
+       "low bp",
+       "bp low",
+       "bp falling",
+       "in shock",
+       "bp 50",
+       "bp 60",
+       "bp 70",
+       "bp 80"
+      ]
+     ]
+    }
+   ]
   }
  }
 });

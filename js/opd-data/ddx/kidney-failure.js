@@ -50,7 +50,14 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Check the potassium and an ECG first. If dry, 500 mL of fluid at a time; if swollen or breathless, none. Refer.",
   "sources": ["guide", "murtagh-ch49"],
   "short": "Kidney failure",
-  "weights": {"diarrhoea-vomiting": 0.5, "abdominal-pain": 0.2, "fever": 0, "urine-symptoms": 0.7, "breathlessness": 0.4},
+  "weights": {
+   "diarrhoea-vomiting": 0.5,
+   "abdominal-pain": 0.2,
+   "fever": 0,
+   "urine-symptoms": 0.7,
+   "breathlessness": 0.4,
+   "rash-itch": 0.2
+  },
   "signs": [],
   "look": [
    {"sys": "cvs", "text": "BP, raised JVP, swollen legs"},

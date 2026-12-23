@@ -66,7 +66,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Fibre, plenty of fluids and warm sitz baths come first; most settle with these.",
   "sources": ["stg2024", "guide"],
   "short": "Piles or fissure",
-  "weights": {"diarrhoea-vomiting": 0.3, "abdominal-pain": 0.2, "fever": -1},
+  "weights": {"diarrhoea-vomiting": 0.3, "abdominal-pain": 0.2, "fever": -1, "rash-itch": 0.2},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Part the buttocks: split, piles, lump"}

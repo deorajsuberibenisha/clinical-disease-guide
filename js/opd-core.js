@@ -255,14 +255,13 @@
     return s.slice(i) === l.slice(i + 1);
   }
   // a spelling slip keeps the first letter ("never" is not "fever"); these are real words one letter away
-  const REAL_WORDS = new Set(["fewer", "fiver", "couch", "conch", "chilli", "chilly", "waist", "waists", "wrist", "wrists", "saying"]);
+  const REAL_WORDS = new Set(["fewer", "fiver", "couch", "conch", "chilli", "chilly", "waist", "waists", "wrist", "wrists", "saying", "wheel", "wheels", "wheat", "wells", "wets", "scald", "scalds", "scalp", "scale", "loose", "lose", "louise", "hides", "bull", "bully", "vehicle", "tinel"]);
   const slip = (w, target) => target.length >= 5 && w.length >= 4 && !REAL_WORDS.has(w) && w[0] === target[0] && oneEdit(w, target);
 
   /* ---------- complaints: free text in, complaints with their duration out ---------- */
   // named as "not written yet" instead of being ignored, until each gets its own presentation file
   OPD.PLANNED = {
     "Diarrhoea or vomiting": ["diarrhoea", "diarrhea", "loose motion", "loose stool", "loose stools", "vomiting", "vomitting"],
-    "Rash or itch": ["rash", "itch", "itching", "itchy", "pruritus"],
     "Vaginal discharge": ["vaginal discharge", "white discharge", "leucorrhoea", "leukorrhea"],
     "Snake bite": ["snake bite", "snakebite", "snake bitten", "bitten by a snake", "bitten by snake"]
   };
@@ -270,6 +269,11 @@
   // these hold the name of a complaint but are not one
   const NOT_COMPLAINTS = [...["difficulty breathing", "difficulty in breathing", "breathing difficulty", "unable to breathe", "cannot breathe", "trouble breathing"].flatMap(a => [`${a} through nose`, `${a} through the nose`, `${a} from nose`]),
     "fit for", "fit to", "fit and well", "medically fit", "physically fit", "not fit", "keep fit", "keeps fit", "rheumatic fever", "hay fever", "yellow fever", "cut injury", "burn injury", "collapsed lung", "collapse of lung", "lung collapse", "electrolyte imbalance", "hormonal imbalance",
+    ...["throat", "eye", "eyes", "nose", "ear", "ears"].flatMap(a => [`itchy ${a}`, `itching ${a}`, `itch in the ${a}`, `itching in ${a}`, `itching in the ${a}`, `itching of ${a}`, `itching of the ${a}`, `${a} itching`, `${a} itchy`, `${a} itch`]),     // not of the skin
+    "nappy rash", "rash driving", "spots before the eyes", "spots in front of eyes", "spots in front of the eyes", "black spots in front of eyes", "dark spots in front of eyes", "black spots before the eyes",
+    ...["dental", "tooth", "gum", "peritonsillar", "tonsillar", "liver", "lung", "brain", "psoas"].map(a => `${a} abscess`), "mouth sore", "mouth sores", "sore in mouth", "sores in mouth", "sore in the mouth", "sores in the mouth",
+    ...["penicillin", "amoxicillin", "sulfa", "sulpha", "nsaid", "aspirin", "diclofenac", "ibuprofen", "ceftriaxone"].flatMap(a => [`${a} allergy`, `allergy to ${a}`, `allergic to ${a}`]),     // the allergy box, not a rash
+    ...["measles", "chickenpox", "scabies"].flatMap(a => [`${a} contact`, `contact with ${a}`, `${a} vaccine`]),
     ...["pain back of", "pain in back of", "pain in the back of", "pain over back of", "pain over the back of", "pain on the back of", "pain at the back of"]     // "pain in the back of the neck" is not back pain
       .flatMap(a => ["neck", "head", "throat", "knee", "thigh", "leg", "calf", "hand", "arm", "ear"].flatMap(b => [`${a} ${b}`, `${a} the ${b}`]))];
 
@@ -754,7 +758,9 @@
     const lacks = n => !!n && found.every(f => n[f.id]) && !found.some(f => says(n[f.id]));
     const pressing = a => (!a.only || allowed(a.only)) && !lacks(a.needs) && !(a.unless && says(a.unless)) && !(a.settled && says(a.settled) && found.every(f => f.days != null && f.days >= 14)) && (says(a.words) || (!!a.all && a.all.every(says) && (!a.sites || a.sites.some(s => sites.includes(s))) && (!a.sex || (!!pt && pt.sex === a.sex))));
     // act.unless: not once one of these is said (drooling from pesticide is not epiglottitis); act.sameAs: that cause's line already says it
-    const urgent = A.ddx.filter(d => d.score > 0 && !d.out && entry(d).act && pressing(entry(d).act)).filter((d, i, all) => !all.some(o => o.id === entry(d).act.sameAs)).slice(0, 3), act = urgent.map(d => entry(d).act.text);
+    // act.more: other urgent lines of the same cause, each with its own words; the first that is met is shown
+    const lineOf = d => { const a = entry(d).act; return a && [a, ...(a.more || [])].find(pressing); };
+    const urgent = A.ddx.filter(d => d.score > 0 && !d.out && lineOf(d)).filter((d, i, all) => !all.some(o => o.id === lineOf(d).sameAs)).slice(0, 3), act = urgent.map(d => lineOf(d).text);
     // calm: a reassuring line, left out once something urgent is suspected; unless: left out once one of these words is said
     const quiet = x => !(x.calm && urgent.length) && !(x.unless && says(x.unless));
 
@@ -816,7 +822,7 @@
     const tests = uniq(wanted.map(([t]) => t)).map(t => { const why = wanted.filter(x => x[0] === t).map(x => x[1]); return t + (why.every(Boolean) ? ` (${uniq(why).join("; ")})` : ""); }).slice(0, 7);
 
     // avoidOnly: a cause's line is for these complaints, or these sites, only
-    const meant = o => !o || (!(o.notSites || []).some(s => sites.includes(s)) && ((o.complaints || []).some(id => found.some(f => f.id === id)) || (o.sites || []).some(s => sites.includes(s))));
+    const meant = o => !o || (!(o.notSites || []).some(s => sites.includes(s)) && !(o.notWith || []).some(id => urgent.some(d => d.id === id)) && ((o.complaints || []).some(id => found.some(f => f.id === id)) || (o.sites || []).some(s => sites.includes(s))));
     const avoid = uniq([...lead.map(d => (meant(entry(d).avoidOnly) ? entry(d).avoid : null)),
       ...found.flatMap(f => [].concat(data.presentations[f.id].avoid || []).filter(x => typeof x === "string" || (inTime(x, f.days) && quiet(x) && fits(x, f.sites || []))).map(x => x.text || x))]).slice(0, 4);
     return { course, likely, miss: danger.slice(0, 6), more: danger.slice(6), ask: asked.map(c => c.text), look, act, do: uniq([...steps.filter(x => x.lead).map(x => x.t), ...tests, ...steps.map(x => x.t)]).filter((t, i, all) => !all.some(o => o.startsWith(t + ",") || o.startsWith(t + " with "))), avoid };     // lead: before the tests (the ECG in chest pain)
@@ -828,10 +834,12 @@
   const ALWAYS = ["general", "heart", "chest", "cns", "abdomen", "msk", "skin", "nodes"];
 
   // typed: lines already filled in stay, even when the complaint that asked for them is gone
+  // dropExam: lines a complaint replaces with its own (for a rash, "Skin: no rash" would be wrong)
   OPD.examPlan = (A, complaints, data, typed, pt = null) => {
     const want = new Set([...ALWAYS, ...(typed || [])]);
     A.ddx.forEach(d => (data.ddx[d.id].exam || []).forEach(id => want.add(id)));
     (complaints || []).map(asFound).forEach(f => ((data.presentations[f.id] || {}).extraExam || []).forEach(id => want.add(id)));
+    (complaints || []).map(asFound).forEach(f => ((data.presentations[f.id] || {}).dropExam || []).forEach(id => { if (!(typed || []).includes(id)) want.delete(id); }));
     return OPD.EXAM_SYSTEMS.map(([sys, label]) => {
       const lines = Object.keys(data.exam).filter(id => want.has(id) && data.exam[id].system === sys && (OPD.fitsPatient(data.exam[id].who, pt) || (typed || []).includes(id)))
         .sort((a, b) => ALWAYS.includes(b) - ALWAYS.includes(a) || data.exam[a].order - data.exam[b].order)

@@ -72,7 +72,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Rest and fluids; most are better in 1 to 2 weeks. Joints can stay sore for months: gentle movement. Still swollen after 6 weeks: refer.",
   "sources": ["guide", "who-dengue2025", "murtagh-ch25"],
   "short": "Chikungunya or another virus",
-  "weights": {"joint-pain": 1.6, "fever": 1.6},
+  "weights": {"joint-pain": 1.6, "fever": 1.6, "rash-itch": 0.3},
   "signs": ["chikungunya"],
   "look": [
    {"sys": "skin", "text": "Rash"},

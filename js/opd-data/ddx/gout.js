@@ -156,7 +156,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Rest and ice for the attack. Less ara and beer, fewer sweet drinks and less meat, more water, less weight. Change a water tablet for another BP medicine if possible.",
   "sources": ["stg2024", "guide", "neml2025", "murtagh-ch25"],
   "short": "Gout or pseudogout",
-  "weights": {"joint-pain": 1.6, "fever": 0.3},
+  "weights": {"joint-pain": 1.6, "fever": 0.3, "rash-itch": 0.1},
   "signs": ["podagra", "tophi", "tophus", "known gout", "gout before", "gouty"],
   "look": [
    {"sys": "msk", "text": "Red, shiny, too sore to touch"},

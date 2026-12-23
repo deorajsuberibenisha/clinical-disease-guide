@@ -50,7 +50,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch61"],
   "short": "Glandular fever",
-  "weights": {"sore-throat": 2, "fever": 1},
+  "weights": {"sore-throat": 2, "fever": 1, "rash-itch": 0.3},
   "signs": ["rash after amoxicillin", "amoxicillin rash"],
   "look": [
    {"sys": "ent", "text": "Creamy coat over both tonsils"},

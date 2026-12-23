@@ -201,24 +201,26 @@ def check(root):
                 err(f"{w}: first tests: unknown test {x.get('test')}")
             if x.get("needs") is not None and not words(x["needs"]):
                 err(f"{w}: first tests: needs must be the words that call for {x.get('test')}")
-        act = d.get("act")
-        if act is not None and not (act.get("text") and act.get("words")):
-            err(f"{w}: act needs text and words")
-        if act is not None and act.get("all") is not None and not (isinstance(act["all"], list) and len(act["all"]) > 1 and all(words(x) for x in act["all"])):
-            err(f"{w}: act.all needs two or more lists of words")
-        only = act.get("only") if act is not None else None
-        if act is not None and act.get("needs") is not None and not (act["needs"] and set(act["needs"]) <= set(data["presentations"]) and all(words(x) for x in act["needs"].values())):
-            err(f"{w}: act.needs is words for each complaint")
-        if only is not None and not (set(only) <= {"complaints", "words", "pregnant"} and set(only.get("complaints") or []) <= set(data["presentations"])
-                                     and (only.get("complaints") or words(only.get("words")))):
-            err(f"{w}: act.only needs known complaints or words")
-        if act is not None and act.get("sex") not in (None, "f", "m"):
-            err(f"{w}: act.sex must be f or m")
-        for k in ("settled", "unless"):
-            if act is not None and act.get(k) is not None and not words(act[k]):
-                err(f"{w}: act.{k} must be a list of words")
-        if act is not None and act.get("sameAs") is not None and act["sameAs"] not in data["ddx"]:
-            err(f"{w}: act.sameAs: unknown ddx {act['sameAs']}")
+        if d.get("act") is not None and not isinstance(d["act"].get("more") or [], list):
+            err(f"{w}: act.more must be a list of urgent lines")
+        for act in [x for x in [d.get("act"), *((d.get("act") or {}).get("more") or [])] if x is not None]:
+            if not (act.get("text") and act.get("words")):
+                err(f"{w}: act needs text and words")
+            if act.get("all") is not None and not (isinstance(act["all"], list) and len(act["all"]) > 1 and all(words(x) for x in act["all"])):
+                err(f"{w}: act.all needs two or more lists of words")
+            only = act.get("only")
+            if act.get("needs") is not None and not (act["needs"] and set(act["needs"]) <= set(data["presentations"]) and all(words(x) for x in act["needs"].values())):
+                err(f"{w}: act.needs is words for each complaint")
+            if only is not None and not (set(only) <= {"complaints", "words", "pregnant"} and set(only.get("complaints") or []) <= set(data["presentations"])
+                                         and (only.get("complaints") or words(only.get("words")))):
+                err(f"{w}: act.only needs known complaints or words")
+            if act.get("sex") not in (None, "f", "m"):
+                err(f"{w}: act.sex must be f or m")
+            for k in ("settled", "unless"):
+                if act.get(k) is not None and not words(act[k]):
+                    err(f"{w}: act.{k} must be a list of words")
+            if act.get("sameAs") is not None and act["sameAs"] not in data["ddx"]:
+                err(f"{w}: act.sameAs: unknown ddx {act['sameAs']}")
         who(w, d)
         if d.get("ageUp") is not None and not (number(d["ageUp"].get("from")) and number(d["ageUp"].get("add"))):
             err(f"{w}: ageUp needs from and add")
@@ -262,6 +264,9 @@ def check(root):
         for f in p.get("redFlags") or []:
             page(f"{w} red flag {f.get('id')}", f.get("page"))
             sources(f"{w} red flag {f.get('id')}", f)
+        for k in ("extraExam", "dropExam"):
+            if not set(p.get(k) or []) <= set(data["exam"]):
+                err(f"{w}: {k} names an unknown examination line")
         for x in p.get("ddx") or []:
             if x.get("id") not in data["ddx"]:
                 err(f"{w}: unknown ddx {x.get('id')}")

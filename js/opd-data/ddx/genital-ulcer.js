@@ -77,7 +77,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch108"],
   "short": "Herpes or syphilis",
-  "weights": {"urine-symptoms": 0.8, "fever": 0},
+  "weights": {"urine-symptoms": 0.8, "fever": 0, "rash-itch": 0.2},
   "signs": [
    "genital ulcer",
    "genital ulcers",

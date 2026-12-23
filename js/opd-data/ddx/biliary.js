@@ -156,7 +156,8 @@ OPD_DATA.add("ddx", {
    "diarrhoea-vomiting": 0.5,
    "back-pain": 0.5,
    "joint-pain": 0.1,
-   "chest-pain": 0.7
+   "chest-pain": 0.7,
+   "rash-itch": 0.1
   },
   "signs": [],
   "look": [

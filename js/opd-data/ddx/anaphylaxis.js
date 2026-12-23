@@ -135,7 +135,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "The thigh injection first, everything else after it. Lay them flat with the legs up; sit them up if the breathing is worse; on the left side if pregnant. Watch for 6 to 12 hours, as it can come back. Write the cause on the card and in the notes.",
   "sources": ["stg2024", "guide", "neml2025"],
   "short": "Anaphylaxis",
-  "weights": {"breathlessness": 0.5},
+  "weights": {"breathlessness": 0.5, "rash-itch": 0.5},
   "signs": [
    "anaphylaxis",
    "anaphylactic",
@@ -214,8 +214,63 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["breathlessness"]
-   }
+    "complaints": ["breathlessness", "rash-itch"]
+   },
+   "more": [
+    {
+     "text": "Swollen tongue or throat, or a hoarse voice, with hives or a sting: anaphylaxis. The injection into the outer thigh now (see Treatment), again after 5 minutes; sit them up if that helps the breathing; oxygen, refer now",
+     "words": ["anaphylactic shock"],
+     "only": {
+      "complaints": ["rash-itch"]
+     },
+     "all": [
+      [
+       "swollen tongue",
+       "tongue swelling",
+       "tongue swollen",
+       "swelling of tongue",
+       "swelling of the tongue",
+       "throat swelling",
+       "swelling of throat",
+       "tight throat",
+       "throat tightness",
+       "throat closing",
+       "hoarse",
+       "hoarse voice",
+       "voice change",
+       "choking"
+      ],
+      [
+       "hives",
+       "urticaria",
+       "urticria",
+       "wheals",
+       "welts",
+       "itching all over",
+       "rash",
+       "swollen lips",
+       "lips swollen",
+       "lip swelling",
+       "swelling of lips",
+       "swelling of the lips",
+       "stung",
+       "sting",
+       "stings",
+       "bee sting",
+       "bee stings",
+       "wasp sting",
+       "wasp stings",
+       "hornet sting",
+       "hornet stings",
+       "after eating",
+       "after food",
+       "after an injection",
+       "after injection",
+       "after medicine"
+      ]
+     ]
+    }
+   ]
   }
  }
 });
