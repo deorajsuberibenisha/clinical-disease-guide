@@ -418,7 +418,7 @@
   OPD.parseComplaints = (text, presentations, planned = OPD.PLANNED, pt = null, more = "") => {
     const list = phrasesOnce(presentations, planned, !!pt && pt.sex === "m"), found = [], later = [], named = [], all = new Set(wordsOf(text));
     const follows = (p, w, i) => ((list.rules.get(p.id) || {}).notBefore || []).some(x => x.every((y, j) => w[i + j] === y));
-    const aged = once(p => { const a = presentations[p.id].afterAge; return (!!pt && pt.ageY != null && pt.ageY >= a.from) || (!!pt && pt.sex === "f" && OPD.clueState(text + "\n" + more, a.said) === "yes") ? { ...p, status: "match", site: a.site } : null; });
+    const aged = once(p => { const a = presentations[p.id].afterAge; return (!!pt && pt.ageY != null && pt.ageY >= a.from) || OPD.clueState(text + "\n" + more, a.said) === "yes" ? { ...p, status: "match", site: a.site } : null; });
     const meant = p => { if (p.status === "aged") return aged(p); const r = p.status === "alone" && (list.rules.get(p.id) || {}).aloneUnless; return r ? { ...p, status: [...r].some(x => all.has(x)) ? "ignore" : "match" } : p; };
     sentencesOf(text).forEach(parts => {
       const mask = deniedMask(parts), ev = [];

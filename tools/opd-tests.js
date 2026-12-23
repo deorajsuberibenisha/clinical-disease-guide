@@ -1369,7 +1369,8 @@ test("discharge: bleeding after the menopause, the way it is written", () => { c
   ["bleeding PV x2d", "vaginal bleeding", "PV spotting on and off", "bleeding from private part", "bleeding per vaginum x1 week"].forEach(t => { const v = r(t, 63); ok(v[0] && v[0].includes("menopause") && v[2] === "cervix-womb-cancer", t + " " + v.slice(0, 3)); eq(r(t, 34)[1], [], t + " at 34"); });
   ["menopause 5 years ago, bleeding PV x3d", "bleeding PV, menopause 2 years back", "attained menopause, now spotting PV"].forEach(t => { const v = r(t, 52); ok(v[0] && v[0].includes("menopause") && v[2] === "cervix-womb-cancer", t + " " + v.slice(0, 3)); ok(/biopsy and ultrasound within 2 weeks/.test(JSON.stringify(v[4].b)), "red line: " + t); });
   ok((r("bleeding PV x2d", 52, "menopause 3 years ago")[0] || []).includes("menopause")); eq(r("bleeding PV, not attained menopause", 50)[1], []); eq(r("bleeding PV", 50)[1], []);
-  eq(r("vaginal bleeding after sex", 34)[0], ["blood"]); eq(OPD.readComplaints("bleeding PV", "", D, { ageY: 63, ageM: 756, sex: "m" }).found, []); eq(OPD.readComplaints("bleeding PV", "", D).found, []); });
+  eq(r("vaginal bleeding after sex", 34)[0], ["blood"]); eq(OPD.readComplaints("bleeding PV", "", D, { ageY: 63, ageM: 756, sex: "m" }).found, []); eq(OPD.readComplaints("bleeding PV", "", D).found, []);
+  [null, { ageY: null, ageM: null, sex: null }].forEach(pt => eq(OPD.readComplaints("bleeding PV x2d, menopause 5 years ago", "", D, pt).found.map(f => [f.id, f.sites, f.days]), [["vaginal-discharge", ["menopause"], 2]], "no age or sex filled in")); });
 
 /* ---------- runner ---------- */
 addEventListener("DOMContentLoaded", async () => {
