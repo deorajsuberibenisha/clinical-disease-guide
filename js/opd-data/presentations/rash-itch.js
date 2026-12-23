@@ -3171,14 +3171,28 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "A band on one side, burning before the blisters",
+      "text": "One side only, in a band",
+      "keywords": ["band", "in a band", "band like", "one side", "one sided", "left side of", "right side of", "dermatomal"]
+     },
+     {
+      "text": "Pain or burning, often before the blisters",
       "keywords": [
-       "band",
-       "in a band",
-       "band like",
-       "one side",
-       "one sided",
-       "dermatomal",
+       "painful rash",
+       "painful rashes",
+       "painful red rash",
+       "rash painful",
+       "rash is painful",
+       "painful spots",
+       "painful blisters",
+       "blisters painful",
+       "rash with pain",
+       "rash and pain",
+       "pain and rash",
+       "rash hurts",
+       "sore rash",
+       "burning rash",
+       "rash burning",
+       "rash with burning",
        "burning pain",
        "burning",
        "pain before the rash",
@@ -3775,6 +3789,10 @@ OPD_DATA.add("presentations", {
      {
       "text": "Skin that hurts or peels",
       "keywords": [
+       "painful rash",
+       "rash painful",
+       "rash is painful",
+       "rash hurts",
        "skin painful",
        "painful skin",
        "skin hurts",

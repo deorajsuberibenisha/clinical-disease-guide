@@ -113,7 +113,7 @@ OPD_DATA.add("ddx", {
    }
   ],
   "avoid": "Treating one person: the whole household on the same night, or it comes back",
-  "against": ["no itch", "no itching", "not itchy", "does not itch"],
+  "against": ["no itch", "no itching", "not itchy", "does not itch", "painful rash", "rash painful", "burning rash"],
   "avoidOnly": {
    "complaints": ["rash-itch"],
    "notSites": [

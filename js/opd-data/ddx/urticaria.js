@@ -143,7 +143,7 @@ OPD_DATA.add("ddx", {
   ],
   "first": [],
   "avoid": "NSAIDs while the hives last",
-  "against": ["scaly", "scaling", "scales", "pus"],
+  "against": ["painful rash", "rash painful", "burning rash", "scaly", "scaling", "scales", "pus"],
   "avoidOnly": {
    "complaints": ["rash-itch"],
    "notSites": ["bumps", "scaly", "pus", "pale"]

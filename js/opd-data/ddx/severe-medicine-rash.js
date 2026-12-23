@@ -188,6 +188,10 @@ OPD_DATA.add("ddx", {
      "antibiotics"
     ],
     [
+     "painful rash",
+     "rash painful",
+     "rash is painful",
+     "rash hurts",
      "skin painful",
      "painful skin",
      "skin hurts",

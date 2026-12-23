@@ -106,6 +106,10 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "against": [
+   "painful rash",
+   "rash painful",
+   "rash is painful",
+   "rash hurts",
    "skin painful",
    "painful skin",
    "skin hurts",
