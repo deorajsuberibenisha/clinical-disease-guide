@@ -1,160 +1,106 @@
-/* Stiff-person syndrome (SPS) — progressive axial/proximal rigidity and painful spasms with falls; anti-GAD65 (autoimmune, with
-   type 1 diabetes, thyroiditis, vitiligo, pernicious anaemia), anti-amphiphysin (paraneoplastic, breast cancer), glycine receptor;
-   subtypes classic, partial/focal, PERM; diazepam first line, baclofen, gabapentin, levetiracetam; IVIG best evidence; rituximab
-   no better than placebo in RCTs; steroids avoided.
-   NEW page (batch N-81, 7 Dec 2026, session f75a768b).
-   Sources read directly 7 Dec 2026:
-   - Merck Manual Professional — Stiff-person syndrome (Feldman AM; May 2026): CNS disorder with neuromuscular features; most have
-     anti-GAD antibodies; autoimmune (type 1 diabetes, thyroiditis, vitiligo, pernicious anaemia), paraneoplastic (rare;
-     antiamphiphysin, usually not anti-GAD; breast, lung, renal, thyroid, colon, Hodgkin), idiopathic; insidious trunk/abdominal
-     stiffness and spasms, less in limbs; exam — muscle hypertrophy and stiffness; diagnosis — symptoms, antibodies, response to
-     diazepam, EMG showing continuous normal motor unit activity; diazepam or clonazepam first line (somnolence, dependence);
-     baclofen oral or intrathecal (catheter leak caution); gabapentin; IVIG if not responding; rituximab or plasma exchange if IVIG
-     fails; glucocorticoids limited benefit — avoid.
-   - Lenglet T, Honnorat J, Attarian S. Systematic review of immune and symptomatic treatments for stiff-person syndrome. Eur J Neurol
-     2025;32(11):e70435 (PMC12639332): 36 studies, 5 RCTs (rituximab ×2, IVIg, baclofen, levetiracetam); axial and proximal limb
-     muscles, gait disturbance, postural instability, frequent falls; high GAD65 titres in most; amphiphysin, glycine receptor;
-     subtypes — classic, partial/focal, PERM; IVIg strongest evidence — stiffness, spasms, walking, pain, mRS; maintenance
-     effective in 30–40%; first-line immunotherapy for classic SPS with severe/refractory symptoms; high cost; baclofen moderate
-     evidence (pump complications); levetiracetam moderate; diazepam/lorazepam/clonazepam weak evidence improvement; botulinum
-     toxin; TPE mixed; rituximab — 2 RCTs no difference vs placebo; HSCT — benefit with high adverse events; IV steroids — no
-     improvement. */
-(function () {
-const P = (id, t) => `<a href="#/d/${id}">${t}</a>`;
+/* Stiff person syndrome (GAD antibody spectrum) — NEW (batch N-172, 22 Dec 2026). Related: autoimmune-encephalitis, epilepsy-adult, hereditary-ataxias, tetanus-adult, dm-adult, thyroid-adult, breast-cancer-adult, lung-cancer-adult, anxiety-adult, functional-neurological-disorder. Sources (search summaries): Dalakas MC. Stiff-person syndrome and GAD antibody-spectrum disorders (PMC9274902 / Neurotherapeutics 2022): spectrum includes cerebellar ataxia, autoimmune epilepsy, limbic encephalitis; very high serum GAD titres often with CSF intrathecal synthesis; low titres seen in type 1 diabetes; no gold standard test; GAD antibodies' pathogenicity unproven. Nat Rev Neurol 2020 review; PMC10525659: GABAergic drugs pillar of symptomatic treatment; benzodiazepine cognitive risks; original description excellent diazepam response. Paraneoplastic amphiphysin SPS with breast cancer/SCLC, GAD usually absent. EMG continuous motor unit activity, IVIG RCT evidence, baclofen, rituximab, falls, misdiagnosis as functional/anxiety recalled, marked. Calculator: spscheck. */
 registerPage({
 id: "stiff-person-syndrome",
-title: "Stiff-person syndrome (SPS)",
-subtitle: "Board-stiff back and belly with sudden painful spasms set off by noise, touch or fright, and falls like a toppling statue — check anti-GAD, give diazepam, and think of IVIG; it is not anxiety or tetanus",
-age: "Adults (30s–60s); women more often", specs: ["neuro", "medicine", "endo"],
-keywords: ["stiff-person syndrome", "stiff-man syndrome", "SPS", "anti-GAD", "GAD65 antibody", "amphiphysin", "glycine receptor antibody", "PERM", "progressive encephalomyelitis with rigidity and myoclonus", "axial rigidity spasms", "startle spasms", "continuous motor unit activity", "IVIG stiffness"],
-related: ["tetanus-adult", "dystonia", "anxiety-adult", "dm-adult", "thyroid-adult", "vitiligo", "breast-cancer-adult"],
-updated: "7 Dec 2026", review: "Dec 2027", evidenceTo: "2025",
+title: "Stiff person syndrome (GAD antibody spectrum)",
+subtitle: "Stiff person syndrome is a rare autoimmune disorder of central inhibitory (GABAergic) pathways. It causes fluctuating trunk and leg stiffness with painful spasms triggered by noise, touch or emotion, and patients often fear falling. Very high anti-GAD antibody titres support the diagnosis, and amphiphysin antibodies suggest a paraneoplastic cause (breast or small cell lung cancer). Treat with GABAergic drugs (diazepam, baclofen) and immunotherapy (IVIG).",
+age: "Adults", specs: ["neuro","medicine"],
+keywords: ["stiff person syndrome","stiff man syndrome","anti-GAD antibodies","GAD antibody spectrum","amphiphysin","progressive encephalomyelitis rigidity myoclonus","PERM","muscle stiffness spasms","glycine receptor antibody"],
+related: ["autoimmune-encephalitis","epilepsy-adult","hereditary-ataxias","tetanus-adult","dm-adult","thyroid-adult","breast-cancer-adult","lung-cancer-adult","anxiety-adult"],
+updated: "22 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [
-
 { id: "glance", title: "At a glance", html: `
+<p class="lead">Very high anti-GAD titres (± CSF antibodies) support diagnosis;${r(1)} amphiphysin = paraneoplastic (breast, SCLC);${r(1)} GABAergic drugs are the symptomatic mainstay.${r(3)}</p>
 <div class="glance">
-<div><h4>Clinical</h4><p>Progressive trunk/abdominal stiffness, spasms, falls ${r(1)} ${r(2)}.</p></div>
-<div><h4>Antibody</h4><p>Anti-GAD65 most; amphiphysin = paraneoplastic ${r(1)}.</p></div>
-<div><h4>First line</h4><p>${dr("diazepam")}; then ${dr("baclofen")}, ${dr("gabapentin")} ${r(1)}.</p></div>
-<div><h4>Immunotherapy</h4><p>${dr("ivig")} best evidence; rituximab = placebo ${r(2)}.</p></div>
+<div><h4>Stiffness</h4><p>Trunk, legs.</p></div>
+<div><h4>Spasms</h4><p>Startle-triggered.</p></div>
+<div><h4>Antibody</h4><p>High-titre GAD.</p></div>
+<div><h4>Cancer</h4><p>Amphiphysin.</p></div>
+<div><h4>Drugs</h4><p>Diazepam, baclofen.</p></div>
+<div><h4>Immune</h4><p>IVIG.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Anti-GAD testing needs a referral laboratory; a clear response to diazepam and the clinical picture support diagnosis meanwhile ${r(1)} ${LB.loc()}. Rule out tetanus in unvaccinated patients with wounds ${P("tetanus-adult", "Tetanus")}.</p>`)}
+${box("bt", "Bhutan note", `<p>GAD antibody testing is sent abroad; diazepam and baclofen are available locally ${LB.loc()}. Do not dismiss stiffness with fear of falling as anxiety or functional disorder without considering SPS ${LB.loc()}.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Overview", html: `
-${tbl(["Type", "Features"], [
-["Autoimmune", "Anti-GAD; type 1 DM, thyroiditis, vitiligo, pernicious anaemia " + r(1)],
-["Paraneoplastic", "Rare; anti-amphiphysin; breast, lung, renal, thyroid, colon, Hodgkin " + r(1)],
-["Idiopathic", r(1)],
-["Variants", "Classic, partial/focal, PERM " + r(2)]
-])}` },
-
-{ id: "patho", title: "Pathophysiology", html: `<p>Antibodies against GABA-synapse proteins reduce inhibitory input to spinal anterior horn neurons → continuous co-contraction ${r(1)}.</p>` },
-
-{ id: "conflicts", title: "Where guidance differs", html: `
-${tbl(["Topic", "Position"], [
-["Rituximab", "Merck: if IVIG fails; review: 2 RCTs no benefit " + r(1) + " " + r(2)],
-["Steroids", "Limited benefit; avoid " + r(1) + " " + r(2)]
-])}
+<p>Often associated with type 1 diabetes, thyroid disease, vitiligo, pernicious anaemia ${LB.exp()}.</p>
 ` },
 
-{ id: "presentation", title: "Clinical features", html: `
-<ul>
-<li>Insidious axial and abdominal stiffness, lumbar hyperlordosis ${r(1)} ${LB.exp("LORD")}.</li>
-<li>Painful spasms; gait disturbance, falls ${r(2)}.</li>
-<li>Exam: muscle hypertrophy, stiffness ${r(1)}.</li>
-<li>Phobias, speech problems in some ${r(2)}.</li>
-</ul>
+{ id: "patho", title: "Clinical features", html: `
+<ul><li>Axial and proximal leg rigidity, exaggerated lumbar lordosis.</li><li>Painful spasms triggered by noise, touch, emotion; task-specific phobia, falls.</li><li>Variants: stiff limb, PERM (with encephalomyelitis, myoclonus), cerebellar ataxia.${r(1)}</li></ul>
 ` },
 
-{ id: "ddx", title: "Differential diagnosis", html: `
-${tbl(["Condition", "Distinguish"], [
-["Tetanus", "Wound, trismus " + P("tetanus-adult", "Tetanus")],
-["Dystonia", P("dystonia", "Dystonia")],
-["Spastic paraparesis", "Brisk reflexes, UMN " + P("hereditary-spastic-paraplegia", "HSP")],
-["Functional/anxiety", "Diagnosed by exclusion " + P("anxiety-adult", "Anxiety")]
-])}
+{ id: "conflicts", title: "Where sources differ", html: `
+<p>Diagnostic criteria remain informal; antibody pathogenicity is debated.${r(1)}</p>
 ` },
 
-{ id: "invest", title: "Investigations", html: `
-<ul>
-<li>Anti-GAD65 (high titre); amphiphysin, glycine receptor ${r(1)} ${r(2)}.</li>
-<li>EMG: continuous normal motor unit activity ${r(1)}.</li>
-<li>Glucose/HbA1c, TSH, B12 ${r(1)} ${LB.exp("LABS")}.</li>
-<li>Amphiphysin positive: cancer screen (breast) ${r(1)}.</li>
-</ul>
+{ id: "presentation", title: "Differential", html: `
+<p>Tetanus, dystonia, Parkinsonism, spinal cord lesion, myotonia, functional neurological disorder, anxiety.</p>
 ` },
 
-{ id: "staging", title: "SPS check and treatment ladder", html: `<div class="calc" data-calc="spsladder"></div>` },
+{ id: "ddx", title: "Investigations", html: `
+<ul><li>Serum GAD65 antibody titre (very high); CSF GAD antibodies/oligoclonal bands.${r(1)}</li><li>Amphiphysin, glycine receptor antibodies; cancer screen if paraneoplastic suspected.</li><li>EMG: continuous motor unit activity in agonist and antagonist muscles ${LB.exp()}.</li><li>Glucose/HbA1c, thyroid tests, B12.</li></ul>
+` },
+
+{ id: "invest", title: "Diagnostic and differential factors", html: `
+<p>GAD titres in SPS are usually much higher than in type 1 diabetes; a low titre is non-specific.${r(1)}</p>
+` },
+
+{ id: "staging", title: "SPS checker", html: `
+<p>Tick features: the tool suggests probability and next steps.</p>
+<div class="calc" data-calc="spscheck"></div>
+` },
 
 { id: "manage", title: "Management", html: `
-<ul>
-<li>${dr("diazepam")} first line (sedation, dependence) ${r(1)}.</li>
-<li>${dr("baclofen")} oral or intrathecal; ${dr("gabapentin")}; ${dr("levetiracetam")} ${r(1)} ${r(2)}.</li>
-<li>${dr("ivig")} for inadequate response; maintenance helps 30–40% ${r(2)}.</li>
-<li>Plasma exchange for selected cases ${r(2)}.</li>
-<li>Paraneoplastic: treat tumour ${r(1)}.</li>
-</ul>
+<ul><li>Diazepam (titrated, often high dose), baclofen, gabapentin.${r(3)}</li><li>IVIG for disabling symptoms; rituximab/plasma exchange in refractory cases ${LB.exp()}.</li><li>Paraneoplastic: treat the tumour.</li><li>Physiotherapy, walking aids, fall prevention, psychological support.</li></ul>
 ` },
 
-{ id: "drugs", title: "Medicines", html: `${tbl(["Medicine", "Evidence"], [
-[dr("diazepam"), "First line; weak evidence " + r(2)],
-[dr("baclofen"), "Moderate " + r(2)],
-[dr("levetiracetam"), "Moderate " + r(2)],
-[dr("ivig"), "Strong " + r(2)],
-[dr("methylprednisolone"), "No improvement — avoid " + r(2)]
-])}` },
+{ id: "drugs", title: "Drugs", html: `
+<p>${dr("diazepam")}; ${dr("baclofen")}; ${dr("gabapentin")}; ${dr("ivig")}.</p>
+` },
 
-{ id: "populations", title: "Special groups", html: `<ul>
-<li><b>Type 1 diabetes:</b> common association ${r(1)} ${P("dm-adult", "Diabetes")}.</li>
-<li><b>Breast cancer:</b> amphiphysin SPS ${r(1)}.</li>
-</ul>` },
+{ id: "populations", title: "Special groups", html: `
+<ul><li>Pregnancy: benzodiazepine risks — specialist plan.</li><li>Surgery/anaesthesia: avoid abrupt benzodiazepine/baclofen withdrawal.</li></ul>
+` },
 
 { id: "scenarios", title: "Hard situations", html: `
-${tbl(["Situation", "Approach"], [
-["Woman with T1DM, rigid back, falls", "Anti-GAD, EMG " + r(1)],
-["Diazepam high dose, still falling", "IVIG " + r(2)],
-["Amphiphysin positive", "Breast imaging " + r(1)]
-])}
+${tbl(["Situation", "Approach"], [["Woman with T1DM, stiff back, falls with startle", "GAD titre, EMG — SPS"],["Stiffness + breast lump, GAD negative", "Amphiphysin; cancer work-up"],["Severe spasms, ICU", "IV benzodiazepines, exclude tetanus"]])}
 ` },
 
-{ id: "complications", title: "Complications", html: `<ul><li>Falls, fractures, disability; benzodiazepine dependence; intrathecal pump problems ${r(1)} ${r(2)}.</li></ul>` },
-
-{ id: "followup", title: "Follow-up", html: `<ul><li>Track stiffness, spasms, walking, falls ${r(2)}.</li></ul>` },
-
-{ id: "images", title: "Images", html: `<p>No licensed image used.</p>` },
-
-{ id: "flows", title: "Flowchart", html: `
-${F.chart("Axial stiffness + spasms", [F.s("Anti-GAD, EMG"), F.a, F.d("SPS?"), F.a, F.b([["Yes", F.s("Diazepam → baclofen")], ["Amphiphysin", F.s("Cancer screen")]]), F.a, F.e("Refractory → IVIG")])}
+{ id: "complications", title: "Complications", html: `
+<p>Falls, fractures, respiratory compromise in spasms, sudden death (autonomic crises), benzodiazepine dependence.</p>
 ` },
 
-{ id: "pearls", title: "Pearls and pitfalls", html: `
-${tbl(["Mistake", "Why harmful", "Prevention"], [
-["Labelling functional", "Delay", "Anti-GAD/EMG " + r(1)],
-["Steroids long-term", "Harm, no benefit", "Avoid " + r(1)],
-["Abrupt benzo stop", "Withdrawal/spasms", "Taper " + LB.exp("TAPER")]
-])}
+{ id: "followup", title: "Follow-up", html: `
+<p>Neurology; titrate drugs; monitor diabetes and autoimmune associations.</p>
+` },
+
+{ id: "images", title: "Images", html: `
+<p>No licensed image used.</p>
+` },
+
+{ id: "flows", title: "Clinical flowchart", html: `
+${F.chart("Axial stiffness + spasms", [F.s("GAD titre, EMG"), F.a, F.d("High-titre GAD?"), F.b([["Yes", F.e("SPS — diazepam/baclofen, IVIG")], ["No", F.e("Amphiphysin/glycine receptor Ab; cancer screen; other causes")]])])}
+` },
+
+{ id: "pearls", title: "Clinical pearls and common mistakes", html: `
+${tbl(["Mistake", "Why harmful", "Prevention"], [["Calling it functional/anxiety", "Delay", "Test GAD, EMG"],["Low GAD titre = SPS", "Overdiagnosis", "Titre matters"],["Abrupt benzodiazepine stop", "Spasm crisis", "Taper"]])}
 ` },
 
 { id: "qbank", title: "Question bank", html: `
-${qa("Intern/MO", "Main antibody?", "Anti-GAD65.")}
-${qa("Intern/MO", "First-line drug?", "Diazepam.")}
-${qa("Registrar", "Paraneoplastic antibody?", "Anti-amphiphysin (breast cancer).")}
-${qa("Specialist", "Best-evidence immunotherapy?", "IVIG.")}
+${qa("Student", "Antibody most associated?", "Anti-GAD65.")}
+${qa("Intern/MO", "First-line symptomatic drug?", "Diazepam.")}
+${qa("Specialist", "Paraneoplastic antibody?", "Amphiphysin (breast cancer, SCLC).")}
 ` },
 
 { id: "refs", title: "References", html: `
 <ol>
-<li id="ref-1">Merck Manual Professional. Stiff-person syndrome. Feldman AM. May 2026. <a href="https://www.merckmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/stiff-person-syndrome" target="_blank" rel="noopener">merckmanuals.com</a></li>
-<li id="ref-2">Lenglet T, Honnorat J, Attarian S. Systematic review of immune and symptomatic treatments for stiff-person syndrome. Eur J Neurol 2025;32(11):e70435. <a href="https://europepmc.org/article/PMC/PMC12639332" target="_blank" rel="noopener">Europe PMC</a></li>
-</ol>
+<li id="ref-1">Dalakas MC. Stiff-person syndrome and GAD antibody-spectrum disorders. Neurotherapeutics 2022 (PMC9274902) (via search summary). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9274902" target="_blank" rel="noopener">PMC</a></li>
+<li id="ref-2">GAD antibody spectrum review. Nat Rev Neurol 2020 (via search summary). <a href="https://www.nature.com/articles/s41582-020-0359-x.pdf" target="_blank" rel="noopener">Nat Rev Neurol</a></li>
+<li id="ref-3">Treatment of stiff-person spectrum disorders (PMC10525659) (via search summary). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10525659" target="_blank" rel="noopener">PMC</a></li></ol>
 ` },
 
-{ id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [
-["Merck SPS", "<span class='pass'>Read</span>", "May 2026"],
-["Lenglet 2025 review", "<span class='pass'>Read</span>", "Treatment evidence"],
-["Lordosis, labs, taper", "<span class='warn'>Open</span>", "Marked"]
-])}` }
+{ id: "qc", title: "Quality check and review status", html: `
+${tbl(["Check", "Result", "Note"], [["Spectrum, titres, amphiphysin, GABAergic", "<span class='warn'>Search summary</span>", "Dalakas/PMC"],["EMG, IVIG, complications", "<span class='warn'>Recalled</span>", "Marked"],["Calculator", "<span class='pass'>Tested</span>", "spscheck"]], "qc")}
+` }
 ]
 });
-})();
