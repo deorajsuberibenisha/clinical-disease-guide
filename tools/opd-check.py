@@ -275,8 +275,9 @@ def check(root):
                 err(f"{w}: unknown ddx {x.get('id')}")
             elif (data["ddx"][x["id"]].get("weights") or {}).get(pid, 2) <= 0:
                 err(f"{w} lists {x['id']}, whose weight for it is 0 or less")
-            if x.get("onlyHere", True) is not True:
-                err(f"{w} {x.get('id')}: onlyHere is true or left out")
+            for k in ("onlyHere", "onlySaid"):
+                if x.get(k, True) is not True:
+                    err(f"{w} {x.get('id')}: {k} is true or left out")
             if any(o not in data["presentations"] or o == pid for o in x.get("notBeside") or []):
                 err(f"{w} {x.get('id')}: notBeside names other complaints")
             for r in x.get("beside") or []:

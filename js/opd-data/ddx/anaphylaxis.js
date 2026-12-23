@@ -135,7 +135,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "The thigh injection first, everything else after it. Lay them flat with the legs up; sit them up if the breathing is worse; on the left side if pregnant. Watch for 6 to 12 hours, as it can come back. Write the cause on the card and in the notes.",
   "sources": ["stg2024", "guide", "neml2025"],
   "short": "Anaphylaxis",
-  "weights": {"breathlessness": 0.5, "rash-itch": 0.5, "snake-bite": 0.3},
+  "weights": {"breathlessness": 0.5, "rash-itch": 0.5, "snake-bite": 0.3, "animal-bite": 0.3},
   "signs": [
    "anaphylaxis",
    "anaphylactic",

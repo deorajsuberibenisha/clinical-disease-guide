@@ -86,7 +86,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Treat as a snake bite: watch for 24 hours in a hospital with antivenom.",
   "sources": ["snakebite-bt2024", "who-snake2016", "guide"],
   "short": "Biter not seen: treat as a snake",
-  "weights": {"snake-bite": 1.2},
+  "weights": {"snake-bite": 1.2, "animal-bite": 0.2},
   "signs": [],
   "look": [
    {"sys": "skin", "text": "One mark, two, a line or many; nothing at all"}

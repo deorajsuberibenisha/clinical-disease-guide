@@ -63,7 +63,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "who-meningitis2025", "murtagh-ch20"],
   "short": "Meningitis or encephalitis",
-  "weights": {"fever": 2, "headache": 2, "diarrhoea-vomiting": 0.4, "dizziness": 0.2, "rash-itch": 0.3},
+  "weights": {"fever": 2, "headache": 2, "diarrhoea-vomiting": 0.4, "dizziness": 0.2, "rash-itch": 0.3, "animal-bite": 0.1},
   "signs": ["neck stiffness", "stiff neck", "purpura", "purpuric", "non blanching"],
   "look": [
    {"sys": "cns", "text": "Neck stiffness, GCS, Kernig, focal signs"},

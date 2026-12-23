@@ -56,7 +56,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer now to a hospital with a breathing machine, with a nurse, a bag and a mask. Nothing by mouth if they choke. Have them count in one breath every hour on the way; do not wait for the SpO₂ to fall.",
   "sources": ["guide", "murtagh-ch38"],
   "short": "Weak breathing muscles",
-  "weights": {"breathlessness": 0.2, "snake-bite": 0.1},
+  "weights": {"breathlessness": 0.2, "snake-bite": 0.1, "animal-bite": 0.1},
   "signs": [
    "ascending weakness",
    "weakness going up",

@@ -152,5 +152,24 @@ OPD_DATA.add("allergyClasses", {
   "warns": ["antivenom"],
   "warnText": "Reacted to antivenom or horse serum before: give it only for clear signs of venom, with adrenaline drawn up, and ring the specialist.",
   "sources": ["snakebite-bt2024", "who-snake2016"]
+ },
+ "horse-rig": {
+  "label": "Horse serum or RIG",
+  "words": [
+   "rig",
+   "erig",
+   "rabies immunoglobulin",
+   "horse serum",
+   "horse",
+   "equine",
+   "antivenom",
+   "antivenin",
+   "anti venom",
+   "asv"
+  ],
+  "hides": [],
+  "warns": ["horse-rig"],
+  "warnText": "Reacted to horse serum or RIG before: no skin test and no ban, but give it in a hospital, with adrenaline drawn up and someone who stays. Ring the specialist.",
+  "sources": ["rabies-bt2024", "guide"]
  }
 });

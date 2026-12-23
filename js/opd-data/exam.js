@@ -327,5 +327,12 @@ OPD_DATA.add("exam", {
   "normal": "No bleeding from the gums, nose, bite, needle sites or old wounds; urine clear",
   "placeholder": "e.g. gums ooze; the needle site bled for 15 minutes; urine red",
   "system": "ent"
+ },
+ "bite-wound": {
+  "label": "Bite wound",
+  "order": 28.7,
+  "normal": "One small clean wound, not over a joint; no pus, no spreading redness; every finger or toe moves fully against a push; feeling and pulses normal",
+  "placeholder": "e.g. three punctures over the right knuckle, 1 cm deep, bled; no pus; middle finger will not straighten",
+  "system": "skin"
  }
 });

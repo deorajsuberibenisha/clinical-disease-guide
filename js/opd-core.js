@@ -262,8 +262,7 @@
   /* ---------- complaints: free text in, complaints with their duration out ---------- */
   // named as "not written yet" instead of being ignored, until each gets its own presentation file
   OPD.PLANNED = {
-    "Animal bite": ["animal bite", "animal bites", ...["dog", "cat", "monkey", "rat", "mouse", "bear", "bat", "jackal", "fox", "wild boar", "wild animal", "leopard", "horse", "pig", "cow", "squirrel", "human"].flatMap(a => [`${a} bite`, `${a} bites`, `${a} bit`, `${a} attack`, `${a} scratch`,
-      ...["bitten by", "bit by", "bite by", "bite of", "attacked by", "scratched by"].flatMap(b => [`${b} ${a}`, `${b} a ${a}`, `${b} the ${a}`])])]
+    "Heavy or irregular periods": ["menorrhagia", "irregular cycles", ...["period", "periods", "menses", "menstruation", "menstrual bleeding", "menstrual flow", "menstrual cycle", "menstrual cycles"].flatMap(a => [`heavy ${a}`, `irregular ${a}`])]
   };
 
   // these hold the name of a complaint but are not one
@@ -435,8 +434,9 @@
           if (q) {
             const n = p.words.length;
             const over = OVER.has(w[["is", "was", "has", "now"].includes(w[i + n]) ? i + n + 1 : i + n]);
-            if (q.status !== "ignore" && !mask[pi][i] && !deniedAfter(w, i + n) && !follows(p, w, i + n)) ev.push({ t: "c", p: q, days: null, over });
-            i += n;
+            const other = follows(p, w, i + n);     // then the last word is read again, for the complaint it does belong to: "bitten on [leg by a dog]"
+            if (q.status !== "ignore" && !mask[pi][i] && !deniedAfter(w, i + n) && !other) ev.push({ t: "c", p: q, days: null, over });
+            i += other && n > 1 ? n - 1 : n;
             continue;
           }
           const d = durationAt(w, i);
@@ -716,6 +716,7 @@
         let e = byId.get(x.id);
         if (!e) { e = { id: x.id, name: d.name, short: d.short || d.name, page: d.page || null, tag: x.tag || "", clues: [], listed: new Set(), add: 0, first: byId.size }; byId.set(x.id, e); }
         if (x.tag === NOT_TO_MISS) e.tag = x.tag;
+        e.onlySaid = e.onlySaid !== false && !!x.onlySaid;     // out of sight until its own words are in the story, unless another complaint typed lists it plainly: rabies under a fever
         if (x.onlyHere) e.onlyHere = true;     // a dead hip bone: alcohol does not bring it in for a sore toe; its own name typed does
         e.listed.add(pid);
         // the days count for a cause that belongs to the kind that is named, not for one that only a clue brings in
@@ -745,9 +746,9 @@
       const young = d.fromAge != null && pt && pt.ageY != null && pt.ageY < d.fromAge;
       const older = d.ageUp && pt && pt.ageY != null && pt.ageY >= d.ageUp.from && w.some(x => x > 0) ? d.ageUp.add : 0, out = ruledOut(d, text), against = !!d.against && OPD.clueState(text, d.against) === "yes";
       const score = w.reduce((a, b) => a + b, 0) + Math.min(3, lit.length) + (sign ? 3 : 0) + e.add + older - (young ? 2 : 0) - (out ? 2 : 0) - (against ? 2 : 0);
-      return { ...e, score, least: Math.max(0, Math.min(...w)), lit: !out && (sign || lit.length > 0), young: !!young, off: placed.some(Boolean) && !w.some(x => x > 0) && (out || !(sign || (lit.length && !e.onlyHere))), out, fits: found.filter((f, i) => w[i] > 0).map(f => f.id) };
+      return { ...e, score, least: Math.max(0, Math.min(...w)), lit: !out && (sign || lit.length > 0), young: !!young, off: (e.onlySaid && !sign && !lit.length) || (placed.some(Boolean) && !w.some(x => x > 0) && (out || !(sign || (lit.length && !e.onlyHere)))), out, fits: found.filter((f, i) => w[i] > 0).map(f => f.id) };
     }).filter(e => !e.off).sort((a, b) => b.score - a.score || b.least - a.least || a.first - b.first)
-      .map(({ listed, add, first, least, off, onlyHere, out, ...d }) => (out ? { ...d, out } : d));
+      .map(({ listed, add, first, least, off, onlyHere, onlySaid, out, ...d }) => (out ? { ...d, out } : d));
     // "ectopic pregnancy stays in the first four for lower abdominal pain in a woman of childbearing age"; when she is
     // pregnant, also while no site has been given (pinned with pregnant: only when she is)
     if (pt && pt.sex === "f") found.forEach(f => ((data.presentations[f.id] || {}).pinned || []).forEach(x => {
@@ -1270,7 +1271,8 @@
     const step = c.roundTo || 1;
     let amt = Math.round(raw / step) * step;
     if (c.maxMg != null) amt = Math.min(amt, c.maxMg);
-    return `${t} (= ${amt} mg per ${c.per} for ${pt.wt} kg)`;
+    const mL = c.perMl ? `, ${Math.round(amt / c.perMl * 10) / 10} mL` : "";     // a liquid whose label gives its strength, like RIG: 300 IU in each mL
+    return `${t} (= ${amt} ${c.unit || "mg"}${mL} per ${c.per} for ${pt.wt} kg)`;
   };
 
   OPD.treatmentFor = (ddxIds, data, list, fac, ctx, pt) => {

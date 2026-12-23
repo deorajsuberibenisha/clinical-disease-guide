@@ -160,5 +160,40 @@ OPD_DATA.add("sources", {
   "cite": "Bhatt N, Singh A, Sharma SK. Case report: management of pit viper envenoming without antivenom: a case series (15 patients, Nepal; abstract read). Am J Trop Med Hyg 2020;102(6):1440-1442.",
   "url": "https://doi.org/10.4269/ajtmh.20-0035"
  },
- "murtagh-ch119": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 119: Emergency care."}
+ "murtagh-ch119": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 119: Emergency care."},
+ "rabies-bt2024": {
+  "cite": "Zoonotic Disease Control Programme, Department of Public Health, Ministry of Health, Bhutan. National guidelines for management of rabies and anti-rabies prophylaxis, 3rd edition 2023, revised September 2024.",
+  "url": "https://moh.gov.bt/wp-content/uploads/2025/01/B5_NRMG_FINAL_VERSION_Sept-2024.pdf"
+ },
+ "nice-ng184": {
+  "cite": "National Institute for Health and Care Excellence. Human and animal bites: antimicrobial prescribing (NG184). November 2020.",
+  "url": "https://www.nice.org.uk/guidance/ng184"
+ },
+ "dorji2023": {
+  "cite": "Dorji T, Lamichaney J, Gyaltshen C, and others. Human rabies encephalomyelitis in the background of rabies outbreak in animals in Gelephu, Bhutan, 2023: a case report. Infectious Diseases of Poverty 2023; 12: 94.",
+  "url": "https://doi.org/10.1186/s40249-023-01148-2"
+ },
+ "penjor2020": {
+  "cite": "Penjor K, Marquetoux N, Dorji C, and others. Evaluation of post-exposure prophylaxis practices to improve the cost-effectiveness of rabies control in human cases potentially exposed to rabies in southern Bhutan. BMC Infectious Diseases 2020; 20: 203.",
+  "url": "https://doi.org/10.1186/s12879-020-4926-y"
+ },
+ "penjor2019": {
+  "cite": "Penjor K, Tenzin T, Jamtsho RK. Determinants of health seeking behavior of animal bite victims in rabies endemic South Bhutan: a community-based contact-tracing survey. BMC Public Health 2019; 19: 237.",
+  "url": "https://doi.org/10.1186/s12889-019-6559-x"
+ },
+ "bear2020": {
+  "cite": "Penjor D, Dorji T. Circumstances of human conflicts with bears and patterns of bear maul injuries in Bhutan: review of records 2015-2019. PLoS One 2020; 15(8): e0237812.",
+  "url": "https://doi.org/10.1371/journal.pone.0237812"
+ },
+ "cdc-bvirus": {
+  "cite": "Centers for Disease Control and Prevention. B virus: patient care, for health care providers. Updated August 2026.",
+  "url": "https://www.cdc.gov/herpes-b-virus/hcp/clinical-care/index.html"
+ },
+ "cdc-ratbite": {
+  "cite": "Centers for Disease Control and Prevention. Clinical overview of rat-bite fever. Updated May 2024.",
+  "url": "https://www.cdc.gov/rat-bite-fever/hcp/clinical-overview/index.html"
+ },
+ "murtagh-ch122": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 122: Common skin wounds and foreign bodies."
+ }
 });

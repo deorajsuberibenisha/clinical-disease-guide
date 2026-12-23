@@ -116,7 +116,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "The knife saves them: a surgeon today, within hours. Until then a drip, oxygen, the first antibiotics, the edge marked with a pen, and the time written down.",
   "sources": ["guide", "stg2024"],
   "short": "Flesh-eating infection",
-  "weights": {"rash-itch": 0.2, "fever": 0.6, "vaginal-discharge": 0.1, "snake-bite": 0.2},
+  "weights": {"rash-itch": 0.2, "fever": 0.6, "vaginal-discharge": 0.1, "snake-bite": 0.2, "animal-bite": 0.2},
   "signs": [
    "necrotising",
    "necrotizing",
