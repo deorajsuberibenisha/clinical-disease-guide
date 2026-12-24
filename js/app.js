@@ -595,7 +595,6 @@
       <div class="opt"><b>Show</b>
         <label class="toggle">Bhutan notes and labels<input type="checkbox" data-k="hideBhutan" ${prefs.hideBhutan ? "" : "checked"}></label>
         <label class="toggle">Images<input type="checkbox" data-k="hideImages" ${prefs.hideImages ? "" : "checked"}></label></div>
-      <div class="preview"><b>Preview.</b> Oliguria is urine output under 0.5 mL/kg/h for 6 hours. Check the bladder first: retention is the easiest AKI to cure.</div>
       <button type="button" class="btn reset" data-reset>Reset to default</button>`;
   }
   const prefsWrap = $("#prefsWrap"), aa = $("#aaBtn");
