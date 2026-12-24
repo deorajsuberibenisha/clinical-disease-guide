@@ -558,5 +558,429 @@ OPD_DATA.add("infantPresentations", {
     {"id": "injury-abuse", "weight": 0.8}
    ]
   }
+ },
+ "fever": {
+  "title": "Fever, or cold to touch",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, or stopped",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly"
+      ]
+     },
+     {
+      "text": "Moves less, drowsy or floppy",
+      "keywords": ["drowsy", "floppy", "lethargic", "not active", "less active", "moves less", "sleepy", "not moving"]
+     },
+     {
+      "text": "Fast or hard breathing",
+      "keywords": ["fast breathing", "rapid breathing", "grunting", "indrawing", "difficulty breathing"]
+     },
+     {
+      "text": "Risk at the birth",
+      "keywords": [
+       "preterm",
+       "premature",
+       "born early",
+       "low birth weight",
+       "waters broken",
+       "prolonged rupture",
+       "prom",
+       "maternal fever",
+       "mother had fever",
+       "home delivery"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "High-pitched cry, or irritable",
+      "keywords": ["high pitched cry", "irritable", "irritability", "inconsolable", "shrill cry"]
+     },
+     {
+      "text": "Fits, or a bulging soft spot",
+      "keywords": [
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit",
+       "bulging fontanelle",
+       "staring",
+       "stiffening"
+      ]
+     },
+     {
+      "text": "Drowsy",
+      "keywords": ["drowsy", "lethargic", "unresponsive"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "bulging fontanelle",
+       "high pitched cry",
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "uti",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Smelly urine, or a weak stream",
+      "keywords": [
+       "smelly urine",
+       "foul smelling urine",
+       "weak stream",
+       "dribbling",
+       "cries while passing urine",
+       "crying on passing urine"
+      ]
+     },
+     {
+      "text": "Yellow for long",
+      "keywords": ["jaundice", "jaundiced", "yellow"]
+     }
+    ],
+    "people": [
+     {"fromM": 1, "add": 0.4}
+    ]
+   },
+   {
+    "id": "newborn-local-infection",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pus or redness at the navel",
+      "keywords": ["navel", "umbilicus", "umbilical", "cord", "umbilical discharge"]
+     },
+     {
+      "text": "Pus spots on the skin",
+      "keywords": ["pustules", "pus spots", "boil", "boils", "skin infection"]
+     },
+     {
+      "text": "Sticky eyes",
+      "keywords": ["sticky eyes", "eye discharge", "pus in eyes", "swollen eyes", "red eyes"]
+     }
+    ]
+   },
+   {
+    "id": "viral-uri-bronchitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Blocked or runny nose",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "cough",
+       "cold",
+       "sneezing",
+       "blocked nose",
+       "nasal congestion",
+       "nose block",
+       "rhinorrhoea",
+       "coryza",
+       "noisy breathing"
+      ]
+     },
+     {
+      "text": "Others at home with a cold",
+      "keywords": ["others with cold", "siblings with cold", "family has cold", "others at home"]
+     }
+    ]
+   },
+   {
+    "id": "too-warm",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Many layers, or near a heater",
+      "keywords": [
+       "wrapped",
+       "overwrapped",
+       "many clothes",
+       "many layers",
+       "blanket",
+       "blankets",
+       "heater",
+       "bukhari",
+       "swaddled"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["overwrapped", "many layers", "many clothes", "heater", "bukhari"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "septic-arthritis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Does not move a limb",
+      "keywords": [
+       "not walking",
+       "refuses to walk",
+       "refusing to walk",
+       "will not walk",
+       "unable to walk",
+       "not able to walk",
+       "not bearing weight",
+       "cannot walk",
+       "limping",
+       "limp",
+       "not moving leg",
+       "not moving the leg",
+       "not moving arm",
+       "not moving the arm",
+       "not using arm",
+       "not using the arm",
+       "not using leg",
+       "not moving limb",
+       "not moving one arm",
+       "not moving one leg",
+       "cries on nappy change",
+       "swollen leg",
+       "swollen joint"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not walking",
+       "refuses to walk",
+       "refusing to walk",
+       "will not walk",
+       "unable to walk",
+       "not able to walk",
+       "not bearing weight",
+       "cannot walk",
+       "limping",
+       "limp",
+       "not moving leg",
+       "not moving the leg",
+       "not moving arm",
+       "not moving the arm",
+       "not using arm",
+       "not using the arm",
+       "not using leg",
+       "not moving limb",
+       "not moving one arm",
+       "not moving one leg"
+      ],
+      "add": 2.5
+     }
+    ]
+   },
+   {
+    "id": "nec",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Born early",
+      "keywords": ["preterm", "premature", "born early", "low birth weight"]
+     },
+     {
+      "text": "Swollen belly",
+      "keywords": ["distension", "distended", "swollen belly", "swollen abdomen", "abdominal distension"]
+     },
+     {
+      "text": "Blood in the stool",
+      "keywords": [
+       "blood in stool",
+       "blood in stools",
+       "blood in the stool",
+       "bloody stool",
+       "bloody stools",
+       "blood and mucus",
+       "mucus in stool"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "dengue",
+    "tag": "Seasonal",
+    "clues": [
+     {
+      "text": "Mother with fever near the birth",
+      "keywords": ["mother had fever", "mother has dengue", "mother had dengue", "maternal dengue", "dengue in family"]
+     },
+     {
+      "text": "Spots or bleeding",
+      "keywords": ["petechiae", "bleeding", "red spots", "spots"]
+     }
+    ]
+   },
+   {
+    "id": "vaccine-fever",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A vaccine in the last 2 days",
+      "keywords": [
+       "vaccine",
+       "vaccination",
+       "vaccinated",
+       "immunised",
+       "immunized",
+       "immunisation",
+       "immunization",
+       "after injection at bhu",
+       "dpt",
+       "pentavalent",
+       "mr vaccine"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "vaccine",
+       "vaccination",
+       "vaccinated",
+       "immunised",
+       "immunized",
+       "immunisation",
+       "immunization",
+       "after injection at bhu",
+       "dpt",
+       "pentavalent",
+       "mr vaccine"
+      ],
+      "add": 1.5
+     }
+    ],
+    "fromM": 1.2
+   }
+  ],
+  "danger": [
+   {
+    "id": "sepsis",
+    "ddx": "newborn-sepsis",
+    "text": "Serious infection: 37.5 °C or more, or below 35.5 °C, is enough on its own"
+   },
+   {
+    "id": "meningitis",
+    "ddx": "meningitis-encephalitis",
+    "text": "Meningitis: high-pitched cry, fits, bulging soft spot; the neck stays soft"
+   },
+   {"id": "uti", "ddx": "uti", "text": "Urine infection: often a fever alone"},
+   {"id": "joint", "ddx": "septic-arthritis", "text": "Pus in a joint: does not move one limb"},
+   {"id": "nec", "ddx": "nec", "text": "NEC: born early, swollen belly, blood in the stool"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "text": "under 2 months a fever, or a low temperature, is a serious infection until shown otherwise, however well the baby looks"
+   }
+  ],
+  "do": [
+   {"text": "Danger signs: feeds? fits? 60 breaths or more? severe indrawing? moves on his own?", "lead": true},
+   {"text": "Undress: navel, skin, eyes, soft spot, joints; then wrap again", "lead": true},
+   {
+    "text": "Take the temperature again after 30 minutes in light clothes, but do not wait if there is any danger sign",
+    "lead": true
+   },
+   {"text": "RBS now"},
+   {"text": "On the way: warm, skin to skin, breastfeed or sugar water by tube"}
+  ],
+  "avoid": "Paracetamol in place of looking for the cause; cold sponging; sending home on syrup; ceftriaxone in a yellow or preterm baby",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "A baby cannot show where the infection is. About 1 in 10 with a fever has a bacterial infection, most often of the urine.",
+     "Any one IMNCI danger sign means first injections and referral today: feeding poorly, fits, 60 breaths a minute or more, severe indrawing, 37.5 °C or above, below 35.5 °C, or moving only when touched.",
+     "Under 1 month: blood, urine and spinal fluid in hospital, even if well."
+    ],
+    "sources": ["imnci2025", "guide"]
+   },
+   {
+    "title": "If the family cannot go",
+    "points": ["Give the injections every day at the health centre and look again each day (IMNCI)."],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "alsoConsider": "Also consider: herpes (blisters, fits, bleeding), malaria from the mother in a risk area, pneumonia, a dry baby who takes too little milk, and a cold room.",
+  "moreWords": [
+   "cold to touch",
+   "low temperature",
+   "hypothermia",
+   "cold baby",
+   "baby is cold",
+   "body cold",
+   "body hot",
+   "hot body",
+   "hot to touch"
+  ],
+  "extraExam": [
+   "general",
+   "growth",
+   "resp-look",
+   "chest",
+   "cns",
+   "neck-stiff",
+   "fontanelle",
+   "abd-look",
+   "abdomen",
+   "skin",
+   "eyes",
+   "ears",
+   "msk"
+  ]
  }
 });

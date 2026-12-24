@@ -101,8 +101,13 @@ OPD_DATA.add("infantDdx", {
     "indrawing",
     "fever",
     "febrile",
+    "body hot",
+    "hot body",
+    "hot to touch",
+    "body is hot",
     "cold to touch",
     "cold body",
+    "body cold",
     "hypothermia"
    ]
   },
@@ -186,7 +191,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"abdominal-pain": 2.2}
+  "weights": {"abdominal-pain": 2.2, "fever": 4.5}
  },
  "volvulus": {
   "signs": [
@@ -379,7 +384,6 @@ OPD_DATA.add("infantDdx", {
    ]
   },
   "sources": ["stg2024", "guide", "who-pocket2013"],
-  "avoid": "Feeds",
   "treatment": [
    {
     "child": true,
@@ -502,7 +506,6 @@ OPD_DATA.add("infantDdx", {
    ]
   },
   "sources": ["guide", "imnci2025"],
-  "avoid": "Feeds",
   "treatment": [
    {
     "child": true,
@@ -599,7 +602,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"abdominal-pain": 1}
+  "weights": {"abdominal-pain": 1, "fever": 0.4}
  },
  "pyloric-stenosis": {
   "page": "pyloric-stenosis",
@@ -1027,7 +1030,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "At this age a urine infection is treated as sepsis: injections, and refer.",
-  "weights": {"abdominal-pain": 1},
+  "weights": {"abdominal-pain": 1, "fever": 2},
   "page": "uti-child"
  },
  "milk-allergy": {
@@ -1075,5 +1078,355 @@ OPD_DATA.add("infantDdx", {
   "treatment": [],
   "noFirstLineVerdict": "Admit and keep safe. Call the senior doctor and the child protection contact.",
   "weights": {"abdominal-pain": 0.8}
+ },
+ "meningitis-encephalitis": {
+  "name": "Meningitis",
+  "short": "Meningitis",
+  "ask": [
+   "Irritable when picked up, quiet when left alone?",
+   "A high-pitched cry, fits, staring, or stops breathing?",
+   "Feeding poorly?",
+   "Mother with fever, or waters broken for over 18 hours?"
+  ],
+  "tests": [
+   {
+    "test": "csf",
+    "supports": "White cells, low sugar, germs",
+    "against": "Done at the hospital, after the first dose if the baby is ill"
+   },
+   {"test": "blood-culture", "supports": "", "against": ""},
+   {"test": "rbs", "supports": "Low sugar causes fits", "against": ""}
+  ],
+  "exam": ["general", "cns", "neck-stiff", "fontanelle", "motor"],
+  "finds": [
+   ["font-tense", 3],
+   ["font-bulge", 3],
+   ["weak-cry", 3],
+   ["irritable", 3],
+   ["fits-now", 3],
+   ["floppy", 2],
+   ["sucks-badly", 2],
+   ["moves-touched", 2],
+   ["drowsy", 2]
+  ],
+  "look": [
+   {"sys": "cns", "text": "Bulging soft spot, high-pitched cry, floppy or stiff; the neck is usually soft"}
+  ],
+  "often": "the neck is soft: go by the cry, the feeding and the soft spot",
+  "act": {
+   "text": "Possible meningitis in a baby: first injections now, check the sugar, treat fits, keep warm, refer now",
+   "words": [
+    "bulging fontanelle",
+    "bulging fontanel",
+    "fontanelle bulging",
+    "high pitched cry",
+    "irritable when handled",
+    "irritable when picked up",
+    "arching of back",
+    "arching back",
+    "stiff neck",
+    "neck stiffness",
+    "meningitis",
+    "fits",
+    "fit",
+    "fitting",
+    "convulsion",
+    "convulsions",
+    "seizure",
+    "seizures",
+    "had a fit",
+    "jerking of limbs",
+    "jerking movements",
+    "febrile convulsion",
+    "febrile seizure",
+    "febrile fit"
+   ]
+  },
+  "avoid": "Waiting for a lumbar puncture before the first injections; steroids at this age",
+  "sources": ["imnci2025", "stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "AMPICILLIN",
+    "formulation": "Ampicillin 500mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "50 mg/kg IM or IV: twice a day in the first week of life, 3 times a day after it",
+     "calc": {"mgPerKg": 50, "maxMg": 300, "per": "dose", "roundTo": 5, "perMl": 200}
+    },
+    "note": "First dose now, then refer. 500 mg in 2.1 mL of sterile water makes 2.5 mL.",
+    "link": "#/drug/ampicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "NEMF: CrCl 10 to 50, every 6 to 12 hours; under 10, every 12 to 24 hours."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "GENTAMICIN",
+    "formulation": "Gentamicin 40mg/mL injection (2mL) vial",
+    "classes": ["aminoglycoside"],
+    "role": "first-line",
+    "dose": {
+     "text": "4 mg/kg IM or IV once a day",
+     "calc": {"mgPerKg": 4, "maxMg": 30, "per": "day", "roundTo": 1, "perMl": 40}
+    },
+    "note": "First dose now, then refer. IMNCI 2025; the hospital may use 5 mg/kg, or 7.5 mg/kg after the first week.",
+    "link": "#/drug/gentamicin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a sugar drip; check again in 30 minutes",
+     "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
+    },
+    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by stomach tube.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "imnci2025"]
+   }
+  ],
+  "weights": {"fever": 2.2},
+  "page": "meningitis-child"
+ },
+ "newborn-local-infection": {
+  "page": "neolocal-child",
+  "name": "Navel, skin or eye infection",
+  "short": "Navel, skin or eye",
+  "ask": [
+   "Navel red, or draining pus? Redness spreading to the belly?",
+   "Pus spots: how many? More than 10 is serious.",
+   "Sticky, swollen eyes in the first month?",
+   "Anything put on the cord?",
+   "Still feeds well?"
+  ],
+  "tests": [
+   {"test": "pus-swab", "supports": "The germ", "against": ""},
+   {"test": "blood-culture", "supports": "If any danger sign", "against": ""}
+  ],
+  "exam": ["abd-look", "skin", "eyes", "mouth-ears"],
+  "finds": [
+   ["navel-red", 3],
+   ["pus-spots", 3],
+   ["boils", 3],
+   ["lid-swollen", 2],
+   ["golden", 2]
+  ],
+  "look": [
+   {"sys": "skin", "text": "Navel, folds, scalp and eyelids"}
+  ],
+  "signs": [
+   "pus from navel",
+   "pus from the navel",
+   "pus from umbilicus",
+   "red navel",
+   "umbilical discharge",
+   "discharge from umbilicus",
+   "discharge from navel",
+   "pus spots",
+   "pustules",
+   "skin pustules"
+  ],
+  "avoid": "Ash, oil, powder or butter on the cord",
+  "sources": ["imnci2025", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "AMOXICILLIN",
+    "formulation": "Amoxicillin 125mg/5mL syrup (100mL) Suspension",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "25 mg/kg by mouth twice daily for 5 days",
+     "calc": {"mgPerKg": 25, "maxMg": 150, "per": "dose", "roundTo": 5, "perMl": 25}
+    },
+    "note": "Only a baby who feeds well and has no danger sign. See again in 2 days.",
+    "link": "#/drug/amoxicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "guide"]
+   }
+  ],
+  "weights": {"fever": 1.4}
+ },
+ "viral-uri-bronchitis": {
+  "name": "Cold (blocked nose)",
+  "short": "Cold",
+  "ask": [
+   "Blocked nose and noisy feeds, but still feeds?",
+   "Others at home with a cold?",
+   "Breaths 60 or more, or stops breathing? That is not a cold."
+  ],
+  "finds": [
+   ["crackles-coarse", 1]
+  ],
+  "look": [
+   {"sys": "ent", "text": "Blocked nose, clear chest, feeds well"}
+  ],
+  "often": "the chest is clear and the baby feeds well",
+  "avoid": "Cough syrup, vapour rub and nose sprays",
+  "sources": ["guide", "imnci2025"],
+  "noFirstLineVerdict": "No medicine. Clear the nose with salt-water drops, give small feeds often. With a fever, treat as a serious infection until it is excluded.",
+  "weights": {"fever": 1.1},
+  "page": "urti-child"
+ },
+ "too-warm": {
+  "page": "febinfant-child",
+  "name": "Wrapped too warmly",
+  "short": "Too warm",
+  "ask": [
+   "How many layers? Beside a heater or bukhari?",
+   "Feeds well, and wakes for feeds?",
+   "Fewer feeds and less urine? A dry baby also gets hot."
+  ],
+  "tests": [
+   {"test": "urine-re", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "hydration"],
+  "finds": [
+   ["mouth-dry", 1]
+  ],
+  "look": [
+   {"sys": "general", "text": "Well baby, warm hands and feet"}
+  ],
+  "sources": ["guide", "imnci2025"],
+  "noFirstLineVerdict": "Take off a layer, move away from the heater, breastfeed, and measure again after 30 minutes. If it is still 37.5 °C or more, treat as an infection.",
+  "weights": {"fever": 1}
+ },
+ "vaccine-fever": {
+  "ask": ["Vaccines at 6 weeks within the last 2 days?", "Feeds well, no danger sign?"],
+  "finds": [
+   ["drip-site", 2]
+  ],
+  "sources": ["guide", "imnci2025"],
+  "noFirstLineVerdict": "Examine fully and test the urine first: under 2 months a fever is an infection until shown otherwise. See again the same day.",
+  "weights": {"fever": 0.5},
+  "page": "aefi"
+ },
+ "dengue": {
+  "exam": ["general", "skin", "abdomen", "mouth-ears"],
+  "ask": [
+   "Mother with fever in the last days of pregnancy, or at the birth?",
+   "South, or dengue nearby?",
+   "Bleeding, spots, swollen belly?"
+  ],
+  "sources": ["guide"],
+  "noFirstLineVerdict": "Always in hospital: at this age it looks like newborn sepsis, and is treated as both.",
+  "weights": {"fever": 0.5},
+  "page": "dengue-child"
+ },
+ "septic-arthritis": {
+  "ask": [
+   "Does not move one arm or leg?",
+   "Cries on nappy change?",
+   "A drip, a vein cut, or a skin or navel infection before?"
+  ],
+  "finds": [
+   ["cannot-move", 3],
+   ["swollen-one", 3],
+   ["passive-less", 3],
+   ["very-tender", 2]
+  ],
+  "look": [
+   {"sys": "msk", "text": "One limb lies still; it hurts when moved"}
+  ],
+  "act": {
+   "text": "A baby who does not move one limb: possible pus in a joint. First injections, and refer today",
+   "words": [
+    "not walking",
+    "refuses to walk",
+    "refusing to walk",
+    "will not walk",
+    "unable to walk",
+    "not able to walk",
+    "not bearing weight",
+    "cannot walk",
+    "limping",
+    "limp",
+    "not moving leg",
+    "not moving the leg",
+    "not moving arm",
+    "not moving the arm",
+    "not using arm",
+    "not using the arm",
+    "not using leg",
+    "not moving limb",
+    "not moving one arm",
+    "not moving one leg",
+    "not moving right arm",
+    "not moving left arm",
+    "not moving right leg",
+    "not moving left leg"
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "50 mg/kg IV: 12-hourly in the first week of life, 8-hourly after it",
+     "calc": {"mgPerKg": 50, "maxMg": 300, "per": "dose", "roundTo": 5}
+    },
+    "note": "First dose, then refer.",
+    "link": "#/drug/cloxacillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+     }
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "GENTAMICIN",
+    "formulation": "Gentamicin 40mg/mL injection (2mL) vial",
+    "classes": ["aminoglycoside"],
+    "role": "first-line",
+    "dose": {
+     "text": "4 mg/kg IM or IV once a day",
+     "calc": {"mgPerKg": 4, "maxMg": 30, "per": "day", "roundTo": 1, "perMl": 40}
+    },
+    "note": "First dose now, then refer. IMNCI 2025; the hospital may use 5 mg/kg, or 7.5 mg/kg after the first week.",
+    "link": "#/drug/gentamicin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
+     }
+    ],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"fever": 0.8},
+  "page": "bonejoint-child"
  }
 });

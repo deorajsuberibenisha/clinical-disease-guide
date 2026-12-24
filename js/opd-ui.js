@@ -240,7 +240,7 @@
 
   function approachHtml(S, V) {
     const data = S.data, written = Object.values(data.presentations).filter(p => !p.unwritten).map(p => esc(p.title)).join(", ") || "none";
-    if (V.child && !V.found.length && V.unwritten.length) return `<div class="opd-card opd-notice" data-opd-child-notice>${esc(V.unwritten.map(f => f.title).join(", "))}: not written for ${S.band === "infant" ? "babies under 2 months" : "children"} yet. Use the disease chapters for children: <a href="#/az">Diseases A–Z</a>. Written so far: ${written}.</div>`;
+    if (V.child && !V.found.length && V.unwritten.length) return `<div class="opd-card opd-notice" data-opd-child-notice><p>${esc(V.unwritten.map(f => f.title).join(", "))}: not written for ${S.band === "infant" ? "babies under 2 months" : "children"} yet. Use the disease chapters for children: <a href="#/az">Diseases A–Z</a>. Written so far: ${written}.</p></div>`;
     if (!V.found.length) return `<div class="opd-card opd-notice">${V.any ? "No approach is written for this yet; the examination and the note still work." : "Type a complaint to see the approach."} Written so far: ${written}.</div>`;
     const b = OPD.buildBrief(V.A, V.found, data, { text: V.text, pt: S.pt, fac: S.fac.fac, size: S.fac.size, pregnant: OPD.showPregnancyToggles(S.pt) && !!S.consult.pregnant });
     const danger = t => { const i = t.indexOf(": "); return `<li><b>${esc(t.slice(0, i))}</b>: ${esc(t.slice(i + 2))}</li>`; };
@@ -261,7 +261,7 @@
     const list = pts => `<ul>${pts.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
     const blocks = [...byTitle].map(([title, bs]) => `<div class="opd-block" data-opd-approach-block><h3>${esc(title)}</h3>${
       bs.map(b => (many ? `<h4>${esc(b.presTitle)}</h4>` : "") + list(b.points)).join("")}</div>`).join("");
-    return `<details class="opd-more" data-opd-fold="full"><summary>Full approach <small>Murtagh, adapted for Bhutan</small></summary>
+    return `<details class="opd-more" data-opd-fold="full"><summary>Full approach <small>${S.band === "adult" ? "Murtagh, adapted for Bhutan" : "For children: STG, IMNCI and WHO"}</small></summary>
       <div class="opd-blocks">${blocks}</div>${also.length ? `<p class="opd-also" data-opd-also>${also.map(esc).join(" ")}</p>` : ""}</details>`;
   }
 

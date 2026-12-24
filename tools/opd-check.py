@@ -243,8 +243,8 @@ def check(root):
             if d.get("act") is not None and not isinstance(d["act"].get("more") or [], list):
                 err(f"{w}: act.more must be a list of urgent lines")
             for act in [x for x in [d.get("act"), *((d.get("act") or {}).get("more") or [])] if x is not None]:
-                if not (act.get("text") and act.get("words")):
-                    err(f"{w}: act needs text and words")
+                if not (act.get("text") and (act.get("words") or act.get("all"))):
+                    err(f"{w}: act needs text, and words or all")
                 if act.get("all") is not None and not (isinstance(act["all"], list) and len(act["all"]) > 1 and all(words(x) for x in act["all"])):
                     err(f"{w}: act.all needs two or more lists of words")
                 only = act.get("only")

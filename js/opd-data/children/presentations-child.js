@@ -1609,5 +1609,1468 @@ OPD_DATA.add("childPresentations", {
     {"id": "testicular-torsion", "weight": 0.5}
    ]
   }
+ },
+ "fever": {
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "viral-uri-bronchitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Runny nose, cough or sneezing",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "cough",
+       "cold",
+       "sneezing",
+       "blocked nose",
+       "nasal congestion",
+       "nose block",
+       "rhinorrhoea",
+       "coryza"
+      ]
+     },
+     {
+      "text": "Others at home with a cold",
+      "keywords": [
+       "others with cold",
+       "family has cold",
+       "siblings with cold",
+       "brother has cold",
+       "sister has cold",
+       "others at home"
+      ]
+     }
+    ],
+    "days": [
+     {"to": 4, "add": 0.4},
+     {"from": 5, "to": 7, "add": -0.6},
+     {"from": 8, "add": -1.4}
+    ],
+    "said": [
+     {
+      "words": ["rash", "rashes", "spots", "red spots", "skin rash", "spots on body", "rash on body", "rash all over"],
+      "add": -1
+     }
+    ]
+   },
+   {
+    "id": "ear-infection",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Ear pain, discharge, or pulls the ear",
+      "keywords": [
+       "ear pain",
+       "earache",
+       "ear ache",
+       "ear discharge",
+       "discharge from ear",
+       "discharge from the ear",
+       "pus from ear",
+       "pus from the ear",
+       "pulling ear",
+       "pulling at ear",
+       "pulls ear",
+       "pulling his ear",
+       "pulling her ear",
+       "rubbing ear"
+      ]
+     },
+     {
+      "text": "A cold before",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "cough",
+       "cold",
+       "sneezing",
+       "blocked nose",
+       "nasal congestion",
+       "nose block",
+       "rhinorrhoea",
+       "coryza"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "ear pain",
+       "earache",
+       "ear ache",
+       "ear discharge",
+       "discharge from ear",
+       "discharge from the ear",
+       "pus from ear",
+       "pus from the ear",
+       "pulling ear",
+       "pulling at ear",
+       "pulls ear",
+       "pulling his ear",
+       "pulling her ear",
+       "rubbing ear"
+      ],
+      "add": 2
+     }
+    ],
+    "people": [
+     {"fromM": 6, "toM": 36, "add": 0.4},
+     {"fromM": 96, "add": -0.4}
+    ],
+    "days": [
+     {"from": 10, "add": -0.8}
+    ]
+   },
+   {
+    "id": "uti",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pain on passing urine, or wets again",
+      "keywords": [
+       "burning urine",
+       "burning urination",
+       "burning micturition",
+       "dysuria",
+       "pain on passing urine",
+       "crying on passing urine",
+       "cries while passing urine",
+       "smelly urine",
+       "foul smelling urine",
+       "frequent urine",
+       "bed wetting"
+      ]
+     },
+     {
+      "text": "No runny nose or cough",
+      "keywords": ["no cough", "no cold", "no runny nose", "no focus", "without focus"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "burning urine",
+       "burning urination",
+       "burning micturition",
+       "dysuria",
+       "pain on passing urine",
+       "cries while passing urine",
+       "crying on passing urine",
+       "smelly urine"
+      ],
+      "add": 2
+     }
+    ],
+    "people": [
+     {"fromM": 2, "toM": 24, "add": 0.5},
+     {"who": "f", "add": 0.2}
+    ]
+   },
+   {
+    "id": "pneumonia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Cough or breathlessness",
+      "keywords": ["cough", "sputum", "breathless", "breathlessness", "shortness of breath"]
+     },
+     {
+      "text": "Pain on breathing",
+      "keywords": ["pleuritic", "chest pain", "pain on breathing"]
+     },
+     {
+      "text": "Fast or hard breathing",
+      "keywords": [
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "noisy breathing"
+      ]
+     }
+    ],
+    "people": [
+     {"fromM": 2, "toM": 60, "add": 0.3}
+    ],
+    "days": [
+     {"from": 21, "add": -0.7}
+    ],
+    "said": [
+     {
+      "words": [
+       "fast breathing",
+       "rapid breathing",
+       "indrawing",
+       "chest indrawing",
+       "grunting",
+       "difficulty breathing",
+       "difficulty in breathing"
+      ],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "gastroenteritis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Loose stools",
+      "keywords": [
+       "loose stool",
+       "loose stools",
+       "loose motion",
+       "loose motions",
+       "diarrhoea",
+       "diarrhea",
+       "watery stool",
+       "watery stools"
+      ]
+     },
+     {
+      "text": "Vomiting",
+      "keywords": ["vomiting", "vomited", "vomits", "vomit"]
+     }
+    ],
+    "days": [
+     {"to": 4, "add": 0.2},
+     {"from": 10, "add": -1}
+    ]
+   },
+   {
+    "id": "strep-pharyngitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Sore throat",
+      "keywords": ["sore throat", "throat pain", "pain on swallowing", "painful swallowing", "difficulty swallowing"]
+     },
+     {
+      "text": "Swollen neck glands",
+      "keywords": ["neck swelling", "swollen glands", "neck glands", "neck nodes"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["sore throat", "throat pain", "pain on swallowing", "painful swallowing", "tonsillitis"],
+      "add": 1.5
+     },
+     {
+      "words": ["sore throat 2 weeks", "sore throat 3 weeks", "sore throat last month", "past sore throat"],
+      "add": -2.5
+     }
+    ],
+    "fromM": 24,
+    "people": [
+     {"fromM": 60, "add": 0.3}
+    ],
+    "days": [
+     {"from": 10, "add": -1}
+    ]
+   },
+   {
+    "id": "scrub-typhus",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Field, forest or grass exposure",
+      "keywords": ["field", "forest", "grass", "farm", "farming", "farmer", "firewood", "jungle", "trek", "trekking", "picnic"]
+     },
+     {
+      "text": "Eschar (painless black scab)",
+      "keywords": ["eschar", "black scab", "scab"]
+     },
+     {
+      "text": "Swollen lymph nodes",
+      "keywords": ["lymph node", "lymphadenopathy", "swollen gland"]
+     },
+     {
+      "text": "No better on an antibiotic",
+      "keywords": [
+       "not better on antibiotic",
+       "no response to antibiotic",
+       "no improvement with antibiotics",
+       "despite antibiotics",
+       "given amoxicillin"
+      ]
+     }
+    ],
+    "days": [
+     {"from": 5, "to": 20, "add": 0.9},
+     {"to": 2, "add": -0.6}
+    ]
+   },
+   {
+    "id": "dengue",
+    "tag": "Seasonal",
+    "clues": [
+     {
+      "text": "Pain behind the eyes",
+      "keywords": ["retro orbital", "retroorbital", "behind the eyes", "eye pain"]
+     },
+     {
+      "text": "Severe body and joint aches",
+      "keywords": ["myalgia", "body ache", "bodyache", "joint pain", "arthralgia", "backache"]
+     },
+     {
+      "text": "Rash or bleeding",
+      "keywords": ["rash", "petechiae", "bleeding", "epistaxis", "nose bleed", "melaena", "melena"]
+     },
+     {
+      "text": "Southern district or travel to India",
+      "keywords": ["phuentsholing", "gelephu", "samtse", "sarpang", "samdrup jongkhar", "india", "travel"]
+     }
+    ],
+    "days": [
+     {"to": 7, "add": 0.2},
+     {"from": 11, "add": -1.5}
+    ]
+   },
+   {
+    "id": "malaria",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Malaria-risk area or travel",
+      "keywords": [
+       "samtse",
+       "sarpang",
+       "dagana",
+       "pemagatshel",
+       "samdrup jongkhar",
+       "gelephu",
+       "phuentsholing",
+       "india",
+       "assam",
+       "travel"
+      ]
+     },
+     {
+      "text": "Chills, rigors and sweats in cycles",
+      "keywords": ["chills", "rigor", "shivering", "sweating", "sweats", "alternate day"]
+     },
+     {
+      "text": "Already took an antimalarial",
+      "keywords": ["chloroquine", "coartem", "artemether", "antimalarial"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["malaria"],
+      "add": 1.5
+     },
+     {
+      "words": [
+       "drowsy",
+       "lethargic",
+       "dark urine",
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit"
+      ],
+      "add": 0.5
+     }
+    ]
+   },
+   {
+    "id": "enteric-fever",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Fever rising step by step",
+      "keywords": ["step ladder", "stepladder", "gradual", "gradually"]
+     },
+     {
+      "text": "Abdominal pain, constipation or diarrhoea",
+      "keywords": ["abdominal pain", "constipation", "diarrhoea", "diarrhea", "loose stool", "loose motion"]
+     },
+     {
+      "text": "Dry cough",
+      "keywords": ["dry cough"]
+     },
+     {
+      "text": "Unsafe water or outside food",
+      "keywords": ["street food", "outside food", "unsafe water", "unboiled", "stream water"]
+     }
+    ],
+    "days": [
+     {"from": 5, "add": 0.9},
+     {"to": 2, "add": -0.6}
+    ],
+    "people": [
+     {"toM": 24, "add": -0.6}
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Headache with neck stiffness or vomiting",
+      "keywords": ["neck stiffness", "stiff neck", "photophobia", "vomiting", "severe headache"]
+     },
+     {
+      "text": "Confusion, drowsiness or fits",
+      "keywords": ["confusion", "confused", "drowsy", "drowsiness", "seizure", "fits", "convulsion", "altered"]
+     },
+     {
+      "text": "Non-blanching rash",
+      "keywords": ["purpura", "purpuric", "petechiae", "non blanching"]
+     },
+     {
+      "text": "High-pitched cry, or irritable when handled",
+      "keywords": ["high pitched cry", "irritable", "irritability", "not consolable", "inconsolable", "bulging fontanelle"]
+     }
+    ],
+    "people": [
+     {"fromM": 2, "toM": 24, "add": 0.3}
+    ],
+    "days": [
+     {"from": 21, "add": -0.4}
+    ]
+   },
+   {
+    "id": "sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Drowsy, floppy, or not drinking",
+      "keywords": [
+       "not able to drink",
+       "unable to drink",
+       "cannot drink",
+       "not drinking",
+       "refuses to drink",
+       "refusing to drink",
+       "vomits everything",
+       "vomiting everything",
+       "vomits all feeds",
+       "lethargic",
+       "lethargy",
+       "unconscious",
+       "unresponsive",
+       "not responding",
+       "mottled",
+       "cold hands",
+       "cold hands and feet",
+       "cold extremities",
+       "very drowsy",
+       "difficult to wake",
+       "hard to wake",
+       "not waking",
+       "floppy",
+       "limp and pale",
+       "drowsy",
+       "listless"
+      ]
+     },
+     {
+      "text": "Cold hands or mottled skin",
+      "keywords": ["cold hands", "cold extremities", "cold hands and feet", "mottled"]
+     },
+     {
+      "text": "Little urine",
+      "keywords": ["little urine", "less urine", "not passed urine", "not passing urine", "reduced urine", "no urine"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not able to drink",
+       "unable to drink",
+       "cannot drink",
+       "not drinking",
+       "refuses to drink",
+       "refusing to drink",
+       "vomits everything",
+       "vomiting everything",
+       "vomits all feeds",
+       "lethargic",
+       "lethargy",
+       "unconscious",
+       "unresponsive",
+       "not responding",
+       "mottled",
+       "cold hands",
+       "cold hands and feet",
+       "cold extremities",
+       "very drowsy",
+       "difficult to wake",
+       "hard to wake",
+       "not waking",
+       "floppy",
+       "limp and pale"
+      ],
+      "add": 1.5
+     }
+    ],
+    "days": [
+     {"from": 10, "add": -0.6}
+    ]
+   },
+   {
+    "id": "febrile-convulsion",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A fit with the fever",
+      "keywords": [
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit"
+      ]
+     }
+    ],
+    "fromM": 6,
+    "toM": 72
+   },
+   {
+    "id": "viral-rash",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Rash",
+      "keywords": ["rash", "rashes", "spots", "red spots", "skin rash", "spots on body", "rash on body", "rash all over"]
+     },
+     {
+      "text": "Rash as the fever fell",
+      "keywords": ["rash after fever", "rash as fever", "fever subsided", "fever gone", "fever settled"]
+     }
+    ],
+    "people": [
+     {"fromM": 6, "toM": 24, "add": 0.5}
+    ],
+    "days": [
+     {"from": 10, "add": -1}
+    ]
+   },
+   {
+    "id": "measles-rubella",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Rash",
+      "keywords": ["rash", "rashes", "spots", "red spots", "skin rash", "spots on body", "rash on body", "rash all over"]
+     },
+     {
+      "text": "Red eyes",
+      "keywords": ["red eyes", "red eye", "watery eyes", "conjunctivitis"]
+     },
+     {
+      "text": "Cough or runny nose",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "cough",
+       "cold",
+       "sneezing",
+       "blocked nose",
+       "nasal congestion",
+       "nose block",
+       "rhinorrhoea",
+       "coryza"
+      ]
+     },
+     {
+      "text": "Not vaccinated, or a contact",
+      "keywords": ["not vaccinated", "unvaccinated", "vaccine missed", "not immunised", "not immunized", "contact with measles"]
+     }
+    ],
+    "days": [
+     {"from": 11, "add": -1}
+    ]
+   },
+   {
+    "id": "hfmd",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Mouth sores",
+      "keywords": ["mouth ulcer", "mouth ulcers", "mouth sores", "sores in mouth", "sore mouth", "not eating"]
+     },
+     {
+      "text": "Blisters on the hands, feet or buttocks",
+      "keywords": [
+       "blisters on hands",
+       "blisters on hands and feet",
+       "rash on hands and feet",
+       "rash on palms",
+       "rash on palms and soles",
+       "blisters on palms",
+       "blisters on feet",
+       "spots on hands",
+       "rash on hands",
+       "rash on buttocks"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "rash on palms",
+       "rash on palms and soles",
+       "blisters on hands",
+       "blisters on hands and feet",
+       "blisters on palms",
+       "rash on hands and feet"
+      ],
+      "add": 2
+     }
+    ],
+    "people": [
+     {"fromM": 6, "toM": 60, "add": 0.3},
+     {"fromM": 120, "add": -0.4}
+    ],
+    "days": [
+     {"from": 10, "add": -1}
+    ]
+   },
+   {
+    "id": "chickenpox",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Itchy blisters",
+      "keywords": ["blisters", "blister", "vesicles", "itchy rash", "itchy spots", "fluid filled"]
+     },
+     {
+      "text": "Contact with chickenpox",
+      "keywords": ["contact with chickenpox", "contact with chicken pox", "others with chickenpox", "chickenpox in school"]
+     }
+    ],
+    "days": [
+     {"from": 10, "add": -1}
+    ]
+   },
+   {
+    "id": "septic-arthritis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Will not walk or use a limb",
+      "keywords": [
+       "not walking",
+       "refuses to walk",
+       "refusing to walk",
+       "will not walk",
+       "unable to walk",
+       "not able to walk",
+       "not bearing weight",
+       "cannot walk",
+       "limping",
+       "limp",
+       "not moving leg",
+       "not moving the leg",
+       "not moving arm",
+       "not moving the arm",
+       "not using arm",
+       "not using the arm",
+       "not using leg",
+       "not moving limb"
+      ]
+     },
+     {
+      "text": "One hot swollen joint",
+      "keywords": [
+       "knee swelling",
+       "swollen knee",
+       "swollen joint",
+       "joint swelling",
+       "hip pain",
+       "swollen ankle",
+       "hot joint",
+       "leg pain"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not walking",
+       "refuses to walk",
+       "refusing to walk",
+       "will not walk",
+       "unable to walk",
+       "not able to walk",
+       "not bearing weight",
+       "cannot walk",
+       "limping",
+       "limp",
+       "not moving leg",
+       "not moving the leg",
+       "not moving arm",
+       "not moving the arm",
+       "not using arm",
+       "not using the arm",
+       "not using leg",
+       "not moving limb"
+      ],
+      "add": 2
+     }
+    ],
+    "days": [
+     {"from": 21, "add": -0.4}
+    ]
+   },
+   {
+    "id": "kawasaki",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Red eyes",
+      "keywords": ["red eyes", "red eye"]
+     },
+     {
+      "text": "Red cracked lips or tongue",
+      "keywords": ["red lips", "cracked lips", "strawberry tongue"]
+     },
+     {
+      "text": "Rash",
+      "keywords": ["rash", "rashes", "spots", "red spots", "skin rash", "spots on body", "rash on body", "rash all over"]
+     },
+     {
+      "text": "Swollen hands or feet",
+      "keywords": ["swollen hands", "swollen feet", "swelling of hands", "swelling of feet", "peeling"]
+     }
+    ],
+    "toM": 120,
+    "people": [
+     {"fromM": 6, "toM": 60, "add": 0.3}
+    ],
+    "days": [
+     {"from": 5, "to": 21, "add": 0.8},
+     {"to": 3, "add": -0.5}
+    ]
+   },
+   {
+    "id": "cellulitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Boil, sore or hot red skin",
+      "keywords": ["boil", "boils", "abscess", "sore", "sores", "wound", "red swelling", "pus", "impetigo", "infected bite"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["boil", "boils", "abscess", "impetigo", "red swelling"],
+      "add": 2.5
+     }
+    ]
+   },
+   {
+    "id": "pyelonephritis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Shivering or loin pain",
+      "keywords": ["rigors", "rigor", "shivering", "chills", "flank pain", "loin pain", "back pain"]
+     },
+     {
+      "text": "Pain on passing urine",
+      "keywords": ["burning urine", "burning urination", "burning micturition", "dysuria", "smelly urine"]
+     },
+     {
+      "text": "Vomiting",
+      "keywords": ["vomiting", "vomited", "vomits", "vomit"]
+     }
+    ]
+   },
+   {
+    "id": "acute-hepatitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Yellow eyes or dark urine",
+      "keywords": ["jaundice", "yellow eyes", "yellowish eyes", "yellow urine", "dark urine", "icterus"]
+     },
+     {
+      "text": "Not eating, vomiting",
+      "keywords": ["loss of appetite", "not eating", "vomiting", "nausea"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["jaundice", "yellow eyes", "yellowish eyes", "icterus"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "leptospirosis",
+    "tag": "Seasonal",
+    "clues": [
+     {
+      "text": "Paddy, flood water, mud or animal urine",
+      "keywords": ["paddy", "flood", "mud", "rat", "cattle", "pig", "irrigation", "drain"]
+     },
+     {
+      "text": "Calf pain",
+      "keywords": ["calf pain", "calf", "calves"]
+     },
+     {
+      "text": "Red eyes without discharge",
+      "keywords": ["red eye", "conjunctival", "suffusion"]
+     },
+     {
+      "text": "Jaundice, dark or scanty urine",
+      "keywords": ["jaundice", "yellow eyes", "icterus", "dark urine", "oliguria"]
+     }
+    ],
+    "fromM": 48
+   },
+   {
+    "id": "dysentery",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Blood in the stool",
+      "keywords": [
+       "blood in stool",
+       "blood in stools",
+       "blood in the stool",
+       "bloody stool",
+       "bloody stools",
+       "blood and mucus",
+       "mucus in stool"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "blood in stool",
+       "blood in stools",
+       "blood in the stool",
+       "bloody stool",
+       "bloody stools",
+       "blood and mucus",
+       "mucus in stool"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "appendicitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pain in the right lower belly",
+      "keywords": ["right lower", "right iliac", "rif", "rlq", "right lower abdominal pain", "pain moved to right"]
+     },
+     {
+      "text": "Belly pain with vomiting",
+      "keywords": ["abdominal pain", "stomach pain", "tummy pain", "belly pain"]
+     }
+    ],
+    "fromM": 24,
+    "days": [
+     {"from": 14, "add": -0.6}
+    ]
+   },
+   {
+    "id": "rheumatic-fever",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Joint pain that moves",
+      "keywords": ["joint pain", "joint pains", "migratory joint pain", "knee pain", "ankle pain", "swollen joints"]
+     },
+     {
+      "text": "Sore throat weeks before",
+      "keywords": [
+       "sore throat 2 weeks",
+       "sore throat 3 weeks",
+       "sore throat 2 weeks back",
+       "sore throat last month",
+       "past sore throat"
+      ]
+     },
+     {
+      "text": "Breathless, or jerky movements",
+      "keywords": ["breathless", "breathlessness", "palpitation", "palpitations", "jerky movements", "chorea"]
+     }
+    ],
+    "fromM": 48,
+    "said": [
+     {
+      "words": [
+       "joint pain",
+       "joint pains",
+       "migratory joint pain",
+       "knee pain",
+       "ankle pain",
+       "swollen joints",
+       "chorea",
+       "jerky movements"
+      ],
+      "add": 1
+     },
+     {
+      "words": ["sore throat 2 weeks", "sore throat 3 weeks", "sore throat last month", "past sore throat"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "pulmonary-tb",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever or cough for 2 weeks or more",
+      "keywords": ["2 weeks", "two weeks", "3 weeks", "three weeks", "1 month", "one month", "2 months"]
+     },
+     {
+      "text": "Night sweats or weight loss",
+      "keywords": ["night sweat", "weight loss", "lost weight", "losing weight"]
+     },
+     {
+      "text": "TB contact",
+      "keywords": [
+       "tb contact",
+       "contact with tb",
+       "father has tb",
+       "mother has tb",
+       "family tb",
+       "tb in family",
+       "grandfather has tb",
+       "grandmother has tb"
+      ]
+     },
+     {
+      "text": "Not gaining weight",
+      "keywords": ["not gaining weight", "poor weight gain", "failure to thrive"]
+     }
+    ],
+    "days": [
+     {"from": 14, "add": 1.4},
+     {"to": 7, "add": -0.6}
+    ]
+   },
+   {
+    "id": "leukaemia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pale and tired",
+      "keywords": ["pale", "pallor", "paleness", "tired", "tiredness"]
+     },
+     {
+      "text": "Bruises or bleeding",
+      "keywords": ["bruise", "bruises", "bruising", "gum bleeding", "bleeding gums", "nose bleed", "petechiae"]
+     },
+     {
+      "text": "Bone pain",
+      "keywords": ["bone pain", "bone pains", "leg pain", "leg pains", "limping"]
+     },
+     {
+      "text": "Fevers that come back",
+      "keywords": ["recurrent fever", "repeated fever", "on and off"]
+     }
+    ],
+    "days": [
+     {"from": 10, "add": 0.8},
+     {"to": 4, "add": -0.3}
+    ]
+   },
+   {
+    "id": "jia",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Swollen joints",
+      "keywords": ["swollen joints", "joint swelling", "joint pain", "joint pains", "morning stiffness", "stiff joints"]
+     }
+    ],
+    "fromM": 12,
+    "days": [
+     {"from": 14, "add": 1},
+     {"to": 7, "add": -0.4}
+    ],
+    "said": [
+     {
+      "words": ["morning stiffness", "stiff joints", "stiffness in the morning"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "mumps",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Swelling at the angle of the jaw",
+      "keywords": [
+       "swelling below ear",
+       "swelling below the ear",
+       "cheek swelling",
+       "swollen cheeks",
+       "parotid",
+       "jaw swelling",
+       "swelling of face",
+       "neck swelling"
+      ]
+     }
+    ],
+    "fromM": 12
+   },
+   {
+    "id": "vaccine-fever",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A vaccine in the last days",
+      "keywords": [
+       "vaccine",
+       "vaccination",
+       "vaccinated",
+       "immunised",
+       "immunized",
+       "immunisation",
+       "immunization",
+       "after injection at bhu",
+       "dpt",
+       "pentavalent",
+       "mr vaccine"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "vaccine",
+       "vaccination",
+       "vaccinated",
+       "immunised",
+       "immunized",
+       "immunisation",
+       "immunization",
+       "after injection at bhu",
+       "dpt",
+       "pentavalent",
+       "mr vaccine"
+      ],
+      "add": 2.5
+     }
+    ],
+    "toM": 84,
+    "days": [
+     {"from": 4, "add": -1}
+    ]
+   },
+   {
+    "id": "rabies-illness",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Dog or other animal bite in the last months",
+      "keywords": [
+       "dog bite",
+       "dog bites",
+       "dog bit",
+       "dog bitten",
+       "dog scratch",
+       "puppy bite",
+       "puppy bites",
+       "puppy bit",
+       "puppy bitten",
+       "puppy scratch",
+       "pup bite",
+       "pup bites",
+       "pup bit",
+       "pup bitten",
+       "pup scratch",
+       "cat bite",
+       "cat bites",
+       "cat bit",
+       "cat bitten",
+       "cat scratch",
+       "kitten bite",
+       "kitten bites",
+       "kitten bit",
+       "kitten bitten",
+       "kitten scratch",
+       "monkey bite",
+       "monkey bites",
+       "monkey bit",
+       "monkey bitten",
+       "monkey scratch",
+       "macaque bite",
+       "macaque bites",
+       "macaque bit",
+       "macaque bitten",
+       "macaque scratch",
+       "langur bite",
+       "langur bites",
+       "langur bit",
+       "langur bitten",
+       "langur scratch",
+       "rhesus monkey bite",
+       "rhesus monkey bites",
+       "rhesus monkey bit",
+       "rhesus monkey bitten",
+       "rhesus monkey scratch",
+       "bat bite",
+       "bat bites",
+       "bat bit",
+       "bat bitten",
+       "bat scratch",
+       "fox bite",
+       "fox bites",
+       "fox bit",
+       "fox bitten",
+       "fox scratch",
+       "jackal bite",
+       "jackal bites",
+       "jackal bit",
+       "jackal bitten",
+       "jackal scratch",
+       "animal bite",
+       "animal bites",
+       "animal bit",
+       "animal bitten",
+       "animal scratch",
+       "wild animal bite",
+       "wild animal bites",
+       "wild animal bit",
+       "wild animal bitten",
+       "wild animal scratch",
+       "bitten by dog",
+       "bitten by puppy",
+       "bitten by pup",
+       "bitten by cat",
+       "bitten by kitten",
+       "bitten by monkey",
+       "bitten by macaque",
+       "bitten by langur",
+       "bitten by rhesus monkey",
+       "bitten by stray dog",
+       "bitten by street dog",
+       "bitten by pet dog",
+       "bitten by bat",
+       "bitten by fox",
+       "bitten by jackal",
+       "bitten by wild animal",
+       "bitten by animal",
+       "bitten by a dog",
+       "bitten by a puppy",
+       "bitten by a pup",
+       "bitten by a cat",
+       "bitten by a kitten",
+       "bitten by a monkey",
+       "bitten by a macaque",
+       "bitten by a langur",
+       "bitten by a rhesus monkey",
+       "bitten by a stray dog",
+       "bitten by a street dog",
+       "bitten by a pet dog",
+       "bitten by a bat",
+       "bitten by a fox",
+       "bitten by a jackal",
+       "bitten by a wild animal",
+       "bitten by a animal",
+       "bitten by the dog",
+       "bitten by the puppy",
+       "bitten by the pup",
+       "bitten by the cat",
+       "bitten by the kitten",
+       "bitten by the monkey",
+       "bitten by the macaque",
+       "bitten by the langur",
+       "bitten by the rhesus monkey",
+       "bitten by the stray dog",
+       "bitten by the street dog",
+       "bitten by the pet dog",
+       "bitten by the bat",
+       "bitten by the fox",
+       "bitten by the jackal",
+       "bitten by the wild animal",
+       "bitten by the animal",
+       "bit by dog",
+       "bit by puppy",
+       "bit by pup",
+       "bit by cat",
+       "bit by kitten",
+       "bit by monkey",
+       "bit by macaque",
+       "bit by langur",
+       "bit by rhesus monkey",
+       "bit by stray dog",
+       "bit by street dog",
+       "bit by pet dog",
+       "bit by bat",
+       "bit by fox",
+       "bit by jackal",
+       "bit by wild animal",
+       "bit by animal",
+       "bit by a dog",
+       "bit by a puppy",
+       "bit by a pup",
+       "bit by a cat",
+       "bit by a kitten",
+       "bit by a monkey",
+       "bit by a macaque",
+       "bit by a langur",
+       "bit by a rhesus monkey",
+       "bit by a stray dog",
+       "bit by a street dog",
+       "bit by a pet dog",
+       "bit by a bat",
+       "bit by a fox",
+       "bit by a jackal",
+       "bit by a wild animal",
+       "bit by a animal",
+       "bit by the dog",
+       "bit by the puppy",
+       "bit by the pup",
+       "bit by the cat",
+       "bit by the kitten",
+       "bit by the monkey",
+       "bit by the macaque",
+       "bit by the langur",
+       "bit by the rhesus monkey",
+       "bit by the stray dog",
+       "bit by the street dog",
+       "bit by the pet dog",
+       "bit by the bat",
+       "bit by the fox",
+       "bit by the jackal",
+       "bit by the wild animal",
+       "bit by the animal",
+       "scratched by dog",
+       "scratched by puppy",
+       "scratched by pup",
+       "scratched by cat",
+       "scratched by kitten",
+       "scratched by monkey",
+       "scratched by macaque",
+       "scratched by langur",
+       "scratched by rhesus monkey",
+       "scratched by stray dog",
+       "scratched by street dog",
+       "scratched by pet dog",
+       "scratched by bat",
+       "scratched by fox",
+       "scratched by jackal",
+       "scratched by wild animal",
+       "scratched by animal",
+       "scratched by a dog",
+       "scratched by a puppy",
+       "scratched by a pup",
+       "scratched by a cat",
+       "scratched by a kitten",
+       "scratched by a monkey",
+       "scratched by a macaque",
+       "scratched by a langur",
+       "scratched by a rhesus monkey",
+       "scratched by a stray dog",
+       "scratched by a street dog",
+       "scratched by a pet dog",
+       "scratched by a bat",
+       "scratched by a fox",
+       "scratched by a jackal",
+       "scratched by a wild animal",
+       "scratched by a animal",
+       "scratched by the dog",
+       "scratched by the puppy",
+       "scratched by the pup",
+       "scratched by the cat",
+       "scratched by the kitten",
+       "scratched by the monkey",
+       "scratched by the macaque",
+       "scratched by the langur",
+       "scratched by the rhesus monkey",
+       "scratched by the stray dog",
+       "scratched by the street dog",
+       "scratched by the pet dog",
+       "scratched by the bat",
+       "scratched by the fox",
+       "scratched by the jackal",
+       "scratched by the wild animal",
+       "scratched by the animal",
+       "rabies",
+       "rabid",
+       "rabid dog"
+      ]
+     },
+     {
+      "text": "Throat closes with water or a draught",
+      "keywords": [
+       "hydrophobia",
+       "aerophobia",
+       "fear of water",
+       "afraid of water",
+       "scared of water",
+       "fear of air",
+       "fear of wind",
+       "aversion to water",
+       "throat spasm",
+       "throat spasms",
+       "spasm of throat",
+       "spasms of throat",
+       "spasm of the throat",
+       "spasms of the throat",
+       "spasm on drinking",
+       "spasms on drinking",
+       "choking on water",
+       "chokes on water",
+       "cannot drink water",
+       "can t drink water",
+       "unable to drink water",
+       "afraid to drink",
+       "refuses water",
+       "refusing water",
+       "spasm on seeing water",
+       "spasms on seeing water"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["hydrophobia", "fear of water", "afraid of water", "aerophobia"],
+      "add": 3
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {"id": "sepsis", "ddx": "sepsis", "text": "Sepsis: drowsy, not drinking, cold hands, slow capillary refill"},
+   {
+    "id": "meningitis",
+    "ddx": "meningitis-encephalitis",
+    "text": "Meningitis: drowsy, irritable, stiff neck, bulging soft spot, spots that do not fade"
+   },
+   {"id": "pneumonia", "ddx": "pneumonia", "text": "Pneumonia: fast breathing, chest indrawing, grunting"},
+   {"id": "malaria", "ddx": "malaria", "text": "Malaria: the south or India in the last months"},
+   {
+    "id": "severe-dengue",
+    "ddx": "dengue",
+    "text": "Severe dengue: belly pain, repeated vomiting, bleeding, drowsy as the fever falls"
+   },
+   {"id": "joint", "ddx": "septic-arthritis", "text": "Pus in a joint: will not walk or use a limb"},
+   {
+    "id": "measles",
+    "ddx": "measles-rubella",
+    "text": "Measles: red eyes, cough, then a rash from the face down"
+   },
+   {
+    "id": "kawasaki",
+    "ddx": "kawasaki",
+    "minDays": 5,
+    "text": "Kawasaki disease: 5 days or more, red eyes, red cracked lips, rash"
+   },
+   {"id": "leukaemia", "ddx": "leukaemia", "minDays": 7, "text": "Leukaemia: pale, bruises, bone pain, glands"},
+   {
+    "id": "tb",
+    "ddx": "pulmonary-tb",
+    "minDays": 14,
+    "text": "TB: 2 weeks or more, not gaining weight, a contact at home"
+   }
+  ],
+  "course": [
+   {
+    "from": 0,
+    "to": 4,
+    "text": "most are viral; look for the source in the ears, throat, chest, urine, skin and joints. See again on day 3 if still hot"
+   },
+   {
+    "from": 5,
+    "to": 13,
+    "text": "past most viral fevers: test for scrub typhus, dengue, malaria and typhoid; think of Kawasaki disease and a urine infection; 7 days or more needs a hospital look"
+   },
+   {
+    "from": 14,
+    "text": "think of TB, typhoid, an abscess, bone infection, leukaemia and juvenile arthritis: refer"
+   }
+  ],
+  "do": [
+   {"text": "Danger signs first: drinks? vomits everything? fits? drowsy?", "lead": true},
+   {"text": "Count the breaths for a full minute; feel the hands and the capillary refill", "lead": true},
+   {"text": "Undress: ears, throat, all the skin, joints, soft spot", "lead": true},
+   {"text": "Test the urine when no source is found, above all under 2 years"},
+   {"text": "Malaria RDT if from a risk area, or after 7 days"}
+  ],
+  "avoid": "Aspirin; ibuprofen while dengue is possible; antibiotics without a source in a well child; cold baths",
+  "approach": [
+   {
+    "title": "Ill or not?",
+    "points": [
+     "Any one IMNCI danger sign (cannot drink, vomits everything, fits, drowsy or unconscious) with a fever or a stiff neck is very severe febrile disease: first injection of antibiotic, sugar, malaria test if at risk, and refer.",
+     "How the child looks after the paracetamol tells you more than the height of the fever. One who smiles, drinks and plays is rarely very ill.",
+     "2 to 3 months old with 38 °C or more: urine, blood tests and a hospital look, even if well."
+    ],
+    "sources": ["imnci2025", "guide"]
+   },
+   {
+    "title": "Find the source",
+    "points": [
+     "Ears, throat, chest, urine, skin, joints, belly, neck and soft spot, in every child.",
+     "No source under 2 years: a urine infection is the most common hidden cause.",
+     "Count the breaths before you wake or undress the child: fast is 50 or more from 2 to 11 months, 40 or more from 1 to 5 years."
+    ],
+    "sources": ["imnci2025", "stg2024"]
+   },
+   {
+    "title": "By the number of days",
+    "points": [
+     "1 to 4: viral infection, ear, throat, urine, chest, dengue, malaria",
+     "5 to 13: scrub typhus, typhoid, dengue, Kawasaki disease, urine infection",
+     "14 or more: TB, typhoid, abscess, bone infection, leukaemia, juvenile arthritis"
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "title": "Home care",
+    "points": [
+     "Light clothes, more drinks and feeds, paracetamol for discomfort.",
+     "Come back at once if the child cannot drink, becomes drowsy, breathes fast, has a fit, bleeds, or gets a rash that does not fade.",
+     "Come back on day 3 if the fever goes on."
+    ],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "alsoConsider": "Also consider: sinusitis, an abscess in the throat, a dental abscess, infectious mononucleosis, a drug fever, heat illness, HIV, brucellosis from raw milk, and a fever made of repeated colds.",
+  "moreWords": ["body hot", "hot body", "hot to touch", "body is hot", "high fever", "low grade fever"],
+  "extraExam": [
+   "general",
+   "hydration",
+   "ears",
+   "mouth-ears",
+   "resp-look",
+   "chest",
+   "neck-stiff",
+   "fontanelle",
+   "skin",
+   "abdomen",
+   "nodes",
+   "msk"
+  ]
  }
 });

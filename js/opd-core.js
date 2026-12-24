@@ -590,9 +590,12 @@
     clauseCache = [[s, cl], ...clauseCache.slice(0, 5)];
     return cl;
   };
+  // "cold" beside "runny nose" in a list is the illness: not "cold hands", not "cold to touch"
+  const COLD_PART = new Set("hand hands foot feet extremity extremities limb limbs leg legs arm arms finger fingers toe toes body skin to sweat sweats peripheries".split(" "));
   OPD.clueState = (text, keywords) => {
     const kws = (keywords || []).map(wordsOf).filter(k => k.length);
     if (!kws.length) return null;
+    const illness = kws.some(k => k[0] === "runny" && k[1] === "nose");
     let sawNeg = false;
     for (const { words: w, denied } of clausesOf(text)) {
       for (const k of kws) {
@@ -603,7 +606,7 @@
             const x = w[i + j], y = k[j];
             hit = x === y || (j === last && (x === y + "s" || (x === y + "es" && /(?:s|x|z|ch|sh|o)$/.test(y))));     // rashes, but not "hives" for HIV
           }
-          if (!hit) continue;
+          if (!hit || (illness && !last && k[0] === "cold" && COLD_PART.has(w[i + 1]))) continue;
           if (denied[i] === "maybe") continue;
           // "non" negates only the word right after it: "non-smoker" is negated, "non-blanching rash" is still a rash
           if (denied[i] || w[i - 1] === "non" || deniedAfter(w, i + last + 1)) sawNeg = true;

@@ -192,7 +192,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 3},
+  "weights": {"abdominal-pain": 3, "fever": 1.8},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "dysentery": {
@@ -307,7 +307,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.4},
+  "weights": {"abdominal-pain": 1.4, "fever": 0.8},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "amoebic-dysentery": {
@@ -741,7 +741,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 2.5}
+  "weights": {"abdominal-pain": 2.5, "fever": 0.6}
  },
  "intussusception": {
   "page": "intuss-child",
@@ -1712,7 +1712,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.5},
+  "weights": {"abdominal-pain": 1.5, "fever": 1.8},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "pneumonia": {
@@ -1823,7 +1823,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.5}
+  "weights": {"abdominal-pain": 1.5, "fever": 2.3}
  },
  "dka": {
   "page": "dka-child",
@@ -1973,11 +1973,17 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.2},
+  "weights": {"abdominal-pain": 1.2, "fever": 1.7},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "acute-hepatitis": {
   "page": "hepatitis-child",
+  "name": "Viral hepatitis",
+  "tests": [
+   {"test": "lft", "supports": "ALT and AST in the hundreds or more", "against": "A normal ALT"},
+   {"test": "hbsag", "supports": "Hepatitis B", "against": ""},
+   {"test": "inr", "supports": "Raised: the liver is failing, refer now", "against": ""}
+  ],
   "ask": [
    "Yellow eyes, dark urine, pale stool?",
    "Not eating, tired, vomiting?",
@@ -1994,11 +2000,17 @@ OPD_DATA.add("childDdx", {
   ],
   "avoid": "Paracetamol above the dose, and herbal medicines",
   "noFirstLineVerdict": "No medicine cures it. Fluids, food as wanted, rest; keep from school until 7 days after the yellow began (STG 2024). Refer if drowsy, bleeding or vomiting everything.",
-  "weights": {"abdominal-pain": 1.2},
+  "short": "Viral hepatitis",
+  "weights": {"abdominal-pain": 1.2, "fever": 0.7},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "gastritis-ulcer": {
   "page": "apd-adult",
+  "tests": [
+   {"test": "h-pylori-stool", "supports": "H. pylori", "against": ""},
+   {"test": "cbc", "supports": "Anaemia from slow bleeding", "against": ""},
+   {"test": "stool-occult-blood", "supports": "Bleeding", "against": ""}
+  ],
   "ask": [
    "Upper middle, with meals or at night?",
    "Ibuprofen or steroids?",
@@ -2316,7 +2328,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.9}
+  "weights": {"abdominal-pain": 1.9, "fever": 2}
  },
  "pyelonephritis": {
   "page": "uti-child",
@@ -2460,10 +2472,15 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "The tablet is stocked at the referral hospitals. Here, give the first injections listed below and refer a child who is ill, vomiting, or under 1 year.",
-  "weights": {"abdominal-pain": 1.2}
+  "weights": {"abdominal-pain": 1.2, "fever": 0.8}
  },
  "kidney-stone": {
   "page": "stones-adult",
+  "tests": [
+   {"test": "urine-re", "supports": "Blood", "against": "No blood makes a stone less likely"},
+   {"test": "ultrasound-abdomen", "supports": "A stone, or a swollen kidney", "against": ""},
+   {"test": "rft", "supports": "Kidneys", "against": ""}
+  ],
   "ask": ["Bouts of pain from the loin to the groin?", "Red urine?", "Stones in the family?"],
   "act": {
    "text": "Possible infected blocked kidney: IV antibiotics (see Treatment), ultrasound, refer now",
@@ -2794,6 +2811,7 @@ OPD_DATA.add("childDdx", {
  },
  "ectopic-pregnancy": {
   "page": "ectopic-preg",
+  "often": "test any girl whose periods have begun, or who shows signs of puberty",
   "who": "f",
   "ask": [
    "Periods begun? A late one?",
@@ -5812,5 +5830,2659 @@ OPD_DATA.add("childDdx", {
   "noFirstLineVerdict": "No medicine. Take all cow's milk out for 2 to 4 weeks (out of the mother's food if breastfed, who then needs calcium), and see if it settles. Breastfeeding goes on.",
   "short": "Cow's milk allergy",
   "weights": {"abdominal-pain": 0.4}
+ },
+ "viral-uri-bronchitis": {
+  "page": "urti-child",
+  "name": "Cold (viral infection of the nose and throat)",
+  "short": "Cold (viral)",
+  "ask": [
+   "Runny nose, cough, sneezing? Others at home with it?",
+   "Still drinks and plays when the fever is down?",
+   "Fast or hard breathing? Then think of pneumonia.",
+   "Longer than 10 days, or better and then worse again?"
+  ],
+  "tests": [
+   {"test": "cbc", "supports": "", "against": "Not needed in a child who looks well"}
+  ],
+  "finds": [
+   ["throat-red", 2],
+   ["small-shotty", 2],
+   ["crackles-coarse", 1]
+  ],
+  "look": [
+   {"sys": "ent", "text": "Runny nose, red throat without pus"}
+  ],
+  "often": "the chest is clear, and the child plays when the fever is down",
+  "avoid": "Antibiotics, cough syrup and steroids for a cold",
+  "sources": ["guide", "stg2024", "imnci2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"fever": 3}
+ },
+ "ear-infection": {
+  "page": "otitis-child",
+  "name": "Middle ear infection (acute otitis media)",
+  "short": "Ear infection",
+  "ask": [
+   "Ear pain, or a baby who pulls the ear and cries at night?",
+   "Pus from the ear? For how many days? 14 days or more is a chronic ear.",
+   "A cold just before?",
+   "Swelling behind the ear? Mastoiditis."
+  ],
+  "tests": [
+   {"test": "cbc", "supports": "Only if very ill", "against": "Not needed"}
+  ],
+  "exam": ["ears", "mouth-ears"],
+  "finds": [
+   ["drum-red", 3],
+   ["pus-ear", 3],
+   ["mastoid", 3],
+   ["irritable", 1],
+   ["hear-less", 1]
+  ],
+  "look": [
+   {"sys": "ent", "text": "Red, bulging drum, or pus; press behind the ear"}
+  ],
+  "act": {
+   "text": "A swelling behind the ear: mastoiditis. First injection of antibiotic now, and refer",
+   "words": [
+    "swelling behind the ear",
+    "swelling behind ear",
+    "swollen behind the ear",
+    "mastoiditis",
+    "ear pushed forward",
+    "ear pushed out"
+   ]
+  },
+  "avoid": "Drops in an ear with a hole in the drum, unless IMNCI's for a chronic ear",
+  "sources": ["imnci2025", "stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "AMOXICILLIN",
+    "formulation": "Amoxicillin 125mg/5mL syrup (100mL) Suspension",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "25 mg/kg by mouth twice daily for 5 days",
+     "calc": {"mgPerKg": 25, "maxMg": 1000, "per": "dose", "roundTo": 25, "perMl": 25}
+    },
+    "note": "IMNCI 2025. The STG gives 15 mg/kg 3 times a day; the guide's chapter goes up to 45 mg/kg twice a day. Over 2 years, one ear, not very ill: pain relief first, and look again in 2 to 3 days.",
+    "link": "#/drug/amoxicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "SULFAMETHOXAZOLE + TRIMETHOPRIM (Co-trimoxazole)",
+    "formulation": "Cotrimoxazole (Sulphamethoxazole 200mg + Trimethoprim 40mg) /5mL syrup (60mL) bottle",
+    "classes": ["sulfonamide"],
+    "role": "alternative",
+    "dose": {
+     "text": "4 mg/kg of trimethoprim by mouth twice daily for 5 days",
+     "calc": {"mgPerKg": 4, "maxMg": 160, "per": "dose", "roundTo": 4, "unit": "mg of trimethoprim", "perMl": 8}
+    },
+    "note": "The syrup holds 40 mg of trimethoprim in 5 mL.",
+    "link": "#/drug/cotrimoxazole",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 15, "action": "hide", "text": "NEMF: contraindicated if CrCl is under 15."}
+    ],
+    "sources": ["imnci2025", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "CEFTRIAXONE",
+    "formulation": "Ceftriaxone 250mg powder for injection vial",
+    "classes": ["cephalosporin"],
+    "role": "severe",
+    "dose": {
+     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
+    },
+    "note": "Mastoiditis: first dose, then refer. Not in the same line as Ringer's lactate.",
+    "link": "#/drug/ceftriaxone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   }
+  ],
+  "weights": {"fever": 2}
+ },
+ "viral-rash": {
+  "page": "roseola-fifth-disease",
+  "name": "Viral rash (roseola, fifth disease)",
+  "short": "Viral rash",
+  "ask": [
+   "Three days of high fever, then a pink rash as it falls, in a child of 6 months to 2 years? Roseola.",
+   "Bright red cheeks, then a lace-like rash? Fifth disease.",
+   "Well in himself?",
+   "Any new medicine before the rash?"
+  ],
+  "tests": [
+   {"test": "cbc", "supports": "", "against": "Not needed in a well child"}
+  ],
+  "exam": ["skin", "rash", "mouth-ears"],
+  "finds": [
+   ["maculopap", 2],
+   ["trunk-out", 2],
+   ["cheeks", 2],
+   ["morbilli", 1]
+  ],
+  "look": [
+   {"sys": "skin", "text": "Pink spots that fade on pressing, in a child who looks well"}
+  ],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"fever": 1.3}
+ },
+ "hfmd": {
+  "page": "hfmd-child",
+  "name": "Hand, foot and mouth disease",
+  "short": "Hand, foot and mouth",
+  "ask": [
+   "Mouth sores, not eating?",
+   "Small blisters on the palms, soles or buttocks?",
+   "Others at the crèche or school?",
+   "Sudden jerks, unsteady, drowsy, vomiting? The brain can be involved: refer."
+  ],
+  "tests": [
+   {"test": "cbc", "supports": "", "against": "Not needed"}
+  ],
+  "exam": ["mouth-ears", "skin", "rash", "rash-where"],
+  "finds": [
+   ["hfmd", 3],
+   ["mouth-hands-feet", 3],
+   ["palms", 2],
+   ["mouth-ulcers", 2]
+  ],
+  "look": [
+   {"sys": "ent", "text": "Small ulcers in the mouth, blisters on palms and soles"}
+  ],
+  "signs": ["hand foot and mouth", "hand foot mouth", "hfmd"],
+  "act": {
+   "text": "Hand, foot and mouth disease with jerks, unsteadiness, drowsiness or fast breathing: refer now",
+   "words": [],
+   "all": [
+    [
+     "hand foot and mouth",
+     "hand foot mouth",
+     "hfmd",
+     "blisters on palms",
+     "blisters on hands",
+     "blisters on hands and feet"
+    ],
+    ["jerks", "jerking", "unsteady", "drowsy", "lethargic", "fast breathing", "weakness"]
+   ]
+  },
+  "sources": ["guide", "stg2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "ORAL REHYDRATION SALT (ORS)",
+    "formulation": "Oral rehydration salts powder for dilution in 1L: containing (Glucose: 75 mEq; Sodium: 75 mEq or mmol/L; Chloride: 65 mEq or mmol/L; Potassium: 20 mEq or mmol/L; Citrate: 10 mmol/; osmolarity: 245 mOsm/L; Glucose: 13.5 g/L; Sodium chloride: 2.6 g/L; Potassium chloride: 1.5 g/L; Trisodium citrate dihydrate: 2.9 g/L) sachet",
+    "classes": ["ors"],
+    "role": "alternative",
+    "dose": {
+     "text": "Small sips often; cold soft food",
+     "calc": {
+      "ageBands": [
+       {"from": 2, "to": 24, "text": "50 to 100 mL each time"},
+       {"from": 24, "text": "100 to 200 mL each time"}
+      ]
+     }
+    },
+    "note": "",
+    "link": "#/drug/ors",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"fever": 1.1}
+ },
+ "chickenpox": {
+  "page": "chickenpox-child",
+  "ask": [
+   "Itchy spots that turn to blisters and crusts, in crops?",
+   "Contact with chickenpox or shingles 10 to 21 days ago?",
+   "On steroids, or with a weak immune system? Refer.",
+   "A newborn, a pregnant mother or a sick person at home?"
+  ],
+  "finds": [
+   ["crops", 3],
+   ["trunk-out", 2]
+  ],
+  "signs": ["chicken pox", "chickenpox", "varicella"],
+  "look": [
+   {"sys": "skin", "text": "Spots, blisters and crusts together, most on the trunk"}
+  ],
+  "avoid": "Aspirin and ibuprofen",
+  "sources": ["stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "CALAMINE",
+    "formulation": "Calamine powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "On the itchy skin 2 to 3 times daily", "calc": null},
+    "note": "",
+    "link": "#/drug/calamine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CETIRIZINE",
+    "formulation": "Cetirizine 10mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "For itch, once daily: 5 mg from 2 to 5 years, 10 mg from 6 years",
+     "calc": {
+      "ageBands": [
+       {"from": 24, "to": 72, "text": "half a tablet"},
+       {"from": 72, "text": "1 tablet"}
+      ]
+     }
+    },
+    "note": "",
+    "link": "#/drug/cetirizine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 2},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "weights": {"fever": 1.1}
+ },
+ "measles-rubella": {
+  "page": "measles-child",
+  "ask": [
+   "Fever with cough, runny nose and red eyes, then a rash from the face down?",
+   "Vaccine at 9 and 24 months given? See the card.",
+   "Contact, or travel to India?",
+   "Fast breathing, cloudy eye, mouth ulcers, not drinking? These are the dangers."
+  ],
+  "finds": [
+   ["morbilli", 3],
+   ["face-down", 3],
+   ["koplik", 3],
+   ["white-in-mouth", 3],
+   ["red-both", 2],
+   ["behind-ears", 2],
+   ["maculopap", 1]
+  ],
+  "first": [
+   {"test": "measles-igm", "when": null}
+  ],
+  "tests": [
+   {
+    "test": "measles-igm",
+    "supports": "Positive from day 3 of the rash; a throat swab before it",
+    "against": "Negative in the first 3 days does not exclude it"
+   },
+   {"test": "cbc", "supports": "Low WBC", "against": ""}
+  ],
+  "signs": [
+   "measles",
+   "koplik",
+   "rash started from face",
+   "rash started on face",
+   "rash from face",
+   "rash started behind ears",
+   "rash behind ears",
+   "rash from behind ears"
+  ],
+  "look": [
+   {"sys": "skin", "text": "Red blotches from behind the ears down; white grains inside the cheeks; red eyes"}
+  ],
+  "act": {
+   "text": "Possible measles: keep the child apart, and tell the district health officer today",
+   "words": ["measles", "koplik"],
+   "all": [
+    ["rash", "rashes", "spots", "red spots", "skin rash", "spots on body", "rash on body", "rash all over"],
+    ["red eyes", "red eye", "conjunctivitis"],
+    ["cough", "runny nose", "coryza"]
+   ]
+  },
+  "sources": ["imnci2025", "stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "RETINOL (Vitamin A)",
+    "formulation": "Retinol (Vitamin A) 200,000 units capsule",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "By mouth on days 1, 2 and 14: 50,000 units under 6 months, 100,000 from 6 to 11 months, 200,000 from 12 months",
+     "calc": {
+      "ageBands": [
+       {"to": 6, "text": "a quarter of the capsule"},
+       {"from": 6, "to": 12, "text": "half the capsule"},
+       {"from": 12, "text": "the whole capsule"}
+      ]
+     }
+    },
+    "note": "Cut the tip and squeeze the drops into the mouth: a quarter, a half, or all of the capsule. The STG gives it once.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "TETRACYCLINE",
+    "formulation": "Tetracycline 1% eye ointment (5g) tube",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "In both eyes 4 times daily until there is no pus", "calc": null},
+    "note": "Clean the eyes first. If the cornea is cloudy, refer.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "AMOXICILLIN",
+    "formulation": "Amoxicillin 125mg/5mL syrup (100mL) Suspension",
+    "classes": ["penicillin"],
+    "role": "alternative",
+    "dose": {
+     "text": "25 mg/kg by mouth twice daily for 5 days",
+     "calc": {"mgPerKg": 25, "maxMg": 1000, "per": "dose", "roundTo": 25, "perMl": 25}
+    },
+    "note": "Only with pneumonia or an ear infection.",
+    "link": "#/drug/amoxicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "ORAL REHYDRATION SALT (ORS)",
+    "formulation": "Oral rehydration salts powder for dilution in 1L: containing (Glucose: 75 mEq; Sodium: 75 mEq or mmol/L; Chloride: 65 mEq or mmol/L; Potassium: 20 mEq or mmol/L; Citrate: 10 mmol/; osmolarity: 245 mOsm/L; Glucose: 13.5 g/L; Sodium chloride: 2.6 g/L; Potassium chloride: 1.5 g/L; Trisodium citrate dihydrate: 2.9 g/L) sachet",
+    "classes": ["ors"],
+    "role": "alternative",
+    "dose": {
+     "text": "After each loose stool, on top of usual drinks: 50 to 100 mL under 2 years, 100 to 200 mL from 2 years (plan A)",
+     "calc": {
+      "ageBands": [
+       {"from": 2, "to": 24, "text": "50 to 100 mL each time"},
+       {"from": 24, "text": "100 to 200 mL each time"}
+      ]
+     }
+    },
+    "note": "One sachet in 1 L of boiled, cooled water. Small sips; if the child vomits, wait 10 minutes and go on more slowly. Keep breastfeeding and feeding.",
+    "link": "#/drug/ors",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"fever": 1.2}
+ },
+ "dengue": {
+  "page": "dengue-child",
+  "ask": [
+   "Which day of fever? Danger comes on days 3 to 7, as the fever falls.",
+   "Belly pain, vomiting again and again, bleeding, drowsy or restless?",
+   "Passed urine in the last 6 hours?",
+   "South, or travel to India? Others with dengue nearby?"
+  ],
+  "finds": [
+   ["tq-pos", 3],
+   ["dengue-rash", 3],
+   ["petechiae", 2],
+   ["gum-bleed", 2],
+   ["liver-tender", 2],
+   ["crt-slow", 3],
+   ["cold-hands", 2],
+   ["stony", 1],
+   ["restless", 1],
+   ["drowsy", 2]
+  ],
+  "act": {
+   "text": "If this is dengue, a warning sign is present: admit for IV fluids and close monitoring",
+   "words": [],
+   "all": [
+    [
+     "fever",
+     "febrile",
+     "high temperature",
+     "fvr",
+     "temp",
+     "hot to touch",
+     "body hot",
+     "hot body",
+     "body is hot",
+     "pyrexia"
+    ],
+    [
+     "abdominal pain",
+     "stomach pain",
+     "belly pain",
+     "tummy pain",
+     "pain abdomen",
+     "vomiting",
+     "bleeding gums",
+     "gum bleeding",
+     "nose bleed",
+     "nosebleed",
+     "epistaxis",
+     "vomiting blood",
+     "melaena",
+     "black stool",
+     "restless",
+     "drowsy",
+     "lethargic",
+     "little urine",
+     "less urine",
+     "cold hands"
+    ],
+    [
+     "retro orbital",
+     "retroorbital",
+     "behind the eyes",
+     "eye pain",
+     "phuentsholing",
+     "gelephu",
+     "samtse",
+     "sarpang",
+     "samdrup jongkhar",
+     "india",
+     "travel",
+     "dengue",
+     "petechiae",
+     "red spots",
+     "bleeding gums",
+     "gum bleeding",
+     "nose bleed",
+     "epistaxis"
+    ]
+   ]
+  },
+  "look": [
+   {"sys": "general", "text": "Cold hands, slow capillary refill, big tender liver, small red spots"}
+  ],
+  "avoid": "Ibuprofen, aspirin, steroids and injections into the muscle",
+  "sources": ["guide", "stg2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "ORAL REHYDRATION SALT (ORS)",
+    "formulation": "Oral rehydration salts powder for dilution in 1L: containing (Glucose: 75 mEq; Sodium: 75 mEq or mmol/L; Chloride: 65 mEq or mmol/L; Potassium: 20 mEq or mmol/L; Citrate: 10 mmol/; osmolarity: 245 mOsm/L; Glucose: 13.5 g/L; Sodium chloride: 2.6 g/L; Potassium chloride: 1.5 g/L; Trisodium citrate dihydrate: 2.9 g/L) sachet",
+    "classes": ["ors"],
+    "role": "first-line",
+    "dose": {
+     "text": "Small sips often, enough to pass urine every 4 to 6 hours",
+     "calc": {
+      "ageBands": [
+       {"from": 2, "to": 24, "text": "50 to 100 mL each time"},
+       {"from": 24, "text": "100 to 200 mL each time"}
+      ]
+     }
+    },
+    "note": "Milk, juice and soup also count. Keep breastfeeding.",
+    "link": "#/drug/ors",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "With a warning sign: 5 to 7 mL/kg an hour for 1 to 2 hours, then 3 to 5, then 2 to 3; look again each hour",
+     "calc": {
+      "parts": [
+       {"say": "start at", "mgPerKg": 5, "maxMg": 300, "roundTo": 5},
+       {"say": "up to", "mgPerKg": 7, "maxMg": 400, "roundTo": 5}
+      ],
+      "unit": "mL an hour"
+     }
+    },
+    "note": "Only as much as keeps the pulse and urine good. Stop within 24 to 48 hours.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Shock: 10 to 20 mL/kg IV over 15 to 30 minutes, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "weights": {"fever": 1.8}
+ },
+ "scrub-typhus": {
+  "page": "scrub-child",
+  "ask": [
+   "Fever for 5 days or more?",
+   "Plays in grass, fields or forest? Rats near the house?",
+   "A black scab: groin, nappy area, armpit, behind the ears, scalp, navel?",
+   "Amoxicillin or ceftriaxone, and no better?"
+  ],
+  "finds": [
+   ["eschar", 3],
+   ["black-scab", 3],
+   ["near-eschar", 3],
+   ["all-nodes", 2],
+   ["liver-big", 2],
+   ["spleen", 2],
+   ["puffy", 1],
+   ["maculopap", 2],
+   ["suffusion", 1],
+   ["drowsy", 1]
+  ],
+  "act": {
+   "text": "Fever with a black scab: scrub typhus. Treat today (see Treatment), do not wait for the test",
+   "words": ["tsutsugamushi"],
+   "all": [
+    ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo"],
+    ["eschar", "black scab", "black crust"]
+   ],
+   "only": {
+    "complaints": ["rash-itch"]
+   },
+   "unless": [
+    "dead animal",
+    "dead cow",
+    "dead yak",
+    "dead cattle",
+    "dead ox",
+    "dead horse",
+    "dead sheep",
+    "dead goat",
+    "dead pig",
+    "sick animal",
+    "sick cow",
+    "sick yak",
+    "sick cattle",
+    "sick ox",
+    "sick horse",
+    "sick sheep",
+    "sick goat",
+    "sick pig",
+    "died animal",
+    "died cow",
+    "died yak",
+    "died cattle",
+    "died ox",
+    "died horse",
+    "died sheep",
+    "died goat",
+    "died pig",
+    "animal died",
+    "cow died",
+    "yak died",
+    "cattle died",
+    "ox died",
+    "horse died",
+    "sheep died",
+    "goat died",
+    "pig died",
+    "skinned a",
+    "skinned the",
+    "skinning",
+    "slaughtered",
+    "butchered",
+    "carcass",
+    "raw hide",
+    "hides"
+   ]
+  },
+  "look": [
+   {
+    "sys": "skin",
+    "text": "Black scab in the groin, armpit, scalp or behind the ear; big glands, liver and spleen"
+   }
+  ],
+  "avoid": "Waiting for the test, and relying on amoxicillin or ceftriaxone",
+  "sources": ["guide", "stg2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DOXYCYCLINE",
+    "formulation": "Doxycycline 100mg capsule",
+    "classes": ["tetracycline"],
+    "role": "first-line",
+    "dose": {
+     "text": "2.2 mg/kg by mouth twice daily for 7 days",
+     "calc": {"mgPerKg": 2.2, "maxMg": 100, "per": "dose", "roundTo": 1, "perMl": 10}
+    },
+    "note": "Safe at any age in a short course. Only the 100 mg capsule is stocked: for a small dose open it into 10 mL of water (10 mg in each mL), mix, give at once with food. Upright for 30 minutes after.",
+    "link": "#/drug/doxycycline",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "AZITHROMYCIN",
+    "formulation": "Azithromycin 500 mg injection IV",
+    "classes": ["macrolide"],
+    "role": "severe",
+    "dose": {
+     "text": "10 mg/kg IV over 1 hour, once daily",
+     "calc": {"mgPerKg": 10, "maxMg": 500, "per": "day", "roundTo": 5}
+    },
+    "note": "Severe scrub typhus, together with doxycycline. The syrup is not on the national list.",
+    "link": "#/drug/azithromycin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"fever": 1.9}
+ },
+ "malaria": {
+  "page": "malaria-child",
+  "ask": [
+   "Lives in, or came from, the south or India?",
+   "Shivering, then sweating?",
+   "Drowsy, fits, pale, dark urine, not drinking? Severe malaria.",
+   "Malaria tablets already taken?"
+  ],
+  "tests": [
+   {
+    "test": "malaria-rdt",
+    "supports": "Positive: treat today",
+    "against": "Negative but still likely: repeat with a smear in 12 to 24 hours"
+   },
+   {"test": "malaria-smear", "supports": "Which kind, and how many", "against": "Three negative smears"},
+   {"test": "cbc", "supports": "Low Hb and platelets", "against": ""},
+   {"test": "rbs", "supports": "Low sugar is common in a drowsy child", "against": ""}
+  ],
+  "finds": [
+   ["spleen", 3],
+   ["pallor", 2],
+   ["jaundice", 2],
+   ["drowsy", 2],
+   ["deep-breathing", 2],
+   ["fits-now", 2]
+  ],
+  "first": [
+   {"test": "malaria-rdt", "when": null},
+   {"test": "malaria-smear", "when": null}
+  ],
+  "look": [
+   {"sys": "abdomen", "text": "Big spleen; pallor, yellow eyes"}
+  ],
+  "act": {
+   "text": "Malaria risk with drowsiness, fits or fast breathing: RDT and sugar now, first injection, refer",
+   "words": ["cerebral malaria", "severe malaria"],
+   "all": [
+    [
+     "samtse",
+     "sarpang",
+     "gelephu",
+     "dagana",
+     "pemagatshel",
+     "samdrup jongkhar",
+     "phuentsholing",
+     "india",
+     "assam",
+     "malaria"
+    ],
+    [
+     "drowsy",
+     "fits",
+     "convulsion",
+     "seizure",
+     "unconscious",
+     "fast breathing",
+     "deep breathing",
+     "dark urine",
+     "very pale",
+     "not drinking"
+    ]
+   ]
+  },
+  "avoid": "Malaria tablets before a test",
+  "sources": ["imnci2025", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CHLOROQUINE",
+    "formulation": "Chloroquine 150mg tablet",
+    "classes": ["antimalarial"],
+    "role": "first-line",
+    "dose": {
+     "text": "P. vivax, 3 days: under 1 year ½, ½, ¼ tablet; 1 to 4 years 1, 1, ½; 5 to 8 years 2, 2, 1; 9 to 12 years 3, 3, 1½",
+     "calc": {
+      "ageBands": [
+       {"to": 12, "text": "½, ½, then ¼ tablet"},
+       {"from": 12, "to": 60, "text": "1, 1, then ½ tablet"},
+       {"from": 60, "to": 108, "text": "2, 2, then 1 tablet"},
+       {"from": 108, "text": "3, 3, then 1½ tablets"}
+      ]
+     }
+    },
+    "note": "Vomited within 1 hour: give it again. Add primaquine.",
+    "link": "#/drug/chloroquine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 10, "action": "warn", "text": "NEMF: CrCl below 10, give 50% of the dose."}
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PRIMAQUINE",
+    "formulation": "Primaquine 7.5mg tablet",
+    "classes": ["antimalarial"],
+    "role": "first-line",
+    "dose": {
+     "text": "P. vivax: 0.5 mg/kg by mouth once daily for 7 days",
+     "calc": {"mgPerKg": 0.5, "maxMg": 30, "per": "day", "roundTo": 1.25}
+    },
+    "note": "7.5 mg in each tablet. Test for G6PD first. With food, each dose watched.",
+    "link": "#/drug/primaquine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 6},
+    "renal": [
+     {"belowCrcl": 10, "action": "warn", "text": "NEMF: CrCl below 10, give 50% of the dose."}
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "ARTHEMETHER + LUMEFANTRINE",
+    "formulation": "Artemether 20mg + Lumefanthrine 120mg tablet",
+    "classes": ["antimalarial", "artemisinin"],
+    "role": "first-line",
+    "dose": {
+     "text": "P. falciparum: at 0, 8, 24, 36, 48 and 60 hours, by weight (1 tablet under 15 kg, 2 from 15 kg, 3 from 25 kg, 4 from 35 kg)",
+     "calc": {
+      "bands": [
+       {"to": 15, "text": "1 tablet each time"},
+       {"from": 15, "to": 25, "text": "2 tablets each time"},
+       {"from": 25, "to": 35, "text": "3 tablets each time"},
+       {"from": 35, "text": "4 tablets each time"}
+      ]
+     }
+    },
+    "note": "With milk or food. Vomited within 1 hour: give it again. Under 5 kg: ask the hospital.",
+    "link": "#/drug/artemether_lumefantrine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PRIMAQUINE",
+    "formulation": "Primaquine 7.5mg tablet",
+    "classes": ["antimalarial"],
+    "role": "first-line",
+    "dose": {
+     "text": "P. falciparum: 0.5 mg/kg by mouth once, on the first day",
+     "calc": {"mgPerKg": 0.5, "maxMg": 30, "per": "single dose", "roundTo": 1.25}
+    },
+    "note": "7.5 mg in each tablet.",
+    "link": "#/drug/primaquine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 6},
+    "renal": [
+     {"belowCrcl": 10, "action": "warn", "text": "NEMF: CrCl below 10, give 50% of the dose."}
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "ARTESUNATE",
+    "formulation": "Artesunate 30mg powder for injection vial",
+    "classes": ["antimalarial", "artemisinin-severe"],
+    "role": "severe",
+    "dose": {
+     "text": "Severe malaria: 3 mg/kg under 20 kg, 2.4 mg/kg from 20 kg, IV or IM at 0, 12 and 24 hours, then once a day",
+     "calc": {
+      "mgPerKg": 2.4,
+      "maxMg": 150,
+      "per": "dose",
+      "roundTo": 1,
+      "under": {"kg": 20, "mgPerKg": 3}
+     }
+    },
+    "note": "First dose, then refer. Then 3 days of tablets when the child can swallow.",
+    "link": "#/drug/artesunate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "Then feed, or go on with sugar in the drip.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci2025"]
+   }
+  ],
+  "weights": {"fever": 1.6}
+ },
+ "leptospirosis": {
+  "page": "leptospirosis",
+  "ask": [
+   "Flood water, paddy, mud, a pond or animals in the last month?",
+   "Very sore calves? Red eyes?",
+   "Yellow eyes, little urine, bleeding?"
+  ],
+  "act": {
+   "text": "Jaundice or little urine with a fever: LFT, RFT and a malaria RDT, and refer",
+   "words": ["jaundice", "jaundiced", "icterus", "yellow eyes", "oliguria", "anuria", "little urine", "dark urine"],
+   "only": {
+    "complaints": ["fever", "headache", "abdominal-pain"],
+    "words": ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo", "chills", "rigors"]
+   }
+  },
+  "sources": ["stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DOXYCYCLINE",
+    "formulation": "Doxycycline 100mg capsule",
+    "classes": ["tetracycline"],
+    "role": "first-line",
+    "dose": {
+     "text": "2.2 mg/kg by mouth twice daily for 7 days",
+     "calc": {"mgPerKg": 2.2, "maxMg": 100, "per": "dose", "roundTo": 1, "perMl": 10}
+    },
+    "note": "Safe at any age in a short course. Only the 100 mg capsule is stocked: for a small dose open it into 10 mL of water (10 mg in each mL), mix, give at once with food. Upright for 30 minutes after.",
+    "link": "#/drug/doxycycline",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "CEFTRIAXONE",
+    "formulation": "Ceftriaxone 250mg powder for injection vial",
+    "classes": ["cephalosporin"],
+    "role": "severe",
+    "dose": {
+     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
+    },
+    "note": "Not in the same line as Ringer's lactate.",
+    "link": "#/drug/ceftriaxone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"fever": 0.9}
+ },
+ "meningitis-encephalitis": {
+  "page": "meningitis-child",
+  "name": "Meningitis or encephalitis",
+  "short": "Meningitis",
+  "ask": [
+   "Drowsy, irritable, or not himself?",
+   "Headache, vomiting, dislike of light? A baby has none of these: ask about feeding and the cry.",
+   "Fits: longer than 15 minutes, one-sided, or more than one?",
+   "Antibiotics already taken? They can hide it.",
+   "Lives with pigs or rice fields, Japanese encephalitis vaccine given? Contact with TB?"
+  ],
+  "finds": [
+   ["stiff-neck", 3],
+   ["kernig", 3],
+   ["brudzinski", 3],
+   ["font-tense", 3],
+   ["font-bulge", 3],
+   ["no-fade", 3],
+   ["petechiae", 2],
+   ["drowsy", 2],
+   ["gcs-low", 2],
+   ["irritable", 2],
+   ["weak-cry", 2],
+   ["fits-now", 1],
+   ["pus-ear", 1]
+  ],
+  "look": [
+   {"sys": "cns", "text": "Bulging soft spot, stiff neck, cries when picked up, spots that do not fade"}
+  ],
+  "act": {
+   "text": "Possible meningitis: first injection of antibiotic now (see Treatment), check the RBS and a malaria RDT, and refer",
+   "words": [
+    "neck stiffness",
+    "stiff neck",
+    "neck stiff",
+    "bulging fontanelle",
+    "bulging fontanel",
+    "fontanelle bulging",
+    "high pitched cry",
+    "non blanching",
+    "purpura",
+    "purpuric",
+    "confused",
+    "confusion",
+    "altered sensorium",
+    "altered consciousness",
+    "irritable when handled",
+    "meningitis"
+   ],
+   "all": [
+    [
+     "fever",
+     "febrile",
+     "high temperature",
+     "fvr",
+     "temp",
+     "hot to touch",
+     "body hot",
+     "hot body",
+     "body is hot",
+     "pyrexia"
+    ],
+    ["drowsy", "drowsiness", "irritable", "not consolable", "inconsolable", "photophobia", "severe headache"]
+   ],
+   "only": {
+    "complaints": ["fever", "headache"],
+    "words": [
+     "fever",
+     "febrile",
+     "high temperature",
+     "fvr",
+     "temp",
+     "hot to touch",
+     "body hot",
+     "hot body",
+     "body is hot",
+     "pyrexia"
+    ]
+   }
+  },
+  "often": "under 18 months the neck can be soft: go by the cry, the soft spot and how the baby feeds",
+  "avoid": "Waiting for a lumbar puncture or a scan before the first dose",
+  "sources": ["guide", "stg2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CEFTRIAXONE",
+    "formulation": "Ceftriaxone 250mg powder for injection vial",
+    "classes": ["cephalosporin"],
+    "role": "first-line",
+    "dose": {
+     "text": "100 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "calc": {"mgPerKg": 100, "maxMg": 4000, "per": "day", "roundTo": 50}
+    },
+    "note": "First dose now, before the lumbar puncture and the journey. Not in the same line as Ringer's lactate.",
+    "link": "#/drug/ceftriaxone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "AMPICILLIN",
+    "formulation": "Ampicillin 500mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "severe",
+    "dose": {
+     "text": "50 mg/kg IV or IM 6-hourly",
+     "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "dose", "roundTo": 25, "perMl": 200}
+    },
+    "note": "First dose before referral, with gentamicin. 500 mg in 2.1 mL of sterile water makes 2.5 mL.",
+    "link": "#/drug/ampicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "NEMF: CrCl 10 to 50, every 6 to 12 hours; under 10, every 12 to 24 hours."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "GENTAMICIN",
+    "formulation": "Gentamicin 40mg/mL injection (2mL) vial",
+    "classes": ["aminoglycoside"],
+    "role": "severe",
+    "dose": {
+     "text": "7.5 mg/kg IV or IM once daily",
+     "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
+    },
+    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child passes little urine; check creatinine.",
+    "link": "#/drug/gentamicin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXAMETHASONE",
+    "formulation": "Dexamethasone 4mg/mL injection (2mL) vial",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.15 mg/kg IV 6-hourly for 4 days, begun with or just before the first antibiotic dose",
+     "calc": {"mgPerKg": 0.15, "maxMg": 10, "per": "dose", "roundTo": 0.1, "perMl": 4}
+    },
+    "note": "Over 3 months only, for bacterial meningitis.",
+    "link": "#/drug/dexamethasone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 3},
+    "renal": [],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DIAZEPAM",
+    "formulation": "Diazepam 5mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Only while fitting: 0.5 mg/kg by the rectum, or 0.3 mg/kg IV very slowly; once more after 10 minutes if still fitting",
+     "calc": {
+      "parts": [
+       {"say": "by the rectum", "mgPerKg": 0.5, "maxMg": 10, "roundTo": 0.5},
+       {"say": "or IV", "mgPerKg": 0.3, "maxMg": 10, "roundTo": 0.5}
+      ],
+      "unit": "mg"
+     }
+    },
+    "note": "5 mg in each mL. Watch the breathing, with a bag and mask ready.",
+    "link": "#/drug/diazepam",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe kidney impairment."}
+    ],
+    "sources": ["imnci2025", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "Then feed, or go on with sugar in the drip.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"fever": 1.8}
+ },
+ "sepsis": {
+  "page": "sepsis-child",
+  "name": "Sepsis (serious infection of the blood)",
+  "short": "Sepsis",
+  "ask": [
+   "Drinks or breastfeeds? Vomits everything? Fits? Drowsy?",
+   "Last passed urine?",
+   "Cold hands with a hot body? Mottled or spotted skin?",
+   "Measles, malnutrition, HIV, steroids, or no spleen?"
+  ],
+  "tests": [
+   {"test": "blood-culture", "supports": "Take it before the antibiotic if it takes no time", "against": ""},
+   {"test": "rbs", "supports": "Low sugar", "against": ""},
+   {"test": "cbc", "supports": "High or very low WBC, low platelets", "against": ""},
+   {"test": "crp", "supports": "Raised", "against": "A low CRP in the first 12 hours does not exclude it"},
+   {"test": "rft", "supports": "Kidneys", "against": ""},
+   {"test": "malaria-rdt", "supports": "Malaria looks the same", "against": ""}
+  ],
+  "exam": ["general", "hands", "pulse", "hydration", "skin", "chest", "neck-stiff"],
+  "finds": [
+   ["very-ill", 3],
+   ["toxic", 3],
+   ["drowsy", 3],
+   ["crt-slow", 3],
+   ["weak-fast", 3],
+   ["cold-hands", 2],
+   ["fast-breathing", 2],
+   ["no-fade", 3],
+   ["petechiae", 2],
+   ["grunting", 2],
+   ["low-temp", 2],
+   ["ill-no-drink", 2]
+  ],
+  "look": [
+   {"sys": "general", "text": "Drowsy, cold hands, capillary refill over 3 seconds, fast weak pulse"}
+  ],
+  "act": {
+   "text": "A danger sign with a fever: first injection of antibiotic within the hour, oxygen, check the sugar, refer now",
+   "words": [],
+   "all": [
+    [
+     "fever",
+     "febrile",
+     "high temperature",
+     "fvr",
+     "temp",
+     "hot to touch",
+     "body hot",
+     "hot body",
+     "body is hot",
+     "pyrexia"
+    ],
+    [
+     "not able to drink",
+     "unable to drink",
+     "cannot drink",
+     "not drinking",
+     "refuses to drink",
+     "refusing to drink",
+     "vomits everything",
+     "vomiting everything",
+     "vomits all feeds",
+     "lethargic",
+     "lethargy",
+     "unconscious",
+     "unresponsive",
+     "not responding",
+     "mottled",
+     "cold hands",
+     "cold hands and feet",
+     "cold extremities",
+     "very drowsy",
+     "difficult to wake",
+     "hard to wake",
+     "not waking",
+     "floppy",
+     "limp and pale"
+    ]
+   ]
+  },
+  "avoid": "Fast fluid in severe malnutrition",
+  "sources": ["guide", "imnci2025", "stg2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CEFTRIAXONE",
+    "formulation": "Ceftriaxone 250mg powder for injection vial",
+    "classes": ["cephalosporin"],
+    "role": "first-line",
+    "dose": {
+     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
+    },
+    "note": "First dose now, before the journey. Not in the same line as Ringer's lactate.",
+    "link": "#/drug/ceftriaxone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "AMPICILLIN",
+    "formulation": "Ampicillin 500mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "alternative",
+    "dose": {
+     "text": "50 mg/kg IV or IM 6-hourly",
+     "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "dose", "roundTo": 25, "perMl": 200}
+    },
+    "note": "First dose before referral, with gentamicin. 500 mg in 2.1 mL of sterile water makes 2.5 mL.",
+    "link": "#/drug/ampicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "NEMF: CrCl 10 to 50, every 6 to 12 hours; under 10, every 12 to 24 hours."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "GENTAMICIN",
+    "formulation": "Gentamicin 40mg/mL injection (2mL) vial",
+    "classes": ["aminoglycoside"],
+    "role": "alternative",
+    "dose": {
+     "text": "7.5 mg/kg IV or IM once daily",
+     "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
+    },
+    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child passes little urine; check creatinine.",
+    "link": "#/drug/gentamicin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "severe",
+    "dose": {
+     "text": "50 mg/kg IV 6-hourly",
+     "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "dose", "roundTo": 25}
+    },
+    "note": "First dose, then refer.",
+    "link": "#/drug/cloxacillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+     }
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "Then feed, or go on with sugar in the drip.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci2025"]
+   }
+  ],
+  "weights": {"fever": 1.7}
+ },
+ "febrile-convulsion": {
+  "page": "febsz-child",
+  "name": "Febrile convulsion",
+  "short": "Febrile convulsion",
+  "ask": [
+   "How long did it last? All over, or one side? More than one in 24 hours?",
+   "Awake and himself within the hour?",
+   "Drowsy, vomiting, stiff neck before or after? Think of meningitis.",
+   "Fits before, without fever? Delayed development? Family?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Low sugar", "against": ""},
+   {"test": "malaria-rdt", "supports": "From a risk area", "against": ""},
+   {
+    "test": "csf",
+    "supports": "Under 1 year, drowsy, or already on antibiotics",
+    "against": "Not needed after a short fit in a child who is well again"
+   },
+   {"test": "urine-re", "supports": "The source of the fever", "against": ""}
+  ],
+  "exam": ["cns", "neck-stiff", "fontanelle", "ears", "mouth-ears"],
+  "finds": [
+   ["fits-now", 3],
+   ["tongue-bite", 1]
+  ],
+  "look": [
+   {
+    "sys": "cns",
+    "text": "Fully awake within an hour, neck soft, no weakness; then find the source of the fever"
+   }
+  ],
+  "signs": [
+   "fits",
+   "fit",
+   "fitting",
+   "convulsion",
+   "convulsions",
+   "seizure",
+   "seizures",
+   "had a fit",
+   "jerking of limbs",
+   "jerking movements",
+   "febrile convulsion",
+   "febrile seizure",
+   "febrile fit"
+  ],
+  "act": {
+   "text": "A fit: if still fitting, lay on the side, oxygen, check the sugar, stop the fit (see Treatment). Over 15 minutes, one-sided, repeated, or drowsy after it: treat as meningitis and refer",
+   "words": [],
+   "all": [
+    [
+     "fever",
+     "febrile",
+     "high temperature",
+     "fvr",
+     "temp",
+     "hot to touch",
+     "body hot",
+     "hot body",
+     "body is hot",
+     "pyrexia"
+    ],
+    [
+     "fits",
+     "fit",
+     "fitting",
+     "convulsion",
+     "convulsions",
+     "seizure",
+     "seizures",
+     "had a fit",
+     "jerking of limbs",
+     "jerking movements",
+     "febrile convulsion",
+     "febrile seizure",
+     "febrile fit"
+    ]
+   ],
+   "toAge": 6
+  },
+  "avoid": "A spoon or cloth in the mouth; daily medicine to prevent fits",
+  "sources": ["stg2024", "imnci2025", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DIAZEPAM",
+    "formulation": "Diazepam 5mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "Only while fitting: 0.5 mg/kg by the rectum, or 0.3 mg/kg IV very slowly; once more after 10 minutes if still fitting",
+     "calc": {
+      "parts": [
+       {"say": "by the rectum", "mgPerKg": 0.5, "maxMg": 10, "roundTo": 0.5},
+       {"say": "or IV", "mgPerKg": 0.3, "maxMg": 10, "roundTo": 0.5}
+      ],
+      "unit": "mg"
+     }
+    },
+    "note": "5 mg in each mL. Watch the breathing, with a bag and mask ready.",
+    "link": "#/drug/diazepam",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe kidney impairment."}
+    ],
+    "sources": ["imnci2025", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "Then feed, or go on with sugar in the drip.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "For comfort: it does not prevent the next fit.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"fever": 0.7}
+ },
+ "kawasaki": {
+  "page": "kawasaki-child",
+  "name": "Kawasaki disease",
+  "short": "Kawasaki disease",
+  "ask": [
+   "Fever for 5 days or more?",
+   "Red eyes without pus? Red cracked lips? Rash? Swollen hands or feet? A big neck gland?",
+   "Skin peeling at the fingertips?",
+   "Under 1 year only one or two of these may show."
+  ],
+  "tests": [
+   {"test": "crp", "supports": "High", "against": "Low speaks against it"},
+   {"test": "cbc", "supports": "High WBC; platelets rise in week 2", "against": ""},
+   {"test": "urine-re", "supports": "White cells without germs", "against": ""},
+   {"test": "echo", "supports": "Widened heart arteries", "against": "Can be normal in the first week"}
+  ],
+  "exam": ["eyes", "mouth-genitals", "nodes", "skin"],
+  "finds": [
+   ["kd-lips", 3],
+   ["strawberry", 3],
+   ["suffusion", 2],
+   ["maculopap", 1],
+   ["big-hot", 1],
+   ["bcg", 3],
+   ["eyes-red-sore", 1]
+  ],
+  "look": [
+   {"sys": "eyes", "text": "Red eyes without pus, red cracked lips, swollen hands and feet, one big neck gland"}
+  ],
+  "signs": ["kawasaki", "strawberry tongue", "peeling of fingertips", "peeling fingertips"],
+  "act": {
+   "text": "Possible Kawasaki disease: echo and referral to Thimphu this week; treatment protects the heart arteries best before day 10",
+   "words": ["kawasaki"],
+   "all": [
+    ["red eyes", "red eye"],
+    ["cracked lips", "red lips", "strawberry tongue", "swollen hands", "swelling of hands", "peeling"]
+   ]
+  },
+  "sources": ["guide"],
+  "noFirstLineVerdict": "Refer to the national hospital: the treatment is immunoglobulin through a vein, best before day 10 of the fever.",
+  "weights": {"fever": 0.7}
+ },
+ "septic-arthritis": {
+  "page": "bonejoint-child",
+  "name": "Pus in a joint or bone (septic arthritis, osteomyelitis)",
+  "short": "Joint or bone infection",
+  "ask": [
+   "Will not walk, or will not use an arm or leg?",
+   "Cries when the nappy is changed? Think of the hip.",
+   "A fall a few days before? It does not exclude infection.",
+   "A skin sore or boil?"
+  ],
+  "tests": [
+   {
+    "test": "crp",
+    "supports": "Over 20 makes it likely",
+    "against": "Under 20 with a normal WBC makes it unlikely"
+   },
+   {"test": "cbc", "supports": "High WBC", "against": ""},
+   {"test": "blood-culture", "supports": "Before the antibiotic", "against": ""},
+   {"test": "joint-fluid", "supports": "Pus", "against": ""},
+   {"test": "xray-joint", "supports": "Normal in the first 10 days", "against": ""}
+  ],
+  "finds": [
+   ["cannot-move", 3],
+   ["hot-joint", 3],
+   ["swollen-one", 3],
+   ["very-tender", 2],
+   ["bone-tender", 3],
+   ["passive-less", 2]
+  ],
+  "exam": ["msk-look", "msk-feel", "msk"],
+  "look": [
+   {"sys": "msk", "text": "Holds the limb still; screams when the joint is moved; one tender point on a bone"}
+  ],
+  "act": {
+   "text": "A child with a fever who will not walk or use a limb: possible pus in a joint. Nil by mouth, blood culture, first injection, surgeon today",
+   "words": [],
+   "all": [
+    [
+     "fever",
+     "febrile",
+     "high temperature",
+     "fvr",
+     "temp",
+     "hot to touch",
+     "body hot",
+     "hot body",
+     "body is hot",
+     "pyrexia"
+    ],
+    [
+     "not walking",
+     "refuses to walk",
+     "refusing to walk",
+     "will not walk",
+     "unable to walk",
+     "not able to walk",
+     "not bearing weight",
+     "cannot walk",
+     "limping",
+     "limp",
+     "not moving leg",
+     "not moving the leg",
+     "not moving arm",
+     "not moving the arm",
+     "not using arm",
+     "not using the arm",
+     "not using leg",
+     "not moving limb"
+    ]
+   ]
+  },
+  "avoid": "Tablets alone; a plaster over a hot limb",
+  "sources": ["guide", "stg2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "50 mg/kg IV 6-hourly",
+     "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "dose", "roundTo": 25}
+    },
+    "note": "First dose, then refer.",
+    "link": "#/drug/cloxacillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+     }
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CEFTRIAXONE",
+    "formulation": "Ceftriaxone 250mg powder for injection vial",
+    "classes": ["cephalosporin"],
+    "role": "severe",
+    "dose": {
+     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
+    },
+    "note": "Under 5 years, together with or in place of cloxacillin. Not in the same line as Ringer's lactate.",
+    "link": "#/drug/ceftriaxone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"fever": 1}
+ },
+ "rheumatic-fever": {
+  "page": "rhd-child",
+  "ask": [
+   "Sore throat 2 to 4 weeks before?",
+   "Pain that moves from one big joint to the next?",
+   "Breathless, or a fast heartbeat?",
+   "Jerky movements, odd faces, clumsy writing?",
+   "Rheumatic fever before, or in the family?"
+  ],
+  "avoid": "Aspirin before the joints have been seen by a doctor",
+  "sources": ["stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "BENZATHINE BENZYLPENICILLIN",
+    "formulation": "Benzathine benzylpenicillin 44g (2.4 million IU) powder for injection (5mL) vial",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "Deep IM once: 600,000 units under 30 kg, 1.2 million units from 30 kg; then every 4 weeks",
+     "calc": {
+      "bands": [
+       {"to": 30, "text": "600,000 units"},
+       {"from": 30, "text": "1.2 million units"}
+      ]
+     }
+    },
+    "note": "Ask about penicillin allergy. Keep the child for 30 minutes after it.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "ASPIRIN",
+    "formulation": "Aspirin 300mg (Effervescent) tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg by mouth 4 times daily with food, once rheumatic fever is confirmed",
+     "calc": {"mgPerKg": 15, "maxMg": 900, "per": "dose", "roundTo": 75}
+    },
+    "note": "Not with chickenpox, influenza or dengue. Ringing ears: lower the dose.",
+    "link": "#/drug/aspirin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"fever": 0.7}
+ },
+ "pulmonary-tb": {
+  "page": "tb-child",
+  "name": "Tuberculosis",
+  "short": "TB",
+  "ask": [
+   "Fever or cough for more than 2 weeks?",
+   "Not gaining, or losing weight? See the growth card.",
+   "Anyone at home with TB or a long cough?",
+   "Less playful? A painless gland in the neck?"
+  ],
+  "finds": [
+   ["matted", 3],
+   ["wasted", 2],
+   ["falling", 3],
+   ["no-gain", 2],
+   ["crackles-one", 1],
+   ["stony", 1],
+   ["pallor", 1]
+  ],
+  "look": [
+   {"sys": "nodes", "text": "Matted glands in the neck; weight falling across the lines"}
+  ],
+  "sources": ["guide", "imnci2025"],
+  "noFirstLineVerdict": "TB medicines come through the national TB programme, by weight. Refer for tests, and trace the adult who has it.",
+  "weights": {"fever": 0.9}
+ },
+ "leukaemia": {
+  "page": "acute-lymphoblastic-leukaemia",
+  "name": "Leukaemia",
+  "short": "Leukaemia",
+  "ask": [
+   "Pale and tired for weeks?",
+   "Bruises, nose or gum bleeding?",
+   "Bone pain, limping, waking at night with pain?",
+   "Fevers that keep coming back?"
+  ],
+  "tests": [
+   {
+    "test": "cbc",
+    "supports": "Low Hb, low platelets, very high or very low WBC",
+    "against": "A normal count makes it unlikely, but does not exclude it"
+   },
+   {"test": "blood-film", "supports": "Blast cells", "against": ""}
+  ],
+  "exam": ["general", "face", "skin", "nodes", "abdomen", "msk-feel"],
+  "finds": [
+   ["pallor", 3],
+   ["petechiae", 3],
+   ["bruises", 3],
+   ["all-nodes", 3],
+   ["spleen", 3],
+   ["liver-big", 2],
+   ["bone-tender", 2],
+   ["gum-bleed", 2]
+  ],
+  "first": [
+   {"test": "cbc", "when": null},
+   {"test": "blood-film", "when": null}
+  ],
+  "look": [
+   {"sys": "general", "text": "Pale, bruises, glands in several places, big liver and spleen"}
+  ],
+  "act": {
+   "text": "Fever with paleness and bruises or bone pain: CBC and blood film today, and refer",
+   "words": ["leukaemia", "leukemia"],
+   "all": [
+    ["pale", "pallor", "looks pale", "paleness"],
+    [
+     "bruise",
+     "bruises",
+     "bruising",
+     "bleeding gums",
+     "gum bleeding",
+     "nose bleed",
+     "petechiae",
+     "bone pain",
+     "bone pains"
+    ]
+   ]
+  },
+  "avoid": "Steroids before the diagnosis; injections into the muscle",
+  "sources": ["guide"],
+  "noFirstLineVerdict": "Refer to the national hospital. No steroid before the diagnosis: it hides the disease.",
+  "weights": {"fever": 0.6}
+ },
+ "jia": {
+  "page": "jia-child",
+  "name": "Juvenile arthritis",
+  "short": "Juvenile arthritis",
+  "ask": [
+   "Fever once a day for 2 weeks or more, well between?",
+   "A pink rash that comes with the fever?",
+   "Joints stiff in the morning, swollen for 6 weeks or more?"
+  ],
+  "tests": [
+   {"test": "cbc", "supports": "High WBC and platelets, low Hb", "against": ""},
+   {"test": "crp", "supports": "High", "against": ""},
+   {"test": "ana", "supports": "For the eyes, not the diagnosis", "against": ""}
+  ],
+  "exam": ["msk-look", "msk-feel", "msk", "skin", "nodes"],
+  "finds": [
+   ["swollen-many", 3],
+   ["swollen-one", 2],
+   ["warm-joint", 2],
+   ["all-nodes", 1],
+   ["spleen", 1],
+   ["maculopap", 1]
+  ],
+  "look": [
+   {"sys": "msk", "text": "Swollen, warm joints; pink rash at the height of the fever"}
+  ],
+  "avoid": "Steroids before leukaemia and infection are excluded",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "first-line",
+    "dose": {
+     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   }
+  ],
+  "weights": {"fever": 0.4}
+ },
+ "cellulitis": {
+  "page": "ssti-child",
+  "name": "Skin infection or abscess",
+  "short": "Skin infection",
+  "ask": [
+   "A boil, sore, or hot red skin?",
+   "Insect bite, scabies or eczema scratched open?",
+   "Swelling round an eye? Painful to move the eye: refer now.",
+   "Pain far worse than it looks?"
+  ],
+  "finds": [
+   ["spread-red", 3],
+   ["fluctuant", 3],
+   ["golden", 3],
+   ["pus-spots", 2],
+   ["lid-swollen", 2],
+   ["proptosis", 3],
+   ["boils", 3]
+  ],
+  "look": [
+   {"sys": "skin", "text": "Look under all clothes, on the scalp and between the buttocks"}
+  ],
+  "act": {
+   "text": "A swollen eyelid with fever: if the eye bulges or hurts to move, first injection of antibiotic and refer now",
+   "words": [],
+   "all": [
+    [
+     "fever",
+     "febrile",
+     "high temperature",
+     "fvr",
+     "temp",
+     "hot to touch",
+     "body hot",
+     "hot body",
+     "body is hot",
+     "pyrexia"
+    ],
+    [
+     "swollen eye",
+     "swollen eyelid",
+     "swelling around eye",
+     "swelling around the eye",
+     "swelling of eyelid",
+     "eye swelling"
+    ]
+   ]
+  },
+  "sources": ["imnci2025", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg capsule",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "25 mg/kg by mouth 6-hourly for 7 days, on an empty stomach",
+     "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
+    },
+    "note": "Capsules only. For a small child amoxicillin syrup is easier.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "AMOXICILLIN",
+    "formulation": "Amoxicillin 125mg/5mL syrup (100mL) Suspension",
+    "classes": ["penicillin"],
+    "role": "alternative",
+    "dose": {
+     "text": "25 mg/kg by mouth twice daily for 7 days",
+     "calc": {"mgPerKg": 25, "maxMg": 1000, "per": "dose", "roundTo": 25, "perMl": 25}
+    },
+    "note": "",
+    "link": "#/drug/amoxicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "SULFAMETHOXAZOLE + TRIMETHOPRIM (Co-trimoxazole)",
+    "formulation": "Cotrimoxazole (Sulphamethoxazole 200mg + Trimethoprim 40mg) /5mL syrup (60mL) bottle",
+    "classes": ["sulfonamide"],
+    "role": "alternative",
+    "dose": {
+     "text": "4 mg/kg of trimethoprim by mouth twice daily for 5 days",
+     "calc": {"mgPerKg": 4, "maxMg": 160, "per": "dose", "roundTo": 4, "unit": "mg of trimethoprim", "perMl": 8}
+    },
+    "note": "",
+    "link": "#/drug/cotrimoxazole",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 15, "action": "hide", "text": "NEMF: contraindicated if CrCl is under 15."}
+    ],
+    "sources": ["imnci2025", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "severe",
+    "dose": {
+     "text": "50 mg/kg IV 6-hourly",
+     "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "dose", "roundTo": 25}
+    },
+    "note": "First dose, then refer.",
+    "link": "#/drug/cloxacillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+     }
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"fever": 0.8}
+ },
+ "mumps": {
+  "page": "mumps",
+  "name": "Mumps",
+  "short": "Mumps",
+  "ask": [
+   "Swelling in front of and below the ear, one side then the other?",
+   "Hurts to chew, or with sour food?",
+   "Headache with vomiting? Belly pain? Sore testis?",
+   "Contact at school?"
+  ],
+  "tests": [
+   {"test": "amylase-lipase", "supports": "Raised", "against": ""}
+  ],
+  "exam": ["nodes", "mouth-ears", "neck-stiff"],
+  "finds": [
+   ["neck-lump", 1],
+   ["stiff-neck", 1]
+  ],
+  "look": [
+   {"sys": "ent", "text": "Swelling that hides the angle of the jaw and lifts the ear lobe"}
+  ],
+  "signs": [
+   "mumps",
+   "swelling below the ear",
+   "swelling below ear",
+   "swelling at the jaw",
+   "swelling of jaw",
+   "parotid swelling",
+   "swollen cheeks"
+  ],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   }
+  ],
+  "weights": {"fever": 0.5}
+ },
+ "vaccine-fever": {
+  "page": "aefi",
+  "name": "Fever after a vaccine",
+  "short": "Vaccine fever",
+  "ask": [
+   "Which vaccine, and when? Within 2 days of most; 5 to 12 days after measles-rubella.",
+   "Red, hot swelling at the injection site, growing after day 3? An abscess.",
+   "Well, and drinking?"
+  ],
+  "tests": [
+   {"test": "urine-re", "supports": "If the fever lasts beyond 2 days", "against": ""}
+  ],
+  "exam": ["general", "skin"],
+  "finds": [
+   ["drip-site", 2]
+  ],
+  "look": [
+   {"sys": "skin", "text": "The injection site; otherwise a well child"}
+  ],
+  "signs": [],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"fever": 0.4}
+ },
+ "rabies-illness": {
+  "page": "rabies-adult",
+  "ask": [
+   "A bite, scratch or lick from a dog, cat or wild animal, even months ago?",
+   "Was the vaccine course finished?",
+   "Afraid to drink, or of moving air? Tingling at the old wound?"
+  ],
+  "act": {
+   "text": "Fear of water or air, or weakness that climbs after a bite: rabies until shown otherwise. Quiet room, gloves, mask and eye cover; notify now",
+   "words": [
+    "hydrophobia",
+    "aerophobia",
+    "fear of water",
+    "afraid of water",
+    "scared of water",
+    "fear of air",
+    "fear of wind",
+    "aversion to water",
+    "throat spasm",
+    "throat spasms",
+    "spasm of throat",
+    "spasms of throat",
+    "spasm of the throat",
+    "spasms of the throat",
+    "spasm on drinking",
+    "spasms on drinking",
+    "choking on water",
+    "chokes on water",
+    "cannot drink water",
+    "can t drink water",
+    "unable to drink water",
+    "afraid to drink",
+    "refuses water",
+    "refusing water",
+    "spasm on seeing water",
+    "spasms on seeing water",
+    "ascending weakness",
+    "ascending paralysis",
+    "weakness going up"
+   ],
+   "all": [
+    [
+     "legs are weak",
+     "legs weak",
+     "weak legs",
+     "leg weakness",
+     "weakness of legs",
+     "weakness of the legs",
+     "weakness of both legs",
+     "weakness of lower limbs",
+     "weakness of both lower limbs",
+     "weakness going up",
+     "ascending weakness",
+     "ascending paralysis",
+     "weakness of limbs",
+     "limb weakness",
+     "weakness of all limbs",
+     "difficulty swallowing",
+     "difficulty in swallowing",
+     "cannot swallow",
+     "unable to swallow"
+    ],
+    [
+     "going up",
+     "climbing",
+     "climbs",
+     "rising",
+     "ascending",
+     "moving up",
+     "spreading up",
+     "worse every day",
+     "getting worse"
+    ]
+   ],
+   "more": [
+    {
+     "text": "Weak limbs, tingling or trouble swallowing after an animal bite: think of rabies. Ask about fear of water and air; gloves, mask and eye cover",
+     "only": {
+      "complaints": ["fever", "sore-throat"]
+     },
+     "words": ["rabies", "rabid"],
+     "all": [
+      [
+       "dog bite",
+       "dog bites",
+       "dog bit",
+       "dog bitten",
+       "dog scratch",
+       "puppy bite",
+       "puppy bites",
+       "puppy bit",
+       "puppy bitten",
+       "puppy scratch",
+       "pup bite",
+       "pup bites",
+       "pup bit",
+       "pup bitten",
+       "pup scratch",
+       "cat bite",
+       "cat bites",
+       "cat bit",
+       "cat bitten",
+       "cat scratch",
+       "kitten bite",
+       "kitten bites",
+       "kitten bit",
+       "kitten bitten",
+       "kitten scratch",
+       "monkey bite",
+       "monkey bites",
+       "monkey bit",
+       "monkey bitten",
+       "monkey scratch",
+       "macaque bite",
+       "macaque bites",
+       "macaque bit",
+       "macaque bitten",
+       "macaque scratch",
+       "langur bite",
+       "langur bites",
+       "langur bit",
+       "langur bitten",
+       "langur scratch",
+       "rhesus monkey bite",
+       "rhesus monkey bites",
+       "rhesus monkey bit",
+       "rhesus monkey bitten",
+       "rhesus monkey scratch",
+       "bat bite",
+       "bat bites",
+       "bat bit",
+       "bat bitten",
+       "bat scratch",
+       "fox bite",
+       "fox bites",
+       "fox bit",
+       "fox bitten",
+       "fox scratch",
+       "jackal bite",
+       "jackal bites",
+       "jackal bit",
+       "jackal bitten",
+       "jackal scratch",
+       "animal bite",
+       "animal bites",
+       "animal bit",
+       "animal bitten",
+       "animal scratch",
+       "wild animal bite",
+       "wild animal bites",
+       "wild animal bit",
+       "wild animal bitten",
+       "wild animal scratch",
+       "bitten by dog",
+       "bitten by puppy",
+       "bitten by pup",
+       "bitten by cat",
+       "bitten by kitten",
+       "bitten by monkey",
+       "bitten by macaque",
+       "bitten by langur",
+       "bitten by rhesus monkey",
+       "bitten by stray dog",
+       "bitten by street dog",
+       "bitten by pet dog",
+       "bitten by bat",
+       "bitten by fox",
+       "bitten by jackal",
+       "bitten by wild animal",
+       "bitten by animal",
+       "bitten by a dog",
+       "bitten by a puppy",
+       "bitten by a pup",
+       "bitten by a cat",
+       "bitten by a kitten",
+       "bitten by a monkey",
+       "bitten by a macaque",
+       "bitten by a langur",
+       "bitten by a rhesus monkey",
+       "bitten by a stray dog",
+       "bitten by a street dog",
+       "bitten by a pet dog",
+       "bitten by a bat",
+       "bitten by a fox",
+       "bitten by a jackal",
+       "bitten by a wild animal",
+       "bitten by a animal",
+       "bitten by the dog",
+       "bitten by the puppy",
+       "bitten by the pup",
+       "bitten by the cat",
+       "bitten by the kitten",
+       "bitten by the monkey",
+       "bitten by the macaque",
+       "bitten by the langur",
+       "bitten by the rhesus monkey",
+       "bitten by the stray dog",
+       "bitten by the street dog",
+       "bitten by the pet dog",
+       "bitten by the bat",
+       "bitten by the fox",
+       "bitten by the jackal",
+       "bitten by the wild animal",
+       "bitten by the animal",
+       "bit by dog",
+       "bit by puppy",
+       "bit by pup",
+       "bit by cat",
+       "bit by kitten",
+       "bit by monkey",
+       "bit by macaque",
+       "bit by langur",
+       "bit by rhesus monkey",
+       "bit by stray dog",
+       "bit by street dog",
+       "bit by pet dog",
+       "bit by bat",
+       "bit by fox",
+       "bit by jackal",
+       "bit by wild animal",
+       "bit by animal",
+       "bit by a dog",
+       "bit by a puppy",
+       "bit by a pup",
+       "bit by a cat",
+       "bit by a kitten",
+       "bit by a monkey",
+       "bit by a macaque",
+       "bit by a langur",
+       "bit by a rhesus monkey",
+       "bit by a stray dog",
+       "bit by a street dog",
+       "bit by a pet dog",
+       "bit by a bat",
+       "bit by a fox",
+       "bit by a jackal",
+       "bit by a wild animal",
+       "bit by a animal",
+       "bit by the dog",
+       "bit by the puppy",
+       "bit by the pup",
+       "bit by the cat",
+       "bit by the kitten",
+       "bit by the monkey",
+       "bit by the macaque",
+       "bit by the langur",
+       "bit by the rhesus monkey",
+       "bit by the stray dog",
+       "bit by the street dog",
+       "bit by the pet dog",
+       "bit by the bat",
+       "bit by the fox",
+       "bit by the jackal",
+       "bit by the wild animal",
+       "bit by the animal",
+       "scratched by dog",
+       "scratched by puppy",
+       "scratched by pup",
+       "scratched by cat",
+       "scratched by kitten",
+       "scratched by monkey",
+       "scratched by macaque",
+       "scratched by langur",
+       "scratched by rhesus monkey",
+       "scratched by stray dog",
+       "scratched by street dog",
+       "scratched by pet dog",
+       "scratched by bat",
+       "scratched by fox",
+       "scratched by jackal",
+       "scratched by wild animal",
+       "scratched by animal",
+       "scratched by a dog",
+       "scratched by a puppy",
+       "scratched by a pup",
+       "scratched by a cat",
+       "scratched by a kitten",
+       "scratched by a monkey",
+       "scratched by a macaque",
+       "scratched by a langur",
+       "scratched by a rhesus monkey",
+       "scratched by a stray dog",
+       "scratched by a street dog",
+       "scratched by a pet dog",
+       "scratched by a bat",
+       "scratched by a fox",
+       "scratched by a jackal",
+       "scratched by a wild animal",
+       "scratched by a animal",
+       "scratched by the dog",
+       "scratched by the puppy",
+       "scratched by the pup",
+       "scratched by the cat",
+       "scratched by the kitten",
+       "scratched by the monkey",
+       "scratched by the macaque",
+       "scratched by the langur",
+       "scratched by the rhesus monkey",
+       "scratched by the stray dog",
+       "scratched by the street dog",
+       "scratched by the pet dog",
+       "scratched by the bat",
+       "scratched by the fox",
+       "scratched by the jackal",
+       "scratched by the wild animal",
+       "scratched by the animal",
+       "rabies",
+       "rabid",
+       "rabid dog"
+      ],
+      [
+       "legs are weak",
+       "legs weak",
+       "weak legs",
+       "leg weakness",
+       "weakness of legs",
+       "weakness of the legs",
+       "weakness of both legs",
+       "weakness of lower limbs",
+       "weakness of both lower limbs",
+       "weakness going up",
+       "ascending weakness",
+       "ascending paralysis",
+       "weakness of limbs",
+       "limb weakness",
+       "weakness of all limbs",
+       "difficulty swallowing",
+       "difficulty in swallowing",
+       "cannot swallow",
+       "unable to swallow",
+       "tingling at the bite",
+       "tingling at bite",
+       "tingling at bite site",
+       "tingling at the bite site",
+       "tingling around the bite",
+       "tingling of the bite",
+       "tingling in the bite",
+       "tingling",
+       "numbness at the bite",
+       "numbness around the bite",
+       "burning at the old bite",
+       "itching at the old bite",
+       "pain at the old bite",
+       "pain at healed bite"
+      ]
+     ]
+    }
+   ]
+  },
+  "sources": ["guide"],
+  "noFirstLineVerdict": "There is no cure once it starts. A quiet dark room, treat fits and pain, refer, and notify. Everyone bitten, scratched or splashed by saliva needs vaccine.",
+  "weights": {"fever": 0.2}
  }
 });
