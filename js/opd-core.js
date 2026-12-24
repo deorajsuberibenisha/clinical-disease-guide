@@ -152,7 +152,7 @@
     Object.entries(data.presentations).forEach(([id, p]) => {
       const x = (data[band + "Presentations"] || {})[id], base = without(p, NOT_FOR_CHILD_P);
       const none = { ddx: [], danger: [], course: [], do: [], avoid: [], approach: [], redFlags: [], extraExam: [] };
-      presentations[id] = x ? { ...none, ...base, ...without(x, ["siteDdx", "moreWords"]), synonyms: [...(p.synonyms || []), ...(x.moreWords || [])] } : { ...none, ...base, unwritten: true };
+      presentations[id] = x ? { ...none, ...base, ...without(x, ["siteDdx", "moreWords"]), synonyms: [...(x.title && x.title !== p.title ? [p.title] : []), ...(p.synonyms || []), ...(x.moreWords || [])] } : { ...none, ...base, unwritten: true };
       // a baby cannot point: the place is read when it is typed, but there are no buttons to ask for it
       if (p.sites) presentations[id].sites = p.sites.map(s => ({ ...s, ddx: ((x && x.siteDdx) || {})[s.id] || [], ...(band === "infant" && { buttons: [] }) }));
     });
