@@ -266,7 +266,7 @@
     ["#/az", "guide", 215, "Diseases", () => groupsFor(PAGES).length + " diseases"],
     ["#/spec/emerg", "ambul", 8, "Emergency", () => "Resuscitation and acute care"],
     ["#/opd", "opd", 280, "OPD consult", () => "History, approach, tests, medicines"],
-    ["#/game", "game", 250, "Clinical Quest", () => (window.CDG_GAME ? CDG_GAME.cases.length : 0) + " cases · decide, treat, rank up"]];
+    ["#/game", "game", 250, "Clinical Quest", () => (window.CDG_GAME ? CDG_GAME.count : 0).toLocaleString() + " patients to treat"]];
   /* ----- home layout: tiles can be dragged into any order (saved on this device) ----- */
   const LAY_KEY = "cdg-layout-v1";
   const layGet = () => { try { return JSON.parse(localStorage.getItem(LAY_KEY) || "{}") || {}; } catch (e) { return {}; } };
@@ -491,7 +491,7 @@
     const p = BY[id]; if (!p) return home();
     document.title = p.title + " · Clinical Disease Guide";
     const secs = p.sections, leads = (window.LEADS && LEADS[p.id]) || {};
-    const tocList = secs.map(s => `<li><a href="#/d/${p.id}/${s.id}" data-sec="${s.id}">${s.title}</a></li>`).join("");
+    const tocList = secs.map(s => `<li><a href="#/d/${p.id}/${s.id}" data-sec="${s.id}">${s.title}</a></li>`).join("") + (window.CDG_GAME ? `<li class="toc-quest"><a href="#/d/${p.id}/practise" data-sec="practise">Treat a patient</a></li>` : "");
     const rel = (p.related || []).filter(x => BY[x]).map(x => `<a href="#/d/${x}">${BY[x].title}</a>`).join("");
     const specLinks = p.specs.map(x => `<a href="#/spec/${x}">${esc(SPEC_BY[x][1])}</a>`).join(" · ");
     const nav = i => {
@@ -526,6 +526,7 @@
         ${secs.map((s, i) => { const o = foldOpen(p, s.id, i); return `<section id="${s.id}" class="fold-sec${o ? "" : " shut"}" data-title="${esc(s.title)}"><h2><button type="button" class="sec-tg" aria-expanded="${o}" aria-controls="sb-${s.id}"><span class="n">${i + 1}</span><span class="sec-tt">${s.title}</span>${CHEV}</button></h2><div class="sec-body" id="sb-${s.id}"><div class="sec-in">${leads[s.id] ? `<p class="sec-lead">${leads[s.id]}</p>` : ""}${s.html}${nav(i)}</div></div></section>`; }).join("")}
         ${(() => { const meds = [...new Set(usesOf(p).d.map(cardFk).filter(f => f && FL[f]))];
           return meds.length ? `<section class="conn chap-meds no-print" aria-label="Medicines in this chapter"><div class="conn-row"><h3>Medicines in this chapter</h3><div class="conn-pills">${moreCap(meds.map(f => `<a class="cpill" href="#/fdb/${f}">${esc(FL[f].inn || f)}</a>`), 16)}</div></div></section>` : ""; })()}
+        ${window.CDG_GAME ? `<section class="no-print" id="practise" aria-label="Clinical Quest"></section>` : ""}
         <p class="foot">${p.title} · Clinical Disease Guide · Reviewed ${p.updated}. For qualified health professionals. Verify doses against your current local formulary before prescribing.</p>
       </article></div>`;
     $("#tocHide").onclick = () => { prefs.toc = "closed"; applyPrefs(); };
@@ -535,6 +536,7 @@
     $("#closeAll").onclick = () => { $$("article details").forEach(d => d.open = false); $$("article .fold-sec").forEach(x => setFold(x, false)); foldSave(p); };
     $$("article .sec-tg").forEach(b => b.onclick = () => { const x = b.closest(".fold-sec"); setFold(x, x.classList.contains("shut"), true); foldSave(p); });
     initCalcs();
+    if (window.CDG_GAME) CDG_GAME.chapterBlock($("#practise"), p);   // patients to treat with this disease
     setupToc(p);
     if (/[?&]pdf=1/.test(location.search)) $$("article details").forEach(d => d.open = true);   // used for automated PDF checks
     spy?.disconnect();
@@ -544,7 +546,7 @@
         if (!e.isIntersecting) return;
         links.forEach(a => a.classList.toggle("on", a.dataset.sec === e.target.id));
         markToc(e.target.id);
-        const i = secs.findIndex(s => s.id === e.target.id);
+        const i = secs.findIndex(s => s.id === e.target.id); if (i < 0) return;
         $("#brandSub").textContent = `${i + 1} / ${secs.length} · ${secs[i].title}`;
         if (prog) prog.textContent = `Section ${i + 1} of ${secs.length}`;
         const tn = $("#tocTabN"); if (tn) tn.textContent = `${i + 1}/${secs.length}`;
@@ -676,7 +678,7 @@
   const lb = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
   function openLb(pic) {
     lbImg.src = pic.dataset.full; lbImg.alt = pic.dataset.cap;
-    lbCap.innerHTML = `${esc(pic.dataset.cap)} · <a href="${pic.dataset.page}" target="_blank" rel="noopener">Original and licence</a>`;
+    lbCap.innerHTML = `${esc(pic.dataset.cap)}${pic.dataset.page ? ` · <a href="${pic.dataset.page}" target="_blank" rel="noopener">Original and licence</a>` : ""}`;
     lb.hidden = false; document.body.style.overflow = "hidden";
   }
   const closeLb = () => { lb.hidden = true; lbImg.removeAttribute("src"); document.body.style.overflow = ""; };
@@ -1131,7 +1133,7 @@
     else if (a === "calcs") { current = ""; show(ensureUses(), calcsPage); }
     else if (a === "fdb") { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? Promise.all([ensureFdb(id), ensureUses()]) : (NEWFDB.length ? ensureFdb(null) : null), () => id ? fdbPage(id) : fdbIndex()); }
     else if (a === "az") { current = ""; show(null, az); }
-    else if (a === "game" && window.CDG_GAME) { current = ""; show(null, () => CDG_GAME.render(view, b ? decodeURIComponent(b) : null)); }   // Clinical Quest game
+    else if (a === "game" && window.CDG_GAME) { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? CDG_GAME.ensure(id) : CDG_GAME.ready(), () => CDG_GAME.render(view, id)); }   // Clinical Quest game
     else if (a === "opd" && window.OPD) { current = ""; show(ensureCore(), () => { document.title = "OPD consult · Clinical Disease Guide"; OPD.render(view); }); }
     else { current = ""; show(null, home); }
   }
@@ -1177,7 +1179,7 @@
     idle(() => ensureCore().catch(() => {}));
     // offline copy of every chapter and monograph, fetched by the service worker in the background (not run)
     setTimeout(() => { const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
-      if (sw && LZ.length && !(navigator.connection && navigator.connection.saveData)) sw.postMessage({ type: "precache", urls: [...LZ, withV("js/catalog-uses.js"), withV("js/search-text.js"), ...PDF_LIBS.map(withV)] }); }, 6000);
+      if (sw && LZ.length && !(navigator.connection && navigator.connection.saveData)) sw.postMessage({ type: "precache", urls: [...LZ, ...(window.CDG_GAME ? CDG_GAME.files() : []), withV("js/catalog-uses.js"), withV("js/search-text.js"), ...PDF_LIBS.map(withV)] }); }, 6000);
   }
 
   const tt = $("#toTop");

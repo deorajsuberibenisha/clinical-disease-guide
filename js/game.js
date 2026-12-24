@@ -16,6 +16,34 @@
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const dayNo = s => Math.floor(Date.parse(s + "T00:00:00Z") / 864e5);
 
+  /* ---------- light start (24 Dec 2026) ----------
+     index.html keeps the case files inside <template id="lazygame">. js/game-index.js lists every case in one light line
+     (title, teaser, department, level …); the full case is fetched only when it is opened. A case file the index does not
+     know yet is loaded with the hub, so a new set still shows if the index was not rebuilt. */
+  const A = () => window.CDG_ART;
+  const tpl = () => typeof document !== "undefined" && typeof document.getElementById === "function" ? document.getElementById("lazygame") : null;
+  const gsrc = () => { const t = tpl(); return t ? [...t.content.querySelectorAll("script[src]")].map(x => x.getAttribute("src")) : []; };
+  const loads = {};
+  const loadJs = src => loads[src] || (loads[src] = new Promise((ok, no) => { const el = document.createElement("script"); el.src = src; el.async = false; el.onload = ok;
+    el.onerror = () => { delete loads[src]; el.remove(); no(new Error("Could not load the case. Check your connection and try again.")); }; document.head.appendChild(el); }));
+  const srcOf = f => gsrc().find(x => x.split("?")[0] === "js/" + f) || "js/" + f;
+  let readyP = null;
+  function ready() {
+    if (!tpl()) return Promise.resolve();
+    return readyP || (readyP = Promise.all([loadJs(srcOf("game-art.js")), loadJs(srcOf("game-index.js"))]).then(() => {
+      const ix = window.CDG_GIX; if (!ix) return;
+      ix.c.forEach(r => { if (BY[r[0]]) return; const c = { id: r[0], chapter: r[1], title: r[2], teaser: r[3], specialty: r[4], ward: r[5], diff: r[6], band: r[7], badge: r[8], patient: r[9], setting: r[10], dx: r[11], target: r[12], n: r[13], f: r[14], u: r[15], stub: true }; CASES.push(c); BY[c.id] = c; });
+      const known = new Set(ix.files.concat(ix.ups).map(f => "js/" + f));
+      return Promise.all(gsrc().filter(x => /game-(cases|upgrades)-/.test(x) && !known.has(x.split("?")[0])).map(loadJs));
+    }).catch(e => { readyP = null; throw e; }));
+  }
+  // The full case, with its upgrade files. Resolves at once when it is already here.
+  const ensure = id => ready().then(() => { const c = BY[id]; if (!c || !c.stub) return c; const ix = window.CDG_GIX;
+    return Promise.all([loadJs(srcOf(ix.files[c.f]))].concat((c.u || []).map(i => loadJs(srcOf(ix.ups[i]))))).then(() => BY[id]); });
+  // Which chapter the reader came from, so "back" returns there and "next" stays with the same disease
+  const origin = () => { try { return JSON.parse(sessionStorage.getItem("cdg-game-from") || "null"); } catch (e) { return null; } };
+  const setOriginOf = o => { try { o ? sessionStorage.setItem("cdg-game-from", JSON.stringify(o)) : sessionStorage.removeItem("cdg-game-from"); } catch (e) {} };
+
   /* ---------- v2 (16 Dec 2026): career ladder, difficulty bands, mastery ---------- */
   // While the owner tests the game every level stays open. Set to false when the game is complete: a band then opens
   // once 80% of the cases in the band before it have silver or better.
@@ -60,21 +88,9 @@
     const p = Object.assign({ xp: 0, best: {}, badges: {}, tags: {}, streak: { day: "", n: 0, max: 0 }, daily: {}, plays: 0, saves: 0 }, load(KEY, {}));
     if (!p.v || p.v < 2) { p.v = 2; p.mastery = p.mastery || {}; p.profMode = !!p.profMode; }
     p.mastery = p.mastery || {};
+    // counters for the achievements; older profiles start from the single badges they had earned
+    if (!p.cnt) p.cnt = { noharm: p.badges.noharm ? 1 : 0, frugal: p.badges.frugal ? 1 : 0, review: 0, reason: p.badges.reasoner ? 1 : 0 };
     return p;
-  };
-
-  const SPECIAL = {
-    noharm: ["First, do no harm", "Finish a case without a single harmful decision"],
-    frugal: ["Fast and frugal", "Reach every key finding with only tests a district hospital can do, and no wasted test"],
-    perfect: ["Perfect score", "Score 100% on a case"],
-    flawless: ["Flawless", "100%, no harm, no guide, no second try, inside the target time"],
-    life5: ["Lifesaver", "Bring five different patients through alive"],
-    streak3: ["Three-day streak", "Play on three days in a row"],
-    streak7: ["Seven-day streak", "Play on seven days in a row"],
-    allgold: ["Gold standard", "Win gold on every case in the game"],
-    reasoner: ["Clear reasoner", "Professor mode: pick the right reason at every decision of a case"],
-    warrior: ["Clinical Warrior", "Master ten cases (" + MASTER_RUNS + " flawless runs each)"],
-    legend: ["Legend of Medicine", "Master every case in the game"]
   };
 
   /* ---------- small icons ---------- */
@@ -100,10 +116,13 @@
     cap: SV('<path d="m2.5 9.5 9.5-5 9.5 5-9.5 5z"/><path d="M6.5 11.6V16c1.5 1.6 3.4 2.5 5.5 2.5s4-.9 5.5-2.5v-4.4"/><path d="M21.5 9.5v5"/>'),
     trophy: SV('<path d="M8 4.5h8v4a4 4 0 0 1-8 0z"/><path d="M8 6.5H5a2.5 2.5 0 0 0 3 3.5M16 6.5h3a2.5 2.5 0 0 1-3 3.5"/><path d="M12 12.5v3.5M8.5 20h7M9.5 16h5v4h-5z"/>')
   };
+  Object.assign(I, { go: SV('<path d="m9 5.5 6.5 6.5L9 18.5"/>', "go"), search: SV('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/>'), clip: SV('<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 13.5h7M8.5 17h4"/>'),
+    people: SV('<path d="M4.5 20.5v-15l7-2.5v17.5M11.5 8.5h8v12M3 20.5h18M7.5 8.5h1M7.5 12h1M7.5 15.5h1M15 12h1M15 15.5h1"/>'), eye: SV('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>'), pulse: SV('<path d="M3 12.5h4l2.5-7 4.5 13 2.5-6H21"/>'),
+    grid: SV('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'), stairs: SV('<path d="M3.5 19.5H9V15h5.5v-4.5H20V5"/><path d="m17 8 3-3 3 3" transform="translate(-2.5 0)"/>'), calendar: SV('<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/>') });
   const TYPE_IC = { history: I.chat, exam: I.steth, tests: I.flask, choose: I.brain };
 
   /* ---------- run state ---------- */
-  let run = null, view = null, flash = "", lastKey = "";
+  let run = null, view = null, flash = "", lastKey = "", shellRun = null, monKey = "", justSeen = "";
   function newRun(c) {
     return { id: c.id, i: 0, score: 0, max: 0, cond: c.start || 60, clock: 0, decayed: 0, harms: [], seen: {}, done: {}, pick: {}, log: [],
       tests: [], startedAt: Date.now(), dead: false, deathWhy: "", tags: {}, vit: Object.assign({}, c.vitals || {}),
@@ -123,7 +142,7 @@
     if (run.rset[i]) return run.rset[i];
     const right = reasonOf(c.stages[i]);
     let pool = c.stages.map((s, j) => j !== i && hasReason(s) ? reasonOf(s) : "").filter(t => t && t !== right);
-    if (pool.length < 3) CASES.forEach(k => { if (k.id !== c.id) k.stages.forEach(s => { if (hasReason(s) && pool.length < 12) { const t = reasonOf(s); if (t && t !== right) pool.push(t); } }); });
+    if (pool.length < 3) CASES.forEach(k => { if (k.id !== c.id && k.stages) k.stages.forEach(s => { if (hasReason(s) && pool.length < 12) { const t = reasonOf(s); if (t && t !== right) pool.push(t); } }); });
     pool = shuffle([...new Set(pool)]).slice(0, 3);
     const list = shuffle([right].concat(pool));
     run.rset[i] = { list, right: list.indexOf(right) }; saveRun();   // keep the same set if the player leaves and resumes
@@ -155,77 +174,117 @@
 
   /* ---------- rendering helpers ---------- */
   const secLink = (c, sec, label) => sec ? `<a class="gq-read" href="#/d/${esc(c.chapter)}/${esc(sec)}">${I.book}<span>${esc(label || "Read this in the chapter")}</span></a>` : "";
-  function picture(p) {
-    if (!p) return "";
-    const s = typeof imgSources === "function" ? imgSources(p.src) : { src: p.src, full: p.src };
-    return `<figure class="img gq-fig"><div class="pic" data-full="${esc(s.full)}" data-cap="${esc(p.cap)}" data-page="${esc(p.page)}" role="button" tabindex="0" aria-label="Enlarge: ${esc(p.cap)}"><img src="${esc(s.src)}" alt="${esc(p.cap)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"${s.svg ? ' style="background:#fff;padding:6px"' : ""}></div>
-      <figcaption><b class="t">${esc(p.cap)}</b><div class="lic">Source: <a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.by)}</a> · ${esc(p.lic)}</div></figcaption></figure>`;
+  // What a picture is, without saying what it shows: the caption names the disease, so it waits for the end of the case.
+  const picKind = cap => { const t = String(cap); for (const [r, k] of [[/\becg\b|electrocardio/i, "ECG"], [/x-?ray|radiograph/i, "X-ray"], [/\bmri?\b|magnetic/i, "MRI"], [/\bct\b|tomograph/i, "CT scan"], [/ultraso|sonogra|echocard|doppler/i, "Ultrasound"],
+    [/smear|microscop|histolog|stain|biops|culture|film|egg|larva|parasite/i, "Microscopy"], [/fundus|retina/i, "Fundus photograph"], [/endoscop|colonoscop|gastroscop/i, "Endoscopy"], [/angiogra/i, "Angiogram"]]) if (r.test(t)) return k; return "Photograph"; };
+  // These pictures have the answer printed on them: they are shown only at the end of the case
+  const LABELLED = /images\/(scrub-rdt|acs-mi-schematic|ptx-signs|ugib-free-air|ectopic-blob|drowning-chain|stroke-fast)\./;
+  function picture(p, reveal) {
+    if (!p || (!reveal && LABELLED.test(p.src))) return "";
+    const s = typeof imgSources === "function" ? imgSources(p.src) : { src: p.src, full: p.src }, kind = picKind(p.cap), cap = reveal ? p.cap : kind;
+    return `<figure class="img gq-fig"><div class="pic" data-full="${esc(s.full)}" data-cap="${esc(cap)}" data-page="${reveal ? esc(p.page) : ""}" role="button" tabindex="0" aria-label="Enlarge: ${esc(cap)}"><img src="${esc(s.src)}" alt="${esc(cap)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"${s.svg ? ' style="background:#fff;padding:6px"' : ""}></div>
+      <figcaption>${reveal ? `<b class="t">${esc(p.cap)}</b><div class="lic">Source: <a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.by)}</a> · ${esc(p.lic)}</div>` : `<b class="t">${kind}</b><div class="lic">Look first. The finding and the image credit are shown at the end of the case.</div>`}</figcaption></figure>`;
   }
   const condState = v => v >= 70 ? ["Stable", "good"] : v >= 40 ? ["Unstable", "mid"] : v > 0 ? ["Critical", "bad"] : ["Died", "dead"];
-  function hud(c) {
-    const [lab, cls] = condState(run.cond);
-    const vit = Object.entries(run.vit).map(([k, v]) => `<span class="gq-vit"><small>${esc(k)}</small><b>${esc(v)}</b></span>`).join("");
-    return `<div class="gq-hud">
-      <div class="gq-pt"><b>${esc(c.patient)}</b><span>${esc(c.setting)}</span></div>
-      <div class="gq-vits">${vit}</div>
-      <div class="gq-meters">
-        <div class="gq-cond ${cls}" title="Patient condition"><span class="gq-cond-ic">${I.heart}</span><span class="gq-cond-bar"><i style="width:${run.cond}%"></i></span><b>${lab}</b></div>
-        <div class="gq-chip" title="Time spent on this patient">${I.clock}<b>${run.clock} min</b></div>
-        <div class="gq-chip" title="Score">${I.star}<b>${run.score}</b></div>
-      </div></div>`;
+  // Age and sex for the wristband, read from the case's own patient line ("Man, 58 years, 60 kg" gives 58 M)
+  function band(txt) {
+    const t = String(txt || ""), sx = /^(man|boy|male)\b|^(monk)\b|newborn boy|baby boy/i.test(t) ? "M" : /^(woman|girl|female|nun)\b|newborn girl|baby girl/i.test(t) ? "F" : "";
+    const m = t.match(/^[^,(]*,\s*(\d+(?:\.\d+)?)\s*(years?|yrs?|months?|mo\b|weeks?|wks?|days?|hours?|h\b)?(?!\s*(?:kg|g\b))/i);
+    if (!m || (!sx && !/^(child|newborn|baby|infant|teacher|farmer|herder|shopkeeper|taxi|market|contractor|engineer)/i.test(t))) return { age: "", unit: "", sx };
+    const u = (m[2] || "years").toLowerCase(); return { age: m[1], unit: /^y/.test(u) ? "" : /^m/.test(u) ? "mo" : /^w/.test(u) ? "wk" : /^d/.test(u) ? "d" : "h", sx };
   }
-  function dots(c) {
-    return `<ol class="gq-dots" aria-label="Case progress">${c.stages.map((s, j) => `<li class="${j < run.i ? "done" : j === run.i ? "on" : ""}" title="${esc(s.label || STAGE_ICON[s.type])}"></li>`).join("")}</ol>`;
+  const wrist = (txt, cls = "") => { const b = band(txt); return `<span class="gq-wrist ${cls}" aria-hidden="true">${b.age ? `<b>${b.age}<i>${b.unit}</i></b>${b.sx ? `<small>${b.sx}</small>` : ""}` : b.sx ? `<b>${b.sx}</b>` : I.people}</span>`; };
+  const VIT = k => /^(hr|pulse|heart|fhr|fetal)/i.test(k) ? "v-hr" : /^(spo|sat)/i.test(k) ? "v-ox" : /^(bp|map)/i.test(k) ? "v-bp" : /^(rr|resp)/i.test(k) ? "v-rr" : /^(temp|t$|fever)/i.test(k) ? "v-t" : "";
+  function monitor(c) {
+    const [lab, cls] = condState(run.cond), hk = Object.keys(run.vit).find(k => /^(hr|pulse)$/i.test(k)), hr = hk ? parseFloat(run.vit[hk]) : 0;
+    const vit = Object.entries(run.vit).map(([k, v]) => `<span class="gq-vit ${VIT(k)}${String(v).length > 9 ? " long" : ""}"><small>${esc(k)}</small><b>${esc(v)}</b></span>`).join("");
+    const wave = hr >= 20 && hr <= 300 && A() && !run.dead ? `<div class="gq-wave" aria-hidden="true"><svg viewBox="0 0 960 36" preserveAspectRatio="none" style="--beat:${(60 / hr).toFixed(3)}s"><path d="${A().plethPath(17)}"/></svg></div>` : `<div class="gq-wave flat" aria-hidden="true"></div>`;
+    return `<div class="gq-mon-id">${wrist(c.patient)}<div class="gq-pt"><b>${esc(c.patient)}</b><span>${esc(c.setting)}</span></div>
+        <div class="gq-mon-r"><span class="gq-chip" title="Time spent on this patient">${I.clock}<b>${run.clock}</b> min</span><span class="gq-chip" title="Score">${I.star}<b>${run.score}</b></span></div></div>
+      <div class="gq-vits">${vit}</div>${wave}
+      <div class="gq-cond ${cls}" title="Patient condition"><span>Condition</span><span class="gq-cond-bar" role="meter" aria-label="Patient condition" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${run.cond}"><i style="transform:scaleX(${run.cond / 100})"></i></span><b>${lab}</b></div>`;
+  }
+  const steps = c => c.stages.map((s, j) => `<li class="${j < run.i || (j === run.i && run.done[j]) ? "done" : ""}${j === run.i ? " on" : ""}"><span>${TYPE_IC[s.type]}</span><small>${STAGE_ICON[s.type]}</small></li>`).join("");
+  // Everything found so far stays in view: the reader reasons from the notes, not from memory of an earlier screen.
+  function notes(c) {
+    let n = 0;
+    const part = (s, i) => {
+      if (s.type === "choose") { if (!run.done[i]) return ""; const ok = s.options.filter(o => o.ok === true); return `<li class="gq-nd">${I.ok}<span>${ok.map(o => o.t).join("; ")}</span></li>`; }
+      return s.items.map((x, j) => { if (!run.seen[i + ":" + j] && !(run.done[i] && x.k === "key")) return ""; n++; return `<li><b>${esc(x.t)}</b><span>${x.a}</span></li>`; }).join("");
+    };
+    const g = [["History", "history"], ["Examination", "exam"], ["Results", "tests"], ["Decisions made", "choose"]].map(([t, k]) => { const h = c.stages.map((s, i) => s.type === k ? part(s, i) : "").join(""); return h ? `<h4>${t}</h4><ul>${h}</ul>` : ""; }).join("");
+    return `<details class="gq-notes-d"${matchMedia("(min-width:1080px)").matches || run.notesOpen ? " open" : ""}><summary>${I.clip}<b>Patient notes</b><small>${n ? n + " finding" + (n === 1 ? "" : "s") : "empty"}</small></summary><div class="gq-notes-b">${g || `<p class="gq-notes-0">What you ask, examine and test is written here, so you can weigh it all together before you decide.</p>`}</div></details>`;
   }
 
   /* ---------- the case screen ---------- */
+  const back = () => { const o = origin(); return o ? [`#/d/${o.id}`, o.t] : ["#/game", "Clinical Quest"]; };
+  const topbar = c => { const [h, t] = back(); return `<div class="gq-top"><a class="gq-back" href="${esc(h)}">${I.back}<span>${esc(t)}</span></a><span class="gq-casetitle">${esc(c.title)}</span></div>`; };
   function caseView(c) {
     const s = c.stages[run.i];
     document.title = c.title + " · Clinical Quest";
     const answered = !!run.done[run.i];
-    const head = `<div class="gq-top"><a class="gq-back" href="#/game">${I.back}<span>All cases</span></a><span class="gq-casetitle">${esc(c.title)}</span></div>`;
     let body = "";
     const kind = s.type === "choose" ? (s.tag || "Decision") : s.label || STAGE_ICON[s.type];
-    body += `<div class="gq-stage-h"><span class="gq-stage-ic">${TYPE_IC[s.type] || I.brain}</span><span class="gq-stage-k">${esc(kind)}</span><span class="gq-stage-n">Step ${run.i + 1} of ${c.stages.length}</span></div>`;
-    if (run.i === 0 && !answered) body += `<div class="gq-intro">${c.intro}</div>` + (c.objectives && c.objectives.length ?
-      `<div class="gq-obj"><b>${I.cap} In this case you will learn to</b><ul>${c.objectives.map(o => `<li>${typeof o === "string" ? o : o.t}</li>`).join("")}</ul></div>` : "");
-    if (run.profMode) body += `<p class="gq-profchip">${I.cap} Professor mode: choose the reason first, then the action</p>`;
+    body += `<div class="gq-stage-h"><span class="gq-stage-k">${esc(kind)}</span><span class="gq-stage-n">${run.i + 1} / ${c.stages.length}</span></div>`;
+    if (run.i === 0 && !answered) body += `<div class="gq-intro">${c.intro}</div>`;
+    if (run.profMode && s.type === "choose") body += `<p class="gq-profchip">${I.cap} Professor mode: the reason first, then the action</p>`;
     if (s.scene) body += `<div class="gq-scene">${s.scene}</div>`;
     if (s.img) body += picture(s.img);
     body += `<h2 class="gq-q">${s.q}</h2>`;
     if (s.type === "choose") body += chooseBody(c, s, answered); else body += gatherBody(c, s, answered);
     const k = c.id + ":" + run.i, fresh = k !== lastKey; lastKey = k;   // animate only when a new step opens, not on every tap
-    view.innerHTML = `<div class="wrap gq gq-case">${head}${hud(c)}${dots(c)}<section class="gq-card${fresh ? " rise" : ""}" id="gqCard">${body}</section></div>`;
-    wire(c, s);
-    if (flash) { const f = view.querySelector(".gq-cond"); if (f) { f.classList.add(flash); } flash = ""; }
+    let sh = view.querySelector(".gq-case");
+    if (!sh || sh.dataset.id !== c.id || shellRun !== run) {   // build the frame once; later taps only change what changed, so nothing flickers
+      view.innerHTML = `<div class="wrap gq gq-case" data-id="${esc(c.id)}">${topbar(c)}<section class="gq-mon" aria-label="Patient monitor"></section><ol class="gq-steps" aria-label="Case progress"></ol>
+        <div class="gq-work"><section class="gq-card" id="gqCard"></section><aside class="gq-notes" id="gqNotes" aria-label="Patient notes"></aside></div></div>`;
+      sh = view.querySelector(".gq-case"); shellRun = run; monKey = ""; wire(c);
+    }
+    refresh(c);
+    const card = sh.querySelector("#gqCard"); card.innerHTML = body; card.classList.remove("rise"); if (fresh) { void card.offsetWidth; card.classList.add("rise"); }
+    justSeen = "";
   }
 
+  function refresh(c) {
+    const sh = view.querySelector(".gq-case");
+    const mon = sh.querySelector(".gq-mon"), mk = JSON.stringify(run.vit) + run.dead;
+    if (mk !== monKey) { mon.innerHTML = monitor(c); monKey = mk; }
+    else {   // keep the running wave; update numbers and the condition bar in place
+      const [lab, cls] = condState(run.cond), cd = mon.querySelector(".gq-cond"), ch = mon.querySelectorAll(".gq-chip b");
+      ch[0].textContent = run.clock; ch[1].textContent = run.score; cd.className = "gq-cond " + cls; cd.querySelector("i").style.transform = `scaleX(${run.cond / 100})`; cd.querySelector("b").textContent = lab; cd.querySelector(".gq-cond-bar").setAttribute("aria-valuenow", run.cond);
+    }
+    mon.dataset.c = condState(run.cond)[1];
+    sh.querySelector(".gq-steps").innerHTML = steps(c);
+    sh.querySelector("#gqNotes").innerHTML = notes(c);
+    if (flash) { mon.classList.remove("hit", "lift"); void mon.offsetWidth; mon.classList.add(flash); flash = ""; }
+  }
+
+  const LET = "ABCDEFGHIJKL";
   function gatherBody(c, s, answered) {
     const isTest = s.type === "tests";
-    const hint = s.hint || (s.type === "history" ? "Ask what you need. Each question takes about 2 minutes." : s.type === "exam" ? "Examine what matters. Each step takes about 2 minutes." :
-      "Order what you need. Tests run side by side: the clock moves on by the slowest result you wait for. Results that take over 2 hours arrive later and do not hold you up. The badge shows where each test is available in South Asian public hospitals.");
-    const items = s.items.map((x, j) => {
-      const seen = run.seen[run.i + ":" + j];
-      const tier = isTest ? `<span class="gq-tier t${x.tier}" title="${esc(TIERS[x.tier][1])}">${esc(TIERS[x.tier][0])}</span><span class="gq-tat">${x.tat > WAIT_MAX ? (x.tat >= 1440 ? Math.round(x.tat / 1440) + (x.tat >= 2880 ? " days" : " day") : Math.round(x.tat / 60) + " h") + " · later" : x.tat + " min"}</span>` : "";
-      let verdict = "";
-      if (answered) {
-        verdict = x.k === "key" ? `<span class="gq-v key">${seen ? I.ok + "Key" : I.warn + "Missed: key"}</span>` : x.k === "low" ? (seen ? `<span class="gq-v low">${I.warn}Low yield</span>` : "") :
-          x.k === "harm" ? (seen ? `<span class="gq-v harm">${I.no}Harmful</span>` : "") : seen ? `<span class="gq-v okk">${I.ok}Reasonable</span>` : "";
-      }
-      const show = seen || (answered && x.k === "key");
-      return `<li class="gq-item${seen ? " seen" : ""}${answered ? " fin k-" + x.k : ""}">
-        <button type="button" class="gq-ask" data-j="${j}"${seen || answered ? " disabled" : ""}><span class="gq-ask-t">${esc(x.t)}</span>${tier}</button>
-        ${show ? `<div class="gq-ans">${x.a}${x.img && seen ? picture(x.img) : ""}${answered && x.why ? `<p class="gq-why">${x.why}</p>` : ""}${answered && x.sec ? secLink(c, x.sec) : ""}</div>` : ""}${verdict}</li>`;
-    }).join("");
+    const hint = s.hint || (s.type === "history" ? "Ask only what helps you decide. Each question takes about 2 minutes." : s.type === "exam" ? "Examine what matters. Each step takes about 2 minutes." :
+      "Tests run side by side, so the clock moves by the slowest result you wait for. Results slower than 2 hours arrive later.");
+    const items = s.items.map((x, j) => itemHtml(s, x, j, answered)).join("");
     const nSeen = s.items.filter((x, j) => run.seen[run.i + ":" + j]).length;
     const foot = answered ? stageFeedback(c, s) + nextBtn(c) :
       `<div class="gq-act"><span class="gq-count">${nSeen} chosen</span>${guideBtn(s, false)}<button type="button" class="gq-btn pri" id="gqDone">${s.type === "tests" ? "I have enough results" : "Move on"}</button></div>`;
     return `<p class="gq-hint">${hint}</p><ul class="gq-items${isTest ? " tests" : ""}">${items}</ul>${foot}`;
   }
+  function itemHtml(s, x, j, answered) {
+      const isTest = s.type === "tests", seen = run.seen[run.i + ":" + j];
+      const tier = isTest ? `<span class="gq-tm"><span class="gq-tier t${x.tier}" title="${esc(TIERS[x.tier][1])}">${esc(TIERS[x.tier][0])}</span><span class="gq-tat">${x.tat > WAIT_MAX ? (x.tat >= 1440 ? Math.round(x.tat / 1440) + (x.tat >= 2880 ? " days" : " day") : Math.round(x.tat / 60) + " h") + ", later" : x.tat + " min"}</span></span>` : "";
+      let verdict = "";
+      if (answered) {
+        verdict = x.k === "key" ? `<span class="gq-v key">${seen ? I.ok + "Key finding" : I.warn + "Missed key finding"}</span>` : x.k === "low" ? (seen ? `<span class="gq-v low">${I.warn}Low yield</span>` : "") :
+          x.k === "harm" ? (seen ? `<span class="gq-v harm">${I.no}Harmful</span>` : "") : seen ? `<span class="gq-v okk">${I.ok}Reasonable</span>` : "";
+      }
+      const show = seen || (answered && x.k === "key");
+      return `<li class="gq-item${seen ? " seen" : ""}${justSeen === run.i + ":" + j ? " new" : ""}${answered ? " fin k-" + x.k : ""}">
+        <button type="button" class="gq-ask" data-j="${j}"${seen || answered ? " disabled" : ""}><span class="gq-ask-t">${esc(x.t)}</span>${tier}</button>
+        ${show ? `<div class="gq-ans">${x.a}${x.img && seen ? picture(x.img) : ""}${answered && x.why ? `<p class="gq-why">${x.why}</p>` : ""}</div>` : ""}${verdict}</li>`;
+  }
 
-  const guideBtn = (s, answered) => answered || !guideSec(s) ? "" : run.guide[run.i] ?
-    `<button type="button" class="gq-btn ghost gq-guide" id="gqGuide">${I.book}<span>Open the guide again</span><small>+${GUIDE_MIN} min</small></button>` :
-    `<button type="button" class="gq-btn ghost gq-guide" id="gqGuide">${I.book}<span>Read the guide</span><small>+${GUIDE_MIN} min</small></button>`;
+  const guideBtn = (s, answered) => answered || !guideSec(s) ? "" :
+    `<button type="button" class="gq-btn ghost gq-guide" id="gqGuide" title="Opens the chapter, which names the disease">${I.book}<span>${run.guide[run.i] ? "Open the guide again" : "Read the guide"}</span><small>+${GUIDE_MIN} min</small></button>`;
   const refLine = o => o.ref ? `<span class="gq-ref">${I.book}${esc(o.ref)}</span>` : "";
 
   function chooseBody(c, s, answered) {
@@ -234,28 +293,28 @@
     if (run.profMode && hasReason(s) && !answered && !asking && !again && run.reason[run.i] == null) {
       const R = reasonSet(c, run.i);
       return `<p class="gq-hint">${I.cap} First, the logic. Which principle should decide this step? The actions appear after you choose.</p>
-        <ul class="gq-opts gq-reasons">${R.list.map((t, r) => `<li><button type="button" class="gq-opt gq-rsn" data-r="${r}">${t}</button></li>`).join("")}</ul>
+        <ul class="gq-opts gq-reasons">${R.list.map((t, r) => `<li><button type="button" class="gq-opt gq-rsn" data-r="${r}"><span class="gq-let">${LET[r]}</span><span class="gq-ot">${t}</span></button></li>`).join("")}</ul>
         <div class="gq-act">${guideBtn(s, false)}</div>`;
     }
     const sel = run.pick[run.i] || [], first = rs ? rs.first : [];
     const order = permOf(s, run.i);
-    const opts = order.map(j => {
+    const opts = order.map((j, at) => {
       const o = s.options[j], on = sel.includes(j), crossed = (again || asking) && first.includes(j) && o.ok !== true;
       let cls = on ? " sel" : "", mark = "";
       if (answered) {
         const good = o.ok === true || o.ok === 0.5, was = on || first.includes(j);
         cls += good ? (o.ok === 0.5 ? " part" : " right") : was ? " wrong" : " dim";
         if (o.harm && was) cls += " harm";
-        mark = good ? `<span class="gq-mk ok">${I.ok}</span>` : was ? `<span class="gq-mk no">${I.no}</span>` : "";
+        mark = good ? I.ok : was ? I.no : "";
       } else if (asking && first.includes(j)) {
         // single choice: the pick was wrong; select-all: do not reveal which picks were right until the end
-        if (!s.multi) { cls = " wrong"; mark = `<span class="gq-mk no">${I.no}</span>`; } else cls = " sel";
+        if (!s.multi) { cls = " wrong"; mark = I.no; } else cls = " sel";
       }
       else if (crossed) cls += " crossed";
-      const showWhy = answered && (on || first.includes(j) || o.ok === true || o.ok === 0.5) && o.why;
+      const mine = on || first.includes(j) || o.ok === true || o.ok === 0.5, showWhy = answered && o.why;   // every option explains itself: knowing why the others are wrong is half the lesson
       const hm = o.harm && (on || first.includes(j));
-      return `<li><button type="button" class="gq-opt${cls}" data-j="${j}" aria-pressed="${on}"${answered || asking || crossed ? " disabled" : ""}>${mark}<span>${o.t}</span></button>
-        ${showWhy ? `<p class="gq-why${hm ? " harm" : ""}">${hm ? `<b>Harm:</b> ` : ""}${o.why}${refLine(o)}</p>` : ""}</li>`;
+      return `<li><button type="button" class="gq-opt${cls}" data-j="${j}" aria-pressed="${on}"${answered || asking || crossed ? " disabled" : ""}><span class="gq-let">${mark || LET[at]}</span><span class="gq-ot">${o.t}</span></button>
+        ${showWhy ? `<p class="gq-why${hm ? " harm" : mine ? "" : " quiet"}">${hm ? `<b>Harm:</b> ` : ""}${o.why}${refLine(o)}</p>` : ""}</li>`;
     }).join("");
     let pre = "";
     if (run.profMode && hasReason(s) && run.reason[run.i] != null) {
@@ -278,24 +337,31 @@
     if (L.healed) bits.push(`<span class="gq-pts up">${I.heart} Patient condition +${L.healed}</span>`);
     if (L.retried) bits.push(`<span class="gq-pts">${I.retry} Second try: half points</span>`);
     if (run.guide[L.i]) bits.push(`<span class="gq-pts">${I.book} Guide used</span>`);
-    return `<div class="gq-fb">${bits.join("")}${s.teach ? `<div class="gq-teach"><b>Teaching point</b> ${s.teach}</div>` : ""}${secLink(c, s.sec)}</div>`;
+    return `<div class="gq-fb">${bits.join("")}${s.teach ? `<div class="gq-teach"><b>Teaching point</b><p>${s.teach}</p></div>` : ""}${secLink(c, s.sec)}</div>`;
   }
   const nextBtn = c => run.dead ? `<div class="gq-act"><button type="button" class="gq-btn danger" id="gqNext">See what happened</button></div>` :
     `<div class="gq-act"><button type="button" class="gq-btn pri" id="gqNext">${run.i + 1 < c.stages.length ? "Next" : "Finish the case"}</button></div>`;
 
-  function wire(c, s) {
+  function wire(c) {
     const card = view.querySelector("#gqCard");
+    view.querySelector("#gqNotes").addEventListener("toggle", e => { if (run) run.notesOpen = e.target.open; }, true);
     card.addEventListener("click", e => {
+      if (!run || run.id !== c.id) return;
+      const s = c.stages[run.i];
       const ask = e.target.closest(".gq-ask");
       if (ask && !ask.disabled) {
         const j = +ask.dataset.j, x = s.items[j];
-        run.seen[run.i + ":" + j] = 1;
+        run.seen[run.i + ":" + j] = 1; justSeen = run.i + ":" + j;
         tick(c, s.type === "tests" ? 1 : (x.min || 2));
         if (s.type === "tests") run.tests.push({ t: x.t, tier: x.tier, k: x.k });
         if (x.k === "harm") hurt(x.harm || 10, x.why || x.t);
-        saveRun(); const y = scrollY; caseView(c); scrollTo(0, y);
-        if (run.dead) finishStage(c, s);
-        return;
+        saveRun();
+        if (run.dead) { finishStage(c, s); return; }
+        const li = ask.closest(".gq-item"), t = document.createElement("template"); t.innerHTML = itemHtml(s, x, j, false);   // tapItem: only this line changes
+        li.replaceWith(t.content.firstElementChild); justSeen = "";
+        const ct = card.querySelector(".gq-count"); if (ct) ct.textContent = s.items.filter((q, n) => run.seen[run.i + ":" + n]).length + " chosen";
+        if (x.k === "harm") flash = "hit";
+        refresh(c); return;
       }
       const rsn = e.target.closest(".gq-rsn");
       if (rsn) { run.reason[run.i] = +rsn.dataset.r; saveRun(); const y = scrollY; caseView(c); scrollTo(0, y); return; }
@@ -327,10 +393,10 @@
     const old = document.getElementById("gqSheet"); if (old) old.remove();
     const base = location.href.split("#")[0];
     const sh = document.createElement("div");
-    sh.id = "gqSheet"; sh.className = "gq gq-sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-label", "Guide: " + c.chapterTitle);
-    sh.innerHTML = `<div class="gq-sheet-box"><div class="gq-sheet-bar"><span>${I.book}<b>${esc(c.chapterTitle)}</b><small>Reading costs the patient ${GUIDE_MIN} minutes</small></span>
+    sh.id = "gqSheet"; sh.className = "gq gq-sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-label", "The guide");
+    sh.innerHTML = `<div class="gq-sheet-box"><div class="gq-sheet-bar"><span>${I.book}<b>${"The guide"}</b><small>Reading costs the patient ${GUIDE_MIN} minutes</small></span>
       <button type="button" class="gq-btn pri" id="gqSheetClose" aria-label="Back to the patient">${I.back}<span>Back to the patient</span></button></div>
-      <iframe src="${esc(base)}#/d/${esc(c.chapter)}${sec ? "/" + esc(sec) : ""}" name="gq-guide" title="${esc(c.chapterTitle)}" loading="eager"></iframe></div>`;
+      <iframe src="${esc(base)}#/d/${esc(c.chapter)}${sec ? "/" + esc(sec) : ""}" name="gq-guide" title="The guide" loading="eager"></iframe></div>`;
     document.body.appendChild(sh); document.documentElement.classList.add("gq-noscroll");
     const close = () => {
       sh.remove(); document.documentElement.classList.remove("gq-noscroll"); document.removeEventListener("keydown", onKey);
@@ -344,7 +410,7 @@
     document.addEventListener("keydown", onKey);
     sh.querySelector("#gqSheetClose").focus();
   }
-  const jumpTop = () => { const t = view.querySelector(".gq-hud"); scrollTo({ top: t ? Math.max(0, t.getBoundingClientRect().top + scrollY - 70) : 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  const jumpTop = () => { const t = view.querySelector(".gq-steps"); scrollTo({ top: t ? Math.max(0, t.getBoundingClientRect().top + scrollY - 70) : 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
 
   function finishStage(c, s) {
     if (run.done[run.i]) return;
@@ -424,7 +490,7 @@
     const reasonsOk = !run.profMode || reasons.every(Boolean);
     const flawless = alive && pct === 100 && run.harms.length === 0 && !guided && !retried && run.clock <= (c.target || 60) && reasonsOk;
     const td0 = today(), m = p.mastery[c.id] || { plays: 0, flaw: 0, days: [], box: 0, due: "", prof: 0 };
-    const lvBefore = mLevel(p.mastery[c.id]);
+    const lvBefore = mLevel(p.mastery[c.id]), tierBefore = Object.keys(AWARDS).map(k => awardTier(k, p)), wasDue = !!(m.due && m.due <= td0);
     m.plays++; m.last = td0;
     if (flawless) {
       m.flaw++; if (!m.days.includes(td0)) m.days.push(td0); m.days = m.days.slice(-MASTER_RUNS);
@@ -441,26 +507,14 @@
     // streak
     const td = today();
     if (p.streak.day !== td) { p.streak.n = p.streak.day && dayNo(td) - dayNo(p.streak.day) === 1 ? p.streak.n + 1 : 1; p.streak.day = td; p.streak.max = Math.max(p.streak.max || 0, p.streak.n); }
-    // badges
-    const got = [];
-    const give = (k, label) => { if (!p.badges[k]) { p.badges[k] = td; got.push(label); } };
-    const medal = ["", "bronze", "silver", "gold"];   // record every tier reached, announce only the highest new one
-    const newTiers = [1, 2, 3].filter(n => alive && stars >= n && !p.badges["case:" + c.id + ":" + n]);
-    newTiers.forEach(n => { p.badges["case:" + c.id + ":" + n] = td; });
-    if (newTiers.length) got.push(c.badge + " (" + medal[newTiers[newTiers.length - 1]] + ")");
-    if (safe) give("noharm", SPECIAL.noharm[0]);
-    if (frugal) give("frugal", SPECIAL.frugal[0]);
-    if (alive && pct === 100) give("perfect", SPECIAL.perfect[0]);
-    if (Object.values(p.best).filter(b => b.alive).length >= 5) give("life5", SPECIAL.life5[0]);
-    if (p.streak.n >= 3) give("streak3", SPECIAL.streak3[0]);
-    if (p.streak.n >= 7) give("streak7", SPECIAL.streak7[0]);
-    if (CASES.length && CASES.every(k => (p.best[k.id] || {}).stars === 3)) give("allgold", SPECIAL.allgold[0]);
-    if (flawless) give("flawless", SPECIAL.flawless[0]);
-    if (run.profMode && reasons.length && reasons.every(Boolean)) give("reasoner", SPECIAL.reasoner[0]);
-    if (lvAfter > lvBefore && lvAfter >= 1) got.push(c.badge + " — " + LEVELS[lvAfter]);
-    const nm = mastered(p);
-    if (nm >= 10) give("warrior", SPECIAL.warrior[0]);
-    if (CASES.length && nm >= CASES.length) give("legend", SPECIAL.legend[0]);
+    // achievements: counters that cannot be worked out from the saved results
+    if (safe) p.cnt.noharm++;
+    if (frugal) p.cnt.frugal++;
+    if (flawless && wasDue) p.cnt.review++;
+    if (run.profMode && reasons.length && reasons.every(Boolean)) p.cnt.reason++;
+    const got = [], nm = mastered(p);
+    if (lvAfter > lvBefore && lvAfter >= 1) got.push(["cap", lvAfter, LEVELS[lvAfter], "This case"]);
+    Object.keys(AWARDS).forEach((k, i) => { const t = awardTier(k, p); if (t > tierBefore[i]) got.push([AWARDS[k][0], t, AWARDS[k][1], ["", "Bronze", "Silver", "Gold"][t] + " achievement"]); });
     save(KEY, p);
     const ri = rankOf(p.xp, nm);
     const res = { alive, total, mx, pct, stars, eff, safe, frugal, xpGain, dailyBonus, rankUp: ri > rankBefore, rank: RANKS[ri][1], got, clock: run.clock, harms: run.harms.slice(), deathWhy: run.deathWhy,
@@ -498,49 +552,55 @@
         return `<li class="${made ? "made" : ""}">${made ? I.warn : I.ok}<span>${typeof p === "string" ? p : p.t}${made ? " <b>— you fell into this one</b>" : ""}</span></li>`; }).join("")}</ul>`;
     }
     if (!L.length && !obj && !pit) return "";
-    return `<section class="gq-card gq-debrief"><h2>${I.cap} Your learning</h2>${L.length ? `<ul class="gq-notes">${L.join("")}</ul>` : ""}${obj}${pit}</section>`;
+    return `<section class="gq-card gq-debrief"><h2>${I.cap} Your learning</h2>${L.length ? `<ul class="gq-notes-l">${L.join("")}</ul>` : ""}${obj}${pit}</section>`;
   }
 
+  const doseRing = (pct, cls) => `<svg class="gq-ring ${cls}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle class="v" cx="50" cy="50" r="43" pathLength="100" style="--p:${pct}"/></svg>`;
   function endView(c, res, r) {
     document.title = (res.alive ? "Case complete" : "Patient lost") + " · Clinical Quest";
-    const starsHtml = [1, 2, 3].map(n => `<span class="gq-bigstar${n <= res.stars ? " on" : ""}" style="--d:${n * 0.18}s">${I.star}</span>`).join("");
-    const missed = [];
-    c.stages.forEach((s, i) => {
-      if (s.type !== "choose") s.items.forEach((x, j) => { if (x.k === "key" && !r.seen[i + ":" + j]) missed.push(`<li><b>${esc(x.t)}</b> — ${x.a}</li>`); });
+    shellRun = null;
+    const missed = [], pics = [];
+    c.stages.forEach((s, i) => { if (s.img) pics.push(s.img);
+      if (s.type !== "choose") s.items.forEach((x, j) => { if (x.k === "key" && !r.seen[i + ":" + j]) missed.push(`<li><b>${esc(x.t)}</b> ${x.a}</li>`); if (x.img && r.seen[i + ":" + j]) pics.push(x.img); });
     });
+    const o = origin(), nx = nextCase(c), same = questsFor(c.chapter).filter(k => k.id !== c.id), medalN = ["", "Bronze", "Silver", "Gold"][res.stars];
     view.innerHTML = `<div class="wrap gq gq-end">
-      <div class="gq-top"><a class="gq-back" href="#/game">${I.back}<span>All cases</span></a><span class="gq-casetitle">${esc(c.title)}</span></div>
+      ${topbar(c)}
       <section class="gq-result ${res.alive ? "won" : "lost"}">
-        <p class="gq-res-k">${res.alive ? "Patient survived" : "The patient died"}</p>
+        <div class="gq-res-h"><div class="gq-res-score">${doseRing(res.pct, res.alive ? "" : "bad")}<b>${res.pct}<i>%</i></b></div>
+        <div><p class="gq-res-k">${res.alive ? "Patient survived" : "The patient died"}</p>
         <h1>${res.alive ? esc(c.diagnosis) : "Your patient did not survive"}</h1>
-        ${res.alive ? `<div class="gq-stars">${starsHtml}</div>` : `<p class="gq-death">${esc(res.deathWhy)}</p>`}
+        ${res.alive ? `<p class="gq-res-m">${A() ? A().medal("star", res.stars) : ""}<span><b>${medalN}</b> ${res.stars === 3 ? "85% or more" : res.stars === 2 ? "65 to 84%" : "below 65%"}</span></p>` : `<p class="gq-death">${res.deathWhy}</p>`}</div></div>
         <div class="gq-res-grid">
-          <div><small>Score</small><b>${res.total} / ${res.mx}</b><em>${res.pct}%</em></div>
-          <div><small>Time</small><b>${res.clock} min</b><em>target ${c.target || 60}</em></div>
-          <div><small>XP earned</small><b class="gq-count-up" data-n="${res.xpGain}">+${res.xpGain}</b><em>${res.dailyBonus ? "incl. daily bonus" : "&nbsp;"}</em></div>
-          <div><small>Rank</small><b>${esc(res.rank)}</b><em>${res.rankUp ? "Promoted!" : "&nbsp;"}</em></div>
+          <div><small>Score</small><b>${res.total}<i> / ${res.mx}</i></b></div>
+          <div><small>Time</small><b>${res.clock}<i> min, target ${c.target || 60}</i></b></div>
+          <div><small>XP earned</small><b>+${res.xpGain}</b></div>
+          <div><small>Rank</small><b>${esc(res.rank)}${res.rankUp ? "<i> promoted</i>" : ""}</b></div>
         </div>
         <div class="gq-flags">
           <span class="${res.safe ? "on" : ""}">${res.safe ? I.ok : I.no} No harmful decisions</span>
           <span class="${res.frugal ? "on" : ""}">${res.frugal ? I.ok : I.no} Fast and frugal tests</span>
-          <span class="${res.eff >= 30 ? "on" : ""}">${res.eff >= 30 ? I.ok : I.no} Efficient (${res.eff}/${PTS.eff})</span>
+          <span class="${res.eff >= 30 ? "on" : ""}">${res.eff >= 30 ? I.ok : I.no} Inside the time</span>
           <span class="${res.flawless ? "on" : ""}">${res.flawless ? I.ok : I.no} Flawless run</span>
         </div>
-        ${masteryLine(res)}
-        ${res.got.length ? `<div class="gq-newbadges"><p>New badge${res.got.length > 1 ? "s" : ""}</p>${res.got.map(g => `<span class="gq-badge new">${I.medal}${esc(g)}</span>`).join("")}</div>` : ""}
+        ${res.got.length ? `<div class="gq-newbadges">${res.got.map(g => `<div class="gq-won">${A() ? A().medal(g[0], g[1]) : ""}<span><small>${esc(g[3])}</small><b>${esc(g[2])}</b></span></div>`).join("")}</div>` : ""}
       </section>
-      ${res.harms.length ? `<section class="gq-card gq-debrief"><h2>${I.warn} What harmed the patient</h2><ul>${res.harms.map(h => `<li>${h}</li>`).join("")}</ul></section>` : ""}
+      ${res.harms.length ? `<section class="gq-card gq-debrief bad"><h2>${I.warn} What harmed the patient</h2><ul>${res.harms.map(h => `<li>${h}</li>`).join("")}</ul></section>` : ""}
       ${missed.length ? `<section class="gq-card gq-debrief"><h2>${I.warn} Key findings you missed</h2><ul>${missed.join("")}</ul></section>` : ""}
       ${learnNotes(c, res, r)}
       <section class="gq-card gq-debrief"><h2>${I.brain} Debrief</h2>${c.debrief}
-        <p class="gq-reflect"><b>Reflect:</b> what was the single finding that made the diagnosis, and when did you first suspect it? What would you do differently next time?</p>
-        <p class="gq-src">${I.book} Built from the chapter <a href="#/d/${esc(c.chapter)}">${esc(c.chapterTitle)}</a>, which lists the guidelines and references behind every answer.</p></section>
-      <div class="gq-act center"><a class="gq-btn" href="#/game">All cases</a><button type="button" class="gq-btn pri" id="gqAgain">${I.play}<span>Play again</span></button>${nextCase(c) ? `<a class="gq-btn pri" href="#/game/${esc(nextCase(c).id)}">Next case</a>` : ""}</div>
+        <p class="gq-reflect"><b>Reflect.</b> Which single finding made the diagnosis, and when did you first suspect it? What will you do differently for the next patient like this?</p>
+        ${masteryLine(res)}</section>
+      ${pics.length ? `<section class="gq-card gq-debrief"><h2>${I.eye} What the image${pics.length > 1 ? "s" : ""} showed</h2>${pics.map(p => picture(p, true)).join("")}</section>` : ""}
+      <a class="gq-chap" href="#/d/${esc(c.chapter)}">${I.book}<span><small>The evidence behind every answer</small><b>${esc(c.chapterTitle)}</b></span>${I.go}</a>
+      ${same.length ? `<div class="gq-list-h"><h2>More patients with this condition</h2></div><div class="gq-rows">${same.slice(0, 4).map(k => row(k, prof())).join("")}</div>` : ""}
+      <div class="gq-act center"><button type="button" class="gq-btn" id="gqAgain">${I.retry}<span>Play again</span></button>${nx ? `<a class="gq-btn pri" href="#/game/${esc(nx.id)}"><span>Next patient</span>${I.go}</a>` : ""}</div>
     </div>`;
     view.querySelector("#gqAgain").addEventListener("click", () => { run = newRun(c); saveRun(); caseView(c); scrollTo(0, 0); });
   }
   // Cases in curriculum order: career band, then difficulty, then the order they were added (common before rare).
-  const ordered = () => CASES.map((k, n) => [k, n]).sort((a, b) => bandOf(a[0]) - bandOf(b[0]) || diffOf(a[0]) - diffOf(b[0]) || a[1] - b[1]).map(x => x[0]);
+  let ordN = -1, ordL = [];
+  const ordered = () => { if (ordN !== CASES.length) { ordN = CASES.length; ordL = CASES.map((k, n) => [k, n]).sort((a, b) => bandOf(a[0]) - bandOf(b[0]) || diffOf(a[0]) - diffOf(b[0]) || a[1] - b[1]).map(x => x[0]); } return ordL; };
   const bandOpen = (b, p) => {
     if (DEV_OPEN) return true;
     const bands = [...new Set(ordered().map(bandOf))], at = bands.indexOf(b);
@@ -548,98 +608,189 @@
     const prev = CASES.filter(k => bandOf(k) === bands[at - 1]);
     return prev.filter(k => ((p.best[k.id] || {}).stars || 0) >= 2).length >= Math.ceil(prev.length * 0.8);
   };
-  const nextCase = c => { const p = prof(); return ordered().find(k => k.id !== c.id && bandOpen(bandOf(k), p) && !(p.best[k.id] || {}).alive) || null; };
   const dailyCase = () => CASES.length ? CASES[((dayNo(today()) % CASES.length) + CASES.length) % CASES.length] : null;
-
-  /* ---------- the hub ---------- */
-  function hub() {
-    document.title = "Clinical Quest · Clinical Disease Guide";
-    const p = prof(), nm = mastered(p), ri = rankOf(p.xp, nm), r = RANKS[ri], nx = RANKS[ri + 1];
-    const prog = nx ? Math.max(0, Math.min(100, Math.round((p.xp - r[0]) / (nx[0] - r[0]) * 100))) : 100;
-    const nxNeed = nx ? (p.xp < nx[0] ? (nx[0] - p.xp).toLocaleString() + " XP" : "") + (nx[3] && nm < nx[3] ? (p.xp < nx[0] ? " and " : "") + (nx[3] - nm) + " more mastered case" + (nx[3] - nm === 1 ? "" : "s") : "") : "";
-    const dc = dailyCase(), doneToday = !!p.daily[today()];
-    const resume = load(RUN, null), rc = resume && caseOf(resume.id);
-    const streakLive = p.streak.day && dayNo(today()) - dayNo(p.streak.day) <= 1 ? p.streak.n : 0;
-    const due = ordered().filter(k => { const m = p.mastery[k.id]; return m && m.due && m.due <= today(); });
-    const card = k => {
-      const b = p.best[k.id] || {}, st = b.stars || 0, d = diffOf(k), lv = mLevel(p.mastery[k.id]), open = bandOpen(bandOf(k), p);
-      const inner = `<span class="gq-cc-top"><span class="gq-cc-spec">${esc(k.specialty)}</span><span class="gq-cc-lvl" title="Difficulty ${d} of 5">${"●".repeat(d)}${"○".repeat(5 - d)}</span></span>
-        <b>${esc(k.title)}</b><small>${esc(k.teaser)}</small>
-        <span class="gq-cc-foot"><span class="gq-cc-stars">${[1, 2, 3].map(n => `<i class="${n <= st ? "on" : ""}">${I.star}</i>`).join("")}</span>${lv >= 1 ? `<span class="gq-mlv sm l${lv}">${esc(LEVELS[lv])}</span>` : ""}${b.pct != null ? `<em>Best ${b.pct}%</em>` : `<em>New</em>`}</span>`;
-      return open ? `<a class="gq-case-card" href="#/game/${esc(k.id)}" style="--h:${k.hue || 200}">${inner}</a>` :
-        `<div class="gq-case-card locked" style="--h:${k.hue || 200}" aria-disabled="true">${inner}<span class="gq-lockic">${I.lock}</span></div>`;
-    };
-    const bands = [...new Set(ordered().map(bandOf))];
-    const groups = bands.map(b => {
-      const ks = ordered().filter(k => bandOf(k) === b), open = bandOpen(b, p), bn = BANDS[b] || ["Level " + b, ""];
-      const gold = ks.filter(k => ((p.best[k.id] || {}).stars || 0) >= 2).length;
-      return `<div class="gq-group"><div class="gq-group-h"><span class="gq-group-n">${b}</span><div><h3>${esc(bn[0])}${open ? "" : ` ${I.lock}`}</h3><p>${esc(bn[1])}${open ? "" : " · opens when 80% of the previous level's cases have silver or better"}</p></div><span class="gq-group-c">${gold}/${ks.length} silver+</span></div>
-        <div class="gq-grid">${ks.map(card).join("")}</div></div>`;
-    }).join("");
-    const caseBadges = ordered().map(k => { const st = (p.best[k.id] || {}).stars || 0; return `<span class="gq-badge${st ? " m" + st : " off"}" title="${esc(k.badge)}${st ? "" : " — not yet earned"}">${I.medal}${esc(k.badge)}</span>`; }).join("");
-    const special = Object.entries(SPECIAL).map(([k, v]) => `<span class="gq-badge${p.badges[k] ? " sp" : " off"}" title="${esc(v[1])}">${I.trophy}${esc(v[0])}</span>`).join("");
-    const tags = Object.entries(p.tags).filter(t => t[1][1] >= 2).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1]);
-    const profOpen = DEV_OPEN || Object.values(p.mastery).some(m => mLevel(m) === 3);
-    view.innerHTML = `<div class="wrap gq gq-hub">
-      <section class="gq-hero">
-        <div class="gq-hero-t"><span class="gq-kicker">Clinical decision game</span><h1>Clinical Quest</h1>
-        <p>Take the history, examine, choose tests that South Asian hospitals actually have, make the diagnosis, and treat. Climb from medical student to professor. Every answer comes from the guide's own sourced chapters. One unsafe decision can cost the patient's life.</p></div>
-        <div class="gq-rank">
-          <span class="gq-rank-ic">${I.medal}</span>
-          <div class="gq-rank-t"><small>Rank ${ri + 1} of ${RANKS.length}</small><b>${esc(r[1])}</b>
-          <span class="gq-xpbar"><i style="width:${prog}%"></i></span><em>${p.xp.toLocaleString()} XP${nx ? (nxNeed ? " · " + nxNeed + " to " + esc(nx[1]) : " · " + esc(nx[1]) + " next") : " · top rank"}</em></div>
-          <p class="gq-rank-d">${esc(r[2])}</p>
-          <div class="gq-rank-stats"><span>${I.fire}<b>${streakLive}</b><small>day streak</small></span><span>${I.heart}<b>${Object.values(p.best).filter(b => b.alive).length}</b><small>patients saved</small></span><span>${I.medal}<b>${nm}</b><small>mastered</small></span></div>
-        </div>
-      </section>
-      ${DEV_OPEN ? `<p class="gq-devchip">${I.lock} Developer mode: all levels are open for testing</p>` : ""}
-      ${rc ? `<a class="gq-resume" href="#/game/${esc(rc.id)}">${I.play}<span><b>Resume your patient</b><small>${esc(rc.title)} · step ${resume.i + 1} of ${rc.stages.length}</small></span></a>` : ""}
-      ${due.length ? `<div class="gq-due"><span class="gq-daily-k">${I.retry} Due for review today (${due.length})</span><div class="gq-due-l">${due.map(k => `<a href="#/game/${esc(k.id)}">${esc(k.title)}</a>`).join("")}</div><small>Spaced review: a flawless case comes back after ${BOXES.join(", ")} days, so it stays in long-term memory.</small></div>` : ""}
-      ${dc ? `<a class="gq-daily${doneToday ? " done" : ""}" href="#/game/${esc(dc.id)}" style="--h:${dc.hue || 200}"><span class="gq-daily-k">${I.fire} Today's case${doneToday ? " · done" : " · +25 XP bonus"}</span><b>${esc(dc.title)}</b><small>${esc(dc.teaser)}</small></a>` : ""}
-      <div class="gq-mode${p.profMode ? " on" : ""}">
-        <span>${I.cap}<b>Professor mode</b><small>${profOpen ? "Before every decision, choose the reason that should drive it. Trains the logic, not just the answer." : "Opens when you master a case."}</small></span>
-        <button type="button" class="gq-switch" id="gqProf" role="switch" aria-checked="${!!p.profMode}"${profOpen ? "" : " disabled"}><i></i><span class="sr">Professor mode</span></button>
-      </div>
-      <div class="sec-h"><h2>Your career</h2><span class="gq-sub">${CASES.length} patients, simple to hard · more added as the guide grows</span></div>
-      ${groups}
-      <div class="sec-h"><h2>Badges</h2></div>
-      <div class="gq-badges">${caseBadges}</div>
-      <div class="gq-badges sp-row">${special}</div>
-      ${tags.length ? `<div class="sec-h"><h2>Your strengths</h2></div><div class="gq-tags">${tags.map(([t, v]) => { const pc = Math.round(v[0] / v[1] * 100); return `<div class="gq-tagrow"><span>${esc(t)}</span><span class="gq-tagbar"><i style="width:${pc}%"></i></span><b>${pc}%</b></div>`; }).join("")}</div>` : ""}
-      <details class="gq-how"><summary>How scoring works</summary><div>
-        <p><b>Ask, examine, investigate:</b> each key finding scores ${PTS.key}. A low-yield choice costs ${-PTS.low} and wastes time. Tests show where they are available (BHU/PHC, district hospital, referral centre) and how long the result takes.</p>
-        <p><b>Decisions:</b> the right answer scores ${PTS.right} (a reasonable second choice ${PTS.part}). In "select all" questions each right choice scores ${PTS.mRight} and each wrong one costs ${-PTS.mWrong}. Options come in a new order every time.</p>
-        <p><b>Second try:</b> after a wrong decision the patient feels the harm, but you may read the guide and try once more for half the points, or see the answer.</p>
-        <p><b>Read the guide:</b> opens the chapter section beside the patient. It costs the patient ${GUIDE_MIN} minutes and no points, but the run cannot be flawless.</p>
-        <p><b>The patient:</b> harmful decisions and delay lower the patient's condition. If it reaches zero, the patient dies and the case ends.</p>
-        <p><b>Bonuses:</b> ${PTS.safe} for no harmful decision, up to ${PTS.eff} for finishing within the target time. Stars: 85% or more is gold, 65% silver, otherwise bronze.</p>
-        <p><b>Mastery:</b> a flawless run is 100%, no harm, no guide, no second try, inside the target time. 1 flawless run = Competent; ${PROF_RUNS} on ${PROF_DAYS} different days = Proficient; ${MASTER_RUNS} flawless runs on at least ${MASTER_DAYS} different days = Master. Head of Department needs ${RANKS[6][3]} mastered cases and Professor ${RANKS[7][3]}.</p>
-        <p><b>Fast and frugal:</b> find every key result using only tests a district hospital can do, with no wasted test: the simplest, cheapest and quickest route used in Bhutan, India, Nepal, Bangladesh and Sri Lanka.</p>
-        <p>XP counts your best score on each case, plus 10 for every finished case and 25 for today's case. Your progress stays on this device.</p>
-        <p class="gq-note">This is a learning game. Real decisions must follow your local guidelines and senior advice.</p></div></details>
-      <details class="gq-how"><summary>How this game teaches</summary><div>
-        <p><b>Practise to a fixed standard.</b> Mastery learning (practise until a set standard is met) with simulation gives large gains in clinical skills over no training: a meta-analysis of 82 studies found a pooled effect size of about 1.3 (Cook et al., Acad Med 2013). Hence the ${MASTER_RUNS}-flawless-run standard.</p>
-        <p><b>Virtual patients.</b> Case-based virtual patients improve clinical reasoning, most consistently data gathering (systematic review, BMC Med Educ 2022). Hence history, examination and test choices score separately.</p>
-        <p><b>Reflection.</b> Most serious games for clinical reasoning leave out reflection (scoping review, 2024). Hence a reason on every option, a teaching point after decisions, Professor mode and the debrief.</p>
-        <p><b>Spacing.</b> Cases you have done flawlessly come back after growing gaps (${BOXES.join(", ")} days).</p>
-        <p class="gq-note">Sources: <a href="https://bpb-us-e2.wpmucdn.com/sites.uci.edu/dist/2/2095/files/2019/02/McGaghie_et_al-2014-Simulation-based-Mastery-Learning.pdf" target="_blank" rel="noopener">McGaghie et al. 2014</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9098350/" target="_blank" rel="noopener">BMC Med Educ 2022</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10896137/" target="_blank" rel="noopener">Scoping review 2024</a></p></div></details>
-      ${p.plays ? `<p class="gq-reset"><button type="button" id="gqReset">Reset my game progress</button></p>` : ""}
-    </div>`;
-    const rs = view.querySelector("#gqReset");
-    if (rs) rs.addEventListener("click", () => { if (confirm("Delete all your Clinical Quest progress on this device?")) { drop(KEY); drop(RUN); hub(); } });
-    const pm = view.querySelector("#gqProf");
-    if (pm) pm.addEventListener("click", () => { const q = prof(); q.profMode = !q.profMode; save(KEY, q); hub(); });
+  const saved = (p, k) => !!(p.best[k.id] || {}).alive;
+  const hashN = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  /* The board: patients waiting now. Unsolved cases of the chosen level, mixed across departments, in a new order every day.
+     Mixing departments is deliberate: in a real queue nobody tells you which specialty the next patient belongs to. */
+  function board(p, n) {
+    const lv = p.level || 0, pool = ordered().filter(k => bandOpen(bandOf(k), p) && !saved(p, k) && (!lv || bandOf(k) === lv)), seed = today() + (p.shuffle || 0), used = {}, out = [];
+    const mine = lv ? 0 : Math.min(7, rankOf(p.xp, mastered(p)) + 1);   // "all levels" leans towards the player's own rank
+    pool.map(k => [k, hashN(seed + k.id) / 4294967296 + (mine ? Math.abs(bandOf(k) - mine) * .22 : 0)]).sort((a, b) => a[1] - b[1]).some(([k]) => { const w = k.ward || k.specialty; if (used[w]) return false; used[w] = 1; out.push(k); return out.length >= n; });
+    if (out.length < n) pool.some(k => { if (!out.includes(k)) out.push(k); return out.length >= n; });
+    return out;
   }
+  const baseOf = id => String(id).replace(/-(adult|child|pregnancy|preg)$/, "");
+  // Cases for a chapter: the same page first, then the same disease in adults, children or pregnancy
+  const questsFor = ch => { const same = CASES.filter(c => c.chapter === ch), sib = CASES.filter(c => c.chapter !== ch && baseOf(c.chapter) === baseOf(ch)); return same.concat(sib).sort((a, b) => (a.chapter === ch ? 0 : 1) - (b.chapter === ch ? 0 : 1) || bandOf(a) - bandOf(b)); };
+  const nextCase = c => { const p = prof(), o = origin();
+    if (o) { const k = questsFor(o.id).find(x => x.id !== c.id && !saved(p, x)); if (k) return k; }
+    return board(p, 9).find(k => k.id !== c.id) || null; };
+
+  /* ---------- achievements: ten lines of work, three grades each ---------- */
+  const AWARDS = {
+    lives: ["heart", "Lives saved", "Bring different patients through alive", [5, 50, 250], p => Object.values(p.best).filter(b => b.alive).length],
+    noharm: ["shield", "First, do no harm", "Finish cases without one harmful decision", [1, 25, 100], p => p.cnt.noharm],
+    frugal: ["leaf", "Fast and frugal", "Reach every key result with tests a district hospital has", [1, 25, 100], p => p.cnt.frugal],
+    flawless: ["target", "Flawless", "100%, no harm, no guide, no second try, in time", [1, 10, 50], p => Object.values(p.mastery).reduce((a, m) => a + (m.flaw || 0), 0)],
+    gold: ["star", "Gold standard", "Win gold on different cases", [5, 50, 250], p => Object.values(p.best).filter(b => b.stars === 3).length],
+    reason: ["bulb", "Clear reasoner", "Professor mode: every reason right in a case", [1, 10, 50], p => p.cnt.reason],
+    rounds: ["hospital", "Grand rounds", "Save a patient in different departments", [5, 12, 20], p => new Set(CASES.filter(k => saved(p, k)).map(k => k.ward || k.specialty)).size],
+    streak: ["calendar", "On duty", "Play on days in a row", [3, 7, 30], p => p.streak.max || 0],
+    review: ["book", "Long memory", "Repeat a case flawlessly when its review is due", [1, 20, 100], p => p.cnt.review],
+    master: ["cap", "Mastery", `Master cases: ${MASTER_RUNS} flawless runs on ${MASTER_DAYS} days`, [1, 10, 50], p => mastered(p)] };
+  const awardTier = (k, p) => { const n = AWARDS[k][4](p) || 0; return AWARDS[k][3].filter(x => n >= x).length; };
+
+  /* ---------- shared pieces ---------- */
+  const LVL = b => (BANDS[b] || ["Level " + b])[0];
+  const wardName = k => A() && A().WARDS[k.ward] ? A().WARDS[k.ward][0] : k.specialty;
+  const tagless = t => String(t || "").replace(/<[^>]+>/g, "");
+  function row(k, p) {
+    const b = p.best[k.id] || {}, st = b.stars || 0, lv = mLevel(p.mastery[k.id]);
+    const state = lv >= 1 ? `<span class="gq-st l${lv}">${LEVELS[lv]}</span>` : b.pct != null ? `<span class="gq-st s${st}">${b.alive ? ["", "Bronze", "Silver", "Gold"][st] : "Lost"} ${b.pct}%</span>` : "";
+    return `<a class="gq-row${b.alive ? " solved" : ""}" href="#/game/${esc(k.id)}">${wrist(k.patient)}<span class="gq-row-t"><b>${esc(tagless(k.title))}</b><small>${esc(b.alive && (k.dx || k.diagnosis) ? tagless(k.dx || k.diagnosis) : tagless(k.teaser))}</small></span>
+      <span class="gq-row-m"><em>${esc(LVL(bandOf(k)))}</em><small>${esc(wardName(k))}</small></span>${state}${I.go}</a>`;
+  }
+  const NAV = [["", "On call", "pulse"], ["departments", "Departments", "grid"], ["career", "Career", "stairs"], ["honours", "Record", "medal"]];
+  const nav = at => `<nav class="gq-nav" aria-label="Clinical Quest">${NAV.map(([id, t, ic]) => `<a href="#/game${id ? "/" + id : ""}"${at === id ? ' class="on" aria-current="page"' : ""}>${I[ic]}<span>${t}</span></a>`).join("")}</nav>`;
+  const frame = (at, title, html) => { document.title = (title ? title + " · " : "") + "Clinical Quest"; shellRun = null; view.innerHTML = `<div class="wrap gq gq-hub">${nav(at)}${html}</div>`; };
+  const bar = (n, d) => `<span class="gq-bar"><i style="transform:scaleX(${d ? Math.min(1, n / d) : 0})"></i></span>`;
+
+  /* ---------- On call ---------- */
+  function hub() {
+    setOriginOf(null);
+    const p = prof(), nm = mastered(p), ri = rankOf(p.xp, nm), r = RANKS[ri], nx = RANKS[ri + 1];
+    const need = nx ? [p.xp < nx[0] ? (nx[0] - p.xp).toLocaleString() + " XP" : "", nx[3] && nm < nx[3] ? (nx[3] - nm) + " mastered" : ""].filter(Boolean).join(" and ") + " to " + nx[1] : "Highest rank";
+    const rs = load(RUN, null), rc = rs && caseOf(rs.id), dc = dailyCase(), did = !!p.daily[today()];
+    const streak = p.streak.day && dayNo(today()) - dayNo(p.streak.day) <= 1 ? p.streak.n : 0;
+    const due = ordered().filter(k => { const m = p.mastery[k.id]; return m && m.due && m.due <= today(); }), q = board(p, 8), first = rc || q[0], nSaved = Object.values(p.best).filter(b => b.alive).length;
+    frame("", "", `<section class="gq-hero"><div class="gq-hero-w" aria-hidden="true">${A() ? `<svg viewBox="0 0 960 36" preserveAspectRatio="none" style="--beat:.857s"><path d="${A().plethPath(17)}"/></svg>` : ""}</div>
+        <div class="gq-hero-t"><h1>Clinical Quest</h1><p>Real decisions, one patient at a time. Take the history, examine, test, decide, and answer for the outcome.</p>
+          ${first ? `<a class="gq-btn go" href="#/game/${esc(first.id)}">${I.play}<span>${rc ? "Return to your patient" : "See the next patient"}</span></a>${rc ? `<small class="gq-hero-s">${esc(tagless(rc.title))}, step ${rs.i + 1} of ${rc.n || (rc.stages || []).length}</small>` : ""}` : ""}</div>
+        <a class="gq-rank" href="#/game/career">${A() ? A().emblem(ri) : ""}<span class="gq-rank-t"><small>Your rank</small><b>${esc(r[1])}</b>${bar(nx ? p.xp - r[0] : 1, nx ? nx[0] - r[0] : 1)}<em>${esc(need)}</em></span></a>
+        <dl class="gq-stats"><div><dt>Patients saved</dt><dd>${nSaved}</dd></div><div><dt>Day streak</dt><dd>${streak}</dd></div><div><dt>Cases mastered</dt><dd>${nm}</dd></div></dl></section>
+      <div class="gq-two"><section><div class="gq-list-h"><h2>Waiting to be seen</h2><label class="gq-sel"><span class="sr">Level</span><select id="gqLevel"><option value="0">All levels</option>${Object.keys(BANDS).map(b => `<option value="${b}"${+b === (p.level || 0) ? " selected" : ""}>${esc(LVL(b))}</option>`).join("")}</select></label><button type="button" class="gq-icb" id="gqShuffle" title="Show other patients" aria-label="Show other patients">${I.retry}</button></div>
+        <div class="gq-rows">${q.length ? q.map(k => row(k, p)).join("") : `<p class="gq-empty">Every patient at this level is saved. Choose another level, or review your cases for mastery.</p>`}</div></section>
+      <aside class="gq-side">
+        ${dc ? `<a class="gq-panel gq-daily${did ? " done" : ""}" href="#/game/${esc(dc.id)}"><small>${I.calendar} Case of the day${did ? ", done" : ", +25 XP"}</small><b>${esc(tagless(dc.title))}</b><span>${esc(dc.patient)}</span></a>` : ""}
+        ${due.length ? `<div class="gq-panel"><small>${I.retry} Due for review</small><ul class="gq-due">${due.slice(0, 5).map(k => `<li><a href="#/game/${esc(k.id)}">${esc(tagless(k.title))}</a></li>`).join("")}</ul><span>Reviews come back after ${BOXES.join(", ")} days, just before you would forget.</span></div>` : ""}
+        <div class="gq-panel gq-mode"><span><b>Professor mode</b><small>Choose the reason before the action. Slower, and it trains the logic itself.</small></span><button type="button" class="gq-switch" id="gqProf" role="switch" aria-checked="${!!p.profMode}" aria-label="Professor mode"><i></i></button></div>
+      </aside></div>`);
+    const on = (id, ev, f) => { const e = view.querySelector(id); if (e) e.addEventListener(ev, f); };
+    const redo = f => { const q = prof(); f(q); save(KEY, q); const y = scrollY; hub(); scrollTo(0, y); };
+    on("#gqProf", "click", () => redo(q => { q.profMode = !q.profMode; }));
+    on("#gqLevel", "change", e => redo(q => { q.level = +e.target.value; }));
+    on("#gqShuffle", "click", () => redo(q => { q.shuffle = (q.shuffle || 0) + 1; }));
+  }
+
+  /* ---------- Departments, lists ---------- */
+  function departments() {
+    setOriginOf(null);
+    const p = prof(), W = A().WARDS, m = {}; CASES.forEach(k => { const w = m[k.ward || "medicine"] || (m[k.ward || "medicine"] = [0, 0]); w[1]++; if (saved(p, k)) w[0]++; });
+    frame("departments", "Departments", `<div class="gq-list-h"><h1>Departments</h1></div>${finder("")}<div id="gqFound"></div><div class="gq-wards" id="gqWards">${Object.keys(W).filter(w => m[w]).map(w => `<a class="gq-ward" href="#/game/dept-${w}">${A().ward(w)}<span><b>${esc(W[w][0])}</b><small>${esc(W[w][1])}</small>${bar(m[w][0], m[w][1])}<em>${m[w][0]} of ${m[w][1]} saved</em></span></a>`).join("")}</div>`);
+    wireFind(CASES, p, f => { view.querySelector("#gqWards").hidden = f; });
+  }
+  const finder = ph => `<label class="gq-find">${I.search}<input id="gqQ" type="search" placeholder="${ph || "Search all patients"}" aria-label="Search patients" autocomplete="off"></label>`;
+  const hay = k => tagless([k.title, k.teaser, k.patient, k.setting, k.specialty].join(" ")).toLowerCase();
+  function wireFind(list, p, on) {
+    const q = view.querySelector("#gqQ"), out = view.querySelector("#gqFound"); let t = 0;
+    q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { const w = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean); on(!!w.length);
+      if (!w.length) { out.innerHTML = ""; return; }
+      const hit = list.filter(k => { const h = hay(k); return w.every(x => h.includes(x)); });
+      out.innerHTML = hit.length ? `<div class="gq-rows">${hit.slice(0, 40).map(k => row(k, p)).join("")}</div>${hit.length > 40 ? `<p class="gq-empty">Showing 40 of ${hit.length}. Add a word to narrow it.</p>` : ""}` : `<p class="gq-empty">No patient matches. Search by symptom, place or age, such as "chest pain" or "Paro".</p>`; }, 90); });
+  }
+  const lf = {};   // the filters of each list, kept while the app is open
+  function listView(id) {
+    setOriginOf(null);
+    const p = prof(), isDept = id.startsWith("dept-"), key = id.replace(/^(dept|level)-/, ""), all = ordered().filter(k => isDept ? (k.ward || "medicine") === key : bandOf(k) === +key);
+    if (!all.length) { departments(); return; }
+    const f = lf[id] || (lf[id] = { s: "todo", l: 0, n: 20 }), w = isDept && A().WARDS[key], n = all.filter(k => saved(p, k)).length;
+    const lvls = [...new Set(all.map(bandOf))].sort(), pass = k => (f.s === "all" || (f.s === "done") === saved(p, k)) && (!f.l || (isDept ? bandOf(k) === f.l : k.ward === f.l)), list = all.filter(pass);
+    const opts = isDept ? lvls.map(b => [b, LVL(b)]) : Object.keys(A().WARDS).filter(x => all.some(k => k.ward === x)).map(x => [x, A().WARDS[x][0]]);
+    frame(isDept ? "departments" : "career", isDept ? w[0] : LVL(+key), `<header class="gq-dept">${isDept ? A().ward(key) : A().emblem(+key - 1)}<div><h1>${esc(isDept ? w[0] : LVL(+key))}</h1><p>${esc(isDept ? w[1] : BANDS[key][1])}</p></div><span class="gq-dept-n"><b>${n}</b> of ${all.length} saved${bar(n, all.length)}</span></header>
+      <div class="gq-filt"><div class="gq-seg" role="group" aria-label="Show">${[["todo", "Waiting"], ["done", "Saved"], ["all", "All"]].map(([k, t]) => `<button type="button" data-s="${k}" aria-pressed="${f.s === k}">${t}</button>`).join("")}</div>
+        <label class="gq-sel"><span class="sr">Filter</span><select id="gqF"><option value="">${isDept ? "All levels" : "All departments"}</option>${opts.map(([v, t]) => `<option value="${v}"${String(f.l) === String(v) ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label></div>
+      <div class="gq-rows">${list.slice(0, f.n).map(k => row(k, p)).join("") || `<p class="gq-empty">${f.s === "done" ? "No patient saved here yet." : "Nobody is waiting here."}</p>`}</div>
+      ${list.length > f.n ? `<div class="gq-act center"><button type="button" class="gq-btn" id="gqMore">Show more (${list.length - f.n})</button></div>` : ""}`);
+    const redo = () => { const y = scrollY; listView(id); scrollTo(0, y); };
+    view.querySelectorAll(".gq-seg button").forEach(b => b.addEventListener("click", () => { f.s = b.dataset.s; f.n = 20; redo(); }));
+    view.querySelector("#gqF").addEventListener("change", e => { f.l = isDept ? +e.target.value : e.target.value; f.n = 20; redo(); });
+    const mo = view.querySelector("#gqMore"); if (mo) mo.addEventListener("click", () => { f.n += 20; redo(); });
+  }
+
+  /* ---------- Career ---------- */
+  function career() {
+    setOriginOf(null);
+    const p = prof(), nm = mastered(p), ri = rankOf(p.xp, nm);
+    frame("career", "Career", `<div class="gq-list-h"><h1>Career</h1><span class="gq-sub">${p.xp.toLocaleString()} XP</span></div><ol class="gq-path">${RANKS.map((r, i) => { const b = i + 1, ks = CASES.filter(k => bandOf(k) === b), n = ks.filter(k => saved(p, k)).length;
+      return `<li class="${i < ri ? "past" : i === ri ? "now" : "next"}">${A().emblem(i)}<div><h2>${esc(r[1])}${i === ri ? "<small>You are here</small>" : ""}</h2><p>${esc(r[2])}</p><span class="gq-req">${i ? r[0].toLocaleString() + " XP" + (r[3] ? " and " + r[3] + " mastered cases" : "") : "Start"}</span></div>
+        ${ks.length ? `<a class="gq-lvl" href="#/game/level-${b}"><b>${esc(LVL(b))} cases</b>${bar(n, ks.length)}<small>${n} of ${ks.length} saved</small></a>` : `<span class="gq-lvl none"><small>Reached by mastering cases of every level</small></span>`}</li>`; }).join("")}</ol>${howTo()}`);
+  }
+
+  /* ---------- Record: achievements and reasoning profile ---------- */
+  function honours() {
+    setOriginOf(null);
+    const p = prof(), tags = Object.entries(p.tags).filter(t => t[1][1] >= 3).map(([t, v]) => [t, Math.round(v[0] / v[1] * 100), v[1]]).sort((a, b) => a[1] - b[1]);
+    const tagRow = ([t, pc, n]) => `<li><span>${esc(t)}</span>${bar(pc, 100)}<b>${pc}%</b><small>${n} tries</small></li>`;
+    frame("honours", "Record", `<div class="gq-list-h"><h1>Record</h1></div><div class="gq-awards">${Object.entries(AWARDS).map(([k, a]) => { const n = a[4](p) || 0, t = awardTier(k, p), nx = a[3][t];
+        return `<div class="gq-award${t ? "" : " off"}">${A().medal(a[0], t)}<div><b>${esc(a[1])}</b><p>${esc(a[2])}</p>${bar(n, nx || a[3][2])}<small>${nx ? `${n} of ${nx} for ${["bronze", "silver", "gold"][t]}` : `${n}, gold`}</small></div></div>`; }).join("")}</div>
+      <div class="gq-list-h"><h2>Reasoning profile</h2></div>${tags.length ? `<div class="gq-prof"><div><h3>Work on these</h3><ul>${tags.slice(0, 6).map(tagRow).join("")}</ul></div>${tags.length > 6 ? `<div><h3>Your strongest</h3><ul>${tags.slice(-6).reverse().map(tagRow).join("")}</ul></div>` : ""}</div>` : `<p class="gq-empty">Finish a few cases. The kinds of decision you get right first time, and those you do not, appear here.</p>`}
+      ${p.plays ? `<p class="gq-reset"><button type="button" id="gqReset">Reset my game progress</button></p>` : ""}`);
+    const rs = view.querySelector("#gqReset");
+    if (rs) rs.addEventListener("click", () => { if (confirm("Delete all your Clinical Quest progress on this device?")) { drop(KEY); drop(RUN); run = null; honours(); } });
+  }
+  const howTo = () => `<details class="gq-how"><summary>How scoring works</summary><div>
+        <p><b>Ask, examine, investigate.</b> Each key finding scores ${PTS.key}. A low-yield choice costs ${-PTS.low} and wastes time. Tests show where they are available and how long the result takes.</p>
+        <p><b>Decide.</b> The right answer scores ${PTS.right}, a reasonable second choice ${PTS.part}. In "select all" questions each right choice scores ${PTS.mRight} and each wrong one costs ${-PTS.mWrong}. Options come in a new order every time.</p>
+        <p><b>Second try.</b> After a wrong decision the patient feels the harm, but you may read the guide and try once more for half the points.</p>
+        <p><b>The patient.</b> Harmful decisions and delay lower the condition. At zero the patient dies and the case ends. Reading the guide costs ${GUIDE_MIN} minutes.</p>
+        <p><b>Bonuses.</b> ${PTS.safe} for no harmful decision and up to ${PTS.eff} for finishing within the target time. 85% is gold, 65% silver, otherwise bronze.</p>
+        <p><b>Mastery.</b> A flawless run is 100%, no harm, no guide, no second try, inside the target time. One makes you Competent, ${PROF_RUNS} on ${PROF_DAYS} different days Proficient, and ${MASTER_RUNS} on at least ${MASTER_DAYS} days a Master of that case.</p>
+        <p class="gq-note">Your progress stays on this device. This is a learning tool: real decisions follow your local guidelines and senior advice.</p></div></details>
+      <details class="gq-how"><summary>Why it teaches this way</summary><div>
+        <p><b>Practise to a fixed standard.</b> Simulation with mastery learning gives large gains in clinical skill over no training: pooled effect size about 1.3 in a meta-analysis of 82 studies (Cook et al., Acad Med 2013).</p>
+        <p><b>Virtual patients.</b> They improve clinical reasoning, most consistently data gathering, so history, examination and tests score separately (systematic review, BMC Med Educ 2022).</p>
+        <p><b>Reflection.</b> Most games for clinical reasoning leave it out (scoping review, 2024). Here every option carries its reason and every case ends in a debrief.</p>
+        <p class="gq-note">Sources: <a href="https://bpb-us-e2.wpmucdn.com/sites.uci.edu/dist/2/2095/files/2019/02/McGaghie_et_al-2014-Simulation-based-Mastery-Learning.pdf" target="_blank" rel="noopener">McGaghie et al. 2014</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9098350/" target="_blank" rel="noopener">BMC Med Educ 2022</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10896137/" target="_blank" rel="noopener">Scoping review 2024</a></p></div></details>`;
+
+  /* ---------- quests on a disease page ---------- */
+  // Called by the app after a chapter is drawn: el is the empty block at the end of the chapter.
+  function chapterBlock(el, pg) {
+    ready().then(() => {
+      if (!el.isConnected) return;
+      const p = prof(); let list = questsFor(pg.id), rel = false;
+      if (!list.length) { rel = true; const seen = new Set(); (pg.related || []).forEach(r => questsFor(r).slice(0, 2).forEach(k => { if (!seen.has(k.id)) { seen.add(k.id); list.push(k); } })); list = list.slice(0, 4); }
+      if (!list.length) { el.remove(); const t = document.querySelectorAll('a[data-sec="practise"]'); t.forEach(a => a.parentElement.remove()); return; }
+      const draw = n => { el.innerHTML = `<div class="gq gq-inch"><div class="gq-inch-h">${A().ward(list[0].ward || "medicine")}<div><h2>${rel ? "Practise on related patients" : "Now treat the patient"}</h2><p>${rel ? "No case for this disease yet. These come from related chapters." : `${list.length} patient${list.length === 1 ? "" : "s"} with this condition. Decide as you would on duty, then compare with the evidence.`}</p></div></div>
+        <div class="gq-rows">${list.slice(0, n).map(k => row(k, p)).join("")}</div>${list.length > n ? `<div class="gq-act center"><button type="button" class="gq-btn" data-more>Show all ${list.length}</button></div>` : ""}</div>`;
+        const mo = el.querySelector("[data-more]"); if (mo) mo.onclick = () => draw(99); };
+      draw(5); if (/\/practise$/.test(location.hash)) el.scrollIntoView({ block: "start" });
+      el.addEventListener("click", e => { if (e.target.closest(".gq-row")) setOriginOf({ id: pg.id, t: pg.title }); });
+    }).catch(() => el.remove());
+  }
+
+  /* ---------- keyboard: letters or numbers choose, Enter goes on ---------- */
+  if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("keydown", e => {
+    if (!run || !shellRun || !view || !view.querySelector("#gqCard") || document.getElementById("gqSheet") || e.metaKey || e.ctrlKey || e.altKey || /input|select|textarea/i.test(e.target.tagName)) return;
+    const lb = document.getElementById("lightbox"); if (lb && !lb.hidden) return;
+    const card = view.querySelector("#gqCard"), n = /^[1-9]$/.test(e.key) ? +e.key - 1 : /^[a-l]$/i.test(e.key) ? LET.indexOf(e.key.toUpperCase()) : -1;
+    if (n >= 0) { const b = card.querySelectorAll(".gq-opt,.gq-ask")[n]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+    else if (e.key === "Enter" && !(e.target.closest && e.target.closest("button:not(.gq-opt):not(.gq-ask),a"))) { const b = card.querySelector("#gqNext,#gqConfirm:not([disabled]),#gqDone,#gqRetry"); if (b) { e.preventDefault(); b.click(); } }
+  });
 
   /* ---------- entry ---------- */
   function render(el, id) {
     view = el;
+    if (id === "departments") return departments();
+    if (id === "career") return career();
+    if (id === "honours") return honours();
+    if (/^(dept|level)-/.test(id || "") && !BY[id]) return listView(id);
     if (!id) { hub(); return; }
     const c = caseOf(id);
-    if (!c || !bandOpen(bandOf(c), prof())) { hub(); return; }
-    const saved = load(RUN, null);
+    if (!c || c.stub || !bandOpen(bandOf(c), prof())) { hub(); return; }
+    const saved = load(RUN, null); shellRun = null;
     if (run && run.id === id) { /* keep */ } else if (saved && saved.id === id) run = saved; else run = newRun(c);
-    upRun(run); saveRun(); caseView(c);
+    upRun(run); saveRun(); lastKey = ""; caseView(c);
   }
   /* Upgrade layer (17 Dec 2026): js/game-upgrades-*.js add teaching content to older cases without rewriting them.
      CDG_GAME.upgrade(caseId, { objectives, pitfalls, stages: { <index>: { teach, opts: { "<start of option text>": { why, ref, pit } } } } }).
@@ -662,8 +813,10 @@
       });
     });
   }
-  function upgrade(id, u) { if (BY[id]) applyUpgrade(BY[id], u); else PENDING.push([id, u]); }
-  window.CDG_GAME = { add(c) { if (!BY[c.id]) { CASES.push(c); BY[c.id] = c; PENDING.filter(p => p[0] === c.id).forEach(p => applyUpgrade(c, p[1])); } },
-    upgrade, cases: CASES, render, _max: caseMax, _misses: MISSES, _pending: PENDING,
-    v: 2, DEV_OPEN, RANKS, BANDS, diffOf, bandOf, mLevel, GUIDE_MIN };
+  function upgrade(id, u) { if (BY[id] && !BY[id].stub) applyUpgrade(BY[id], u); else PENDING.push([id, u]); }
+  window.CDG_GAME = { add(c) { const o = BY[c.id]; if (o && !o.stub) return;
+      if (o) { const { ward, title, teaser } = o; Object.assign(o, c, { ward, title, teaser }); delete o.stub; c = o; } else { CASES.push(c); BY[c.id] = c; }
+      PENDING.filter(p => p[0] === c.id).forEach(p => applyUpgrade(c, p[1])); },
+    upgrade, cases: CASES, render, ready, ensure, chapterBlock, questsFor, files: gsrc, get count() { const t = tpl(); return t ? +t.dataset.n : CASES.length; }, _max: caseMax, _misses: MISSES, _pending: PENDING,
+    v: 3, DEV_OPEN, RANKS, BANDS, diffOf, bandOf, mLevel, GUIDE_MIN };
 })();
