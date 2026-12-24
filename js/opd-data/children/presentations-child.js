@@ -3072,5 +3072,1612 @@ OPD_DATA.add("childPresentations", {
    "nodes",
    "msk"
   ]
+ },
+ "cough": {
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "viral-uri-bronchitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Runny nose or sneezing",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "cold",
+       "sneezing",
+       "blocked nose",
+       "nasal congestion",
+       "nose block",
+       "rhinorrhoea",
+       "coryza",
+       "sore throat"
+      ]
+     },
+     {
+      "text": "Others at home with a cold",
+      "keywords": [
+       "others with cold",
+       "family has cold",
+       "siblings with cold",
+       "brother has cold",
+       "sister has cold",
+       "others at home"
+      ]
+     },
+     {
+      "text": "Plays and drinks",
+      "keywords": ["playing", "playful", "active", "drinking well", "feeding well", "eating well"]
+     }
+    ],
+    "days": [
+     {"to": 10, "add": 0.3},
+     {"from": 11, "to": 14, "add": -0.6},
+     {"from": 15, "add": -1.4}
+    ]
+   },
+   {
+    "id": "pneumonia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever or shivering",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "rigors",
+       "chills"
+      ]
+     },
+     {
+      "text": "Fast or hard breathing",
+      "keywords": [
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath"
+      ]
+     },
+     {
+      "text": "Pain on breathing, or belly pain",
+      "keywords": ["chest pain", "pain on breathing", "abdominal pain", "stomach pain"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fast breathing",
+       "rapid breathing",
+       "indrawing",
+       "chest indrawing",
+       "grunting",
+       "difficulty breathing",
+       "difficulty in breathing"
+      ],
+      "add": 0.9
+     }
+    ],
+    "days": [
+     {"from": 21, "add": -0.8}
+    ],
+    "people": [
+     {"fromM": 2, "toM": 60, "add": 0.3}
+    ]
+   },
+   {
+    "id": "bronchiolitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A cold first",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "cold",
+       "sneezing",
+       "blocked nose",
+       "nasal congestion",
+       "nose block",
+       "rhinorrhoea",
+       "coryza"
+      ]
+     },
+     {
+      "text": "Fast breathing or wheeze",
+      "keywords": [
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "wheeze",
+       "wheezing",
+       "wheezy",
+       "whistling",
+       "whistling breathing",
+       "chest tightness",
+       "tight chest"
+      ]
+     },
+     {
+      "text": "Feeds less",
+      "keywords": ["feeding less", "not feeding", "poor feeding", "taking less feeds", "not feeding well"]
+     }
+    ],
+    "toM": 24,
+    "people": [
+     {"toM": 12, "add": 0.5}
+    ],
+    "days": [
+     {"to": 7, "add": 0.3},
+     {"from": 15, "add": -1}
+    ]
+   },
+   {
+    "id": "croup",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Barking cough or hoarse voice",
+      "keywords": [
+       "barking cough",
+       "barky cough",
+       "barking",
+       "seal like cough",
+       "hoarse cough",
+       "hoarse voice",
+       "hoarse cry",
+       "hoarse",
+       "hoarseness",
+       "croup"
+      ]
+     },
+     {
+      "text": "Harsh noise on breathing in",
+      "keywords": ["stridor", "noisy breathing", "noise on breathing in", "noisy breathing in", "harsh breathing"]
+     },
+     {
+      "text": "Worse at night",
+      "keywords": ["at night", "worse at night", "night time", "midnight", "woke at night"]
+     }
+    ],
+    "fromM": 4,
+    "toM": 96,
+    "people": [
+     {"fromM": 6, "toM": 48, "add": 0.3}
+    ],
+    "days": [
+     {"to": 4, "add": 0.3},
+     {"from": 8, "add": -1}
+    ]
+   },
+   {
+    "id": "viral-wheeze",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Wheeze",
+      "keywords": ["wheeze", "wheezing", "wheezy", "whistling", "whistling breathing", "chest tightness", "tight chest"]
+     },
+     {
+      "text": "With a cold",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "cold",
+       "sneezing",
+       "blocked nose",
+       "nasal congestion",
+       "nose block",
+       "rhinorrhoea",
+       "coryza"
+      ]
+     },
+     {
+      "text": "The same before, with colds",
+      "keywords": ["similar episode", "same before", "previous episodes", "recurrent", "again and again", "every cold"]
+     }
+    ],
+    "fromM": 8,
+    "toM": 72,
+    "days": [
+     {"from": 21, "add": -0.5}
+    ],
+    "said": [
+     {
+      "words": ["wheeze", "wheezing", "wheezy", "whistling", "whistling breathing", "chest tightness", "tight chest"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "asthma",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Wheeze or chest tightness",
+      "keywords": ["wheeze", "wheezing", "wheezy", "chest tightness", "tight chest"]
+     },
+     {
+      "text": "Worse at night or early morning",
+      "keywords": ["at night", "nocturnal", "early morning", "night time"]
+     },
+     {
+      "text": "Triggers: cold air, dust, exercise",
+      "keywords": ["cold air", "dust", "exercise", "pollen"]
+     },
+     {
+      "text": "Hay fever, eczema or asthma before",
+      "keywords": ["hay fever", "eczema", "atopy", "allergic rhinitis", "asthma", "inhaler"]
+     }
+    ],
+    "fromM": 18,
+    "said": [
+     {
+      "words": ["asthma", "known asthma", "inhaler"],
+      "add": 1.5
+     }
+    ],
+    "people": [
+     {"fromM": 60, "add": 0.6}
+    ],
+    "days": [
+     {"from": 14, "add": 0.4}
+    ]
+   },
+   {
+    "id": "inhaled-object",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Choked, or sudden while eating or playing",
+      "keywords": [
+       "choking",
+       "choked",
+       "choked on",
+       "choking episode",
+       "foreign body",
+       "inhaled a",
+       "peanut",
+       "peanuts",
+       "bead",
+       "beads",
+       "seed",
+       "playing with small",
+       "sudden cough while eating",
+       "coughing while eating"
+      ]
+     },
+     {
+      "text": "Wheeze or noise on one side",
+      "keywords": ["one side wheeze", "unilateral wheeze", "noise on one side", "wheeze on one side"]
+     }
+    ],
+    "fromM": 6,
+    "people": [
+     {"fromM": 9, "toM": 48, "add": 0.4}
+    ]
+   },
+   {
+    "id": "pertussis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bouts ending in a whoop or vomiting",
+      "keywords": [
+       "whoop",
+       "whooping",
+       "whooping cough",
+       "paroxysmal",
+       "paroxysms",
+       "bouts of cough",
+       "bouts of coughing",
+       "coughing bouts",
+       "cough in bouts",
+       "vomits after cough",
+       "vomiting after cough",
+       "vomits after coughing",
+       "vomiting after coughing",
+       "post tussive",
+       "turns red with cough",
+       "turns blue with cough"
+      ]
+     },
+     {
+      "text": "Not vaccinated",
+      "keywords": ["not vaccinated", "unvaccinated", "vaccine missed", "not immunised", "not immunized"]
+     },
+     {
+      "text": "Others with a long cough, or a baby at home",
+      "keywords": ["others coughing", "family coughing", "coughing child", "baby at home", "contact with cough"]
+     }
+    ],
+    "days": [
+     {"from": 7, "add": 0.5},
+     {"to": 5, "add": -0.4}
+    ]
+   },
+   {
+    "id": "pulmonary-tb",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Cough or fever for 2 weeks or more",
+      "keywords": ["2 weeks", "two weeks", "3 weeks", "three weeks", "1 month", "one month", "2 months"]
+     },
+     {
+      "text": "Not gaining, losing weight or night sweats",
+      "keywords": [
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "weight loss",
+       "lost weight",
+       "losing weight",
+       "night sweat",
+       "night sweats",
+       "not growing"
+      ]
+     },
+     {
+      "text": "TB contact",
+      "keywords": [
+       "tb contact",
+       "contact with tb",
+       "father has tb",
+       "mother has tb",
+       "family tb",
+       "tb in family",
+       "grandfather has tb",
+       "grandmother has tb",
+       "uncle has tb"
+      ]
+     },
+     {
+      "text": "Blood in the sputum",
+      "keywords": ["haemoptysis", "hemoptysis", "blood in sputum", "coughing blood"]
+     }
+    ],
+    "days": [
+     {"from": 14, "add": 1.3},
+     {"to": 7, "add": -0.7}
+    ]
+   },
+   {
+    "id": "wet-cough",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Wet or rattling cough",
+      "keywords": ["wet cough", "productive cough", "phlegm", "sputum", "rattling", "rattly chest", "rattling chest"]
+     },
+     {
+      "text": "Every day for weeks",
+      "keywords": ["4 weeks", "1 month", "2 months", "3 months", "months", "every day", "daily cough"]
+     }
+    ],
+    "days": [
+     {"from": 28, "add": 1.8},
+     {"to": 14, "add": -1}
+    ]
+   },
+   {
+    "id": "postnasal-drip",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Sneezing, itchy or blocked nose",
+      "keywords": ["sneezing", "itchy nose", "blocked nose", "nasal congestion", "rhinitis", "allergy", "clear runny nose"]
+     },
+     {
+      "text": "Snores, or an open mouth in sleep",
+      "keywords": ["snoring", "snores", "mouth breathing", "mouth open", "adenoid", "adenoids"]
+     },
+     {
+      "text": "Worse on lying down",
+      "keywords": ["lying down", "on waking", "early morning", "throat clearing"]
+     }
+    ],
+    "fromM": 18,
+    "days": [
+     {"from": 14, "add": 0.8},
+     {"to": 7, "add": -0.3}
+    ]
+   },
+   {
+    "id": "acute-sinusitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Thick nose discharge",
+      "keywords": [
+       "thick discharge",
+       "yellow discharge",
+       "green discharge",
+       "yellow nasal discharge",
+       "green nasal discharge",
+       "purulent discharge",
+       "thick runny nose"
+      ]
+     },
+     {
+      "text": "Better, then worse again",
+      "keywords": ["better then worse", "worse again", "got worse again"]
+     },
+     {
+      "text": "Face pain or headache",
+      "keywords": ["facial pain", "face pain", "headache"]
+     }
+    ],
+    "fromM": 12,
+    "days": [
+     {"from": 10, "to": 60, "add": 0.8},
+     {"to": 7, "add": -0.6}
+    ],
+    "said": [
+     {
+      "words": [
+       "thick discharge",
+       "yellow discharge",
+       "green discharge",
+       "yellow nasal discharge",
+       "green nasal discharge",
+       "purulent discharge",
+       "sinusitis"
+      ],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "heart-failure",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Tires or sweats with feeds",
+      "keywords": [
+       "sweating with feeds",
+       "sweats with feeds",
+       "sweats while feeding",
+       "sweating while feeding",
+       "sweating on feeding",
+       "tires while feeding",
+       "stops while feeding",
+       "breathless on feeding",
+       "breathless while feeding"
+      ]
+     },
+     {
+      "text": "Known heart trouble, or blue lips",
+      "keywords": [
+       "heart disease",
+       "hole in heart",
+       "congenital heart",
+       "chd",
+       "vsd",
+       "asd",
+       "pda",
+       "murmur",
+       "blue lips",
+       "rhd",
+       "rheumatic"
+      ]
+     },
+     {
+      "text": "Swollen feet or face, or breathless on effort",
+      "keywords": [
+       "swollen feet",
+       "leg swelling",
+       "swelling of feet",
+       "breathless on walking",
+       "breathless on exertion",
+       "breathless on running"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "sweating with feeds",
+       "sweats with feeds",
+       "sweats while feeding",
+       "sweating while feeding",
+       "sweating on feeding",
+       "tires while feeding",
+       "stops while feeding",
+       "breathless on feeding",
+       "breathless while feeding"
+      ],
+      "add": 2.5
+     }
+    ]
+   },
+   {
+    "id": "measles-rubella",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Rash and red eyes",
+      "keywords": ["rash", "red eyes"]
+     },
+     {
+      "text": "Not vaccinated, or a contact",
+      "keywords": ["not vaccinated", "unvaccinated", "measles"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["rash", "red eyes"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "worms",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Worms passed, barefoot, or an itchy bottom",
+      "keywords": ["worms", "worm", "barefoot", "itchy bottom", "anal itching", "itching anus"]
+     }
+    ],
+    "fromM": 12
+   }
+  ],
+  "danger": [
+   {
+    "id": "pneumonia",
+    "ddx": "pneumonia",
+    "text": "Pneumonia: fast breathing (50 or more under 1 year, 40 from 1 year), indrawing, grunting"
+   },
+   {"id": "croup", "ddx": "croup", "text": "Croup: a harsh noise on breathing in at rest"},
+   {"id": "object", "ddx": "inhaled-object", "text": "Inhaled object: a choking fit, wheeze on one side"},
+   {"id": "asthma", "ddx": "asthma", "text": "Severe asthma: cannot talk or drink, silent chest, drowsy"},
+   {
+    "id": "pertussis",
+    "ddx": "pertussis",
+    "text": "Whooping cough: bouts, blue spells, a young or unvaccinated child"
+   },
+   {
+    "id": "heart",
+    "ddx": "heart-failure",
+    "text": "Heart failure: sweats with feeds, big liver, poor weight gain"
+   },
+   {
+    "id": "tb",
+    "ddx": "pulmonary-tb",
+    "minDays": 14,
+    "text": "TB: 2 weeks or more, not gaining weight, a contact at home"
+   }
+  ],
+  "course": [
+   {
+    "from": 0,
+    "to": 13,
+    "text": "most are colds, and last 1 to 2 weeks; fast breathing, indrawing or stridor changes that"
+   },
+   {
+    "from": 14,
+    "to": 27,
+    "text": "2 weeks or more: test for TB (IMNCI), and think of whooping cough, asthma and an inhaled object"
+   },
+   {
+    "from": 28,
+    "text": "over 4 weeks is chronic: X-ray, growth card, TB test; asthma, allergic nose, long wet cough, an inhaled object"
+   }
+  ],
+  "do": [
+   {"text": "Count the breaths for a full minute while the child is calm, and measure SpO₂", "lead": true},
+   {"text": "Look for indrawing; listen for stridor and wheeze", "lead": true},
+   {"text": "Wheeze: salbutamol up to 3 times, 15 to 20 minutes apart, then count again", "lead": true},
+   {"text": "Weight on the growth card"}
+  ],
+  "avoid": "Cough syrups, codeine and sedating antihistamines; antibiotics for a cold; honey under 1 year",
+  "approach": [
+   {
+    "title": "Ill or not?",
+    "points": [
+     "Danger sign, stridor when calm, or SpO₂ below 90% is severe pneumonia or very severe disease: oxygen, first injections, refer.",
+     "Indrawing or fast breathing is pneumonia. Fast is 50 or more from 2 to 11 months, 40 or more from 1 to 5 years.",
+     "None of these: a cough or cold, no antibiotic."
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "title": "What the cough sounds like",
+    "points": [
+     "Barking: croup",
+     "Bouts with a whoop or vomiting: whooping cough",
+     "At night or on running, with wheeze: asthma",
+     "Wet every day for weeks: infected airways",
+     "Sudden after choking: an inhaled object"
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "title": "Home care",
+    "points": [
+     "Breast milk, warm tea or ginger tea, saline drops for a blocked nose.",
+     "No smoke in the room where the child sleeps.",
+     "Come back at once with fast or hard breathing, or if the child cannot drink; otherwise in 5 days if no better."
+    ],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "alsoConsider": "Also consider: reflux or milk going the wrong way (cough with feeds), a tic or habit cough (stops in sleep), an abscess or fluid in the chest, cystic fibrosis, HIV with pneumocystis pneumonia, large glands pressing on the airway, and stomach worms passing through the lungs.",
+  "moreWords": ["barking cough", "barky cough", "whooping cough", "coughing at night", "wet cough", "croup"],
+  "extraExam": ["general", "growth", "resp-look", "chest", "nose-sinuses", "mouth-ears", "ears", "nodes", "hands", "heart"]
+ },
+ "sore-throat": {
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "viral-pharyngitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Runny nose, cough or hoarse voice",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "cough",
+       "cold",
+       "sneezing",
+       "blocked nose",
+       "nasal congestion",
+       "nose block",
+       "rhinorrhoea",
+       "coryza",
+       "hoarse",
+       "hoarseness"
+      ]
+     },
+     {
+      "text": "Red eyes",
+      "keywords": ["red eyes", "red eye", "watery eyes", "conjunctivitis"]
+     },
+     {
+      "text": "Others at home ill",
+      "keywords": ["others with cold", "family has cold", "siblings with cold", "others at home"]
+     }
+    ],
+    "days": [
+     {"to": 7, "add": 0.2},
+     {"from": 11, "add": -1}
+    ],
+    "people": [
+     {"toM": 36, "add": 0.4}
+    ]
+   },
+   {
+    "id": "strep-pharyngitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "High fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Pus on the tonsils",
+      "keywords": ["pus", "exudate", "white spots", "follicular", "white patch on tonsil", "pus on tonsils"]
+     },
+     {
+      "text": "Tender glands in the neck, no cough",
+      "keywords": ["tender glands", "swollen glands", "neck glands", "tender nodes", "lymph nodes", "no cough"]
+     },
+     {
+      "text": "Rheumatic fever or RHD",
+      "keywords": ["rheumatic", "rhd", "benzathine", "penidure"]
+     }
+    ],
+    "fromM": 24,
+    "people": [
+     {"fromM": 60, "add": 0.7}
+    ],
+    "days": [
+     {"from": 11, "add": -0.8}
+    ]
+   },
+   {
+    "id": "hfmd",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Sores in the mouth",
+      "keywords": [
+       "mouth ulcer",
+       "mouth ulcers",
+       "mouth sores",
+       "sores in mouth",
+       "ulcers in mouth",
+       "sore mouth",
+       "bleeding gums",
+       "swollen gums",
+       "gum swelling"
+      ]
+     },
+     {
+      "text": "Spots on the palms, soles or buttocks",
+      "keywords": [
+       "blisters on hands",
+       "blisters on hands and feet",
+       "rash on hands and feet",
+       "rash on palms",
+       "rash on palms and soles",
+       "blisters on palms",
+       "blisters on feet",
+       "spots on hands",
+       "rash on hands",
+       "rash on buttocks"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "rash on palms",
+       "rash on palms and soles",
+       "blisters on hands",
+       "blisters on hands and feet",
+       "blisters on palms",
+       "rash on hands and feet"
+      ],
+      "add": 2
+     }
+    ],
+    "people": [
+     {"fromM": 6, "toM": 60, "add": 0.4}
+    ],
+    "days": [
+     {"from": 10, "add": -1}
+    ]
+   },
+   {
+    "id": "mouth-ulcers",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Ulcers, or sore bleeding gums",
+      "keywords": [
+       "mouth ulcer",
+       "mouth ulcers",
+       "mouth sores",
+       "sores in mouth",
+       "ulcers in mouth",
+       "sore mouth",
+       "bleeding gums",
+       "swollen gums",
+       "gum swelling"
+      ]
+     },
+     {
+      "text": "They come back",
+      "keywords": ["again and again", "recurrent", "comes back", "keeps coming back", "every month"]
+     },
+     {
+      "text": "Not eating or drinking",
+      "keywords": ["not eating", "not drinking", "refuses food", "refusing food"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "mouth ulcer",
+       "mouth ulcers",
+       "mouth sores",
+       "sores in mouth",
+       "ulcers in mouth",
+       "sore mouth",
+       "bleeding gums",
+       "swollen gums",
+       "gum swelling"
+      ],
+      "add": 2.5
+     }
+    ]
+   },
+   {
+    "id": "oral-candidiasis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "White patches in the mouth",
+      "keywords": ["white patches", "white patch in mouth", "thrush", "white tongue", "candida"]
+     },
+     {
+      "text": "Antibiotic, inhaler or bottle",
+      "keywords": [
+       "antibiotic",
+       "antibiotics",
+       "inhaler",
+       "budesonide",
+       "beclometasone",
+       "bottle fed",
+       "formula",
+       "dummy",
+       "pacifier"
+      ]
+     },
+     {
+      "text": "HIV, diabetes or poor growth",
+      "keywords": ["hiv", "diabetes", "not gaining weight", "malnutrition"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["white patches", "white patch in mouth", "thrush", "candida", "white tongue"],
+      "add": 2.5
+     }
+    ],
+    "people": [
+     {"toM": 12, "add": 0.8}
+    ]
+   },
+   {
+    "id": "scarlet-fever",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Fever and a rough red rash",
+      "keywords": [
+       "rash",
+       "rashes",
+       "spots",
+       "red spots",
+       "skin rash",
+       "spots on body",
+       "rash on body",
+       "rash all over",
+       "sandpaper",
+       "rough skin"
+      ]
+     },
+     {
+      "text": "Red strawberry tongue",
+      "keywords": ["strawberry tongue", "red tongue"]
+     },
+     {
+      "text": "Skin peeling",
+      "keywords": ["peeling", "skin peeling"]
+     }
+    ],
+    "fromM": 24,
+    "days": [
+     {"from": 11, "add": -0.5}
+    ]
+   },
+   {
+    "id": "croup",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Barking cough or hoarse voice",
+      "keywords": [
+       "barking cough",
+       "barky cough",
+       "barking",
+       "seal like cough",
+       "hoarse cough",
+       "hoarse voice",
+       "hoarse cry",
+       "hoarse",
+       "hoarseness",
+       "croup"
+      ]
+     },
+     {
+      "text": "Harsh noise on breathing in",
+      "keywords": ["stridor", "noisy breathing", "noise on breathing in", "noisy breathing in", "harsh breathing"]
+     }
+    ],
+    "fromM": 4,
+    "toM": 96,
+    "days": [
+     {"from": 8, "add": -1}
+    ]
+   },
+   {
+    "id": "peritonsillar-abscess",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Worse on one side",
+      "keywords": ["one side", "one sided", "unilateral", "left side", "right side"]
+     },
+     {
+      "text": "Cannot open the mouth, or drools",
+      "keywords": [
+       "trismus",
+       "cannot open mouth",
+       "cannot open the mouth",
+       "unable to open mouth",
+       "unable to open the mouth",
+       "drooling",
+       "drools",
+       "cannot swallow",
+       "can t swallow",
+       "unable to swallow",
+       "not able to swallow",
+       "cannot swallow saliva",
+       "saliva dripping"
+      ]
+     },
+     {
+      "text": "Muffled voice or ear pain",
+      "keywords": ["muffled voice", "muffled", "hot potato", "change in voice", "ear pain", "earache"]
+     }
+    ],
+    "fromM": 36,
+    "said": [
+     {
+      "words": [
+       "trismus",
+       "cannot open mouth",
+       "unable to open mouth",
+       "cannot open the mouth",
+       "unable to open the mouth",
+       "hot potato"
+      ],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "deep-neck-abscess",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Neck stiff, tilted or swollen",
+      "keywords": [
+       "neck swelling",
+       "swelling in neck",
+       "swelling of neck",
+       "swollen neck",
+       "neck pain",
+       "stiff neck",
+       "neck stiffness",
+       "head to one side",
+       "tilted head",
+       "cannot turn neck",
+       "swelling under jaw",
+       "swelling under the jaw",
+       "swelling under the tongue"
+      ]
+     },
+     {
+      "text": "Drools or will not eat",
+      "keywords": [
+       "drooling",
+       "drools",
+       "cannot swallow",
+       "can t swallow",
+       "unable to swallow",
+       "not able to swallow",
+       "cannot swallow saliva",
+       "saliva dripping",
+       "not eating"
+      ]
+     },
+     {
+      "text": "Something sharp in the throat, or bad teeth",
+      "keywords": ["fish bone", "bone stuck", "chicken bone", "toothbrush", "stick in mouth", "toothache", "tooth pain"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "cannot turn neck",
+       "head to one side",
+       "tilted head",
+       "not moving neck",
+       "neck swelling",
+       "swollen neck",
+       "swelling under jaw",
+       "swelling under the tongue"
+      ],
+      "add": 2.2
+     }
+    ],
+    "people": [
+     {"toM": 72, "add": 0.4}
+    ]
+   },
+   {
+    "id": "epiglottitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Drooling, cannot swallow",
+      "keywords": [
+       "drooling",
+       "drools",
+       "cannot swallow",
+       "can t swallow",
+       "unable to swallow",
+       "not able to swallow",
+       "cannot swallow saliva",
+       "saliva dripping"
+      ]
+     },
+     {
+      "text": "Harsh noise on breathing in, sits forward",
+      "keywords": [
+       "stridor",
+       "noisy breathing",
+       "noise on breathing in",
+       "noisy breathing in",
+       "harsh breathing",
+       "sits forward",
+       "sitting forward",
+       "tripod",
+       "cannot lie down"
+      ]
+     },
+     {
+      "text": "Fever that came on within hours",
+      "keywords": ["sudden", "suddenly", "since morning", "few hours", "high fever"]
+     }
+    ],
+    "fromM": 12,
+    "days": [
+     {"to": 1, "add": 0.5},
+     {"from": 5, "add": -0.8}
+    ]
+   },
+   {
+    "id": "diphtheria",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Grey membrane",
+      "keywords": ["membrane", "pseudomembrane", "grey patch", "gray patch"]
+     },
+     {
+      "text": "Not vaccinated",
+      "keywords": ["unvaccinated", "not vaccinated", "unimmunised", "unimmunized", "not immunised", "not immunized"]
+     },
+     {
+      "text": "Swollen bull neck",
+      "keywords": ["bull neck", "neck swelling", "swollen neck"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["membrane", "grey patch", "gray patch", "bull neck"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "swallowed-object",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Something swallowed or stuck",
+      "keywords": [
+       "fish bone",
+       "bone stuck",
+       "chicken bone",
+       "stuck in throat",
+       "something stuck",
+       "swallowed a",
+       "coin",
+       "swallowed coin",
+       "battery",
+       "button battery",
+       "foreign body"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fish bone",
+       "bone stuck",
+       "stuck in throat",
+       "something stuck",
+       "swallowed a",
+       "coin",
+       "battery",
+       "button battery",
+       "foreign body"
+      ],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "infectious-mononucleosis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Very tired",
+      "keywords": ["tired", "tiredness", "fatigue", "malaise", "lethargy", "exhausted"]
+     },
+     {
+      "text": "Rash after amoxicillin",
+      "keywords": ["rash after amoxicillin", "amoxicillin rash", "rash after antibiotic"]
+     },
+     {
+      "text": "Glands at the back of the neck or all over, or a big spleen",
+      "keywords": ["back of the neck", "posterior", "glands all over", "spleen", "splenomegaly"]
+     }
+    ],
+    "fromM": 36,
+    "days": [
+     {"from": 7, "add": 0.5}
+    ]
+   },
+   {
+    "id": "measles-rubella",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Rash",
+      "keywords": ["rash", "rashes", "spots", "red spots", "skin rash", "spots on body", "rash on body", "rash all over"]
+     },
+     {
+      "text": "Red eyes, cough and runny nose",
+      "keywords": ["red eyes", "red eye", "cough", "runny nose"]
+     }
+    ]
+   },
+   {
+    "id": "kawasaki",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Red cracked lips or tongue",
+      "keywords": ["red lips", "cracked lips", "strawberry tongue"]
+     },
+     {
+      "text": "Red eyes",
+      "keywords": ["red eyes", "red eye"]
+     },
+     {
+      "text": "Rash, or swollen hands",
+      "keywords": [
+       "rash",
+       "rashes",
+       "spots",
+       "red spots",
+       "skin rash",
+       "spots on body",
+       "rash on body",
+       "rash all over",
+       "swollen hands",
+       "swollen feet",
+       "peeling"
+      ]
+     }
+    ],
+    "toM": 120,
+    "days": [
+     {"from": 5, "to": 21, "add": 0.8},
+     {"to": 3, "add": -0.4}
+    ],
+    "said": [
+     {
+      "words": ["red lips", "cracked lips"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "mumps",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Swelling at the angle of the jaw",
+      "keywords": [
+       "swelling below ear",
+       "swelling below the ear",
+       "cheek swelling",
+       "swollen cheeks",
+       "parotid",
+       "jaw swelling"
+      ]
+     }
+    ],
+    "fromM": 12
+   },
+   {
+    "id": "ear-infection",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Ear pain",
+      "keywords": ["ear pain", "earache", "ear ache", "pulling ear", "ear discharge"]
+     }
+    ]
+   },
+   {
+    "id": "rabies-illness",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Dog or other animal bite in the last months",
+      "keywords": [
+       "dog bite",
+       "dog bites",
+       "dog bit",
+       "dog bitten",
+       "dog scratch",
+       "puppy bite",
+       "puppy bites",
+       "puppy bit",
+       "puppy bitten",
+       "puppy scratch",
+       "pup bite",
+       "pup bites",
+       "pup bit",
+       "pup bitten",
+       "pup scratch",
+       "cat bite",
+       "cat bites",
+       "cat bit",
+       "cat bitten",
+       "cat scratch",
+       "kitten bite",
+       "kitten bites",
+       "kitten bit",
+       "kitten bitten",
+       "kitten scratch",
+       "monkey bite",
+       "monkey bites",
+       "monkey bit",
+       "monkey bitten",
+       "monkey scratch",
+       "macaque bite",
+       "macaque bites",
+       "macaque bit",
+       "macaque bitten",
+       "macaque scratch",
+       "langur bite",
+       "langur bites",
+       "langur bit",
+       "langur bitten",
+       "langur scratch",
+       "rhesus monkey bite",
+       "rhesus monkey bites",
+       "rhesus monkey bit",
+       "rhesus monkey bitten",
+       "rhesus monkey scratch",
+       "bat bite",
+       "bat bites",
+       "bat bit",
+       "bat bitten",
+       "bat scratch",
+       "fox bite",
+       "fox bites",
+       "fox bit",
+       "fox bitten",
+       "fox scratch",
+       "jackal bite",
+       "jackal bites",
+       "jackal bit",
+       "jackal bitten",
+       "jackal scratch",
+       "animal bite",
+       "animal bites",
+       "animal bit",
+       "animal bitten",
+       "animal scratch",
+       "wild animal bite",
+       "wild animal bites",
+       "wild animal bit",
+       "wild animal bitten",
+       "wild animal scratch",
+       "bitten by dog",
+       "bitten by puppy",
+       "bitten by pup",
+       "bitten by cat",
+       "bitten by kitten",
+       "bitten by monkey",
+       "bitten by macaque",
+       "bitten by langur",
+       "bitten by rhesus monkey",
+       "bitten by stray dog",
+       "bitten by street dog",
+       "bitten by pet dog",
+       "bitten by bat",
+       "bitten by fox",
+       "bitten by jackal",
+       "bitten by wild animal",
+       "bitten by animal",
+       "bitten by a dog",
+       "bitten by a puppy",
+       "bitten by a pup",
+       "bitten by a cat",
+       "bitten by a kitten",
+       "bitten by a monkey",
+       "bitten by a macaque",
+       "bitten by a langur",
+       "bitten by a rhesus monkey",
+       "bitten by a stray dog",
+       "bitten by a street dog",
+       "bitten by a pet dog",
+       "bitten by a bat",
+       "bitten by a fox",
+       "bitten by a jackal",
+       "bitten by a wild animal",
+       "bitten by a animal",
+       "bitten by the dog",
+       "bitten by the puppy",
+       "bitten by the pup",
+       "bitten by the cat",
+       "bitten by the kitten",
+       "bitten by the monkey",
+       "bitten by the macaque",
+       "bitten by the langur",
+       "bitten by the rhesus monkey",
+       "bitten by the stray dog",
+       "bitten by the street dog",
+       "bitten by the pet dog",
+       "bitten by the bat",
+       "bitten by the fox",
+       "bitten by the jackal",
+       "bitten by the wild animal",
+       "bitten by the animal",
+       "bit by dog",
+       "bit by puppy",
+       "bit by pup",
+       "bit by cat",
+       "bit by kitten",
+       "bit by monkey",
+       "bit by macaque",
+       "bit by langur",
+       "bit by rhesus monkey",
+       "bit by stray dog",
+       "bit by street dog",
+       "bit by pet dog",
+       "bit by bat",
+       "bit by fox",
+       "bit by jackal",
+       "bit by wild animal",
+       "bit by animal",
+       "bit by a dog",
+       "bit by a puppy",
+       "bit by a pup",
+       "bit by a cat",
+       "bit by a kitten",
+       "bit by a monkey",
+       "bit by a macaque",
+       "bit by a langur",
+       "bit by a rhesus monkey",
+       "bit by a stray dog",
+       "bit by a street dog",
+       "bit by a pet dog",
+       "bit by a bat",
+       "bit by a fox",
+       "bit by a jackal",
+       "bit by a wild animal",
+       "bit by a animal",
+       "bit by the dog",
+       "bit by the puppy",
+       "bit by the pup",
+       "bit by the cat",
+       "bit by the kitten",
+       "bit by the monkey",
+       "bit by the macaque",
+       "bit by the langur",
+       "bit by the rhesus monkey",
+       "bit by the stray dog",
+       "bit by the street dog",
+       "bit by the pet dog",
+       "bit by the bat",
+       "bit by the fox",
+       "bit by the jackal",
+       "bit by the wild animal",
+       "bit by the animal",
+       "scratched by dog",
+       "scratched by puppy",
+       "scratched by pup",
+       "scratched by cat",
+       "scratched by kitten",
+       "scratched by monkey",
+       "scratched by macaque",
+       "scratched by langur",
+       "scratched by rhesus monkey",
+       "scratched by stray dog",
+       "scratched by street dog",
+       "scratched by pet dog",
+       "scratched by bat",
+       "scratched by fox",
+       "scratched by jackal",
+       "scratched by wild animal",
+       "scratched by animal",
+       "scratched by a dog",
+       "scratched by a puppy",
+       "scratched by a pup",
+       "scratched by a cat",
+       "scratched by a kitten",
+       "scratched by a monkey",
+       "scratched by a macaque",
+       "scratched by a langur",
+       "scratched by a rhesus monkey",
+       "scratched by a stray dog",
+       "scratched by a street dog",
+       "scratched by a pet dog",
+       "scratched by a bat",
+       "scratched by a fox",
+       "scratched by a jackal",
+       "scratched by a wild animal",
+       "scratched by a animal",
+       "scratched by the dog",
+       "scratched by the puppy",
+       "scratched by the pup",
+       "scratched by the cat",
+       "scratched by the kitten",
+       "scratched by the monkey",
+       "scratched by the macaque",
+       "scratched by the langur",
+       "scratched by the rhesus monkey",
+       "scratched by the stray dog",
+       "scratched by the street dog",
+       "scratched by the pet dog",
+       "scratched by the bat",
+       "scratched by the fox",
+       "scratched by the jackal",
+       "scratched by the wild animal",
+       "scratched by the animal",
+       "rabies",
+       "rabid",
+       "rabid dog"
+      ]
+     },
+     {
+      "text": "Throat closes with water or a draught",
+      "keywords": [
+       "hydrophobia",
+       "aerophobia",
+       "fear of water",
+       "afraid of water",
+       "scared of water",
+       "fear of air",
+       "fear of wind",
+       "aversion to water",
+       "throat spasm",
+       "throat spasms",
+       "spasm of throat",
+       "spasms of throat",
+       "spasm of the throat",
+       "spasms of the throat",
+       "spasm on drinking",
+       "spasms on drinking",
+       "choking on water",
+       "chokes on water",
+       "cannot drink water",
+       "can t drink water",
+       "unable to drink water",
+       "afraid to drink",
+       "refuses water",
+       "refusing water",
+       "spasm on seeing water",
+       "spasms on seeing water"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["hydrophobia", "fear of water", "afraid of water", "aerophobia"],
+      "add": 3
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "airway",
+    "ddx": "epiglottitis",
+    "text": "Epiglottitis: high fever, drooling, sits forward; do not look in the throat"
+   },
+   {
+    "id": "deep",
+    "ddx": "deep-neck-abscess",
+    "text": "Abscess behind the throat: under 5 years, will not turn the neck"
+   },
+   {"id": "quinsy", "ddx": "peritonsillar-abscess", "text": "Quinsy: worse on one side, cannot open the mouth"},
+   {"id": "diphtheria", "ddx": "diphtheria", "text": "Diphtheria: grey membrane, swollen neck, vaccines missed"},
+   {
+    "id": "object",
+    "ddx": "swallowed-object",
+    "text": "Something swallowed: a button battery burns within 2 hours"
+   },
+   {
+    "id": "kawasaki",
+    "ddx": "kawasaki",
+    "minDays": 5,
+    "text": "Kawasaki disease: 5 days of fever, red eyes, red cracked lips"
+   }
+  ],
+  "course": [
+   {
+    "from": 0,
+    "to": 6,
+    "text": "most are viral and gone within a week; strep is likely from 5 years with fever, pus or tender glands and no cough"
+   },
+   {
+    "from": 7,
+    "text": "a week or more: think of glandular fever, a neck abscess, Kawasaki disease and a blood disorder"
+   }
+  ],
+  "do": [
+   {
+    "text": "First look from the lap: drools, sits forward, noisy breathing? Then do not touch the throat",
+    "lead": true
+   },
+   {"text": "Otherwise look with a good light: pus, membrane, ulcers, one side pushed in", "lead": true},
+   {"text": "Feel the neck; can the child turn the head and open the mouth?", "lead": true},
+   {"text": "Rheumatic fever before, or a murmur? Treat every sore throat"}
+  ],
+  "avoid": "Antibiotics for a sore throat with a cold; amoxicillin when glandular fever is likely; aspirin",
+  "approach": [
+   {
+    "title": "Virus or strep?",
+    "points": [
+     "Runny nose, cough, hoarse voice, red eyes, mouth ulcers or under 3 years: a virus.",
+     "Fever, pus on the tonsils, tender glands in front, no cough, 5 to 15 years: treat as strep for the full 10 days. Rheumatic heart disease is still seen in Bhutan.",
+     "IMNCI and the STG do not ask for a swab."
+    ],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "title": "Home care",
+    "points": [
+     "Salt-water gargle 2 to 3 times a day when old enough; warm tea with sugar or ginger tea.",
+     "Cool soft food and small sips.",
+     "Come back at once if the child cannot drink, drools, or breathes noisily; otherwise in 3 days if no better."
+    ],
+    "sources": ["stg2024", "imnci2025"]
+   }
+  ],
+  "alsoConsider": "Also consider: a tooth abscess, herpangina, leukaemia or low white cells (ulcers, pus and an ill child), a severe medicine rash, a burn from a chemical or hot drink, and reflux.",
+  "moreWords": [
+   "not eating due to throat pain",
+   "crying on swallowing",
+   "mouth ulcer",
+   "mouth ulcers",
+   "sore mouth",
+   "mouth sores",
+   "sores in mouth",
+   "throat pain",
+   "white patches in mouth",
+   "white patch in mouth",
+   "oral thrush",
+   "drooling"
+  ],
+  "extraExam": ["general", "mouth-ears", "ears", "nodes", "neck", "resp-look", "skin", "heart", "hydration"]
  }
 });

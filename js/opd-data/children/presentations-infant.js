@@ -585,7 +585,11 @@ OPD_DATA.add("infantPresentations", {
        "reduced feeding",
        "not taking feeds",
        "not breastfeeding",
-       "sucks poorly"
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
       ]
      },
      {
@@ -982,5 +986,633 @@ OPD_DATA.add("infantPresentations", {
    "ears",
    "msk"
   ]
+ },
+ "cough": {
+  "title": "Cough or noisy breathing",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, or stopped",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     },
+     {
+      "text": "Fever, or cold to touch",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "cold body"
+      ]
+     },
+     {
+      "text": "Moves less, drowsy or floppy",
+      "keywords": ["drowsy", "floppy", "lethargic", "less active", "moves less", "sleepy"]
+     }
+    ]
+   },
+   {
+    "id": "pneumonia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fast or hard breathing",
+      "keywords": [
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath"
+      ]
+     },
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Blue, or pauses in the breathing",
+      "keywords": [
+       "stops breathing",
+       "stopped breathing",
+       "apnoea",
+       "apnea",
+       "turned blue",
+       "turns blue",
+       "blue lips",
+       "blue spell",
+       "blue spells",
+       "cyanosis",
+       "cyanosed",
+       "bluish lips"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "viral-uri-bronchitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Blocked or runny nose",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "cold",
+       "sneezing",
+       "blocked nose",
+       "nasal congestion",
+       "nose block",
+       "rhinorrhoea",
+       "coryza",
+       "noisy breathing",
+       "noisy nose"
+      ]
+     },
+     {
+      "text": "Others at home with a cold",
+      "keywords": ["others with cold", "siblings with cold", "family has cold", "others at home"]
+     },
+     {
+      "text": "Feeds well",
+      "keywords": ["feeding well", "feeds well", "sucking well", "active"]
+     }
+    ]
+   },
+   {
+    "id": "bronchiolitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A cold first",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "cold",
+       "sneezing",
+       "blocked nose",
+       "nasal congestion",
+       "nose block",
+       "rhinorrhoea",
+       "coryza"
+      ]
+     },
+     {
+      "text": "Wheeze or fast breathing",
+      "keywords": [
+       "wheeze",
+       "wheezing",
+       "wheezy",
+       "whistling",
+       "whistling breathing",
+       "chest tightness",
+       "tight chest",
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath"
+      ]
+     },
+     {
+      "text": "Pauses in the breathing",
+      "keywords": [
+       "stops breathing",
+       "stopped breathing",
+       "apnoea",
+       "apnea",
+       "turned blue",
+       "turns blue",
+       "blue lips",
+       "blue spell",
+       "blue spells",
+       "cyanosis",
+       "cyanosed",
+       "bluish lips"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pertussis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Coughing bouts, going red or blue",
+      "keywords": [
+       "whoop",
+       "whooping",
+       "whooping cough",
+       "paroxysmal",
+       "paroxysms",
+       "bouts of cough",
+       "bouts of coughing",
+       "coughing bouts",
+       "cough in bouts",
+       "vomits after cough",
+       "vomiting after cough",
+       "vomits after coughing",
+       "vomiting after coughing",
+       "post tussive",
+       "turns red with cough",
+       "turns blue with cough",
+       "stops breathing",
+       "stopped breathing",
+       "apnoea",
+       "apnea",
+       "turned blue",
+       "turns blue",
+       "blue lips",
+       "blue spell",
+       "blue spells",
+       "cyanosis",
+       "cyanosed",
+       "bluish lips"
+      ]
+     },
+     {
+      "text": "Someone at home with a long cough",
+      "keywords": [
+       "mother coughing",
+       "father coughing",
+       "others coughing",
+       "family coughing",
+       "sibling coughing",
+       "coughing at home"
+      ]
+     }
+    ],
+    "days": [
+     {"from": 7, "add": 0.4}
+    ],
+    "said": [
+     {
+      "words": [
+       "whoop",
+       "whooping",
+       "whooping cough",
+       "paroxysmal",
+       "paroxysms",
+       "bouts of cough",
+       "bouts of coughing",
+       "coughing bouts",
+       "cough in bouts",
+       "vomits after cough",
+       "vomiting after cough",
+       "vomits after coughing",
+       "vomiting after coughing",
+       "post tussive",
+       "turns red with cough",
+       "turns blue with cough"
+      ],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "heart-failure",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sweats or tires with feeds",
+      "keywords": [
+       "sweating with feeds",
+       "sweats with feeds",
+       "sweats while feeding",
+       "sweating while feeding",
+       "sweating on feeding",
+       "tires while feeding",
+       "stops while feeding",
+       "breathless on feeding",
+       "breathless while feeding"
+      ]
+     },
+     {
+      "text": "Blue lips or tongue",
+      "keywords": ["blue lips", "blue tongue", "blue baby", "cyanosis", "cyanosed", "bluish"]
+     },
+     {
+      "text": "Not gaining weight",
+      "keywords": ["not gaining weight", "poor weight gain"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "sweating with feeds",
+       "sweats with feeds",
+       "sweats while feeding",
+       "sweating while feeding",
+       "sweating on feeding",
+       "tires while feeding",
+       "stops while feeding",
+       "breathless on feeding",
+       "breathless while feeding",
+       "blue tongue"
+      ],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "laryngomalacia",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A crowing noise since the first weeks",
+      "keywords": [
+       "stridor",
+       "noisy breathing",
+       "noise on breathing in",
+       "noisy breathing in",
+       "harsh breathing",
+       "crowing",
+       "since birth"
+      ]
+     },
+     {
+      "text": "Worse on the back or on crying",
+      "keywords": ["on the back", "lying on back", "when crying", "on crying", "lying down"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["stridor", "noisy breathing", "noise on breathing in", "noisy breathing in", "harsh breathing"],
+      "add": 1
+     }
+    ],
+    "days": [
+     {"from": 7, "add": 0.5}
+    ]
+   },
+   {
+    "id": "infant-reflux",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Cough or choking with feeds, brings milk up",
+      "keywords": [
+       "after feeds",
+       "with feeds",
+       "during feeds",
+       "while feeding",
+       "regurgitation",
+       "spits up",
+       "spitting",
+       "brings up milk",
+       "milk from nose",
+       "reflux"
+      ]
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, moves less"},
+   {
+    "id": "pneumonia",
+    "ddx": "pneumonia",
+    "text": "Pneumonia: 60 breaths a minute or more, severe indrawing, grunting"
+   },
+   {
+    "id": "pertussis",
+    "ddx": "pertussis",
+    "text": "Whooping cough: blue spells or pauses in the breathing, often without a whoop"
+   },
+   {"id": "heart", "ddx": "heart-failure", "text": "Heart defect: sweats with feeds, blue tongue, big liver"}
+  ],
+  "course": [
+   {"from": 0, "text": "a cough is not common under 2 months; count the breaths for a full minute, twice"}
+  ],
+  "do": [
+   {"text": "Count the breaths for a full minute; 60 or more: count again", "lead": true},
+   {"text": "SpO₂, temperature, and watch a feed", "lead": true},
+   {"text": "Feel the femoral pulses and the liver"},
+   {"text": "Weight against the birth weight"}
+  ],
+  "avoid": "Cough syrup, vapour rub, nose sprays, honey, and smoke in the room",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "Any one IMNCI danger sign means first injections and referral today: feeding poorly, fits, 60 breaths a minute or more, severe indrawing, 37.5 °C or above, below 35.5 °C, or moving only when touched.",
+     "Bronchiolitis and whooping cough can show only as pauses in the breathing.",
+     "A blocked nose alone, in a baby who feeds well: clear it with saline drops and see again in 2 days."
+    ],
+    "sources": ["imnci2025", "guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: milk going the wrong way (cough and blue spells with every feed: a hole between windpipe and gullet, or a cleft palate), chlamydia pneumonia (3 to 12 weeks, sticky eyes, no fever), a hernia of the diaphragm, and TB in the mother.",
+  "moreWords": ["noisy breathing", "noisy breath", "stridor", "chesty", "blocked nose"],
+  "extraExam": ["general", "growth", "resp-look", "chest", "heart", "jvp-legs", "nose-sinuses", "mouth-ears", "abdomen"]
+ },
+ "sore-throat": {
+  "title": "Sore mouth, or refuses to suck",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Stopped feeding, or feeds less",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     },
+     {
+      "text": "Fever, or cold to touch",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "cold body"
+      ]
+     },
+     {
+      "text": "Drowsy, floppy, moves less",
+      "keywords": ["drowsy", "floppy", "lethargic", "less active", "moves less", "sleepy"]
+     }
+    ]
+   },
+   {
+    "id": "oral-candidiasis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "White patches in the mouth",
+      "keywords": ["white patches", "white patch", "thrush", "white tongue", "white coating", "candida"]
+     },
+     {
+      "text": "Mother's nipples sore",
+      "keywords": ["sore nipples", "nipple pain", "nipples sore", "cracked nipples"]
+     },
+     {
+      "text": "Antibiotics, or nappy rash",
+      "keywords": ["antibiotic", "antibiotics", "nappy rash", "diaper rash"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["white patches", "white patch", "thrush", "white tongue", "white coating"],
+      "add": 2.5
+     }
+    ]
+   },
+   {
+    "id": "viral-uri-bronchitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Blocked or runny nose",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "cough",
+       "cold",
+       "sneezing",
+       "blocked nose",
+       "nasal congestion",
+       "nose block",
+       "rhinorrhoea",
+       "coryza"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tetanus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Cannot open the mouth, or goes stiff",
+      "keywords": [
+       "cannot open mouth",
+       "unable to open mouth",
+       "jaw stiff",
+       "locked jaw",
+       "lockjaw",
+       "stiff body",
+       "body stiff",
+       "spasms",
+       "stiffness"
+      ]
+     },
+     {
+      "text": "Unclean cord, or mother not vaccinated",
+      "keywords": ["home delivery", "cow dung", "ghee", "oil on cord", "unclean", "mother not vaccinated"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "cannot open mouth",
+       "unable to open mouth",
+       "jaw stiff",
+       "locked jaw",
+       "lockjaw",
+       "spasms",
+       "stiff body",
+       "body stiff"
+      ],
+      "add": 3
+     }
+    ],
+    "people": [
+     {"toM": 1, "add": 0.3}
+    ]
+   },
+   {
+    "id": "mouth-ulcers",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Blisters on the mouth, skin or eyes",
+      "keywords": ["blisters", "blister", "vesicles", "sores"]
+     },
+     {
+      "text": "Mother with sores, or a cold sore at home",
+      "keywords": ["herpes", "cold sore", "mother has sores", "genital sores"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["blisters", "blister", "vesicles", "herpes"],
+      "add": 2.5
+     }
+    ],
+    "people": [
+     {"toM": 1.4, "add": 0.3}
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "sepsis",
+    "ddx": "newborn-sepsis",
+    "text": "Serious infection: a baby who stops sucking is ill until shown otherwise"
+   },
+   {
+    "id": "tetanus",
+    "ddx": "tetanus",
+    "text": "Tetanus: sucked well, then cannot open the mouth, stiff on touch"
+   },
+   {"id": "herpes", "ddx": "mouth-ulcers", "text": "Newborn herpes: blisters on the mouth, eyes or skin"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "text": "a baby cannot tell of a sore throat: refusing to suck is a danger sign first, and thrush second"
+   }
+  ],
+  "do": [
+   {"text": "Watch a feed: takes the breast, sucks, swallows?", "lead": true},
+   {"text": "Temperature, breaths for a full minute, moves on his own?", "lead": true},
+   {"text": "Look in the mouth: patches, palate, blisters; can it be opened?", "lead": true},
+   {"text": "Weight; the mother's breasts and nipples"}
+  ],
+  "avoid": "Honey, butter or water in the mouth; antibiotics for thrush",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "Not able to feed is an IMNCI danger sign: first injections and referral today.",
+     "Feeds well with white patches: thrush. Treat the baby and the mother's nipples together.",
+     "Feeds poorly but well and pink: check how the baby takes the breast, tongue-tie, a cleft in the palate and a blocked nose."
+    ],
+    "sources": ["imnci2025", "guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: a cleft palate, tongue-tie, a blocked nose, a baby put to the breast badly, low sugar, jaundice, and meningitis.",
+  "moreWords": [
+   "white patches in mouth",
+   "white tongue",
+   "oral thrush",
+   "thrush",
+   "refuses to suck",
+   "refusing to suck",
+   "sore mouth",
+   "cannot open mouth"
+  ],
+  "extraExam": ["general", "mouth-ears", "growth", "hydration", "skin", "fontanelle", "motor", "abd-look"]
  }
 });

@@ -31,6 +31,10 @@ OPD_DATA.add("infantDdx", {
    "not taking feeds",
    "not breastfeeding",
    "sucks poorly",
+   "refuses to suck",
+   "refusing to suck",
+   "not sucking well",
+   "does not suck",
    "cold to touch",
    "convulsion",
    "convulsions",
@@ -92,6 +96,10 @@ OPD_DATA.add("infantDdx", {
     "not taking feeds",
     "not breastfeeding",
     "sucks poorly",
+    "refuses to suck",
+    "refusing to suck",
+    "not sucking well",
+    "does not suck",
     "lethargic",
     "drowsy",
     "convulsion",
@@ -191,7 +199,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"abdominal-pain": 2.2, "fever": 4.5}
+  "weights": {"abdominal-pain": 2.2, "fever": 4.5, "cough": 2.8, "sore-throat": 2.4}
  },
  "volvulus": {
   "signs": [
@@ -718,7 +726,7 @@ OPD_DATA.add("infantDdx", {
   "sources": ["guide"],
   "noFirstLineVerdict": "No medicine. Check the position at the breast, smaller feeds more often if bottle-fed, hold upright after feeds, sleep on the back. No acid medicine for spitting up alone.",
   "short": "Reflux or overfeeding",
-  "weights": {"abdominal-pain": 1.7}
+  "weights": {"abdominal-pain": 1.7, "cough": 0.8}
  },
  "hirschsprung": {
   "page": "hirschsprung-child",
@@ -1287,7 +1295,7 @@ OPD_DATA.add("infantDdx", {
   "avoid": "Cough syrup, vapour rub and nose sprays",
   "sources": ["guide", "imnci2025"],
   "noFirstLineVerdict": "No medicine. Clear the nose with salt-water drops, give small feeds often. With a fever, treat as a serious infection until it is excluded.",
-  "weights": {"fever": 1.1},
+  "weights": {"fever": 1.1, "cough": 2.2, "sore-throat": 0.9},
   "page": "urti-child"
  },
  "too-warm": {
@@ -1428,5 +1436,460 @@ OPD_DATA.add("infantDdx", {
   ],
   "weights": {"fever": 0.8},
   "page": "bonejoint-child"
+ },
+ "pneumonia": {
+  "name": "Pneumonia in a young baby",
+  "short": "Pneumonia",
+  "ask": [
+   "Breaths in one full minute: 60 or more, counted twice?",
+   "Feeds less, or stopped?",
+   "Any pause in the breathing, or blue lips?",
+   "Waters broken early, or fever in labour? Was the baby born through green water?"
+  ],
+  "tests": [
+   {"test": "cxr", "supports": "White patches", "against": "Early on it can be normal"},
+   {"test": "blood-culture", "supports": "", "against": ""},
+   {"test": "rbs", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "resp-look", "chest"],
+  "finds": [
+   ["fast-breathing", 3],
+   ["severe-indrawing", 3],
+   ["grunting", 3],
+   ["flaring", 3],
+   ["crackles-one", 2],
+   ["sucks-badly", 2],
+   ["blue-lips", 2]
+  ],
+  "look": [
+   {"sys": "resp", "text": "60 breaths or more, severe indrawing, grunting, flaring"}
+  ],
+  "act": {
+   "text": "Fast or hard breathing in a baby under 2 months: oxygen, first injections now, keep warm, refer",
+   "words": [
+    "fast breathing",
+    "rapid breathing",
+    "difficulty breathing",
+    "difficulty in breathing",
+    "grunting",
+    "indrawing",
+    "chest indrawing",
+    "breathless",
+    "breathlessness",
+    "shortness of breath",
+    "stops breathing",
+    "stopped breathing",
+    "apnoea",
+    "apnea",
+    "turned blue",
+    "turns blue",
+    "blue lips",
+    "blue spell",
+    "blue spells",
+    "cyanosis",
+    "cyanosed",
+    "bluish lips"
+   ]
+  },
+  "avoid": "Syrup and sending home; water by spoon while breathing fast",
+  "sources": ["imnci2025", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "AMPICILLIN",
+    "formulation": "Ampicillin 500mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "50 mg/kg IM or IV: twice a day in the first week of life, 3 times a day after it",
+     "calc": {"mgPerKg": 50, "maxMg": 300, "per": "dose", "roundTo": 5, "perMl": 200}
+    },
+    "note": "First dose now, then refer. 500 mg in 2.1 mL of sterile water makes 2.5 mL.",
+    "link": "#/drug/ampicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "NEMF: CrCl 10 to 50, every 6 to 12 hours; under 10, every 12 to 24 hours."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "GENTAMICIN",
+    "formulation": "Gentamicin 40mg/mL injection (2mL) vial",
+    "classes": ["aminoglycoside"],
+    "role": "first-line",
+    "dose": {
+     "text": "4 mg/kg IM or IV once a day",
+     "calc": {"mgPerKg": 4, "maxMg": 30, "per": "day", "roundTo": 1, "perMl": 40}
+    },
+    "note": "First dose now, then refer. IMNCI 2025; the hospital may use 5 mg/kg, or 7.5 mg/kg after the first week.",
+    "link": "#/drug/gentamicin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a sugar drip; check again in 30 minutes",
+     "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
+    },
+    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by stomach tube.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "imnci2025"]
+   }
+  ],
+  "weights": {"cough": 2.4},
+  "page": "pneumonia-child"
+ },
+ "bronchiolitis": {
+  "ask": [
+   "A cold first, then cough and fast breathing?",
+   "Any pause in the breathing? It can be the only sign at this age.",
+   "How much of the usual feeds?",
+   "Others at home with a cold?"
+  ],
+  "tests": [
+   {"test": "cxr", "supports": "If very ill", "against": ""}
+  ],
+  "act": {
+   "text": "Bronchiolitis under 3 months can stop the breathing: oxygen if SpO₂ is below 90%, and admit",
+   "words": [
+    "stops breathing",
+    "stopped breathing",
+    "apnoea",
+    "apnea",
+    "turned blue",
+    "turns blue",
+    "blue lips",
+    "blue spell",
+    "blue spells",
+    "cyanosis",
+    "cyanosed",
+    "bluish lips",
+    "fast breathing",
+    "rapid breathing",
+    "difficulty breathing",
+    "difficulty in breathing",
+    "grunting",
+    "indrawing",
+    "chest indrawing",
+    "breathless",
+    "breathlessness",
+    "shortness of breath",
+    "not feeding",
+    "poor feeding",
+    "feeding poorly",
+    "not sucking",
+    "stopped feeding",
+    "stopped sucking",
+    "refusing feeds",
+    "refusing to feed",
+    "refuses to feed",
+    "refusal of feeds",
+    "not feeding well",
+    "feeds less",
+    "reduced feeding",
+    "not taking feeds",
+    "not breastfeeding",
+    "sucks poorly",
+    "refuses to suck",
+    "refusing to suck",
+    "not sucking well",
+    "does not suck",
+    "wheeze",
+    "wheezing",
+    "bronchiolitis"
+   ]
+  },
+  "avoid": "Salbutamol, steroids, and cough syrup",
+  "sources": ["guide"],
+  "noFirstLineVerdict": "Admit: oxygen, clear the nose, small feeds often or by tube, and watch for pauses in the breathing. With a fever, treat as a serious infection as well.",
+  "weights": {"cough": 1.8},
+  "page": "bronchiolitis-child"
+ },
+ "pertussis": {
+  "ask": [
+   "Coughing bouts, going red or blue, or pauses in the breathing? A small baby may never whoop.",
+   "Someone at home with a cough for weeks?",
+   "First vaccines at 6 weeks given?"
+  ],
+  "act": {
+   "text": "Possible whooping cough in a baby: admit, watch the breathing, and tell the health officer today",
+   "words": [
+    "whoop",
+    "whooping",
+    "whooping cough",
+    "paroxysmal",
+    "paroxysms",
+    "bouts of cough",
+    "bouts of coughing",
+    "coughing bouts",
+    "cough in bouts",
+    "vomits after cough",
+    "vomiting after cough",
+    "vomits after coughing",
+    "vomiting after coughing",
+    "post tussive",
+    "turns red with cough",
+    "turns blue with cough",
+    "stops breathing",
+    "stopped breathing",
+    "apnoea",
+    "apnea",
+    "turned blue",
+    "turns blue",
+    "blue lips",
+    "blue spell",
+    "blue spells",
+    "cyanosis",
+    "cyanosed",
+    "bluish lips"
+   ]
+  },
+  "avoid": "Cotrimoxazole and erythromycin at this age; cough syrup",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "AZITHROMYCIN",
+    "formulation": "Azithromycin 500 mg injection IV",
+    "classes": ["macrolide"],
+    "role": "first-line",
+    "dose": {
+     "text": "10 mg/kg IV over 1 hour, once daily for 5 days",
+     "calc": {"mgPerKg": 10, "maxMg": 60, "per": "day", "roundTo": 1}
+    },
+    "note": "The only safe choice at this age, in hospital. Ask the pharmacy for the syrup.",
+    "link": "#/drug/azithromycin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   }
+  ],
+  "weights": {"cough": 1.3},
+  "page": "pertussis"
+ },
+ "heart-failure": {
+  "page": "chd-child",
+  "name": "Heart defect or heart failure",
+  "short": "Heart defect",
+  "ask": [
+   "Sweats, tires or stops while feeding?",
+   "Blue lips or tongue, also at rest?",
+   "Not back to birth weight by 2 weeks?",
+   "Heart scan or check at birth?"
+  ],
+  "look": [
+   {"sys": "cvs", "text": "Murmur, big liver, weak femoral pulses, blue tongue"}
+  ],
+  "act": {
+   "text": "Blue tongue, grey, or too breathless to feed: possible heart defect. Oxygen, keep warm, refer now",
+   "words": [
+    "sweating with feeds",
+    "sweats with feeds",
+    "sweats while feeding",
+    "sweating while feeding",
+    "sweating on feeding",
+    "tires while feeding",
+    "stops while feeding",
+    "breathless on feeding",
+    "breathless while feeding",
+    "stops breathing",
+    "stopped breathing",
+    "apnoea",
+    "apnea",
+    "turned blue",
+    "turns blue",
+    "blue lips",
+    "blue spell",
+    "blue spells",
+    "cyanosis",
+    "cyanosed",
+    "bluish lips",
+    "blue tongue",
+    "blue baby"
+   ]
+  },
+  "avoid": "Large or fast drips",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "FUROSEMIDE",
+    "formulation": "Furosemide 10mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "1 mg/kg IV slowly",
+     "calc": {"mgPerKg": 1, "maxMg": 6, "per": "dose", "roundTo": 0.5, "perMl": 10}
+    },
+    "note": "After talking to the hospital.",
+    "link": "#/drug/furosemide",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   }
+  ],
+  "weights": {"cough": 1}
+ },
+ "laryngomalacia": {
+  "page": "laryngomalacia",
+  "name": "Soft voice box (laryngomalacia)",
+  "short": "Laryngomalacia",
+  "ask": [
+   "A crowing noise on breathing in since the first weeks?",
+   "Worse on the back, on crying and on feeding, better on the tummy?",
+   "Gains weight? No blue spells?"
+  ],
+  "tests": [
+   {"test": "cxr", "supports": "Only if unsure", "against": ""}
+  ],
+  "exam": ["general", "growth", "resp-look", "chest"],
+  "finds": [
+   ["stridor", 3],
+   ["gaining", 1]
+  ],
+  "look": [
+   {"sys": "resp", "text": "Noise on breathing in that changes with the position; well and gaining"}
+  ],
+  "sources": ["guide"],
+  "noFirstLineVerdict": "If the baby feeds, grows and stays pink: explain, feed upright, and see again each month; it goes by 1 to 2 years. Blue spells, poor weight or hard breathing: refer to ENT.",
+  "weights": {"cough": 0.9}
+ },
+ "oral-candidiasis": {
+  "ask": [
+   "White patches on the tongue and cheeks that do not wipe off?",
+   "Fusses or lets go of the breast?",
+   "Mother's nipples sore, shiny or itchy?",
+   "Nappy rash too?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Only if the baby feeds poorly", "against": ""}
+  ],
+  "look": [
+   {"sys": "ent", "text": "White patches on the cheeks and gums; a white tongue alone is often milk"}
+  ],
+  "avoid": "Honey, gentian violet and rubbing hard",
+  "sources": ["imnci2025", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "NYSTATIN",
+    "formulation": "Nystatin 500,000IU Immediate-release tablet",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "Paint the mouth 4 times daily for 7 days, after food or feeds", "calc": null},
+    "note": "Crush 4 tablets into 10 mL of glycerin (IMNCI). First clean the mouth with a cloth wet with salt water. A breastfeeding mother treats her nipples too.",
+    "link": "#/drug/nystatin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"sore-throat": 2},
+  "page": "oral-candidiasis"
+ },
+ "mouth-ulcers": {
+  "name": "Herpes infection of the newborn",
+  "short": "Newborn herpes",
+  "ask": [
+   "Blisters on the mouth, skin or eyes in the first 4 weeks?",
+   "Mother with sores at the birth, or a cold sore on someone who kisses the baby?",
+   "Fits, fever, bleeding, drowsy?"
+  ],
+  "tests": [
+   {"test": "csf", "supports": "In hospital", "against": ""}
+  ],
+  "look": [
+   {"sys": "skin", "text": "Small grouped blisters on the mouth, eyes, scalp or skin"}
+  ],
+  "act": {
+   "text": "Blisters in or round the mouth of a newborn: possible herpes. Refer today for treatment through a vein, even if the baby looks well",
+   "words": ["blisters", "blister", "vesicles", "herpes", "cold sore"]
+  },
+  "avoid": "Ointment and waiting",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer today: the treatment is an antiviral through a vein for 2 to 3 weeks.",
+  "weights": {"sore-throat": 0.5},
+  "page": "stomatitis"
+ },
+ "tetanus": {
+  "page": "tetanus-child",
+  "name": "Tetanus of the newborn",
+  "short": "Newborn tetanus",
+  "ask": [
+   "Sucked well for 2 days or more, then could not open the mouth?",
+   "Stiff body, spasms on touch, light or noise?",
+   "Cord cut or dressed with something unclean? Mother vaccinated?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Low sugar", "against": ""},
+   {"test": "csf", "supports": "Meningitis looks similar", "against": ""}
+  ],
+  "finds": [
+   ["trismus", 3],
+   ["rigid-tone", 3],
+   ["clear-between", 3],
+   ["fits-now", 2],
+   ["navel-red", 2]
+  ],
+  "look": [
+   {"sys": "cns", "text": "Jaw shut, stiff body, spasms when touched; look at the navel"}
+  ],
+  "act": {
+   "text": "A newborn who sucked and now cannot open the mouth, or goes stiff on touch: tetanus. Quiet dark room, no feeds by mouth, refer now, notify",
+   "words": [
+    "cannot open mouth",
+    "unable to open mouth",
+    "jaw stiff",
+    "locked jaw",
+    "lockjaw",
+    "stiff body",
+    "body stiff",
+    "spasms",
+    "stiffness"
+   ]
+  },
+  "avoid": "Bright light, noise and handling",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "METRONIDAZOLE",
+    "formulation": "Metronidazole 5mg/mL solution (100mL) single-dose plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "15 mg/kg IV once, then 7.5 mg/kg 12-hourly from the next day",
+     "calc": {"mgPerKg": 15, "maxMg": 90, "per": "first dose", "roundTo": 5, "perMl": 5}
+    },
+    "note": "When the bowel is dying or burst, with ampicillin and gentamicin.",
+    "link": "#/drug/metronidazole",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 10, "action": "warn", "text": "NEMF: CrCl under 10, half the dose or every 12 hours."}
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "weights": {"sore-throat": 0.5}
  }
 });
