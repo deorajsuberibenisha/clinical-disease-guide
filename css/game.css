@@ -215,3 +215,4 @@
   .gq-sheet-box{height:100%;border-radius:0}.gq-sheet-bar .gq-btn span{display:none}}
 @media (prefers-reduced-motion:reduce){.gq *,.gq-card.rise{animation:none!important;transition:none!important}}
 @media print{.gq-btn,.gq-act,.gq-nav{display:none}}
+.gq-debrief ul.gq-missed{list-style:none;padding:0}.gq-missed li{margin:0;padding:12px 0;border-top:1px solid var(--line)}.gq-missed li:first-child{border-top:0;padding-top:0}.gq-missed small{display:block;color:var(--muted);font-size:.84rem;line-height:1.45;margin-bottom:3px}.gq-missed div>b{font-weight:600}

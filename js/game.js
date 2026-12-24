@@ -557,19 +557,19 @@
 
   const doseRing = (pct, cls) => `<svg class="gq-ring ${cls}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle class="v" cx="50" cy="50" r="43" pathLength="100" style="--p:${pct}"/></svg>`;
   function endView(c, res, r) {
-    document.title = (res.alive ? "Case complete" : "Patient lost") + " · Clinical Quest";
+    document.title = (res.alive ? "Case complete" : "Case stopped") + " · Clinical Quest";
     shellRun = null;
     const missed = [], pics = [];
     c.stages.forEach((s, i) => { if (s.img) pics.push(s.img);
-      if (s.type !== "choose") s.items.forEach((x, j) => { if (x.k === "key" && !r.seen[i + ":" + j]) missed.push(`<li><b>${esc(x.t)}</b> ${x.a}</li>`); if (x.img && r.seen[i + ":" + j]) pics.push(x.img); });
+      if (s.type !== "choose") s.items.forEach((x, j) => { if (x.k === "key" && !r.seen[i + ":" + j]) missed.push(`<li><small>${esc(x.t)}</small><div>${x.a}</div></li>`); if (x.img && r.seen[i + ":" + j]) pics.push(x.img); });
     });
     const o = origin(), nx = nextCase(c), same = questsFor(c.chapter).filter(k => k.id !== c.id), medalN = ["", "Bronze", "Silver", "Gold"][res.stars];
     view.innerHTML = `<div class="wrap gq gq-end">
       ${topbar(c)}
       <section class="gq-result ${res.alive ? "won" : "lost"}">
         <div class="gq-res-h"><div class="gq-res-score">${doseRing(res.pct, res.alive ? "" : "bad")}<b>${res.pct}<i>%</i></b></div>
-        <div><p class="gq-res-k">${res.alive ? "Patient survived" : "The patient died"}</p>
-        <h1>${res.alive ? esc(c.diagnosis) : "Your patient did not survive"}</h1>
+        <div><p class="gq-res-k">${res.alive ? "Patient safe" : "Case stopped"}</p>
+        <h1>${res.alive ? esc(c.diagnosis) : "Your patient came to serious harm"}</h1>
         ${res.alive ? `<p class="gq-res-m">${A() ? A().medal("star", res.stars) : ""}<span><b>${medalN}</b> ${res.stars === 3 ? "85% or more" : res.stars === 2 ? "65 to 84%" : "below 65%"}</span></p>` : `<p class="gq-death">${res.deathWhy}</p>`}</div></div>
         <div class="gq-res-grid">
           <div><small>Score</small><b>${res.total}<i> / ${res.mx}</i></b></div>
@@ -586,7 +586,7 @@
         ${res.got.length ? `<div class="gq-newbadges">${res.got.map(g => `<div class="gq-won">${A() ? A().medal(g[0], g[1]) : ""}<span><small>${esc(g[3])}</small><b>${esc(g[2])}</b></span></div>`).join("")}</div>` : ""}
       </section>
       ${res.harms.length ? `<section class="gq-card gq-debrief bad"><h2>${I.warn} What harmed the patient</h2><ul>${res.harms.map(h => `<li>${h}</li>`).join("")}</ul></section>` : ""}
-      ${missed.length ? `<section class="gq-card gq-debrief"><h2>${I.warn} Key findings you missed</h2><ul>${missed.join("")}</ul></section>` : ""}
+      ${missed.length ? `<section class="gq-card gq-debrief"><h2>${I.warn} Key findings you missed</h2><ul class="gq-missed">${missed.join("")}</ul></section>` : ""}
       ${learnNotes(c, res, r)}
       <section class="gq-card gq-debrief"><h2>${I.brain} Debrief</h2>${c.debrief}
         <p class="gq-reflect"><b>Reflect.</b> Which single finding made the diagnosis, and when did you first suspect it? What will you do differently for the next patient like this?</p>
