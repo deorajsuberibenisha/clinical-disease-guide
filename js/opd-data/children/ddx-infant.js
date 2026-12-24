@@ -205,7 +205,10 @@ OPD_DATA.add("infantDdx", {
    "cough": 2.8,
    "sore-throat": 2.4,
    "headache": 2.5,
-   "diarrhoea-vomiting": 2.4
+   "diarrhoea-vomiting": 2.4,
+   "urine-symptoms": 1.6,
+   "back-pain": 0.8,
+   "joint-pain": 1.4
   }
  },
  "volvulus": {
@@ -939,7 +942,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["who-pocket2013"]
    }
   ],
-  "weights": {"abdominal-pain": 1.6, "diarrhoea-vomiting": 0.6},
+  "weights": {"abdominal-pain": 1.6, "diarrhoea-vomiting": 0.6, "urine-symptoms": 0.4},
   "page": "inguinal-hernia-child"
  },
  "testicular-torsion": {
@@ -975,7 +978,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "Surgeon now. Treat the pain.",
-  "weights": {"abdominal-pain": 0.8},
+  "weights": {"abdominal-pain": 0.8, "urine-symptoms": 0.4},
   "page": "acute-scrotum-child"
  },
  "uti": {
@@ -1045,7 +1048,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "At this age a urine infection is treated as sepsis: injections, and refer.",
-  "weights": {"abdominal-pain": 1, "fever": 2, "diarrhoea-vomiting": 0.8},
+  "weights": {"abdominal-pain": 1, "fever": 2, "diarrhoea-vomiting": 0.8, "urine-symptoms": 1.8},
   "page": "uti-child"
  },
  "milk-allergy": {
@@ -1092,7 +1095,7 @@ OPD_DATA.add("infantDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Admit and keep safe. Call the senior doctor and the child protection contact.",
-  "weights": {"abdominal-pain": 0.8, "headache": 1.3}
+  "weights": {"abdominal-pain": 0.8, "headache": 1.3, "back-pain": 0.5, "joint-pain": 1.0}
  },
  "meningitis-encephalitis": {
   "name": "Meningitis",
@@ -1282,7 +1285,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["imnci2025", "guide"]
    }
   ],
-  "weights": {"fever": 1.4}
+  "weights": {"fever": 1.4, "back-pain": 0.8}
  },
  "viral-uri-bronchitis": {
   "name": "Cold (blocked nose)",
@@ -1392,6 +1395,107 @@ OPD_DATA.add("infantDdx", {
     "not moving left arm",
     "not moving right leg",
     "not moving left leg"
+   ],
+   "unless": [
+    "since birth",
+    "from birth",
+    "after birth",
+    "not moving arm since birth",
+    "not moving arm from birth",
+    "not moving hand since birth",
+    "not moving hand from birth",
+    "not moving leg since birth",
+    "not moving leg from birth",
+    "not moving limb since birth",
+    "not moving limb from birth",
+    "not moving right arm since birth",
+    "not moving right arm from birth",
+    "not moving left arm since birth",
+    "not moving left arm from birth",
+    "not moving right leg since birth",
+    "not moving right leg from birth",
+    "not moving left leg since birth",
+    "not moving left leg from birth",
+    "not moving one arm since birth",
+    "not moving one arm from birth",
+    "not using arm since birth",
+    "not using arm from birth",
+    "not using hand since birth",
+    "not using hand from birth",
+    "not using leg since birth",
+    "not using leg from birth",
+    "not using limb since birth",
+    "not using limb from birth",
+    "not using right arm since birth",
+    "not using right arm from birth",
+    "not using left arm since birth",
+    "not using left arm from birth",
+    "not using right leg since birth",
+    "not using right leg from birth",
+    "not using left leg since birth",
+    "not using left leg from birth",
+    "not using one arm since birth",
+    "not using one arm from birth"
+   ],
+   "more": [
+    {
+     "text": "A baby who does not move one limb and is hot or feeds less: possible pus in a joint. First injections, and refer today",
+     "words": [],
+     "all": [
+      [
+       "not moving arm",
+       "not moving leg",
+       "not moving hand",
+       "not moving limb",
+       "does not move arm",
+       "does not move leg",
+       "not using arm",
+       "not using hand",
+       "refuses to move arm",
+       "not moving right arm",
+       "not moving left arm",
+       "not moving right leg",
+       "not moving left leg",
+       "cries on moving",
+       "cries when moved",
+       "cries on touching",
+       "pain on moving",
+       "cannot move"
+      ],
+      [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     ]
+    }
    ]
   },
   "sources": ["guide"],
@@ -1441,7 +1545,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"fever": 0.8},
+  "weights": {"fever": 0.8, "joint-pain": 2.0},
   "page": "bonejoint-child"
  },
  "pneumonia": {
@@ -1980,7 +2084,21 @@ OPD_DATA.add("infantDdx", {
     "no urine",
     "lethargic",
     "drowsy"
-   ]
+   ],
+   "only": {
+    "complaints": ["diarrhoea-vomiting"],
+    "words": [
+     "loose stool",
+     "loose stools",
+     "loose motion",
+     "watery stool",
+     "watery stools",
+     "diarrhoea",
+     "diarrhea",
+     "blood in stool",
+     "bloody stool"
+    ]
+   }
   },
   "avoid": "Zinc at this age, water, stopping the breast, and any medicine to stop the stool",
   "sources": ["imnci2025"],
@@ -2029,7 +2147,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["imnci2025", "who-pocket2013"]
    }
   ],
-  "weights": {"diarrhoea-vomiting": 1.6},
+  "weights": {"diarrhoea-vomiting": 1.6, "urine-symptoms": 0.5},
   "page": "ge-child"
  },
  "normal-stools": {
@@ -2053,5 +2171,254 @@ OPD_DATA.add("infantDdx", {
   "sources": ["guide"],
   "noFirstLineVerdict": "Explain: up to 10 loose yellow stools a day are normal on breast milk. Weigh again in 1 week.",
   "weights": {"diarrhoea-vomiting": 1.4}
+ },
+ "urethral-valves": {
+  "ask": [
+   "A boy: weak stream or dribbling?",
+   "Swollen kidneys on the scan before birth?",
+   "Feeds poorly, vomits, does not grow?"
+  ],
+  "act": {
+   "text": "A baby boy with a weak stream, dribbling or a bladder you can feel: valves until shown otherwise. Kidney function and ultrasound now, refer today",
+   "words": [
+    "weak stream",
+    "poor stream",
+    "dribbling",
+    "dribbles",
+    "dribbling of urine",
+    "strains to pass urine",
+    "straining to pass urine",
+    "thin stream",
+    "bladder"
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer today: a small feeding tube as a catheter, then the surgeon.",
+  "weights": {"urine-symptoms": 1},
+  "page": "posterior-urethral-valves"
+ },
+ "urate-stain": {
+  "page": "newborn-examination",
+  "name": "Pink stain in the nappy (urate crystals)",
+  "short": "Pink nappy stain",
+  "ask": ["Orange-pink powder in the first week?", "Feeds 8 or more times a day? Weight loss under 10%?"],
+  "tests": [
+   {"test": "urine-re", "supports": "No red cells", "against": ""}
+  ],
+  "exam": ["general", "growth", "hydration"],
+  "finds": [
+   ["gaining", 2]
+  ],
+  "look": [
+   {"sys": "general", "text": "A well baby; weigh"}
+  ],
+  "often": "the baby is well",
+  "avoid": "Water",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Harmless: the baby needs more milk. Watch a feed and weigh again in 2 days.",
+  "weights": {"urine-symptoms": 1}
+ },
+ "dry-baby": {
+  "page": "feeding-difficulties-child",
+  "name": "Too little milk (dry baby)",
+  "short": "Too little milk",
+  "ask": [
+   "Wet nappies: fewer than 6 a day after day 5?",
+   "How often at the breast? Swallows heard?",
+   "Weight against the birth weight?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "", "against": ""},
+   {"test": "rft", "supports": "High sodium when weight loss is over 10%", "against": ""}
+  ],
+  "exam": ["general", "growth", "hydration", "fontanelle", "mouth-ears"],
+  "finds": [
+   ["mouth-dry", 3],
+   ["font-sunken", 3],
+   ["no-gain", 3],
+   ["sunken", 2],
+   ["sucks-badly", 2]
+  ],
+  "look": [
+   {"sys": "general", "text": "Weight, mouth, soft spot; watch a feed"}
+  ],
+  "act": {
+   "text": "No wet nappy for 12 hours, or over 10% lighter than at birth: check sugar and sodium, and admit",
+   "words": ["no urine", "not passing urine", "not passed urine", "no wet nappy", "less urine", "little urine"]
+  },
+  "avoid": "Water and sugar water",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Help the mother with the hold and feed every 2 to 3 hours; top up by cup with her own milk. Weigh again tomorrow.",
+  "weights": {"urine-symptoms": 1.2}
+ },
+ "spina-bifida": {
+  "page": "sacral-dimple",
+  "name": "Open or hidden spine defect (spina bifida)",
+  "short": "Spine defect",
+  "ask": [
+   "Swelling or sac in the middle line? Skin over it, or does it leak?",
+   "Moves both legs? Passes urine in a stream, or dribbles?",
+   "Head growing fast?"
+  ],
+  "tests": [
+   {"test": "ultrasound-abdomen", "supports": "Kidneys and bladder", "against": ""}
+  ],
+  "exam": ["general", "back", "motor", "fontanelle", "abdomen", "rectal"],
+  "finds": [
+   ["legs-weak", 3],
+   ["head-large", 2],
+   ["anal-tone", 2],
+   ["bladder", 2]
+  ],
+  "look": [
+   {
+    "sys": "msk",
+    "text": "Sac, tuft of hair, red mark or fat lump in the middle line; leg movement, anus, head size"
+   }
+  ],
+  "act": {
+   "text": "A sac or swelling in the middle of the back: cover with a clean wet dressing, lie on the tummy, no latex, refer today; if it leaks, first injections now",
+   "words": [
+    "swelling on back",
+    "lump on back",
+    "swelling on the back",
+    "lump on the back",
+    "swelling over back",
+    "cyst on back",
+    "sac on back",
+    "spina bifida",
+    "meningocele"
+   ]
+  },
+  "avoid": "A needle into the swelling",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer: ultrasound of the spine before 3 months, and the neurosurgeon.",
+  "weights": {"back-pain": 2.2}
+ },
+ "simple-dimple": {
+  "page": "sacral-dimple",
+  "name": "Simple dimple",
+  "short": "Simple dimple",
+  "ask": [
+   "Within 2.5 cm of the anus, less than 5 mm wide, you can see its floor?",
+   "No hair, red mark or lump beside it?"
+  ],
+  "tests": [],
+  "exam": ["general", "back", "motor"],
+  "look": [
+   {"sys": "msk", "text": "Measure the distance to the anus; see the floor"}
+  ],
+  "often": "the baby is well and moves both legs",
+  "avoid": "Probing the hole",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Harmless: nothing to do. Higher, deeper, wider, or with hair or a mark: ultrasound of the spine before 3 months.",
+  "weights": {"back-pain": 1.6}
+ },
+ "limb-fracture": {
+  "page": "birth-injury",
+  "name": "Broken bone from birth",
+  "short": "Birth fracture",
+  "ask": ["Hard birth, breech, a big baby, stuck shoulders?", "Not from birth, or no story? Think of harm."],
+  "tests": [
+   {"test": "xray-joint", "supports": "Collar bone, arm or thigh", "against": ""}
+  ],
+  "exam": ["general", "limb", "motor"],
+  "finds": [
+   ["bone-tender", 3],
+   ["deformity", 2],
+   ["crepitus", 2]
+  ],
+  "look": [
+   {"sys": "msk", "text": "Feel the collar bones, arms and thighs"}
+  ],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "10 mg/kg by mouth every 6 to 8 hours, for pain",
+     "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5, "perMl": 50}
+    },
+    "note": "Never for a fever alone at this age: a fever here is an infection until shown otherwise. The syrup holds 250 mg in 5 mL.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Collar bone: pin the sleeve to the vest for 2 weeks. Arm or thigh: splint, and the bone surgeon.",
+  "weights": {"joint-pain": 1.2}
+ },
+ "birth-nerve": {
+  "page": "neonatal-brachial-plexus-palsy",
+  "name": "Weak arm from birth (nerve injury)",
+  "short": "Birth nerve injury",
+  "ask": ["Arm hangs still, turned in, since the birth?", "Hand grips? Eyelid droops on that side?"],
+  "tests": [
+   {"test": "xray-joint", "supports": "Collar bone or arm broken too", "against": ""}
+  ],
+  "exam": ["general", "motor", "limb", "cranial"],
+  "finds": [
+   ["arm-root", 3],
+   ["floppy", 1],
+   ["horner", 2]
+  ],
+  "look": [
+   {"sys": "cns", "text": "Startle: one arm does not lift; grip; breathing"}
+  ],
+  "avoid": "Pulling on the arm",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Gentle movement of every joint at each nappy change from the second week; see at 4 weeks. No bend at the elbow by 3 months: refer to a surgeon.",
+  "weights": {"joint-pain": 1.2}
+ },
+ "hip-dysplasia": {
+  "page": "hip-child",
+  "name": "Loose or dislocated hip (hip dysplasia)",
+  "short": "Hip dysplasia",
+  "ask": ["Breech, a girl, first baby, or a relative with it?", "Legs wrapped straight and tight?"],
+  "tests": [
+   {"test": "ultrasound-abdomen", "supports": "Ultrasound of the hips at 6 weeks", "against": ""}
+  ],
+  "exam": ["general", "msk", "limb"],
+  "finds": [
+   ["hip-in", 1]
+  ],
+  "look": [
+   {"sys": "msk", "text": "Bend and open both hips: one opens less, a clunk; folds uneven"}
+  ],
+  "often": "the baby has no pain",
+  "avoid": "Wrapping the legs straight",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer before 6 weeks: a harness works best early. Carry with the legs apart.",
+  "weights": {"joint-pain": 0.9}
+ },
+ "congenital-syphilis": {
+  "page": "syphilis",
+  "name": "Syphilis from the mother",
+  "short": "Syphilis",
+  "ask": ["Mother's syphilis test in pregnancy? Treated?", "Snuffles, a rash on palms and soles, swollen belly?"],
+  "tests": [
+   {"test": "syphilis", "supports": "Mother and baby", "against": ""},
+   {"test": "xray-joint", "supports": "Changes at the bone ends", "against": ""}
+  ],
+  "exam": ["general", "skin", "abdomen", "motor"],
+  "look": [
+   {"sys": "skin", "text": "Palms, soles, mouth, nose; liver and spleen"}
+  ],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer today: 10 days of injections through a vein; test and treat the parents.",
+  "weights": {"joint-pain": 0.4}
  }
 });

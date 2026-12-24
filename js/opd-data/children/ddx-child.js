@@ -202,7 +202,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 3, "fever": 1.8, "diarrhoea-vomiting": 3.4},
+  "weights": {"abdominal-pain": 3, "fever": 1.8, "diarrhoea-vomiting": 3.4, "urine-symptoms": 0.7},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "dysentery": {
@@ -446,7 +446,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 2.6, "diarrhoea-vomiting": 0.6},
+  "weights": {"abdominal-pain": 2.6, "diarrhoea-vomiting": 0.6, "urine-symptoms": 1.0, "back-pain": 0.7},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "functional-pain": {
@@ -578,7 +578,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"abdominal-pain": 2.2, "cough": 0.2, "diarrhoea-vomiting": 0.5},
+  "weights": {"abdominal-pain": 2.2, "cough": 0.2, "diarrhoea-vomiting": 0.5, "urine-symptoms": 0.5},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "appendicitis": {
@@ -751,7 +751,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 2.5, "fever": 0.6, "diarrhoea-vomiting": 0.9}
+  "weights": {"abdominal-pain": 2.5, "fever": 0.6, "diarrhoea-vomiting": 0.9, "urine-symptoms": 0.4, "joint-pain": 0.3}
  },
  "intussusception": {
   "page": "intuss-child",
@@ -1588,7 +1588,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "short": "Stuck groin hernia",
-  "weights": {"abdominal-pain": 1.1, "diarrhoea-vomiting": 0.5}
+  "weights": {"abdominal-pain": 1.1, "diarrhoea-vomiting": 0.5, "urine-symptoms": 0.3}
  },
  "hsp": {
   "page": "hsp-child",
@@ -1678,7 +1678,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["stg2024", "guide"]
    }
   ],
-  "weights": {"abdominal-pain": 1.2, "diarrhoea-vomiting": 0.3},
+  "weights": {"abdominal-pain": 1.2, "diarrhoea-vomiting": 0.3, "urine-symptoms": 0.3, "joint-pain": 0.7},
   "sources": ["guide"]
  },
  "strep-pharyngitis": {
@@ -1833,7 +1833,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.5, "fever": 2.3, "cough": 2.3, "diarrhoea-vomiting": 0.5}
+  "weights": {"abdominal-pain": 1.5, "fever": 2.3, "cough": 2.3, "diarrhoea-vomiting": 0.5, "back-pain": 0.7}
  },
  "dka": {
   "page": "dka-child",
@@ -1856,7 +1856,7 @@ OPD_DATA.add("childDdx", {
   ],
   "ask": ["Drinking and passing much urine? Bed-wetting again?", "Weight loss?", "Vomiting, with deep fast breathing?"],
   "act": {
-   "text": "Thirst or much urine with vomiting or belly pain: RBS and urine ketones now; if both are high, start fluids slowly and refer",
+   "text": "Thirst or much urine with weight loss, vomiting or belly pain: RBS and urine ketones now; if both are high, start fluids slowly and refer",
    "words": ["kussmaul", "acidotic breathing", "fruity breath", "diabetic ketoacidosis"],
    "all": [
     [
@@ -1866,6 +1866,8 @@ OPD_DATA.add("childDdx", {
      "polydipsia",
      "very thirsty",
      "thirsty",
+     "thirst",
+     "excessive thirst",
      "drinking a lot",
      "drinks a lot",
      "bed wetting again",
@@ -1882,6 +1884,7 @@ OPD_DATA.add("childDdx", {
      "deep breathing",
      "fast breathing",
      "weight loss",
+     "losing weight",
      "drowsy",
      "abdominal pain",
      "stomach pain"
@@ -1912,7 +1915,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"abdominal-pain": 1.1, "diarrhoea-vomiting": 0.8}
+  "weights": {"abdominal-pain": 1.1, "diarrhoea-vomiting": 0.8, "urine-symptoms": 1.0}
  },
  "enteric-fever": {
   "page": "enteric-child",
@@ -2011,7 +2014,7 @@ OPD_DATA.add("childDdx", {
   "avoid": "Paracetamol above the dose, and herbal medicines",
   "noFirstLineVerdict": "No medicine cures it. Fluids, food as wanted, rest; keep from school until 7 days after the yellow began (STG 2024). Refer if drowsy, bleeding or vomiting everything.",
   "short": "Viral hepatitis",
-  "weights": {"abdominal-pain": 1.2, "fever": 0.7, "diarrhoea-vomiting": 0.5},
+  "weights": {"abdominal-pain": 1.2, "fever": 0.7, "diarrhoea-vomiting": 0.5, "urine-symptoms": 0.4},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "gastritis-ulcer": {
@@ -2338,7 +2341,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.9, "fever": 2, "diarrhoea-vomiting": 0.9}
+  "weights": {"abdominal-pain": 1.9, "fever": 2, "diarrhoea-vomiting": 0.9, "urine-symptoms": 3.0}
  },
  "pyelonephritis": {
   "page": "uti-child",
@@ -2482,7 +2485,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "The tablet is stocked at the referral hospitals. Here, give the first injections listed below and refer a child who is ill, vomiting, or under 1 year.",
-  "weights": {"abdominal-pain": 1.2, "fever": 0.8}
+  "weights": {"abdominal-pain": 1.2, "fever": 0.8, "urine-symptoms": 0.8, "back-pain": 1.4}
  },
  "kidney-stone": {
   "page": "stones-adult",
@@ -2547,7 +2550,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 0.6}
+  "weights": {"abdominal-pain": 0.6, "urine-symptoms": 0.5, "back-pain": 0.6}
  },
  "nephrotic": {
   "page": "nephrotic-child",
@@ -2629,7 +2632,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "No medicine by mouth for the pain. If it could be infected, give the injection and refer.",
-  "weights": {"abdominal-pain": 0.7}
+  "weights": {"abdominal-pain": 0.7, "urine-symptoms": 0.6}
  },
  "testicular-torsion": {
   "page": "acute-scrotum-child",
@@ -2643,13 +2646,17 @@ OPD_DATA.add("childDdx", {
    "words": [
     "testicular pain",
     "testis pain",
+    "pain in testis",
     "pain in the testis",
     "scrotal pain",
     "testicular swelling",
     "scrotal swelling",
+    "swollen testis",
+    "swollen scrotum",
     "high riding testis",
     "tender testis"
-   ]
+   ],
+   "unless": ["painless", "no pain", "without pain", "not painful"]
   },
   "exam": ["testes", "hernia-scars"],
   "often": "look at the testes of every boy with belly pain",
@@ -2696,7 +2703,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "The treatment is surgery, within 6 hours if possible. Treat the pain and send him now.",
-  "weights": {"abdominal-pain": 1.1}
+  "weights": {"abdominal-pain": 1.1, "urine-symptoms": 0.5}
  },
  "ovarian-cyst-torsion": {
   "page": "ovarian-torsion",
@@ -2817,7 +2824,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 0.9}
+  "weights": {"abdominal-pain": 0.9, "back-pain": 0.5}
  },
  "ectopic-pregnancy": {
   "page": "ectopic-preg",
@@ -5680,7 +5687,7 @@ OPD_DATA.add("childDdx", {
   "treatment": [],
   "noFirstLineVerdict": "No treatment here. Refer within 2 days, and do not press on it again: it can burst.",
   "short": "Abdominal tumour",
-  "weights": {"abdominal-pain": 0.7}
+  "weights": {"abdominal-pain": 0.7, "urine-symptoms": 0.3}
  },
  "injury-abuse": {
   "page": "trauma-child",
@@ -5791,7 +5798,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025", "guide"]
    }
   ],
-  "weights": {"abdominal-pain": 0.9}
+  "weights": {"abdominal-pain": 0.9, "urine-symptoms": 0.4, "back-pain": 0.5, "joint-pain": 0.6}
  },
  "infant-colic": {
   "page": "infant-colic",
@@ -6500,7 +6507,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["stg2024", "guide"]
    }
   ],
-  "weights": {"fever": 1.8, "headache": 0.5, "diarrhoea-vomiting": 0.4}
+  "weights": {"fever": 1.8, "headache": 0.5, "diarrhoea-vomiting": 0.4, "back-pain": 0.4, "joint-pain": 0.4}
  },
  "scrub-typhus": {
   "page": "scrub-child",
@@ -6637,7 +6644,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 1.9, "headache": 0.5}
+  "weights": {"fever": 1.9, "headache": 0.5, "joint-pain": 0.2}
  },
  "malaria": {
   "page": "malaria-child",
@@ -6844,7 +6851,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"fever": 1.6, "headache": 0.4, "diarrhoea-vomiting": 0.4}
+  "weights": {"fever": 1.6, "headache": 0.4, "diarrhoea-vomiting": 0.4, "urine-symptoms": 0.3}
  },
  "leptospirosis": {
   "page": "leptospirosis",
@@ -6912,7 +6919,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 0.9}
+  "weights": {"fever": 0.9, "urine-symptoms": 0.3}
  },
  "meningitis-encephalitis": {
   "page": "meningitis-child",
@@ -7131,7 +7138,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 1.8, "headache": 1.8, "diarrhoea-vomiting": 0.7}
+  "weights": {"fever": 1.8, "headache": 1.8, "diarrhoea-vomiting": 0.7, "back-pain": 0.4}
  },
  "sepsis": {
   "page": "sepsis-child",
@@ -7337,7 +7344,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"fever": 1.7}
+  "weights": {"fever": 1.7, "joint-pain": 0.3}
  },
  "febrile-convulsion": {
   "page": "febsz-child",
@@ -7521,7 +7528,7 @@ OPD_DATA.add("childDdx", {
   },
   "sources": ["guide"],
   "noFirstLineVerdict": "Refer to the national hospital: the treatment is immunoglobulin through a vein, best before day 10 of the fever.",
-  "weights": {"fever": 0.7, "sore-throat": 0.3}
+  "weights": {"fever": 0.7, "sore-throat": 0.3, "joint-pain": 0.2}
  },
  "septic-arthritis": {
   "page": "bonejoint-child",
@@ -7668,7 +7675,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 1}
+  "weights": {"fever": 1, "joint-pain": 2.0}
  },
  "rheumatic-fever": {
   "page": "rhd-child",
@@ -7736,7 +7743,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 0.7}
+  "weights": {"fever": 0.7, "joint-pain": 1.2}
  },
  "pulmonary-tb": {
   "page": "tb-child",
@@ -7801,7 +7808,7 @@ OPD_DATA.add("childDdx", {
    {"sys": "general", "text": "Pale, bruises, glands in several places, big liver and spleen"}
   ],
   "act": {
-   "text": "Fever with paleness and bruises or bone pain: CBC and blood film today, and refer",
+   "text": "Paleness with bruises, bleeding or bone pain: CBC and blood film today, and refer",
    "words": ["leukaemia", "leukemia"],
    "all": [
     ["pale", "pallor", "looks pale", "paleness"],
@@ -7821,7 +7828,7 @@ OPD_DATA.add("childDdx", {
   "avoid": "Steroids before the diagnosis; injections into the muscle",
   "sources": ["guide"],
   "noFirstLineVerdict": "Refer to the national hospital. No steroid before the diagnosis: it hides the disease.",
-  "weights": {"fever": 0.6}
+  "weights": {"fever": 0.6, "back-pain": 0.8, "joint-pain": 0.9}
  },
  "jia": {
   "page": "jia-child",
@@ -7880,7 +7887,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "neml2025"]
    }
   ],
-  "weights": {"fever": 0.4}
+  "weights": {"fever": 0.4, "joint-pain": 1.2}
  },
  "cellulitis": {
   "page": "ssti-child",
@@ -8021,7 +8028,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 0.8}
+  "weights": {"fever": 0.8, "joint-pain": 0.5}
  },
  "mumps": {
   "page": "mumps",
@@ -10476,7 +10483,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide", "stg2024"]
    }
   ],
-  "weights": {"headache": 0.7}
+  "weights": {"headache": 0.7, "urine-symptoms": 1.0}
  },
  "medication-overuse-headache": {
   "page": "medication-overuse-headache",
@@ -10998,7 +11005,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer today: it may need dialysis and blood.",
-  "weights": {"diarrhoea-vomiting": 0.5}
+  "weights": {"diarrhoea-vomiting": 0.5, "urine-symptoms": 0.3}
  },
  "medicine-gut-upset": {
   "page": "adverse-drug-reactions",
@@ -11161,5 +11168,1545 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "weights": {"diarrhoea-vomiting": 0.8}
+ },
+ "vaginitis": {
+  "page": "vulvovaginitis-child",
+  "name": "Sore vulva (vulvovaginitis)",
+  "short": "Sore vulva",
+  "ask": [
+   "Burning on the outside, itching, redness, some discharge?",
+   "Soap, bubble bath, tight nylon pants, wiping from back to front?",
+   "Itching at night? Threadworms.",
+   "Foul or blood-stained discharge? Something left inside.",
+   "Ask gently, and once alone with the carer: could anyone have hurt or touched her?"
+  ],
+  "tests": [
+   {"test": "urine-re", "supports": "To tell it from a bladder infection", "against": ""},
+   {"test": "vaginal-swab", "supports": "Pus or fever: a swab from the outside only", "against": ""}
+  ],
+  "exam": ["general", "vulva", "abdomen", "rectal"],
+  "finds": [
+   ["vulva-red", 3],
+   ["vulva-split", 2],
+   ["fbs-smell", 2],
+   ["threadworm", 3],
+   ["vulva-injury", 3]
+  ],
+  "look": [
+   {"sys": "repro", "text": "Look only, on the mother's lap, with her consent; no finger and no speculum"}
+  ],
+  "who": "f",
+  "avoid": "Vaginal tablets, creams inside and a speculum in a girl before puberty",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Plain water washing, no soap, cotton pants, wipe from front to back, a barrier cream. See again in 2 weeks.",
+  "weights": {"urine-symptoms": 2}
+ },
+ "balanitis": {
+  "page": "phimosis-child",
+  "name": "Sore foreskin (balanitis), or a tight one",
+  "short": "Sore or tight foreskin",
+  "ask": [
+   "Red, swollen, pus under the foreskin, burning?",
+   "Does not go back but no pain? Normal in most boys before school age.",
+   "Stuck behind the glans and swollen? An emergency.",
+   "White hard ring at the tip?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Comes back: diabetes", "against": ""},
+   {"test": "urine-re", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "penis", "abdomen"],
+  "finds": [
+   ["glans-red", 3],
+   ["tight-foreskin", 2],
+   ["narrow", 2]
+  ],
+  "look": [
+   {"sys": "repro", "text": "Never pull the foreskin back by force"}
+  ],
+  "who": "m",
+  "act": {
+   "text": "Foreskin stuck behind the glans and swollen: press the swelling, bring the foreskin forward now under pain relief; if it fails, refer today",
+   "words": ["foreskin stuck", "stuck foreskin", "paraphimosis", "foreskin stuck behind"]
+  },
+  "avoid": "Pulling back by force; circumcision for a normal tight foreskin",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg capsule",
+    "classes": ["penicillin"],
+    "role": "alternative",
+    "dose": {
+     "text": "25 mg/kg by mouth 6-hourly for 7 days, on an empty stomach",
+     "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
+    },
+    "note": "Only when red, swollen and hot, or with a fever; 5 to 7 days.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Warm salt-water baths and gentle washing 2 to 3 times a day for a week. A tight foreskin without trouble needs only time.",
+  "weights": {"urine-symptoms": 1.4}
+ },
+ "bed-wetting": {
+  "page": "enuresis-child",
+  "name": "Bed-wetting, or wet by day",
+  "short": "Bed-wetting",
+  "ask": [
+   "Never dry for 6 months, or dry before and wet again? Again: sugar, infection, worry.",
+   "Wet by day too, runs to the toilet, holds on?",
+   "Hard stools? They press on the bladder.",
+   "Thirst, weight loss? RBS now.",
+   "Always damp, or a weak stream? Refer.",
+   "Snores? Something new at home or school?"
+  ],
+  "tests": [
+   {"test": "urine-re", "supports": "Infection, sugar", "against": "Normal in simple bed-wetting"},
+   {"test": "rbs", "supports": "New wetting, or thirst", "against": ""}
+  ],
+  "exam": ["general", "growth", "abdomen", "back", "leg-nerves"],
+  "finds": [
+   ["stool-left", 2],
+   ["bladder", 2]
+  ],
+  "look": [
+   {"sys": "msk", "text": "Low back for a dimple, hair or lump; ankle jerks; the belly for stool"}
+  ],
+  "often": "the examination is normal",
+  "avoid": "Punishing, waking the child again and again, and medicine before these",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Explain that it is nobody's fault. Drinks by day, toilet 4 to 7 times and before bed, treat constipation first, a chart with rewards. From 5 to 7 years: an alarm.",
+  "weights": {"urine-symptoms": 1.6}
+ },
+ "urine-retention": {
+  "page": "acute-urinary-retention",
+  "name": "Cannot pass urine (full bladder)",
+  "short": "Full bladder",
+  "ask": [
+   "Last passed when? Full lump low in the belly?",
+   "Sore vulva or foreskin, or hard stools? Usual reasons.",
+   "Weak legs, back pain, numb? The spinal cord.",
+   "Boy with a weak stream since birth? Valves.",
+   "A cold or antihistamine medicine?"
+  ],
+  "tests": [
+   {
+    "test": "ultrasound-abdomen",
+    "supports": "Full bladder, swollen kidneys",
+    "against": "An empty bladder: think of dehydration or the kidneys"
+   },
+   {"test": "urine-re", "supports": "", "against": ""},
+   {"test": "rft", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "abdomen", "penis", "vulva", "leg-nerves", "back"],
+  "finds": [
+   ["bladder", 3],
+   ["pubis-dull", 2],
+   ["stool-left", 2],
+   ["legs-weak", 2],
+   ["saddle", 3]
+  ],
+  "look": [
+   {"sys": "abdomen", "text": "Bladder above the pubis; genitals; legs and low back"}
+  ],
+  "act": {
+   "text": "No urine for 12 hours: feel or scan the bladder now. Full: warm bath, pain relief, then a catheter. Empty: fluids if dry, RFT, refer",
+   "words": [
+    "not passing urine",
+    "no urine",
+    "unable to pass urine",
+    "cannot pass urine",
+    "urine retention",
+    "not passed urine"
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"urine-symptoms": 0.6}
+ },
+ "urethral-valves": {
+  "page": "posterior-urethral-valves",
+  "name": "Valves in the urethra (boys)",
+  "short": "Urethral valves",
+  "ask": [
+   "Weak stream or dribbling since birth?",
+   "Infections of the urine again and again? Poor growth?",
+   "Seen on the scan before birth?"
+  ],
+  "tests": [
+   {"test": "ultrasound-abdomen", "supports": "Swollen kidneys, thick bladder", "against": ""},
+   {"test": "rft", "supports": "", "against": ""},
+   {"test": "urine-re", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "growth", "abdomen", "penis"],
+  "finds": [
+   ["bladder", 3],
+   ["pubis-dull", 1]
+  ],
+  "look": [
+   {"sys": "abdomen", "text": "Watch him pass urine; feel the bladder after it"}
+  ],
+  "who": "m",
+  "act": {
+   "text": "A boy with a weak stream or dribbling since birth: valves until shown otherwise. Kidney function and ultrasound now, refer this week; today if ill",
+   "words": ["weak stream since birth", "dribbling since birth", "poor stream since birth"]
+  },
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer to the surgeon: catheter first, then the valves are cut.",
+  "weights": {"urine-symptoms": 0.5}
+ },
+ "coloured-urine": {
+  "page": "haematuria-child",
+  "name": "Coloured urine from food or medicine",
+  "short": "Coloured urine",
+  "ask": [
+   "Beetroot, sweets, rifampicin, a red syrup?",
+   "Pale and yellow after a medicine, beans or an infection? G6PD.",
+   "Sore dark legs after a virus or hard play? Muscle."
+  ],
+  "tests": [
+   {
+    "test": "urine-re",
+    "supports": "Red cells mean true blood; dipstick positive without cells: haemoglobin or muscle",
+    "against": ""
+   }
+  ],
+  "finds": [
+   ["pallor", 2],
+   ["jaundice", 2],
+   ["muscles-tense", 2]
+  ],
+  "exam": ["general", "skin", "abdomen", "msk"],
+  "look": [
+   {"sys": "general", "text": "Pale, yellow, sore calves"}
+  ],
+  "act": {
+   "text": "Dark urine in a pale child, or after a new medicine: red cells may be breaking down. Stop new medicines, Hb and creatinine now, refer today",
+   "words": [],
+   "all": [
+    ["dark urine", "cola urine", "cola coloured urine", "red urine", "black urine", "tea coloured urine"],
+    ["pale", "pallor", "after medicine", "after antibiotic", "after beans"]
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "If the test is normal: explain. True blood: look for nephritis, infection, a stone and a lump.",
+  "weights": {"urine-symptoms": 0.6}
+ },
+ "kidney-failure": {
+  "page": "aki-child",
+  "name": "Kidney failure",
+  "short": "Kidney failure",
+  "ask": [
+   "Little or no urine for 12 hours although drinking?",
+   "Loose stools, a snake bite, leptospirosis, or new medicines before it?",
+   "Swollen, breathing deeply, fits?"
+  ],
+  "act": {
+   "text": "Little urine with swelling, deep breathing or drowsiness: potassium, creatinine and ECG now, measure what goes in and out, refer today",
+   "words": [],
+   "all": [
+    ["little urine", "less urine", "no urine", "not passing urine"],
+    ["swelling", "puffy face", "facial swelling", "drowsy", "fast breathing", "deep breathing", "fits"]
+   ]
+  },
+  "avoid": "Ibuprofen, gentamicin, and potassium",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer today. Fluids: replace the loss, no more; stop medicines that hurt the kidney.",
+  "weights": {"urine-symptoms": 0.4}
+ },
+ "epididymo-orchitis": {
+  "page": "acute-scrotum-child",
+  "name": "Swollen scrotum: torsion of a small appendage, infection, or a hydrocele",
+  "short": "Swollen scrotum, other",
+  "ask": [
+   "Sudden pain: torsion of the testis until shown otherwise.",
+   "Painless, soft, bigger by evening, light shines through? A hydrocele.",
+   "Fever and burning urine: infection, rare before puberty.",
+   "Both sides, after mumps?"
+  ],
+  "tests": [
+   {
+    "test": "ultrasound-abdomen",
+    "supports": "Doppler of the scrotum, if it does not delay the surgeon",
+    "against": ""
+   },
+   {"test": "urine-re", "supports": "Pus cells", "against": ""}
+  ],
+  "exam": ["general", "testes", "hernia-scars", "abdomen"],
+  "look": [
+   {"sys": "repro", "text": "Is the testis itself tender, high or lying across? Lift it; shine a light"}
+  ],
+  "who": "m",
+  "avoid": "An antibiotic for a painful testis before a surgeon has looked",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Any doubt: a surgeon today. A hydrocele without pain can wait until 2 years.",
+  "weights": {"urine-symptoms": 0.6}
+ },
+ "genital-ulcer": {
+  "page": "genital-ulcer-approach",
+  "name": "Sores on the genitals (think of abuse)",
+  "short": "Genital sores",
+  "ask": [
+   "Painful small blisters: herpes. Painless sore or flat wet lumps: syphilis.",
+   "Sores in the mouth too?",
+   "Say it once, calmly: these can come from abuse. Who looks after the child?"
+  ],
+  "tests": [
+   {"test": "syphilis", "supports": "", "against": ""},
+   {"test": "hiv-rapid", "supports": "With consent", "against": ""}
+  ],
+  "exam": ["general", "vulva", "penis", "mouth-ears", "skin", "nodes"],
+  "look": [
+   {"sys": "repro", "text": "Look only; draw what you see"}
+  ],
+  "act": {
+   "text": "Genital sores or warts in a child: possible sexual abuse. Keep the child safe today, do not question again and again, tell the hospital's child protection team and refer",
+   "words": [
+    "genital sores",
+    "genital ulcer",
+    "genital ulcers",
+    "sores on genitals",
+    "genital warts",
+    "blisters on genitals",
+    "sexual abuse",
+    "abused",
+    "assault"
+   ]
+  },
+  "avoid": "Repeated questioning and repeated examination",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer to a hospital with child protection, with the tests done once and well.",
+  "weights": {"urine-symptoms": 0.3}
+ },
+ "muscle-spine": {
+  "page": "back-pain-child",
+  "name": "Muscle or posture pain",
+  "short": "Muscle or posture pain",
+  "ask": [
+   "After sport, a heavy bag, loads or long sitting?",
+   "Better at rest, sleeps through, plays again?",
+   "Under 5 years, at night, or getting worse? Then it is not this."
+  ],
+  "tests": [
+   {"test": "xray-spine", "supports": "Only with a red flag, or over 4 weeks", "against": "Not needed at first"}
+  ],
+  "exam": ["general", "back", "leg-nerves", "abdomen", "loin"],
+  "finds": [
+   ["spasm", 2],
+   ["bend-limited", 1],
+   ["wall-pain", 2]
+  ],
+  "look": [
+   {"sys": "msk", "text": "Bend forward to touch the toes; tap each vertebra; walk on heels and toes"}
+  ],
+  "often": "only the muscles are a little sore",
+  "avoid": "Bed rest; tight belts",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   }
+  ],
+  "weights": {"back-pain": 2.6}
+ },
+ "spondylolisthesis": {
+  "page": "back-pain-child",
+  "name": "Stress fracture of the low spine (spondylolysis), or a slipped vertebra",
+  "short": "Spondylolysis",
+  "ask": ["Football, gymnastics, dance, archery or heavy loads?", "Worse on bending back, better at rest?"],
+  "tests": [
+   {"test": "xray-spine", "supports": "A break in the arch, or a slip", "against": "Can be normal early: MRI"}
+  ],
+  "look": [
+   {"sys": "msk", "text": "Stand on one leg and bend back: pain; a step in the low spine"}
+  ],
+  "avoid": "Sport until the pain is gone, 6 to 12 weeks",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   }
+  ],
+  "weights": {"back-pain": 0.8}
+ },
+ "curved-spine": {
+  "page": "scoliosis",
+  "name": "Curved spine (scoliosis), or a round back",
+  "short": "Curved spine",
+  "ask": [
+   "One shoulder higher, clothes hang uneven?",
+   "Growing fast? Periods begun?",
+   "Painful, or a curve to the left? Look for a cause in the cord."
+  ],
+  "tests": [
+   {"test": "xray-spine", "supports": "Standing: measure the angle", "against": ""}
+  ],
+  "exam": ["general", "growth", "back", "leg-nerves", "skin"],
+  "finds": [
+   ["new-curve", 3],
+   ["waddling", 1]
+  ],
+  "look": [
+   {"sys": "msk", "text": "Bend forward with the feet together: a hump on one side; leg lengths"}
+  ],
+  "avoid": "Waiting through the growth spurt without a second measure",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Under 20°: X-ray again in 6 months. 20° or more and still growing: refer for a brace. Pain or odd reflexes: MRI.",
+  "weights": {"back-pain": 0.7}
+ },
+ "spinal-tb": {
+  "page": "potts-adult",
+  "ask": [
+   "Back pain for weeks, worse at night, evening fever?",
+   "Not growing, losing weight? TB at home?",
+   "Walks stiffly, holds the knees to pick something up?",
+   "Weak legs, wet again? Today."
+  ],
+  "finds": [
+   ["gibbus", 3],
+   ["one-vertebra", 3],
+   ["stiff-back", 2],
+   ["matted", 1],
+   ["both-weak", 2],
+   ["reflex-brisk", 2],
+   ["no-gain", 1]
+  ],
+  "exam": ["general", "growth", "back", "leg-nerves", "nodes", "chest"],
+  "act": {
+   "text": "Weeks of back pain with fever, weight loss or a hump: TB of the spine. X-ray and Xpert now, refer this week; weak legs: refer today",
+   "words": ["hump", "gibbus"],
+   "all": [
+    ["back pain", "backache", "pain in back"],
+    [
+     "night sweats",
+     "evening fever",
+     "tb contact",
+     "father has tb",
+     "mother has tb",
+     "weight loss",
+     "losing weight",
+     "lost weight",
+     "not gaining weight",
+     "poor weight gain",
+     "failure to thrive",
+     "not growing"
+    ]
+   ]
+  },
+  "sources": ["guide", "stg2024"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer: TB medicines for 12 months by weight, from the TB programme, and rest for the spine.",
+  "weights": {"back-pain": 1}
+ },
+ "spinal-infection": {
+  "page": "spondylodiscitis",
+  "name": "Infection of the spine (disc or bone)",
+  "short": "Spine infection",
+  "ask": [
+   "A small child who stops walking, sitting or bending, cries on nappy change?",
+   "Fever, even a low one? A boil or skin sore before?",
+   "Yaks, cattle or raw milk?"
+  ],
+  "finds": [
+   ["one-vertebra", 3],
+   ["stiff-back", 3],
+   ["no-stand", 2],
+   ["boils", 1],
+   ["toxic", 1]
+  ],
+  "exam": ["general", "back", "leg-nerves", "abdomen", "skin", "heart"],
+  "act": {
+   "text": "Fever and will not sit, stand or bend: infection of the spine until shown otherwise. Blood culture, CRP, first antibiotic, refer today",
+   "words": [],
+   "all": [
+    [
+     "fever",
+     "febrile",
+     "high temperature",
+     "fvr",
+     "temp",
+     "hot to touch",
+     "body hot",
+     "hot body",
+     "body is hot",
+     "pyrexia"
+    ],
+    [
+     "refuses to walk",
+     "refuses to sit",
+     "refuses to stand",
+     "not walking",
+     "will not walk",
+     "cannot sit",
+     "will not sit",
+     "stiff back",
+     "cannot bend",
+     "tender spine"
+    ]
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "severe",
+    "dose": {
+     "text": "50 mg/kg IV 6-hourly",
+     "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "dose", "roundTo": 25}
+    },
+    "note": "First dose, then refer.",
+    "link": "#/drug/cloxacillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+     }
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CEFTRIAXONE",
+    "formulation": "Ceftriaxone 250mg powder for injection vial",
+    "classes": ["cephalosporin"],
+    "role": "alternative",
+    "dose": {
+     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
+    },
+    "note": "Not in the same line as Ringer's lactate.",
+    "link": "#/drug/ceftriaxone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   }
+  ],
+  "weights": {"back-pain": 0.9}
+ },
+ "spinal-cancer": {
+  "page": "back-pain-child",
+  "name": "Tumour of the spine, cord or belly",
+  "short": "Tumour",
+  "ask": [
+   "Pain at night that wakes the child, getting worse for weeks?",
+   "Pale, bruises, tired, not eating?",
+   "Weak legs, unsteady, wet or soiled again?",
+   "Night pain that an anti-inflammatory takes away: a small bone tumour (osteoid osteoma)."
+  ],
+  "tests": [
+   {"test": "cbc", "supports": "Low counts, blasts", "against": ""},
+   {"test": "blood-film", "supports": "", "against": ""},
+   {"test": "xray-spine", "supports": "A vertebra eaten or flat", "against": ""},
+   {"test": "ultrasound-abdomen", "supports": "A mass", "against": ""}
+  ],
+  "exam": ["general", "back", "leg-nerves", "abdomen", "nodes", "skin"],
+  "finds": [
+   ["one-vertebra", 2],
+   ["legs-weak", 3],
+   ["big-mass", 2],
+   ["pallor", 2],
+   ["bruises", 2],
+   ["new-curve", 2],
+   ["all-nodes", 1],
+   ["liver-big", 1]
+  ],
+  "look": [
+   {"sys": "msk", "text": "Tap the spine; legs, reflexes; feel the belly for a mass"}
+  ],
+  "avoid": "Steroids before a diagnosis, and weeks of painkillers",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Blood count and film today, X-ray, ultrasound of the belly; refer for MRI this week.",
+  "weights": {"back-pain": 0.7}
+ },
+ "cauda-equina": {
+  "page": "back-pain-child",
+  "name": "Pressed spinal cord",
+  "short": "Pressed cord",
+  "ask": [
+   "Legs weak, unsteady, or numb?",
+   "Cannot pass urine, or wet and soiled again?",
+   "How fast? Hours or days: today."
+  ],
+  "act": {
+   "text": "Back pain with weak legs, or wet and soiled again: the cord is pressed. MRI today, bladder scan, refer now",
+   "words": [],
+   "all": [
+    ["back pain", "backache", "pain in back"],
+    [
+     "weak legs",
+     "leg weakness",
+     "weakness of legs",
+     "weakness of both legs",
+     "cannot walk",
+     "unable to walk",
+     "not walking",
+     "numb legs",
+     "numbness",
+     "leaking urine",
+     "passing urine without knowing",
+     "bed wetting",
+     "soiling",
+     "not passing urine"
+    ]
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer now. Steroid only on the advice of the hospital.",
+  "weights": {"back-pain": 0.4}
+ },
+ "spinal-injury": {
+  "page": "trauma-child",
+  "name": "Injury of the spine",
+  "short": "Spine injury",
+  "ask": [
+   "Height of the fall, vehicle, landed on the head or bottom?",
+   "Weak, numb or tingling, even for a moment?",
+   "Neck pain?"
+  ],
+  "act": {
+   "text": "Possible spine injury: keep the spine still (log roll, collar if the neck may be hurt), pain relief, X-ray, look for other injuries, refer",
+   "words": [
+    "fell from",
+    "fall from",
+    "fallen from",
+    "from a tree",
+    "from tree",
+    "from a roof",
+    "from a cliff",
+    "from height",
+    "from a height",
+    "rta",
+    "rtc",
+    "road traffic accident",
+    "road accident",
+    "vehicle accident",
+    "car accident",
+    "bike accident",
+    "motorbike accident",
+    "accident",
+    "landslide",
+    "crushed",
+    "rock fall",
+    "hit by a vehicle",
+    "rolled over"
+   ],
+   "only": {
+    "complaints": ["back-pain"]
+   }
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "weights": {"back-pain": 0.5}
+ },
+ "axial-spondyloarthritis": {
+  "page": "jia-child",
+  "name": "Arthritis with a stiff back",
+  "short": "Arthritis of the back",
+  "ask": [
+   "Over 6 years, stiff in the morning, better on moving?",
+   "Sore heels or knees, red eye, bowel disease, a relative?"
+  ],
+  "finds": [
+   ["si-tender", 3],
+   ["bend-limited", 2],
+   ["uveitis", 2],
+   ["heel-tender", 1]
+  ],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   }
+  ],
+  "weights": {"back-pain": 0.3}
+ },
+ "chronic-pain": {
+  "page": "acute-pain-child",
+  "name": "Pain without a disease (functional pain)",
+  "short": "Functional pain",
+  "ask": ["Pain in many places for over 3 months, tests normal?", "Sleep, school missed, bullying, worry?"],
+  "avoid": "More tests, and injections",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Explain, back to school and sport step by step, sleep; see again in 4 weeks.",
+  "weights": {"back-pain": 0.4}
+ },
+ "transient-synovitis": {
+  "page": "limping-child",
+  "name": "Irritable hip after a cold (transient synovitis)",
+  "short": "Irritable hip",
+  "ask": [
+   "3 to 10 years, limps for a day or two, had a cold a week or two ago?",
+   "No fever, walks a few steps, eats and plays?",
+   "Fever, will not stand at all? Then it is a septic hip until shown otherwise."
+  ],
+  "tests": [
+   {"test": "cbc", "supports": "High white cells point to a septic joint", "against": "Normal"},
+   {"test": "crp", "supports": "Over 20 points to a septic joint", "against": "Low"},
+   {"test": "ultrasound-abdomen", "supports": "Ultrasound of the hip: some fluid on one side", "against": ""}
+  ],
+  "exam": ["general", "gait", "msk", "joint", "mouth-ears"],
+  "finds": [
+   ["limp", 2],
+   ["hip-in", 2],
+   ["moves-pain", 1]
+  ],
+  "look": [
+   {"sys": "msk", "text": "Roll the leg gently: the hip turns in less, but it does move"}
+  ],
+  "avoid": "Sending home a child with a fever who will not stand",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"joint-pain": 1.8}
+ },
+ "perthes": {
+  "page": "hip-child",
+  "name": "Perthes disease of the hip",
+  "short": "Perthes",
+  "ask": [
+   "4 to 9 years, more often a boy, limps for weeks, little pain?",
+   "Pain in the knee with a normal knee? Examine the hip."
+  ],
+  "tests": [
+   {
+    "test": "xray-joint",
+    "supports": "Both hips, front and frog view: flat dense head",
+    "against": "Can be normal early"
+   }
+  ],
+  "exam": ["general", "gait", "msk", "joint"],
+  "finds": [
+   ["limp", 3],
+   ["hip-in", 3],
+   ["wasted-muscle", 2]
+  ],
+  "look": [
+   {"sys": "msk", "text": "Hip opens and turns in less; thinner thigh"}
+  ],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "X-ray both hips; no running or jumping; refer to the bone surgeon this week.",
+  "weights": {"joint-pain": 0.8}
+ },
+ "slipped-hip": {
+  "page": "hip-child",
+  "ask": [
+   "Over 9 years, heavy or growing fast, limp, pain in the groin, thigh or knee?",
+   "Foot turned out?",
+   "Can the child still put weight on it?"
+  ],
+  "act": {
+   "text": "Over 9 years with a limp: possible slipped hip. No more steps, X-ray both hips, refer today",
+   "words": ["scfe", "sufe", "slipped epiphysis"],
+   "all": [
+    [
+     "limp",
+     "limping",
+     "limps",
+     "refuses to walk",
+     "not walking",
+     "will not walk",
+     "refuses to stand",
+     "cannot walk",
+     "unable to walk",
+     "not bearing weight",
+     "unable to bear weight",
+     "cannot bear weight",
+     "foot turned out",
+     "leg turned out"
+    ],
+    ["hip", "hip pain", "groin", "groin pain", "thigh", "thigh pain", "knee pain", "knee", "obese", "overweight"]
+   ],
+   "fromAge": 9,
+   "unless": [
+    "fever",
+    "febrile",
+    "high temperature",
+    "fvr",
+    "temp",
+    "hot to touch",
+    "body hot",
+    "hot body",
+    "body is hot",
+    "pyrexia",
+    "fall",
+    "fell",
+    "injury",
+    "accident"
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "No more steps, wheelchair, X-ray both hips, refer today.",
+  "weights": {"joint-pain": 0.6}
+ },
+ "limb-fracture": {
+  "page": "fractures-child",
+  "name": "Broken bone",
+  "short": "Broken bone",
+  "ask": [
+   "What happened, who saw it? Does the story fit?",
+   "1 to 3 years: a small twist can break the shin, and the first X-ray can be normal.",
+   "Under 1 year, or not yet walking: think of harm."
+  ],
+  "tests": [
+   {
+    "test": "xray-joint",
+    "supports": "Two views, with the joint above and below",
+    "against": "A small child's break may show only after 10 days"
+   }
+  ],
+  "look": [
+   {"sys": "msk", "text": "Look, feel, pulse and touch beyond it; compare the other side"}
+  ],
+  "act": {
+   "text": "Bent limb, bone through the skin, or cold, pale or numb beyond it: pain relief, splint, wet clean dressing, no food, refer now",
+   "words": [
+    "bent",
+    "deformed",
+    "deformity",
+    "bone through skin",
+    "open fracture",
+    "cold hand",
+    "cold foot",
+    "numb hand",
+    "numb foot",
+    "pale hand"
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Splint, raise, X-ray; plaster for 3 to 6 weeks by the bone.",
+  "weights": {"joint-pain": 1.4}
+ },
+ "sprain": {
+  "page": "fractures-child",
+  "name": "Sprain or bruise",
+  "short": "Sprain or bruise",
+  "ask": [
+   "Twisted while playing? Walks on it?",
+   "In children the bone breaks before the ligament: press the bone ends."
+  ],
+  "avoid": "Massage and tight bandages",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   }
+  ],
+  "weights": {"joint-pain": 0.7}
+ },
+ "growing-pains": {
+  "page": "leg-pain-child",
+  "name": "Growing pains",
+  "short": "Growing pains",
+  "ask": [
+   "3 to 12 years, both legs, evening or night, gone by the morning?",
+   "Rubbing helps? Runs and plays the next day?",
+   "One leg only, a limp, or pain by day? Then it is not this."
+  ],
+  "tests": [],
+  "exam": ["general", "msk", "gait", "growth"],
+  "finds": [
+   ["well-moves", 2]
+  ],
+  "look": [
+   {"sys": "msk", "text": "Everything normal: joints, bones, walk"}
+  ],
+  "often": "the examination is always normal",
+  "avoid": "This name when anything is abnormal",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Explain, rub, stretch the calves and thighs before bed.",
+  "weights": {"joint-pain": 1.2}
+ },
+ "kneecap-pain": {
+  "page": "osgood-schlatter",
+  "name": "Sore bump below the knee (Osgood-Schlatter), or behind the kneecap",
+  "short": "Knee, from sport",
+  "ask": [
+   "10 years or more, runs and jumps, a sore bump below the kneecap?",
+   "Night pain or a limp? X-ray, and examine the hip."
+  ],
+  "finds": [
+   ["kneecap", 2],
+   ["shin-lump", 1]
+  ],
+  "look": [
+   {"sys": "msk", "text": "Press the bump below the kneecap; then turn the hip"}
+  ],
+  "avoid": "Injections and plaster",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Less running and jumping, not none; ice, stretch the thigh. Settles in 12 to 24 months.",
+  "weights": {"joint-pain": 1}
+ },
+ "heel-pain": {
+  "page": "sever-disease",
+  "name": "Sore heel in a growing child (Sever)",
+  "short": "Sever heel",
+  "ask": ["8 to 14 years, football or running, both heels?"],
+  "finds": [
+   ["heel-tender", 3]
+  ],
+  "exam": ["general", "joint", "msk", "skin"],
+  "look": [
+   {"sys": "msk", "text": "Squeeze the heel from both sides"}
+  ],
+  "tests": [],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Soft heel pad, stretch the calf, less running for some weeks.",
+  "weights": {"joint-pain": 0.8}
+ },
+ "viral-arthritis": {
+  "page": "chikungunya",
+  "name": "Sore joints with a virus",
+  "short": "Viral joints",
+  "ask": [
+   "Fever or a rash in the last 2 weeks?",
+   "South or India, mosquito bites, others ill?",
+   "Gone within 6 weeks? Longer is not viral."
+  ],
+  "avoid": "Ibuprofen until dengue is excluded; aspirin",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"joint-pain": 1.2}
+ },
+ "haemarthrosis": {
+  "page": "haemophilia-vwd",
+  "ask": ["A boy, tight swelling after a small knock?", "Bleeds long from cuts, big bruises, an uncle the same?"],
+  "act": {
+   "text": "Possible bleeding into the joint: no needle and no injection, clotting tests, ring the haematologist now",
+   "words": ["haemophilia", "hemophilia", "factor viii", "factor ix", "bleeding disorder", "von willebrand"],
+   "all": [
+    ["warfarin", "blood thinner", "anticoagulant", "rivaroxaban", "apixaban", "heparin"],
+    ["swollen", "swelling", "effusion"]
+   ],
+   "only": {
+    "complaints": ["joint-pain"]
+   }
+  },
+  "avoid": "Ibuprofen, aspirin, injections into the muscle and a needle in the joint",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Clotting factor first, then tests: ring the haematologist. Rest, ice, splint.",
+  "weights": {"joint-pain": 0.5}
+ },
+ "joint-tb": {
+  "page": "tb-child",
+  "ask": ["One joint swollen for weeks, often hip or knee, not very hot?", "TB at home, no weight gain?"],
+  "sources": ["guide", "stg2024"],
+  "treatment": [],
+  "noFirstLineVerdict": "X-ray, chest X-ray, Xpert on fluid; refer.",
+  "weights": {"joint-pain": 0.5}
+ },
+ "bone-tumour": {
+  "page": "bone-tumours",
+  "name": "Bone tumour",
+  "short": "Bone tumour",
+  "ask": ["Over 8 years, pain at night getting worse, a hard lump near the knee or shoulder?"],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "X-ray today; if it looks odd, refer this week, without a biopsy here.",
+  "weights": {"joint-pain": 0.4}
+ },
+ "osteomalacia": {
+  "page": "rickets-child",
+  "name": "Rickets",
+  "short": "Rickets",
+  "ask": [
+   "Bowed legs, thick wrists, late to walk?",
+   "Kept indoors, only breast milk without vitamin D, little milk or egg?",
+   "Fits or cramps? Low calcium."
+  ],
+  "tests": [
+   {"test": "calcium", "supports": "Low, with a high alkaline phosphatase", "against": ""},
+   {"test": "xray-joint", "supports": "Wrist: wide, cupped ends", "against": ""}
+  ],
+  "finds": [
+   ["waddling", 3],
+   ["ribs-spine", 2],
+   ["short", 2],
+   ["proximal", 1]
+  ],
+  "exam": ["general", "growth", "msk", "gait"],
+  "look": [
+   {"sys": "msk", "text": "Wrists, ribs, legs, soft skull in a baby"}
+  ],
+  "sources": ["guide", "stg2024"],
+  "treatment": [],
+  "noFirstLineVerdict": "Sun on the skin, egg, fish and milk; refer for vitamin D by age for 12 weeks: the dose needed is not on the national list.",
+  "weights": {"joint-pain": 0.7}
+ },
+ "lupus": {
+  "page": "jia-child",
+  "ask": [
+   "Over 9 years, girl, sore joints with a rash of the cheeks, mouth ulcers, hair loss?",
+   "Foamy urine, tired, fever?"
+  ],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Urine, blood count, ANA; refer.",
+  "weights": {"joint-pain": 0.2}
+ },
+ "reactive-arthritis": {
+  "page": "jia-child",
+  "name": "Sore joint after loose stools (reactive arthritis)",
+  "short": "Reactive arthritis",
+  "ask": ["Loose stools or a sore throat 1 to 4 weeks before?", "Red eyes?"],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   }
+  ],
+  "weights": {"joint-pain": 0.4}
+ },
+ "pulled-elbow": {
+  "page": "pulled-elbow",
+  "name": "Pulled elbow",
+  "short": "Pulled elbow",
+  "ask": ["1 to 4 years, lifted or pulled by the hand, then stopped using the arm?", "A fall? Then X-ray first."],
+  "tests": [
+   {
+    "test": "xray-joint",
+    "supports": "Only after a fall, or with swelling",
+    "against": "Not needed with a clear story"
+   }
+  ],
+  "exam": ["general", "joint", "limb"],
+  "finds": [
+   ["still-bends", 1]
+  ],
+  "look": [
+   {"sys": "msk", "text": "Arm hangs a little bent, palm down; no swelling, no sore bone"}
+  ],
+  "avoid": "The manoeuvre with a swollen elbow or after a fall",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Hold the elbow and turn the palm fully down: a click, and the child uses the arm within 10 to 15 minutes. If not: X-ray.",
+  "weights": {"joint-pain": 1}
  }
 });

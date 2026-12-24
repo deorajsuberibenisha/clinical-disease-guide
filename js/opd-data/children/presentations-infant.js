@@ -2471,5 +2471,1271 @@ OPD_DATA.add("infantPresentations", {
     {"id": "hirschsprung", "weight": 0.5}
    ]
   }
+ },
+ "urine-symptoms": {
+  "title": "Urine problems",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "uti",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Yellow for long, not gaining",
+      "keywords": [
+       "jaundice",
+       "jaundiced",
+       "yellow",
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing"
+      ]
+     },
+     {
+      "text": "Smelly or cloudy urine",
+      "keywords": ["smelly urine", "cloudy urine", "foul smelling urine"]
+     }
+    ]
+   },
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, or stopped",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     },
+     {
+      "text": "Fever, or cold to touch",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "cold body"
+      ]
+     },
+     {
+      "text": "Drowsy, floppy",
+      "keywords": ["drowsy", "floppy", "lethargic", "less active", "moves less"]
+     }
+    ]
+   },
+   {
+    "id": "urethral-valves",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Weak stream or dribbling",
+      "keywords": [
+       "weak stream",
+       "poor stream",
+       "dribbling",
+       "dribbles",
+       "dribbling of urine",
+       "strains to pass urine",
+       "straining to pass urine",
+       "thin stream"
+      ]
+     },
+     {
+      "text": "Swollen belly, vomiting",
+      "keywords": ["swollen belly", "distended", "vomiting", "swelling of abdomen"]
+     }
+    ],
+    "who": "m",
+    "said": [
+     {
+      "words": [
+       "weak stream",
+       "poor stream",
+       "dribbling",
+       "dribbles",
+       "dribbling of urine",
+       "strains to pass urine",
+       "straining to pass urine",
+       "thin stream"
+      ],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "dry-baby",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Few wet nappies",
+      "keywords": ["few wet nappies", "less urine", "little urine", "not passing urine", "no urine", "dark urine"]
+     },
+     {
+      "text": "Not gaining, or poor milk",
+      "keywords": [
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing",
+       "less milk",
+       "poor milk",
+       "little milk",
+       "weight loss",
+       "not enough milk"
+      ]
+     },
+     {
+      "text": "First weeks",
+      "keywords": ["first baby", "day 3", "day 4", "day 5"]
+     }
+    ],
+    "people": [
+     {"toM": 0.5, "add": 0.5}
+    ]
+   },
+   {
+    "id": "urate-stain",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pink or orange stain",
+      "keywords": [
+       "pink stain",
+       "orange stain",
+       "pink urine",
+       "red stain",
+       "brick",
+       "orange urine",
+       "pink",
+       "red spot in nappy",
+       "red nappy"
+      ]
+     }
+    ],
+    "people": [
+     {"toM": 0.4, "add": 0.8}
+    ],
+    "said": [
+     {
+      "words": ["pink stain", "orange stain", "pink urine", "red stain", "orange urine"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "gastroenteritis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Loose stools or vomiting",
+      "keywords": ["loose stool", "loose stools", "watery", "vomiting"]
+     }
+    ]
+   },
+   {
+    "id": "testicular-torsion",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Hard, dark or swollen scrotum",
+      "keywords": [
+       "scrotal swelling",
+       "swollen scrotum",
+       "swelling of scrotum",
+       "testicular pain",
+       "testis pain",
+       "scrotal pain",
+       "pain in testis",
+       "swollen testis",
+       "dark scrotum",
+       "black scrotum",
+       "hard testis"
+      ]
+     }
+    ],
+    "who": "m",
+    "said": [
+     {
+      "words": [
+       "scrotal swelling",
+       "swollen scrotum",
+       "swelling of scrotum",
+       "testicular pain",
+       "testis pain",
+       "scrotal pain",
+       "pain in testis",
+       "swollen testis",
+       "dark scrotum",
+       "black scrotum"
+      ],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "stuck-hernia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Lump in the groin",
+      "keywords": ["groin lump", "lump in groin", "groin swelling", "inguinal swelling", "hernia", "scrotal swelling"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["groin lump", "lump in groin", "groin swelling", "inguinal swelling", "hernia"],
+      "add": 2
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "sepsis",
+    "ddx": "newborn-sepsis",
+    "text": "Serious infection: a urine infection at this age is an infection of the blood"
+   },
+   {
+    "id": "valves",
+    "ddx": "urethral-valves",
+    "who": "m",
+    "text": "Valves: a boy with a weak stream or a full bladder"
+   },
+   {
+    "id": "dry",
+    "ddx": "dry-baby",
+    "text": "Dry baby: no wet nappy for 12 hours, over 10% lighter than at birth"
+   }
+  ],
+  "course": [
+   {"from": 0, "text": "the first urine comes within 24 hours, later 6 or more wet nappies a day"}
+  ],
+  "do": [
+   {"text": "Weigh against the birth weight; count wet nappies", "lead": true},
+   {"text": "Temperature, soft spot, watch a feed", "lead": true},
+   {"text": "Feel the bladder and kidneys; see him pass urine", "lead": true},
+   {"text": "Clean-catch or catheter urine"}
+  ],
+  "avoid": "Water, sugar water and a urine bag for culture",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "Any one IMNCI danger sign means first injections and referral today.",
+     "Pink powder in the nappy of a well baby in the first week is urate, not blood.",
+     "A little mucus or blood from the vagina in the first 2 weeks is from the mother's hormones and stops."
+    ],
+    "sources": ["imnci2025", "guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: an opening of the urethra in the wrong place (no circumcision, refer), swollen labia or a large clitoris (adrenal glands: check salts), a hydrocele, blood from a bleeding disorder or no vitamin K.",
+  "moreWords": [
+   "pink stain",
+   "orange stain",
+   "red stain in nappy",
+   "pink urine",
+   "weak stream",
+   "dribbling of urine",
+   "no wet nappy",
+   "few wet nappies",
+   "not passed urine",
+   "scrotal swelling"
+  ],
+  "extraExam": ["general", "growth", "hydration", "fontanelle", "abdomen", "penis", "testes", "hernia-scars", "back"],
+  "siteDdx": {
+   "burn": [
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "uti", "weight": 1.8},
+    {"id": "urethral-valves", "weight": 1.1},
+    {"id": "dry-baby", "weight": 1.2},
+    {"id": "urate-stain", "weight": 0.8},
+    {"id": "gastroenteritis", "weight": 0.5},
+    {"id": "testicular-torsion", "weight": 0.4},
+    {"id": "stuck-hernia", "weight": 0.4}
+   ],
+   "freq": [
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "uti", "weight": 1.8},
+    {"id": "urethral-valves", "weight": 1.1},
+    {"id": "dry-baby", "weight": 1.2},
+    {"id": "urate-stain", "weight": 0.8},
+    {"id": "gastroenteritis", "weight": 0.5},
+    {"id": "testicular-torsion", "weight": 0.4},
+    {"id": "stuck-hernia", "weight": 0.4}
+   ],
+   "lots": [
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "uti", "weight": 1.8},
+    {"id": "urethral-valves", "weight": 1.1},
+    {"id": "dry-baby", "weight": 1.2},
+    {"id": "urate-stain", "weight": 0.8},
+    {"id": "gastroenteritis", "weight": 0.5},
+    {"id": "testicular-torsion", "weight": 0.4},
+    {"id": "stuck-hernia", "weight": 0.4}
+   ],
+   "blood": [
+    {"id": "urate-stain", "weight": 1.8},
+    {"id": "uti", "weight": 1.8},
+    {"id": "newborn-sepsis", "weight": 1.5},
+    {"id": "dry-baby", "weight": 0.8}
+   ],
+   "dark": [
+    {"id": "dry-baby", "weight": 1.8},
+    {"id": "uti", "weight": 1.5},
+    {"id": "newborn-sepsis", "weight": 1.5},
+    {"id": "urate-stain", "weight": 0.8},
+    {"id": "gastroenteritis", "weight": 0.6}
+   ],
+   "flow": [
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "uti", "weight": 1.8},
+    {"id": "urethral-valves", "weight": 1.1},
+    {"id": "dry-baby", "weight": 1.2},
+    {"id": "urate-stain", "weight": 0.8},
+    {"id": "gastroenteritis", "weight": 0.5},
+    {"id": "testicular-torsion", "weight": 0.4},
+    {"id": "stuck-hernia", "weight": 0.4}
+   ],
+   "little": [
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "uti", "weight": 1.8},
+    {"id": "urethral-valves", "weight": 1.1},
+    {"id": "dry-baby", "weight": 1.2},
+    {"id": "urate-stain", "weight": 0.8},
+    {"id": "gastroenteritis", "weight": 0.5},
+    {"id": "testicular-torsion", "weight": 0.4},
+    {"id": "stuck-hernia", "weight": 0.4}
+   ],
+   "discharge": [
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "uti", "weight": 1.8},
+    {"id": "urethral-valves", "weight": 1.1},
+    {"id": "dry-baby", "weight": 1.2},
+    {"id": "urate-stain", "weight": 0.8},
+    {"id": "gastroenteritis", "weight": 0.5},
+    {"id": "testicular-torsion", "weight": 0.4},
+    {"id": "stuck-hernia", "weight": 0.4}
+   ],
+   "sore": [
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "uti", "weight": 1.8},
+    {"id": "urethral-valves", "weight": 1.1},
+    {"id": "dry-baby", "weight": 1.2},
+    {"id": "urate-stain", "weight": 0.8},
+    {"id": "gastroenteritis", "weight": 0.5},
+    {"id": "testicular-torsion", "weight": 0.4},
+    {"id": "stuck-hernia", "weight": 0.4}
+   ],
+   "itch": [
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "uti", "weight": 1.8},
+    {"id": "urethral-valves", "weight": 1.1},
+    {"id": "dry-baby", "weight": 1.2},
+    {"id": "urate-stain", "weight": 0.8},
+    {"id": "gastroenteritis", "weight": 0.5},
+    {"id": "testicular-torsion", "weight": 0.4},
+    {"id": "stuck-hernia", "weight": 0.4}
+   ],
+   "testis": [
+    {"id": "testicular-torsion", "weight": 2.6},
+    {"id": "stuck-hernia", "weight": 2.2},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.5}
+   ],
+   "burn-freq": [
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "uti", "weight": 1.8},
+    {"id": "urethral-valves", "weight": 1.1},
+    {"id": "dry-baby", "weight": 1.2},
+    {"id": "urate-stain", "weight": 0.8},
+    {"id": "gastroenteritis", "weight": 0.5},
+    {"id": "testicular-torsion", "weight": 0.4},
+    {"id": "stuck-hernia", "weight": 0.4}
+   ],
+   "burn-blood": [
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "uti", "weight": 1.8},
+    {"id": "urethral-valves", "weight": 1.1},
+    {"id": "dry-baby", "weight": 1.2},
+    {"id": "urate-stain", "weight": 0.8},
+    {"id": "gastroenteritis", "weight": 0.5},
+    {"id": "testicular-torsion", "weight": 0.4},
+    {"id": "stuck-hernia", "weight": 0.4}
+   ],
+   "burn-discharge": [
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "uti", "weight": 1.8},
+    {"id": "urethral-valves", "weight": 1.1},
+    {"id": "dry-baby", "weight": 1.2},
+    {"id": "urate-stain", "weight": 0.8},
+    {"id": "gastroenteritis", "weight": 0.5},
+    {"id": "testicular-torsion", "weight": 0.4},
+    {"id": "stuck-hernia", "weight": 0.4}
+   ]
+  }
+ },
+ "back-pain": {
+  "title": "Lump, dimple or hair on the back",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "spina-bifida",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sac or swelling in the middle",
+      "keywords": [
+       "swelling on back",
+       "lump on back",
+       "swelling on the back",
+       "lump on the back",
+       "swelling over back",
+       "cyst on back",
+       "sac on back",
+       "spina bifida",
+       "meningocele"
+      ]
+     },
+     {
+      "text": "Hair, red mark or fat lump",
+      "keywords": ["tuft of hair", "hair on back", "hairy patch", "red mark", "birthmark", "fatty lump"]
+     },
+     {
+      "text": "Weak legs, or dribbles urine",
+      "keywords": ["weak legs", "not moving legs", "dribbling", "dribbles"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "swelling on back",
+       "lump on back",
+       "swelling on the back",
+       "lump on the back",
+       "swelling over back",
+       "cyst on back",
+       "sac on back",
+       "spina bifida",
+       "meningocele",
+       "tuft of hair",
+       "hair on back",
+       "hairy patch"
+      ],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "simple-dimple",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Small hole above the anus",
+      "keywords": ["dimple", "small hole", "pit", "sacral dimple", "hole on back"]
+     },
+     {
+      "text": "Well, moves both legs",
+      "keywords": ["active", "moves legs", "feeding well", "well baby"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["dimple", "small hole", "sacral dimple", "pit"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "newborn-local-infection",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Red, hot, or pus",
+      "keywords": ["red", "pus", "hot", "boil", "abscess", "redness"]
+     }
+    ]
+   },
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, or stopped",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     },
+     {
+      "text": "Fever, or cold to touch",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall, or a bruise",
+      "keywords": ["fall", "fell", "bruise", "bruises", "dropped"]
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "spine",
+    "ddx": "spina-bifida",
+    "text": "Open spine: a sac, a leak, weak legs; cover it and refer today"
+   },
+   {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, moves less"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "text": "a blue-grey flat mark over the bottom is normal: write it down, so that nobody takes it for a bruise"
+   }
+  ],
+  "do": [
+   {"text": "Look along the middle line from neck to anus", "lead": true},
+   {"text": "Watch both legs move; look at the anus and the stream of urine", "lead": true},
+   {"text": "Head size on the chart", "lead": true}
+  ],
+  "avoid": "A needle or a probe into any lump or hole on the back",
+  "approach": [
+   {
+    "title": "Which dimple needs a scan?",
+    "points": [
+     "Over 2.5 cm from the anus, over 5 mm wide, or no floor seen",
+     "More than one, or with hair, a red mark, a tail or a lump",
+     "Weak legs or a weak stream"
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: a teratoma at the tailbone, a haemangioma, a broken collar bone or arm from birth, and fat necrosis (a hard lump under the skin in the first weeks).",
+  "moreWords": [
+   "swelling on back",
+   "lump on back",
+   "swelling on the back",
+   "lump on the back",
+   "swelling over back",
+   "cyst on back",
+   "sac on back",
+   "spina bifida",
+   "meningocele",
+   "dimple",
+   "sacral dimple",
+   "hole on back",
+   "tuft of hair",
+   "hair on back",
+   "hairy patch on back"
+  ],
+  "extraExam": ["general", "back", "motor", "fontanelle", "rectal", "skin"],
+  "siteDdx": {
+   "low": [
+    {"id": "spina-bifida", "weight": 2.2},
+    {"id": "simple-dimple", "weight": 1.6},
+    {"id": "newborn-local-infection", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "injury-abuse", "weight": 0.5}
+   ],
+   "leg": [
+    {"id": "spina-bifida", "weight": 2.2},
+    {"id": "simple-dimple", "weight": 1.6},
+    {"id": "newborn-local-infection", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "injury-abuse", "weight": 0.5}
+   ],
+   "upper": [
+    {"id": "spina-bifida", "weight": 2.2},
+    {"id": "simple-dimple", "weight": 1.6},
+    {"id": "newborn-local-infection", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "injury-abuse", "weight": 0.5}
+   ],
+   "tail": [
+    {"id": "spina-bifida", "weight": 2.2},
+    {"id": "simple-dimple", "weight": 1.6},
+    {"id": "newborn-local-infection", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "injury-abuse", "weight": 0.5}
+   ],
+   "injury": [
+    {"id": "spina-bifida", "weight": 2.2},
+    {"id": "simple-dimple", "weight": 1.6},
+    {"id": "newborn-local-infection", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "injury-abuse", "weight": 0.5}
+   ]
+  }
+ },
+ "joint-pain": {
+  "title": "Does not move a limb, or a swollen joint",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "septic-arthritis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Cries when it is moved, nappy change hurts",
+      "keywords": [
+       "not moving arm",
+       "not moving leg",
+       "not moving hand",
+       "not moving limb",
+       "does not move arm",
+       "does not move leg",
+       "not using arm",
+       "not using hand",
+       "refuses to move arm",
+       "not moving right arm",
+       "not moving left arm",
+       "not moving right leg",
+       "not moving left leg",
+       "cries on moving",
+       "cries when moved",
+       "cries on touching",
+       "pain on moving",
+       "cannot move",
+       "nappy change",
+       "crying on nappy change"
+      ]
+     },
+     {
+      "text": "Fever, or feeds less",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     },
+     {
+      "text": "Swollen or red",
+      "keywords": ["swollen", "swelling", "red", "hot"]
+     }
+    ]
+   },
+   {
+    "id": "limb-fracture",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Hard birth, breech, big baby",
+      "keywords": [
+       "difficult delivery",
+       "hard birth",
+       "breech",
+       "shoulder dystocia",
+       "big baby",
+       "forceps",
+       "vacuum",
+       "instrumental"
+      ]
+     },
+     {
+      "text": "Swollen or a lump on the collar bone",
+      "keywords": ["swollen", "swelling", "lump on collar bone", "clavicle", "collar bone"]
+     }
+    ],
+    "people": [
+     {"toM": 0.5, "add": 0.4}
+    ]
+   },
+   {
+    "id": "birth-nerve",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Still and turned in since birth",
+      "keywords": [
+       "since birth",
+       "from birth",
+       "after birth",
+       "not moving arm since birth",
+       "not moving arm from birth",
+       "not moving hand since birth",
+       "not moving hand from birth",
+       "not moving leg since birth",
+       "not moving leg from birth",
+       "not moving limb since birth",
+       "not moving limb from birth",
+       "not moving right arm since birth",
+       "not moving right arm from birth",
+       "not moving left arm since birth",
+       "not moving left arm from birth",
+       "not moving right leg since birth",
+       "not moving right leg from birth",
+       "not moving left leg since birth",
+       "not moving left leg from birth",
+       "not moving one arm since birth",
+       "not moving one arm from birth",
+       "not using arm since birth",
+       "not using arm from birth",
+       "not using hand since birth",
+       "not using hand from birth",
+       "not using leg since birth",
+       "not using leg from birth",
+       "not using limb since birth",
+       "not using limb from birth",
+       "not using right arm since birth",
+       "not using right arm from birth",
+       "not using left arm since birth",
+       "not using left arm from birth",
+       "not using right leg since birth",
+       "not using right leg from birth",
+       "not using left leg since birth",
+       "not using left leg from birth",
+       "not using one arm since birth",
+       "not using one arm from birth"
+      ]
+     },
+     {
+      "text": "Hard birth, stuck shoulders",
+      "keywords": ["difficult delivery", "hard birth", "shoulder dystocia", "big baby", "forceps", "vacuum", "breech"]
+     },
+     {
+      "text": "No pain",
+      "keywords": ["no pain", "not crying", "feeding well", "active"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "since birth",
+       "from birth",
+       "after birth",
+       "not moving arm since birth",
+       "not moving arm from birth",
+       "not moving hand since birth",
+       "not moving hand from birth",
+       "not moving leg since birth",
+       "not moving leg from birth",
+       "not moving limb since birth",
+       "not moving limb from birth",
+       "not moving right arm since birth",
+       "not moving right arm from birth",
+       "not moving left arm since birth",
+       "not moving left arm from birth",
+       "not moving right leg since birth",
+       "not moving right leg from birth",
+       "not moving left leg since birth",
+       "not moving left leg from birth",
+       "not moving one arm since birth",
+       "not moving one arm from birth",
+       "not using arm since birth",
+       "not using arm from birth",
+       "not using hand since birth",
+       "not using hand from birth",
+       "not using leg since birth",
+       "not using leg from birth",
+       "not using limb since birth",
+       "not using limb from birth",
+       "not using right arm since birth",
+       "not using right arm from birth",
+       "not using left arm since birth",
+       "not using left arm from birth",
+       "not using right leg since birth",
+       "not using right leg from birth",
+       "not using left leg since birth",
+       "not using left leg from birth",
+       "not using one arm since birth",
+       "not using one arm from birth",
+       "shoulder dystocia"
+      ],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall, a bruise or no story",
+      "keywords": ["fall", "fell", "dropped", "bruise", "bruises", "no history", "unknown"]
+     }
+    ]
+   },
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, or stopped",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     },
+     {
+      "text": "Fever, or cold to touch",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "cold body"
+      ]
+     },
+     {
+      "text": "Moves less, floppy",
+      "keywords": ["floppy", "drowsy", "lethargic", "less active", "moves less"]
+     }
+    ]
+   },
+   {
+    "id": "hip-dysplasia",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "One leg shorter, uneven folds, a click",
+      "keywords": ["click", "clunk", "uneven folds", "one leg short", "leg shorter", "hip does not open", "asymmetrical folds"]
+     },
+     {
+      "text": "Breech, or a relative",
+      "keywords": ["breech", "family history"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["click", "clunk", "uneven folds", "one leg short", "leg shorter", "asymmetrical folds"],
+      "add": 2.5
+     }
+    ]
+   },
+   {
+    "id": "congenital-syphilis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Mother's test positive or not done",
+      "keywords": ["vdrl", "syphilis", "tpha", "mother positive"]
+     },
+     {
+      "text": "Snuffles, rash on palms and soles",
+      "keywords": ["snuffles", "rash on palms", "rash on palms and soles", "peeling"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["vdrl", "syphilis", "tpha"],
+      "add": 2
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "septic",
+    "ddx": "septic-arthritis",
+    "text": "Septic joint: the limb lies still, cries on a nappy change; often no fever"
+   },
+   {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, moves less"},
+   {"id": "abuse", "ddx": "injury-abuse", "text": "Harm: a break or bruise without a clear story"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "text": "still since birth points to a nerve or a break; still after days of moving points to infection"
+   }
+  ],
+  "do": [
+   {"text": "Undress; watch all four limbs move; startle gently", "lead": true},
+   {"text": "Feel the collar bones, arms, thighs and each joint", "lead": true},
+   {"text": "Open both hips", "lead": true},
+   {"text": "Temperature, a feed, breaths for a full minute"}
+  ],
+  "avoid": "Massage and pulling on the limb",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "A limb that stops moving is an infection until shown otherwise, also without a fever.",
+     "Weak since birth, hand still grips, no pain: a nerve from the birth."
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: a clubfoot, a cerebral bleed or stroke (one side weak), vitamin K not given (bleeding into a joint), and fragile bones.",
+  "moreWords": [
+   "not moving arm",
+   "not moving leg",
+   "not moving hand",
+   "not moving limb",
+   "does not move arm",
+   "does not move leg",
+   "not using arm",
+   "not using hand",
+   "refuses to move arm",
+   "not moving right arm",
+   "not moving left arm",
+   "not moving right leg",
+   "not moving left leg",
+   "cries on moving",
+   "cries when moved",
+   "cries on touching",
+   "pain on moving",
+   "cannot move",
+   "arm not moving",
+   "leg not moving",
+   "swollen joint",
+   "swollen leg",
+   "swollen arm",
+   "hip click",
+   "uneven folds",
+   "one leg short"
+  ],
+  "extraExam": ["general", "limb", "msk", "motor", "skin", "joint"],
+  "siteDdx": {
+   "many": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "hot": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "knee": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "shoulder": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "elbow": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "hand": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "hip": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "foot": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "toe": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "heel": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "injury": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "knee-injury": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "foot-injury": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "hand-injury": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "hip-injury": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "shoulder-injury": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "elbow-injury": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "knee-hand": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "knee-foot": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "hand-foot": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "shoulder-hand": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "knee-shoulder": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "knee-elbow": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ],
+   "shoulder-hip": [
+    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "birth-nerve", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "hip-dysplasia", "weight": 0.8},
+    {"id": "congenital-syphilis", "weight": 0.4}
+   ]
+  }
  }
 });

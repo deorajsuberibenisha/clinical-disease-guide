@@ -7121,5 +7121,2903 @@ OPD_DATA.add("childPresentations", {
     {"id": "volvulus", "weight": 0.5}
    ]
   }
+ },
+ "urine-symptoms": {
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "uti",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Pain low in the belly, or vomiting",
+      "keywords": ["lower abdominal pain", "suprapubic", "abdominal pain", "vomiting", "belly pain"]
+     },
+     {
+      "text": "Smelly or cloudy urine, or the same before",
+      "keywords": ["smelly urine", "foul smelling urine", "cloudy urine", "pus cells", "recurrent", "uti before", "same before"]
+     }
+    ],
+    "people": [
+     {"toM": 24, "add": 0.4}
+    ]
+   },
+   {
+    "id": "vaginitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Discharge, itching or redness",
+      "keywords": ["discharge", "itching", "itchy", "redness", "vulval itching", "itching private part", "soreness"]
+     },
+     {
+      "text": "Burning on the outside",
+      "keywords": ["burning outside", "sore vulva", "sore private part", "external burning"]
+     },
+     {
+      "text": "Soap, tight pants, threadworms",
+      "keywords": ["soap", "bubble bath", "tight pants", "threadworm", "worms", "anal itching", "itching at night"]
+     }
+    ],
+    "who": "f",
+    "people": [
+     {"fromM": 24, "toM": 120, "add": 0.5}
+    ]
+   },
+   {
+    "id": "balanitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Red, sore or pus under the foreskin",
+      "keywords": [
+       "red foreskin",
+       "pus from foreskin",
+       "pus under foreskin",
+       "swollen foreskin",
+       "sore foreskin",
+       "swelling of penis",
+       "penile swelling",
+       "redness of penis",
+       "glans"
+      ]
+     },
+     {
+      "text": "Ballooning, or does not go back",
+      "keywords": [
+       "ballooning",
+       "foreskin does not go back",
+       "foreskin not retractable",
+       "tight foreskin",
+       "phimosis",
+       "foreskin"
+      ]
+     }
+    ],
+    "who": "m",
+    "said": [
+     {
+      "words": [
+       "red foreskin",
+       "pus from foreskin",
+       "swollen foreskin",
+       "sore foreskin",
+       "swelling of penis",
+       "penile swelling",
+       "foreskin",
+       "phimosis",
+       "ballooning",
+       "glans",
+       "balanitis"
+      ],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "bed-wetting",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Wet at night, or by day",
+      "keywords": [
+       "bed wetting",
+       "bedwetting",
+       "wets bed",
+       "wets the bed",
+       "wetting bed",
+       "wetting the bed",
+       "enuresis",
+       "nocturnal enuresis",
+       "wets pants",
+       "wets clothes",
+       "day time wetting",
+       "daytime wetting"
+      ]
+     },
+     {
+      "text": "Never dry, or others in the family",
+      "keywords": ["never dry", "father had", "family history", "since birth", "primary"]
+     },
+     {
+      "text": "Worry, a new school or baby",
+      "keywords": ["new school", "new baby", "stress", "worry", "separation"]
+     }
+    ],
+    "fromM": 48,
+    "said": [
+     {
+      "words": [
+       "bed wetting",
+       "bedwetting",
+       "wets bed",
+       "wets the bed",
+       "wetting bed",
+       "wetting the bed",
+       "enuresis",
+       "nocturnal enuresis",
+       "wets pants",
+       "wets clothes",
+       "day time wetting",
+       "daytime wetting"
+      ],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "constipation",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Hard or rare stools",
+      "keywords": ["constipation", "constipated", "hard stool", "hard stools", "soiling", "not passing stool"]
+     }
+    ]
+   },
+   {
+    "id": "dka",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Thirst, or wet again after being dry",
+      "keywords": [
+       "polyuria",
+       "passing a lot of urine",
+       "drinking a lot",
+       "excessive thirst",
+       "very thirsty",
+       "thirst",
+       "bed wetting",
+       "diabetes",
+       "diabetic",
+       "fast breathing",
+       "deep breathing"
+      ]
+     },
+     {
+      "text": "Losing weight, tired",
+      "keywords": [
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing",
+       "tired",
+       "weak"
+      ]
+     },
+     {
+      "text": "Vomiting or deep breathing",
+      "keywords": ["vomiting", "deep breathing", "fast breathing", "drowsy"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["excessive thirst", "drinking a lot", "polydipsia", "diabetes", "diabetic", "weight loss", "losing weight"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "pyelonephritis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever with shivering",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "rigors",
+       "chills"
+      ]
+     },
+     {
+      "text": "Loin or back pain",
+      "keywords": ["loin pain", "flank pain", "back pain", "side pain"]
+     },
+     {
+      "text": "Vomiting",
+      "keywords": ["vomiting", "vomited"]
+     }
+    ]
+   },
+   {
+    "id": "glomerulonephritis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Puffy face or little urine",
+      "keywords": [
+       "puffy face",
+       "facial swelling",
+       "swelling of face",
+       "face swelling",
+       "swollen face",
+       "little urine",
+       "less urine",
+       "hypertension",
+       "high bp"
+      ]
+     },
+     {
+      "text": "Cola or red urine",
+      "keywords": [
+       "cola urine",
+       "cola coloured",
+       "cola coloured urine",
+       "red urine",
+       "dark urine",
+       "blood in urine",
+       "haematuria"
+      ]
+     },
+     {
+      "text": "Sore throat or skin sores before",
+      "keywords": ["sore throat", "skin sores", "skin infection", "boils", "scabies", "impetigo"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": [
+       "puffy face",
+       "facial swelling",
+       "cola urine",
+       "cola coloured",
+       "cola coloured urine",
+       "swelling of face",
+       "face swelling"
+      ],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "nephrotic",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Swollen face, belly, legs or scrotum",
+      "keywords": [
+       "puffy face",
+       "puffy eyes",
+       "facial swelling",
+       "swelling of face",
+       "swelling of legs",
+       "leg swelling",
+       "swollen legs",
+       "abdominal distension",
+       "whole body swelling",
+       "swollen body",
+       "generalised swelling"
+      ]
+     },
+     {
+      "text": "Foamy urine",
+      "keywords": ["foamy", "frothy", "frothy urine", "foamy urine"]
+     }
+    ],
+    "fromM": 12,
+    "said": [
+     {
+      "words": ["foamy", "frothy", "frothy urine", "foamy urine", "whole body swelling", "generalised swelling"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "kidney-stone",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Loin to groin, in waves",
+      "keywords": ["loin to groin", "colicky", "loin pain", "flank pain", "in waves"]
+     },
+     {
+      "text": "Blood or a stone passed",
+      "keywords": ["passed stone", "stone", "stones", "blood in urine"]
+     }
+    ],
+    "fromM": 24
+   },
+   {
+    "id": "urine-retention",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Full painful bladder",
+      "keywords": ["full bladder", "bladder", "lower abdominal swelling", "unable to pass urine", "cannot pass urine"]
+     },
+     {
+      "text": "Hard stools, or a sore vulva or foreskin",
+      "keywords": ["constipation", "constipated", "sore", "hard stool"]
+     },
+     {
+      "text": "Weak legs or back pain",
+      "keywords": ["weak legs", "leg weakness", "back pain", "numb"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["unable to pass urine", "cannot pass urine", "urine retention", "retention"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "urethral-valves",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Weak stream or dribbling",
+      "keywords": [
+       "weak stream",
+       "poor stream",
+       "dribbling",
+       "dribbles",
+       "dribbling of urine",
+       "strains to pass urine",
+       "straining to pass urine",
+       "thin stream"
+      ]
+     },
+     {
+      "text": "Since birth, or many infections",
+      "keywords": ["since birth", "recurrent", "repeated uti", "not gaining weight"]
+     }
+    ],
+    "who": "m",
+    "people": [
+     {"toM": 36, "add": 0.5}
+    ],
+    "said": [
+     {
+      "words": [
+       "weak stream",
+       "poor stream",
+       "dribbling",
+       "dribbles",
+       "dribbling of urine",
+       "strains to pass urine",
+       "straining to pass urine",
+       "thin stream"
+      ],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "gastroenteritis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Loose stools, vomiting, not drinking",
+      "keywords": ["loose stool", "loose stools", "diarrhoea", "diarrhea", "vomiting", "not drinking", "loose motion"]
+     }
+    ]
+   },
+   {
+    "id": "coloured-urine",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Beetroot, sweets, rifampicin or another medicine",
+      "keywords": ["beetroot", "rifampicin", "att", "sweets", "after medicine", "after food"]
+     },
+     {
+      "text": "Pale or yellow",
+      "keywords": ["pale", "jaundice", "yellow", "yellow eyes"]
+     },
+     {
+      "text": "Sore legs",
+      "keywords": ["leg pain", "calf pain", "muscle pain"]
+     }
+    ]
+   },
+   {
+    "id": "acute-hepatitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Yellow eyes",
+      "keywords": ["yellow eyes", "jaundice", "yellowish eyes"]
+     },
+     {
+      "text": "No appetite, tired, vomiting",
+      "keywords": ["no appetite", "loss of appetite", "tired", "nausea", "vomiting"]
+     }
+    ],
+    "fromM": 12,
+    "said": [
+     {
+      "words": ["yellow eyes", "jaundice", "yellowish eyes"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "hsp",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Purple spots on the legs",
+      "keywords": ["purple spots", "purpura", "rash on legs", "rash on buttocks", "rash on legs and buttocks"]
+     },
+     {
+      "text": "Sore joints or belly pain",
+      "keywords": ["joint pain", "abdominal pain", "knee pain", "ankle pain"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": ["purple spots", "purpura", "rash on legs", "rash on legs and buttocks"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "hus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bloody stools a week before",
+      "keywords": [
+       "blood in stool",
+       "blood in stools",
+       "blood in the stool",
+       "bloody stool",
+       "bloody stools",
+       "blood and mucus",
+       "mucus in stool",
+       "bloody diarrhoea",
+       "dysentery"
+      ]
+     },
+     {
+      "text": "Pale",
+      "keywords": ["pale", "pallor", "bruises"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "bloody diarrhoea",
+       "dysentery",
+       "blood in stool",
+       "blood in stools",
+       "blood in the stool",
+       "bloody stool",
+       "bloody stools",
+       "blood and mucus",
+       "mucus in stool"
+      ],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "kidney-failure",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Little urine, swollen",
+      "keywords": ["little urine", "less urine", "no urine", "swelling", "puffy face"]
+     },
+     {
+      "text": "After loose stools, a bite or a medicine",
+      "keywords": ["loose stools", "diarrhoea", "snake bite", "after medicine", "ibuprofen", "gentamicin"]
+     },
+     {
+      "text": "Deep breathing or drowsy",
+      "keywords": ["deep breathing", "fast breathing", "drowsy", "fits"]
+     }
+    ]
+   },
+   {
+    "id": "abdominal-tumour",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A mass, or a growing belly",
+      "keywords": ["abdominal mass", "lump in abdomen", "mass in abdomen", "lump in the abdomen", "growing belly"]
+     },
+     {
+      "text": "Blood without pain",
+      "keywords": ["painless", "without pain", "no pain"]
+     }
+    ],
+    "toM": 120,
+    "said": [
+     {
+      "words": ["abdominal mass", "lump in abdomen", "mass in abdomen", "lump in the abdomen"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "leptospirosis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever, red or yellow eyes",
+      "keywords": [
+       "red eyes",
+       "yellow eyes",
+       "jaundice",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Paddy, flood water, mud",
+      "keywords": ["paddy", "flood", "flood water", "mud", "swimming", "river"]
+     }
+    ],
+    "fromM": 24
+   },
+   {
+    "id": "malaria",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever with shivering",
+      "keywords": ["chills", "rigors", "shivering", "fever"]
+     },
+     {
+      "text": "Southern district or India",
+      "keywords": ["samdrup jongkhar", "sarpang", "gelephu", "samtse", "phuentsholing", "india", "assam", "travel"]
+     }
+    ]
+   },
+   {
+    "id": "appendicitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Right lower side",
+      "keywords": ["right lower", "right iliac", "rif", "right side"]
+     },
+     {
+      "text": "Vomiting, not eating",
+      "keywords": ["vomiting", "not eating", "no appetite"]
+     }
+    ],
+    "fromM": 24
+   },
+   {
+    "id": "testicular-torsion",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sudden pain",
+      "keywords": ["sudden", "suddenly", "since morning", "woke with pain"]
+     },
+     {
+      "text": "Vomiting",
+      "keywords": ["vomiting", "nausea"]
+     },
+     {
+      "text": "Testis high or swollen",
+      "keywords": [
+       "scrotal swelling",
+       "swollen scrotum",
+       "swelling of scrotum",
+       "testicular pain",
+       "testis pain",
+       "scrotal pain",
+       "pain in testis",
+       "swollen testis"
+      ]
+     }
+    ],
+    "who": "m",
+    "said": [
+     {
+      "words": ["painless", "no pain", "without pain", "not painful"],
+      "add": -4
+     }
+    ]
+   },
+   {
+    "id": "epididymo-orchitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Swelling without pain, bigger by evening",
+      "keywords": ["painless swelling", "no pain", "painless", "increases in evening", "bigger in evening"]
+     },
+     {
+      "text": "Fever or burning urine",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "dysuria",
+       "burning urine"
+      ]
+     }
+    ],
+    "who": "m"
+   },
+   {
+    "id": "stuck-hernia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Lump in the groin",
+      "keywords": ["groin lump", "lump in groin", "groin swelling", "inguinal swelling", "hernia", "inguinal hernia"]
+     },
+     {
+      "text": "Vomiting",
+      "keywords": ["vomiting"]
+     }
+    ],
+    "who": "m",
+    "said": [
+     {
+      "words": ["groin lump", "lump in groin", "groin swelling", "inguinal swelling", "hernia"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "worms",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Itching at night, white threads",
+      "keywords": ["itching at night", "anal itching", "itchy bottom", "worms", "threadworm", "white threads", "itching anus"]
+     }
+    ]
+   },
+   {
+    "id": "genital-ulcer",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sores, blisters or warts",
+      "keywords": [
+       "genital sores",
+       "genital ulcer",
+       "genital ulcers",
+       "sores on genitals",
+       "genital warts",
+       "blisters on genitals",
+       "sores",
+       "ulcer",
+       "blisters",
+       "warts"
+      ]
+     },
+     {
+      "text": "Something said, or afraid",
+      "keywords": [
+       "touched",
+       "abuse",
+       "abused",
+       "sexual abuse",
+       "assault",
+       "bleeding from vagina",
+       "sexually",
+       "afraid",
+       "fear"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["genital sores", "genital ulcer", "genital warts", "blisters on genitals"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall astride, or a bruise or tear",
+      "keywords": ["fall", "fell", "injury", "straddle", "bruise", "bruises", "bleeding from vagina", "tear"]
+     },
+     {
+      "text": "Something said, afraid, or a changed story",
+      "keywords": [
+       "touched",
+       "abuse",
+       "abused",
+       "sexual abuse",
+       "assault",
+       "bleeding from vagina",
+       "sexually",
+       "afraid",
+       "behaviour change"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["fall", "fell", "straddle", "sexual abuse", "abused", "assault", "touched"],
+      "add": 2
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {"id": "uti", "ddx": "uti", "text": "Kidney infection: fever without a cause under 2 years; test the urine"},
+   {"id": "dka", "ddx": "dka", "text": "Diabetes: thirst, or wet again after being dry; RBS now"},
+   {"id": "nephritis", "ddx": "glomerulonephritis", "text": "Nephritis: puffy face, cola urine; measure the BP"},
+   {
+    "id": "torsion",
+    "ddx": "testicular-torsion",
+    "who": "m",
+    "text": "Testicular torsion: 6 hours to save the testis"
+   },
+   {"id": "valves", "ddx": "urethral-valves", "who": "m", "text": "Valves: a boy with a weak stream since birth"},
+   {"id": "tumour", "ddx": "abdominal-tumour", "text": "Kidney tumour: a lump, or blood without pain"},
+   {"id": "abuse", "ddx": "genital-ulcer", "text": "Abuse: sores, tears, or a story that does not fit"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "text": "a child under 3 years cannot say it burns: look for fever, vomiting, crying on passing urine, and smell"
+   }
+  ],
+  "do": [
+   {"text": "Clean-catch urine, dipstick and microscopy, before any antibiotic", "lead": true},
+   {"text": "BP with a child's cuff; look for a puffy face and swollen ankles", "lead": true},
+   {"text": "Look at the genitals with the parent there; the belly for stool and bladder", "lead": true},
+   {"text": "RBS with thirst, weight loss or new wetting"},
+   {"text": "Low back and ankle jerks in wetting or retention"}
+  ],
+  "avoid": "A urine bag sample for culture; ciprofloxacin first; pulling the foreskin back",
+  "approach": [
+   {
+    "title": "Bladder or kidney?",
+    "points": [
+     "Fever of 38 °C or more, vomiting or loin pain: the kidney. Treat for 7 to 14 days, and admit under 3 months or when vomiting.",
+     "No fever, over 2 years: the bladder, 3 to 5 days.",
+     "Every boy, every child under 2, and every second infection: ultrasound of the kidneys."
+    ],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "title": "Red or dark urine",
+    "points": [
+     "Cola colour with a puffy face and high BP: nephritis.",
+     "Red with burning: infection. Red with no pain: feel for a mass, ultrasound.",
+     "Dark with yellow eyes: hepatitis, or red cells breaking down."
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: hypercalciuria, a horseshoe or cystic kidney, schistosomiasis after travel, diabetes insipidus, drinking too much by habit, labial adhesions, urethral prolapse (a red ring that bleeds in a small girl), and lead or snake venom.",
+  "moreWords": [
+   "bed wetting",
+   "bedwetting",
+   "wets bed",
+   "wets the bed",
+   "wetting bed",
+   "wetting the bed",
+   "enuresis",
+   "nocturnal enuresis",
+   "wets pants",
+   "wets clothes",
+   "day time wetting",
+   "daytime wetting",
+   "cries on passing urine",
+   "crying on passing urine",
+   "crying while passing urine",
+   "cries while passing urine",
+   "smelly urine",
+   "weak stream",
+   "dribbling of urine",
+   "foreskin",
+   "phimosis",
+   "itching private part",
+   "sore private part",
+   "scrotal swelling",
+   "swelling of penis"
+  ],
+  "extraExam": [
+   "general",
+   "arms-bp",
+   "growth",
+   "abdomen",
+   "loin",
+   "penis",
+   "testes",
+   "vulva",
+   "back",
+   "face",
+   "jvp-legs",
+   "skin"
+  ],
+  "siteDdx": {
+   "burn": [
+    {"id": "uti", "weight": 3.0},
+    {"id": "vaginitis", "weight": 2.2},
+    {"id": "balanitis", "weight": 1.6},
+    {"id": "constipation", "weight": 1.0},
+    {"id": "pyelonephritis", "weight": 0.9},
+    {"id": "worms", "weight": 0.7},
+    {"id": "kidney-stone", "weight": 0.5},
+    {"id": "appendicitis", "weight": 0.5},
+    {"id": "genital-ulcer", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "freq": [
+    {"id": "uti", "weight": 2.4},
+    {"id": "constipation", "weight": 1.6},
+    {"id": "dka", "weight": 1.6},
+    {"id": "bed-wetting", "weight": 1.6},
+    {"id": "vaginitis", "weight": 1.0},
+    {"id": "kidney-stone", "weight": 0.4},
+    {"id": "urethral-valves", "weight": 0.4}
+   ],
+   "lots": [
+    {"id": "dka", "weight": 3.0},
+    {"id": "bed-wetting", "weight": 1.4},
+    {"id": "uti", "weight": 1.0},
+    {"id": "kidney-failure", "weight": 0.5}
+   ],
+   "blood": [
+    {"id": "uti", "weight": 2.2},
+    {"id": "glomerulonephritis", "weight": 2.2},
+    {"id": "kidney-stone", "weight": 1.2},
+    {"id": "hsp", "weight": 0.8},
+    {"id": "abdominal-tumour", "weight": 0.9},
+    {"id": "coloured-urine", "weight": 1.0},
+    {"id": "balanitis", "weight": 0.5},
+    {"id": "injury-abuse", "weight": 0.5},
+    {"id": "hus", "weight": 0.4}
+   ],
+   "dark": [
+    {"id": "glomerulonephritis", "weight": 2.2},
+    {"id": "gastroenteritis", "weight": 1.4},
+    {"id": "acute-hepatitis", "weight": 1.6},
+    {"id": "nephrotic", "weight": 1.4},
+    {"id": "coloured-urine", "weight": 1.2},
+    {"id": "hus", "weight": 0.5},
+    {"id": "leptospirosis", "weight": 0.5},
+    {"id": "malaria", "weight": 0.5},
+    {"id": "hsp", "weight": 0.5}
+   ],
+   "flow": [
+    {"id": "urethral-valves", "weight": 2.2},
+    {"id": "urine-retention", "weight": 1.8},
+    {"id": "constipation", "weight": 1.6},
+    {"id": "uti", "weight": 1.2},
+    {"id": "balanitis", "weight": 1.4},
+    {"id": "vaginitis", "weight": 0.8}
+   ],
+   "little": [
+    {"id": "gastroenteritis", "weight": 2.2},
+    {"id": "urine-retention", "weight": 1.8},
+    {"id": "glomerulonephritis", "weight": 1.4},
+    {"id": "kidney-failure", "weight": 1.2},
+    {"id": "nephrotic", "weight": 1.0},
+    {"id": "hus", "weight": 0.8},
+    {"id": "constipation", "weight": 0.6},
+    {"id": "urethral-valves", "weight": 0.6}
+   ],
+   "discharge": [
+    {"id": "vaginitis", "weight": 3.0},
+    {"id": "balanitis", "weight": 2.0},
+    {"id": "uti", "weight": 0.8},
+    {"id": "genital-ulcer", "weight": 0.8},
+    {"id": "injury-abuse", "weight": 0.8},
+    {"id": "worms", "weight": 0.8}
+   ],
+   "sore": [
+    {"id": "genital-ulcer", "weight": 2.6},
+    {"id": "vaginitis", "weight": 1.2},
+    {"id": "balanitis", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.2}
+   ],
+   "itch": [
+    {"id": "vaginitis", "weight": 3.0},
+    {"id": "worms", "weight": 2.2},
+    {"id": "balanitis", "weight": 2.0},
+    {"id": "uti", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "testis": [
+    {"id": "testicular-torsion", "weight": 3.0},
+    {"id": "epididymo-orchitis", "weight": 2.2},
+    {"id": "stuck-hernia", "weight": 1.6},
+    {"id": "hsp", "weight": 0.7},
+    {"id": "nephrotic", "weight": 0.6},
+    {"id": "kidney-stone", "weight": 0.3}
+   ],
+   "burn-freq": [
+    {"id": "uti", "weight": 3.2},
+    {"id": "vaginitis", "weight": 1.8},
+    {"id": "constipation", "weight": 1.2},
+    {"id": "balanitis", "weight": 1.2},
+    {"id": "dka", "weight": 0.6},
+    {"id": "pyelonephritis", "weight": 0.8},
+    {"id": "bed-wetting", "weight": 0.4}
+   ],
+   "burn-blood": [
+    {"id": "uti", "weight": 3.0},
+    {"id": "kidney-stone", "weight": 1.4},
+    {"id": "pyelonephritis", "weight": 0.9},
+    {"id": "balanitis", "weight": 0.8},
+    {"id": "injury-abuse", "weight": 0.6},
+    {"id": "glomerulonephritis", "weight": 0.8}
+   ],
+   "burn-discharge": [
+    {"id": "vaginitis", "weight": 3.0},
+    {"id": "balanitis", "weight": 2.0},
+    {"id": "uti", "weight": 1.4},
+    {"id": "genital-ulcer", "weight": 0.8},
+    {"id": "injury-abuse", "weight": 0.8}
+   ]
+  }
+ },
+ "back-pain": {
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "muscle-spine",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "After sport, a bag, loads or a small knock",
+      "keywords": [
+       "sport",
+       "sports",
+       "football",
+       "playing",
+       "heavy bag",
+       "school bag",
+       "carrying",
+       "lifting",
+       "long sitting",
+       "after exercise"
+      ]
+     },
+     {
+      "text": "Better at rest, sleeps well",
+      "keywords": ["better at rest", "better with rest", "relieved by rest", "sleeps well", "relieved with rest"]
+     },
+     {
+      "text": "Plays as usual",
+      "keywords": ["playing", "active", "plays normally"]
+     }
+    ],
+    "fromM": 36,
+    "people": [
+     {"fromM": 120, "add": 0.6},
+     {"toM": 59, "add": -1.2}
+    ],
+    "days": [
+     {"from": 28, "add": -0.6}
+    ],
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": -1.5
+     }
+    ]
+   },
+   {
+    "id": "spondylolisthesis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Sport that bends the back",
+      "keywords": ["gymnastics", "football", "dance", "dancing", "archery", "cricket", "volleyball", "wrestling"]
+     },
+     {
+      "text": "Worse on bending back",
+      "keywords": ["bending back", "bending backward", "leaning back", "arching", "worse on standing"]
+     }
+    ],
+    "fromM": 84,
+    "days": [
+     {"from": 14, "add": 0.5}
+    ]
+   },
+   {
+    "id": "curved-spine",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "One shoulder higher, or a hump on one side",
+      "keywords": [
+       "curved",
+       "curve",
+       "curved back",
+       "curved spine",
+       "uneven shoulders",
+       "one shoulder",
+       "scoliosis",
+       "bent spine",
+       "round back",
+       "hunch",
+       "hunched"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "curved",
+       "curve",
+       "curved back",
+       "curved spine",
+       "uneven shoulders",
+       "scoliosis",
+       "bent spine",
+       "round back",
+       "hunched"
+      ],
+      "add": 2.5
+     }
+    ]
+   },
+   {
+    "id": "spinal-tb",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Evening fever or night sweats",
+      "keywords": [
+       "evening fever",
+       "night sweat",
+       "night sweats",
+       "fever",
+       "febrile",
+       "rigors",
+       "chills",
+       "shivering",
+       "high temperature"
+      ]
+     },
+     {
+      "text": "Weight loss",
+      "keywords": ["weight loss", "lost weight", "losing weight", "loss of appetite"]
+     },
+     {
+      "text": "TB before, or a contact",
+      "keywords": ["tb", "tuberculosis", "tb contact", "contact with tb", "hiv", "plhiv"]
+     },
+     {
+      "text": "Night pain, or a hump",
+      "keywords": ["night pain", "pain at night", "worse at night", "hump", "gibbus", "kyphosis", "deformity"]
+     }
+    ],
+    "days": [
+     {"from": 21, "add": 1}
+    ],
+    "said": [
+     {
+      "words": ["hump", "gibbus", "tb contact", "father has tb", "mother has tb"],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "spinal-infection",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Will not sit, stand or bend",
+      "keywords": [
+       "refuses to walk",
+       "refuses to sit",
+       "not walking",
+       "will not walk",
+       "cannot sit",
+       "stiff back",
+       "cannot bend",
+       "refuses to stand",
+       "limping"
+      ]
+     },
+     {
+      "text": "A boil or skin sore, or raw milk",
+      "keywords": ["boil", "boils", "skin infection", "wound", "raw milk", "yak", "cattle"]
+     }
+    ],
+    "people": [
+     {"toM": 60, "add": 0.8}
+    ],
+    "said": [
+     {
+      "words": ["refuses to walk", "refuses to sit", "will not walk", "stiff back", "refuses to stand"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "spinal-cancer",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "At night, getting worse",
+      "keywords": ["at night", "night pain", "wakes at night", "wakes from sleep", "getting worse", "worsening", "progressive"]
+     },
+     {
+      "text": "Pale, tired, bruises, losing weight",
+      "keywords": [
+       "pale",
+       "pallor",
+       "tired",
+       "bruises",
+       "bleeding gums",
+       "no appetite",
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing"
+      ]
+     },
+     {
+      "text": "A mass in the belly",
+      "keywords": ["abdominal mass", "lump in abdomen", "mass in abdomen"]
+     }
+    ],
+    "days": [
+     {"from": 14, "add": 0.7}
+    ],
+    "people": [
+     {"toM": 60, "add": 0.6}
+    ]
+   },
+   {
+    "id": "leukaemia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pale, bruises or bleeding",
+      "keywords": ["pale", "pallor", "bruises", "bruising", "gum bleeding", "bleeding gums", "petechiae"]
+     },
+     {
+      "text": "Fever, or bone pain at night",
+      "keywords": ["bone pain", "leg pain", "night pain", "fever"]
+     }
+    ],
+    "days": [
+     {"from": 10, "add": 0.4}
+    ]
+   },
+   {
+    "id": "cauda-equina",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Weak legs, or wet and soiled again",
+      "keywords": [
+       "weak legs",
+       "leg weakness",
+       "weakness of legs",
+       "weakness of both legs",
+       "cannot walk",
+       "unable to walk",
+       "not walking",
+       "numb legs",
+       "numbness",
+       "leaking urine",
+       "passing urine without knowing",
+       "bed wetting",
+       "soiling",
+       "not passing urine"
+      ]
+     },
+     {
+      "text": "Numb legs or bottom",
+      "keywords": ["numb", "numbness", "tingling"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "weak legs",
+       "leg weakness",
+       "weakness of legs",
+       "weakness of both legs",
+       "cannot walk",
+       "unable to walk",
+       "not walking",
+       "numb legs",
+       "numbness",
+       "leaking urine",
+       "passing urine without knowing",
+       "bed wetting",
+       "soiling",
+       "not passing urine"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "spinal-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall from a height, or a vehicle",
+      "keywords": ["fall", "fell", "fallen", "accident", "rta", "hit by", "tree", "roof", "stairs"]
+     },
+     {
+      "text": "Weak, numb or tingling",
+      "keywords": ["weak", "numb", "tingling", "cannot move"]
+     }
+    ]
+   },
+   {
+    "id": "pyelonephritis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever with shivering",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "chills",
+       "rigors"
+      ]
+     },
+     {
+      "text": "Burning, or smelly urine",
+      "keywords": ["dysuria", "burning urine", "smelly urine", "frequent urination", "pain on passing urine"]
+     },
+     {
+      "text": "Vomiting",
+      "keywords": ["vomiting", "vomited"]
+     }
+    ]
+   },
+   {
+    "id": "kidney-stone",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Loin to groin, in waves",
+      "keywords": ["loin to groin", "colicky", "in waves", "loin pain", "flank pain"]
+     },
+     {
+      "text": "Blood in the urine",
+      "keywords": ["blood in urine", "red urine", "haematuria"]
+     }
+    ],
+    "fromM": 24
+   },
+   {
+    "id": "pneumonia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Cough or fast breathing",
+      "keywords": ["cough", "fast breathing", "difficulty breathing"]
+     },
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Stiff neck, headache or drowsy",
+      "keywords": ["neck stiffness", "stiff neck", "headache", "drowsy", "vomiting"]
+     }
+    ]
+   },
+   {
+    "id": "axial-spondyloarthritis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Stiff in the morning, better on moving",
+      "keywords": ["morning stiffness", "stiff in the morning", "better on moving", "better with movement"]
+     },
+     {
+      "text": "Sore heels, red eye or a relative",
+      "keywords": ["heel pain", "red eye", "psoriasis", "father has", "family history"]
+     }
+    ],
+    "fromM": 72,
+    "days": [
+     {"from": 42, "add": 0.8}
+    ]
+   },
+   {
+    "id": "constipation",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Hard or rare stools",
+      "keywords": ["constipation", "constipated", "hard stool", "hard stools"]
+     }
+    ]
+   },
+   {
+    "id": "period-pain",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "With the period",
+      "keywords": ["period", "periods", "menses", "menstruation"]
+     }
+    ],
+    "who": "f",
+    "fromM": 108
+   },
+   {
+    "id": "dengue",
+    "tag": "Seasonal",
+    "clues": [
+     {
+      "text": "Fever, body ache",
+      "keywords": ["body ache", "bodyache", "fever"]
+     },
+     {
+      "text": "Pain behind the eyes, rash",
+      "keywords": ["retro orbital", "pain behind eyes", "rash", "bleeding"]
+     }
+    ],
+    "fromM": 12
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bruises, or a story that does not fit",
+      "keywords": ["bruise", "bruises", "beaten", "hit", "kicked", "abuse"]
+     }
+    ]
+   },
+   {
+    "id": "chronic-pain",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pain in many places",
+      "keywords": ["whole body pain", "pain in many places", "body ache", "headache", "abdominal pain"]
+     },
+     {
+      "text": "Poor sleep, worry, school missed",
+      "keywords": ["poor sleep", "worry", "stress", "school", "not going to school", "bullying"]
+     }
+    ],
+    "fromM": 84,
+    "days": [
+     {"from": 90, "add": 1.4},
+     {"to": 28, "add": -0.6}
+    ]
+   }
+  ],
+  "danger": [
+   {"id": "cord", "ddx": "cauda-equina", "text": "Pressed cord: weak legs, wet or soiled again; today"},
+   {"id": "infection", "ddx": "spinal-infection", "text": "Infection: fever, will not sit, stand or bend"},
+   {"id": "tb", "ddx": "spinal-tb", "text": "TB of the spine: weeks of pain, a hump, weight loss, TB at home"},
+   {
+    "id": "tumour",
+    "ddx": "spinal-cancer",
+    "text": "Tumour or leukaemia: at night, getting worse, pale, bruises"
+   },
+   {"id": "kidney", "ddx": "pyelonephritis", "text": "Kidney infection: fever, vomiting, tender loin"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "to": 27,
+    "text": "under 5 years back pain is never put down to posture: look for infection, a tumour or an injury"
+   },
+   {"from": 28, "text": "over 4 weeks: X-ray, blood count and film, CRP; think of TB"}
+  ],
+  "do": [
+   {"text": "Watch the child walk, sit, pick a toy up from the floor", "lead": true},
+   {"text": "Tap each vertebra; look for a hump, a curve, hair or a dimple", "lead": true},
+   {"text": "Legs: power, reflexes, walk on heels and toes; ask about urine and stool", "lead": true},
+   {"text": "Feel the belly and the loins; test the urine"},
+   {"text": "Weight and height on the card"}
+  ],
+  "avoid": "Putting it down to growing or to the school bag before looking for red flags",
+  "approach": [
+   {
+    "title": "Red flags in a child",
+    "points": [
+     "Under 5 years, or over 4 weeks",
+     "At night, or getting worse; fever; weight loss; pale or bruised",
+     "Weak legs, numb, wet or soiled again",
+     "Stiff: cannot bend; a new curve that hurts"
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "title": "School bag and sport",
+    "points": [
+     "A bag under a tenth of the child's weight, on both shoulders.",
+     "Move, play, swim; no bed rest. Better within 2 to 4 weeks, or come back."
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: a kidney abscess, pancreatitis, sickle cell disease, Scheuermann round back (stiff, teenagers), Guillain-Barré illness (back and leg pain, then weakness), shingles, and a tethered cord.",
+  "moreWords": [
+   "will not sit",
+   "refuses to sit",
+   "stiff back",
+   "curved back",
+   "curved spine",
+   "scoliosis",
+   "hump on back",
+   "uneven shoulders"
+  ],
+  "extraExam": ["general", "growth", "back", "leg-nerves", "gait", "abdomen", "loin", "skin", "nodes", "chest"],
+  "siteDdx": {
+   "low": [
+    {"id": "muscle-spine", "weight": 2.6},
+    {"id": "spondylolisthesis", "weight": 1.4},
+    {"id": "pyelonephritis", "weight": 1.4},
+    {"id": "spinal-infection", "weight": 1.1},
+    {"id": "spinal-tb", "weight": 1.1},
+    {"id": "spinal-cancer", "weight": 0.9},
+    {"id": "constipation", "weight": 0.9},
+    {"id": "kidney-stone", "weight": 0.8},
+    {"id": "period-pain", "weight": 0.8},
+    {"id": "cauda-equina", "weight": 0.5},
+    {"id": "axial-spondyloarthritis", "weight": 0.5},
+    {"id": "curved-spine", "weight": 0.5},
+    {"id": "spinal-injury", "weight": 0.5},
+    {"id": "leukaemia", "weight": 0.5},
+    {"id": "chronic-pain", "weight": 0.5},
+    {"id": "injury-abuse", "weight": 0.3},
+    {"id": "dengue", "weight": 0.3}
+   ],
+   "leg": [
+    {"id": "cauda-equina", "weight": 1.8},
+    {"id": "spinal-cancer", "weight": 1.4},
+    {"id": "spinal-infection", "weight": 1.4},
+    {"id": "muscle-spine", "weight": 1.6},
+    {"id": "spinal-tb", "weight": 1.2},
+    {"id": "spondylolisthesis", "weight": 1.0},
+    {"id": "leukaemia", "weight": 0.9},
+    {"id": "spinal-injury", "weight": 0.6}
+   ],
+   "upper": [
+    {"id": "muscle-spine", "weight": 2.4},
+    {"id": "curved-spine", "weight": 1.6},
+    {"id": "spinal-tb", "weight": 1.5},
+    {"id": "pneumonia", "weight": 1.4},
+    {"id": "spinal-cancer", "weight": 1.0},
+    {"id": "spinal-infection", "weight": 1.0},
+    {"id": "pyelonephritis", "weight": 0.5},
+    {"id": "meningitis-encephalitis", "weight": 0.5},
+    {"id": "leukaemia", "weight": 0.5},
+    {"id": "spinal-injury", "weight": 0.5}
+   ],
+   "tail": [
+    {"id": "spinal-injury", "weight": 2.0},
+    {"id": "muscle-spine", "weight": 1.6},
+    {"id": "axial-spondyloarthritis", "weight": 0.8},
+    {"id": "spinal-infection", "weight": 0.8},
+    {"id": "spinal-cancer", "weight": 0.6},
+    {"id": "constipation", "weight": 0.9},
+    {"id": "injury-abuse", "weight": 0.8}
+   ],
+   "injury": [
+    {"id": "spinal-injury", "weight": 3.0},
+    {"id": "muscle-spine", "weight": 1.8},
+    {"id": "injury-abuse", "weight": 1.2},
+    {"id": "spinal-cancer", "weight": 0.4}
+   ]
+  }
+ },
+ "joint-pain": {
+  "title": "Joint pain or limp",
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "transient-synovitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A cold 1 to 2 weeks before",
+      "keywords": [
+       "cold last week",
+       "after cold",
+       "cough last week",
+       "recent cold",
+       "runny nose",
+       "urti",
+       "viral fever last week",
+       "had cold"
+      ]
+     },
+     {
+      "text": "Limps but walks, no fever",
+      "keywords": ["limp", "limping", "limps", "no fever", "walking with limp"]
+     }
+    ],
+    "fromM": 30,
+    "toM": 130,
+    "people": [
+     {"fromM": 36, "toM": 120, "add": 0.5}
+    ],
+    "days": [
+     {"to": 7, "add": 0.3},
+     {"from": 14, "add": -1}
+    ]
+   },
+   {
+    "id": "septic-arthritis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Will not stand or move it at all",
+      "keywords": [
+       "limp",
+       "limping",
+       "limps",
+       "refuses to walk",
+       "not walking",
+       "will not walk",
+       "refuses to stand",
+       "cannot walk",
+       "unable to walk",
+       "not bearing weight",
+       "unable to bear weight",
+       "cannot bear weight",
+       "not moving arm",
+       "not moving leg",
+       "not moving hand",
+       "not moving limb",
+       "does not move arm",
+       "does not move leg",
+       "not using arm",
+       "not using hand",
+       "refuses to move arm",
+       "not moving right arm",
+       "not moving left arm",
+       "not moving right leg",
+       "not moving left leg",
+       "cries on moving",
+       "cries when moved",
+       "cries on touching",
+       "pain on moving",
+       "cannot move"
+      ]
+     },
+     {
+      "text": "Hot, swollen, or one sore spot on a bone",
+      "keywords": ["swollen", "swelling", "hot", "red", "warm", "bone pain", "shin pain", "tender bone", "swollen leg"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "refuses to walk",
+       "will not walk",
+       "refuses to stand",
+       "not bearing weight",
+       "unable to bear weight",
+       "cries on moving",
+       "cries when moved"
+      ],
+      "add": 0.8
+     }
+    ],
+    "days": [
+     {"from": 21, "add": -0.8}
+    ]
+   },
+   {
+    "id": "limb-fracture",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall or a blow",
+      "keywords": [
+       "fall",
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "twisted",
+       "jumped",
+       "trampoline",
+       "cycle",
+       "bicycle"
+      ]
+     },
+     {
+      "text": "Cannot stand on it or use it",
+      "keywords": [
+       "limp",
+       "limping",
+       "limps",
+       "refuses to walk",
+       "not walking",
+       "will not walk",
+       "refuses to stand",
+       "cannot walk",
+       "unable to walk",
+       "not bearing weight",
+       "unable to bear weight",
+       "cannot bear weight",
+       "not moving arm",
+       "not moving leg",
+       "not moving hand",
+       "not moving limb",
+       "does not move arm",
+       "does not move leg",
+       "not using arm",
+       "not using hand",
+       "refuses to move arm",
+       "not moving right arm",
+       "not moving left arm",
+       "not moving right leg",
+       "not moving left leg",
+       "cries on moving",
+       "cries when moved",
+       "cries on touching",
+       "pain on moving",
+       "cannot move"
+      ]
+     },
+     {
+      "text": "Swollen or bent",
+      "keywords": ["swollen", "swelling", "bent", "deformed", "deformity"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fall",
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "sprain",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Twisted while playing",
+      "keywords": ["twisted", "sprain", "sprained", "while playing", "football"]
+     },
+     {
+      "text": "Walks on it",
+      "keywords": ["walking", "able to walk", "can walk"]
+     }
+    ],
+    "fromM": 48
+   },
+   {
+    "id": "pulled-elbow",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pulled or lifted by the hand",
+      "keywords": [
+       "pulled by hand",
+       "pulled by arm",
+       "pulled arm",
+       "pulled hand",
+       "lifted by hand",
+       "lifted by arm",
+       "lifted by hands",
+       "swung by arms",
+       "swung",
+       "jerked arm",
+       "pulled elbow",
+       "held by hand"
+      ]
+     },
+     {
+      "text": "Stopped using the arm at once",
+      "keywords": [
+       "not moving arm",
+       "not moving leg",
+       "not moving hand",
+       "not moving limb",
+       "does not move arm",
+       "does not move leg",
+       "not using arm",
+       "not using hand",
+       "refuses to move arm",
+       "not moving right arm",
+       "not moving left arm",
+       "not moving right leg",
+       "not moving left leg",
+       "cries on moving",
+       "cries when moved",
+       "cries on touching",
+       "pain on moving",
+       "cannot move"
+      ]
+     }
+    ],
+    "fromM": 6,
+    "toM": 72,
+    "said": [
+     {
+      "words": [
+       "pulled by hand",
+       "pulled by arm",
+       "pulled arm",
+       "pulled hand",
+       "lifted by hand",
+       "lifted by arm",
+       "lifted by hands",
+       "swung by arms",
+       "swung",
+       "jerked arm",
+       "pulled elbow",
+       "held by hand"
+      ],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "rheumatic-fever",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Moves from joint to joint",
+      "keywords": ["joint to joint", "moving from", "migrating", "migratory", "one joint after another", "shifting", "flitting"]
+     },
+     {
+      "text": "Sore throat or skin sores weeks before",
+      "keywords": ["sore throat", "throat pain", "skin sores", "scabies", "boils"]
+     },
+     {
+      "text": "Breathless, a murmur, or jerky movements",
+      "keywords": ["breathless", "breathlessness", "chest pain", "murmur", "jerky", "jerky movements", "palpitation"]
+     },
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ],
+    "fromM": 36,
+    "people": [
+     {"fromM": 60, "add": 0.5}
+    ],
+    "said": [
+     {
+      "words": ["joint to joint", "migratory", "migrating", "shifting", "flitting", "jerky movements", "rheumatic"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "jia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Over 6 weeks",
+      "keywords": ["6 weeks", "2 months", "3 months", "months"]
+     },
+     {
+      "text": "Stiff in the morning",
+      "keywords": ["morning stiffness", "stiff in the morning", "stiffness"]
+     },
+     {
+      "text": "Swollen, little pain, red eye",
+      "keywords": ["swollen", "swelling", "red eye", "eye pain", "rash"]
+     }
+    ],
+    "fromM": 9,
+    "days": [
+     {"from": 42, "add": 1.6},
+     {"to": 14, "add": -0.5}
+    ]
+   },
+   {
+    "id": "hsp",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Purple spots on legs and buttocks",
+      "keywords": ["purple spots", "purpura", "rash on legs", "rash on buttocks", "rash on legs and buttocks"]
+     },
+     {
+      "text": "Belly pain",
+      "keywords": ["abdominal pain", "stomach pain", "belly pain"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": ["purple spots", "purpura", "rash on legs", "rash on buttocks", "rash on legs and buttocks"],
+      "add": 2.5
+     }
+    ]
+   },
+   {
+    "id": "leukaemia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pale, tired, bruises or bleeding",
+      "keywords": ["pale", "pallor", "bruises", "bruising", "gum bleeding", "bleeding gums", "nose bleed", "tired", "petechiae"]
+     },
+     {
+      "text": "Night pain, or pain out of proportion",
+      "keywords": ["night pain", "at night", "wakes at night", "bone pain", "severe pain"]
+     },
+     {
+      "text": "Fever, losing weight",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing"
+      ]
+     }
+    ],
+    "days": [
+     {"from": 10, "add": 0.3}
+    ],
+    "said": [
+     {
+      "words": ["pale", "pallor", "bruises", "bruising", "gum bleeding", "bleeding gums", "petechiae"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "growing-pains",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Evening or night, gone by morning",
+      "keywords": [
+       "in the evening",
+       "evening",
+       "at night",
+       "night time",
+       "every night",
+       "gone by morning",
+       "fine in the morning",
+       "normal in the morning"
+      ]
+     },
+     {
+      "text": "Both legs",
+      "keywords": ["both legs", "both knees", "both calves", "both sides"]
+     },
+     {
+      "text": "Runs and plays by day",
+      "keywords": ["playing", "active", "plays normally", "running", "playing normally"]
+     }
+    ],
+    "fromM": 30,
+    "days": [
+     {"from": 14, "add": 0.7},
+     {"to": 3, "add": -0.4}
+    ]
+   },
+   {
+    "id": "perthes",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Limps for weeks, little pain",
+      "keywords": ["limp", "limping", "limps"]
+     },
+     {
+      "text": "Knee or thigh pain",
+      "keywords": ["knee pain", "thigh pain"]
+     }
+    ],
+    "fromM": 36,
+    "toM": 132,
+    "days": [
+     {"from": 14, "add": 1.3},
+     {"to": 6, "add": -0.4}
+    ]
+   },
+   {
+    "id": "slipped-hip",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Limps",
+      "keywords": [
+       "limp",
+       "limping",
+       "limps",
+       "refuses to walk",
+       "not walking",
+       "will not walk",
+       "refuses to stand",
+       "cannot walk",
+       "unable to walk",
+       "not bearing weight",
+       "unable to bear weight",
+       "cannot bear weight"
+      ],
+      "told": true
+     },
+     {
+      "text": "Foot turned out, or the hip sore on turning",
+      "keywords": ["foot turned out", "leg turned out", "turned out", "externally rotated", "internal rotation"]
+     },
+     {
+      "text": "Heavy build",
+      "keywords": ["obese", "overweight", "obesity", "heavy build"]
+     }
+    ],
+    "fromM": 108,
+    "people": [
+     {"fromM": 120, "add": 0.8}
+    ],
+    "said": [
+     {
+      "words": ["foot turned out", "leg turned out", "obese", "overweight"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "kneecap-pain",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Runs and jumps; a bump below the kneecap",
+      "keywords": [
+       "football",
+       "running",
+       "jumping",
+       "sport",
+       "sports",
+       "bump below knee",
+       "lump below knee",
+       "swelling below knee",
+       "stairs",
+       "squatting"
+      ]
+     }
+    ],
+    "fromM": 96,
+    "days": [
+     {"from": 14, "add": 0.4}
+    ],
+    "said": [
+     {
+      "words": ["bump below knee", "lump below knee", "swelling below knee"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "heel-pain",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "After football or running",
+      "keywords": ["football", "running", "sport", "sports", "playing"]
+     },
+     {
+      "text": "Both heels",
+      "keywords": ["both heels"]
+     }
+    ],
+    "fromM": 84
+   },
+   {
+    "id": "viral-arthritis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Rash",
+      "keywords": ["rash", "rashes", "spots", "red spots", "skin rash", "spots on body", "rash on body", "rash all over"]
+     },
+     {
+      "text": "South, India, or others ill",
+      "keywords": [
+       "gelephu",
+       "sarpang",
+       "samtse",
+       "phuentsholing",
+       "samdrup jongkhar",
+       "india",
+       "assam",
+       "others ill",
+       "mosquito"
+      ]
+     }
+    ],
+    "days": [
+     {"to": 14, "add": 0.3},
+     {"from": 42, "add": -1.2}
+    ]
+   },
+   {
+    "id": "dengue",
+    "tag": "Seasonal",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Pain behind the eyes, rash or bleeding",
+      "keywords": ["retro orbital", "pain behind eyes", "pain behind the eyes", "rash", "bleeding"]
+     }
+    ],
+    "fromM": 12
+   },
+   {
+    "id": "haemarthrosis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bleeds or bruises easily, or known",
+      "keywords": ["haemophilia", "hemophilia", "bleeds easily", "bruises easily", "bleeding disorder", "bleeding for long"]
+     },
+     {
+      "text": "Swollen fast after a small knock",
+      "keywords": ["swollen quickly", "sudden swelling", "small knock", "minor injury", "swelling after"]
+     }
+    ],
+    "who": "m",
+    "said": [
+     {
+      "words": ["haemophilia", "hemophilia", "bleeds easily", "bleeding disorder"],
+      "add": 2.5
+     }
+    ]
+   },
+   {
+    "id": "joint-tb",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Swollen for weeks",
+      "keywords": ["weeks", "months", "1 month", "2 months"]
+     },
+     {
+      "text": "TB contact, not gaining weight, night sweats",
+      "keywords": [
+       "tb contact",
+       "father has tb",
+       "mother has tb",
+       "tb in family",
+       "night sweats",
+       "evening fever",
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing"
+      ]
+     }
+    ],
+    "days": [
+     {"from": 21, "add": 0.8},
+     {"to": 10, "add": -0.4}
+    ]
+   },
+   {
+    "id": "bone-tumour",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Worse at night, getting worse",
+      "keywords": ["night pain", "at night", "getting worse", "worsening"]
+     },
+     {
+      "text": "A hard lump",
+      "keywords": ["hard lump", "hard swelling", "lump on bone", "bony swelling"]
+     }
+    ],
+    "fromM": 60,
+    "days": [
+     {"from": 21, "add": 0.8}
+    ],
+    "said": [
+     {
+      "words": ["hard lump", "hard swelling", "lump on bone", "bony swelling"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "cellulitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Red skin that spreads",
+      "keywords": ["red skin", "redness", "spreading", "red"]
+     },
+     {
+      "text": "A wound, a bite or a boil",
+      "keywords": ["wound", "bite", "boil", "insect bite", "thorn"]
+     }
+    ]
+   },
+   {
+    "id": "osteomalacia",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Bowed legs, thick wrists, late to walk",
+      "keywords": [
+       "bowed legs",
+       "bow legs",
+       "bow leg",
+       "bent legs",
+       "knock knees",
+       "late walking",
+       "not walking yet",
+       "thick wrists",
+       "wide wrists"
+      ]
+     }
+    ],
+    "fromM": 6,
+    "said": [
+     {
+      "words": ["bowed legs", "bow legs", "bow leg", "bent legs", "knock knees", "thick wrists", "wide wrists"],
+      "add": 2.8
+     }
+    ]
+   },
+   {
+    "id": "reactive-arthritis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Loose stools weeks before",
+      "keywords": ["loose stools", "diarrhoea", "dysentery", "loose stool"]
+     },
+     {
+      "text": "Red eyes or burning urine",
+      "keywords": ["red eyes", "burning urine", "dysuria"]
+     }
+    ],
+    "fromM": 36,
+    "said": [
+     {
+      "words": ["loose stools", "diarrhoea", "dysentery"],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "lupus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Rash on the cheeks, mouth ulcers, hair loss",
+      "keywords": ["butterfly rash", "rash on cheeks", "rash on face", "malar rash", "mouth ulcers", "hair loss", "hair fall"]
+     }
+    ],
+    "fromM": 84,
+    "said": [
+     {
+      "words": ["butterfly rash", "rash on cheeks", "malar rash", "hair loss"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "kawasaki",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Red eyes, red cracked lips, swollen hands",
+      "keywords": ["red eyes", "cracked lips", "red lips", "swollen hands", "swollen feet"]
+     },
+     {
+      "text": "Fever for 5 days",
+      "keywords": ["5 days", "6 days", "7 days", "1 week"]
+     }
+    ],
+    "toM": 120
+   },
+   {
+    "id": "sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Very ill, drowsy, cold hands",
+      "keywords": ["drowsy", "very ill", "cold hands", "cold hands and feet", "lethargic", "not responding"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["drowsy", "cold hands and feet", "lethargic"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "scrub-typhus",
+    "tag": "Seasonal",
+    "clues": [
+     {
+      "text": "Fever and a black scab",
+      "keywords": ["eschar", "black scab", "tick"]
+     }
+    ],
+    "fromM": 12,
+    "said": [
+     {
+      "words": ["eschar", "black scab"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "appendicitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Walks bent, right-sided belly pain",
+      "keywords": ["right lower", "right iliac", "abdominal pain", "walks bent", "stomach pain"]
+     }
+    ],
+    "fromM": 24
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bruises, or a story that does not fit",
+      "keywords": ["bruise", "bruises", "beaten", "hit", "abuse", "no history", "unknown injury"]
+     }
+    ],
+    "people": [
+     {"toM": 18, "add": 0.7}
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "septic",
+    "ddx": "septic-arthritis",
+    "text": "Infected joint or bone: fever, will not stand, cries when it is moved, one sore spot on a bone"
+   },
+   {"id": "leukaemia", "ddx": "leukaemia", "text": "Leukaemia: pale, bruises, pain at night"},
+   {
+    "id": "slip",
+    "ddx": "slipped-hip",
+    "minAgeM": 108,
+    "text": "Slipped hip: over 9 years, limp, foot turned out"
+   },
+   {
+    "id": "rf",
+    "ddx": "rheumatic-fever",
+    "text": "Rheumatic fever: joint after joint, a sore throat before; listen to the heart"
+   },
+   {
+    "id": "abuse",
+    "ddx": "injury-abuse",
+    "text": "Harm: a break in a child who does not walk yet, or a story that does not fit"
+   }
+  ],
+  "course": [
+   {
+    "from": 0,
+    "to": 13,
+    "text": "fever with one joint is a septic joint until shown otherwise; after a cold and without fever, an irritable hip"
+   },
+   {
+    "from": 14,
+    "to": 41,
+    "text": "2 weeks or more: X-ray both hips, blood count and film, CRP; Perthes, TB, leukaemia"
+   },
+   {
+    "from": 42,
+    "text": "6 weeks or more with a swollen joint is juvenile arthritis: eyes checked by the eye doctor"
+   }
+  ],
+  "do": [
+   {"text": "Watch the child walk, run and rise from the floor", "lead": true},
+   {"text": "Knee pain: always turn the hip as well", "lead": true},
+   {"text": "Temperature; press each bone end to end; compare both sides", "lead": true},
+   {"text": "Look at the whole skin, the throat, and listen to the heart"},
+   {"text": "Blood count with film, and CRP, with fever or over 2 weeks"}
+  ],
+  "avoid": "Steroids or injections into a joint before a diagnosis; ibuprofen while dengue is possible; the name growing pains when something is abnormal",
+  "approach": [
+   {
+    "title": "Septic hip? (Kocher)",
+    "points": [
+     "Fever, will not stand on it, ESR over 40, white cells over 12: two or more, ultrasound and a needle by the surgeon today.",
+     "CRP over 20 adds to the risk.",
+     "None of them: ibuprofen, rest, and see again in 24 to 48 hours."
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "title": "Limp by age",
+    "points": [
+     "1 to 3 years: septic joint, toddler's fracture, a hip that was never in place",
+     "4 to 9 years: irritable hip, Perthes, leukaemia, rheumatic fever from 5 years",
+     "10 years or more: slipped hip, sport, a stress fracture, arthritis"
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: a thorn, nail or tight shoe (look at the sole), infection of a disc, appendicitis or a psoas abscess, a hernia or torsion, sickle cell disease, dermatomyositis (weak thighs, purple eyelids), Guillain-Barré illness, scurvy, and serum sickness after a medicine.",
+  "moreWords": [
+   "limp",
+   "limping",
+   "limps",
+   "refuses to walk",
+   "not walking",
+   "will not walk",
+   "refuses to stand",
+   "cannot walk",
+   "unable to walk",
+   "not bearing weight",
+   "unable to bear weight",
+   "cannot bear weight",
+   "pulled arm",
+   "pulled elbow",
+   "not moving arm",
+   "not using arm",
+   "not using hand",
+   "not moving leg",
+   "growing pains",
+   "leg pain",
+   "leg pains",
+   "legs pain",
+   "pain in legs",
+   "pain in leg",
+   "bone pain",
+   "shin pain",
+   "thigh pain",
+   "bow legs",
+   "bowed legs",
+   "arm pain"
+  ],
+  "extraExam": ["general", "gait", "msk", "joint", "limb", "skin", "heart", "abdomen", "nodes", "mouth-ears", "growth"],
+  "siteDdx": {
+   "many": [
+    {"id": "viral-arthritis", "weight": 2.2},
+    {"id": "rheumatic-fever", "weight": 1.9},
+    {"id": "jia", "weight": 1.6},
+    {"id": "growing-pains", "weight": 1.2},
+    {"id": "leukaemia", "weight": 1.2},
+    {"id": "hsp", "weight": 1.2},
+    {"id": "dengue", "weight": 1.0},
+    {"id": "septic-arthritis", "weight": 0.8},
+    {"id": "reactive-arthritis", "weight": 0.7},
+    {"id": "osteomalacia", "weight": 0.6},
+    {"id": "lupus", "weight": 0.5},
+    {"id": "kawasaki", "weight": 0.4},
+    {"id": "scrub-typhus", "weight": 0.4},
+    {"id": "sepsis", "weight": 0.4}
+   ],
+   "hot": [
+    {"id": "septic-arthritis", "weight": 3.2},
+    {"id": "jia", "weight": 1.2},
+    {"id": "rheumatic-fever", "weight": 1.2},
+    {"id": "cellulitis", "weight": 1.2},
+    {"id": "haemarthrosis", "weight": 1.0},
+    {"id": "transient-synovitis", "weight": 0.8},
+    {"id": "joint-tb", "weight": 0.7},
+    {"id": "reactive-arthritis", "weight": 0.6},
+    {"id": "leukaemia", "weight": 0.5},
+    {"id": "limb-fracture", "weight": 0.6}
+   ],
+   "knee": [
+    {"id": "septic-arthritis", "weight": 1.6},
+    {"id": "kneecap-pain", "weight": 1.5},
+    {"id": "transient-synovitis", "weight": 1.1},
+    {"id": "jia", "weight": 1.3},
+    {"id": "limb-fracture", "weight": 1.1},
+    {"id": "sprain", "weight": 1.2},
+    {"id": "perthes", "weight": 0.9},
+    {"id": "slipped-hip", "weight": 0.9},
+    {"id": "growing-pains", "weight": 1.1},
+    {"id": "rheumatic-fever", "weight": 1.1},
+    {"id": "viral-arthritis", "weight": 1.0},
+    {"id": "haemarthrosis", "weight": 0.8},
+    {"id": "leukaemia", "weight": 0.8},
+    {"id": "hsp", "weight": 0.7},
+    {"id": "joint-tb", "weight": 0.7},
+    {"id": "bone-tumour", "weight": 0.6},
+    {"id": "reactive-arthritis", "weight": 0.5},
+    {"id": "osteomalacia", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.4},
+    {"id": "cellulitis", "weight": 0.5}
+   ],
+   "shoulder": [
+    {"id": "limb-fracture", "weight": 1.8},
+    {"id": "septic-arthritis", "weight": 1.5},
+    {"id": "sprain", "weight": 1.2},
+    {"id": "jia", "weight": 1.0},
+    {"id": "viral-arthritis", "weight": 0.9},
+    {"id": "cellulitis", "weight": 0.9},
+    {"id": "rheumatic-fever", "weight": 0.7},
+    {"id": "haemarthrosis", "weight": 0.6},
+    {"id": "leukaemia", "weight": 0.5},
+    {"id": "hsp", "weight": 0.5},
+    {"id": "joint-tb", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.5},
+    {"id": "bone-tumour", "weight": 0.4}
+   ],
+   "elbow": [
+    {"id": "pulled-elbow", "weight": 2.4},
+    {"id": "limb-fracture", "weight": 1.8},
+    {"id": "septic-arthritis", "weight": 1.5},
+    {"id": "sprain", "weight": 1.2},
+    {"id": "jia", "weight": 1.0},
+    {"id": "viral-arthritis", "weight": 0.9},
+    {"id": "cellulitis", "weight": 0.9},
+    {"id": "rheumatic-fever", "weight": 0.7},
+    {"id": "haemarthrosis", "weight": 0.6},
+    {"id": "leukaemia", "weight": 0.5},
+    {"id": "hsp", "weight": 0.5},
+    {"id": "joint-tb", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.5},
+    {"id": "bone-tumour", "weight": 0.4}
+   ],
+   "hand": [
+    {"id": "limb-fracture", "weight": 1.8},
+    {"id": "septic-arthritis", "weight": 1.5},
+    {"id": "sprain", "weight": 1.2},
+    {"id": "jia", "weight": 1.0},
+    {"id": "viral-arthritis", "weight": 0.9},
+    {"id": "cellulitis", "weight": 0.9},
+    {"id": "rheumatic-fever", "weight": 0.7},
+    {"id": "haemarthrosis", "weight": 0.6},
+    {"id": "leukaemia", "weight": 0.5},
+    {"id": "hsp", "weight": 0.5},
+    {"id": "joint-tb", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.5},
+    {"id": "bone-tumour", "weight": 0.4}
+   ],
+   "hip": [
+    {"id": "transient-synovitis", "weight": 2.4},
+    {"id": "septic-arthritis", "weight": 1.8},
+    {"id": "perthes", "weight": 1.4},
+    {"id": "slipped-hip", "weight": 1.1},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "leukaemia", "weight": 0.9},
+    {"id": "jia", "weight": 0.9},
+    {"id": "growing-pains", "weight": 0.6},
+    {"id": "joint-tb", "weight": 0.6},
+    {"id": "rheumatic-fever", "weight": 0.6},
+    {"id": "hsp", "weight": 0.4},
+    {"id": "osteomalacia", "weight": 0.4},
+    {"id": "appendicitis", "weight": 0.5},
+    {"id": "injury-abuse", "weight": 0.5},
+    {"id": "bone-tumour", "weight": 0.4},
+    {"id": "haemarthrosis", "weight": 0.4},
+    {"id": "sprain", "weight": 0.4},
+    {"id": "viral-arthritis", "weight": 0.4},
+    {"id": "scrub-typhus", "weight": 0.2}
+   ],
+   "foot": [
+    {"id": "hsp", "weight": 0.8},
+    {"id": "heel-pain", "weight": 0.7},
+    {"id": "limb-fracture", "weight": 1.8},
+    {"id": "septic-arthritis", "weight": 1.5},
+    {"id": "sprain", "weight": 1.2},
+    {"id": "jia", "weight": 1.0},
+    {"id": "viral-arthritis", "weight": 0.9},
+    {"id": "cellulitis", "weight": 0.9},
+    {"id": "rheumatic-fever", "weight": 0.7},
+    {"id": "haemarthrosis", "weight": 0.6},
+    {"id": "leukaemia", "weight": 0.5},
+    {"id": "joint-tb", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.5},
+    {"id": "bone-tumour", "weight": 0.4}
+   ],
+   "toe": [
+    {"id": "limb-fracture", "weight": 1.8},
+    {"id": "septic-arthritis", "weight": 1.5},
+    {"id": "sprain", "weight": 1.2},
+    {"id": "jia", "weight": 1.0},
+    {"id": "viral-arthritis", "weight": 0.9},
+    {"id": "cellulitis", "weight": 0.9},
+    {"id": "rheumatic-fever", "weight": 0.7},
+    {"id": "haemarthrosis", "weight": 0.6},
+    {"id": "leukaemia", "weight": 0.5},
+    {"id": "hsp", "weight": 0.5},
+    {"id": "joint-tb", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.5},
+    {"id": "bone-tumour", "weight": 0.4}
+   ],
+   "heel": [
+    {"id": "heel-pain", "weight": 2.4},
+    {"id": "sprain", "weight": 1.2},
+    {"id": "limb-fracture", "weight": 1.0},
+    {"id": "jia", "weight": 0.8},
+    {"id": "cellulitis", "weight": 0.6},
+    {"id": "leukaemia", "weight": 0.4}
+   ],
+   "injury": [
+    {"id": "limb-fracture", "weight": 3.0},
+    {"id": "sprain", "weight": 2.0},
+    {"id": "injury-abuse", "weight": 1.1},
+    {"id": "haemarthrosis", "weight": 0.9},
+    {"id": "septic-arthritis", "weight": 0.7},
+    {"id": "bone-tumour", "weight": 0.3}
+   ],
+   "knee-injury": [
+    {"id": "limb-fracture", "weight": 3.0},
+    {"id": "sprain", "weight": 2.0},
+    {"id": "injury-abuse", "weight": 1.1},
+    {"id": "haemarthrosis", "weight": 0.9},
+    {"id": "septic-arthritis", "weight": 0.7},
+    {"id": "bone-tumour", "weight": 0.3},
+    {"id": "kneecap-pain", "weight": 0.8}
+   ],
+   "foot-injury": [
+    {"id": "limb-fracture", "weight": 3.0},
+    {"id": "sprain", "weight": 2.0},
+    {"id": "injury-abuse", "weight": 1.1},
+    {"id": "haemarthrosis", "weight": 0.9},
+    {"id": "septic-arthritis", "weight": 0.7},
+    {"id": "bone-tumour", "weight": 0.3}
+   ],
+   "hand-injury": [
+    {"id": "limb-fracture", "weight": 3.0},
+    {"id": "sprain", "weight": 2.0},
+    {"id": "injury-abuse", "weight": 1.1},
+    {"id": "haemarthrosis", "weight": 0.9},
+    {"id": "septic-arthritis", "weight": 0.7},
+    {"id": "bone-tumour", "weight": 0.3}
+   ],
+   "hip-injury": [
+    {"id": "limb-fracture", "weight": 3.0},
+    {"id": "sprain", "weight": 2.0},
+    {"id": "injury-abuse", "weight": 1.1},
+    {"id": "haemarthrosis", "weight": 0.9},
+    {"id": "septic-arthritis", "weight": 0.7},
+    {"id": "bone-tumour", "weight": 0.3},
+    {"id": "slipped-hip", "weight": 1.4},
+    {"id": "transient-synovitis", "weight": 0.6}
+   ],
+   "shoulder-injury": [
+    {"id": "limb-fracture", "weight": 3.0},
+    {"id": "sprain", "weight": 2.0},
+    {"id": "injury-abuse", "weight": 1.1},
+    {"id": "haemarthrosis", "weight": 0.9},
+    {"id": "septic-arthritis", "weight": 0.7},
+    {"id": "bone-tumour", "weight": 0.3}
+   ],
+   "elbow-injury": [
+    {"id": "limb-fracture", "weight": 3.0},
+    {"id": "pulled-elbow", "weight": 1.8},
+    {"id": "sprain", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "haemarthrosis", "weight": 0.7},
+    {"id": "septic-arthritis", "weight": 0.5}
+   ],
+   "knee-hand": [
+    {"id": "viral-arthritis", "weight": 2.2},
+    {"id": "rheumatic-fever", "weight": 1.9},
+    {"id": "jia", "weight": 1.6},
+    {"id": "growing-pains", "weight": 1.2},
+    {"id": "leukaemia", "weight": 1.2},
+    {"id": "hsp", "weight": 1.2},
+    {"id": "dengue", "weight": 1.0},
+    {"id": "septic-arthritis", "weight": 0.8},
+    {"id": "reactive-arthritis", "weight": 0.7},
+    {"id": "osteomalacia", "weight": 0.6},
+    {"id": "lupus", "weight": 0.5},
+    {"id": "kawasaki", "weight": 0.4},
+    {"id": "scrub-typhus", "weight": 0.4},
+    {"id": "sepsis", "weight": 0.4}
+   ],
+   "knee-foot": [
+    {"id": "viral-arthritis", "weight": 2.2},
+    {"id": "rheumatic-fever", "weight": 1.9},
+    {"id": "jia", "weight": 1.6},
+    {"id": "growing-pains", "weight": 1.2},
+    {"id": "leukaemia", "weight": 1.2},
+    {"id": "hsp", "weight": 1.2},
+    {"id": "dengue", "weight": 1.0},
+    {"id": "septic-arthritis", "weight": 0.8},
+    {"id": "reactive-arthritis", "weight": 0.7},
+    {"id": "osteomalacia", "weight": 0.6},
+    {"id": "lupus", "weight": 0.5},
+    {"id": "kawasaki", "weight": 0.4},
+    {"id": "scrub-typhus", "weight": 0.4},
+    {"id": "sepsis", "weight": 0.4}
+   ],
+   "hand-foot": [
+    {"id": "viral-arthritis", "weight": 2.2},
+    {"id": "rheumatic-fever", "weight": 1.9},
+    {"id": "jia", "weight": 1.6},
+    {"id": "growing-pains", "weight": 1.2},
+    {"id": "leukaemia", "weight": 1.2},
+    {"id": "hsp", "weight": 1.2},
+    {"id": "dengue", "weight": 1.0},
+    {"id": "septic-arthritis", "weight": 0.8},
+    {"id": "reactive-arthritis", "weight": 0.7},
+    {"id": "osteomalacia", "weight": 0.6},
+    {"id": "lupus", "weight": 0.5},
+    {"id": "kawasaki", "weight": 0.4},
+    {"id": "scrub-typhus", "weight": 0.4},
+    {"id": "sepsis", "weight": 0.4}
+   ],
+   "shoulder-hand": [
+    {"id": "viral-arthritis", "weight": 2.2},
+    {"id": "rheumatic-fever", "weight": 1.9},
+    {"id": "jia", "weight": 1.6},
+    {"id": "growing-pains", "weight": 1.2},
+    {"id": "leukaemia", "weight": 1.2},
+    {"id": "hsp", "weight": 1.2},
+    {"id": "dengue", "weight": 1.0},
+    {"id": "septic-arthritis", "weight": 0.8},
+    {"id": "reactive-arthritis", "weight": 0.7},
+    {"id": "osteomalacia", "weight": 0.6},
+    {"id": "lupus", "weight": 0.5},
+    {"id": "kawasaki", "weight": 0.4},
+    {"id": "scrub-typhus", "weight": 0.4},
+    {"id": "sepsis", "weight": 0.4}
+   ],
+   "knee-shoulder": [
+    {"id": "viral-arthritis", "weight": 2.2},
+    {"id": "rheumatic-fever", "weight": 1.9},
+    {"id": "jia", "weight": 1.6},
+    {"id": "growing-pains", "weight": 1.2},
+    {"id": "leukaemia", "weight": 1.2},
+    {"id": "hsp", "weight": 1.2},
+    {"id": "dengue", "weight": 1.0},
+    {"id": "septic-arthritis", "weight": 0.8},
+    {"id": "reactive-arthritis", "weight": 0.7},
+    {"id": "osteomalacia", "weight": 0.6},
+    {"id": "lupus", "weight": 0.5},
+    {"id": "kawasaki", "weight": 0.4},
+    {"id": "scrub-typhus", "weight": 0.4},
+    {"id": "sepsis", "weight": 0.4}
+   ],
+   "knee-elbow": [
+    {"id": "viral-arthritis", "weight": 2.2},
+    {"id": "rheumatic-fever", "weight": 1.9},
+    {"id": "jia", "weight": 1.6},
+    {"id": "growing-pains", "weight": 1.2},
+    {"id": "leukaemia", "weight": 1.2},
+    {"id": "hsp", "weight": 1.2},
+    {"id": "dengue", "weight": 1.0},
+    {"id": "septic-arthritis", "weight": 0.8},
+    {"id": "reactive-arthritis", "weight": 0.7},
+    {"id": "osteomalacia", "weight": 0.6},
+    {"id": "lupus", "weight": 0.5},
+    {"id": "kawasaki", "weight": 0.4},
+    {"id": "scrub-typhus", "weight": 0.4},
+    {"id": "sepsis", "weight": 0.4}
+   ],
+   "shoulder-hip": [
+    {"id": "viral-arthritis", "weight": 2.2},
+    {"id": "rheumatic-fever", "weight": 1.9},
+    {"id": "jia", "weight": 1.6},
+    {"id": "growing-pains", "weight": 1.2},
+    {"id": "leukaemia", "weight": 1.2},
+    {"id": "hsp", "weight": 1.2},
+    {"id": "dengue", "weight": 1.0},
+    {"id": "septic-arthritis", "weight": 0.8},
+    {"id": "reactive-arthritis", "weight": 0.7},
+    {"id": "osteomalacia", "weight": 0.6},
+    {"id": "lupus", "weight": 0.5},
+    {"id": "kawasaki", "weight": 0.4},
+    {"id": "scrub-typhus", "weight": 0.4},
+    {"id": "sepsis", "weight": 0.4}
+   ]
+  }
  }
 });
