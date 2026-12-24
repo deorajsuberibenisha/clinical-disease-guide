@@ -3737,5 +3737,1397 @@ OPD_DATA.add("infantPresentations", {
     {"id": "congenital-syphilis", "weight": 0.4}
    ]
   }
+ },
+ "chest-pain": {
+  "title": "Swollen breast, or a lump on the chest",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "newborn-breast",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Both sides, soft",
+      "keywords": ["both breasts", "both sides", "soft", "milk from breast", "milk from nipple"]
+     },
+     {
+      "text": "Feeds well",
+      "keywords": ["feeding well", "well baby", "active"]
+     }
+    ]
+   },
+   {
+    "id": "breast-infection",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Red, hot or pus",
+      "keywords": ["red", "redness", "hot", "pus", "warm"]
+     },
+     {
+      "text": "One side, or was squeezed",
+      "keywords": ["one side", "right breast", "left breast", "squeezed", "one breast"]
+     },
+     {
+      "text": "Fever, or feeds less",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["red", "redness", "pus", "abscess"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, or stopped",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     },
+     {
+      "text": "Fever, or cold to touch",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pneumonia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fast or hard breathing",
+      "keywords": [
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "chest indrawing"
+      ]
+     },
+     {
+      "text": "Cough",
+      "keywords": ["cough"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "chest indrawing"
+      ],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "heart-failure",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sweats or tires on feeding",
+      "keywords": ["sweating while feeding", "sweats while feeding", "tires on feeding", "sweating"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["sweating while feeding", "sweats while feeding"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall, or a bruise",
+      "keywords": ["fall", "fell", "bruise", "bruises", "dropped"]
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {"id": "breast", "ddx": "breast-infection", "text": "Infected breast: red, hot, one side"},
+   {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, moves less"}
+  ],
+  "course": [
+   {"from": 0, "text": "both breasts can swell in the first 2 weeks and give drops of milk, in boys too"}
+  ],
+  "do": [
+   {"text": "Look and feel gently, never squeeze", "lead": true},
+   {"text": "Temperature, a feed, breaths for a full minute", "lead": true},
+   {"text": "Feel the collar bones: a lump there in week 2 is a healing break from birth"}
+  ],
+  "avoid": "Squeezing or massaging the breast",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "A baby cannot tell of chest pain. Fast breathing, crying on a feed or sweating are looked up under breathlessness or cough."
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: a healing collar bone, a hollow or pigeon chest, the normal soft tip of the breastbone (a small lump that moves), and a haemangioma.",
+  "moreWords": [
+   "swollen breast",
+   "swollen breasts",
+   "breast swelling",
+   "milk from breast",
+   "lump on chest",
+   "breast red",
+   "red breast"
+  ],
+  "extraExam": ["general", "breasts", "chest-wall", "skin", "chest", "heart"],
+  "siteDdx": {
+   "tight": [
+    {"id": "newborn-breast", "weight": 2.4},
+    {"id": "breast-infection", "weight": 1.2},
+    {"id": "pneumonia", "weight": 0.9},
+    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "heart-failure", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.5}
+   ],
+   "breath": [
+    {"id": "newborn-breast", "weight": 2.4},
+    {"id": "breast-infection", "weight": 1.2},
+    {"id": "pneumonia", "weight": 0.9},
+    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "heart-failure", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.5}
+   ],
+   "burning": [
+    {"id": "newborn-breast", "weight": 2.4},
+    {"id": "breast-infection", "weight": 1.2},
+    {"id": "pneumonia", "weight": 0.9},
+    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "heart-failure", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.5}
+   ],
+   "sore": [
+    {"id": "newborn-breast", "weight": 2.4},
+    {"id": "breast-infection", "weight": 1.2},
+    {"id": "pneumonia", "weight": 0.9},
+    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "heart-failure", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.5}
+   ],
+   "injury": [
+    {"id": "newborn-breast", "weight": 2.4},
+    {"id": "breast-infection", "weight": 1.2},
+    {"id": "pneumonia", "weight": 0.9},
+    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "heart-failure", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.5}
+   ],
+   "breast": [
+    {"id": "newborn-breast", "weight": 2.4},
+    {"id": "breast-infection", "weight": 1.2},
+    {"id": "pneumonia", "weight": 0.9},
+    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "heart-failure", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.5}
+   ]
+  }
+ },
+ "breathlessness": {
+  "title": "Fast or hard breathing",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "pneumonia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Cough or fever",
+      "keywords": [
+       "cough",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Grunts, or draws the chest in",
+      "keywords": ["grunting", "chest indrawing", "indrawing", "flaring"]
+     }
+    ]
+   },
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, or stopped",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     },
+     {
+      "text": "Fever, or cold to touch",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "cold body"
+      ]
+     },
+     {
+      "text": "Drowsy, floppy",
+      "keywords": ["drowsy", "floppy", "lethargic", "less active", "moves less"]
+     }
+    ]
+   },
+   {
+    "id": "bronchiolitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Cold at home, runny nose",
+      "keywords": ["runny nose", "cold", "siblings with cold", "brother has cold", "sister has cold", "blocked nose"]
+     },
+     {
+      "text": "Wheeze or cough",
+      "keywords": [
+       "wheeze",
+       "wheezing",
+       "wheezy",
+       "whistling",
+       "whistling breathing",
+       "chest tightness",
+       "tight chest",
+       "cough"
+      ]
+     }
+    ],
+    "people": [
+     {"fromM": 0.7, "add": 0.4}
+    ]
+   },
+   {
+    "id": "wet-lung",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Since the first hours",
+      "keywords": ["since birth", "after birth", "from birth", "first day"]
+     },
+     {
+      "text": "Operation birth, or born early",
+      "keywords": ["caesarean", "cesarean", "c-section", "lscs", "operation birth", "preterm", "premature", "born early"]
+     }
+    ],
+    "toM": 0.2,
+    "people": [
+     {"toM": 0.1, "add": 1}
+    ]
+   },
+   {
+    "id": "heart-failure",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sweats or tires on feeding",
+      "keywords": [
+       "sweating with feeds",
+       "sweats with feeds",
+       "sweats while feeding",
+       "sweating while feeding",
+       "sweating on feeding",
+       "tires while feeding",
+       "stops while feeding",
+       "breathless on feeding",
+       "breathless while feeding",
+       "sweating"
+      ]
+     },
+     {
+      "text": "Blue or grey, and oxygen does not help",
+      "keywords": ["blue", "blue lips", "bluish", "cyanosis", "blue baby", "grey", "turns blue", "oxygen does not help"]
+     },
+     {
+      "text": "Not gaining weight, or a murmur",
+      "keywords": [
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing",
+       "murmur",
+       "heart disease",
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "sweating with feeds",
+       "sweats with feeds",
+       "sweats while feeding",
+       "sweating while feeding",
+       "sweating on feeding",
+       "tires while feeding",
+       "stops while feeding",
+       "breathless on feeding",
+       "breathless while feeding"
+      ],
+      "add": 1.6
+     },
+     {
+      "words": [
+       "blue baby",
+       "blue",
+       "cyanosis",
+       "bluish",
+       "grey",
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery"
+      ],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "apnoea-early",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Stops breathing",
+      "keywords": ["stops breathing", "stopped breathing", "apnoea", "apnea", "pauses"]
+     },
+     {
+      "text": "Born early",
+      "keywords": ["preterm", "premature", "born early", "34 weeks", "32 weeks", "35 weeks"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["stops breathing", "stopped breathing", "apnoea", "apnea"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "laryngomalacia",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Noisy on breathing in, better on the tummy",
+      "keywords": [
+       "stridor",
+       "noisy breathing",
+       "noise on breathing in",
+       "noisy breathing in",
+       "harsh breathing",
+       "noisy",
+       "better on tummy",
+       "noisy since birth"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["stridor", "noisy breathing", "noise on breathing in", "noisy breathing in", "harsh breathing"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "viral-uri-bronchitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Blocked nose, feeds well",
+      "keywords": ["blocked nose", "stuffy nose", "feeding well", "snuffles", "noisy nose"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["blocked nose", "stuffy nose"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "normal-breathing",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Uneven in sleep, pink, feeds well",
+      "keywords": [
+       "in sleep",
+       "while sleeping",
+       "during sleep",
+       "irregular breathing",
+       "uneven breathing",
+       "feeding well",
+       "pink"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["irregular breathing", "uneven breathing"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "pertussis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bouts of cough, blue with it",
+      "keywords": ["bouts of cough", "whoop", "coughing fits", "blue with cough", "mother has cough", "cough in family"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["bouts of cough", "whoop", "coughing fits"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "fast-heartbeat",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Racing heart, pale",
+      "keywords": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast",
+       "pale"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "infant-reflux",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Brings up milk, chokes on feeds",
+      "keywords": ["spits milk", "vomits milk", "regurgitation", "chokes on feeds", "choking on feeds", "milk from nose"]
+     }
+    ]
+   },
+   {
+    "id": "pneumothorax",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sudden, after help at birth",
+      "keywords": ["resuscitated", "bagged", "bag and mask", "cpap", "ventilator", "sudden"]
+     }
+    ],
+    "toM": 1
+   }
+  ],
+  "danger": [
+   {
+    "id": "sepsis",
+    "ddx": "newborn-sepsis",
+    "text": "Serious infection: 60 or more breaths a minute, chest drawn in, feeds less, hot or cold"
+   },
+   {
+    "id": "heart",
+    "ddx": "heart-failure",
+    "text": "Heart: blue and oxygen does not help; grey with weak leg pulses in weeks 1 and 2"
+   },
+   {"id": "stops", "ddx": "apnoea-early", "text": "Stops breathing: over 20 seconds, or turns blue or limp"}
+  ],
+  "course": [
+   {"from": 0, "text": "fast is 60 or more a minute, counted twice when calm"}
+  ],
+  "do": [
+   {"text": "Count for a full minute, twice, calm", "lead": true},
+   {"text": "SpO₂ of the right hand and one foot; grunt, indrawing, colour", "lead": true},
+   {"text": "Watch a feed; temperature; RBS", "lead": true},
+   {"text": "Heart rate, murmur, femoral pulses, liver edge"}
+  ],
+  "avoid": "Feeding by mouth over 60 breaths a minute; much oxygen in a baby born early",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "60 breaths or more, strong indrawing or a grunt: first injections, warmth, oxygen, sugar, refer today.",
+     "Only a blocked nose: drops of salt water before feeds, and see again in 2 days."
+    ],
+    "sources": ["imnci2025", "guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: a hole in the diaphragm (flat belly, heart sounds on the right), blocked back of the nose (pink when crying), milk in the lungs, acid blood from a disorder of birth, severe anaemia, and low sugar.",
+  "moreWords": [
+   "fast breathing",
+   "hard breathing",
+   "chest indrawing",
+   "grunting",
+   "noisy breathing",
+   "irregular breathing",
+   "blue baby",
+   "stops breathing"
+  ],
+  "extraExam": ["general", "chest", "heart", "hydration", "abdomen", "fontanelle"],
+  "siteDdx": {
+   "sudden": [
+    {"id": "pneumonia", "weight": 1.8},
+    {"id": "newborn-sepsis", "weight": 1.7},
+    {"id": "bronchiolitis", "weight": 1.4},
+    {"id": "wet-lung", "weight": 1.0},
+    {"id": "heart-failure", "weight": 1.2},
+    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "laryngomalacia", "weight": 0.7},
+    {"id": "apnoea-early", "weight": 0.7},
+    {"id": "normal-breathing", "weight": 0.8},
+    {"id": "pertussis", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.4},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pneumothorax", "weight": 0.3}
+   ],
+   "wheeze": [
+    {"id": "pneumonia", "weight": 1.8},
+    {"id": "newborn-sepsis", "weight": 1.7},
+    {"id": "bronchiolitis", "weight": 1.4},
+    {"id": "wet-lung", "weight": 1.0},
+    {"id": "heart-failure", "weight": 1.2},
+    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "laryngomalacia", "weight": 0.7},
+    {"id": "apnoea-early", "weight": 0.7},
+    {"id": "normal-breathing", "weight": 0.8},
+    {"id": "pertussis", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.4},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pneumothorax", "weight": 0.3}
+   ],
+   "effort": [
+    {"id": "pneumonia", "weight": 1.8},
+    {"id": "newborn-sepsis", "weight": 1.7},
+    {"id": "bronchiolitis", "weight": 1.4},
+    {"id": "wet-lung", "weight": 1.0},
+    {"id": "heart-failure", "weight": 1.2},
+    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "laryngomalacia", "weight": 0.7},
+    {"id": "apnoea-early", "weight": 0.7},
+    {"id": "normal-breathing", "weight": 0.8},
+    {"id": "pertussis", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.4},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pneumothorax", "weight": 0.3}
+   ],
+   "flat": [
+    {"id": "pneumonia", "weight": 1.8},
+    {"id": "newborn-sepsis", "weight": 1.7},
+    {"id": "bronchiolitis", "weight": 1.4},
+    {"id": "wet-lung", "weight": 1.0},
+    {"id": "heart-failure", "weight": 1.2},
+    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "laryngomalacia", "weight": 0.7},
+    {"id": "apnoea-early", "weight": 0.7},
+    {"id": "normal-breathing", "weight": 0.8},
+    {"id": "pertussis", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.4},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pneumothorax", "weight": 0.3}
+   ],
+   "sigh": [
+    {"id": "pneumonia", "weight": 1.8},
+    {"id": "newborn-sepsis", "weight": 1.7},
+    {"id": "bronchiolitis", "weight": 1.4},
+    {"id": "wet-lung", "weight": 1.0},
+    {"id": "heart-failure", "weight": 1.2},
+    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "laryngomalacia", "weight": 0.7},
+    {"id": "apnoea-early", "weight": 0.7},
+    {"id": "normal-breathing", "weight": 0.8},
+    {"id": "pertussis", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.4},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pneumothorax", "weight": 0.3}
+   ],
+   "noisy": [
+    {"id": "laryngomalacia", "weight": 2.0},
+    {"id": "viral-uri-bronchitis", "weight": 1.8},
+    {"id": "pneumonia", "weight": 1.2},
+    {"id": "newborn-sepsis", "weight": 1.2},
+    {"id": "bronchiolitis", "weight": 1.0},
+    {"id": "heart-failure", "weight": 0.4},
+    {"id": "infant-reflux", "weight": 0.5},
+    {"id": "pertussis", "weight": 0.5},
+    {"id": "normal-breathing", "weight": 0.6}
+   ],
+   "injury": [
+    {"id": "pneumonia", "weight": 1.8},
+    {"id": "newborn-sepsis", "weight": 1.7},
+    {"id": "bronchiolitis", "weight": 1.4},
+    {"id": "wet-lung", "weight": 1.0},
+    {"id": "heart-failure", "weight": 1.2},
+    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "laryngomalacia", "weight": 0.7},
+    {"id": "apnoea-early", "weight": 0.7},
+    {"id": "normal-breathing", "weight": 0.8},
+    {"id": "pertussis", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.4},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pneumothorax", "weight": 0.3}
+   ]
+  }
+ },
+ "dizziness": {
+  "title": "Fit, or a blue or floppy spell",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, or stopped",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     },
+     {
+      "text": "Fever, or cold to touch",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "cold body"
+      ]
+     },
+     {
+      "text": "Drowsy, floppy, moves less",
+      "keywords": ["drowsy", "floppy", "lethargic", "less active", "moves less", "limp"]
+     }
+    ]
+   },
+   {
+    "id": "newborn-fits",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Jerks or stiffens",
+      "keywords": [
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit",
+       "jerking",
+       "stiffening",
+       "stiffens",
+       "twitching"
+      ]
+     },
+     {
+      "text": "Lip smacking, cycling, eyes to one side",
+      "keywords": ["lip smacking", "cycling", "eyes to one side", "staring", "eye deviation"]
+     },
+     {
+      "text": "Hard birth, slow to cry",
+      "keywords": ["birth asphyxia", "did not cry at birth", "difficult delivery", "resuscitated"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit",
+       "lip smacking",
+       "cycling",
+       "stiffening",
+       "stiffens"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "low-sugar",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Jittery, sweaty, floppy",
+      "keywords": ["jittery", "jitteriness", "trembling", "shaking", "sweating", "floppy"]
+     },
+     {
+      "text": "Small, early, or mother with diabetes",
+      "keywords": ["preterm", "premature", "low birth weight", "small baby", "mother diabetic", "diabetic mother", "gdm"]
+     },
+     {
+      "text": "Not fed",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     }
+    ],
+    "people": [
+     {"toM": 0.3, "add": 0.5}
+    ],
+    "said": [
+     {
+      "words": ["jittery", "jitteriness", "diabetic mother", "mother diabetic", "gdm"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "High cry, irritable, bulging soft spot",
+      "keywords": ["high pitched cry", "irritable", "shrill cry", "bulging fontanelle"]
+     },
+     {
+      "text": "Fever or fits",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["bulging fontanelle", "high pitched cry"],
+      "add": 0.6
+     }
+    ]
+   },
+   {
+    "id": "brief-spell",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Under a minute, now normal",
+      "keywords": ["few seconds", "less than a minute", "1 minute", "one minute", "now normal", "now well", "recovered"]
+     },
+     {
+      "text": "Blue or pale, limp or stiff",
+      "keywords": [
+       "stops breathing",
+       "stopped breathing",
+       "apnoea",
+       "apnea",
+       "turned blue",
+       "turns blue",
+       "blue lips",
+       "blue spell",
+       "blue spells",
+       "cyanosis",
+       "cyanosed",
+       "bluish lips",
+       "pale",
+       "limp",
+       "floppy",
+       "stiff"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["now normal", "now well"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "normal-startle",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Only in sleep, stops on holding",
+      "keywords": ["in sleep", "while sleeping", "during sleep", "stops on holding", "stops when held", "startles", "startle"]
+     },
+     {
+      "text": "Feeds well",
+      "keywords": ["feeding well", "active", "well baby"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["in sleep", "while sleeping", "during sleep", "stops on holding", "stops when held", "startles", "startle"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "heart-failure",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Blue or grey",
+      "keywords": ["blue", "blue lips", "grey", "cyanosis", "turns blue", "turned blue"]
+     },
+     {
+      "text": "Tires on feeding, a murmur",
+      "keywords": [
+       "tires while feeding",
+       "sweating while feeding",
+       "murmur",
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery"
+      ],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "apnoea-early",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Stops breathing",
+      "keywords": ["stops breathing", "stopped breathing", "apnoea", "apnea"]
+     },
+     {
+      "text": "Born early",
+      "keywords": ["preterm", "premature", "born early"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["stops breathing", "stopped breathing", "apnoea", "apnea"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "pertussis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Coughs, then blue",
+      "keywords": ["cough", "coughing", "bouts of cough"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["cough", "coughing", "bouts of cough"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "infant-reflux",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Milk in the mouth, after a feed",
+      "keywords": [
+       "after feed",
+       "after feeding",
+       "after feeds",
+       "vomits milk",
+       "spits milk",
+       "milk from nose",
+       "choking on feeds"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["after feed", "after feeding", "after feeds"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "fast-heartbeat",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Racing heart, pale",
+      "keywords": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast",
+       "pale"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "tetanus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Cannot open the mouth, spasms on touch",
+      "keywords": ["cannot open mouth", "lockjaw", "spasm", "spasms", "stiff on touch"]
+     },
+     {
+      "text": "Home birth, cord treated with something",
+      "keywords": ["home delivery", "home birth", "cord", "umbilical"]
+     }
+    ],
+    "fromM": 0.1,
+    "toM": 1.2,
+    "said": [
+     {
+      "words": ["cannot open mouth", "lockjaw", "spasm", "spasms"],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall, a bruise, shaken, or no story",
+      "keywords": ["fall", "fell", "dropped", "bruise", "bruises", "shaken"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["shaken", "dropped"],
+      "add": 1.5
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {"id": "fits", "ddx": "newborn-fits", "text": "Fits: jerks that go on when you hold the limb; sugar first"},
+   {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, floppy"},
+   {"id": "harm", "ddx": "injury-abuse", "text": "Harm: bruise, tense soft spot, no story"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "text": "days 1 to 3: hard birth, low sugar, bleeding; after day 3: infection, low calcium, tetanus, disorders of birth"
+   }
+  ],
+  "do": [
+   {"text": "RBS now", "lead": true},
+   {"text": "Hold the limb: a jitter stops, a fit goes on; watch the eyes", "lead": true},
+   {"text": "Temperature, soft spot, breaths, SpO₂ of hand and foot, femoral pulses", "lead": true},
+   {"text": "Ask for a video; watch a feed"}
+  ],
+  "avoid": "Diazepam in the first 4 weeks; sending home the same hour after a blue spell",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "Any fit, a blue or a floppy spell means admission today.",
+     "Sugar, then the fit, then infection: treat for meningitis until it is excluded."
+    ],
+    "sources": ["imnci2025", "guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: bleeding in the head (no vitamin K), low calcium or sodium, a mother on opioids or sedatives, disorders of body chemistry, and spinal muscular atrophy (floppy, bright eyes).",
+  "moreWords": [
+   "blue spell",
+   "blue spells",
+   "floppy",
+   "limp",
+   "went limp",
+   "jittery",
+   "jerking",
+   "stiffening",
+   "twitching",
+   "jerks in sleep",
+   "turned blue"
+  ],
+  "extraExam": ["general", "fontanelle", "motor", "hydration", "heart", "chest", "cns", "skin"],
+  "siteDdx": {
+   "turning": [
+    {"id": "newborn-fits", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "low-sugar", "weight": 1.2},
+    {"id": "meningitis-encephalitis", "weight": 1.0},
+    {"id": "brief-spell", "weight": 0.9},
+    {"id": "normal-startle", "weight": 0.9},
+    {"id": "heart-failure", "weight": 0.7},
+    {"id": "apnoea-early", "weight": 0.7},
+    {"id": "infant-reflux", "weight": 0.6},
+    {"id": "pertussis", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.4},
+    {"id": "tetanus", "weight": 0.3}
+   ],
+   "spinning": [
+    {"id": "newborn-fits", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "low-sugar", "weight": 1.2},
+    {"id": "meningitis-encephalitis", "weight": 1.0},
+    {"id": "brief-spell", "weight": 0.9},
+    {"id": "normal-startle", "weight": 0.9},
+    {"id": "heart-failure", "weight": 0.7},
+    {"id": "apnoea-early", "weight": 0.7},
+    {"id": "infant-reflux", "weight": 0.6},
+    {"id": "pertussis", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.4},
+    {"id": "tetanus", "weight": 0.3}
+   ],
+   "standing": [
+    {"id": "newborn-fits", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "low-sugar", "weight": 1.2},
+    {"id": "meningitis-encephalitis", "weight": 1.0},
+    {"id": "brief-spell", "weight": 0.9},
+    {"id": "normal-startle", "weight": 0.9},
+    {"id": "heart-failure", "weight": 0.7},
+    {"id": "apnoea-early", "weight": 0.7},
+    {"id": "infant-reflux", "weight": 0.6},
+    {"id": "pertussis", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.4},
+    {"id": "tetanus", "weight": 0.3}
+   ],
+   "faint": [
+    {"id": "newborn-fits", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "low-sugar", "weight": 1.2},
+    {"id": "meningitis-encephalitis", "weight": 1.0},
+    {"id": "brief-spell", "weight": 0.9},
+    {"id": "normal-startle", "weight": 0.9},
+    {"id": "heart-failure", "weight": 0.7},
+    {"id": "apnoea-early", "weight": 0.7},
+    {"id": "infant-reflux", "weight": 0.6},
+    {"id": "pertussis", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.4},
+    {"id": "tetanus", "weight": 0.3}
+   ],
+   "unsteady": [
+    {"id": "newborn-fits", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "low-sugar", "weight": 1.2},
+    {"id": "meningitis-encephalitis", "weight": 1.0},
+    {"id": "brief-spell", "weight": 0.9},
+    {"id": "normal-startle", "weight": 0.9},
+    {"id": "heart-failure", "weight": 0.7},
+    {"id": "apnoea-early", "weight": 0.7},
+    {"id": "infant-reflux", "weight": 0.6},
+    {"id": "pertussis", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.4},
+    {"id": "tetanus", "weight": 0.3}
+   ],
+   "injury": [
+    {"id": "newborn-fits", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "low-sugar", "weight": 1.2},
+    {"id": "meningitis-encephalitis", "weight": 1.0},
+    {"id": "brief-spell", "weight": 0.9},
+    {"id": "normal-startle", "weight": 0.9},
+    {"id": "heart-failure", "weight": 0.7},
+    {"id": "apnoea-early", "weight": 0.7},
+    {"id": "infant-reflux", "weight": 0.6},
+    {"id": "pertussis", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.4},
+    {"id": "tetanus", "weight": 0.3}
+   ],
+   "stroke": [
+    {"id": "newborn-fits", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "low-sugar", "weight": 1.2},
+    {"id": "meningitis-encephalitis", "weight": 1.0},
+    {"id": "brief-spell", "weight": 0.9},
+    {"id": "normal-startle", "weight": 0.9},
+    {"id": "heart-failure", "weight": 0.7},
+    {"id": "apnoea-early", "weight": 0.7},
+    {"id": "infant-reflux", "weight": 0.6},
+    {"id": "pertussis", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.4},
+    {"id": "tetanus", "weight": 0.3}
+   ]
+  }
  }
 });

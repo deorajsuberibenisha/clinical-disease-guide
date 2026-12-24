@@ -10019,5 +10019,3630 @@ OPD_DATA.add("childPresentations", {
     {"id": "sepsis", "weight": 0.4}
    ]
   }
+ },
+ "chest-pain": {
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "chest-wall-pain",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Sore on pressing or moving",
+      "keywords": [
+       "pain on pressing",
+       "sore to press",
+       "on moving",
+       "on movement",
+       "tender chest",
+       "pain on touch",
+       "on touching"
+      ]
+     },
+     {
+      "text": "Seconds to minutes, at rest",
+      "keywords": ["few seconds", "few minutes", "seconds", "comes and goes", "at rest", "stabbing"]
+     },
+     {
+      "text": "After sport, coughing or a load",
+      "keywords": ["after football", "after sports", "after coughing", "carrying", "lifting", "heavy bag"]
+     }
+    ],
+    "fromM": 36,
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "fainted",
+       "faint",
+       "collapsed",
+       "collapse",
+       "passed out",
+       "blackout",
+       "blacked out",
+       "lost consciousness",
+       "loss of consciousness",
+       "syncope",
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ],
+      "add": -1.5
+     }
+    ]
+   },
+   {
+    "id": "viral-uri-bronchitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Cough and cold",
+      "keywords": ["cough", "runny nose", "cold", "sore throat"]
+     }
+    ]
+   },
+   {
+    "id": "pneumonia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Cough",
+      "keywords": ["cough"]
+     },
+     {
+      "text": "Fast or hard breathing",
+      "keywords": [
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath"
+      ],
+      "add": 0.6
+     }
+    ]
+   },
+   {
+    "id": "asthma",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Wheeze, or tight on running",
+      "keywords": [
+       "wheeze",
+       "wheezing",
+       "wheezy",
+       "whistling",
+       "whistling breathing",
+       "chest tightness",
+       "tight chest",
+       "on exertion",
+       "on running",
+       "while running",
+       "when running",
+       "during exercise",
+       "while playing football",
+       "during sports",
+       "on climbing",
+       "on effort",
+       "with exercise",
+       "during football"
+      ]
+     },
+     {
+      "text": "At night, or has had it before",
+      "keywords": ["night cough", "cough at night", "asthma", "inhaler", "known asthmatic", "eczema"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": [
+       "wheeze",
+       "wheezing",
+       "wheezy",
+       "whistling",
+       "whistling breathing",
+       "chest tightness",
+       "tight chest",
+       "asthma",
+       "inhaler"
+      ],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "gord",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Burning, after food or lying down",
+      "keywords": ["burning", "after food", "after eating", "lying down", "sour", "acid"]
+     },
+     {
+      "text": "Swallowed something, or a dry tablet",
+      "keywords": ["swallowed", "tablet stuck", "pain on swallowing"]
+     }
+    ],
+    "fromM": 36
+   },
+   {
+    "id": "anxiety-panic",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Worry, school, a loss",
+      "keywords": ["worry", "worried", "stress", "exam", "exams", "bullying", "school", "afraid", "death in family"]
+     },
+     {
+      "text": "Tingling, cannot get a full breath",
+      "keywords": ["tingling", "full breath", "hyperventilation", "sighing", "numb fingers"]
+     }
+    ],
+    "fromM": 72
+   },
+   {
+    "id": "pleural-effusion",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever for days, not better on treatment",
+      "keywords": [
+       "not better",
+       "not improving",
+       "on antibiotics",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "One side, worse on breathing in",
+      "keywords": ["one side", "right side", "left side", "on breathing in", "deep breath", "on breathing"]
+     },
+     {
+      "text": "Losing weight, TB contact",
+      "keywords": [
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing",
+       "tb contact",
+       "night sweats"
+      ]
+     }
+    ],
+    "days": [
+     {"from": 7, "add": 0.6}
+    ],
+    "said": [
+     {
+      "words": ["empyema", "fluid in chest", "fluid in the chest", "pleural effusion"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "pneumothorax",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sudden, on one side",
+      "keywords": ["sudden", "suddenly", "one side", "right side", "left side"]
+     },
+     {
+      "text": "Then hard to breathe",
+      "keywords": [
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath"
+      ]
+     },
+     {
+      "text": "Asthma, or tall and thin",
+      "keywords": ["asthma", "tall and thin", "tall"]
+     }
+    ],
+    "fromM": 60,
+    "people": [
+     {"fromM": 120, "add": 0.3}
+    ],
+    "said": [
+     {
+      "words": ["sudden", "suddenly"],
+      "add": 0.8,
+      "unless": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pericarditis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A virus in the last 2 weeks",
+      "keywords": [
+       "had cold",
+       "after cold",
+       "viral fever",
+       "recent cold",
+       "cold last week",
+       "loose stools last week",
+       "fever last week",
+       "after fever"
+      ]
+     },
+     {
+      "text": "Better sitting forward, worse lying flat",
+      "keywords": ["sitting forward", "leaning forward", "worse lying", "lying flat", "worse on lying"]
+     },
+     {
+      "text": "Breathless, pale, very tired, racing heart",
+      "keywords": [
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "very tired",
+       "pale",
+       "cold hands",
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast",
+       "leaning forward",
+       "sitting forward"
+      ],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "rheumatic-fever",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sore, swollen joints",
+      "keywords": ["joint pain", "knee pain", "ankle pain", "joint swelling"]
+     },
+     {
+      "text": "Sore throat weeks before",
+      "keywords": ["sore throat", "throat pain"]
+     },
+     {
+      "text": "Breathless on effort, fever",
+      "keywords": [
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "on exertion",
+       "on running",
+       "while running",
+       "when running",
+       "during exercise",
+       "while playing football",
+       "during sports",
+       "on climbing",
+       "on effort",
+       "with exercise",
+       "during football",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ],
+    "fromM": 48,
+    "said": [
+     {
+      "words": ["joint pain", "joint swelling", "rheumatic"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "fast-heartbeat",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Racing heart that starts at once",
+      "keywords": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ]
+     },
+     {
+      "text": "Fainted or pale with it",
+      "keywords": [
+       "fainted",
+       "faint",
+       "collapsed",
+       "collapse",
+       "passed out",
+       "blackout",
+       "blacked out",
+       "lost consciousness",
+       "loss of consciousness",
+       "syncope",
+       "pale"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "child-heart",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "On running or climbing",
+      "keywords": [
+       "on exertion",
+       "on running",
+       "while running",
+       "when running",
+       "during exercise",
+       "while playing football",
+       "during sports",
+       "on climbing",
+       "on effort",
+       "with exercise",
+       "during football"
+      ]
+     },
+     {
+      "text": "Fainted",
+      "keywords": [
+       "fainted",
+       "faint",
+       "collapsed",
+       "collapse",
+       "passed out",
+       "blackout",
+       "blacked out",
+       "lost consciousness",
+       "loss of consciousness",
+       "syncope"
+      ]
+     },
+     {
+      "text": "Blue, squats, a murmur, or a death in the family",
+      "keywords": [
+       "blue lips",
+       "blue",
+       "cyanosis",
+       "turns blue",
+       "bluish",
+       "bluish lips",
+       "squatting",
+       "squats",
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery",
+       "sudden death in family",
+       "sudden death in the family",
+       "brother died suddenly",
+       "sister died suddenly",
+       "father died suddenly",
+       "family sudden death",
+       "murmur"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "on exertion",
+       "on running",
+       "while running",
+       "when running",
+       "during exercise",
+       "while playing football",
+       "during sports",
+       "on climbing",
+       "on effort",
+       "with exercise",
+       "during football"
+      ],
+      "add": 1.2
+     },
+     {
+      "words": [
+       "fainted",
+       "faint",
+       "collapsed",
+       "collapse",
+       "passed out",
+       "blackout",
+       "blacked out",
+       "lost consciousness",
+       "loss of consciousness",
+       "syncope",
+       "blue lips",
+       "blue",
+       "cyanosis",
+       "turns blue",
+       "bluish",
+       "bluish lips",
+       "squatting",
+       "squats",
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery",
+       "sudden death in family",
+       "sudden death in the family",
+       "brother died suddenly",
+       "sister died suddenly",
+       "father died suddenly",
+       "family sudden death"
+      ],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "chest-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall, a blow or a vehicle",
+      "keywords": [
+       "fall",
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "kicked",
+       "horn",
+       "handlebar"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fall",
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "kicked",
+       "horn",
+       "handlebar"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "inhaled-object",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Choked, then coughs",
+      "keywords": [
+       "choking",
+       "choked",
+       "choked on",
+       "choking episode",
+       "foreign body",
+       "inhaled a",
+       "peanut",
+       "peanuts",
+       "bead",
+       "beads",
+       "seed",
+       "playing with small",
+       "sudden cough while eating",
+       "coughing while eating"
+      ]
+     }
+    ],
+    "toM": 96,
+    "said": [
+     {
+      "words": [
+       "choking",
+       "choked",
+       "choked on",
+       "choking episode",
+       "foreign body",
+       "inhaled a",
+       "peanut",
+       "peanuts",
+       "bead",
+       "beads",
+       "seed",
+       "playing with small",
+       "sudden cough while eating",
+       "coughing while eating"
+      ],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "swallowed-object",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Swallowed a coin, battery or bone",
+      "keywords": ["swallowed", "coin", "battery", "fish bone", "bone stuck"]
+     },
+     {
+      "text": "Drools, cannot swallow",
+      "keywords": ["drooling", "cannot swallow", "unable to swallow", "pain on swallowing"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["swallowed", "coin", "battery"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "pulmonary-tb",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Weeks of cough or fever",
+      "keywords": ["weeks", "months", "evening fever", "night sweats"]
+     },
+     {
+      "text": "TB contact, not gaining weight",
+      "keywords": [
+       "tb contact",
+       "father has tb",
+       "mother has tb",
+       "tb in family",
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing"
+      ]
+     }
+    ],
+    "days": [
+     {"from": 14, "add": 0.6}
+    ]
+   },
+   {
+    "id": "shingles",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Blisters in a band",
+      "keywords": ["blisters", "rash", "vesicles", "one side rash"]
+     }
+    ],
+    "fromM": 6,
+    "said": [
+     {
+      "words": ["blisters", "vesicles"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "breast-bud",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A sore button under the nipple",
+      "keywords": ["breast", "nipple", "breast lump", "lump under nipple", "breast pain", "breast swelling", "lump in breast"]
+     }
+    ],
+    "fromM": 84,
+    "said": [
+     {
+      "words": ["breast", "nipple", "breast lump", "lump under nipple", "breast pain", "breast swelling"],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "kawasaki",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever 5 days, red eyes, red lips",
+      "keywords": ["red eyes", "cracked lips", "red lips", "kawasaki"]
+     }
+    ],
+    "toM": 120,
+    "said": [
+     {
+      "words": ["kawasaki"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bruises, or a story that does not fit",
+      "keywords": ["bruise", "bruises", "beaten", "hit", "abuse"]
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "heart",
+    "ddx": "child-heart",
+    "text": "Heart: pain or a faint while running, a murmur, a sudden death in the family"
+   },
+   {
+    "id": "inflamed",
+    "ddx": "pericarditis",
+    "text": "Inflamed heart: after a virus, pale, very tired, racing heart"
+   },
+   {"id": "lung", "ddx": "pneumothorax", "text": "Collapsed lung: sudden, one side, hard to breathe"},
+   {"id": "pus", "ddx": "pleural-effusion", "text": "Pus round the lung: pneumonia not better after 2 days"},
+   {"id": "battery", "ddx": "swallowed-object", "text": "Battery in the gullet: chest pain, drools; X-ray now"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "text": "only about 1 child in 100 with chest pain has a heart cause; the story finds it: running, a faint, a racing heart, the family"
+   }
+  ],
+  "do": [
+   {
+    "text": "Ask: does it come with running? a faint? a racing heart? a sudden death in the family?",
+    "lead": true
+   },
+   {"text": "Press the chest wall: the same pain?", "lead": true},
+   {"text": "Heart rate, murmur, femoral pulses, BP; SpO₂ and breaths for a full minute", "lead": true},
+   {"text": "ECG only with one of those answers, or abnormal signs"},
+   {"text": "Chest X-ray with fever, one-sided signs, an injury or a swallowed object"}
+  ],
+  "avoid": "Telling the family it is the heart, or not the heart, before those four questions",
+  "approach": [
+   {
+    "title": "When to look at the heart",
+    "points": [
+     "Pain on effort, a faint, a racing heart",
+     "Known heart disease, Kawasaki or rheumatic fever before",
+     "Sudden death under 50 in the family",
+     "Murmur, late femoral pulses, big liver, or a fast heart at rest"
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: a hollow chest (pectus), sickle cell disease, a lump of the rib, leukaemia, pancreatitis, an abscess under the diaphragm, pulmonary embolism (rare), and vaping or stimulant drugs in older children.",
+  "moreWords": ["breast lump", "lump under nipple", "breast swelling", "heart pain"],
+  "extraExam": ["general", "heart", "arms-bp", "chest", "chest-wall", "jvp-legs", "abdomen", "growth", "skin"],
+  "siteDdx": {
+   "tight": [
+    {"id": "asthma", "weight": 2.0},
+    {"id": "chest-wall-pain", "weight": 1.8},
+    {"id": "child-heart", "weight": 1.6},
+    {"id": "fast-heartbeat", "weight": 1.0},
+    {"id": "anxiety-panic", "weight": 1.2},
+    {"id": "pericarditis", "weight": 1.0},
+    {"id": "inhaled-object", "weight": 0.5},
+    {"id": "gord", "weight": 0.7},
+    {"id": "viral-uri-bronchitis", "weight": 0.8},
+    {"id": "rheumatic-fever", "weight": 0.8},
+    {"id": "pneumonia", "weight": 0.7},
+    {"id": "kawasaki", "weight": 0.2}
+   ],
+   "breath": [
+    {"id": "chest-wall-pain", "weight": 2.0},
+    {"id": "pneumonia", "weight": 1.9},
+    {"id": "pleural-effusion", "weight": 1.4},
+    {"id": "pericarditis", "weight": 1.1},
+    {"id": "pneumothorax", "weight": 1.1},
+    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "pulmonary-tb", "weight": 0.6},
+    {"id": "anxiety-panic", "weight": 0.5},
+    {"id": "asthma", "weight": 0.5}
+   ],
+   "burning": [
+    {"id": "gord", "weight": 2.4},
+    {"id": "swallowed-object", "weight": 1.0},
+    {"id": "chest-wall-pain", "weight": 1.2},
+    {"id": "shingles", "weight": 0.8},
+    {"id": "viral-uri-bronchitis", "weight": 0.7},
+    {"id": "anxiety-panic", "weight": 0.4}
+   ],
+   "sore": [
+    {"id": "chest-wall-pain", "weight": 3.0},
+    {"id": "chest-injury", "weight": 0.9},
+    {"id": "shingles", "weight": 0.7},
+    {"id": "breast-bud", "weight": 0.7},
+    {"id": "viral-uri-bronchitis", "weight": 0.7},
+    {"id": "pneumonia", "weight": 0.5},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "injury": [
+    {"id": "chest-injury", "weight": 3.0},
+    {"id": "chest-wall-pain", "weight": 1.6},
+    {"id": "pneumothorax", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.2}
+   ],
+   "breast": [
+    {"id": "breast-bud", "weight": 3.0},
+    {"id": "chest-wall-pain", "weight": 1.2},
+    {"id": "chest-injury", "weight": 0.5},
+    {"id": "shingles", "weight": 0.4}
+   ]
+  }
+ },
+ "breathlessness": {
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "pneumonia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Cough",
+      "keywords": ["cough"]
+     },
+     {
+      "text": "Grunts, or draws the chest in",
+      "keywords": ["grunting", "indrawing", "chest indrawing", "flaring"]
+     }
+    ]
+   },
+   {
+    "id": "bronchiolitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Cold for 2 to 3 days, then wheeze",
+      "keywords": [
+       "runny nose",
+       "cold",
+       "blocked nose",
+       "wheeze",
+       "wheezing",
+       "wheezy",
+       "whistling",
+       "whistling breathing",
+       "chest tightness",
+       "tight chest"
+      ]
+     },
+     {
+      "text": "Feeds less",
+      "keywords": ["feeding less", "not feeding", "poor feeding", "refusing feeds"]
+     }
+    ],
+    "toM": 24,
+    "people": [
+     {"toM": 12, "add": 0.8}
+    ],
+    "said": [
+     {
+      "words": ["wheeze", "wheezing", "wheezy", "whistling", "whistling breathing", "chest tightness", "tight chest"],
+      "add": 0.6
+     }
+    ]
+   },
+   {
+    "id": "viral-wheeze",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Wheeze with a cold",
+      "keywords": ["wheeze", "wheezing", "wheezy", "whistling", "whistling breathing", "chest tightness", "tight chest"]
+     },
+     {
+      "text": "Cold or fever",
+      "keywords": ["runny nose", "cold", "fever"]
+     }
+    ],
+    "fromM": 10,
+    "toM": 72,
+    "said": [
+     {
+      "words": ["wheeze", "wheezing", "wheezy", "whistling", "whistling breathing", "chest tightness", "tight chest"],
+      "add": 0.6
+     }
+    ]
+   },
+   {
+    "id": "asthma",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Wheeze",
+      "keywords": ["wheeze", "wheezing", "wheezy", "whistling", "whistling breathing", "chest tightness", "tight chest"]
+     },
+     {
+      "text": "Had it before, at night, on running",
+      "keywords": [
+       "asthma",
+       "inhaler",
+       "known asthmatic",
+       "night cough",
+       "cough at night",
+       "recurrent",
+       "again and again",
+       "on exertion",
+       "on running",
+       "while running",
+       "when running",
+       "during exercise",
+       "while playing football",
+       "during sports",
+       "on climbing",
+       "on effort",
+       "with exercise",
+       "during football"
+      ]
+     },
+     {
+      "text": "Eczema, or relatives with asthma",
+      "keywords": ["eczema", "allergy", "father has asthma", "mother has asthma", "family history"]
+     }
+    ],
+    "fromM": 24,
+    "people": [
+     {"fromM": 60, "add": 0.5}
+    ],
+    "said": [
+     {
+      "words": [
+       "wheeze",
+       "wheezing",
+       "wheezy",
+       "whistling",
+       "whistling breathing",
+       "chest tightness",
+       "tight chest",
+       "asthma",
+       "inhaler"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "croup",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Barking cough, hoarse",
+      "keywords": [
+       "barking cough",
+       "barky cough",
+       "barking",
+       "seal like cough",
+       "hoarse cough",
+       "hoarse voice",
+       "hoarse cry",
+       "hoarse",
+       "hoarseness",
+       "croup"
+      ]
+     },
+     {
+      "text": "Noise on breathing in, at night",
+      "keywords": ["stridor", "noisy breathing", "noise on breathing in", "noisy breathing in", "harsh breathing", "at night"]
+     }
+    ],
+    "fromM": 4,
+    "toM": 84,
+    "said": [
+     {
+      "words": [
+       "barking cough",
+       "barky cough",
+       "barking",
+       "seal like cough",
+       "hoarse cough",
+       "hoarse voice",
+       "hoarse cry",
+       "hoarse",
+       "hoarseness",
+       "croup"
+      ],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "inhaled-object",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Choked, or was playing with small things",
+      "keywords": [
+       "choking",
+       "choked",
+       "choked on",
+       "choking episode",
+       "foreign body",
+       "inhaled a",
+       "peanut",
+       "peanuts",
+       "bead",
+       "beads",
+       "seed",
+       "playing with small",
+       "sudden cough while eating",
+       "coughing while eating"
+      ]
+     },
+     {
+      "text": "Sudden",
+      "keywords": ["sudden", "suddenly"]
+     }
+    ],
+    "toM": 120,
+    "said": [
+     {
+      "words": [
+       "choking",
+       "choked",
+       "choked on",
+       "choking episode",
+       "foreign body",
+       "inhaled a",
+       "peanut",
+       "peanuts",
+       "bead",
+       "beads",
+       "seed",
+       "playing with small",
+       "sudden cough while eating",
+       "coughing while eating"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "anaphylaxis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "After food, a sting or a medicine",
+      "keywords": [
+       "after peanut",
+       "after egg",
+       "after food",
+       "after eating",
+       "after injection",
+       "after medicine",
+       "after antibiotic",
+       "bee sting",
+       "wasp sting",
+       "insect bite",
+       "after bite",
+       "after sting",
+       "after vaccine"
+      ]
+     },
+     {
+      "text": "Hives or swollen lips",
+      "keywords": [
+       "swollen lips",
+       "lip swelling",
+       "swelling of lips",
+       "swollen face",
+       "facial swelling",
+       "hives",
+       "urticaria",
+       "itchy rash",
+       "itching all over",
+       "swollen tongue"
+      ]
+     },
+     {
+      "text": "Vomiting or floppy",
+      "keywords": ["vomiting", "floppy", "collapsed"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "swollen lips",
+       "lip swelling",
+       "swelling of lips",
+       "swollen face",
+       "facial swelling",
+       "hives",
+       "urticaria",
+       "itchy rash",
+       "itching all over",
+       "swollen tongue",
+       "after peanut",
+       "after egg",
+       "after food",
+       "after eating",
+       "after injection",
+       "after medicine",
+       "after antibiotic",
+       "bee sting",
+       "wasp sting",
+       "insect bite",
+       "after bite",
+       "after sting",
+       "after vaccine"
+      ],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "heart-failure",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Tires, sweats, swollen legs or face",
+      "keywords": [
+       "sweating",
+       "tires easily",
+       "easily tired",
+       "leg swelling",
+       "swelling of legs",
+       "puffy face",
+       "sweating with feeds",
+       "sweats with feeds",
+       "sweats while feeding",
+       "sweating while feeding",
+       "sweating on feeding",
+       "tires while feeding",
+       "stops while feeding",
+       "breathless on feeding",
+       "breathless while feeding"
+      ]
+     },
+     {
+      "text": "Worse lying flat",
+      "keywords": ["lying flat", "worse lying", "sits up at night", "orthopnoea"]
+     },
+     {
+      "text": "Known heart disease or murmur",
+      "keywords": [
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery",
+       "murmur",
+       "rheumatic"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery",
+       "leg swelling",
+       "swelling of legs",
+       "lying flat",
+       "orthopnoea",
+       "rheumatic"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "child-heart",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Blue, or squats after play",
+      "keywords": ["blue lips", "turns blue", "turned blue", "blue", "cyanosis", "bluish lips", "squats", "squatting"]
+     },
+     {
+      "text": "On running, or fainted",
+      "keywords": [
+       "on exertion",
+       "on running",
+       "while running",
+       "when running",
+       "during exercise",
+       "while playing football",
+       "during sports",
+       "on climbing",
+       "on effort",
+       "with exercise",
+       "during football",
+       "fainted",
+       "faint",
+       "collapsed",
+       "collapse",
+       "passed out",
+       "blackout",
+       "blacked out",
+       "lost consciousness",
+       "loss of consciousness",
+       "syncope"
+      ]
+     },
+     {
+      "text": "Not growing, known heart disease",
+      "keywords": [
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing",
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "turns blue",
+       "squats",
+       "squatting",
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery"
+      ],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "rheumatic-fever",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sore joints",
+      "keywords": ["joint pain", "knee pain", "ankle pain", "joint swelling"]
+     },
+     {
+      "text": "Sore throat before",
+      "keywords": ["sore throat", "throat pain"]
+     }
+    ],
+    "fromM": 48,
+    "said": [
+     {
+      "words": ["joint pain", "joint swelling", "rheumatic"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "pericarditis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A virus in the last 2 weeks",
+      "keywords": [
+       "had cold",
+       "after cold",
+       "viral fever",
+       "cold last week",
+       "fever last week",
+       "after fever",
+       "loose stools last week"
+      ]
+     },
+     {
+      "text": "Chest pain, racing heart, very tired",
+      "keywords": [
+       "chest pain",
+       "very tired",
+       "cold hands",
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "fast-heartbeat",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Racing heart",
+      "keywords": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ]
+     },
+     {
+      "text": "Pale, fainted",
+      "keywords": [
+       "pale",
+       "fainted",
+       "faint",
+       "collapsed",
+       "collapse",
+       "passed out",
+       "blackout",
+       "blacked out",
+       "lost consciousness",
+       "loss of consciousness",
+       "syncope"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "anaemia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pale",
+      "keywords": ["pale", "pallor", "looks pale", "paleness"]
+     },
+     {
+      "text": "Tired, eats soil, much milk",
+      "keywords": ["tired", "weakness", "eats soil", "eating soil", "pica", "cow milk"]
+     },
+     {
+      "text": "Bleeding, worms, malaria",
+      "keywords": ["bleeding", "worms", "malaria", "black stool"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["pale", "pallor", "looks pale", "paleness"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "dka",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Thirst, passes a lot of urine",
+      "keywords": [
+       "excessive thirst",
+       "thirst",
+       "polyuria",
+       "passing a lot of urine",
+       "drinking a lot",
+       "bed wetting",
+       "diabetes",
+       "diabetic"
+      ]
+     },
+     {
+      "text": "Deep breathing, vomiting, belly pain",
+      "keywords": ["deep breathing", "vomiting", "abdominal pain", "stomach pain"]
+     },
+     {
+      "text": "Losing weight",
+      "keywords": [
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing"
+      ]
+     }
+    ],
+    "fromM": 9,
+    "said": [
+     {
+      "words": ["excessive thirst", "thirst", "polyuria", "deep breathing", "diabetes"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "pleural-effusion",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Not better on treatment",
+      "keywords": ["not better", "not improving", "on antibiotics"]
+     },
+     {
+      "text": "One side hurts",
+      "keywords": ["one side", "chest pain", "right side", "left side"]
+     }
+    ],
+    "days": [
+     {"from": 7, "add": 0.6}
+    ],
+    "said": [
+     {
+      "words": ["empyema", "fluid in chest", "pleural effusion"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "pneumothorax",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sudden, one side",
+      "keywords": ["sudden", "suddenly", "one side", "chest pain"]
+     }
+    ],
+    "fromM": 60
+   },
+   {
+    "id": "pulmonary-tb",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Weeks of cough",
+      "keywords": ["weeks", "months", "night sweats", "evening fever"]
+     },
+     {
+      "text": "TB contact, not gaining weight",
+      "keywords": [
+       "tb contact",
+       "father has tb",
+       "mother has tb",
+       "tb in family",
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing"
+      ]
+     }
+    ],
+    "days": [
+     {"from": 14, "add": 0.8}
+    ]
+   },
+   {
+    "id": "epiglottitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Drools, sits forward, high fever",
+      "keywords": ["drooling", "drools", "sitting forward", "high fever", "cannot swallow", "not swallowing"]
+     }
+    ],
+    "fromM": 12,
+    "said": [
+     {
+      "words": ["drooling", "drools"],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "diphtheria",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Grey skin in the throat, swollen neck, no vaccines",
+      "keywords": ["membrane", "grey patch", "swollen neck", "bull neck", "not vaccinated", "no vaccines"]
+     }
+    ],
+    "fromM": 6,
+    "said": [
+     {
+      "words": ["membrane", "bull neck"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "deep-neck-abscess",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Stiff neck, drools, fever",
+      "keywords": ["neck stiffness", "stiff neck", "neck swelling", "drooling", "cannot open mouth"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["neck swelling"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Drowsy, cold hands",
+      "keywords": ["drowsy", "cold hands", "cold hands and feet", "lethargic", "not responding"]
+     },
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["drowsy", "cold hands and feet", "lethargic"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "malaria",
+    "tag": "Seasonal",
+    "clues": [
+     {
+      "text": "Fever with shivering",
+      "keywords": ["chills", "rigors", "shivering"]
+     },
+     {
+      "text": "South or India",
+      "keywords": ["samdrup jongkhar", "sarpang", "gelephu", "samtse", "phuentsholing", "india", "assam"]
+     }
+    ]
+   },
+   {
+    "id": "poisoning",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Kerosene, tablets, pesticide",
+      "keywords": ["kerosene", "poison", "pesticide", "swallowed", "tablets", "insecticide", "drank"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["kerosene", "poison", "pesticide", "insecticide"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "carbon-monoxide",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bukhari or charcoal in a closed room",
+      "keywords": ["bukhari", "charcoal", "closed room", "heater", "smoke", "coal"]
+     },
+     {
+      "text": "Others ill too",
+      "keywords": ["others ill", "whole family", "family ill", "headache"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["bukhari", "charcoal", "heater"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "weak-breathing",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Weak legs or arms",
+      "keywords": [
+       "weak legs",
+       "leg weakness",
+       "weakness of legs",
+       "cannot stand",
+       "floppy",
+       "weak cry",
+       "cannot lift",
+       "weakness"
+      ]
+     },
+     {
+      "text": "Drooping eyelids, choking",
+      "keywords": ["drooping eyelids", "ptosis", "choking", "cannot swallow", "double vision"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "weak legs",
+       "leg weakness",
+       "weakness of legs",
+       "cannot stand",
+       "floppy",
+       "weak cry",
+       "cannot lift",
+       "weakness",
+       "drooping eyelids",
+       "ptosis"
+      ],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "krait-bite",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Slept on the floor, or a snake seen",
+      "keywords": ["snake", "slept on floor", "sleeping on floor", "snake bite"]
+     },
+     {
+      "text": "Drooping eyelids, belly pain",
+      "keywords": ["drooping eyelids", "ptosis", "abdominal pain"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["snake", "snake bite", "slept on floor", "sleeping on floor"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "hape",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Came up in the last 4 days",
+      "keywords": [
+       "high altitude",
+       "laya",
+       "lunana",
+       "merak",
+       "sakteng",
+       "trek",
+       "trekking",
+       "came from india",
+       "came from phuentsholing",
+       "went to pass",
+       "high pass",
+       "just arrived"
+      ]
+     },
+     {
+      "text": "Blue lips, worse at night",
+      "keywords": ["blue lips", "worse at night"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "high altitude",
+       "laya",
+       "lunana",
+       "merak",
+       "sakteng",
+       "trek",
+       "trekking",
+       "came from india",
+       "came from phuentsholing",
+       "went to pass",
+       "high pass",
+       "just arrived"
+      ],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "kidney-failure",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Little urine, swollen",
+      "keywords": ["little urine", "less urine", "no urine", "puffy face", "swelling"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["little urine", "less urine", "no urine"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "pneumocystis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "HIV in mother or child",
+      "keywords": ["hiv", "mother hiv", "mother has hiv", "hiv positive"]
+     }
+    ],
+    "fromM": 2,
+    "said": [
+     {
+      "words": ["hiv", "mother hiv", "hiv positive"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "chest-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall, a blow or a vehicle",
+      "keywords": [
+       "fall",
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fall",
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta"
+      ],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "anxiety-panic",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Sighs, tingling, cannot get a full breath",
+      "keywords": ["full breath", "sighing", "sighs", "tingling", "numb fingers"]
+     },
+     {
+      "text": "Worry, school",
+      "keywords": ["worry", "worried", "stress", "exam", "exams", "school", "bullying", "afraid"]
+     }
+    ],
+    "fromM": 72,
+    "said": [
+     {
+      "words": ["full breath", "sighing", "sighs", "tingling"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "unfit-overweight",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Overweight, only on running",
+      "keywords": [
+       "overweight",
+       "obese",
+       "obesity",
+       "on exertion",
+       "on running",
+       "while running",
+       "when running",
+       "during exercise",
+       "while playing football",
+       "during sports",
+       "on climbing",
+       "on effort",
+       "with exercise",
+       "during football"
+      ]
+     }
+    ],
+    "fromM": 60,
+    "said": [
+     {
+      "words": ["overweight", "obese", "obesity"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "viral-uri-bronchitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Blocked nose, plays and drinks",
+      "keywords": ["blocked nose", "runny nose", "playing", "drinking well", "active"]
+     }
+    ]
+   },
+   {
+    "id": "pertussis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bouts of cough, whoop, vomits after it",
+      "keywords": ["whoop", "whooping", "bouts of cough", "vomits after cough", "vomiting after cough", "coughing fits"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["whoop", "whooping", "bouts of cough", "coughing fits"],
+      "add": 2
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {"id": "tired", "ddx": "asthma", "text": "Tiring: quiet chest, drowsy, cannot drink or talk, SpO₂ under 90%"},
+   {"id": "object", "ddx": "inhaled-object", "text": "Object in the airway: sudden, choked, one side wheezes"},
+   {"id": "allergy", "ddx": "anaphylaxis", "text": "Severe allergy: hives, swollen lips, vomiting, floppy"},
+   {"id": "heart", "ddx": "heart-failure", "text": "Heart: big liver, sweats on feeds, racing pulse, murmur"},
+   {"id": "acid", "ddx": "dka", "text": "Diabetes: deep breathing with a clear chest; RBS"},
+   {"id": "pale", "ddx": "anaemia", "text": "Severe anaemia: white palms"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "to": 13,
+    "text": "fast is 50 or more breaths a minute from 2 to 12 months, 40 or more from 1 to 5 years, over 30 from 5 years; count for a full minute, calm"
+   },
+   {"from": 14, "text": "2 weeks or more: chest X-ray, TB, heart, anaemia, an object in the lung"}
+  ],
+  "do": [
+   {
+    "text": "Look before you touch: colour, chest drawing in, noise, does the child drink or talk?",
+    "lead": true
+   },
+   {
+    "text": "SpO₂, breaths for a full minute, heart rate; oxygen under 90% (under 94% if very ill)",
+    "lead": true
+   },
+   {"text": "Wheeze, crackles, one side quiet? Liver edge, femoral pulses, palms", "lead": true},
+   {"text": "RBS when breathing is deep and the chest is clear"},
+   {"text": "Leave the child on the parent's lap"}
+  ],
+  "avoid": "Looking into the throat with a noise on breathing in; sedation; laying a breathless child flat",
+  "approach": [
+   {
+    "title": "What do you hear?",
+    "points": [
+     "Noise on breathing in: croup, an object, severe allergy, epiglottitis",
+     "Wheeze: bronchiolitis under 1 year, viral wheeze, asthma; on one side only: an object",
+     "Crackles and fever: pneumonia. One side dull: fluid. One side quiet: air",
+     "Clear chest: anaemia, diabetes, the heart, poison, kidneys, worry"
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "title": "Refer now",
+    "points": [
+     "SpO₂ under 90%, chest indrawing under 1 year or with HIV, grunting",
+     "Cannot drink, drowsy, fits, blue",
+     "Not better after the first hour of treatment"
+    ],
+    "sources": ["imnci2025", "guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: big tonsils (snores), a vascular ring, cystic fibrosis, foam or powder breathed in, a chest mass, scoliosis, and long-standing lung damage after measles or TB.",
+  "moreWords": ["fast breathing", "hard breathing", "difficulty in breathing", "chest indrawing", "grunting"],
+  "extraExam": ["general", "chest", "heart", "jvp-legs", "neck", "mouth-ears", "abdomen", "growth", "skin", "hydration"],
+  "siteDdx": {
+   "sudden": [
+    {"id": "asthma", "weight": 1.8},
+    {"id": "inhaled-object", "weight": 1.9},
+    {"id": "pneumonia", "weight": 1.6},
+    {"id": "anaphylaxis", "weight": 1.3},
+    {"id": "viral-wheeze", "weight": 1.2},
+    {"id": "croup", "weight": 1.2},
+    {"id": "pneumothorax", "weight": 0.8},
+    {"id": "fast-heartbeat", "weight": 0.7},
+    {"id": "poisoning", "weight": 0.7},
+    {"id": "dka", "weight": 0.6},
+    {"id": "heart-failure", "weight": 0.6},
+    {"id": "bronchiolitis", "weight": 0.8},
+    {"id": "anxiety-panic", "weight": 0.7},
+    {"id": "carbon-monoxide", "weight": 0.5},
+    {"id": "krait-bite", "weight": 0.4},
+    {"id": "child-heart", "weight": 0.6},
+    {"id": "sepsis", "weight": 0.6},
+    {"id": "hape", "weight": 0.4},
+    {"id": "malaria", "weight": 0.3},
+    {"id": "pneumocystis", "weight": 0.3}
+   ],
+   "wheeze": [
+    {"id": "asthma", "weight": 2.2},
+    {"id": "viral-wheeze", "weight": 2.0},
+    {"id": "bronchiolitis", "weight": 2.0},
+    {"id": "inhaled-object", "weight": 1.2},
+    {"id": "pneumonia", "weight": 1.2},
+    {"id": "anaphylaxis", "weight": 0.8},
+    {"id": "heart-failure", "weight": 0.6},
+    {"id": "pulmonary-tb", "weight": 0.4},
+    {"id": "pertussis", "weight": 0.3}
+   ],
+   "effort": [
+    {"id": "asthma", "weight": 2.0},
+    {"id": "anaemia", "weight": 1.8},
+    {"id": "child-heart", "weight": 1.3},
+    {"id": "heart-failure", "weight": 1.2},
+    {"id": "unfit-overweight", "weight": 1.3},
+    {"id": "pulmonary-tb", "weight": 0.8},
+    {"id": "rheumatic-fever", "weight": 0.9},
+    {"id": "pleural-effusion", "weight": 0.7},
+    {"id": "anxiety-panic", "weight": 0.5},
+    {"id": "pericarditis", "weight": 0.7}
+   ],
+   "flat": [
+    {"id": "heart-failure", "weight": 2.2},
+    {"id": "asthma", "weight": 1.8},
+    {"id": "child-heart", "weight": 1.0},
+    {"id": "pleural-effusion", "weight": 1.0},
+    {"id": "pericarditis", "weight": 1.0},
+    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "kidney-failure", "weight": 0.8},
+    {"id": "rheumatic-fever", "weight": 0.8},
+    {"id": "weak-breathing", "weight": 0.4}
+   ],
+   "sigh": [
+    {"id": "anxiety-panic", "weight": 2.6},
+    {"id": "asthma", "weight": 1.2},
+    {"id": "dka", "weight": 1.0},
+    {"id": "anaemia", "weight": 0.8},
+    {"id": "child-heart", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.6}
+   ],
+   "noisy": [
+    {"id": "croup", "weight": 2.4},
+    {"id": "inhaled-object", "weight": 1.9},
+    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "epiglottitis", "weight": 1.0},
+    {"id": "anaphylaxis", "weight": 1.0},
+    {"id": "deep-neck-abscess", "weight": 0.6},
+    {"id": "diphtheria", "weight": 0.6},
+    {"id": "asthma", "weight": 0.5}
+   ],
+   "injury": [
+    {"id": "chest-injury", "weight": 3.0},
+    {"id": "pneumothorax", "weight": 1.4},
+    {"id": "inhaled-object", "weight": 0.6}
+   ]
+  }
+ },
+ "dizziness": {
+  "title": "Dizziness, faint or unsteady",
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "simple-faint",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Standing, heat, hunger, blood, pain",
+      "keywords": [
+       "on standing",
+       "standing long",
+       "long standing",
+       "assembly",
+       "at assembly",
+       "school assembly",
+       "standing in line",
+       "standing in sun",
+       "hot day",
+       "crowd",
+       "blood test",
+       "sight of blood",
+       "after injection",
+       "on getting up",
+       "prayer",
+       "standing",
+       "empty stomach",
+       "no breakfast",
+       "hungry",
+       "fasting"
+      ]
+     },
+     {
+      "text": "Pale, sweaty, vision grey, then slid down",
+      "keywords": [
+       "blurred vision",
+       "vision grey",
+       "vision black",
+       "blackout of vision",
+       "sweating",
+       "nausea",
+       "fainted",
+       "faint",
+       "collapsed",
+       "collapse",
+       "passed out",
+       "blackout",
+       "blacked out",
+       "lost consciousness",
+       "loss of consciousness",
+       "syncope"
+      ]
+     },
+     {
+      "text": "Awake within a minute",
+      "keywords": ["woke up", "awake within", "recovered", "few seconds", "1 minute", "one minute"]
+     }
+    ],
+    "fromM": 48,
+    "people": [
+     {"fromM": 96, "add": 0.6}
+    ],
+    "said": [
+     {
+      "words": [
+       "fainted",
+       "faint",
+       "collapsed",
+       "collapse",
+       "passed out",
+       "blackout",
+       "blacked out",
+       "lost consciousness",
+       "loss of consciousness",
+       "syncope"
+      ],
+      "add": 1.2
+     },
+     {
+      "words": [
+       "on exertion",
+       "on running",
+       "while running",
+       "when running",
+       "during exercise",
+       "while playing football",
+       "during sports",
+       "on climbing",
+       "on effort",
+       "with exercise",
+       "during football",
+       "sudden death in family",
+       "sudden death in the family",
+       "brother died suddenly",
+       "sister died suddenly",
+       "father died suddenly",
+       "family sudden death"
+      ],
+      "add": -2.2
+     }
+    ]
+   },
+   {
+    "id": "postural-hypotension",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "On getting up",
+      "keywords": ["on getting up", "on standing", "getting up", "standing up"]
+     },
+     {
+      "text": "Loose stools, vomiting, little to drink",
+      "keywords": ["loose stools", "diarrhoea", "vomiting", "vomited", "vomits", "vomit", "not drinking", "less intake"]
+     }
+    ],
+    "fromM": 36,
+    "said": [
+     {
+      "words": ["loose stools", "diarrhoea", "not drinking", "less intake"],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "anaemia",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pale, tired",
+      "keywords": ["pale", "pallor", "tired", "weakness", "looks pale"]
+     },
+     {
+      "text": "Heavy periods, worms, eats soil",
+      "keywords": ["heavy periods", "worms", "eats soil", "pica", "bleeding", "black stool"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["pale", "pallor", "looks pale"],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "ear-infection",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Ear pain, or fever with a cold",
+      "keywords": ["ear pain", "earache", "pulling ear", "ear discharge", "fever", "cold"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["ear pain", "earache", "pulling ear"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "ear-disease",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Discharge, hears less",
+      "keywords": ["ear discharge", "discharge from ear", "pus from ear", "hears less", "decreased hearing", "hearing loss"]
+     }
+    ],
+    "fromM": 12,
+    "said": [
+     {
+      "words": ["ear discharge", "discharge from ear", "pus from ear", "decreased hearing", "hearing loss"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "benign-vertigo",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Sudden, afraid, holds on, minutes",
+      "keywords": [
+       "afraid",
+       "frightened",
+       "holds on",
+       "holding mother",
+       "few minutes",
+       "few seconds",
+       "suddenly",
+       "sudden",
+       "clings"
+      ]
+     },
+     {
+      "text": "Plays at once after it",
+      "keywords": ["playing", "plays normally", "normal in between", "normal after"]
+     }
+    ],
+    "fromM": 12,
+    "toM": 96,
+    "people": [
+     {"toM": 72, "add": 0.9}
+    ]
+   },
+   {
+    "id": "migraine",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Headache with or after it",
+      "keywords": [
+       "throbbing",
+       "pulsating",
+       "one sided",
+       "one side",
+       "aura",
+       "zigzag",
+       "nausea",
+       "vomiting",
+       "photophobia",
+       "noise",
+       "light hurts",
+       "better after sleep",
+       "better with sleep",
+       "headache"
+      ]
+     },
+     {
+      "text": "Light, noise, vomiting, relatives",
+      "keywords": ["light", "noise", "mother has migraine", "family history"]
+     }
+    ],
+    "fromM": 48,
+    "people": [
+     {"fromM": 84, "add": 0.6}
+    ],
+    "said": [
+     {
+      "words": ["headache", "migraine"],
+      "add": 0.6
+     }
+    ]
+   },
+   {
+    "id": "vestibular-neuritis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Spinning for hours to days",
+      "keywords": [
+       "spinning",
+       "room spins",
+       "room spinning",
+       "vertigo",
+       "head spinning",
+       "everything spinning",
+       "surroundings spinning",
+       "giddiness",
+       "giddy",
+       "constant"
+      ]
+     },
+     {
+      "text": "After a cold, hears less",
+      "keywords": ["cold last week", "after cold", "had cold", "hears less", "decreased hearing", "vomiting"]
+     }
+    ],
+    "fromM": 36,
+    "days": [
+     {"from": 1, "to": 10, "add": 0.5}
+    ]
+   },
+   {
+    "id": "bppv",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "On turning in bed",
+      "keywords": ["turning in bed", "turning head", "rolling over", "turning"]
+     },
+     {
+      "text": "After a knock on the head",
+      "keywords": [
+       "fall",
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta"
+      ]
+     }
+    ],
+    "fromM": 60
+   },
+   {
+    "id": "low-sugar",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Not eaten, ill, thin",
+      "keywords": ["not eating", "not eaten", "empty stomach", "no breakfast", "fasting", "poor intake"]
+     },
+     {
+      "text": "Insulin or tablets, alcohol",
+      "keywords": ["insulin", "diabetic", "diabetes", "tablets", "drank alcohol"]
+     },
+     {
+      "text": "Sweating, shaking, drowsy",
+      "keywords": [
+       "sweating",
+       "shaking",
+       "trembling",
+       "drowsy",
+       "confused",
+       "confusion",
+       "sleepy",
+       "lethargic",
+       "unconscious",
+       "altered sensorium",
+       "not responding"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["insulin", "drank alcohol"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "epileptic-fit",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Jerks, stares, bit the tongue, wet",
+      "keywords": [
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit",
+       "staring",
+       "stares",
+       "blank look",
+       "blank stare",
+       "vacant stare",
+       "jerking",
+       "bit tongue",
+       "tongue bite",
+       "passed urine during",
+       "wet himself",
+       "wet herself",
+       "twitching"
+      ]
+     },
+     {
+      "text": "Sleepy or confused after it",
+      "keywords": ["sleepy after", "drowsy after", "confused after", "slept after", "confused"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "staring",
+       "stares",
+       "blank look",
+       "blank stare",
+       "vacant stare",
+       "jerking",
+       "bit tongue",
+       "tongue bite",
+       "passed urine during",
+       "wet himself",
+       "wet herself",
+       "twitching",
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "breath-holding",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "After crying, anger or pain",
+      "keywords": [
+       "after crying",
+       "while crying",
+       "when crying",
+       "holds breath",
+       "holding breath",
+       "breath holding",
+       "after scolding",
+       "when angry",
+       "after tantrum",
+       "tantrum",
+       "after hitting head",
+       "after pain"
+      ]
+     },
+     {
+      "text": "Blue or pale, then limp",
+      "keywords": [
+       "stops breathing",
+       "stopped breathing",
+       "apnoea",
+       "apnea",
+       "turned blue",
+       "turns blue",
+       "blue lips",
+       "blue spell",
+       "blue spells",
+       "cyanosis",
+       "cyanosed",
+       "bluish lips",
+       "pale",
+       "limp",
+       "stiff",
+       "went limp"
+      ]
+     }
+    ],
+    "fromM": 5,
+    "toM": 72,
+    "said": [
+     {
+      "words": [
+       "after crying",
+       "while crying",
+       "when crying",
+       "holds breath",
+       "holding breath",
+       "breath holding",
+       "after scolding",
+       "when angry",
+       "after tantrum",
+       "tantrum",
+       "after hitting head",
+       "after pain"
+      ],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "child-heart",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "While running or swimming",
+      "keywords": [
+       "on exertion",
+       "on running",
+       "while running",
+       "when running",
+       "during exercise",
+       "while playing football",
+       "during sports",
+       "on climbing",
+       "on effort",
+       "with exercise",
+       "during football",
+       "swimming"
+      ]
+     },
+     {
+      "text": "No warning, or lying down",
+      "keywords": ["without warning", "no warning", "lying down", "in sleep"]
+     },
+     {
+      "text": "Known heart disease, or a sudden death in the family",
+      "keywords": [
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery",
+       "sudden death in family",
+       "sudden death in the family",
+       "brother died suddenly",
+       "sister died suddenly",
+       "father died suddenly",
+       "family sudden death",
+       "murmur",
+       "blue lips",
+       "turns blue"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "on exertion",
+       "on running",
+       "while running",
+       "when running",
+       "during exercise",
+       "while playing football",
+       "during sports",
+       "on climbing",
+       "on effort",
+       "with exercise",
+       "during football",
+       "sudden death in family",
+       "sudden death in the family",
+       "brother died suddenly",
+       "sister died suddenly",
+       "father died suddenly",
+       "family sudden death",
+       "fainted while running",
+       "fainted while playing",
+       "collapsed while running",
+       "swimming"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": [
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery"
+      ],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "fast-heartbeat",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Racing heart before it",
+      "keywords": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ]
+     },
+     {
+      "text": "Pale, chest pain",
+      "keywords": ["pale", "chest pain"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "slow-heartbeat",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "No warning, in sleep, or at a loud noise",
+      "keywords": ["without warning", "no warning", "in sleep", "loud noise"]
+     },
+     {
+      "text": "Took heart tablets",
+      "keywords": ["heart tablets", "bp tablets", "grandmother tablets", "grandfather tablets"]
+     }
+    ],
+    "fromM": 6
+   },
+   {
+    "id": "after-virus-ataxia",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Chickenpox or a virus weeks before",
+      "keywords": [
+       "chickenpox",
+       "chicken pox",
+       "after viral",
+       "viral fever",
+       "fever last week",
+       "cold last week",
+       "rash last week",
+       "had fever"
+      ]
+     },
+     {
+      "text": "Drunken walk, but bright",
+      "keywords": [
+       "unsteady",
+       "unsteady gait",
+       "falls often",
+       "falling often",
+       "clumsy",
+       "cannot walk straight",
+       "staggering",
+       "weakness of one side",
+       "one sided weakness",
+       "weakness",
+       "playing",
+       "active",
+       "alert"
+      ]
+     }
+    ],
+    "fromM": 12,
+    "toM": 144,
+    "people": [
+     {"toM": 84, "add": 0.4}
+    ],
+    "said": [
+     {
+      "words": ["chickenpox", "chicken pox"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "poisoning",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Tablets, syrup, alcohol, mushroom",
+      "keywords": [
+       "took tablets",
+       "swallowed tablets",
+       "sleeping tablets",
+       "grandmother tablets",
+       "grandfather tablets",
+       "syrup",
+       "antihistamine",
+       "cough syrup",
+       "alcohol",
+       "drank alcohol",
+       "ara",
+       "cannabis",
+       "kerosene",
+       "pesticide",
+       "mushroom",
+       "poison",
+       "after medicine"
+      ]
+     },
+     {
+      "text": "Sudden, drowsy, odd behaviour",
+      "keywords": [
+       "sudden",
+       "suddenly",
+       "odd behaviour",
+       "drowsy",
+       "confused",
+       "confusion",
+       "sleepy",
+       "lethargic",
+       "unconscious",
+       "altered sensorium",
+       "not responding"
+      ]
+     }
+    ],
+    "people": [
+     {"fromM": 12, "toM": 60, "add": 0.6}
+    ],
+    "said": [
+     {
+      "words": [
+       "took tablets",
+       "swallowed tablets",
+       "sleeping tablets",
+       "grandmother tablets",
+       "grandfather tablets",
+       "syrup",
+       "antihistamine",
+       "cough syrup",
+       "alcohol",
+       "drank alcohol",
+       "ara",
+       "cannabis",
+       "kerosene",
+       "pesticide",
+       "mushroom",
+       "poison",
+       "after medicine"
+      ],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "medicine-dizziness",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A new medicine",
+      "keywords": [
+       "after medicine",
+       "new medicine",
+       "started medicine",
+       "phenytoin",
+       "valproate",
+       "carbamazepine",
+       "streptomycin",
+       "amikacin",
+       "gentamicin",
+       "antihistamine"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["phenytoin", "valproate", "carbamazepine", "streptomycin", "amikacin"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "space-occupying-lesion",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Unsteady, worse over weeks",
+      "keywords": [
+       "unsteady",
+       "unsteady gait",
+       "falls often",
+       "falling often",
+       "clumsy",
+       "cannot walk straight",
+       "staggering",
+       "weakness of one side",
+       "one sided weakness",
+       "weakness",
+       "getting worse",
+       "worsening",
+       "clumsy",
+       "falls often"
+      ]
+     },
+     {
+      "text": "Headache or vomiting in the morning",
+      "keywords": [
+       "worse in the morning",
+       "worse in morning",
+       "morning headache",
+       "early morning",
+       "on waking",
+       "wakes from sleep",
+       "wakes him from sleep",
+       "wakes her from sleep",
+       "wakes at night",
+       "woken from sleep",
+       "vomiting in the morning",
+       "morning vomiting",
+       "projectile"
+      ]
+     },
+     {
+      "text": "New squint, double vision",
+      "keywords": ["squint", "double vision", "head tilt"]
+     }
+    ],
+    "days": [
+     {"from": 14, "add": 0.9}
+    ],
+    "said": [
+     {
+      "words": [
+       "worse in the morning",
+       "worse in morning",
+       "morning headache",
+       "early morning",
+       "on waking",
+       "wakes from sleep",
+       "wakes him from sleep",
+       "wakes her from sleep",
+       "wakes at night",
+       "woken from sleep",
+       "vomiting in the morning",
+       "morning vomiting",
+       "projectile",
+       "squint",
+       "double vision"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "head-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A blow to the head",
+      "keywords": [
+       "fall",
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta"
+      ]
+     },
+     {
+      "text": "Vomits, drowsy, headache",
+      "keywords": [
+       "vomiting",
+       "vomited",
+       "vomits",
+       "vomit",
+       "drowsy",
+       "confused",
+       "confusion",
+       "sleepy",
+       "lethargic",
+       "unconscious",
+       "altered sensorium",
+       "not responding",
+       "headache"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fall",
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Stiff neck, drowsy, odd",
+      "keywords": [
+       "neck stiffness",
+       "stiff neck",
+       "neck pain",
+       "photophobia",
+       "dislike of light",
+       "drowsy",
+       "confused",
+       "confusion",
+       "sleepy",
+       "lethargic",
+       "unconscious",
+       "altered sensorium",
+       "not responding",
+       "confused",
+       "headache"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "neck stiffness",
+       "stiff neck",
+       "neck pain",
+       "photophobia",
+       "dislike of light",
+       "drowsy",
+       "confused",
+       "confusion",
+       "sleepy",
+       "lethargic",
+       "unconscious",
+       "altered sensorium",
+       "not responding"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "stroke",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "One side weak, face or speech",
+      "keywords": [
+       "weak on one side",
+       "weakness of one side",
+       "one sided weakness",
+       "one side weak",
+       "weakness of right side",
+       "weakness of left side",
+       "right side weakness",
+       "left side weakness",
+       "face drooping",
+       "facial deviation",
+       "deviation of mouth",
+       "mouth deviated",
+       "cannot speak",
+       "unable to speak",
+       "slurred speech",
+       "stroke",
+       "hemiparesis",
+       "hemiplegia"
+      ],
+      "told": true
+     },
+     {
+      "text": "Heart disease, chickenpox, neck injury",
+      "keywords": [
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery",
+       "chickenpox",
+       "sickle",
+       "neck injury"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "weak on one side",
+       "weakness of one side",
+       "one sided weakness",
+       "one side weak",
+       "weakness of right side",
+       "weakness of left side",
+       "right side weakness",
+       "left side weakness",
+       "face drooping",
+       "facial deviation",
+       "deviation of mouth",
+       "mouth deviated",
+       "cannot speak",
+       "unable to speak",
+       "slurred speech",
+       "stroke",
+       "hemiparesis",
+       "hemiplegia"
+      ],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "neurocysticercosis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pork, pigs, or a worm passed",
+      "keywords": ["pork", "pigs", "pig", "worm", "tapeworm"]
+     },
+     {
+      "text": "A fit or a headache",
+      "keywords": [
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit",
+       "headache"
+      ]
+     }
+    ],
+    "fromM": 24
+   },
+   {
+    "id": "motion-sickness",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "In a car or bus",
+      "keywords": ["car", "bus", "travel", "travelling", "in vehicle", "winding road"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": [
+       "in car",
+       "in bus",
+       "while travelling",
+       "travelling by bus",
+       "travelling by car",
+       "in vehicle",
+       "winding road"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "anxiety-panic",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Tingling, breathes fast, afraid",
+      "keywords": ["tingling", "breathing fast", "afraid", "sighing", "numb fingers"]
+     },
+     {
+      "text": "Exam, bullying, a loss; others at school too",
+      "keywords": ["exam", "exams", "bullying", "worry", "stress", "others at school", "many students", "classmates"]
+     }
+    ],
+    "fromM": 72,
+    "said": [
+     {
+      "words": ["tingling", "exam", "exams", "classmates", "many students"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "gastroenteritis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Loose stools or vomiting",
+      "keywords": ["loose stool", "loose stools", "diarrhoea", "watery stools"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["loose stool", "loose stools", "diarrhoea", "watery stools"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "dka",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Thirst, passes a lot of urine, thin",
+      "keywords": ["excessive thirst", "thirst", "polyuria", "passing a lot of urine", "weight loss", "losing weight"]
+     },
+     {
+      "text": "Vomits, breathes deeply",
+      "keywords": ["vomiting", "vomited", "vomits", "vomit", "deep breathing"]
+     }
+    ],
+    "fromM": 9,
+    "said": [
+     {
+      "words": ["excessive thirst", "thirst", "polyuria"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "carbon-monoxide",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bukhari or charcoal in a closed room",
+      "keywords": ["bukhari", "charcoal", "closed room", "heater", "smoke"]
+     },
+     {
+      "text": "Others ill, headache",
+      "keywords": ["family ill", "others ill", "headache"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["bukhari", "charcoal", "heater"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "krait-bite",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Snake seen, or slept on the floor",
+      "keywords": ["snake", "snake bite", "slept on floor", "sleeping on floor"]
+     },
+     {
+      "text": "Drooping eyelids",
+      "keywords": ["drooping eyelids", "ptosis", "double vision"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["snake", "snake bite", "drooping eyelids", "ptosis"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "acute-mountain-sickness",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Came up in the last days",
+      "keywords": [
+       "high altitude",
+       "laya",
+       "lunana",
+       "merak",
+       "sakteng",
+       "trek",
+       "trekking",
+       "came from india",
+       "came from phuentsholing",
+       "went to pass",
+       "high pass",
+       "just arrived"
+      ]
+     },
+     {
+      "text": "Headache, vomiting",
+      "keywords": ["headache", "vomiting", "vomited", "vomits", "vomit"]
+     }
+    ],
+    "fromM": 6,
+    "said": [
+     {
+      "words": [
+       "high altitude",
+       "laya",
+       "lunana",
+       "merak",
+       "sakteng",
+       "trek",
+       "trekking",
+       "came from india",
+       "came from phuentsholing",
+       "went to pass",
+       "high pass",
+       "just arrived"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "heat-illness",
+    "tag": "Seasonal",
+    "clues": [
+     {
+      "text": "Hot day, sport, closed car",
+      "keywords": ["hot day", "in the sun", "heat", "sun", "closed car"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["heat", "in the sun", "closed car"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "dengue",
+    "tag": "Seasonal",
+    "clues": [
+     {
+      "text": "Fever for days, now cold and weak",
+      "keywords": ["fever", "bleeding", "retro orbital", "rash"]
+     }
+    ],
+    "fromM": 12
+   },
+   {
+    "id": "adrenal-crisis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Steroids stopped",
+      "keywords": ["stopped steroid", "stopped steroids", "stopped prednisolone", "adrenal"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["stopped steroid", "stopped steroids", "stopped prednisolone"],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bruises, or a story that does not fit",
+      "keywords": ["bruise", "bruises", "beaten", "shaken", "abuse"]
+     }
+    ],
+    "people": [
+     {"toM": 24, "add": 0.3}
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "heart",
+    "ddx": "child-heart",
+    "text": "Heart: faint while running or with no warning, a sudden death in the family"
+   },
+   {"id": "fit", "ddx": "epileptic-fit", "text": "Fit: jerks, stares, bit the tongue, sleepy after it"},
+   {"id": "poison", "ddx": "poisoning", "text": "Poison: sudden, 1 to 5 years, drowsy or unsteady"},
+   {
+    "id": "tumour",
+    "ddx": "space-occupying-lesion",
+    "text": "Tumour: unsteady for weeks, vomits in the morning, squint"
+   },
+   {"id": "stroke", "ddx": "stroke", "text": "Stroke: one side weak, face or speech"},
+   {"id": "sugar", "ddx": "low-sugar", "text": "Low sugar: not eaten, ill, sweaty, drowsy"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "text": "a small child cannot say dizzy: look for falls, holding on, a sudden fright, vomiting, not wanting to walk"
+   }
+  ],
+  "do": [
+   {"text": "Ask someone who saw it, or see a video: before, during, after", "lead": true},
+   {"text": "RBS now if drowsy, fitting, unsteady or not eating", "lead": true},
+   {"text": "Pulse, murmur, BP lying and after 3 minutes standing; ECG once after any faint", "lead": true},
+   {"text": "Walk heel to toe, finger to nose, eyes, ankle jerks; look in both ears", "lead": true},
+   {"text": "Hb when pale"}
+  ],
+  "avoid": "Tablets for dizziness before a diagnosis; sport or swimming alone after a faint on effort",
+  "approach": [
+   {
+    "title": "What does the family mean?",
+    "points": [
+     "Went pale and slid down, awake at once: a faint",
+     "Jerked or stared, sleepy after it: a fit",
+     "Room spins, holds on: ear, migraine, benign vertigo",
+     "Walks like a drunk: poison, a virus, a tumour",
+     "One side weak: stroke, or after a fit"
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "title": "Refer after a faint",
+    "points": [
+     "On effort, in water, lying down, with no warning or a racing heart",
+     "Family: sudden death under 50",
+     "Murmur or an abnormal ECG",
+     "Hurt by the fall, or again and again"
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: spells of many children at one school (mass illness from worry: separate, reassure), Guillain-Barré illness, low potassium, vitamin B12 lack, a foreign body in the ear, pregnancy from the first periods on, and thyroid disease.",
+  "moreWords": [
+   "unsteady",
+   "unsteady gait",
+   "falls often",
+   "falling often",
+   "clumsy",
+   "cannot walk straight",
+   "staggering",
+   "weakness of one side",
+   "one sided weakness",
+   "weakness",
+   "breath holding",
+   "holds breath",
+   "staring spells",
+   "clumsy",
+   "falls often",
+   "weak on one side",
+   "one side weak",
+   "blank stare"
+  ],
+  "extraExam": ["general", "standing-bp", "heart", "ears", "balance", "gait", "cns", "hydration", "head-scalp", "fundi"],
+  "siteDdx": {
+   "turning": [
+    {"id": "benign-vertigo", "weight": 1.6},
+    {"id": "bppv", "weight": 1.8},
+    {"id": "ear-infection", "weight": 1.4},
+    {"id": "vestibular-neuritis", "weight": 1.3},
+    {"id": "migraine", "weight": 1.4},
+    {"id": "ear-disease", "weight": 1.0},
+    {"id": "space-occupying-lesion", "weight": 0.7},
+    {"id": "postural-hypotension", "weight": 0.8},
+    {"id": "motion-sickness", "weight": 0.4}
+   ],
+   "spinning": [
+    {"id": "benign-vertigo", "weight": 1.9},
+    {"id": "migraine", "weight": 1.8},
+    {"id": "ear-infection", "weight": 1.5},
+    {"id": "vestibular-neuritis", "weight": 1.4},
+    {"id": "ear-disease", "weight": 1.0},
+    {"id": "motion-sickness", "weight": 0.9},
+    {"id": "space-occupying-lesion", "weight": 0.8},
+    {"id": "poisoning", "weight": 0.7},
+    {"id": "medicine-dizziness", "weight": 0.6},
+    {"id": "bppv", "weight": 0.4},
+    {"id": "anxiety-panic", "weight": 0.5},
+    {"id": "epileptic-fit", "weight": 0.4},
+    {"id": "head-injury", "weight": 0.4}
+   ],
+   "standing": [
+    {"id": "simple-faint", "weight": 2.2},
+    {"id": "postural-hypotension", "weight": 2.0},
+    {"id": "anaemia", "weight": 1.8},
+    {"id": "gastroenteritis", "weight": 0.9},
+    {"id": "low-sugar", "weight": 1.0},
+    {"id": "child-heart", "weight": 0.7},
+    {"id": "anxiety-panic", "weight": 0.8},
+    {"id": "fast-heartbeat", "weight": 0.5},
+    {"id": "dengue", "weight": 0.4},
+    {"id": "dka", "weight": 0.4},
+    {"id": "adrenal-crisis", "weight": 0.1},
+    {"id": "heat-illness", "weight": 0.5},
+    {"id": "acute-mountain-sickness", "weight": 0.4}
+   ],
+   "faint": [
+    {"id": "simple-faint", "weight": 2.4},
+    {"id": "epileptic-fit", "weight": 1.6},
+    {"id": "breath-holding", "weight": 1.5},
+    {"id": "child-heart", "weight": 1.2},
+    {"id": "low-sugar", "weight": 1.0},
+    {"id": "fast-heartbeat", "weight": 0.7},
+    {"id": "anaemia", "weight": 0.7},
+    {"id": "slow-heartbeat", "weight": 0.6},
+    {"id": "postural-hypotension", "weight": 0.9},
+    {"id": "heat-illness", "weight": 0.4},
+    {"id": "head-injury", "weight": 0.4},
+    {"id": "poisoning", "weight": 0.5},
+    {"id": "carbon-monoxide", "weight": 0.3},
+    {"id": "anxiety-panic", "weight": 0.4}
+   ],
+   "unsteady": [
+    {"id": "after-virus-ataxia", "weight": 1.8},
+    {"id": "poisoning", "weight": 1.6},
+    {"id": "space-occupying-lesion", "weight": 1.4},
+    {"id": "ear-infection", "weight": 1.1},
+    {"id": "benign-vertigo", "weight": 0.9},
+    {"id": "medicine-dizziness", "weight": 0.9},
+    {"id": "head-injury", "weight": 0.7},
+    {"id": "meningitis-encephalitis", "weight": 0.8},
+    {"id": "stroke", "weight": 0.6},
+    {"id": "low-sugar", "weight": 0.6},
+    {"id": "krait-bite", "weight": 0.4},
+    {"id": "epileptic-fit", "weight": 0.5},
+    {"id": "vestibular-neuritis", "weight": 0.8},
+    {"id": "migraine", "weight": 0.6}
+   ],
+   "injury": [
+    {"id": "head-injury", "weight": 3.0},
+    {"id": "epileptic-fit", "weight": 0.8},
+    {"id": "bppv", "weight": 0.7},
+    {"id": "migraine", "weight": 0.5},
+    {"id": "injury-abuse", "weight": 0.9}
+   ],
+   "stroke": [
+    {"id": "stroke", "weight": 3.0},
+    {"id": "epileptic-fit", "weight": 1.4},
+    {"id": "migraine", "weight": 0.9},
+    {"id": "space-occupying-lesion", "weight": 1.1},
+    {"id": "meningitis-encephalitis", "weight": 0.9},
+    {"id": "low-sugar", "weight": 0.8},
+    {"id": "head-injury", "weight": 0.7},
+    {"id": "neurocysticercosis", "weight": 0.7}
+   ]
+  }
  }
 });

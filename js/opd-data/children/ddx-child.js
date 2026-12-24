@@ -202,7 +202,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 3, "fever": 1.8, "diarrhoea-vomiting": 3.4, "urine-symptoms": 0.7},
+  "weights": {"abdominal-pain": 3, "fever": 1.8, "diarrhoea-vomiting": 3.4, "urine-symptoms": 0.7, "dizziness": 0.8},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "dysentery": {
@@ -1833,7 +1833,15 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.5, "fever": 2.3, "cough": 2.3, "diarrhoea-vomiting": 0.5, "back-pain": 0.7}
+  "weights": {
+   "abdominal-pain": 1.5,
+   "fever": 2.3,
+   "cough": 2.3,
+   "diarrhoea-vomiting": 0.5,
+   "back-pain": 0.7,
+   "chest-pain": 1.3,
+   "breathlessness": 2.6
+  }
  },
  "dka": {
   "page": "dka-child",
@@ -1915,7 +1923,13 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"abdominal-pain": 1.1, "diarrhoea-vomiting": 0.8, "urine-symptoms": 1.0}
+  "weights": {
+   "abdominal-pain": 1.1,
+   "diarrhoea-vomiting": 0.8,
+   "urine-symptoms": 1.0,
+   "breathlessness": 0.7,
+   "dizziness": 0.5
+  }
  },
  "enteric-fever": {
   "page": "enteric-child",
@@ -4738,7 +4752,7 @@ OPD_DATA.add("childDdx", {
    "Others ill with the same food?"
   ],
   "act": {
-   "text": "Possible poisoning: airway, breathing and pulse first; ECG; keep a sample of what was taken; refer",
+   "text": "Possible poisoning: airway, breathing, pulse, pupils and sugar first; ECG; bring the packet; no forced vomiting; ring the hospital and refer",
    "words": [
     "mushroom",
     "mushrooms",
@@ -4750,11 +4764,19 @@ OPD_DATA.add("childDdx", {
     "mad honey",
     "wild honey",
     "took poison",
-    "drank poison"
-   ],
-   "only": {
-    "complaints": ["diarrhoea-vomiting", "breathlessness", "dizziness"]
-   }
+    "drank poison",
+    "poison",
+    "kerosene",
+    "rat poison",
+    "swallowed tablets",
+    "swallowed medicine",
+    "took tablets",
+    "ate tablets",
+    "iron tablets swallowed",
+    "bleach",
+    "drank acid",
+    "detergent"
+   ]
   },
   "sources": ["guide"],
   "avoid": "Forced vomiting",
@@ -4777,7 +4799,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Airway, breathing and sugar first. Ring the hospital with the name on the packet. No forced vomiting.",
-  "weights": {"abdominal-pain": 0.7, "diarrhoea-vomiting": 0.6}
+  "weights": {"abdominal-pain": 0.7, "diarrhoea-vomiting": 0.6, "breathlessness": 0.5, "dizziness": 0.7}
  },
  "krait-bite": {
   "page": "snakebite-adult",
@@ -5184,7 +5206,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["snakebite-bt2024", "guide"],
   "treatment": [],
   "noFirstLineVerdict": "The antivenom dose is the same as for an adult. Without antivenom here, support the breathing and transfer now.",
-  "weights": {"abdominal-pain": 0.5}
+  "weights": {"abdominal-pain": 0.5, "breathlessness": 0.3, "dizziness": 0.3}
  },
  "swallowed-object": {
   "page": "swallowed-foreign-body",
@@ -5578,7 +5600,7 @@ OPD_DATA.add("childDdx", {
   "treatment": [],
   "noFirstLineVerdict": "No medicine. A coin in the stomach usually passes: watch the stools, X-ray again if not seen. A battery, magnets, or something sharp or stuck in the gullet: refer now.",
   "short": "Swallowed object",
-  "weights": {"abdominal-pain": 0.8, "sore-throat": 0.4, "diarrhoea-vomiting": 0.3}
+  "weights": {"abdominal-pain": 0.8, "sore-throat": 0.4, "diarrhoea-vomiting": 0.3, "chest-pain": 0.5}
  },
  "abdominal-tumour": {
   "page": "childhood-solid-tumours",
@@ -5798,7 +5820,14 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025", "guide"]
    }
   ],
-  "weights": {"abdominal-pain": 0.9, "urine-symptoms": 0.4, "back-pain": 0.5, "joint-pain": 0.6}
+  "weights": {
+   "abdominal-pain": 0.9,
+   "urine-symptoms": 0.4,
+   "back-pain": 0.5,
+   "joint-pain": 0.6,
+   "chest-pain": 0.3,
+   "dizziness": 0.3
+  }
  },
  "infant-colic": {
   "page": "infant-colic",
@@ -5890,7 +5919,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 3, "cough": 3.2, "headache": 2.3}
+  "weights": {"fever": 3, "cough": 3.2, "headache": 2.3, "chest-pain": 1.2, "breathlessness": 1.2}
  },
  "ear-infection": {
   "page": "otitis-child",
@@ -5997,7 +6026,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide", "neml2025"]
    }
   ],
-  "weights": {"fever": 2, "sore-throat": 0.5, "headache": 0.5, "diarrhoea-vomiting": 0.6}
+  "weights": {"fever": 2, "sore-throat": 0.5, "headache": 0.5, "diarrhoea-vomiting": 0.6, "dizziness": 1.2}
  },
  "viral-rash": {
   "page": "roseola-fifth-disease",
@@ -6507,7 +6536,14 @@ OPD_DATA.add("childDdx", {
     "sources": ["stg2024", "guide"]
    }
   ],
-  "weights": {"fever": 1.8, "headache": 0.5, "diarrhoea-vomiting": 0.4, "back-pain": 0.4, "joint-pain": 0.4}
+  "weights": {
+   "fever": 1.8,
+   "headache": 0.5,
+   "diarrhoea-vomiting": 0.4,
+   "back-pain": 0.4,
+   "joint-pain": 0.4,
+   "dizziness": 0.4
+  }
  },
  "scrub-typhus": {
   "page": "scrub-child",
@@ -6851,7 +6887,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"fever": 1.6, "headache": 0.4, "diarrhoea-vomiting": 0.4, "urine-symptoms": 0.3}
+  "weights": {"fever": 1.6, "headache": 0.4, "diarrhoea-vomiting": 0.4, "urine-symptoms": 0.3, "breathlessness": 0.4}
  },
  "leptospirosis": {
   "page": "leptospirosis",
@@ -7138,7 +7174,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 1.8, "headache": 1.8, "diarrhoea-vomiting": 0.7, "back-pain": 0.4}
+  "weights": {"fever": 1.8, "headache": 1.8, "diarrhoea-vomiting": 0.7, "back-pain": 0.4, "dizziness": 0.5}
  },
  "sepsis": {
   "page": "sepsis-child",
@@ -7344,7 +7380,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"fever": 1.7, "joint-pain": 0.3}
+  "weights": {"fever": 1.7, "joint-pain": 0.3, "breathlessness": 0.8}
  },
  "febrile-convulsion": {
   "page": "febsz-child",
@@ -7528,7 +7564,7 @@ OPD_DATA.add("childDdx", {
   },
   "sources": ["guide"],
   "noFirstLineVerdict": "Refer to the national hospital: the treatment is immunoglobulin through a vein, best before day 10 of the fever.",
-  "weights": {"fever": 0.7, "sore-throat": 0.3, "joint-pain": 0.2}
+  "weights": {"fever": 0.7, "sore-throat": 0.3, "joint-pain": 0.2, "chest-pain": 0.1}
  },
  "septic-arthritis": {
   "page": "bonejoint-child",
@@ -7743,7 +7779,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 0.7, "joint-pain": 1.2}
+  "weights": {"fever": 0.7, "joint-pain": 1.2, "chest-pain": 0.6, "breathlessness": 0.5}
  },
  "pulmonary-tb": {
   "page": "tb-child",
@@ -7769,7 +7805,7 @@ OPD_DATA.add("childDdx", {
   ],
   "sources": ["guide", "imnci2025"],
   "noFirstLineVerdict": "TB medicines come through the national TB programme, by weight. Refer for tests, and trace the adult who has it.",
-  "weights": {"fever": 0.9, "cough": 1.2}
+  "weights": {"fever": 0.9, "cough": 1.2, "chest-pain": 0.5, "breathlessness": 0.7}
  },
  "leukaemia": {
   "page": "acute-lymphoblastic-leukaemia",
@@ -8588,7 +8624,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"cough": 1.6, "sore-throat": 0.6}
+  "weights": {"cough": 1.6, "sore-throat": 0.6, "breathlessness": 1.1}
  },
  "bronchiolitis": {
   "page": "bronchiolitis-child",
@@ -8664,7 +8700,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Care, not medicine: oxygen if SpO₂ is below 90%, clear the nose, small feeds often or by tube. See again in 2 days.",
-  "weights": {"cough": 2.2}
+  "weights": {"cough": 2.2, "breathlessness": 1.6}
  },
  "viral-wheeze": {
   "page": "preschool-wheeze",
@@ -8741,7 +8777,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"cough": 1.4}
+  "weights": {"cough": 1.4, "breathlessness": 1.6}
  },
  "asthma": {
   "page": "asthma-child",
@@ -8887,7 +8923,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"cough": 1.5}
+  "weights": {"cough": 1.5, "chest-pain": 1.2, "breathlessness": 1.7}
  },
  "inhaled-object": {
   "page": "foreign-body-aspiration",
@@ -8926,7 +8962,7 @@ OPD_DATA.add("childDdx", {
   "avoid": "A finger in the mouth without seeing the object; waiting for it to be coughed out",
   "sources": ["guide"],
   "noFirstLineVerdict": "Refer to the national hospital for a rigid bronchoscopy, with oxygen, sitting as the child likes.",
-  "weights": {"cough": 1.1}
+  "weights": {"cough": 1.1, "chest-pain": 0.4, "breathlessness": 1.0}
  },
  "pertussis": {
   "page": "pertussis",
@@ -9002,7 +9038,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"cough": 1.1, "diarrhoea-vomiting": 0.4}
+  "weights": {"cough": 1.1, "diarrhoea-vomiting": 0.4, "breathlessness": 0.5}
  },
  "wet-cough": {
   "page": "chronic-wet-cough-child",
@@ -9264,7 +9300,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"cough": 0.8}
+  "weights": {"cough": 0.8, "breathlessness": 1.0}
  },
  "viral-pharyngitis": {
   "page": "tonsillopharyngitis",
@@ -9800,7 +9836,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"sore-throat": 0.7}
+  "weights": {"sore-throat": 0.7, "breathlessness": 0.3}
  },
  "epiglottitis": {
   "page": "epiglottitis",
@@ -9864,7 +9900,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide", "neml2025"]
    }
   ],
-  "weights": {"sore-throat": 0.6}
+  "weights": {"sore-throat": 0.6, "breathlessness": 0.4}
  },
  "diphtheria": {
   "page": "diphtheria",
@@ -9924,7 +9960,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"sore-throat": 0.4}
+  "weights": {"sore-throat": 0.4, "breathlessness": 0.3}
  },
  "tension-type-headache": {
   "page": "headache-child",
@@ -10079,7 +10115,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["stg2024", "neml2025"]
    }
   ],
-  "weights": {"headache": 2.2, "diarrhoea-vomiting": 0.4}
+  "weights": {"headache": 2.2, "diarrhoea-vomiting": 0.4, "dizziness": 1.4}
  },
  "eyesight": {
   "page": "refractive-error",
@@ -10149,10 +10185,6 @@ OPD_DATA.add("childDdx", {
     "tilts head",
     "blurred vision",
     "vision loss",
-    "unsteady",
-    "unsteady gait",
-    "staggering",
-    "cannot walk straight",
     "weakness of one side",
     "one sided weakness"
    ],
@@ -10174,13 +10206,20 @@ OPD_DATA.add("childDdx", {
      "projectile",
      "drowsy"
     ]
+   ],
+   "more": [
+    {
+     "text": "Headache with vomiting on waking, a new squint, unsteady walking or drowsiness: raised pressure in the head. Refer today for a scan; no lumbar puncture first",
+     "words": ["unsteady", "unsteady gait", "staggering", "cannot walk straight"],
+     "unless": ["sudden", "suddenly", "since today", "since yesterday", "since morning", "chickenpox"]
+    }
    ]
   },
   "avoid": "A lumbar puncture before the scan; sedatives",
   "sources": ["guide", "stg2024"],
   "treatment": [],
   "noFirstLineVerdict": "Refer today for a scan. If drowsy: head up 30°, oxygen, and lower the pressure on the hospital's advice.",
-  "weights": {"headache": 1, "diarrhoea-vomiting": 0.5}
+  "weights": {"headache": 1, "diarrhoea-vomiting": 0.5, "dizziness": 0.7}
  },
  "hydrocephalus": {
   "page": "hydrocephalus-child",
@@ -10355,7 +10394,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"headache": 0.8, "diarrhoea-vomiting": 0.5}
+  "weights": {"headache": 0.8, "diarrhoea-vomiting": 0.5, "dizziness": 0.6}
  },
  "glomerulonephritis": {
   "page": "agn-child",
@@ -10526,7 +10565,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Out of the room, high-flow oxygen by mask, and talk to the hospital. A normal SpO₂ does not exclude it.",
-  "weights": {"headache": 0.5}
+  "weights": {"headache": 0.5, "breathlessness": 0.3, "dizziness": 0.4}
  },
  "acute-mountain-sickness": {
   "page": "altitude-adult",
@@ -10560,7 +10599,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"headache": 0.3}
+  "weights": {"headache": 0.3, "dizziness": 0.5}
  },
  "subarachnoid-haemorrhage": {
   "page": "sah-adult",
@@ -10636,7 +10675,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer for a scan and treatment with steroid cover.",
-  "weights": {"headache": 0.3}
+  "weights": {"headache": 0.3, "dizziness": 0.3}
  },
  "toothache": {
   "page": "toothache",
@@ -11121,7 +11160,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025"]
    }
   ],
-  "weights": {"diarrhoea-vomiting": 0.4}
+  "weights": {"diarrhoea-vomiting": 0.4, "dizziness": 0.9}
  },
  "piles-fissure": {
   "page": "constipation-child",
@@ -11454,7 +11493,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer today. Fluids: replace the loss, no more; stop medicines that hurt the kidney.",
-  "weights": {"urine-symptoms": 0.4}
+  "weights": {"urine-symptoms": 0.4, "breathlessness": 0.4}
  },
  "epididymo-orchitis": {
   "page": "acute-scrotum-child",
@@ -12708,5 +12747,1945 @@ OPD_DATA.add("childDdx", {
   "treatment": [],
   "noFirstLineVerdict": "Hold the elbow and turn the palm fully down: a click, and the child uses the arm within 10 to 15 minutes. If not: X-ray.",
   "weights": {"joint-pain": 1}
+ },
+ "chest-wall-pain": {
+  "page": "chest-pain-child",
+  "name": "Chest wall pain (muscle, rib joint, or a catch)",
+  "short": "Chest wall pain",
+  "ask": [
+   "One spot, worse on moving or pressing?",
+   "A stab for seconds to minutes at rest, sharp on breathing in, then gone? A harmless catch.",
+   "After sport, coughing or a heavy load?",
+   "Never with running, never with a faint?"
+  ],
+  "tests": [],
+  "exam": ["general", "chest-wall", "chest", "heart"],
+  "finds": [
+   ["wall-spot", 3],
+   ["pain-breath", 1]
+  ],
+  "look": [
+   {"sys": "resp", "text": "Press along the ribs and the breastbone: the same pain; the rest is normal"}
+  ],
+  "avoid": "ECG, X-ray and blood tests when nothing else is wrong",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   }
+  ],
+  "weights": {"chest-pain": 2.4}
+ },
+ "gord": {
+  "page": "chest-pain-child",
+  "name": "Reflux or a sore gullet",
+  "short": "Reflux",
+  "ask": [
+   "Burning behind the breastbone after food or on lying down?",
+   "Swallowed a tablet dry, or something sharp or burning?"
+  ],
+  "tests": [],
+  "avoid": "Late meals, fizzy drinks, chilli",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "OMEPRAZOLE",
+    "formulation": "Omeprazole 20mg capsule",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "Once a day before breakfast for 4 weeks: 10 mg under 20 kg, 20 mg from 20 kg",
+     "calc": {
+      "bands": [
+       {"to": 20, "text": "10 mg, half the grains"},
+       {"from": 20, "text": "20 mg, 1 capsule"}
+      ]
+     }
+    },
+    "note": "The capsule can be opened into something sour, like yoghurt. Do not crush the grains.",
+    "link": "#/drug/omeprazole",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 2},
+    "renal": [],
+    "sources": ["neml2025"]
+   }
+  ],
+  "weights": {"chest-pain": 0.9}
+ },
+ "anxiety-panic": {
+  "page": "anxiety-depression-child",
+  "name": "Worry or a panic attack",
+  "short": "Worry or panic",
+  "ask": [
+   "School, exams, bullying, a loss at home?",
+   "Tingling fingers, cannot get a full breath, afraid?",
+   "Ask the older child alone; ask about harm to self."
+  ],
+  "tests": [
+   {"test": "ecg", "supports": "If it comes with running, a faint or a racing heart", "against": "Normal"}
+  ],
+  "exam": ["general", "heart", "chest"],
+  "finds": [
+   ["sighs", 3],
+   ["anxious", 3]
+  ],
+  "avoid": "Sedatives, and a paper bag",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Slow breathing out, explain that the heart is healthy, plan with school and family. See again in 2 weeks.",
+  "weights": {"chest-pain": 0.9, "breathlessness": 0.6, "dizziness": 0.9}
+ },
+ "pleural-effusion": {
+  "page": "pneumonia-child",
+  "name": "Fluid or pus round the lung",
+  "short": "Fluid round the lung",
+  "ask": [
+   "Pneumonia that is not better after 2 days of treatment?",
+   "Weeks of fever, weight loss, TB at home?",
+   "Lies on one side?"
+  ],
+  "tests": [
+   {"test": "cxr", "supports": "White at one base", "against": ""},
+   {"test": "ultrasound-chest", "supports": "How much, thick or thin", "against": ""},
+   {"test": "pleural-fluid", "supports": "Pus: a drain. Clear with many lymphocytes: TB", "against": ""},
+   {"test": "xpert", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "chest", "nodes", "growth"],
+  "finds": [
+   ["stony", 3],
+   ["none-base", 3],
+   ["vr-down", 2],
+   ["trachea-away", 2]
+  ],
+  "act": {
+   "text": "Pus round the lung is possible: oxygen, X-ray, first antibiotic through a vein, refer today for a drain",
+   "words": [
+    "empyema",
+    "pus in chest",
+    "pus in the chest",
+    "fluid in chest",
+    "fluid in the chest",
+    "fluid in lung",
+    "pleural effusion"
+   ]
+  },
+  "sources": ["guide", "stg2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CEFTRIAXONE",
+    "formulation": "Ceftriaxone 250mg powder for injection vial",
+    "classes": ["cephalosporin"],
+    "role": "severe",
+    "dose": {
+     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
+    },
+    "note": "Not in the same line as Ringer's lactate.",
+    "link": "#/drug/ceftriaxone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "severe",
+    "dose": {
+     "text": "50 mg/kg IV 6-hourly",
+     "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "dose", "roundTo": 25}
+    },
+    "note": "With ceftriaxone when it came on fast, after a skin infection or measles.",
+    "link": "#/drug/cloxacillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+     }
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "weights": {"chest-pain": 0.8, "breathlessness": 0.7}
+ },
+ "pneumothorax": {
+  "page": "pneumothorax-child",
+  "name": "Collapsed lung (pneumothorax)",
+  "short": "Collapsed lung",
+  "ask": ["Sudden, one side, then short of breath?", "Tall and thin, asthma, or a blow to the chest?"],
+  "act": {
+   "text": "Air round the lung with hard breathing, blue lips or a low BP: needle into that side now, before any X-ray, then a drain and refer",
+   "words": ["pneumothorax", "collapsed lung"],
+   "all": [
+    ["sudden", "suddenly"],
+    [
+     "one side of chest",
+     "one sided chest pain",
+     "right side of chest",
+     "left side of chest",
+     "right sided chest pain",
+     "left sided chest pain"
+    ],
+    [
+     "fast breathing",
+     "rapid breathing",
+     "difficulty breathing",
+     "difficulty in breathing",
+     "grunting",
+     "indrawing",
+     "chest indrawing",
+     "breathless",
+     "breathlessness",
+     "shortness of breath",
+     "blue lips",
+     "blue",
+     "cyanosis",
+     "turns blue",
+     "bluish",
+     "bluish lips",
+     "squatting",
+     "squats"
+    ]
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Small, breathes easily: oxygen, watch, X-ray again after 6 hours. Larger or breathless: drain; refer.",
+  "weights": {"chest-pain": 0.5, "breathlessness": 0.4}
+ },
+ "pericarditis": {
+  "page": "myocarditis",
+  "name": "Inflamed heart (myocarditis or pericarditis)",
+  "short": "Inflamed heart",
+  "ask": [
+   "A cold or loose stools in the last 2 weeks, now pale, tired, breathless?",
+   "Better sitting forward, worse lying flat?",
+   "Belly pain and vomiting with a fast heart? Easily missed."
+  ],
+  "tests": [
+   {"test": "ecg", "supports": "ST changes, small waves", "against": "Does not exclude it"},
+   {"test": "cxr", "supports": "Big heart", "against": ""},
+   {"test": "troponin", "supports": "Raised", "against": ""},
+   {"test": "echo", "supports": "Fluid, or a weak heart", "against": ""}
+  ],
+  "exam": ["general", "heart", "chest", "jvp-legs", "abdomen"],
+  "finds": [
+   ["rub", 3],
+   ["muffled", 3],
+   ["gallop", 3],
+   ["weak-fast", 2],
+   ["fast", 1],
+   ["raised", 1],
+   ["liver-big", 2]
+  ],
+  "act": {
+   "text": "Fast heart, pale and breathless after a virus: the heart may be inflamed. Oxygen, ECG, no fast drip, refer now",
+   "words": ["myocarditis", "pericarditis"],
+   "all": [
+    ["chest pain", "breathless", "breathlessness", "difficulty breathing", "fast breathing", "short of breath"],
+    [
+     "palpitation",
+     "palpitations",
+     "heart racing",
+     "racing heart",
+     "fast heart",
+     "fast heartbeat",
+     "heart beating fast",
+     "heart beats fast",
+     "fainted",
+     "faint",
+     "collapsed",
+     "collapse",
+     "passed out",
+     "blackout",
+     "blacked out",
+     "lost consciousness",
+     "loss of consciousness",
+     "syncope",
+     "cold hands",
+     "cold hands and feet",
+     "very tired",
+     "grey"
+    ],
+    ["after cold", "had cold", "after fever", "viral fever", "fever", "cold last week", "loose stools last week"]
+   ]
+  },
+  "avoid": "Fast fluids; sport for 3 to 6 months",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Admit and refer: rest, oxygen, ECG watched. Water tablets only with wet lungs, after talking to the hospital.",
+  "weights": {"chest-pain": 0.7, "breathlessness": 0.5}
+ },
+ "fast-heartbeat": {
+  "page": "arrhythmias-child",
+  "name": "Racing heart (SVT)",
+  "short": "Racing heart",
+  "ask": [
+   "Starts and stops at once, like a switch?",
+   "Too fast to count? Over 180 a minute at rest, over 220 in a baby.",
+   "Fainted with it? Tea, energy drinks, salbutamol, thyroid?"
+  ],
+  "tests": [
+   {"test": "ecg", "supports": "During it and after it", "against": "Normal between attacks"},
+   {"test": "tsh", "supports": "", "against": ""},
+   {"test": "rft", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "heart", "chest", "jvp-legs"],
+  "finds": [
+   ["regular-150", 3],
+   ["fast", 1]
+  ],
+  "act": {
+   "text": "Racing heart with a faint, grey skin or hard breathing: oxygen, ECG running, synchronised shock 1 J/kg now, refer. Well: ice water on the face first (see Treatment)",
+   "words": ["svt", "supraventricular tachycardia"],
+   "all": [
+    [
+     "palpitation",
+     "palpitations",
+     "heart racing",
+     "racing heart",
+     "fast heart",
+     "fast heartbeat",
+     "heart beating fast",
+     "heart beats fast"
+    ],
+    [
+     "fainted",
+     "faint",
+     "collapsed",
+     "collapse",
+     "passed out",
+     "blackout",
+     "blacked out",
+     "lost consciousness",
+     "loss of consciousness",
+     "syncope",
+     "grey",
+     "pale",
+     "pale and sweaty",
+     "cold hands",
+     "breathless",
+     "drowsy"
+    ]
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ADENOSINE",
+    "formulation": "Adenosine 3mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "0.1 mg/kg pushed fast into a big vein, with a flush at once; if no change after 2 minutes, 0.2 mg/kg (at most 12 mg)",
+     "calc": {"mgPerKg": 0.1, "maxMg": 6, "per": "dose", "roundTo": 0.1, "perMl": 3}
+    },
+    "note": "Only for a fast regular heart, with the ECG running. First ice-cold water to the face, or blowing into a syringe.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   }
+  ],
+  "weights": {"chest-pain": 0.7, "breathlessness": 0.5, "dizziness": 0.7}
+ },
+ "child-heart": {
+  "page": "chd-child",
+  "name": "Heart disease: from birth, thick heart muscle, or a tight valve",
+  "short": "Heart disease",
+  "ask": [
+   "Pain, faint or breathlessness on running?",
+   "Blue lips, squats after play, does not grow?",
+   "A murmur heard before, or an operation?",
+   "A sudden death under 50 in the family?"
+  ],
+  "tests": [
+   {"test": "ecg", "supports": "Thick heart, long QT", "against": ""},
+   {"test": "cxr", "supports": "Size and shape of the heart", "against": ""},
+   {"test": "echo", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "heart", "arms-bp", "chest", "growth", "jvp-legs"],
+  "finds": [
+   ["murmur-as", 3],
+   ["murmur-new", 2],
+   ["murmur-mr", 2],
+   ["thrill", 2],
+   ["blue-lips", 3],
+   ["rf-delay", 3],
+   ["chest-scar", 3],
+   ["no-gain", 1]
+  ],
+  "act": {
+   "text": "Chest pain or a faint while running: the heart until shown otherwise. ECG now, no sport, refer this week; today if fainted",
+   "words": [
+    "sudden death in family",
+    "sudden death in the family",
+    "brother died suddenly",
+    "sister died suddenly",
+    "father died suddenly",
+    "family sudden death",
+    "fainted while running",
+    "fainted while playing",
+    "collapsed while running",
+    "collapsed while playing",
+    "collapsed during football",
+    "fainted during football"
+   ],
+   "all": [
+    [
+     "on exertion",
+     "on running",
+     "while running",
+     "when running",
+     "during exercise",
+     "while playing football",
+     "during sports",
+     "on climbing",
+     "on effort",
+     "with exercise",
+     "during football"
+    ],
+    [
+     "fainted",
+     "faint",
+     "collapsed",
+     "collapse",
+     "passed out",
+     "blackout",
+     "blacked out",
+     "lost consciousness",
+     "loss of consciousness",
+     "syncope",
+     "sudden death in family",
+     "sudden death in the family",
+     "brother died suddenly",
+     "sister died suddenly",
+     "father died suddenly",
+     "family sudden death"
+    ]
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "No sport until an echo is done. Refer; blue spells or a faint: today.",
+  "weights": {"chest-pain": 0.6, "breathlessness": 0.7, "dizziness": 0.9}
+ },
+ "chest-injury": {
+  "page": "trauma-child",
+  "name": "Chest injury",
+  "short": "Chest injury",
+  "ask": ["Height, vehicle, handlebar, horn or kick?", "A child's ribs bend: the lung can be hurt without a break."],
+  "act": {
+   "text": "Serious chest injury: oxygen, IV line, look for air and blood round the lung (needle first if the BP falls), feel the belly, refer now",
+   "words": ["flail", "flail chest", "stab wound", "gunshot", "stabbed"],
+   "all": [
+    [
+     "fall",
+     "fell",
+     "injury",
+     "injured",
+     "accident",
+     "rta",
+     "trauma",
+     "twisted",
+     "crushed",
+     "hit by",
+     "kicked",
+     "landslide",
+     "sprain",
+     "blunt",
+     "hit in",
+     "hit on",
+     "rib fracture",
+     "broken ribs",
+     "broken rib",
+     "gored",
+     "arrow"
+    ],
+    [
+     "breathless",
+     "breathlessness",
+     "shortness of breath",
+     "short of breath",
+     "sob",
+     "difficulty breathing",
+     "difficulty in breathing",
+     "dyspnoea",
+     "dyspnea",
+     "hypotension",
+     "hypotensive",
+     "low bp",
+     "bp low",
+     "bp falling",
+     "in shock",
+     "bp 50",
+     "bp 60",
+     "bp 70",
+     "bp 80",
+     "coughing blood",
+     "coughed blood",
+     "haemoptysis",
+     "hemoptysis",
+     "crepitus",
+     "surgical emphysema",
+     "absent breath sounds",
+     "breath sounds absent",
+     "reduced breath sounds",
+     "reduced air entry",
+     "fainted",
+     "collapsed"
+    ]
+   ],
+   "sites": ["injury"],
+   "only": {
+    "complaints": ["chest-pain", "breathlessness"]
+   }
+  },
+  "avoid": "Strapping the chest",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Watch for 6 hours with SpO₂; X-ray. Any trouble breathing, or 2 ribs or more: refer.",
+  "weights": {"chest-pain": 0.6, "breathlessness": 0.5}
+ },
+ "shingles": {
+  "page": "chickenpox-child",
+  "ask": [
+   "Burning pain in a band on one side, then blisters?",
+   "Chickenpox before, often in the first year? Weak defences?"
+  ],
+  "avoid": "Aspirin",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Settles by itself in most children. Near the eye, very ill or HIV: refer today.",
+  "weights": {"chest-pain": 0.3}
+ },
+ "breast-bud": {
+  "page": "puberty-disorders",
+  "name": "Normal breast bud",
+  "short": "Breast bud",
+  "ask": [
+   "Girl from 8 years or boy from 9: a sore button under the nipple, one side first?",
+   "Girl under 8, or boy under 9? Too early: refer."
+  ],
+  "tests": [],
+  "exam": ["general", "growth", "breasts"],
+  "look": [
+   {"sys": "general", "text": "A firm disc under the nipple, moves, no redness"}
+  ],
+  "often": "only the small disc is found",
+  "avoid": "Cutting it out, squeezing, creams and scans",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Normal. The other side follows within months; sore for some months.",
+  "weights": {"chest-pain": 0.5}
+ },
+ "anaphylaxis": {
+  "page": "anaphylaxis-child",
+  "name": "Severe allergy (anaphylaxis)",
+  "short": "Severe allergy",
+  "ask": [
+   "Food, a sting, an injection or a medicine in the last 2 hours?",
+   "Hives, swollen lips, vomiting, went quiet or floppy?",
+   "Had it before? Asthma?"
+  ],
+  "tests": [],
+  "exam": ["general", "skin", "neck", "chest", "mouth-ears"],
+  "finds": [
+   ["hives", 3],
+   ["swollen-lips", 3],
+   ["wheeze", 2],
+   ["stridor", 2],
+   ["weak-fast", 2],
+   ["tongue-swollen", 2]
+  ],
+  "look": [
+   {"sys": "general", "text": "Skin, lips, tongue; noise on breathing in; wheeze; pulse and BP"}
+  ],
+  "act": {
+   "text": "Possible anaphylaxis: the injection into the outer thigh now (see Treatment), again after 5 minutes. Lay flat, or on the lap if breathing is hard; oxygen, drip 10 mL/kg, watch 6 to 12 hours",
+   "words": ["anaphylaxis"],
+   "all": [
+    [
+     "after peanut",
+     "after egg",
+     "after food",
+     "after eating",
+     "after injection",
+     "after medicine",
+     "after antibiotic",
+     "bee sting",
+     "wasp sting",
+     "insect bite",
+     "after bite",
+     "after sting",
+     "after vaccine",
+     "swollen lips",
+     "lip swelling",
+     "swelling of lips",
+     "swollen face",
+     "facial swelling",
+     "hives",
+     "urticaria",
+     "itchy rash",
+     "itching all over",
+     "swollen tongue"
+    ],
+    [
+     "fast breathing",
+     "rapid breathing",
+     "difficulty breathing",
+     "difficulty in breathing",
+     "grunting",
+     "indrawing",
+     "chest indrawing",
+     "breathless",
+     "breathlessness",
+     "shortness of breath",
+     "wheeze",
+     "wheezing",
+     "wheezy",
+     "whistling",
+     "whistling breathing",
+     "chest tightness",
+     "tight chest",
+     "stridor",
+     "noisy breathing",
+     "noise on breathing in",
+     "noisy breathing in",
+     "harsh breathing",
+     "fainted",
+     "faint",
+     "collapsed",
+     "collapse",
+     "passed out",
+     "blackout",
+     "blacked out",
+     "lost consciousness",
+     "loss of consciousness",
+     "syncope",
+     "floppy",
+     "vomiting",
+     "drowsy",
+     "hoarse voice"
+    ]
+   ]
+  },
+  "avoid": "Waiting for the antihistamine or the steroid to work; standing the child up",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ADRENALINE",
+    "formulation": "Adrenaline 1mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "0.01 mL/kg of 1 mg/mL into the outer thigh now; again after 5 minutes if no better",
+     "calc": {
+      "ageBands": [
+       {"to": 6, "text": "0.1 mL into the thigh"},
+       {"from": 6, "to": 72, "text": "0.15 mL into the thigh"},
+       {"from": 72, "to": 144, "text": "0.3 mL into the thigh"},
+       {"from": 144, "to": 156, "text": "0.5 mL into the thigh (0.3 mL if small)"}
+      ]
+     }
+    },
+    "note": "By age: 6 months to 5 years 0.15 mL, 6 to 11 years 0.3 mL, 12 years 0.5 mL (0.3 mL if small). Give it before anything else.",
+    "link": "#/drug/adrenaline_im",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "SALBUTAMOL",
+    "formulation": "Salbutamol respiratory 5mg/mL solution (15mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "2.5 mg (0.5 mL) in 3 mL of saline by nebuliser, with oxygen; every 20 minutes up to 3 times, then 1 to 4-hourly",
+     "calc": null
+    },
+    "note": "For a wheeze that stays after the injection.",
+    "link": "#/drug/salbutamol_reliever",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ADRENALINE",
+    "formulation": "Adrenaline 1mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Stridor at rest: 0.5 mL/kg of 1 mg/mL (at most 5 mL) by nebuliser, with oxygen",
+     "calc": {"mgPerKg": 0.5, "maxMg": 5, "per": "dose", "roundTo": 0.5, "unit": "mL"}
+    },
+    "note": "For a noise on breathing in, after the injection.",
+    "link": "#/drug/adrenaline_im",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CETIRIZINE",
+    "formulation": "Cetirizine 10mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "For itch, once daily: 5 mg from 2 to 5 years, 10 mg from 6 years",
+     "calc": {
+      "ageBands": [
+       {"from": 24, "to": 72, "text": "half a tablet"},
+       {"from": 72, "text": "1 tablet"}
+      ]
+     }
+    },
+    "note": "Only for the itch, and never first.",
+    "link": "#/drug/cetirizine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 2},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "weights": {"breathlessness": 0.9}
+ },
+ "anaemia": {
+  "page": "anaemia-child",
+  "name": "Anaemia",
+  "short": "Anaemia",
+  "ask": [
+   "Pale, tired, eats soil or ice?",
+   "Much cow's milk or tea, little meat or egg?",
+   "Barefoot: hookworm? Blood in the stool? Malaria area?",
+   "Yellow eyes, a big spleen, or relatives with it? Thalassaemia."
+  ],
+  "tests": [
+   {
+    "test": "hb",
+    "supports": "Under 11 g/dL to 4 years, under 11.5 to 11 years; higher limits in the mountains",
+    "against": ""
+   },
+   {
+    "test": "cbc",
+    "supports": "Small red cells: iron or thalassaemia. Low white cells or platelets: refer",
+    "against": ""
+   },
+   {"test": "blood-film", "supports": "", "against": ""},
+   {"test": "stool-re", "supports": "Hookworm", "against": ""}
+  ],
+  "exam": ["general", "heart", "abdomen", "nodes", "growth", "skin"],
+  "finds": [
+   ["pallor", 3],
+   ["pale-palms", 3],
+   ["fast", 1],
+   ["spleen", 2],
+   ["murmur-flow", 2],
+   ["spoon-nails", 2]
+  ],
+  "act": {
+   "text": "Very pale and breathless: Hb and blood group now, oxygen. Under 4 g/dL, or under 6 with hard breathing: blood today, 10 mL/kg slowly; refer",
+   "words": ["severe anaemia", "severe pallor", "very pale"],
+   "all": [
+    ["pale", "pallor", "looks pale", "paleness"],
+    [
+     "fast breathing",
+     "rapid breathing",
+     "difficulty breathing",
+     "difficulty in breathing",
+     "grunting",
+     "indrawing",
+     "chest indrawing",
+     "breathless",
+     "breathlessness",
+     "shortness of breath"
+    ]
+   ]
+  },
+  "avoid": "Fast fluids; iron while a serious infection is untreated",
+  "sources": ["guide", "imnci2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "FERROUS SULPHATE + FOLIC ACID",
+    "formulation": "Ferrous sulphate 200mg + Folic acid 0.40mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "If pale: once a day for 14 days, then check again. From 4 to 12 months half a tablet, to 3 years 1 tablet, to 5 years 1½ tablets",
+     "calc": {
+      "ageBands": [
+       {"from": 4, "to": 12, "text": "half a tablet"},
+       {"from": 12, "to": 36, "text": "1 tablet"},
+       {"from": 36, "to": 60, "text": "1½ tablets"}
+      ]
+     }
+    },
+    "note": "IMNCI. The stool turns black.",
+    "link": "#/drug/ferrous",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "ALBENDAZOLE",
+    "formulation": "Albendazole 400mg tablet (Flavoured-chewable)",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "Once, chewed or crushed: 200 mg from 1 to 2 years, 400 mg from 2 years",
+     "calc": {
+      "ageBands": [
+       {"from": 12, "to": 24, "text": "half a tablet, 200 mg"},
+       {"from": 24, "text": "1 tablet, 400 mg"}
+      ]
+     }
+    },
+    "note": "Never while the bowel may be blocked: vomiting with a swollen belly, or no stool.",
+    "link": "#/drug/albendazole",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"breathlessness": 1, "dizziness": 1.1}
+ },
+ "hape": {
+  "page": "altitude-adult",
+  "name": "Water on the lungs from height",
+  "short": "High altitude lungs",
+  "ask": [
+   "Came up over 2500 m in the last 4 days, or came home from the lowlands?",
+   "Breathless at rest, cough, blue lips, worse at night?"
+  ],
+  "act": {
+   "text": "Breathless at rest after coming up: oxygen and go down at least 1000 m now; carry the child",
+   "words": ["hape"],
+   "all": [
+    [
+     "high altitude",
+     "laya",
+     "lunana",
+     "merak",
+     "sakteng",
+     "trek",
+     "trekking",
+     "came from india",
+     "came from phuentsholing",
+     "went to pass",
+     "high pass",
+     "just arrived"
+    ],
+    [
+     "fast breathing",
+     "rapid breathing",
+     "difficulty breathing",
+     "difficulty in breathing",
+     "grunting",
+     "indrawing",
+     "chest indrawing",
+     "breathless",
+     "breathlessness",
+     "shortness of breath",
+     "cough",
+     "blue lips"
+    ]
+   ]
+  },
+  "avoid": "Walking, and water tablets",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Oxygen and going down are the treatment. Fever too: treat pneumonia as well.",
+  "weights": {"breathlessness": 0.4}
+ },
+ "weak-breathing": {
+  "page": "neuromuscular-child",
+  "name": "Weak breathing muscles (Guillain-Barré, snake bite, muscle disease)",
+  "short": "Weak breathing muscles",
+  "ask": [
+   "Legs weak first, then climbing up, after loose stools or a cold?",
+   "Drooping eyelids, choking, weak voice, slept on the floor? A krait.",
+   "A boy who falls often and climbs up his own legs?"
+  ],
+  "tests": [
+   {"test": "rft", "supports": "Potassium", "against": ""},
+   {"test": "ck", "supports": "Very high: muscle disease", "against": ""}
+  ],
+  "exam": ["general", "cns", "chest", "eyes", "motor"],
+  "finds": [
+   ["shallow", 3],
+   ["ptosis", 2],
+   ["climbing", 3],
+   ["reflex-lost", 2],
+   ["proximal", 1]
+  ],
+  "act": {
+   "text": "Weak child with shallow breathing or a weak cry: the breathing muscles may be failing, even with a normal SpO₂. Nothing by mouth, bag and mask ready, refer now",
+   "words": ["drooping eyelids", "ptosis"],
+   "all": [
+    [
+     "weak legs",
+     "leg weakness",
+     "weakness of legs",
+     "cannot stand",
+     "floppy",
+     "weak cry",
+     "cannot lift",
+     "weakness"
+    ],
+    [
+     "fast breathing",
+     "rapid breathing",
+     "difficulty breathing",
+     "difficulty in breathing",
+     "grunting",
+     "indrawing",
+     "chest indrawing",
+     "breathless",
+     "breathlessness",
+     "shortness of breath",
+     "shallow breathing",
+     "weak cough",
+     "choking"
+    ]
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer now with a nurse, a bag and a mask. Report every sudden weakness under 15 years (polio watch).",
+  "weights": {"breathlessness": 0.4}
+ },
+ "unfit-overweight": {
+  "page": "obesity-child",
+  "name": "Unfit or overweight",
+  "short": "Unfit or overweight",
+  "ask": ["Only on running, better within minutes of rest, no cough, no wheeze?", "Snores, sleepy by day?"],
+  "tests": [],
+  "exam": ["general", "growth", "chest", "heart"],
+  "finds": [
+   ["overweight", 3]
+  ],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Play an hour a day, less screen and sugar, weight again in 3 months. Wheeze or cough on running is asthma.",
+  "weights": {"breathlessness": 0.6}
+ },
+ "pneumocystis": {
+  "page": "hiv-child",
+  "name": "Pneumocystis lungs (HIV)",
+  "short": "Pneumocystis",
+  "ask": [
+   "2 to 12 months, very fast breathing, little to hear, low SpO₂?",
+   "Mother's HIV test? White patches, not growing?"
+  ],
+  "tests": [
+   {"test": "hiv-rapid", "supports": "Mother and child", "against": ""},
+   {"test": "cxr", "supports": "Hazy on both sides", "against": ""}
+  ],
+  "exam": ["general", "chest", "mouth-ears", "growth", "nodes"],
+  "finds": [
+   ["clear-breathless", 3],
+   ["white-patches", 2],
+   ["no-gain", 1]
+  ],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "SULFAMETHOXAZOLE + TRIMETHOPRIM (Co-trimoxazole)",
+    "formulation": "Cotrimoxazole (Sulphamethoxazole 200mg + Trimethoprim 40mg) /5mL syrup (60mL) bottle",
+    "classes": ["sulfonamide"],
+    "role": "severe",
+    "dose": {
+     "text": "4 mg/kg of trimethoprim by mouth twice daily for 5 days",
+     "calc": {"mgPerKg": 4, "maxMg": 160, "per": "dose", "roundTo": 4, "unit": "mg of trimethoprim", "perMl": 8}
+    },
+    "note": "High dose, 4 times a day for 3 weeks: the hospital sets it. The first dose here only after talking to them.",
+    "link": "#/drug/cotrimoxazole",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 15, "action": "hide", "text": "NEMF: contraindicated if CrCl is under 15."}
+    ],
+    "sources": ["imnci2025", "stg2024"]
+   }
+  ],
+  "weights": {"breathlessness": 0.3}
+ },
+ "simple-faint": {
+  "page": "syncope-child",
+  "name": "Simple faint",
+  "short": "Simple faint",
+  "ask": [
+   "Standing long, hot, hungry, saw blood, in pain or afraid?",
+   "Felt sick, warm, vision grey, then slid down, pale?",
+   "Awake within a minute or two, not confused? A few jerks are common.",
+   "While running, lying down, or with no warning? Then the heart."
+  ],
+  "tests": [
+   {"test": "ecg", "supports": "Once in every child who faints", "against": "Normal"},
+   {"test": "hb", "supports": "Pale, or heavy periods", "against": ""},
+   {"test": "rbs", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "standing-bp", "heart", "cns"],
+  "look": [
+   {"sys": "cvs", "text": "Pulse and BP lying, then after 3 minutes standing; murmur"}
+  ],
+  "often": "the examination is normal",
+  "avoid": "Epilepsy medicine, and a scan",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Explain. Drink 1.5 to 2 L a day, breakfast, some salt. At the warning: sit or lie, legs up, cross and squeeze the legs.",
+  "weights": {"dizziness": 1.9}
+ },
+ "postural-hypotension": {
+  "page": "syncope-child",
+  "name": "Dry, or BP that falls on standing",
+  "short": "Dry, or low BP",
+  "ask": [
+   "Loose stools, vomiting, fever, little to drink?",
+   "Bleeding, black stool, heavy periods?",
+   "Growing fast, thin, worse in the morning?"
+  ],
+  "tests": [
+   {"test": "hb", "supports": "", "against": ""},
+   {"test": "rbs", "supports": "", "against": ""}
+  ],
+  "exam": ["standing-bp", "general", "hydration", "heart"],
+  "avoid": null,
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ORAL REHYDRATION SALT (ORS)",
+    "formulation": "Oral rehydration salts powder for dilution in 1L: containing (Glucose: 75 mEq; Sodium: 75 mEq or mmol/L; Chloride: 65 mEq or mmol/L; Potassium: 20 mEq or mmol/L; Citrate: 10 mmol/; osmolarity: 245 mOsm/L; Glucose: 13.5 g/L; Sodium chloride: 2.6 g/L; Potassium chloride: 1.5 g/L; Trisodium citrate dihydrate: 2.9 g/L) sachet",
+    "classes": ["ors"],
+    "role": "first-line",
+    "dose": {
+     "text": "After each loose stool, on top of usual drinks: 50 to 100 mL under 2 years, 100 to 200 mL from 2 years (plan A)",
+     "calc": {
+      "ageBands": [
+       {"from": 2, "to": 24, "text": "50 to 100 mL each time"},
+       {"from": 24, "text": "100 to 200 mL each time"}
+      ]
+     }
+    },
+    "note": "One sachet in 1 L of boiled, cooled water. Small sips; if the child vomits, wait 10 minutes and go on more slowly. Keep breastfeeding and feeding.",
+    "link": "#/drug/ors",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"dizziness": 1}
+ },
+ "benign-vertigo": {
+  "page": "vertigo-child",
+  "name": "Short spells of spinning in small children (benign vertigo)",
+  "short": "Benign vertigo of childhood",
+  "ask": [
+   "1 to 6 years: suddenly afraid, holds on to you, pale, eyes may flicker?",
+   "Over in seconds to minutes, awake the whole time, then plays at once?",
+   "Migraine in the family?"
+  ],
+  "tests": [],
+  "exam": ["general", "ears", "balance", "cns", "gait"],
+  "look": [
+   {"sys": "cns", "text": "All normal between spells: walk, balance, eyes, ears"}
+  ],
+  "often": "the child is normal between spells",
+  "avoid": "Medicine",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Explain: it stops by school age; some have migraine later. Keep safe from falls. Drowsy in it, or unsteady after it: refer.",
+  "weights": {"dizziness": 1.2}
+ },
+ "vestibular-neuritis": {
+  "page": "vertigo-child",
+  "name": "Inflamed inner ear",
+  "short": "Inflamed inner ear",
+  "ask": ["Spinning for days after a cold or with an ear infection?", "Hears less? Discharge from the ear?"],
+  "avoid": "More than 3 days of tablets for dizziness",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CINNARIZINE",
+    "formulation": "Cinnarizine 15mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "5 to 11 years 15 mg, 12 years 30 mg, by mouth 3 times a day",
+     "calc": {
+      "ageBands": [
+       {"from": 60, "to": 144, "text": "15 mg, 3 times a day"},
+       {"from": 144, "to": 156, "text": "30 mg, 3 times a day"}
+      ]
+     }
+    },
+    "note": "At most 3 days: longer slows the recovery of balance. Makes sleepy.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 60},
+    "renal": [],
+    "sources": ["neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "ONDANSETRON",
+    "formulation": "Ondansetron 2mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "0.15 mg/kg by mouth once, if vomiting stops the ORS",
+     "calc": {"mgPerKg": 0.15, "maxMg": 4, "per": "dose", "roundTo": 0.5}
+    },
+    "note": "Not while the bowel may be blocked, or with green vomit.",
+    "link": "#/drug/ondansetron",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 6},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   }
+  ],
+  "weights": {"dizziness": 0.7}
+ },
+ "bppv": {
+  "page": "vertigo-child",
+  "ask": ["Seconds of spinning on turning in bed, after a knock on the head?"],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "The turning manoeuvre, as in adults. No knock and no clear test: refer.",
+  "weights": {"dizziness": 0.3}
+ },
+ "ear-disease": {
+  "page": "otitis-child",
+  "name": "Long-standing ear infection, glue or wax",
+  "short": "Ear disease",
+  "ask": [
+   "Discharge for over 2 weeks? Smelly?",
+   "Hears less, clumsy, poor at school?",
+   "Swelling behind the ear, headache, vomiting? Today."
+  ],
+  "act": {
+   "text": "Dizzy with a discharging ear: the infection may be going inward. Dry the ear, no syringing, ENT today",
+   "words": [
+    "ear discharge",
+    "ear discharging",
+    "discharging ear",
+    "discharge from ear",
+    "discharge from the ear",
+    "discharge from right ear",
+    "discharge from left ear",
+    "discharge from the right ear",
+    "discharge from the left ear",
+    "pus from ear",
+    "pus from the ear",
+    "foul smelling ear",
+    "csom",
+    "cholesteatoma"
+   ]
+  },
+  "avoid": "Syringing; gentamicin drops",
+  "sources": ["guide", "imnci2025"],
+  "treatment": [],
+  "noFirstLineVerdict": "Dry the ear with a wick 4 times a day; with a hole in the drum, ear drops that do not harm the ear. ENT.",
+  "weights": {"dizziness": 0.8}
+ },
+ "low-sugar": {
+  "page": "hypo-child",
+  "name": "Low blood sugar",
+  "short": "Low sugar",
+  "ask": [
+   "No food since last night? Ill, not eating, loose stools?",
+   "On insulin, or took someone's diabetes tablets?",
+   "Drank alcohol? Malaria? Very thin?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Under 54 mg/dL: treat", "against": ""}
+  ],
+  "act": {
+   "text": "Low sugar: treat now, by mouth if awake (sugar water, then food), into the vein if drowsy (see Treatment). Check again in 15 minutes",
+   "words": ["low sugar", "hypoglycaemia", "hypoglycemia", "low rbs"],
+   "all": [
+    ["insulin", "diabetic", "diabetes tablets", "not eaten", "drank alcohol"],
+    [
+     "fainted",
+     "faint",
+     "collapsed",
+     "collapse",
+     "passed out",
+     "blackout",
+     "blacked out",
+     "lost consciousness",
+     "loss of consciousness",
+     "syncope",
+     "drowsy",
+     "confused",
+     "confusion",
+     "sleepy",
+     "lethargic",
+     "unconscious",
+     "altered sensorium",
+     "not responding",
+     "sweating",
+     "shaking",
+     "trembling",
+     "fits"
+    ]
+   ]
+  },
+  "avoid": "Insulin until the sugar is known",
+  "sources": ["guide", "imnci2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "Then feed, or go on with sugar in the drip.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci2025"]
+   }
+  ],
+  "weights": {"dizziness": 0.9}
+ },
+ "epileptic-fit": {
+  "page": "epilepsy-child",
+  "name": "Fit (epilepsy or another cause)",
+  "short": "Fit",
+  "ask": [
+   "Someone saw it? Ask for a phone video.",
+   "Stiff, then jerks, eyes open, blue, bit the tongue, wet; sleepy after?",
+   "Or stops and stares for seconds, many times a day?",
+   "Fever, a knock, pork worms, development, relatives?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Every time", "against": ""},
+   {"test": "calcium", "supports": "Under 2 years, or rickets", "against": ""},
+   {"test": "ecg", "supports": "First fit without fever", "against": ""},
+   {"test": "ct-head", "supports": "One-sided, or not fully awake after it", "against": ""},
+   {"test": "eeg", "supports": "Before any long-term medicine", "against": ""}
+  ],
+  "exam": ["general", "cns", "head-scalp", "skin", "heart", "fundi"],
+  "finds": [
+   ["fits-now", 3],
+   ["tongue-bite", 3],
+   ["hemiparesis", 2],
+   ["burn-cig", 1]
+  ],
+  "look": [
+   {"sys": "cns", "text": "Awake? One side weak? Pale patches on the skin; head size"}
+  ],
+  "signs": [
+   "fits",
+   "fit",
+   "fitting",
+   "convulsion",
+   "convulsions",
+   "seizure",
+   "seizures",
+   "had a fit",
+   "jerking of limbs",
+   "jerking movements",
+   "febrile convulsion",
+   "febrile seizure",
+   "febrile fit"
+  ],
+  "act": {
+   "text": "Still fitting, or not awake between fits: on the side, oxygen, check the sugar, stop the fit now (see Treatment). Over 5 minutes, one-sided, or first fit without fever: refer today",
+   "words": [
+    "still fitting",
+    "fitting now",
+    "status epilepticus",
+    "repeated fits",
+    "fits not stopping",
+    "continuous fits"
+   ]
+  },
+  "avoid": "Long-term medicine after one fit; a spoon in the mouth",
+  "sources": ["guide", "stg2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DIAZEPAM",
+    "formulation": "Diazepam 5mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "Only while fitting: 0.5 mg/kg by the rectum, or 0.3 mg/kg IV very slowly; once more after 10 minutes if still fitting",
+     "calc": {
+      "parts": [
+       {"say": "by the rectum", "mgPerKg": 0.5, "maxMg": 10, "roundTo": 0.5},
+       {"say": "or IV", "mgPerKg": 0.3, "maxMg": 10, "roundTo": 0.5}
+      ],
+      "unit": "mg"
+     }
+    },
+    "note": "5 mg in each mL. Watch the breathing, with a bag and mask ready.",
+    "link": "#/drug/diazepam",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe kidney impairment."}
+    ],
+    "sources": ["imnci2025", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "LEVETIRACETAM",
+    "formulation": "Levetiracetam 100mg/mL injection (5mL) vial",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Still fitting after 2 doses of diazepam: 40 mg/kg IV over 10 minutes (at most 3 g)",
+     "calc": {"mgPerKg": 40, "maxMg": 3000, "per": "dose", "roundTo": 50, "perMl": 100}
+    },
+    "note": "Watch the breathing. Refer with a nurse, a bag and a mask.",
+    "link": "#/drug/levetiracetam",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "Levetiracetam: the first dose stays the same; smaller doses after it in kidney impairment (this guide's card)."
+     }
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "When the RBS is low.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci2025"]
+   }
+  ],
+  "weights": {"dizziness": 1}
+ },
+ "breath-holding": {
+  "page": "breath-holding-spells",
+  "name": "Breath-holding spell",
+  "short": "Breath-holding",
+  "ask": [
+   "6 months to 5 years: always after crying, anger, pain or fright?",
+   "Blue or pale, then limp or stiff, awake within a minute?",
+   "Without a trigger, or in sleep? Then not this: ECG, epilepsy."
+  ],
+  "tests": [
+   {"test": "hb", "supports": "Low iron is common", "against": ""},
+   {"test": "ecg", "supports": "Pale spells, or often", "against": "Normal"}
+  ],
+  "exam": ["general", "heart", "cns"],
+  "finds": [
+   ["pallor", 2]
+  ],
+  "often": "the child is well between spells",
+  "avoid": "Shaking the child, slapping, water in the face or mouth-to-mouth",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "FERROUS SULPHATE + FOLIC ACID",
+    "formulation": "Ferrous sulphate 200mg + Folic acid 0.40mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "If pale: once a day for 14 days, then check again. From 4 to 12 months half a tablet, to 3 years 1 tablet, to 5 years 1½ tablets",
+     "calc": {
+      "ageBands": [
+       {"from": 4, "to": 12, "text": "half a tablet"},
+       {"from": 12, "to": 36, "text": "1 tablet"},
+       {"from": 36, "to": 60, "text": "1½ tablets"}
+      ]
+     }
+    },
+    "note": "IMNCI. The stool turns black.",
+    "link": "#/drug/ferrous",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"dizziness": 1.1}
+ },
+ "slow-heartbeat": {
+  "page": "arrhythmias-child",
+  "ask": [
+   "Fainted with no warning, or in sleep, or at a loud noise?",
+   "Took someone's heart or BP tablets?",
+   "Mother with lupus?"
+  ],
+  "act": {
+   "text": "Slow heart with a faint or a low BP: lie them flat, ECG, IV line, treat now (see Treatment), stop what slows the heart, refer now",
+   "words": ["complete heart block", "third degree heart block", "third degree block"],
+   "all": [
+    [
+     "pulse 24",
+     "pulse 25",
+     "pulse 26",
+     "pulse 27",
+     "pulse 28",
+     "pulse 29",
+     "pulse 30",
+     "pulse 31",
+     "pulse 32",
+     "pulse 33",
+     "pulse 34",
+     "pulse 35",
+     "pulse 36",
+     "pulse 37",
+     "pulse 38",
+     "pulse 39",
+     "pulse 40",
+     "pulse 41",
+     "pulse 42",
+     "pulse 43",
+     "pulse 44",
+     "pulse 45",
+     "hr 24",
+     "hr 25",
+     "hr 26",
+     "hr 27",
+     "hr 28",
+     "hr 29",
+     "hr 30",
+     "hr 31",
+     "hr 32",
+     "hr 33",
+     "hr 34",
+     "hr 35",
+     "hr 36",
+     "hr 37",
+     "hr 38",
+     "hr 39",
+     "hr 40",
+     "hr 41",
+     "hr 42",
+     "hr 43",
+     "hr 44",
+     "hr 45",
+     "pr 24",
+     "pr 25",
+     "pr 26",
+     "pr 27",
+     "pr 28",
+     "pr 29",
+     "pr 30",
+     "pr 31",
+     "pr 32",
+     "pr 33",
+     "pr 34",
+     "pr 35",
+     "pr 36",
+     "pr 37",
+     "pr 38",
+     "pr 39",
+     "pr 40",
+     "pr 41",
+     "pr 42",
+     "pr 43",
+     "pr 44",
+     "pr 45",
+     "heart rate 24",
+     "heart rate 25",
+     "heart rate 26",
+     "heart rate 27",
+     "heart rate 28",
+     "heart rate 29",
+     "heart rate 30",
+     "heart rate 31",
+     "heart rate 32",
+     "heart rate 33",
+     "heart rate 34",
+     "heart rate 35",
+     "heart rate 36",
+     "heart rate 37",
+     "heart rate 38",
+     "heart rate 39",
+     "heart rate 40",
+     "heart rate 41",
+     "heart rate 42",
+     "heart rate 43",
+     "heart rate 44",
+     "heart rate 45",
+     "pulse rate 24",
+     "pulse rate 25",
+     "pulse rate 26",
+     "pulse rate 27",
+     "pulse rate 28",
+     "pulse rate 29",
+     "pulse rate 30",
+     "pulse rate 31",
+     "pulse rate 32",
+     "pulse rate 33",
+     "pulse rate 34",
+     "pulse rate 35",
+     "pulse rate 36",
+     "pulse rate 37",
+     "pulse rate 38",
+     "pulse rate 39",
+     "pulse rate 40",
+     "pulse rate 41",
+     "pulse rate 42",
+     "pulse rate 43",
+     "pulse rate 44",
+     "pulse rate 45",
+     "heart block",
+     "complete heart block",
+     "av block",
+     "bradycardia",
+     "slow pulse",
+     "slow heart"
+    ],
+    [
+     "fainted",
+     "fainting",
+     "syncope",
+     "collapsed",
+     "collapse",
+     "passed out",
+     "blackout",
+     "blacked out",
+     "loss of consciousness",
+     "lost consciousness",
+     "loc",
+     "unconscious",
+     "hypotension",
+     "hypotensive",
+     "low bp",
+     "bp low",
+     "bp falling",
+     "in shock",
+     "bp 50",
+     "bp 60",
+     "bp 70",
+     "bp 80",
+     "bp 85",
+     "chest pain",
+     "breathless",
+     "confused",
+     "drowsy",
+     "cold and clammy"
+    ]
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ATROPINE SULPHATE",
+    "formulation": "Atropine sulphate 0.6mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Pesticide, with a wet chest: 0.02 to 0.05 mg/kg IV, doubled every 5 minutes until the chest is clear; the sum is for 0.02",
+     "calc": {"mgPerKg": 0.02, "maxMg": 2, "per": "dose", "roundTo": 0.06, "perMl": 0.6}
+    },
+    "note": "The chest is the target, not the pupils. No top dose here: go on until the chest is dry.",
+    "link": "#/drug/atropine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "who-pocket2013"]
+   }
+  ],
+  "weights": {"dizziness": 0.3}
+ },
+ "after-virus-ataxia": {
+  "page": "acute-ataxia-child",
+  "name": "Unsteady after a virus (cerebellar ataxia)",
+  "short": "Unsteady after a virus",
+  "ask": [
+   "Chickenpox or another virus 1 to 3 weeks before?",
+   "Wide, drunken walk since today or yesterday, but bright and awake?",
+   "No fever, headache, vomiting or drowsiness? If any: scan."
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "", "against": ""},
+   {"test": "ct-head", "supports": "With any red flag, or under 1 year", "against": ""}
+  ],
+  "exam": ["general", "gait", "balance", "cns", "leg-nerves", "fundi"],
+  "finds": [
+   ["past-point", 3],
+   ["no-stand", 2]
+  ],
+  "look": [
+   {"sys": "cns", "text": "Walk, finger to nose, eyes, ankle jerks (lost: Guillain-Barré)"}
+  ],
+  "often": "the child is awake and bright",
+  "act": {
+   "text": "Suddenly unsteady: first exclude poison, a head injury, meningitis and a tumour. RBS, eyes, fundi, ankle jerks; drowsy, headache or vomiting: scan and refer today",
+   "words": [],
+   "all": [
+    [
+     "unsteady",
+     "unsteady gait",
+     "falls often",
+     "falling often",
+     "clumsy",
+     "cannot walk straight",
+     "staggering",
+     "weakness of one side",
+     "one sided weakness",
+     "weakness"
+    ],
+    ["sudden", "suddenly", "since today", "since yesterday", "since morning", "chickenpox"]
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer for a first look; it settles within weeks. Keep safe from falls and stoves.",
+  "weights": {"dizziness": 1}
+ },
+ "stroke": {
+  "page": "stroke-child",
+  "name": "Stroke, or weak on one side after a fit",
+  "short": "Stroke, or weak side",
+  "ask": [
+   "Time last seen well?",
+   "A fit just before? Weakness after a fit goes within a day.",
+   "Heart disease, sickle cell, chickenpox in the last year, a neck injury, very dry?"
+  ],
+  "act": {
+   "text": "A child suddenly weak on one side, or who cannot speak: write the time, RBS now, oxygen over 94%, nothing by mouth, ring for a scan, refer now",
+   "words": [
+    "weak on one side",
+    "weakness of one side",
+    "one sided weakness",
+    "one side weak",
+    "weakness of right side",
+    "weakness of left side",
+    "right side weakness",
+    "left side weakness",
+    "face drooping",
+    "facial deviation",
+    "deviation of mouth",
+    "mouth deviated",
+    "cannot speak",
+    "unable to speak",
+    "slurred speech",
+    "stroke",
+    "hemiparesis",
+    "hemiplegia"
+   ]
+  },
+  "avoid": "Lowering the BP, and any blood-thinning medicine before the scan",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Scan first, then the hospital decides on blood-thinning medicine.",
+  "weights": {"dizziness": 0.7}
+ },
+ "medicine-dizziness": {
+  "page": "poisoning-child",
+  "name": "Side effect of a medicine",
+  "short": "Medicine side effect",
+  "ask": [
+   "New medicine: for fits, allergy, worms, vomiting?",
+   "Injections for TB or sepsis: hears less?",
+   "Whose tablets are in the house?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "", "against": ""}
+  ],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Stop or lower it with the doctor who gave it. Took someone else's tablets: treat as poisoning.",
+  "weights": {"dizziness": 0.5}
+ },
+ "heat-illness": {
+  "page": "heat-illness",
+  "ask": ["Hot day, sport, closed car, wrapped up?", "Confused, or stopped sweating?"],
+  "act": {
+   "text": "Possible heatstroke: cool them first, now (strip, wet the skin and fan, or cold water up to the neck), then a drip and RBS; refer",
+   "words": ["heat stroke", "heatstroke"],
+   "all": [
+    [
+     "working in the field",
+     "working in the fields",
+     "working in field",
+     "worked in the field",
+     "worked in the fields",
+     "field work",
+     "road work",
+     "hot day",
+     "hot room",
+     "hot kitchen",
+     "very hot",
+     "furnace",
+     "in the sun",
+     "in the hot sun",
+     "under the sun",
+     "hot sun",
+     "hot weather",
+     "heat stroke",
+     "heatstroke",
+     "heat exhaustion"
+    ],
+    [
+     "confused",
+     "confusion",
+     "odd behaviour",
+     "drowsy",
+     "unsteady",
+     "temp 40",
+     "temp 41",
+     "temp 42",
+     "temperature 40",
+     "temperature 41",
+     "temperature 42",
+     "t 40",
+     "t 41",
+     "t 42",
+     "seizure",
+     "seizures",
+     "siezure",
+     "siezures",
+     "convultion",
+     "convultions",
+     "fits",
+     "a fit",
+     "convulsion",
+     "convulsions",
+     "convulsed",
+     "gtcs",
+     "fainted",
+     "fainting",
+     "syncope",
+     "collapsed",
+     "collapse",
+     "passed out",
+     "blackout",
+     "blacked out",
+     "loss of consciousness",
+     "lost consciousness",
+     "loc",
+     "unconscious"
+    ]
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ORAL REHYDRATION SALT (ORS)",
+    "formulation": "Oral rehydration salts powder for dilution in 1L: containing (Glucose: 75 mEq; Sodium: 75 mEq or mmol/L; Chloride: 65 mEq or mmol/L; Potassium: 20 mEq or mmol/L; Citrate: 10 mmol/; osmolarity: 245 mOsm/L; Glucose: 13.5 g/L; Sodium chloride: 2.6 g/L; Potassium chloride: 1.5 g/L; Trisodium citrate dihydrate: 2.9 g/L) sachet",
+    "classes": ["ors"],
+    "role": "first-line",
+    "dose": {
+     "text": "After each loose stool, on top of usual drinks: 50 to 100 mL under 2 years, 100 to 200 mL from 2 years (plan A)",
+     "calc": {
+      "ageBands": [
+       {"from": 2, "to": 24, "text": "50 to 100 mL each time"},
+       {"from": 24, "text": "100 to 200 mL each time"}
+      ]
+     }
+    },
+    "note": "One sachet in 1 L of boiled, cooled water. Small sips; if the child vomits, wait 10 minutes and go on more slowly. Keep breastfeeding and feeding.",
+    "link": "#/drug/ors",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"dizziness": 0.4}
+ },
+ "adrenal-crisis": {
+  "page": "congenital-adrenal-hyperplasia",
+  "ask": ["Steroids for weeks and stopped?", "Dark skin and gums, craves salt, vomits, loses weight?"],
+  "act": {
+   "text": "Possible adrenal crisis: steroid injection by age (hospital dose), saline 20 mL/kg, sugar, refer now",
+   "words": ["stopped steroid", "stopped steroids", "stopped prednisolone", "adrenal", "addison"]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "Then feed, or go on with sugar in the drip.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci2025"]
+   }
+  ],
+  "weights": {"dizziness": 0.1}
  }
 });

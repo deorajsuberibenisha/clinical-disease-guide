@@ -208,7 +208,10 @@ OPD_DATA.add("infantDdx", {
    "diarrhoea-vomiting": 2.4,
    "urine-symptoms": 1.6,
    "back-pain": 0.8,
-   "joint-pain": 1.4
+   "joint-pain": 1.4,
+   "chest-pain": 1.0,
+   "breathlessness": 1.7,
+   "dizziness": 1.6
   }
  },
  "volvulus": {
@@ -736,7 +739,7 @@ OPD_DATA.add("infantDdx", {
   "sources": ["guide"],
   "noFirstLineVerdict": "No medicine. Check the position at the breast, smaller feeds more often if bottle-fed, hold upright after feeds, sleep on the back. No acid medicine for spitting up alone.",
   "short": "Reflux or overfeeding",
-  "weights": {"abdominal-pain": 1.7, "cough": 0.8, "diarrhoea-vomiting": 1.6}
+  "weights": {"abdominal-pain": 1.7, "cough": 0.8, "diarrhoea-vomiting": 1.6, "breathlessness": 0.4, "dizziness": 0.6}
  },
  "hirschsprung": {
   "page": "hirschsprung-child",
@@ -1095,7 +1098,14 @@ OPD_DATA.add("infantDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Admit and keep safe. Call the senior doctor and the child protection contact.",
-  "weights": {"abdominal-pain": 0.8, "headache": 1.3, "back-pain": 0.5, "joint-pain": 1.0}
+  "weights": {
+   "abdominal-pain": 0.8,
+   "headache": 1.3,
+   "back-pain": 0.5,
+   "joint-pain": 1.0,
+   "chest-pain": 0.5,
+   "dizziness": 0.6
+  }
  },
  "meningitis-encephalitis": {
   "name": "Meningitis",
@@ -1224,7 +1234,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide", "imnci2025"]
    }
   ],
-  "weights": {"fever": 2.2, "headache": 2.5, "diarrhoea-vomiting": 0.7},
+  "weights": {"fever": 2.2, "headache": 2.5, "diarrhoea-vomiting": 0.7, "dizziness": 1.0},
   "page": "meningitis-child"
  },
  "newborn-local-infection": {
@@ -1305,7 +1315,7 @@ OPD_DATA.add("infantDdx", {
   "avoid": "Cough syrup, vapour rub and nose sprays",
   "sources": ["guide", "imnci2025"],
   "noFirstLineVerdict": "No medicine. Clear the nose with salt-water drops, give small feeds often. With a fever, treat as a serious infection until it is excluded.",
-  "weights": {"fever": 1.1, "cough": 2.2, "sore-throat": 0.9},
+  "weights": {"fever": 1.1, "cough": 2.2, "sore-throat": 0.9, "breathlessness": 1.0},
   "page": "urti-child"
  },
  "too-warm": {
@@ -1666,7 +1676,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide", "imnci2025"]
    }
   ],
-  "weights": {"cough": 2.4},
+  "weights": {"cough": 2.4, "chest-pain": 0.9, "breathlessness": 1.8},
   "page": "pneumonia-child"
  },
  "bronchiolitis": {
@@ -1727,12 +1737,15 @@ OPD_DATA.add("infantDdx", {
     "wheeze",
     "wheezing",
     "bronchiolitis"
-   ]
+   ],
+   "only": {
+    "words": ["cough", "coughing", "whoop", "runny nose", "blocked nose", "cold", "wheeze", "wheezing", "bronchiolitis"]
+   }
   },
   "avoid": "Salbutamol, steroids, and cough syrup",
   "sources": ["guide"],
   "noFirstLineVerdict": "Admit: oxygen, clear the nose, small feeds often or by tube, and watch for pauses in the breathing. With a fever, treat as a serious infection as well.",
-  "weights": {"cough": 1.8},
+  "weights": {"cough": 1.8, "breathlessness": 1.4},
   "page": "bronchiolitis-child"
  },
  "pertussis": {
@@ -1772,7 +1785,10 @@ OPD_DATA.add("infantDdx", {
     "cyanosis",
     "cyanosed",
     "bluish lips"
-   ]
+   ],
+   "only": {
+    "words": ["cough", "coughing", "whoop", "whooping"]
+   }
   },
   "avoid": "Cotrimoxazole and erythromycin at this age; cough syrup",
   "sources": ["guide"],
@@ -1794,7 +1810,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"cough": 1.3},
+  "weights": {"cough": 1.3, "breathlessness": 0.6, "dizziness": 0.6},
   "page": "pertussis"
  },
  "heart-failure": {
@@ -1803,15 +1819,18 @@ OPD_DATA.add("infantDdx", {
   "short": "Heart defect",
   "ask": [
    "Sweats, tires or stops while feeding?",
-   "Blue lips or tongue, also at rest?",
-   "Not back to birth weight by 2 weeks?",
-   "Heart scan or check at birth?"
+   "Blue lips or tongue, also at rest, and oxygen does not help?",
+   "Day 3 to 14: suddenly grey, cold, weak leg pulses?",
+   "Not back to birth weight by 2 weeks?"
   ],
   "look": [
-   {"sys": "cvs", "text": "Murmur, big liver, weak femoral pulses, blue tongue"}
+   {
+    "sys": "cvs",
+    "text": "Murmur, big liver, weak femoral pulses, blue tongue; SpO₂ of the right hand and a foot"
+   }
   ],
   "act": {
-   "text": "Blue tongue, grey, or too breathless to feed: possible heart defect. Oxygen, keep warm, refer now",
+   "text": "Blue tongue, grey, or too breathless to feed: possible heart defect. Warmth, sugar, a little oxygen (aim for 75 to 85% if it does not rise), refer now; ring first, so that the medicine that keeps the duct open is ready",
    "words": [
     "sweating with feeds",
     "sweats with feeds",
@@ -1835,8 +1854,11 @@ OPD_DATA.add("infantDdx", {
     "cyanosed",
     "bluish lips",
     "blue tongue",
-    "blue baby"
-   ]
+    "blue baby",
+    "blue",
+    "grey"
+   ],
+   "unless": ["now normal", "now well", "in sleep only", "blue with cough"]
   },
   "avoid": "Large or fast drips",
   "sources": ["guide"],
@@ -1858,7 +1880,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"cough": 1}
+  "weights": {"cough": 1, "chest-pain": 0.6, "breathlessness": 1.0, "dizziness": 0.7}
  },
  "laryngomalacia": {
   "page": "laryngomalacia",
@@ -1882,7 +1904,7 @@ OPD_DATA.add("infantDdx", {
   ],
   "sources": ["guide"],
   "noFirstLineVerdict": "If the baby feeds, grows and stays pink: explain, feed upright, and see again each month; it goes by 1 to 2 years. Blue spells, poor weight or hard breathing: refer to ENT.",
-  "weights": {"cough": 0.9}
+  "weights": {"cough": 0.9, "breathlessness": 0.7}
  },
  "oral-candidiasis": {
   "ask": [
@@ -2001,7 +2023,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"sore-throat": 0.5}
+  "weights": {"sore-throat": 0.5, "dizziness": 0.3}
  },
  "hydrocephalus": {
   "name": "Hydrocephalus",
@@ -2420,5 +2442,555 @@ OPD_DATA.add("infantDdx", {
   "treatment": [],
   "noFirstLineVerdict": "Refer today: 10 days of injections through a vein; test and treat the parents.",
   "weights": {"joint-pain": 0.4}
+ },
+ "newborn-breast": {
+  "page": "newborn-examination",
+  "name": "Normal swollen breasts of a newborn",
+  "short": "Swollen breasts, normal",
+  "ask": ["Both sides, soft, not red, perhaps a drop of milk?", "Boy or girl, first weeks?"],
+  "tests": [],
+  "exam": ["general", "breasts", "skin"],
+  "look": [
+   {"sys": "general", "text": "Both breasts swollen, not hot, not red; feeds well"}
+  ],
+  "often": "the baby is well",
+  "avoid": "Squeezing: it brings an abscess",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "From the mother's hormones; gone within weeks. Leave it alone.",
+  "weights": {"chest-pain": 2.4}
+ },
+ "breast-infection": {
+  "page": "neolocal-child",
+  "name": "Infected breast of a newborn",
+  "short": "Infected breast",
+  "ask": ["One side, red, hot, hard?", "Was it squeezed? Fever, feeds less?"],
+  "tests": [
+   {"test": "blood-culture", "supports": "", "against": ""},
+   {"test": "cbc", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "breasts", "skin"],
+  "finds": [
+   ["breast-hot", 3],
+   ["boils", 1]
+  ],
+  "look": [
+   {"sys": "skin", "text": "Red, hot, soft in the middle"}
+  ],
+  "act": {
+   "text": "A red, hot breast in a baby under 2 months: antibiotics through a vein, refer today",
+   "words": ["red breast", "hot breast", "pus from breast", "breast red", "breast abscess", "abscess", "redness"]
+  },
+  "avoid": "Squeezing or cutting here",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "50 mg/kg IV: 12-hourly in the first week of life, 8-hourly after it",
+     "calc": {"mgPerKg": 50, "maxMg": 300, "per": "dose", "roundTo": 5}
+    },
+    "note": "First dose, then refer.",
+    "link": "#/drug/cloxacillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+     }
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "GENTAMICIN",
+    "formulation": "Gentamicin 40mg/mL injection (2mL) vial",
+    "classes": ["aminoglycoside"],
+    "role": "first-line",
+    "dose": {
+     "text": "4 mg/kg IM or IV once a day",
+     "calc": {"mgPerKg": 4, "maxMg": 30, "per": "day", "roundTo": 1, "perMl": 40}
+    },
+    "note": "First dose now, then refer. IMNCI 2025; the hospital may use 5 mg/kg, or 7.5 mg/kg after the first week.",
+    "link": "#/drug/gentamicin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
+     }
+    ],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"chest-pain": 1.2}
+ },
+ "wet-lung": {
+  "page": "transient-tachypnoea-newborn",
+  "name": "Wet lungs or unripe lungs of the first days",
+  "short": "Wet or unripe lungs",
+  "ask": [
+   "First hours to 3 days, operation birth, or born early?",
+   "Waters broken over 18 hours, fever of the mother? Then infection."
+  ],
+  "tests": [
+   {"test": "cxr", "supports": "Fluid in the lung clefts, or ground glass", "against": ""},
+   {"test": "rbs", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "chest", "heart"],
+  "finds": [
+   ["fast-breathing", 2],
+   ["grunting", 3],
+   ["flaring", 2],
+   ["indrawing", 2]
+  ],
+  "look": [
+   {"sys": "resp", "text": "Breaths a minute, grunt, SpO₂ of hand and foot"}
+  ],
+  "act": {
+   "text": "Fast breathing or grunting in the first days: warm, oxygen to 90 to 94%, sugar, no feeds by mouth over 60 breaths a minute, first injections, refer to a unit with CPAP",
+   "words": ["grunting", "born early", "preterm", "premature"],
+   "toAge": 0,
+   "only": {
+    "complaints": ["breathlessness"]
+   }
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "AMPICILLIN",
+    "formulation": "Ampicillin 500mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "50 mg/kg IM or IV: twice a day in the first week of life, 3 times a day after it",
+     "calc": {"mgPerKg": 50, "maxMg": 300, "per": "dose", "roundTo": 5, "perMl": 200}
+    },
+    "note": "First dose now, then refer. 500 mg in 2.1 mL of sterile water makes 2.5 mL.",
+    "link": "#/drug/ampicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "NEMF: CrCl 10 to 50, every 6 to 12 hours; under 10, every 12 to 24 hours."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "GENTAMICIN",
+    "formulation": "Gentamicin 40mg/mL injection (2mL) vial",
+    "classes": ["aminoglycoside"],
+    "role": "first-line",
+    "dose": {
+     "text": "4 mg/kg IM or IV once a day",
+     "calc": {"mgPerKg": 4, "maxMg": 30, "per": "day", "roundTo": 1, "perMl": 40}
+    },
+    "note": "First dose now, then refer. IMNCI 2025; the hospital may use 5 mg/kg, or 7.5 mg/kg after the first week.",
+    "link": "#/drug/gentamicin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a sugar drip; check again in 30 minutes",
+     "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
+    },
+    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by stomach tube.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "imnci2025"]
+   }
+  ],
+  "weights": {"breathlessness": 1}
+ },
+ "fast-heartbeat": {
+  "page": "arrhythmias-child",
+  "name": "Racing heart (SVT)",
+  "short": "Racing heart",
+  "ask": ["Heart too fast to count, over 220 and always the same?", "Pale, sweats, feeds less for a day?"],
+  "act": {
+   "text": "Heart over 220 and regular: ice water cloth on the face for 10 seconds, ECG; grey or drowsy: shock 1 J/kg; refer now",
+   "words": [
+    "svt",
+    "palpitation",
+    "palpitations",
+    "heart racing",
+    "racing heart",
+    "fast heart",
+    "fast heartbeat",
+    "heart beating fast",
+    "heart beats fast"
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ADENOSINE",
+    "formulation": "Adenosine 3mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "0.1 mg/kg pushed fast into a big vein, with a flush at once; if no change after 2 minutes, 0.2 mg/kg",
+     "calc": {"mgPerKg": 0.1, "maxMg": 0.6, "per": "dose", "roundTo": 0.05}
+    },
+    "note": "3 mg in each mL: dilute with saline to measure it. Heart rate over 220, regular. First a cloth with ice water on the face for 10 seconds.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   }
+  ],
+  "weights": {"breathlessness": 0.4, "dizziness": 0.4}
+ },
+ "pneumothorax": {
+  "name": "Air round the lung",
+  "short": "Air round the lung",
+  "ask": ["Sudden, after help with breathing at birth?"],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "One side quiet and getting worse: needle now, then refer.",
+  "weights": {"breathlessness": 0.3},
+  "page": "pneumothorax-child"
+ },
+ "apnoea-early": {
+  "page": "apnoea-child",
+  "name": "Breathing stops in a baby born early",
+  "short": "Stops breathing (early baby)",
+  "ask": [
+   "Born before 34 to 37 weeks?",
+   "Stops over 20 seconds, or turns blue or limp?",
+   "New or more often? Infection first."
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "", "against": ""},
+   {"test": "blood-culture", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "chest", "fontanelle"],
+  "act": {
+   "text": "A baby who stops breathing: rub the back, bag and mask if needed, sugar, warmth, first injections, refer now",
+   "words": ["stops breathing", "stopped breathing", "apnoea", "apnea"]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "AMPICILLIN",
+    "formulation": "Ampicillin 500mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "50 mg/kg IM or IV: twice a day in the first week of life, 3 times a day after it",
+     "calc": {"mgPerKg": 50, "maxMg": 300, "per": "dose", "roundTo": 5, "perMl": 200}
+    },
+    "note": "First dose now, then refer. 500 mg in 2.1 mL of sterile water makes 2.5 mL.",
+    "link": "#/drug/ampicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "NEMF: CrCl 10 to 50, every 6 to 12 hours; under 10, every 12 to 24 hours."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "GENTAMICIN",
+    "formulation": "Gentamicin 40mg/mL injection (2mL) vial",
+    "classes": ["aminoglycoside"],
+    "role": "first-line",
+    "dose": {
+     "text": "4 mg/kg IM or IV once a day",
+     "calc": {"mgPerKg": 4, "maxMg": 30, "per": "day", "roundTo": 1, "perMl": 40}
+    },
+    "note": "First dose now, then refer. IMNCI 2025; the hospital may use 5 mg/kg, or 7.5 mg/kg after the first week.",
+    "link": "#/drug/gentamicin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
+     }
+    ],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"breathlessness": 0.7, "dizziness": 0.7}
+ },
+ "normal-breathing": {
+  "page": "newborn-examination",
+  "name": "Normal uneven breathing",
+  "short": "Normal uneven breathing",
+  "ask": [
+   "Fast for some breaths, then a pause under 10 seconds, pink, asleep?",
+   "Under 60 a minute when counted for a full minute?"
+  ],
+  "tests": [],
+  "exam": ["general", "chest"],
+  "look": [
+   {"sys": "resp", "text": "Count for a full minute, twice, when calm"}
+  ],
+  "often": "the baby is pink and feeds well",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Normal in the first months. Come back for 60 or more, a grunt, drawing in, blue, or poor feeding.",
+  "weights": {"breathlessness": 0.8}
+ },
+ "newborn-fits": {
+  "page": "neoseizure-child",
+  "name": "Fits of a newborn",
+  "short": "Newborn fits",
+  "ask": [
+   "Jerks or stiffens that you cannot stop by holding the limb?",
+   "Lip smacking, cycling legs, staring, with blue or a stop in breathing?",
+   "Hard birth, slow to cry? Mother with diabetes or fever?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "First, at once", "against": ""},
+   {"test": "calcium", "supports": "", "against": ""},
+   {"test": "csf", "supports": "Unless there is another clear cause", "against": ""},
+   {"test": "blood-culture", "supports": "", "against": ""},
+   {"test": "ultrasound-abdomen", "supports": "Ultrasound of the head", "against": ""}
+  ],
+  "exam": ["general", "fontanelle", "motor", "hydration", "cns"],
+  "finds": [
+   ["fits-now", 3],
+   ["font-bulge", 2],
+   ["floppy", 2]
+  ],
+  "look": [
+   {"sys": "cns", "text": "Hold the limb: a fit goes on, a jitter stops; soft spot"}
+  ],
+  "act": {
+   "text": "Fits in a baby under 2 months: airway, oxygen, sugar now, stop the fit (see Treatment), first injections for meningitis, refer now",
+   "words": [
+    "fits",
+    "fit",
+    "fitting",
+    "convulsion",
+    "convulsions",
+    "seizure",
+    "seizures",
+    "had a fit",
+    "jerking of limbs",
+    "jerking movements",
+    "febrile convulsion",
+    "febrile seizure",
+    "febrile fit",
+    "jerking",
+    "stiffening",
+    "stiffens",
+    "twitching",
+    "lip smacking",
+    "cycling"
+   ]
+  },
+  "avoid": "Diazepam in the first 4 weeks",
+  "sources": ["guide", "imnci2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a sugar drip; check again in 30 minutes",
+     "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
+    },
+    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by stomach tube.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PHENOBARBITAL",
+    "formulation": "Phenobarbital 200mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "Fits, after the sugar is treated: 20 mg/kg IV over 20 minutes; still fitting: 10 mg/kg more, once or twice",
+     "calc": {"mgPerKg": 20, "maxMg": 120, "per": "dose", "roundTo": 1}
+    },
+    "note": "200 mg in each mL: dilute with saline to measure it. At most 40 mg/kg in a day. Watch the breathing. No diazepam in the first 4 weeks.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CALCIUM GLUCONATE",
+    "formulation": "Calcium gluconate 100mg/mL injection (10mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Fits with a low calcium: 2 mL/kg of 10% IV slowly, over 10 minutes, with the heart watched",
+     "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 0.5, "unit": "mL"}
+    },
+    "note": "Stop if the heart slows. It burns the skin if it leaks.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "AMPICILLIN",
+    "formulation": "Ampicillin 500mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "severe",
+    "dose": {
+     "text": "50 mg/kg IM or IV: twice a day in the first week of life, 3 times a day after it",
+     "calc": {"mgPerKg": 50, "maxMg": 300, "per": "dose", "roundTo": 5, "perMl": 200}
+    },
+    "note": "First dose now, then refer. 500 mg in 2.1 mL of sterile water makes 2.5 mL.",
+    "link": "#/drug/ampicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "NEMF: CrCl 10 to 50, every 6 to 12 hours; under 10, every 12 to 24 hours."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "GENTAMICIN",
+    "formulation": "Gentamicin 40mg/mL injection (2mL) vial",
+    "classes": ["aminoglycoside"],
+    "role": "severe",
+    "dose": {
+     "text": "4 mg/kg IM or IV once a day",
+     "calc": {"mgPerKg": 4, "maxMg": 30, "per": "day", "roundTo": 1, "perMl": 40}
+    },
+    "note": "First dose now, then refer. IMNCI 2025; the hospital may use 5 mg/kg, or 7.5 mg/kg after the first week.",
+    "link": "#/drug/gentamicin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
+     }
+    ],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"dizziness": 1.4}
+ },
+ "low-sugar": {
+  "page": "neonatal-hypoglycaemia",
+  "name": "Low blood sugar",
+  "short": "Low sugar",
+  "ask": [
+   "Small, early, a big baby of a diabetic mother, cold, not fed for 3 hours?",
+   "Jittery, floppy, blue, weak cry?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Under 45 mg/dL: treat", "against": ""}
+  ],
+  "exam": ["general", "hydration", "motor"],
+  "act": {
+   "text": "Drowsy, floppy, jittery or fitting: check the sugar now. Under 45 mg/dL: treat (see Treatment), feed, check again in 30 minutes",
+   "words": ["low sugar", "hypoglycaemia", "hypoglycemia", "jittery", "jitteriness", "trembling", "shaking"]
+  },
+  "avoid": null,
+  "sources": ["guide", "imnci2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a sugar drip; check again in 30 minutes",
+     "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
+    },
+    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by stomach tube.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "imnci2025"]
+   }
+  ],
+  "weights": {"dizziness": 1.2}
+ },
+ "brief-spell": {
+  "page": "brue-sids",
+  "name": "Short unexplained spell (BRUE)",
+  "short": "Short unexplained spell",
+  "ask": [
+   "Under a minute: blue or pale, limp or stiff, less aware; now fully normal?",
+   "Born at term, over 2 months? Below that age no baby is called low risk."
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "", "against": ""},
+   {"test": "ecg", "supports": "", "against": ""},
+   {"test": "hb", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "chest", "heart", "fontanelle", "motor"],
+  "often": "the baby is fully normal now",
+  "act": {
+   "text": "A blue, limp or stiff spell under 2 months, even if now normal: sugar and SpO₂ now, ECG, admit today",
+   "words": ["now normal", "now well", "recovered"],
+   "only": {
+    "complaints": ["dizziness"]
+   }
+  },
+  "avoid": "Sending home the same hour",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Under 2 months: admit and watch SpO₂ and heart for 24 hours; look for infection, reflux, a fit, the heart and harm.",
+  "weights": {"dizziness": 0.9}
+ },
+ "normal-startle": {
+  "page": "newborn-examination",
+  "name": "Normal startles and sleep jerks",
+  "short": "Normal startles",
+  "ask": ["Only in sleep, stops on waking or on holding the limb?", "Feeds well, pink?"],
+  "tests": [
+   {"test": "rbs", "supports": "Once, if jittery", "against": "Normal"}
+  ],
+  "exam": ["general", "motor"],
+  "look": [
+   {"sys": "cns", "text": "Hold the limb: it stops"}
+  ],
+  "often": "the baby is well",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Harmless; gone by 3 months. A video helps. Awake, with the eyes moving, or blue: a fit.",
+  "weights": {"dizziness": 0.9}
  }
 });
