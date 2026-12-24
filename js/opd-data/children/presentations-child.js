@@ -7158,6 +7158,24 @@ OPD_DATA.add("childPresentations", {
     ]
    },
    {
+    "id": "lichen-sclerosus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "White, thin skin, itch for months",
+      "keywords": ["white skin", "white patch", "white patches", "for months", "months"]
+     }
+    ],
+    "who": "f",
+    "fromM": 24,
+    "said": [
+     {
+      "words": ["white skin", "white patch", "white patches"],
+      "add": 3
+     }
+    ]
+   },
+   {
     "id": "vaginitis",
     "tag": "Common",
     "clues": [
@@ -7976,7 +7994,12 @@ OPD_DATA.add("childPresentations", {
    "foreskin",
    "phimosis",
    "itching private part",
+   "itching of private part",
+   "itching in private part",
+   "itchy private part",
    "sore private part",
+   "soreness of private part",
+   "pain in private part",
    "scrotal swelling",
    "swelling of penis"
   ],
@@ -8005,7 +8028,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "kidney-stone", "weight": 0.5},
     {"id": "appendicitis", "weight": 0.5},
     {"id": "genital-ulcer", "weight": 0.3},
-    {"id": "injury-abuse", "weight": 0.4}
+    {"id": "injury-abuse", "weight": 0.4},
+    {"id": "lichen-sclerosus", "weight": 0.3}
    ],
    "freq": [
     {"id": "uti", "weight": 2.4},
@@ -8068,20 +8092,23 @@ OPD_DATA.add("childPresentations", {
     {"id": "uti", "weight": 0.8},
     {"id": "genital-ulcer", "weight": 0.8},
     {"id": "injury-abuse", "weight": 0.8},
-    {"id": "worms", "weight": 0.8}
+    {"id": "worms", "weight": 0.8},
+    {"id": "lichen-sclerosus", "weight": 0.4}
    ],
    "sore": [
     {"id": "genital-ulcer", "weight": 2.6},
     {"id": "vaginitis", "weight": 1.2},
     {"id": "balanitis", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.2}
+    {"id": "injury-abuse", "weight": 1.2},
+    {"id": "lichen-sclerosus", "weight": 0.6}
    ],
    "itch": [
     {"id": "vaginitis", "weight": 3.0},
     {"id": "worms", "weight": 2.2},
     {"id": "balanitis", "weight": 2.0},
     {"id": "uti", "weight": 0.6},
-    {"id": "injury-abuse", "weight": 0.4}
+    {"id": "injury-abuse", "weight": 0.4},
+    {"id": "lichen-sclerosus", "weight": 0.8}
    ],
    "testis": [
     {"id": "testicular-torsion", "weight": 3.0},
@@ -13642,6 +13669,3800 @@ OPD_DATA.add("childPresentations", {
     {"id": "low-sugar", "weight": 0.8},
     {"id": "head-injury", "weight": 0.7},
     {"id": "neurocysticercosis", "weight": 0.7}
+   ]
+  }
+ },
+ "rash-itch": {
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "scabies",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Worse at night",
+      "keywords": ["worse at night", "more at night", "at night", "cannot sleep", "wakes at night", "night itching"]
+     },
+     {
+      "text": "Others at home, school or hostel itch",
+      "keywords": [
+       "family itching",
+       "others itching",
+       "others at home itching",
+       "mother itching",
+       "sister itching",
+       "brother itching",
+       "whole family itching",
+       "hostel",
+       "boarding school"
+      ]
+     },
+     {
+      "text": "Finger webs, wrists, waist, buttocks or genitals",
+      "keywords": [
+       "finger webs",
+       "finger web",
+       "web spaces",
+       "webspaces",
+       "between the fingers",
+       "between fingers",
+       "wrist",
+       "wrists",
+       "waist",
+       "belt line",
+       "buttocks",
+       "nipples",
+       "around the nipples",
+       "penis",
+       "scrotum",
+       "armpits",
+       "axillae",
+       "groin"
+      ]
+     },
+     {
+      "text": "Palms and soles of a baby",
+      "keywords": ["palms and soles", "soles", "palms"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "family itching",
+       "others itching",
+       "others at home itching",
+       "mother itching",
+       "sister itching",
+       "brother itching",
+       "whole family itching",
+       "hostel",
+       "boarding school"
+      ],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "eczema",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Folds, or a baby's cheeks, on and off",
+      "keywords": [
+       "elbow folds",
+       "behind the knees",
+       "behind knees",
+       "flexures",
+       "folds of elbow",
+       "cheeks",
+       "on and off",
+       "since infancy",
+       "neck folds"
+      ]
+     },
+     {
+      "text": "Asthma, hay fever, or eczema in the family",
+      "keywords": [
+       "asthma",
+       "asthmatic",
+       "hay fever",
+       "allergic rhinitis",
+       "atopic",
+       "atopy",
+       "eczema in the family",
+       "known eczema",
+       "eczema since childhood"
+      ]
+     },
+     {
+      "text": "Worse with soap, wool, sweat, cold or the bukhari",
+      "keywords": ["worse with soap", "worse with wool", "worse in winter", "woollen", "winter", "bukhari"]
+     },
+     {
+      "text": "Thick from scratching, or wet and oozing",
+      "keywords": ["oozing", "weeping", "wet", "thickened", "thick from scratching", "lichenification"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["elbow folds", "behind the knees", "behind knees", "flexures", "eczema"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "bites-stings",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "In a line or a group, new each morning",
+      "keywords": [
+       "in a line",
+       "in a row",
+       "in lines",
+       "in groups",
+       "clusters",
+       "new each morning",
+       "every morning",
+       "on waking"
+      ]
+     },
+     {
+      "text": "Farm, forest, grass, leeches or ticks",
+      "keywords": ["farm", "forest", "jungle", "grass", "field", "gardening", "leeches", "ticks", "trek", "woods"]
+     },
+     {
+      "text": "A thin winding line that moves; barefoot on wet soil",
+      "keywords": ["winding", "serpiginous", "moving line", "line that moves", "snake like", "barefoot", "beach", "wet soil"]
+     },
+     {
+      "text": "Animals in the house, fleas",
+      "keywords": ["fleas", "cat", "dog", "pets", "chickens"]
+     },
+     {
+      "text": "Bite or sting",
+      "keywords": [
+       "insect bite",
+       "mosquito",
+       "mosquitoes",
+       "flea",
+       "bedbug",
+       "bed bugs",
+       "bee",
+       "wasp",
+       "hornet",
+       "sting",
+       "stung",
+       "ant bite"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "insect bite",
+       "mosquito",
+       "mosquitoes",
+       "bee",
+       "wasp",
+       "hornet",
+       "sting",
+       "stung",
+       "many stings",
+       "many bees",
+       "many wasps",
+       "many hornets",
+       "swarm",
+       "10 stings",
+       "11 stings",
+       "12 stings",
+       "13 stings",
+       "14 stings",
+       "15 stings",
+       "16 stings",
+       "17 stings",
+       "18 stings",
+       "19 stings",
+       "20 stings",
+       "21 stings",
+       "22 stings",
+       "23 stings",
+       "24 stings",
+       "25 stings",
+       "26 stings",
+       "27 stings",
+       "28 stings",
+       "29 stings",
+       "30 stings",
+       "31 stings",
+       "32 stings",
+       "33 stings",
+       "34 stings",
+       "35 stings",
+       "36 stings",
+       "37 stings",
+       "38 stings",
+       "39 stings",
+       "40 stings",
+       "41 stings",
+       "42 stings",
+       "43 stings",
+       "44 stings",
+       "45 stings",
+       "46 stings",
+       "47 stings",
+       "48 stings",
+       "49 stings",
+       "50 stings",
+       "51 stings",
+       "52 stings",
+       "53 stings",
+       "54 stings",
+       "55 stings",
+       "56 stings",
+       "57 stings",
+       "58 stings",
+       "59 stings",
+       "60 stings",
+       "61 stings",
+       "62 stings",
+       "63 stings",
+       "64 stings",
+       "65 stings",
+       "66 stings",
+       "67 stings",
+       "68 stings",
+       "69 stings",
+       "70 stings",
+       "71 stings",
+       "72 stings",
+       "73 stings",
+       "74 stings",
+       "75 stings",
+       "76 stings",
+       "77 stings",
+       "78 stings",
+       "79 stings",
+       "80 stings",
+       "81 stings",
+       "82 stings",
+       "83 stings",
+       "84 stings",
+       "85 stings",
+       "86 stings",
+       "87 stings",
+       "88 stings",
+       "89 stings",
+       "90 stings",
+       "91 stings",
+       "92 stings",
+       "93 stings",
+       "94 stings",
+       "95 stings",
+       "96 stings",
+       "97 stings",
+       "98 stings",
+       "99 stings"
+      ],
+      "add": 1.2
+     },
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": -2
+     }
+    ]
+   },
+   {
+    "id": "impetigo",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Yellow or honey-coloured crusts",
+      "keywords": [
+       "honey coloured",
+       "honey colored",
+       "yellow crusts",
+       "yellow crust",
+       "golden crusts",
+       "crusts",
+       "crusted",
+       "crusting"
+      ]
+     },
+     {
+      "text": "Began on a scratch, a bite, scabies or eczema",
+      "keywords": ["scratched", "after scratching", "insect bite", "on scabies", "on eczema", "known eczema"]
+     },
+     {
+      "text": "Others at home with sores",
+      "keywords": ["others with sores", "children with sores", "child with sores"]
+     },
+     {
+      "text": "Sores round the nose and mouth",
+      "keywords": ["around mouth", "around the mouth", "around nose", "around the nose", "near nose", "sores on face"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["yellow crusts", "yellow crust", "honey coloured", "crusts", "crusted", "sores with pus", "pus filled"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "viral-rash",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Fever fell, then the rash",
+      "keywords": ["fever before", "after fever", "fever gone", "fever subsided", "rash after fever"]
+     },
+     {
+      "text": "A cold, others ill",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "cough",
+       "cold",
+       "sneezing",
+       "blocked nose",
+       "nasal congestion",
+       "nose block",
+       "rhinorrhoea",
+       "coryza",
+       "others ill",
+       "school"
+      ]
+     },
+     {
+      "text": "Red cheeks, lace-like rash",
+      "keywords": ["red cheeks", "slapped cheek", "lace like", "lacy"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 0.8
+     },
+     {
+      "words": [
+       "for weeks",
+       "for months",
+       "months",
+       "itchy at night",
+       "worse at night",
+       "more at night",
+       "at night",
+       "cannot sleep",
+       "wakes at night",
+       "night itching"
+      ],
+      "add": -1.5
+     }
+    ]
+   },
+   {
+    "id": "fungal-skin",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A ring: raised scaly edge, clear in the middle",
+      "keywords": [
+       "ring",
+       "rings",
+       "clear centre",
+       "clear center",
+       "central clearing",
+       "clearing in the middle",
+       "raised edge scaly",
+       "scaly edge",
+       "ring at the edge",
+       "active edge",
+       "annular",
+       "well defined edge",
+       "spreading edge"
+      ]
+     },
+     {
+      "text": "Scalp: bald, scaly",
+      "keywords": ["bald patch", "bald", "hair loss", "patchy hair loss", "broken hairs", "scaly scalp"]
+     },
+     {
+      "text": "Animals, or others with it",
+      "keywords": ["puppy", "kitten", "cat", "calf", "dog", "pets", "others at school"]
+     },
+     {
+      "text": "A mixed or steroid cream was used",
+      "keywords": [
+       "mixed cream",
+       "combination cream",
+       "shop cream",
+       "cream from shop",
+       "cream from the shop",
+       "cream from pharmacy",
+       "cream from the pharmacy",
+       "quadriderm",
+       "panderm",
+       "betnovate",
+       "betamethasone",
+       "clobetasol",
+       "dermovate",
+       "steroid cream",
+       "skin lite",
+       "fourderm",
+       "candid b",
+       "over the counter cream",
+       "otc cream"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "ring",
+       "rings",
+       "ring shaped",
+       "ringworm",
+       "clear centre",
+       "bald patch",
+       "patchy hair loss",
+       "hair loss",
+       "loss of hair"
+      ],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "urticaria",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Each one is gone within a day, moves about",
+      "keywords": [
+       "gone within a day",
+       "within a day",
+       "gone by evening",
+       "gone by morning",
+       "moves about",
+       "moving about",
+       "changes place",
+       "different places",
+       "disappears",
+       "comes and goes",
+       "come and go",
+       "appear and disappear"
+      ]
+     },
+     {
+      "text": "Food, a medicine, a sting or a cold before it",
+      "keywords": [
+       "after eating",
+       "after food",
+       "after fish",
+       "after egg",
+       "after eggs",
+       "after pork",
+       "after mushrooms",
+       "had a cold",
+       "new medicine",
+       "new medicines",
+       "new tablet",
+       "new tablets",
+       "new drug",
+       "after medicine",
+       "after a medicine",
+       "after taking medicine",
+       "after taking tablets",
+       "after taking tablet",
+       "after tablets",
+       "after antibiotics",
+       "after antibiotic",
+       "after an injection",
+       "after injection",
+       "started medicine",
+       "started tablets",
+       "started treatment",
+       "traditional medicine",
+       "herbal",
+       "enalapril"
+      ]
+     },
+     {
+      "text": "With a cold or fever",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "cough",
+       "cold",
+       "sneezing",
+       "blocked nose",
+       "nasal congestion",
+       "nose block",
+       "rhinorrhoea",
+       "coryza",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Wheals or hives",
+      "keywords": ["wheals", "wheal", "hives", "urticaria", "welts"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["wheals", "wheal", "hives", "urticaria", "welts"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "nappy-rash",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Under the nappy",
+      "keywords": ["nappy", "diaper", "napkin", "nappy area", "diaper area", "nappy rash", "diaper rash", "buttocks"]
+     },
+     {
+      "text": "Loose stools, or after antibiotics",
+      "keywords": ["loose stools", "loose stool", "diarrhoea", "antibiotic", "antibiotics"]
+     },
+     {
+      "text": "White patches in the mouth",
+      "keywords": ["white patches in mouth", "white tongue", "oral thrush", "thrush"]
+     }
+    ],
+    "toM": 36,
+    "said": [
+     {
+      "words": ["nappy", "diaper", "napkin", "nappy area", "diaper area", "nappy rash", "diaper rash"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "chickenpox",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Spots, blisters and crusts together",
+      "keywords": [
+       "different stages",
+       "spots blisters and crusts",
+       "crops",
+       "in crops",
+       "blisters",
+       "vesicles",
+       "fluid filled",
+       "crusts"
+      ]
+     },
+     {
+      "text": "Trunk and face first, scalp and mouth too",
+      "keywords": [
+       "began on the trunk",
+       "started on the trunk",
+       "trunk first",
+       "started on the chest",
+       "began on the chest",
+       "started on face",
+       "in the scalp"
+      ]
+     },
+     {
+      "text": "Someone near has it, or never had it",
+      "keywords": [
+       "contact with chickenpox",
+       "chickenpox contact",
+       "roommate had chickenpox",
+       "roommate has chickenpox",
+       "friend has chickenpox",
+       "brother has chickenpox",
+       "sister has chickenpox",
+       "child has chickenpox",
+       "son has chickenpox",
+       "daughter has chickenpox",
+       "never had chickenpox",
+       "chickenpox in hostel",
+       "chickenpox in school"
+      ]
+     },
+     {
+      "text": "Fever",
+      "keywords": ["fever", "febrile", "rigors", "chills", "shivering", "high temperature"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["different stages", "crops", "in crops", "chickenpox contact", "contact with chickenpox", "fluid filled"],
+      "add": 1.4
+     },
+     {
+      "words": ["months", "for months", "for weeks"],
+      "add": -1.2
+     }
+    ]
+   },
+   {
+    "id": "hfmd",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Palms, soles, buttocks",
+      "keywords": ["palms and soles", "palms", "soles", "hands and feet", "hand and foot", "buttocks"]
+     },
+     {
+      "text": "Mouth sores",
+      "keywords": [
+       "mouth ulcer",
+       "mouth ulcers",
+       "mouth sores",
+       "sores in mouth",
+       "ulcers in mouth",
+       "sore mouth",
+       "bleeding gums",
+       "swollen gums",
+       "gum swelling"
+      ]
+     },
+     {
+      "text": "Others at school or crèche",
+      "keywords": ["others ill", "school", "creche", "daycare", "crèche"]
+     }
+    ],
+    "toM": 132,
+    "said": [
+     {
+      "words": ["hands and feet", "palms and soles"],
+      "add": 1.2
+     },
+     {
+      "words": [
+       "mouth ulcer",
+       "mouth ulcers",
+       "mouth sores",
+       "sores in mouth",
+       "ulcers in mouth",
+       "sore mouth",
+       "bleeding gums",
+       "swollen gums",
+       "gum swelling"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "prickly-heat",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Hot weather, the south, heavy work or a fever",
+      "keywords": [
+       "hot weather",
+       "hot and humid",
+       "humid",
+       "hot day",
+       "phuentsholing",
+       "gelephu",
+       "samdrup jongkhar",
+       "samtse",
+       "sarpang",
+       "sweating",
+       "sweats a lot"
+      ]
+     },
+     {
+      "text": "Folds, back, under tight clothes",
+      "keywords": ["in the folds", "folds", "under clothes", "tight clothes", "neck and back"]
+     },
+     {
+      "text": "Tiny, prickling",
+      "keywords": ["tiny bumps", "tiny", "prickling", "prickly", "pricking"]
+     },
+     {
+      "text": "Wrapped warm",
+      "keywords": ["wrapped", "many clothes", "overdressed", "warm clothes"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["tiny bumps", "prickly heat", "prickling", "hot weather", "sweating"],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "molluscum-warts",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Dimple in the middle",
+      "keywords": ["dimple", "dimpled", "central dent", "umbilicated", "shiny bumps", "pearly", "molluscum"]
+     },
+     {
+      "text": "Rough lump on hand or sole",
+      "keywords": ["wart", "warts", "rough lump", "rough lumps"]
+     },
+     {
+      "text": "For weeks, does not itch",
+      "keywords": ["for weeks", "weeks", "months", "not itchy", "no itching"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["wart", "warts", "molluscum", "dimple", "dimpled", "umbilicated", "shiny bumps", "pearly"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "lice",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Itchy scalp",
+      "keywords": [
+       "scalp",
+       "hair loss",
+       "bald patch",
+       "bald",
+       "dandruff",
+       "head itching",
+       "itchy scalp",
+       "in hair",
+       "in the hair"
+      ]
+     },
+     {
+      "text": "Behind the ears and at the nape",
+      "keywords": ["behind the ears", "behind ears", "nape", "back of the neck", "back of neck"]
+     },
+     {
+      "text": "School, hostel, monastery, shared combs or beds",
+      "keywords": [
+       "hostel",
+       "boarding",
+       "boarding school",
+       "monastery",
+       "dratshang",
+       "shedra",
+       "nunnery",
+       "barracks",
+       "army camp",
+       "labour camp",
+       "prison",
+       "jail",
+       "crowded",
+       "shared comb",
+       "shares comb",
+       "shares bed",
+       "school"
+      ]
+     },
+     {
+      "text": "Lice or nits seen",
+      "keywords": ["lice", "louse", "nits"]
+     }
+    ],
+    "fromM": 18,
+    "said": [
+     {
+      "words": ["lice", "louse", "nits", "head itching", "itchy scalp", "itching of scalp"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "boil",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A sore lump with a yellow head, soft in the middle",
+      "keywords": ["yellow head", "white head", "fluctuant", "soft in the middle", "painful lump", "tender lump", "hot lump"]
+     },
+     {
+      "text": "Neck, armpit, buttock, groin, inner thigh",
+      "keywords": ["armpit", "axilla", "buttock", "buttocks", "inner thigh", "neck"]
+     },
+     {
+      "text": "The same before",
+      "keywords": ["recurrent", "again and again", "same before", "repeated"]
+     },
+     {
+      "text": "Boil or abscess",
+      "keywords": ["boil", "boils", "abscess", "furuncle", "pus"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["boil", "boils", "abscess", "furuncle"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "cellulitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Red, hot, spreading, no clear edge",
+      "keywords": [
+       "spreading",
+       "spreading redness",
+       "red spreading",
+       "red and hot",
+       "hot and red",
+       "red hot",
+       "warm and red",
+       "hot to touch",
+       "red and swollen",
+       "erythema"
+      ]
+     },
+     {
+      "text": "Hot swollen eyelid",
+      "keywords": ["swollen eyelids", "round the eye", "around the eye", "eyelid red"]
+     },
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "A bite or wound before",
+      "keywords": ["wound", "cut", "thorn", "insect bite", "scratch"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "red and hot",
+       "hot and red",
+       "spreading redness",
+       "swollen eyelid",
+       "swelling around eye",
+       "red swollen",
+       "red and swollen",
+       "swollen and red",
+       "swollen leg",
+       "swollen arm"
+      ],
+      "add": 1.4
+     },
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "pale-patches",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pale patches on the cheeks",
+      "keywords": ["pale patches", "white patches", "pale patch", "white patch", "cheeks", "light patches"]
+     },
+     {
+      "text": "A little scaly, worse in summer",
+      "keywords": ["scaly", "dry", "summer", "after sun"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": ["pale patches", "white patches", "pale patch", "white patch", "light patches"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "contact-dermatitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Watch, ring, shoe, hair dye, new soap or cream, a plant",
+      "keywords": [
+       "watch",
+       "watch strap",
+       "ring",
+       "necklace",
+       "earring",
+       "earrings",
+       "belt buckle",
+       "belt",
+       "slippers",
+       "sandals",
+       "shoes",
+       "hair dye",
+       "henna",
+       "perfume",
+       "deodorant",
+       "balm",
+       "adhesive",
+       "plaster",
+       "new soap",
+       "new cream",
+       "new shampoo",
+       "cosmetic",
+       "cosmetics",
+       "nickel",
+       "plant",
+       "poison ivy",
+       "nettle",
+       "after weeding"
+      ]
+     },
+     {
+      "text": "Sharp shape, only where it touched",
+      "keywords": [
+       "only where it touched",
+       "sharp edge",
+       "shape of",
+       "straight line",
+       "in a line",
+       "linear",
+       "streaks",
+       "under the strap"
+      ]
+     },
+     {
+      "text": "The same before with the same thing",
+      "keywords": ["same before", "each time", "every time"]
+     },
+     {
+      "text": "Licks the lips; shoe, elastic, plant",
+      "keywords": ["licks lips", "lip licking", "shoes", "slippers", "elastic", "plant", "plants", "henna", "plaster"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["licks lips", "lip licking", "only where it touched", "henna", "earring"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "seborrhoeic-dermatitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Greasy scale on the scalp",
+      "keywords": ["greasy", "yellow scale", "yellow scales", "cradle cap", "scalp"]
+     },
+     {
+      "text": "Brows, behind the ears, folds",
+      "keywords": ["eyebrows", "behind ears", "behind the ears", "folds"]
+     },
+     {
+      "text": "Does not itch",
+      "keywords": ["not itchy", "no itching", "feeding well", "playful"]
+     }
+    ],
+    "toM": 12,
+    "said": [
+     {
+      "words": ["cradle cap", "greasy", "yellow scale", "yellow scales", "scalp"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "medicine-rash",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A new medicine in the last weeks",
+      "keywords": [
+       "new medicine",
+       "after medicine",
+       "after a medicine",
+       "after taking medicine",
+       "after antibiotic",
+       "after antibiotics",
+       "after amoxicillin",
+       "amoxicillin",
+       "cotrimoxazole",
+       "co trimoxazole",
+       "carbamazepine",
+       "phenytoin",
+       "phenobarbitone",
+       "on treatment for fits"
+      ]
+     },
+     {
+      "text": "One round dark patch that comes back at the same place",
+      "keywords": [
+       "same place",
+       "same spot",
+       "same site",
+       "one dark patch",
+       "one round patch",
+       "one dark round patch",
+       "dark round patch",
+       "single dark patch",
+       "fixed drug eruption"
+      ]
+     },
+     {
+      "text": "Both sides, began on the trunk",
+      "keywords": ["both sides", "symmetrical", "symmetric", "began on the trunk", "started on the trunk", "trunk first"]
+     },
+     {
+      "text": "The same after a medicine before",
+      "keywords": [
+       "last time after taking",
+       "previous reaction",
+       "reaction before",
+       "drug allergy before",
+       "same after tablets"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "new medicine",
+       "after medicine",
+       "after a medicine",
+       "after taking medicine",
+       "after antibiotic",
+       "after antibiotics",
+       "after amoxicillin",
+       "amoxicillin",
+       "cotrimoxazole",
+       "co trimoxazole",
+       "carbamazepine",
+       "phenytoin",
+       "phenobarbitone",
+       "on treatment for fits"
+      ],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "anaphylaxis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Short of breath, wheeze or a tight throat",
+      "keywords": [
+       "breathless",
+       "breathlessness",
+       "difficulty breathing",
+       "short of breath",
+       "wheeze",
+       "wheezing",
+       "hoarse",
+       "hoarse voice",
+       "tight throat",
+       "throat tightness",
+       "throat swelling",
+       "swollen tongue",
+       "tongue swelling",
+       "noisy breathing",
+       "stridor"
+      ]
+     },
+     {
+      "text": "Low BP, a faint or vomiting",
+      "keywords": [
+       "low bp",
+       "hypotension",
+       "bp 80",
+       "bp 70",
+       "bp 60",
+       "fainted",
+       "collapsed",
+       "vomiting",
+       "vomited",
+       "vomits",
+       "vomit"
+      ]
+     },
+     {
+      "text": "Minutes after food, a sting or a medicine",
+      "keywords": [
+       "after peanut",
+       "after egg",
+       "after food",
+       "after eating",
+       "after injection",
+       "after medicine",
+       "after antibiotic",
+       "bee sting",
+       "wasp sting",
+       "insect bite",
+       "after bite",
+       "after sting",
+       "after vaccine"
+      ]
+     },
+     {
+      "text": "Hives, swollen lips",
+      "keywords": [
+       "swollen lips",
+       "lip swelling",
+       "swelling of lips",
+       "swollen face",
+       "facial swelling",
+       "hives",
+       "urticaria",
+       "itchy rash",
+       "itching all over",
+       "swollen tongue"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["swollen lips", "lip swelling", "swollen tongue", "wheeze", "difficulty breathing", "hoarse"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever, very ill within hours",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "very ill"
+      ]
+     },
+     {
+      "text": "Does not fade on pressing",
+      "keywords": [
+       "purple spots",
+       "purple rash",
+       "purpura",
+       "bruises",
+       "bruise",
+       "bruising",
+       "petechiae",
+       "do not fade",
+       "does not fade",
+       "not fading",
+       "non blanching",
+       "do not blanch",
+       "does not blanch"
+      ]
+     },
+     {
+      "text": "Drowsy, irritable, stiff neck",
+      "keywords": ["drowsy", "irritable", "stiff neck", "neck stiffness", "headache", "vomiting"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "do not fade",
+       "does not fade",
+       "not fading",
+       "non blanching",
+       "do not blanch",
+       "does not blanch",
+       "purple spots",
+       "purple rash",
+       "purpura",
+       "petechiae"
+      ],
+      "add": 1.4
+     },
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Danger sign: drowsy, will not drink, cold hands",
+      "keywords": [
+       "not able to drink",
+       "unable to drink",
+       "cannot drink",
+       "not drinking",
+       "refuses to drink",
+       "refusing to drink",
+       "vomits everything",
+       "vomiting everything",
+       "vomits all feeds",
+       "lethargic",
+       "lethargy",
+       "unconscious",
+       "unresponsive",
+       "not responding",
+       "mottled",
+       "cold hands",
+       "cold hands and feet",
+       "cold extremities",
+       "very drowsy",
+       "difficult to wake",
+       "hard to wake",
+       "not waking",
+       "floppy",
+       "limp and pale"
+      ]
+     },
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not able to drink",
+       "unable to drink",
+       "cannot drink",
+       "not drinking",
+       "refuses to drink",
+       "refusing to drink",
+       "vomits everything",
+       "vomiting everything",
+       "vomits all feeds",
+       "lethargic",
+       "lethargy",
+       "unconscious",
+       "unresponsive",
+       "not responding",
+       "mottled",
+       "cold hands",
+       "cold hands and feet",
+       "cold extremities",
+       "very drowsy",
+       "difficult to wake",
+       "hard to wake",
+       "not waking",
+       "floppy",
+       "limp and pale"
+      ],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "measles-rubella",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Red, watery eyes",
+      "keywords": ["red eyes", "red eye", "eyes red", "conjunctivitis", "watery eyes", "eye discharge"]
+     },
+     {
+      "text": "Cough or runny nose",
+      "keywords": ["cough", "runny nose", "coryza"]
+     },
+     {
+      "text": "From the face down",
+      "keywords": [
+       "from the face down",
+       "started on the face",
+       "began on the face",
+       "behind the ears first",
+       "face then body",
+       "face first"
+      ]
+     },
+     {
+      "text": "Not vaccinated, travel, or a case near",
+      "keywords": [
+       "outbreak",
+       "cases in village",
+       "others with same rash",
+       "contact with measles",
+       "measles contact",
+       "not vaccinated",
+       "unvaccinated",
+       "never vaccinated",
+       "vaccine not taken",
+       "from india",
+       "travel to india",
+       "travelled to india"
+      ]
+     },
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ],
+    "fromM": 4,
+    "said": [
+     {
+      "words": ["red eyes", "from the face down", "started on the face", "measles contact", "not vaccinated"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "scarlet-fever",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sore throat",
+      "keywords": ["sore throat", "throat pain"]
+     },
+     {
+      "text": "Rough red skin, red tongue",
+      "keywords": ["sandpaper", "rough rash", "rough skin", "strawberry tongue", "red tongue", "red all over"]
+     },
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": ["sandpaper", "rough rash", "strawberry tongue", "sore throat", "throat pain"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "kawasaki",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever for 5 days or more",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Red eyes, red cracked lips",
+      "keywords": ["red eyes", "red lips", "cracked lips", "strawberry tongue"]
+     },
+     {
+      "text": "Swollen or peeling hands and feet",
+      "keywords": ["swollen hands", "swollen feet", "peeling fingers", "peeling of fingers", "swelling of hands"]
+     }
+    ],
+    "toM": 120,
+    "days": [
+     {"from": 5, "to": 21, "add": 0.4}
+    ],
+    "said": [
+     {
+      "words": ["cracked lips", "red lips", "peeling fingers", "swollen hands"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "hsp",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Raised, on legs and buttocks",
+      "keywords": ["legs and buttocks", "on legs", "on the legs", "buttocks", "both legs", "raised purple"]
+     },
+     {
+      "text": "Belly pain, sore joints",
+      "keywords": ["abdominal pain", "stomach pain", "joint pain", "ankle swelling", "knee pain", "ankle pain"]
+     },
+     {
+      "text": "Purple spots",
+      "keywords": [
+       "purple spots",
+       "purple rash",
+       "purpura",
+       "bruises",
+       "bruise",
+       "bruising",
+       "petechiae",
+       "do not fade",
+       "does not fade",
+       "not fading",
+       "non blanching",
+       "do not blanch",
+       "does not blanch"
+      ]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": ["legs and buttocks", "raised purple", "abdominal pain", "joint pain", "ankle swelling"],
+      "add": 1.4
+     },
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": -1.2
+     },
+     {
+      "words": [
+       "purple spots",
+       "purple rash",
+       "purpura",
+       "bruises",
+       "bruise",
+       "bruising",
+       "petechiae",
+       "do not fade",
+       "does not fade",
+       "not fading",
+       "non blanching",
+       "do not blanch",
+       "does not blanch"
+      ],
+      "add": -1.6,
+      "unless": [
+       "legs",
+       "buttocks",
+       "on legs",
+       "legs and buttocks",
+       "both legs",
+       "joint pain",
+       "abdominal pain",
+       "ankle swelling",
+       "raised purple"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bleeding-rash",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bruises and small red spots, well",
+      "keywords": [
+       "purple spots",
+       "purple rash",
+       "purpura",
+       "bruises",
+       "bruise",
+       "bruising",
+       "petechiae",
+       "do not fade",
+       "does not fade",
+       "not fading",
+       "non blanching",
+       "do not blanch",
+       "does not blanch"
+      ]
+     },
+     {
+      "text": "Bleeding nose or gums",
+      "keywords": [
+       "nose bleed",
+       "nosebleed",
+       "bleeding gums",
+       "gum bleeding",
+       "epistaxis",
+       "blood in mouth",
+       "black stool",
+       "blood in stool",
+       "blood in urine"
+      ]
+     },
+     {
+      "text": "A virus some weeks before",
+      "keywords": ["after cold", "after fever", "viral fever", "had cold", "cold 2 weeks back", "fever 2 weeks back"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "purple spots",
+       "purple rash",
+       "purpura",
+       "bruises",
+       "bruise",
+       "bruising",
+       "petechiae",
+       "do not fade",
+       "does not fade",
+       "not fading",
+       "non blanching",
+       "do not blanch",
+       "does not blanch"
+      ],
+      "add": 1.4
+     },
+     {
+      "words": [
+       "nose bleed",
+       "nosebleed",
+       "bleeding gums",
+       "gum bleeding",
+       "epistaxis",
+       "blood in mouth",
+       "black stool",
+       "blood in stool",
+       "blood in urine"
+      ],
+      "add": 1
+     },
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": -1
+     }
+    ]
+   },
+   {
+    "id": "leukaemia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pale, tired",
+      "keywords": ["pale", "tired", "weak", "looks pale"]
+     },
+     {
+      "text": "Bruises or bleeding",
+      "keywords": [
+       "purple spots",
+       "purple rash",
+       "purpura",
+       "bruises",
+       "bruise",
+       "bruising",
+       "petechiae",
+       "do not fade",
+       "does not fade",
+       "not fading",
+       "non blanching",
+       "do not blanch",
+       "does not blanch",
+       "nose bleed",
+       "nosebleed",
+       "bleeding gums",
+       "gum bleeding",
+       "epistaxis",
+       "blood in mouth",
+       "black stool",
+       "blood in stool",
+       "blood in urine"
+      ]
+     },
+     {
+      "text": "Bone pain, fever again and again",
+      "keywords": ["bone pain", "leg pain", "limping", "fever on and off", "recurrent fever"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["bone pain", "pale"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "severe-medicine-rash",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Medicine for fits, co-trimoxazole, a painkiller",
+      "keywords": [
+       "new medicine",
+       "after medicine",
+       "after a medicine",
+       "after taking medicine",
+       "after antibiotic",
+       "after antibiotics",
+       "after amoxicillin",
+       "amoxicillin",
+       "cotrimoxazole",
+       "co trimoxazole",
+       "carbamazepine",
+       "phenytoin",
+       "phenobarbitone",
+       "on treatment for fits"
+      ]
+     },
+     {
+      "text": "Sore mouth, eyes or genitals",
+      "keywords": [
+       "mouth ulcer",
+       "mouth ulcers",
+       "mouth sores",
+       "sores in mouth",
+       "ulcers in mouth",
+       "sore mouth",
+       "bleeding gums",
+       "swollen gums",
+       "gum swelling",
+       "red eyes",
+       "sore eyes",
+       "sore lips"
+      ]
+     },
+     {
+      "text": "Skin hurts or peels",
+      "keywords": [
+       "peeling",
+       "peels",
+       "skin peeling",
+       "peeling skin",
+       "skin coming off",
+       "like a burn",
+       "like burn",
+       "scalded",
+       "raw skin",
+       "painful skin",
+       "skin painful",
+       "painful rash"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "peeling",
+       "peels",
+       "skin peeling",
+       "peeling skin",
+       "skin coming off",
+       "like a burn",
+       "like burn",
+       "scalded",
+       "raw skin",
+       "painful skin",
+       "painful rash",
+       "skin painful"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "scalded-skin",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Red and peels in sheets",
+      "keywords": [
+       "peeling",
+       "peels",
+       "skin peeling",
+       "peeling skin",
+       "skin coming off",
+       "like a burn",
+       "like burn",
+       "scalded",
+       "raw skin"
+      ]
+     },
+     {
+      "text": "Cries when touched",
+      "keywords": ["painful skin", "skin painful", "cries on touch", "cries when touched", "sore skin", "painful"]
+     },
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ],
+    "toM": 84,
+    "said": [
+     {
+      "words": [
+       "peeling",
+       "peels",
+       "skin peeling",
+       "peeling skin",
+       "skin coming off",
+       "like a burn",
+       "like burn",
+       "scalded",
+       "raw skin"
+      ],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "skin-herpes",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Back at the same place",
+      "keywords": ["same place", "same spot", "same site", "comes back", "again and again", "recurrent"]
+     },
+     {
+      "text": "On the lip or by the nose, tingling before",
+      "keywords": ["on the lip", "on the lips", "lip", "lips", "tingling", "tingles", "near the nose", "around the mouth"]
+     },
+     {
+      "text": "In a group",
+      "keywords": ["in a group", "grouped", "cluster", "clustered"]
+     },
+     {
+      "text": "On eczema: painful sores, fever",
+      "keywords": ["punched out sores", "known eczema", "eczema"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["on the lip", "cold sore"],
+      "add": 1.2
+     },
+     {
+      "words": ["punched out sores", "eczema herpeticum"],
+      "add": 3.4
+     }
+    ]
+   },
+   {
+    "id": "dengue",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever days before",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Pain behind the eyes",
+      "keywords": ["retro orbital", "retroorbital", "behind the eyes", "eye pain"]
+     },
+     {
+      "text": "Southern district or travel to India",
+      "keywords": ["phuentsholing", "gelephu", "samtse", "sarpang", "samdrup jongkhar", "india", "travel"]
+     },
+     {
+      "text": "Belly pain, vomiting, bleeding",
+      "keywords": [
+       "abdominal pain",
+       "vomiting",
+       "nose bleed",
+       "nosebleed",
+       "bleeding gums",
+       "gum bleeding",
+       "epistaxis",
+       "blood in mouth",
+       "black stool",
+       "blood in stool",
+       "blood in urine"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["phuentsholing", "gelephu", "samtse", "sarpang", "samdrup jongkhar", "dengue in"],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "scrub-typhus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Field, forest or grass exposure",
+      "keywords": ["field", "forest", "grass", "farm", "farming", "farmer", "firewood", "jungle", "trek", "trekking", "picnic"]
+     },
+     {
+      "text": "Eschar (painless black scab)",
+      "keywords": ["eschar", "black scab", "scab"]
+     },
+     {
+      "text": "Swollen lymph nodes",
+      "keywords": ["lymph node", "lymphadenopathy", "swollen gland"]
+     },
+     {
+      "text": "Fever for 5 days or more",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ],
+    "days": [
+     {"from": 5, "to": 30, "add": 0.4}
+    ],
+    "said": [
+     {
+      "words": ["eschar", "black scab", "scab"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "psoriasis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Elbows, knees, scalp, lower back",
+      "keywords": ["elbows", "knees", "elbows and knees", "scalp", "lower back", "extensor", "extensors", "hairline"]
+     },
+     {
+      "text": "Thick, red, silver scale",
+      "keywords": [
+       "silvery",
+       "silver scale",
+       "silver scales",
+       "thick scale",
+       "thick scales",
+       "thick plaques",
+       "thick red patches",
+       "bleeds when scratched"
+      ]
+     },
+     {
+      "text": "Pitted nails, or sore, stiff joints",
+      "keywords": [
+       "pitted nails",
+       "nail pitting",
+       "pitting of nails",
+       "lifting nails",
+       "joint pain",
+       "stiff joints",
+       "swollen fingers"
+      ]
+     },
+     {
+      "text": "Small drops after a sore throat",
+      "keywords": ["after sore throat", "drops", "drop like"]
+     }
+    ],
+    "fromM": 36,
+    "said": [
+     {
+      "words": ["silver scale", "silvery", "thick scale"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "pityriasis-rosea",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "One bigger patch first",
+      "keywords": [
+       "one large patch first",
+       "one big patch first",
+       "large patch first",
+       "single patch first",
+       "one patch first",
+       "bigger patch first",
+       "started with one patch",
+       "began with one patch"
+      ]
+     },
+     {
+      "text": "Ovals along the ribs, like a fir tree",
+      "keywords": ["ovals", "oval", "oval patches", "fir tree", "along the ribs", "scale inside the edge", "collarette"]
+     },
+     {
+      "text": "On the trunk, not the face",
+      "keywords": ["on the back", "trunk", "on the trunk", "chest and back"]
+     }
+    ],
+    "fromM": 60,
+    "said": [
+     {
+      "words": ["one bigger patch first", "one big patch first", "oval", "oval patches", "fir tree", "herald"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "pityriasis-versicolor",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Chest, back, neck, upper arms; fine scale",
+      "keywords": ["chest", "back", "chest and back", "upper arms", "upper back", "fine scale", "scales on scratching"]
+     },
+     {
+      "text": "Worse in the hot, sweaty season",
+      "keywords": ["summer", "hot season", "sweating", "sweats a lot", "hot weather", "humid"]
+     },
+     {
+      "text": "The same last year",
+      "keywords": ["every year", "every summer", "last year", "recurs"]
+     }
+    ],
+    "fromM": 96
+   },
+   {
+    "id": "vitiligo-dark-marks",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Milk white, sharp edge",
+      "keywords": ["milk white", "milky white", "white hair", "both hands", "around the eyes", "around the mouth"]
+     },
+     {
+      "text": "White marks since birth, fits",
+      "keywords": ["since birth", "fits"]
+     }
+    ],
+    "fromM": 12,
+    "said": [
+     {
+      "words": ["milk white", "milky white"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "birthmark",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Since birth, or grew in the first weeks",
+      "keywords": [
+       "since birth",
+       "from birth",
+       "after birth",
+       "not moving arm since birth",
+       "not moving arm from birth",
+       "not moving hand since birth",
+       "not moving hand from birth",
+       "not moving leg since birth",
+       "not moving leg from birth",
+       "not moving limb since birth",
+       "not moving limb from birth",
+       "not moving right arm since birth",
+       "not moving right arm from birth",
+       "not moving left arm since birth",
+       "not moving left arm from birth",
+       "not moving right leg since birth",
+       "not moving right leg from birth",
+       "not moving left leg since birth",
+       "not moving left leg from birth",
+       "not moving one arm since birth",
+       "not moving one arm from birth",
+       "not using arm since birth",
+       "not using arm from birth",
+       "not using hand since birth",
+       "not using hand from birth",
+       "not using leg since birth",
+       "not using leg from birth",
+       "not using limb since birth",
+       "not using limb from birth",
+       "not using right arm since birth",
+       "not using right arm from birth",
+       "not using left arm since birth",
+       "not using left arm from birth",
+       "not using right leg since birth",
+       "not using right leg from birth",
+       "not using left leg since birth",
+       "not using left leg from birth",
+       "not using one arm since birth",
+       "not using one arm from birth",
+       "birthmark",
+       "birth mark"
+      ]
+     },
+     {
+      "text": "Red, soft, growing",
+      "keywords": ["strawberry", "growing", "red lump", "soft red"]
+     },
+     {
+      "text": "Milk-coffee or blue-grey spots",
+      "keywords": ["brown spots", "coffee coloured", "blue patch", "blue patches", "bluish patch"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "birthmark",
+       "birth mark",
+       "strawberry",
+       "blue patch",
+       "blue patches",
+       "bluish patch",
+       "coffee coloured",
+       "since birth",
+       "from birth",
+       "after birth",
+       "not moving arm since birth",
+       "not moving arm from birth",
+       "not moving hand since birth",
+       "not moving hand from birth",
+       "not moving leg since birth",
+       "not moving leg from birth",
+       "not moving limb since birth",
+       "not moving limb from birth",
+       "not moving right arm since birth",
+       "not moving right arm from birth",
+       "not moving left arm since birth",
+       "not moving left arm from birth",
+       "not moving right leg since birth",
+       "not moving right leg from birth",
+       "not moving left leg since birth",
+       "not moving left leg from birth",
+       "not moving one arm since birth",
+       "not moving one arm from birth",
+       "not using arm since birth",
+       "not using arm from birth",
+       "not using hand since birth",
+       "not using hand from birth",
+       "not using leg since birth",
+       "not using leg from birth",
+       "not using limb since birth",
+       "not using limb from birth",
+       "not using right arm since birth",
+       "not using right arm from birth",
+       "not using left arm since birth",
+       "not using left arm from birth",
+       "not using right leg since birth",
+       "not using right leg from birth",
+       "not using left leg since birth",
+       "not using left leg from birth",
+       "not using one arm since birth",
+       "not using one arm from birth"
+      ],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "sun-rash",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Face, neck and backs of the hands, clear under the clothes",
+      "keywords": [
+       "v of neck",
+       "v of the neck",
+       "v of the chest",
+       "back of hands",
+       "backs of hands",
+       "backs of the hands",
+       "back of the hands",
+       "dorsum of hands",
+       "sun exposed",
+       "exposed areas",
+       "after working in the sun",
+       "working in the sun",
+       "worked in the sun",
+       "after sun",
+       "in the sun",
+       "worse in the sun",
+       "after sun exposure"
+      ]
+     },
+     {
+      "text": "Each spring, or after plant juice",
+      "keywords": ["every spring", "each spring", "every summer", "lime juice", "plant juice"]
+     },
+     {
+      "text": "Snow or high up",
+      "keywords": ["snow", "glacier", "high altitude", "trek"]
+     }
+    ],
+    "fromM": 12
+   },
+   {
+    "id": "shingles",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "One side only, in a band",
+      "keywords": ["band", "in a band", "band like", "one side", "one sided", "left side of", "right side of", "dermatomal"]
+     },
+     {
+      "text": "Pain or burning, often before the blisters",
+      "keywords": [
+       "painful rash",
+       "painful rashes",
+       "painful red rash",
+       "rash painful",
+       "rash is painful",
+       "painful spots",
+       "painful blisters",
+       "blisters painful",
+       "rash with pain",
+       "rash and pain",
+       "pain and rash",
+       "rash hurts",
+       "sore rash",
+       "burning rash",
+       "rash burning",
+       "rash with burning",
+       "burning pain",
+       "burning",
+       "pain before the rash",
+       "pain first"
+      ]
+     },
+     {
+      "text": "Chickenpox before",
+      "keywords": ["had chickenpox", "chickenpox last year", "chickenpox before"]
+     }
+    ],
+    "fromM": 6,
+    "said": [
+     {
+      "words": ["in a band", "band", "one side only"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "worms",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Itchy bottom at night",
+      "keywords": [
+       "itchy anus",
+       "itching anus",
+       "anal itching",
+       "itchy bottom",
+       "perianal itching",
+       "around the anus",
+       "round the anus"
+      ]
+     },
+     {
+      "text": "Worms seen",
+      "keywords": ["worm", "worms", "passed worm", "worms in stool"]
+     }
+    ],
+    "fromM": 12,
+    "said": [
+     {
+      "words": [
+       "itchy anus",
+       "itching anus",
+       "anal itching",
+       "itchy bottom",
+       "perianal itching",
+       "around the anus",
+       "worms in stool"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "leprosy",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "No feeling in the patch",
+      "keywords": [
+       "no feeling",
+       "numb",
+       "numbness",
+       "loss of sensation",
+       "no sensation",
+       "reduced sensation",
+       "decreased sensation",
+       "cannot feel",
+       "does not feel",
+       "sensation reduced",
+       "sensation decreased",
+       "anaesthetic",
+       "anesthetic",
+       "hypoaesthetic"
+      ]
+     },
+     {
+      "text": "Thick nerve, weak hand or foot, painless burns",
+      "keywords": ["thick nerve", "weak hand", "claw hand", "foot drop", "painless burn", "painless burns", "painless wounds"]
+     },
+     {
+      "text": "Months or years, does not itch",
+      "keywords": ["for months", "for years", "does not itch", "not itchy"]
+     },
+     {
+      "text": "Someone near treated for it",
+      "keywords": ["leprosy in the family", "leprosy contact", "leprosy in the village"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": ["numb", "numbness", "no feeling", "loss of sensation", "leprosy contact", "leprosy in the family"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "skin-leishmaniasis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A warm valley, India, sandflies",
+      "keywords": [
+       "mongar",
+       "trashigang",
+       "trashiyangtse",
+       "lhuentse",
+       "samdrup jongkhar",
+       "samtse",
+       "sarpang",
+       "chukha",
+       "sandfly",
+       "sandflies",
+       "sand fly",
+       "india"
+      ]
+     },
+     {
+      "text": "Painless, raised edge, for weeks",
+      "keywords": ["painless", "raised edge", "does not hurt", "volcano"]
+     },
+     {
+      "text": "Did not heal on antibiotics",
+      "keywords": [
+       "did not clear with antibiotics",
+       "no better with antibiotics",
+       "not better with antibiotics",
+       "antibiotics did not help",
+       "did not heal with antibiotics",
+       "failed antibiotics"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["volcano", "did not heal on antibiotics", "sandfly", "raised edge"],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "inside-itch",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Yellow eyes, dark urine, pale stools",
+      "keywords": ["yellow eyes", "jaundice", "dark urine", "pale stool", "pale stools"]
+     },
+     {
+      "text": "Pale, thin, big glands",
+      "keywords": [
+       "pale",
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing",
+       "neck lump",
+       "swollen glands"
+      ]
+     },
+     {
+      "text": "Nothing to see on the skin",
+      "keywords": ["no rash", "nothing to see"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["yellow eyes", "jaundice", "pale stool", "pale stools"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "acute-hepatitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Yellow eyes, dark urine",
+      "keywords": ["yellow eyes", "jaundice", "dark urine"]
+     },
+     {
+      "text": "Tired, vomits, will not eat",
+      "keywords": ["vomiting", "not eating", "tired", "poor appetite"]
+     }
+    ],
+    "fromM": 12,
+    "said": [
+     {
+      "words": ["yellow eyes", "jaundice"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "infectious-mononucleosis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Rash after amoxicillin",
+      "keywords": ["after amoxicillin", "amoxicillin rash", "rash after amoxicillin"]
+     },
+     {
+      "text": "Sore throat, glands, tired",
+      "keywords": ["sore throat", "swollen glands", "tired", "neck glands"]
+     }
+    ],
+    "fromM": 24
+   },
+   {
+    "id": "lupus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Rash on the cheeks, or worse in the sun",
+      "keywords": ["malar rash", "worse in the sun", "photosensitive", "sun sensitive", "discoid"]
+     },
+     {
+      "text": "Mouth ulcers or hair loss",
+      "keywords": ["mouth ulcer", "mouth ulcers", "oral ulcer", "oral ulcers", "hair loss", "hair fall", "alopecia"]
+     },
+     {
+      "text": "Sore joints, tired",
+      "keywords": ["joint pain", "tired", "joint swelling"]
+     }
+    ],
+    "fromM": 60,
+    "said": [
+     {
+      "words": ["malar rash", "butterfly rash", "butterfly"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "genital-ulcer",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sores or lumps on the genitals",
+      "keywords": [
+       "genital sores",
+       "sores on genitals",
+       "sore on genitals",
+       "genital ulcer",
+       "genital ulcers",
+       "genital warts",
+       "blisters on genitals",
+       "warts on genitals"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "genital sores",
+       "sores on genitals",
+       "sore on genitals",
+       "genital ulcer",
+       "genital ulcers",
+       "genital warts",
+       "blisters on genitals",
+       "warts on genitals"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "vaginitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Vulva red, sore, itchy",
+      "keywords": ["vulva", "vulval itching", "private part", "private parts", "itching private part", "genital itching"]
+     }
+    ],
+    "who": "f",
+    "fromM": 12,
+    "said": [
+     {
+      "words": ["vulva", "vulval itching", "private part", "private parts", "itching private part", "genital itching"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "balanitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Foreskin red, sore",
+      "keywords": ["foreskin", "penis", "glans", "itchy penis"]
+     }
+    ],
+    "who": "m",
+    "fromM": 6,
+    "said": [
+     {
+      "words": ["foreskin", "penis", "glans", "itchy penis"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "piles-fissure",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pain or blood on passing stool",
+      "keywords": ["blood on stool", "pain on passing stool", "hard stool", "hard stools", "constipation"]
+     }
+    ],
+    "fromM": 6
+   },
+   {
+    "id": "flesh-eating",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pain far worse than it looks",
+      "keywords": ["pain out of proportion", "severe pain", "very painful", "pain far worse", "worse than it looks"]
+     },
+     {
+      "text": "Purple, black, blistered or numb skin",
+      "keywords": [
+       "purple skin",
+       "skin purple",
+       "black skin",
+       "skin black",
+       "skin turning black",
+       "turning black",
+       "dusky",
+       "blisters",
+       "numb skin",
+       "skin numb",
+       "bullae"
+      ]
+     },
+     {
+      "text": "Very ill, low BP",
+      "keywords": ["low bp", "hypotension", "bp 80", "bp 70", "bp 90", "confused", "very ill", "toxic"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["pain out of proportion", "purple skin", "black skin", "skin turning black"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bruises in odd places, burns, marks of a stick or hand",
+      "keywords": [
+       "beaten",
+       "hit",
+       "slap mark",
+       "stick mark",
+       "belt",
+       "burn",
+       "burns",
+       "cigarette",
+       "ears bruised",
+       "bruises on back",
+       "bruises on buttocks"
+      ]
+     },
+     {
+      "text": "Story changes, or came late",
+      "keywords": ["story changes", "does not know how", "no history of injury"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["beaten", "slap mark", "stick mark", "belt", "cigarette", "bruises on back", "bruises on buttocks"],
+      "add": 2
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "spots",
+    "ddx": "meningitis-encephalitis",
+    "text": "Meningococcal: fever and spots that do not fade under a glass"
+   },
+   {
+    "id": "allergy",
+    "ddx": "anaphylaxis",
+    "text": "Severe allergy: hives with swollen lips, wheeze, vomiting or floppy"
+   },
+   {
+    "id": "peel",
+    "ddx": "scalded-skin",
+    "text": "Scalded skin or SJS: sore red skin that peels; sore mouth or eyes"
+   },
+   {
+    "id": "blood",
+    "ddx": "leukaemia",
+    "text": "Leukaemia: bruises with paleness, bone pain, big glands or spleen"
+   },
+   {"id": "kd", "ddx": "kawasaki", "text": "Kawasaki: fever 5 days, red eyes, red lips, swollen hands"},
+   {"id": "harm", "ddx": "injury-abuse", "text": "Harm: bruises or burns that do not fit the story or the age"}
+  ],
+  "course": [
+   {"from": 0, "text": "most sudden rashes with a fever are viruses; press every red spot with a glass"},
+   {"from": 14, "text": "weeks of itch: scabies, eczema, bites; look at the whole family"}
+  ],
+  "do": [
+   {"text": "Take all the clothes off; press the spots with a glass: do they fade?", "lead": true},
+   {"text": "Is the child ill? Temperature, breathing, hands warm, plays or drowsy", "lead": true},
+   {"text": "Mouth, eyes, scalp, palms, soles, nappy area", "lead": true},
+   {"text": "Vaccine card: measles. New medicine in the last 8 weeks? Who else at home itches?"},
+   {"text": "Purple spots: blood count and film today"}
+  ],
+  "avoid": "A strong or mixed steroid cream before you know what it is",
+  "approach": [
+   {
+    "title": "By age",
+    "points": [
+     "Under 1 year: nappy rash, cradle cap, eczema, roseola, scabies on palms and soles",
+     "1 to 5 years: viruses, bites, impetigo, hand, foot and mouth",
+     "School age: scabies, ringworm, lice, chickenpox, molluscum"
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "title": "School",
+    "points": [
+     "Chickenpox: until all spots are crusted",
+     "Measles: 4 days after the rash begins; tell the health officer the same day",
+     "Impetigo: 48 hours of treatment",
+     "Scabies: after the first treatment. Lice, ringworm, molluscum: no need to stay home"
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: anthrax (painless black sore after a dead animal), skin TB, zinc deficiency (raw skin round mouth and anus with loose stools), HIV, erythema multiforme (target spots after a cold sore), erythema nodosum, drug allergy to herbal pastes, Langerhans cell disease (greasy rash that bleeds), ichthyosis, cat scratch, and mpox.",
+  "moreWords": [
+   "nappy rash",
+   "diaper rash",
+   "hair loss",
+   "patchy hair loss",
+   "loss of hair",
+   "hair fall",
+   "bald patch",
+   "bald patches",
+   "cradle cap",
+   "ringworm",
+   "impetigo",
+   "boils",
+   "birthmark",
+   "birth mark",
+   "white patches",
+   "pale patches",
+   "white patch on face",
+   "itchy scalp",
+   "head itching",
+   "itching of scalp",
+   "head lice",
+   "hives",
+   "wheals",
+   "blisters on skin",
+   "blisters on body",
+   "bruises",
+   "easy bruising",
+   "purple spots",
+   "warts",
+   "skin sores",
+   "sores on skin",
+   "sores on body",
+   "insect bite",
+   "insect bites",
+   "bee sting",
+   "wasp sting",
+   "hornet sting"
+  ],
+  "extraExam": [
+   "general",
+   "rash",
+   "scabies-places",
+   "mouth-genitals",
+   "scalp-nails",
+   "nodes",
+   "eyes",
+   "skin-nerves",
+   "growth"
+  ],
+  "dropExam": ["skin"],
+  "siteDdx": {
+   "bumps": [
+    {"id": "scabies", "weight": 3.2},
+    {"id": "bites-stings", "weight": 2.9},
+    {"id": "eczema", "weight": 1.8},
+    {"id": "molluscum-warts", "weight": 1.3},
+    {"id": "prickly-heat", "weight": 1.3},
+    {"id": "urticaria", "weight": 1.1},
+    {"id": "chickenpox", "weight": 1.0},
+    {"id": "viral-rash", "weight": 0.9},
+    {"id": "impetigo", "weight": 0.9},
+    {"id": "pityriasis-rosea", "weight": 0.4}
+   ],
+   "scaly": [
+    {"id": "fungal-skin", "weight": 3.0},
+    {"id": "eczema", "weight": 2.9},
+    {"id": "pale-patches", "weight": 1.3},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.2},
+    {"id": "psoriasis", "weight": 0.9},
+    {"id": "pityriasis-rosea", "weight": 0.7},
+    {"id": "contact-dermatitis", "weight": 0.9},
+    {"id": "impetigo", "weight": 0.6},
+    {"id": "pityriasis-versicolor", "weight": 0.5},
+    {"id": "leprosy", "weight": 0.5}
+   ],
+   "wheals": [
+    {"id": "urticaria", "weight": 3.4},
+    {"id": "bites-stings", "weight": 2.0},
+    {"id": "anaphylaxis", "weight": 1.1},
+    {"id": "medicine-rash", "weight": 0.9},
+    {"id": "viral-rash", "weight": 0.7},
+    {"id": "hsp", "weight": 0.4}
+   ],
+   "blisters": [
+    {"id": "chickenpox", "weight": 2.8},
+    {"id": "impetigo", "weight": 2.0},
+    {"id": "hfmd", "weight": 1.9},
+    {"id": "bites-stings", "weight": 1.3},
+    {"id": "contact-dermatitis", "weight": 0.9},
+    {"id": "scalded-skin", "weight": 1.0},
+    {"id": "skin-herpes", "weight": 1.1},
+    {"id": "severe-medicine-rash", "weight": 0.8},
+    {"id": "shingles", "weight": 0.8},
+    {"id": "scabies", "weight": 0.8}
+   ],
+   "pus": [
+    {"id": "impetigo", "weight": 3.0},
+    {"id": "boil", "weight": 2.3},
+    {"id": "cellulitis", "weight": 1.8},
+    {"id": "scabies", "weight": 1.6},
+    {"id": "bites-stings", "weight": 0.9},
+    {"id": "scrub-typhus", "weight": 0.4},
+    {"id": "skin-leishmaniasis", "weight": 0.4},
+    {"id": "flesh-eating", "weight": 0.3},
+    {"id": "fungal-skin", "weight": 0.4}
+   ],
+   "spots": [
+    {"id": "viral-rash", "weight": 2.8},
+    {"id": "measles-rubella", "weight": 1.4},
+    {"id": "urticaria", "weight": 0.8},
+    {"id": "medicine-rash", "weight": 1.1},
+    {"id": "scarlet-fever", "weight": 1.1},
+    {"id": "meningitis-encephalitis", "weight": 0.9},
+    {"id": "bleeding-rash", "weight": 1.0},
+    {"id": "dengue", "weight": 0.9},
+    {"id": "hsp", "weight": 0.9},
+    {"id": "kawasaki", "weight": 0.8},
+    {"id": "chickenpox", "weight": 0.9},
+    {"id": "sepsis", "weight": 0.6},
+    {"id": "scrub-typhus", "weight": 0.5},
+    {"id": "leukaemia", "weight": 0.5},
+    {"id": "infectious-mononucleosis", "weight": 0.4}
+   ],
+   "limb": [
+    {"id": "cellulitis", "weight": 3.0},
+    {"id": "bites-stings", "weight": 1.8},
+    {"id": "boil", "weight": 1.0},
+    {"id": "flesh-eating", "weight": 0.6},
+    {"id": "contact-dermatitis", "weight": 0.4}
+   ],
+   "purple": [
+    {"id": "bleeding-rash", "weight": 2.4},
+    {"id": "hsp", "weight": 2.0},
+    {"id": "meningitis-encephalitis", "weight": 1.4},
+    {"id": "leukaemia", "weight": 1.1},
+    {"id": "injury-abuse", "weight": 1.1},
+    {"id": "dengue", "weight": 0.7},
+    {"id": "sepsis", "weight": 0.6}
+   ],
+   "pale": [
+    {"id": "pale-patches", "weight": 2.9},
+    {"id": "vitiligo-dark-marks", "weight": 1.1},
+    {"id": "fungal-skin", "weight": 0.9},
+    {"id": "pityriasis-versicolor", "weight": 0.8},
+    {"id": "leprosy", "weight": 0.8},
+    {"id": "birthmark", "weight": 0.6},
+    {"id": "eczema", "weight": 0.6}
+   ],
+   "dark": [
+    {"id": "eczema", "weight": 1.0},
+    {"id": "birthmark", "weight": 1.6},
+    {"id": "bites-stings", "weight": 0.9},
+    {"id": "fungal-skin", "weight": 0.7},
+    {"id": "vitiligo-dark-marks", "weight": 0.8},
+    {"id": "medicine-rash", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.5}
+   ],
+   "itch-only": [
+    {"id": "scabies", "weight": 2.0},
+    {"id": "eczema", "weight": 1.6},
+    {"id": "worms", "weight": 0.9},
+    {"id": "inside-itch", "weight": 1.0},
+    {"id": "lice", "weight": 0.8},
+    {"id": "urticaria", "weight": 0.8},
+    {"id": "prickly-heat", "weight": 0.6},
+    {"id": "acute-hepatitis", "weight": 0.5}
+   ],
+   "face": [
+    {"id": "eczema", "weight": 1.8},
+    {"id": "impetigo", "weight": 1.8},
+    {"id": "pale-patches", "weight": 1.6},
+    {"id": "viral-rash", "weight": 1.4},
+    {"id": "contact-dermatitis", "weight": 1.0},
+    {"id": "measles-rubella", "weight": 0.7},
+    {"id": "cellulitis", "weight": 0.7},
+    {"id": "fungal-skin", "weight": 0.8},
+    {"id": "bites-stings", "weight": 0.8},
+    {"id": "skin-herpes", "weight": 0.6},
+    {"id": "lupus", "weight": 0.3},
+    {"id": "sun-rash", "weight": 0.5},
+    {"id": "birthmark", "weight": 0.5},
+    {"id": "molluscum-warts", "weight": 0.7}
+   ],
+   "bite": [
+    {"id": "bites-stings", "weight": 3.6},
+    {"id": "cellulitis", "weight": 1.4},
+    {"id": "urticaria", "weight": 0.9},
+    {"id": "anaphylaxis", "weight": 0.9},
+    {"id": "scrub-typhus", "weight": 0.6},
+    {"id": "impetigo", "weight": 0.8}
+   ],
+   "scalp": [
+    {"id": "lice", "weight": 2.6},
+    {"id": "fungal-skin", "weight": 2.6},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.8},
+    {"id": "eczema", "weight": 0.9},
+    {"id": "impetigo", "weight": 0.9},
+    {"id": "psoriasis", "weight": 0.8},
+    {"id": "boil", "weight": 0.5}
+   ],
+   "groin": [
+    {"id": "nappy-rash", "weight": 2.6},
+    {"id": "scabies", "weight": 1.4},
+    {"id": "fungal-skin", "weight": 1.0},
+    {"id": "vaginitis", "weight": 1.0},
+    {"id": "balanitis", "weight": 1.0},
+    {"id": "worms", "weight": 0.6},
+    {"id": "genital-ulcer", "weight": 0.5},
+    {"id": "molluscum-warts", "weight": 0.5},
+    {"id": "impetigo", "weight": 0.5},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "anus": [
+    {"id": "worms", "weight": 3.0},
+    {"id": "nappy-rash", "weight": 1.4},
+    {"id": "piles-fissure", "weight": 1.0},
+    {"id": "scabies", "weight": 0.8},
+    {"id": "eczema", "weight": 0.4},
+    {"id": "genital-ulcer", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "sun": [
+    {"id": "sun-rash", "weight": 2.8},
+    {"id": "eczema", "weight": 0.8},
+    {"id": "lupus", "weight": 0.7},
+    {"id": "pale-patches", "weight": 0.7},
+    {"id": "viral-rash", "weight": 0.5}
+   ]
+  }
+ },
+ "vaginal-discharge": {
+  "title": "Vaginal discharge, itch or bleeding in a girl",
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "vaginitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Soap, tight clothes, wiping back to front",
+      "keywords": ["soap", "bubble bath", "tight pants", "tights", "nylon", "wiping", "shampoo"]
+     },
+     {
+      "text": "Red, sore, burns on passing urine",
+      "keywords": ["burning", "sore", "soreness", "redness", "red", "pain on passing urine", "burning micturition"]
+     },
+     {
+      "text": "Itch",
+      "keywords": ["itchy", "itching", "itch"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["itching", "itchy", "burning", "soreness", "redness"],
+      "add": 0.6
+     },
+     {
+      "words": [
+       "blood stained",
+       "bloodstained",
+       "bloody",
+       "blood",
+       "bleeding",
+       "spotting",
+       "brown discharge",
+       "blood stained discharge",
+       "bloody discharge",
+       "foul smelling",
+       "foul smell",
+       "bad smell",
+       "foul",
+       "smelly",
+       "offensive",
+       "smells bad",
+       "fishy smell"
+      ],
+      "add": -1
+     }
+    ]
+   },
+   {
+    "id": "worms",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Itches at night",
+      "keywords": ["at night", "night itching", "worse at night", "cannot sleep"]
+     },
+     {
+      "text": "Round the anus; worms seen",
+      "keywords": ["itchy anus", "anal itching", "itchy bottom", "worm", "worms", "around the anus"]
+     },
+     {
+      "text": "Others at home itch",
+      "keywords": ["brother itching", "sister itching", "family itching", "others itching"]
+     }
+    ],
+    "fromM": 12,
+    "said": [
+     {
+      "words": ["at night", "night itching", "worse at night", "itchy anus", "anal itching", "itchy bottom", "worm", "worms"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "forgotten-tampon",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Foul smell",
+      "keywords": ["foul smelling", "foul smell", "bad smell", "foul", "smelly", "offensive", "smells bad", "fishy smell"]
+     },
+     {
+      "text": "Blood-stained",
+      "keywords": [
+       "blood stained",
+       "bloodstained",
+       "bloody",
+       "blood",
+       "bleeding",
+       "spotting",
+       "brown discharge",
+       "blood stained discharge",
+       "bloody discharge"
+      ]
+     },
+     {
+      "text": "Comes back after treatment",
+      "keywords": [
+       "comes back",
+       "recurrent",
+       "again and again",
+       "not better",
+       "not improving",
+       "after antibiotics",
+       "persistent"
+      ]
+     },
+     {
+      "text": "Put something in",
+      "keywords": [
+       "foreign body",
+       "bead",
+       "toilet paper",
+       "tissue paper",
+       "put something",
+       "inserted",
+       "something inside",
+       "something left inside",
+       "toy",
+       "seed",
+       "cotton"
+      ]
+     }
+    ],
+    "fromM": 18,
+    "said": [
+     {
+      "words": ["foul smelling", "foul smell", "bad smell", "foul", "smelly", "offensive", "smells bad", "fishy smell"],
+      "add": 1.4
+     },
+     {
+      "words": ["blood stained", "bloodstained", "bloody", "blood stained discharge", "bloody discharge"],
+      "add": 0.8
+     },
+     {
+      "words": [
+       "foreign body",
+       "bead",
+       "toilet paper",
+       "tissue paper",
+       "put something",
+       "inserted",
+       "something inside",
+       "something left inside",
+       "toy",
+       "seed",
+       "cotton",
+       "battery"
+      ],
+      "add": 2.5
+     }
+    ]
+   },
+   {
+    "id": "strep-vulva",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pus, bright red, sudden",
+      "keywords": ["pus", "yellow", "green", "yellowish", "greenish", "bright red", "sudden"]
+     },
+     {
+      "text": "Sore throat or skin sores before",
+      "keywords": ["sore throat", "throat pain", "scarlet fever", "impetigo", "skin sores"]
+     },
+     {
+      "text": "Loose stools with blood before",
+      "keywords": ["loose stools", "dysentery", "blood in stool"]
+     }
+    ],
+    "fromM": 18,
+    "said": [
+     {
+      "words": ["pus", "yellow", "green", "yellowish", "greenish", "yellow discharge", "green discharge"],
+      "add": 1.2
+     },
+     {
+      "words": ["sore throat", "throat pain", "scarlet fever"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "normal-discharge",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Breast buds already",
+      "keywords": [
+       "breast",
+       "breasts",
+       "breast bud",
+       "breast buds",
+       "breast development",
+       "pubic hair",
+       "growing fast",
+       "grown fast",
+       "tall for age"
+      ]
+     },
+     {
+      "text": "Clear or white, no smell, no itch",
+      "keywords": ["clear", "white", "no smell", "no itching", "not itchy", "mucus"]
+     }
+    ],
+    "fromM": 96,
+    "people": [
+     {"fromM": 108, "add": 0.8}
+    ],
+    "said": [
+     {
+      "words": ["clear", "no smell", "no itching"],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "uti",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Burning, often, wets again",
+      "keywords": [
+       "burning micturition",
+       "burning urine",
+       "pain on passing urine",
+       "frequency",
+       "frequent urination",
+       "bed wetting"
+      ]
+     },
+     {
+      "text": "Fever, belly or loin pain",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "abdominal pain",
+       "loin pain",
+       "vomiting"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "burning micturition",
+       "frequency",
+       "frequent urination",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "sexual-assault",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "She says so, or somebody saw it",
+      "keywords": [
+       "touched",
+       "abuse",
+       "abused",
+       "sexual abuse",
+       "assault",
+       "bleeding from vagina",
+       "sexually",
+       "raped",
+       "rape",
+       "molested",
+       "someone touched",
+       "touched by",
+       "uncle",
+       "hurt by"
+      ]
+     },
+     {
+      "text": "Fear, changed behaviour, pain on sitting",
+      "keywords": [
+       "afraid",
+       "fearful",
+       "behaviour change",
+       "changed behaviour",
+       "nightmares",
+       "withdrawn",
+       "pain on sitting",
+       "bed wetting"
+      ]
+     },
+     {
+      "text": "Discharge with sores, warts or a tear",
+      "keywords": ["sores", "warts", "tear", "injury", "bruise", "bruises", "pus"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "touched",
+       "abuse",
+       "abused",
+       "sexual abuse",
+       "assault",
+       "bleeding from vagina",
+       "sexually",
+       "raped",
+       "rape",
+       "molested",
+       "someone touched",
+       "touched by",
+       "uncle",
+       "hurt by"
+      ],
+      "add": 4
+     },
+     {
+      "words": ["sores", "warts", "tear", "bruise", "bruises", "behaviour change", "withdrawn", "gonorrhoea"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "straddle-injury",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Fell astride",
+      "keywords": ["fell on", "fell astride", "straddle", "bicycle", "cycle", "fence", "fall", "fell"]
+     },
+     {
+      "text": "Blood or a bruise",
+      "keywords": [
+       "blood stained",
+       "bloodstained",
+       "bloody",
+       "blood",
+       "bleeding",
+       "spotting",
+       "brown discharge",
+       "blood stained discharge",
+       "bloody discharge",
+       "bruise",
+       "swelling"
+      ]
+     }
+    ],
+    "fromM": 18,
+    "said": [
+     {
+      "words": ["fell on", "fell astride", "straddle", "bicycle", "cycle", "fence", "fall", "fell"],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "urethral-prolapse",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Spots of blood, no pain",
+      "keywords": [
+       "blood stained",
+       "bloodstained",
+       "bloody",
+       "blood",
+       "bleeding",
+       "spotting",
+       "brown discharge",
+       "blood stained discharge",
+       "bloody discharge",
+       "no pain",
+       "painless"
+      ]
+     },
+     {
+      "text": "A red ring or lump",
+      "keywords": ["red lump", "red ring", "lump", "swelling", "mass"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": ["red lump", "red ring", "lump", "mass"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "early-puberty",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Breasts or hair before 8",
+      "keywords": [
+       "breast",
+       "breasts",
+       "breast bud",
+       "breast buds",
+       "breast development",
+       "pubic hair",
+       "growing fast",
+       "grown fast",
+       "tall for age"
+      ]
+     },
+     {
+      "text": "Bleeds like a period",
+      "keywords": [
+       "blood stained",
+       "bloodstained",
+       "bloody",
+       "blood",
+       "bleeding",
+       "spotting",
+       "brown discharge",
+       "blood stained discharge",
+       "bloody discharge",
+       "period",
+       "periods",
+       "monthly"
+      ]
+     },
+     {
+      "text": "Headache, poor sight",
+      "keywords": ["headache", "poor vision", "blurred vision"]
+     }
+    ],
+    "toM": 96,
+    "said": [
+     {
+      "words": [
+       "breast",
+       "breasts",
+       "breast bud",
+       "breast buds",
+       "breast development",
+       "pubic hair",
+       "growing fast",
+       "grown fast",
+       "tall for age",
+       "period",
+       "periods",
+       "monthly"
+      ],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "thrush",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "In nappies, on antibiotics or steroids",
+      "keywords": ["nappy", "diaper", "antibiotic", "antibiotics", "steroid", "prednisolone"]
+     },
+     {
+      "text": "Thirst, much urine",
+      "keywords": ["thirst", "thirsty", "polyuria", "diabetes", "diabetic"]
+     },
+     {
+      "text": "White curds",
+      "keywords": ["curdy", "curd like", "curds", "thick white"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["curdy", "curd like", "curds", "antibiotics", "nappy", "diaper"],
+      "add": 0.6
+     }
+    ]
+   },
+   {
+    "id": "diabetes",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Thirst, much urine, bed wetting",
+      "keywords": [
+       "thirst",
+       "thirsty",
+       "excessive thirst",
+       "drinking a lot",
+       "polyuria",
+       "passing a lot of urine",
+       "bed wetting"
+      ]
+     },
+     {
+      "text": "Losing weight, tired",
+      "keywords": ["weight loss", "losing weight", "lost weight", "tired"]
+     },
+     {
+      "text": "Thrush that comes back",
+      "keywords": ["recurrent", "comes back", "curdy"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["thirst", "thirsty", "excessive thirst", "drinking a lot", "polyuria"],
+      "add": 2.8
+     }
+    ]
+   },
+   {
+    "id": "joined-labia",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Labia stuck together",
+      "keywords": ["stuck together", "labia joined", "joined", "fused", "no opening", "closed"]
+     },
+     {
+      "text": "Dribbles after passing urine",
+      "keywords": ["dribbling", "dribbles"]
+     }
+    ],
+    "toM": 84,
+    "said": [
+     {
+      "words": ["stuck together", "labia joined", "fused", "no opening", "closed"],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "lichen-sclerosus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "White, thin skin",
+      "keywords": ["white skin", "white patch", "white patches", "thin skin"]
+     },
+     {
+      "text": "Itch for months, pain on passing stool",
+      "keywords": ["for months", "months", "pain on passing stool", "constipation"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": ["white skin", "white patch", "white patches"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "genital-ulcer",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sores or blisters",
+      "keywords": ["sores", "sore on", "ulcer", "ulcers", "blisters"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["ulcer", "ulcers", "blisters", "sores"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "genital-warts",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Small lumps like cauliflower",
+      "keywords": ["wart", "warts", "lumps", "cauliflower", "growth", "growths"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["wart", "warts", "cauliflower"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "scabies",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Itch elsewhere too, others at home",
+      "keywords": ["whole body itching", "hands itching", "family itching", "others itching", "finger webs"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["whole body itching", "finger webs", "family itching"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "eczema",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Dry, itchy skin elsewhere",
+      "keywords": ["eczema", "dry skin", "elbow folds", "asthma"]
+     }
+    ]
+   },
+   {
+    "id": "bleeding-rash",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bleeds or bruises elsewhere",
+      "keywords": ["nose bleed", "bleeding gums", "bruises on legs", "bruising", "petechiae"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["nose bleed", "bleeding gums", "petechiae"],
+      "add": 1.2
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "harm",
+    "ddx": "sexual-assault",
+    "text": "Abuse: she says so, a tear, sores, warts, gonorrhoea, or fear"
+   },
+   {
+    "id": "object",
+    "ddx": "forgotten-tampon",
+    "text": "Something inside: foul or blood-stained; a battery is an emergency"
+   },
+   {
+    "id": "puberty",
+    "ddx": "early-puberty",
+    "text": "Early puberty: bleeding with breasts or hair before 8 years"
+   },
+   {"id": "sugar", "ddx": "diabetes", "text": "Diabetes: thrush out of nappies, thirst, losing weight"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "text": "most sore vulvas before puberty come from soap, wiping and tight clothes, not from thrush or an infection"
+   },
+   {
+    "from": 21,
+    "text": "not better after 3 weeks of water-only washing: look for something inside, worms, white skin"
+   }
+  ],
+  "do": [
+   {"text": "Mother or a trusted woman stays; explain each step; stop when she says stop", "lead": true},
+   {"text": "Look only: frog legs on the lap, or knees to chest. No speculum, no finger", "lead": true},
+   {"text": "Look at breasts, skin, throat and round the anus too", "lead": true},
+   {"text": "Urine test when it burns; sticky tape at the anus in the morning for worms"},
+   {"text": "Swab from the opening only with pus, or when it does not clear"}
+  ],
+  "avoid": "Antifungal cream or antibiotics by habit; a speculum; soap, bubble bath and antiseptics on the vulva",
+  "approach": [
+   {
+    "title": "Water-only plan for every sore vulva",
+    "points": [
+     "Sit in warm plain water 10 minutes a day; no soap or shampoo in it",
+     "Wipe front to back; knees apart on the toilet",
+     "Cotton underwear, loose, none at night",
+     "Soft paraffin or zinc cream on the outside",
+     "See again in 2 to 3 weeks"
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "title": "If abuse is possible",
+    "points": [
+     "One calm question, her own words written down",
+     "Senior doctor and One-Stop Crisis Centre before a full examination",
+     "She stays until it is safe to go home",
+     "Report: police or child welfare officer; helpline 1098"
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: a tumour of the vagina (a lump like grapes, bleeding, under 5 years: refer this week), an ectopic ureter (always wet), a closed hymen (12 years, monthly belly pain, no period), psoriasis, zinc deficiency, Crohn disease, and a stool infection (Shigella).",
+  "moreWords": [
+   "vulval itching",
+   "itching of vulva",
+   "itching vulva",
+   "sore vulva",
+   "vulval soreness",
+   "vulva red",
+   "redness of vulva",
+   "red vulva",
+   "vaginal bleeding",
+   "bleeding from vagina",
+   "bleeding pv",
+   "labia stuck together",
+   "labia joined"
+  ],
+  "extraExam": ["general", "vulva", "abdomen", "breasts", "skin", "mouth-ears", "growth"],
+  "dropExam": ["speculum", "bimanual"],
+  "siteLabels": {
+   "blood": "Blood-stained, or bleeds",
+   "pain": "Belly pain or fever",
+   "lump": "A lump, sores, or stuck together"
+  },
+  "siteDdx": {
+   "itchy": [
+    {"id": "vaginitis", "weight": 3.0},
+    {"id": "worms", "weight": 2.2},
+    {"id": "thrush", "weight": 1.0},
+    {"id": "eczema", "weight": 0.7},
+    {"id": "scabies", "weight": 0.8},
+    {"id": "lichen-sclerosus", "weight": 0.8},
+    {"id": "strep-vulva", "weight": 0.6},
+    {"id": "diabetes", "weight": 0.4},
+    {"id": "sexual-assault", "weight": 0.4}
+   ],
+   "smell": [
+    {"id": "forgotten-tampon", "weight": 3.0},
+    {"id": "vaginitis", "weight": 1.8},
+    {"id": "strep-vulva", "weight": 1.2},
+    {"id": "sexual-assault", "weight": 0.9},
+    {"id": "uti", "weight": 0.7},
+    {"id": "worms", "weight": 0.6}
+   ],
+   "yellow": [
+    {"id": "strep-vulva", "weight": 2.4},
+    {"id": "vaginitis", "weight": 2.1},
+    {"id": "forgotten-tampon", "weight": 1.6},
+    {"id": "sexual-assault", "weight": 1.1},
+    {"id": "worms", "weight": 0.7}
+   ],
+   "blood": [
+    {"id": "forgotten-tampon", "weight": 2.3},
+    {"id": "straddle-injury", "weight": 1.5},
+    {"id": "sexual-assault", "weight": 1.4},
+    {"id": "early-puberty", "weight": 1.3},
+    {"id": "urethral-prolapse", "weight": 1.2},
+    {"id": "strep-vulva", "weight": 1.1},
+    {"id": "lichen-sclerosus", "weight": 0.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "bleeding-rash", "weight": 0.5},
+    {"id": "uti", "weight": 0.5}
+   ],
+   "watery": [
+    {"id": "vaginitis", "weight": 2.0},
+    {"id": "normal-discharge", "weight": 1.6},
+    {"id": "uti", "weight": 1.0},
+    {"id": "joined-labia", "weight": 0.7}
+   ],
+   "pain": [
+    {"id": "uti", "weight": 2.6},
+    {"id": "vaginitis", "weight": 1.4},
+    {"id": "strep-vulva", "weight": 1.0},
+    {"id": "forgotten-tampon", "weight": 0.8},
+    {"id": "sexual-assault", "weight": 0.8},
+    {"id": "diabetes", "weight": 0.6}
+   ],
+   "lump": [
+    {"id": "joined-labia", "weight": 1.6},
+    {"id": "genital-warts", "weight": 1.5},
+    {"id": "urethral-prolapse", "weight": 1.5},
+    {"id": "genital-ulcer", "weight": 1.4},
+    {"id": "sexual-assault", "weight": 1.0},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "lichen-sclerosus", "weight": 0.7},
+    {"id": "straddle-injury", "weight": 0.7}
+   ],
+   "clear": [
+    {"id": "normal-discharge", "weight": 2.2},
+    {"id": "vaginitis", "weight": 2.0},
+    {"id": "early-puberty", "weight": 0.7},
+    {"id": "worms", "weight": 0.5}
+   ],
+   "sore": [
+    {"id": "vaginitis", "weight": 3.0},
+    {"id": "uti", "weight": 1.5},
+    {"id": "strep-vulva", "weight": 1.2},
+    {"id": "lichen-sclerosus", "weight": 0.8},
+    {"id": "worms", "weight": 0.8},
+    {"id": "sexual-assault", "weight": 0.6},
+    {"id": "genital-ulcer", "weight": 0.5}
+   ],
+   "wart": [
+    {"id": "genital-warts", "weight": 3.0},
+    {"id": "sexual-assault", "weight": 1.6},
+    {"id": "genital-ulcer", "weight": 0.5}
+   ],
+   "down": [
+    {"id": "urethral-prolapse", "weight": 2.4},
+    {"id": "joined-labia", "weight": 0.8},
+    {"id": "vaginitis", "weight": 1.0},
+    {"id": "genital-warts", "weight": 0.8},
+    {"id": "sexual-assault", "weight": 0.6}
+   ],
+   "menopause": [
+    {"id": "vaginitis", "weight": 2.4},
+    {"id": "worms", "weight": 1.4}
+   ],
+   "birth": [
+    {"id": "sexual-assault", "weight": 2.4},
+    {"id": "vaginitis", "weight": 1.4}
+   ],
+   "urine-leak": [
+    {"id": "uti", "weight": 1.8},
+    {"id": "joined-labia", "weight": 1.4},
+    {"id": "vaginitis", "weight": 1.4},
+    {"id": "sexual-assault", "weight": 0.6}
+   ],
+   "object": [
+    {"id": "forgotten-tampon", "weight": 3.6},
+    {"id": "sexual-assault", "weight": 0.9},
+    {"id": "vaginitis", "weight": 0.8}
+   ],
+   "assault": [
+    {"id": "sexual-assault", "weight": 4.0},
+    {"id": "straddle-injury", "weight": 0.8},
+    {"id": "genital-ulcer", "weight": 0.6}
+   ],
+   "itchy-smell": [
+    {"id": "vaginitis", "weight": 2.6},
+    {"id": "forgotten-tampon", "weight": 2.0},
+    {"id": "worms", "weight": 1.6},
+    {"id": "strep-vulva", "weight": 1.1},
+    {"id": "sexual-assault", "weight": 0.6}
+   ],
+   "itchy-yellow": [
+    {"id": "vaginitis", "weight": 2.6},
+    {"id": "strep-vulva", "weight": 2.0},
+    {"id": "worms", "weight": 1.6},
+    {"id": "forgotten-tampon", "weight": 1.0},
+    {"id": "sexual-assault", "weight": 0.7}
+   ],
+   "smell-yellow": [
+    {"id": "forgotten-tampon", "weight": 2.6},
+    {"id": "strep-vulva", "weight": 2.2},
+    {"id": "vaginitis", "weight": 1.8},
+    {"id": "sexual-assault", "weight": 1.0}
    ]
   }
  }

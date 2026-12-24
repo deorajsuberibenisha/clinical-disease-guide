@@ -211,7 +211,9 @@ OPD_DATA.add("infantDdx", {
    "joint-pain": 1.4,
    "chest-pain": 1.0,
    "breathlessness": 1.7,
-   "dizziness": 1.6
+   "dizziness": 1.6,
+   "rash-itch": 0.9,
+   "vaginal-discharge": 0.8
   }
  },
  "volvulus": {
@@ -1051,7 +1053,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "At this age a urine infection is treated as sepsis: injections, and refer.",
-  "weights": {"abdominal-pain": 1, "fever": 2, "diarrhoea-vomiting": 0.8, "urine-symptoms": 1.8},
+  "weights": {"abdominal-pain": 1, "fever": 2, "diarrhoea-vomiting": 0.8, "urine-symptoms": 1.8, "vaginal-discharge": 0.5},
   "page": "uti-child"
  },
  "milk-allergy": {
@@ -1104,7 +1106,9 @@ OPD_DATA.add("infantDdx", {
    "back-pain": 0.5,
    "joint-pain": 1.0,
    "chest-pain": 0.5,
-   "dizziness": 0.6
+   "dizziness": 0.6,
+   "rash-itch": 0.4,
+   "vaginal-discharge": 0.3
   }
  },
  "meningitis-encephalitis": {
@@ -1295,7 +1299,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["imnci2025", "guide"]
    }
   ],
-  "weights": {"fever": 1.4, "back-pain": 0.8}
+  "weights": {"fever": 1.4, "back-pain": 0.8, "rash-itch": 1.6}
  },
  "viral-uri-bronchitis": {
   "name": "Cold (blocked nose)",
@@ -2441,7 +2445,7 @@ OPD_DATA.add("infantDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer today: 10 days of injections through a vein; test and treat the parents.",
-  "weights": {"joint-pain": 0.4}
+  "weights": {"joint-pain": 0.4, "rash-itch": 0.4}
  },
  "newborn-breast": {
   "page": "newborn-examination",
@@ -2992,5 +2996,554 @@ OPD_DATA.add("infantDdx", {
   "treatment": [],
   "noFirstLineVerdict": "Harmless; gone by 3 months. A video helps. Awake, with the eyes moving, or blue: a fit.",
   "weights": {"dizziness": 0.9}
+ },
+ "newborn-rash": {
+  "page": "neonatal-rashes",
+  "name": "Normal newborn rash",
+  "short": "Normal newborn rash",
+  "ask": [
+   "Day 1 to 4: red blotches with a small yellow or white dot, moving about? Normal.",
+   "Tiny white dots on the nose, or pimples on the cheeks from 2 weeks? Normal.",
+   "Feeds well, not hot, not cold, active?"
+  ],
+  "tests": [],
+  "exam": ["general", "rash", "mouth-genitals"],
+  "look": [
+   {"sys": "skin", "text": "Blotches come and go; no group of blisters; feeds well"}
+  ],
+  "often": "the baby is well and feeds",
+  "avoid": "Oil, powder, squeezing, antibiotics",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Goes by itself: blotches in days, pimples by 3 months. Nothing to put on it.",
+  "weights": {"rash-itch": 2.6}
+ },
+ "nappy-rash": {
+  "look": [
+   {"sys": "skin", "text": "Folds, scalp, mouth"}
+  ],
+  "ask": [
+   "Red where the nappy touches, folds clear? Irritation.",
+   "Folds red, small spots at the edge, white mouth? Yeast.",
+   "Blisters, pus or peeling? Not a simple nappy rash."
+  ],
+  "avoid": "Powder, plastic pants, wipes, any steroid",
+  "sources": ["stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ZINC OXIDE",
+    "formulation": "Zinc oxide powder 99.9% w/w (450g) packet",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "A thick layer of zinc cream at every nappy change", "calc": null},
+    "note": "Made up by the pharmacy; soft paraffin does the same.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "MICONAZOLE",
+    "formulation": "Miconazole 2% cream (15g) tube",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "Yeast (folds red, small spots at the edge): twice a day for 7 days", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "weights": {"rash-itch": 1.9},
+  "page": "nappy-rash"
+ },
+ "seborrhoeic-dermatitis": {
+  "avoid": "Picking the scale off; salicylic acid; steroid creams",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "WHITE SOFT PARAFFIN",
+    "formulation": "White soft paraffin (1kg) jar",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "On the scale for an hour, then brush softly and wash with a mild shampoo", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "weights": {"rash-itch": 1.4},
+  "page": "seb-napkin-dermatitis"
+ },
+ "prickly-heat": {
+  "ask": ["Wrapped in many layers, heater, summer?", "Tiny clear or red bumps on the neck, back, forehead?"],
+  "avoid": "Oil, powder and tight wrapping",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "One layer less, cool room, cotton. Gone in days.",
+  "weights": {"rash-itch": 1.5},
+  "page": "miliaria"
+ },
+ "birthmark": {
+  "ask": [
+   "Blue-grey over the back and buttocks: normal in most babies here. Write it in the MCH book.",
+   "Pink on the eyelids or nape: fades.",
+   "Red, growing week by week: strawberry mark. Near the eye, lip, beard area or lower back? Refer now.",
+   "Dark red on the forehead or eyelid, flat? Eye and brain check.",
+   "Tuft, dimple or mark on the lower spine? Scan."
+  ],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Blue-grey and pink marks: leave them. Strawberry mark in a danger place, a dark red mark by the eye, or a big dark mole: refer.",
+  "weights": {"rash-itch": 1.4},
+  "page": "infantile-haemangioma"
+ },
+ "newborn-herpes": {
+  "page": "neonatal-rashes",
+  "name": "Herpes in a newborn",
+  "short": "Newborn herpes",
+  "ask": [
+   "Small blisters or raw spots in a group, scalp, mouth or eyes, day 5 to 21?",
+   "Mother with sores, or someone with a cold sore who kissed the baby?",
+   "Fits, feeds less, sleepy, fever? Most have no known contact."
+  ],
+  "tests": [
+   {"test": "lft", "supports": "", "against": ""},
+   {"test": "csf", "supports": "", "against": ""},
+   {"test": "blood-culture", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "rash", "eyes", "mouth-genitals", "cns", "fontanelle"],
+  "finds": [
+   ["vesicles-group", 3],
+   ["raw", 2],
+   ["drowsy", 2]
+  ],
+  "act": {
+   "text": "Blisters in a baby under 2 months: herpes until shown otherwise. Aciclovir and antibiotics through a vein, refer today",
+   "words": [
+    "blisters",
+    "blister",
+    "vesicles",
+    "fluid filled",
+    "water filled",
+    "punched out sores",
+    "herpes",
+    "cold sore"
+   ]
+  },
+  "avoid": "Waiting for a test",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ACYCLOVIR",
+    "formulation": "Acyclovir 500mg lyophilised powder for injection vial",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "20 mg/kg IV over 1 hour, every 8 hours",
+     "calc": {"mgPerKg": 20, "maxMg": 120, "per": "dose", "roundTo": 5}
+    },
+    "note": "At the first suspicion of herpes. First dose, then refer: 14 to 21 days in hospital.",
+    "link": "#/drug/aciclovir",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["cdc-sti2021"]
+   },
+   {
+    "child": true,
+    "formulary": "AMPICILLIN",
+    "formulation": "Ampicillin 500mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "severe",
+    "dose": {
+     "text": "50 mg/kg IM or IV: twice a day in the first week of life, 3 times a day after it",
+     "calc": {"mgPerKg": 50, "maxMg": 300, "per": "dose", "roundTo": 5, "perMl": 200}
+    },
+    "note": "First dose now, then refer. 500 mg in 2.1 mL of sterile water makes 2.5 mL.",
+    "link": "#/drug/ampicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "NEMF: CrCl 10 to 50, every 6 to 12 hours; under 10, every 12 to 24 hours."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "GENTAMICIN",
+    "formulation": "Gentamicin 40mg/mL injection (2mL) vial",
+    "classes": ["aminoglycoside"],
+    "role": "severe",
+    "dose": {
+     "text": "4 mg/kg IM or IV once a day",
+     "calc": {"mgPerKg": 4, "maxMg": 30, "per": "day", "roundTo": 1, "perMl": 40}
+    },
+    "note": "First dose now, then refer. IMNCI 2025; the hospital may use 5 mg/kg, or 7.5 mg/kg after the first week.",
+    "link": "#/drug/gentamicin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
+     }
+    ],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Admit and refer; treat before any result. Cover the sores, eyes checked.",
+  "weights": {"rash-itch": 0.6}
+ },
+ "scalded-skin": {
+  "act": {
+   "text": "Red, sore skin that peels: staph scalded skin. Antibiotic through a vein, warmth, fluids, refer now",
+   "words": [
+    "skin peeling",
+    "peeling skin",
+    "skin coming off",
+    "like a burn",
+    "like burn",
+    "scalded",
+    "raw skin",
+    "large blisters",
+    "scalded skin",
+    "peeling in sheets"
+   ],
+   "unless": ["hands and feet", "post dates", "born late", "palms", "soles", "dry"]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "50 mg/kg IV: 12-hourly in the first week of life, 8-hourly after it",
+     "calc": {"mgPerKg": 50, "maxMg": 300, "per": "dose", "roundTo": 5}
+    },
+    "note": "First dose, then refer.",
+    "link": "#/drug/cloxacillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+     }
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "GENTAMICIN",
+    "formulation": "Gentamicin 40mg/mL injection (2mL) vial",
+    "classes": ["aminoglycoside"],
+    "role": "first-line",
+    "dose": {
+     "text": "4 mg/kg IM or IV once a day",
+     "calc": {"mgPerKg": 4, "maxMg": 30, "per": "day", "roundTo": 1, "perMl": 40}
+    },
+    "note": "First dose now, then refer. IMNCI 2025; the hospital may use 5 mg/kg, or 7.5 mg/kg after the first week.",
+    "link": "#/drug/gentamicin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
+     }
+    ],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"rash-itch": 0.5},
+  "page": "ssti-child"
+ },
+ "newborn-bleeding": {
+  "page": "neonatal-thrombocytopenia",
+  "name": "Bleeding spots in a newborn",
+  "short": "Bleeding spots",
+  "ask": [
+   "Vitamin K given at birth?",
+   "Only on the face after a hard birth, well? Often from pressure.",
+   "Bleeding from the cord, gut or nose?",
+   "Mother with low platelets, lupus, or fever and rash in pregnancy?",
+   "Ill? Infection first."
+  ],
+  "tests": [
+   {"test": "cbc", "supports": "Platelets", "against": ""},
+   {"test": "inr", "supports": "Long: no vitamin K", "against": ""},
+   {"test": "blood-culture", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "rash", "abdomen", "fontanelle"],
+  "finds": [
+   ["no-fade", 3],
+   ["petechiae", 3],
+   ["bruises", 2]
+  ],
+  "act": {
+   "text": "Purple spots or bruises in a baby under 2 months: serious infection, low platelets, no vitamin K, or an injury. Vitamin K and first antibiotics, blood count, refer now",
+   "words": [
+    "purple spots",
+    "purple rash",
+    "purpura",
+    "bruises",
+    "bruise",
+    "bruising",
+    "petechiae",
+    "do not fade",
+    "does not fade",
+    "not fading",
+    "non blanching",
+    "do not blanch",
+    "does not blanch",
+    "cord bleeding",
+    "bleeding from cord",
+    "bleeding from navel",
+    "blue spots purple"
+   ]
+  },
+  "avoid": "Injections into a muscle once bleeding has begun (vitamin K then goes into a vein)",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PHYTOMENADIONE (Vit K)",
+    "formulation": "Phytomenadione (Vit. K) 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "1 mg once (born early: 0.4 mg/kg, at most 1 mg); slowly into a vein if already bleeding",
+     "calc": null
+    },
+    "note": "This ampoule holds 10 mg in 1 mL: 1 mg is only 0.1 mL.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "AMPICILLIN",
+    "formulation": "Ampicillin 500mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "severe",
+    "dose": {
+     "text": "50 mg/kg IM or IV: twice a day in the first week of life, 3 times a day after it",
+     "calc": {"mgPerKg": 50, "maxMg": 300, "per": "dose", "roundTo": 5, "perMl": 200}
+    },
+    "note": "First dose now, then refer. 500 mg in 2.1 mL of sterile water makes 2.5 mL.",
+    "link": "#/drug/ampicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "NEMF: CrCl 10 to 50, every 6 to 12 hours; under 10, every 12 to 24 hours."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "GENTAMICIN",
+    "formulation": "Gentamicin 40mg/mL injection (2mL) vial",
+    "classes": ["aminoglycoside"],
+    "role": "severe",
+    "dose": {
+     "text": "4 mg/kg IM or IV once a day",
+     "calc": {"mgPerKg": 4, "maxMg": 30, "per": "day", "roundTo": 1, "perMl": 40}
+    },
+    "note": "First dose now, then refer. IMNCI 2025; the hospital may use 5 mg/kg, or 7.5 mg/kg after the first week.",
+    "link": "#/drug/gentamicin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
+     }
+    ],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"rash-itch": 0.6, "vaginal-discharge": 0.5}
+ },
+ "scabies": {
+  "ask": ["Others at home itch at night?", "Bumps on palms, soles, face, belly; cries, feeds badly?"],
+  "avoid": "Permethrin under 2 months; steroid creams",
+  "sources": ["stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "SULPHUR (precipitated/sublime)",
+    "formulation": "Sulphur sublime 99.9% w/w powder (450g) packet",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "6% ointment, whole body with scalp and face once a day for 3 days; again after 1 week",
+     "calc": null
+    },
+    "note": "Made up by the pharmacy. Permethrin only from 2 months. The whole family is treated the same night.",
+    "link": "#/drug/sulphur_oint",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024"]
+   }
+  ],
+  "weights": {"rash-itch": 0.6},
+  "page": "scabies-adult"
+ },
+ "eczema": {
+  "ask": [
+   "Dry, red cheeks and scalp, itch from the second month?",
+   "Eczema or asthma in the family?",
+   "Wet, crusted, or fever? Infected."
+  ],
+  "avoid": "Steroid creams stronger than 1% hydrocortisone; soap",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "WHITE SOFT PARAFFIN",
+    "formulation": "White soft paraffin (1kg) jar",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "All over 2 to 3 times a day, and within 3 minutes after a short lukewarm bath", "calc": null},
+    "note": "Every day, also when the skin is clear. Little or no soap.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "weights": {"rash-itch": 0.5},
+  "page": "eczema"
+ },
+ "chickenpox": {
+  "ask": [
+   "Mother with chickenpox from 5 days before to 2 days after the birth? The dangerous window.",
+   "Someone at home with it now?"
+  ],
+  "act": {
+   "text": "Chickenpox in a newborn, or a mother with it round the birth: refer today for treatment through a vein",
+   "words": ["mother chickenpox", "mother has chickenpox", "mother had chickenpox", "chickenpox"]
+  },
+  "avoid": "Aspirin",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ACYCLOVIR",
+    "formulation": "Acyclovir 500mg lyophilised powder for injection vial",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "10 mg/kg IV over 1 hour, every 8 hours",
+     "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5}
+    },
+    "note": "First dose, then refer.",
+    "link": "#/drug/aciclovir",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Refer today, keep apart from other babies. Breast milk goes on.",
+  "weights": {"rash-itch": 0.3},
+  "page": "chickenpox-child"
+ },
+ "normal-discharge": {
+  "name": "Normal newborn discharge or small bleed",
+  "short": "Normal in a newborn",
+  "ask": [
+   "White mucus, or a few drops of blood, in the first 2 weeks?",
+   "Vitamin K given? No bleeding elsewhere?",
+   "Feeds well?"
+  ],
+  "tests": [],
+  "exam": ["general", "breasts", "vulva"],
+  "finds": [
+   ["healthy", 2]
+  ],
+  "look": [
+   {"sys": "repro", "text": "White mucus, swollen labia; no redness, no lump"}
+  ],
+  "often": "the baby is well",
+  "avoid": "Cleaning inside; powder; antibiotics",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "From the mother's hormones. Gone within 2 weeks. Wipe the outside from front to back with water.",
+  "weights": {"vaginal-discharge": 2.8},
+  "page": "vulvovaginitis-child"
+ },
+ "vaginitis": {
+  "name": "Sore vulva from the nappy or yeast",
+  "short": "Sore vulva",
+  "ask": ["Red under the nappy, folds too?", "How often is it changed?"],
+  "tests": [],
+  "exam": ["general", "vulva", "rash"],
+  "avoid": "Soap, wipes, powder",
+  "sources": ["stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ZINC OXIDE",
+    "formulation": "Zinc oxide powder 99.9% w/w (450g) packet",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "A thick layer of zinc cream at every nappy change", "calc": null},
+    "note": "Made up by the pharmacy; soft paraffin does the same.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "MICONAZOLE",
+    "formulation": "Miconazole 2% cream (15g) tube",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "Yeast (folds red, small spots at the edge): twice a day for 7 days", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "weights": {"vaginal-discharge": 0.6},
+  "page": "vulvovaginitis-child"
+ },
+ "blocked-vagina": {
+  "page": "newborn-examination",
+  "name": "Closed hymen with mucus behind it",
+  "short": "Closed hymen",
+  "ask": ["A bulging pale membrane when she cries?", "Swollen belly, passes little urine?"],
+  "tests": [
+   {"test": "ultrasound-abdomen", "supports": "Fluid behind it", "against": ""}
+  ],
+  "exam": ["general", "vulva", "abdomen"],
+  "look": [
+   {"sys": "repro", "text": "Bulging membrane at the opening"}
+  ],
+  "avoid": "Cutting it here",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer: today if she passes little urine or the belly is swollen.",
+  "weights": {"vaginal-discharge": 0.3}
  }
 });

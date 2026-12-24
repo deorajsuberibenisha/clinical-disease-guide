@@ -5129,5 +5129,1414 @@ OPD_DATA.add("infantPresentations", {
     {"id": "tetanus", "weight": 0.3}
    ]
   }
+ },
+ "rash-itch": {
+  "title": "Rash or skin mark",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "newborn-rash",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Blotches that move about, first days",
+      "keywords": ["red blotches", "blotches", "moving about", "comes and goes", "come and go", "yellow dots", "white dots"]
+     },
+     {
+      "text": "White dots or pimples on the face",
+      "keywords": ["on face", "on the face", "nose", "cheeks", "pimples"]
+     },
+     {
+      "text": "Feeds well",
+      "keywords": ["feeding well", "active", "playful", "well baby"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["blotches", "white dots", "pimples", "comes and goes"],
+      "add": 0.8
+     },
+     {
+      "words": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "peeling",
+       "peels",
+       "skin peeling",
+       "peeling skin",
+       "skin coming off",
+       "like a burn",
+       "like burn",
+       "scalded",
+       "raw skin"
+      ],
+      "add": -1.5
+     }
+    ]
+   },
+   {
+    "id": "nappy-rash",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Under the nappy",
+      "keywords": ["nappy", "diaper", "napkin", "nappy area", "diaper area", "nappy rash", "diaper rash", "buttocks"]
+     },
+     {
+      "text": "Loose stools, white mouth",
+      "keywords": ["loose stools", "white patches in mouth", "white tongue", "thrush"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["nappy", "diaper", "napkin", "nappy area", "diaper area", "nappy rash", "diaper rash"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "prickly-heat",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Wrapped warm, heater, summer",
+      "keywords": ["wrapped", "many clothes", "heater", "bukhari", "hot weather", "sweating"]
+     },
+     {
+      "text": "Tiny bumps on neck and back",
+      "keywords": ["tiny bumps", "tiny", "neck", "back", "forehead"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["wrapped", "hot weather", "sweating", "tiny bumps", "prickly heat"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "seborrhoeic-dermatitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Greasy scale: scalp, brows, folds",
+      "keywords": ["greasy", "yellow scale", "yellow scales", "cradle cap", "scalp", "eyebrows", "folds"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["cradle cap", "greasy", "yellow scale", "yellow scales"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "birthmark",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Since birth, or growing",
+      "keywords": [
+       "since birth",
+       "from birth",
+       "after birth",
+       "not moving arm since birth",
+       "not moving arm from birth",
+       "not moving hand since birth",
+       "not moving hand from birth",
+       "not moving leg since birth",
+       "not moving leg from birth",
+       "not moving limb since birth",
+       "not moving limb from birth",
+       "not moving right arm since birth",
+       "not moving right arm from birth",
+       "not moving left arm since birth",
+       "not moving left arm from birth",
+       "not moving right leg since birth",
+       "not moving right leg from birth",
+       "not moving left leg since birth",
+       "not moving left leg from birth",
+       "not moving one arm since birth",
+       "not moving one arm from birth",
+       "not using arm since birth",
+       "not using arm from birth",
+       "not using hand since birth",
+       "not using hand from birth",
+       "not using leg since birth",
+       "not using leg from birth",
+       "not using limb since birth",
+       "not using limb from birth",
+       "not using right arm since birth",
+       "not using right arm from birth",
+       "not using left arm since birth",
+       "not using left arm from birth",
+       "not using right leg since birth",
+       "not using right leg from birth",
+       "not using left leg since birth",
+       "not using left leg from birth",
+       "not using one arm since birth",
+       "not using one arm from birth",
+       "birthmark",
+       "birth mark",
+       "growing"
+      ]
+     },
+     {
+      "text": "Blue-grey, back or buttocks",
+      "keywords": ["blue patch", "blue patches", "bluish patch", "bluish", "grey patch", "blue marks", "blue mark"]
+     },
+     {
+      "text": "Red, soft",
+      "keywords": ["strawberry", "red lump", "soft red", "red mark"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "birthmark",
+       "birth mark",
+       "blue patch",
+       "blue patches",
+       "bluish patch",
+       "blue marks",
+       "blue mark",
+       "strawberry",
+       "since birth",
+       "from birth",
+       "after birth",
+       "not moving arm since birth",
+       "not moving arm from birth",
+       "not moving hand since birth",
+       "not moving hand from birth",
+       "not moving leg since birth",
+       "not moving leg from birth",
+       "not moving limb since birth",
+       "not moving limb from birth",
+       "not moving right arm since birth",
+       "not moving right arm from birth",
+       "not moving left arm since birth",
+       "not moving left arm from birth",
+       "not moving right leg since birth",
+       "not moving right leg from birth",
+       "not moving left leg since birth",
+       "not moving left leg from birth",
+       "not moving one arm since birth",
+       "not moving one arm from birth",
+       "not using arm since birth",
+       "not using arm from birth",
+       "not using hand since birth",
+       "not using hand from birth",
+       "not using leg since birth",
+       "not using leg from birth",
+       "not using limb since birth",
+       "not using limb from birth",
+       "not using right arm since birth",
+       "not using right arm from birth",
+       "not using left arm since birth",
+       "not using left arm from birth",
+       "not using right leg since birth",
+       "not using right leg from birth",
+       "not using left leg since birth",
+       "not using left leg from birth",
+       "not using one arm since birth",
+       "not using one arm from birth"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "newborn-local-infection",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pus spots",
+      "keywords": ["pus", "pus filled", "pustules", "pus spots", "boils", "yellow crusts"]
+     },
+     {
+      "text": "Red or smelly navel, sticky eyes",
+      "keywords": ["red navel", "navel", "umbilicus", "sticky eyes", "cord"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["pus", "pus filled", "pustules", "pus spots", "boils", "yellow crusts"],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, or stopped",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     },
+     {
+      "text": "Hot, or cold to touch",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch"
+      ]
+     },
+     {
+      "text": "Mottled, sleepy",
+      "keywords": ["mottled", "sleepy", "lethargic", "less active"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "mottled",
+       "cold to touch",
+       "lethargic"
+      ],
+      "add": 1.6
+     },
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "newborn-herpes",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Small blisters in a group, or raw spots",
+      "keywords": ["blisters", "blister", "vesicles", "fluid filled", "water filled", "grouped"]
+     },
+     {
+      "text": "Mother or a visitor with sores",
+      "keywords": ["cold sore", "mother has sores", "genital sores", "herpes"]
+     },
+     {
+      "text": "Sleepy, fits",
+      "keywords": ["sleepy", "fits", "jerking", "lethargic"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["blisters", "blister", "vesicles", "fluid filled", "water filled", "cold sore", "herpes"],
+      "add": 2.8
+     }
+    ]
+   },
+   {
+    "id": "scalded-skin",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Red and peels in sheets",
+      "keywords": [
+       "peeling",
+       "peels",
+       "skin peeling",
+       "peeling skin",
+       "skin coming off",
+       "like a burn",
+       "like burn",
+       "scalded",
+       "raw skin",
+       "large blisters"
+      ]
+     },
+     {
+      "text": "Cries when touched",
+      "keywords": ["cries on touch", "cries when touched", "painful"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["like a burn", "like burn", "scalded", "raw skin", "skin coming off", "large blisters"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "newborn-bleeding",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Spots that do not fade, bruises",
+      "keywords": [
+       "purple spots",
+       "purple rash",
+       "purpura",
+       "bruises",
+       "bruise",
+       "bruising",
+       "petechiae",
+       "do not fade",
+       "does not fade",
+       "not fading",
+       "non blanching",
+       "do not blanch",
+       "does not blanch"
+      ]
+     },
+     {
+      "text": "Bleeds elsewhere, or no vitamin K",
+      "keywords": [
+       "nose bleed",
+       "nosebleed",
+       "bleeding gums",
+       "gum bleeding",
+       "epistaxis",
+       "blood in mouth",
+       "black stool",
+       "blood in stool",
+       "blood in urine",
+       "cord bleeding",
+       "bleeding from cord",
+       "no vitamin k",
+       "vitamin k not given",
+       "home delivery"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "purple spots",
+       "purple rash",
+       "purpura",
+       "bruises",
+       "bruise",
+       "bruising",
+       "petechiae",
+       "do not fade",
+       "does not fade",
+       "not fading",
+       "non blanching",
+       "do not blanch",
+       "does not blanch",
+       "cord bleeding",
+       "bleeding from cord"
+      ],
+      "add": 2.8
+     }
+    ]
+   },
+   {
+    "id": "scabies",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Others at home itch",
+      "keywords": [
+       "family itching",
+       "others itching",
+       "others at home itching",
+       "mother itching",
+       "sister itching",
+       "brother itching",
+       "whole family itching",
+       "hostel",
+       "boarding school"
+      ]
+     },
+     {
+      "text": "Palms and soles",
+      "keywords": ["palms", "soles", "palms and soles"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "family itching",
+       "others itching",
+       "others at home itching",
+       "mother itching",
+       "sister itching",
+       "brother itching",
+       "whole family itching",
+       "hostel",
+       "boarding school"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "eczema",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Dry, red cheeks",
+      "keywords": ["dry", "dry skin", "cheeks", "rough"]
+     },
+     {
+      "text": "Eczema or asthma in the family",
+      "keywords": ["family eczema", "asthma in family", "eczema in family", "mother has eczema", "father has asthma"]
+     }
+    ]
+   },
+   {
+    "id": "congenital-syphilis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Palms and soles peel or blister, snuffles",
+      "keywords": ["palms and soles", "palms", "soles", "blocked nose", "snuffles", "blood stained nose"]
+     },
+     {
+      "text": "Mother's test positive, or not done",
+      "keywords": ["mother syphilis", "vdrl positive", "rpr positive", "no antenatal care", "unbooked"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["mother syphilis", "vdrl positive", "rpr positive", "syphilis"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "chickenpox",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Mother or home with chickenpox",
+      "keywords": ["mother chickenpox", "mother has chickenpox", "mother had chickenpox", "chickenpox", "chickenpox contact"]
+     },
+     {
+      "text": "Blisters",
+      "keywords": ["blisters", "vesicles", "fluid filled"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["mother chickenpox", "mother has chickenpox", "mother had chickenpox", "chickenpox"],
+      "add": 3.6
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A bruise or a burn at this age",
+      "keywords": ["bruise", "bruises", "burn", "burns", "fall", "fell"]
+     },
+     {
+      "text": "No story, or it changes",
+      "keywords": ["story changes", "does not know how"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["bruise", "bruises", "burn", "burns"],
+      "add": 1.4
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "blister",
+    "ddx": "newborn-herpes",
+    "text": "Herpes: small blisters in a group, or any blister with a sick baby"
+   },
+   {
+    "id": "sepsis",
+    "ddx": "newborn-sepsis",
+    "text": "Serious infection: feeds less, hot or cold, mottled, moves less"
+   },
+   {
+    "id": "pus",
+    "ddx": "newborn-local-infection",
+    "text": "Pus spots: more than 10, or a red navel, is a serious infection"
+   },
+   {
+    "id": "bleed",
+    "ddx": "newborn-bleeding",
+    "text": "Bleeding: spots that do not fade, bruises, a bleeding cord"
+   },
+   {"id": "peel", "ddx": "scalded-skin", "text": "Scalded skin: sore, red, comes off in sheets"}
+  ],
+  "course": [
+   {"from": 0, "text": "half of all newborns get red blotches in the first days: normal if the baby feeds well"}
+  ],
+  "do": [
+   {"text": "Undress the baby in a warm room; press the spots with a glass", "lead": true},
+   {"text": "Does it feed as before? Temperature, breaths for a full minute", "lead": true},
+   {"text": "Blisters, pus, purple, or peeling? If none and well: a normal rash", "lead": true},
+   {"text": "Yellow skin too? In the first day, or palms and soles yellow: bilirubin now"},
+   {"text": "Write birthmarks and blue-grey marks in the MCH book"}
+  ],
+  "avoid": "Oils, powders, herbal pastes, and steroid creams",
+  "approach": [
+   {
+    "title": "Peeling at this age",
+    "points": ["Dry peeling of hands and feet in a baby born late is normal", "Red, sore skin that slips off is not"],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: yellow skin (jaundice), milia, sucking blisters, subcutaneous fat necrosis, epidermolysis bullosa (blisters at each touch since birth), lupus of the newborn (ring rash, slow heart), zinc deficiency, and infection in the womb (rubella, CMV).",
+  "moreWords": [
+   "nappy rash",
+   "diaper rash",
+   "birthmark",
+   "birth mark",
+   "blue patches",
+   "blue marks",
+   "blisters on skin",
+   "blisters on body",
+   "purple spots",
+   "bruises",
+   "white dots on face",
+   "pimples on face",
+   "cradle cap",
+   "pus spots",
+   "skin peeling"
+  ],
+  "extraExam": ["general", "rash", "mouth-genitals", "scabies-places", "eyes", "abdomen"],
+  "dropExam": ["skin"],
+  "siteDdx": {
+   "bumps": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "scaly": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "wheals": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "blisters": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "pus": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "spots": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "limb": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "purple": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "pale": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "dark": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "itch-only": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "face": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "bite": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "scalp": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "groin": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "anus": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "sun": [
+    {"id": "newborn-rash", "weight": 2.6},
+    {"id": "nappy-rash", "weight": 1.9},
+    {"id": "prickly-heat", "weight": 1.5},
+    {"id": "seborrhoeic-dermatitis", "weight": 1.4},
+    {"id": "birthmark", "weight": 1.3},
+    {"id": "newborn-local-infection", "weight": 1.5},
+    {"id": "newborn-herpes", "weight": 0.6},
+    {"id": "scalded-skin", "weight": 0.5},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "scabies", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.9},
+    {"id": "eczema", "weight": 0.5},
+    {"id": "congenital-syphilis", "weight": 0.4},
+    {"id": "chickenpox", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.4}
+   ]
+  }
+ },
+ "vaginal-discharge": {
+  "title": "Vaginal discharge or bleeding in a baby girl",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "normal-discharge",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "White mucus, or a few drops of blood",
+      "keywords": ["white", "mucus", "few drops", "drops of blood", "spotting", "pink", "small amount"]
+     },
+     {
+      "text": "Feeds well",
+      "keywords": ["feeding well", "active", "well baby"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "pus",
+       "foul smelling",
+       "heavy bleeding"
+      ],
+      "add": -2
+     }
+    ]
+   },
+   {
+    "id": "vaginitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Red under the nappy",
+      "keywords": ["nappy", "diaper", "red", "redness", "rash"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["nappy", "diaper", "redness", "rash"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "newborn-bleeding",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bleeds elsewhere, or much",
+      "keywords": [
+       "cord bleeding",
+       "bleeding from cord",
+       "heavy bleeding",
+       "bruises",
+       "nose bleed",
+       "blood in stool",
+       "vomiting blood"
+      ]
+     },
+     {
+      "text": "No vitamin K",
+      "keywords": ["no vitamin k", "vitamin k not given", "home delivery"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["cord bleeding", "bleeding from cord", "heavy bleeding", "bruises", "blood in stool", "vomiting blood"],
+      "add": 2.8
+     }
+    ]
+   },
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, hot or cold",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch"
+      ]
+     },
+     {
+      "text": "Pus, foul smell",
+      "keywords": ["pus", "foul smelling", "foul"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "uti",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever, cries on passing urine",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cries while passing urine",
+       "cries on passing urine",
+       "foul smelling urine"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["cries while passing urine", "cries on passing urine", "foul smelling urine"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "blocked-vagina",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bulging membrane or lump",
+      "keywords": ["bulging", "lump", "swelling", "mass", "membrane"]
+     },
+     {
+      "text": "Little urine, swollen belly",
+      "keywords": ["less urine", "not passing urine", "swollen abdomen", "abdominal distension"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["bulging", "lump", "mass", "membrane"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bruise or tear",
+      "keywords": ["bruise", "bruises", "tear", "injury"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["tear", "injury", "bruise", "bruises"],
+      "add": 1.8
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "bleed",
+    "ddx": "newborn-bleeding",
+    "text": "Bleeding: much, or elsewhere too, or no vitamin K at birth"
+   },
+   {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, pus"},
+   {"id": "harm", "ddx": "injury-abuse", "text": "Harm: a tear or a bruise"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "text": "mucus or a few drops of blood in the first 2 weeks come from the mother's hormones: normal"
+   }
+  ],
+  "do": [
+   {"text": "Look at the outside only; press nothing", "lead": true},
+   {"text": "Feeds, temperature, bruises, cord", "lead": true},
+   {"text": "Vitamin K given? See the MCH book", "lead": true}
+  ],
+  "avoid": "Cleaning or looking inside",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "Swollen labia, white mucus and swollen breasts go together: all normal",
+     "Bleeding after 2 weeks, or pus, is not normal"
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: genitals that do not look clearly like a girl's or a boy's (salt loss can kill in week 2: refer today), an ectopic ureter, chlamydia or gonorrhoea from the birth, and a tag of the hymen (normal).",
+  "moreWords": ["vaginal bleeding", "bleeding from vagina", "bleeding pv", "blood in nappy", "blood in diaper"],
+  "extraExam": ["general", "vulva", "breasts", "abdomen", "skin"],
+  "dropExam": ["speculum", "bimanual"],
+  "siteDdx": {
+   "itchy": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "smell": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "yellow": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "blood": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "watery": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "pain": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "lump": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "clear": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "sore": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "down": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "wart": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "menopause": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "birth": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "urine-leak": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "object": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "assault": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "itchy-smell": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "itchy-yellow": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ],
+   "smell-yellow": [
+    {"id": "normal-discharge", "weight": 2.8},
+    {"id": "vaginitis", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.6},
+    {"id": "newborn-sepsis", "weight": 0.8},
+    {"id": "uti", "weight": 0.6},
+    {"id": "blocked-vagina", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.3}
+   ]
+  }
  }
 });

@@ -578,7 +578,14 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"abdominal-pain": 2.2, "cough": 0.2, "diarrhoea-vomiting": 0.5, "urine-symptoms": 0.5},
+  "weights": {
+   "abdominal-pain": 2.2,
+   "cough": 0.2,
+   "diarrhoea-vomiting": 0.5,
+   "urine-symptoms": 0.5,
+   "rash-itch": 0.5,
+   "vaginal-discharge": 1.8
+  },
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "appendicitis": {
@@ -1678,7 +1685,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["stg2024", "guide"]
    }
   ],
-  "weights": {"abdominal-pain": 1.2, "diarrhoea-vomiting": 0.3, "urine-symptoms": 0.3, "joint-pain": 0.7},
+  "weights": {"abdominal-pain": 1.2, "diarrhoea-vomiting": 0.3, "urine-symptoms": 0.3, "joint-pain": 0.7, "rash-itch": 0.8},
   "sources": ["guide"]
  },
  "strep-pharyngitis": {
@@ -2028,7 +2035,7 @@ OPD_DATA.add("childDdx", {
   "avoid": "Paracetamol above the dose, and herbal medicines",
   "noFirstLineVerdict": "No medicine cures it. Fluids, food as wanted, rest; keep from school until 7 days after the yellow began (STG 2024). Refer if drowsy, bleeding or vomiting everything.",
   "short": "Viral hepatitis",
-  "weights": {"abdominal-pain": 1.2, "fever": 0.7, "diarrhoea-vomiting": 0.5, "urine-symptoms": 0.4},
+  "weights": {"abdominal-pain": 1.2, "fever": 0.7, "diarrhoea-vomiting": 0.5, "urine-symptoms": 0.4, "rash-itch": 0.3},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "gastritis-ulcer": {
@@ -2355,7 +2362,13 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.9, "fever": 2, "diarrhoea-vomiting": 0.9, "urine-symptoms": 3.0}
+  "weights": {
+   "abdominal-pain": 1.9,
+   "fever": 2,
+   "diarrhoea-vomiting": 0.9,
+   "urine-symptoms": 3.0,
+   "vaginal-discharge": 1.0
+  }
  },
  "pyelonephritis": {
   "page": "uti-child",
@@ -5826,7 +5839,8 @@ OPD_DATA.add("childDdx", {
    "back-pain": 0.5,
    "joint-pain": 0.6,
    "chest-pain": 0.3,
-   "dizziness": 0.3
+   "dizziness": 0.3,
+   "rash-itch": 0.4
   }
  },
  "infant-colic": {
@@ -6070,7 +6084,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 1.3}
+  "weights": {"fever": 1.3, "rash-itch": 2.1}
  },
  "hfmd": {
   "page": "hfmd-child",
@@ -6151,7 +6165,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"fever": 1.1, "sore-throat": 1}
+  "weights": {"fever": 1.1, "sore-throat": 1, "rash-itch": 1.4}
  },
  "chickenpox": {
   "page": "chickenpox-child",
@@ -6223,7 +6237,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025", "guide"]
    }
   ],
-  "weights": {"fever": 1.1}
+  "weights": {"fever": 1.1, "rash-itch": 1.7}
  },
  "measles-rubella": {
   "page": "measles-child",
@@ -6366,7 +6380,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"fever": 1.2, "cough": 0.4, "sore-throat": 0.4}
+  "weights": {"fever": 1.2, "cough": 0.4, "sore-throat": 0.4, "rash-itch": 1.1}
  },
  "dengue": {
   "page": "dengue-child",
@@ -6542,7 +6556,8 @@ OPD_DATA.add("childDdx", {
    "diarrhoea-vomiting": 0.4,
    "back-pain": 0.4,
    "joint-pain": 0.4,
-   "dizziness": 0.4
+   "dizziness": 0.4,
+   "rash-itch": 0.5
   }
  },
  "scrub-typhus": {
@@ -6680,7 +6695,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 1.9, "headache": 0.5, "joint-pain": 0.2}
+  "weights": {"fever": 1.9, "headache": 0.5, "joint-pain": 0.2, "rash-itch": 0.6}
  },
  "malaria": {
   "page": "malaria-child",
@@ -7174,7 +7189,14 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 1.8, "headache": 1.8, "diarrhoea-vomiting": 0.7, "back-pain": 0.4, "dizziness": 0.5}
+  "weights": {
+   "fever": 1.8,
+   "headache": 1.8,
+   "diarrhoea-vomiting": 0.7,
+   "back-pain": 0.4,
+   "dizziness": 0.5,
+   "rash-itch": 0.6
+  }
  },
  "sepsis": {
   "page": "sepsis-child",
@@ -7380,7 +7402,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"fever": 1.7, "joint-pain": 0.3, "breathlessness": 0.8}
+  "weights": {"fever": 1.7, "joint-pain": 0.3, "breathlessness": 0.8, "rash-itch": 0.5}
  },
  "febrile-convulsion": {
   "page": "febsz-child",
@@ -7564,7 +7586,7 @@ OPD_DATA.add("childDdx", {
   },
   "sources": ["guide"],
   "noFirstLineVerdict": "Refer to the national hospital: the treatment is immunoglobulin through a vein, best before day 10 of the fever.",
-  "weights": {"fever": 0.7, "sore-throat": 0.3, "joint-pain": 0.2, "chest-pain": 0.1}
+  "weights": {"fever": 0.7, "sore-throat": 0.3, "joint-pain": 0.2, "chest-pain": 0.1, "rash-itch": 0.6}
  },
  "septic-arthritis": {
   "page": "bonejoint-child",
@@ -7864,7 +7886,7 @@ OPD_DATA.add("childDdx", {
   "avoid": "Steroids before the diagnosis; injections into the muscle",
   "sources": ["guide"],
   "noFirstLineVerdict": "Refer to the national hospital. No steroid before the diagnosis: it hides the disease.",
-  "weights": {"fever": 0.6, "back-pain": 0.8, "joint-pain": 0.9}
+  "weights": {"fever": 0.6, "back-pain": 0.8, "joint-pain": 0.9, "rash-itch": 0.5}
  },
  "jia": {
   "page": "jia-child",
@@ -8064,7 +8086,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 0.8, "joint-pain": 0.5}
+  "weights": {"fever": 0.8, "joint-pain": 0.5, "rash-itch": 1.1}
  },
  "mumps": {
   "page": "mumps",
@@ -9451,7 +9473,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"sore-throat": 0.9}
+  "weights": {"sore-throat": 0.9, "rash-itch": 0.8}
  },
  "infectious-mononucleosis": {
   "page": "infectious-mononucleosis",
@@ -9508,7 +9530,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "neml2025"]
    }
   ],
-  "weights": {"sore-throat": 0.5}
+  "weights": {"sore-throat": 0.5, "rash-itch": 0.3}
  },
  "oral-candidiasis": {
   "page": "oral-candidiasis",
@@ -11206,7 +11228,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["stg2024", "neml2025", "guide"]
    }
   ],
-  "weights": {"diarrhoea-vomiting": 0.8}
+  "weights": {"diarrhoea-vomiting": 0.8, "rash-itch": 0.15}
  },
  "vaginitis": {
   "page": "vulvovaginitis-child",
@@ -11239,7 +11261,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Plain water washing, no soap, cotton pants, wipe from front to back, a barrier cream. See again in 2 weeks.",
-  "weights": {"urine-symptoms": 2}
+  "weights": {"urine-symptoms": 2, "rash-itch": 0.3, "vaginal-discharge": 3.0}
  },
  "balanitis": {
   "page": "phimosis-child",
@@ -11306,7 +11328,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Warm salt-water baths and gentle washing 2 to 3 times a day for a week. A tight foreskin without trouble needs only time.",
-  "weights": {"urine-symptoms": 1.4}
+  "weights": {"urine-symptoms": 1.4, "rash-itch": 0.3}
  },
  "bed-wetting": {
   "page": "enuresis-child",
@@ -11576,7 +11598,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer to a hospital with child protection, with the tests done once and well.",
-  "weights": {"urine-symptoms": 0.3}
+  "weights": {"urine-symptoms": 0.3, "rash-itch": 0.2, "vaginal-discharge": 0.3}
  },
  "muscle-spine": {
   "page": "back-pain-child",
@@ -12684,7 +12706,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Urine, blood count, ANA; refer.",
-  "weights": {"joint-pain": 0.2}
+  "weights": {"joint-pain": 0.2, "rash-itch": 0.15}
  },
  "reactive-arthritis": {
   "page": "jia-child",
@@ -13369,7 +13391,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Settles by itself in most children. Near the eye, very ill or HIV: refer today.",
-  "weights": {"chest-pain": 0.3}
+  "weights": {"chest-pain": 0.3, "rash-itch": 0.5}
  },
  "breast-bud": {
   "page": "puberty-disorders",
@@ -13584,7 +13606,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025", "guide"]
    }
   ],
-  "weights": {"breathlessness": 0.9}
+  "weights": {"breathlessness": 0.9, "rash-itch": 0.7}
  },
  "anaemia": {
   "page": "anaemia-child",
@@ -14687,5 +14709,2370 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "weights": {"dizziness": 0.1}
+ },
+ "scabies": {
+  "page": "scabies-adult",
+  "ask": [
+   "Worse at night? Does anyone else at home, school or hostel itch?",
+   "Finger webs, wrists, waist, buttocks, genitals? In a baby also palms, soles, face and scalp.",
+   "Treated before, but not all on the same night?"
+  ],
+  "tests": [],
+  "exam": ["general", "rash", "scabies-places", "nodes"],
+  "finds": [
+   ["burrows", 3],
+   ["burrow", 3],
+   ["infant-soles", 3],
+   ["genital-bumps", 3],
+   ["waist-bumps", 2],
+   ["golden", 1]
+  ],
+  "avoid": "A steroid cream before the mites are killed; treating the child alone",
+  "sources": ["stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PERMETHRIN",
+    "formulation": "Permethrin 5% cream (60g) tube",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "From 2 months: whole body in the evening, also scalp, face, palms, soles and under the nails (not eyes or mouth); wash off next morning; again after 1 week",
+     "calc": null
+    },
+    "note": "Everyone at home the same night, even without itch. Cover small hands with socks. The itch lasts 2 weeks more.",
+    "link": "#/drug/permethrin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 2},
+    "renal": [],
+    "sources": ["stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "SULPHUR (precipitated/sublime)",
+    "formulation": "Sulphur sublime 99.9% w/w powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "10% ointment (6% under 1 year), whole body once a day for 3 days; again after 1 week", "calc": null},
+    "note": "Made up by the pharmacy.",
+    "link": "#/drug/sulphur_oint",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "CETIRIZINE",
+    "formulation": "Cetirizine 10mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "For itch, once daily: 5 mg from 2 to 5 years, 10 mg from 6 years",
+     "calc": {
+      "ageBands": [
+       {"from": 24, "to": 72, "text": "half a tablet"},
+       {"from": 72, "text": "1 tablet"}
+      ]
+     }
+    },
+    "note": "",
+    "link": "#/drug/cetirizine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 2},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "weights": {"rash-itch": 2.6, "vaginal-discharge": 0.4}
+ },
+ "eczema": {
+  "page": "eczema",
+  "name": "Eczema (atopic)",
+  "short": "Eczema",
+  "ask": [
+   "Baby: cheeks and outer arms and legs. Child: elbow and knee folds, neck?",
+   "Dry skin all year, worse in winter, with wool, soap or the bukhari?",
+   "Asthma, or eczema in the family?",
+   "Sleep and school disturbed? Which creams so far?",
+   "Suddenly painful, wet or crusted? Infected."
+  ],
+  "tests": [],
+  "exam": ["general", "rash", "growth"],
+  "finds": [
+   ["flexures", 3],
+   ["thick-dry", 2],
+   ["weepy", 2],
+   ["golden", 1]
+  ],
+  "avoid": "Steroid tablets or injections; a strong cream on the face; cutting out foods without a clear story",
+  "sources": ["stg2024", "neml2025", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "WHITE SOFT PARAFFIN",
+    "formulation": "White soft paraffin (1kg) jar",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "All over 2 to 3 times a day, and within 3 minutes after a short lukewarm bath", "calc": null},
+    "note": "Every day, also when the skin is clear. Little or no soap.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "HYDROCORTISONE",
+    "formulation": "Hydrocortisone 1% cream (15g) tube",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "A thin layer twice a day for 5 to 7 days", "calc": null},
+    "note": "The one steroid cream for the face, the folds and under 1 year.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "BETAMETHASONE DIPROPIONATE",
+    "formulation": "Betamethasone dipropionate 0.05% cream (15g) tube",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "From 1 year, thick patches on the body: a thin layer once a day for 5 to 7 days, then stop",
+     "calc": null
+    },
+    "note": "Not on the face, the folds or under a nappy.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [],
+    "sources": ["neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "POTASSIUM PERMANGANATE",
+    "formulation": "Potassium permanganate crystals (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "Oozing skin: soaks in very pale pink water (1 in 10,000) for 10 minutes, twice a day", "calc": null},
+    "note": "Crystals burn: mix well, keep away from children.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg capsule",
+    "classes": ["penicillin"],
+    "role": "alternative",
+    "dose": {
+     "text": "25 mg/kg by mouth 6-hourly for 7 days, on an empty stomach",
+     "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
+    },
+    "note": "Only when infected: wet, crusted, hot. For 5 to 7 days.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"rash-itch": 2.5, "vaginal-discharge": 0.4}
+ },
+ "bites-stings": {
+  "page": "papular-urticaria",
+  "name": "Insect bites (papular urticaria) or a sting",
+  "short": "Insect bites",
+  "ask": [
+   "Itchy bumps in groups or lines, on arms, legs and waist, new ones each morning? The family may have none.",
+   "Fleas, bedbugs, mosquitoes, animals in the bed?",
+   "A sting: how many? Swollen lips, wheeze, vomiting?",
+   "A thin winding line that moves, after barefoot play? Creeping worm."
+  ],
+  "tests": [],
+  "exam": ["general", "rash", "nodes"],
+  "finds": [
+   ["punctum", 3],
+   ["row-marks", 3],
+   ["wheals", 1],
+   ["golden", 1]
+  ],
+  "act": {
+   "text": "Many stings: the venom can hurt the blood, muscles and kidneys. Drip, urine colour and amount, kidneys and potassium now, admit, again next day",
+   "words": [
+    "many stings",
+    "many bees",
+    "many wasps",
+    "many hornets",
+    "swarm",
+    "10 stings",
+    "11 stings",
+    "12 stings",
+    "13 stings",
+    "14 stings",
+    "15 stings",
+    "16 stings",
+    "17 stings",
+    "18 stings",
+    "19 stings",
+    "20 stings",
+    "21 stings",
+    "22 stings",
+    "23 stings",
+    "24 stings",
+    "25 stings",
+    "26 stings",
+    "27 stings",
+    "28 stings",
+    "29 stings",
+    "30 stings",
+    "31 stings",
+    "32 stings",
+    "33 stings",
+    "34 stings",
+    "35 stings",
+    "36 stings",
+    "37 stings",
+    "38 stings",
+    "39 stings",
+    "40 stings",
+    "41 stings",
+    "42 stings",
+    "43 stings",
+    "44 stings",
+    "45 stings",
+    "46 stings",
+    "47 stings",
+    "48 stings",
+    "49 stings",
+    "50 stings",
+    "51 stings",
+    "52 stings",
+    "53 stings",
+    "54 stings",
+    "55 stings",
+    "56 stings",
+    "57 stings",
+    "58 stings",
+    "59 stings",
+    "60 stings",
+    "61 stings",
+    "62 stings",
+    "63 stings",
+    "64 stings",
+    "65 stings",
+    "66 stings",
+    "67 stings",
+    "68 stings",
+    "69 stings",
+    "70 stings",
+    "71 stings",
+    "72 stings",
+    "73 stings",
+    "74 stings",
+    "75 stings",
+    "76 stings",
+    "77 stings",
+    "78 stings",
+    "79 stings",
+    "80 stings",
+    "81 stings",
+    "82 stings",
+    "83 stings",
+    "84 stings",
+    "85 stings",
+    "86 stings",
+    "87 stings",
+    "88 stings",
+    "89 stings",
+    "90 stings",
+    "91 stings",
+    "92 stings",
+    "93 stings",
+    "94 stings",
+    "95 stings",
+    "96 stings",
+    "97 stings",
+    "98 stings",
+    "99 stings"
+   ]
+  },
+  "avoid": "Scratching: short nails; oil or toothpaste on a sting",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CALAMINE",
+    "formulation": "Calamine powder (450g) packet",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "On the itchy skin 2 to 3 times daily", "calc": null},
+    "note": "",
+    "link": "#/drug/calamine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CETIRIZINE",
+    "formulation": "Cetirizine 10mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "For itch, once daily: 5 mg from 2 to 5 years, 10 mg from 6 years",
+     "calc": {
+      "ageBands": [
+       {"from": 24, "to": 72, "text": "half a tablet"},
+       {"from": 72, "text": "1 tablet"}
+      ]
+     }
+    },
+    "note": "",
+    "link": "#/drug/cetirizine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 2},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "HYDROCORTISONE",
+    "formulation": "Hydrocortisone 1% cream (15g) tube",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "A thin layer twice a day for 5 to 7 days", "calc": null},
+    "note": "The one steroid cream for the face, the folds and under 1 year.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "ALBENDAZOLE",
+    "formulation": "Albendazole 400mg tablet (Flavoured-chewable)",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "Creeping worm in the skin, from 2 years: 400 mg once a day for 3 days",
+     "calc": {
+      "ageBands": [
+       {"from": 24, "text": "1 tablet a day"}
+      ]
+     }
+    },
+    "note": "",
+    "link": "#/drug/albendazole",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 2},
+    "renal": [],
+    "sources": ["guide"]
+   }
+  ],
+  "weights": {"rash-itch": 2.3}
+ },
+ "impetigo": {
+  "page": "ssti-child",
+  "ask": [
+   "Honey-coloured crusts, spreading? Blisters that burst?",
+   "Itch under it? Scabies, eczema, lice or bites first.",
+   "Swollen face or red urine 2 to 3 weeks later? Kidneys."
+  ],
+  "tests": [
+   {"test": "pus-swab", "supports": "If it does not heal", "against": ""},
+   {"test": "urine-re", "supports": "If the face or legs swell", "against": ""}
+  ],
+  "exam": ["general", "rash", "scabies-places", "nodes"],
+  "finds": [
+   ["golden", 3],
+   ["burrow", 1]
+  ],
+  "avoid": "School until 48 hours of treatment, or all dry; shared towels",
+  "sources": ["stg2024", "imnci2025", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "MUPIROCIN",
+    "formulation": "Mupirocin 2% cream (15g) tube",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "A few sores: 2 to 3 times a day for 5 days, after soaking off the crusts", "calc": null},
+    "note": "",
+    "link": "#/drug/mupirocin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg capsule",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "25 mg/kg by mouth 6-hourly for 7 days, on an empty stomach",
+     "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
+    },
+    "note": "Many sores, blisters, or fever. 5 to 7 days. Capsules only.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "CEPHALEXIN",
+    "formulation": "Cefalexin 250mg capsule",
+    "classes": ["cephalosporin"],
+    "role": "alternative",
+    "dose": {
+     "text": "25 mg/kg by mouth 12-hourly for 5 days",
+     "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
+    },
+    "note": "Capsules only: open one into food for a small child.",
+    "link": "#/drug/cefalexin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ERYTHROMYCIN STEARATE",
+    "formulation": "Erythromycin stearate 250mg tablet",
+    "classes": ["macrolide"],
+    "role": "alternative",
+    "dose": {
+     "text": "Penicillin allergy: 10 mg/kg by mouth 4 times daily for 5 days",
+     "calc": {"mgPerKg": 10, "maxMg": 500, "per": "dose", "roundTo": 62.5}
+    },
+    "note": "Tablets of 250 mg only.",
+    "link": "#/drug/erythromycin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "weights": {"rash-itch": 2}
+ },
+ "boil": {
+  "page": "ssti-child",
+  "ask": [
+   "A sore lump, soft in the middle?",
+   "Fever, or redness spreading round it?",
+   "Boils that come back? Look at the family, sugar, HIV."
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Boils that come back", "against": ""},
+   {"test": "pus-swab", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "rash", "nodes"],
+  "avoid": "Squeezing; antibiotics in place of draining",
+  "sources": ["stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg capsule",
+    "classes": ["penicillin"],
+    "role": "alternative",
+    "dose": {
+     "text": "25 mg/kg by mouth 6-hourly for 7 days, on an empty stomach",
+     "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
+    },
+    "note": "After draining: only with spreading redness, fever, the face or hand, or a small baby. 5 days.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Small: hot wet cloths. Soft in the middle: open and drain it with pain relief. No squeezing, above all on the face.",
+  "weights": {"rash-itch": 1.2}
+ },
+ "fungal-skin": {
+  "page": "fungal-skin",
+  "name": "Ringworm (skin or scalp)",
+  "short": "Ringworm",
+  "ask": [
+   "A ring with a scaly edge?",
+   "Scalp: bald, scaly, broken hairs? A wet, sore swelling (kerion)?",
+   "A puppy, kitten or calf with bald patches? Others at school?",
+   "A mixed or steroid cream used?"
+  ],
+  "tests": [
+   {"test": "skin-scraping", "supports": "Before weeks of tablets", "against": ""},
+   {"test": "lft", "supports": "Before griseofulvin", "against": ""}
+  ],
+  "exam": ["general", "rash", "scalp-nails", "nodes"],
+  "finds": [
+   ["ring", 3],
+   ["bald-scaly", 3],
+   ["groin-toes", 2],
+   ["back-neck", 1]
+  ],
+  "avoid": "Steroid or mixed creams; cutting into a kerion; shaving the head or keeping the child from school",
+  "sources": ["stg2024", "neml2025", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "MICONAZOLE",
+    "formulation": "Miconazole 2% cream (15g) tube",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "Twice a day until clear, then 1 week more", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "GRISEOFULVIN",
+    "formulation": "Griseofulvin 250mg tablet",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "Scalp ringworm: 20 mg/kg by mouth once a day with milk or fatty food, for 6 to 8 weeks",
+     "calc": {"mgPerKg": 20, "maxMg": 1000, "per": "day", "roundTo": 62.5}
+    },
+    "note": "From 1 month. Liver test first. A cream alone does not cure the scalp.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 2},
+    "renal": [],
+    "sources": ["stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "GRISEOFULVIN",
+    "formulation": "Griseofulvin 250mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Wide, or a steroid cream was used: 10 mg/kg by mouth once a day with fatty food, for 4 weeks",
+     "calc": {"mgPerKg": 10, "maxMg": 500, "per": "day", "roundTo": 62.5}
+    },
+    "note": "Liver test first.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 2},
+    "renal": [],
+    "sources": ["neml2025", "stg2024"]
+   }
+  ],
+  "weights": {"rash-itch": 1.9}
+ },
+ "nappy-rash": {
+  "page": "nappy-rash",
+  "name": "Nappy rash",
+  "short": "Nappy rash",
+  "ask": [
+   "Red where the nappy touches, folds clear? Irritation.",
+   "Folds red too, small spots at the edge, after antibiotics or loose stools? Yeast.",
+   "How often is it changed, also at night? Plastic pants, wipes, powder?",
+   "Not healing for weeks, with loose stools and poor growth? Zinc, HIV."
+  ],
+  "tests": [],
+  "exam": ["general", "rash", "mouth-ears", "growth"],
+  "finds": [
+   ["napkin", 3],
+   ["weepy", 1]
+  ],
+  "look": [
+   {"sys": "skin", "text": "Folds, scalp, mouth (white patches), growth"}
+  ],
+  "avoid": "Powder, plastic pants, scented wipes, and strong or mixed steroid creams",
+  "sources": ["stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ZINC OXIDE",
+    "formulation": "Zinc oxide powder 99.9% w/w (450g) packet",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "A thick layer of zinc cream at every nappy change", "calc": null},
+    "note": "Made up by the pharmacy; soft paraffin does the same.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "MICONAZOLE",
+    "formulation": "Miconazole 2% cream (15g) tube",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "Yeast (folds red, small spots at the edge): twice a day for 7 days", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "HYDROCORTISONE",
+    "formulation": "Hydrocortisone 1% cream (15g) tube",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "Very sore: a thin layer once or twice a day, for a few days only", "calc": null},
+    "note": "Under the zinc. No stronger steroid here.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"rash-itch": 1.7}
+ },
+ "urticaria": {
+  "page": "urticaria",
+  "ask": [
+   "Each wheal gone within a day, new ones elsewhere?",
+   "A cold or fever this week? The usual cause in children.",
+   "Egg, milk, peanut, fish, a medicine or a sting within 2 hours before?",
+   "Swollen lips, hoarse, wheeze, vomiting, floppy? That is severe allergy."
+  ],
+  "tests": [],
+  "exam": ["general", "rash", "chest", "mouth-genitals"],
+  "finds": [
+   ["wheals", 3],
+   ["hives", 3],
+   ["swollen-lips", 1]
+  ],
+  "avoid": "Blood tests, long lists of forbidden foods, and aspirin or ibuprofen while it lasts",
+  "sources": ["guide", "neml2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CETIRIZINE",
+    "formulation": "Cetirizine 10mg tablet",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "For itch, once daily: 5 mg from 2 to 5 years, 10 mg from 6 years",
+     "calc": {
+      "ageBands": [
+       {"from": 24, "to": 72, "text": "half a tablet"},
+       {"from": 72, "text": "1 tablet"}
+      ]
+     }
+    },
+    "note": "",
+    "link": "#/drug/cetirizine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 2},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CALAMINE",
+    "formulation": "Calamine powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "On the itchy skin 2 to 3 times daily", "calc": null},
+    "note": "",
+    "link": "#/drug/calamine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PREDNISOLONE",
+    "formulation": "Prednisolone 5mg tablet",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "1 mg/kg by mouth once each morning for 3 to 5 days",
+     "calc": {"mgPerKg": 1, "maxMg": 40, "per": "day", "roundTo": 2.5}
+    },
+    "note": "",
+    "link": "#/drug/prednisolone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Goes by itself within days to 6 weeks. Under 2 years: calamine, a cool cloth, light clothes. Stop a suspect medicine. Come back at once for a swollen tongue or hard breathing.",
+  "weights": {"rash-itch": 1.8}
+ },
+ "contact-dermatitis": {
+  "page": "hand-foot-dermatitis",
+  "name": "Skin reaction to touch (contact dermatitis)",
+  "short": "Contact dermatitis",
+  "ask": [
+   "Shape of a shoe, button, earring, elastic, plaster or plant?",
+   "Licks the lips? Red ring round the mouth.",
+   "A new soap, oil, herbal paste or henna?"
+  ],
+  "tests": [],
+  "exam": ["general", "rash"],
+  "finds": [
+   ["shape", 3],
+   ["vesicles-group", 1],
+   ["weepy", 2]
+  ],
+  "sources": ["guide", "neml2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "HYDROCORTISONE",
+    "formulation": "Hydrocortisone 1% cream (15g) tube",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "A thin layer twice a day for 5 to 7 days", "calc": null},
+    "note": "The one steroid cream for the face, the folds and under 1 year.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "BETAMETHASONE DIPROPIONATE",
+    "formulation": "Betamethasone dipropionate 0.05% cream (15g) tube",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 1 year, thick patches on the body: a thin layer once a day for 5 to 7 days, then stop",
+     "calc": null
+    },
+    "note": "Not on the face, the folds or under a nappy.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [],
+    "sources": ["neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "WHITE SOFT PARAFFIN",
+    "formulation": "White soft paraffin (1kg) jar",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "All over 2 to 3 times a day, and within 3 minutes after a short lukewarm bath", "calc": null},
+    "note": "Every day, also when the skin is clear. Little or no soap.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "weights": {"rash-itch": 0.9}
+ },
+ "seborrhoeic-dermatitis": {
+  "page": "seb-napkin-dermatitis",
+  "name": "Cradle cap (seborrhoeic dermatitis)",
+  "short": "Cradle cap",
+  "ask": [
+   "Greasy yellow scale on the scalp, brows, behind the ears, in the folds?",
+   "Not itchy, feeds and sleeps well?"
+  ],
+  "tests": [],
+  "exam": ["general", "rash", "scalp-nails"],
+  "avoid": "Picking the scale off; salicylic acid",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "WHITE SOFT PARAFFIN",
+    "formulation": "White soft paraffin (1kg) jar",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "On the scale for an hour or overnight, then brush softly and wash with a mild shampoo; every day or two",
+     "calc": null
+    },
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "HYDROCORTISONE",
+    "formulation": "Hydrocortisone 1% cream (15g) tube",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "Red, sore folds: a thin layer once a day for 5 days", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"rash-itch": 0.9}
+ },
+ "prickly-heat": {
+  "page": "miliaria",
+  "ask": ["Tiny bumps on the neck, back and folds, in the heat, with fever, or wrapped too warm?"],
+  "tests": [],
+  "exam": ["general", "rash"],
+  "avoid": "Oil, powder and tight wrapping",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CALAMINE",
+    "formulation": "Calamine powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "On the itchy skin 2 to 3 times daily", "calc": null},
+    "note": "",
+    "link": "#/drug/calamine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Take clothes off, cool room, cool bath, cotton. Gone within days.",
+  "weights": {"rash-itch": 1.2}
+ },
+ "molluscum-warts": {
+  "page": "viral-skin",
+  "name": "Molluscum or warts",
+  "short": "Molluscum or warts",
+  "ask": [
+   "Small shiny domes with a dimple, for weeks? Molluscum.",
+   "Rough lumps on hands or soles? Warts.",
+   "Round the anus or genitals? Ask gently about touching."
+  ],
+  "tests": [],
+  "exam": ["general", "rash", "mouth-genitals"],
+  "look": [
+   {"sys": "skin", "text": "Pearly domes with a dimple; rough lumps on fingers, knees, soles"}
+  ],
+  "often": "only the small lumps are found",
+  "avoid": "Cutting, burning or scraping in a small child",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Harmless; both go by themselves, in months to 2 years. Own towel; school and swimming are fine. Near the eye, very many, or HIV: refer.",
+  "weights": {"rash-itch": 1.1}
+ },
+ "lice": {
+  "page": "pediculosis",
+  "name": "Head lice",
+  "short": "Head lice",
+  "ask": [
+   "Itch behind the ears and at the nape?",
+   "A live louse on wet combing? Nits alone do not prove it.",
+   "Sores on the scalp, big glands at the back of the neck?"
+  ],
+  "tests": [],
+  "exam": ["scalp-nails", "nodes", "rash"],
+  "finds": [
+   ["nits", 3],
+   ["back-neck", 1],
+   ["golden", 1]
+  ],
+  "avoid": "Kerosene, insecticide spray",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PERMETHRIN",
+    "formulation": "Permethrin 5% cream (60g) tube",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Head lice, from 2 months: on dry hair and scalp, 10 minutes to overnight, rinse over a basin; again on day 9",
+     "calc": null
+    },
+    "note": "Only for those with live lice.",
+    "link": "#/drug/permethrin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 2},
+    "renal": [],
+    "sources": ["guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Comb wet, soapy hair with a fine comb from the scalp out, every 3 to 4 days for 2 weeks. Check everyone at home; treat those with live lice. No shaving, no missed school.",
+  "weights": {"rash-itch": 1}
+ },
+ "medicine-rash": {
+  "page": "drug-eruptions",
+  "ask": [
+   "Which medicine, begun when? Usually day 4 to 14.",
+   "Fever, sore mouth or eyes, painful skin, swollen face? Dangerous.",
+   "A flat red rash on day 5 of amoxicillin in a well child is often the virus."
+  ],
+  "tests": [
+   {"test": "cbc", "supports": "If ill or the face is swollen: eosinophils", "against": ""},
+   {"test": "lft", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "rash", "mouth-genitals", "nodes", "eyes"],
+  "avoid": "The same medicine again",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CETIRIZINE",
+    "formulation": "Cetirizine 10mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "For itch, once daily: 5 mg from 2 to 5 years, 10 mg from 6 years",
+     "calc": {
+      "ageBands": [
+       {"from": 24, "to": 72, "text": "half a tablet"},
+       {"from": 72, "text": "1 tablet"}
+      ]
+     }
+    },
+    "note": "",
+    "link": "#/drug/cetirizine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 2},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CALAMINE",
+    "formulation": "Calamine powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "On the itchy skin 2 to 3 times daily", "calc": null},
+    "note": "",
+    "link": "#/drug/calamine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Stop the medicine. A flat rash fades in 1 to 2 weeks. Write it on the card, and say whether it was hives or a flat rash.",
+  "weights": {"rash-itch": 1.1}
+ },
+ "severe-medicine-rash": {
+  "page": "sjs-child",
+  "ask": [
+   "Sore mouth, eyes or genitals, with fever?",
+   "Medicine for fits, co-trimoxazole, or a painkiller in the last 8 weeks? Or a cough (Mycoplasma)?",
+   "Skin painful, dusky, or coming off?"
+  ],
+  "act": {
+   "text": "Painful skin, or a sore mouth or eyes, after a medicine: stop every medicine that could have done it, now, and refer today (possible SJS or TEN)",
+   "words": [
+    "stevens johnson",
+    "sjs",
+    "toxic epidermal",
+    "toxic epidermal necrolysis",
+    "dress syndrome",
+    "peels when rubbed",
+    "skin sloughing"
+   ],
+   "all": [
+    [
+     "carbamazepine",
+     "tegretol",
+     "phenytoin",
+     "eptoin",
+     "lamotrigine",
+     "phenobarbitone",
+     "phenobarbital",
+     "allopurinol",
+     "cotrimoxazole",
+     "co trimoxazole",
+     "bactrim",
+     "septran",
+     "nevirapine",
+     "sulfa",
+     "sulfasalazine",
+     "dapsone",
+     "new medicine",
+     "new medicines",
+     "new tablet",
+     "new tablets",
+     "after medicine",
+     "after medicines",
+     "after a medicine",
+     "after taking medicine",
+     "after taking medicines",
+     "after taking tablets",
+     "after taking tablet",
+     "after tablets",
+     "after antibiotics",
+     "after antibiotic",
+     "after an injection",
+     "after injection",
+     "drug rash",
+     "drug reaction",
+     "drug eruption",
+     "drug allergy",
+     "herbal",
+     "traditional medicine",
+     "amoxicillin",
+     "ampicillin",
+     "penicillin",
+     "cloxacillin",
+     "ciprofloxacin",
+     "cefixime",
+     "ceftriaxone",
+     "ibuprofen",
+     "brufen",
+     "diclofenac",
+     "nsaid",
+     "nsaids",
+     "att",
+     "tb medicine",
+     "tb medicines",
+     "tb treatment",
+     "antibiotic",
+     "antibiotics"
+    ],
+    [
+     "painful rash",
+     "rash painful",
+     "rash is painful",
+     "rash hurts",
+     "skin painful",
+     "painful skin",
+     "skin hurts",
+     "skin is painful",
+     "tender skin",
+     "skin tender",
+     "skin sore",
+     "mouth sores",
+     "mouth sore",
+     "sores in the mouth",
+     "sores in mouth",
+     "sore mouth",
+     "mouth ulcers",
+     "mouth ulcer",
+     "raw lips",
+     "crusted lips",
+     "sore lips",
+     "lips peeling",
+     "red eyes",
+     "sore eyes",
+     "eyes red",
+     "genital sores",
+     "genital ulcers"
+    ]
+   ],
+   "only": {
+    "complaints": ["rash-itch"]
+   },
+   "more": [
+    {
+     "text": "Blisters or peeling after a medicine: stop every medicine that could have done it, now, look at the mouth and eyes, refer today",
+     "words": ["bullous drug eruption"],
+     "only": {
+      "complaints": ["rash-itch"]
+     },
+     "all": [
+      [
+       "carbamazepine",
+       "tegretol",
+       "phenytoin",
+       "eptoin",
+       "lamotrigine",
+       "phenobarbitone",
+       "phenobarbital",
+       "allopurinol",
+       "cotrimoxazole",
+       "co trimoxazole",
+       "bactrim",
+       "septran",
+       "nevirapine",
+       "sulfa",
+       "sulfasalazine",
+       "dapsone",
+       "new medicine",
+       "new medicines",
+       "new tablet",
+       "new tablets",
+       "after medicine",
+       "after medicines",
+       "after a medicine",
+       "after taking medicine",
+       "after taking medicines",
+       "after taking tablets",
+       "after taking tablet",
+       "after tablets",
+       "after antibiotics",
+       "after antibiotic",
+       "after an injection",
+       "after injection",
+       "drug rash",
+       "drug reaction",
+       "drug eruption",
+       "drug allergy",
+       "herbal",
+       "traditional medicine"
+      ],
+      ["blisters", "blistering", "bullae", "peeling", "skin peeling", "skin coming off"]
+     ]
+    },
+    {
+     "text": "Fever with a swollen face or glands after a medicine (possible DRESS): stop it now, CBC, LFT and RFT, refer today",
+     "words": ["dress syndrome"],
+     "only": {
+      "complaints": ["rash-itch"]
+     },
+     "all": [
+      [
+       "carbamazepine",
+       "tegretol",
+       "phenytoin",
+       "eptoin",
+       "lamotrigine",
+       "phenobarbitone",
+       "phenobarbital",
+       "allopurinol",
+       "cotrimoxazole",
+       "co trimoxazole",
+       "bactrim",
+       "septran",
+       "nevirapine",
+       "sulfa",
+       "sulfasalazine",
+       "dapsone",
+       "new medicine",
+       "new medicines",
+       "new tablet",
+       "new tablets",
+       "after medicine",
+       "after medicines",
+       "after a medicine",
+       "after taking medicine",
+       "after taking medicines",
+       "after taking tablets",
+       "after taking tablet",
+       "after tablets",
+       "after antibiotics",
+       "after antibiotic",
+       "after an injection",
+       "after injection",
+       "drug rash",
+       "drug reaction",
+       "drug eruption",
+       "drug allergy",
+       "herbal",
+       "traditional medicine",
+       "amoxicillin",
+       "ampicillin",
+       "penicillin",
+       "cloxacillin",
+       "ciprofloxacin",
+       "cefixime",
+       "ceftriaxone",
+       "ibuprofen",
+       "brufen",
+       "diclofenac",
+       "nsaid",
+       "nsaids",
+       "att",
+       "tb medicine",
+       "tb medicines",
+       "tb treatment",
+       "antibiotic",
+       "antibiotics"
+      ],
+      [
+       "swollen face",
+       "facial swelling",
+       "swelling of face",
+       "swelling of the face",
+       "face swollen",
+       "face swelling",
+       "swollen glands",
+       "lymph nodes",
+       "lymphadenopathy",
+       "swollen lymph nodes"
+      ],
+      ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo"]
+     ]
+    }
+   ]
+  },
+  "avoid": "Silver sulfadiazine; antibiotics just in case",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Severe dehydration: 30 mL/kg IV in 30 minutes, then 70 mL/kg in 2½ hours. Under 1 year: 30 mL/kg in 1 hour, then 70 mL/kg in 5 hours (plan C)",
+     "calc": {
+      "parts": [
+       {"say": "first", "mgPerKg": 30, "maxMg": 1500, "roundTo": 10},
+       {"say": "then", "mgPerKg": 70, "maxMg": 3500, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Repeat the first part once if the radial pulse is still very weak. Look again every 1 to 2 hours, and give ORS as soon as the child can drink. Not this fast in severe malnutrition.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "who-pocket2013"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Stop every medicine begun in the last 8 weeks. Grease the skin, cover the raw parts, fluids, eye care. Refer today.",
+  "weights": {"rash-itch": 0.5}
+ },
+ "skin-herpes": {
+  "page": "viral-skin",
+  "name": "Herpes of the skin (cold sore, or on eczema)",
+  "short": "Herpes of the skin",
+  "ask": [
+   "Small blisters in a group, on the lip or a finger?",
+   "Eczema that is suddenly painful, with punched-out sores and fever? Dangerous."
+  ],
+  "tests": [],
+  "exam": ["general", "rash", "mouth-genitals", "eyes", "nodes"],
+  "act": {
+   "text": "Eczema with painful punched-out sores or fever: herpes on eczema. Aciclovir through a vein today; near the eye: eye doctor today",
+   "words": ["eczema herpeticum", "punched out sores"],
+   "all": [
+    ["eczema", "known eczema"],
+    [
+     "fever",
+     "febrile",
+     "high temperature",
+     "fvr",
+     "temp",
+     "hot to touch",
+     "body hot",
+     "hot body",
+     "body is hot",
+     "pyrexia",
+     "painful",
+     "very painful",
+     "blisters"
+    ]
+   ]
+  },
+  "avoid": "Any steroid cream on it",
+  "sources": ["guide", "neml2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ACYCLOVIR",
+    "formulation": "Acyclovir 400mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 2 years 100 mg, from 2 years 200 mg, by mouth 5 times a day for 5 days",
+     "calc": {
+      "ageBands": [
+       {"to": 24, "text": "100 mg: a quarter of a tablet"},
+       {"from": 24, "text": "200 mg: half a tablet"}
+      ]
+     }
+    },
+    "note": "Within 3 days of the start. Tablets of 400 mg: crush the part in water.",
+    "link": "#/drug/aciclovir",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "ACYCLOVIR",
+    "formulation": "Acyclovir 500mg lyophilised powder for injection vial",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "10 mg/kg IV over 1 hour, every 8 hours",
+     "calc": {"mgPerKg": 10, "maxMg": 500, "per": "dose", "roundTo": 10}
+    },
+    "note": "First dose, then refer. Give fluids with it.",
+    "link": "#/drug/aciclovir",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "A cold sore heals by itself in 10 days; aciclovir only early or when severe.",
+  "weights": {"rash-itch": 0.7}
+ },
+ "scalded-skin": {
+  "page": "ssti-child",
+  "name": "Staph scalded skin",
+  "short": "Scalded skin",
+  "ask": [
+   "Under 5 years, fever, cries when touched?",
+   "Skin red like sunburn, then peels in sheets; crusts round the mouth and nose?",
+   "Mouth clear inside? If sore: think of SJS."
+  ],
+  "tests": [
+   {"test": "blood-culture", "supports": "", "against": ""},
+   {"test": "pus-swab", "supports": "Nose, navel, eye", "against": ""},
+   {"test": "rft", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "rash", "mouth-genitals", "hydration"],
+  "finds": [
+   ["peels", 3],
+   ["dusky", 1],
+   ["toxic", 2]
+  ],
+  "look": [
+   {"sys": "skin", "text": "Rub gently: does it slip? Inside of the mouth stays clear"}
+  ],
+  "act": {
+   "text": "Fever with sore red skin that peels: staph scalded skin. Handle gently, fluids as for a burn, antibiotic through a vein, refer today",
+   "words": ["scalded skin", "staphylococcal scalded skin", "ssss"],
+   "all": [
+    [
+     "peeling",
+     "peels",
+     "skin peeling",
+     "peeling skin",
+     "skin coming off",
+     "like a burn",
+     "like burn",
+     "scalded",
+     "raw skin"
+    ],
+    [
+     "fever",
+     "febrile",
+     "high temperature",
+     "fvr",
+     "temp",
+     "hot to touch",
+     "body hot",
+     "hot body",
+     "body is hot",
+     "pyrexia",
+     "painful",
+     "cries on touch",
+     "cries when touched",
+     "skin painful",
+     "painful skin",
+     "sore skin"
+    ]
+   ],
+   "unless": [
+    "new medicine",
+    "after medicine",
+    "after a medicine",
+    "after taking medicine",
+    "after antibiotic",
+    "after antibiotics",
+    "after amoxicillin",
+    "amoxicillin",
+    "cotrimoxazole",
+    "co trimoxazole",
+    "carbamazepine",
+    "phenytoin",
+    "phenobarbitone",
+    "on treatment for fits",
+    "hands and feet",
+    "fingers",
+    "fingertips",
+    "palms",
+    "palms and soles"
+   ]
+  },
+  "avoid": "Steroids; sticky dressings; ibuprofen",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "severe",
+    "dose": {
+     "text": "50 mg/kg IV 6-hourly",
+     "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "dose", "roundTo": 25}
+    },
+    "note": "First dose, then refer.",
+    "link": "#/drug/cloxacillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+     }
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"rash-itch": 0.5}
+ },
+ "bleeding-rash": {
+  "page": "itp",
+  "name": "Low platelets (ITP) or another bleeding disorder",
+  "short": "Low platelets",
+  "ask": [
+   "Well child, small red spots and bruises, 1 to 4 weeks after a virus?",
+   "Bleeding from the mouth, nose, gut or in the urine? Headache?",
+   "Bruises since a baby, big ones after small knocks, boy, or in the family? Haemophilia.",
+   "Pale, tired, bone pain, big glands or spleen? Leukaemia.",
+   "Fever? Meningococcal infection first."
+  ],
+  "tests": [
+   {"test": "cbc", "supports": "Only the platelets are low", "against": "Two cell lines low: not ITP"},
+   {"test": "blood-film", "supports": "", "against": "Blasts: leukaemia"},
+   {"test": "inr", "supports": "", "against": ""},
+   {"test": "aptt", "supports": "Long: haemophilia", "against": ""}
+  ],
+  "exam": ["general", "rash", "nodes", "abdomen", "mouth-genitals", "joint"],
+  "finds": [
+   ["no-fade", 3],
+   ["petechiae", 3],
+   ["bruises", 2],
+   ["gum-bleed", 2],
+   ["nose-bleed", 1]
+  ],
+  "act": {
+   "text": "Spots that do not fade with bleeding, or with a headache or a blow to the head: blood count now, refer today; no injection into a muscle",
+   "words": [],
+   "all": [
+    [
+     "purple spots",
+     "purple rash",
+     "purpura",
+     "bruises",
+     "bruise",
+     "bruising",
+     "petechiae",
+     "do not fade",
+     "does not fade",
+     "not fading",
+     "non blanching",
+     "do not blanch",
+     "does not blanch"
+    ],
+    [
+     "nose bleed",
+     "nosebleed",
+     "bleeding gums",
+     "gum bleeding",
+     "epistaxis",
+     "blood in mouth",
+     "black stool",
+     "blood in stool",
+     "blood in urine",
+     "headache",
+     "hit head",
+     "head injury",
+     "vomiting blood"
+    ]
+   ]
+  },
+  "avoid": "Aspirin, ibuprofen, injections into muscle; steroids before leukaemia is excluded",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Skin spots only, well, normal rest of the blood count: no medicine; no rough play; blood count weekly. Most are well in 3 months. Any bleeding from the mouth or gut: refer.",
+  "weights": {"rash-itch": 0.6, "vaginal-discharge": 0.2}
+ },
+ "pale-patches": {
+  "page": "pityriasis-alba",
+  "name": "Pale dry patches (pityriasis alba)",
+  "short": "Pale dry patches",
+  "ask": [
+   "Pale patches on the cheeks, a little scaly, clearer after the sun?",
+   "Feels normally in the patch? If not: leprosy.",
+   "Milk white with a sharp edge? Vitiligo."
+  ],
+  "tests": [],
+  "exam": ["general", "rash", "skin-nerves"],
+  "finds": [
+   ["patch-feels", 3],
+   ["thick-dry", 1]
+  ],
+  "look": [
+   {"sys": "skin", "text": "Pale, not white; soft edge, fine scale; touch feels normal"}
+  ],
+  "avoid": "Fairness creams. It is not from worms or milk.",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "WHITE SOFT PARAFFIN",
+    "formulation": "White soft paraffin (1kg) jar",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "All over 2 to 3 times a day, and within 3 minutes after a short lukewarm bath", "calc": null},
+    "note": "Every day, also when the skin is clear. Little or no soap.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "HYDROCORTISONE",
+    "formulation": "Hydrocortisone 1% cream (15g) tube",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "A thin layer twice a day for 5 to 7 days", "calc": null},
+    "note": "The one steroid cream for the face, the folds and under 1 year.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"rash-itch": 1}
+ },
+ "vitiligo-dark-marks": {
+  "page": "vitiligo",
+  "ask": [
+   "Milk white, sharp edge, round the eyes, mouth, hands, knees?",
+   "Fits, slow to learn, leaf-shaped white marks since birth? Tuberous sclerosis.",
+   "Thyroid disease or diabetes in the family?"
+  ],
+  "tests": [
+   {"test": "tsh", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "rash", "skin-nerves"],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Not catching, not leprosy. Sun cover for the white skin. Refer to dermatology: early treatment brings colour back in many.",
+  "weights": {"rash-itch": 0.4}
+ },
+ "psoriasis": {
+  "page": "psoriasis",
+  "ask": [
+   "Thick red patches with silver scale: scalp, elbows, knees, navel?",
+   "Many small drops 2 weeks after a sore throat?",
+   "Pitted nails, a swollen finger or knee?"
+  ],
+  "exam": ["general", "rash", "scalp-nails", "joint"],
+  "avoid": "Steroid tablets: it can flare badly after",
+  "sources": ["guide", "neml2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "WHITE SOFT PARAFFIN",
+    "formulation": "White soft paraffin (1kg) jar",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "All over 2 to 3 times a day, and within 3 minutes after a short lukewarm bath", "calc": null},
+    "note": "Every day, also when the skin is clear. Little or no soap.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "BETAMETHASONE DIPROPIONATE",
+    "formulation": "Betamethasone dipropionate 0.05% cream (15g) tube",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 1 year, thick patches on the body: a thin layer once a day for 5 to 7 days, then stop",
+     "calc": null
+    },
+    "note": "Not on the face, the folds or under a nappy.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [],
+    "sources": ["neml2025"]
+   }
+  ],
+  "weights": {"rash-itch": 0.5}
+ },
+ "pityriasis-rosea": {
+  "page": "pityriasis-rosea",
+  "tests": [],
+  "exam": ["general", "rash"],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CALAMINE",
+    "formulation": "Calamine powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "On the itchy skin 2 to 3 times daily", "calc": null},
+    "note": "",
+    "link": "#/drug/calamine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CETIRIZINE",
+    "formulation": "Cetirizine 10mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "For itch, once daily: 5 mg from 2 to 5 years, 10 mg from 6 years",
+     "calc": {
+      "ageBands": [
+       {"from": 24, "to": 72, "text": "half a tablet"},
+       {"from": 72, "text": "1 tablet"}
+      ]
+     }
+    },
+    "note": "",
+    "link": "#/drug/cetirizine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 2},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Goes by itself in 6 to 10 weeks. Tell the family that new spots come for 2 weeks.",
+  "weights": {"rash-itch": 0.5}
+ },
+ "pityriasis-versicolor": {
+  "page": "fungal-skin",
+  "exam": ["general", "rash", "skin-nerves"],
+  "sources": ["stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "MICONAZOLE",
+    "formulation": "Miconazole 2% cream (15g) tube",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "Twice a day until clear, then 1 week more", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"rash-itch": 0.4}
+ },
+ "sun-rash": {
+  "page": "photodermatoses",
+  "ask": [
+   "Face, ears, backs of the hands after sun or snow?",
+   "Every spring? Scars or blisters after minutes of sun: refer.",
+   "Cheeks, sore joints, mouth ulcers? Lupus."
+  ],
+  "exam": ["general", "rash", "joint"],
+  "sources": ["guide", "neml2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "HYDROCORTISONE",
+    "formulation": "Hydrocortisone 1% cream (15g) tube",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "A thin layer twice a day for 5 to 7 days", "calc": null},
+    "note": "The one steroid cream for the face, the folds and under 1 year.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "WHITE SOFT PARAFFIN",
+    "formulation": "White soft paraffin (1kg) jar",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "All over 2 to 3 times a day, and within 3 minutes after a short lukewarm bath", "calc": null},
+    "note": "Every day, also when the skin is clear. Little or no soap.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "weights": {"rash-itch": 0.3}
+ },
+ "leprosy": {
+  "page": "leprosy",
+  "ask": ["A pale or copper patch that does not itch and does not feel?", "Anyone at home treated for leprosy?"],
+  "exam": ["general", "rash", "skin-nerves", "eyes"],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer to the leprosy programme: free, cures it. Look at everyone in the house.",
+  "weights": {"rash-itch": 0.3}
+ },
+ "skin-leishmaniasis": {
+  "page": "cutaneous-leishmaniasis",
+  "exam": ["general", "rash", "nodes", "abdomen"],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer: the programme confirms it and treats it. Clean, cover, sleep under a net.",
+  "weights": {"rash-itch": 0.2}
+ },
+ "birthmark": {
+  "page": "infantile-haemangioma",
+  "name": "Birthmark or strawberry mark",
+  "short": "Birthmark",
+  "ask": [
+   "There at birth, or came in the first weeks and grows? Strawberry mark.",
+   "Near the eye, on the lip, beard area, lower back, more than 5, or an open sore? Refer now, not later.",
+   "Six or more milk-coffee spots? Neurofibromatosis.",
+   "Blue-grey over the back and buttocks: normal; write it down."
+  ],
+  "tests": [],
+  "exam": ["general", "rash", "eyes"],
+  "look": [
+   {"sys": "skin", "text": "Size, place, sore on it; count milk-coffee spots"}
+  ],
+  "often": "the rest of the child is normal",
+  "avoid": "Burning, cutting, or injections into it",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "A small one: take a photo and leave it; many are gone by 5 years. In a danger place: refer within the week, treatment works best in the first months.",
+  "weights": {"rash-itch": 0.6}
+ },
+ "flesh-eating": {
+  "page": "necfasc-fournier",
+  "act": {
+   "text": "Pain far worse than the skin looks, or skin that is black, numb or crackling: possible flesh-eating infection. Surgeon now, antibiotic at once (see Treatment)",
+   "words": [
+    "necrotising",
+    "necrotizing",
+    "nec fasc",
+    "fournier",
+    "fourniers",
+    "out of proportion",
+    "far worse than it looks",
+    "worse than it looks",
+    "crackling under the skin",
+    "crackling skin",
+    "skin crackling",
+    "subcutaneous crepitus",
+    "gas under the skin",
+    "purple skin",
+    "skin purple",
+    "black skin",
+    "skin black",
+    "skin turning black",
+    "skin turned black",
+    "skin necrosis"
+   ],
+   "all": [
+    [
+     "cellulitis",
+     "red spreading",
+     "spreading redness",
+     "red swollen leg",
+     "red swollen foot",
+     "red swollen arm",
+     "red swollen hand",
+     "red hot swollen skin"
+    ],
+    [
+     "confused",
+     "confusion",
+     "drowsy",
+     "drowsiness",
+     "hypotension",
+     "hypotensive",
+     "low bp",
+     "bp low",
+     "in shock",
+     "shock",
+     "collapse",
+     "collapsed",
+     "cold extremities",
+     "cold peripheries",
+     "fast breathing",
+     "tachypnoea",
+     "septic",
+     "sepsis",
+     "blisters",
+     "bullae",
+     "dusky",
+     "numb"
+    ]
+   ],
+   "only": {
+    "complaints": ["rash-itch", "vaginal-discharge"]
+   },
+   "sameAs": "cellulitis"
+  },
+  "ask": ["Pain far worse than it looks, very ill?", "In the days after chickenpox?"],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CEFTRIAXONE",
+    "formulation": "Ceftriaxone 250mg powder for injection vial",
+    "classes": ["cephalosporin"],
+    "role": "severe",
+    "dose": {
+     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
+    },
+    "note": "Not in the same line as Ringer's lactate.",
+    "link": "#/drug/ceftriaxone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "severe",
+    "dose": {
+     "text": "50 mg/kg IV 6-hourly",
+     "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "dose", "roundTo": 25}
+    },
+    "note": "First dose, then refer.",
+    "link": "#/drug/cloxacillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+     }
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "METRONIDAZOLE",
+    "formulation": "Metronidazole 5mg/mL solution (100mL) single-dose plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "7.5 mg/kg IV over 20 minutes, 8-hourly",
+     "calc": {"mgPerKg": 7.5, "maxMg": 500, "per": "dose", "roundTo": 5, "perMl": 5}
+    },
+    "note": "Add it when the bowel may have burst.",
+    "link": "#/drug/metronidazole",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 10, "action": "warn", "text": "NEMF: CrCl under 10, half the dose or every 12 hours."}
+    ],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "weights": {"rash-itch": 0.15}
+ },
+ "inside-itch": {
+  "page": "generalised-pruritus",
+  "name": "Itch from an illness inside",
+  "short": "Itch from inside",
+  "ask": ["Yellow eyes, dark urine, pale stools?", "Tired, pale, losing weight, big glands?", "Swollen, little urine?"],
+  "tests": [
+   {"test": "lft", "supports": "", "against": ""},
+   {"test": "cbc", "supports": "", "against": ""},
+   {"test": "rft", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "rash", "nodes", "abdomen"],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "WHITE SOFT PARAFFIN",
+    "formulation": "White soft paraffin (1kg) jar",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "All over 2 to 3 times a day, and within 3 minutes after a short lukewarm bath", "calc": null},
+    "note": "Every day, also when the skin is clear. Little or no soap.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "First look again for scabies. Then liver, blood and kidney tests; refer if any is abnormal.",
+  "weights": {"rash-itch": 0.3}
+ },
+ "forgotten-tampon": {
+  "page": "vulvovaginitis-child",
+  "name": "Something left inside (paper, bead, toy)",
+  "short": "Something left inside",
+  "ask": [
+   "Foul or blood-stained discharge that comes back after each treatment?",
+   "Age 3 to 8; toilet paper is the usual thing.",
+   "Did she put it in, or did somebody else? Ask gently."
+  ],
+  "tests": [
+   {"test": "vaginal-swab", "supports": "If pus or if it comes back", "against": ""},
+   {"test": "ultrasound-abdomen", "supports": "Shows some of them", "against": "Does not exclude it"}
+  ],
+  "exam": ["general", "vulva", "abdomen"],
+  "finds": [
+   ["fbs-smell", 3],
+   ["vulva-red", 1]
+  ],
+  "look": [
+   {"sys": "repro", "text": "Frog legs on the carer's lap, or knees to chest: look only, no speculum"}
+  ],
+  "avoid": "A speculum or a finger inside; forceps in a frightened girl; course after course of antibiotics",
+  "sources": ["guide"],
+  "act": {
+   "text": "A battery inside burns through within hours: refer now for removal asleep",
+   "words": ["battery", "button battery"]
+  },
+  "treatment": [],
+  "noFirstLineVerdict": "Seen at the opening and she is calm: wash out with warm saline through a soft fine tube. Otherwise refer for removal asleep. A battery: today.",
+  "weights": {"vaginal-discharge": 1.3}
+ },
+ "strep-vulva": {
+  "page": "vulvovaginitis-child",
+  "name": "Bacterial infection of the vulva (strep)",
+  "short": "Strep infection",
+  "ask": [
+   "Bright red, sore, sudden, with pus?",
+   "Sore throat, scarlet fever or skin sores in the last weeks, in her or at home?",
+   "Loose stools with blood before it? Shigella."
+  ],
+  "tests": [
+   {"test": "vaginal-swab", "supports": "From the opening, with a thin moist swab", "against": ""},
+   {"test": "throat-swab", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "vulva", "mouth-ears", "skin"],
+  "finds": [
+   ["vulva-red", 3]
+  ],
+  "look": [
+   {"sys": "repro", "text": "Beefy red with a sharp edge, also round the anus; pus"}
+  ],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "AMOXICILLIN",
+    "formulation": "Amoxicillin 125mg/5mL syrup (100mL) Suspension",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "50 mg/kg by mouth once daily for 10 days",
+     "calc": {"mgPerKg": 50, "maxMg": 1000, "per": "day", "roundTo": 50, "perMl": 25}
+    },
+    "note": "For 10 days.",
+    "link": "#/drug/amoxicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "stg2024"]
+   }
+  ],
+  "weights": {"vaginal-discharge": 1}
+ },
+ "thrush": {
+  "page": "vulvovaginal-candidiasis",
+  "name": "Thrush (rare before puberty)",
+  "short": "Thrush",
+  "ask": [
+   "In nappies, on antibiotics or steroids?",
+   "Thirst, passes a lot of urine, losing weight? Diabetes.",
+   "None of these? Then it is probably not thrush."
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Always, when out of nappies", "against": ""}
+  ],
+  "exam": ["general", "vulva", "mouth-ears", "growth"],
+  "finds": [
+   ["vulva-split", 2],
+   ["vulva-red", 2]
+  ],
+  "avoid": "Pessaries; antifungal cream for every sore vulva",
+  "sources": ["guide", "neml2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "MICONAZOLE",
+    "formulation": "Miconazole 2% cream (15g) tube",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "On the outside twice a day for 7 days", "calc": null},
+    "note": "No tablets or pessaries inside.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "weights": {"vaginal-discharge": 0.5}
+ },
+ "normal-discharge": {
+  "page": "vulvovaginitis-child",
+  "name": "Normal discharge before the first period",
+  "short": "Normal, before periods",
+  "ask": [
+   "Breast buds already? The first period comes about 2 years after them.",
+   "Clear or white, no smell, no itch, no blood?"
+  ],
+  "tests": [],
+  "exam": ["general", "breasts", "vulva"],
+  "finds": [
+   ["breast-bud", 3],
+   ["healthy", 2]
+  ],
+  "look": [
+   {"sys": "repro", "text": "Clean, not red; breast buds present"}
+  ],
+  "often": "the vulva looks normal",
+  "avoid": "Antibiotics, pessaries, douches",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Normal. Tell her and her mother that periods are near. Cotton underwear, water only.",
+  "weights": {"vaginal-discharge": 1}
+ },
+ "sexual-assault": {
+  "page": "child-abuse",
+  "name": "Sexual abuse",
+  "short": "Possible abuse",
+  "ask": [
+   "Speak with her alone and with a trusted woman present: \"Has anyone touched you there, or hurt you?\" Once, calmly, in her own words.",
+   "When was the last time? Under 72 hours matters most.",
+   "New fears, bed wetting, talk or play about sex, pain on sitting?",
+   "A normal examination does not rule it out."
+  ],
+  "tests": [
+   {"test": "hiv-rapid", "supports": "", "against": ""},
+   {"test": "syphilis", "supports": "", "against": ""},
+   {"test": "hbsag", "supports": "", "against": ""},
+   {"test": "vaginal-swab", "supports": "For gonorrhoea, chlamydia, trichomonas", "against": ""},
+   {"test": "pregnancy-test", "supports": "From the first breast buds", "against": ""}
+  ],
+  "exam": ["general", "vulva", "skin", "mouth-ears"],
+  "finds": [
+   ["vulva-injury", 3],
+   ["bruise-ages", 2],
+   ["burn-cig", 2]
+  ],
+  "look": [
+   {"sys": "repro", "text": "Look once, with the most senior person; draw and write it down"}
+  ],
+  "act": {
+   "text": "Possible sexual abuse: keep her safe here, call the senior doctor and the One-Stop Crisis Centre now. Within 72 hours: HIV prevention, and samples before washing. The law asks you to report: police, or helpline 1098",
+   "words": [
+    "touched",
+    "abuse",
+    "abused",
+    "sexual abuse",
+    "assault",
+    "bleeding from vagina",
+    "sexually",
+    "raped",
+    "rape",
+    "molested",
+    "someone touched",
+    "touched by",
+    "uncle",
+    "hurt by",
+    "gonorrhoea"
+   ]
+  },
+  "avoid": "Asking again and again; examining twice; facing the family with it alone; promising to keep it secret",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Believe her. Treat injuries, HIV prevention within 72 hours, infections, tetanus and hepatitis B, pregnancy prevention within 120 hours if she has begun puberty. She does not go home to an unsafe place.",
+  "weights": {"vaginal-discharge": 0.9}
+ },
+ "straddle-injury": {
+  "page": "vulvovaginitis-child",
+  "name": "Injury from a fall astride",
+  "short": "Fall astride",
+  "ask": [
+   "Fell on a bicycle bar, fence or edge? Who saw it?",
+   "Bruise in front and to one side fits a fall. A tear at the back or inside does not: think of abuse.",
+   "Can she pass urine?"
+  ],
+  "tests": [
+   {"test": "urine-re", "supports": "Blood", "against": ""}
+  ],
+  "exam": ["general", "vulva", "abdomen"],
+  "finds": [
+   ["vulva-injury", 3],
+   ["bladder", 1]
+  ],
+  "look": [
+   {"sys": "repro", "text": "Where is the bruise: front and side, or at the back?"}
+  ],
+  "act": {
+   "text": "Injury with much bleeding, a tear inside, or she cannot pass urine: press with a clean pad, nil by mouth, refer today to be examined asleep",
+   "words": [],
+   "all": [
+    ["fell on", "fell astride", "straddle", "bicycle", "cycle", "fence", "fall", "fell"],
+    [
+     "cannot pass urine",
+     "not passing urine",
+     "unable to pass urine",
+     "heavy bleeding",
+     "soaked",
+     "bleeding a lot",
+     "profuse bleeding"
+    ]
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Small bruise, passes urine: cold cloth, pain relief, warm sitting baths, see again next day.",
+  "weights": {"vaginal-discharge": 0.6}
+ },
+ "urethral-prolapse": {
+  "page": "vulvovaginitis-child",
+  "name": "Urethra turned out (prolapse)",
+  "short": "Prolapse of the urethra",
+  "ask": ["Spots of blood in the pants, no pain?", "A soft red ring round the urine opening?"],
+  "tests": [
+   {"test": "urine-re", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "vulva"],
+  "look": [
+   {"sys": "repro", "text": "Red ring like a doughnut in front of the vagina, urine comes from its middle"}
+  ],
+  "often": "only the red ring is found",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Warm sitting baths twice a day; refer for the cream or a small operation. Black or very painful: today.",
+  "weights": {"vaginal-discharge": 0.4}
+ },
+ "joined-labia": {
+  "page": "vulvovaginitis-child",
+  "name": "Joined labia",
+  "short": "Joined labia",
+  "ask": ["Under 6 years, seen by the mother, no pain?", "Dribbles after passing urine? Urine infections?"],
+  "tests": [
+   {"test": "urine-re", "supports": "If burning", "against": ""}
+  ],
+  "exam": ["general", "vulva"],
+  "look": [
+   {"sys": "repro", "text": "A thin pale line in the middle; the opening for urine is seen"}
+  ],
+  "often": "only the thin line is found",
+  "avoid": "Pulling them apart",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Harmless: opens by itself by puberty. Clean with water, grease with soft paraffin. Infections or a poor stream: refer.",
+  "weights": {"vaginal-discharge": 0.5}
+ },
+ "lichen-sclerosus": {
+  "page": "lichen-sclerosus",
+  "ask": [
+   "Itch and soreness for months, pain on passing stool, small bruises?",
+   "White, thin, crinkled skin round vulva and anus like an 8?"
+  ],
+  "tests": [],
+  "exam": ["general", "vulva", "skin"],
+  "finds": [
+   ["white-skin", 3],
+   ["vulva-split", 1]
+  ],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "WHITE SOFT PARAFFIN",
+    "formulation": "White soft paraffin (1kg) jar",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "All over 2 to 3 times a day, and within 3 minutes after a short lukewarm bath", "calc": null},
+    "note": "Every day, also when the skin is clear. Little or no soap.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CLOBETASOL PROPIONATE",
+    "formulation": "Clobetasol propionate 0.05% cream (15g) tube",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "After the specialist has seen her: a thin film on the white skin once a day for 4 weeks, then less",
+     "calc": null
+    },
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 2},
+    "renal": [],
+    "sources": ["guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Refer to dermatology or gynaecology for the strong cream. Until then water only, and grease often. The small bruises can look like abuse.",
+  "weights": {"vaginal-discharge": 0.4}
+ },
+ "early-puberty": {
+  "page": "puberty-disorders",
+  "name": "Early puberty",
+  "short": "Early puberty",
+  "ask": [
+   "Breasts, pubic hair or a period before 8 years?",
+   "Growing much faster than her friends?",
+   "Headache, poor sight, fits? A brain cause.",
+   "Eaten or used hormone tablets or creams?",
+   "Milk-coffee spots with ragged edges?"
+  ],
+  "tests": [
+   {"test": "xray-joint", "supports": "Left hand: bone age", "against": ""},
+   {"test": "tsh", "supports": "", "against": ""},
+   {"test": "ultrasound-abdomen", "supports": "Ovaries and womb", "against": ""},
+   {"test": "fsh-prolactin", "supports": "Referral level", "against": ""}
+  ],
+  "exam": ["general", "growth", "breasts", "vulva", "fundi", "abdomen"],
+  "finds": [
+   ["breast-bud", 3]
+  ],
+  "look": [
+   {"sys": "general", "text": "Height against last year, breast buds, hair, milk-coffee spots"}
+  ],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer within weeks: height chart, X-ray of the left hand. Under 6 years, a period, headache or poor sight: this week.",
+  "weights": {"vaginal-discharge": 0.5}
+ },
+ "diabetes": {
+  "page": "dm-child",
+  "name": "Diabetes",
+  "short": "Diabetes",
+  "ask": [
+   "Thirst, much urine, wets the bed again, losing weight?",
+   "Vomits, belly pain, deep breathing? Acid in the blood."
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "11 or more with these signs", "against": "Under 7.8"},
+   {"test": "urine-ketones", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "hydration", "growth", "vulva"],
+  "act": {
+   "text": "Thirst, much urine and losing weight: sugar and ketones now, admit today",
+   "words": ["high sugar", "rbs high"],
+   "all": [
+    [
+     "thirst",
+     "thirsty",
+     "excessive thirst",
+     "drinking a lot",
+     "polyuria",
+     "passing a lot of urine",
+     "bed wetting"
+    ],
+    ["weight loss", "losing weight", "lost weight", "tired", "vomiting"]
+   ]
+  },
+  "avoid": "Waiting for a fasting sample",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Sugar 11 or more with these signs: insulin in hospital, today.",
+  "weights": {"vaginal-discharge": 0.4}
+ },
+ "genital-warts": {
+  "page": "anogenital-warts",
+  "name": "Genital warts",
+  "short": "Genital warts",
+  "ask": [
+   "Since when? Mother with warts at the birth, warts on the child's own hands?",
+   "From 3 years think of abuse first."
+  ],
+  "tests": [
+   {"test": "hiv-rapid", "supports": "", "against": ""},
+   {"test": "syphilis", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "vulva", "skin", "mouth-ears"],
+  "avoid": "Podophyllum paint in a child",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer; ask about abuse with the senior doctor. Many go by themselves.",
+  "weights": {"vaginal-discharge": 0.2}
  }
 });

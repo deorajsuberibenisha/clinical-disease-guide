@@ -36,7 +36,7 @@ def banded(data, band):
     ddx = {i: {**keep({**data["ddx"].get(i, {}), **elder.get(i, {})}, NOT_FOR_CHILD), **x} for i, x in data[band + "Ddx"].items()}
     out = {}
     for pid, x in data[band + "Presentations"].items():
-        p = {**keep(data["presentations"].get(pid), NOT_FOR_CHILD_P), **keep(x, ["siteDdx", "moreWords"])}
+        p = {**keep(data["presentations"].get(pid), NOT_FOR_CHILD_P), **keep(x, ["siteDdx", "moreWords", "siteLabels", "noButton"])}
         if p.get("sites"):
             p["sites"] = [{**s, "ddx": (x.get("siteDdx") or {}).get(s["id"], [])} for s in p["sites"]]
         out[pid] = p
