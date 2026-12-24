@@ -66,6 +66,10 @@ OPD_DATA.add("ddx", {
    {"sys": "ent", "text": "Red throat without pus on the tonsils"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["throat-red", 3],
+   ["clear-nose", 2]
+  ]
  }
 });

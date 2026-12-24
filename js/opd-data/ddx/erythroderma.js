@@ -134,6 +134,12 @@ OPD_DATA.add("ddx", {
     "complaints": ["rash-itch"]
    },
    "unless": ["hives", "urticaria", "wheals", "welts", "sunburn"]
-  }
+  },
+  "finds": [
+   ["all-red", 3],
+   ["low-temp", 2],
+   ["oedema", 1],
+   ["weak-fast", 1]
+  ]
  }
 });

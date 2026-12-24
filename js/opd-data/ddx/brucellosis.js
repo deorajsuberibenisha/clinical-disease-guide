@@ -92,6 +92,12 @@ OPD_DATA.add("ddx", {
    {"test": "brucella-serology", "when": null},
    {"test": "blood-culture", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["spleen", 2],
+   ["si-tender", 2],
+   ["behind-testis", 2],
+   ["all-nodes", 1]
+  ]
  }
 });

@@ -99,6 +99,13 @@ OPD_DATA.add("ddx", {
    }
   },
   "fromAge": 50,
-  "ageUp": {"from": 60, "add": 0.6}
+  "ageUp": {"from": 60, "add": 0.6},
+  "finds": [
+   ["pulsatile", 3],
+   ["bruit", 2],
+   ["weak-femorals", 2],
+   ["clammy", 1]
+  ],
+  "often": "it is missed in a large abdomen; do an ultrasound"
  }
 });

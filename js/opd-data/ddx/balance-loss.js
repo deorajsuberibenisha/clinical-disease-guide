@@ -70,6 +70,13 @@ OPD_DATA.add("ddx", {
    {"test": "tsh", "when": "thyroid"},
    {"test": "syphilis", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["shuffling", 3],
+   ["cogwheel", 3],
+   ["unsteady", 2],
+   ["romberg", 2],
+   ["glove", 2]
+  ]
  }
 });

@@ -106,6 +106,10 @@ OPD_DATA.add("ddx", {
    "evening fever",
    "gibbus"
   ],
-  "fromAge": 50
+  "fromAge": 50,
+  "finds": [
+   ["extension", 3],
+   ["no-foot-pulses", 1]
+  ]
  }
 });

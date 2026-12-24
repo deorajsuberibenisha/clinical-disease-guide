@@ -148,6 +148,12 @@ OPD_DATA.add("ddx", {
   "avoidOnly": {
    "complaints": ["rash-itch"],
    "notSites": ["pus", "pale", "dark", "purple", "face", "scalp", "groin", "anus", "sun", "bite", "wheals"]
-  }
+  },
+  "finds": [
+   ["flexures", 3],
+   ["thick-dry", 2],
+   ["weepy", 2],
+   ["golden", 1]
+  ]
  }
 });

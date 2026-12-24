@@ -1668,6 +1668,14 @@ OPD_DATA.add("ddx", {
     "crepitus",
     "gas in tissue"
    ]
-  }
+  },
+  "finds": [
+   ["deep", 3],
+   ["tendon-bite", 3],
+   ["nerve-bite", 3],
+   ["knuckle", 2],
+   ["finger-tendon", 2],
+   ["numb-beyond", 1]
+  ]
  }
 });

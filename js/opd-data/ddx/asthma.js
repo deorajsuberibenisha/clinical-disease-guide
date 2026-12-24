@@ -280,6 +280,16 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["breathlessness"]
    }
-  }
+  },
+  "finds": [
+   ["wheeze", 3],
+   ["pef-75", 2],
+   ["pef-50", 2],
+   ["pef-better", 3],
+   ["quiet-chest", 2],
+   ["no-sentences", 2],
+   ["neck-muscles", 1],
+   ["hyper-both", 1]
+  ]
  }
 });

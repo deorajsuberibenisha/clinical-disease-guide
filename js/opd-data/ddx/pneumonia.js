@@ -173,6 +173,17 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "cxr", "when": "if there are chest signs"}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["pain-breath", 1],
+   ["crackles-one", 3],
+   ["bronchial", 3],
+   ["dull", 2],
+   ["vr-up", 2],
+   ["fast-breathing", 2],
+   ["pleural-rub", 2],
+   ["confused", 1],
+   ["neck-muscles", 1]
+  ]
  }
 });

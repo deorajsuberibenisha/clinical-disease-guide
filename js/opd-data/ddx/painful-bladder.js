@@ -8,7 +8,7 @@ OPD_DATA.add("ddx", {
    "Worse with tea, coffee, chilli, sour fruit or alcohol?",
    "Over 40, or any blood? Exclude cancer first."
   ],
-  "exam": ["general", "abdomen", "pelvic", "rectal"],
+  "exam": ["general", "abdomen", "rectal", "bimanual"],
   "tests": [
    {"test": "urine-re", "supports": "Clean", "against": "Blood: refer for cystoscopy"},
    {"test": "urine-culture", "supports": "No growth, more than once", "against": ""},
@@ -78,6 +78,10 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "urine-culture", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["suprapubic", 1]
+  ],
+  "often": "the urine test is clean too"
  }
 });

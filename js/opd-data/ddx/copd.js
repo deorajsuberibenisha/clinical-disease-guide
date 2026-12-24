@@ -167,6 +167,17 @@ OPD_DATA.add("ddx", {
    {"sys": "general", "text": "Nicotine stains, cyanosis"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["barrel", 3],
+   ["pursed", 3],
+   ["wheeze", 2],
+   ["poor-entry", 2],
+   ["hyper-both", 2],
+   ["raised", 1],
+   ["oedema", 1],
+   ["tar", 2],
+   ["blue-lips", 1]
+  ]
  }
 });

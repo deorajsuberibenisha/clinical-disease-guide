@@ -52,6 +52,9 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "against": ["curdy", "curds", "like curd"],
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["grey-coat", 3]
+  ]
  }
 });

@@ -215,6 +215,12 @@ OPD_DATA.add("ddx", {
     "hearing lost suddenly",
     "suddenly lost hearing"
    ]
-  }
+  },
+  "finds": [
+   ["nyst-one", 3],
+   ["head-thrust", 3],
+   ["ear-normal", 1],
+   ["ear-blisters", 2]
+  ]
  }
 });

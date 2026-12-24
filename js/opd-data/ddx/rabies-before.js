@@ -64,6 +64,9 @@ OPD_DATA.add("ddx", {
    {"sys": "general", "text": "The card: how many doses, and when"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["blood-bite", 1]
+  ]
  }
 });

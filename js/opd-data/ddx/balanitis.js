@@ -59,6 +59,10 @@ OPD_DATA.add("ddx", {
    {"test": "rbs", "when": null}
   ],
   "avoid": null,
-  "who": "m"
+  "who": "m",
+  "finds": [
+   ["glans-red", 3],
+   ["tight-foreskin", 2]
+  ]
  }
 });

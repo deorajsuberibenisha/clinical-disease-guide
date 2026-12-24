@@ -98,6 +98,12 @@ OPD_DATA.add("ddx", {
    {"sys": "eyes", "text": "Swelling around the eye"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["proptosis", 2],
+   ["sinus-tender", 3],
+   ["thick-nose", 3],
+   ["lid-swollen", 1]
+  ]
  }
 });

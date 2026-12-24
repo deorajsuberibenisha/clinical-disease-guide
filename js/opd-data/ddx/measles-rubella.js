@@ -79,6 +79,13 @@ OPD_DATA.add("ddx", {
     "complaints": ["rash-itch"]
    },
    "unless": ["blisters", "vesicles", "chickenpox", "chicken pox", "hives", "urticaria", "eschar", "black scab", "purpura"]
-  }
+  },
+  "finds": [
+   ["koplik", 3],
+   ["face-down", 3],
+   ["behind-ears", 3],
+   ["red-both", 2],
+   ["morbilli", 2]
+  ]
  }
 });

@@ -67,6 +67,15 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["diarrhoea-vomiting", "urine-symptoms", "breathlessness"]
    }
-  }
+  },
+  "finds": [
+   ["deep-breathing", 3],
+   ["fruity", 3],
+   ["mouth-dry", 2],
+   ["drowsy", 2],
+   ["all-over", 1],
+   ["pinch-slow", 1]
+  ],
+  "often": "check the RBS and the urine ketones"
  }
 });

@@ -184,6 +184,17 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["chest-pain", "breathlessness"]
    }
-  }
+  },
+  "finds": [
+   ["raised", 3],
+   ["oedema", 3],
+   ["crackles-bases", 3],
+   ["s3", 3],
+   ["gallop", 2],
+   ["apex-out", 2],
+   ["murmur-mr", 1],
+   ["stony", 1],
+   ["liver-tender", 1]
+  ]
  }
 });

@@ -253,6 +253,11 @@ OPD_DATA.add("ddx", {
    }
   },
   "who": "fertile",
-  "test": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"]
+  "test": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"],
+  "finds": [
+   ["mouth-dry", 2],
+   ["fast", 1],
+   ["womb-dates", 1]
+  ]
  }
 });

@@ -56,6 +56,10 @@ OPD_DATA.add("ddx", {
    {"test": "vaginal-swab", "when": "do not wait for it"}
   ],
   "avoid": null,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["frothy", 3],
+   ["walls-red", 2]
+  ]
  }
 });

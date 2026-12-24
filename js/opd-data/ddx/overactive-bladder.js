@@ -9,7 +9,7 @@ OPD_DATA.add("ddx", {
    "Leaks on the way to the toilet?",
    "Stroke, back trouble, weak legs, or diabetes?"
   ],
-  "exam": ["general", "abdomen", "cns", "rectal", "pelvic"],
+  "exam": ["general", "abdomen", "cns", "rectal", "bimanual"],
   "tests": [
    {"test": "urine-re", "supports": "Clean", "against": "Infection, blood or glucose: treat that first"},
    {"test": "rbs", "supports": "Diabetes", "against": ""},
@@ -44,6 +44,10 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "urine-re", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["legs-weak", 1],
+   ["reflex-brisk", 1]
+  ]
  }
 });

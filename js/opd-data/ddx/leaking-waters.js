@@ -228,6 +228,9 @@ OPD_DATA.add("ddx", {
    },
    "unless": ["on coughing", "when coughing", "coughing", "on laughing", "sneezing"]
   },
-  "who": "fertile"
+  "who": "fertile",
+  "finds": [
+   ["fluid-pool", 3]
+  ]
  }
 });

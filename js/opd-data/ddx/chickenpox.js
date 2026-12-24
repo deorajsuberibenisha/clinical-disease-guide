@@ -122,6 +122,11 @@ OPD_DATA.add("ddx", {
     "needs": ["breathless", "breathlessness", "short of breath", "cough"]
    }
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["crops", 3],
+   ["fast-breathing", 2],
+   ["crackles-one", 2]
+  ]
  }
 });

@@ -118,6 +118,13 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["breathlessness"]
    }
-  }
+  },
+  "finds": [
+   ["shallow", 3],
+   ["ptosis", 2],
+   ["climbing", 3],
+   ["reflex-lost", 2],
+   ["proximal", 1]
+  ]
  }
 });

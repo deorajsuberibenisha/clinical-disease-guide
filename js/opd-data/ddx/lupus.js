@@ -103,6 +103,13 @@ OPD_DATA.add("ddx", {
    {"test": "cbc", "when": null},
    {"test": "ana", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["butterfly", 3],
+   ["mouth-ulcers", 2],
+   ["hair-loss", 2],
+   ["oedema", 1],
+   ["pleural-rub", 1]
+  ]
  }
 });

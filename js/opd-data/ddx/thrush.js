@@ -130,6 +130,11 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "against": ["no itch", "no itching", "not itchy", "fishy", "fishy smell", "frothy"],
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["curds", 3],
+   ["vulva-split", 3],
+   ["vulva-red", 2]
+  ]
  }
 });

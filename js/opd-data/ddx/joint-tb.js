@@ -141,6 +141,13 @@ OPD_DATA.add("ddx", {
     ]
    }
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["warm-joint", 3],
+   ["wasted-muscle", 3],
+   ["swollen-one", 1],
+   ["matted", 1],
+   ["limp", 1]
+  ]
  }
 });

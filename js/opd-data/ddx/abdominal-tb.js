@@ -71,6 +71,16 @@ OPD_DATA.add("ddx", {
    {"test": "ultrasound-abdomen", "when": null},
    {"test": "cxr", "when": null}
   ],
-  "avoid": "Ciprofloxacin and levofloxacin while TB is possible"
+  "avoid": "Ciprofloxacin and levofloxacin while TB is possible",
+  "finds": [
+   ["shifting", 3],
+   ["doughy", 3],
+   ["rif-mass", 2],
+   ["matted", 2],
+   ["all-nodes", 1],
+   ["wasted", 1],
+   ["flanks-full", 1],
+   ["crackles-upper", 1]
+  ]
  }
 });

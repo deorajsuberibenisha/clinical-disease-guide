@@ -142,6 +142,9 @@ OPD_DATA.add("ddx", {
    "all day",
    "hearing loss",
    "ringing"
+  ],
+  "finds": [
+   ["dix", 3]
   ]
  }
 });

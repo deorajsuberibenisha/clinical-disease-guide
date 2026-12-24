@@ -123,6 +123,12 @@ OPD_DATA.add("ddx", {
   "avoid": "Course after course of antibiotics for a sore that does not heal",
   "avoidOnly": {
    "sites": ["pus", "face"]
-  }
+  },
+  "finds": [
+   ["rolled", 3],
+   ["no-foot-pulses", 2],
+   ["varicose", 2],
+   ["groin-tender", 1]
+  ]
  }
 });

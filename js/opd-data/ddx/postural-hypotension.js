@@ -66,6 +66,14 @@ OPD_DATA.add("ddx", {
    {"sys": "abdomen", "text": "Black stool on the glove"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["bp-drop", 3],
+   ["dizzy-stand", 2],
+   ["pulse-jump", 2],
+   ["mouth-dry", 1],
+   ["pallor", 1],
+   ["black-stool", 1]
+  ]
  }
 });

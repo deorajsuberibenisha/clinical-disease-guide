@@ -77,6 +77,13 @@ OPD_DATA.add("ddx", {
    {"sys": "ent", "text": "Ear drums, hearing"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["no-stand-b", 2],
+   ["nyst-one", 2],
+   ["nyst-central", 2],
+   ["hear-less", 1],
+   ["unsteady", 1]
+  ]
  }
 });

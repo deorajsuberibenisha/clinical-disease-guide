@@ -56,6 +56,13 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "stool-re", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["worm-mass", 3],
+   ["threadworm", 3],
+   ["pallor", 1],
+   ["distended", 1],
+   ["rif-tender", 1]
+  ]
  }
 });

@@ -109,6 +109,15 @@ OPD_DATA.add("ddx", {
    },
    {"test": "cbc", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["slow-for-fever", 3],
+   ["rose-spots", 3],
+   ["spleen", 2],
+   ["liver-big", 2],
+   ["all-over", 1],
+   ["toxic", 1]
+  ],
+  "often": "blood culture before antibiotics"
  }
 });

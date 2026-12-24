@@ -81,6 +81,10 @@ OPD_DATA.add("ddx", {
     "needs": ["hip", "hips", "groin"]
    }
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["hip-in", 3],
+   ["limp", 1]
+  ]
  }
 });

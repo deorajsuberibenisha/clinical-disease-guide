@@ -132,6 +132,11 @@ OPD_DATA.add("ddx", {
    "swollen and red",
    "swollen and hot",
    "hot to touch"
+  ],
+  "finds": [
+   ["bony", 3],
+   ["crepitus", 3],
+   ["moves-pain", 1]
   ]
  }
 });

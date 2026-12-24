@@ -101,6 +101,13 @@ OPD_DATA.add("ddx", {
    {"test": "ultrasound-abdomen", "when": null},
    {"test": "cbc", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["liver-tender", 3],
+   ["ribs-right", 3],
+   ["dull-right", 2],
+   ["jaundice", 1],
+   ["toxic", 1]
+  ]
  }
 });

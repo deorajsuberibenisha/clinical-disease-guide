@@ -38,6 +38,11 @@ OPD_DATA.add("ddx", {
   ],
   "first": [],
   "avoid": null,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["ectropion", 3],
+   ["polyp", 3],
+   ["cervix-bleeds", 1]
+  ]
  }
 });

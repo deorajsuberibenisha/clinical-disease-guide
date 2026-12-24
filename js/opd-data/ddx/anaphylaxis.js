@@ -271,6 +271,15 @@ OPD_DATA.add("ddx", {
      ]
     }
    ]
-  }
+  },
+  "finds": [
+   ["hives", 3],
+   ["swollen-lips", 3],
+   ["wheeze", 2],
+   ["stridor", 2],
+   ["weak-fast", 2],
+   ["tongue-swollen", 2],
+   ["wheals", 2]
+  ]
  }
 });

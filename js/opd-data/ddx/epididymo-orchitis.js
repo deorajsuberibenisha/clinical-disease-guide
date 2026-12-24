@@ -129,6 +129,11 @@ OPD_DATA.add("ddx", {
    {"test": "urine-re", "when": null}
   ],
   "avoid": null,
-  "who": "m"
+  "who": "m",
+  "finds": [
+   ["behind-testis", 3],
+   ["eases-lifted", 3],
+   ["urethral-pus", 2]
+  ]
  }
 });

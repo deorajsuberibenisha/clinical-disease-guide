@@ -645,6 +645,11 @@ OPD_DATA.add("ddx", {
    }
   ],
   "avoid": null,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["acne", 3],
+   ["dark-folds", 2],
+   ["overweight", 1]
+  ]
  }
 });

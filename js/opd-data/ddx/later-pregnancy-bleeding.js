@@ -1092,6 +1092,12 @@ OPD_DATA.add("ddx", {
    ]
   },
   "who": "fertile",
-  "test": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"]
+  "test": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"],
+  "finds": [
+   ["womb-hard", 3],
+   ["tight", 3],
+   ["pallor", 1],
+   ["weak-fast", 2]
+  ]
  }
 });

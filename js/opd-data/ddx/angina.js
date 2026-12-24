@@ -127,6 +127,11 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["chest-pain", "breathlessness"]
    }
-  }
+  },
+  "finds": [
+   ["murmur-as", 2],
+   ["pallor", 1]
+  ],
+  "often": "the story makes the diagnosis; do an ECG"
  }
 });

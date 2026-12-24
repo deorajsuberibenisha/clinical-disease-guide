@@ -166,6 +166,15 @@ OPD_DATA.add("ddx", {
   "avoidOnly": {
    "complaints": ["joint-pain"],
    "sites": ["many", "hot"]
-  }
+  },
+  "finds": [
+   ["murmur-new", 3],
+   ["jerky", 3],
+   ["pink-rings", 3],
+   ["nodules-elbow", 3],
+   ["murmur-mr", 2],
+   ["swollen-many", 1],
+   ["fast", 1]
+  ]
  }
 });

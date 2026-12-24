@@ -11824,7 +11824,7 @@ OPD_DATA.add("presentations", {
    "leaking roof"
   ],
   "extraExam": ["general", "abdomen", "vulva", "speculum", "bimanual", "nodes"],
-  "dropExam": ["pelvic"],
+  "dropExam": [],
   "approach": [
    {
     "title": "First: look, then decide",

@@ -4020,7 +4020,7 @@ OPD_DATA.add("presentations", {
    "frequent cough",
    "frequent vomiting"
   ],
-  "extraExam": ["general", "abdomen", "loin", "penis", "testes", "rectal", "pelvic"],
+  "extraExam": ["general", "abdomen", "loin", "penis", "testes", "rectal", "bimanual"],
   "approach": [
    {
     "title": "First: bladder, kidney, or neither?",

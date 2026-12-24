@@ -69,6 +69,10 @@ OPD_DATA.add("ddx", {
    {"sys": "skin", "text": "Abscess in the cleft"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["coccyx", 3],
+   ["abscess", 1]
+  ]
  }
 });

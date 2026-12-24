@@ -168,6 +168,11 @@ OPD_DATA.add("ddx", {
      "unconscious"
     ]
    ]
-  }
+  },
+  "finds": [
+   ["hot-dry", 3],
+   ["confused", 2],
+   ["fast", 1]
+  ]
  }
 });

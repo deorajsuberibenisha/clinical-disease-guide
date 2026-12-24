@@ -266,6 +266,11 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["rash-itch"]
    }
-  }
+  },
+  "finds": [
+   ["punctum", 3],
+   ["row-marks", 3],
+   ["wheals", 1]
+  ]
  }
 });

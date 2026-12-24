@@ -194,6 +194,17 @@ OPD_DATA.add("ddx", {
     "rebound tenderness",
     "peritonitis"
    ]
-  }
+  },
+  "finds": [
+   ["rigid", 3],
+   ["rebound", 3],
+   ["silent", 3],
+   ["lies-still", 3],
+   ["still", 2],
+   ["tap-pain", 2],
+   ["guarding", 2],
+   ["liver-dull-lost", 3],
+   ["weak-fast", 1]
+  ]
  }
 });

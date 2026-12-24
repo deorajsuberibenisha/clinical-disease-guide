@@ -3149,6 +3149,11 @@ OPD_DATA.add("ddx", {
     "attacked by the rabbit",
     "attacked by the bandicoot"
    ]
-  }
+  },
+  "finds": [
+   ["blood-bite", 3],
+   ["head-bite", 3],
+   ["deep", 2]
+  ]
  }
 });

@@ -9,7 +9,7 @@ OPD_DATA.add("ddx", {
    "Lower belly pain, fever, or pain deep inside on sex? Then it may be PID.",
    "A new partner, or a partner with symptoms?"
   ],
-  "exam": ["general", "abdomen", "pelvic"],
+  "exam": ["general", "abdomen", "bimanual"],
   "tests": [
    {"test": "vaginal-swab", "supports": "Yeasts, or moving trichomonas", "against": "Do not wait for it"},
    {
@@ -99,6 +99,12 @@ OPD_DATA.add("ddx", {
    {"test": "urine-re", "when": null}
   ],
   "avoid": null,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["curds", 3],
+   ["frothy", 3],
+   ["grey-coat", 3],
+   ["vulva-red", 2]
+  ]
  }
 });

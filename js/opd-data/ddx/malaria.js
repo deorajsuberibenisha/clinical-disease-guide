@@ -158,6 +158,14 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "malaria-rdt", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["spleen", 3],
+   ["pallor", 2],
+   ["jaundice", 2],
+   ["drowsy", 1],
+   ["confused", 1]
+  ],
+  "often": "do the RDT or smear whatever the examination shows"
  }
 });

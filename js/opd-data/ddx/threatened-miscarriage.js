@@ -108,6 +108,11 @@ OPD_DATA.add("ddx", {
    "open cervix"
   ],
   "who": "fertile",
-  "test": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"]
+  "test": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"],
+  "finds": [
+   ["os-closed", 3],
+   ["womb-fits", 2],
+   ["bleeding-os", 1]
+  ]
  }
 });

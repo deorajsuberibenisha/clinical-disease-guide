@@ -102,6 +102,13 @@ OPD_DATA.add("ddx", {
    "pyrexia",
    "puo",
    "fuo"
+  ],
+  "finds": [
+   ["anxious", 3],
+   ["sighs", 3],
+   ["warm-sweaty", 1],
+   ["fine-tremor", 1],
+   ["fast", 1]
   ]
  }
 });

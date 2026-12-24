@@ -207,6 +207,9 @@ OPD_DATA.add("ddx", {
   },
   "avoidOnly": {
    "sites": ["pus"]
-  }
+  },
+  "finds": [
+   ["eschar-swelling", 3]
+  ]
  }
 });

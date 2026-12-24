@@ -88,6 +88,11 @@ OPD_DATA.add("ddx", {
    "swollen and red",
    "swollen and hot",
    "hot to touch"
+  ],
+  "finds": [
+   ["phalen", 3],
+   ["numb-median", 3],
+   ["thenar", 3]
   ]
  }
 });

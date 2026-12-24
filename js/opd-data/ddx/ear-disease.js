@@ -145,6 +145,15 @@ OPD_DATA.add("ddx", {
   },
   "avoidOnly": {
    "complaints": ["dizziness"]
-  }
+  },
+  "finds": [
+   ["wax", 3],
+   ["pus-ear", 3],
+   ["attic", 3],
+   ["mastoid", 3],
+   ["drum-red", 2],
+   ["hear-less", 2],
+   ["canal-sore", 2]
+  ]
  }
 });

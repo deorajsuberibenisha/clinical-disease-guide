@@ -113,6 +113,12 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["chest-pain", "breathlessness", "dizziness"]
    }
-  }
+  },
+  "finds": [
+   ["regular-150", 3],
+   ["irregular", 3],
+   ["cannon", 2],
+   ["murmur-ms", 1]
+  ]
  }
 });

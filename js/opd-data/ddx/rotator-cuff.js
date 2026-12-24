@@ -135,6 +135,10 @@ OPD_DATA.add("ddx", {
    "swollen and red",
    "swollen and hot",
    "hot to touch"
+  ],
+  "finds": [
+   ["painful-arc", 3],
+   ["passive-full", 3]
   ]
  }
 });

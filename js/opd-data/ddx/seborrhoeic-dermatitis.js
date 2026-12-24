@@ -68,6 +68,10 @@ OPD_DATA.add("ddx", {
     "needs": ["severe", "wide", "widespread", "sudden", "weight loss"]
    }
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["greasy", 3],
+   ["seb", 3]
+  ]
  }
 });

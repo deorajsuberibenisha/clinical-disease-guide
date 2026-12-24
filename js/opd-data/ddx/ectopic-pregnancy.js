@@ -9,7 +9,7 @@ OPD_DATA.add("ddx", {
    "PID, an ectopic, or tubal surgery before; trying for a baby for long; an IUD or sterilised?",
    "Using contraception does not exclude it."
   ],
-  "exam": ["general", "abdomen", "pelvic"],
+  "exam": ["general", "abdomen", "bimanual"],
   "tests": [
    {
     "test": "pregnancy-test",
@@ -2005,6 +2005,17 @@ OPD_DATA.add("ddx", {
    "notIn": ["heavy-irregular-periods"]
   },
   "who": "fertile",
-  "test": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"]
+  "test": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"],
+  "finds": [
+   ["one-side-low", 3],
+   ["cmt", 3],
+   ["side-mass", 2],
+   ["side-tender", 2],
+   ["weak-fast", 2],
+   ["clammy", 1],
+   ["pallor", 1],
+   ["tap-pain", 1]
+  ],
+  "often": "do a pregnancy test in every woman who could be pregnant"
  }
 });

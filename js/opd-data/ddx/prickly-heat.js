@@ -78,6 +78,10 @@ OPD_DATA.add("ddx", {
    {"sys": "skin", "text": "Tiny clear or red bumps in the folds, neck and back"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["tiny-bumps", 3],
+   ["covered", 2]
+  ]
  }
 });

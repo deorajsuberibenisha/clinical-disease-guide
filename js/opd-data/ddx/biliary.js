@@ -177,6 +177,12 @@ OPD_DATA.add("ddx", {
     ["jaundice", "jaundiced", "icterus", "icteric", "yellow eyes"]
    ],
    "sites": ["ruq", "upper"]
-  }
+  },
+  "finds": [
+   ["murphy", 3],
+   ["ruq-tender", 2],
+   ["gb-mass", 2],
+   ["jaundice", 2]
+  ]
  }
 });

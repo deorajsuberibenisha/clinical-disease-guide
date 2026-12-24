@@ -16687,7 +16687,7 @@ OPD_DATA.add("presentations", {
    ]
   },
   "extraExam": ["general", "skin", "neck", "abdomen", "vulva", "speculum", "bimanual"],
-  "dropExam": ["pelvic"],
+  "dropExam": [],
   "dropExamWhen": {
    "lines": ["speculum", "bimanual"],
    "sites": ["later"],

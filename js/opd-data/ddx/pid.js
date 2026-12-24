@@ -9,7 +9,7 @@ OPD_DATA.add("ddx", {
    "Fever, vomiting, or one-sided severe pain (an abscess)?",
    "Could she be pregnant?"
   ],
-  "exam": ["general", "abdomen", "pelvic"],
+  "exam": ["general", "abdomen", "bimanual"],
   "tests": [
    {"test": "pregnancy-test", "supports": "Before treating: an ectopic looks the same", "against": ""},
    {
@@ -193,6 +193,13 @@ OPD_DATA.add("ddx", {
     "complaints": ["vaginal-discharge"]
    }
   },
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["both-sides-low", 3],
+   ["cmt", 3],
+   ["sides-tender", 3],
+   ["cervix-pus", 2],
+   ["side-mass", 1]
+  ]
  }
 });

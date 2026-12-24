@@ -108,6 +108,10 @@ OPD_DATA.add("ddx", {
   "act": {
    "text": "Quinsy: first dose of IV antibiotics (see Treatment), and refer for drainage",
    "words": ["trismus", "cannot open", "can t open", "unable to open"]
-  }
+  },
+  "finds": [
+   ["bulge", 3],
+   ["trismus", 3]
+  ]
  }
 });

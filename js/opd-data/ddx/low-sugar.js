@@ -871,6 +871,12 @@ OPD_DATA.add("ddx", {
     "low sugar",
     "low blood sugar"
    ]
-  }
+  },
+  "finds": [
+   ["clammy", 2],
+   ["odd", 3],
+   ["drowsy", 1]
+  ],
+  "often": "check the RBS"
  }
 });

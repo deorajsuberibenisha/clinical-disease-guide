@@ -67,6 +67,14 @@ OPD_DATA.add("ddx", {
    {"test": "cbc", "when": null},
    {"test": "crp", "when": null}
   ],
-  "avoid": "Steroids before amoebae and TB are excluded"
+  "avoid": "Steroids before amoebae and TB are excluded",
+  "finds": [
+   ["anal-sores", 3],
+   ["rif-mass", 2],
+   ["nodules-shin", 2],
+   ["pallor", 1],
+   ["lif-tender", 1],
+   ["uveitis", 1]
+  ]
  }
 });

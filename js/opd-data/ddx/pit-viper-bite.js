@@ -683,6 +683,15 @@ OPD_DATA.add("ddx", {
     "platelets low",
     "thrombocytopenia"
    ]
-  }
+  },
+  "finds": [
+   ["swell-spread", 3],
+   ["bruise-bite", 3],
+   ["bite-black", 2],
+   ["node-bite", 2],
+   ["gums", 2],
+   ["needle", 2],
+   ["clot-20", 3]
+  ]
  }
 });

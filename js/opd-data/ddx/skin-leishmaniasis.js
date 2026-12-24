@@ -28,6 +28,10 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "slit-skin-smear", "when": "suspected"}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["umbil-ulcer", 3],
+   ["spleen", 1]
+  ]
  }
 });

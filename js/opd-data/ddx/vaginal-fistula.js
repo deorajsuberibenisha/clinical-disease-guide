@@ -720,6 +720,10 @@ OPD_DATA.add("ddx", {
     "complaints": ["vaginal-discharge"]
    }
   },
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["fistula", 3],
+   ["urine-skin", 3]
+  ]
  }
 });

@@ -184,6 +184,16 @@ OPD_DATA.add("ddx", {
    "night sweat",
    "evening fever",
    "gibbus"
+  ],
+  "finds": [
+   ["foot-drop", 2],
+   ["knee-jerk", 1],
+   ["slr", 3],
+   ["slr-cross", 3],
+   ["toe-weak", 2],
+   ["heel-weak", 2],
+   ["ankle-jerk", 2],
+   ["numb-root", 1]
   ]
  }
 });

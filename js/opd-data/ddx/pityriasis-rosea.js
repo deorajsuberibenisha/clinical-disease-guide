@@ -84,6 +84,10 @@ OPD_DATA.add("ddx", {
    {"test": "hiv-rapid", "when": null}
   ],
   "avoid": null,
-  "against": ["blisters", "vesicles"]
+  "against": ["blisters", "vesicles"],
+  "finds": [
+   ["herald", 3],
+   ["ribs", 3]
+  ]
  }
 });

@@ -146,6 +146,14 @@ OPD_DATA.add("ddx", {
    {"test": "xpert", "when": null},
    {"test": "hiv-rapid", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["stony", 3],
+   ["none-base", 3],
+   ["vr-down", 2],
+   ["trachea-away", 2],
+   ["exp-less", 2],
+   ["matted", 1]
+  ]
  }
 });

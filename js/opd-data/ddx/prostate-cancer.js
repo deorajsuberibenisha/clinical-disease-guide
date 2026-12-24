@@ -32,6 +32,11 @@ OPD_DATA.add("ddx", {
   "avoid": null,
   "fromAge": 50,
   "ageUp": {"from": 65, "add": 0.4},
-  "who": "m"
+  "who": "m",
+  "finds": [
+   ["prostate-hard", 3],
+   ["legs-weak", 2],
+   ["one-vertebra", 1]
+  ]
  }
 });

@@ -117,6 +117,12 @@ OPD_DATA.add("ddx", {
    {"sys": "cvs", "text": "Pulses past the wound"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["blood-bite", 1],
+   ["deep", 2],
+   ["crush", 2],
+   ["tooth", 2]
+  ]
  }
 });

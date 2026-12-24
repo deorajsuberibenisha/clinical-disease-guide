@@ -773,6 +773,14 @@ OPD_DATA.add("ddx", {
      "crossing the wrist"
     ]
    ]
-  }
+  },
+  "finds": [
+   ["ptosis", 3],
+   ["bulbar", 3],
+   ["weak-neck", 3],
+   ["bite-black", 3],
+   ["swell-local", 2],
+   ["shallow", 2]
+  ]
  }
 });

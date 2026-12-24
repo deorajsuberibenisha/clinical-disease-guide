@@ -29,6 +29,15 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "fromAge": 40,
-  "ageUp": {"from": 40, "add": 1}
+  "ageUp": {"from": 40, "add": 1},
+  "finds": [
+   ["rectal-mass", 3],
+   ["rif-mass", 2],
+   ["big-mass", 2],
+   ["red-blood", 2],
+   ["pallor", 2],
+   ["wasted", 1],
+   ["liver-hard", 1]
+  ]
  }
 });

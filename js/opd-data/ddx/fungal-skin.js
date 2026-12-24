@@ -156,6 +156,12 @@ OPD_DATA.add("ddx", {
     "needs": ["not better", "no better", "not clearing", "recurrent", "mixed cream", "steroid cream", "nails"]
    }
   ],
-  "avoid": "Steroid cream, alone or mixed, on a ring or a groin rash"
+  "avoid": "Steroid cream, alone or mixed, on a ring or a groin rash",
+  "finds": [
+   ["ring", 3],
+   ["groin-toes", 2],
+   ["nails-thick", 3],
+   ["bald-scaly", 3]
+  ]
  }
 });

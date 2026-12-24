@@ -359,6 +359,19 @@ OPD_DATA.add("ddx", {
   "avoidOnly": {
    "sites": ["stroke", "spinning", "unsteady"],
    "notSites": ["turning"]
-  }
+  },
+  "finds": [
+   ["numb-side", 2],
+   ["plantar-up", 2],
+   ["hemiparesis", 3],
+   ["face-umn", 3],
+   ["dysphasia", 3],
+   ["slurred", 2],
+   ["past-point", 3],
+   ["no-stand", 3],
+   ["irregular", 2],
+   ["nyst-central", 3],
+   ["double", 2]
+  ]
  }
 });

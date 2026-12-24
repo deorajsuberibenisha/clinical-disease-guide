@@ -303,6 +303,14 @@ OPD_DATA.add("ddx", {
   },
   "avoidOnly": {
    "sites": ["hot"]
-  }
+  },
+  "finds": [
+   ["cannot-move", 3],
+   ["hot-joint", 3],
+   ["effusion", 2],
+   ["swollen-one", 2],
+   ["murmur-new", 1],
+   ["wound", 1]
+  ]
  }
 });

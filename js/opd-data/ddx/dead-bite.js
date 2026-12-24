@@ -111,6 +111,11 @@ OPD_DATA.add("ddx", {
    {"test": "cbc", "when": null},
    {"test": "rbs", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["crush", 3],
+   ["bite-black", 3],
+   ["pus-bite", 2]
+  ]
  }
 });

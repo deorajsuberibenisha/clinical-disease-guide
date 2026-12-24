@@ -157,6 +157,13 @@ OPD_DATA.add("ddx", {
    "night sweat",
    "evening fever",
    "gibbus"
+  ],
+  "finds": [
+   ["wall-pain", 3],
+   ["spasm", 2],
+   ["one-vertebra", 2],
+   ["band-blisters", 3],
+   ["vesicles-band", 3]
   ]
  }
 });

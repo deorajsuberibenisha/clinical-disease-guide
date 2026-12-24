@@ -76,6 +76,11 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "calcium", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["waddling", 3],
+   ["ribs-spine", 3],
+   ["proximal", 3]
+  ]
  }
 });

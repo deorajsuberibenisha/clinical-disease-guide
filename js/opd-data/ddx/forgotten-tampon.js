@@ -335,6 +335,9 @@ OPD_DATA.add("ddx", {
     "complaints": ["vaginal-discharge"]
    }
   },
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["left-inside", 3]
+  ]
  }
 });

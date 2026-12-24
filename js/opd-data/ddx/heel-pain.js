@@ -102,6 +102,9 @@ OPD_DATA.add("ddx", {
    "swollen and red",
    "swollen and hot",
    "hot to touch"
+  ],
+  "finds": [
+   ["heel-tender", 3]
   ]
  }
 });

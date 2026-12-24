@@ -449,6 +449,10 @@ OPD_DATA.add("ddx", {
     }
    ]
   },
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["vulva-injury", 3],
+   ["bruises", 1]
+  ]
  }
 });

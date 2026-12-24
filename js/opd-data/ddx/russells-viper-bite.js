@@ -274,6 +274,16 @@ OPD_DATA.add("ddx", {
     "abnormal ecg"
    ],
    "sameAs": "antivenom-reaction"
-  }
+  },
+  "finds": [
+   ["clot-20", 3],
+   ["gums", 3],
+   ["needle", 3],
+   ["urine-dark", 2],
+   ["ptosis", 2],
+   ["swell-spread", 2],
+   ["weak-fast", 1],
+   ["little-urine", 2]
+  ]
  }
 });

@@ -83,6 +83,11 @@ OPD_DATA.add("ddx", {
    {"test": "cbc", "when": null},
    {"test": "hbsag", "when": "yellow eyes, or over a week"}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["swollen-many", 2],
+   ["fist", 3],
+   ["maculopap", 2]
+  ]
  }
 });

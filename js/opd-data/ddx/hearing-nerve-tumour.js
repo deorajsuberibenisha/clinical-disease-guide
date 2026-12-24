@@ -28,6 +28,11 @@ OPD_DATA.add("ddx", {
    {"test": "audiogram", "when": null}
   ],
   "avoid": null,
-  "fromAge": 25
+  "fromAge": 25,
+  "finds": [
+   ["hear-less", 3],
+   ["face-numb", 3],
+   ["unsteady", 1]
+  ]
  }
 });

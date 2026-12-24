@@ -2331,6 +2331,11 @@ OPD_DATA.add("ddx", {
     "full term"
    ]
   },
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["pallor", 2],
+   ["pale-palms", 1],
+   ["womb-up", 1]
+  ]
  }
 });

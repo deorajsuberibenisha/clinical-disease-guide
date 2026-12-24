@@ -155,6 +155,12 @@ OPD_DATA.add("ddx", {
     "generalised spasms",
     "generalized spasms"
    ]
-  }
+  },
+  "finds": [
+   ["trismus", 3],
+   ["rigid-tone", 3],
+   ["rigid", 2],
+   ["stiff-neck", 1]
+  ]
  }
 });

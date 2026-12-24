@@ -1,11 +1,12 @@
 /* Clinical Disease Guide — OPD consult: core logic (no page code, so it is unit-tested in tools/opd-tests.js).
    The screen is drawn by js/opd-ui.js; content lives in js/opd-data/*.js, one call per file:
      OPD_DATA.add("<category>", <strict JSON>);
-   Categories: sources, tests, exam, allergyClasses, alerts, medicines, ddx, presentations (shapes: tools/opd-check.py).
+   Categories: sources, tests, exam, findings, allergyClasses, alerts, medicines, ddx, presentations, and for children
+   childDdx, childPresentations, infantDdx, infantPresentations (shapes: tools/opd-check.py).
    Everything stays on this device: OPD writes only localStorage "cdg-opd-consult" and "cdg-opd-facility". */
 (() => {
   const OPD = (window.OPD = window.OPD || {});
-  const CATS = ["sources", "tests", "exam", "allergyClasses", "alerts", "medicines", "ddx", "presentations"];
+  const CATS = ["sources", "tests", "exam", "findings", "allergyClasses", "alerts", "medicines", "ddx", "presentations", "childDdx", "childPresentations", "infantDdx", "infantPresentations"];
 
   OPD.newRegistry = () => {
     const r = {};
@@ -84,7 +85,7 @@
     if (!raw || typeof raw !== "object") return null;
     const p = { ...raw };
     PT_NUM.forEach(k => { if (k in p) { const n = parseFloat(p[k]); if (isFinite(n)) p[k] = n; else delete p[k]; } });
-    const ageM = p.ay != null ? p.ay * 12 + (p.am || 0) : null;
+    const ageM = p.ay != null ? p.ay * 12 + (p.am || 0) : p.am != null ? p.am : null;     // a baby: months only
     let crcl = null, crclSrc = null;
     if (p.crclM != null) { crcl = p.crclM; crclSrc = "measured"; }
     else if (window.FDBCalc) {
@@ -116,15 +117,67 @@
     if (!pt) return true;
     if (pt.sex === "m") return false;
     const y = ageYOf(pt);
+    if (y == null && pt.band && pt.band !== "adult") return false;
     return y == null || (y >= 10 && y <= 55);
   };
   OPD.isChild = pt => !!pt && pt.ageM != null && pt.ageM < 156;
+
+  /* ---------- adult, child (under 13) or young baby (under 2 months) ----------
+     The age decides; without one, the Adult / Child switch. Children have their own content: dataFor lays the entries of
+     childDdx and childPresentations over the adult ones and gives back the same shape, so the rest of the code need not
+     know. What could harm a child is never taken from the adult entry: medicines, urgent lines, weights, day rules. */
+  OPD.bandOf = (pt, mode) => (pt && pt.ageM != null ? (pt.ageM < 2 ? "infant" : pt.ageM < 156 ? "child" : "adult") : mode === "child" ? "child" : "adult");
+  OPD.withBand = (pt, mode) => {
+    const band = OPD.bandOf(pt, mode);
+    return band === "adult" ? pt : { ageY: null, ageM: null, sex: null, wt: null, crcl: null, crclSrc: null, ...pt, band };
+  };
+  const NOT_FOR_CHILD = ["treatment", "noFirstLineVerdict", "unsuitedVerdict", "weights", "act", "avoid", "avoidOnly", "first", "fromAge", "toAge", "ageUp", "against"];
+  const NOT_FOR_CHILD_P = ["ddx", "danger", "course", "do", "avoid", "approach", "alsoConsider", "pinned", "likelyFrom", "testsFrom", "redFlags", "extraExam", "dropExam", "dropExamWhen"];
+  const without = (o, keys) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => !keys.includes(k)));
+  const banded = new WeakMap();
+  OPD.dataFor = (data, band) => {
+    if (band !== "child" && band !== "infant") return data;
+    let had = banded.get(data);
+    if (!had) banded.set(data, (had = {}));
+    if (had[band]) return had[band];
+    const ddx = {}, presentations = {}, mark = { child: "c", infant: "b" }[band];
+    // one not written for this age keeps its name, so what the doctor ticked stays in the note; its adult doses stay hidden (safetyCheck)
+    Object.entries(data.ddx).forEach(([id, d]) => { ddx[id] = { ...without(d, NOT_FOR_CHILD), weights: {}, first: [], avoid: null, treatment: d.treatment, unwritten: true }; });
+    Object.entries(data[band + "Ddx"] || {}).forEach(([id, x]) => {
+      const elder = band === "infant" ? (data.childDdx || {})[id] : null;      // a baby's entry takes names and findings from the child's, never its doses
+      ddx[id] = { treatment: [], weights: {}, first: [], avoid: null, ...without({ ...data.ddx[id], ...elder }, NOT_FOR_CHILD), ...x };
+      ddx[id].treatment = ddx[id].treatment.map(o => ({ ...o, mark }));      // a tick on an adult's medicine is never a tick on a child's
+    });
+    const exam = Object.fromEntries(Object.entries(data.exam).map(([id, x]) => [id, { ...x, ...x[band] }]));
+    Object.entries(data.presentations).forEach(([id, p]) => {
+      const x = (data[band + "Presentations"] || {})[id], base = without(p, NOT_FOR_CHILD_P);
+      const none = { ddx: [], danger: [], course: [], do: [], avoid: [], approach: [], redFlags: [], extraExam: [] };
+      presentations[id] = x ? { ...none, ...base, ...without(x, ["siteDdx", "moreWords"]), synonyms: [...(p.synonyms || []), ...(x.moreWords || [])] } : { ...none, ...base, unwritten: true };
+      if (p.sites) presentations[id].sites = p.sites.map(s => ({ ...s, ddx: ((x && x.siteDdx) || {})[s.id] || [] }));
+    });
+    return (had[band] = { ...data, exam, ddx, presentations });
+  };
+
+  // expected weight for age (APLS), only to catch a slip of the decimal point
+  OPD.weightCheck = pt => {
+    if (!pt || pt.wt == null || pt.ageM == null) return "";
+    const m = pt.ageM, e = m < 12 ? 3.5 + 0.5 * m : m < 72 ? 2 * (m / 12) + 8 : m < 156 ? 3 * (m / 12) + 7 : null, r = e && pt.wt / e;
+    return r && (r > 2.2 || r < 0.45) ? `${pt.wt} kg is unusual at ${m < 24 ? m + " months" : Math.floor(m / 12) + " years"} (expected about ${Math.round(e * 10) / 10} kg). Check the decimal point.` : "";
+  };
+
+  /* The patient is kept by the app's Patient panel (cdg-patient). For a child the OPD screen has boxes for age, weight and
+     sex, which write to the same place. An empty value takes the detail away. */
+  OPD.writePatient = (store, patch) => {
+    const p = { ...(getJSON(store, "cdg-patient") || {}) };
+    Object.entries(patch).forEach(([k, v]) => { if (v == null || v === "" || (typeof v === "number" && !isFinite(v))) delete p[k]; else p[k] = v; });
+    try { if (Object.keys(p).some(k => k !== "cru")) store.setItem("cdg-patient", JSON.stringify(p)); else store.removeItem("cdg-patient"); return true; } catch (e) { return false; }
+  };
 
   OPD.patientLine = (known, consult) => {
     const pt = known || {};
     const age = pt.ageM != null ? (pt.ageM < 24 ? pt.ageM + " mo" : Math.floor(pt.ageM / 12) + " y") : pt.ageY != null ? pt.ageY + " y" : "";
     const sex = pt.sex === "m" ? "M" : pt.sex === "f" ? "F" : "";
-    const parts = [[age, sex].filter(Boolean).join(" "), pt.wt != null ? pt.wt + " kg" : ""];
+    const parts = [[age || (pt.band && pt.band !== "adult" && (pt.sex || pt.wt != null) ? "Child" : ""), sex].filter(Boolean).join(" "), pt.wt != null ? pt.wt + " kg" : ""];
     if (consult && OPD.showPregnancyToggles(pt)) {
       if (consult.pregnant) parts.push("pregnant");
       if (consult.breastfeeding) parts.push("breastfeeding");
@@ -642,9 +695,47 @@
 
   // what an examination line adds to the history: the ready-made normal words, and parts that say normal, are left out
   const NORMAL_WORDS = /\b(?:normal|nad|unremarkable|soft|supple|clear|non[- ]?tender|not tender)\b/i;
-  OPD.findingText = (value, normal) => {
+  // picked: the findings of that line, kept whatever their words ("soft abdomen in spite of severe pain")
+  OPD.findingText = (value, normal, picked) => {
     const cut = t => String(t || "").split(/[,;.\n]+/).map(x => x.trim()).filter(Boolean), ready = new Set(cut(normal).map(OPD.normalise));
-    return cut(value).filter(x => !ready.has(OPD.normalise(x)) && !NORMAL_WORDS.test(x)).join(". ");
+    return cut(value).filter(x => !ready.has(OPD.normalise(x)) && (!NORMAL_WORDS.test(x) || (picked && !!findingIn(x, picked)))).join(". ");
+  };
+  OPD.foundText = (exam, id, data) => OPD.findingText(exam[id], data.exam[id].normal, findingsOf(data)[id]);
+  // what was written by hand: a picked finding counts by its points, for its own causes, and not once more by its words ("cold and sweating" is not a clue to malaria)
+  OPD.ownWords = (exam, id, data) => OPD.findingText(cutBox(exam[id]).filter(x => !findingIn(x, findingsOf(data)[id])).join(", "), data.exam[id].normal);
+
+  /* ---------- the boxes of the examination ----------
+     A line's normal text is a list of short phrases; a finding names the phrases it contradicts (off). Picking a finding puts
+     it first and takes those phrases out; picking it again puts them back. What is picked is read from the text itself, so
+     a finding the doctor typed, or added to ("epigastric mass 4 cm"), counts too, and nothing else has to be saved. */
+  const PROPER = /^(?:[A-Z][A-Z0-9]|[A-Z]\d|(?:Kernig|Brudzinski|Murphy|McBurney|Rovsing|Dix|Romberg|Babinski|Koplik|Bitot|Trousseau|Nikolsky|Kussmaul|Virchow|Phalen|Tinel|Lasegue|Janeway|Osler|Roth|Gottron|Cullen|Harrison|Straight)\b)/;
+  const upper1 = t => t.charAt(0).toUpperCase() + t.slice(1), lower1 = t => (PROPER.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
+  const cutBox = t => String(t || "").split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+  const findingsOf = once(data => { const m = {}; Object.entries(data.findings || {}).forEach(([id, f]) => (m[f.line] = m[f.line] || []).push({ id, ...f, n: OPD.normalise(f.text) })); Object.values(m).forEach(l => l.sort((a, b) => b.n.length - a.n.length)); return m; });
+  const findingIn = (part, list) => { const n = OPD.normalise(part); return (list || []).find(f => n === f.n || n.startsWith(f.n + " ")); };
+  // the findings picked or typed in one box, or in all of them
+  OPD.pickedIn = (text, lineId, data) => cutBox(text).map(x => findingIn(x, findingsOf(data)[lineId])).filter(Boolean).map(f => f.id);
+  OPD.pickedAll = (exam, data) => new Set(Object.keys(exam || {}).flatMap(id => (exam[id] ? OPD.pickedIn(exam[id], id, data) : [])));
+  OPD.pickFinding = (text, id, data) => {
+    const f = data.findings[id], line = f && data.exam[f.line];
+    if (!line) return text;
+    const list = findingsOf(data)[f.line], normal = cutBox(line.normal), n = OPD.normalise, same = (a, b) => n(a) === n(b);
+    let parts = cutBox(text);
+    const at = parts.findIndex(x => (findingIn(x, list) || {}).id === id);
+    if (at < 0) {
+      parts = parts.filter(x => !(f.off || []).some(o => same(o, x)));
+      const last = parts.reduce((k, x, i) => (findingIn(x, list) ? i + 1 : k), 0);
+      parts.splice(last, 0, f.text);
+    } else {
+      parts.splice(at, 1);
+      const left = parts.map(x => findingIn(x, list)).filter(Boolean), rank = x => normal.findIndex(y => same(x, y));
+      if (parts.some(x => rank(x) >= 0) || (!parts.length && normal.length && normal.every(x => (f.off || []).some(o => same(o, x))))) normal.forEach((x, i) => {
+        if (!(f.off || []).some(o => same(o, x)) || left.some(l => (l.off || []).some(o => same(o, x))) || parts.some(y => same(x, y))) return;
+        const before = parts.findIndex(y => rank(y) > i);
+        parts.splice(before < 0 ? parts.length : before, 0, x);
+      });
+    }
+    return parts.length ? upper1([parts[0], ...parts.slice(1)].map(lower1).join(", ")) : "";
   };
 
   /* ---------- the allergy box ----------
@@ -735,7 +826,8 @@
   };
   const ruledOut = (d, text) => !!d.test && OPD.testResult(text, d.test) === "neg";
 
-  OPD.assemble = (complaints, data, text = "", pt = null, { pregnant = false } = {}) => {
+  // picked: the findings of the examination (OPD.pickedAll); each belongs to some causes and lifts them by its points
+  OPD.assemble = (complaints, data, text = "", pt = null, { pregnant = false, picked = null } = {}) => {
     const found = (complaints || []).map(asFound), byId = new Map(), missing = [], approach = [], own = new Set();
     const miss = m => { if (!missing.includes(m)) missing.push(m); };
     found.forEach(({ id }) => { const p = data.presentations[id]; if (p) phrasesOf(p).forEach(x => own.add(x)); });
@@ -749,6 +841,7 @@
         if (!d) return miss("ddx/" + x.id);
         if (!OPD.fitsPatient(d.who, pt) || !OPD.fitsPatient(x.who, pt) || (d.toAge != null && pt && pt.ageY != null && pt.ageY > d.toAge)) return;     // toAge: a slipped hip belongs to the growing years
         if (x.pregnant && !carrying) return;
+        if (pt && pt.ageM != null && ((x.fromM != null && pt.ageM < x.fromM) || (x.toM != null && pt.ageM > x.toM))) return;     // months: intussusception belongs to the first three years
         if ((x.notBeside || []).some(o => found.some(f => f.id === o))) return;     // a mixed card gives way to the complaint that has its parts
         let e = byId.get(x.id);
         if (!e) { e = { id: x.id, name: d.name, short: d.short || d.name, page: d.page || null, tag: x.tag || "", clues: [], listed: new Set(), add: 0, first: byId.size }; byId.set(x.id, e); }
@@ -761,7 +854,7 @@
         const elsewhere = sites && sites.length && siteWeight(p, sites, x.id) == null;
         if (days != null && !elsewhere) (x.days || []).forEach(r => { if (inRange(r, days)) e.add += r.add; });
         // people: likelier, or less likely, in men up to 44; counts only what is known of the patient
-        if (pt && !elsewhere) (x.people || []).forEach(r => { if ((!r.pregnant || carrying) && (!r.who || (!!pt.sex && OPD.fitsPatient(r.who, pt))) && ((r.from == null && r.to == null) || (pt.ageY != null && inRange(r, pt.ageY)))) e.add += r.add; });
+        if (pt && !elsewhere) (x.people || []).forEach(r => { if ((r.fromM == null && r.toM == null || (pt.ageM != null && inRange({ from: r.fromM, to: r.toM }, pt.ageM))) && (!r.pregnant || carrying) && (!r.who || (!!pt.sex && OPD.fitsPatient(r.who, pt))) && ((r.from == null && r.to == null) || (pt.ageY != null && inRange(r, pt.ageY)))) e.add += r.add; });
         // beside: likelier, or less likely, when another complaint is there too (vertigo of the ear with a fever); sites: only for that kind
         if (!elsewhere) (x.beside || []).forEach(r => { if (r.with.some(o => found.some(f => f.id === o)) && (!r.sites || r.sites.some(s => (sites || []).includes(s)))) e.add += r.add; });
         // said: likelier, or less likely, for this complaint once one of its words is said (a krait far above the plains); unless: not once one of these is
@@ -781,10 +874,11 @@
       // "cough" typed as the complaint must not count again as the clue "cough or breathlessness"
       const lit = e.clues.filter(c => c.state === "yes" && (c.minDays != null || c.told || OPD.clueState(text, (c.keywords || []).filter(k => !own.has(OPD.normalise(k)))) === "yes"));
       const sign = !e.noSigns && OPD.clueState(text, d.signs) === "yes";
+      const points = picked && picked.size ? (d.finds || []).reduce((a, [f, n]) => a + (picked.has(f) ? n : 0), 0) : 0, hit = points >= 2;
       const young = d.fromAge != null && pt && pt.ageY != null && pt.ageY < d.fromAge;
       const older = d.ageUp && pt && pt.ageY != null && pt.ageY >= d.ageUp.from && w.some(x => x > 0) ? d.ageUp.add : 0, out = ruledOut(d, text), against = !!d.against && OPD.clueState(text, d.against) === "yes";
-      const score = w.reduce((a, b) => a + b, 0) + Math.min(3, lit.length) + (sign ? 3 : 0) + e.add + older - (young ? 2 : 0) - (out ? 2 : 0) - (against ? 2 : 0);
-      return { ...e, score, least: Math.max(0, Math.min(...w)), lit: !out && (sign || lit.length > 0), young: !!young, off: (e.onlySaid && !sign && !lit.length) || (placed.some(Boolean) && !w.some(x => x > 0) && (out || !(sign || (lit.length && !e.onlyHere)))), out, fits: found.filter((f, i) => w[i] > 0).map(f => f.id) };
+      const score = w.reduce((a, b) => a + b, 0) + Math.min(3, lit.length) + Math.max(sign ? 3 : 0, Math.min(4, points)) + e.add + older - (young ? 2 : 0) - (out ? 2 : 0) - (against ? 2 : 0);
+      return { ...e, score, least: Math.max(0, Math.min(...w)), lit: !out && (sign || hit || lit.length > 0), young: !!young, off: (e.onlySaid && !sign && !hit && !lit.length) || (placed.some(Boolean) && !w.some(x => x > 0) && (out || !(sign || hit || (lit.length && !e.onlyHere)))), out, fits: found.filter((f, i) => w[i] > 0).map(f => f.id) };
     }).filter(e => !e.off).sort((a, b) => b.score - a.score || b.least - a.least || a.first - b.first)
       .map(({ listed, add, first, least, off, onlyHere, onlySaid, noSigns, out, ...d }) => (out ? { ...d, out } : d));
     // "ectopic pregnancy stays in the first four for lower abdominal pain in a woman of childbearing age"; when she is
@@ -904,31 +998,55 @@
   };
 
   /* ---------- examination: one row per system, in a fixed order ---------- */
-  OPD.EXAM_SYSTEMS = [["general", "General"], ["cvs", "CVS"], ["resp", "Respiratory"], ["cns", "CNS"], ["abdomen", "Abdomen"], ["msk", "Musculoskeletal"],
+  OPD.EXAM_SYSTEMS = [["general", "General"], ["cvs", "CVS"], ["resp", "Respiratory"], ["cns", "CNS"], ["abdomen", "Abdomen"], ["repro", "Genitals and pelvis"], ["msk", "Musculoskeletal"],
     ["skin", "Skin"], ["nodes", "Lymph nodes and neck"], ["ent", "Ears, nose and throat"], ["eyes", "Eyes"], ["head", "Head"]];
-  const ALWAYS = ["general", "heart", "chest", "cns", "abdomen", "msk", "skin", "nodes"];
 
   // typed: lines already filled in stay, even when the complaint that asked for them is gone
   // dropExam: lines a complaint replaces with its own (for a rash, "Skin: no rash" would be wrong)
   // dropExamWhen: { lines, sites, words }: lines left out at one of these sites or once one of these words is said (no speculum late in pregnancy)
+  // core lines (Macleod's parts of each system) always show; the others when a cause has a finding there or asks for them
+  // each line has its finds: the abnormal findings of the causes on the list, near ones (of the causes shown first) before the others
   OPD.examPlan = (A, complaints, data, typed, pt = null, text = "") => {
-    const want = new Set([...ALWAYS, ...(typed || [])]);
-    A.ddx.forEach(d => (data.ddx[d.id].exam || []).forEach(id => want.add(id)));
-    (complaints || []).map(asFound).forEach(f => ((data.presentations[f.id] || {}).extraExam || []).forEach(id => want.add(id)));
-    (complaints || []).map(asFound).forEach(f => ((data.presentations[f.id] || {}).dropExam || []).forEach(id => { if (!(typed || []).includes(id)) want.delete(id); }));
-    (complaints || []).map(asFound).forEach(f => { const w = (data.presentations[f.id] || {}).dropExamWhen; if (w && ((f.sites || []).some(s => w.sites.includes(s)) || OPD.clueState(text, w.words) === "yes")) w.lines.forEach(id => { if (!(typed || []).includes(id)) want.delete(id); }); });
+    const found = (complaints || []).map(asFound), F = data.findings || {}, near = new Set(OPD.splitDdx(A.ddx).top.map(d => d.id));
+    const want = new Set([...Object.keys(data.exam).filter(id => data.exam[id].core), ...(typed || [])]);
+    const mine = d => ((data.ddx[d.id] || {}).finds || []).filter(([f]) => F[f] && OPD.fitsPatient(F[f].who, pt));
+    A.ddx.forEach(d => { (data.ddx[d.id].exam || []).forEach(id => want.add(id)); mine(d).forEach(([f]) => want.add(F[f].line)); });
+    found.forEach(f => ((data.presentations[f.id] || {}).extraExam || []).forEach(id => want.add(id)));
+    const drop = ids => ids.forEach(id => { if (!(typed || []).includes(id)) want.delete(id); });
+    found.forEach(f => drop((data.presentations[f.id] || {}).dropExam || []));
+    found.forEach(f => { const w = (data.presentations[f.id] || {}).dropExamWhen; if (w && ((f.sites || []).some(s => w.sites.includes(s)) || OPD.clueState(text, w.words) === "yes")) drop(w.lines); });
+    const byLine = {};
+    A.ddx.forEach(d => mine(d).forEach(([f]) => {
+      const l = (byLine[F[f].line] = byLine[F[f].line] || new Map()), miss = d.tag === NOT_TO_MISS;
+      if (!l.has(f)) l.set(f, { id: f, text: upper1(F[f].text), names: [], miss: false, near: false });
+      const x = l.get(f);
+      x.names.push(d.short); x.miss = x.miss || miss; x.near = x.near || near.has(d.id);
+    }));
     return OPD.EXAM_SYSTEMS.map(([sys, label]) => {
       const lines = Object.keys(data.exam).filter(id => want.has(id) && data.exam[id].system === sys && (OPD.fitsPatient(data.exam[id].who, pt) || (typed || []).includes(id)))
-        .sort((a, b) => ALWAYS.includes(b) - ALWAYS.includes(a) || data.exam[a].order - data.exam[b].order)
-        .map(id => ({ id, label: data.exam[id].label, normal: data.exam[id].normal || "", placeholder: data.exam[id].placeholder || "" }));
+        .sort((a, b) => !!data.exam[b].core - !!data.exam[a].core || data.exam[a].order - data.exam[b].order)
+        .map(id => { const x = data.exam[id], f = [...(byLine[id] || new Map()).values()]; return { id, label: x.label, note: x.note || x.label, normal: x.normal || "", placeholder: x.placeholder || "", core: !!x.core, finds: [...f.filter(y => y.near), ...f.filter(y => !y.near)] }; });
       const look = [];
-      A.ddx.forEach(d => (data.ddx[d.id].look || []).filter(x => x.sys === sys).forEach(x => {
+      A.ddx.filter(d => !data.ddx[d.id].finds).forEach(d => (data.ddx[d.id].look || []).filter(x => x.sys === sys).forEach(x => {
         const had = look.find(y => y.text === x.text);
         if (had) had.names.push(d.short); else look.push({ text: x.text, names: [d.short] });
       }));
-      return { id: sys, label, hint: uniq(look.flatMap(x => x.names)), look, lines };
+      const ids = new Set(lines.map(l => l.id)), names = A.ddx.filter(d => mine(d).some(([f]) => ids.has(F[f].line)) || look.some(x => x.names.includes(d.short)));
+      return { id: sys, label, hint: [...names.filter(d => near.has(d.id)), ...names.filter(d => !near.has(d.id))].map(d => d.short), look, lines };
     }).filter(x => x.lines.length);
   };
+
+  // causes that a normal examination does not rule out, with the next step
+  // medicines ticked for a patient of another age group: they leave the note, and the note says why
+  OPD.otherAge = (consult, all, data) => Object.keys(consult.rx || {}).filter(k => consult.rx[k]).flatMap(k => {
+    const m = /^(.+):([cb]?)(\d+)$/.exec(k);
+    if (!m) return [];
+    const from = m[2] === "c" ? all.childDdx : m[2] === "b" ? all.infantDdx : all.ddx, o = (((from || {})[m[1]] || {}).treatment || [])[m[3]], now = ((data.ddx[m[1]] || {}).treatment || [])[m[3]];
+    if (!o || (now && (now.mark || "") === m[2])) return [];
+    return [{ key: k, short: "", formulation: o.formulation, dose: "", off: true, why: m[2] ? "A child's dose: this patient is of another age" : "Adult doses only: this patient is a child" }];
+  });
+
+  OPD.oftenNormal = (A, data) => OPD.splitDdx(A.ddx).top.filter(d => (data.ddx[d.id] || {}).often).map(d => ({ short: d.short, text: data.ddx[d.id].often, miss: d.tag === NOT_TO_MISS }));
 
   /* ---------- investigations: one row per test, those done here first ---------- */
   const TEST_ORDER = ["yes", "selected", "unknown", "no"];
@@ -971,7 +1089,7 @@
     const vit = {}, dx = {}, ix = {};
     OPD.VITALS.forEach(([k, u]) => { const v = clean((consult.vitals || {})[k]); if (v) vit[k] = OPD.vitalLabel(k) + " " + withUnit(v, u); });
     list("vitals", "oe", "vitals", "Vitals:", vit);
-    (view.exam || []).forEach(l => { const v = clean((consult.exam || {})[l.id]); if (v) put("exam:" + l.id, "oe", "oe", l.label, l.label + ": " + v, { head: "O/E:" }); });
+    (view.exam || []).forEach(l => { const v = clean((consult.exam || {})[l.id]); if (v) put("exam:" + l.id, "oe", "oe", l.note || l.label, (l.note || l.label) + ": " + v, { head: "O/E:" }); });
     Object.keys(consult.dx || {}).forEach(id => { const d = (view.ddx || []).find(x => x.id === id); if (d && consult.dx[id]) dx[id] = d.short; });
     list("dx", "plan", "differentials", "DDx:", dx);
     Object.keys(consult.ix || {}).forEach(id => { const t = (view.tests || {})[id]; if (t && consult.ix[id]) ix[id] = t.short || t.name; });
@@ -1275,7 +1393,7 @@
     const add = (action, text) => { rank = Math.max(rank, RANK[action] ?? 1); reasons.push(text); if (action === "hide" && !why) why = text; };
     const classes = option.classes || [], avoid = option.avoidIn || {};
     const al = String(ctx.allergy || "");
-    if (ctx.child) add("hide", "Adult doses only: this patient is a child");
+    if (ctx.child && !option.child) add("hide", "Adult doses only: this patient is a child");
     if (al.trim()) {
       const vocabulary = allergyVocabulary(data);
       // a medicine named as "no allergy to..." is never silently safe: it warns
@@ -1307,6 +1425,11 @@
   OPD.doseText = (option, pt) => {
     const d = option.dose || {}, t = d.text || "", c = d.calc;
     if (!c) return t;
+    // bands: by kg ("½ tablet"), or by months of age (albendazole); a child outside every band gets the text alone
+    if (c.bands || c.ageBands) {
+      const v = pt ? (c.bands ? pt.wt : pt.ageM) : null, b = v == null ? null : (c.bands || c.ageBands).find(r => (r.from == null || v >= r.from) && (r.to == null || v < r.to));
+      return v == null ? `${t} (enter the ${c.bands ? "weight" : "age"} to calculate)` : b ? `${t} (= ${b.text} for ${c.bands ? pt.wt + " kg" : pt.ageM < 24 ? pt.ageM + " months" : Math.floor(pt.ageM / 12) + " years"})` : t;
+    }
     if (!pt || pt.wt == null) return t + " (set the patient's weight to calculate)";
     const raw = pt.wt * c.mgPerKg;
     if (c.maxMg != null && c.maxFromKg != null && pt.wt >= c.maxFromKg) return `${t} (= ${c.maxMg} mg per ${c.per} for ${pt.wt} kg)`;
@@ -1328,7 +1451,7 @@
       (d.treatment || []).forEach((o, i) => {
         const hit = OPD.findFormulation(formulary, o.formulary, o.formulation);
         if (!hit) return missing.push(`${id}:${o.formulary}/${o.formulation}`);
-        options.push({ key: `${id}:${i}`, option: o, drug: hit.drug, f: hit.f, avail: OPD.drugAvailability(hit.f, fac),
+        options.push({ key: `${id}:${o.mark || ""}${i}`, option: o, drug: hit.drug, f: hit.f, avail: OPD.drugAvailability(hit.f, fac),
           safety: OPD.safetyCheck(o, hit.drug, ctx, data), dose: OPD.doseText(o, pt), i });
       });
       options.sort((a, b) => ord(a.option.role) - ord(b.option.role) || a.i - b.i);

@@ -107,6 +107,13 @@ OPD_DATA.add("ddx", {
    "text": "No further ascent; descend now if unsteady, confused or breathless at rest",
    "words": ["altitude", "trek", "trekking", "laya", "lunana", "high camp"],
    "settled": ["lives at", "lives in", "living at", "living in", "resident of", "highlander", "yak herder"]
-  }
+  },
+  "finds": [
+   ["heel-toe", 3],
+   ["unsteady", 2],
+   ["confused", 2],
+   ["crackles-bases", 1],
+   ["rest-breathless", 1]
+  ]
  }
 });

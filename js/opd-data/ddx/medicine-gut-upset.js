@@ -69,6 +69,10 @@ OPD_DATA.add("ddx", {
   ],
   "look": [],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["no-point", 1]
+  ],
+  "often": "look at the medicine list"
  }
 });

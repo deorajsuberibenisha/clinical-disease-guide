@@ -167,6 +167,12 @@ OPD_DATA.add("ddx", {
    {"test": "ultrasound-abdomen", "when": "womb felt, or no better in 3 months"}
   ],
   "avoid": null,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["womb-uneven", 3],
+   ["womb-irreg", 3],
+   ["womb-up", 1],
+   ["pallor", 1]
+  ]
  }
 });

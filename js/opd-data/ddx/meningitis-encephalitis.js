@@ -195,6 +195,17 @@ OPD_DATA.add("ddx", {
      ]
     }
    ]
-  }
+  },
+  "finds": [
+   ["stiff-neck", 3],
+   ["kernig", 3],
+   ["brudzinski", 3],
+   ["gcs-low", 2],
+   ["no-fade", 3],
+   ["petechiae", 2],
+   ["drowsy", 2],
+   ["font-bulge", 1],
+   ["pus-ear", 1]
+  ]
  }
 });

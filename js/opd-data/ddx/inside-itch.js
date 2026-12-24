@@ -109,6 +109,14 @@ OPD_DATA.add("ddx", {
     "needs": ["weight loss", "lost weight", "new partner", "multiple partners", "sti"]
    }
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["lines-scratch", 3],
+   ["scratch", 2],
+   ["jaundice", 2],
+   ["goitre", 1],
+   ["all-nodes", 2],
+   ["spleen", 1]
+  ]
  }
 });

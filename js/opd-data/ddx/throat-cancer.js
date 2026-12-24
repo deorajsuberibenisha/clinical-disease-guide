@@ -40,6 +40,11 @@ OPD_DATA.add("ddx", {
    {"sys": "nodes", "text": "Neck lump"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["mouth-tumour", 3],
+   ["hard-neck", 3],
+   ["no-voice", 2]
+  ]
  }
 });

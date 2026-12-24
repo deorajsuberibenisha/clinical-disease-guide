@@ -84,6 +84,12 @@ OPD_DATA.add("ddx", {
    "text": "If giant cell arteritis is likely: start the steroid today (see Treatment), before the results, and refer within 24 hours",
    "words": ["jaw claudication", "tender temple", "tender scalp"]
   },
-  "fromAge": 50
+  "fromAge": 50,
+  "finds": [
+   ["artery", 3],
+   ["scalp-sore", 2],
+   ["jaw-sore", 1],
+   ["acuity", 2]
+  ]
  }
 });

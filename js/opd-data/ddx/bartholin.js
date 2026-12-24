@@ -120,6 +120,10 @@ OPD_DATA.add("ddx", {
   ],
   "first": [],
   "avoid": null,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["bartholin-hot", 3],
+   ["bartholin-soft", 3]
+  ]
  }
 });

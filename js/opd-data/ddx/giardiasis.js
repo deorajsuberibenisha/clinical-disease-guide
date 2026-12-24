@@ -61,6 +61,10 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "stool-re", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["drum", 1],
+   ["no-point", 1]
+  ]
  }
 });

@@ -2439,6 +2439,14 @@ OPD_DATA.add("ddx", {
     "complaints": ["vaginal-discharge", "heavy-irregular-periods"]
    }
   },
-  "who": "fertile"
+  "who": "fertile",
+  "finds": [
+   ["womb-tender", 3],
+   ["womb-sore", 2],
+   ["breast-hot", 2],
+   ["fbs-smell", 2],
+   ["wound", 1],
+   ["toxic", 1]
+  ]
  }
 });

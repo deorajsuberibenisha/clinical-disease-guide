@@ -114,6 +114,13 @@ OPD_DATA.add("ddx", {
    {"test": "lft", "when": null},
    {"test": "hbsag", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["jaundice", 3],
+   ["liver-tender", 3],
+   ["flap", 2],
+   ["drowsy", 1],
+   ["scratch", 1]
+  ]
  }
 });

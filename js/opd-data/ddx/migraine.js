@@ -242,6 +242,10 @@ OPD_DATA.add("ddx", {
   "avoid": "Codeine or other opioids, or a CT scan just to reassure, in a typical primary headache",
   "avoidOnly": {
    "complaints": ["headache"]
-  }
+  },
+  "finds": [
+   ["scalp-sore", 1]
+  ],
+  "often": "look at the discs and check the BP once"
  }
 });

@@ -150,6 +150,11 @@ OPD_DATA.add("ddx", {
    {"test": "rheumatoid-factor", "when": null},
    {"test": "xray-joint", "when": "both hands and feet"}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["swollen-small", 3],
+   ["squeeze", 3],
+   ["nodules-elbow", 2]
+  ]
  }
 });

@@ -461,6 +461,12 @@ OPD_DATA.add("ddx", {
      ]
     }
    ]
-  }
+  },
+  "finds": [
+   ["hydrophobia", 3],
+   ["clear-between", 3],
+   ["climbing", 2],
+   ["drools", 1]
+  ]
  }
 });

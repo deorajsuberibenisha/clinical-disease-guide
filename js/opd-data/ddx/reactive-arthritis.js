@@ -136,6 +136,13 @@ OPD_DATA.add("ddx", {
    {"test": "hiv-rapid", "when": null},
    {"test": "syphilis", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["dactylitis", 3],
+   ["red-both", 2],
+   ["urethral-pus", 2],
+   ["uveitis", 1],
+   ["swollen-one", 1]
+  ]
  }
 });

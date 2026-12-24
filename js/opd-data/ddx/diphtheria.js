@@ -79,6 +79,12 @@ OPD_DATA.add("ddx", {
   "act": {
    "text": "Possible diphtheria: isolate, notify, start the antibiotic, and refer for antitoxin",
    "words": ["membrane", "pseudomembrane", "bull neck"]
-  }
+  },
+  "finds": [
+   ["membrane", 3],
+   ["bull", 3],
+   ["irregular", 2],
+   ["no-voice", 2]
+  ]
  }
 });

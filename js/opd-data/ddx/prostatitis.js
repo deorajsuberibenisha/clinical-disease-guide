@@ -157,6 +157,10 @@ OPD_DATA.add("ddx", {
    {"test": "urine-culture", "when": null}
   ],
   "avoid": null,
-  "who": "m"
+  "who": "m",
+  "finds": [
+   ["prostate-hot", 3],
+   ["suprapubic", 1]
+  ]
  }
 });

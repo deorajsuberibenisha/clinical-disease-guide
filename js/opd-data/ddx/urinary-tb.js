@@ -57,6 +57,10 @@ OPD_DATA.add("ddx", {
    {"test": "urine-afb", "when": null},
    {"test": "cxr", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["behind-hard", 3],
+   ["matted", 1]
+  ]
  }
 });

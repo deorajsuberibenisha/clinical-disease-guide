@@ -82,6 +82,12 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "rft", "when": null}
   ],
-  "avoid": "Metoclopramide while the stomach outlet may be blocked"
+  "avoid": "Metoclopramide while the stomach outlet may be blocked",
+  "finds": [
+   ["splash", 3],
+   ["peristalsis", 3],
+   ["epi-mass", 2],
+   ["mouth-dry", 1]
+  ]
  }
 });

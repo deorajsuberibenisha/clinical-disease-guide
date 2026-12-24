@@ -67,6 +67,9 @@ OPD_DATA.add("ddx", {
    {"sys": "resp", "text": "Watch a bout of coughing if you can"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["whoop", 3]
+  ]
  }
 });

@@ -66,6 +66,9 @@ OPD_DATA.add("ddx", {
    {"sys": "skin", "text": "Seams of the clothes; pubic hair"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["nits", 3]
+  ]
  }
 });

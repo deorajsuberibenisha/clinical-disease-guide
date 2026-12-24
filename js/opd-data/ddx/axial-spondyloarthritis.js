@@ -137,6 +137,11 @@ OPD_DATA.add("ddx", {
    "night sweat",
    "evening fever",
    "gibbus"
+  ],
+  "finds": [
+   ["si-tender", 3],
+   ["bend-limited", 3],
+   ["uveitis", 3]
   ]
  }
 });

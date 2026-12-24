@@ -95,6 +95,10 @@ OPD_DATA.add("ddx", {
    {"test": "crp", "when": null}
   ],
   "avoid": null,
-  "fromAge": 50
+  "fromAge": 50,
+  "finds": [
+   ["arms-lift", 3],
+   ["artery", 2]
+  ]
  }
 });

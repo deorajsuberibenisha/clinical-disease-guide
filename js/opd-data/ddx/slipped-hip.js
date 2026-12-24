@@ -70,6 +70,12 @@ OPD_DATA.add("ddx", {
   "toAge": 18,
   "avoidOnly": {
    "sites": ["hip", "hip-injury"]
-  }
+  },
+  "finds": [
+   ["foot-out", 3],
+   ["hip-out", 3],
+   ["limp", 1],
+   ["hip-in", 2]
+  ]
  }
 });

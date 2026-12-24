@@ -611,6 +611,13 @@ OPD_DATA.add("ddx", {
     "reaction last year",
     "reaction years ago"
    ]
-  }
+  },
+  "finds": [
+   ["hives", 3],
+   ["swollen-lips", 3],
+   ["wheeze", 3],
+   ["weak-fast", 2],
+   ["stridor", 2]
+  ]
  }
 });

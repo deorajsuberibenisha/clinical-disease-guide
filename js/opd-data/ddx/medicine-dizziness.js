@@ -69,6 +69,12 @@ OPD_DATA.add("ddx", {
   "act": {
    "text": "Dizzy on an injection that harms the ear (TB, or for sepsis): no more doses until a specialist has been asked; hearing test",
    "words": ["streptomycin", "amikacin", "kanamycin", "gentamicin", "tb injection", "tb injections"]
-  }
+  },
+  "finds": [
+   ["bp-drop", 2],
+   ["nyst-central", 1],
+   ["slow", 1],
+   ["drowsy", 1]
+  ]
  }
 });

@@ -282,6 +282,16 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "sites": ["injury"]
-  }
+  },
+  "finds": [
+   ["wound-head", 2],
+   ["dent", 3],
+   ["battle", 3],
+   ["raccoon", 3],
+   ["gcs-low", 3],
+   ["pupil-one", 3],
+   ["hemiparesis", 2],
+   ["no-stand", 1]
+  ]
  }
 });

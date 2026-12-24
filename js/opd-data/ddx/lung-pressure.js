@@ -66,6 +66,14 @@ OPD_DATA.add("ddx", {
    {"test": "echo", "when": null},
    {"test": "cbc", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["loud-p2", 3],
+   ["rv-heave", 3],
+   ["raised", 2],
+   ["oedema", 2],
+   ["plethora", 3],
+   ["blue-lips", 2]
+  ]
  }
 });

@@ -143,6 +143,12 @@ OPD_DATA.add("ddx", {
    "lymph nodes",
    "lymphadenopathy",
    "swollen lymph nodes"
+  ],
+  "finds": [
+   ["trunk-out", 3],
+   ["drug-patch", 3],
+   ["maculopap", 2],
+   ["morbilli", 1]
   ]
  }
 });

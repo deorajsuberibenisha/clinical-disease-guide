@@ -50,6 +50,12 @@ OPD_DATA.add("ddx", {
    {"test": "slit-skin-smear", "when": "suspected"}
   ],
   "avoid": null,
-  "against": ["itchy", "itching"]
+  "against": ["itchy", "itching"],
+  "finds": [
+   ["patch-numb", 3],
+   ["nerve-thick", 3],
+   ["pale-numb", 3],
+   ["glove", 1]
+  ]
  }
 });

@@ -112,6 +112,16 @@ OPD_DATA.add("ddx", {
     "lost weight",
     "losing weight"
    ]
-  }
+  },
+  "finds": [
+   ["trachea-to", 2],
+   ["crackles-upper", 3],
+   ["matted", 2],
+   ["wasted", 2],
+   ["bronchial", 1],
+   ["stony", 1],
+   ["pallor", 1]
+  ],
+  "often": "send sputum whatever the chest sounds like"
  }
 });

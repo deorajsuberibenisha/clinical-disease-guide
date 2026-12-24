@@ -55,6 +55,11 @@ OPD_DATA.add("ddx", {
   "signs": [],
   "look": [],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["no-point", 1],
+   ["well-moves", 1]
+  ],
+  "often": "look for weight loss, blood and a mass before you settle on it"
  }
 });

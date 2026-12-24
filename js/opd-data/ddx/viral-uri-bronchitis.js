@@ -66,6 +66,10 @@ OPD_DATA.add("ddx", {
    {"sys": "ent", "text": "Runny nose, red throat"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["clear-nose", 3],
+   ["throat-red", 2]
+  ]
  }
 });

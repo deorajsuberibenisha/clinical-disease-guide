@@ -182,6 +182,18 @@ OPD_DATA.add("ddx", {
     ["distended", "distension", "distention", "swollen belly", "swollen abdomen", "bloated abdomen"],
     ["vomiting", "vomited", "vomits", "vomit"]
    ]
-  }
+  },
+  "finds": [
+   ["scar-lump", 2],
+   ["distended", 3],
+   ["tinkling", 3],
+   ["peristalsis", 3],
+   ["hernia-stuck", 3],
+   ["op-scar", 2],
+   ["drum", 2],
+   ["empty-rectum", 1],
+   ["silent", 1],
+   ["big-mass", 1]
+  ]
  }
 });

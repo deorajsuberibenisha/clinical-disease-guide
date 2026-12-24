@@ -352,6 +352,15 @@ OPD_DATA.add("ddx", {
      ]
     }
    ]
-  }
+  },
+  "finds": [
+   ["peels", 3],
+   ["dusky", 3],
+   ["raw", 3],
+   ["eyes-red-sore", 3],
+   ["loose-blisters", 2],
+   ["puffy", 2],
+   ["over-10", 1]
+  ]
  }
 });

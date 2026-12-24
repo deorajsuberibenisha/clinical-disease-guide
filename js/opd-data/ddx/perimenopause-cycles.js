@@ -164,6 +164,9 @@ OPD_DATA.add("ddx", {
   "first": [],
   "avoid": null,
   "fromAge": 40,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["overweight", 1]
+  ]
  }
 });

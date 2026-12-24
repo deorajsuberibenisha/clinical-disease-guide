@@ -102,6 +102,10 @@ OPD_DATA.add("ddx", {
    "swollen and red",
    "swollen and hot",
    "hot to touch"
+  ],
+  "finds": [
+   ["kneecap", 3],
+   ["hip-in", 1]
   ]
  }
 });

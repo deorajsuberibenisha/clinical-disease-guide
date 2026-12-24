@@ -102,6 +102,13 @@ OPD_DATA.add("ddx", {
    {"test": "cbc", "when": null},
    {"test": "calcium", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["shin-lump", 3],
+   ["bone-tender", 2],
+   ["wasted", 1],
+   ["pallor", 1],
+   ["lump-hard", 1]
+  ]
  }
 });

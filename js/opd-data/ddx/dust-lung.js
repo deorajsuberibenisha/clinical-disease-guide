@@ -54,6 +54,12 @@ OPD_DATA.add("ddx", {
    {"test": "cxr", "when": null},
    {"test": "xpert", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["clear-breathless", 1],
+   ["wheeze", 1],
+   ["matted", 1],
+   ["crackles-upper", 1]
+  ]
  }
 });

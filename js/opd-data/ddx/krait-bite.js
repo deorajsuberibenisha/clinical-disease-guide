@@ -532,6 +532,16 @@ OPD_DATA.add("ddx", {
      ]
     }
    ]
-  }
+  },
+  "finds": [
+   ["ptosis", 3],
+   ["weak-neck", 3],
+   ["bulbar", 2],
+   ["eyes-limited", 2],
+   ["bite-mark", 2],
+   ["no-marks", 1],
+   ["shallow", 2]
+  ],
+  "often": "often no mark: watch the eyelids for 24 hours"
  }
 });

@@ -120,6 +120,16 @@ OPD_DATA.add("ddx", {
     "complaints": ["fever", "headache"],
     "words": ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo"]
    }
-  }
+  },
+  "finds": [
+   ["tq-pos", 3],
+   ["dengue-rash", 3],
+   ["petechiae", 2],
+   ["gum-bleed", 2],
+   ["liver-tender", 2],
+   ["cold-hands", 2],
+   ["stony", 1],
+   ["restless", 1]
+  ]
  }
 });

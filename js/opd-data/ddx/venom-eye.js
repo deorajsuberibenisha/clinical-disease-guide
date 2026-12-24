@@ -140,6 +140,11 @@ OPD_DATA.add("ddx", {
    {"sys": "skin", "text": "A bite as well?"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["stain", 3],
+   ["red-one", 2],
+   ["acuity", 1]
+  ]
  }
 });

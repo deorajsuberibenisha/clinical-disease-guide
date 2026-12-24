@@ -75,6 +75,12 @@ OPD_DATA.add("ddx", {
      "vomiting"
     ]
    ]
-  }
+  },
+  "finds": [
+   ["confused", 2],
+   ["drowsy", 2],
+   ["fast-breathing", 1]
+  ],
+  "often": "SpO₂ reads falsely normal; ask about a stove or heater"
  }
 });

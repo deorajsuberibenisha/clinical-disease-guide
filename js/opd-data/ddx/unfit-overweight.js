@@ -25,6 +25,9 @@ OPD_DATA.add("ddx", {
    {"sys": "general", "text": "BMI, neck size; SpO₂ after stairs"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["overweight", 3]
+  ]
  }
 });

@@ -143,6 +143,13 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["chest-pain", "breathlessness"]
    }
-  }
+  },
+  "finds": [
+   ["rub", 3],
+   ["kussmaul", 2],
+   ["muffled", 2],
+   ["paradox", 2],
+   ["raised", 1]
+  ]
  }
 });

@@ -437,6 +437,13 @@ OPD_DATA.add("ddx", {
     "by the elephants",
     "by the boars"
    ]
-  }
+  },
+  "finds": [
+   ["wound-head", 2],
+   ["chest-hole", 3],
+   ["acuity", 2],
+   ["dent", 1],
+   ["weak-fast", 1]
+  ]
  }
 });

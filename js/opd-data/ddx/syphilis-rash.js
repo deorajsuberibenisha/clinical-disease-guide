@@ -77,6 +77,13 @@ OPD_DATA.add("ddx", {
    {"test": "syphilis", "when": null},
    {"test": "hiv-rapid", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["coppery", 3],
+   ["palms", 2],
+   ["grey-patches", 3],
+   ["genital-lumps", 3],
+   ["all-nodes", 2]
+  ]
  }
 });

@@ -84,6 +84,11 @@ OPD_DATA.add("ddx", {
    "tarry stool",
    "tarry stools",
    "black tarry"
+  ],
+  "finds": [
+   ["fissure", 3],
+   ["piles", 3],
+   ["red-blood", 2]
   ]
  }
 });

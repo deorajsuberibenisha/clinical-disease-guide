@@ -91,6 +91,12 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "skin-biopsy", "when": "suspected"}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["tense-blisters", 3],
+   ["loose-blisters", 3],
+   ["raw", 2],
+   ["mouth-ulcers", 1]
+  ]
  }
 });

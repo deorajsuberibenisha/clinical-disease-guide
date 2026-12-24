@@ -189,6 +189,14 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["joint-pain"]
    }
-  }
+  },
+  "finds": [
+   ["deformity", 3],
+   ["bone-tender", 3],
+   ["no-pulse", 2],
+   ["numb-beyond", 1],
+   ["weak-beyond", 1],
+   ["wrist-drop", 1]
+  ]
  }
 });

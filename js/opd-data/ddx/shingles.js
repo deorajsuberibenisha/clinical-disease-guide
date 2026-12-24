@@ -102,6 +102,11 @@ OPD_DATA.add("ddx", {
    {"sys": "skin", "text": "Blisters in a band on one side"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["vesicles-band", 3],
+   ["one-side-band", 3],
+   ["band-blisters", 3]
+  ]
  }
 });

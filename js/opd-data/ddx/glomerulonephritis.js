@@ -139,6 +139,13 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["urine-symptoms"]
    }
-  }
+  },
+  "finds": [
+   ["puffy", 3],
+   ["raised", 2],
+   ["oedema", 2],
+   ["urine-dark", 2],
+   ["purpura", 1]
+  ]
  }
 });

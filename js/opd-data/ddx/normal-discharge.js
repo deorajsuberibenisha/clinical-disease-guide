@@ -100,6 +100,9 @@ OPD_DATA.add("ddx", {
    "ca endometrium",
    "unhealthy cervix with growth"
   ],
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["healthy", 3]
+  ]
  }
 });

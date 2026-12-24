@@ -33,6 +33,12 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "hiv-rapid", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["white-patches", 3],
+   ["wasted", 2],
+   ["all-nodes", 2],
+   ["vesicles-band", 1]
+  ]
  }
 });

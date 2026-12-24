@@ -86,6 +86,10 @@ OPD_DATA.add("ddx", {
    "pyrexia",
    "puo",
    "fuo"
-  ]
+  ],
+  "finds": [
+   ["epi-tender", 1]
+  ],
+  "often": "treat on the story; look for alarm features"
  }
 });

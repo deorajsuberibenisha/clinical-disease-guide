@@ -97,6 +97,10 @@ OPD_DATA.add("ddx", {
    {"sys": "eyes", "text": "Red watering eye, drooping lid on the painful side"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["droop-water", 3],
+   ["horner", 2]
+  ]
  }
 });

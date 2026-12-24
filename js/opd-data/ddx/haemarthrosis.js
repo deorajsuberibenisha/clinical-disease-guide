@@ -90,6 +90,11 @@ OPD_DATA.add("ddx", {
   },
   "avoidOnly": {
    "complaints": ["joint-pain"]
-  }
+  },
+  "finds": [
+   ["tense-blood", 3],
+   ["bruises", 2],
+   ["ligament", 1]
+  ]
  }
 });

@@ -91,6 +91,15 @@ OPD_DATA.add("ddx", {
    {"test": "urine-re", "when": "raised spots, joints"},
    {"test": "rft", "when": "raised spots, joints"}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["no-fade", 3],
+   ["raised-purple", 3],
+   ["purpura", 3],
+   ["petechiae", 2],
+   ["gum-bleed", 2],
+   ["legs-buttocks", 2],
+   ["spleen", 1]
+  ]
  }
 });

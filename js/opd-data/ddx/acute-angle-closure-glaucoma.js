@@ -96,6 +96,11 @@ OPD_DATA.add("ddx", {
   "act": {
    "text": "Acute glaucoma: lower the pressure now (see Treatment), eye team today",
    "words": ["haloes", "halos"]
-  }
+  },
+  "finds": [
+   ["hazy", 3],
+   ["red-one", 2],
+   ["acuity", 2]
+  ]
  }
 });

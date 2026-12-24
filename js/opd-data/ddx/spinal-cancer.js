@@ -134,6 +134,15 @@ OPD_DATA.add("ddx", {
    {"test": "xray-spine", "when": "TB, cancer, fracture"},
    {"test": "calcium", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["one-vertebra", 3],
+   ["lump-hard", 2],
+   ["prostate-hard", 2],
+   ["pallor", 1],
+   ["wasted", 1],
+   ["legs-weak", 1]
+  ],
+  "often": "a history of cancer or pain at night is enough to image"
  }
 });

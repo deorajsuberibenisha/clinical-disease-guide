@@ -150,6 +150,16 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["dizziness", "diarrhoea-vomiting"]
    }
-  }
+  },
+  "finds": [
+   ["fine-tremor", 3],
+   ["confused", 1],
+   ["unsteady", 1],
+   ["jaundice", 1],
+   ["nyst-central", 1],
+   ["alcohol-breath", 2],
+   ["spider", 1],
+   ["palmar-red", 1]
+  ]
  }
 });

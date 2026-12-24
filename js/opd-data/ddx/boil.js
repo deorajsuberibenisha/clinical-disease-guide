@@ -136,6 +136,12 @@ OPD_DATA.add("ddx", {
    "complaints": ["rash-itch"],
    "notSites": ["face"],
    "notWith": ["anthrax", "cellulitis", "flesh-eating"]
-  }
+  },
+  "finds": [
+   ["fluctuant", 3],
+   ["boils", 2],
+   ["abscess", 3],
+   ["pus-spots", 1]
+  ]
  }
 });

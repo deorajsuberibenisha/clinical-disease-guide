@@ -1518,6 +1518,13 @@ OPD_DATA.add("ddx", {
     "complaints": ["heavy-irregular-periods"]
    }
   },
-  "who": "fertile"
+  "who": "fertile",
+  "finds": [
+   ["womb-tender", 2],
+   ["bladder", 2],
+   ["weak-fast", 2],
+   ["pallor", 1],
+   ["vulva-injury", 2]
+  ]
  }
 });

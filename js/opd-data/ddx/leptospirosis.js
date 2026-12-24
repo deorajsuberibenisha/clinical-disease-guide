@@ -128,6 +128,13 @@ OPD_DATA.add("ddx", {
     "complaints": ["fever", "headache", "abdominal-pain"],
     "words": ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo", "chills", "rigors"]
    }
-  }
+  },
+  "finds": [
+   ["suffusion", 3],
+   ["calf-both", 3],
+   ["jaundice", 2],
+   ["crackles-one", 1],
+   ["liver-tender", 1]
+  ]
  }
 });

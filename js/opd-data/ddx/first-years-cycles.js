@@ -156,6 +156,10 @@ OPD_DATA.add("ddx", {
    "thrombocytopenia"
   ],
   "toAge": 19,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["bruises", 2],
+   ["acne", 1]
+  ]
  }
 });

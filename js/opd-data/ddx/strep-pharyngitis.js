@@ -128,6 +128,13 @@ OPD_DATA.add("ddx", {
    {"sys": "cvs", "text": "Murmur of old rheumatic heart disease"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["tonsil-pus", 3],
+   ["front-tender", 3],
+   ["sandpaper", 2],
+   ["palate-spots", 2],
+   ["murmur-mr", 1]
+  ]
  }
 });

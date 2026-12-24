@@ -8,7 +8,7 @@ OPD_DATA.add("ddx", {
    "Pain on sex, or on passing stool during the period? Trying for a baby?",
    "Heavy bleeding? Late period?"
   ],
-  "exam": ["general", "abdomen", "pelvic"],
+  "exam": ["general", "abdomen", "bimanual"],
   "tests": [
    {"test": "pregnancy-test", "supports": "If the period is late or unusual", "against": ""},
    {
@@ -101,6 +101,10 @@ OPD_DATA.add("ddx", {
   "look": [],
   "first": [],
   "avoid": null,
-  "who": "fertile"
+  "who": "fertile",
+  "finds": [
+   ["suprapubic", 1]
+  ],
+  "often": "a tender mass or pain on moving the cervix means something else"
  }
 });

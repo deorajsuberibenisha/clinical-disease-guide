@@ -125,6 +125,15 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["breathlessness"]
    }
-  }
+  },
+  "finds": [
+   ["stridor", 3],
+   ["drools", 2],
+   ["no-sentences", 1],
+   ["goitre", 2],
+   ["airway-lump", 3],
+   ["tongue-swollen", 3],
+   ["swollen-lips", 2]
+  ]
  }
 });

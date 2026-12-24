@@ -126,6 +126,12 @@ OPD_DATA.add("ddx", {
    {"sys": "nodes", "text": "Tender upper neck joints"}
   ],
   "first": [],
-  "avoid": "Codeine or other opioids, or a CT scan just to reassure, in a typical primary headache"
+  "avoid": "Codeine or other opioids, or a CT scan just to reassure, in a typical primary headache",
+  "finds": [
+   ["scalp-sore", 2],
+   ["neck-stiff-pain", 2],
+   ["neck-c2", 2]
+  ],
+  "often": "check the BP and the discs once"
  }
 });

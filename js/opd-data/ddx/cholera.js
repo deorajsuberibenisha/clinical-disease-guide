@@ -100,6 +100,15 @@ OPD_DATA.add("ddx", {
   "act": {
    "text": "Possible cholera: replace fluids now, isolate, send a stool sample, tell the district health officer today",
    "words": ["rice water", "rice water stool", "rice water stools", "cholera"]
-  }
+  },
+  "finds": [
+   ["thirsty", 1],
+   ["crt-slow", 2],
+   ["washerwoman", 3],
+   ["sunken", 2],
+   ["pinch-very-slow", 3],
+   ["weak-fast", 2],
+   ["loud", 1]
+  ]
  }
 });

@@ -66,6 +66,14 @@ OPD_DATA.add("ddx", {
    {"test": "cxr", "when": null},
    {"test": "hiv-rapid", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["gibbus", 3],
+   ["one-vertebra", 2],
+   ["stiff-back", 1],
+   ["matted", 1],
+   ["both-weak", 2],
+   ["reflex-brisk", 1]
+  ]
  }
 });

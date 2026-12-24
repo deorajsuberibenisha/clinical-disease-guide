@@ -155,6 +155,13 @@ OPD_DATA.add("ddx", {
     "headache of sudden onset",
     "headache sudden"
    ]
-  }
+  },
+  "finds": [
+   ["stiff-neck", 3],
+   ["third", 3],
+   ["gcs-low", 2],
+   ["papilloedema", 1]
+  ],
+  "often": "neck stiffness takes hours; refer for a CT on the story"
  }
 });

@@ -164,6 +164,11 @@ OPD_DATA.add("ddx", {
     "on art"
    ],
    "unless": ["hiv negative", "hiv non reactive", "hiv nonreactive", "hiv neg", "known hiv negative"]
-  }
+  },
+  "finds": [
+   ["knuckle", 3],
+   ["blood-bite", 1],
+   ["pus-bite", 2]
+  ]
  }
 });

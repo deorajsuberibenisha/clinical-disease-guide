@@ -137,6 +137,13 @@ OPD_DATA.add("ddx", {
    "swollen and red",
    "swollen and hot",
    "hot to touch"
+  ],
+  "finds": [
+   ["neck-move", 3],
+   ["arm-root", 3],
+   ["numb-root", 2],
+   ["reflex-lost", 1],
+   ["reflex-brisk", 1]
   ]
  }
 });

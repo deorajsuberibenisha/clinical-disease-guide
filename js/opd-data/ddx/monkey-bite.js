@@ -82,6 +82,11 @@ OPD_DATA.add("ddx", {
    {"sys": "skin", "text": "Depth; blisters at the bite"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["deep", 1],
+   ["vesicle-bite", 3],
+   ["blood-bite", 1]
+  ]
  }
 });

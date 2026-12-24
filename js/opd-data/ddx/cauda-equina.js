@@ -185,6 +185,15 @@ OPD_DATA.add("ddx", {
     "no control of stool",
     "cauda equina"
    ]
-  }
+  },
+  "finds": [
+   ["saddle", 3],
+   ["numb-seat", 3],
+   ["anal-tone", 3],
+   ["both-weak", 3],
+   ["bladder", 2],
+   ["legs-weak", 2],
+   ["ankle-jerk", 1]
+  ]
  }
 });

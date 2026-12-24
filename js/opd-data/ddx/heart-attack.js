@@ -311,6 +311,18 @@ OPD_DATA.add("ddx", {
    }
   },
   "fromAge": 40,
-  "ageUp": {"from": 40, "add": 0.6}
+  "ageUp": {"from": 40, "add": 0.6},
+  "finds": [
+   ["clammy", 3],
+   ["crackles-bases", 2],
+   ["s3", 2],
+   ["raised", 2],
+   ["murmur-new", 2],
+   ["slow", 1],
+   ["irregular", 1],
+   ["weak-fast", 1],
+   ["very-ill", 1]
+  ],
+  "often": "do an ECG at once and repeat it; do not wait for signs"
  }
 });

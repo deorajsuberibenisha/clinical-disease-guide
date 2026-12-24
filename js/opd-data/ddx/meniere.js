@@ -104,6 +104,10 @@ OPD_DATA.add("ddx", {
    {"test": "audiogram", "when": null}
   ],
   "avoid": null,
-  "against": ["seconds", "few seconds", "hearing normal"]
+  "against": ["seconds", "few seconds", "hearing normal"],
+  "finds": [
+   ["hear-less", 3],
+   ["nyst-one", 1]
+  ]
  }
 });

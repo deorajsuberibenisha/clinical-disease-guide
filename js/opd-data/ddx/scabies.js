@@ -131,6 +131,13 @@ OPD_DATA.add("ddx", {
     "wheals",
     "scaly"
    ]
-  }
+  },
+  "finds": [
+   ["burrow", 3],
+   ["burrows", 3],
+   ["webs", 3],
+   ["waist-bumps", 2],
+   ["genital-bumps", 3]
+  ]
  }
 });

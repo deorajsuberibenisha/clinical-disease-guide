@@ -91,6 +91,11 @@ OPD_DATA.add("ddx", {
    {"test": "xpert", "when": null},
    {"test": "cxr", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["crackles-coarse", 3],
+   ["clubbing", 3],
+   ["wasted", 1]
+  ]
  }
 });

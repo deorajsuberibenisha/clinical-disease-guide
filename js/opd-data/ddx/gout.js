@@ -171,6 +171,13 @@ OPD_DATA.add("ddx", {
   "fromAge": 18,
   "avoidOnly": {
    "sites": ["toe", "hot", "foot"]
-  }
+  },
+  "finds": [
+   ["red-shiny", 3],
+   ["very-tender", 3],
+   ["tophi", 3],
+   ["hot-joint", 1],
+   ["swollen-one", 1]
+  ]
  }
 });

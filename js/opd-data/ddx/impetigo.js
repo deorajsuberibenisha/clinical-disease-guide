@@ -113,6 +113,9 @@ OPD_DATA.add("ddx", {
     "needs": ["comes back", "recurrent", "not better", "no better", "again and again"]
    }
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["golden", 3]
+  ]
  }
 });

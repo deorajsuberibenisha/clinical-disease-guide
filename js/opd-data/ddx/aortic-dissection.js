@@ -99,6 +99,15 @@ OPD_DATA.add("ddx", {
   "avoidOnly": {
    "sites": ["upper"],
    "complaints": ["chest-pain"]
-  }
+  },
+  "finds": [
+   ["arm-diff", 3],
+   ["pulses-unequal", 3],
+   ["murmur-ar", 3],
+   ["muffled", 1],
+   ["clammy", 1],
+   ["hemiparesis", 1]
+  ],
+  "often": "compare the BP in both arms and get a chest X-ray; refer on the story"
  }
 });

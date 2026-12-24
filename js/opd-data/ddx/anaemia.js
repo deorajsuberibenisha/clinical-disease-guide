@@ -203,6 +203,16 @@ OPD_DATA.add("ddx", {
      ]
     }
    ]
-  }
+  },
+  "finds": [
+   ["pallor", 3],
+   ["pale-palms", 3],
+   ["spoon-nails", 3],
+   ["murmur-flow", 2],
+   ["fast", 1],
+   ["smooth-tongue", 2],
+   ["spleen", 1],
+   ["black-stool", 2]
+  ]
  }
 });

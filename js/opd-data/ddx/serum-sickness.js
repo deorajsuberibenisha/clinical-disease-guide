@@ -74,6 +74,12 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "urine-re", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["swollen-many", 2],
+   ["wheals", 2],
+   ["hives", 2],
+   ["all-nodes", 2]
+  ]
  }
 });

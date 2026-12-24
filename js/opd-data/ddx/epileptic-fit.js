@@ -470,6 +470,14 @@ OPD_DATA.add("ddx", {
      "more than 60 minutes"
     ]
    ]
-  }
+  },
+  "finds": [
+   ["tongue-bite", 3],
+   ["hemiparesis", 2],
+   ["stiff-neck", 1],
+   ["papilloedema", 2],
+   ["drowsy", 1]
+  ],
+  "often": "the account of a witness matters more"
  }
 });

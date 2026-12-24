@@ -670,6 +670,10 @@ OPD_DATA.add("ddx", {
    "pulse not felt",
    "thready pulse",
    "pulse thready"
+  ],
+  "finds": [
+   ["scratch-only", 1],
+   ["no-marks", 2]
   ]
  }
 });

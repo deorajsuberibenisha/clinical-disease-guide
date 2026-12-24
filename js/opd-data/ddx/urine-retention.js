@@ -106,6 +106,14 @@ OPD_DATA.add("ddx", {
     "complaints": ["urine-symptoms"]
    }
   },
-  "ageUp": {"from": 50, "add": 0.6}
+  "ageUp": {"from": 50, "add": 0.6},
+  "finds": [
+   ["bladder", 3],
+   ["pubis-dull", 2],
+   ["prostate-large", 2],
+   ["prostate-hard", 2],
+   ["saddle", 2],
+   ["legs-weak", 2]
+  ]
  }
 });

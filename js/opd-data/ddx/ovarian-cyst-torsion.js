@@ -9,7 +9,7 @@ OPD_DATA.add("ddx", {
    "Mid-cycle and brief? It may be ovulation pain.",
    "Bloated, full early, and over 50? Think of ovarian cancer."
   ],
-  "exam": ["general", "abdomen", "pelvic"],
+  "exam": ["general", "abdomen", "bimanual"],
   "tests": [
    {"test": "pregnancy-test", "supports": "Exclude an ectopic first", "against": ""},
    {
@@ -108,6 +108,13 @@ OPD_DATA.add("ddx", {
    {"test": "ultrasound-abdomen", "when": null}
   ],
   "avoid": null,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["one-side-low", 3],
+   ["low-mass", 3],
+   ["side-mass", 3],
+   ["side-tender", 1],
+   ["guarding", 1]
+  ]
  }
 });

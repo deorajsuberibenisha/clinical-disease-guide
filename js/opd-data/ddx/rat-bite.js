@@ -104,6 +104,11 @@ OPD_DATA.add("ddx", {
     "needs": ["fever", "febrile", "chills", "rigors", "shivering", "high temperature"]
    }
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["palms", 2],
+   ["swollen-many", 2],
+   ["blood-bite", 1]
+  ]
  }
 });

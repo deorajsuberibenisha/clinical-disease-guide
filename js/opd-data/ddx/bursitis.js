@@ -129,6 +129,11 @@ OPD_DATA.add("ddx", {
    {"sys": "skin", "text": "Red, hot, a skin break"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["bursa", 3],
+   ["still-bends", 3],
+   ["red-shiny", 1]
+  ]
  }
 });

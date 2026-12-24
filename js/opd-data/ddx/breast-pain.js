@@ -114,6 +114,12 @@ OPD_DATA.add("ddx", {
    {"test": "ultrasound-breast", "when": null}
   ],
   "avoid": null,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["breast-hot", 3],
+   ["nipple-crack", 2],
+   ["lump-hard", 2],
+   ["armpit", 1]
+  ]
  }
 });

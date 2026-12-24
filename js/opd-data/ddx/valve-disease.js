@@ -83,6 +83,15 @@ OPD_DATA.add("ddx", {
   "avoid": "A nitrate when a murmur suggests a tight aortic valve",
   "avoidOnly": {
    "complaints": ["chest-pain"]
-  }
+  },
+  "finds": [
+   ["murmur-as", 3],
+   ["murmur-ms", 3],
+   ["murmur-ar", 3],
+   ["murmur-mr", 3],
+   ["slow-rising", 2],
+   ["collapsing", 2],
+   ["thrill", 2]
+  ]
  }
 });

@@ -114,6 +114,11 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["chest-pain"]
    }
-  }
+  },
+  "finds": [
+   ["neck-crackle", 3],
+   ["crackling", 2],
+   ["very-ill", 1]
+  ]
  }
 });

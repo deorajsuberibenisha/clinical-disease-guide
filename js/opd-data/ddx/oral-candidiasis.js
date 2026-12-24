@@ -64,6 +64,9 @@ OPD_DATA.add("ddx", {
    {"sys": "ent", "text": "White patches that wipe off to a raw surface"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["white-patches", 3]
+  ]
  }
 });

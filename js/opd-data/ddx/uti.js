@@ -112,6 +112,9 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "urine-re", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["suprapubic", 3]
+  ]
  }
 });

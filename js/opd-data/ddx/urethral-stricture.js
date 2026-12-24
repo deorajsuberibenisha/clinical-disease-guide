@@ -27,6 +27,11 @@ OPD_DATA.add("ddx", {
    {"test": "urine-re", "when": null},
    {"test": "ultrasound-abdomen", "when": "urine left in the bladder"}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["narrow", 3],
+   ["cord", 3],
+   ["bladder", 1]
+  ]
  }
 });

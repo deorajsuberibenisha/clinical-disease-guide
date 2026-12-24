@@ -120,6 +120,16 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "amylase-lipase", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["epi-tender", 3],
+   ["guarding", 2],
+   ["leans-forward", 2],
+   ["flank-bruise", 3],
+   ["weak-fast", 1],
+   ["silent", 1],
+   ["less-one", 1],
+   ["jaundice", 1]
+  ]
  }
 });

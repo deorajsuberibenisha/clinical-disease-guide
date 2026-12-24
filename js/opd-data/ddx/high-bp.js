@@ -730,6 +730,12 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "sameAs": "stroke"
-  }
+  },
+  "finds": [
+   ["haemorrhage", 2],
+   ["papilloedema", 2],
+   ["apex-heave", 2],
+   ["rf-delay", 1]
+  ]
  }
 });

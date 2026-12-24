@@ -166,6 +166,10 @@ OPD_DATA.add("ddx", {
    "tarry stool",
    "tarry stools",
    "black tarry"
-  ]
+  ],
+  "finds": [
+   ["tongue-bite", 1]
+  ],
+  "often": "do an ECG once"
  }
 });

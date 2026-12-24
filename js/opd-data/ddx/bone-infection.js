@@ -162,6 +162,13 @@ OPD_DATA.add("ddx", {
    },
    {"test": "xray-joint", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["bone-tender", 3],
+   ["muscle-hard", 3],
+   ["warm-joint", 1],
+   ["wound", 2],
+   ["toxic", 1]
+  ]
  }
 });

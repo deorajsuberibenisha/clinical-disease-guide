@@ -148,6 +148,14 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["back-pain"]
    }
-  }
+  },
+  "finds": [
+   ["spine-bruise", 3],
+   ["one-vertebra", 3],
+   ["step", 2],
+   ["numb-level", 3],
+   ["legs-weak", 2],
+   ["anal-tone", 2]
+  ]
  }
 });

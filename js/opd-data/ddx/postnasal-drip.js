@@ -73,6 +73,10 @@ OPD_DATA.add("ddx", {
    {"sys": "ent", "text": "Mucus at the back of the throat, swollen turbinates"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["postnasal", 3],
+   ["turbinates", 2]
+  ]
  }
 });

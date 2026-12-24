@@ -183,6 +183,11 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["snake-bite"]
    }
-  }
+  },
+  "finds": [
+   ["no-marks", 2],
+   ["row-marks", 1],
+   ["two-marks", 1]
+  ]
  }
 });

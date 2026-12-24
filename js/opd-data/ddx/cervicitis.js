@@ -106,6 +106,10 @@ OPD_DATA.add("ddx", {
    {"test": "cervical-swab", "when": "pus at the cervix"}
   ],
   "avoid": null,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["cervix-pus", 3],
+   ["cervix-bleeds", 3]
+  ]
  }
 });

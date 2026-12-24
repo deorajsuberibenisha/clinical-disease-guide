@@ -104,6 +104,12 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["urine-symptoms"]
    }
-  }
+  },
+  "finds": [
+   ["muscles-tense", 3],
+   ["pallor", 1],
+   ["jaundice", 2],
+   ["urine-dark", 2]
+  ]
  }
 });

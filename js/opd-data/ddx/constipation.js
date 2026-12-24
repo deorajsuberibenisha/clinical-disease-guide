@@ -62,6 +62,11 @@ OPD_DATA.add("ddx", {
    {"sys": "abdomen", "text": "Hard stool on the left or in the rectum"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["stool-left", 3],
+   ["hard-stool", 3],
+   ["fissure", 1]
+  ]
  }
 });

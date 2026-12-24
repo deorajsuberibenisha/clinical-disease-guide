@@ -147,6 +147,12 @@ OPD_DATA.add("ddx", {
   "avoidOnly": {
    "complaints": ["rash-itch"],
    "notSites": ["bumps", "scaly", "pus", "pale"]
-  }
+  },
+  "finds": [
+   ["wheals", 3],
+   ["hives", 3],
+   ["swollen-lips", 2],
+   ["lips-swollen", 2]
+  ]
  }
 });

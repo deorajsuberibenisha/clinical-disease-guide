@@ -23,14 +23,31 @@ import pathlib
 import re
 import sys
 
-CATEGORIES = ["sources", "tests", "exam", "allergyClasses", "alerts", "medicines", "ddx", "presentations"]
+CATEGORIES = ["sources", "tests", "exam", "findings", "allergyClasses", "alerts", "medicines", "ddx", "presentations", "childDdx", "childPresentations", "infantDdx", "infantPresentations"]
+# what a child's entry never takes from the adult one: the same lists as in js/opd-core.js (dataFor)
+NOT_FOR_CHILD = ["treatment", "noFirstLineVerdict", "unsuitedVerdict", "weights", "act", "avoid", "avoidOnly", "first", "fromAge", "toAge", "ageUp", "against"]
+NOT_FOR_CHILD_P = ["ddx", "danger", "course", "do", "avoid", "approach", "alsoConsider", "pinned", "likelyFrom", "testsFrom", "redFlags", "extraExam", "dropExam", "dropExamWhen"]
+
+
+def banded(data, band):
+    """the differentials and the written complaints of one age group, put together as OPD.dataFor does"""
+    keep = lambda o, no: {k: v for k, v in (o or {}).items() if k not in no}
+    elder = data["childDdx"] if band == "infant" else {}
+    ddx = {i: {**keep({**data["ddx"].get(i, {}), **elder.get(i, {})}, NOT_FOR_CHILD), **x} for i, x in data[band + "Ddx"].items()}
+    out = {}
+    for pid, x in data[band + "Presentations"].items():
+        p = {**keep(data["presentations"].get(pid), NOT_FOR_CHILD_P), **keep(x, ["siteDdx", "moreWords"])}
+        if p.get("sites"):
+            p["sites"] = [{**s, "ddx": (x.get("siteDdx") or {}).get(s["id"], [])} for s in p["sites"]]
+        out[pid] = p
+    return ddx, out
 ROLES = ["first-line", "alternative", "severe", "avoid"]
 MED_LEVELS = ["PHC", "DH", "RRH", "NRH"]
 PATIENTS = [None, "f", "fertile", "m"]          # who a differential, danger or exam line is for
 HSS_LEVELS = ["PHC", "THC", "H3", "H2", "H1", "RRH", "NRH"]
 # Drug classes that need no allergy class of their own (nobody is "allergic to ORS").
 OPD_FREE_CLASSES = ["tetracycline", "antimalarial", "analgesic", "ors", "fluoroquinolone", "macrolide"]
-EXAM_SYSTEMS = ["general", "cvs", "resp", "cns", "abdomen", "msk", "skin", "nodes", "ent", "eyes", "head"]
+EXAM_SYSTEMS = ["general", "cvs", "resp", "cns", "abdomen", "repro", "msk", "skin", "nodes", "ent", "eyes", "head"]
 NETWORK = ["fetch(", "XMLHttpRequest", "sendBeacon", "navigator.share"]
 LINK = re.compile(r"^#/(drug|fdb)/[a-z0-9_-]+$")
 WRAPPER = re.compile(r'\s*OPD_DATA\.add\("([A-Za-z]+)",\s*(.*)\);\s*', re.S)
@@ -171,264 +188,297 @@ def check(root):
         if e.get("system") not in EXAM_SYSTEMS:
             err(f"exam/{eid}: unknown system {e.get('system')}")
         who(f"exam/{eid}", e)
+        if ";" in "".join([e.get("normal") or ""] + [(e.get(b) or {}).get("normal") or "" for b in ("child", "infant")]):
+            err(f"exam/{eid}: the normal phrases are parted by commas")
+    for fid, f in data["findings"].items():
+        w = f"findings/{fid}"
+        line = data["exam"].get(f.get("line"))
+        if not line:
+            err(f"{w}: unknown examination line {f.get('line')}")
+            continue
+        if not f.get("text") or re.search(r"[,;\n]", f["text"]):
+            err(f"{w}: needs a text without comma or semicolon")
+        who(w, f)
+        phrases = {x.strip().lower() for n in [line.get("normal")] + [(line.get(b) or {}).get("normal") for b in ("child", "infant")] for x in (n or "").split(",")}
+        for o in f.get("off") or []:
+            if o.lower() not in phrases:
+                err(f"{w}: takes out \"{o}\", which is not in the normal text of {f['line']}")
 
     for cid, c in data["allergyClasses"].items():
         sources(f"allergyClasses/{cid}", c)
     for aid, a in data["alerts"].items():
         sources(f"alerts/{aid}", a)
 
-    # differentials
-    for did, d in data["ddx"].items():
-        w = f"ddx/{did}"
-        page(w, d.get("page"))
-        sources(w, d)
-        if not d.get("short"):
-            err(f"{w}: no short name")
-        if not d.get("weights"):
-            err(f"{w}: no weights")
-        for pid, n in (d.get("weights") or {}).items():
-            if pid not in data["presentations"]:
-                err(f"{w}: weight for unknown complaint {pid}")
-            if not number(n):
-                err(f"{w}: weight for {pid} is not a number")
-        for x in d.get("look") or []:
-            if x.get("sys") not in EXAM_SYSTEMS:
-                err(f"{w}: look for: unknown system {x.get('sys')}")
-            if not x.get("text"):
-                err(f"{w}: look for: empty text")
-        for x in d.get("first") or []:
-            if x.get("test") not in data["tests"]:
-                err(f"{w}: first tests: unknown test {x.get('test')}")
-            if x.get("needs") is not None and not words(x["needs"]):
-                err(f"{w}: first tests: needs must be the words that call for {x.get('test')}")
-        if d.get("act") is not None and not isinstance(d["act"].get("more") or [], list):
-            err(f"{w}: act.more must be a list of urgent lines")
-        for act in [x for x in [d.get("act"), *((d.get("act") or {}).get("more") or [])] if x is not None]:
-            if not (act.get("text") and act.get("words")):
-                err(f"{w}: act needs text and words")
-            if act.get("all") is not None and not (isinstance(act["all"], list) and len(act["all"]) > 1 and all(words(x) for x in act["all"])):
-                err(f"{w}: act.all needs two or more lists of words")
-            only = act.get("only")
-            if act.get("needs") is not None and not (act["needs"] and set(act["needs"]) <= set(data["presentations"]) and all(words(x) for x in act["needs"].values())):
-                err(f"{w}: act.needs is words for each complaint")
-            if only is not None and not (set(only) <= {"complaints", "words", "pregnant"} and set(only.get("complaints") or []) <= set(data["presentations"])
-                                         and (only.get("complaints") or words(only.get("words")))):
-                err(f"{w}: act.only needs known complaints or words")
-            if act.get("sex") not in (None, "f", "m"):
-                err(f"{w}: act.sex must be f or m")
+    views = [("", data["ddx"], data["presentations"])] + [(b + " ", *banded(data, b)) for b in ("child", "infant")]
+    for band, D, P in views:
+        # differentials
+        for did, d in D.items():
+            w = f"{band}ddx/{did}"
+            page(w, d.get("page"))
+            sources(w, d)
+            if not d.get("short"):
+                err(f"{w}: no short name")
+            for x in d.get("finds") or []:
+                if not (isinstance(x, list) and len(x) == 2 and x[0] in data["findings"] and x[1] in (1, 2, 3)):
+                    err(f"{w}: finds: {x} is not a known finding with 1, 2 or 3 points")
+            if band and "page" not in data[band[:-1] + "Ddx"][did]:
+                err(f"{w}: name the page for children (or null)")
+            if not d.get("weights"):
+                err(f"{w}: no weights")
+            for pid, n in (d.get("weights") or {}).items():
+                if pid not in data["presentations"]:
+                    err(f"{w}: weight for unknown complaint {pid}")
+                if not number(n):
+                    err(f"{w}: weight for {pid} is not a number")
+            for x in d.get("look") or []:
+                if x.get("sys") not in EXAM_SYSTEMS:
+                    err(f"{w}: look for: unknown system {x.get('sys')}")
+                if not x.get("text"):
+                    err(f"{w}: look for: empty text")
+            for x in d.get("first") or []:
+                if x.get("test") not in data["tests"]:
+                    err(f"{w}: first tests: unknown test {x.get('test')}")
+                if x.get("needs") is not None and not words(x["needs"]):
+                    err(f"{w}: first tests: needs must be the words that call for {x.get('test')}")
+            if d.get("act") is not None and not isinstance(d["act"].get("more") or [], list):
+                err(f"{w}: act.more must be a list of urgent lines")
+            for act in [x for x in [d.get("act"), *((d.get("act") or {}).get("more") or [])] if x is not None]:
+                if not (act.get("text") and act.get("words")):
+                    err(f"{w}: act needs text and words")
+                if act.get("all") is not None and not (isinstance(act["all"], list) and len(act["all"]) > 1 and all(words(x) for x in act["all"])):
+                    err(f"{w}: act.all needs two or more lists of words")
+                only = act.get("only")
+                if act.get("needs") is not None and not (act["needs"] and set(act["needs"]) <= set(data["presentations"]) and all(words(x) for x in act["needs"].values())):
+                    err(f"{w}: act.needs is words for each complaint")
+                if only is not None and not (set(only) <= {"complaints", "words", "pregnant"} and set(only.get("complaints") or []) <= set(data["presentations"])
+                                             and (only.get("complaints") or words(only.get("words")))):
+                    err(f"{w}: act.only needs known complaints or words")
+                if act.get("sex") not in (None, "f", "m"):
+                    err(f"{w}: act.sex must be f or m")
+                for k in ("fromAge", "toAge"):
+                    if act.get(k) is not None and not number(act[k]):
+                        err(f"{w}: act.{k} is not a number")
+                for k in ("settled", "unless"):
+                    if act.get(k) is not None and not words(act[k]):
+                        err(f"{w}: act.{k} must be a list of words")
+                if act.get("notIn") is not None and not (act["notIn"] and set(act["notIn"]) <= set(data["presentations"])):
+                    err(f"{w}: act.notIn names complaints")
+                if act.get("ticked", True) is not True:
+                    err(f"{w}: act.ticked is true or left out")
+                if act.get("sameAs") is not None and act["sameAs"] not in D:
+                    err(f"{w}: act.sameAs: unknown ddx {act['sameAs']}")
+            who(w, d)
+            if d.get("ageUp") is not None and not (number(d["ageUp"].get("from")) and number(d["ageUp"].get("add"))):
+                err(f"{w}: ageUp needs from and add")
+            if d.get("avoidOnly") is not None and not (d.get("avoid") and set(d["avoidOnly"].get("complaints") or []) <= set(data["presentations"]) and (d["avoidOnly"].get("complaints") or words(d["avoidOnly"].get("sites")))):
+                err(f"{w}: avoidOnly needs an avoid line, and known complaints or sites")
+            if d.get("against") is not None and not words(d["against"]):
+                err(f"{w}: against needs the words that speak against it")
+            if d.get("test") is not None and not words(d["test"]):
+                err(f"{w}: test needs the names a result is written under")
             for k in ("fromAge", "toAge"):
-                if act.get(k) is not None and not number(act[k]):
-                    err(f"{w}: act.{k} is not a number")
-            for k in ("settled", "unless"):
-                if act.get(k) is not None and not words(act[k]):
-                    err(f"{w}: act.{k} must be a list of words")
-            if act.get("notIn") is not None and not (act["notIn"] and set(act["notIn"]) <= set(data["presentations"])):
-                err(f"{w}: act.notIn names complaints")
-            if act.get("ticked", True) is not True:
-                err(f"{w}: act.ticked is true or left out")
-            if act.get("sameAs") is not None and act["sameAs"] not in data["ddx"]:
-                err(f"{w}: act.sameAs: unknown ddx {act['sameAs']}")
-        who(w, d)
-        if d.get("ageUp") is not None and not (number(d["ageUp"].get("from")) and number(d["ageUp"].get("add"))):
-            err(f"{w}: ageUp needs from and add")
-        if d.get("avoidOnly") is not None and not (d.get("avoid") and set(d["avoidOnly"].get("complaints") or []) <= set(data["presentations"]) and (d["avoidOnly"].get("complaints") or words(d["avoidOnly"].get("sites")))):
-            err(f"{w}: avoidOnly needs an avoid line, and known complaints or sites")
-        if d.get("against") is not None and not words(d["against"]):
-            err(f"{w}: against needs the words that speak against it")
-        if d.get("test") is not None and not words(d["test"]):
-            err(f"{w}: test needs the names a result is written under")
-        for k in ("fromAge", "toAge"):
-            if d.get(k) is not None and not number(d[k]):
-                err(f"{w}: {k} is not a number")
-        for e in d.get("exam") or []:
-            if e not in data["exam"]:
-                err(f"{w}: unknown exam {e}")
-        for t in d.get("tests") or []:
-            if t.get("test") not in data["tests"]:
-                err(f"{w}: unknown test {t.get('test')}")
-        for n, o in enumerate(d.get("treatment") or []):
-            wo = f"{w} option {n}"
-            drug = formulary.get(o.get("formulary"))
-            if not drug:
-                err(f"{wo}: formulary key {o.get('formulary')} not in NEML")
-            elif o.get("formulation") not in [f.get("i") for f in drug.get("f25") or []]:
-                err(f'{wo}: formulation not in NEML: "{o.get("formulation")}"')
-            if o.get("role") not in ROLES:
-                err(f"{wo}: role {o.get('role')} is not one of {', '.join(ROLES)}")
-            for c in o.get("classes") or []:
-                if c not in classes:
-                    err(f"{wo}: unknown class {c}")
-            if o.get("link") is not None and not LINK.match(str(o.get("link"))):
-                err(f"{wo}: link must look like #/drug/<id> or #/fdb/<id>")
-            elif str(o.get("link") or "").startswith("#/drug/") and o["link"][7:] not in cards:
-                err(f"{wo}: {o['link']} is not a drug card (no GUIDE.drugs entry with that id)")
-            sources(wo, o)
+                if d.get(k) is not None and not number(d[k]):
+                    err(f"{w}: {k} is not a number")
+            for e in d.get("exam") or []:
+                if e not in data["exam"]:
+                    err(f"{w}: unknown exam {e}")
+            for t in d.get("tests") or []:
+                if t.get("test") not in data["tests"]:
+                    err(f"{w}: unknown test {t.get('test')}")
+            for n, o in enumerate(d.get("treatment") or []):
+                wo = f"{w} option {n}"
+                drug = formulary.get(o.get("formulary"))
+                if not drug:
+                    err(f"{wo}: formulary key {o.get('formulary')} not in NEML")
+                elif o.get("formulation") not in [f.get("i") for f in drug.get("f25") or []]:
+                    err(f'{wo}: formulation not in NEML: "{o.get("formulation")}"')
+                if bool(band) != bool(o.get("child")):
+                    err(f"{wo}: child is true for a child's dose, and only there")
+                c = (o.get("dose") or {}).get("calc")
+                if band and c and c.get("mgPerKg") and not (c.get("maxMg") or c.get("maxFromKg")):
+                    err(f"{wo}: a dose by weight needs a top dose")
+                for r in (c or {}).get("bands") or (c or {}).get("ageBands") or []:
+                    if not r.get("text") or not (number(r.get("from")) or number(r.get("to"))):
+                        err(f"{wo}: a band needs from and/or to, and a text")
+                if o.get("role") not in ROLES:
+                    err(f"{wo}: role {o.get('role')} is not one of {', '.join(ROLES)}")
+                for c in o.get("classes") or []:
+                    if c not in classes:
+                        err(f"{wo}: unknown class {c}")
+                if o.get("link") is not None and not LINK.match(str(o.get("link"))):
+                    err(f"{wo}: link must look like #/drug/<id> or #/fdb/<id>")
+                elif str(o.get("link") or "").startswith("#/drug/") and o["link"][7:] not in cards:
+                    err(f"{wo}: {o['link']} is not a drug card (no GUIDE.drugs entry with that id)")
+                sources(wo, o)
 
-    # presentations
-    for pid, p in data["presentations"].items():
-        w = f"presentations/{pid}"
-        sources(w, p)
-        for f in p.get("redFlags") or []:
-            page(f"{w} red flag {f.get('id')}", f.get("page"))
-            sources(f"{w} red flag {f.get('id')}", f)
-        for k in ("extraExam", "dropExam"):
-            if not set(p.get(k) or []) <= set(data["exam"]):
-                err(f"{w}: {k} names an unknown examination line")
-        for x in p.get("ddx") or []:
-            if x.get("id") not in data["ddx"]:
-                err(f"{w}: unknown ddx {x.get('id')}")
-            elif (data["ddx"][x["id"]].get("weights") or {}).get(pid, 2) <= 0:
-                err(f"{w} lists {x['id']}, whose weight for it is 0 or less")
-            for k in ("onlyHere", "onlySaid", "noSigns"):
-                if x.get(k, True) is not True:
-                    err(f"{w} {x.get('id')}: {k} is true or left out")
-            if any(o not in data["presentations"] or o == pid for o in x.get("notBeside") or []):
-                err(f"{w} {x.get('id')}: notBeside names other complaints")
-            for r in x.get("beside") or []:
-                if not (r.get("with") and pid not in r["with"] and set(r["with"]) <= set(data["presentations"]) and number(r.get("add")) and set(r.get("sites") or []) <= {s.get("id") for s in p.get("sites") or []}):
-                    err(f"{w} {x.get('id')}: a beside rule needs with (other complaints), add, and known sites")
-            if x.get("pregnant", True) is not True or any(r.get("pregnant", True) is not True for r in x.get("people") or []):
-                err(f"{w} {x.get('id')}: pregnant is true or left out")
-            who(f"{w}: {x.get('id')}", x)
-            for r in x.get("people") or []:
-                who(f"{w}: {x.get('id')}", r)
-                ages = r.get("from") is not None or r.get("to") is not None
-                if not number(r.get("add")) or not (ages or r.get("who") or r.get("pregnant")) or (ages and not day_range(r)):
-                    err(f"{w}: people rule of {x.get('id')} needs who, pregnant and/or from and to (years), and add")
-            for r in x.get("said") or []:
-                if not words(r.get("words")) or not number(r.get("add")) or (r.get("unless") is not None and not words(r["unless"])) or set(r) - {"words", "unless", "add"}:
-                    err(f"{w}: said rule of {x.get('id')} needs words and add; unless must be words")
-            for r in x.get("days") or []:
-                if not day_range(r) or not number(r.get("add")):
-                    err(f"{w}: day rule of {x.get('id')} needs from and/or to (days), and add")
-        listed = {x.get("id") for x in p.get("ddx") or []}
-        site_ids = [s.get("id") for s in p.get("sites") or []]
-        if len(set(site_ids)) != len(site_ids):
-            err(f"{w}: two sites with one id")
-        for s in p.get("sites") or []:
-            ws = f"{w} site {s.get('id')}"
-            if not s.get("label") or not (words(s.get("words")) or s.get("all")):
-                err(f"{ws}: needs a label and words")
-            if s.get("all") is not None and not (words(s["all"]) and len(set(s["all"])) > 1 and set(s["all"]) <= {x.get("id") for x in p["sites"] if not x.get("all")}):
-                err(f"{ws}: all needs two or more other sites of {pid}")
-            if s.get("ccWords") is not None and not words(s["ccWords"]):
-                err(f"{ws}: ccWords must be words")
-            if not all(b.get("label") and b.get("text") for b in s.get("buttons") or []):
-                err(f"{ws}: needs buttons with a label and a text")
-            ids = [x.get("id") for x in s.get("ddx") or []]
-            for x in s.get("ddx") or []:
-                if x.get("id") not in listed:
-                    err(f"{ws}: {x.get('id')} is not a differential of {pid}")
-                if not number(x.get("weight")) or x["weight"] <= 0:
-                    err(f"{ws}: {x.get('id')} needs a weight above 0")
-            if not ids or len(set(ids)) != len(ids):
-                err(f"{ws}: needs differentials, each once")
-        if p.get("sites"):
-            for i in sorted(listed - {x.get("id") for s in p["sites"] for x in s.get("ddx") or []}):
-                err(f"{w}: {i} is at none of the sites")
-        if p.get("sites") and not any(s.get("buttons") for s in p["sites"]):
-            err(f"{w}: none of its sites has a button")
-        ask = p.get("sitesAsk")
-        if ask is not None and not (p.get("sites") and ask.get("label") and ask.get("aria")):
-            err(f"{w}: sitesAsk needs sites, a label and an aria text")
-        for x in p.get("patterns") or []:
-            if not (words(x.get("before")) and words(x.get("at")) and words(x.get("after"))) or set(x) - {"before", "at", "after"}:
-                err(f"{w}: patterns need before, at and after words, and nothing else")
-        if p.get("alone") is not None and not words(p["alone"]):
-            err(f"{w}: alone must be words")
-        for k in ("notBefore", "takes", "aloneUnless"):
-            if p.get(k) is not None and not words(p[k]):
-                err(f"{w}: {k} must be words")
-        if p.get("who", "f") != "f":
-            err(f"{w}: who is f or left out")
-        b = p.get("bare")
-        if b is not None and not (set(b) == {"words", "said", "unless"} and all(words(x) for x in b.values())):
-            err(f"{w}: bare needs words, said and unless")
-        if p.get("ownDays") is not None and not words(p["ownDays"]):
-            err(f"{w}: ownDays must be words")
-        dw = p.get("dropExamWhen")
-        if dw is not None and not (set(dw) == {"lines", "sites", "words"} and dw["lines"] and set(dw["lines"]) <= set(data["exam"]) and set(dw["sites"]) <= set(site_ids) and words(dw["words"])):
-            err(f"{w}: dropExamWhen needs known examination lines, known sites, and words")
-        for s in p.get("sites") or []:
-            if s.get("quiet", True) is not True or (s.get("quiet") and (s.get("buttons") or not any(s.get("id") in (o.get("all") or []) for o in p["sites"]))):
-                err(f"{w} site {s.get('id')}: a quiet site has no button and is part of an all")
-        if p.get("takesFrom") is not None and not (words(p["takesFrom"]) and pid not in p["takesFrom"] and set(p["takesFrom"]) <= set(data["presentations"])):
-            err(f"{w}: takesFrom names other complaints")
-        if p.get("notSitesWith") is not None and not (isinstance(p["notSitesWith"], dict) and set(p["notSitesWith"]) <= {s.get("id") for s in p.get("sites") or []} and all(words(x) for x in p["notSitesWith"].values())):
-            err(f"{w}: notSitesWith: a site, and the words that name no other site beside it")
-        n = p.get("likelyFrom")
-        if n is not None and not (isinstance(n, list) and len(n) == 2 and all(isinstance(x, (int, float)) and 0 < x <= 1 for x in n) and n[0] <= n[1]):
-            err(f"{w}: likelyFrom: two shares of the first score, the smaller one first")
-        a = p.get("afterAge")
-        if a is not None and not (set(a) == {"from", "said", "words", "site"} and number(a["from"]) and words(a["said"]) and words(a["words"]) and a["site"] in site_ids):
-            err(f"{w}: afterAge needs from (an age), said and words, and a known site")
-        if p.get("men") is not None and not (p["men"].get("to") in data["presentations"] and p["men"]["to"] != pid and p["men"].get("has") and set(p["men"]) == {"to", "has"}):
-            err(f"{w}: men needs to (another complaint) and has (a word)")
-        if p.get("notSites") is not None and not words(p["notSites"]):
-            err(f"{w}: notSites must be words")
-        for x in p.get("pinned") or []:
-            if x.get("id") not in listed or not number(x.get("top")) or not set(x.get("sites") or [""]) <= set(site_ids):
-                err(f"{w}: pinned needs a listed differential, top and known sites")
-        if not p.get("danger"):
-            err(f"{w}: no danger list (Don't miss)")
-        for x in p.get("danger") or []:
-            wd = f"{w} danger {x.get('id')}"
-            if x.get("ddx") is not None and x["ddx"] not in data["ddx"]:
-                err(f"{wd}: unknown ddx {x['ddx']}")
-            if x.get("ddx") is not None and x["ddx"] in data["ddx"] and x["ddx"] not in listed:
-                err(f"{wd}: {x['ddx']} is not a differential of {pid}, so it would never show")
-            if not set(x.get("sites") or []) <= set(site_ids):
-                err(f"{wd}: unknown site")
-            if x.get("atSite") and not x.get("sites"):
-                err(f"{wd}: atSite needs sites")
-            who(wd, x)
-            if not re.match(r"[^:]+: \S", x.get("text") or ""):
-                err(f'{wd}: text must read "Name: signs"')
-        for r in p.get("course") or []:
-            if not day_range(r) or not r.get("text"):
-                err(f"{w}: course lines need from and/or to (days), and text")
-            if not set(r.get("sites") or []) <= set(site_ids):
-                err(f"{w}: course line: unknown site")
-            who(f"{w} course line", r)
-        for r in p.get("do") or []:
-            if not r.get("text"):
-                err(f"{w}: do lines need text")
-            if r.get("test") is not None and (r["test"] not in data["tests"] or not r.get("away")):
-                err(f"{w}: do line with a test needs a known test, and away (what to do where it is not done)")
-            if not set(r.get("sites") or []) <= set(site_ids):
-                err(f"{w}: do line: unknown site")
-            if r.get("words") is not None and not words(r["words"]):
-                err(f"{w}: do line: words must be words")
-            who(f"{w} do line", r)
-            if r.get("named") and not r.get("sites"):
-                err(f"{w}: do line: named needs sites")
-        for r in [x for part in ("course", "do", "avoid") if isinstance(p.get(part), list) for x in p[part] if isinstance(x, dict)]:
-            if not set(r.get("notSites") or []) <= set(site_ids):
-                err(f"{w}: notSites: unknown site")
-            if r.get("unless") is not None and not words(r["unless"]):
-                err(f"{w}: unless must be words")
-            if r.get("calm") not in (None, True):
-                err(f"{w}: calm is true or left out")
-        for r in p.get("testsFrom") or []:
-            if not day_range(r) or not number(r.get("score")):
-                err(f"{w}: testsFrom lines need from and/or to (days), and a score")
-        for r in p["avoid"] if isinstance(p.get("avoid"), list) else []:
-            if not isinstance(r, dict) or not r.get("text") or not set(r.get("sites") or []) <= set(site_ids):
-                err(f"{w}: avoid lines need text and known sites")
-            for other in r.get("notBeside") or []:
-                if other not in data["presentations"]:
-                    err(f"{w}: do line: unknown complaint {other}")
-            if not set(r.get("onlyWith") or []) <= set(data["ddx"]):
-                err(f"{w}: do line: unknown ddx in onlyWith")
-            nw = r.get("notWith") or []
-            for x in [nw] if isinstance(nw, str) else nw:
-                if x not in data["ddx"]:
-                    err(f"{w}: do line: unknown ddx {x}")
-        for e in p.get("extraExam") or []:
-            if e not in data["exam"]:
-                err(f"{w}: unknown exam {e}")
-        for n, b in enumerate(p.get("approach") or [], 1):
-            sources(f"{w} approach block {n}", b)
+        # presentations
+        for pid, p in P.items():
+            w = f"{band}presentations/{pid}"
+            sources(w, p)
+            for f in p.get("redFlags") or []:
+                page(f"{w} red flag {f.get('id')}", f.get("page"))
+                sources(f"{w} red flag {f.get('id')}", f)
+            for k in ("extraExam", "dropExam"):
+                if not set(p.get(k) or []) <= set(data["exam"]):
+                    err(f"{w}: {k} names an unknown examination line")
+            for x in p.get("ddx") or []:
+                if x.get("id") not in D:
+                    err(f"{w}: unknown ddx {x.get('id')}")
+                elif (D[x["id"]].get("weights") or {}).get(pid, 2) <= 0:
+                    err(f"{w} lists {x['id']}, whose weight for it is 0 or less")
+                for k in ("onlyHere", "onlySaid", "noSigns"):
+                    if x.get(k, True) is not True:
+                        err(f"{w} {x.get('id')}: {k} is true or left out")
+                if any(o not in data["presentations"] or o == pid for o in x.get("notBeside") or []):
+                    err(f"{w} {x.get('id')}: notBeside names other complaints")
+                for r in x.get("beside") or []:
+                    if not (r.get("with") and pid not in r["with"] and set(r["with"]) <= set(data["presentations"]) and number(r.get("add")) and set(r.get("sites") or []) <= {s.get("id") for s in p.get("sites") or []}):
+                        err(f"{w} {x.get('id')}: a beside rule needs with (other complaints), add, and known sites")
+                if x.get("pregnant", True) is not True or any(r.get("pregnant", True) is not True for r in x.get("people") or []):
+                    err(f"{w} {x.get('id')}: pregnant is true or left out")
+                who(f"{w}: {x.get('id')}", x)
+                for r in [x, *(x.get("people") or [])]:
+                    if any(r.get(k) is not None and not number(r[k]) for k in ("fromM", "toM")):
+                        err(f"{w}: {x.get('id')}: fromM and toM are ages in months")
+                for r in x.get("people") or []:
+                    who(f"{w}: {x.get('id')}", r)
+                    ages = r.get("from") is not None or r.get("to") is not None
+                    if not number(r.get("add")) or not (ages or r.get("fromM") is not None or r.get("toM") is not None or r.get("who") or r.get("pregnant")) or (ages and not day_range(r)):
+                        err(f"{w}: people rule of {x.get('id')} needs who, pregnant and/or from and to (years), and add")
+                for r in x.get("said") or []:
+                    if not words(r.get("words")) or not number(r.get("add")) or (r.get("unless") is not None and not words(r["unless"])) or set(r) - {"words", "unless", "add"}:
+                        err(f"{w}: said rule of {x.get('id')} needs words and add; unless must be words")
+                for r in x.get("days") or []:
+                    if not day_range(r) or not number(r.get("add")):
+                        err(f"{w}: day rule of {x.get('id')} needs from and/or to (days), and add")
+            listed = {x.get("id") for x in p.get("ddx") or []}
+            site_ids = [s.get("id") for s in p.get("sites") or []]
+            if len(set(site_ids)) != len(site_ids):
+                err(f"{w}: two sites with one id")
+            for s in p.get("sites") or []:
+                ws = f"{w} site {s.get('id')}"
+                if not s.get("label") or not (words(s.get("words")) or s.get("all")):
+                    err(f"{ws}: needs a label and words")
+                if s.get("all") is not None and not (words(s["all"]) and len(set(s["all"])) > 1 and set(s["all"]) <= {x.get("id") for x in p["sites"] if not x.get("all")}):
+                    err(f"{ws}: all needs two or more other sites of {pid}")
+                if s.get("ccWords") is not None and not words(s["ccWords"]):
+                    err(f"{ws}: ccWords must be words")
+                if not all(b.get("label") and b.get("text") for b in s.get("buttons") or []):
+                    err(f"{ws}: needs buttons with a label and a text")
+                ids = [x.get("id") for x in s.get("ddx") or []]
+                for x in s.get("ddx") or []:
+                    if x.get("id") not in listed:
+                        err(f"{ws}: {x.get('id')} is not a differential of {pid}")
+                    if not number(x.get("weight")) or x["weight"] <= 0:
+                        err(f"{ws}: {x.get('id')} needs a weight above 0")
+                if not ids or len(set(ids)) != len(ids):
+                    err(f"{ws}: needs differentials, each once")
+            if p.get("sites"):
+                for i in sorted(listed - {x.get("id") for s in p["sites"] for x in s.get("ddx") or []}):
+                    err(f"{w}: {i} is at none of the sites")
+            if p.get("sites") and not any(s.get("buttons") for s in p["sites"]):
+                err(f"{w}: none of its sites has a button")
+            ask = p.get("sitesAsk")
+            if ask is not None and not (p.get("sites") and ask.get("label") and ask.get("aria")):
+                err(f"{w}: sitesAsk needs sites, a label and an aria text")
+            for x in p.get("patterns") or []:
+                if not (words(x.get("before")) and words(x.get("at")) and words(x.get("after"))) or set(x) - {"before", "at", "after"}:
+                    err(f"{w}: patterns need before, at and after words, and nothing else")
+            if p.get("alone") is not None and not words(p["alone"]):
+                err(f"{w}: alone must be words")
+            for k in ("notBefore", "takes", "aloneUnless"):
+                if p.get(k) is not None and not words(p[k]):
+                    err(f"{w}: {k} must be words")
+            if p.get("who", "f") != "f":
+                err(f"{w}: who is f or left out")
+            b = p.get("bare")
+            if b is not None and not (set(b) == {"words", "said", "unless"} and all(words(x) for x in b.values())):
+                err(f"{w}: bare needs words, said and unless")
+            if p.get("ownDays") is not None and not words(p["ownDays"]):
+                err(f"{w}: ownDays must be words")
+            dw = p.get("dropExamWhen")
+            if dw is not None and not (set(dw) == {"lines", "sites", "words"} and dw["lines"] and set(dw["lines"]) <= set(data["exam"]) and set(dw["sites"]) <= set(site_ids) and words(dw["words"])):
+                err(f"{w}: dropExamWhen needs known examination lines, known sites, and words")
+            for s in p.get("sites") or []:
+                if s.get("quiet", True) is not True or (s.get("quiet") and (s.get("buttons") or not any(s.get("id") in (o.get("all") or []) for o in p["sites"]))):
+                    err(f"{w} site {s.get('id')}: a quiet site has no button and is part of an all")
+            if p.get("takesFrom") is not None and not (words(p["takesFrom"]) and pid not in p["takesFrom"] and set(p["takesFrom"]) <= set(data["presentations"])):
+                err(f"{w}: takesFrom names other complaints")
+            if p.get("notSitesWith") is not None and not (isinstance(p["notSitesWith"], dict) and set(p["notSitesWith"]) <= {s.get("id") for s in p.get("sites") or []} and all(words(x) for x in p["notSitesWith"].values())):
+                err(f"{w}: notSitesWith: a site, and the words that name no other site beside it")
+            n = p.get("likelyFrom")
+            if n is not None and not (isinstance(n, list) and len(n) == 2 and all(isinstance(x, (int, float)) and 0 < x <= 1 for x in n) and n[0] <= n[1]):
+                err(f"{w}: likelyFrom: two shares of the first score, the smaller one first")
+            a = p.get("afterAge")
+            if a is not None and not (set(a) == {"from", "said", "words", "site"} and number(a["from"]) and words(a["said"]) and words(a["words"]) and a["site"] in site_ids):
+                err(f"{w}: afterAge needs from (an age), said and words, and a known site")
+            if p.get("men") is not None and not (p["men"].get("to") in data["presentations"] and p["men"]["to"] != pid and p["men"].get("has") and set(p["men"]) == {"to", "has"}):
+                err(f"{w}: men needs to (another complaint) and has (a word)")
+            if p.get("notSites") is not None and not words(p["notSites"]):
+                err(f"{w}: notSites must be words")
+            for x in p.get("pinned") or []:
+                if x.get("id") not in listed or not number(x.get("top")) or not set(x.get("sites") or [""]) <= set(site_ids):
+                    err(f"{w}: pinned needs a listed differential, top and known sites")
+            if not p.get("danger"):
+                err(f"{w}: no danger list (Don't miss)")
+            for x in p.get("danger") or []:
+                wd = f"{w} danger {x.get('id')}"
+                if x.get("ddx") is not None and x["ddx"] not in D:
+                    err(f"{wd}: unknown ddx {x['ddx']}")
+                if x.get("ddx") is not None and x["ddx"] in D and x["ddx"] not in listed:
+                    err(f"{wd}: {x['ddx']} is not a differential of {pid}, so it would never show")
+                if not set(x.get("sites") or []) <= set(site_ids):
+                    err(f"{wd}: unknown site")
+                if x.get("atSite") and not x.get("sites"):
+                    err(f"{wd}: atSite needs sites")
+                who(wd, x)
+                if not re.match(r"[^:]+: \S", x.get("text") or ""):
+                    err(f'{wd}: text must read "Name: signs"')
+            for r in p.get("course") or []:
+                if not day_range(r) or not r.get("text"):
+                    err(f"{w}: course lines need from and/or to (days), and text")
+                if not set(r.get("sites") or []) <= set(site_ids):
+                    err(f"{w}: course line: unknown site")
+                who(f"{w} course line", r)
+            for r in p.get("do") or []:
+                if not r.get("text"):
+                    err(f"{w}: do lines need text")
+                if r.get("test") is not None and (r["test"] not in data["tests"] or not r.get("away")):
+                    err(f"{w}: do line with a test needs a known test, and away (what to do where it is not done)")
+                if not set(r.get("sites") or []) <= set(site_ids):
+                    err(f"{w}: do line: unknown site")
+                if r.get("words") is not None and not words(r["words"]):
+                    err(f"{w}: do line: words must be words")
+                who(f"{w} do line", r)
+                if r.get("named") and not r.get("sites"):
+                    err(f"{w}: do line: named needs sites")
+            for r in [x for part in ("course", "do", "avoid") if isinstance(p.get(part), list) for x in p[part] if isinstance(x, dict)]:
+                if not set(r.get("notSites") or []) <= set(site_ids):
+                    err(f"{w}: notSites: unknown site")
+                if r.get("unless") is not None and not words(r["unless"]):
+                    err(f"{w}: unless must be words")
+                if r.get("calm") not in (None, True):
+                    err(f"{w}: calm is true or left out")
+            for r in p.get("testsFrom") or []:
+                if not day_range(r) or not number(r.get("score")):
+                    err(f"{w}: testsFrom lines need from and/or to (days), and a score")
+            for r in p["avoid"] if isinstance(p.get("avoid"), list) else []:
+                if not isinstance(r, dict) or not r.get("text") or not set(r.get("sites") or []) <= set(site_ids):
+                    err(f"{w}: avoid lines need text and known sites")
+                for other in r.get("notBeside") or []:
+                    if other not in data["presentations"]:
+                        err(f"{w}: do line: unknown complaint {other}")
+                if not set(r.get("onlyWith") or []) <= set(D):
+                    err(f"{w}: do line: unknown ddx in onlyWith")
+                nw = r.get("notWith") or []
+                for x in [nw] if isinstance(nw, str) else nw:
+                    if x not in D:
+                        err(f"{w}: do line: unknown ddx {x}")
+            for e in p.get("extraExam") or []:
+                if e not in data["exam"]:
+                    err(f"{w}: unknown exam {e}")
+            for n, b in enumerate(p.get("approach") or [], 1):
+                sources(f"{w} approach block {n}", b)
 
     # 7. script lists
     have = set(files)

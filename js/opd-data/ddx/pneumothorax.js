@@ -163,6 +163,13 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["chest-pain", "breathlessness"]
    }
-  }
+  },
+  "finds": [
+   ["hyper", 3],
+   ["less-one", 3],
+   ["trachea-away", 2],
+   ["exp-less", 2],
+   ["one-side-less", 1]
+  ]
  }
 });

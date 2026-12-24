@@ -2567,6 +2567,12 @@ OPD_DATA.add("ddx", {
    "ticked": true
   },
   "who": "fertile",
-  "test": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"]
+  "test": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"],
+  "finds": [
+   ["os-open", 3],
+   ["os-tissue", 3],
+   ["bleeding-os", 2],
+   ["weak-fast", 1]
+  ]
  }
 });

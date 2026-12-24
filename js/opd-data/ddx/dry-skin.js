@@ -68,6 +68,9 @@ OPD_DATA.add("ddx", {
   ],
   "first": [],
   "avoid": null,
-  "against": ["burrows", "blisters", "pus"]
+  "against": ["burrows", "blisters", "pus"],
+  "finds": [
+   ["thick-dry", 2]
+  ]
  }
 });

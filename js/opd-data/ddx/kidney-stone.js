@@ -190,6 +190,12 @@ OPD_DATA.add("ddx", {
      "hydronephrosis"
     ]
    ]
-  }
+  },
+  "finds": [
+   ["loin-tender", 3],
+   ["restless", 3],
+   ["hot-testis", 1]
+  ],
+  "often": "the abdomen is soft; test the urine for blood"
  }
 });

@@ -75,6 +75,15 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "tsh", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["goitre", 3],
+   ["stare", 3],
+   ["fine-tremor", 2],
+   ["warm-sweaty", 2],
+   ["irregular", 2],
+   ["fast", 1],
+   ["proximal", 1]
+  ]
  }
 });

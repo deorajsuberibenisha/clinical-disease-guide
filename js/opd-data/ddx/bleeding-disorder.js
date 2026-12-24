@@ -3419,6 +3419,13 @@ OPD_DATA.add("ddx", {
     "invasive mole"
    ]
   },
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["petechiae", 3],
+   ["bruises", 3],
+   ["gum-bleed", 3],
+   ["nose-bleed", 2],
+   ["spleen", 2]
+  ]
  }
 });

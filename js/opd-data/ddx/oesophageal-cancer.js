@@ -52,6 +52,11 @@ OPD_DATA.add("ddx", {
    {"test": "endoscopy", "when": null}
   ],
   "avoid": null,
-  "fromAge": 40
+  "fromAge": 40,
+  "finds": [
+   ["virchow", 3],
+   ["wasted", 2],
+   ["pallor", 1]
+  ]
  }
 });

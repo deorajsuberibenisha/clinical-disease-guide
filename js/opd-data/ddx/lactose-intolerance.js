@@ -19,6 +19,10 @@ OPD_DATA.add("ddx", {
   "signs": [],
   "look": [],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["loud", 1]
+  ],
+  "often": "stop milk for two weeks and see"
  }
 });

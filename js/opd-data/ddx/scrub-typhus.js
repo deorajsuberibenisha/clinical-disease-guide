@@ -153,6 +153,17 @@ OPD_DATA.add("ddx", {
     "raw hide",
     "hides"
    ]
-  }
+  },
+  "finds": [
+   ["tick", 2],
+   ["eschar", 3],
+   ["black-scab", 3],
+   ["near-eschar", 3],
+   ["spleen", 1],
+   ["crackles-one", 1],
+   ["suffusion", 1],
+   ["maculopap", 2],
+   ["confused", 1]
+  ]
  }
 });

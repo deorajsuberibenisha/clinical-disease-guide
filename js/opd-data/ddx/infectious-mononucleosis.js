@@ -58,6 +58,13 @@ OPD_DATA.add("ddx", {
    {"sys": "abdomen", "text": "Large spleen"}
   ],
   "first": [],
-  "avoid": "Amoxicillin if glandular fever is possible (rash)"
+  "avoid": "Amoxicillin if glandular fever is possible (rash)",
+  "finds": [
+   ["creamy", 3],
+   ["back-neck", 3],
+   ["spleen", 2],
+   ["palate-spots", 2],
+   ["jaundice", 1]
+  ]
  }
 });

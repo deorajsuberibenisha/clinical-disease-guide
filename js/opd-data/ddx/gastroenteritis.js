@@ -203,6 +203,14 @@ OPD_DATA.add("ddx", {
   "avoidOnly": {
    "complaints": ["abdominal-pain", "fever"],
    "sites": ["loose", "both", "loose-blood"]
-  }
+  },
+  "finds": [
+   ["navel-tender", 1],
+   ["no-point", 2],
+   ["loud", 1],
+   ["sunken", 1],
+   ["mouth-dry", 1],
+   ["pinch-slow", 1]
+  ]
  }
 });

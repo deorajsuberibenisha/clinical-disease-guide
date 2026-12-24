@@ -114,6 +114,19 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["diarrhoea-vomiting", "breathlessness", "dizziness"]
    }
-  }
+  },
+  "finds": [
+   ["tiny-pupils", 2],
+   ["pupils-wide", 1],
+   ["sweat-drool", 3],
+   ["pupils-pin", 3],
+   ["garlic", 3],
+   ["slow", 2],
+   ["irregular", 2],
+   ["wrist-drop", 2],
+   ["drowsy", 1],
+   ["fasciculation", 2],
+   ["gum-black", 1]
+  ]
  }
 });

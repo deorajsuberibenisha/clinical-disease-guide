@@ -37,6 +37,11 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "fromAge": 40,
-  "ageUp": {"from": 45, "add": 1}
+  "ageUp": {"from": 45, "add": 1},
+  "finds": [
+   ["loin-mass", 3],
+   ["low-mass", 2],
+   ["pallor", 1]
+  ]
  }
 });

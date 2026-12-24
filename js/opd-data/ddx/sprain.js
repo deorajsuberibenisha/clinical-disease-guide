@@ -103,6 +103,11 @@ OPD_DATA.add("ddx", {
    "swollen and red",
    "swollen and hot",
    "hot to touch"
+  ],
+  "finds": [
+   ["ligament", 3],
+   ["locks", 2],
+   ["swollen-one", 1]
   ]
  }
 });

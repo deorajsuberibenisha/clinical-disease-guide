@@ -192,6 +192,15 @@ OPD_DATA.add("ddx", {
      ]
     }
    ]
-  }
+  },
+  "finds": [
+   ["stretch-pain", 3],
+   ["tense", 3],
+   ["tense-limb", 3],
+   ["band", 3],
+   ["no-pulse-bite", 2],
+   ["no-pulse", 2],
+   ["cold-limb", 2]
+  ]
  }
 });

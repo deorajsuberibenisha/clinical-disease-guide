@@ -561,6 +561,14 @@ OPD_DATA.add("ddx", {
     }
    ]
   },
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["cervix-growth", 3],
+   ["cervix-bleeds", 2],
+   ["bleeding-os", 1],
+   ["womb-large", 1],
+   ["groin-tender", 1],
+   ["hard-neck", 1]
+  ]
  }
 });

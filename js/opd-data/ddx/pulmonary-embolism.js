@@ -207,6 +207,15 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["chest-pain", "breathlessness", "dizziness"]
    }
-  }
+  },
+  "finds": [
+   ["one-calf", 3],
+   ["fast", 2],
+   ["clear-breathless", 3],
+   ["pleural-rub", 2],
+   ["loud-p2", 2],
+   ["raised", 1]
+  ],
+  "often": "a clear chest in a breathless patient is a clue; check SpO₂"
  }
 });

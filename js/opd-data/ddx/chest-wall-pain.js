@@ -102,6 +102,12 @@ OPD_DATA.add("ddx", {
    "coughing blood",
    "swollen calf",
    "st elevation"
+  ],
+  "finds": [
+   ["pain-breath", 1],
+   ["wall-spot", 3],
+   ["vesicles-band", 3],
+   ["band-blisters", 3]
   ]
  }
 });

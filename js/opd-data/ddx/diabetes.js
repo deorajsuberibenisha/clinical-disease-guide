@@ -64,6 +64,13 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "rbs", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["boils", 2],
+   ["glove", 2],
+   ["mouth-dry", 1],
+   ["wasted", 1],
+   ["dark-folds", 2]
+  ]
  }
 });

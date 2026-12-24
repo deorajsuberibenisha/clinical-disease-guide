@@ -8,7 +8,7 @@ OPD_DATA.add("ddx", {
    "Bladder infections that keep coming back?",
    "Any bleeding after the menopause? Refer: cancer has to be excluded."
   ],
-  "exam": ["general", "abdomen", "pelvic"],
+  "exam": ["general", "abdomen", "bimanual"],
   "tests": [
    {"test": "urine-re", "supports": "Clean urine points here", "against": "Infection is common with it"},
    {"test": "rbs", "supports": "Diabetes", "against": ""},
@@ -28,6 +28,10 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "fromAge": 45,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["walls-pale", 3],
+   ["pale-dry", 3]
+  ]
  }
 });

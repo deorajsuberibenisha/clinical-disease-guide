@@ -9,7 +9,7 @@ OPD_DATA.add("ddx", {
    "Treated already, and back again? Think of an untreated partner, trichomonas or a resistant germ, and refer.",
    "A woman with burning, but a clean urine test? Think of chlamydia."
   ],
-  "exam": ["general", "penis", "testes", "pelvic", "nodes"],
+  "exam": ["general", "penis", "testes", "nodes", "bimanual"],
   "tests": [
    {
     "test": "urine-re",
@@ -142,6 +142,9 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "urine-re", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["urethral-pus", 3]
+  ]
  }
 });

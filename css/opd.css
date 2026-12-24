@@ -141,6 +141,36 @@ div.opd-row>details{flex:1;min-width:0;border:0;margin:0;background:none}
 .opd-exline{display:grid;grid-template-columns:minmax(84px,150px) minmax(0,1fr) auto;gap:6px 10px;align-items:center}
 .opd-exline label{font-weight:600;color:var(--ink);font-size:14px}
 .opd-exline .opd-mini{margin:0}
+.opd-exline{align-items:start}
+.opd-exline>label{padding-top:8px}
+.opd-exline>textarea{resize:none;overflow:hidden;line-height:1.4;min-height:36px}
+.opd-exline .opd-mini{min-height:36px;white-space:nowrap}
+.opd-exline .opd-mini[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+.opd-allnormal{display:flex;justify-content:flex-end}
+.opd-finds{grid-column:2/-1;list-style:none;margin:0 0 6px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);max-height:330px;overflow-y:auto}
+.opd-finds li{margin:0}
+.opd-finds button{display:flex;gap:4px 10px;align-items:baseline;width:100%;min-height:36px;padding:6px 8px 6px 32px;position:relative;border:0;border-radius:7px;background:none;color:var(--ink);font:500 14.5px/1.35 var(--ui);text-align:left;cursor:pointer}
+.opd-finds button:hover,.opd-finds button:focus-visible{background:var(--panel)}
+.opd-finds button::before{content:"";position:absolute;left:8px;top:9px;width:15px;height:15px;box-sizing:border-box;border:1.5px solid var(--muted);border-radius:4px}
+.opd-finds button[aria-checked="true"]::before{background:var(--green);border-color:var(--green)}
+.opd-finds button[aria-checked="true"]::after{content:"";position:absolute;left:13px;top:11px;width:4px;height:8px;border:solid var(--panel);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.opd-finds button>span{flex:none;max-width:62%}
+.opd-finds small{color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+.opd-finds .opd-dm,.opd-often .opd-dm{color:var(--red)}
+.opd-findsmore{padding:8px 8px 2px;font:700 12px var(--ui);color:var(--muted)}
+.opd-often{margin-top:10px;font-size:14px;color:var(--ink2)}
+.opd-often ul{margin:4px 0 0;padding-left:18px}
+.opd-kid{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.opd-kid[hidden]{display:none}
+.opd-kid label,.opd-wtbox label{display:flex;gap:6px;align-items:center;font:600 13.5px var(--ui);color:var(--ink)}
+.opd-kid label>span,.opd-wtbox label>span{display:flex;gap:4px;align-items:center}
+.opd-kid i,.opd-wtbox i{font-style:normal;font-weight:400;color:var(--muted)}
+.opd-kid .opd-in{width:62px;min-height:36px}
+.opd-kidsex{display:flex;gap:4px}
+.opd-wtwarn{flex-basis:100%;color:var(--red);font:600 13.5px var(--ui)}
+.opd-wtwarn[hidden]{display:none}
+.opd-wtbox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:8px 0 10px;padding:8px 12px;border-radius:10px;background:var(--green-soft)}
+.opd-wtbox .opd-in{width:84px}
 
 /* investigations */
 .opd-table{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -216,6 +246,10 @@ div.opd-row>details{flex:1;min-width:0;border:0;margin:0;background:none}
   .opd-brow{grid-template-columns:minmax(0,1fr);gap:0}
   .opd-exline{grid-template-columns:minmax(0,1fr) auto}
   .opd-exline label{grid-column:1/-1}
+  .opd-exline>label{padding-top:0}
+  .opd-finds{grid-column:1/-1}
+  .opd-finds button{flex-wrap:wrap}
+  .opd-finds button>span{max-width:100%}
   .opd-table th,.opd-table td{padding:8px 5px}
   .opd-table .opd-avail{font-size:12px;padding:3px 7px;border-radius:9px}
   .opd-table th{letter-spacing:0;text-transform:none}

@@ -181,6 +181,9 @@ OPD_DATA.add("ddx", {
    "not able to stand",
    "cannot sit without support",
    "cannot sit up"
+  ],
+  "finds": [
+   ["ear-normal", 1]
   ]
  }
 });

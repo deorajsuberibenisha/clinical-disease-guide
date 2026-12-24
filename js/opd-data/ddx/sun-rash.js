@@ -119,6 +119,10 @@ OPD_DATA.add("ddx", {
    {"sys": "skin", "text": "Stops at the collar and cuffs; clear under the chin"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["light", 3],
+   ["butterfly", 1]
+  ]
  }
 });

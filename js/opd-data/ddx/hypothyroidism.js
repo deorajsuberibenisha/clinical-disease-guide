@@ -49,6 +49,13 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "tsh", "when": "few periods, goitre or cold"}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["goitre", 2],
+   ["dry-cold", 3],
+   ["slow", 2],
+   ["puffy", 1],
+   ["no-voice", 1]
+  ]
  }
 });

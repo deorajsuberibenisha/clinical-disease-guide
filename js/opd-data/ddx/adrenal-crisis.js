@@ -93,6 +93,14 @@ OPD_DATA.add("ddx", {
     "addisons",
     "adrenal insufficiency"
    ]
-  }
+  },
+  "finds": [
+   ["flat", 1],
+   ["bp-drop", 3],
+   ["dark-folds", 3],
+   ["gum-black", 3],
+   ["wasted", 1],
+   ["weak-fast", 1]
+  ]
  }
 });

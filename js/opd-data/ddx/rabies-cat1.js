@@ -31,6 +31,9 @@ OPD_DATA.add("ddx", {
    "laceration",
    "deep bite",
    "deep wound"
+  ],
+  "finds": [
+   ["whole-skin", 3]
   ]
  }
 });

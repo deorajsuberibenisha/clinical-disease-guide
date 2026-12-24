@@ -70,6 +70,19 @@ OPD_DATA.add("ddx", {
   "first": [],
   "avoid": null,
   "fromAge": 40,
-  "ageUp": {"from": 40, "add": 0.6}
+  "ageUp": {"from": 40, "add": 0.6},
+  "finds": [
+   ["axilla-hard", 1],
+   ["epi-mass", 3],
+   ["virchow", 3],
+   ["wasted", 2],
+   ["pallor", 1],
+   ["splash", 2],
+   ["liver-hard", 2],
+   ["shifting", 1],
+   ["black-stool", 2],
+   ["epi-tender", 1]
+  ],
+  "often": "a mass or a node is a late sign; refer on alarm features"
  }
 });

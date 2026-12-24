@@ -92,6 +92,13 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "sites": ["unsteady"]
-  }
+  },
+  "finds": [
+   ["papilloedema", 3],
+   ["hemiparesis", 2],
+   ["unsteady", 2],
+   ["sixth", 2],
+   ["dysphasia", 1]
+  ]
  }
 });

@@ -28,6 +28,9 @@ OPD_DATA.add("ddx", {
    {"test": "cbc", "when": null},
    {"test": "urine-re", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["murmur-flow", 1]
+  ]
  }
 });

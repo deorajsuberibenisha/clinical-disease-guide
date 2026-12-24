@@ -117,6 +117,10 @@ OPD_DATA.add("ddx", {
   ],
   "first": [],
   "avoid": null,
-  "who": "fertile"
+  "who": "fertile",
+  "finds": [
+   ["threads", 2],
+   ["cervix-pus", 2]
+  ]
  }
 });

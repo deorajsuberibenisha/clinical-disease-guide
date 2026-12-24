@@ -39,6 +39,10 @@ OPD_DATA.add("ddx", {
    "words": ["drooling", "stridor"],
    "unless": ["pesticide", "insecticide", "small pupils", "pinpoint pupils"],
    "sameAs": "airway-block"
-  }
+  },
+  "finds": [
+   ["drools", 3],
+   ["stridor", 3]
+  ]
  }
 });

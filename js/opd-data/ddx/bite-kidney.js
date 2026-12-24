@@ -230,6 +230,13 @@ OPD_DATA.add("ddx", {
      }
     }
    ]
-  }
+  },
+  "finds": [
+   ["little-urine", 3],
+   ["urine-dark", 2],
+   ["puffy", 2],
+   ["raised", 1],
+   ["crackles-bases", 1]
+  ]
  }
 });

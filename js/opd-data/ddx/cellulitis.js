@@ -219,6 +219,14 @@ OPD_DATA.add("ddx", {
      ]
     }
    ]
-  }
+  },
+  "finds": [
+   ["spread-red", 3],
+   ["hot-skin", 2],
+   ["tender-skin", 2],
+   ["wound", 2],
+   ["groin-tender", 1],
+   ["one-limb", 1]
+  ]
  }
 });

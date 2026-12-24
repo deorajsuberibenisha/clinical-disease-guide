@@ -111,6 +111,10 @@ OPD_DATA.add("ddx", {
    {"test": "xray-spine", "when": "TB, cancer, fracture"}
   ],
   "avoid": null,
-  "fromAge": 50
+  "fromAge": 50,
+  "finds": [
+   ["one-vertebra", 3],
+   ["new-curve", 3]
+  ]
  }
 });

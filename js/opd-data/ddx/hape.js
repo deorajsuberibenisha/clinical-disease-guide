@@ -126,6 +126,13 @@ OPD_DATA.add("ddx", {
     "complaints": ["chest-pain", "breathlessness"]
    },
    "settled": ["lives at", "lives in", "living at", "living in", "resident of", "highlander", "yak herder"]
-  }
+  },
+  "finds": [
+   ["crackles-bases", 3],
+   ["rest-breathless", 3],
+   ["blue-lips", 2],
+   ["unsteady", 1],
+   ["confused", 1]
+  ]
  }
 });

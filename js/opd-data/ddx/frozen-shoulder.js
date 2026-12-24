@@ -134,6 +134,9 @@ OPD_DATA.add("ddx", {
    "swollen and hot",
    "hot to touch"
   ],
-  "fromAge": 35
+  "fromAge": 35,
+  "finds": [
+   ["passive-less", 3]
+  ]
  }
 });

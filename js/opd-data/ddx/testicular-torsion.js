@@ -94,6 +94,11 @@ OPD_DATA.add("ddx", {
     "tender testis"
    ]
   },
-  "who": "m"
+  "who": "m",
+  "finds": [
+   ["high-testis", 3],
+   ["hot-testis", 3],
+   ["no-cremaster", 3]
+  ]
  }
 });

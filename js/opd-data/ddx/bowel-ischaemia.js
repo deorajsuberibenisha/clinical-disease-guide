@@ -111,6 +111,13 @@ OPD_DATA.add("ddx", {
   ],
   "first": [],
   "avoid": null,
-  "fromAge": 50
+  "fromAge": 50,
+  "finds": [
+   ["soft-severe", 3],
+   ["irregular", 3],
+   ["red-blood", 1],
+   ["silent", 1]
+  ],
+  "often": "pain far worse than the signs is itself the sign"
  }
 });

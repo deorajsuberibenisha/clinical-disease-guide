@@ -59,6 +59,9 @@ OPD_DATA.add("ddx", {
   "first": [],
   "avoid": null,
   "who": "fertile",
-  "test": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"]
+  "test": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"],
+  "finds": [
+   ["womb-up", 3]
+  ]
  }
 });

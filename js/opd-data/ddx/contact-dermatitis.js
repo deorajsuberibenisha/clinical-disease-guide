@@ -120,6 +120,11 @@ OPD_DATA.add("ddx", {
    {"sys": "skin", "text": "The shape of what touched it: strap, ring, shoe, glove, streaks"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["shape", 3],
+   ["vesicles-group", 1],
+   ["weepy", 2]
+  ]
  }
 });

@@ -213,6 +213,14 @@ OPD_DATA.add("ddx", {
     "complaints": ["rash-itch", "vaginal-discharge"]
    },
    "sameAs": "cellulitis"
-  }
+  },
+  "finds": [
+   ["flesh-pain", 3],
+   ["crepitus-skin", 3],
+   ["numb-skin", 3],
+   ["dusky", 2],
+   ["toxic", 2],
+   ["weak-fast", 1]
+  ]
  }
 });

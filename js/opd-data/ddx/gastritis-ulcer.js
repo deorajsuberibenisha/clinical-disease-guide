@@ -290,6 +290,12 @@ OPD_DATA.add("ddx", {
     "black loose stool",
     "black loose stools"
    ]
-  }
+  },
+  "finds": [
+   ["epi-tender", 2],
+   ["black-stool", 3],
+   ["pallor", 1]
+  ],
+  "often": "mild epigastric tenderness at most; ask about black stool"
  }
 });

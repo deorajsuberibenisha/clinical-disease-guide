@@ -52,6 +52,12 @@ OPD_DATA.add("ddx", {
    {"sys": "skin", "text": "Blackheads, pus spots, lumps, scars; or red cheeks without blackheads"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["comedones", 3],
+   ["flush", 3],
+   ["cheeks", 1],
+   ["acne", 2]
+  ]
  }
 });

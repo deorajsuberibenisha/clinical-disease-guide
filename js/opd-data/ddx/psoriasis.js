@@ -99,6 +99,13 @@ OPD_DATA.add("ddx", {
   ],
   "first": [],
   "avoid": "Steroid tablets or injections in psoriasis",
-  "against": ["blisters", "vesicles"]
+  "against": ["blisters", "vesicles"],
+  "finds": [
+   ["silver", 3],
+   ["extensor", 3],
+   ["nails-pit", 3],
+   ["scalp-scale", 2],
+   ["dactylitis", 2]
+  ]
  }
 });

@@ -51,6 +51,11 @@ OPD_DATA.add("ddx", {
   ],
   "first": [],
   "avoid": null,
-  "against": ["numb", "no feeling", "loss of sensation"]
+  "against": ["numb", "no feeling", "loss of sensation"],
+  "finds": [
+   ["milk-white", 3],
+   ["brown-cheek", 3],
+   ["patch-feels", 2]
+  ]
  }
 });

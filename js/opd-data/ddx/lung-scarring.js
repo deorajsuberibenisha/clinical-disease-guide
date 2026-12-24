@@ -65,6 +65,10 @@ OPD_DATA.add("ddx", {
    {"test": "cxr", "when": null},
    {"test": "ct-chest", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["crackles-late", 3],
+   ["clubbing", 3]
+  ]
  }
 });

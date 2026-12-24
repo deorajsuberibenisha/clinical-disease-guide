@@ -76,6 +76,10 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "fromAge": 45,
-  "who": "m"
+  "who": "m",
+  "finds": [
+   ["prostate-large", 3],
+   ["bladder", 2]
+  ]
  }
 });

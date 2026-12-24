@@ -32,6 +32,13 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "cbc", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["wasted", 2],
+   ["pallor", 2],
+   ["smooth-tongue", 3],
+   ["oedema", 1],
+   ["mouth-ulcers", 1]
+  ]
  }
 });

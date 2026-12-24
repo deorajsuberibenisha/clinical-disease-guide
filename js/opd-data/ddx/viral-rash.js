@@ -106,6 +106,13 @@ OPD_DATA.add("ddx", {
    "non blanching",
    "do not blanch",
    "does not blanch"
+  ],
+  "finds": [
+   ["hfmd", 3],
+   ["mouth-hands-feet", 3],
+   ["maculopap", 2],
+   ["trunk-out", 1],
+   ["back-neck", 1]
   ]
  }
 });

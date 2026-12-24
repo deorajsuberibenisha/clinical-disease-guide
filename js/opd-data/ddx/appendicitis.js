@@ -9,7 +9,7 @@ OPD_DATA.add("ddx", {
    "Suddenly better, then worse all over? Think of a burst appendix.",
    "For a woman: last period, missed period, discharge?"
   ],
-  "exam": ["general", "abdomen", "hernia-scars", "testes", "rectal", "pelvic"],
+  "exam": ["general", "abdomen", "hernia-scars", "testes", "rectal", "bimanual"],
   "tests": [
    {
     "test": "cbc",
@@ -182,6 +182,16 @@ OPD_DATA.add("ddx", {
    {"test": "cbc", "when": null},
    {"test": "ultrasound-abdomen", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["rif-tender", 3],
+   ["rif-guard", 3],
+   ["rovsing", 3],
+   ["psoas", 2],
+   ["rebound", 2],
+   ["tender-right", 2],
+   ["rif-mass", 2],
+   ["lies-still", 1]
+  ]
  }
 });

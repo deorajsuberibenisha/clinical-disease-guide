@@ -1,338 +1,620 @@
 OPD_DATA.add("exam", {
  "general": {
-  "label": "General",
+  "label": "General appearance",
+  "system": "general",
   "order": 10,
-  "normal": "Alert, not toxic, not pale, not icteric, well hydrated",
-  "placeholder": "e.g. toxic, dehydrated, pale, relative bradycardia",
-  "system": "general"
- },
- "nodes": {
-  "label": "Lymph nodes",
-  "order": 20,
-  "normal": "No lymphadenopathy",
-  "placeholder": "e.g. tender left inguinal nodes",
-  "system": "nodes"
- },
- "skin": {
-  "label": "Skin",
-  "order": 30,
-  "normal": "No rash, no petechiae; no eschar (axillae, groin, waistline, under the breasts checked)",
-  "placeholder": "e.g. 6 mm eschar left groin; maculopapular rash on trunk",
-  "system": "skin"
- },
- "tourniquet": {
-  "label": "Tourniquet test",
-  "order": 35,
-  "normal": "Negative",
-  "placeholder": "e.g. positive, 15 petechiae per square inch",
-  "system": "skin"
- },
- "eyes": {
-  "label": "Eyes",
-  "order": 40,
-  "normal": "Not red; no conjunctival suffusion or icterus; pupils equal and reacting to light",
-  "placeholder": "e.g. conjunctival suffusion without discharge; right eye red, cornea hazy, pupil mid-dilated and sluggish",
-  "system": "eyes"
- },
- "mouth-ears": {
-  "label": "Mouth, throat and ears",
-  "order": 45,
-  "normal": "Opens the mouth fully; throat and tonsils normal (no exudate, membrane or bulge, uvula central); no ulcers, blisters or white patches; no dental abscess; ear drums normal",
-  "placeholder": "e.g. both tonsils red and swollen with white exudate; uvula pushed to the left; tender upper molar",
-  "system": "ent"
- },
- "chest": {
-  "label": "Respiratory",
-  "order": 50,
-  "normal": "Clear, no crackles, no signs of effusion",
-  "placeholder": "e.g. crackles right base",
-  "system": "resp"
- },
- "heart": {
-  "label": "CVS",
-  "order": 55,
-  "normal": "Heart sounds normal, no murmur or rub",
-  "placeholder": "e.g. new pansystolic murmur at apex",
-  "system": "cvs"
- },
- "abdomen": {
-  "label": "Abdomen",
-  "order": 60,
-  "normal": "Soft, non-tender, no guarding, no mass, no hepatomegaly or splenomegaly, bowel sounds heard",
-  "placeholder": "e.g. tender at McBurney's point with guarding; Murphy positive; liver 3 cm; distended; mass",
-  "system": "abdomen"
- },
- "cns": {
-  "label": "CNS",
-  "order": 70,
-  "normal": "GCS 15, no neck stiffness, Kernig and Brudzinski negative, no focal deficit",
-  "placeholder": "e.g. neck stiffness, GCS 13 (E3V4M6)",
-  "system": "cns"
- },
- "calves": {
-  "label": "Calves",
-  "order": 80,
-  "normal": "No calf tenderness",
-  "placeholder": "e.g. marked bilateral calf tenderness",
-  "system": "msk"
+  "normal": "Alert, comfortable at rest, not toxic, well nourished, not sweating",
+  "placeholder": "e.g. toxic, drowsy, lies very still",
+  "note": "General",
+  "core": true,
+  "child": {
+   "normal": "Alert, plays or is easily consoled, not toxic, well nourished, drinks well",
+   "placeholder": "e.g. toxic, drowsy, refuses to drink"
+  },
+  "infant": {
+   "label": "General appearance and feeding",
+   "normal": "Alert and active, strong cry, not toxic, sucks well, pink",
+   "placeholder": "e.g. sleepy, weak cry, stops sucking"
+  }
  },
  "hands": {
   "label": "Hands",
+  "system": "general",
   "order": 15,
-  "normal": "No clubbing, no cyanosis, no nicotine staining",
-  "placeholder": "e.g. finger clubbing, central cyanosis",
-  "system": "general"
+  "normal": "Warm and well perfused, no clubbing, no cyanosis, no flapping tremor",
+  "placeholder": "e.g. cold and clammy, finger clubbing",
+  "core": true
  },
- "nose-sinuses": {
-  "label": "Nose and sinuses",
-  "order": 44,
-  "normal": "Nasal lining normal, no discharge or polyps, no sinus tenderness, no mucus at the back of the throat",
-  "placeholder": "e.g. pale swollen turbinates, mucus at the back of the throat, maxillary tenderness",
-  "system": "ent"
- },
- "pef": {
-  "label": "Peak expiratory flow",
-  "order": 52,
-  "normal": "Normal for age and height",
-  "placeholder": "e.g. 220 L/min (best 450, 49%)",
-  "system": "resp"
- },
- "jvp-legs": {
-  "label": "JVP and legs",
-  "order": 57,
-  "normal": "JVP not raised, no ankle oedema, calves soft and non-tender",
-  "placeholder": "e.g. JVP raised 5 cm, pitting oedema to mid-shin",
-  "system": "cvs"
- },
- "neck": {
-  "label": "Neck",
-  "order": 22,
-  "normal": "No swelling or tenderness, moves freely; thyroid not enlarged or tender; no stridor",
-  "placeholder": "e.g. tender swelling below the left jaw, tender thyroid, soft stridor",
-  "system": "nodes"
- },
- "head-scalp": {
-  "label": "Head, temporal arteries and jaw",
-  "order": 18,
-  "normal": "Temporal arteries pulsating and not tender; scalp not tender; jaw joints and teeth not tender; upper neck (C2 to C3) not tender",
-  "placeholder": "e.g. left temporal artery thick and tender with a weak pulse; tender over the right C2 joint",
-  "system": "head"
- },
- "fundi": {
-  "label": "Vision and fundi",
-  "order": 41,
-  "normal": "Visual acuity normal; optic disc margins sharp; no papilloedema, haemorrhages or exudates",
-  "placeholder": "e.g. acuity 6/18 right, 6/6 left; both discs swollen with blurred margins; flame haemorrhages",
-  "system": "eyes"
- },
- "msk": {
-  "label": "Musculoskeletal",
-  "order": 75,
-  "normal": "No joint swelling or tenderness, moves all limbs fully",
-  "placeholder": "e.g. right knee swollen, warm and tender",
-  "system": "msk"
- },
- "hernia-scars": {
-  "label": "Hernia sites and scars",
-  "order": 61,
-  "normal": "No lump at the groins, navel or scars, lying and standing; no surgical scars",
-  "placeholder": "e.g. tender right groin lump that does not go back; midline scar",
-  "system": "abdomen"
- },
- "loin": {
-  "label": "Loins",
-  "order": 62,
-  "normal": "No renal angle tenderness, no loin mass",
-  "placeholder": "e.g. right renal angle tender",
-  "system": "abdomen"
- },
- "testes": {
-  "label": "Testes",
-  "order": 63,
-  "who": "m",
-  "normal": "Both testes normal in position and size, not tender; no scrotal swelling",
-  "placeholder": "e.g. left testis high, swollen and very tender",
-  "system": "abdomen"
- },
- "rectal": {
-  "label": "Rectal examination",
-  "order": 64,
-  "normal": "No tenderness or mass; normal stool on the glove, no blood or black stool",
-  "placeholder": "e.g. black stool; hard impacted stool; tender on the right; empty rectum",
-  "system": "abdomen"
- },
- "pelvic": {
-  "label": "Pelvic examination",
-  "order": 65,
-  "who": "f",
-  "normal": "No cervical motion tenderness, no adnexal tenderness or mass, no discharge or bleeding",
-  "placeholder": "e.g. cervical motion tenderness, right adnexal tenderness, purulent discharge",
-  "system": "abdomen"
+ "face": {
+  "label": "Face, eyes and tongue",
+  "system": "general",
+  "order": 16,
+  "normal": "Not pale, not jaundiced, no central cyanosis, tongue moist, no swelling of the face",
+  "placeholder": "e.g. pale conjunctivae, jaundiced",
+  "note": "Face and tongue",
+  "core": true,
+  "infant": {
+   "label": "Face, eyes and mouth",
+   "normal": "Not pale, not jaundiced, no central cyanosis, tongue moist, no swelling of the face"
+  }
  },
  "hydration": {
   "label": "Hydration",
-  "order": 12,
-  "normal": "Eyes not sunken, mouth moist, skin pinch goes back at once, warm hands, no fall in BP on standing",
-  "placeholder": "e.g. eyes sunken, mouth dry, skin pinch slow, BP 100/60 lying and 80/50 standing",
-  "system": "general"
+  "system": "general",
+  "order": 17,
+  "normal": "Eyes not sunken, mouth moist, skin pinch goes back at once, passing urine normally",
+  "placeholder": "e.g. eyes sunken, skin pinch goes back slowly, BP 100/60 lying and 80/50 standing",
+  "child": {"core": true},
+  "infant": {"core": true}
  },
- "penis": {
-  "label": "Penis",
-  "order": 63.5,
-  "who": "m",
-  "normal": "No discharge, sores or redness; foreskin goes back easily; opening not narrow",
-  "placeholder": "e.g. thick yellow discharge on milking the urethra; two shallow ulcers; tight foreskin",
-  "system": "abdomen"
+ "growth": {
+  "label": "Growth and nutrition",
+  "system": "general",
+  "order": 18,
+  "normal": "Weight and height on their usual lines, no visible wasting, no swelling of both feet",
+  "placeholder": "e.g. weight for height below -2 SD, MUAC 11.8 cm",
+  "note": "Growth",
+  "child": {"core": true},
+  "infant": {
+   "core": true,
+   "label": "Weight gain",
+   "note": "Weight",
+   "normal": "Gaining weight as expected, birth weight regained by two weeks",
+   "placeholder": "e.g. 3.1 kg at 5 weeks, birth weight 3.2 kg"
+  }
  },
- "back": {
-  "label": "Back and spine",
-  "order": 74,
-  "normal": "No hump, swelling or bruise; spine not tender when tapped; bends forward and back freely; hips and sacroiliac joints not painful",
-  "placeholder": "e.g. tender over T10 with a small hump; muscle spasm on the left; bending forward limited",
-  "system": "msk"
- },
- "leg-nerves": {
-  "label": "Leg raise and leg nerves",
-  "order": 71,
-  "normal": "Straight leg raise free on both sides; walks on heels and toes; knee and ankle jerks equal; feels touch in the feet and between the legs",
-  "placeholder": "e.g. leg raise 40° on the left; big toe weak going up; ankle jerk absent; numb between the legs",
-  "system": "cns"
- },
- "joint": {
-  "label": "The painful joint",
-  "order": 72,
-  "normal": "No swelling, heat or redness; not tender; full movement, by the patient and by the examiner; ligaments firm; skin over it whole",
-  "placeholder": "e.g. right knee swollen, hot and very tender, bends to 30° only; or tender at the outer elbow on gripping",
-  "system": "msk"
- },
- "limb": {
-  "label": "Pulse, feeling and power beyond the joint",
-  "order": 73,
-  "normal": "Pulses felt, skin warm, colour returns in under 2 seconds; feels light touch; moves fingers and toes with full power",
-  "placeholder": "e.g. foot cool, no pulse at the ankle; numb over the outer shoulder; cannot lift the wrist",
-  "system": "msk"
+ "pulse": {
+  "label": "Pulse",
+  "system": "cvs",
+  "order": 50,
+  "normal": "Regular, normal rate and volume, no radio-femoral delay",
+  "placeholder": "e.g. irregularly irregular, 110 a minute",
+  "core": true
  },
  "arms-bp": {
   "label": "BP and pulses in both arms",
-  "order": 56,
-  "normal": "BP the same in both arms (within 20 mmHg); both radial and both femoral pulses equal",
+  "system": "cvs",
+  "order": 58,
+  "normal": "BP the same in both arms, radial and femoral pulses equal",
   "placeholder": "e.g. right arm 170/100, left arm 130/80; left radial pulse weak",
-  "system": "cvs"
- },
- "chest-wall": {
-  "label": "Chest wall",
-  "order": 73.5,
-  "normal": "Not tender over the ribs, rib joints or breastbone; no bruise, blisters or crackling under the skin; both sides move equally",
-  "placeholder": "e.g. pressing the 3rd left rib joint gives the same pain; bruise over ribs 7 to 9 on the right",
-  "system": "msk"
- },
- "breasts": {
-  "label": "Breasts",
-  "order": 31,
-  "normal": "No lump, redness, dimpling or nipple discharge; armpit glands not felt",
-  "placeholder": "e.g. left breast red, hot and hard in the outer upper part, nipple cracked",
-  "who": "f",
-  "system": "skin"
+  "note": "BP both arms"
  },
  "standing-bp": {
   "label": "BP lying and standing",
+  "system": "cvs",
+  "order": 59,
+  "normal": "No fall of 20/10 or more on standing, not dizzy on standing",
+  "placeholder": "e.g. lying 130/80, pulse 78; standing 3 minutes 102/64, pulse 104"
+ },
+ "jvp": {
+  "label": "JVP",
+  "system": "cvs",
+  "order": 51,
+  "normal": "Not raised",
+  "placeholder": "e.g. raised 5 cm",
+  "core": true,
+  "infant": {"core": false}
+ },
+ "cvs-look": {
+  "label": "Inspection",
+  "system": "cvs",
+  "order": 52,
+  "normal": "No scars, no visible pulsation",
+  "placeholder": "e.g. midline chest scar",
+  "note": "Precordium, inspection",
+  "core": true
+ },
+ "cvs-feel": {
+  "label": "Palpation",
+  "system": "cvs",
+  "order": 53,
+  "normal": "Apex beat in the 5th left space, no heave, no thrill",
+  "placeholder": "e.g. apex beat displaced to the armpit line",
+  "note": "Precordium, palpation",
+  "core": true
+ },
+ "heart": {
+  "label": "Auscultation",
+  "system": "cvs",
+  "order": 54,
+  "normal": "S1 and S2 normal, no added sounds, no murmur, no rub",
+  "placeholder": "e.g. new pansystolic murmur at the apex",
+  "note": "Heart sounds",
+  "core": true
+ },
+ "jvp-legs": {
+  "label": "Legs and peripheral pulses",
+  "system": "cvs",
   "order": 55,
-  "normal": "BP and pulse after 5 minutes lying, then after 1 and 3 minutes standing: no fall of 20/10 or more, no dizziness",
-  "placeholder": "e.g. lying 130/80, pulse 78; standing 3 minutes 102/64, pulse 104, light-headed",
-  "system": "cvs"
+  "normal": "No ankle or sacral oedema, calves soft and not tender, foot pulses felt",
+  "placeholder": "e.g. pitting oedema to mid-shin",
+  "note": "Legs",
+  "core": true,
+  "infant": {
+   "label": "Femoral pulses",
+   "note": "Femoral pulses",
+   "normal": "Femoral pulses felt and equal",
+   "placeholder": "e.g. femoral pulses weak"
+  }
+ },
+ "resp-look": {
+  "label": "Inspection",
+  "system": "resp",
+  "order": 60,
+  "normal": "Breathing quiet and easy, chest shape normal, both sides move equally, no indrawing",
+  "placeholder": "e.g. fast breathing, using the neck muscles",
+  "note": "Chest, inspection",
+  "core": true,
+  "child": {
+   "normal": "Breathing quiet and easy, chest shape normal, both sides move equally, no indrawing, no nasal flaring",
+   "placeholder": "e.g. 52 a minute, chest indrawing"
+  },
+  "infant": {
+   "normal": "Breathing quiet and easy, both sides move equally, no severe indrawing, no nasal flaring, no grunting",
+   "placeholder": "e.g. 64 a minute (counted twice), severe indrawing, grunting"
+  }
+ },
+ "resp-feel": {
+  "label": "Palpation",
+  "system": "resp",
+  "order": 61,
+  "normal": "Trachea central, expansion equal",
+  "placeholder": "e.g. expansion less on the right",
+  "note": "Chest, palpation",
+  "core": true
+ },
+ "resp-tap": {
+  "label": "Percussion",
+  "system": "resp",
+  "order": 62,
+  "normal": "Resonant on both sides",
+  "placeholder": "e.g. stony dull at the right base",
+  "note": "Chest, percussion",
+  "core": true
+ },
+ "chest": {
+  "label": "Auscultation",
+  "system": "resp",
+  "order": 63,
+  "normal": "Breath sounds vesicular and equal, no crackles, no wheeze, no rub, vocal resonance equal",
+  "placeholder": "e.g. crackles at the right base",
+  "note": "Chest, auscultation",
+  "core": true
+ },
+ "pef": {
+  "label": "Peak expiratory flow",
+  "system": "resp",
+  "order": 64,
+  "normal": "Normal for age and height",
+  "placeholder": "e.g. 220 L/min (best 450, 49%)",
+  "note": "Peak flow"
+ },
+ "cns": {
+  "label": "Consciousness and speech",
+  "system": "cns",
+  "order": 70,
+  "normal": "GCS 15, orientated, speech normal",
+  "placeholder": "e.g. GCS 13 (E3V4M6)",
+  "note": "Consciousness",
+  "core": true,
+  "infant": {
+   "label": "Alertness and movement",
+   "note": "Alertness",
+   "normal": "Wakes easily, moves all limbs, no fits",
+   "placeholder": "e.g. moves only when touched"
+  }
+ },
+ "neck-stiff": {
+  "label": "Meningeal signs",
+  "system": "cns",
+  "order": 71,
+  "normal": "Neck supple, Kernig sign negative, Brudzinski sign negative",
+  "placeholder": "e.g. neck stiff",
+  "core": true,
+  "infant": {"normal": "Fontanelle flat, neck supple", "placeholder": "e.g. fontanelle bulging"}
+ },
+ "cranial": {
+  "label": "Cranial nerves",
+  "system": "cns",
+  "order": 72,
+  "normal": "Pupils equal and reacting, eye movements full, no drooping lid, face symmetrical, palate and tongue move normally",
+  "placeholder": "e.g. right facial weakness, forehead spared",
+  "core": true,
+  "infant": {"normal": "Pupils equal and reacting, eyes follow a face, face symmetrical"}
+ },
+ "motor": {
+  "label": "Motor: tone, power, reflexes",
+  "system": "cns",
+  "order": 73,
+  "normal": "No wasting, tone normal, power 5/5 in all limbs, reflexes equal, plantars flexor",
+  "placeholder": "e.g. power 3/5 left arm and leg, left plantar extensor",
+  "note": "Motor",
+  "core": true,
+  "infant": {
+   "label": "Tone and reflexes of the newborn",
+   "note": "Tone",
+   "normal": "Tone normal, Moro reflex equal, good suck and grasp",
+   "placeholder": "e.g. floppy, weak suck"
+  }
+ },
+ "sensory": {
+  "label": "Sensation",
+  "system": "cns",
+  "order": 74,
+  "normal": "Light touch and pinprick normal",
+  "placeholder": "e.g. numb over the outer foot",
+  "core": true,
+  "infant": {"core": false}
+ },
+ "gait": {
+  "label": "Coordination and gait",
+  "system": "cns",
+  "order": 75,
+  "normal": "Finger-nose test accurate, gait normal, Romberg sign negative",
+  "placeholder": "e.g. broad-based gait",
+  "core": true,
+  "child": {"label": "Coordination and gait, for the age"},
+  "infant": {"core": false}
+ },
+ "leg-nerves": {
+  "label": "Leg raise and leg nerves",
+  "system": "cns",
+  "order": 76,
+  "normal": "Straight leg raise free on both sides, walks on heels and toes, knee and ankle jerks equal, feels touch in the feet and between the legs",
+  "placeholder": "e.g. leg raise 40° on the left, big toe weak going up, ankle jerk absent"
  },
  "balance": {
   "label": "Balance and eye movements",
-  "order": 70.5,
-  "normal": "No nystagmus; eyes move fully, no double vision; walks and turns well, heel to toe steady, stands with eyes closed; finger to nose accurate; speech clear; Dix-Hallpike negative on both sides",
-  "placeholder": "e.g. Dix-Hallpike right: spinning and twisting nystagmus after 5 seconds, gone in 30; or cannot stand without help, nystagmus changes direction",
-  "system": "cns"
- },
- "ears": {
-  "label": "Ears and hearing",
-  "order": 44,
-  "normal": "Both canals clear, no wax or discharge, both drums whole; hears a whisper on each side; no swelling behind the ear",
-  "placeholder": "e.g. wax filling the left canal; or foul discharge from a hole high in the right drum, whisper not heard",
-  "system": "ent"
- },
- "rash": {
-  "label": "Rash",
-  "order": 29,
-  "normal": "Spots fade on pressing; skin not painful, no blisters or peeling, no pus, no black scab (armpits, groin, waistline, under the breasts checked); under a tenth of the skin",
-  "placeholder": "e.g. itchy red bumps, wrists and finger webs, 5% of the skin; or ring with a scaly edge, 6 cm, left groin",
-  "system": "skin"
- },
- "scabies-places": {
-  "label": "Scabies places",
-  "order": 31,
-  "normal": "No burrows or bumps: finger webs, wrists, elbows, armpits, waist, buttocks, nipples, genitals, feet",
-  "placeholder": "e.g. burrows in the webs of both hands; bumps on the penis",
-  "system": "skin"
- },
- "mouth-genitals": {
-  "label": "Mouth, lips, eyes and genitals",
-  "order": 46,
-  "normal": "No sores or blisters in the mouth, on the lips or genitals; eyes not red; lips and tongue not swollen",
-  "placeholder": "e.g. raw lips, red eyes; white patches in the mouth; painless sore on the penis",
-  "system": "ent"
- },
- "scalp-nails": {
-  "label": "Scalp and nails",
-  "order": 19,
-  "normal": "No nits, lice, scales or bald patches; nails smooth, not thick or pitted",
-  "placeholder": "e.g. nits behind the ears; pitted nails; thick yellow big toenails",
-  "system": "head"
+  "system": "cns",
+  "order": 77,
+  "normal": "No nystagmus, no double vision, stands with eyes closed, heel to toe steady, Dix-Hallpike negative on both sides",
+  "placeholder": "e.g. Dix-Hallpike right: twisting nystagmus after 5 seconds, gone in 30",
+  "note": "Balance"
  },
  "skin-nerves": {
   "label": "Feeling in the patch, and nerves",
-  "order": 71,
-  "normal": "Feels cotton wool in every patch; ulnar, common peroneal and great auricular nerves not thick or tender",
-  "placeholder": "e.g. no feeling in the pale patch on the left forearm; right ulnar nerve thick",
-  "system": "cns"
+  "system": "cns",
+  "order": 78,
+  "normal": "Feels cotton wool in every patch, ulnar and common peroneal and ear nerves not thick or tender",
+  "placeholder": "e.g. no feeling in the pale patch on the left forearm, right ulnar nerve thick",
+  "note": "Patch and nerves"
+ },
+ "abd-look": {
+  "label": "Inspection",
+  "system": "abdomen",
+  "order": 80,
+  "normal": "Not distended, moves with breathing, no scars, no visible veins, no visible peristalsis",
+  "placeholder": "e.g. distended, midline scar",
+  "note": "Abdomen, inspection",
+  "core": true,
+  "infant": {
+   "normal": "Not distended, moves with breathing, no visible peristalsis, navel clean and dry",
+   "placeholder": "e.g. distended, shiny skin, green vomit on the cloth"
+  }
+ },
+ "abdomen": {
+  "label": "Palpation",
+  "system": "abdomen",
+  "order": 81,
+  "normal": "Soft, not tender, no guarding or rigidity, no rebound tenderness, no mass, liver and spleen not felt",
+  "placeholder": "e.g. tender at McBurney point with guarding, liver 3 cm",
+  "note": "Abdomen, palpation",
+  "core": true
+ },
+ "abd-tap": {
+  "label": "Percussion",
+  "system": "abdomen",
+  "order": 82,
+  "normal": "Tympanic, no shifting dullness, liver span normal",
+  "placeholder": "e.g. shifting dullness",
+  "note": "Abdomen, percussion",
+  "core": true
+ },
+ "abd-hear": {
+  "label": "Auscultation",
+  "system": "abdomen",
+  "order": 83,
+  "normal": "Bowel sounds normal, no bruit",
+  "placeholder": "e.g. high-pitched tinkling bowel sounds",
+  "note": "Abdomen, auscultation",
+  "core": true
+ },
+ "hernia-scars": {
+  "label": "Hernia sites",
+  "system": "abdomen",
+  "order": 84,
+  "normal": "No lump at the groins or navel, none on coughing or standing",
+  "placeholder": "e.g. tender right groin lump that does not go back"
+ },
+ "loin": {
+  "label": "Kidneys and loins",
+  "system": "abdomen",
+  "order": 85,
+  "normal": "No renal angle tenderness, kidneys not felt",
+  "placeholder": "e.g. right renal angle tender",
+  "note": "Loins"
+ },
+ "rectal": {
+  "label": "Rectal examination",
+  "system": "abdomen",
+  "order": 86,
+  "normal": "Not tender, no mass, stool normal, no blood or black stool",
+  "placeholder": "e.g. black stool, hard impacted stool, tender on the right",
+  "infant": {
+   "label": "Anus and stool",
+   "note": "Anus and stool",
+   "normal": "Anus open and in the right place, stool yellow or green or brown, no blood",
+   "placeholder": "e.g. blood in the nappy; gush of stool after the finger"
+  }
+ },
+ "testes": {
+  "label": "Testes and scrotum",
+  "system": "repro",
+  "order": 90,
+  "normal": "Both testes in the normal position, not tender, no scrotal swelling",
+  "placeholder": "e.g. left testis high, swollen and very tender",
+  "note": "Testes",
+  "who": "m"
+ },
+ "penis": {
+  "label": "Penis",
+  "system": "repro",
+  "order": 91,
+  "normal": "No discharge, no sores, foreskin goes back easily, opening not narrow",
+  "placeholder": "e.g. thick yellow discharge on milking the urethra",
+  "who": "m"
  },
  "vulva": {
   "label": "Vulva and groin",
-  "order": 64,
-  "who": "f",
-  "normal": "No redness, sores, warts, swelling or white patches; nothing comes down on straining; no swollen glands in the groin",
-  "placeholder": "e.g. red with scratch marks; tender swelling on the left at 5 o'clock; white crinkled skin; cervix at the opening on straining",
-  "system": "abdomen"
+  "system": "repro",
+  "order": 92,
+  "normal": "No redness or sores, no swelling, nothing comes down on straining, groin glands not swollen",
+  "placeholder": "e.g. tender swelling on the left at 5 o'clock",
+  "note": "Vulva",
+  "who": "f"
  },
  "speculum": {
   "label": "Speculum: discharge, walls and cervix",
-  "order": 64.5,
-  "who": "f",
-  "normal": "Discharge scanty, clear or white; walls not red; cervix smooth, no pus, growth or bleeding on touch; nothing left inside",
-  "placeholder": "e.g. frothy yellow-green discharge, red walls; pus at the os, bleeds on touch; growth on the cervix; not done: has never had sex",
-  "system": "abdomen"
+  "system": "repro",
+  "order": 93,
+  "normal": "Discharge scanty and clear or white, walls not red, cervix smooth, no pus or bleeding on touch, nothing left inside",
+  "placeholder": "e.g. frothy yellow-green discharge, pus at the os; not done: has never had sex",
+  "note": "Speculum",
+  "who": "f"
  },
  "bimanual": {
   "label": "Two-finger examination",
-  "order": 65.5,
-  "who": "f",
-  "normal": "No pain on moving the cervix; womb of normal size, not tender; no mass or tenderness at the sides",
+  "system": "repro",
+  "order": 94,
+  "normal": "No pain on moving the cervix, womb normal in size, womb not tender, no mass or tenderness at the sides",
   "placeholder": "e.g. pain on moving the cervix, tender on both sides; not done: waters may be leaking",
-  "system": "abdomen"
+  "who": "f"
+ },
+ "breasts": {
+  "label": "Breasts",
+  "system": "repro",
+  "order": 95,
+  "normal": "No lump, no redness, no dimpling, no nipple discharge, armpit glands not felt",
+  "placeholder": "e.g. left breast red, hot and hard in the outer upper part",
+  "who": "f"
+ },
+ "msk-look": {
+  "label": "Look",
+  "system": "msk",
+  "order": 100,
+  "normal": "No swelling, no redness, no deformity, no wasting",
+  "placeholder": "e.g. right knee swollen",
+  "note": "Joints and limbs, look",
+  "core": true
+ },
+ "msk-feel": {
+  "label": "Feel",
+  "system": "msk",
+  "order": 101,
+  "normal": "Not hot, not tender, no fluid",
+  "placeholder": "e.g. hot and very tender",
+  "note": "Joints and limbs, feel",
+  "core": true
+ },
+ "msk": {
+  "label": "Move",
+  "system": "msk",
+  "order": 102,
+  "normal": "Full active and passive movement, no pain on moving",
+  "placeholder": "e.g. right knee bends to 30° only",
+  "note": "Joints and limbs, move",
+  "core": true
+ },
+ "joint": {
+  "label": "Special tests of the painful joint",
+  "system": "msk",
+  "order": 103,
+  "normal": "Ligaments firm, no locking, joints above and below normal",
+  "placeholder": "e.g. tender at the outer elbow on gripping",
+  "note": "Special tests"
+ },
+ "limb": {
+  "label": "Pulse, feeling and power beyond the joint",
+  "system": "msk",
+  "order": 104,
+  "normal": "Pulses felt, skin warm, colour returns in under 2 seconds, feels light touch, fingers and toes move with full power",
+  "placeholder": "e.g. foot cool, no pulse at the ankle; cannot lift the wrist",
+  "note": "Beyond the injury"
+ },
+ "back": {
+  "label": "Spine",
+  "system": "msk",
+  "order": 105,
+  "normal": "No hump or swelling, spine not tender on tapping, bends freely, hips and sacroiliac joints not painful",
+  "placeholder": "e.g. tender over T10 with a small hump"
+ },
+ "chest-wall": {
+  "label": "Chest wall",
+  "system": "msk",
+  "order": 106,
+  "normal": "Not tender over the ribs or breastbone, no bruise, no crackling under the skin",
+  "placeholder": "e.g. pressing the 3rd left rib joint gives the same pain"
+ },
+ "calves": {
+  "label": "Calves and muscles",
+  "system": "msk",
+  "order": 107,
+  "normal": "No calf tenderness, muscles not swollen",
+  "placeholder": "e.g. marked tenderness of both calves",
+  "note": "Calves"
+ },
+ "skin": {
+  "label": "Inspection",
+  "system": "skin",
+  "order": 110,
+  "normal": "No rash, no petechiae or bruises, no scratch marks, no eschar in the armpits or groins or at the waist",
+  "placeholder": "e.g. 6 mm eschar left groin",
+  "note": "Skin",
+  "core": true
+ },
+ "skin-feel": {
+  "label": "Palpation",
+  "system": "skin",
+  "order": 111,
+  "normal": "Normal temperature, not tender, no swelling under the skin",
+  "placeholder": "e.g. hot and tender over the left shin",
+  "note": "Skin, palpation",
+  "core": true
+ },
+ "rash": {
+  "label": "Rash: what it looks like",
+  "system": "skin",
+  "order": 112,
+  "normal": "Spots fade on pressing, skin not painful, no blisters or peeling, no pus, no black scab",
+  "placeholder": "e.g. ring with a scaly edge, 6 cm",
+  "note": "Rash"
+ },
+ "rash-where": {
+  "label": "Rash: where, and how much",
+  "system": "skin",
+  "order": 113,
+  "normal": "",
+  "placeholder": "e.g. wrists and finger webs, 5% of the skin",
+  "note": "Rash, where"
+ },
+ "scabies-places": {
+  "label": "Scabies places",
+  "system": "skin",
+  "order": 114,
+  "normal": "No burrows in the finger webs or wrists, none at the waist or buttocks, none on the genitals or nipples",
+  "placeholder": "e.g. burrows in the webs of both hands"
+ },
+ "tourniquet": {
+  "label": "Tourniquet test",
+  "system": "skin",
+  "order": 115,
+  "normal": "Negative",
+  "placeholder": "e.g. positive, 15 petechiae per square inch"
  },
  "bite-limb": {
   "label": "Bite and limb",
-  "order": 28,
-  "normal": "Marks seen and drawn; no swelling, blisters or black skin; pulses felt, limb soft; no tender nodes; no tight band",
-  "placeholder": "e.g. two marks on the left foot; swelling to the ankle, edge marked at 21:10; band tied at the calf since 19:00, still on",
-  "system": "skin"
- },
- "bleeding-points": {
-  "label": "Bleeding points",
-  "order": 28.5,
-  "normal": "No bleeding from the gums, nose, bite, needle sites or old wounds; urine clear",
-  "placeholder": "e.g. gums ooze; the needle site bled for 15 minutes; urine red",
-  "system": "ent"
+  "system": "skin",
+  "order": 116,
+  "normal": "Marks seen and drawn, no swelling, no blisters or black skin, pulses felt, limb soft, no tight band",
+  "placeholder": "e.g. two marks on the left foot, swelling to the ankle, edge marked at 21:10"
  },
  "bite-wound": {
   "label": "Bite wound",
-  "order": 28.7,
-  "normal": "One small clean wound, not over a joint; no pus, no spreading redness; every finger or toe moves fully against a push; feeling and pulses normal",
-  "placeholder": "e.g. three punctures over the right knuckle, 1 cm deep, bled; no pus; middle finger will not straighten",
-  "system": "skin"
+  "system": "skin",
+  "order": 117,
+  "normal": "Small clean wound not over a joint, no pus, no spreading redness, every finger or toe moves fully against a push, feeling and pulses normal",
+  "placeholder": "e.g. three punctures over the right knuckle, 1 cm deep"
+ },
+ "nodes": {
+  "label": "Lymph nodes",
+  "system": "nodes",
+  "order": 120,
+  "normal": "No enlarged nodes in the neck, none in the armpits or groins",
+  "placeholder": "e.g. tender left groin nodes",
+  "core": true
+ },
+ "neck": {
+  "label": "Neck and thyroid",
+  "system": "nodes",
+  "order": 121,
+  "normal": "No swelling, not tender, moves freely, thyroid not enlarged",
+  "placeholder": "e.g. tender swelling below the left jaw",
+  "note": "Neck",
+  "core": true
+ },
+ "ears": {
+  "label": "Ears and hearing",
+  "system": "ent",
+  "order": 130,
+  "normal": "Both canals clear, both drums whole and not red, hears a whisper on each side, no swelling behind the ear",
+  "placeholder": "e.g. foul discharge from a hole high in the right drum",
+  "note": "Ears"
+ },
+ "nose-sinuses": {
+  "label": "Nose and sinuses",
+  "system": "ent",
+  "order": 131,
+  "normal": "Lining normal, no discharge or polyps, no sinus tenderness",
+  "placeholder": "e.g. pale swollen turbinates, right cheek tender",
+  "note": "Nose"
+ },
+ "mouth-ears": {
+  "label": "Mouth and throat",
+  "system": "ent",
+  "order": 132,
+  "normal": "Opens the mouth fully, throat and tonsils not red, no pus or membrane, uvula central, no ulcers or white patches, teeth and gums healthy",
+  "placeholder": "e.g. both tonsils swollen with white exudate, uvula pushed to the left"
+ },
+ "mouth-genitals": {
+  "label": "Lips, mouth, eyes and genitals",
+  "system": "ent",
+  "order": 133,
+  "normal": "No sores or blisters, eyes not red, lips and tongue not swollen",
+  "placeholder": "e.g. raw lips and red eyes, painless sore on the penis",
+  "note": "Lips, mouth, eyes, genitals"
+ },
+ "bleeding-points": {
+  "label": "Bleeding points",
+  "system": "ent",
+  "order": 134,
+  "normal": "No bleeding from the gums or nose, none from the bite or needle sites, urine clear",
+  "placeholder": "e.g. gums ooze, the needle site bled for 15 minutes"
+ },
+ "eyes": {
+  "label": "Eyes and pupils",
+  "system": "eyes",
+  "order": 140,
+  "normal": "Not red, no conjunctival suffusion, cornea clear, pupils equal and reacting, no swelling of the lids",
+  "placeholder": "e.g. right eye red, cornea hazy, pupil mid-dilated and sluggish",
+  "note": "Eyes"
+ },
+ "fundi": {
+  "label": "Vision and fundi",
+  "system": "eyes",
+  "order": 141,
+  "normal": "Visual acuity normal, fields full, disc margins sharp, no haemorrhages or exudates",
+  "placeholder": "e.g. acuity 6/18 right, 6/6 left; both discs swollen"
+ },
+ "head-scalp": {
+  "label": "Head, temporal arteries and jaw",
+  "system": "head",
+  "order": 150,
+  "normal": "No swelling or wound, temporal arteries pulsate and are not tender, scalp and jaw joints not tender, upper neck not tender",
+  "placeholder": "e.g. left temporal artery thick and tender",
+  "note": "Head"
+ },
+ "scalp-nails": {
+  "label": "Scalp and nails",
+  "system": "head",
+  "order": 151,
+  "normal": "No nits or lice, no scales or bald patches, nails smooth and not thick or pitted",
+  "placeholder": "e.g. nits behind the ears, pitted nails"
+ },
+ "fontanelle": {
+  "label": "Fontanelle",
+  "system": "head",
+  "order": 152,
+  "normal": "Flat and soft, head size on its usual line",
+  "placeholder": "e.g. sunken; or bulging and tense"
  }
 });

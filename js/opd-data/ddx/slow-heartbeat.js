@@ -346,6 +346,11 @@ OPD_DATA.add("ddx", {
      "cold and clammy"
     ]
    ]
-  }
+  },
+  "finds": [
+   ["very-slow", 3],
+   ["cannon", 3],
+   ["slow", 2]
+  ]
  }
 });

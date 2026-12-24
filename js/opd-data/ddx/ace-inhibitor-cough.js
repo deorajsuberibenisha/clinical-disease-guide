@@ -62,6 +62,10 @@ OPD_DATA.add("ddx", {
   "signs": ["enalapril", "ramipril", "lisinopril", "captopril", "perindopril", "ace inhibitor"],
   "look": [],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["throat-red", 1]
+  ],
+  "often": "look at the medicine list"
  }
 });

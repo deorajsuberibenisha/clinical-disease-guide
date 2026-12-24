@@ -60,6 +60,10 @@ OPD_DATA.add("ddx", {
   ],
   "first": [],
   "avoid": null,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["white-skin", 3],
+   ["vulva-split", 1]
+  ]
  }
 });

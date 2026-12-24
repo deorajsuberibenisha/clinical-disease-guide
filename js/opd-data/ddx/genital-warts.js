@@ -83,6 +83,12 @@ OPD_DATA.add("ddx", {
   ],
   "first": [],
   "avoid": null,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["warts-m", 3],
+   ["vulva-warts", 3],
+   ["genital-lumps", 1],
+   ["flat-lumps", 1]
+  ]
  }
 });

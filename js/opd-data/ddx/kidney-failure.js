@@ -67,6 +67,14 @@ OPD_DATA.add("ddx", {
    {"test": "rft", "when": null},
    {"test": "urine-re", "when": null}
   ],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["raised", 2],
+   ["oedema", 2],
+   ["deep-breathing", 1],
+   ["crackles-bases", 1],
+   ["rub", 2],
+   ["pallor", 1]
+  ]
  }
 });

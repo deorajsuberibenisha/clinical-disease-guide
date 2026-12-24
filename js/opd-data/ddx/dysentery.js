@@ -143,6 +143,12 @@ OPD_DATA.add("ddx", {
    "tarry stool",
    "tarry stools",
    "black tarry"
+  ],
+  "finds": [
+   ["lif-tender", 2],
+   ["blood-mucus", 3],
+   ["toxic", 1],
+   ["mouth-dry", 1]
   ]
  }
 });

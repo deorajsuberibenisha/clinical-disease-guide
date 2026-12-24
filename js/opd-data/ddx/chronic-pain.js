@@ -87,6 +87,9 @@ OPD_DATA.add("ddx", {
    "night sweat",
    "evening fever",
    "gibbus"
+  ],
+  "finds": [
+   ["well-moves", 2]
   ]
  }
 });

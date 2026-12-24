@@ -76,6 +76,10 @@ OPD_DATA.add("ddx", {
   "signs": [],
   "look": [],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["scalp-sore", 1]
+  ],
+  "often": "count the days with painkillers"
  }
 });

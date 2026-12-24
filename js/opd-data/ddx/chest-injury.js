@@ -204,6 +204,16 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["chest-pain", "breathlessness"]
    }
-  }
+  },
+  "finds": [
+   ["rib-fracture", 3],
+   ["crackling", 3],
+   ["flail", 3],
+   ["wall-bruise", 2],
+   ["less-one", 2],
+   ["stony", 2],
+   ["hyper", 2],
+   ["organ-tender", 2]
+  ]
  }
 });

@@ -9,7 +9,7 @@ OPD_DATA.add("ddx", {
    "Pregnant? Near the due date with herpes, refer.",
    "A new partner? Swollen glands in the groin?"
   ],
-  "exam": ["general", "penis", "pelvic", "nodes", "skin"],
+  "exam": ["general", "penis", "nodes", "skin", "bimanual"],
   "tests": [
    {"test": "syphilis", "supports": "Syphilis", "against": "Can be negative in the first weeks: repeat it"},
    {"test": "hiv-rapid", "supports": "Offer it to everyone with a sore", "against": ""},
@@ -97,6 +97,14 @@ OPD_DATA.add("ddx", {
    {"sys": "abdomen", "text": "Sores: many and painful, or one and painless"}
   ],
   "first": [],
-  "avoid": null
+  "avoid": null,
+  "finds": [
+   ["sores-many", 3],
+   ["sore-one", 3],
+   ["vulva-ulcers", 3],
+   ["vulva-ulcer", 3],
+   ["sore-gen", 2],
+   ["groin-tender", 1]
+  ]
  }
 });

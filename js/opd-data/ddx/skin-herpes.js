@@ -111,6 +111,9 @@ OPD_DATA.add("ddx", {
   },
   "avoidOnly": {
    "sites": ["blisters"]
-  }
+  },
+  "finds": [
+   ["vesicles-group", 3]
+  ]
  }
 });

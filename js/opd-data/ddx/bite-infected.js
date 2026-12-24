@@ -362,6 +362,12 @@ OPD_DATA.add("ddx", {
      "pulse thready"
     ]
    ]
-  }
+  },
+  "finds": [
+   ["red-bite", 3],
+   ["pus-bite", 3],
+   ["nodes-line", 3],
+   ["big-hot", 2]
+  ]
  }
 });

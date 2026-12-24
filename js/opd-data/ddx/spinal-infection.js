@@ -139,6 +139,14 @@ OPD_DATA.add("ddx", {
      "cannot move the legs"
     ]
    ]
-  }
+  },
+  "finds": [
+   ["one-vertebra", 3],
+   ["stiff-back", 3],
+   ["murmur-new", 2],
+   ["boils", 1],
+   ["drip-site", 2],
+   ["toxic", 1]
+  ]
  }
 });

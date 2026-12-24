@@ -107,6 +107,9 @@ OPD_DATA.add("ddx", {
    "lacerations",
    "deep bite",
    "deep wound"
+  ],
+  "finds": [
+   ["scratch-only", 3]
   ]
  }
 });

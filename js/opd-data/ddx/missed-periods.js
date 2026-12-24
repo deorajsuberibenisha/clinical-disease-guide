@@ -52,6 +52,13 @@ OPD_DATA.add("ddx", {
    {"test": "fsh-prolactin", "when": "3 months without a period"}
   ],
   "avoid": null,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["milk", 3],
+   ["fields", 3],
+   ["short", 1],
+   ["wasted", 1],
+   ["overweight", 1]
+  ]
  }
 });

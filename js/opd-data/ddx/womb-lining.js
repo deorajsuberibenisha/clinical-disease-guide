@@ -93,6 +93,11 @@ OPD_DATA.add("ddx", {
   ],
   "first": [],
   "avoid": null,
-  "who": "f"
+  "who": "f",
+  "finds": [
+   ["polyp", 2],
+   ["womb-large", 1],
+   ["overweight", 1]
+  ]
  }
 });

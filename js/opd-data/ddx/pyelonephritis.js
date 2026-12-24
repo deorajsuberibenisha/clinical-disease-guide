@@ -144,6 +144,11 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["urine-symptoms"]
    }
-  }
+  },
+  "finds": [
+   ["loin-tender", 3],
+   ["toxic", 1],
+   ["suprapubic", 1]
+  ]
  }
 });

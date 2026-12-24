@@ -194,6 +194,12 @@ OPD_DATA.add("ddx", {
     "first trimester"
    ]
   },
-  "who": "fertile"
+  "who": "fertile",
+  "finds": [
+   ["belly-marks", 3],
+   ["lines-scratch", 2],
+   ["jaundice", 1],
+   ["palms", 1]
+  ]
  }
 });

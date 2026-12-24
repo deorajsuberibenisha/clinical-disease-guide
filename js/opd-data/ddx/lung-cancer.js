@@ -70,6 +70,16 @@ OPD_DATA.add("ddx", {
    {"test": "xpert", "when": null}
   ],
   "avoid": null,
-  "fromAge": 40
+  "fromAge": 40,
+  "finds": [
+   ["clubbing", 3],
+   ["hard-neck", 3],
+   ["virchow", 2],
+   ["horner", 2],
+   ["wheeze-one", 2],
+   ["stony", 1],
+   ["wasted", 1]
+  ],
+  "often": "ask for a chest X-ray"
  }
 });
