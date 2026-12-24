@@ -297,6 +297,15 @@ def check(root):
                 c = (o.get("dose") or {}).get("calc")
                 if band and c and c.get("mgPerKg") and not (c.get("maxMg") or c.get("maxFromKg")):
                     err(f"{wo}: a dose by weight needs a top dose")
+                u = (c or {}).get("under")
+                if u is not None and not (number(u.get("kg")) and number(u.get("mgPerKg"))):
+                    err(f"{wo}: under needs kg and mgPerKg")
+                for r in (c or {}).get("parts") or []:
+                    if not r.get("say") or not number(r.get("mgPerKg")) or not number(r.get("maxMg")):
+                        err(f"{wo}: a part of a dose needs say, mgPerKg and maxMg")
+                m = (o.get("avoidIn") or {}).get("minAgeM")
+                if m is not None and not (band and number(m)):
+                    err(f"{wo}: minAgeM is an age in months, for a child's dose")
                 for r in (c or {}).get("bands") or (c or {}).get("ageBands") or []:
                     if not r.get("text") or not (number(r.get("from")) or number(r.get("to"))):
                         err(f"{wo}: a band needs from and/or to, and a text")
@@ -376,7 +385,7 @@ def check(root):
             if p.get("sites"):
                 for i in sorted(listed - {x.get("id") for s in p["sites"] for x in s.get("ddx") or []}):
                     err(f"{w}: {i} is at none of the sites")
-            if p.get("sites") and not any(s.get("buttons") for s in p["sites"]):
+            if p.get("sites") and band != "infant " and not any(s.get("buttons") for s in p["sites"]):
                 err(f"{w}: none of its sites has a button")
             ask = p.get("sitesAsk")
             if ask is not None and not (p.get("sites") and ask.get("label") and ask.get("aria")):

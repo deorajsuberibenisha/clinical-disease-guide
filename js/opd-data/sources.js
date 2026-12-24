@@ -227,5 +227,12 @@ OPD_DATA.add("sources", {
  "nns2015": {
   "cite": "Anaemia in women and adolescent girls in Bhutan: National Nutrition Survey 2015.",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6948218/"
+ },
+ "imnci2025": {
+  "cite": "Ministry of Health, Bhutan. Integrated Management of Neonatal and Childhood Illness (IMNCI) chart booklet for primary health care, 2025."
+ },
+ "who-pocket2013": {
+  "cite": "World Health Organization. Pocket book of hospital care for children, 2nd edition, 2013.",
+  "url": "https://www.who.int/publications/i/item/978-92-4-154837-3"
  }
 });

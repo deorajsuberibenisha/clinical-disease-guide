@@ -704,7 +704,7 @@ test("medicines: every option exists, and the first antibiotic is the STG's", ()
 test("ui: site buttons show only when no site is typed; a tap goes into the complaint and the note", () => { const m = real(), S = () => [...m.querySelectorAll("[data-opd-site]")], found = () => m.querySelector("[data-opd-found]").textContent; type("[data-opd-cc]", "fever 2d"); eq(S().length, 0); type("[data-opd-cc]", "abdominal pain x3d"); eq(S().length, 9); eq(m.querySelector("[data-opd-sites]").hidden, false);
   S().find(b => b.textContent === "Right lower").click(); eq(m.querySelector("[data-opd-cc]").value, "abdominal pain (right lower) x3d"); eq(S().length, 0); eq(m.querySelector("[data-opd-sites]").hidden, true); ok(noteOf(m).startsWith("C/O: abdominal pain (right lower) x3d"), noteOf(m)); ok(/Abdominal pain · right lower · 3 days/.test(found()), found()); eq(m.querySelector("[data-opd-ddx]").dataset.opdDdx, "appendicitis");
   type("[data-opd-cc]", "RIF pain"); eq(S().length, 0); type("[data-opd-cc]", "abdominal pain"); eq(S().length, 9); type('[data-opd-field="hpi"]', "in the right iliac fossa"); eq(S().length, 0); });
-test("ui: no site buttons for a child", () => { const { m } = withPt({ ay: 8, wt: 25, sex: "m" }); type("[data-opd-cc]", "abdominal pain"); eq(m.querySelectorAll("[data-opd-site]").length, 0); });
+test("ui: site buttons for a child who can point, none for a baby", () => { const n = pt => { const { m } = withPt(pt); type("[data-opd-cc]", "abdominal pain"); return m.querySelectorAll("[data-opd-site]").length; }; ok(n({ ay: 8, wt: 25, sex: "m" }) > 5); eq(n({ ay: 0, am: 1, wt: 4, sex: "m" }), 0); });
 test("ui: a site found on examination moves the list", () => { const m = real(); type("[data-opd-cc]", "abdominal pain"); type('[data-opd-exam="abdomen"]', "Tender RIF"); eq(m.querySelector("[data-opd-ddx]").dataset.opdDdx, "appendicitis"); });
 test("ui: pregnancy toggle lights ectopic pregnancy", () => { const { m } = withPt(F28); type("[data-opd-cc]", "abdominal pain"); click(m, "[data-opd-preg]"); ok(/^Ectopic|^Pre-eclampsia/.test(m.querySelector(".opd-miss li").textContent)); ok([...m.querySelectorAll("[data-opd-ddx]")].slice(0, 4).some(x => x.dataset.opdDdx === "ectopic-pregnancy")); });
 
@@ -1667,3 +1667,52 @@ test("ui: Child shows boxes for age and weight, which fill the app's patient; Ad
 });
 test("ui: an adult's medicine leaves the note when the patient becomes a child, and says why", () => { const { m, pt } = withPt({ ay: 30, wt: 60, sex: "m" }); type("[data-opd-cc]", "abdominal pain 2d"); const k = m.querySelector("[data-opd-tick]").dataset.opdTick; click(m, `[data-opd-tick="${k}"]`); ok(/\nRx:/.test(noteOf(m)), noteOf(m)); pt({ ay: 4, wt: 16, sex: "m" }); ok(!/\nRx:/.test(noteOf(m)), noteOf(m)); ok(/child/.test(shown(m, "[data-opd-noteout]")), shown(m, "[data-opd-noteout]")); });
 test("ui: the open list keeps its order while findings are picked", () => { const m = real(); type("[data-opd-cc]", upper); click(m, '[data-opd-normal="abdomen"]'); const ids = () => [...listOf(m, "abdomen").querySelectorAll("[data-opd-find]")].map(b => b.dataset.opdFind).join(), a = ids(); click(m, '[data-opd-find="rigid"]'); eq(ids(), a); click(m, '[data-opd-find="liver-tender"]'); eq(ids(), a); });
+// ---------- children: stomach pain ----------
+const kidRun = (cc, hpi, ageM, sex, wt = 12) => { const pt = OPD.withBand({ ageY: Math.floor(ageM / 12), ageM, sex, wt }, "child"), d = OPD.dataFor(D, pt.band), found = OPD.readComplaints(cc, hpi, d).found, text = cc + "\n" + hpi, A = OPD.assemble(found, d, text, pt, {}); return { pt, d, found, A, ids: A.ddx.map(x => x.id), brief: OPD.buildBrief(A, found, d, { text, pt, fac: "DH", size: 2 }) }; };
+test("child: the telling sign puts its cause first", () => {
+  [["abdominal pain x 1 day", "green vomiting", 14, "m", "volvulus"], ["crying on and off since morning", "drawing up legs, pale, vomiting", 9, "m", "intussusception"], ["stomach pain x 2 days", "rash on legs and buttocks, ankle pain", 72, "m", "hsp"],
+   ["stomach pain x 1 day", "swallowed a coin", 36, "m", "swallowed-object"], ["abdominal pain x 1 day", "fell from bicycle, hit handlebar", 108, "m", "injury-abuse"], ["stomach pain x 5 hours", "vomiting, sudden onset, scrotal swelling", 144, "m", "testicular-torsion"],
+   ["stomach pain x 1 day", "started around navel then moved to the right lower side, vomiting", 108, "m", "appendicitis"], ["tummy pain on and off x 3 months", "around navel, plays normally between, misses school", 96, "f", "functional-pain"],
+   ["abdominal pain x 2 days", "puffy face, swelling of legs, fever", 60, "m", "nephrotic"], ["abdominal pain x 1 day", "vomiting, passing a lot of urine, weight loss", 120, "f", "dka"], ["abdominal pain x 2 days", "fever, burning urine", 60, "f", "uti"]]
+    .forEach(([cc, h, age, sex, want]) => eq(kidRun(cc, h, age, sex).ids[0], want, cc + " + " + h));
+});
+test("baby: the telling sign puts its cause first, and the urgent line shows", () => {
+  [["crying", "vomits forcefully after every feed, hungry again", 1.1, "pyloric-stenosis"], ["excessive crying x 2 days", "not feeding, fever", 0.7, "newborn-sepsis"], ["crying since morning", "vomiting green", 0.2, "volvulus"], ["crying since morning", "swelling in the groin, vomiting", 1.5, "stuck-hernia"], ["abdominal distension", "not passed meconium", 0.1, "newborn-obstruction"]]
+    .forEach(([cc, h, age, want]) => { const r = kidRun(cc, h, age, "m", 3.5); eq(r.pt.band, "infant"); eq(r.ids[0], want, cc + " + " + h); ok(r.brief.act.length > 0, "no urgent line: " + cc + " + " + h); });
+  eq(kidRun("baby crying all night x 1 week", "in the evening, gaining weight well", 1.4, "f", 4.2).ids[0], "infant-colic");
+});
+test("child: thirst with vomiting asks for the sugar though no diabetes is known", () => ok(kidRun("abdominal pain x 1 day", "vomiting, passing a lot of urine", 120, "f").brief.act.some(t => /RBS/.test(t))));
+test("child: age limits in months keep causes to their years, and girls' causes to girls", () => {
+  const ids = (a, s) => kidRun("abdominal pain", "", a, s).ids; ok(!ids(96, "m").includes("infant-colic")); ok(ids(3, "m").includes("infant-colic")); ok(!ids(150, "m").includes("period-pain")); ok(ids(150, "f").includes("period-pain")); ok(!ids(60, "f").includes("ectopic-pregnancy")); ok(!ids(96, "f").includes("testicular-torsion"));
+  const at = a => kidRun("abdominal pain", "", a, "m").A.ddx.find(x => x.id === "intussusception").score; ok(at(10) > at(100) + 1.5);
+});
+test("child: the top dose keeps its unit, the smallest get the smaller dose, fluids by the hour and in two steps", () => {
+  const o = calc => ({ dose: { text: "T", calc } });
+  eq(OPD.doseText(o({ mgPerKg: 75, maxMg: 2200, per: "4 hours", unit: "mL", roundTo: 50 }), { wt: 42 }), "T (= 2200 mL per 4 hours: maximum)"); eq(OPD.doseText(o({ mgPerKg: 0.1, maxMg: 5, per: "dose", roundTo: 0.1 }), { wt: 5.5 }), "T (= 0.6 mg per dose for 5.5 kg)");
+  const iv = o({ mgPerKg: 15, maxMg: 750, per: "dose", roundTo: 5, under: { kg: 10, mgPerKg: 10 } }); eq(OPD.doseText(iv, { wt: 6 }), "T (= 60 mg per dose for 6 kg)"); eq(OPD.doseText(iv, { wt: 10 }), "T (= 150 mg per dose for 10 kg)");
+  const h = o({ hourly: true }); eq(OPD.doseText(h, { wt: 8 }), "T (= 32 mL an hour for 8 kg)"); eq(OPD.doseText(h, { wt: 14 }), "T (= 48 mL an hour for 14 kg)"); eq(OPD.doseText(h, { wt: 25 }), "T (= 65 mL an hour for 25 kg)"); ok(/set the patient's weight/.test(OPD.doseText(h, {})));
+  eq(OPD.doseText(o({ parts: [{ say: "first", mgPerKg: 30, maxMg: 1500, roundTo: 10 }, { say: "then", mgPerKg: 70, maxMg: 3500, roundTo: 10 }], unit: "mL" }), { wt: 10 }), "T (for 10 kg: first 300 mL, then 700 mL)");
+});
+test("child: a medicine with an age limit in months is hidden below it", () => { const c = OPD.dataFor(D, "child"), o = c.ddx["enteric-fever"].treatment.find(x => /Cefixime/.test(x.formulation)), st = m => OPD.safetyCheck(o, { k: o.formulary, n: "" }, { child: true, ageM: m, ageY: 0, allergy: "" }, c).status; eq(st(3), "hide"); ok(st(8) !== "hide"); });
+test("child: no dose by weight in the children's lists passes the adult's top dose, and none is above its own", () => {
+  const top = { PARACETAMOL: 1000, IBUPROFEN: 400, CEFTRIAXONE: 2000, CIPROFLOXACIN: 750, METRONIDAZOLE: 800, MORPHINE: 10, ONDANSETRON: 8, PREDNISOLONE: 60 };
+  ["child", "infant"].forEach(b => Object.entries(OPD.dataFor(D, b).ddx).filter(([k]) => D[b + "Ddx"][k]).forEach(([id, d]) => d.treatment.forEach(o => { ok(o.child, id); const c = o.dose.calc; if (c && c.mgPerKg && top[o.formulary]) ok(c.maxMg <= top[o.formulary], id + " " + o.formulary); if (/ranitidine/i.test(JSON.stringify(o))) throw new Error("ranitidine in " + id); })));
+});
+test("ui: a child with stomach pain sees children's causes, the dose for the weight, and the note takes it", () => {
+  const { m } = withPt({ ay: 3, wt: 14, sex: "m" }); type("[data-opd-cc]", "stomach pain x 1 day"); type('[data-opd-field="hpi"]', "vomiting, loose stools");
+  const rows = [...m.querySelectorAll("[data-opd-ddx]")].map(r => r.dataset.opdDdx); eq(rows[0], "gastroenteritis"); ok(rows.includes("intussusception")); ok(!rows.includes("stomach-cancer") && !rows.includes("heart-attack")); ok(!/not written yet/i.test(m.textContent));
+  const k = [...m.querySelectorAll("[data-opd-tick]")].map(b => b.dataset.opdTick).find(x => /gastroenteritis:c1$/.test(x)); ok(k, "no children's option to tick"); click(m, `[data-opd-tick="${k}"]`); ok(/1050 mL/.test(noteOf(m)), noteOf(m));
+});
+test("child: examination lines read for the age", () => {
+  const plan = (ageM, wt) => { const r = kidRun("abdominal pain x 1 day", "vomiting", ageM, "m", wt); return OPD.examPlan(r.A, r.found, r.d, [], r.pt, "").flatMap(s => s.lines); }, at = (l, id) => l.find(x => x.id === id);
+  const baby = plan(1, 4), two = plan(18, 11), ten = plan(120, 30);
+  ok(at(baby, "fontanelle") && at(two, "fontanelle") && !at(ten, "fontanelle"), "fontanelle"); ok(!at(baby, "general").finds.some(f => f.id === "walks-bent")); ok(at(ten, "general").finds.some(f => f.id === "walks-bent"));
+  [["infant", /whisper|temporal|coughing|flapping|Romberg|foreskin goes back|orientated|5th left|radio-femoral|thyroid/i], ["child", /whisper|temporal|flapping|Romberg|foreskin goes back|orientated|radio-femoral/i]].forEach(([b, bad]) => Object.entries(OPD.dataFor(D, b).exam).filter(([, x]) => x.core || x.system !== "cns").forEach(([id, x]) => ok(!bad.test(x.normal || ""), b + " " + id + ": " + x.normal)));
+  eq(D.exam.gait.normal, "Finger-nose test accurate, gait normal, Romberg sign negative");
+});
+test("child: a finding takes the children's normal phrase out of the box", () => {
+  const c = OPD.dataFor(D, "child"), n = OPD.dataFor(D, "infant"); ok(D.findings["lies-still"].off.includes("plays or is easily consoled")); ok(D.findings.hemiparesis.off.includes("moves all limbs with full power"));
+  Object.entries(D.findings).forEach(([id, f]) => { if (f.line === "abdomen" && /^liver/.test(f.text) && (f.off || []).length) ok(f.off.includes("liver and spleen not enlarged"), id); }); ok(/not enlarged/.test(c.exam.abdomen.normal) && /not enlarged/.test(n.exam.abdomen.normal));
+});
+test("a table heading caught in a medicine's name is not shown", () => { eq(OPD.shortFormulation("Zinc sulphate 20mg tablet SUMMARY Vital Essential Necessary"), "Zinc sulphate 20mg tablet"); eq(OPD.shortFormulation("Senna 15mg tablet"), "Senna 15mg tablet"); });
+test("ui: the names in the approach card can wrap between them", () => { const css = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch (e) { return []; } }).find(r => /\.opd-inl li:not/.test(r.selectorText || "")); if (css) eq(css.style.whiteSpace, "pre-wrap"); });

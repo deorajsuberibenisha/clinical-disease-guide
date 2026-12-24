@@ -7,37 +7,38 @@ OPD_DATA.add("findings", {
  "very-ill": {
   "line": "general",
   "text": "looks very ill",
-  "off": ["comfortable at rest", "not toxic", "alert and active"]
+  "off": ["comfortable at rest", "not toxic", "plays or is easily consoled", "alert and active"]
  },
  "drowsy": {
   "line": "general",
   "text": "drowsy",
-  "off": ["alert", "plays or is easily consoled", "drinks well", "alert and active", "sucks well"]
+  "off": ["alert", "alert and active", "plays or is easily consoled", "drinks well", "sucks well"]
  },
  "confused": {
   "line": "general",
   "text": "confused",
-  "off": ["alert"]
+  "off": ["alert", "alert and active"]
  },
  "restless": {
   "line": "general",
   "text": "restless and cannot find a comfortable position",
-  "off": ["comfortable at rest"]
+  "off": ["comfortable at rest", "plays or is easily consoled"]
  },
  "lies-still": {
   "line": "general",
   "text": "lies very still",
-  "off": ["comfortable at rest"]
+  "off": ["comfortable at rest", "plays or is easily consoled"]
  },
  "leans-forward": {
   "line": "general",
   "text": "sits leaning forward for relief",
-  "off": ["comfortable at rest"]
+  "off": ["comfortable at rest", "plays or is easily consoled"],
+  "fromM": 12
  },
  "clammy": {
   "line": "general",
   "text": "cold and sweating",
-  "off": ["comfortable at rest", "not sweating"]
+  "off": ["comfortable at rest", "not sweating", "plays or is easily consoled"]
  },
  "wasted": {
   "line": "general",
@@ -52,58 +53,60 @@ OPD_DATA.add("findings", {
  "anxious": {
   "line": "general",
   "text": "anxious and trembling",
-  "off": ["comfortable at rest"]
+  "off": ["comfortable at rest", "plays or is easily consoled"]
  },
  "drools": {
   "line": "general",
   "text": "sitting forward and drooling",
-  "off": ["comfortable at rest"]
+  "off": ["comfortable at rest", "plays or is easily consoled"],
+  "fromM": 6
  },
  "sweat-drool": {
   "line": "general",
   "text": "sweating and drooling",
-  "off": ["comfortable at rest", "not sweating"]
+  "off": ["comfortable at rest", "not sweating", "plays or is easily consoled"]
  },
  "no-sentences": {
   "line": "general",
   "text": "cannot finish a sentence",
-  "off": ["comfortable at rest"]
+  "off": ["comfortable at rest", "plays or is easily consoled"]
  },
  "washerwoman": {
   "line": "general",
   "text": "wrinkled fingers and cramps",
-  "off": ["comfortable at rest"]
+  "off": ["comfortable at rest", "plays or is easily consoled"]
  },
  "odd": {
   "line": "general",
   "text": "odd behaviour or slurred speech",
-  "off": ["alert"]
+  "off": ["alert", "alert and active"]
  },
  "clear-between": {
   "line": "general",
   "text": "terrified and restless with clear spells between",
-  "off": ["alert", "comfortable at rest"]
+  "off": ["alert", "comfortable at rest", "alert and active", "plays or is easily consoled"]
  },
  "walks-bent": {
   "line": "general",
   "text": "walks bent over and slowly",
-  "off": ["comfortable at rest"]
+  "off": ["comfortable at rest", "plays or is easily consoled"],
+  "fromM": 18
  },
  "well-moves": {"line": "general", "text": "moves freely when not watched"},
  "hot-dry": {
   "line": "general",
   "text": "very hot with dry skin",
-  "off": ["comfortable at rest"]
+  "off": ["comfortable at rest", "plays or is easily consoled"]
  },
  "pale-child": {
   "line": "general",
   "text": "listless",
-  "off": ["alert", "comfortable at rest", "plays or is easily consoled", "alert and active"]
+  "off": ["alert", "comfortable at rest", "alert and active", "plays or is easily consoled"]
  },
  "ill-no-drink": {
   "line": "general",
   "text": "refuses to drink",
-  "off": ["comfortable at rest", "not sweating", "drinks well"]
+  "off": ["comfortable at rest", "not sweating", "plays or is easily consoled", "drinks well"]
  },
  "draws-knees": {
   "line": "general",
@@ -118,7 +121,7 @@ OPD_DATA.add("findings", {
  "weak-cry": {
   "line": "general",
   "text": "weak or high-pitched cry",
-  "off": ["comfortable at rest", "strong cry"]
+  "off": ["comfortable at rest", "plays or is easily consoled", "strong cry"]
  },
  "sucks-badly": {
   "line": "general",
@@ -261,22 +264,22 @@ OPD_DATA.add("findings", {
  "fast": {
   "line": "pulse",
   "text": "fast",
-  "off": ["normal rate and volume"]
+  "off": ["normal rate and volume", "normal rate for the age", "normal volume"]
  },
  "weak-fast": {
   "line": "pulse",
   "text": "weak and fast",
-  "off": ["normal rate and volume"]
+  "off": ["normal rate and volume", "normal rate for the age", "normal volume"]
  },
  "slow": {
   "line": "pulse",
   "text": "slow",
-  "off": ["normal rate and volume"]
+  "off": ["normal rate and volume", "normal rate for the age", "normal volume"]
  },
  "very-slow": {
   "line": "pulse",
   "text": "below 40 a minute",
-  "off": ["normal rate and volume"]
+  "off": ["normal rate and volume", "normal rate for the age", "normal volume"]
  },
  "irregular": {
   "line": "pulse",
@@ -286,22 +289,22 @@ OPD_DATA.add("findings", {
  "regular-150": {
   "line": "pulse",
   "text": "regular and over 150 a minute",
-  "off": ["normal rate and volume"]
+  "off": ["normal rate and volume", "normal rate for the age", "normal volume"]
  },
  "slow-for-fever": {
   "line": "pulse",
   "text": "slow for the height of the fever",
-  "off": ["normal rate and volume"]
+  "off": ["normal rate and volume", "normal rate for the age", "normal volume"]
  },
  "slow-rising": {
   "line": "pulse",
   "text": "slow-rising and small",
-  "off": ["normal rate and volume"]
+  "off": ["normal rate and volume", "normal rate for the age", "normal volume"]
  },
  "collapsing": {
   "line": "pulse",
   "text": "collapsing",
-  "off": ["normal rate and volume"]
+  "off": ["normal rate and volume", "normal rate for the age", "normal volume"]
  },
  "rf-delay": {
   "line": "pulse",
@@ -311,7 +314,7 @@ OPD_DATA.add("findings", {
  "paradox": {
   "line": "pulse",
   "text": "weaker on breathing in",
-  "off": ["normal rate and volume"]
+  "off": ["normal rate and volume", "normal rate for the age", "normal volume"]
  },
  "arm-diff": {
   "line": "arms-bp",
@@ -367,7 +370,7 @@ OPD_DATA.add("findings", {
  "apex-out": {
   "line": "cvs-feel",
   "text": "apex beat displaced outward",
-  "off": ["apex beat in the 5th left space"]
+  "off": ["apex beat in the 5th left space", "apex beat in the normal place for the age", "apex beat on the left"]
  },
  "apex-heave": {
   "line": "cvs-feel",
@@ -442,7 +445,7 @@ OPD_DATA.add("findings", {
  "oedema": {
   "line": "jvp-legs",
   "text": "pitting oedema of both legs",
-  "off": ["no ankle or sacral oedema"]
+  "off": ["no ankle or sacral oedema", "no oedema of the legs"]
  },
  "one-calf": {
   "line": "jvp-legs",
@@ -615,7 +618,7 @@ OPD_DATA.add("findings", {
  "bronchial": {
   "line": "chest",
   "text": "bronchial breathing",
-  "off": ["breath sounds vesicular and equal"]
+  "off": ["breath sounds vesicular and equal", "air entry equal on both sides"]
  },
  "wheeze": {
   "line": "chest",
@@ -630,17 +633,17 @@ OPD_DATA.add("findings", {
  "quiet-chest": {
   "line": "chest",
   "text": "very quiet chest",
-  "off": ["breath sounds vesicular and equal"]
+  "off": ["breath sounds vesicular and equal", "air entry equal on both sides"]
  },
  "less-one": {
   "line": "chest",
   "text": "breath sounds reduced on one side",
-  "off": ["breath sounds vesicular and equal"]
+  "off": ["breath sounds vesicular and equal", "air entry equal on both sides"]
  },
  "none-base": {
   "line": "chest",
   "text": "no breath sounds at one base",
-  "off": ["breath sounds vesicular and equal"]
+  "off": ["breath sounds vesicular and equal", "air entry equal on both sides"]
  },
  "pleural-rub": {
   "line": "chest",
@@ -660,7 +663,7 @@ OPD_DATA.add("findings", {
  "poor-entry": {
   "line": "chest",
   "text": "poor air entry on both sides",
-  "off": ["breath sounds vesicular and equal"]
+  "off": ["breath sounds vesicular and equal", "air entry equal on both sides"]
  },
  "clear-breathless": {"line": "chest", "text": "clear in spite of breathlessness"},
  "pef-75": {
@@ -677,37 +680,37 @@ OPD_DATA.add("findings", {
  "gcs-low": {
   "line": "cns",
   "text": "GCS below 15",
-  "off": ["GCS 15"]
+  "off": ["GCS 15", "alert", "wakes easily"]
  },
  "disorientated": {
   "line": "cns",
   "text": "disorientated",
-  "off": ["orientated"]
+  "off": ["orientated", "alert"]
  },
  "dysphasia": {
   "line": "cns",
   "text": "cannot find words or understand",
-  "off": ["speech normal"]
+  "off": ["speech normal", "speech normal for the age"]
  },
  "slurred": {
   "line": "cns",
   "text": "slurred speech",
-  "off": ["speech normal"]
+  "off": ["speech normal", "speech normal for the age"]
  },
  "no-voice": {
   "line": "cns",
   "text": "hoarse or nasal voice",
-  "off": ["speech normal"]
+  "off": ["speech normal", "speech normal for the age"]
  },
  "moves-touched": {
   "line": "cns",
   "text": "moves only when touched or not at all",
-  "off": ["GCS 15", "orientated", "wakes easily", "moves all limbs"]
+  "off": ["GCS 15", "orientated", "alert", "wakes easily", "moves all limbs"]
  },
  "fits-now": {
   "line": "cns",
   "text": "fits",
-  "off": ["speech normal", "no fits"]
+  "off": ["speech normal", "speech normal for the age", "no fits"]
  },
  "stiff-neck": {
   "line": "neck-stiff",
@@ -799,32 +802,32 @@ OPD_DATA.add("findings", {
  "hemiparesis": {
   "line": "motor",
   "text": "weak on one side",
-  "off": ["power 5/5 in all limbs"]
+  "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
  },
  "legs-weak": {
   "line": "motor",
   "text": "both legs weak",
-  "off": ["power 5/5 in all limbs"]
+  "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
  },
  "arm-root": {
   "line": "motor",
   "text": "arm weak in one root pattern",
-  "off": ["power 5/5 in all limbs"]
+  "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
  },
  "climbing": {
   "line": "motor",
   "text": "weakness that climbs from the legs",
-  "off": ["power 5/5 in all limbs"]
+  "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
  },
  "wrist-drop": {
   "line": "motor",
   "text": "wrist drop",
-  "off": ["power 5/5 in all limbs"]
+  "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
  },
  "proximal": {
   "line": "motor",
   "text": "weak thighs and shoulders",
-  "off": ["power 5/5 in all limbs"]
+  "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
  },
  "reflex-lost": {
   "line": "motor",
@@ -844,7 +847,7 @@ OPD_DATA.add("findings", {
  "thenar": {
   "line": "motor",
   "text": "thin thumb pad with weak thumb lift",
-  "off": ["no wasting", "power 5/5 in all limbs"]
+  "off": ["no wasting", "power 5/5 in all limbs", "moves all limbs with full power"]
  },
  "rigid-tone": {
   "line": "motor",
@@ -905,47 +908,47 @@ OPD_DATA.add("findings", {
  "unsteady": {
   "line": "gait",
   "text": "unsteady and broad-based",
-  "off": ["gait normal"]
+  "off": ["gait normal", "walks and reaches normally for the age", "steady"]
  },
  "heel-toe": {
   "line": "gait",
   "text": "cannot walk heel to toe",
-  "off": ["gait normal"]
+  "off": ["gait normal", "walks and reaches normally for the age", "steady"]
  },
  "past-point": {
   "line": "gait",
   "text": "finger-nose test inaccurate on one side",
-  "off": ["finger-nose test accurate"]
+  "off": ["finger-nose test accurate", "walks and reaches normally for the age", "steady"]
  },
  "romberg": {
   "line": "gait",
   "text": "Romberg sign positive",
-  "off": ["Romberg sign negative"]
+  "off": ["Romberg sign negative", "steady"]
  },
  "shuffling": {
   "line": "gait",
   "text": "small shuffling steps",
-  "off": ["gait normal"]
+  "off": ["gait normal", "walks and reaches normally for the age", "steady"]
  },
  "waddling": {
   "line": "gait",
   "text": "waddling gait",
-  "off": ["gait normal"]
+  "off": ["gait normal", "walks and reaches normally for the age", "steady"]
  },
  "limp": {
   "line": "gait",
   "text": "limp",
-  "off": ["gait normal"]
+  "off": ["gait normal", "walks and reaches normally for the age", "steady"]
  },
  "foot-drop": {
   "line": "gait",
   "text": "foot drop",
-  "off": ["gait normal"]
+  "off": ["gait normal", "walks and reaches normally for the age", "steady"]
  },
  "no-stand": {
   "line": "gait",
   "text": "cannot stand without help",
-  "off": ["gait normal"]
+  "off": ["gait normal", "walks and reaches normally for the age", "steady"]
  },
  "slr": {
   "line": "leg-nerves",
@@ -1176,22 +1179,22 @@ OPD_DATA.add("findings", {
  "liver-tender": {
   "line": "abdomen",
   "text": "tender enlarged liver",
-  "off": ["not tender", "liver and spleen not felt"]
+  "off": ["not tender", "liver and spleen not felt", "liver and spleen not enlarged"]
  },
  "liver-big": {
   "line": "abdomen",
   "text": "enlarged liver",
-  "off": ["liver and spleen not felt"]
+  "off": ["liver and spleen not felt", "liver and spleen not enlarged"]
  },
  "liver-hard": {
   "line": "abdomen",
   "text": "hard irregular liver",
-  "off": ["liver and spleen not felt"]
+  "off": ["liver and spleen not felt", "liver and spleen not enlarged"]
  },
  "spleen": {
   "line": "abdomen",
   "text": "enlarged spleen",
-  "off": ["liver and spleen not felt"]
+  "off": ["liver and spleen not felt", "liver and spleen not enlarged"]
  },
  "ribs-right": {
   "line": "abdomen",
@@ -1329,7 +1332,12 @@ OPD_DATA.add("findings", {
  "hernia-free": {
   "line": "hernia-scars",
   "text": "lump that goes back on lying down",
-  "off": ["no lump at the groins or navel", "none on coughing or standing"]
+  "off": [
+   "no lump at the groins or navel",
+   "none on coughing or standing",
+   "none on coughing or crying",
+   "none on crying"
+  ]
  },
  "scar-lump": {
   "line": "hernia-scars",
@@ -1424,7 +1432,7 @@ OPD_DATA.add("findings", {
  "high-testis": {
   "line": "testes",
   "text": "testis high and lying across",
-  "off": ["both testes in the normal position"]
+  "off": ["both testes in the normal position", "both testes in the scrotum"]
  },
  "hot-testis": {
   "line": "testes",
@@ -1482,7 +1490,7 @@ OPD_DATA.add("findings", {
  "narrow": {
   "line": "penis",
   "text": "opening narrow",
-  "off": ["opening not narrow"]
+  "off": ["opening not narrow", "opening at the tip"]
  },
  "cord": {"line": "penis", "text": "hard cord along the urethra"},
  "warts-m": {"line": "penis", "text": "warts"},
@@ -1807,32 +1815,32 @@ OPD_DATA.add("findings", {
  "cannot-move": {
   "line": "msk",
   "text": "cannot be moved even gently",
-  "off": ["full active and passive movement", "no pain on moving"]
+  "off": ["full active and passive movement", "no pain on moving", "moves all limbs freely"]
  },
  "passive-full": {
   "line": "msk",
   "text": "full when the examiner moves it but not by the patient",
-  "off": ["full active and passive movement"]
+  "off": ["full active and passive movement", "moves all limbs freely"]
  },
  "passive-less": {
   "line": "msk",
   "text": "limited also when the examiner moves it",
-  "off": ["full active and passive movement"]
+  "off": ["full active and passive movement", "moves all limbs freely"]
  },
  "hip-in": {
   "line": "msk",
   "text": "hip does not turn in",
-  "off": ["full active and passive movement", "no pain on moving"]
+  "off": ["full active and passive movement", "no pain on moving", "moves all limbs freely"]
  },
  "arms-lift": {
   "line": "msk",
   "text": "cannot lift both arms for stiffness",
-  "off": ["full active and passive movement"]
+  "off": ["full active and passive movement", "moves all limbs freely"]
  },
  "fist": {
   "line": "msk",
   "text": "cannot make a fist",
-  "off": ["full active and passive movement"]
+  "off": ["full active and passive movement", "moves all limbs freely"]
  },
  "still-bends": {"line": "msk", "text": "joint still bends without much pain"},
  "moves-pain": {
@@ -2453,7 +2461,7 @@ OPD_DATA.add("findings", {
  "hear-less": {
   "line": "ears",
   "text": "hears less on one side",
-  "off": ["hears a whisper on each side"]
+  "off": ["hears a whisper on each side", "hears normally", "startles or turns to sound"]
  },
  "canal-sore": {
   "line": "ears",
@@ -2484,7 +2492,7 @@ OPD_DATA.add("findings", {
  "turbinates": {
   "line": "nose-sinuses",
   "text": "pale swollen lining",
-  "off": ["lining normal"]
+  "off": ["lining normal", "both nostrils open"]
  },
  "sinus-tender": {
   "line": "nose-sinuses",
@@ -2640,12 +2648,12 @@ OPD_DATA.add("findings", {
  "hazy": {
   "line": "eyes",
   "text": "hazy cornea with a mid-sized slow pupil",
-  "off": ["cornea clear", "pupils equal and reacting"]
+  "off": ["cornea clear", "pupils equal and reacting", "red reflex seen in both eyes"]
  },
  "stain": {
   "line": "eyes",
   "text": "grey or green-stained patch on the cornea",
-  "off": ["cornea clear"]
+  "off": ["cornea clear", "red reflex seen in both eyes"]
  },
  "lid-swollen": {
   "line": "eyes",
@@ -2706,7 +2714,7 @@ OPD_DATA.add("findings", {
  "scalp-sore": {
   "line": "head-scalp",
   "text": "scalp tender",
-  "off": ["scalp and jaw joints not tender"]
+  "off": ["scalp and jaw joints not tender", "scalp not tender"]
  },
  "wound-head": {
   "line": "head-scalp",
@@ -2721,7 +2729,7 @@ OPD_DATA.add("findings", {
  "jaw-sore": {
   "line": "head-scalp",
   "text": "jaw joint or teeth tender",
-  "off": ["scalp and jaw joints not tender"]
+  "off": ["scalp and jaw joints not tender", "scalp not tender"]
  },
  "neck-c2": {
   "line": "head-scalp",
@@ -2755,12 +2763,12 @@ OPD_DATA.add("findings", {
  },
  "font-sunken": {
   "line": "fontanelle",
-  "text": "sunken",
+  "text": "soft spot sunken",
   "off": ["flat and soft"]
  },
  "font-tense": {
   "line": "fontanelle",
-  "text": "bulging and tense",
+  "text": "soft spot bulging and tense",
   "off": ["flat and soft"]
  },
  "head-large": {

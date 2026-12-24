@@ -171,7 +171,7 @@
   const siteNames = (p, ids) => [...new Set(p.sites.filter(s => ids.includes(s.id)).flatMap(s => s.label.toLowerCase().split(", ")))].join(", ");     // "after an injury" once, for two joints
   // one line of buttons, only while the complaint needs a site and none is written; sitesAsk: what the line is called
   function paintSites(S, V) {
-    const el = S.root.querySelector("[data-opd-sites]"), f = V.found.find(x => x.sites && !x.sites.length), on = f ? f.id : "";
+    const el = S.root.querySelector("[data-opd-sites]"), f = V.found.find(x => x.sites && !x.sites.length && S.data.presentations[x.id].sites.some(s => (s.buttons || []).length)), on = f ? f.id : "";
     if (el.dataset.for === on) return;
     el.dataset.for = on;
     el.hidden = !f;
@@ -353,7 +353,7 @@
   function rxView(S, V) {
     const data = S.data, pt = S.pt, c = S.consult, preg = OPD.showPregnancyToggles(pt);
     const ctx = S.ctx = { allergy: c.allergy, pregnant: preg && !!c.pregnant, breastfeeding: preg && !!c.breastfeeding,
-      ageY: pt ? pt.ageY : null, crcl: pt ? pt.crcl : null, child: V.child };
+      ageY: pt ? pt.ageY : null, ageM: pt ? pt.ageM : null, crcl: pt ? pt.crcl : null, child: V.child };
     const ids = V.ddx.map(d => d.id), mine = Object.keys(c.dx).filter(id => ids.includes(id));   // ticked first, as ticked
     return OPD.treatmentFor([...mine, ...ids.filter(id => !mine.includes(id))], data, S.o.formulary, S.fac.fac, ctx, pt);
   }
@@ -380,7 +380,7 @@
         ${o.safety.reasons.length ? `<div class="${hidden ? "opd-why" : "opd-warn"}">${o.safety.reasons.map(esc).join("<br>")}</div>` : ""}
         ${o.safety.info.length ? `<div class="opd-small">${o.safety.info.map(esc).join(" ")}</div>` : ""}
         ${x.note ? `<div class="opd-onote">${esc(x.note)}</div>` : ""}
-        ${o.f && o.f.r ? `<div class="opd-small">NEML: ${esc(o.f.r)}</div>` : ""}
+        ${o.f && /[a-z]/i.test(o.f.r || "") ? `<div class="opd-small">NEML: ${esc(o.f.r)}</div>` : ""}
         ${drugLink(o, S)}
       </div></div>`;
   }

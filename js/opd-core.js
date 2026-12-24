@@ -153,7 +153,8 @@
       const x = (data[band + "Presentations"] || {})[id], base = without(p, NOT_FOR_CHILD_P);
       const none = { ddx: [], danger: [], course: [], do: [], avoid: [], approach: [], redFlags: [], extraExam: [] };
       presentations[id] = x ? { ...none, ...base, ...without(x, ["siteDdx", "moreWords"]), synonyms: [...(p.synonyms || []), ...(x.moreWords || [])] } : { ...none, ...base, unwritten: true };
-      if (p.sites) presentations[id].sites = p.sites.map(s => ({ ...s, ddx: ((x && x.siteDdx) || {})[s.id] || [] }));
+      // a baby cannot point: the place is read when it is typed, but there are no buttons to ask for it
+      if (p.sites) presentations[id].sites = p.sites.map(s => ({ ...s, ddx: ((x && x.siteDdx) || {})[s.id] || [], ...(band === "infant" && { buttons: [] }) }));
     });
     return (had[band] = { ...data, exam, ddx, presentations });
   };
@@ -820,6 +821,8 @@
 
   // some causes belong to women, to women who could be pregnant, or to men; they show when the sex is not set
   OPD.fitsPatient = (who, pt) => !who || (who === "m" ? !pt || pt.sex !== "f" : who === "f" ? !pt || pt.sex !== "m" : OPD.showPregnancyToggles(pt));
+  // fromM, toM: ages in months; an unknown age rules nothing out
+  OPD.fitsAge = (x, pt) => !x || !pt || pt.ageM == null || !((x.fromM != null && pt.ageM < x.fromM) || (x.toM != null && pt.ageM > x.toM));
   const siteWeight = (p, sites, id) => {
     const w = p.sites.filter(s => sites.includes(s.id)).map(s => (s.ddx.find(x => x.id === id) || {}).weight).filter(x => x != null);
     return w.length ? Math.max(...w) : null;
@@ -841,7 +844,7 @@
         if (!d) return miss("ddx/" + x.id);
         if (!OPD.fitsPatient(d.who, pt) || !OPD.fitsPatient(x.who, pt) || (d.toAge != null && pt && pt.ageY != null && pt.ageY > d.toAge)) return;     // toAge: a slipped hip belongs to the growing years
         if (x.pregnant && !carrying) return;
-        if (pt && pt.ageM != null && ((x.fromM != null && pt.ageM < x.fromM) || (x.toM != null && pt.ageM > x.toM))) return;     // months: intussusception belongs to the first three years
+        if (!OPD.fitsAge(x, pt)) return;     // months: intussusception belongs to the first three years
         if ((x.notBeside || []).some(o => found.some(f => f.id === o))) return;     // a mixed card gives way to the complaint that has its parts
         let e = byId.get(x.id);
         if (!e) { e = { id: x.id, name: d.name, short: d.short || d.name, page: d.page || null, tag: x.tag || "", clues: [], listed: new Set(), add: 0, first: byId.size }; byId.set(x.id, e); }
@@ -1009,7 +1012,7 @@
   OPD.examPlan = (A, complaints, data, typed, pt = null, text = "") => {
     const found = (complaints || []).map(asFound), F = data.findings || {}, near = new Set(OPD.splitDdx(A.ddx).top.map(d => d.id));
     const want = new Set([...Object.keys(data.exam).filter(id => data.exam[id].core), ...(typed || [])]);
-    const mine = d => ((data.ddx[d.id] || {}).finds || []).filter(([f]) => F[f] && OPD.fitsPatient(F[f].who, pt));
+    const mine = d => ((data.ddx[d.id] || {}).finds || []).filter(([f]) => F[f] && OPD.fitsPatient(F[f].who, pt) && OPD.fitsAge(F[f], pt));
     A.ddx.forEach(d => { (data.ddx[d.id].exam || []).forEach(id => want.add(id)); mine(d).forEach(([f]) => want.add(F[f].line)); });
     found.forEach(f => ((data.presentations[f.id] || {}).extraExam || []).forEach(id => want.add(id)));
     const drop = ids => ids.forEach(id => { if (!(typed || []).includes(id)) want.delete(id); });
@@ -1023,7 +1026,7 @@
       x.names.push(d.short); x.miss = x.miss || miss; x.near = x.near || near.has(d.id);
     }));
     return OPD.EXAM_SYSTEMS.map(([sys, label]) => {
-      const lines = Object.keys(data.exam).filter(id => want.has(id) && data.exam[id].system === sys && (OPD.fitsPatient(data.exam[id].who, pt) || (typed || []).includes(id)))
+      const lines = Object.keys(data.exam).filter(id => want.has(id) && data.exam[id].system === sys && ((OPD.fitsPatient(data.exam[id].who, pt) && OPD.fitsAge(data.exam[id], pt)) || (typed || []).includes(id)))
         .sort((a, b) => !!data.exam[b].core - !!data.exam[a].core || data.exam[a].order - data.exam[b].order)
         .map(id => { const x = data.exam[id], f = [...(byLine[id] || new Map()).values()]; return { id, label: x.label, note: x.note || x.label, normal: x.normal || "", placeholder: x.placeholder || "", core: !!x.core, finds: [...f.filter(y => y.near), ...f.filter(y => !y.near)] }; });
       const look = [];
@@ -1073,7 +1076,7 @@
   const withUnit = (v, u) => (!u ? v : /^[a-z°]/i.test(u) ? v + " " + u : v + u);
   const clean = v => String(v || "").replace(/[ \t]+$/gm, "").replace(/\n{2,}/g, "\n").trim();
   // "Oral rehydration salts powder ... 1L: containing (Glucose: 75 mEq; ...) sachet": the note needs the name only
-  OPD.shortFormulation = f => String(f).replace(/:\s*containing\b.*$/i, "");
+  OPD.shortFormulation = f => String(f).replace(/:\s*containing\b.*$/i, "").replace(/\s+SUMMARY Vital\b.*$/, "");     // the second: a table heading of the printed NEML caught in a name
 
   // view: {exam: [{id, label}], ddx: [{id, short}], tests: {id: test}, rx: [{key, short, formulation, dose, off?, why?}]}
   OPD.noteBlocks = (consult, pt, view) => {
@@ -1413,7 +1416,8 @@
     }
     if (ctx.pregnant && avoid.pregnancy) add(avoid.pregnancy.action, avoid.pregnancy.text);
     if (ctx.breastfeeding && avoid.breastfeeding) add(avoid.breastfeeding.action, avoid.breastfeeding.text);
-    if (avoid.minAgeY != null && ctx.ageY != null && ctx.ageY < avoid.minAgeY) add("hide", `Not for patients under ${avoid.minAgeY} years`);
+    if (avoid.minAgeY != null && ctx.ageY != null && ctx.ageY < avoid.minAgeY) add("hide", `Not for patients under ${avoid.minAgeY} year${avoid.minAgeY === 1 ? "" : "s"}`);
+    if (avoid.minAgeM != null && ctx.ageM != null && ctx.ageM < avoid.minAgeM) add("hide", `Not for children under ${avoid.minAgeM} months`);
     const renal = option.renal || [];
     if (renal.length) {
       if (ctx.crcl == null) info.push("Kidney function not entered: check whether the dose needs reducing.");
@@ -1431,14 +1435,19 @@
       return v == null ? `${t} (enter the ${c.bands ? "weight" : "age"} to calculate)` : b ? `${t} (= ${b.text} for ${c.bands ? pt.wt + " kg" : pt.ageM < 24 ? pt.ageM + " months" : Math.floor(pt.ageM / 12) + " years"})` : t;
     }
     if (!pt || pt.wt == null) return t + " (set the patient's weight to calculate)";
-    const raw = pt.wt * c.mgPerKg;
-    if (c.maxMg != null && c.maxFromKg != null && pt.wt >= c.maxFromKg) return `${t} (= ${c.maxMg} mg per ${c.per} for ${pt.wt} kg)`;
-    if (c.maxMg != null && raw > c.maxMg) return `${t} (= ${c.maxMg} mg per ${c.per}: maximum)`;
+    // fluids for the day by weight: 4 mL/kg an hour for the first 10 kg, 2 for the next 10, 1 for the rest
+    if (c.hourly) return `${t} (= ${Math.min(100, Math.round(4 * Math.min(pt.wt, 10) + 2 * Math.min(Math.max(pt.wt - 10, 0), 10) + Math.max(pt.wt - 20, 0)))} mL an hour for ${pt.wt} kg)`;
+    // two amounts: "first 300 mL, then 700 mL"
+    if (c.parts) return `${t} (for ${pt.wt} kg: ${c.parts.map(x => `${x.say} ${Math.min(x.maxMg, Math.round(pt.wt * x.mgPerKg / (x.roundTo || 1)) * (x.roundTo || 1))} ${c.unit || "mg"}`).join(", ")})`;
+    const raw = pt.wt * (c.under && pt.wt < c.under.kg ? c.under.mgPerKg : c.mgPerKg), unit = c.unit || "mg";     // under: a smaller dose for the smallest
+    // a liquid whose label gives its strength, like RIG: 300 IU in each mL
+    const mL = amt => (c.perMl ? `, ${Math.round(amt / c.perMl * 10) / 10} mL` : "");
+    if (c.maxMg != null && c.maxFromKg != null && pt.wt >= c.maxFromKg) return `${t} (= ${c.maxMg} ${unit}${mL(c.maxMg)} per ${c.per} for ${pt.wt} kg)`;
+    if (c.maxMg != null && raw > c.maxMg) return `${t} (= ${c.maxMg} ${unit}${mL(c.maxMg)} per ${c.per}: maximum)`;
     const step = c.roundTo || 1;
-    let amt = Math.round(raw / step) * step;
+    let amt = Math.round(Math.round(raw / step) * step * 1000) / 1000;
     if (c.maxMg != null) amt = Math.min(amt, c.maxMg);
-    const mL = c.perMl ? `, ${Math.round(amt / c.perMl * 10) / 10} mL` : "";     // a liquid whose label gives its strength, like RIG: 300 IU in each mL
-    return `${t} (= ${amt} ${c.unit || "mg"}${mL} per ${c.per} for ${pt.wt} kg)`;
+    return `${t} (= ${amt} ${unit}${mL(amt)} per ${c.per} for ${pt.wt} kg)`;
   };
 
   OPD.treatmentFor = (ddxIds, data, list, fac, ctx, pt) => {

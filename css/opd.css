@@ -90,7 +90,7 @@
 .opd-brow[data-opd-brief="miss"] dt,.opd-brow[data-opd-brief="avoid"] dt{color:var(--red)}
 .opd-brow ul{margin:0;padding:0;list-style:none}
 .opd-inl li{display:inline}
-.opd-inl li:not(:last-child)::after{content:"  ·  ";white-space:pre;color:var(--muted)}
+.opd-inl li:not(:last-child)::after{content:"\a0\a0·  ";white-space:pre-wrap;color:var(--muted)}
 .opd-miss{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:2px 18px}
 .opd-brow[data-opd-brief="likely"] dd{font-weight:700}
 .opd-act{font-weight:700;color:var(--red)}
