@@ -105,7 +105,14 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025", "murtagh-ch94"],
   "short": "PID",
-  "weights": {"abdominal-pain": 1.2, "fever": 1, "urine-symptoms": 0.6, "back-pain": 0.5, "vaginal-discharge": 1.2},
+  "weights": {
+   "abdominal-pain": 1.2,
+   "fever": 1,
+   "urine-symptoms": 0.6,
+   "back-pain": 0.5,
+   "vaginal-discharge": 1.2,
+   "heavy-irregular-periods": 0.7
+  },
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Tender on both lower sides; cervical motion tenderness, discharge"}

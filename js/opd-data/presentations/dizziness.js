@@ -4128,7 +4128,11 @@ OPD_DATA.add("presentations", {
      "pit-viper-bite",
      "cobra-bite",
      "antivenom-reaction",
-     "bite-kidney"
+     "bite-kidney",
+     "heavy-periods",
+     "incomplete-miscarriage",
+     "later-pregnancy-bleeding",
+     "bleeding-after-birth"
     ]
    },
    {
@@ -4159,7 +4163,11 @@ OPD_DATA.add("presentations", {
      "pit-viper-bite",
      "cobra-bite",
      "antivenom-reaction",
-     "bite-kidney"
+     "bite-kidney",
+     "heavy-periods",
+     "incomplete-miscarriage",
+     "later-pregnancy-bleeding",
+     "bleeding-after-birth"
     ]
    },
    {

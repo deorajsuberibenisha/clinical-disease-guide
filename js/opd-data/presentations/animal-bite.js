@@ -615,7 +615,7 @@ OPD_DATA.add("presentations", {
    "fear of wind",
    "aversion to water"
   ],
-  "takesFrom": ["joint-pain", "rash-itch"],
+  "takesFrom": ["joint-pain", "rash-itch", "heavy-irregular-periods"],
   "ages": ["adult"],
   "redFlags": [],
   "ddx": [

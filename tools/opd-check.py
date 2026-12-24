@@ -222,6 +222,10 @@ def check(root):
             for k in ("settled", "unless"):
                 if act.get(k) is not None and not words(act[k]):
                     err(f"{w}: act.{k} must be a list of words")
+            if act.get("notIn") is not None and not (act["notIn"] and set(act["notIn"]) <= set(data["presentations"])):
+                err(f"{w}: act.notIn names complaints")
+            if act.get("ticked", True) is not True:
+                err(f"{w}: act.ticked is true or left out")
             if act.get("sameAs") is not None and act["sameAs"] not in data["ddx"]:
                 err(f"{w}: act.sameAs: unknown ddx {act['sameAs']}")
         who(w, d)
@@ -275,7 +279,7 @@ def check(root):
                 err(f"{w}: unknown ddx {x.get('id')}")
             elif (data["ddx"][x["id"]].get("weights") or {}).get(pid, 2) <= 0:
                 err(f"{w} lists {x['id']}, whose weight for it is 0 or less")
-            for k in ("onlyHere", "onlySaid"):
+            for k in ("onlyHere", "onlySaid", "noSigns"):
                 if x.get(k, True) is not True:
                     err(f"{w} {x.get('id')}: {k} is true or left out")
             if any(o not in data["presentations"] or o == pid for o in x.get("notBeside") or []):
@@ -335,6 +339,19 @@ def check(root):
         for k in ("notBefore", "takes", "aloneUnless"):
             if p.get(k) is not None and not words(p[k]):
                 err(f"{w}: {k} must be words")
+        if p.get("who", "f") != "f":
+            err(f"{w}: who is f or left out")
+        b = p.get("bare")
+        if b is not None and not (set(b) == {"words", "said", "unless"} and all(words(x) for x in b.values())):
+            err(f"{w}: bare needs words, said and unless")
+        if p.get("ownDays") is not None and not words(p["ownDays"]):
+            err(f"{w}: ownDays must be words")
+        dw = p.get("dropExamWhen")
+        if dw is not None and not (set(dw) == {"lines", "sites", "words"} and dw["lines"] and set(dw["lines"]) <= set(data["exam"]) and set(dw["sites"]) <= set(site_ids) and words(dw["words"])):
+            err(f"{w}: dropExamWhen needs known examination lines, known sites, and words")
+        for s in p.get("sites") or []:
+            if s.get("quiet", True) is not True or (s.get("quiet") and (s.get("buttons") or not any(s.get("id") in (o.get("all") or []) for o in p["sites"]))):
+                err(f"{w} site {s.get('id')}: a quiet site has no button and is part of an all")
         if p.get("takesFrom") is not None and not (words(p["takesFrom"]) and pid not in p["takesFrom"] and set(p["takesFrom"]) <= set(data["presentations"])):
             err(f"{w}: takesFrom names other complaints")
         if p.get("notSitesWith") is not None and not (isinstance(p["notSitesWith"], dict) and set(p["notSitesWith"]) <= {s.get("id") for s in p.get("sites") or []} and all(words(x) for x in p["notSitesWith"].values())):
@@ -362,6 +379,8 @@ def check(root):
                 err(f"{wd}: {x['ddx']} is not a differential of {pid}, so it would never show")
             if not set(x.get("sites") or []) <= set(site_ids):
                 err(f"{wd}: unknown site")
+            if x.get("atSite") and not x.get("sites"):
+                err(f"{wd}: atSite needs sites")
             who(wd, x)
             if not re.match(r"[^:]+: \S", x.get("text") or ""):
                 err(f'{wd}: text must read "Name: signs"')

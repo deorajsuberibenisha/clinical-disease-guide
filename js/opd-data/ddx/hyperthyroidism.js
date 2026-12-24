@@ -62,7 +62,8 @@ OPD_DATA.add("ddx", {
    "fever": 0.1,
    "breathlessness": 0.3,
    "dizziness": 0.3,
-   "rash-itch": 0.2
+   "rash-itch": 0.2,
+   "heavy-irregular-periods": 0.2
   },
   "signs": [],
   "look": [

@@ -209,7 +209,7 @@
     const asked = new Set([...Object.keys(c.dx), ...Object.keys(c.rx).map(k => k.slice(0, k.lastIndexOf(":")))].filter(id => data.ddx[id] && !A.ddx.some(d => d.id === id)));
     const extra = [...asked].map(id => ({ id, name: data.ddx[id].name, short: data.ddx[id].short || data.ddx[id].name, page: data.ddx[id].page || null, tag: "", clues: [], extra: true }));
     const split = OPD.splitDdx(A.ddx);
-    return { parsed, found, A, text, child, any, ddx: [...A.ddx, ...extra], split: { top: [...split.top, ...extra], more: split.more }, exam: any ? OPD.examPlan(A, found, data, typed, S.pt) : [] };
+    return { parsed, found, A, text, child, any, ddx: [...A.ddx, ...extra], split: { top: [...split.top, ...extra], more: split.more }, exam: any ? OPD.examPlan(A, found, data, typed, S.pt, text) : [] };
   }
 
   const BRIEF = [["course", "Time course"], ["likely", "Likely"], ["miss", "Don't miss"], ["ask", "Ask"], ["look", "Look for"], ["do", "Do"], ["avoid", "Avoid"]];

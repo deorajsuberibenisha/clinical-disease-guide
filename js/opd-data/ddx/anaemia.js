@@ -116,7 +116,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Find the bleeding as well as the iron: men and women after the menopause need the bowel looked at. Refer for blood with an Hb under 7 g/dL, under 8 with heart disease, or breathless at rest: one unit at a time, slowly.",
   "sources": ["stg2024", "guide", "neml2025", "murtagh-ch38"],
   "short": "Anaemia",
-  "weights": {"breathlessness": 1.3, "dizziness": 1.9, "rash-itch": 0.2},
+  "weights": {"breathlessness": 1.3, "dizziness": 1.9, "rash-itch": 0.2, "heavy-irregular-periods": 0.6},
   "signs": [
    "low hb",
    "hb low",
@@ -184,8 +184,25 @@ OPD_DATA.add("ddx", {
     "hemoglobin 6"
    ],
    "only": {
-    "complaints": ["breathlessness", "dizziness"]
-   }
+    "complaints": ["breathlessness", "dizziness", "heavy-irregular-periods"]
+   },
+   "more": [
+    {
+     "text": "Breathless at rest with heavy bleeding: severe anaemia. Sit her up, oxygen, Hb, blood group and cross-match, refer now for blood",
+     "only": {
+      "complaints": ["heavy-irregular-periods"]
+     },
+     "words": [
+      "breathless at rest",
+      "breathlessness at rest",
+      "short of breath at rest",
+      "shortness of breath at rest",
+      "breathless on talking",
+      "breathless while talking",
+      "cannot lie flat"
+     ]
+    }
+   ]
   }
  }
 });

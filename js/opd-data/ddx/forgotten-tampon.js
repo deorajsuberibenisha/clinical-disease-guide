@@ -71,7 +71,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Take it out with forceps under a good light, into a bag of water: the smell is strong. Look again that nothing is left. Leave a tampon no longer than 8 hours.",
   "sources": ["murtagh-ch97", "guide"],
   "short": "Forgotten tampon or object",
-  "weights": {"vaginal-discharge": 0.9},
+  "weights": {"vaginal-discharge": 0.9, "heavy-irregular-periods": 0.3},
   "signs": [
    "tampon stuck",
    "tampon stuck in vagina",

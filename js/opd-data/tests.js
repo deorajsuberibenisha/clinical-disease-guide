@@ -765,5 +765,41 @@ OPD_DATA.add("tests", {
   "note": "2 mL of blood in a new or clean, dry, plain glass tube; leave it still for 20 minutes; tip it once. Liquid, or a weak clot that breaks: positive. Not plastic, and not a tube washed with soap. In doubt, run a healthy person's blood beside it. A normal early test does not clear the patient: repeat it every 6 hours.",
   "sources": ["snakebite-bt2024", "who-snake2016", "stg2024"],
   "short": "20-minute clotting test"
+ },
+ "blood-group": {
+  "name": "Blood group and Rh",
+  "levels": {"PHC": true, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 1.6",
+  "note": "For every woman who bleeds in pregnancy or bleeds hard. Rh-negative and pregnant: ask the referral hospital the same day. Anti-D is not on the NEML 2025.",
+  "sources": ["hss2019", "stg2024"],
+  "who": null,
+  "short": "Blood group"
+ },
+ "cross-match": {
+  "name": "Cross-match for blood",
+  "levels": {"PHC": false, "THC": false, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 6.2.4 (10-bed hospital and up)",
+  "note": "Hb under 7 (under 8 with heart disease), or faint or still flooding at any Hb. Send two donors with her.",
+  "sources": ["hss2019", "guide"],
+  "who": null,
+  "short": "Cross-match"
+ },
+ "fsh-prolactin": {
+  "name": "FSH, LH and prolactin",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.20.2",
+  "note": "For missed periods after a clear pregnancy test. Not needed for heavy regular periods.",
+  "sources": ["hss2019", "guide"],
+  "who": "f",
+  "short": "FSH, LH and prolactin"
+ },
+ "hcg-blood": {
+  "name": "Blood hCG (level)",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.20.2",
+  "note": "Molar pregnancy, and an early pregnancy that the scan does not show. The urine test is enough to say pregnant or not.",
+  "sources": ["hss2019", "stg2024"],
+  "who": "f",
+  "short": "Blood hCG"
  }
 });

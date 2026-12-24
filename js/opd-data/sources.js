@@ -195,5 +195,37 @@ OPD_DATA.add("sources", {
  },
  "murtagh-ch122": {
   "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 122: Common skin wounds and foreign bodies."
+ },
+ "murtagh-ch93": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 93: Abnormal uterine bleeding."},
+ "nice-ng88": {
+  "cite": "National Institute for Health and Care Excellence. Heavy menstrual bleeding: assessment and management. NICE guideline NG88.",
+  "url": "https://www.nice.org.uk/guidance/ng88"
+ },
+ "msf-gynae": {
+  "cite": "Medecins Sans Frontieres. Essential obstetric and newborn care, and gynaecology pages: abnormal uterine bleeding. 2021.",
+  "url": "https://medicalguidelines.msf.org/"
+ },
+ "aafp-aub2019": {
+  "cite": "Wouk N, Helton M. Abnormal uterine bleeding in premenopausal women. Am Fam Physician 2019;99(7):435-443, and the 2020 AAFP summary of ACOG Committee Opinion 785 (bleeding disorders in girls).",
+  "url": "https://www.aafp.org/pubs/afp/issues/2019/0401/p435.html"
+ },
+ "cdc-spr2024": {
+  "cite": "Curtis KM, et al. U.S. Selected Practice Recommendations for Contraceptive Use, 2024. MMWR Recomm Rep 2024;73(3).",
+  "url": "https://www.cdc.gov/contraception/hcp/usspr/"
+ },
+ "obrien2018": {
+  "cite": "O'Brien SH. Evaluation and management of heavy menstrual bleeding in adolescents: the role of the hematologist. Hematology 2018;2018(1):390-398.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6246024/"
+ },
+ "ahb2026": {
+  "cite": "Ministry of Health, Bhutan. Annual Health Bulletin 2026, Table 2.1 (cases of 2025).",
+  "url": "https://moh.gov.bt/wp-content/uploads/2026/08/Annual-Health-Bulletin-2026.pdf"
+ },
+ "jdwnrh-aub2024": {
+  "cite": "Dorji and others. Endometrial sampling in abnormal uterine bleeding at JDWNRH, Thimphu. BMC Women's Health 2024;24:214."
+ },
+ "nns2015": {
+  "cite": "Anaemia in women and adolescent girls in Bhutan: National Nutrition Survey 2015.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6948218/"
  }
 });

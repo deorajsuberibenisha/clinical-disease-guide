@@ -332,6 +332,18 @@ class OpdCheckTest(unittest.TestCase):
         self.fever()["alone"] = []
         self.assertOneError(self.write(), "alone must be words")
 
+    def test_bare_words_need_the_words_that_go_with_them(self):
+        self.fever()["bare"] = {"words": ["hot"], "said": []}
+        self.assertOneError(self.write(), "bare needs words, said and unless")
+
+    def test_a_complaint_for_women_only(self):
+        self.fever()["who"] = "women"
+        self.assertOneError(self.write(), "who is f or left out")
+
+    def test_examination_lines_left_out(self):
+        self.fever()["dropExamWhen"] = {"lines": ["nowhere"], "sites": [], "words": ["pregnant"]}
+        self.assertOneError(self.write(), "dropExamWhen")
+
     def test_patterns(self):
         self.fever()["patterns"] = [{"before": ["pain in"], "at": [], "after": ["pain"]}]
         self.assertOneError(self.write(), "patterns need before, at and after")

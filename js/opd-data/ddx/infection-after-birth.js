@@ -125,7 +125,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Admit. Refer when something is left in the womb, for an abscess, or when no better after 48 hours. None of these fits: ring the hospital for the antibiotic, and send her now.",
   "sources": ["stg2024", "guide"],
   "short": "Infection after birth or abortion",
-  "weights": {"vaginal-discharge": 0.4},
+  "weights": {"vaginal-discharge": 0.4, "heavy-irregular-periods": 0.2},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Womb large, soft and tender; stitches; tissue at the cervix"},
@@ -2436,7 +2436,7 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["vaginal-discharge"]
+    "complaints": ["vaginal-discharge", "heavy-irregular-periods"]
    }
   },
   "who": "fertile"

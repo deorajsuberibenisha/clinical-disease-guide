@@ -84,7 +84,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer the same day for the injection that suits this patient, and treat the partners.",
   "sources": ["stg2024", "guide", "who-sti2021", "cdc-discharge2021", "phuentsholing2022"],
   "short": "Cervicitis (gonorrhoea, chlamydia)",
-  "weights": {"vaginal-discharge": 1.9},
+  "weights": {"vaginal-discharge": 1.9, "heavy-irregular-periods": 0.9},
   "signs": [
    "cervicitis",
    "pus from cervix",

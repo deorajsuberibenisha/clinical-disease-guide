@@ -99,7 +99,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch94"],
   "short": "Ovarian cyst or torsion",
-  "weights": {"abdominal-pain": 1},
+  "weights": {"abdominal-pain": 1, "heavy-irregular-periods": 0.1},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "One-sided lower tenderness or a mass"}
