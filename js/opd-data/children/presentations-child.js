@@ -4679,5 +4679,2447 @@ OPD_DATA.add("childPresentations", {
    "drooling"
   ],
   "extraExam": ["general", "mouth-ears", "ears", "nodes", "neck", "resp-look", "skin", "heart", "hydration"]
+ },
+ "headache": {
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "viral-uri-bronchitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Cough, cold or sore throat",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "cough",
+       "cold",
+       "sneezing",
+       "blocked nose",
+       "nasal congestion",
+       "nose block",
+       "rhinorrhoea",
+       "coryza",
+       "sore throat"
+      ]
+     }
+    ],
+    "days": [
+     {"to": 7, "add": 0.6},
+     {"from": 11, "add": -1.3}
+    ]
+   },
+   {
+    "id": "tension-type-headache",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Tight band or both sides",
+      "keywords": ["band like", "tight band", "pressing", "both sides", "bilateral", "whole head", "heaviness"]
+     },
+     {
+      "text": "School, worry, or little sleep",
+      "keywords": [
+       "school",
+       "exam",
+       "exams",
+       "stress",
+       "worry",
+       "worried",
+       "bullying",
+       "little sleep",
+       "poor sleep",
+       "screen",
+       "mobile"
+      ]
+     },
+     {
+      "text": "Goes on playing",
+      "keywords": ["playing", "active", "goes on playing", "not disturbed"]
+     }
+    ],
+    "fromM": 48,
+    "days": [
+     {"from": 14, "add": 0.6},
+     {"to": 2, "add": -0.3}
+    ]
+   },
+   {
+    "id": "migraine",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Throbbing, or with vomiting or dislike of light",
+      "keywords": [
+       "throbbing",
+       "pulsating",
+       "one sided",
+       "one side",
+       "aura",
+       "zigzag",
+       "nausea",
+       "vomiting",
+       "photophobia",
+       "noise",
+       "light hurts",
+       "better after sleep",
+       "better with sleep"
+      ]
+     },
+     {
+      "text": "Attacks that come back",
+      "keywords": [
+       "attacks",
+       "recurrent",
+       "on and off",
+       "again and again",
+       "similar episodes",
+       "every week",
+       "every month",
+       "episodes"
+      ]
+     },
+     {
+      "text": "Family history, or travel sickness",
+      "keywords": [
+       "mother has migraine",
+       "father has migraine",
+       "family history",
+       "migraine in family",
+       "motion sickness",
+       "travel sickness"
+      ]
+     }
+    ],
+    "fromM": 36,
+    "days": [
+     {"from": 14, "add": 0.4}
+    ],
+    "said": [
+     {
+      "words": ["migraine", "aura", "throbbing"],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Stiff neck, or dislike of light",
+      "keywords": ["neck stiffness", "stiff neck", "neck pain", "photophobia", "dislike of light"]
+     },
+     {
+      "text": "Drowsy, confused or fits",
+      "keywords": [
+       "drowsy",
+       "confused",
+       "confusion",
+       "sleepy",
+       "lethargic",
+       "unconscious",
+       "altered sensorium",
+       "not responding",
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit"
+      ]
+     },
+     {
+      "text": "Vomiting",
+      "keywords": ["vomiting", "vomited", "vomits", "vomit"]
+     }
+    ],
+    "days": [
+     {"from": 21, "add": -0.8}
+    ]
+   },
+   {
+    "id": "space-occupying-lesion",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "On waking, with vomiting",
+      "keywords": [
+       "worse in the morning",
+       "worse in morning",
+       "morning headache",
+       "early morning",
+       "on waking",
+       "wakes from sleep",
+       "wakes him from sleep",
+       "wakes her from sleep",
+       "wakes at night",
+       "woken from sleep",
+       "vomiting in the morning",
+       "morning vomiting",
+       "projectile"
+      ]
+     },
+     {
+      "text": "New squint, or sight worse",
+      "keywords": [
+       "squint",
+       "new squint",
+       "double vision",
+       "crossed eyes",
+       "eyes crossed",
+       "head tilt",
+       "tilts head",
+       "blurred vision",
+       "vision loss"
+      ]
+     },
+     {
+      "text": "Unsteady or weak",
+      "keywords": [
+       "unsteady",
+       "unsteady gait",
+       "falls often",
+       "falling often",
+       "clumsy",
+       "cannot walk straight",
+       "staggering",
+       "weakness of one side",
+       "one sided weakness",
+       "weakness"
+      ]
+     },
+     {
+      "text": "Getting worse over weeks",
+      "keywords": ["getting worse", "worsening", "progressive", "increasing", "daily", "every day"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "squint",
+       "new squint",
+       "double vision",
+       "crossed eyes",
+       "eyes crossed",
+       "head tilt",
+       "tilts head",
+       "blurred vision",
+       "vision loss",
+       "unsteady",
+       "unsteady gait",
+       "staggering",
+       "morning headache",
+       "vomiting in the morning",
+       "worse in the morning"
+      ],
+      "add": 1.2
+     }
+    ],
+    "people": [
+     {"toM": 60, "add": 0.5}
+    ],
+    "days": [
+     {"from": 14, "add": 0.6},
+     {"to": 2, "add": -0.4}
+    ]
+   },
+   {
+    "id": "head-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A blow or a fall",
+      "keywords": [
+       "fall",
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta"
+      ]
+     },
+     {
+      "text": "Vomiting, drowsy or passed out",
+      "keywords": [
+       "drowsy",
+       "confused",
+       "confusion",
+       "sleepy",
+       "lethargic",
+       "unconscious",
+       "altered sensorium",
+       "not responding",
+       "vomiting",
+       "vomited",
+       "passed out",
+       "loss of consciousness",
+       "blackout"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fall",
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta"
+      ],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "acute-sinusitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Thick nose discharge",
+      "keywords": [
+       "thick discharge",
+       "yellow discharge",
+       "green discharge",
+       "yellow nasal discharge",
+       "green nasal discharge",
+       "purulent discharge",
+       "blocked nose",
+       "nasal discharge"
+      ]
+     },
+     {
+      "text": "Better, then worse again",
+      "keywords": ["better then worse", "worse again", "got worse again"]
+     },
+     {
+      "text": "Pain in the face, worse on bending",
+      "keywords": ["facial pain", "face pain", "bending forward", "forehead pain", "cheek pain"]
+     }
+    ],
+    "fromM": 48,
+    "days": [
+     {"from": 10, "to": 60, "add": 0.5}
+    ],
+    "said": [
+     {
+      "words": ["sinusitis", "thick discharge", "yellow nasal discharge", "green nasal discharge"],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "glomerulonephritis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Puffy face, dark or little urine",
+      "keywords": [
+       "swelling of face",
+       "facial swelling",
+       "puffy face",
+       "face swelling",
+       "swollen face",
+       "puffy eyes",
+       "dark urine",
+       "cola urine",
+       "cola coloured urine",
+       "red urine",
+       "little urine",
+       "less urine",
+       "hypertension",
+       "high bp"
+      ]
+     },
+     {
+      "text": "Sore throat or skin sores before",
+      "keywords": ["sore throat", "skin sores", "skin infection", "boils", "scabies", "impetigo"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": [
+       "swelling of face",
+       "facial swelling",
+       "puffy face",
+       "face swelling",
+       "swollen face",
+       "puffy eyes",
+       "dark urine",
+       "cola urine",
+       "cola coloured urine",
+       "red urine",
+       "little urine",
+       "less urine",
+       "hypertension",
+       "high bp"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "eyesight",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "With reading or screens",
+      "keywords": ["reading", "studying", "while studying", "screen", "mobile", "after school", "homework", "evening"]
+     },
+     {
+      "text": "Cannot see the board",
+      "keywords": [
+       "cannot see the board",
+       "cannot see board",
+       "difficulty seeing board",
+       "sits close to tv",
+       "poor vision",
+       "squeezes eyes",
+       "glasses",
+       "spectacles"
+      ]
+     }
+    ],
+    "fromM": 48,
+    "said": [
+     {
+      "words": ["cannot see the board", "cannot see board", "difficulty seeing board", "sits close to tv", "poor vision"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "ear-infection",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Ear pain",
+      "keywords": ["ear pain", "earache", "ear ache", "ear discharge", "pulling ear"]
+     }
+    ]
+   },
+   {
+    "id": "toothache",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Tooth pain",
+      "keywords": ["tooth pain", "toothache", "tooth ache", "dental", "swollen cheek", "gum swelling"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["tooth pain", "toothache", "tooth ache"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "strep-pharyngitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Sore throat with fever",
+      "keywords": ["sore throat", "throat pain", "pus on tonsils"]
+     }
+    ],
+    "fromM": 24,
+    "days": [
+     {"from": 11, "add": -0.5}
+    ]
+   },
+   {
+    "id": "hydrocephalus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Has a shunt",
+      "keywords": ["shunt", "vp shunt"]
+     },
+     {
+      "text": "Large or growing head",
+      "keywords": [
+       "large head",
+       "big head",
+       "head getting bigger",
+       "head growing",
+       "enlarging head",
+       "increasing head size",
+       "bulging fontanelle",
+       "bulging fontanel",
+       "bulging soft spot",
+       "swollen soft spot",
+       "sunset eyes",
+       "eyes looking down"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["shunt", "vp shunt"],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "malaria",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever with shivering",
+      "keywords": ["chills", "rigors", "shivering", "fever with chills"]
+     },
+     {
+      "text": "Southern district or India",
+      "keywords": ["samdrup jongkhar", "sarpang", "gelephu", "samtse", "phuentsholing", "india", "assam", "travel"]
+     }
+    ]
+   },
+   {
+    "id": "dengue",
+    "tag": "Seasonal",
+    "clues": [
+     {
+      "text": "Fever, pain behind the eyes",
+      "keywords": ["retro orbital", "pain behind eyes", "pain behind the eyes", "eye pain"]
+     },
+     {
+      "text": "Body ache, rash or bleeding",
+      "keywords": ["body ache", "bodyache", "joint pain", "rash", "bleeding", "gum bleeding"]
+     }
+    ],
+    "fromM": 12
+   },
+   {
+    "id": "scrub-typhus",
+    "tag": "Seasonal",
+    "clues": [
+     {
+      "text": "Fever for 5 days or more",
+      "keywords": ["5 days", "6 days", "1 week", "7 days", "10 days"]
+     },
+     {
+      "text": "Black scab, grass or forest",
+      "keywords": ["eschar", "black scab", "tick", "grass", "forest", "farm", "cattle"]
+     }
+    ],
+    "fromM": 12
+   },
+   {
+    "id": "carbon-monoxide",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bukhari, charcoal or a heater in a closed room",
+      "keywords": ["bukhari", "charcoal", "brazier", "heater", "stove", "generator", "closed room", "kerosene"]
+     },
+     {
+      "text": "Others at home also ill",
+      "keywords": [
+       "others at home",
+       "whole family",
+       "family also",
+       "others also",
+       "roommate",
+       "everyone at home",
+       "also has headache",
+       "also has a headache",
+       "also have headache",
+       "wife also",
+       "husband also",
+       "children also"
+      ]
+     },
+     {
+      "text": "Better outside",
+      "keywords": ["better outside", "worse indoors"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["bukhari", "charcoal", "heater", "closed room"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "neurocysticercosis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fits, well between",
+      "keywords": [
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit"
+      ]
+     },
+     {
+      "text": "Pork or tapeworm",
+      "keywords": ["pork", "tapeworm", "pigs"]
+     }
+    ],
+    "fromM": 36
+   },
+   {
+    "id": "acute-mountain-sickness",
+    "tag": "Common at altitude",
+    "clues": [
+     {
+      "text": "Recent trip to high altitude",
+      "keywords": [
+       "altitude",
+       "trek",
+       "trekking",
+       "laya",
+       "lunana",
+       "gasa",
+       "merak",
+       "sakteng",
+       "chele la",
+       "mountain",
+       "high camp"
+      ]
+     },
+     {
+      "text": "Poor appetite, nausea, poor sleep or dizziness",
+      "keywords": ["appetite", "nausea", "insomnia", "poor sleep", "dizzy", "dizziness"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["high altitude", "altitude", "trek", "trekking", "dochula", "laya", "lunana"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "subarachnoid-haemorrhage",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sudden, worst ever",
+      "keywords": [
+       "sudden",
+       "suddenly",
+       "thunderclap",
+       "worst headache",
+       "worst ever",
+       "worst of my life",
+       "explosive",
+       "instant"
+      ]
+     },
+     {
+      "text": "Collapse, a fit or vomiting at the start",
+      "keywords": [
+       "collapse",
+       "collapsed",
+       "fainted",
+       "passed out",
+       "loss of consciousness",
+       "seizure",
+       "had a fit",
+       "fitting",
+       "convulsion"
+      ]
+     },
+     {
+      "text": "Neck pain or stiffness",
+      "keywords": ["neck pain", "neck stiffness", "stiff neck"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["worst ever", "worst headache", "thunderclap", "sudden severe"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "medication-overuse-headache",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Painkillers on most days",
+      "keywords": [
+       "painkiller",
+       "painkillers",
+       "analgesic",
+       "analgesics",
+       "codeine",
+       "saridon",
+       "combiflam",
+       "ergotamine",
+       "every day",
+       "most days",
+       "daily headache",
+       "paracetamol daily",
+       "daily paracetamol",
+       "ibuprofen daily",
+       "painkillers daily"
+      ]
+     }
+    ],
+    "fromM": 72,
+    "days": [
+     {"from": 28, "add": 0.8},
+     {"to": 14, "add": -0.8}
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "meningitis",
+    "ddx": "meningitis-encephalitis",
+    "text": "Meningitis: fever, stiff neck, drowsy, vomiting"
+   },
+   {
+    "id": "pressure",
+    "ddx": "space-occupying-lesion",
+    "text": "Brain tumour: on waking with vomiting, new squint, unsteady, getting worse"
+   },
+   {"id": "injury", "ddx": "head-injury", "text": "Head injury: ask in every child, and think of harm"},
+   {"id": "bp", "ddx": "glomerulonephritis", "text": "High blood pressure: puffy face, dark urine; measure it"},
+   {"id": "shunt", "ddx": "hydrocephalus", "text": "Blocked shunt: headache, vomiting or sleepy"},
+   {"id": "bleed", "ddx": "subarachnoid-haemorrhage", "text": "Bleeding in the brain: sudden and the worst ever"}
+  ],
+  "course": [
+   {"from": 0, "to": 6, "text": "most are part of a viral fever; look for meningitis and injury"},
+   {"from": 7, "to": 27, "text": "a week or more: sinusitis, migraine, eyesight, BP; look at the fundi"},
+   {
+    "from": 28,
+    "text": "over 4 weeks: well between attacks points to migraine or tension; steadily worse points to raised pressure"
+   }
+  ],
+  "do": [
+   {"text": "BP with a child's cuff, and temperature", "lead": true},
+   {"text": "Walk heel to toe, finger to nose, eye movements, pupils", "lead": true},
+   {"text": "Fundi: swollen discs mean referral today", "lead": true},
+   {"text": "Sight of each eye; head size under 3 years; weight and height"},
+   {"text": "A headache diary for 4 weeks when attacks come back"}
+  ],
+  "avoid": "Aspirin; codeine; painkillers on more than 2 days a week; a scan when everything is normal",
+  "approach": [
+   {
+    "title": "When to scan (STG)",
+    "points": [
+     "Anything abnormal on examination of the nerves, gait, eyes or fundi",
+     "Headache on waking or with vomiting, or getting steadily worse",
+     "Pain at the back of the head",
+     "Migraine without a family history",
+     "Under 5 years, or a clear change in school work or behaviour"
+    ],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "title": "Home care",
+    "points": [
+     "Water, regular meals, 9 to 11 hours of sleep, less screen time, back to school early.",
+     "Medicine at the start of the attack works best.",
+     "Come back at once with vomiting on waking, drowsiness, a fit, a squint or unsteady walking."
+    ],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: anaemia, low sugar from missed meals, enteric fever, leptospirosis, sleep apnoea from large adenoids, idiopathic intracranial hypertension, a brain abscess (ear infection or blue heart disease), lead, and absence of sleep.",
+  "moreWords": [
+   "holding head",
+   "holds his head",
+   "holds her head",
+   "head hurts",
+   "head injury",
+   "fell on head",
+   "hit head",
+   "large head",
+   "big head"
+  ],
+  "extraExam": [
+   "general",
+   "arms-bp",
+   "growth",
+   "head-scalp",
+   "eyes",
+   "fundi",
+   "cns",
+   "cranial",
+   "gait",
+   "neck-stiff",
+   "ears",
+   "nose-sinuses",
+   "mouth-ears",
+   "skin"
+  ]
+ },
+ "diarrhoea-vomiting": {
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "gastroenteritis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Others ill, or outside food",
+      "keywords": [
+       "others ill",
+       "family ill",
+       "siblings ill",
+       "outside food",
+       "picnic",
+       "school",
+       "friends ill",
+       "unsafe water",
+       "stream water"
+      ]
+     },
+     {
+      "text": "Fever or cramps",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cramps",
+       "abdominal pain",
+       "stomach pain"
+      ]
+     },
+     {
+      "text": "Bottle fed",
+      "keywords": ["bottle", "bottle fed", "formula"]
+     }
+    ],
+    "days": [
+     {"to": 6, "add": 0.3},
+     {"from": 14, "add": -1.2}
+    ],
+    "people": [
+     {"toM": 60, "add": 0.3}
+    ]
+   },
+   {
+    "id": "dysentery",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Blood or mucus in the stool",
+      "keywords": [
+       "blood in stool",
+       "blood in stools",
+       "blood in the stool",
+       "bloody stool",
+       "bloody stools",
+       "blood and mucus",
+       "mucus in stool"
+      ]
+     },
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Small and often, with straining",
+      "keywords": ["straining", "tenesmus", "small amounts", "frequent small"]
+     }
+    ],
+    "days": [
+     {"from": 14, "add": -0.8}
+    ]
+   },
+   {
+    "id": "amoebic-dysentery",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "No better on an antibiotic",
+      "keywords": ["no better", "not improving", "not improved", "cotrimoxazole", "ciprofloxacin", "antibiotic"]
+     },
+     {
+      "text": "Came on slowly, or comes back",
+      "keywords": ["slowly", "gradual", "comes back", "recurrent", "on and off"]
+     }
+    ],
+    "days": [
+     {"from": 7, "add": 0.5}
+    ]
+   },
+   {
+    "id": "cholera",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Stools like rice water",
+      "keywords": ["rice water", "rice watery", "rice water stool", "rice water stools", "large watery", "profuse"]
+     },
+     {
+      "text": "Dry within hours",
+      "keywords": ["leg cramps", "sunken eyes", "no urine", "not passing urine"]
+     },
+     {
+      "text": "Others ill, or an outbreak",
+      "keywords": ["outbreak", "others ill", "many ill", "india"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["rice water", "rice watery", "rice water stool", "rice water stools", "cholera"],
+      "add": 3
+     }
+    ],
+    "fromM": 24
+   },
+   {
+    "id": "giardiasis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Greasy, foul stools",
+      "keywords": ["greasy", "foul", "foul smelling", "floating", "pale stools", "bulky", "oily"]
+     },
+     {
+      "text": "Wind and bloating",
+      "keywords": ["bloating", "wind", "gas", "burping", "flatulence", "belching"]
+     },
+     {
+      "text": "Stream water, or a crèche",
+      "keywords": ["stream water", "unsafe water", "creche", "daycare", "tank water"]
+     }
+    ],
+    "fromM": 6,
+    "days": [
+     {"from": 7, "add": 0.9},
+     {"to": 3, "add": -0.4}
+    ]
+   },
+   {
+    "id": "worms",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Worms seen, barefoot, or an itchy bottom",
+      "keywords": ["worms", "worm", "barefoot", "itchy bottom", "anal itching", "itching anus"]
+     }
+    ],
+    "fromM": 12,
+    "days": [
+     {"from": 14, "add": 0.3}
+    ]
+   },
+   {
+    "id": "toddler-diarrhoea",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Well and growing",
+      "keywords": ["playing", "active", "gaining weight", "growing well", "thriving", "well child", "eating well"]
+     },
+     {
+      "text": "Bits of food in the stool",
+      "keywords": ["undigested", "undigested food", "food in stool", "vegetables in stool"]
+     },
+     {
+      "text": "Juice or sweet drinks",
+      "keywords": ["juice", "sweet drinks", "frooti", "soft drinks"]
+     }
+    ],
+    "fromM": 9,
+    "toM": 66,
+    "days": [
+     {"from": 14, "add": 1.4},
+     {"to": 7, "add": -1}
+    ]
+   },
+   {
+    "id": "lactose-intolerance",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "After milk",
+      "keywords": ["after milk", "with milk", "milk"]
+     },
+     {
+      "text": "After a bowel infection; frothy or sour stools",
+      "keywords": ["after gastroenteritis", "frothy", "sour", "sore bottom", "nappy rash", "bloating"]
+     }
+    ],
+    "days": [
+     {"from": 7, "add": 0.6},
+     {"to": 4, "add": -0.5}
+    ]
+   },
+   {
+    "id": "milk-allergy",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Cow's milk or formula, with streaks of blood",
+      "keywords": ["formula", "cow milk", "cows milk", "milk powder", "lactogen", "blood streaks", "streaks of blood"]
+     },
+     {
+      "text": "Eczema or wheeze",
+      "keywords": ["eczema", "wheeze", "atopy"]
+     }
+    ],
+    "toM": 36,
+    "days": [
+     {"from": 7, "add": 0.5}
+    ]
+   },
+   {
+    "id": "constipation",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Hard stools before, now leaking",
+      "keywords": [
+       "hard stool",
+       "hard stools",
+       "constipation",
+       "constipated",
+       "soiling",
+       "leaking",
+       "leaks",
+       "stains underwear",
+       "soils underwear"
+      ]
+     }
+    ],
+    "fromM": 12,
+    "said": [
+     {
+      "words": ["soiling", "hard stool", "hard stools", "constipation", "constipated", "stains underwear", "soils underwear"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "piles-fissure",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Bright red, with pain on passing stool",
+      "keywords": [
+       "bright red",
+       "fresh blood",
+       "pain on passing stool",
+       "painful defecation",
+       "cries on passing stool",
+       "on the paper"
+      ]
+     },
+     {
+      "text": "Hard stools",
+      "keywords": ["hard stool", "hard stools", "constipation", "constipated"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["hard stool", "hard stools", "pain on passing stool", "painful defecation", "cries on passing stool"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "medicine-gut-upset",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Antibiotic, iron or zinc",
+      "keywords": [
+       "antibiotic",
+       "antibiotics",
+       "amoxicillin",
+       "iron syrup",
+       "zinc",
+       "after medicine",
+       "after taking medicine",
+       "cotrimoxazole"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["after medicine", "after taking medicine", "after antibiotic", "after antibiotics"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "intussusception",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Screaming in bouts, pale between",
+      "keywords": [
+       "screaming",
+       "screams",
+       "bouts of crying",
+       "crying in bouts",
+       "crying on and off",
+       "cries on and off",
+       "drawing up legs",
+       "draws up legs",
+       "drawing up the legs",
+       "draws up the legs",
+       "pulls up legs",
+       "pulling up legs",
+       "knees drawn up",
+       "legs drawn up"
+      ]
+     },
+     {
+      "text": "Blood like red jelly",
+      "keywords": [
+       "red jelly",
+       "currant jelly",
+       "jelly stool",
+       "blood in stool",
+       "blood in stools",
+       "blood in the stool",
+       "bloody stool",
+       "bloody stools",
+       "blood and mucus",
+       "mucus in stool"
+      ]
+     },
+     {
+      "text": "Drowsy or limp",
+      "keywords": ["drowsy", "lethargic", "limp", "pale"]
+     }
+    ],
+    "people": [
+     {"fromM": 3, "toM": 24, "add": 0.7},
+     {"fromM": 72, "add": -0.6}
+    ],
+    "said": [
+     {
+      "words": [
+       "screaming",
+       "screams",
+       "bouts of crying",
+       "crying in bouts",
+       "crying on and off",
+       "cries on and off",
+       "drawing up legs",
+       "draws up legs",
+       "drawing up the legs",
+       "draws up the legs",
+       "pulls up legs",
+       "pulling up legs",
+       "knees drawn up",
+       "legs drawn up",
+       "red jelly",
+       "currant jelly",
+       "jelly stool"
+      ],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "appendicitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pain first, then vomiting",
+      "keywords": ["abdominal pain", "stomach pain", "belly pain", "pain first"]
+     },
+     {
+      "text": "Right lower side, or worse on walking",
+      "keywords": ["right lower", "rif", "right iliac", "right side", "worse on walking", "walks bent", "cannot jump"]
+     },
+     {
+      "text": "No appetite",
+      "keywords": ["no appetite", "not eating", "loss of appetite"]
+     }
+    ],
+    "fromM": 24,
+    "days": [
+     {"from": 7, "add": -0.6}
+    ]
+   },
+   {
+    "id": "volvulus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Green vomit",
+      "keywords": [
+       "green vomit",
+       "green vomiting",
+       "vomiting green",
+       "vomits green",
+       "vomited green",
+       "bilious",
+       "bile stained",
+       "bile in vomit",
+       "vomiting bile",
+       "vomited bile",
+       "greenish vomit",
+       "greenish vomiting"
+      ]
+     },
+     {
+      "text": "Severe pain or swollen belly",
+      "keywords": [
+       "abdominal distension",
+       "abdominal distention",
+       "distension of abdomen",
+       "distended abdomen",
+       "swollen abdomen",
+       "swollen belly",
+       "swollen tummy",
+       "swollen stomach",
+       "swelling of abdomen",
+       "swelling of the abdomen",
+       "bloated abdomen",
+       "abdomen distended",
+       "belly swollen",
+       "severe abdominal pain",
+       "severe pain"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "green vomit",
+       "green vomiting",
+       "vomiting green",
+       "vomits green",
+       "vomited green",
+       "bilious",
+       "bile stained",
+       "bile in vomit",
+       "vomiting bile",
+       "vomited bile",
+       "greenish vomit",
+       "greenish vomiting"
+      ],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "bowel-obstruction",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Green vomit",
+      "keywords": [
+       "green vomit",
+       "green vomiting",
+       "vomiting green",
+       "vomits green",
+       "vomited green",
+       "bilious",
+       "bile stained",
+       "bile in vomit",
+       "vomiting bile",
+       "vomited bile",
+       "greenish vomit",
+       "greenish vomiting"
+      ]
+     },
+     {
+      "text": "Swollen belly, no stool or wind",
+      "keywords": [
+       "abdominal distension",
+       "abdominal distention",
+       "distension of abdomen",
+       "distended abdomen",
+       "swollen abdomen",
+       "swollen belly",
+       "swollen tummy",
+       "swollen stomach",
+       "swelling of abdomen",
+       "swelling of the abdomen",
+       "bloated abdomen",
+       "abdomen distended",
+       "belly swollen",
+       "no stool",
+       "not passed stool",
+       "no flatus",
+       "not passing stool"
+      ]
+     },
+     {
+      "text": "Operation before, or a lump",
+      "keywords": [
+       "operation",
+       "surgery",
+       "scar",
+       "groin lump",
+       "lump in groin",
+       "lump in the groin",
+       "groin swelling",
+       "swelling in groin",
+       "swelling in the groin",
+       "swelling of groin",
+       "inguinal swelling",
+       "inguinal hernia",
+       "hernia"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "green vomit",
+       "green vomiting",
+       "vomiting green",
+       "vomits green",
+       "vomited green",
+       "bilious",
+       "bile stained",
+       "bile in vomit",
+       "vomiting bile",
+       "vomited bile",
+       "greenish vomit",
+       "greenish vomiting"
+      ],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "stuck-hernia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Lump in the groin",
+      "keywords": [
+       "groin lump",
+       "lump in groin",
+       "lump in the groin",
+       "groin swelling",
+       "swelling in groin",
+       "swelling in the groin",
+       "swelling of groin",
+       "inguinal swelling",
+       "inguinal hernia",
+       "hernia"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "groin lump",
+       "lump in groin",
+       "lump in the groin",
+       "groin swelling",
+       "swelling in groin",
+       "swelling in the groin",
+       "swelling of groin",
+       "inguinal swelling",
+       "inguinal hernia",
+       "hernia"
+      ],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "dka",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Thirst and much urine, or bed-wetting again",
+      "keywords": [
+       "polyuria",
+       "passing a lot of urine",
+       "drinking a lot",
+       "excessive thirst",
+       "very thirsty",
+       "thirst",
+       "bed wetting",
+       "diabetes",
+       "diabetic",
+       "fast breathing",
+       "deep breathing"
+      ]
+     },
+     {
+      "text": "Losing weight, tired",
+      "keywords": [
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing",
+       "tired",
+       "weak"
+      ]
+     },
+     {
+      "text": "Drowsy, or deep fast breathing",
+      "keywords": ["drowsy", "fast breathing", "deep breathing", "sighing"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "polyuria",
+       "passing a lot of urine",
+       "drinking a lot",
+       "excessive thirst",
+       "bed wetting",
+       "diabetes",
+       "diabetic",
+       "deep breathing"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Headache or stiff neck",
+      "keywords": ["headache", "stiff neck", "neck stiffness", "photophobia"]
+     },
+     {
+      "text": "Drowsy or fits",
+      "keywords": [
+       "drowsy",
+       "confused",
+       "confusion",
+       "sleepy",
+       "lethargic",
+       "unconscious",
+       "altered sensorium",
+       "not responding",
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["stiff neck", "neck stiffness", "photophobia"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "space-occupying-lesion",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "On waking, with headache",
+      "keywords": [
+       "worse in the morning",
+       "worse in morning",
+       "morning headache",
+       "early morning",
+       "on waking",
+       "wakes from sleep",
+       "wakes him from sleep",
+       "wakes her from sleep",
+       "wakes at night",
+       "woken from sleep",
+       "vomiting in the morning",
+       "morning vomiting",
+       "projectile",
+       "headache"
+      ]
+     },
+     {
+      "text": "Unsteady, or a new squint",
+      "keywords": [
+       "squint",
+       "new squint",
+       "double vision",
+       "crossed eyes",
+       "eyes crossed",
+       "head tilt",
+       "tilts head",
+       "blurred vision",
+       "vision loss",
+       "unsteady",
+       "unsteady gait",
+       "falls often",
+       "falling often",
+       "clumsy",
+       "cannot walk straight",
+       "staggering",
+       "weakness of one side",
+       "one sided weakness",
+       "weakness"
+      ]
+     }
+    ],
+    "days": [
+     {"from": 14, "add": 0.8},
+     {"to": 3, "add": -0.3}
+    ],
+    "said": [
+     {
+      "words": [
+       "squint",
+       "new squint",
+       "double vision",
+       "crossed eyes",
+       "eyes crossed",
+       "head tilt",
+       "tilts head",
+       "blurred vision",
+       "vision loss",
+       "unsteady",
+       "unsteady gait",
+       "staggering",
+       "morning vomiting",
+       "vomiting in the morning",
+       "worse in the morning"
+      ],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "head-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A blow or a fall",
+      "keywords": [
+       "fall",
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta"
+      ]
+     },
+     {
+      "text": "Drowsy or passed out",
+      "keywords": [
+       "drowsy",
+       "confused",
+       "confusion",
+       "sleepy",
+       "lethargic",
+       "unconscious",
+       "altered sensorium",
+       "not responding",
+       "passed out",
+       "loss of consciousness"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["head injury", "hit head", "fell on head", "fall", "fell"],
+      "add": 2.5
+     }
+    ]
+   },
+   {
+    "id": "uti",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Pain or smell of the urine",
+      "keywords": [
+       "dysuria",
+       "burning urine",
+       "smelly urine",
+       "cries on passing urine",
+       "frequent urination",
+       "pain on passing urine"
+      ]
+     }
+    ],
+    "people": [
+     {"toM": 24, "add": 0.3}
+    ],
+    "said": [
+     {
+      "words": ["dysuria", "burning urine", "smelly urine", "cries on passing urine", "pain on passing urine"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "ear-infection",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Ear pain, or a cold",
+      "keywords": ["ear pain", "earache", "ear discharge", "pulling ear", "runny nose"]
+     }
+    ],
+    "people": [
+     {"toM": 36, "add": 0.2}
+    ]
+   },
+   {
+    "id": "pneumonia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Cough or fast breathing",
+      "keywords": ["cough", "fast breathing", "difficulty breathing", "chest indrawing", "indrawing"]
+     }
+    ]
+   },
+   {
+    "id": "pertussis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Vomits after bouts of cough",
+      "keywords": [
+       "vomiting after cough",
+       "vomits after cough",
+       "vomiting after coughing",
+       "vomits after coughing",
+       "whoop",
+       "bouts of cough"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["vomiting after cough", "vomits after cough", "vomiting after coughing", "vomits after coughing", "whoop"],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "strep-pharyngitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Sore throat with fever",
+      "keywords": ["sore throat", "throat pain"]
+     }
+    ],
+    "fromM": 24
+   },
+   {
+    "id": "acute-hepatitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Yellow eyes or dark urine",
+      "keywords": ["jaundice", "yellow eyes", "yellow urine", "dark urine", "yellowish eyes"]
+     },
+     {
+      "text": "No appetite, tired",
+      "keywords": ["no appetite", "loss of appetite", "tired", "weak"]
+     }
+    ],
+    "fromM": 12,
+    "said": [
+     {
+      "words": ["jaundice", "yellow eyes", "yellowish eyes", "dark urine"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "poisoning",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Medicine, mushroom, plant, pesticide or kerosene",
+      "keywords": [
+       "poison",
+       "poisoning",
+       "pesticide",
+       "insecticide",
+       "kerosene",
+       "mushroom",
+       "mushrooms",
+       "tablets",
+       "ate medicine",
+       "drank",
+       "wild plant",
+       "wild honey",
+       "rat poison",
+       "ingestion"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "poison",
+       "poisoning",
+       "pesticide",
+       "insecticide",
+       "kerosene",
+       "mushroom",
+       "mushrooms",
+       "wild plant",
+       "wild honey",
+       "rat poison"
+      ],
+      "add": 3
+     }
+    ],
+    "people": [
+     {"fromM": 12, "toM": 60, "add": 0.3}
+    ]
+   },
+   {
+    "id": "swallowed-object",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Something swallowed",
+      "keywords": ["swallowed a", "swallowed coin", "coin", "battery", "magnet", "magnets", "foreign body"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["swallowed a", "swallowed coin", "coin", "battery", "button battery", "magnet", "magnets"],
+      "add": 2.5
+     }
+    ]
+   },
+   {
+    "id": "migraine",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Headache with it",
+      "keywords": ["headache", "head ache", "throbbing"]
+     },
+     {
+      "text": "Attacks, well between",
+      "keywords": ["attacks", "recurrent", "on and off", "similar episodes", "every month"]
+     }
+    ],
+    "fromM": 36,
+    "days": [
+     {"from": 14, "add": 0.3}
+    ]
+   },
+   {
+    "id": "cyclical-vomiting",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "The same attack, weeks apart",
+      "keywords": ["similar episodes", "every month", "again and again", "recurrent", "attacks", "episodes", "cyclical"]
+     },
+     {
+      "text": "Well between",
+      "keywords": ["well between", "normal between", "fine between"]
+     },
+     {
+      "text": "Migraine in the family",
+      "keywords": ["migraine", "mother has migraine"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": ["cyclical", "similar episodes", "every month", "well between"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "motion-sickness",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "In a car or bus",
+      "keywords": ["car", "bus", "travelling", "while travelling", "in vehicle", "journey"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": [
+       "in car",
+       "in bus",
+       "in the car",
+       "in the bus",
+       "while travelling",
+       "in vehicle",
+       "motion sickness",
+       "travel sickness",
+       "car sickness"
+      ],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "enteric-fever",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Fever for days",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Unsafe water or outside food",
+      "keywords": ["unsafe water", "outside food", "stream water"]
+     }
+    ],
+    "fromM": 12,
+    "days": [
+     {"from": 5, "to": 28, "add": 0.5},
+     {"to": 3, "add": -0.4}
+    ]
+   },
+   {
+    "id": "malaria",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever with shivering",
+      "keywords": ["chills", "rigors", "shivering"]
+     },
+     {
+      "text": "Southern district or India",
+      "keywords": ["samdrup jongkhar", "sarpang", "gelephu", "samtse", "phuentsholing", "india", "assam", "travel"]
+     }
+    ]
+   },
+   {
+    "id": "dengue",
+    "tag": "Seasonal",
+    "clues": [
+     {
+      "text": "Fever, then belly pain or bleeding",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Body ache or rash",
+      "keywords": ["body ache", "bodyache", "rash", "bleeding", "gum bleeding"]
+     }
+    ],
+    "fromM": 12
+   },
+   {
+    "id": "gastritis-ulcer",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Burning in the upper belly",
+      "keywords": ["burning", "epigastric", "epigastrium", "upper abdomen", "after spicy", "hunger pain"]
+     },
+     {
+      "text": "Black stool, blood vomited, or ibuprofen",
+      "keywords": ["black stool", "vomiting blood", "blood in vomit", "haematemesis", "ibuprofen", "painkillers"]
+     }
+    ],
+    "fromM": 36
+   },
+   {
+    "id": "hus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pale, little urine or puffy",
+      "keywords": [
+       "pale",
+       "pallor",
+       "little urine",
+       "less urine",
+       "no urine",
+       "not passing urine",
+       "puffy face",
+       "facial swelling"
+      ]
+     },
+     {
+      "text": "Bloody stools a week before",
+      "keywords": [
+       "blood in stool",
+       "blood in stools",
+       "blood in the stool",
+       "bloody stool",
+       "bloody stools",
+       "blood and mucus",
+       "mucus in stool",
+       "bloody diarrhoea",
+       "bloody diarrhea",
+       "dysentery"
+      ]
+     },
+     {
+      "text": "Bruises or red spots",
+      "keywords": ["bruises", "bruising", "red spots", "petechiae"]
+     }
+    ],
+    "days": [
+     {"from": 4, "to": 21, "add": 0.4}
+    ],
+    "said": [
+     {
+      "words": ["pale", "pallor", "bruises", "bruising", "puffy face"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "hsp",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Raised purple spots on the legs",
+      "keywords": ["purple spots", "purpura", "rash on legs", "rash on legs and buttocks", "rash on buttocks"]
+     },
+     {
+      "text": "Sore joints or belly pain",
+      "keywords": ["joint pain", "ankle pain", "knee pain", "abdominal pain", "stomach pain"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": ["purple spots", "purpura", "rash on legs", "rash on legs and buttocks"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "malabsorption",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pale bulky stools",
+      "keywords": ["bulky", "pale stools", "greasy", "foul"]
+     },
+     {
+      "text": "Not growing, swollen belly",
+      "keywords": [
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing",
+       "abdominal distension",
+       "abdominal distention",
+       "distension of abdomen",
+       "distended abdomen",
+       "swollen abdomen",
+       "swollen belly",
+       "swollen tummy",
+       "swollen stomach",
+       "swelling of abdomen",
+       "swelling of the abdomen",
+       "bloated abdomen",
+       "abdomen distended",
+       "belly swollen"
+      ]
+     },
+     {
+      "text": "After wheat, or chest infections as well",
+      "keywords": ["wheat", "repeated chest infection", "repeated pneumonia", "recurrent pneumonia"]
+     }
+    ],
+    "fromM": 6,
+    "days": [
+     {"from": 28, "add": 1.2},
+     {"to": 14, "add": -0.5}
+    ]
+   },
+   {
+    "id": "inflammatory-bowel-disease",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Blood for weeks",
+      "keywords": [
+       "blood in stool",
+       "blood in stools",
+       "blood in the stool",
+       "bloody stool",
+       "bloody stools",
+       "blood and mucus",
+       "mucus in stool"
+      ]
+     },
+     {
+      "text": "At night, or losing weight",
+      "keywords": [
+       "at night",
+       "night time",
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing"
+      ]
+     },
+     {
+      "text": "Joints, mouth ulcers or sores at the anus",
+      "keywords": ["joint pain", "mouth ulcers", "perianal", "anal fistula", "red eyes"]
+     }
+    ],
+    "fromM": 48,
+    "days": [
+     {"from": 28, "add": 1.6},
+     {"to": 14, "add": -0.4}
+    ]
+   },
+   {
+    "id": "hiv-diarrhoea",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "HIV in the child or mother",
+      "keywords": ["hiv", "art", "positive mother"]
+     },
+     {
+      "text": "Thrush, poor growth",
+      "keywords": [
+       "thrush",
+       "oral thrush",
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing"
+      ]
+     }
+    ],
+    "days": [
+     {"from": 14, "add": 0.5}
+    ],
+    "said": [
+     {
+      "words": ["hiv"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "abdominal-tb",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Losing weight, evening fever",
+      "keywords": [
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing",
+       "evening fever",
+       "night sweats"
+      ]
+     },
+     {
+      "text": "TB contact, or a swollen belly",
+      "keywords": [
+       "tb contact",
+       "contact with tb",
+       "father has tb",
+       "mother has tb",
+       "tb in family",
+       "abdominal distension",
+       "abdominal distention",
+       "distension of abdomen",
+       "distended abdomen",
+       "swollen abdomen",
+       "swollen belly",
+       "swollen tummy",
+       "swollen stomach",
+       "swelling of abdomen",
+       "swelling of the abdomen",
+       "bloated abdomen",
+       "abdomen distended",
+       "belly swollen"
+      ]
+     }
+    ],
+    "fromM": 12,
+    "days": [
+     {"from": 14, "add": 0.8},
+     {"to": 7, "add": -0.3}
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "dry",
+    "ddx": "gastroenteritis",
+    "text": "Severe dehydration: drowsy, sunken eyes, skin pinch over 2 seconds, cannot drink"
+   },
+   {"id": "green", "ddx": "volvulus", "text": "Blocked or twisted bowel: green vomit, swollen belly"},
+   {
+    "id": "intussusception",
+    "ddx": "intussusception",
+    "text": "Intussusception: 3 months to 2 years, screams in bouts, pale, blood like jelly"
+   },
+   {
+    "id": "appendix",
+    "ddx": "appendicitis",
+    "text": "Appendicitis: pain came first, will not jump; loose stools do not exclude it"
+   },
+   {
+    "id": "dka",
+    "ddx": "dka",
+    "text": "Diabetes: vomiting with thirst, much urine or deep breathing; check the sugar"
+   },
+   {
+    "id": "brain",
+    "ddx": "space-occupying-lesion",
+    "text": "Meningitis or raised pressure: vomiting without loose stools, headache, drowsy"
+   },
+   {"id": "hus", "ddx": "hus", "minDays": 3, "text": "HUS: pale with little urine a week after bloody stools"}
+  ],
+  "course": [
+   {"from": 0, "to": 13, "text": "most are viral: vomiting stops in 1 to 2 days, loose stools within 7"},
+   {
+    "from": 14,
+    "text": "14 days or more is persistent diarrhoea: weigh, stool test, HIV test, treat dehydration first; refer if dry or thin"
+   }
+  ],
+  "do": [
+   {
+    "text": "Look at the child, the eyes, the drinking and the skin pinch: no, some or severe dehydration",
+    "lead": true
+   },
+   {"text": "Weigh: fluids and zinc go by weight and age", "lead": true},
+   {
+    "text": "Vomiting without loose stools is not gastroenteritis until urine, sugar, ears, chest, neck and belly are clear",
+    "lead": true
+   },
+   {"text": "Undress: groins, testes, purple spots"},
+   {"text": "RBS when drowsy or breathing deeply"}
+  ],
+  "avoid": [
+   {"text": "Loperamide and other medicines that stop the stool"},
+   {"text": "Antibiotics for watery diarrhoea"},
+   {"text": "Juice, sweet drinks and starving the child"}
+  ],
+  "approach": [
+   {
+    "title": "How dry? (IMNCI)",
+    "points": [
+     "Two of these are severe: drowsy, sunken eyes, cannot drink, skin pinch over 2 seconds: plan C, drip now.",
+     "Two of these are some: restless, sunken eyes, drinks eagerly, slow skin pinch: plan B, ORS 75 mL/kg over 4 hours in the clinic.",
+     "Neither: plan A, more fluids and food at home, and zinc for 14 days."
+    ],
+    "sources": ["imnci2025", "stg2024"]
+   },
+   {
+    "title": "Blood in the stool",
+    "points": [
+     "With fever or an ill child: dysentery, treat for 3 days and look again after 3 days.",
+     "Under 2 years with screaming in bouts: intussusception, not dysentery.",
+     "Bright red on a hard stool: a split at the anus."
+    ],
+    "sources": ["imnci2025", "guide"]
+   },
+   {
+    "title": "Home care",
+    "points": [
+     "ORS by spoon or cup, one spoon every 1 to 2 minutes; after vomiting wait 10 minutes, then slower.",
+     "Go on with the breast and usual food, one more meal a day for 2 weeks.",
+     "Come back at once if the child cannot drink, gets worse, has a fever or passes blood; otherwise in 5 days if no better."
+    ],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "alsoConsider": "Also consider: rotavirus vaccine reaction, food allergy, kidney failure, an adrenal crisis (weak, dark skin folds), inborn errors in a small child who is ill on fasting, a Meckel pouch or polyp (much painless blood), pregnancy in an older girl, and vomiting brought on by the child or the carer.",
+  "moreWords": [
+   "loose motions",
+   "vomiting after food",
+   "vomiting after feeds",
+   "spits up",
+   "green vomit",
+   "vomiting green",
+   "not keeping anything down",
+   "vomits everything",
+   "blood in stool",
+   "soiling"
+  ],
+  "extraExam": [
+   "general",
+   "hydration",
+   "growth",
+   "abdomen",
+   "hernia-scars",
+   "rectal",
+   "mouth-ears",
+   "ears",
+   "chest",
+   "skin",
+   "neck-stiff",
+   "testes"
+  ],
+  "siteDdx": {
+   "loose": [
+    {"id": "gastroenteritis", "weight": 3.4},
+    {"id": "giardiasis", "weight": 1.4},
+    {"id": "medicine-gut-upset", "weight": 1.2},
+    {"id": "toddler-diarrhoea", "weight": 1.3},
+    {"id": "dysentery", "weight": 0.8},
+    {"id": "lactose-intolerance", "weight": 1.0},
+    {"id": "worms", "weight": 0.8},
+    {"id": "milk-allergy", "weight": 0.8},
+    {"id": "constipation", "weight": 0.8},
+    {"id": "uti", "weight": 0.7},
+    {"id": "ear-infection", "weight": 0.6},
+    {"id": "cholera", "weight": 0.8},
+    {"id": "appendicitis", "weight": 0.6},
+    {"id": "malabsorption", "weight": 0.6},
+    {"id": "inflammatory-bowel-disease", "weight": 0.5},
+    {"id": "amoebic-dysentery", "weight": 0.4},
+    {"id": "enteric-fever", "weight": 0.6},
+    {"id": "intussusception", "weight": 0.5},
+    {"id": "hiv-diarrhoea", "weight": 0.5},
+    {"id": "abdominal-tb", "weight": 0.4},
+    {"id": "malaria", "weight": 0.4},
+    {"id": "dengue", "weight": 0.4},
+    {"id": "poisoning", "weight": 0.3},
+    {"id": "hus", "weight": 0.3},
+    {"id": "pneumonia", "weight": 0.4}
+   ],
+   "vomit": [
+    {"id": "gastroenteritis", "weight": 2.4},
+    {"id": "uti", "weight": 1.6},
+    {"id": "appendicitis", "weight": 1.4},
+    {"id": "strep-pharyngitis", "weight": 1.1},
+    {"id": "meningitis-encephalitis", "weight": 1.2},
+    {"id": "dka", "weight": 1.3},
+    {"id": "intussusception", "weight": 1.2},
+    {"id": "volvulus", "weight": 1.1},
+    {"id": "bowel-obstruction", "weight": 1.0},
+    {"id": "space-occupying-lesion", "weight": 1.0},
+    {"id": "head-injury", "weight": 0.8},
+    {"id": "pertussis", "weight": 0.7},
+    {"id": "pneumonia", "weight": 0.9},
+    {"id": "ear-infection", "weight": 1.0},
+    {"id": "poisoning", "weight": 0.9},
+    {"id": "migraine", "weight": 0.8},
+    {"id": "cyclical-vomiting", "weight": 0.8},
+    {"id": "motion-sickness", "weight": 0.7},
+    {"id": "stuck-hernia", "weight": 0.9},
+    {"id": "acute-hepatitis", "weight": 0.8},
+    {"id": "gastritis-ulcer", "weight": 0.7},
+    {"id": "swallowed-object", "weight": 0.6},
+    {"id": "medicine-gut-upset", "weight": 0.7},
+    {"id": "milk-allergy", "weight": 0.5},
+    {"id": "constipation", "weight": 0.6},
+    {"id": "dengue", "weight": 0.5},
+    {"id": "malaria", "weight": 0.5},
+    {"id": "enteric-fever", "weight": 0.4}
+   ],
+   "both": [
+    {"id": "gastroenteritis", "weight": 3.8},
+    {"id": "dysentery", "weight": 0.8},
+    {"id": "uti", "weight": 0.9},
+    {"id": "appendicitis", "weight": 0.9},
+    {"id": "intussusception", "weight": 0.8},
+    {"id": "cholera", "weight": 0.8},
+    {"id": "dka", "weight": 0.7},
+    {"id": "meningitis-encephalitis", "weight": 0.7},
+    {"id": "poisoning", "weight": 0.7},
+    {"id": "medicine-gut-upset", "weight": 0.8},
+    {"id": "milk-allergy", "weight": 0.7},
+    {"id": "ear-infection", "weight": 0.6},
+    {"id": "volvulus", "weight": 0.6},
+    {"id": "strep-pharyngitis", "weight": 0.4},
+    {"id": "pneumonia", "weight": 0.5},
+    {"id": "malaria", "weight": 0.5},
+    {"id": "dengue", "weight": 0.5},
+    {"id": "enteric-fever", "weight": 0.5},
+    {"id": "giardiasis", "weight": 0.5},
+    {"id": "acute-hepatitis", "weight": 0.4},
+    {"id": "bowel-obstruction", "weight": 0.4},
+    {"id": "hus", "weight": 0.3}
+   ],
+   "loose-blood": [
+    {"id": "dysentery", "weight": 3.4},
+    {"id": "intussusception", "weight": 1.6},
+    {"id": "amoebic-dysentery", "weight": 1.3},
+    {"id": "milk-allergy", "weight": 1.2},
+    {"id": "gastroenteritis", "weight": 1.2},
+    {"id": "inflammatory-bowel-disease", "weight": 1.0},
+    {"id": "hus", "weight": 1.3},
+    {"id": "hsp", "weight": 0.7},
+    {"id": "piles-fissure", "weight": 0.6},
+    {"id": "medicine-gut-upset", "weight": 0.4},
+    {"id": "worms", "weight": 0.4},
+    {"id": "abdominal-tb", "weight": 0.3},
+    {"id": "volvulus", "weight": 0.4}
+   ],
+   "blood": [
+    {"id": "piles-fissure", "weight": 2.6},
+    {"id": "dysentery", "weight": 1.8},
+    {"id": "intussusception", "weight": 1.7},
+    {"id": "milk-allergy", "weight": 1.2},
+    {"id": "constipation", "weight": 1.0},
+    {"id": "inflammatory-bowel-disease", "weight": 0.9},
+    {"id": "hsp", "weight": 0.8},
+    {"id": "amoebic-dysentery", "weight": 0.6},
+    {"id": "hus", "weight": 0.6},
+    {"id": "worms", "weight": 0.4},
+    {"id": "gastritis-ulcer", "weight": 0.5},
+    {"id": "volvulus", "weight": 0.5}
+   ]
+  }
  }
 });

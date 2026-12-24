@@ -6,7 +6,7 @@ OPD_DATA.add("infantDdx", {
    "Sucking and gaining well? No fever, green vomit or blood?",
    "How are the parents coping? Never shake a baby."
   ],
-  "weights": {"abdominal-pain": 2.4},
+  "weights": {"abdominal-pain": 2.4, "headache": 0.8},
   "page": "infant-colic"
  },
  "newborn-sepsis": {
@@ -199,7 +199,14 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"abdominal-pain": 2.2, "fever": 4.5, "cough": 2.8, "sore-throat": 2.4}
+  "weights": {
+   "abdominal-pain": 2.2,
+   "fever": 4.5,
+   "cough": 2.8,
+   "sore-throat": 2.4,
+   "headache": 2.5,
+   "diarrhoea-vomiting": 2.4
+  }
  },
  "volvulus": {
   "signs": [
@@ -335,7 +342,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"abdominal-pain": 1.8},
+  "weights": {"abdominal-pain": 1.8, "diarrhoea-vomiting": 1.3},
   "page": "acute-abdomen-child"
  },
  "newborn-obstruction": {
@@ -470,7 +477,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.4}
+  "weights": {"abdominal-pain": 1.4, "diarrhoea-vomiting": 0.8}
  },
  "nec": {
   "page": "nec-child",
@@ -610,7 +617,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"abdominal-pain": 1, "fever": 0.4}
+  "weights": {"abdominal-pain": 1, "fever": 0.4, "diarrhoea-vomiting": 0.7}
  },
  "pyloric-stenosis": {
   "page": "pyloric-stenosis",
@@ -703,7 +710,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "short": "Pyloric stenosis",
-  "weights": {"abdominal-pain": 1.6}
+  "weights": {"abdominal-pain": 1.6, "diarrhoea-vomiting": 1.1}
  },
  "infant-reflux": {
   "page": "infant-reflux",
@@ -726,7 +733,7 @@ OPD_DATA.add("infantDdx", {
   "sources": ["guide"],
   "noFirstLineVerdict": "No medicine. Check the position at the breast, smaller feeds more often if bottle-fed, hold upright after feeds, sleep on the back. No acid medicine for spitting up alone.",
   "short": "Reflux or overfeeding",
-  "weights": {"abdominal-pain": 1.7, "cough": 0.8}
+  "weights": {"abdominal-pain": 1.7, "cough": 0.8, "diarrhoea-vomiting": 1.6}
  },
  "hirschsprung": {
   "page": "hirschsprung-child",
@@ -845,7 +852,7 @@ OPD_DATA.add("infantDdx", {
   ],
   "noFirstLineVerdict": "No feeds if blown up; drip, stomach tube, and refer for washouts and a biopsy.",
   "short": "Hirschsprung disease",
-  "weights": {"abdominal-pain": 0.9}
+  "weights": {"abdominal-pain": 0.9, "diarrhoea-vomiting": 0.5}
  },
  "stuck-hernia": {
   "signs": [
@@ -932,7 +939,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["who-pocket2013"]
    }
   ],
-  "weights": {"abdominal-pain": 1.6},
+  "weights": {"abdominal-pain": 1.6, "diarrhoea-vomiting": 0.6},
   "page": "inguinal-hernia-child"
  },
  "testicular-torsion": {
@@ -1038,7 +1045,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "At this age a urine infection is treated as sepsis: injections, and refer.",
-  "weights": {"abdominal-pain": 1, "fever": 2},
+  "weights": {"abdominal-pain": 1, "fever": 2, "diarrhoea-vomiting": 0.8},
   "page": "uti-child"
  },
  "milk-allergy": {
@@ -1047,7 +1054,7 @@ OPD_DATA.add("infantDdx", {
    "Formula, or the mother takes much milk?",
    "Eczema?"
   ],
-  "weights": {"abdominal-pain": 0.9},
+  "weights": {"abdominal-pain": 0.9, "diarrhoea-vomiting": 1.0},
   "page": "cows-milk-allergy"
  },
  "injury-abuse": {
@@ -1085,7 +1092,7 @@ OPD_DATA.add("infantDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Admit and keep safe. Call the senior doctor and the child protection contact.",
-  "weights": {"abdominal-pain": 0.8}
+  "weights": {"abdominal-pain": 0.8, "headache": 1.3}
  },
  "meningitis-encephalitis": {
   "name": "Meningitis",
@@ -1214,7 +1221,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide", "imnci2025"]
    }
   ],
-  "weights": {"fever": 2.2},
+  "weights": {"fever": 2.2, "headache": 2.5, "diarrhoea-vomiting": 0.7},
   "page": "meningitis-child"
  },
  "newborn-local-infection": {
@@ -1891,5 +1898,160 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "weights": {"sore-throat": 0.5}
+ },
+ "hydrocephalus": {
+  "name": "Hydrocephalus",
+  "short": "Hydrocephalus",
+  "ask": [
+   "Head growing fast? Clothes over the head tight?",
+   "Eyes that look down, vomiting, sleepy?",
+   "Born early, bleeding in the brain, meningitis, or a lump on the back?"
+  ],
+  "tests": [],
+  "act": {
+   "text": "Bulging soft spot or a fast-growing head: with fever or poor feeding treat as meningitis now; without, refer today for a scan of the head",
+   "words": [
+    "large head",
+    "big head",
+    "head getting bigger",
+    "head growing",
+    "enlarging head",
+    "increasing head size",
+    "bulging fontanelle",
+    "bulging fontanel",
+    "bulging soft spot",
+    "swollen soft spot",
+    "sunset eyes",
+    "eyes looking down"
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer today: a scan through the soft spot, then the neurosurgeon.",
+  "weights": {"headache": 1.2},
+  "page": "hydrocephalus-child"
+ },
+ "gastroenteritis": {
+  "ask": [
+   "More watery than usual, many times a day?",
+   "Breast, formula or bottle? Water used?",
+   "Feeds as usual? Passes urine 6 times a day?",
+   "Blood in the stool? Refer."
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Feeding poorly or drowsy", "against": ""}
+  ],
+  "exam": ["general", "hydration", "fontanelle", "abdomen", "growth"],
+  "look": [
+   {"sys": "abdomen", "text": "Eyes, skin pinch, soft spot, weight against the last one"}
+  ],
+  "act": {
+   "text": "Loose stools in a baby under 2 months with sunken eyes, slow skin pinch, blood, or poor feeding: fluids now, and refer today with ORS on the way",
+   "words": [
+    "blood in stool",
+    "blood in stools",
+    "blood in the stool",
+    "bloody stool",
+    "bloody stools",
+    "blood and mucus",
+    "mucus in stool",
+    "not feeding",
+    "poor feeding",
+    "feeding poorly",
+    "not sucking",
+    "stopped feeding",
+    "stopped sucking",
+    "refusing feeds",
+    "refusing to feed",
+    "refuses to feed",
+    "refusal of feeds",
+    "not feeding well",
+    "feeds less",
+    "reduced feeding",
+    "not taking feeds",
+    "not breastfeeding",
+    "sucks poorly",
+    "refuses to suck",
+    "refusing to suck",
+    "not sucking well",
+    "does not suck",
+    "sunken eyes",
+    "not passing urine",
+    "no urine",
+    "lethargic",
+    "drowsy"
+   ]
+  },
+  "avoid": "Zinc at this age, water, stopping the breast, and any medicine to stop the stool",
+  "sources": ["imnci2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ORAL REHYDRATION SALT (ORS)",
+    "formulation": "Oral rehydration salts powder for dilution in 1L: containing (Glucose: 75 mEq; Sodium: 75 mEq or mmol/L; Chloride: 65 mEq or mmol/L; Potassium: 20 mEq or mmol/L; Citrate: 10 mmol/; osmolarity: 245 mOsm/L; Glucose: 13.5 g/L; Sodium chloride: 2.6 g/L; Potassium chloride: 1.5 g/L; Trisodium citrate dihydrate: 2.9 g/L) sachet",
+    "classes": ["ors"],
+    "role": "first-line",
+    "dose": {
+     "text": "Breastfeed more often and longer; then small sips of ORS after each loose stool, 50 to 100 mL",
+     "calc": {
+      "ageBands": [
+       {"from": 2, "to": 24, "text": "50 to 100 mL each time"},
+       {"from": 24, "text": "100 to 200 mL each time"}
+      ]
+     }
+    },
+    "note": "By cup and spoon.",
+    "link": "#/drug/ors",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Severe dehydration: 30 mL/kg IV in 30 minutes, then 70 mL/kg in 2½ hours. Under 1 year: 30 mL/kg in 1 hour, then 70 mL/kg in 5 hours (plan C)",
+     "calc": {
+      "parts": [
+       {"say": "first", "mgPerKg": 30, "maxMg": 1500, "roundTo": 10},
+       {"say": "then", "mgPerKg": 70, "maxMg": 3500, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Repeat the first part once if the radial pulse is still very weak. Look again every 1 to 2 hours, and give ORS as soon as the child can drink. Not this fast in severe malnutrition.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "who-pocket2013"]
+   }
+  ],
+  "weights": {"diarrhoea-vomiting": 1.6},
+  "page": "ge-child"
+ },
+ "normal-stools": {
+  "page": "breastfeeding",
+  "name": "Normal breast-milk stools",
+  "short": "Normal stools",
+  "ask": [
+   "Only the breast, yellow seedy stools after most feeds, from the first weeks?",
+   "Feeds well, gains weight, passes urine 6 or more times a day?"
+  ],
+  "tests": [],
+  "exam": ["general", "growth", "hydration", "abdomen"],
+  "finds": [
+   ["gaining", 3]
+  ],
+  "look": [
+   {"sys": "general", "text": "Bright, moist mouth, weight going up"}
+  ],
+  "often": "the examination and the weight are normal",
+  "avoid": "ORS, zinc and stopping the breast",
+  "sources": ["guide"],
+  "noFirstLineVerdict": "Explain: up to 10 loose yellow stools a day are normal on breast milk. Weigh again in 1 week.",
+  "weights": {"diarrhoea-vomiting": 1.4}
  }
 });

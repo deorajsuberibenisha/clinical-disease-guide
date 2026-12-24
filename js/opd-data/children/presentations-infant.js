@@ -1614,5 +1614,862 @@ OPD_DATA.add("infantPresentations", {
    "cannot open mouth"
   ],
   "extraExam": ["general", "mouth-ears", "growth", "hydration", "skin", "fontanelle", "motor", "abd-look"]
+ },
+ "headache": {
+  "title": "Irritable, or a bulging or large head",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, or stopped",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     },
+     {
+      "text": "Fever, or cold to touch",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "cold body"
+      ]
+     },
+     {
+      "text": "Drowsy, floppy, moves less",
+      "keywords": ["drowsy", "floppy", "lethargic", "less active", "moves less", "sleepy"]
+     }
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Irritable, high-pitched cry",
+      "keywords": ["irritable", "irritability", "high pitched cry", "shrill cry", "cries when handled", "inconsolable"]
+     },
+     {
+      "text": "Fits or staring",
+      "keywords": [
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit",
+       "staring",
+       "jerking"
+      ]
+     },
+     {
+      "text": "Bulging soft spot",
+      "keywords": ["bulging fontanelle", "bulging fontanel", "bulging soft spot", "swollen soft spot", "stiff neck"]
+     },
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hydrocephalus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Large or fast-growing head",
+      "keywords": [
+       "large head",
+       "big head",
+       "head getting bigger",
+       "head growing",
+       "enlarging head",
+       "increasing head size",
+       "bulging fontanelle",
+       "bulging fontanel",
+       "bulging soft spot",
+       "swollen soft spot",
+       "sunset eyes",
+       "eyes looking down"
+      ]
+     },
+     {
+      "text": "Eyes look down, or vomiting",
+      "keywords": ["sunset eyes", "eyes looking down", "vomiting", "vomited", "vomits", "vomit"]
+     },
+     {
+      "text": "Born early, or a lump on the back",
+      "keywords": ["preterm", "premature", "born early", "spina bifida", "lump on back", "swelling on back"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "large head",
+       "big head",
+       "head getting bigger",
+       "head growing",
+       "enlarging head",
+       "increasing head size",
+       "sunset eyes"
+      ],
+      "add": 2.5
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall, or a bruise",
+      "keywords": [
+       "fall",
+       "fell",
+       "dropped",
+       "bruise",
+       "bruises",
+       "bruising",
+       "shaken",
+       "injury",
+       "swelling of head",
+       "scalp swelling",
+       "swelling on head"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["fall", "fell", "dropped", "bruise", "bruises", "shaken"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "infant-colic",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Evening crying, well between",
+      "keywords": ["in the evening", "every evening", "evening crying", "well between"]
+     },
+     {
+      "text": "Feeds and gains well",
+      "keywords": ["feeding well", "feeds well", "gaining weight", "gains well", "sucking well"]
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "meningitis",
+    "ddx": "meningitis-encephalitis",
+    "text": "Meningitis: irritable, high-pitched cry, fits, bulging soft spot; the neck is often soft"
+   },
+   {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, moves less"},
+   {"id": "head", "ddx": "hydrocephalus", "text": "Hydrocephalus: head size crossing the lines, eyes look down"},
+   {"id": "injury", "ddx": "injury-abuse", "text": "Shaking or a fall: any bruise at this age"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "text": "a baby cannot tell of a headache: a cry that is new, high or will not stop is a danger sign until explained"
+   }
+  ],
+  "do": [
+   {"text": "Feel the soft spot with the baby held up and calm", "lead": true},
+   {"text": "Head size on the chart, against the size at birth", "lead": true},
+   {"text": "Temperature, breaths for a full minute, RBS", "lead": true},
+   {"text": "Undress fully: bruises, spine, navel, skin"}
+  ],
+  "avoid": "Colic drops, gripe water and sedatives",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "Bulging soft spot with fever, poor feeding or fits: treat as meningitis, first injections now, then refer.",
+     "Bulging while crying is normal: feel again when calm.",
+     "A soft swelling of the scalp from birth that is well and pink usually goes by itself; pale, spreading or growing: refer today."
+    ],
+    "sources": ["imnci2025", "guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: swelling under the scalp from birth, low sugar or calcium, withdrawal from the mother's medicines, a broken bone from birth, vitamin K not given (bleeding in the brain), and hunger.",
+  "moreWords": [
+   "irritable",
+   "irritability",
+   "irritable baby",
+   "large head",
+   "big head",
+   "bulging fontanelle",
+   "bulging fontanel",
+   "bulging soft spot",
+   "head swelling",
+   "swelling of head",
+   "swelling on head",
+   "scalp swelling",
+   "high pitched cry",
+   "shrill cry",
+   "fell on head",
+   "head injury"
+  ],
+  "extraExam": ["general", "growth", "fontanelle", "head-scalp", "cns", "motor", "neck-stiff", "eyes", "skin", "resp-look"]
+ },
+ "diarrhoea-vomiting": {
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, or stopped",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     },
+     {
+      "text": "Fever, or cold to touch",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "cold body"
+      ]
+     },
+     {
+      "text": "Drowsy, floppy, moves less",
+      "keywords": ["drowsy", "floppy", "lethargic", "less active", "moves less", "sleepy"]
+     }
+    ]
+   },
+   {
+    "id": "volvulus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Green vomit",
+      "keywords": [
+       "green vomit",
+       "green vomiting",
+       "vomiting green",
+       "vomits green",
+       "vomited green",
+       "bilious",
+       "bile stained",
+       "bile in vomit",
+       "vomiting bile",
+       "vomited bile",
+       "greenish vomit",
+       "greenish vomiting"
+      ]
+     },
+     {
+      "text": "Blood in the stool",
+      "keywords": [
+       "blood in stool",
+       "blood in stools",
+       "blood in the stool",
+       "bloody stool",
+       "bloody stools",
+       "blood and mucus",
+       "mucus in stool"
+      ]
+     },
+     {
+      "text": "Swollen belly",
+      "keywords": [
+       "abdominal distension",
+       "abdominal distention",
+       "distension of abdomen",
+       "distended abdomen",
+       "swollen abdomen",
+       "swollen belly",
+       "swollen tummy",
+       "swollen stomach",
+       "swelling of abdomen",
+       "swelling of the abdomen",
+       "bloated abdomen",
+       "abdomen distended",
+       "belly swollen"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "green vomit",
+       "green vomiting",
+       "vomiting green",
+       "vomits green",
+       "vomited green",
+       "bilious",
+       "bile stained",
+       "bile in vomit",
+       "vomiting bile",
+       "vomited bile",
+       "greenish vomit",
+       "greenish vomiting"
+      ],
+      "add": 2.5
+     }
+    ],
+    "people": [
+     {"toM": 1, "add": 0.3}
+    ]
+   },
+   {
+    "id": "infant-reflux",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Milk comes up after feeds, no effort",
+      "keywords": [
+       "spitting up",
+       "spits up",
+       "spit up",
+       "regurgitation",
+       "regurgitates",
+       "posseting",
+       "milk comes up",
+       "brings up milk",
+       "vomits milk",
+       "vomiting milk",
+       "vomiting after feeds",
+       "vomits after feeds",
+       "after feeds"
+      ]
+     },
+     {
+      "text": "Gains well",
+      "keywords": ["gaining weight", "gaining well", "feeding well", "feeds well", "active"]
+     }
+    ]
+   },
+   {
+    "id": "pyloric-stenosis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Forceful after every feed",
+      "keywords": [
+       "projectile",
+       "projectile vomiting",
+       "forceful vomiting",
+       "vomits forcefully",
+       "vomits after every feed",
+       "vomiting after every feed"
+      ]
+     },
+     {
+      "text": "Hungry again at once",
+      "keywords": ["hungry after vomiting", "hungry again", "always hungry", "feeds again"]
+     },
+     {
+      "text": "Losing weight, little stool",
+      "keywords": [
+       "weight loss",
+       "losing weight",
+       "lost weight",
+       "not gaining weight",
+       "poor weight gain",
+       "failure to thrive",
+       "not growing",
+       "little stool",
+       "constipation"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "projectile",
+       "projectile vomiting",
+       "forceful vomiting",
+       "vomits forcefully",
+       "vomits after every feed",
+       "vomiting after every feed"
+      ],
+      "add": 1.8
+     }
+    ],
+    "people": [
+     {"fromM": 0.4, "toM": 2, "add": 0.3}
+    ]
+   },
+   {
+    "id": "gastroenteritis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Watery, many times a day",
+      "keywords": ["watery", "watery stool", "watery stools", "many times", "more than usual"]
+     },
+     {
+      "text": "Bottle or formula",
+      "keywords": ["bottle", "bottle fed", "formula", "formula feed"]
+     },
+     {
+      "text": "Others ill",
+      "keywords": ["others ill", "siblings ill", "family ill"]
+     }
+    ]
+   },
+   {
+    "id": "normal-stools",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Only the breast, yellow seedy stools",
+      "keywords": [
+       "breastfed",
+       "breast fed",
+       "breastfeeding",
+       "breast milk",
+       "exclusive",
+       "exclusively breastfed",
+       "yellow stool",
+       "yellow stools",
+       "seedy"
+      ]
+     },
+     {
+      "text": "Feeds and gains well",
+      "keywords": ["feeding well", "feeds well", "gaining weight", "gaining well", "sucking well", "active"]
+     }
+    ]
+   },
+   {
+    "id": "milk-allergy",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Formula or cow's milk",
+      "keywords": ["formula", "formula feed", "bottle fed", "cow milk", "cows milk", "milk powder", "lactogen"]
+     },
+     {
+      "text": "Streaks of blood, eczema",
+      "keywords": ["blood streaks", "streaks of blood", "blood streaked", "eczema", "mucus"]
+     }
+    ]
+   },
+   {
+    "id": "newborn-obstruction",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "No stool, or a late first stool",
+      "keywords": [
+       "no meconium",
+       "not passed meconium",
+       "no stool",
+       "not passed stool",
+       "no stool since birth",
+       "delayed meconium"
+      ]
+     },
+     {
+      "text": "Swollen belly",
+      "keywords": [
+       "abdominal distension",
+       "abdominal distention",
+       "distension of abdomen",
+       "distended abdomen",
+       "swollen abdomen",
+       "swollen belly",
+       "swollen tummy",
+       "swollen stomach",
+       "swelling of abdomen",
+       "swelling of the abdomen",
+       "bloated abdomen",
+       "abdomen distended",
+       "belly swollen"
+      ]
+     },
+     {
+      "text": "Green vomit",
+      "keywords": [
+       "green vomit",
+       "green vomiting",
+       "vomiting green",
+       "vomits green",
+       "vomited green",
+       "bilious",
+       "bile stained",
+       "bile in vomit",
+       "vomiting bile",
+       "vomited bile",
+       "greenish vomit",
+       "greenish vomiting"
+      ]
+     }
+    ],
+    "people": [
+     {"toM": 0, "add": 0.6}
+    ]
+   },
+   {
+    "id": "nec",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Born early or small",
+      "keywords": ["preterm", "premature", "born early", "low birth weight", "lbw"]
+     },
+     {
+      "text": "Swollen belly",
+      "keywords": [
+       "abdominal distension",
+       "abdominal distention",
+       "distension of abdomen",
+       "distended abdomen",
+       "swollen abdomen",
+       "swollen belly",
+       "swollen tummy",
+       "swollen stomach",
+       "swelling of abdomen",
+       "swelling of the abdomen",
+       "bloated abdomen",
+       "abdomen distended",
+       "belly swollen"
+      ]
+     },
+     {
+      "text": "Blood in the stool",
+      "keywords": [
+       "blood in stool",
+       "blood in stools",
+       "blood in the stool",
+       "bloody stool",
+       "bloody stools",
+       "blood and mucus",
+       "mucus in stool"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["preterm", "premature", "born early", "low birth weight", "lbw"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Irritable, high-pitched cry, or fits",
+      "keywords": [
+       "irritable",
+       "high pitched cry",
+       "shrill cry",
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit"
+      ]
+     },
+     {
+      "text": "Bulging soft spot",
+      "keywords": ["bulging fontanelle", "bulging fontanel", "bulging soft spot"]
+     }
+    ]
+   },
+   {
+    "id": "uti",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Yellow for long, or a weak stream",
+      "keywords": ["jaundice", "jaundiced", "yellow eyes", "weak stream", "dribbling"]
+     }
+    ]
+   },
+   {
+    "id": "stuck-hernia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Lump in the groin",
+      "keywords": [
+       "groin lump",
+       "lump in groin",
+       "lump in the groin",
+       "groin swelling",
+       "swelling in groin",
+       "swelling in the groin",
+       "swelling of groin",
+       "inguinal swelling",
+       "inguinal hernia",
+       "hernia"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "groin lump",
+       "lump in groin",
+       "lump in the groin",
+       "groin swelling",
+       "swelling in groin",
+       "swelling in the groin",
+       "swelling of groin",
+       "inguinal swelling",
+       "inguinal hernia",
+       "hernia"
+      ],
+      "add": 2.5
+     }
+    ]
+   },
+   {
+    "id": "hirschsprung",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Late first stool",
+      "keywords": ["delayed meconium", "passed meconium late", "not passed meconium"]
+     },
+     {
+      "text": "Constipated from birth, then foul loose stools",
+      "keywords": ["constipation", "constipated", "constipation since birth", "foul", "explosive"]
+     },
+     {
+      "text": "Swollen belly",
+      "keywords": [
+       "abdominal distension",
+       "abdominal distention",
+       "distension of abdomen",
+       "distended abdomen",
+       "swollen abdomen",
+       "swollen belly",
+       "swollen tummy",
+       "swollen stomach",
+       "swelling of abdomen",
+       "swelling of the abdomen",
+       "bloated abdomen",
+       "abdomen distended",
+       "belly swollen"
+      ]
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "sepsis",
+    "ddx": "newborn-sepsis",
+    "text": "Serious infection: vomiting or loose stools can be the first sign"
+   },
+   {"id": "volvulus", "ddx": "volvulus", "text": "Twisted bowel: green vomit, even once"},
+   {
+    "id": "pyloric",
+    "ddx": "pyloric-stenosis",
+    "text": "Pyloric stenosis: 2 to 8 weeks, forceful after every feed, hungry"
+   },
+   {"id": "nec", "ddx": "nec", "text": "NEC: born early, swollen belly, blood in the stool"},
+   {"id": "hernia", "ddx": "stuck-hernia", "text": "Stuck hernia: a groin lump that does not go back"}
+  ],
+  "course": [
+   {"from": 0, "text": "a small baby dries out within hours; weigh against the last weight"}
+  ],
+  "do": [
+   {"text": "Colour of the vomit: green goes to the surgeon today", "lead": true},
+   {"text": "Eyes, skin pinch, soft spot, weight", "lead": true},
+   {"text": "Watch a feed, and what comes up", "lead": true},
+   {"text": "Undress: groins, anus, belly, navel"},
+   {"text": "RBS if feeding poorly or drowsy"}
+  ],
+  "avoid": [
+   {"text": "Ondansetron, loperamide, zinc and antibiotics by mouth at this age"},
+   {"text": "Water, sugar water and stopping the breast"}
+  ],
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "Any one IMNCI danger sign means first injections and referral today: feeding poorly, fits, 60 breaths a minute or more, severe indrawing, 37.5 °C or above, below 35.5 °C, or moving only when touched.",
+     "Loose yellow seedy stools in a breastfed baby who gains weight are normal.",
+     "Blood in the stool: refer, whatever the baby looks like."
+    ],
+    "sources": ["imnci2025", "guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: bleeding because vitamin K was not given, swallowed blood from birth or cracked nipples, an adrenal crisis (2 weeks old, dry, a large clitoris or dark scrotum), inborn errors, heart failure, and overfeeding.",
+  "moreWords": [
+   "spitting up",
+   "spits up",
+   "brings up milk",
+   "vomiting milk",
+   "green vomit",
+   "loose motions",
+   "passing stool many times"
+  ],
+  "extraExam": [
+   "general",
+   "growth",
+   "hydration",
+   "fontanelle",
+   "abd-look",
+   "abdomen",
+   "hernia-scars",
+   "rectal",
+   "skin",
+   "resp-look"
+  ],
+  "siteDdx": {
+   "loose": [
+    {"id": "gastroenteritis", "weight": 2.4},
+    {"id": "normal-stools", "weight": 2.2},
+    {"id": "newborn-sepsis", "weight": 2.1},
+    {"id": "milk-allergy", "weight": 1.2},
+    {"id": "uti", "weight": 0.7},
+    {"id": "hirschsprung", "weight": 0.5},
+    {"id": "nec", "weight": 0.5},
+    {"id": "meningitis-encephalitis", "weight": 0.4}
+   ],
+   "vomit": [
+    {"id": "infant-reflux", "weight": 2.3},
+    {"id": "newborn-sepsis", "weight": 2.2},
+    {"id": "volvulus", "weight": 1.7},
+    {"id": "pyloric-stenosis", "weight": 1.6},
+    {"id": "newborn-obstruction", "weight": 1.2},
+    {"id": "gastroenteritis", "weight": 0.9},
+    {"id": "milk-allergy", "weight": 0.9},
+    {"id": "uti", "weight": 0.9},
+    {"id": "meningitis-encephalitis", "weight": 0.9},
+    {"id": "stuck-hernia", "weight": 0.8},
+    {"id": "nec", "weight": 0.6},
+    {"id": "hirschsprung", "weight": 0.5}
+   ],
+   "both": [
+    {"id": "newborn-sepsis", "weight": 2.5},
+    {"id": "gastroenteritis", "weight": 2.4},
+    {"id": "milk-allergy", "weight": 1.0},
+    {"id": "volvulus", "weight": 1.0},
+    {"id": "uti", "weight": 0.8},
+    {"id": "nec", "weight": 0.8},
+    {"id": "meningitis-encephalitis", "weight": 0.6},
+    {"id": "infant-reflux", "weight": 0.6},
+    {"id": "hirschsprung", "weight": 0.5}
+   ],
+   "loose-blood": [
+    {"id": "newborn-sepsis", "weight": 2.4},
+    {"id": "milk-allergy", "weight": 1.8},
+    {"id": "nec", "weight": 1.5},
+    {"id": "volvulus", "weight": 1.4},
+    {"id": "gastroenteritis", "weight": 1.4},
+    {"id": "hirschsprung", "weight": 0.5}
+   ],
+   "blood": [
+    {"id": "milk-allergy", "weight": 2.0},
+    {"id": "volvulus", "weight": 1.8},
+    {"id": "newborn-sepsis", "weight": 1.8},
+    {"id": "nec", "weight": 1.6},
+    {"id": "gastroenteritis", "weight": 0.7},
+    {"id": "hirschsprung", "weight": 0.5}
+   ]
+  }
  }
 });

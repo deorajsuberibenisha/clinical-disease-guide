@@ -29,37 +29,47 @@ OPD_DATA.add("childDdx", {
   ],
   "exam": ["hydration", "abdomen", "fontanelle"],
   "act": {
-   "text": "Severe dehydration: IV fluids now (see Treatment), check the RBS, look again every 15 to 30 minutes",
-   "words": [
-    "severe dehydration",
-    "severely dehydrated",
-    "sunken eyes",
-    "eyes sunken",
-    "skin pinch slow",
-    "slow skin pinch",
-    "skin pinch goes back slowly",
-    "no urine",
-    "not passed urine",
-    "not passing urine",
-    "anuria",
-    "cold extremities",
-    "cold hands",
-    "cold peripheries",
-    "weak pulse",
-    "thready pulse",
-    "feeble pulse",
-    "lethargic",
-    "unable to drink",
-    "cannot drink",
-    "not able to drink",
-    "in shock",
-    "hypotension",
-    "hypotensive",
-    "low bp"
-   ],
-   "only": {
-    "complaints": ["diarrhoea-vomiting"]
-   }
+   "text": "Dry child. Drowsy, cannot drink, or a skin pinch over 2 seconds is severe: drip now (plan C). Sunken eyes, restless or drinks eagerly is some: ORS in the clinic over 4 hours (plan B)",
+   "words": [],
+   "all": [
+    [
+     "loose stool",
+     "loose stools",
+     "loose motion",
+     "loose motions",
+     "diarrhoea",
+     "diarrhea",
+     "watery stool",
+     "watery stools",
+     "vomiting",
+     "vomited",
+     "vomits",
+     "vomit"
+    ],
+    [
+     "sunken eyes",
+     "drinks eagerly",
+     "very thirsty",
+     "not passing urine",
+     "no urine",
+     "less urine",
+     "little urine",
+     "cannot drink",
+     "unable to drink",
+     "not able to drink",
+     "not drinking",
+     "no tears",
+     "dry mouth",
+     "lethargic",
+     "drowsy",
+     "unconscious",
+     "cold hands",
+     "cold hands and feet",
+     "skin pinch",
+     "dehydrated",
+     "dehydration"
+    ]
+   ]
   },
   "avoid": "Loperamide, and antibiotics for watery stools",
   "treatment": [
@@ -192,7 +202,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 3, "fever": 1.8},
+  "weights": {"abdominal-pain": 3, "fever": 1.8, "diarrhoea-vomiting": 3.4},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "dysentery": {
@@ -307,7 +317,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.4, "fever": 0.8},
+  "weights": {"abdominal-pain": 1.4, "fever": 0.8, "diarrhoea-vomiting": 0.8},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "amoebic-dysentery": {
@@ -357,7 +367,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"abdominal-pain": 0.6},
+  "weights": {"abdominal-pain": 0.6, "diarrhoea-vomiting": 0.4},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "constipation": {
@@ -436,7 +446,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 2.6},
+  "weights": {"abdominal-pain": 2.6, "diarrhoea-vomiting": 0.6},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "functional-pain": {
@@ -568,7 +578,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"abdominal-pain": 2.2, "cough": 0.2},
+  "weights": {"abdominal-pain": 2.2, "cough": 0.2, "diarrhoea-vomiting": 0.5},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "appendicitis": {
@@ -741,7 +751,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 2.5, "fever": 0.6}
+  "weights": {"abdominal-pain": 2.5, "fever": 0.6, "diarrhoea-vomiting": 0.9}
  },
  "intussusception": {
   "page": "intuss-child",
@@ -939,7 +949,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "short": "Intussusception",
-  "weights": {"abdominal-pain": 1.5}
+  "weights": {"abdominal-pain": 1.5, "diarrhoea-vomiting": 0.8}
  },
  "volvulus": {
   "page": "acute-abdomen-child",
@@ -1130,7 +1140,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025", "guide"]
    }
   ],
-  "weights": {"abdominal-pain": 1.1}
+  "weights": {"abdominal-pain": 1.1, "diarrhoea-vomiting": 0.7}
  },
  "bowel-obstruction": {
   "page": "acute-abdomen-child",
@@ -1287,7 +1297,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.2}
+  "weights": {"abdominal-pain": 1.2, "diarrhoea-vomiting": 0.5}
  },
  "peritonitis": {
   "page": "acute-abdomen-child",
@@ -1578,7 +1588,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "short": "Stuck groin hernia",
-  "weights": {"abdominal-pain": 1.1}
+  "weights": {"abdominal-pain": 1.1, "diarrhoea-vomiting": 0.5}
  },
  "hsp": {
   "page": "hsp-child",
@@ -1668,7 +1678,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["stg2024", "guide"]
    }
   ],
-  "weights": {"abdominal-pain": 1.2},
+  "weights": {"abdominal-pain": 1.2, "diarrhoea-vomiting": 0.3},
   "sources": ["guide"]
  },
  "strep-pharyngitis": {
@@ -1712,7 +1722,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.5, "fever": 1.8, "sore-throat": 2.1},
+  "weights": {"abdominal-pain": 1.5, "fever": 1.8, "sore-throat": 2.1, "headache": 0.6, "diarrhoea-vomiting": 0.5},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "pneumonia": {
@@ -1823,7 +1833,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.5, "fever": 2.3, "cough": 2.3}
+  "weights": {"abdominal-pain": 1.5, "fever": 2.3, "cough": 2.3, "diarrhoea-vomiting": 0.5}
  },
  "dka": {
   "page": "dka-child",
@@ -1902,7 +1912,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"abdominal-pain": 1.1}
+  "weights": {"abdominal-pain": 1.1, "diarrhoea-vomiting": 0.8}
  },
  "enteric-fever": {
   "page": "enteric-child",
@@ -1973,7 +1983,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.2, "fever": 1.7},
+  "weights": {"abdominal-pain": 1.2, "fever": 1.7, "diarrhoea-vomiting": 0.5},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "acute-hepatitis": {
@@ -2001,7 +2011,7 @@ OPD_DATA.add("childDdx", {
   "avoid": "Paracetamol above the dose, and herbal medicines",
   "noFirstLineVerdict": "No medicine cures it. Fluids, food as wanted, rest; keep from school until 7 days after the yellow began (STG 2024). Refer if drowsy, bleeding or vomiting everything.",
   "short": "Viral hepatitis",
-  "weights": {"abdominal-pain": 1.2, "fever": 0.7},
+  "weights": {"abdominal-pain": 1.2, "fever": 0.7, "diarrhoea-vomiting": 0.5},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "gastritis-ulcer": {
@@ -2068,7 +2078,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.1}
+  "weights": {"abdominal-pain": 1.1, "diarrhoea-vomiting": 0.4}
  },
  "pancreatitis": {
   "page": "pancreatitis-adult",
@@ -2228,7 +2238,7 @@ OPD_DATA.add("childDdx", {
   ],
   "sources": ["tb2024", "guide"],
   "noFirstLineVerdict": "TB medicines come through the national TB programme. Refer for tests, and trace the adult who has it.",
-  "weights": {"abdominal-pain": 0.8}
+  "weights": {"abdominal-pain": 0.8, "diarrhoea-vomiting": 0.3}
  },
  "uti": {
   "page": "uti-child",
@@ -2328,7 +2338,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 1.9, "fever": 2}
+  "weights": {"abdominal-pain": 1.9, "fever": 2, "diarrhoea-vomiting": 0.9}
  },
  "pyelonephritis": {
   "page": "uti-child",
@@ -4760,7 +4770,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Airway, breathing and sugar first. Ring the hospital with the name on the packet. No forced vomiting.",
-  "weights": {"abdominal-pain": 0.7}
+  "weights": {"abdominal-pain": 0.7, "diarrhoea-vomiting": 0.6}
  },
  "krait-bite": {
   "page": "snakebite-adult",
@@ -5561,7 +5571,7 @@ OPD_DATA.add("childDdx", {
   "treatment": [],
   "noFirstLineVerdict": "No medicine. A coin in the stomach usually passes: watch the stools, X-ray again if not seen. A battery, magnets, or something sharp or stuck in the gullet: refer now.",
   "short": "Swallowed object",
-  "weights": {"abdominal-pain": 0.8, "sore-throat": 0.4}
+  "weights": {"abdominal-pain": 0.8, "sore-throat": 0.4, "diarrhoea-vomiting": 0.3}
  },
  "abdominal-tumour": {
   "page": "childhood-solid-tumours",
@@ -5829,7 +5839,7 @@ OPD_DATA.add("childDdx", {
   "often": "look for eczema, and at the stool",
   "noFirstLineVerdict": "No medicine. Take all cow's milk out for 2 to 4 weeks (out of the mother's food if breastfed, who then needs calcium), and see if it settles. Breastfeeding goes on.",
   "short": "Cow's milk allergy",
-  "weights": {"abdominal-pain": 0.4}
+  "weights": {"abdominal-pain": 0.4, "diarrhoea-vomiting": 0.7}
  },
  "viral-uri-bronchitis": {
   "page": "urti-child",
@@ -5873,7 +5883,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 3, "cough": 3.2}
+  "weights": {"fever": 3, "cough": 3.2, "headache": 2.3}
  },
  "ear-infection": {
   "page": "otitis-child",
@@ -5980,7 +5990,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide", "neml2025"]
    }
   ],
-  "weights": {"fever": 2, "sore-throat": 0.5}
+  "weights": {"fever": 2, "sore-throat": 0.5, "headache": 0.5, "diarrhoea-vomiting": 0.6}
  },
  "viral-rash": {
   "page": "roseola-fifth-disease",
@@ -6490,7 +6500,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["stg2024", "guide"]
    }
   ],
-  "weights": {"fever": 1.8}
+  "weights": {"fever": 1.8, "headache": 0.5, "diarrhoea-vomiting": 0.4}
  },
  "scrub-typhus": {
   "page": "scrub-child",
@@ -6627,7 +6637,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 1.9}
+  "weights": {"fever": 1.9, "headache": 0.5}
  },
  "malaria": {
   "page": "malaria-child",
@@ -6834,7 +6844,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"fever": 1.6}
+  "weights": {"fever": 1.6, "headache": 0.4, "diarrhoea-vomiting": 0.4}
  },
  "leptospirosis": {
   "page": "leptospirosis",
@@ -7121,7 +7131,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 1.8}
+  "weights": {"fever": 1.8, "headache": 1.8, "diarrhoea-vomiting": 0.7}
  },
  "sepsis": {
   "page": "sepsis-child",
@@ -8985,7 +8995,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"cough": 1.1}
+  "weights": {"cough": 1.1, "diarrhoea-vomiting": 0.4}
  },
  "wet-cough": {
   "page": "chronic-wet-cough-child",
@@ -9155,7 +9165,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"cough": 0.9}
+  "weights": {"cough": 0.9, "headache": 1}
  },
  "heart-failure": {
   "page": "hf-child",
@@ -9908,5 +9918,1248 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "weights": {"sore-throat": 0.4}
+ },
+ "tension-type-headache": {
+  "page": "headache-child",
+  "ask": [
+   "A tight band, both sides, and the child goes on playing?",
+   "School, exams, sleep, screens, missed meals, water?",
+   "Trouble at home, bullying, or worry?",
+   "How many school days missed?"
+  ],
+  "exam": ["general", "arms-bp", "head-scalp", "cns", "fundi"],
+  "look": [
+   {"sys": "cns", "text": "Everything normal: gait, eyes, fundi, BP"}
+  ],
+  "often": "the examination is normal",
+  "avoid": "Painkillers on more than 2 days a week; a scan when all is normal",
+  "sources": ["stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   }
+  ],
+  "weights": {"headache": 2.4}
+ },
+ "migraine": {
+  "page": "headache-child",
+  "name": "Migraine",
+  "short": "Migraine",
+  "ask": [
+   "Attacks of 2 hours or more, pale, vomiting, wants a dark room, better after sleep?",
+   "In children it is often in front and on both sides.",
+   "A parent with migraine? None in the family: the STG asks for a scan.",
+   "Belly pain or travel sickness as well?"
+  ],
+  "exam": ["general", "arms-bp", "cns", "eyes", "fundi"],
+  "look": [
+   {"sys": "cns", "text": "Normal between attacks; look at the fundi and the gait"}
+  ],
+  "often": "the examination is normal between attacks",
+  "avoid": "Aspirin; painkillers on more than 2 days a week",
+  "sources": ["stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "first-line",
+    "dose": {
+     "text": "10 mg/kg by mouth at the very start of the attack, after food; up to 3 times a day",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "ONDANSETRON",
+    "formulation": "Ondansetron 2mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "0.15 mg/kg by mouth once, for vomiting",
+     "calc": {"mgPerKg": 0.15, "maxMg": 4, "per": "dose", "roundTo": 0.5}
+    },
+    "note": "Then a dark quiet room, and sleep.",
+    "link": "#/drug/ondansetron",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 6},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PROPRANOLOL",
+    "formulation": "Propranolol 40mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "Preventer: 10 to 20 mg by mouth 3 times daily (a quarter to half a tablet)", "calc": null},
+    "note": "For attacks that are frequent or keep the child from school. Not in asthma. Look again at 6 weeks.",
+    "link": "#/drug/propranolol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"headache": 2.2, "diarrhoea-vomiting": 0.4}
+ },
+ "eyesight": {
+  "page": "refractive-error",
+  "name": "Eyesight needs glasses",
+  "short": "Eyesight",
+  "ask": [
+   "Comes with reading or screens, late in the day?",
+   "Sits near the board or the television, screws up the eyes?",
+   "Last eye check? Glasses lost or broken?"
+  ],
+  "tests": [],
+  "exam": ["eyes", "fundi", "cns"],
+  "finds": [
+   ["acuity", 2]
+  ],
+  "look": [
+   {"sys": "eyes", "text": "Test each eye alone with a chart at 6 m"}
+  ],
+  "signs": ["cannot see the board", "cannot see board", "spectacles", "glasses"],
+  "sources": ["guide"],
+  "noFirstLineVerdict": "Test the sight of each eye, then send to the eye clinic for glasses.",
+  "weights": {"headache": 1.2}
+ },
+ "space-occupying-lesion": {
+  "page": "brain-tumours-child",
+  "name": "Brain tumour, or raised pressure in the head",
+  "short": "Raised pressure in the head",
+  "ask": [
+   "Worse on waking, with vomiting, getting worse over weeks?",
+   "Unsteady, falls, new squint, head held to one side?",
+   "School work or behaviour changed? Not growing, or drinks a lot?",
+   "Under 5 years: headache itself is a warning."
+  ],
+  "tests": [
+   {
+    "test": "ct-head",
+    "supports": "Mass, or large ventricles; MRI is better for the back of the head",
+    "against": ""
+   }
+  ],
+  "exam": ["general", "growth", "cns", "cranial", "gait", "fundi", "fontanelle"],
+  "finds": [
+   ["papilloedema", 3],
+   ["sixth", 3],
+   ["unsteady", 3],
+   ["past-point", 3],
+   ["hemiparesis", 3],
+   ["neck-tilt", 2],
+   ["heel-toe", 2],
+   ["head-large", 2],
+   ["fields", 2],
+   ["gcs-low", 2],
+   ["no-gain", 1]
+  ],
+  "look": [
+   {"sys": "cns", "text": "Walk heel to toe, finger to nose, eye movements, fundi, head size"}
+  ],
+  "act": {
+   "text": "Headache with vomiting on waking, a new squint, unsteady walking or drowsiness: raised pressure in the head. Refer today for a scan; no lumbar puncture first",
+   "words": [
+    "squint",
+    "new squint",
+    "double vision",
+    "crossed eyes",
+    "eyes crossed",
+    "head tilt",
+    "tilts head",
+    "blurred vision",
+    "vision loss",
+    "unsteady",
+    "unsteady gait",
+    "staggering",
+    "cannot walk straight",
+    "weakness of one side",
+    "one sided weakness"
+   ],
+   "all": [
+    ["headache", "head ache", "head pain"],
+    [
+     "worse in the morning",
+     "worse in morning",
+     "morning headache",
+     "early morning",
+     "on waking",
+     "wakes from sleep",
+     "wakes him from sleep",
+     "wakes her from sleep",
+     "wakes at night",
+     "woken from sleep",
+     "vomiting in the morning",
+     "morning vomiting",
+     "projectile",
+     "drowsy"
+    ]
+   ]
+  },
+  "avoid": "A lumbar puncture before the scan; sedatives",
+  "sources": ["guide", "stg2024"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer today for a scan. If drowsy: head up 30°, oxygen, and lower the pressure on the hospital's advice.",
+  "weights": {"headache": 1, "diarrhoea-vomiting": 0.5}
+ },
+ "hydrocephalus": {
+  "page": "hydrocephalus-child",
+  "name": "Water on the brain, or a blocked shunt (hydrocephalus)",
+  "short": "Hydrocephalus or shunt",
+  "ask": [
+   "Has a shunt? Last operation?",
+   "Headache, vomiting, sleepy, or fever since then?",
+   "Head growing too fast? Compare with the card.",
+   "Meningitis, or born early, before?"
+  ],
+  "tests": [
+   {"test": "ct-head", "supports": "Large ventricles; compare with an old scan", "against": ""}
+  ],
+  "exam": ["general", "growth", "fontanelle", "cranial", "cns", "fundi"],
+  "finds": [
+   ["head-large", 3],
+   ["font-tense", 3],
+   ["papilloedema", 2],
+   ["sixth", 2],
+   ["gcs-low", 2]
+  ],
+  "look": [
+   {"sys": "cns", "text": "Head size on the chart, soft spot, eyes that look down, shunt under the skin"}
+  ],
+  "act": {
+   "text": "A child with a shunt and headache, vomiting, fever or drowsiness: blocked or infected shunt until shown otherwise. Refer now",
+   "words": ["shunt", "vp shunt"]
+  },
+  "avoid": "A needle into the shunt or the back outside the hospital",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "SODIUM CHLORIDE (HYPERTONIC SOLUTION)",
+    "formulation": "Sodium chloride 3% (hypertonic) solution for injection (100mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Raised pressure in the head: 3 to 5 mL/kg IV over 10 to 20 minutes; the sum is for 3",
+     "calc": {"mgPerKg": 3, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "Head up 30°, head straight. While the referral is arranged.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "MANNITOL",
+    "formulation": "Mannitol 20% solution (350mL) bottle",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Raised pressure in the head: 0.5 g/kg IV over 30 minutes",
+     "calc": {"mgPerKg": 0.5, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "g", "perMl": 0.2}
+    },
+    "note": "Where 3% saline is not at hand. Not in shock or with no urine. 20% holds 0.2 g in each mL.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Refer now to the neurosurgeon at the national hospital.",
+  "weights": {"headache": 0.5}
+ },
+ "head-injury": {
+  "page": "headinjury-child",
+  "name": "Head injury",
+  "short": "Head injury",
+  "ask": [
+   "When, how high, on to what? Passed out, and for how long?",
+   "Vomited how many times? A fit? Sleepy, or not himself?",
+   "Does the story fit the injury and the age?",
+   "Clear fluid or blood from the nose or ear?"
+  ],
+  "tests": [
+   {
+    "test": "ct-head",
+    "supports": "GCS below 15, signs of a skull fracture, or getting worse",
+    "against": "Not needed when alert, no vomiting, no blackout and a small fall"
+   }
+  ],
+  "exam": ["general", "head-scalp", "cns", "cranial", "ears", "fontanelle"],
+  "finds": [
+   ["gcs-low", 3],
+   ["battle", 3],
+   ["raccoon", 3],
+   ["dent", 3],
+   ["wound-head", 2],
+   ["pupil-one", 3],
+   ["hemiparesis", 2],
+   ["font-bulge", 2],
+   ["injuries-odd", 3]
+  ],
+  "look": [
+   {
+    "sys": "cns",
+    "text": "GCS, pupils, scalp, behind the ears; a soft swelling at the side of the head in a baby"
+   }
+  ],
+  "act": {
+   "text": "After a blow to the head: drowsy, vomiting again and again, a fit, or blood or clear fluid from the ear or nose. Airway, oxygen, neck still, and refer now for a scan",
+   "words": [],
+   "all": [
+    [
+     "fall",
+     "fell",
+     "fallen",
+     "head injury",
+     "hit head",
+     "hit his head",
+     "hit her head",
+     "injury",
+     "accident",
+     "knocked",
+     "struck",
+     "rta"
+    ],
+    [
+     "drowsy",
+     "confused",
+     "confusion",
+     "sleepy",
+     "lethargic",
+     "unconscious",
+     "altered sensorium",
+     "not responding",
+     "fits",
+     "fit",
+     "fitting",
+     "convulsion",
+     "convulsions",
+     "seizure",
+     "seizures",
+     "had a fit",
+     "jerking of limbs",
+     "jerking movements",
+     "febrile convulsion",
+     "febrile seizure",
+     "febrile fit",
+     "vomiting",
+     "vomited",
+     "passed out",
+     "loss of consciousness",
+     "blackout",
+     "bleeding from ear",
+     "bleeding from nose",
+     "clear fluid"
+    ]
+   ]
+  },
+  "avoid": "Sending home without someone to watch; ibuprofen on the first day",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"headache": 0.8, "diarrhoea-vomiting": 0.5}
+ },
+ "glomerulonephritis": {
+  "page": "agn-child",
+  "name": "Kidney inflammation, or high blood pressure",
+  "short": "Nephritis or high BP",
+  "ask": [
+   "Puffy face in the morning, dark or little urine?",
+   "Sore throat or skin sores 1 to 3 weeks before? Scabies?",
+   "Fits, blurred sight or drowsiness: the pressure is too high for the brain."
+  ],
+  "finds": [
+   ["puffy", 3],
+   ["oedema", 2],
+   ["urine-dark", 3],
+   ["raised", 2],
+   ["crackles-bases", 1],
+   ["papilloedema", 1]
+  ],
+  "exam": ["general", "arms-bp", "face", "jvp-legs", "chest", "fundi", "skin"],
+  "look": [
+   {"sys": "cvs", "text": "BP with a child's cuff in every child with a headache; puffy face, sores on the skin"}
+  ],
+  "tests": [
+   {"test": "urine-re", "supports": "Blood, protein, casts", "against": "Normal urine makes it unlikely"},
+   {"test": "rft", "supports": "", "against": ""},
+   {"test": "cbc", "supports": "", "against": ""}
+  ],
+  "act": {
+   "text": "High BP with headache, blurred sight, fits or drowsiness: the brain is at risk. Lower the BP slowly through a vein, stop fits, refer now",
+   "words": [],
+   "all": [
+    [
+     "swelling of face",
+     "facial swelling",
+     "puffy face",
+     "face swelling",
+     "swollen face",
+     "puffy eyes",
+     "dark urine",
+     "cola urine",
+     "cola coloured urine",
+     "red urine",
+     "little urine",
+     "less urine",
+     "hypertension",
+     "high bp"
+    ],
+    [
+     "drowsy",
+     "confused",
+     "confusion",
+     "sleepy",
+     "lethargic",
+     "unconscious",
+     "altered sensorium",
+     "not responding",
+     "fits",
+     "fit",
+     "fitting",
+     "convulsion",
+     "convulsions",
+     "seizure",
+     "seizures",
+     "had a fit",
+     "jerking of limbs",
+     "jerking movements",
+     "febrile convulsion",
+     "febrile seizure",
+     "febrile fit",
+     "blurred vision",
+     "vision loss",
+     "vomiting"
+    ]
+   ]
+  },
+  "avoid": "Ibuprofen, and extra salt or fluids",
+  "sources": ["stg2024", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "FUROSEMIDE",
+    "formulation": "Furosemide 40mg tablet",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "1 to 2 mg/kg by mouth once or twice daily; the sum is for 1",
+     "calc": {"mgPerKg": 1, "maxMg": 40, "per": "dose", "roundTo": 5}
+    },
+    "note": "For swelling and high BP, with less salt and water.",
+    "link": "#/drug/furosemide",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "HYDRALAZINE",
+    "formulation": "Hydralazine 20mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Very high BP with headache, fits or drowsiness: 0.15 mg/kg IV slowly; again after 4 to 6 hours if needed",
+     "calc": {"mgPerKg": 0.15, "maxMg": 10, "per": "dose", "roundTo": 0.5}
+    },
+    "note": "Bring the BP down by no more than a quarter in the first 8 hours.",
+    "link": "#/drug/hydralazine_iv",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "AMOXICILLIN",
+    "formulation": "Amoxicillin 125mg/5mL syrup (100mL) Suspension",
+    "classes": ["penicillin"],
+    "role": "alternative",
+    "dose": {
+     "text": "50 mg/kg by mouth once daily for 10 days",
+     "calc": {"mgPerKg": 50, "maxMg": 1000, "per": "day", "roundTo": 50, "perMl": 25}
+    },
+    "note": "The STG gives 15 mg/kg 3 times a day. Bigger children can take the 250 mg capsules or a 1 g tablet.",
+    "link": "#/drug/amoxicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "stg2024"]
+   }
+  ],
+  "weights": {"headache": 0.7}
+ },
+ "medication-overuse-headache": {
+  "page": "medication-overuse-headache",
+  "ask": ["Paracetamol or ibuprofen on how many days a month? 10 to 15 or more?", "Who gives it?"],
+  "exam": ["general", "arms-bp", "cns", "fundi"],
+  "often": "the examination is normal",
+  "sources": ["guide"],
+  "noFirstLineVerdict": "Stop the daily painkiller; explain that it gets worse for some days first. See again in 2 weeks.",
+  "weights": {"headache": 0.4}
+ },
+ "carbon-monoxide": {
+  "page": "carbon-monoxide",
+  "ask": [
+   "Bukhari, charcoal or a gas heater in a closed room?",
+   "Others ill in the same room, or pets?",
+   "Better outside?"
+  ],
+  "act": {
+   "text": "Fresh air and 100% oxygen now; check the others at home",
+   "words": ["carbon monoxide", "charcoal", "brazier", "generator", "others at home", "whole family", "others also"],
+   "all": [
+    ["bukhari", "heater", "stove"],
+    [
+     "headache",
+     "head ache",
+     "ha",
+     "ceph",
+     "pain head",
+     "migraine",
+     "head",
+     "closed room",
+     "dizzy",
+     "drowsy",
+     "confused",
+     "vomiting"
+    ]
+   ]
+  },
+  "first": [],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Out of the room, high-flow oxygen by mask, and talk to the hospital. A normal SpO₂ does not exclude it.",
+  "weights": {"headache": 0.5}
+ },
+ "acute-mountain-sickness": {
+  "page": "altitude-adult",
+  "ask": [
+   "Went above 2,500 m in the last days?",
+   "A small child only fusses, stops eating, vomits and sleeps badly.",
+   "Unsteady, drowsy or breathless at rest? Go down now."
+  ],
+  "act": {
+   "text": "No further ascent; descend now if unsteady, confused or breathless at rest",
+   "words": ["altitude", "trek", "trekking", "laya", "lunana", "high camp"],
+   "settled": ["lives at", "lives in", "living at", "living in", "resident of", "highlander", "yak herder"]
+  },
+  "avoid": "Going higher with symptoms",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "weights": {"headache": 0.3}
+ },
+ "subarachnoid-haemorrhage": {
+  "page": "sah-adult",
+  "ask": [
+   "Sudden and the worst ever?",
+   "Passed out, a fit or vomiting at the start?",
+   "Haemophilia, or low platelets?"
+  ],
+  "act": {
+   "text": "Sudden severe headache: refer now for a CT head, within 6 hours if possible",
+   "words": [
+    "thunderclap",
+    "worst headache",
+    "worst ever",
+    "worst of my life",
+    "worst of life",
+    "sudden severe",
+    "severe sudden",
+    "sudden and severe",
+    "severe and sudden",
+    "suddenly severe",
+    "sudden onset severe",
+    "sudden headache",
+    "sudden onset headache",
+    "sudden onset of headache",
+    "headache of sudden onset",
+    "headache sudden"
+   ]
+  },
+  "avoid": "Ibuprofen and aspirin",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Refer now for a scan, with someone who can manage the airway.",
+  "weights": {"headache": 0.3}
+ },
+ "neurocysticercosis": {
+  "page": "neurocysticercosis",
+  "name": "Pork tapeworm in the brain (neurocysticercosis)",
+  "short": "Neurocysticercosis",
+  "ask": [
+   "Fits, one-sided or in one limb, in a child who is well between?",
+   "Pork raised or eaten at home? Someone passing tapeworm pieces?"
+  ],
+  "tests": [
+   {"test": "ct-head", "supports": "Small ring or calcified spots", "against": ""}
+  ],
+  "exam": ["general", "cns", "fundi", "skin"],
+  "finds": [
+   ["papilloedema", 1]
+  ],
+  "look": [
+   {"sys": "cns", "text": "Usually normal between fits"}
+  ],
+  "often": "the examination is normal between fits",
+  "avoid": "Albendazole before a scan and an eye check: it can bring on fits",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer for a scan and treatment with steroid cover.",
+  "weights": {"headache": 0.3}
+ },
+ "toothache": {
+  "page": "toothache",
+  "name": "Tooth pain",
+  "short": "Tooth pain",
+  "ask": ["Pain on chewing, or with cold and sweet food?", "Swollen cheek or gum? Fever?"],
+  "tests": [],
+  "exam": ["mouth-ears", "face", "nodes"],
+  "finds": [
+   ["tooth-abscess", 3],
+   ["jaw-sore", 1]
+  ],
+  "look": [
+   {"sys": "ent", "text": "Tap the teeth, look at the gum"}
+  ],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+     },
+     {
+      "belowCrcl": 30,
+      "action": "hide",
+      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
+     }
+    ],
+    "sources": ["imnci2025", "neml2025"]
+   }
+  ],
+  "weights": {"headache": 0.5}
+ },
+ "cholera": {
+  "page": "cholera",
+  "name": "Cholera, or very heavy watery diarrhoea",
+  "short": "Cholera",
+  "ask": [
+   "Large watery stools like rice water, over and over?",
+   "2 years or more, and very dry within hours?",
+   "Others ill, an outbreak, or travel to India?"
+  ],
+  "act": {
+   "text": "Stools like rice water, or many cases at once: possible cholera. Drip and ORS now, stool culture, tell the health officer today",
+   "words": ["rice water", "rice watery", "rice water stool", "rice water stools", "cholera", "outbreak"]
+  },
+  "avoid": "Waiting for the culture before giving fluids; loperamide",
+  "sources": ["guide", "imnci2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Severe dehydration: 30 mL/kg IV in 30 minutes, then 70 mL/kg in 2½ hours. Under 1 year: 30 mL/kg in 1 hour, then 70 mL/kg in 5 hours (plan C)",
+     "calc": {
+      "parts": [
+       {"say": "first", "mgPerKg": 30, "maxMg": 1500, "roundTo": 10},
+       {"say": "then", "mgPerKg": 70, "maxMg": 3500, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Repeat the first part once if the radial pulse is still very weak. Look again every 1 to 2 hours, and give ORS as soon as the child can drink. Not this fast in severe malnutrition.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "who-pocket2013"]
+   },
+   {
+    "child": true,
+    "formulary": "ORAL REHYDRATION SALT (ORS)",
+    "formulation": "Oral rehydration salts powder for dilution in 1L: containing (Glucose: 75 mEq; Sodium: 75 mEq or mmol/L; Chloride: 65 mEq or mmol/L; Potassium: 20 mEq or mmol/L; Citrate: 10 mmol/; osmolarity: 245 mOsm/L; Glucose: 13.5 g/L; Sodium chloride: 2.6 g/L; Potassium chloride: 1.5 g/L; Trisodium citrate dihydrate: 2.9 g/L) sachet",
+    "classes": ["ors"],
+    "role": "first-line",
+    "dose": {
+     "text": "Some dehydration: 75 mL/kg over 4 hours in the clinic, then look again (plan B)",
+     "calc": {"mgPerKg": 75, "maxMg": 2200, "per": "4 hours", "roundTo": 50, "unit": "mL"}
+    },
+    "note": "In small sips; more if the child wants more. Go on breastfeeding.",
+    "link": "#/drug/ors",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DOXYCYCLINE",
+    "formulation": "Doxycycline 100mg capsule",
+    "classes": ["tetracycline"],
+    "role": "alternative",
+    "dose": {
+     "text": "4 mg/kg by mouth once",
+     "calc": {"mgPerKg": 4, "maxMg": 300, "per": "single dose", "roundTo": 10}
+    },
+    "note": "One dose, once vomiting has stopped. ORS or the drip is the real treatment. For a small dose open the capsule into 10 mL of water (10 mg in each mL), and give it at once with food.",
+    "link": "#/drug/doxycycline",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 2},
+    "renal": [],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ZINC SULPHATE",
+    "formulation": "Zinc sulphate 20mg tablet SUMMARY Vital Essential Necessary",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "Once a day for 14 days: half a tablet (10 mg) from 2 to 6 months, 1 tablet (20 mg) from 6 months to 5 years",
+     "calc": {
+      "ageBands": [
+       {"from": 2, "to": 6, "text": "half a tablet a day"},
+       {"from": 6, "to": 60, "text": "1 tablet a day"}
+      ]
+     }
+    },
+    "note": "Melt the tablet in a little breast milk or ORS.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024"]
+   }
+  ],
+  "weights": {"diarrhoea-vomiting": 0.6}
+ },
+ "giardiasis": {
+  "page": "giardiasis",
+  "ask": [
+   "Pale, foul, greasy stools for over a week, wind and bloating?",
+   "Stream or tank water, a crèche, others the same?",
+   "Losing weight?"
+  ],
+  "tests": [
+   {
+    "test": "stool-re",
+    "supports": "Cysts; send 3 samples on different days",
+    "against": "One clear sample does not exclude it"
+   }
+  ],
+  "sources": ["stg2024", "who-pocket2013", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "METRONIDAZOLE",
+    "formulation": "Metronidazole 400mg tablet",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "5 mg/kg by mouth 3 times daily for 5 days",
+     "calc": {"mgPerKg": 5, "maxMg": 400, "per": "dose", "roundTo": 25}
+    },
+    "note": "After food. The tablet is bitter: crush it into something sweet.",
+    "link": "#/drug/metronidazole",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 10, "action": "warn", "text": "NEMF: CrCl under 10, half the dose or every 12 hours."}
+    ],
+    "sources": ["who-pocket2013", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "ORAL REHYDRATION SALT (ORS)",
+    "formulation": "Oral rehydration salts powder for dilution in 1L: containing (Glucose: 75 mEq; Sodium: 75 mEq or mmol/L; Chloride: 65 mEq or mmol/L; Potassium: 20 mEq or mmol/L; Citrate: 10 mmol/; osmolarity: 245 mOsm/L; Glucose: 13.5 g/L; Sodium chloride: 2.6 g/L; Potassium chloride: 1.5 g/L; Trisodium citrate dihydrate: 2.9 g/L) sachet",
+    "classes": ["ors"],
+    "role": "alternative",
+    "dose": {
+     "text": "After each loose stool, on top of usual drinks: 50 to 100 mL under 2 years, 100 to 200 mL from 2 years (plan A)",
+     "calc": {
+      "ageBands": [
+       {"from": 2, "to": 24, "text": "50 to 100 mL each time"},
+       {"from": 24, "text": "100 to 200 mL each time"}
+      ]
+     }
+    },
+    "note": "One sachet in 1 L of boiled, cooled water. Small sips; if the child vomits, wait 10 minutes and go on more slowly. Keep breastfeeding and feeding.",
+    "link": "#/drug/ors",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"diarrhoea-vomiting": 0.8}
+ },
+ "toddler-diarrhoea": {
+  "page": "toddler-diarrhoea",
+  "name": "Toddler's diarrhoea",
+  "short": "Toddler's diarrhoea",
+  "ask": [
+   "1 to 5 years, well, growing, 3 or more loose stools a day with bits of food?",
+   "Juice, sweet drinks, much water?",
+   "None at night, no blood, no fever?"
+  ],
+  "tests": [
+   {"test": "stool-re", "supports": "To exclude giardia", "against": ""}
+  ],
+  "exam": ["general", "growth", "abdomen"],
+  "finds": [
+   ["gaining", 3],
+   ["well-moves", 1],
+   ["no-point", 1]
+  ],
+  "look": [
+   {"sys": "general", "text": "A happy child on the growth line; soft belly"}
+  ],
+  "often": "the examination and the growth are normal",
+  "avoid": "Loperamide, antibiotics and a low-fat diet",
+  "sources": ["guide"],
+  "noFirstLineVerdict": "No medicine: less juice and sweet drinks, more fat and fibre, whole milk. It goes by school age.",
+  "weights": {"diarrhoea-vomiting": 0.8}
+ },
+ "lactose-intolerance": {
+  "page": "lactose-intolerance",
+  "ask": [
+   "Began after a bowel infection, and goes on for over a week?",
+   "Frothy, sour stools, wind, sore red bottom, after milk?",
+   "Breastfed? Go on: the breast is not the problem."
+  ],
+  "avoid": "Stopping the breast; a long diet without milk",
+  "sources": ["guide", "imnci2025"],
+  "treatment": [],
+  "noFirstLineVerdict": "Under 6 months: go on with the breast. Older: less milk, or curd instead, for 2 to 4 weeks, then try again. Weigh each week.",
+  "weights": {"diarrhoea-vomiting": 0.6}
+ },
+ "malabsorption": {
+  "page": "coeliac-malabsorption",
+  "name": "Coeliac disease, or food not taken up",
+  "short": "Malabsorption",
+  "ask": [
+   "Bulky pale stools, swollen belly, thin arms and buttocks?",
+   "Began months after wheat was first eaten?",
+   "Chest infections too? Think of cystic fibrosis."
+  ],
+  "exam": ["general", "growth", "abdomen", "mouth-ears", "skin"],
+  "finds": [
+   ["wasting", 2],
+   ["no-gain", 3],
+   ["falling", 3],
+   ["distended", 2],
+   ["pallor", 2],
+   ["smooth-tongue", 1]
+  ],
+  "look": [
+   {"sys": "general", "text": "Weight and height on the chart, wasted buttocks, swollen belly"}
+  ],
+  "avoid": "Stopping wheat before the test",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer for coeliac blood tests while still eating wheat.",
+  "weights": {"diarrhoea-vomiting": 0.4}
+ },
+ "inflammatory-bowel-disease": {
+  "page": "ibd-child",
+  "ask": [
+   "Loose stools with blood for over 4 weeks, also at night?",
+   "Not growing, late puberty, tired, pale?",
+   "Mouth ulcers, sore joints, red eyes, sores at the anus?"
+  ],
+  "exam": ["general", "growth", "abdomen", "rectal", "mouth-ears", "skin", "eyes"],
+  "finds": [
+   ["anal-sores", 3],
+   ["rif-mass", 2],
+   ["falling", 3],
+   ["pallor", 2],
+   ["mouth-ulcers", 2],
+   ["nodules-shin", 2],
+   ["uveitis", 1]
+  ],
+  "look": [
+   {"sys": "abdomen", "text": "Look at the anus; plot weight and height"}
+  ],
+  "avoid": "Steroids before infection is excluded",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer for endoscopy, after stool tests for infection.",
+  "weights": {"diarrhoea-vomiting": 0.4}
+ },
+ "hus": {
+  "page": "ttp-hus",
+  "name": "Haemolytic uraemic syndrome (HUS)",
+  "short": "HUS",
+  "ask": [
+   "Bloody stools about a week ago?",
+   "Now pale, little urine, puffy, drowsy or fits?",
+   "Bruises or small red spots?"
+  ],
+  "tests": [
+   {"test": "cbc", "supports": "Low haemoglobin and platelets", "against": "Normal platelets make it unlikely"},
+   {"test": "blood-film", "supports": "Broken red cells", "against": ""},
+   {"test": "rft", "supports": "High creatinine and potassium", "against": ""},
+   {"test": "urine-re", "supports": "Blood and protein", "against": ""}
+  ],
+  "exam": ["general", "hydration", "skin", "abdomen", "arms-bp"],
+  "finds": [
+   ["pallor", 3],
+   ["little-urine", 3],
+   ["petechiae", 2],
+   ["puffy", 2],
+   ["bruises", 2],
+   ["drowsy", 1]
+  ],
+  "look": [
+   {"sys": "general", "text": "Pale, puffy, little urine, small red spots; measure the BP"}
+  ],
+  "act": {
+   "text": "Pale with little urine after bloody stools: HUS, the kidneys are failing. Blood count and creatinine now, careful fluids, refer today",
+   "words": [],
+   "all": [
+    [
+     "blood in stool",
+     "blood in stools",
+     "blood in the stool",
+     "bloody stool",
+     "bloody stools",
+     "blood and mucus",
+     "mucus in stool",
+     "bloody diarrhoea",
+     "bloody diarrhea",
+     "dysentery"
+    ],
+    [
+     "pale",
+     "pallor",
+     "little urine",
+     "less urine",
+     "no urine",
+     "not passing urine",
+     "puffy face",
+     "facial swelling",
+     "bruises"
+    ]
+   ]
+  },
+  "avoid": "Antibiotics, loperamide and ibuprofen",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer today: it may need dialysis and blood.",
+  "weights": {"diarrhoea-vomiting": 0.5}
+ },
+ "medicine-gut-upset": {
+  "page": "adverse-drug-reactions",
+  "name": "Medicine side effect (often an antibiotic)",
+  "short": "Medicine side effect",
+  "ask": ["Antibiotic, iron, zinc or a syrup in the last weeks?", "Began after it, and the child is well?"],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Go on if the medicine is needed and the child drinks; stop it if not needed. Most are easier on the stomach after food.",
+  "weights": {"diarrhoea-vomiting": 0.8}
+ },
+ "hiv-diarrhoea": {
+  "page": "hiv-child",
+  "ask": ["Diarrhoea for 14 days or more, thrush, poor growth?", "Mother tested in pregnancy? Result?"],
+  "sources": ["imnci2025", "guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Offer the HIV test to mother and child; with a positive test refer to the ART centre.",
+  "weights": {"diarrhoea-vomiting": 0.3}
+ },
+ "cyclical-vomiting": {
+  "page": "cyclical-vomiting",
+  "name": "Cyclical vomiting",
+  "short": "Cyclical vomiting",
+  "ask": [
+   "The same attack again and again: hours of vomiting, then well for weeks?",
+   "Pale, sleepy, starts at the same hour?",
+   "Migraine in the family? Set off by excitement, fasting or infection?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Low sugar, or diabetes", "against": ""},
+   {"test": "urine-re", "supports": "Ketones; infection", "against": ""},
+   {"test": "rft", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "hydration", "abdomen", "cns", "fundi"],
+  "finds": [
+   ["sunken", 1]
+  ],
+  "look": [
+   {"sys": "cns", "text": "Normal between attacks; look at the fundi"}
+  ],
+  "often": "the examination is normal between attacks",
+  "avoid": "This name for a first attack",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ONDANSETRON",
+    "formulation": "Ondansetron 2mg tablet",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "0.15 mg/kg by mouth or IV at the start of the attack",
+     "calc": {"mgPerKg": 0.15, "maxMg": 4, "per": "dose", "roundTo": 0.5}
+    },
+    "note": "Then a dark quiet room, sleep, and sips of ORS. Green vomit or a swollen belly is never this.",
+    "link": "#/drug/ondansetron",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 6},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "ORAL REHYDRATION SALT (ORS)",
+    "formulation": "Oral rehydration salts powder for dilution in 1L: containing (Glucose: 75 mEq; Sodium: 75 mEq or mmol/L; Chloride: 65 mEq or mmol/L; Potassium: 20 mEq or mmol/L; Citrate: 10 mmol/; osmolarity: 245 mOsm/L; Glucose: 13.5 g/L; Sodium chloride: 2.6 g/L; Potassium chloride: 1.5 g/L; Trisodium citrate dihydrate: 2.9 g/L) sachet",
+    "classes": ["ors"],
+    "role": "alternative",
+    "dose": {
+     "text": "After each loose stool, on top of usual drinks: 50 to 100 mL under 2 years, 100 to 200 mL from 2 years (plan A)",
+     "calc": {
+      "ageBands": [
+       {"from": 2, "to": 24, "text": "50 to 100 mL each time"},
+       {"from": 24, "text": "100 to 200 mL each time"}
+      ]
+     }
+    },
+    "note": "One sachet in 1 L of boiled, cooled water. Small sips; if the child vomits, wait 10 minutes and go on more slowly. Keep breastfeeding and feeding.",
+    "link": "#/drug/ors",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "weights": {"diarrhoea-vomiting": 0.5}
+ },
+ "motion-sickness": {
+  "page": "motion-sickness",
+  "ask": ["Only in the car or bus, and well after it?", "Which age? Most are 2 to 12 years."],
+  "tests": [],
+  "often": "the examination is normal",
+  "avoid": "The medicine under 2 years",
+  "sources": ["guide", "neml2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PROMETHAZINE",
+    "formulation": "Promethazine hydrochloride 10mg tablet",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "At bedtime the night before the journey, and once more in the morning if needed",
+     "calc": {
+      "ageBands": [
+       {"from": 24, "to": 59, "text": "5 mg: half a tablet"},
+       {"from": 60, "to": 119, "text": "10 mg: 1 tablet"},
+       {"from": 120, "text": "20 mg: 2 tablets"}
+      ]
+     }
+    },
+    "note": "It makes the child sleepy. Not under 2 years.",
+    "link": "#/drug/promethazine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 2},
+    "renal": [],
+    "sources": ["neml2025"]
+   }
+  ],
+  "weights": {"diarrhoea-vomiting": 0.4}
+ },
+ "piles-fissure": {
+  "page": "constipation-child",
+  "name": "Split at the anus (anal fissure)",
+  "short": "Anal fissure",
+  "ask": [
+   "Bright red blood on hard stool or on the paper?",
+   "Cries on passing stool, holds it back?",
+   "Much blood without pain? A polyp or a Meckel pouch: refer."
+  ],
+  "tests": [],
+  "exam": ["general", "abdomen", "rectal"],
+  "finds": [
+   ["fissure", 3],
+   ["stool-left", 2],
+   ["hard-stool", 2]
+  ],
+  "look": [
+   {"sys": "abdomen", "text": "Part the buttocks and look; a finger is not needed"}
+  ],
+  "sources": ["guide", "stg2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "LACTULOSE",
+    "formulation": "Lactulose 10g/15mL solution (100mL) bottle",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "1 to 3 mL/kg a day, in 1 or 2 doses, changed to give one soft stool a day",
+     "calc": {
+      "parts": [
+       {"say": "from", "mgPerKg": 1, "maxMg": 20, "roundTo": 1},
+       {"say": "up to", "mgPerKg": 3, "maxMg": 40, "roundTo": 1}
+      ],
+      "unit": "mL a day"
+     }
+    },
+    "note": "Start low: the formulary starts at 2.5 mL twice a day under 5 years. The STG gives it for 3 to 5 days. Hard stools of long standing need months of it, with water, fibre and a daily sit on the toilet after a meal. Never while the bowel may be blocked.",
+    "link": "#/drug/lactulose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "neml2025", "guide"]
+   }
+  ],
+  "weights": {"diarrhoea-vomiting": 0.8}
  }
 });
