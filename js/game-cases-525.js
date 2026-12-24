@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 525 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: when the first label is wrong.
+/* Clinical Quest cases, set 525 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: common Bhutan diseases: when the first label is wrong.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -1610,7 +1610,7 @@
      "multi": true,
      "q": "What do you do for skin, bones, mother and the baby on the way? Select all.",
      "sec": "manage",
-     "teach": "Eczema: cream 250 g/week + steroid ointment properly: heals the skin, not the diet. Vitamin D 2,000–3,000 IU/day × 3 months + calcium, iron 3 mg/kg = 31 mg. Food therapy, weekly weight. Baby: peanut (smooth) + egg from ~6 months, not smooth-skinned only. Test again every 1–2 years.",
+     "teach": "Eczema: cream 250 g/week + steroid ointment properly: heals the skin, not the diet. Vitamin D 2,000–3,000 IU/day × 3 months + calcium, iron 3 mg/kg = 31 mg. Food therapy, weekly weight. Baby: smooth peanut + egg from ~6 months, babies with eczema too. Test again every 1–2 years.",
      "options": [
       {
        "t": "Treat the eczema properly on the skin: much cream, and ointment in sufficient amounts",

@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 524 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: one disease, many organs.
+/* Clinical Quest cases, set 524 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: common Bhutan diseases: one disease, many organs.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -807,7 +807,7 @@
      "tag": "The hour",
      "q": "62/38, glucose 38, sodium 118, potassium 6.6. What do you give in the first ten minutes? 20 kg.",
      "sec": "drugs",
-     "teach": "HYDROCORTISONE 50 mg IV/IM (2–3 mg/kg; 50–100 mg/m²) at once. Saline 20 mL/kg = 400 mL quickly, repeat. Glucose 10% 2–5 mL/kg = 40–100 mL. Potassium falls by itself; ECG. Then hydrocortisone 12.5 mg/6 h.",
+     "teach": "HYDROCORTISONE 50 mg IV/IM (2–3 mg/kg; many age charts give 100 mg from 6 years: more does no harm here) at once. Saline 20 mL/kg = 400 mL quickly, repeat. Glucose 10% 2–5 mL/kg = 40–100 mL. Potassium falls by itself; ECG. Then hydrocortisone 12.5 mg/6 h.",
      "options": [
       {
        "t": "Hydrocortisone 50 mg by vein, 400 mL of salt water, and glucose 10% 40–100 mL",
