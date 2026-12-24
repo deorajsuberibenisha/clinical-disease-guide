@@ -154,10 +154,10 @@
       const none = { ddx: [], danger: [], course: [], do: [], avoid: [], approach: [], redFlags: [], extraExam: [] };
       presentations[id] = x ? { ...none, ...base, ...without(x, ["siteDdx", "moreWords", "siteLabels", "noButton"]), synonyms: [...(x.title && x.title !== p.title ? [p.title] : []), ...(p.synonyms || []), ...(x.moreWords || [])] } : { ...none, ...base, unwritten: true };
       // a baby cannot point: the place is read when it is typed, but there are no buttons to ask for it
-      // noButton: places a child is not asked about (on a contraceptive), still read when typed; siteLabels: a child's own words for a button
+      // noButton: places a child is not asked about (on a contraceptive), still read when typed; siteLabels: a child's own words for a button ("button" or "button|words for the note")
       if (p.sites) presentations[id].sites = p.sites.map(s => {
-        const mine = ((x && x.siteDdx) || {})[s.id] || [], hide = ((x && x.noButton) || []).includes(s.id), label = ((x && x.siteLabels) || {})[s.id];
-        return { ...s, ddx: mine, ...((band === "infant" || hide) && { buttons: [] }), ...(label && band === "child" && s.buttons && { label, buttons: s.buttons.map(b => ({ ...b, label })) }) };
+        const mine = ((x && x.siteDdx) || {})[s.id] || [], hide = ((x && x.noButton) || []).includes(s.id), label = (((x && x.siteLabels) || {})[s.id] || "").split("|").filter(Boolean);
+        return { ...s, ddx: mine, ...((band === "infant" || hide) && { buttons: [] }), ...(label.length && band === "child" && s.buttons && { label: label[0], buttons: s.buttons.map(b => ({ ...b, label: label[0], ...(label[1] && { text: label[1] }) })), ...(label[1] && { words: [...(s.words || []), label[1]] }) }) };
       });
     });
     return (had[band] = { ...data, exam, ddx, presentations });
