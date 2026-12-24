@@ -2459,7 +2459,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Cefixime is stocked at the referral hospitals. Here, give the first ampicillin and gentamicin by injection and refer a child who is ill, vomiting, or under 1 year.",
+  "noFirstLineVerdict": "The tablet is stocked at the referral hospitals. Here, give the first injections listed below and refer a child who is ill, vomiting, or under 1 year.",
   "weights": {"abdominal-pain": 1.2}
  },
  "kidney-stone": {
@@ -5784,7 +5784,7 @@ OPD_DATA.add("childDdx", {
   ],
   "often": "a normal examination supports it: undress the baby, and look at the groins, toes and penis for a tight hair",
   "sources": ["guide"],
-  "noFirstLineVerdict": "No medicine. Hold, rock, burp, and go on breastfeeding. Simethicone does not help. It is safe to lay the baby down and step away for a few minutes.",
+  "noFirstLineVerdict": "No medicine. Hold, rock, burp, and go on breastfeeding. Colic drops do not help. It is safe to lay the baby down and step away for a few minutes.",
   "short": "Infant colic",
   "weights": {"abdominal-pain": 0.5}
  },

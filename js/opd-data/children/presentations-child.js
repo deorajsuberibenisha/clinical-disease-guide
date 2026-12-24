@@ -1276,7 +1276,22 @@ OPD_DATA.add("childPresentations", {
     "people": [
      {"fromM": 2, "toM": 5, "add": 1.6}
     ],
-    "toM": 5
+    "toM": 5,
+    "said": [
+     {
+      "words": [
+       "colic",
+       "infant colic",
+       "baby colic",
+       "evening colic",
+       "crying in the evening",
+       "cries in the evening",
+       "cries every evening",
+       "evening crying"
+      ],
+      "add": 1.2
+     }
+    ]
    },
    {
     "id": "milk-allergy",

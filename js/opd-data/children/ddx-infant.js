@@ -713,7 +713,7 @@ OPD_DATA.add("infantDdx", {
   ],
   "often": "a normal examination and good weight gain support it",
   "sources": ["guide"],
-  "noFirstLineVerdict": "No medicine. Check the position at the breast, smaller feeds more often if bottle-fed, hold upright after feeds, sleep on the back. No omeprazole for spitting up alone.",
+  "noFirstLineVerdict": "No medicine. Check the position at the breast, smaller feeds more often if bottle-fed, hold upright after feeds, sleep on the back. No acid medicine for spitting up alone.",
   "short": "Reflux or overfeeding",
   "weights": {"abdominal-pain": 1.7}
  },
