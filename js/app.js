@@ -20,15 +20,15 @@
   const V = ((document.querySelector('script[src*="js/app.js"]') || {}).src || "").split("?v=")[1] || "";
   const withV = f => f + (V ? "?v=" + V : "");
   const jsLoads = new Map();
-  const loadJs = src => {
+  const loadJs = (src, ownLine = false) => {   // ownLine: a file nothing else depends on, so it must not wait behind (or hold up) the ordered files
     if (!jsLoads.has(src)) jsLoads.set(src, new Promise((ok, no) => {
-      const el = document.createElement("script"); el.src = src; el.async = false;   // async=false keeps the original order
+      const el = document.createElement("script"); el.src = src; el.async = ownLine;   // async=false keeps the original order
       el.onload = ok; el.onerror = () => { jsLoads.delete(src); el.remove(); no(new Error("Could not load " + bare(src))); };
       document.head.appendChild(el);
     }));
     return jsLoads.get(src);
   };
-  const loadAll = list => Promise.all(list.map(loadJs));
+  const loadAll = list => Promise.all(list.map(x => loadJs(x)));
   const lzFile = f => LZ.find(x => bare(x) === f) || withV(f);
   if (CAT && TPL) {
     GUIDE.byId = Object.fromEntries(GUIDE.pages.map(p => [p.id, p]));
@@ -42,7 +42,7 @@
   const NEWFDB = LZ.filter(x => /js\/fdb-/.test(x) && (!CAT || !knownFdb.has(bare(x))));
   let coreP = null;
   const ensureCore = () => coreP || (coreP = loadAll(CORE).then(() => loadAll(NEWPAGES)).then(() => afterCore()));
-  const ensurePage = id => ensureCore().then(() => { const p = GUIDE.pages.find(x => x.id === id); return p && p.stub && p.f ? loadJs(lzFile(p.f)) : null; });
+  const ensurePage = id => ensureCore().then(() => { const p = GUIDE.pages.find(x => x.id === id); return p && p.stub && p.f ? loadJs(lzFile(p.f), true) : null; });
   const fdbFilesFor = id => {
     if (!LZ.length) return [];
     const ix = id == null ? [] : CAT && CAT.ff[id], base = CAT ? CAT.base.map(i => CAT.fdbFiles[i]) : [];
@@ -52,7 +52,7 @@
   };
   const ensureFdb = id => loadAll(fdbFilesFor(id)).then(() => { if (syncFL()) resetFdbCache(); });
   let useP = null;
-  const ensureUses = () => useP || (useP = Promise.all([ensureCore(), CAT && TPL ? loadJs(withV("js/catalog-uses.js")) : null]));
+  const ensureUses = () => useP || (useP = Promise.all([ensureCore(), CAT && TPL ? loadJs(withV("js/catalog-uses.js"), true) : null]));
   const PAGES = GUIDE.pages, BY = GUIDE.byId || Object.fromEntries(PAGES.map(p => [p.id, p]));
   // chapters / drug cards a page uses: from its full HTML once loaded, otherwise from js/catalog-uses.js
   const usesOf = p => { if (!p.stub) { const c = {}, d = []; p.sections.forEach(s => { for (const m of s.html.matchAll(/data-calc="([\w-]+)"/g)) if (!(m[1] in c)) c[m[1]] = s.id; for (const m of s.html.matchAll(/data-drug="([^"]+)"/g)) d.includes(m[1]) || d.push(m[1]); }); return { c, d }; }
@@ -76,7 +76,7 @@
   GUIDE.onNewPage = p => { if (!GUIDE.byId) BY[p.id] = p; addPageIdx(p); };
   // full section text for search arrives with js/search-text.js, fetched the first time someone uses the search box
   let txtP = null;
-  const ensureText = () => txtP || (txtP = !(CAT && TPL) ? Promise.resolve() : loadJs(withV("js/search-text.js")).then(() => {
+  const ensureText = () => txtP || (txtP = !(CAT && TPL) ? Promise.resolve() : loadJs(withV("js/search-text.js"), true).then(() => {
     const T = window.CDG_TXT || {}; INDEX.forEach(it => { if (it.kind === "Section" && T[it.pid] && T[it.pid][it.sid]) it.text = T[it.pid][it.sid]; });
   }).catch(() => { txtP = null; }));
   // monographs: names from the catalog until the record itself is loaded
@@ -436,14 +436,23 @@
 
   /* every calculator used in any chapter, found by scanning the chapter HTML */
   let CIDX;
+  const calcT = new Map();
+  const calcTitle = k => { if (calcT.has(k)) return calcT.get(k); const el = document.createElement("div");
+    try { (CALCS[k] || (window.EXTRA_CALCS || {})[k])?.(el, CALC_UTIL); } catch (e) {}
+    const t = (el.querySelector("h4")?.textContent || k).trim(); calcT.set(k, t); return t; };
+  // names of the calculators, read a few at a time while nothing else is happening, so the Calculators page opens at once
+  function warmCalcs() {
+    if (CIDX || !("requestIdleCallback" in window)) return;
+    const ks = Object.keys(CALCS).concat(Object.keys(window.EXTRA_CALCS || {})); let i = 0;
+    const step = d => { while (i < ks.length && d.timeRemaining() > 6) calcTitle(ks[i++]); if (i < ks.length) requestIdleCallback(step); };
+    requestIdleCallback(step);
+  }
   function calcIndex() {
     if (CIDX) return CIDX;
     const m = new Map();
     PAGES.forEach(p => Object.entries(usesOf(p).c).forEach(([k, sid]) => { const sec = p.sections.find(x => x.id === sid) || p.sections[0]; if (!m.has(k)) m.set(k, []); if (!m.get(k).some(u => u[0] === p)) m.get(k).push([p, sec]); }));
     CIDX = [...m.entries()].map(([k, uses]) => {
-      const el = document.createElement("div");
-      try { (CALCS[k] || (window.EXTRA_CALCS || {})[k])?.(el, CALC_UTIL); } catch (e) {}
-      const title = (el.querySelector("h4")?.textContent || k).trim();
+      const title = calcTitle(k);
       return { k, title, uses, spec: uses[0][0].specs.find(x => SYS[x]) || uses[0][0].specs[0] };
     }).sort((a, b) => a.title.localeCompare(b.title));
     return CIDX;
@@ -1224,8 +1233,7 @@
   function firstDone() {
     if (warmed) return; warmed = true;
     const idle = fn => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 900));
-    const thrifty = navigator.connection && navigator.connection.saveData;
-    idle(() => ensureCore().then(() => { if (!thrifty) setTimeout(() => idle(() => ensureOpd().catch(() => {})), 1200); }).catch(() => {}));
+    idle(() => ensureUses().then(warmCalcs).catch(() => {}));
     // offline copy of every chapter and monograph, fetched by the service worker in the background (not run)
     setTimeout(() => { const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
       if (sw && LZ.length && !(navigator.connection && navigator.connection.saveData)) sw.postMessage({ type: "precache", urls: [...LZ, ...(window.CDG_GAME ? CDG_GAME.files() : []), withV("js/catalog-uses.js"), withV("js/search-text.js"), ...OPDL, ...PDF_LIBS.map(withV)] }); }, 6000);

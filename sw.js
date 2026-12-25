@@ -8,7 +8,7 @@
      downloaded again when its content changed. FILES is pruned to the current file list on each precache.
    Change VERSION to drop old caches (FILES is kept). Only cdg-* caches are ever deleted: Clinical Reference and
    Aexyron Notes live on the same web address and keep their own caches. */
-const VERSION = "cdg-20261231nwq1";
+const VERSION = "cdg-20261231nwq2";
 const FILES = "cdg-files";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
@@ -18,6 +18,10 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("cdg-") && k !== VERSION && k !== VERSION + "-ext" && k !== FILES).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+// files the reader is waiting for right now: background saving stops until they have arrived
+let inUse = 0;
+const wanted = req => { inUse++; const p = fetch(req); const done = () => { inUse--; }; p.then(done, done); return p; };
+const pause = ms => new Promise(r => setTimeout(r, ms));
 self.addEventListener("message", e => {
   const d = e.data || {};
   if (d.type !== "precache" || !Array.isArray(d.urls)) return;
@@ -27,8 +31,11 @@ self.addEventListener("message", e => {
     for (const r of await cf.keys()) if (!want.has(r.url)) await cf.delete(r);   // drop files no longer used
     const todo = [];
     for (const url of want) { const c = stamped(url) ? cf : cv; if (!(await c.match(url))) todo.push([url, c]); }
+    // shared files first, then OPD, then chapters, monographs and the rest
+    const turn = u => /js\/opd-/.test(u) ? 1 : /js\/(pages\/|fdb-)/.test(u) ? 2 : /js\/(game-|search-text)|pdf/i.test(u) ? 3 : 0;
+    todo.sort((a, b) => turn(a[0]) - turn(b[0]));
     let i = 0;
-    const worker = async () => { while (i < todo.length) { const [url, c] = todo[i++]; try { const r = await fetch(url); if (r.ok) await c.put(url, r); } catch (err) { return; } } };
+    const worker = async () => { while (i < todo.length) { while (inUse) await pause(200); if (i >= todo.length) return; const [url, c] = todo[i++]; try { if (await c.match(url)) continue; const r = await fetch(url, { priority: "low" }); if (r.ok) await c.put(url, r); } catch (err) { return; } } };
     await Promise.all([worker(), worker(), worker()]);   // gentle: three at a time
   }));
 });
@@ -46,7 +53,7 @@ self.addEventListener("fetch", e => {
   }
   if (url.origin === location.origin) {
     const store = /[?&]v=h[0-9a-f]+/.test(url.search) ? FILES : VERSION;
-    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(store).then(c => c.put(req, copy)); } return r; })));
+    e.respondWith(caches.match(req).then(hit => hit || wanted(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(store).then(c => c.put(req, copy)); } return r; })));
     return;
   }
   if (/fonts\.(googleapis|gstatic)\.com|upload\.wikimedia\.org/.test(url.host)) {
