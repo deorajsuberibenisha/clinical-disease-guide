@@ -65,6 +65,7 @@
     "vomiting-since-the-new-antibiotic-67m": { m: S("", { pac: 3, pvc: 7 }), v: "V1" }, "electrical-lineman": { m: S("", { pvc: 7 }) }, "he-feels-perfectly-well-52m": { m: S("", { pvc: 14 }) },
     "delirium-79m-quiet-hip-tramadol-retention-haloperidol-parkinson": LQT(490), "blue-lips-toilet-24m": LQT(505), "five-men-to-hold-him-38m": LQT(512), "anorexia-runner-16": LQT(470), "she-cannot-sit-still-28f": LQT(438), "since-the-momo-9f": LQT(440), "ponv-woman-nonsmoker-history-apfel4": LQT(420), "yeast-in-one-bottle-61m": LQT(440),
     // thick, strained or muffled hearts
+    "the-soldier-and-the-second-cuff-34m": LVH, "the-third-bag-of-blood-68m": LVH,
     "dissection-tear": LVH, "aortic-stenosis-firewood-faint": LVH, "htr-driver-headache-disc-swelling": LVH, "htn-shopkeeper-200-120-nifedipine": LVH, "hipfx-occult-normal-xray-aortic-stenosis-fall": LVH, "aortic-stenosis-71m-syncope-gtn-collapse-dental": LVH, "sitting-up-all-night-63f": LVH, "blurred-letters-shop-45m": LVH,
     "fainted-on-the-temple-steps-77m": LVH, "three-tablets-still-high-42m": LVH, "four-tablets-still-one-seventy-52m": LVH, "the-goldsmith-with-the-beating-neck-38m": LVH, "the-strongest-man-in-town-27m": LVH, "hf-oedema": LVH, "dizzy-under-the-ceiling-67m": LVH,
     "hcm-football-faint": { m: S("hcm"), v: "V4" },
