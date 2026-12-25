@@ -177,7 +177,6 @@
 :root[data-rt="notebook"] .glance>div,:root[data-rt="notebook"] .chain li,:root[data-rt="notebook"] .flow,:root[data-rt="notebook"] details,:root[data-rt="notebook"] .tbl,:root[data-rt="notebook"] .calc,:root[data-rt="notebook"] figure{background-color:var(--panel2);position:relative;z-index:2}
 :root[data-rt="notebook"] .box{position:relative;z-index:2}
 /* small UI labels stay in a clean sans so numbers and doses are never misread */
-:root[data-rt="notebook"] table,:root[data-rt="notebook"] .calc,:root[data-rt="notebook"] .chip,:root[data-rt="notebook"] .qa,:root[data-rt="notebook"] .drug{font-family:"Source Sans 3","Segoe UI",sans-serif}
 
 /* Sepia: soft, borderless cards */
 :root[data-rt="sepia"] article section,:root[data-rt="sepia"] .art-head{border-color:transparent}
@@ -187,9 +186,6 @@
 }
 
 /* any handwriting font: tables, calculators and drug doses keep a clean, unambiguous face */
-:root[data-rf="kalam"] table,:root[data-rf="patrick"] table,:root[data-rf="caveat"] table,
-:root[data-rf="kalam"] .calc,:root[data-rf="patrick"] .calc,:root[data-rf="caveat"] .calc,
-:root[data-rf="kalam"] .chip,:root[data-rf="patrick"] .chip,:root[data-rf="caveat"] .chip{font-family:"Source Sans 3","Segoe UI",sans-serif}
 
 /* ---------- 4. Justified text ---------- */
 :root[data-rj="1"] article .sec-in>p,:root[data-rj="1"] article .sec-in li,:root[data-rj="1"] article .box p,:root[data-rj="1"] .art-head .sub{text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}
@@ -396,7 +392,6 @@
 :root[data-rt="journal"] th{font-family:var(--hf);font-size:18px;letter-spacing:0;text-transform:none;color:var(--accent);border-bottom:1.5px solid var(--accent)}
 :root[data-rt="journal"] .toc li a{font-size:15.5px}
 /* clean, unambiguous face where numbers and doses matter */
-:root[data-rt="journal"] td,:root[data-rt="journal"] .calc,:root[data-rt="journal"] .chip,:root[data-rt="journal"] .drug,:root[data-rt="journal"] details.qa{font-family:"Source Sans 3","Segoe UI",sans-serif;font-variation-settings:normal}
 :root[data-rt="journal"] td{font-size:.95em}
 }
 /* a natural handwriting font for any theme */
@@ -405,7 +400,6 @@
 :root[data-rf="cursive"]{--hf:"Dancing Script",cursive;--body:"Dancing Script",cursive;--serif:var(--hf);--rd-boost:1.22}
 :root[data-rf="typewriter"]{--hf:"Courier Prime","Courier New",monospace;--body:"Courier Prime","Courier New",monospace;--serif:var(--hf);--rd-boost:.98}
 @media screen{:root[data-rf="cursive"],:root[data-rf="typewriter"]{--fs:calc(17px * var(--scale) * var(--rd-boost))}}
-:root[data-rf="shantell"] table,:root[data-rf="cursive"] table,:root[data-rf="shantell"] .calc,:root[data-rf="cursive"] .calc{font-family:"Source Sans 3","Segoe UI",sans-serif;font-variation-settings:normal}
 :root[data-rf="shantell"] article section>h2,:root[data-rf="cursive"] article section>h2{font-size:clamp(27px,2.8vw,33px);letter-spacing:0}
 @media print{
   :root[data-rt="journal"]{--head:#1F2D6B;--accent:#B23A2E;--accent-soft:#F6E2D6;--navy:#1F2D6B;--link:#1F2D6B;--panel2:#FBF5E8;--rule:#E6DAC0;--line:#DCCDAE;--rd-num:#1F2D6B;--rd-hot:#B23A2E;--hf:Caveat,cursive;--body:"Shantell Sans",Kalam,cursive}
@@ -414,17 +408,66 @@
   :root[data-rt="journal"] article section>h2{font-size:20pt!important}
   :root[data-rt="journal"] h3{font-size:14pt!important}
   :root[data-rt="journal"] article b,:root[data-rt="journal"] article strong{background:linear-gradient(transparent 55%,rgba(255,214,70,.5) 55%)}
-  :root[data-rt="journal"] td,:root[data-rt="journal"] table{font-family:"Source Sans 3",sans-serif!important}
   :root[data-rf="shantell"]{--hf:Caveat,cursive;--body:"Shantell Sans",cursive}
   :root[data-rf="cursive"]{--hf:"Dancing Script",cursive;--body:"Dancing Script",cursive}
   :root[data-rf="cursive"] body{font-size:11.6pt!important}
   :root[data-rf="typewriter"]{--hf:"Courier Prime",monospace;--body:"Courier Prime",monospace}
 }
 @media print{
-  .box>b:first-child,.box>strong:first-child,.glance h4,figcaption{break-after:avoid;page-break-after:avoid}
+  .box>b:first-child,.box>strong:first-child,.glance h4,figure:not(.img)>figcaption:first-child{break-after:avoid;page-break-after:avoid}
+  figure.img,figure.img figcaption,figure.img figcaption>*:last-child{break-after:auto}
   .box p:first-of-type{orphans:3}
   .mobile-toc .toc-quest{display:none!important}
   :root[data-rt="journal"] article section>h2 .n,:root[data-rf="kalam"] article section>h2 .n,:root[data-rf="caveat"] article section>h2 .n,:root[data-rf="patrick"] article section>h2 .n,:root[data-rf="shantell"] article section>h2 .n{font-size:12pt!important;font-weight:700}
 }
 .rd-more{border:0;background:none;padding:0 2px;color:var(--link);font:600 .9em var(--ui);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 @media print{.rd-more{display:none}}
+
+/* ============ 13. ONE FONT FOR THE WHOLE CHAPTER (25 Dec 2026) ============
+   The chosen font always wins over the theme's own (higher specificity than :root[data-rt]),
+   on screen and in print, and reaches every part of the chapter: tables, drug names, questions and
+   answers, captions, flowcharts, labels, references, calculators. App controls keep the plain UI face. */
+:root:root[data-rf="literata"]{--hf:Literata,Georgia,serif;--body:Literata,Georgia,serif;--serif:Literata,Georgia,serif}
+:root:root[data-rf="garamond"]{--hf:"EB Garamond",Garamond,Georgia,serif;--body:"EB Garamond",Garamond,Georgia,serif;--serif:"EB Garamond",Garamond,Georgia,serif}
+:root:root[data-rf="palatino"]{--hf:"Palatino Linotype",Palatino,"Book Antiqua",Lora,Georgia,serif;--body:"Palatino Linotype",Palatino,"Book Antiqua",Lora,Georgia,serif;--serif:"Palatino Linotype",Palatino,"Book Antiqua",Lora,Georgia,serif}
+:root:root[data-rf="sans"]{--hf:"Source Sans 3","Segoe UI",-apple-system,Roboto,sans-serif;--body:"Source Sans 3","Segoe UI",-apple-system,Roboto,sans-serif;--serif:"Source Sans 3","Segoe UI",sans-serif}
+:root:root[data-rf="hyper"]{--hf:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;--body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;--serif:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif}
+:root:root[data-rf="shantell"]{--hf:Caveat,"Shantell Sans",cursive;--body:"Shantell Sans",Kalam,"Segoe Print",cursive;--serif:Caveat,"Shantell Sans",cursive}
+:root:root[data-rf="kalam"]{--hf:Caveat,Kalam,cursive;--body:Kalam,"Segoe Print",cursive;--serif:Caveat,Kalam,cursive}
+:root:root[data-rf="patrick"]{--hf:Caveat,"Patrick Hand",cursive;--body:"Patrick Hand","Segoe Print",cursive;--serif:Caveat,"Patrick Hand",cursive}
+:root:root[data-rf="caveat"]{--hf:Caveat,"Segoe Print",cursive;--body:Caveat,"Segoe Print",cursive;--serif:Caveat,"Segoe Print",cursive}
+:root:root[data-rf="cursive"]{--hf:"Dancing Script",cursive;--body:"Dancing Script",cursive;--serif:"Dancing Script",cursive}
+:root:root[data-rf="typewriter"]{--hf:"Courier Prime","Courier New",monospace;--body:"Courier Prime","Courier New",monospace;--serif:"Courier Prime","Courier New",monospace}
+/* Shantell's natural "informal + bounce" only for Shantell itself */
+:root[data-rf]:not([data-rf="shantell"]) body{font-variation-settings:normal}
+/* everything in the chapter that used the interface face now follows the reading font */
+:root[data-rf] article,:root[data-rt="journal"] article,:root[data-rt="notebook"] article,
+:root[data-rf] .dlg-body,:root[data-rt="journal"] .dlg-body,:root[data-rt="notebook"] .dlg-body{--ui:var(--body)}
+:root[data-rf] article :is(td,figcaption,.flow,.chain,.qa,.calc,.drug,.chip),
+:root[data-rt="journal"] article :is(td,figcaption,.flow,.chain,.qa,.calc,.drug,.chip),
+:root[data-rt="notebook"] article :is(td,figcaption,.flow,.chain,.qa,.calc,.drug,.chip){font-family:var(--body)}
+:root[data-rf] article :is(figcaption b.t,.flow .ft,.calc h4),:root[data-rt="journal"] article :is(figcaption b.t,.flow .ft,.calc h4),:root[data-rt="notebook"] article :is(figcaption b.t,.flow .ft,.calc h4){font-family:var(--hf)}
+:root[data-rf] article :is(input,select,option,textarea){font-family:var(--body)}
+/* app controls inside the page keep the clean interface face */
+:root article :is(.rd-bar,.art-actions,.vtabs,.crumb,.back-chip,.sec-nav,.conn-pills,.hero-more,.rd-more){--ui:"Source Sans 3",-apple-system,"Segoe UI",Roboto,sans-serif}
+/* handwriting: small capitals labels become written labels, a touch larger, so they read naturally */
+:root:is([data-rf="kalam"],[data-rf="patrick"],[data-rf="caveat"],[data-rf="shantell"],[data-rf="cursive"],[data-rt="journal"]:not([data-rf]),[data-rt="notebook"]:not([data-rf])) article :is(th,.glance h4,.box>b:first-child,.box>strong:first-child,.eyebrow,.fb .yn,.lbl,details.qa .lv,.ref,table.cards td){text-transform:none;letter-spacing:.01em}
+:root:is([data-rf="kalam"],[data-rf="patrick"],[data-rf="caveat"],[data-rf="shantell"],[data-rf="cursive"],[data-rt="journal"]:not([data-rf]),[data-rt="notebook"]:not([data-rf])) article :is(th,.glance h4,.box>b:first-child,.box>strong:first-child){font-family:var(--hf);font-size:1.2em;font-weight:700}
+:root:is([data-rf="kalam"],[data-rf="patrick"],[data-rf="caveat"],[data-rf="shantell"],[data-rf="cursive"],[data-rt="journal"]:not([data-rf]),[data-rt="notebook"]:not([data-rf])) article :is(.fb .yn,.lbl,details.qa .lv){font-size:.86em}
+:root:is([data-rf="caveat"],[data-rf="cursive"]) article :is(td,.flow,.chain li,figcaption){font-size:1.08em}
+/* print: folded content is unfolded just before printing; never let its fade-in animation print it invisible,
+   keep a section heading and its lead with the flowchart or table that follows, and keep questions with answers */
+@media print{
+  article details>.in,article details[open]>.in,article details>*{animation:none!important;opacity:1!important;transform:none!important}
+  article details::details-content{content-visibility:visible!important;display:block!important;block-size:auto!important}
+  article section>h2,article .sec-lead{break-after:avoid;page-break-after:avoid}
+  details.qa>summary{break-after:avoid;page-break-after:avoid}
+  details.qa{break-inside:avoid}
+  details.qa>.in{padding:2pt 0 4pt 10pt!important;border-left:1.2pt solid var(--rule,#ddd);margin-left:2pt}
+}
+@media print{
+  :root:is([data-rf="kalam"],[data-rf="patrick"],[data-rf="caveat"],[data-rf="shantell"],[data-rf="cursive"],[data-rt="journal"]:not([data-rf]),[data-rt="notebook"]:not([data-rf])) figure.img b.t{font-size:13pt!important;font-style:normal;font-weight:700;margin-bottom:2pt}
+  :root:is([data-rf="kalam"],[data-rf="patrick"],[data-rf="caveat"],[data-rf="shantell"],[data-rf="cursive"],[data-rt="journal"]:not([data-rf]),[data-rt="notebook"]:not([data-rf])) .flow .ft{font-size:13pt!important;font-style:normal;font-weight:700}
+  .flow{break-inside:avoid!important;page-break-inside:avoid!important}
+}
+:root:is([data-rf="kalam"],[data-rf="patrick"],[data-rf="caveat"],[data-rf="shantell"],[data-rf="cursive"],[data-rt="journal"]:not([data-rf]),[data-rt="notebook"]:not([data-rf])) article table.cards td::before{font-family:var(--hf);text-transform:none;letter-spacing:0;font-size:1.05em;font-weight:700;color:var(--accent)}

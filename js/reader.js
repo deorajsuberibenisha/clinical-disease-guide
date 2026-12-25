@@ -354,6 +354,12 @@
     st.textContent = css;
   }
   addEventListener("beforeprint", printStyle);
+  // print every folded detail (answers, image notes): a closed <details> keeps its space in print but is not drawn
+  let printOpened = [];
+  function openForPrint() { document.querySelectorAll("article details:not([open])").forEach(d => { d.open = true; printOpened.push(d); }); }
+  addEventListener("beforeprint", openForPrint);
+  addEventListener("afterprint", () => { printOpened.forEach(d => d.open = false); printOpened = []; });
+  const mqPrint = matchMedia("print"); if (mqPrint.addEventListener) mqPrint.addEventListener("change", e => e.matches && openForPrint());
 
   /* PDF file maker (iPad / iPhone): theme ink for js/pdf-make.js */
   window.CDG_READER = {
