@@ -69,7 +69,7 @@ FDB_M("pancuronium", {
       basis: "mg_per_kg", dose: { value: 0.02, unit: "mg", per: "dose" }, interval_h: null, caps: {}, weight_basis: "actual",
       formulations: [{ form: "vial", strength: 1, unit: "mg/mL" }], rounding: "0.01 mL (dilute)", flags: ["Neonates very sensitive", "Judge response before more"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Pancuronium bromide injection USP — Hospira (NDC 0409-4646), label effective 2024-12-19", CU_DM("aef49c26-3486-4762-bb8f-d203d5d560b7")], ISMP_SRC, NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Pancuronium bromide injection USP — Hospira (NDC 0409-4646), label effective 2024-12-19", CU_DM("aef49c26-3486-4762-bb8f-d203d5d560b7")], ISMP_SRC, NEML_SRC],
   dose: { tagline: "Long-acting muscle relaxant — 0.06–0.1 mg/kg IV to intubate; neonates need a 0.02 mg/kg test dose.",
     cautionTitle: "Paralysing agent — ventilation and airway skills required",
     caution: "This drug should be administered by or under the supervision of experienced clinicians familiar with the use of neuromuscular blocking agents. Monitoring of muscle twitch response with a peripheral nerve stimulator is advised [FDA].",
@@ -127,11 +127,11 @@ FDB_M("physostigmine", {
     { drug: "physostigmine", indication_id: "adult", label: "Anticholinergic toxicity — 2 mg slow IV/IM", route: "IV", population: ADULT,
       basis: "fixed", dose: { value: 2, unit: "mg", per: "dose" }, interval_h: null, caps: { max_single: 2, unit: "mg" }, weight_basis: "NEP",
       formulations: [{ form: "ampoule", strength: 1, unit: "mg/mL" }], rounding: "2 mL", flags: ["IV no faster than 1 mg/min", "Atropine at hand", "Post-anaesthesia: 0.5–1 mg"], sources: ["FDA"] },
-    { drug: "physostigmine", indication_id: "child", label: "Child — 0.02 mg/kg slow IV/IM (max total 2 mg)", route: "IV", population: pop(0, 215, null, null),
-      basis: "mg_per_kg", dose: { value: 0.02, unit: "mg", per: "dose" }, interval_h: null, caps: { max_single: 2, unit: "mg" }, weight_basis: "actual",
+    { drug: "physostigmine", indication_id: "child", label: "Child — 0.02 mg/kg slow IV/IM (max 0.5 mg per dose; total 2 mg)", route: "IV", population: pop(0, 215, null, null),
+      basis: "mg_per_kg", dose: { value: 0.02, unit: "mg", per: "dose" }, interval_h: null, caps: { max_single: 0.5, unit: "mg" }, weight_basis: "actual",
       formulations: [{ form: "ampoule", strength: 1, unit: "mg/mL" }], rounding: "0.01 mL", flags: ["IV ≤ 0.5 mg/min", "Repeat every 5–10 min if needed", "Total max 2 mg"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Physostigmine salicylate injection — Akorn (NDC 17478-510), label effective 2023-06-21", CU_DM("6a239474-27cd-79b0-e053-2a91aa0a4557")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Physostigmine salicylate injection — Akorn (NDC 17478-510), label effective 2023-06-21", CU_DM("6a239474-27cd-79b0-e053-2a91aa0a4557")], NEML_SRC],
   dose: { tagline: "Antidote for central anticholinergic toxicity — 2 mg slow IV (child 0.02 mg/kg, max 2 mg); keep atropine ready.",
     adult: [{ ind: "Anticholinergic toxicity", text: "2 mg slow IV/IM.", calc: ["adult"] }],
     child: [{ ind: "Anticholinergic toxicity", text: "0.02 mg/kg slow IV/IM, max 2 mg total.", calc: ["child"] }] }

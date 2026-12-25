@@ -128,7 +128,7 @@ FDB_M("probenecid", {
       basis: "mg_per_kg", dose: { value: 40, unit: "mg", per: "day" }, interval_h: 6, divided_doses: 4, caps: { max_daily: 2000, unit: "mg" }, weight_basis: "actual",
       formulations: [{ form: "tablet", strength: 500, unit: "mg" }], rounding: "Nearest half tablet", flags: ["First dose 25 mg/kg", "Over 50 kg: adult dose"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Probenecid tablets 500 mg (ANDA217020), label effective 2026-11-06", CU_DM("65b4888c-d49a-433f-9bfd-17880ae40069")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Probenecid tablets 500 mg (ANDA217020), label effective 2026-11-06", CU_DM("65b4888c-d49a-433f-9bfd-17880ae40069")], NEML_SRC],
   dose: { tagline: "Uricosuric for gout and penicillin booster — 250 mg BD → 500 mg BD (gout); 2 g/day with penicillin.",
     adult: [{ ind: "Gout", text: "250 mg BD × 1 wk → 500 mg BD.", calc: ["gout"] }, { ind: "Penicillin adjunct", text: "500 mg QDS.", calc: ["pen"] }],
     child: [{ ind: "2–14 years", text: "25 mg/kg, then 40 mg/kg/day in 4 doses.", calc: ["child"] }] }

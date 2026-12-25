@@ -181,7 +181,7 @@ FDB_M("voriconazole", {
     C("voriconazole", "po", "Oral maintenance, 40 kg+ — 200 mg every 12 h", "PO", pop(180, null, 40, null), "fixed", 200, 12, { formulations: [{ form: "tablet", strength: 200, unit: "mg", whole: true }], rounding: "1 tablet", flags: ["Under 40 kg: 100–150 mg every 12 h", "Child-Pugh A/B: halve"] }),
     C("voriconazole", "child", "Child 2–11 years — oral 9 mg/kg every 12 h (max 350 mg)", "PO", pop(24, 144, null, null), "mg_per_kg", 9, 12, { caps: { max_single: 350, unit: "mg" }, formulations: [{ form: "suspension", strength: 40, unit: "mg/mL" }], rounding: "0.1 mL", flags: ["IV: load 9 mg/kg ×2, then 8 mg/kg every 12 h", "12–14 y under 50 kg: same child dosing"] })
   ],
-  sources: [["FDA", "Vfend (voriconazole) — FDA label (DailyMed)", V2_DM("08d08721-1f4c-478a-8abf-d9c402d50553")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Vfend (voriconazole) — FDA label (DailyMed)", V2_DM("08d08721-1f4c-478a-8abf-d9c402d50553")], NEML_SRC],
   dose: { tagline: "Triazole for invasive aspergillosis — IV 6 mg/kg ×2 then 4 mg/kg every 12 h, or 200 mg oral twice daily.",
     adult: [{ ind: "Invasive aspergillosis", text: "IV 6 mg/kg every 12 h × 2, then 4 mg/kg every 12 h; oral 200 mg every 12 h.", calc: ["load", "ivm", "po"] }],
     child: [{ ind: "2–11 years", text: "Oral 9 mg/kg every 12 h (max 350 mg); IV load 9, then 8 mg/kg.", calc: ["child"] }] }

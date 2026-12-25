@@ -37,7 +37,7 @@ FDB_M("rocuronium", {
       basis: "mg_per_kg", dose: { value: 0.1, value_max: 0.2, unit: "mg", per: "dose" }, interval_h: null, divided_doses: 1, weight_basis: "Actual body weight",
       formulations: [{ form: "inj", strength: 10, unit: "mg/mL" }], rounding: "0.1 mL", flags: ["At 25% recovery (3 twitches of TOF); repeat by response"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Rocuronium bromide injection — Sagent, label effective 2026-09-22", CU_DM("01825411-be08-4402-b101-cb546291c972")], ISMP_SRC, NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Rocuronium bromide injection — Sagent, label effective 2026-09-22", CU_DM("01825411-be08-4402-b101-cb546291c972")], ISMP_SRC, NEML_SRC],
   dose: { tagline: "Intubating paralytic 0.6 mg/kg (RSI up to 1.2 mg/kg) — airway control essential.", adult: [{ ind: "Intubation", text: "0.6 mg/kg IV.", calc: ["intub"] }, { ind: "RSI", text: "0.6–1.2 mg/kg IV.", calc: ["rsi"] }, { ind: "Maintenance", text: "0.1–0.2 mg/kg.", calc: ["maint"] }], child: [{ ind: "Intubation", text: "0.6 mg/kg (or 0.45 mg/kg).", calc: ["intub"] }] }
 });
 

@@ -168,9 +168,9 @@ Object.assign(window.FDB, {
       ["Drug-induced oedema", "250–375 mg once daily for 1–2 days, alternating with a rest day [FDA]."]
     ],
     paed: {
-      tiers: ["Epilepsy: 8–30 mg/kg/day in divided doses; daily total should not exceed 1,000 mg (doses >1 g/day no better) [FDA]."],
+      tiers: ["Epilepsy: 8–30 mg/kg/day in divided doses (every 6–12 h); daily total should not exceed 1,000 mg (doses >1 g/day no better) [FDA]. Do not use extended-release capsules for seizures (Harriet Lane).", "Glaucoma: by mouth 8–30 mg/kg/day divided every 6–8 h; IV 20–40 mg/kg/day divided every 6 h; maximum 1 g/day (Harriet Lane).", "Kidney impairment (Harriet Lane): eGFR 10–50 mL/min/1.73 m² — usual dose every 12 h; under 10 or dialysis — avoid."],
       transition: "Not established in primary source. [NEP] — calculator caps at the adult ceiling (1,000 mg/day).",
-      calcNote: "Paediatric safety not established in the FDA label; epilepsy range only. No paediatric AMS or glaucoma dose in ranked sources [NEP]."
+      calcNote: "Paediatric safety not established in the FDA label; epilepsy range only. Glaucoma: 8–30 mg/kg/day orally or 20–40 mg/kg/day IV, maximum 1 g/day (Harriet Lane)."
     },
     adj: {
       icu: "Not applicable.",
@@ -243,7 +243,7 @@ Object.assign(window.FDB, {
         flags: [], sources: ["FDA"] }
     ],
     sources: [
-      ["FDA", "Acetazolamide tablets USP 125/250 mg — Lifestar Pharma, label effective 2026-11-04", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0913db35-3f08-4d82-8394-486bd9a487c4"],
+      ["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Acetazolamide tablets USP 125/250 mg — Lifestar Pharma, label effective 2026-11-04", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0913db35-3f08-4d82-8394-486bd9a487c4"],
       ["FDA", "Acetazolamide for injection USP 500 mg — Avet, label effective 2026-04-10", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4dd56001-4941-4ff0-9f30-02a1bcc4fe7e"],
       ["BT-STG", "Bhutan Standard Treatment Guidelines 2024, §1.8.1 Acute mountain sickness", ""],
       ["BT-NEML", "Bhutan National Essential Medicines List 2025, 20.4", ""]
@@ -374,7 +374,7 @@ Object.assign(window.FDB, {
         rounding: "Draw up to 0.1 mL", renal: [], flags: [], sources: ["FDA"] }
     ],
     sources: [
-      ["FDA", "ACETADOTE (acetylcysteine) injection — Cumberland, label effective 2025-04-30", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=472f158a-5ab9-4308-8e49-1116e6ea3d39"],
+      ["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "ACETADOTE (acetylcysteine) injection — Cumberland, label effective 2025-04-30", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=472f158a-5ab9-4308-8e49-1116e6ea3d39"],
       ["FDA", "Acetylcysteine solution 10%/20% (inhalation) — Hospira, label effective 2026-05-22", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5558a5f5-e821-473b-7d8a-5d33d09f0586"],
       ["NLM", "PubChem CID 12035 — Non-human toxicity values", "https://pubchem.ncbi.nlm.nih.gov/compound/12035"],
       ["BT-STG", "Bhutan Standard Treatment Guidelines 2024 — paracetamol poisoning", ""],
@@ -418,8 +418,8 @@ Object.assign(window.FDB, {
     ],
     paed: {
       tiers: [
-        "Birth–3 months, neonatal HSV: 10 mg/kg IV over 1 h every 8 h for 10 days [FDA]. ⚠ DISCREPANCY: CDC 2021 recommends 20 mg/kg IV every 8 h for 14 days (skin/mucous membranes) or 21 days (disseminated/CNS) [CDC]; the FDA label notes 15–20 mg/kg has been used but calls its safety unknown [FDA]. This guide shows the CDC regimen as current practice.",
-        "3 months–12 years, HSV encephalitis: 20 mg/kg IV every 8 h for 10 days [FDA].",
+        "Birth–3 months, neonatal HSV (including encephalitis): 20 mg/kg IV over 1 h every 8 h at 34 weeks postmenstrual age or more, every 12 h under 34 weeks; 14 days for skin, eye and mouth disease, 21 days for CNS or disseminated disease; then oral suppression 300 mg/m² per dose every 8 h for 6 months (Harriet Lane; CDC 2021). The FDA label's 10 mg/kg for 10 days is outdated.",
+        "3 months–12 years, HSV encephalitis: 20 mg/kg IV every 8 h for 14–21 days (Harriet Lane). 12 years and over: 10 mg/kg every 8 h.",
         "<12 years, immunocompromised: HSV 10 mg/kg IV q8h × 7 days; zoster 20 mg/kg IV q8h × 7 days [FDA].",
         "≥2 years, chickenpox: 20 mg/kg PO 4 times daily (80 mg/kg/day) for 5 days; >40 kg → adult 800 mg QID [FDA]."
       ],
@@ -487,15 +487,15 @@ Object.assign(window.FDB, {
         rounding: "To nearest 5 mg [NEP]",
         renal: [{ crcl_min: 25, crcl_max: 50, action: "extend_interval", factor: 12 }, { crcl_min: 10, crcl_max: 25, action: "extend_interval", factor: 24 }, { crcl_min: 0, crcl_max: 10, action: "reduce_dose", factor: 0.5, interval_h: 24 }],
         flags: [], sources: ["FDA"] },
-      { drug: "aciclovir", indication_id: "neonatal_hsv", label: "Neonatal HSV — birth to 3 months (IV)", route: "IV",
+      { drug: "aciclovir", indication_id: "neonatal_hsv", label: "Neonatal HSV — birth to 3 months (IV; every 12 h if under 34 weeks postmenstrual age)", route: "IV",
         population: { min_age_months: 0, max_age_months: 3, min_weight_kg: null, max_weight_kg: null },
-        basis: "mg_per_kg", dose: { value: 10, unit: "mg", per: "dose" }, interval_h: 8, divided_doses: 3,
+        basis: "mg_per_kg", dose: { value: 20, unit: "mg", per: "dose" }, interval_h: 8, divided_doses: 3,
         caps: { max_single: null, max_daily: null, adult_ceiling_single: null, adult_ceiling_daily: null, unit: "mg", max_mg_per_kg_dose: 20 },
         weight_basis: "actual", bsa_formula: "mosteller", adult_transition: { weight_kg: null, age_years: null },
         infusion: { conc_max: 7, rate: "over 1 h", unit: "mg/mL", duration_h: 1 },
         formulations: [{ form: "solution (vial 500 mg/10 mL)", strength: 50, unit: "mg/mL" }, { form: "inj", strength: 500, unit: "mg/vial" }],
         rounding: "To nearest 1 mg [NEP]", renal: [],
-        pma_note: "CDC 2021: 20 mg/kg IV every 8 h (14 days skin/mucous membranes; 21 days disseminated/CNS). FDA label: 10 mg/kg every 8 h for 10 days.",
+        pma_note: "20 mg/kg IV over 1 h every 8 h at 34 weeks postmenstrual age or more; every 12 h under 34 weeks. 14 days for skin, eye and mouth disease; 21 days for CNS or disseminated disease (Harriet Lane; CDC 2021).",
         flags: ["NEONATE_REQUIRES_PMA"], sources: ["FDA", "CDC"] },
       { drug: "aciclovir", indication_id: "chickenpox_child", label: "Chickenpox — child ≥2 years (PO)", route: "PO",
         population: { min_age_months: 24, max_age_months: null, min_weight_kg: null, max_weight_kg: null },
@@ -517,7 +517,7 @@ Object.assign(window.FDB, {
         flags: [], sources: ["FDA", "BT-STG"] }
     ],
     sources: [
-      ["FDA", "Acyclovir tablets USP 400/800 mg — American Health Packaging, label effective 2026-09-29", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05f42300-2a06-45f1-a9b9-6e5c84ae58ec"],
+      ["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Acyclovir tablets USP 400/800 mg — American Health Packaging, label effective 2026-09-29", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05f42300-2a06-45f1-a9b9-6e5c84ae58ec"],
       ["FDA", "Acyclovir sodium injection — ProPharma, label effective 2025-07-18", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23a7cf9e-f21b-06c2-e063-6394a90aa623"],
       ["CDC", "Sexually Transmitted Infections Treatment Guidelines, 2021 — Herpes: neonatal herpes — CDC, page reviewed 2022-09-21", "https://www.cdc.gov/std/treatment-guidelines/herpes.htm"],
       ["NLM", "PubChem CID 135398513 — Non-human toxicity values", "https://pubchem.ncbi.nlm.nih.gov/compound/135398513"],
@@ -584,7 +584,7 @@ const FDB_DOSE = {
     ],
     child: [
       { ind: "Epilepsy (add-on)", text: "8–30 mg/kg/day in divided doses. Doses above 1 g/day give no added benefit, so the calculator holds the daily total at 1 g.", calc: ["epilepsy"] },
-      { ind: "Other uses (mountain sickness, glaucoma)", text: "No child dose in the FDA label. Safety in children is not established; long-term use can slow growth." }
+      { ind: "Glaucoma", text: "By mouth 8–30 mg/kg/day divided every 6–8 h; IV 20–40 mg/kg/day divided every 6 h. Maximum 1 g/day. Long-term use can slow growth." }
     ]
   },
   acetylcysteine: {
@@ -613,8 +613,8 @@ const FDB_DOSE = {
       { ind: "All IV doses", text: "Never more than 20 mg/kg every 8 h. Obese patients: dose on ideal body weight." }
     ],
     child: [
-      { ind: "Neonatal herpes simplex (birth to 3 months)", text: "Current practice (CDC 2021): 20 mg/kg IV over 1 h every 8 h — 14 days if limited to skin and mucous membranes, 21 days for disseminated or CNS disease. The FDA label still states 10 mg/kg every 8 h for 10 days.", calc: ["neonatal_hsv"], bt: "No neonatal herpes regimen found in Bhutan STG 2024." },
-      { ind: "Herpes simplex encephalitis (3 months to 12 years)", text: "20 mg/kg IV over 1 h every 8 h for 10 days.", calc: ["hse_child"] },
+      { ind: "Neonatal herpes simplex (birth to 3 months)", text: "20 mg/kg IV over 1 h every 8 h (every 12 h if under 34 weeks postmenstrual age) — 14 days for skin, eye and mouth disease, 21 days for CNS or disseminated disease. Then oral suppression 300 mg/m² every 8 h for 6 months. The old FDA label dose (10 mg/kg for 10 days) is outdated.", calc: ["neonatal_hsv"], bt: "No neonatal herpes regimen found in Bhutan STG 2024." },
+      { ind: "Herpes simplex encephalitis (3 months to 12 years)", text: "20 mg/kg IV over 1 h every 8 h for 14–21 days.", calc: ["hse_child"] },
       { ind: "Immunocompromised, under 12 years", text: "Herpes simplex: 10 mg/kg IV every 8 h for 7 days. Shingles: 20 mg/kg IV every 8 h for 7 days." },
       { ind: "Chickenpox (2 years and over)", text: "20 mg/kg four times daily for 5 days; maximum 800 mg per dose (over 40 kg: adult dose).", calc: ["chickenpox_child"] }
     ]

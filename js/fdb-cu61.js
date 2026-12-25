@@ -159,7 +159,7 @@ FDB_M("procaine-benzylpenicillin", {
       basis: "fixed", dose: { value: 600, value_max: 1200, unit: "mg", per: "dose" }, interval_h: 24, caps: { max_single: 1200, max_daily: 1200, unit: "mg" }, weight_basis: "NEP",
       formulations: [], rounding: "Vial", flags: ["Syphilis 1.2 g × 10–15 days", "Neurosyphilis + probenecid"], sources: ["WHO-WMF"] }
   ],
-  sources: [WMF, NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], WMF, NEML_SRC],
   dose: { tagline: "Depot penicillin — adults 0.6–1.2 g deep IM daily; children 50 mg/kg daily × 10 days (pneumonia, congenital syphilis).",
     adult: [{ ind: "Syphilis / sensitive infections", text: "0.6–1.2 g IM daily.", calc: ["adult"] }],
     child: [{ ind: "Pneumonia / congenital syphilis", text: "50 mg/kg IM daily × 10 days.", calc: ["child"] }] }

@@ -246,7 +246,7 @@ FDB_M("glycopyrronium", {
     { drug: "glycopyrronium", indication_id: "premed", label: "Premedication — 0.004 mg/kg IM", route: "IM", population: { min_age_months: 1, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 0.004, unit: "mg", per: "dose" }, interval_h: null, divided_doses: 1, caps: {}, weight_basis: "actual", formulations: [{ form: "inj", strength: 0.2, unit: "mg/mL" }], rounding: "0.05 mL", renal: [], flags: ["30–60 minutes before induction", "1 month–2 years: up to 0.009 mg/kg"], sources: ["FDA"] },
     { drug: "glycopyrronium", indication_id: "intraop_child", label: "Intraoperative, child — 0.004 mg/kg IV (max 0.1 mg)", route: "IV", population: { min_age_months: 1, max_age_months: 216, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 0.004, unit: "mg", per: "dose" }, interval_h: null, divided_doses: 1, caps: { max_single: 0.1, unit: "mg" }, weight_basis: "actual", formulations: [{ form: "inj", strength: 0.2, unit: "mg/mL" }], rounding: "0.05 mL", renal: [], flags: ["Repeat every 2–3 minutes as needed"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Glycopyrrolate injection — FDA label (DailyMed)", G2_DM("02541cfd-b209-49b9-a73f-13ef18dce06d")], G2_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Glycopyrrolate injection — FDA label (DailyMed)", G2_DM("02541cfd-b209-49b9-a73f-13ef18dce06d")], G2_BT],
   dose: { tagline: "Antimuscarinic for anaesthesia: dries secretions and protects against neostigmine.",
     adult: [{ ind: "Reversal of neuromuscular block", text: "0.2 mg IV per 1 mg neostigmine.", bt: "Bhutan NEML: 0.2 mg/mL injection." }, { ind: "Premedication", text: "0.004 mg/kg IM 30–60 minutes before induction.", calc: ["premed"] }],
     child: [{ ind: "Premedication / intraoperative", text: "0.004 mg/kg (IM or IV; maximum 0.1 mg IV per dose).", calc: ["premed", "intraop_child"] }] }
@@ -342,7 +342,7 @@ FDB_M("granisetron", {
   calc: [
     { drug: "granisetron", indication_id: "cinv", label: "Chemotherapy nausea — 10 microgram/kg IV before chemotherapy", route: "IV", population: { min_age_months: 24, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 0.01, unit: "mg", per: "dose" }, interval_h: null, divided_doses: 1, caps: {}, weight_basis: "actual", formulations: [{ form: "inj", strength: 1, unit: "mg/mL" }], rounding: "0.05 mL", renal: [], flags: ["Within 30 minutes before chemotherapy"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Granisetron hydrochloride injection — FDA label (DailyMed)", G2_DM("783e9d68-2371-4fd4-8d7a-a5e36f8718d0")], G2_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Granisetron hydrochloride injection — FDA label (DailyMed)", G2_DM("783e9d68-2371-4fd4-8d7a-a5e36f8718d0")], G2_BT],
   dose: { tagline: "5-HT3 antiemetic for chemotherapy and postoperative nausea.",
     adult: [{ ind: "Chemotherapy nausea", text: "10 microgram/kg IV before chemotherapy.", calc: ["cinv"] }, { ind: "Postoperative nausea", text: "1 mg IV over 30 seconds." }],
     child: [{ ind: "2–16 years (chemotherapy)", text: "10 microgram/kg IV.", calc: ["cinv"] }] }
@@ -412,7 +412,7 @@ FDB_M("guanfacine", {
   calc: [
     { drug: "guanfacine", indication_id: "target", label: "ADHD — target 0.05–0.12 mg/kg once daily (max 7 mg)", route: "PO", population: { min_age_months: 72, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 0.05, unit: "mg", per: "day", value_max: 0.12 }, interval_h: 24, divided_doses: 1, caps: { max_daily: 7, unit: "mg" }, weight_basis: "actual", formulations: [{ form: "ER tab", strength: 1, unit: "mg/tab", whole: true }], rounding: "Whole 1 mg tablets", renal: [], flags: ["Start 1 mg; increase by no more than 1 mg per week", "Taper to stop"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Guanfacine extended-release tablets — FDA label (DailyMed)", G2_DM("3ec4fed6-cafc-49a0-9540-8d70ac435769")], G2_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Guanfacine extended-release tablets — FDA label (DailyMed)", G2_DM("3ec4fed6-cafc-49a0-9540-8d70ac435769")], G2_BT],
   dose: { tagline: "Non-stimulant ADHD tablet — titrate weekly, taper to stop.",
     adult: [{ ind: "ADHD", text: "Start 1 mg once daily; up to 0.05–0.12 mg/kg/day (maximum 7 mg).", calc: ["target"] }],
     child: [{ ind: "ADHD (6–17 years)", text: "Start 1 mg; target 0.05–0.12 mg/kg once daily.", calc: ["target"] }] }

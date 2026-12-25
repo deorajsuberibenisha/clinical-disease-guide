@@ -136,7 +136,7 @@ FDB_M("succimer", {
       basis: "mg_per_kg", dose: { value: 10, unit: "mg", per: "dose" }, interval_h: 12, divided_doses: 2, caps: { max_single: 500, max_daily: 1000, unit: "mg" }, weight_basis: "actual",
       formulations: [{ form: "capsule", strength: 100, unit: "mg", whole: true }], rounding: "Nearest 100 mg capsule", flags: ["Recheck blood lead after the 19-day course"], sources: ["FDA"] }
   ],
-  sources: [FDA("CHEMET (succimer) capsules — Recordati Rare Diseases", "62035612-9505-3a3f-1ac8-e2dbd711d24e", "2025-07-10"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("CHEMET (succimer) capsules — Recordati Rare Diseases", "62035612-9505-3a3f-1ac8-e2dbd711d24e", "2025-07-10"), NEML_SRC],
   dose: { tagline: "Oral lead chelator for children ≥ 1 y with lead > 45 mcg/dL — 10 mg/kg q8h × 5 days then q12h × 14 days (max 500 mg/dose).",
     adult: [{ ind: "—", text: "Paediatric label only." }],
     child: [{ ind: "Lead poisoning — days 1–5", text: "10 mg/kg every 8 h.", calc: ["q8"] }, { ind: "Lead poisoning — days 6–19", text: "10 mg/kg every 12 h.", calc: ["q12"] }] }

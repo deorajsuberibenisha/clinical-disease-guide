@@ -31,7 +31,7 @@ FDB_M("theophylline", {
       basis: "mg_per_kg", dose: { value: 12, value_max: 14, unit: "mg", per: "day" }, interval_h: 12, divided_doses: 2, caps: { max_daily: 300, unit: "mg" }, weight_basis: "Ideal body weight",
       formulations: [{ form: "ER tab", strength: 300, unit: "mg/tab" }], rounding: "Nearest practical ER dose", flags: ["Use ideal body weight", "Titrate to 16 then 20 mg/kg/day every 3 days by levels"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Theophylline extended-release tablets — Harman Finochem, label effective 2024-04-27", CU_DM("098db8bb-fa9a-4577-b7d9-86caaefc168a")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Theophylline extended-release tablets — Harman Finochem, label effective 2024-04-27", CU_DM("098db8bb-fa9a-4577-b7d9-86caaefc168a")], NEML_SRC],
   dose: { tagline: "Narrow-range bronchodilator — titrate slowly and check levels; many interactions.", adult: [{ ind: "Chronic asthma/COPD", text: "300 → 400 → 600 mg/day in two doses.", calc: ["adult"] }], child: [{ ind: "6–15 y, < 45 kg", text: "12–14 mg/kg/day, titrated.", calc: ["child"] }] }
 });
 
@@ -165,7 +165,7 @@ FDB_M("imipenem-cilastatin", {
       formulations: [{ form: "vial", strength: 500, unit: "mg/vial" }], rounding: "Nearest 10 mg",
       flags: ["Not for CNS infections (seizures)", "Max 4 g/day", "Under 30 kg with kidney impairment: not recommended (no data)"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Imipenem and cilastatin for injection (IV) — Fresenius Kabi, label effective 2022-10-10", CU_DM("0a1dd9b9-ada1-4bff-9dcb-18961254e9e8")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Imipenem and cilastatin for injection (IV) — Fresenius Kabi, label effective 2022-10-10", CU_DM("0a1dd9b9-ada1-4bff-9dcb-18961254e9e8")], NEML_SRC],
   dose: { tagline: "Broad carbapenem — dose by CrCl; seizure risk; not with valproate.", adult: [{ ind: "Susceptible", text: "500 mg q6h or 1 g q8h.", calc: ["adult"] }, { ind: "Intermediate", text: "1 g q6h (max 4 g/day).", calc: ["adult_int"] }], child: [{ ind: "≥ 3 months", text: "15–25 mg/kg q6h.", calc: ["child"] }, { ind: "Neonates ≥ 1,500 g", text: "25 mg/kg q12h (< 1 wk), q8h (1–4 wk), q6h (4 wk–3 mo)." }] }
 });
 

@@ -58,7 +58,7 @@ FDB_M("sulfadiazine", {
       basis: "mg_per_kg", dose: { value: 150, unit: "mg", per: "day" }, divided_doses: 4, interval_h: 6, caps: { max_daily: 6000, unit: "mg" }, weight_basis: "actual",
       formulations: [{ form: "tablet", strength: 500, unit: "mg" }], rounding: "Nearest 125 mg (quarter tablet)", flags: ["First dose: half the daily total", "Label allows 4–6 doses/day", "Fluids"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Sulfadiazine tablets USP 500 mg — Sandoz/Eon, label 2020-06-30", CU_DM("10549cba-9c15-4d2e-a68c-5afbc178591d")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Sulfadiazine tablets USP 500 mg — Sandoz/Eon, label 2020-06-30", CU_DM("10549cba-9c15-4d2e-a68c-5afbc178591d")], NEML_SRC],
   dose: { tagline: "Sulfonamide used mainly with pyrimethamine for toxoplasmosis — adults 2–4 g/day, children 150 mg/kg/day (max 6 g).",
     adult: [{ ind: "General / toxoplasmosis", text: "2–4 g/day in 3–6 doses.", calc: ["adult"] }],
     child: [{ ind: "> 2 months", text: "150 mg/kg/day in 4–6 doses, max 6 g/day.", calc: ["child"] }] }

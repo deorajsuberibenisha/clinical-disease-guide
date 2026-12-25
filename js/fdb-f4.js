@@ -296,7 +296,7 @@ FDB_M("ganciclovir", {
   pk: ["Renal excretion — reduce the dose by creatinine clearance [FDA]."],
   ind: { adult: ["CMV retinitis in immunocompromised adults, including AIDS [FDA].", "Prevention of CMV disease in transplant recipients at risk [FDA]."], paed: ["Not established in the label [FDA] [UNVERIFIED-KNOWLEDGE]."] },
   adult: [["CMV retinitis — induction", "5 mg/kg IV over 1 hour every 12 hours for 14–21 days [FDA]."], ["Maintenance", "5 mg/kg IV once daily 7 days a week, or 6 mg/kg once daily 5 days a week [FDA]."], ["Transplant prevention", "5 mg/kg every 12 hours for 7–14 days, then 5 mg/kg once daily (or 6 mg/kg 5 days a week) to 100–120 days post-transplant [FDA]."], ["Kidney (induction)", "CrCl 50–69: 2.5 mg/kg every 12 h; 25–49: 2.5 mg/kg every 24 h; 10–24: 1.25 mg/kg every 24 h; under 10: 1.25 mg/kg three times a week after haemodialysis [FDA]."], ["Kidney (maintenance)", "CrCl 50–69: 2.5 mg/kg; 25–49: 1.25 mg/kg; 10–24: 0.625 mg/kg — every 24 h; under 10: 0.625 mg/kg three times a week after haemodialysis [FDA]."]],
-  paed: { tiers: ["Not established in the label [FDA] [UNVERIFIED-KNOWLEDGE]."], transition: "Adult per-kg dose.", calcNote: "Infuse over 1 hour; never IV bolus or IM." },
+  paed: { tiers: ["Congenital CMV (newborn): 6 mg/kg IV every 12 h, then switch to oral valganciclovir to complete 6 months (Harriet Lane).", "Over 3 months — CMV treatment: induction 5 mg/kg IV every 12 h for 14–21 days; maintenance 5 mg/kg once daily (7 days a week) or 6 mg/kg once daily (5 days a week) (Harriet Lane)."], transition: "Adult per-kg dose.", calcNote: "Infuse over 1 hour; never IV bolus or IM." },
   adj: { renal: "Reduce by CrCl (see table) [FDA].", hepatic: F4_NEP, pregnancy: "Fetal toxicity — effective contraception during and after treatment [FDA] [UNVERIFIED-KNOWLEDGE].", other: "Additive marrow toxicity with zidovudine, mycophenolate and other myelosuppressives; seizures with imipenem [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Marrow suppression, renal impairment, seizures [UNVERIFIED-KNOWLEDGE].", animal: F4_LD, manage: "Haemodialysis and hydration; G-CSF for neutropenia [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity to ganciclovir or valganciclovir [FDA] [UNVERIFIED-KNOWLEDGE]."],
@@ -304,6 +304,7 @@ FDB_M("ganciclovir", {
   monitor: ["Full blood count and platelets frequently; creatinine [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: F4_LOC,
   calc: [
+    { drug: "ganciclovir", indication_id: "cmv_child", label: "CMV — child or newborn 5–6 mg/kg IV every 12 h", route: "IV", population: { min_age_months: 0, max_age_months: 216, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 5, value_max: 6, unit: "mg", per: "dose" }, interval_h: 12, divided_doses: 2, caps: { unit: "mg" }, weight_basis: "actual", formulations: [], rounding: "Exact mL", renal: [], flags: [], sources: ["Harriet Lane"] },
     { drug: "ganciclovir", indication_id: "induction", label: "CMV — induction 5 mg/kg IV every 12 h", route: "IV", population: F4_ADULT, basis: "mg_per_kg", dose: { value: 5, unit: "mg", per: "dose" }, interval_h: 12, caps: {}, weight_basis: "actual", formulations: [{ form: "vial", strength: 500, unit: "mg/vial" }], rounding: "Vial fractions", infusion: { duration_h: 1 },
       renal: [{ crcl_min: 50, crcl_max: 69.999, action: "reduce_dose", set_value: 2.5, interval_h: 12 }, { crcl_min: 25, crcl_max: 49.999, action: "reduce_dose", set_value: 2.5, interval_h: 24 }, { crcl_min: 10, crcl_max: 24.999, action: "reduce_dose", set_value: 1.25, interval_h: 24 }, { crcl_min: 0, crcl_max: 9.999, action: "avoid", note: "CrCl under 10: 1.25 mg/kg three times a week after haemodialysis only [FDA]" }],
       flags: ["Infuse over 1 hour", "Blood count before and during"], sources: ["FDA"] },
@@ -311,12 +312,12 @@ FDB_M("ganciclovir", {
       renal: [{ crcl_min: 50, crcl_max: 69.999, action: "reduce_dose", set_value: 2.5, interval_h: 24 }, { crcl_min: 25, crcl_max: 49.999, action: "reduce_dose", set_value: 1.25, interval_h: 24 }, { crcl_min: 10, crcl_max: 24.999, action: "reduce_dose", set_value: 0.625, interval_h: 24 }, { crcl_min: 0, crcl_max: 9.999, action: "avoid", note: "CrCl under 10: 0.625 mg/kg three times a week after haemodialysis only [FDA]" }],
       flags: ["Or 6 mg/kg once daily 5 days a week", "Infuse over 1 hour"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Ganciclovir for injection — FDA label (DailyMed)", F4_DM("35addab5-09db-4f8a-9c69-6fbce33ecc37")], F4_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Ganciclovir for injection — FDA label (DailyMed)", F4_DM("35addab5-09db-4f8a-9c69-6fbce33ecc37")], F4_BT],
   dose: { tagline: "IV antiviral for CMV — dose by creatinine clearance; watch the blood count.",
     boxedTitle: "Hematologic toxicity, impairment of fertility, fetal toxicity, mutagenesis and carcinogenesis",
     boxed: "• Hematologic Toxicity: Granulocytopenia, anemia, thrombocytopenia, and pancytopenia have been reported in patients treated with Ganciclovir for Injection. • Impairment of Fertility: Based on animal data and limited human data, Ganciclovir for Injection may cause temporary or permanent inhibition of spermatogenesis in males and suppression of fertility in females. • Fetal Toxicity: Based on animal data, Ganciclovir for Injection has the potential to cause birth defects in humans. • Mutagenesis and Carcinogenesis: Based on animal data, Ganciclovir for Injection has the potential to cause cancers in humans [FDA].",
     adult: [{ ind: "CMV retinitis / transplant prevention", text: "5 mg/kg IV every 12 h (induction), then 5 mg/kg once daily; reduce by CrCl.", calc: ["induction", "maint"] }],
-    child: [{ ind: "Children", text: "Not established in the label." }] }
+    child: [{ ind: "Congenital CMV", text: "6 mg/kg IV every 12 hours, then oral valganciclovir to complete 6 months.", calc: ["cmv_child"] }, { ind: "CMV, over 3 months", text: "Induction 5 mg/kg IV every 12 h for 14–21 days; maintenance 5 mg/kg once daily.", calc: ["cmv_child"] }] }
 });
 
 FDB_M("ganirelix", {

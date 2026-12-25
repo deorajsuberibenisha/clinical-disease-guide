@@ -71,7 +71,7 @@ FDB_M("oxacillin", {
   pk: ["Excreted by kidneys and bile [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Infections due to penicillinase-producing staphylococci (MSSA) [FDA]."], paed: ["Same [FDA]."] },
   adult: [["Mild–moderate", "250–500 mg IV every 4–6 hours [FDA]."], ["Severe", "1 g IV every 4–6 hours [FDA]."], ["Duration", "Severe staphylococcal infections at least 14 days [FDA] [UNVERIFIED-KNOWLEDGE]."]],
-  paed: { tiers: ["Children under 40 kg, mild–moderate: 50 mg/kg/day IV divided every 6 hours [FDA].", "Children under 40 kg, severe: 100 mg/kg/day IV divided every 4–6 hours [FDA].", "Premature infants and neonates: 25 mg/kg/day IV [FDA]."], transition: "Adult dose from 40 kg.", calcNote: "mg/kg/day for children under 40 kg." },
+  paed: { tiers: ["Infants and children: 100–200 mg/kg/day IV/IM divided every 4–6 h (200 mg/kg/day for meningitis); maximum 12 g/day (Harriet Lane).", "Newborns: 25 mg/kg per dose (50 mg/kg for meningitis or severe infection), every 8–12 h by postmenstrual and postnatal age (Harriet Lane).", "Children under 40 kg, mild–moderate: 50 mg/kg/day IV divided every 6 hours [FDA].", "Children under 40 kg, severe: 100 mg/kg/day IV divided every 4–6 hours [FDA].", "Premature infants and neonates: 25 mg/kg/day IV [FDA]."], transition: "Adult dose from 40 kg.", calcNote: "mg/kg/day for children under 40 kg." },
   adj: { renal: NEP, hepatic: "Hepatotoxicity reported at high doses [FDA] [UNVERIFIED-KNOWLEDGE].", pregnancy: NEP, other: NEP },
   tox: { human: "Neurotoxicity at very high doses [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["History of hypersensitivity to any penicillin [FDA]."],
@@ -80,9 +80,9 @@ FDB_M("oxacillin", {
   local: notBT,
   calc: [
     C("oxacillin", "adult", "MSSA infection, 40 kg+ — 250 mg–1 g IV every 4–6 hours", "IV", pop(null, null, 40, null), "fixed", 500, 6, { dose: { value: 250, value_max: 1000, unit: "mg", per: "dose" }, flags: ["1 g every 4–6 h for severe infection"] }),
-    C("oxacillin", "child", "Child under 40 kg — 50–100 mg/kg/day IV divided every 6 hours", "IV", pop(1, null, null, 40), "mg_per_kg", 50, 6, { dose: { value: 50, value_max: 100, unit: "mg", per: "day" }, divided_doses: 4, flags: ["100 mg/kg/day for severe infection"] })
+    C("oxacillin", "child", "Child under 40 kg — 100–200 mg/kg/day IV divided every 4–6 hours (max 12 g/day)", "IV", pop(1, null, null, 40), "mg_per_kg", 100, 6, { dose: { value: 100, value_max: 200, unit: "mg", per: "day" }, divided_doses: 4, flags: ["200 mg/kg/day for meningitis (Harriet Lane)"] })
   ],
-  sources: [["FDA", "Oxacillin for injection — FDA label (DailyMed)", O2_DM("152758c0-d225-4761-abeb-3f1cb0190806")], ["FDA", "Oxacillin injection (premixed) — FDA label (DailyMed)", O2_DM("d893e45b-7f18-4c67-b10c-1e2e52a6b3ef")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Oxacillin for injection — FDA label (DailyMed)", O2_DM("152758c0-d225-4761-abeb-3f1cb0190806")], ["FDA", "Oxacillin injection (premixed) — FDA label (DailyMed)", O2_DM("d893e45b-7f18-4c67-b10c-1e2e52a6b3ef")], NEML_SRC],
   dose: { tagline: "Anti-staphylococcal penicillin — 250 mg–1 g IV every 4–6 h; child 50–100 mg/kg/day.",
     adult: [{ ind: "MSSA infection", text: "250–500 mg (severe 1 g) IV every 4–6 h.", calc: ["adult"] }],
     child: [{ ind: "Under 40 kg", text: "50–100 mg/kg/day IV in divided doses.", calc: ["child"] }, { ind: "Neonates", text: "25 mg/kg/day IV." }] }
@@ -185,7 +185,7 @@ FDB_M("oxcarbazepine", {
     C("oxcarbazepine", "adult", "Partial seizures — start 300 mg twice daily", "PO", ADULT, "fixed", 300, 12, { formulations: [{ form: "tablet", strength: 300, unit: "mg", whole: true }], rounding: "whole tablets", renal: [{ crcl_min: 0, crcl_max: 29.999, action: "reduce_dose", factor: 0.5, interval_h: 12 }], flags: ["Titrate weekly", "Usual 1,200 mg/day"] }),
     C("oxcarbazepine", "child", "Partial seizures, 2–16 years — start 8–10 mg/kg/day in 2 doses", "PO", pop(24, 216, null, null), "mg_per_kg", 8, 12, { dose: { value: 8, value_max: 10, unit: "mg", per: "day" }, divided_doses: 2, caps: { max_daily: 600, unit: "mg" }, formulations: [{ form: "suspension", strength: 60, unit: "mg/mL" }], rounding: "0.1 mL", flags: ["Usually not over 600 mg/day to start", "Titrate over 2 weeks to target"] })
   ],
-  sources: [["FDA", "Trileptal (oxcarbazepine) — FDA label (DailyMed)", O2_DM("4c5c86c8-ab7f-4fcf-bc1b-5a0b1fd0691b")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Trileptal (oxcarbazepine) — FDA label (DailyMed)", O2_DM("4c5c86c8-ab7f-4fcf-bc1b-5a0b1fd0691b")], NEML_SRC],
   dose: { tagline: "Sodium-channel antiseizure medicine — 600 mg/day to start; child 8–10 mg/kg/day.",
     cautionTitle: "Use with care",
     caution: "Check sodium — hyponatraemia is common. Serious skin reactions occur, more often with HLA-B*1502. About a quarter of carbamazepine-allergic patients react to it too [FDA].",

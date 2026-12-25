@@ -148,7 +148,7 @@ FDB_M("methimazole", {
       basis: "mg_per_kg", dose: { value: 0.4, unit: "mg", per: "day" }, interval_h: 8, divided_doses: 3, caps: { max_daily: 60, unit: "mg" }, weight_basis: "Actual body weight",
       formulations: [{ form: "tab", strength: 5, unit: "mg/tab" }], rounding: "Half or whole tablets", flags: ["Maintenance about half the starting dose", "Cap = adult severe dose (60 mg/day)"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Methimazole tablets — Upsher-Smith, label effective 2024-03-22", CU_DM("2185e6e0-7c21-4348-a7b4-d898f50a0184")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Methimazole tablets — Upsher-Smith, label effective 2024-03-22", CU_DM("2185e6e0-7c21-4348-a7b4-d898f50a0184")], NEML_SRC],
   dose: { tagline: "First-choice antithyroid drug (not in 1st trimester); watch for agranulocytosis.", adult: [{ ind: "Hyperthyroidism", text: "15–60 mg/day in 3 doses; maintenance 5–15 mg/day.", calc: ["mild", "mod"] }], child: [{ ind: "Hyperthyroidism", text: "0.4 mg/kg/day in 3 doses.", calc: ["child"] }] }
 });
 
@@ -160,7 +160,7 @@ FDB_M("prednisone", {
   pk: ["Equivalent mg for mg to prednisolone [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Endocrine, rheumatic, collagen, skin, allergic, eye, respiratory, blood, cancer, oedematous, GI and nervous-system conditions that respond to glucocorticoids [FDA]."], paed: ["Same range of uses; dose by disease [FDA]."] },
   adult: [["General", "5–60 mg/day depending on the disease; reduce in small steps to the lowest dose that controls it [FDA]."], ["Stopping after long use", "Withdraw gradually [FDA]."]],
-  paed: { tiers: ["Dose individualised by disease and response [FDA]."], transition: "—", calcNote: "Range only — dose depends on the disease." },
+  paed: { tiers: ["Acute asthma: 1–2 mg/kg/day orally in 1–2 doses for 3–10 days, maximum 60 mg/day (12 years and under) (Harriet Lane)."], transition: "—", calcNote: "Range only — dose depends on the disease." },
   adj: { hepatic: "Not specified [NEP].", pregnancy: "Use only if needed [FDA].", other: "Adrenal suppression after prolonged use — taper; extra cover for stress [FDA]. Avoid live vaccines on immunosuppressive doses [FDA]." },
   tox: { human: "Acute overdose rarely serious; chronic excess gives Cushingoid features [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Systemic fungal infections [FDA].", "Hypersensitivity [FDA]."],
@@ -168,12 +168,13 @@ FDB_M("prednisone", {
   monitor: ["Blood pressure, glucose, weight; growth in children; eyes with long use [FDA]."],
   local: notBT("Prednisolone 5 and 20 mg tablets (dose-equivalent) are on the NEML [BT-NEML]."),
   calc: [
+    { drug: "prednisone", indication_id: "asthma_child", label: "Asthma — child 1–2 mg/kg/day (max 60 mg)", route: "PO", population: { min_age_months: 12, max_age_months: 216, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 1, value_max: 2, unit: "mg", per: "day" }, interval_h: 24, divided_doses: 1, caps: { unit: "mg", max_daily: 60 }, weight_basis: "actual", formulations: [], rounding: "Exact mL", renal: [], flags: [], sources: ["Harriet Lane"] },
     { drug: "prednisone", indication_id: "range", label: "General adult range", route: "PO", population: ADULT,
       basis: "fixed", dose: { value: 5, value_max: 60, unit: "mg", per: "dose" }, interval_h: 24, caps: { max_single: 60, max_daily: 60, unit: "mg" }, weight_basis: "NEP",
       formulations: [{ form: "tab", strength: 5, unit: "mg/tab" }, { form: "tab", strength: 20, unit: "mg/tab" }], rounding: "Whole tablets", flags: ["Dose depends on the disease — check the disease page", "Taper after more than a short course"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Prednisone tablets — label effective 2023-08-31 (repackager listing)", CU_DM("0060b86b-0b79-4c54-a7be-97683a933a05")], NEML_SRC],
-  dose: { tagline: "Oral glucocorticoid, dose = prednisolone; taper after long courses.", adult: [{ ind: "Steroid-responsive disease", text: "5–60 mg/day by disease.", calc: ["range"] }], child: [{ ind: "—", text: "By disease and response." }] }
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Prednisone tablets — label effective 2023-08-31 (repackager listing)", CU_DM("0060b86b-0b79-4c54-a7be-97683a933a05")], NEML_SRC],
+  dose: { tagline: "Oral glucocorticoid, dose = prednisolone; taper after long courses.", adult: [{ ind: "Steroid-responsive disease", text: "5–60 mg/day by disease.", calc: ["range"] }], child: [{ ind: "Acute asthma", text: "1–2 mg/kg/day in 1–2 doses for 3–10 days (maximum 60 mg/day).", calc: ["asthma_child"] }] }
 });
 
 })();

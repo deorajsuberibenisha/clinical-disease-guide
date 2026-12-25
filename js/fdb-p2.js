@@ -449,7 +449,7 @@ FDB_M("pentamidine", {
     C("pentamidine", "pjp", "PJP treatment, 4 months+ — 4 mg/kg IV/IM once daily", "IV/IM", pop(4, null, null, null), "mg_per_kg", 4, 24, { formulations: [{ form: "vial", strength: 300, unit: "mg" }], rounding: "per vial", flags: ["14–21 days", "Patient lying down; watch BP and glucose"] }),
     C("pentamidine", "proph", "PJP prevention — 300 mg inhaled every 4 weeks", "Inhaled", ADULT, "fixed", 300, 672, { formulations: [{ form: "vial", strength: 300, unit: "mg", whole: true }], rounding: "1 vial", flags: ["Respirgard II nebuliser; sterile water only"] })
   ],
-  sources: [["FDA", "Pentamidine isethionate for injection — FDA label (DailyMed)", P2_DM("5c14fbf2-e21f-44b3-b35c-06919d40d7e0")], ["FDA", "NebuPent (pentamidine isethionate) for inhalation — FDA label (DailyMed)", P2_DM("e2ad9d3c-b6c3-4f70-87e0-722a8ff94ccb")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Pentamidine isethionate for injection — FDA label (DailyMed)", P2_DM("5c14fbf2-e21f-44b3-b35c-06919d40d7e0")], ["FDA", "NebuPent (pentamidine isethionate) for inhalation — FDA label (DailyMed)", P2_DM("e2ad9d3c-b6c3-4f70-87e0-722a8ff94ccb")], NEML_SRC],
   dose: { tagline: "Antiprotozoal for Pneumocystis — 4 mg/kg IV daily to treat; 300 mg inhaled monthly to prevent.",
     cautionTitle: "Use with care",
     caution: "Can cause sudden severe hypotension, hypoglycaemia, arrhythmias and pancreatitis — give IV with the patient lying down and monitor BP, glucose and ECG [FDA].",

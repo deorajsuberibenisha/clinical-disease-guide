@@ -30,7 +30,7 @@ FDB_M("lacosamide", {
     { drug: "lacosamide", indication_id: "c30_50", label: "Child 30 to < 50 kg — starting dose", route: "PO/IV", population: { min_age_months: 1, max_age_months: 204, min_weight_kg: 30, max_weight_kg: 50 },
       basis: "mg_per_kg", dose: { value: 1, unit: "mg", per: "dose" }, interval_h: 12, caps: {}, weight_basis: "actual", formulations: [{ form: "oral solution", strength: 10, unit: "mg/mL" }], rounding: "0.5 mL", renal: [], flags: ["Increase weekly to 2–4 mg/kg twice daily"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Lacosamide oral solution — Bryant Ranch, label effective 2026-11-04", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=024bca92-cac5-4832-a1ff-c1b3d5994ba0"], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Lacosamide oral solution — Bryant Ranch, label effective 2026-11-04", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=024bca92-cac5-4832-a1ff-c1b3d5994ba0"], NEML_SRC],
   dose: { tagline: "Antiseizure medicine, oral or IV at the same dose.", adult: [{ ind: "Partial-onset seizures", text: "50–100 mg twice daily, up to 200 mg twice daily; CrCl < 30: max 300 mg/day.", calc: ["adj_adult"] }], child: [{ ind: "30–<50 kg", text: "1 mg/kg twice daily, up to 2–4 mg/kg twice daily.", calc: ["c30_50"] }] }
 });
 

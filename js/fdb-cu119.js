@@ -43,7 +43,7 @@ FDB_M("neostigmine-glycopyrronium", {
       basis: "mg_per_kg", dose: { value: 0.03, value_max: 0.07, unit: "mg", per: "dose" }, interval_h: null, divided_doses: 1, caps: { max_single: 5, unit: "mg" }, weight_basis: "actual",
       formulations: [{ form: "prefilled syringe", strength: 1, unit: "mg/mL" }], rounding: "Nearest 0.1 mL", flags: ["Dose shown = neostigmine; glycopyrrolate = 0.2 × that", "Max 0.07 mg/kg or 5 mg", "Not < 2 years"], sources: ["FDA"] }
   ],
-  sources: [FDA("PREVDUO (neostigmine methylsulfate and glycopyrrolate) injection — Endo", "dd8ad38f-247b-4948-a13c-8f3a4921b4f1", "2024-04-10"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("PREVDUO (neostigmine methylsulfate and glycopyrrolate) injection — Endo", "dd8ad38f-247b-4948-a13c-8f3a4921b4f1", "2024-04-10"), NEML_SRC],
   dose: { tagline: "Neostigmine + glycopyrrolate syringe for NMB reversal — 0.03–0.07 mg/kg neostigmine (max 5 mg), ≥ 2 years.",
     adult: [{ ind: "Reversal of neuromuscular block", text: "0.03–0.07 mg/kg neostigmine IV.", calc: ["nmb"] }],
     child: [{ ind: "≥ 2 years", text: "Same mg/kg.", calc: ["nmb"] }] }

@@ -118,7 +118,7 @@ FDB_M("ampicillin-sulbactam", {
       renal: [{ crcl_min: 15, crcl_max: 29.999, action: "extend_interval", factor: 12 }, { crcl_min: 5, crcl_max: 14.999, action: "extend_interval", factor: 24 }],
       flags: ["Dose = ampicillin + sulbactam (2:1)", "IV only; usually ≤ 14 days"], sources: ["FDA"] }
   ],
-  sources: [FDA("UNASYN (ampicillin sodium and sulbactam sodium) for injection — Pfizer", "155c7ec0-5862-404f-b1d0-f278f8a8bbda", "2026-07-10"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("UNASYN (ampicillin sodium and sulbactam sodium) for injection — Pfizer", "155c7ec0-5862-404f-b1d0-f278f8a8bbda", "2026-07-10"), NEML_SRC],
   dose: { tagline: "Ampicillin/sulbactam — adults 1.5–3 g IV every 6 h; children ≥ 1 y 300 mg/kg/day ÷ 6-hourly; extend interval in renal impairment.",
     adult: [{ ind: "Skin, intra-abdominal, gynaecological infections", text: "1.5–3 g every 6 h.", calc: ["adult"] }],
     child: [{ ind: "Skin infections ≥ 1 year (< 40 kg)", text: "300 mg/kg/day ÷ every 6 h.", calc: ["child"] }] }

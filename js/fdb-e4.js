@@ -58,7 +58,7 @@ FDB_M("etomidate", {
   calc: [
     { drug: "etomidate", indication_id: "ind", label: "Induction — usual 0.3 mg/kg IV (range 0.2–0.6)", route: "IV", population: { min_age_months: 120, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 0.3, unit: "mg", per: "dose" }, interval_h: null, divided_doses: 1, caps: {}, weight_basis: "actual", formulations: [{ form: "inj", strength: 2, unit: "mg/mL" }], rounding: "0.1 mL", renal: [], flags: ["Range 0.2–0.6 mg/kg, over 30–60 seconds", "Only for adults and children over 10 years (no data under 10)"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Amidate (etomidate) — FDA label (DailyMed)", E4_DM("eb63c7d7-5eca-4751-be51-45cf4d7715aa")], E4_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Amidate (etomidate) — FDA label (DailyMed)", E4_DM("eb63c7d7-5eca-4751-be51-45cf4d7715aa")], E4_BT],
   dose: { tagline: "Haemodynamically stable induction agent — single doses only.",
     adult: [{ ind: "Induction of anaesthesia", text: "0.3 mg/kg IV (0.2–0.6) over 30–60 seconds.", calc: ["ind"] }],
     child: [{ ind: "Over 10 years", text: "As adults.", calc: ["ind"] }] }

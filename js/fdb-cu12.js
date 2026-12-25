@@ -39,7 +39,7 @@ FDB_M("sugammadex", {
       formulations: [{ form: "vial", strength: 100, unit: "mg/mL" }], rounding: "To 0.1 mL",
       renal: [{ crcl_min: 0, crcl_max: 29.999, action: "avoid", note: "CrCl under 30 (incl. dialysis): not recommended" }], flags: ["Rocuronium only — not vecuronium", "Not studied in children"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "BRIDION (sugammadex) injection — Merck (NDA022225), label effective 2026-03-13", CU_DM("5171d883-fe8f-482c-97ab-40b00975b64a")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "BRIDION (sugammadex) injection — Merck (NDA022225), label effective 2026-03-13", CU_DM("5171d883-fe8f-482c-97ab-40b00975b64a")], NEML_SRC],
   dose: { tagline: "Reverses rocuronium/vecuronium — 2 mg/kg (moderate), 4 mg/kg (deep), 16 mg/kg (immediate, rocuronium).",
     adult: [{ ind: "Moderate block", text: "2 mg/kg IV bolus.", calc: ["mod"] }, { ind: "Deep block", text: "4 mg/kg IV bolus.", calc: ["deep"] }, { ind: "Immediate reversal", text: "16 mg/kg (rocuronium only).", calc: ["imm"] }],
     child: [{ ind: "From birth", text: "2 or 4 mg/kg by twitch response.", calc: ["mod", "deep"] }] }
@@ -163,7 +163,7 @@ FDB_M("rufinamide", {
       basis: "mg_per_kg", dose: { value: 45, unit: "mg", per: "day" }, interval_h: 12, divided_doses: 2, caps: { max_daily: 3200, unit: "mg" }, weight_basis: "actual",
       formulations: [{ form: "susp", strength: 40, unit: "mg/mL" }, { form: "tab", strength: 200, unit: "mg/tab" }, { form: "tab", strength: 400, unit: "mg/tab" }], rounding: "To 0.5 mL", flags: ["Never above 3,200 mg/day"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "BANZEL (rufinamide) tablets and suspension — Eisai (NDA021911), label effective 2022-12-15", CU_DM("0a3fa925-1abd-458a-bd57-4ae780a1ef2d")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "BANZEL (rufinamide) tablets and suspension — Eisai (NDA021911), label effective 2022-12-15", CU_DM("0a3fa925-1abd-458a-bd57-4ae780a1ef2d")], NEML_SRC],
   dose: { tagline: "Lennox–Gastaut add-on — child 10 → 45 mg/kg/day, adult up to 3,200 mg/day, in 2 doses with food.",
     adult: [{ ind: "Lennox–Gastaut", text: "400–800 mg/day → max 3,200 mg/day, 2 doses.", calc: ["adult"] }],
     child: [{ ind: "Lennox–Gastaut (≥ 1 y)", text: "10 mg/kg/day → 45 mg/kg/day, 2 doses.", calc: ["child", "child_max"] }] }

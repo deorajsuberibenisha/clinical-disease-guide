@@ -17,7 +17,7 @@ FDB_M("ferrous-sulfate", {
   pk: ["Separate from oral tetracyclines by 2 h [FDA].", "Better absorbed on an empty stomach but gentler with food [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Iron supplementation; iron-deficiency anaemia under medical supervision [FDA]."], paed: ["Children as directed by a doctor [FDA]."] },
   adult: [["Supplement (OTC label)", "1 tablet (65 mg iron) daily, preferably after meals [FDA]."], ["Iron-deficiency anaemia", "Treat under medical supervision [FDA]; alternate-day or once-daily dosing is common practice [UNVERIFIED-KNOWLEDGE]."]],
-  paed: { tiers: ["As directed by a doctor [FDA]."], transition: "Adults.", calcNote: "Adult OTC dose only." },
+  paed: { tiers: ["Iron-deficiency anaemia (as elemental iron): premature infant 2–4 mg/kg/day in 1–2 doses (maximum 15 mg/day); child 3–6 mg/kg/day in 2–3 doses (Harriet Lane).", "Prevention (elemental iron): premature 2 mg/kg/day, term infant 1–2 mg/kg/day (both maximum 15 mg/day) (Harriet Lane).", "Ferrous sulfate is 20% elemental iron (200 mg tablet = 40 mg iron) (Harriet Lane)."], transition: "Adults.", calcNote: "Adult OTC dose only." },
   adj: { other: "Do not exceed the recommended dose [FDA]." },
   tox: { human: "Iron overdose in young children can be fatal: vomiting, GI bleeding, shock, acidosis, liver failure [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Call poison control at once [FDA]; desferrioxamine for serious toxicity [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Iron overload, haemochromatosis [UNVERIFIED-KNOWLEDGE]."],
@@ -25,17 +25,18 @@ FDB_M("ferrous-sulfate", {
   monitor: ["Haemoglobin and ferritin response [UNVERIFIED-KNOWLEDGE]."],
   local: notBT("NEML has ferrous sulfate + folic acid."),
   calc: [
+    { drug: "ferrous-sulfate", indication_id: "ida_child", label: "Iron deficiency — child 3–6 mg/kg/day elemental iron", route: "PO", population: { min_age_months: 1, max_age_months: 216, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 3, value_max: 6, unit: "mg", per: "day" }, interval_h: 12, divided_doses: 2, caps: { unit: "mg" }, weight_basis: "actual", formulations: [], rounding: "Exact mL", renal: [], flags: [], sources: ["Harriet Lane"] },
     { drug: "ferrous-sulfate", indication_id: "adult", label: "Supplement — 325 mg (65 mg iron) once daily", route: "PO", population: ADULT,
       basis: "fixed", dose: { value: 325, unit: "mg", per: "dose" }, interval_h: 24, caps: { max_single: 325, max_daily: 325, unit: "mg" }, weight_basis: "NEP",
       formulations: [{ form: "tablet", strength: 325, unit: "mg", whole: true }], rounding: "1 tablet after a meal",
       flags: ["= 65 mg elemental iron", "Keep away from children", "2 h apart from tetracyclines"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Ferrous sulfate 325 mg tablets — US OTC label, 2024-12-26", CU_DM("5514d582-19b5-4f1e-b794-f790afb8211c")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Ferrous sulfate 325 mg tablets — US OTC label, 2024-12-26", CU_DM("5514d582-19b5-4f1e-b794-f790afb8211c")], NEML_SRC],
   dose: { tagline: "Oral iron — 325 mg (65 mg iron) once daily after a meal; iron tablets can kill small children.",
     cautionTitle: "Iron poisoning in children",
     caution: "WARNING: Accidental overdose of iron-containing products is a leading cause of fatal poisoning in children under 6. Keep this product out of reach of children. In case of accidental overdose, call a doctor or Poison Control Center immediately [FDA].",
     adult: [{ ind: "Iron supplement", text: "325 mg once daily.", calc: ["adult"] }],
-    child: [{ ind: "—", text: "As directed by a doctor." }] }
+    child: [{ ind: "Iron-deficiency anaemia", text: "3–6 mg/kg/day of elemental iron in 2–3 doses (ferrous sulfate is 20% iron). Premature infants 2–4 mg/kg/day.", calc: ["ida_child"] }, { ind: "Prevention", text: "Premature 2 mg/kg/day; term infant 1–2 mg/kg/day of elemental iron (maximum 15 mg/day)." }] }
 });
 
 FDB_M("calcitonin-salmon", {

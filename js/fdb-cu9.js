@@ -172,7 +172,7 @@ FDB_M("primidone", {
       formulations: [{ form: "tab", strength: 50, unit: "mg/tab" }, { form: "tab", strength: 250, unit: "mg/tab" }], rounding: "Nearest half tablet",
       flags: ["Start 50 mg at bedtime and build up over 10 days", "Label range 125–250 mg three times daily"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "MYSOLINE (primidone) tablets — Bausch Health (NDA009170), label effective 2026-09-10", CU_DM("af593171-dabb-4ea3-b44c-89ed457b2c46")], ["PubChem", "Primidone — Non-Human Toxicity Values, PubChem (NLM)", "https://pubchem.ncbi.nlm.nih.gov/compound/Primidone"], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "MYSOLINE (primidone) tablets — Bausch Health (NDA009170), label effective 2026-09-10", CU_DM("af593171-dabb-4ea3-b44c-89ed457b2c46")], ["PubChem", "Primidone — Non-Human Toxicity Values, PubChem (NLM)", "https://pubchem.ncbi.nlm.nih.gov/compound/Primidone"], NEML_SRC],
   dose: { tagline: "Older antiepileptic (and essential-tremor option) — start low at bedtime, build to 250 mg three times daily.",
     adult: [{ ind: "Start", text: "100–125 mg at bedtime, build up over 10 days.", calc: ["start"] }, { ind: "Maintenance", text: "250 mg 3–4 times daily (max 2 g/day).", calc: ["maint"] }],
     child: [{ ind: "< 8 y", text: "Start 50 mg at bedtime; maintenance 10–25 mg/kg/day divided.", calc: ["child"] }, { ind: "≥ 8 y", text: "Adult schedule." }] }

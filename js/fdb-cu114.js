@@ -39,7 +39,7 @@ FDB_M("lidocaine-epinephrine", {
   monitor: ["ECG, BP, neurological status during large doses [UNVERIFIED-KNOWLEDGE]."],
   local: notBT(),
   calc: [],
-  sources: [FDA("XYLOCAINE (lidocaine HCl and epinephrine) injection", "27c2e78d-d037-470d-b4fa-44c33d78f788", "2026-11-13"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("XYLOCAINE (lidocaine HCl and epinephrine) injection", "27c2e78d-d037-470d-b4fa-44c33d78f788", "2026-11-13"), NEML_SRC],
   dose: { tagline: "Lidocaine with adrenaline — max 7 mg/kg (≤ 500 mg) in healthy adults; aspirate before injecting.",
     adult: [{ ind: "Local / regional anaesthesia", text: "Smallest effective dose; max 7 mg/kg, ≤ 500 mg." }],
     child: [{ ind: "Children", text: "Reduced dose; ≤ 7 mg/kg." }] }

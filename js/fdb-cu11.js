@@ -151,7 +151,7 @@ FDB_M("posaconazole", {
       renal_note: "Avoid IV if eGFR under 50 unless benefit justifies [FDA]",
       flags: ["Day 1: same dose twice", "Max 300 mg per dose"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "NOXAFIL (posaconazole) injection, DR tablets, suspension, PowderMix — Merck (NDA022003, NDA205053, NDA205596, NDA214770), label effective 2026-02-13", CU_DM("b073b082-7b57-4423-8c06-4fd4263d6f84")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "NOXAFIL (posaconazole) injection, DR tablets, suspension, PowderMix — Merck (NDA022003, NDA205053, NDA205596, NDA214770), label effective 2026-02-13", CU_DM("b073b082-7b57-4423-8c06-4fd4263d6f84")], NEML_SRC],
   dose: { tagline: "Mould-active azole — 300 mg twice on day 1, then 300 mg daily (tablets or IV); suspension doses differ.",
     adult: [{ ind: "Aspergillosis / prophylaxis", text: "300 mg twice day 1, then 300 mg daily.", calc: ["adult"] }, { ind: "Prophylaxis (suspension)", text: "200 mg three times daily with food." }, { ind: "OPC (suspension)", text: "100 mg twice day 1, then 100 mg daily × 13 days." }],
     child: [{ ind: "IV ≥ 2 y, ≥ 10 kg", text: "6 mg/kg (max 300 mg) twice day 1, then once daily.", calc: ["child"] }, { ind: "> 40 kg", text: "Adult tablet dose." }] }
