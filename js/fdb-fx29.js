@@ -138,7 +138,7 @@ FDB_M("lodoxamide", {
   monitor: ["—"],
   local: notBT(),
   calc: [],
-  sources: [["FDA", "ALOMIDE (lodoxamide tromethamine) ophthalmic solution 0.1% — NDA020191, label 2002 (Drugs@FDA)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2003/20191slr018_alomide_lbl.pdf"], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "ALOMIDE (lodoxamide tromethamine) ophthalmic solution 0.1% — NDA020191, label 2002 (Drugs@FDA)", "https://www.accessdata.fda.gov/drugsatfda_docs/label/2003/20191slr018_alomide_lbl.pdf"], NEML_SRC],
   dose: { tagline: "Mast-cell stabiliser eye drop for vernal keratoconjunctivitis (> 2 y) — 1–2 drops 4 times daily up to 3 months.",
     adult: [{ ind: "Vernal KC", text: "1–2 drops QDS." }],
     child: [{ ind: "> 2 y", text: "1–2 drops QDS." }] }

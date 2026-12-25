@@ -19,7 +19,7 @@ FDB_M("lindane", {
   pk: ["Absorbed through skin, more so in infants, damaged or diseased skin; lipophilic and present in breast milk [FDA]."],
   ind: { adult: ["Scabies only in patients who cannot tolerate or have failed other approved therapies, as part of a full programme (scrapings, contacts treated, clothing washed) [FDA]."], paed: ["Use with caution; contraindicated in premature infants [FDA]."] },
   adult: [["Scabies (second line)", "Thin layer from neck down once — 1 oz (30 mL) for an average adult, max 2 oz; wash off after 8–12 h; do not retreat [FDA]."]],
-  paed: { tiers: ["Caution in infants and children and anyone < 50 kg — higher neurotoxicity risk [FDA].", "Premature infants: contraindicated [FDA]."], transition: "As adults with caution.", calcNote: "Single topical application — no calculator." },
+  paed: { tiers: ["Caution in infants and children and anyone < 50 kg — higher neurotoxicity risk [FDA].", "Premature infants: contraindicated [FDA].", "Do not use in infants and young children under 2 years, or in pregnancy — use permethrin; shampoo no more than 30 mL (60 mL maximum) (Harriet Lane)"], transition: "As adults with caution.", calcNote: "Single topical application — no calculator." },
   adj: { preg: "Category C [FDA].", other: "Breastfeeding: avoid skin-to-skin contact of treated skin with the infant; consider expressing and discarding milk for 24 h [FDA]." },
   tox: { human: "Seizures and deaths after repeat, prolonged or even single correct applications [FDA].", animal: LD, manage: "Wash skin; benzodiazepines for seizures; supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Premature infants [FDA].", "Uncontrolled seizure disorder [FDA].", "Crusted (Norwegian) scabies, atopic dermatitis, psoriasis or other skin conditions increasing absorption [FDA].", "Hypersensitivity [FDA]."],
@@ -27,11 +27,11 @@ FDB_M("lindane", {
   monitor: ["Itching after successful treatment is expected — not a reason to retreat [FDA]."],
   local: notBT("Permethrin and benzyl benzoate are the usual alternatives."),
   calc: [],
-  sources: [DM("Lindane lotion USP 1%", "Olta Pharmaceuticals", "2009-03", "54b9526e-29ab-46b0-ab82-d765fbee5c6f"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], DM("Lindane lotion USP 1%", "Olta Pharmaceuticals", "2009-03", "54b9526e-29ab-46b0-ab82-d765fbee5c6f"), NEML_SRC],
   dose: { tagline: "Old second-line scabicide with seizure risk — one thin application neck down, wash off at 8–12 h, never repeat.",
     boxedTitle: "Neurologic toxicity — second line only", boxed: "Lindane Lotion should only be used in patients who cannot tolerate or have failed first-line treatment with safer medications for the treatment of scabies. Seizures and deaths have been reported following Lindane Lotion use with repeat or prolonged application, but also in rare cases following a single application used according to directions. Lindane Lotion should be used with caution for infants, children, the elderly, and individuals with other skin conditions (e.g., atopic dermatitis, psoriasis) and in those who weigh < 110 lbs (50 kg) as they may be at risk of serious neurotoxicity. Lindane Lotion is contraindicated in premature infants and individuals with known uncontrolled seizure disorders [FDA].",
     adult: [{ ind: "Scabies", text: "30 mL (max 60 mL) once; wash off 8–12 h." }],
-    child: [{ ind: "Scabies", text: "Caution; not in premature infants." }] }
+    child: [{ ind: "Scabies", text: "Caution; not in premature infants." }, { ind: "Safety (Harriet Lane)", text: "Not under 2 years or in pregnancy — use permethrin (Harriet Lane)." }] }
 });
 
 FDB_M("tolazamide", {

@@ -136,7 +136,7 @@ FDB_M("pyrethrum", {
   monitor: ["Check daily for lice; see doctor if persisting [FDA]."],
   local: notBT(),
   calc: [],
-  sources: [DM("Lice-killing shampoo (pyrethrum extract 0.33% pyrethrins + piperonyl butoxide 4%) — OTC Drug Facts", "Major Pharmaceuticals", "2026-11", "0bc94e0e-6772-425e-e063-6394a90a6bf1"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], DM("Lice-killing shampoo (pyrethrum extract 0.33% pyrethrins + piperonyl butoxide 4%) — OTC Drug Facts", "Major Pharmaceuticals", "2026-11", "0bc94e0e-6772-425e-e063-6394a90a6bf1"), NEML_SRC],
   dose: { tagline: "OTC lice shampoo (≥ 2 y) — 10 minutes on dry hair, rinse, comb, repeat in 7–10 days.",
     adult: [{ ind: "Lice", text: "10 min; repeat 7–10 d." }],
     child: [{ ind: "≥ 2 y", text: "As adults." }] }

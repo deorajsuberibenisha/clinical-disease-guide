@@ -46,7 +46,7 @@ FDB_M("riboflavin", {
   pk: ["Topical eye use [FDA]."],
   ind: { adult: ["Progressive keratoconus and corneal ectasia after refractive surgery — corneal cross-linking with the KXL system [FDA]."], paed: ["Not established under 14 years [FDA]."] },
   adult: [["Cross-linking", "After epithelial debridement (~9 mm): 1 drop Photrexa Viscous every 2 min for 30 min, confirm yellow flare in anterior chamber, then UVA with drops continuing per protocol [FDA]."]],
-  paed: { tiers: ["Under 14 years: not established [FDA]."], transition: "14 years and over.", calcNote: "Procedure — no calculator." },
+  paed: { tiers: ["Deficiency: 2.5–10 mg/day in 1–2 doses (Harriet Lane)", "Migraine prevention, 8 years and over (limited data): 200–400 mg once daily (Harriet Lane)"], transition: "14 years and over.", calcNote: "Procedure — no calculator." },
   adj: { other: "Specialist ophthalmic procedure only [FDA]." },
   tox: { human: "Not applicable [NEP].", animal: LD, manage: "—" },
   contra: ["None [FDA]."],
@@ -54,10 +54,10 @@ FDB_M("riboflavin", {
   monitor: ["Follow until the epithelial defect heals [FDA]."],
   local: notBT("Corneal cross-linking needs a referral eye centre [UNVERIFIED-KNOWLEDGE]."),
   calc: [],
-  sources: [["FDA", "PHOTREXA VISCOUS / PHOTREXA (riboflavin 5'-phosphate ophthalmic) — Glaukos (NDA203324), label effective 2026-07-24", CU_DM("f82cfe92-1a24-11e3-8ffd-0800200c9a66")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "PHOTREXA VISCOUS / PHOTREXA (riboflavin 5'-phosphate ophthalmic) — Glaukos (NDA203324), label effective 2026-07-24", CU_DM("f82cfe92-1a24-11e3-8ffd-0800200c9a66")], NEML_SRC],
   dose: { tagline: "Eye riboflavin for corneal cross-linking in keratoconus — 1 drop every 2 min, specialist procedure.",
     adult: [{ ind: "Keratoconus / ectasia", text: "1 drop every 2 min ×30 min, then UVA." }],
-    child: [{ ind: "—", text: "Not established under 14 years." }] }
+    child: [{ ind: "Deficiency", text: "2.5–10 mg/day in 1–2 doses (Harriet Lane)." }, { ind: "Migraine prevention, 8 years+", text: "200–400 mg once daily (limited data) (Harriet Lane)." }] }
 });
 
 FDB_M("potassium-acetate", {

@@ -66,7 +66,7 @@ FDB_M("beractant", {
       basis: "mg_per_kg", dose: { value: 4, unit: "mL", per: "dose" }, interval_h: null, divided_doses: 1, caps: {}, weight_basis: "actual",
       formulations: [], rounding: "Nearest 0.1 mL", flags: ["Use birth weight", "Up to 4 doses in 48 h, ≥ 6 h apart", "= 100 mg phospholipids/kg"], sources: ["FDA"] }
   ],
-  sources: [FDA("SURVANTA (beractant) intratracheal suspension — AbbVie", "7ef9e3a5-fc39-4ae1-0dad-6b47a1684635", "2020-10-15"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("SURVANTA (beractant) intratracheal suspension — AbbVie", "7ef9e3a5-fc39-4ae1-0dad-6b47a1684635", "2020-10-15"), NEML_SRC],
   dose: { tagline: "Bovine surfactant for preterm RDS — 4 mL/kg birth weight intratracheally, up to 4 doses in 48 h (≥ 6 h apart).",
     adult: [{ ind: "—", text: "Neonatal use only." }],
     child: [{ ind: "RDS prevention / rescue (premature infants)", text: "4 mL/kg (100 mg phospholipid/kg) per dose; ≤ 4 doses in 48 h.", calc: ["neo"] }] }
@@ -95,7 +95,7 @@ FDB_M("poractant-alfa", {
       basis: "mg_per_kg", dose: { value: 1.25, unit: "mL", per: "dose" }, interval_h: null, divided_doses: 1, caps: {}, weight_basis: "actual",
       formulations: [], rounding: "Nearest 0.1 mL", flags: ["Up to 2 repeat doses", "Max total 5 mL/kg"], sources: ["FDA"] }
   ],
-  sources: [FDA("CUROSURF (poractant alfa) intratracheal suspension — Chiesi USA", "99bef307-00bd-4379-9f45-ede1380e74d4", "2025-12-10"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("CUROSURF (poractant alfa) intratracheal suspension — Chiesi USA", "99bef307-00bd-4379-9f45-ede1380e74d4", "2025-12-10"), NEML_SRC],
   dose: { tagline: "Porcine surfactant for preterm RDS rescue — 2.5 mL/kg, then up to two 1.25 mL/kg doses 12 h apart (max 5 mL/kg).",
     adult: [{ ind: "—", text: "Neonatal use only." }],
     child: [{ ind: "RDS rescue — initial", text: "2.5 mL/kg birth weight.", calc: ["init"] }, { ind: "RDS rescue — repeat", text: "1.25 mL/kg, up to 2 doses ~12 h apart.", calc: ["repeat"] }] }
@@ -121,7 +121,7 @@ FDB_M("calfactant", {
       basis: "mg_per_kg", dose: { value: 3, unit: "mL", per: "dose" }, interval_h: null, divided_doses: 1, caps: {}, weight_basis: "actual",
       formulations: [], rounding: "Nearest 0.1 mL", flags: ["Use birth weight", "Two aliquots of 1.5 mL/kg", "Up to 3 doses"], sources: ["FDA"] }
   ],
-  sources: [FDA("INFASURF (calfactant) intratracheal suspension — ONY Biotech", "315c128a-272d-4c57-bfbe-1a8b3402af08", "2026-10-29"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("INFASURF (calfactant) intratracheal suspension — ONY Biotech", "315c128a-272d-4c57-bfbe-1a8b3402af08", "2026-10-29"), NEML_SRC],
   dose: { tagline: "Calf surfactant for preterm RDS — 3 mL/kg birth weight every 12 h, up to 3 doses; prophylaxis < 29 weeks within 30 min.",
     adult: [{ ind: "—", text: "Neonatal use only." }],
     child: [{ ind: "RDS prevention / rescue", text: "3 mL/kg per dose every 12 h, max 3 doses.", calc: ["neo"] }] }

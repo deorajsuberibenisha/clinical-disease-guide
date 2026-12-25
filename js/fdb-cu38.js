@@ -17,7 +17,7 @@ FDB_M("tazarotene", {
   pk: ["Thin film (2 mg/cm²) once in the evening [FDA]."],
   ind: { adult: ["Plaque psoriasis (0.05%, 0.1%) [FDA].", "Acne vulgaris (0.1%) [FDA]."], paed: ["Acne from 12 years; psoriasis not established under 18 [FDA]."] },
   adult: [["Psoriasis", "Start 0.05%, raise to 0.1% if tolerated; thin film on plaques only, once in the evening; skin dry first [FDA]."], ["Acne", "0.1% thin layer once in the evening to affected areas [FDA]."], ["Before starting (females)", "Negative pregnancy test within 2 weeks; effective contraception [FDA]."]],
-  paed: { tiers: ["≥ 12 y: acne as adults [FDA].", "Psoriasis < 18 y: not established [FDA]."], transition: "As adults.", calcNote: "Topical — no calculator." },
+  paed: { tiers: ["≥ 12 y: acne as adults [FDA].", "Psoriasis < 18 y: not established [FDA].", "0.045% lotion for acne: over 9 years, thin layer once daily (Harriet Lane)"], transition: "As adults.", calcNote: "Topical — no calculator." },
   adj: { other: "Not on eczematous skin; avoid sun and sunlamps; daily sunscreen [FDA]. Not for eyes, mouth or vagina [FDA]." },
   tox: { human: "Excess topical use: redness, peeling, discomfort [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Stop until skin recovers [FDA]." },
   contra: ["Pregnancy [FDA].", "Hypersensitivity [FDA]."],
@@ -25,10 +25,10 @@ FDB_M("tazarotene", {
   monitor: ["Pregnancy test before starting; skin irritation [FDA]."],
   local: notBT("Topical tretinoin/benzoyl peroxide per local formulary."),
   calc: [],
-  sources: [["FDA", "TAZORAC (tazarotene) cream 0.05%/0.1% — US prescribing information, label 2026-11-04", CU_DM("021744d1-a6d7-4ad6-99c2-7187c24e64c6")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "TAZORAC (tazarotene) cream 0.05%/0.1% — US prescribing information, label 2026-11-04", CU_DM("021744d1-a6d7-4ad6-99c2-7187c24e64c6")], NEML_SRC],
   dose: { tagline: "Topical retinoid for psoriasis and acne — thin film once nightly; contraindicated in pregnancy.",
     adult: [{ ind: "Psoriasis", text: "0.05% → 0.1% nightly on plaques." }, { ind: "Acne", text: "0.1% nightly." }],
-    child: [{ ind: "≥ 12 y acne", text: "As adults." }] }
+    child: [{ ind: "≥ 12 y acne", text: "As adults." }, { ind: "0.045% lotion", text: "Over 9 years: once daily (Harriet Lane)." }] }
 });
 
 FDB_M("tolmetin", {

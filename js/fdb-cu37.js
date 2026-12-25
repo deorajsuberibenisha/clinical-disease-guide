@@ -89,7 +89,7 @@ FDB_M("tolnaftate", {
   pk: ["Minimal absorption [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Treatment and prevention of athlete's foot; tinea cruris [UK-SmPC]."], paed: ["Children as adults [UK-SmPC]."] },
   adult: [["Tinea pedis / cruris", "Apply morning and night; continue ≥ 1 week after clearing [UK-SmPC]."]],
-  paed: { tiers: ["As adults [UK-SmPC]."], transition: "As adults.", calcNote: "Topical — no calculator." },
+  paed: { tiers: ["As adults [UK-SmPC].", "Age: from 2 years (Harriet Lane)"], transition: "As adults.", calcNote: "Topical — no calculator." },
   adj: { other: "Not effective for nail or scalp infection [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Not applicable [UK-SmPC].", animal: LD, manage: "—" },
   contra: ["Hypersensitivity to any ingredient [UK-SmPC]."],
@@ -97,10 +97,10 @@ FDB_M("tolnaftate", {
   monitor: ["See a doctor if not better in 2–4 weeks [UNVERIFIED-KNOWLEDGE]."],
   local: notBT("Clotrimazole / miconazole cream per NEML."),
   calc: [],
-  sources: [["UK-SmPC", "Athlete's foot cream (tolnaftate 1% + benzalkonium) — SmPC, eMC product 12002, revised 30 Sep 2022", EMC(12002)], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["UK-SmPC", "Athlete's foot cream (tolnaftate 1% + benzalkonium) — SmPC, eMC product 12002, revised 30 Sep 2022", EMC(12002)], NEML_SRC],
   dose: { tagline: "Antifungal cream for athlete's foot — twice daily until 1 week after clearing.",
     adult: [{ ind: "Tinea pedis/cruris", text: "Twice daily." }],
-    child: [{ ind: "All ages", text: "As adults." }] }
+    child: [{ ind: "All ages", text: "As adults." }, { ind: "Age limit", text: "From 2 years (Harriet Lane)." }] }
 });
 
 FDB_M("pholcodine", {

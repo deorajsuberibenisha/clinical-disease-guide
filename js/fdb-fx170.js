@@ -17,7 +17,7 @@ FDB_M("calcium-lactate", {
   pk: ["No pharmacokinetic data available [PubChem]."],
   ind: { adult: ["Nutritional calcium supplement; mild hypocalcaemia and maintenance therapy [PubChem]."], paed: ["Not established [NEP]."] },
   adult: [["Supplement / mild hypocalcaemia", "Dose: Not established in sources read [NEP]."]],
-  paed: { tiers: ["Not established [NEP]."], transition: "—", calcNote: "No calculator." },
+  paed: { tiers: ["Low calcium (doses as calcium lactate salt): newborn and infant 400–500 mg/kg/day in 4–6 doses; child 500 mg/kg/day in 3–4 doses (Harriet Lane)"], transition: "—", calcNote: "No calculator." },
   adj: { other: "Calcium gluconate is considered less toxic than the lactate or chloride (parenteral context) [PubChem]." },
   tox: { human: "Hypercalcaemia with excess (class) [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "—" },
   contra: ["Hypercalcaemia (class) [UNVERIFIED-KNOWLEDGE]."],
@@ -25,10 +25,10 @@ FDB_M("calcium-lactate", {
   monitor: ["—"],
   local: notBT("Calcium carbonate [UNVERIFIED-KNOWLEDGE]."),
   calc: [],
-  sources: [PC("Calcium lactate", 13144, "DrugBank, HSDB, CIR"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], PC("Calcium lactate", 13144, "DrugBank, HSDB, CIR"), NEML_SRC],
   dose: { tagline: "Oral calcium salt for supplementation and mild hypocalcaemia.",
     adult: [{ ind: "—", text: "As labelled." }],
-    child: [{ ind: "—", text: "Not established." }] }
+    child: [{ ind: "Low calcium (as salt)", text: "Infant 400–500 mg/kg/day; child 500 mg/kg/day, divided (Harriet Lane)." }] }
 });
 
 FDB_M("calcium-phosphate", {

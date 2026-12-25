@@ -63,7 +63,7 @@ FDB_M("magnesium-citrate", {
   pk: ["Acts in ½–6 h; Mg renally excreted [FDA]."],
   ind: { adult: ["Occasional constipation; bowel preparation (off-label regimens) [FDA]."], paed: ["≥ 2 y [FDA]."] },
   adult: [["Constipation (≥ 12 y)", "6.5–10 fl oz (≈ 190–300 mL) once or divided, max 10 fl oz/24 h, with a full glass of water [FDA]."]],
-  paed: { tiers: ["6–11 y: 3–7 fl oz (max 7 fl oz/24 h) [FDA].", "2–5 y: 2–3 fl oz (max 3 fl oz/24 h) [FDA].", "< 2 y: ask a doctor [FDA]."], transition: "Adult dose from 12 y.", calcNote: "Volume dosing — no calculator." },
+  paed: { tiers: ["6–11 y: 3–7 fl oz (max 7 fl oz/24 h) [FDA].", "2–5 y: 2–3 fl oz (max 3 fl oz/24 h) [FDA].", "< 2 y: ask a doctor [FDA].", "Constipation: 2 to under 6 years 2–4 mL/kg/day (or 60–90 mL/day); 6–12 years 100–150 mL/day, in 1–2 doses (Harriet Lane)", "Bowel preparation, over 6 years: 4–6 mL/kg (maximum 300 mL) as one or divided doses (Harriet Lane)"], transition: "Adult dose from 12 y.", calcNote: "Volume dosing — no calculator." },
   adj: { renal: "Ask a doctor in kidney disease (hypermagnesaemia) [FDA]." },
   tox: { human: "Hypermagnesaemia in renal failure [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Calcium gluconate; dialysis [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Ask a doctor: kidney disease, magnesium-restricted diet, abdominal pain/nausea/vomiting [FDA]."],
@@ -71,10 +71,10 @@ FDB_M("magnesium-citrate", {
   monitor: ["Separate other drugs by 2 h [FDA]."],
   local: notBT(),
   calc: [],
-  sources: [DM("Magnesium citrate oral solution (saline laxative) — OTC Drug Facts", "Old East Main Co. (citroma)", "2026-11", "9b3b6cea-ab83-4b7c-a425-fd0ac7df426c"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], DM("Magnesium citrate oral solution (saline laxative) — OTC Drug Facts", "Old East Main Co. (citroma)", "2026-11", "9b3b6cea-ab83-4b7c-a425-fd0ac7df426c"), NEML_SRC],
   dose: { tagline: "Saline laxative drink — adults 6.5–10 fl oz once (max 10 fl oz/day); works in ½–6 h.",
     adult: [{ ind: "Constipation", text: "6.5–10 fl oz." }],
-    child: [{ ind: "2–11 y", text: "2–7 fl oz by age." }] }
+    child: [{ ind: "2–11 y", text: "2–7 fl oz by age." }, { ind: "Constipation by age (Harriet Lane)", text: "2–5 y 2–4 mL/kg/day; 6–12 y 100–150 mL/day (Harriet Lane)." }, { ind: "Bowel prep, over 6 years", text: "4–6 mL/kg, max 300 mL (Harriet Lane)." }] }
 });
 
 FDB_M("sodium-hypochlorite", {

@@ -115,7 +115,7 @@ FDB_M("calcium-citrate", {
   pk: ["Absorption does not need stomach acid [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Calcium supplement (OTC) [PubChem].", "After bariatric surgery: no difference from calcium carbonate in serum calcium or PTH (meta-analysis) [Lit]."], paed: ["Not established [NEP]."] },
   adult: [["Supplement", "Per product label (elemental calcium content varies) [NEP]."]],
-  paed: { tiers: ["Not established [NEP]."], transition: "—", calcNote: "No calculator." },
+  paed: { tiers: ["Low calcium (doses as elemental calcium): newborn 50–150 mg/kg/day in 4–6 doses, maximum 1 g/day; child 45–65 mg/kg/day in 4 doses (Harriet Lane)"], transition: "—", calcNote: "No calculator." },
   adj: { other: "Separates from interacting drugs (e.g. levothyroxine, quinolones, tetracyclines) by a few hours (calcium class) [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Hypercalcaemia with excess (class) [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "—" },
   contra: ["Hypercalcaemia (class) [UNVERIFIED-KNOWLEDGE]."],
@@ -123,10 +123,10 @@ FDB_M("calcium-citrate", {
   monitor: ["—"],
   local: notBT("Calcium carbonate [UNVERIFIED-KNOWLEDGE]."),
   calc: [],
-  sources: [PC("Calcium citrate", 13136, "DrugBank, CIR"), LIT("Rahmani J, Baziar N, Malekpour Alamdari N, et al. Calcium citrate vs calcium carbonate on PTH after bariatric surgery: meta-analysis. Obes Surg 2026 (PMID 41806228)", "41806228"), ["DailyMed", "DailyMed search 'calcium citrate' — Calcemin Advance (Bayer) and prenatal vitamin labels, 14 Dec 2026", "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=calcium+citrate"], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], PC("Calcium citrate", 13136, "DrugBank, CIR"), LIT("Rahmani J, Baziar N, Malekpour Alamdari N, et al. Calcium citrate vs calcium carbonate on PTH after bariatric surgery: meta-analysis. Obes Surg 2026 (PMID 41806228)", "41806228"), ["DailyMed", "DailyMed search 'calcium citrate' — Calcemin Advance (Bayer) and prenatal vitamin labels, 14 Dec 2026", "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=calcium+citrate"], NEML_SRC],
   dose: { tagline: "Calcium supplement absorbed without stomach acid — dose by elemental calcium on the label.",
     adult: [{ ind: "Supplement", text: "As labelled." }],
-    child: [{ ind: "—", text: "Not established." }] }
+    child: [{ ind: "Low calcium (elemental calcium)", text: "Newborn 50–150 mg/kg/day; child 45–65 mg/kg/day, in divided doses (Harriet Lane)." }] }
 });
 
 })();
