@@ -182,12 +182,12 @@
           { t: "Give sugar water by mouth to the drowsy child", ok: false, harm: 20, why: "A drowsy child may aspirate; use an NG tube or under the tongue." },
           { t: "50% dextrose by mouth", ok: false, harm: 15, pit: "fifty-percent", why: "Use sugar solution by NG tube." }
         ] },
-      { type: "choose", tag: "Newborn", q: "A 6-hour-old infant of a diabetic mother is jittery; glucose 2.2 mmol/L.", sec: "manage",
-        teach: "Newborn (under 2.6 mmol/L): breastfeed or give 10 mL/kg expressed milk, and buccal 40% glucose gel 0.5 mL/kg; if persistent or symptomatic, 10% dextrose 2 mL/kg then an infusion of 60–90 mL/kg/day.",
+      { type: "choose", tag: "Newborn", q: "A 6-hour-old infant of a diabetic mother is well, not trembling, and sucks strongly; a routine check shows glucose 2.2 mmol/L.", sec: "manage",
+        teach: "Well newborn (under 2.6 mmol/L): breastfeed or give 10 mL/kg expressed milk, and buccal 40% glucose gel 0.5 mL/kg. If it persists, or at once if the baby is jittery, floppy, fitting or not feeding: 10% dextrose 2 mL/kg IV, then an infusion of 60–90 mL/kg/day.",
         options: [
-          { t: "Breastfeed (or 10 mL/kg expressed milk) and buccal 40% glucose gel 0.5 mL/kg; IV 10% dextrose 2 mL/kg if it persists", ok: true, why: "Feeding and gel are first-line; IV dextrose follows if needed.", ref: "Chapter" },
+          { t: "Breastfeed (or 10 mL/kg expressed milk) and buccal 40% glucose gel 0.5 mL/kg; IV 10% dextrose 2 mL/kg if it persists", ok: true, why: "Feeding and gel are first-line in a well baby; a jittery baby needs IV dextrose at once.", ref: "Chapter" },
           { t: "50% dextrose IV", ok: false, harm: 30, pit: "fifty-percent", why: "50% dextrose is dangerous in newborns." },
-          { t: "Ignore it: jitteriness is normal", ok: false, harm: 20, why: "Jitteriness with glucose 2.2 needs treatment." },
+          { t: "Ignore it: the baby looks well", ok: false, harm: 20, why: "A glucose of 2.2 needs treatment even in a baby who looks well." },
           { t: "Stop breastfeeding", ok: false, harm: 20, why: "Feeding is part of treatment." }
         ] },
       { type: "choose", tag: "High needs", q: "A newborn needs a glucose infusion rate over 8 mg/kg/min to stay normal.", sec: "scenarios",
