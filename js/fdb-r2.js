@@ -228,7 +228,7 @@ FDB_M("remimazolam", {
   paed: { tiers: ["Not established [FDA]."], transition: "Adults.", calcNote: "Titrated IV — no calculator." },
   adj: { renal: NEP, hepatic: "Severe: titrate carefully [FDA] [UNVERIFIED-KNOWLEDGE].", pregnancy: NEP, other: "Opioids increase respiratory depression — use lower doses [FDA]." },
   tox: { human: "Respiratory depression, hypotension [FDA] [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Airway support; flumazenil [FDA] [UNVERIFIED-KNOWLEDGE]." },
-  contra: ["Hypersensitivity to dextran 40 or remimazolam [FDA] [UNVERIFIED-KNOWLEDGE]."],
+  contra: ["Hypersensitivity to dextran 40 or remimazolam [FDA]."],
   ae: { common: ["Hypotension, hypertension, hypoxia, bradycardia [FDA] [UNVERIFIED-KNOWLEDGE]."], serious: ["Hypoxia and respiratory depression [FDA]", "Risks with concomitant opioids [FDA]", "Abuse, dependence (benzodiazepine class) [FDA]"] },
   monitor: ["Continuous oxygen saturation, ventilation, ECG and blood pressure [FDA]."],
   local: notBT,

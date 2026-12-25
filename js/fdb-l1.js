@@ -65,7 +65,7 @@ FDB_M("landiolol", {
   paed: { tiers: ["Paediatric SVT: per label weight-based infusion [FDA]."], transition: "Adult rates.", calcNote: "mcg/kg/min infusion." },
   adj: { renal: "No adjustment [UNVERIFIED-KNOWLEDGE].", other: "Diabetes: may mask hypoglycaemia [FDA]." },
   tox: { human: "Bradycardia, hypotension [UNVERIFIED-KNOWLEDGE].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Stop infusion — short action [UNVERIFIED-KNOWLEDGE]." },
-  contra: ["Severe sinus bradycardia, sick sinus syndrome, heart block above first degree [FDA].", "Decompensated heart failure; cardiogenic shock; pulmonary hypertension [UNVERIFIED-KNOWLEDGE]."],
+  contra: ["Severe sinus bradycardia, sick sinus syndrome, heart block above first degree [FDA].", "Decompensated heart failure; cardiogenic shock; pulmonary hypertension [FDA].", "Hypersensitivity to landiolol [FDA]."],
   ae: { common: ["Hypotension, bradycardia [UNVERIFIED-KNOWLEDGE]."], serious: ["Hypotension, bradycardia, heart failure [FDA]", "Bronchospasm in reactive airway disease [FDA]"] },
   monitor: ["Continuous ECG and blood pressure [FDA]."],
   local: notBT, calc: [],

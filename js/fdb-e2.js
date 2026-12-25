@@ -632,7 +632,7 @@ FDB_M("epoprostenol", {
   paed: { tiers: ["Pulmonary hypertension (limited data, specialist): usual infusion newborn 20–40 nanograms/kg/min; children 40 to over 150 (average 80) nanograms/kg/min (Harriet Lane)"], transition: "—", calcNote: "Infusion in ng/kg/min — specialist." },
   adj: { renal: E2_NEP, hepatic: E2_NEP, pregnancy: E2_NEP, other: "Avoid abrupt withdrawal or interruption (rebound PH, death); additive hypotension and bleeding risk [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Flushing, headache, hypotension, tachycardia, nausea, vomiting, diarrhoea [FDA] [UNVERIFIED-KNOWLEDGE].", animal: E2_LD, manage: "Reduce or stop the infusion; supportive [FDA] [UNVERIFIED-KNOWLEDGE]." },
-  contra: ["Heart failure from severe left ventricular systolic dysfunction (long-term use) [FDA].", "Pulmonary oedema during dose initiation [FDA] [UNVERIFIED-KNOWLEDGE].", "Hypersensitivity [FDA] [UNVERIFIED-KNOWLEDGE]."],
+  contra: ["Heart failure from severe left ventricular systolic dysfunction (long-term use) [FDA].", "Pulmonary oedema during dose initiation [FDA].", "Hypersensitivity [FDA]."],
   ae: { common: ["Flushing, headache, jaw pain, nausea, diarrhoea, musculoskeletal pain [FDA] [UNVERIFIED-KNOWLEDGE]."], serious: ["Rebound pulmonary hypertension on interruption [FDA] [UNVERIFIED-KNOWLEDGE]", "Central-line sepsis [FDA] [UNVERIFIED-KNOWLEDGE]", "Hypotension, bleeding [FDA] [UNVERIFIED-KNOWLEDGE]"] },
   monitor: ["Blood pressure, heart rate, symptoms during titration; line care [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: E2_LOC, calc: [],

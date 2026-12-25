@@ -104,7 +104,7 @@ FDB_M("dihydrocodeine", {
   paed: { tiers: ["> 12 y: PR 60–120 mg every 12 h [UK-SmPC].", "Co-dydramol 12–15 y: 1 tablet every 4–6 h, max 4/day [UK-SmPC].", "≤ 12 y: not recommended [UK-SmPC]."], transition: "Adult dose from 16 (co-dydramol).", calcNote: "Fixed." },
   adj: { renal: "Reduce dose [UNVERIFIED-KNOWLEDGE].", hepatic: "Reduce dose [UNVERIFIED-KNOWLEDGE].", other: "Caution with head injury, raised ICP, opioid dependence history [UK-SmPC]." },
   tox: { human: "Somnolence to coma, miosis, rhabdomyolysis, pulmonary oedema, bradycardia, hypotension, respiratory depression [UK-SmPC].", animal: LD, manage: "Airway and ventilation; naloxone 0.4–2 mg IV (child 0.01 mg/kg), repeat every 2 min or infuse [UK-SmPC]." },
-  contra: ["Hypersensitivity [UK-SmPC].", "Severe respiratory depression; severe COPD; severe cor pulmonale; severe asthma or during an asthma attack [UK-SmPC].", "Paralytic ileus; acute alcoholism [UK-SmPC]."],
+  contra: ["Hypersensitivity [UK-SmPC].", "Severe respiratory depression; severe COPD; severe cor pulmonale; severe asthma or during an asthma attack [UK-SmPC].", "Paralytic ileus; acute alcoholism [UK-SmPC].", "Pain after tonsillectomy or adenoidectomy in children under 18 (deaths in CYP2D6 ultra-rapid metabolisers) [FDA]."],
   ae: { common: ["Constipation, nausea, drowsiness, dizziness [UNVERIFIED-KNOWLEDGE]."], serious: ["Respiratory depression [UK-SmPC]", "Dependence and withdrawal [UK-SmPC]"] },
   monitor: ["Pain, sedation, breathing, bowel habit [UNVERIFIED-KNOWLEDGE]."],
   local: notBT("Codeine/tramadol/morphine per NEML."),

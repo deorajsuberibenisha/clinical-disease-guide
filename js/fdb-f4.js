@@ -420,7 +420,7 @@ FDB_M("gemcitabine", {
   paed: { tiers: ["Not established [FDA] [UNVERIFIED-KNOWLEDGE]."], transition: "Adults only.", calcNote: "Body-surface-area dose — check the cycle day and blood counts." },
   adj: { renal: "Haemolytic uraemic syndrome reported — monitor renal function [FDA] [UNVERIFIED-KNOWLEDGE].", hepatic: "Hepatotoxicity; caution in hepatic impairment [FDA] [UNVERIFIED-KNOWLEDGE].", pregnancy: "Embryo-fetal toxicity [FDA] [UNVERIFIED-KNOWLEDGE].", other: "Infusions longer than 60 minutes or more often than weekly increase toxicity [FDA] [UNVERIFIED-KNOWLEDGE]. Radiation sensitiser [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Myelosuppression, paraesthesia, rash [UNVERIFIED-KNOWLEDGE].", animal: F4_LD, manage: "Supportive; blood counts [UNVERIFIED-KNOWLEDGE]." },
-  contra: ["Hypersensitivity to gemcitabine [FDA] [UNVERIFIED-KNOWLEDGE]."],
+  contra: ["Hypersensitivity to gemcitabine [FDA]."],
   ae: { common: ["Nausea, vomiting, fever, rash, oedema, raised liver enzymes, proteinuria [FDA] [UNVERIFIED-KNOWLEDGE]."], serious: ["Myelosuppression [FDA]", "Pulmonary toxicity [FDA] [UNVERIFIED-KNOWLEDGE]", "Haemolytic uraemic syndrome [FDA] [UNVERIFIED-KNOWLEDGE]", "Capillary leak syndrome; PRES [FDA] [UNVERIFIED-KNOWLEDGE]", "Hepatotoxicity [FDA] [UNVERIFIED-KNOWLEDGE]"] },
   monitor: ["Full blood count before each dose; renal and liver function [FDA]."],
   local: F4_LOC,

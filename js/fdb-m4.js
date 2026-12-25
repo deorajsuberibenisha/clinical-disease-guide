@@ -281,7 +281,7 @@ FDB_M("nalbuphine", {
   paed: { tiers: ["Not established by label [FDA] [UNVERIFIED-KNOWLEDGE]."], transition: "Adult dosing at 18 years.", calcNote: "Adult analgesic dose." },
   adj: { renal: "Use lower doses [FDA] [UNVERIFIED-KNOWLEDGE].", hepatic: "Use lower doses [FDA] [UNVERIFIED-KNOWLEDGE].", pregnancy: "Labour: fetal bradycardia and neonatal respiratory depression possible [FDA] [UNVERIFIED-KNOWLEDGE].", other: "Can precipitate withdrawal in people dependent on mu-opioids [FDA]." },
   tox: { human: "Sedation, dysphoria, respiratory depression (ceiling effect) [FDA] [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Naloxone; oxygen and ventilatory support [FDA]." },
-  contra: ["Significant respiratory depression [FDA]", "Acute or severe asthma without monitoring and resuscitation equipment [FDA]", "Known or suspected GI obstruction including paralytic ileus [FDA] [UNVERIFIED-KNOWLEDGE]", "Hypersensitivity [FDA]"],
+  contra: ["Significant respiratory depression [FDA]", "Acute or severe asthma without monitoring and resuscitation equipment [FDA]", "Known or suspected GI obstruction including paralytic ileus [FDA]", "Hypersensitivity [FDA]"],
   ae: { common: ["Sedation (about 36%), sweating, nausea, vomiting, dizziness, dry mouth, headache [FDA] [UNVERIFIED-KNOWLEDGE]."], serious: ["Life-threatening respiratory depression [FDA]", "Addiction, abuse, misuse [FDA]", "Neonatal opioid withdrawal syndrome with prolonged pregnancy use [FDA]", "Profound sedation with benzodiazepines or other CNS depressants [FDA]", "Withdrawal in opioid-dependent patients [FDA]"] },
   monitor: ["Respiratory rate, sedation and oxygen saturation, especially in the first 24–72 hours and after dose changes [FDA]."],
   local: notBT,

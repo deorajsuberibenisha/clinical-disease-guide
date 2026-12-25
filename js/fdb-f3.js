@@ -319,7 +319,7 @@ FDB_M("fondaparinux", {
   paed: { tiers: ["VTE treatment, 10 kg and over: 0.1 mg/kg SC once daily [FDA]."], transition: "Adult weight bands.", calcNote: "Weight bands." },
   adj: { renal: "CrCl under 30: contraindicated; 30–50: use with caution [FDA] [UNVERIFIED-KNOWLEDGE].", hepatic: "Mild–moderate: no adjustment; bleeding risk [FDA].", pregnancy: F3_NEP, other: "Prophylaxis contraindicated under 50 kg [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Bleeding [FDA] [UNVERIFIED-KNOWLEDGE].", animal: F3_LD, manage: "No antidote; protamine ineffective [FDA] [UNVERIFIED-KNOWLEDGE]." },
-  contra: ["Severe renal impairment (CrCl under 30) [FDA].", "Active major bleeding [FDA] [UNVERIFIED-KNOWLEDGE].", "Bacterial endocarditis [FDA] [UNVERIFIED-KNOWLEDGE].", "Thrombocytopenia with positive anti-platelet antibody test with fondaparinux [FDA] [UNVERIFIED-KNOWLEDGE].", "Prophylaxis in patients under 50 kg [FDA] [UNVERIFIED-KNOWLEDGE].", "Hypersensitivity [FDA] [UNVERIFIED-KNOWLEDGE]."],
+  contra: ["Severe renal impairment (CrCl under 30) [FDA].", "Active major bleeding [FDA].", "Bacterial endocarditis [FDA].", "Thrombocytopenia with positive anti-platelet antibody test with fondaparinux [FDA].", "Prophylaxis in patients under 50 kg [FDA].", "Hypersensitivity [FDA]."],
   ae: { common: ["Bleeding, anaemia, rash, injection-site reactions [FDA] [UNVERIFIED-KNOWLEDGE]."], serious: ["Major bleeding [FDA] [UNVERIFIED-KNOWLEDGE]", "Spinal/epidural haematoma [FDA]", "Thrombocytopenia [FDA] [UNVERIFIED-KNOWLEDGE]"] },
   monitor: ["Platelets, creatinine, bleeding [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: F3_LOC,
