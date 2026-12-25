@@ -16,7 +16,7 @@
   // OPD consult: its files sit in <template id="lazyopd"> and load when OPD is opened (or quietly after the first screen)
   const OTPL = document.getElementById("lazyopd"), OPDL = OTPL ? [...OTPL.content.querySelectorAll("script[src]")].map(x => x.getAttribute("src")) : [];
   let opdP = null;
-  const ensureOpd = () => opdP || (opdP = loadAll(OPDL).catch(e => { opdP = null; throw e; }));
+  const ensureOpd = () => opdP || (opdP = loadPack("opd", OPDL).catch(e => { opdP = null; throw e; }));
   const V = ((document.querySelector('script[src*="js/app.js"]') || {}).src || "").split("?v=")[1] || "";
   const withV = f => f + (V ? "?v=" + V : "");
   const jsLoads = new Map();
@@ -29,6 +29,20 @@
     return jsLoads.get(src);
   };
   const loadAll = list => Promise.all(list.map(x => loadJs(x)));
+  // Packs: hundreds of small files in one download (js/pack-*.json, live site only). A pack is used only when every file name and mark
+  // in index.html is the same as when it was made and inside it; otherwise the single files are loaded, so a newer file always wins.
+  const PACKS = (() => { try { return /^http/.test(location.protocol) ? JSON.parse(document.getElementById("packs").textContent) : {}; } catch (e) { return {}; } })();
+  const sigOf = l => { let h = 2166136261; const s = l.join("\n"); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
+  const packUrl = (n, list) => PACKS[n] && list.length && PACKS[n].s === sigOf(list) ? PACKS[n].u : "";
+  const breathe = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); });
+  const loadPack = (n, list) => { const u = packUrl(n, list); if (!u) return loadAll(list);
+    return fetch(u).then(r => { if (!r.ok) throw new Error("pack " + r.status); return r.json(); }).then(async files => {
+      if (files.length !== list.length || files.some((f, i) => f[0] !== list[i])) throw new Error("pack is not current");
+      let t = performance.now();
+      for (const [src, code] of files) { if (jsLoads.has(src)) continue;
+        const el = document.createElement("script"); el.textContent = code + "\n//# sourceURL=" + bare(src); document.head.appendChild(el); el.remove(); jsLoads.set(src, Promise.resolve());
+        if (performance.now() - t > 30) { await breathe(); t = performance.now(); } }
+    }).catch(e => { console.warn(e); return loadAll(list); }); };
   const lzFile = f => LZ.find(x => bare(x) === f) || withV(f);
   if (CAT && TPL) {
     GUIDE.byId = Object.fromEntries(GUIDE.pages.map(p => [p.id, p]));
@@ -41,7 +55,7 @@
   const NEWPAGES = LZ.filter(x => /js\/pages\//.test(x) && (!CAT || !knownPages.has(bare(x))));
   const NEWFDB = LZ.filter(x => /js\/fdb-/.test(x) && (!CAT || !knownFdb.has(bare(x))));
   let coreP = null;
-  const ensureCore = () => coreP || (coreP = loadAll(CORE).then(() => loadAll(NEWPAGES)).then(() => afterCore()));
+  const ensureCore = () => coreP || (coreP = loadPack("core", CORE).then(() => loadAll(NEWPAGES)).then(() => afterCore()));
   const ensurePage = id => ensureCore().then(() => { const p = GUIDE.pages.find(x => x.id === id); return p && p.stub && p.f ? loadJs(lzFile(p.f), true) : null; });
   const fdbFilesFor = id => {
     if (!LZ.length) return [];
@@ -1236,7 +1250,8 @@
     idle(() => ensureUses().then(warmCalcs).catch(() => {}));
     // offline copy of every chapter and monograph, fetched by the service worker in the background (not run)
     setTimeout(() => { const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
-      if (sw && LZ.length && !(navigator.connection && navigator.connection.saveData)) sw.postMessage({ type: "precache", urls: [...LZ, ...(window.CDG_GAME ? CDG_GAME.files() : []), withV("js/catalog-uses.js"), withV("js/search-text.js"), ...OPDL, ...PDF_LIBS.map(withV)] }); }, 6000);
+      const inPack = new Set(), packs = []; [["core", CORE], ["opd", OPDL]].forEach(([n, l]) => { const u = packUrl(n, l); if (u) { packs.push(u); l.forEach(x => inPack.add(x)); } });
+      if (sw && LZ.length && !(navigator.connection && navigator.connection.saveData)) sw.postMessage({ type: "precache", urls: [...LZ, ...(window.CDG_GAME ? CDG_GAME.files() : []), withV("js/catalog-uses.js"), withV("js/search-text.js"), ...OPDL, ...PDF_LIBS.map(withV)].filter(u => !inPack.has(u)).concat(packs) }); }, 6000);
   }
 
   const tt = $("#toTop");
