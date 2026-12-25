@@ -509,7 +509,7 @@ FDB_M("epcoritamab", {
   moa: "Binds CD20 on B cells and CD3 on T cells, triggering T-cell killing [FDA] [UNVERIFIED-KNOWLEDGE].",
   pk: [E2_NEP],
   ind: { adult: ["Relapsed or refractory DLBCL and high-grade B-cell lymphoma after 2 or more lines [FDA].", "Follicular lymphoma (monotherapy after 2 lines; or with lenalidomide and rituximab) [FDA] [UNVERIFIED-KNOWLEDGE]."], paed: ["Not established [FDA] [UNVERIFIED-KNOWLEDGE]."] },
-  adult: [["DLBCL (28-day cycles, SC)", "Cycle 1: day 1 0.16 mg, day 8 0.8 mg, day 15 48 mg, day 22 48 mg; cycles 2–3: 48 mg weekly; cycles 4–9: 48 mg every 2 weeks; cycle 10 onward: 48 mg every 4 weeks [FDA]."], ["FL monotherapy", "Cycle 1: 0.16 mg, 0.8 mg, 3 mg (third step-up), then 48 mg on day 22; then as above [FDA]."], ["Hospitalisation", "DLBCL: 24 hours after the first full 48 mg dose [FDA] [UNVERIFIED-KNOWLEDGE]."]],
+  adult: [["DLBCL (28-day cycles, SC)", "Cycle 1: day 1 0.16 mg, day 8 0.8 mg, day 15 48 mg, day 22 48 mg; cycles 2–3: 48 mg weekly; cycles 4–9: 48 mg every 2 weeks; cycle 10 onward: 48 mg every 4 weeks [FDA]."], ["FL monotherapy", "Cycle 1: 0.16 mg, 0.8 mg, 3 mg (third step-up), then 48 mg on day 22; then as above [FDA]."], ["Hospitalisation", "DLBCL: 24 hours after the first full 48 mg dose [FDA]."]],
   paed: { tiers: ["Not established [FDA] [UNVERIFIED-KNOWLEDGE]."], transition: "—", calcNote: "Fixed step-up schedule." },
   adj: { renal: E2_NEP, hepatic: E2_NEP, pregnancy: E2_NEP, other: "Premedicate with corticosteroid, antihistamine and paracetamol in cycle 1 [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: E2_NEP, animal: E2_LD, manage: E2_NEP },

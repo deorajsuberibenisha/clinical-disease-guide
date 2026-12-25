@@ -306,7 +306,7 @@ FDB_M("zolpidem", {
   moa: "Positive modulator of GABA-A receptors (BZ1 site) [UNVERIFIED-KNOWLEDGE].",
   pk: ["Clearance lower in women and in hepatic impairment [FDA] [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Short-term treatment of insomnia with difficulty initiating sleep [FDA] [UNVERIFIED-KNOWLEDGE]."], paed: ["Not established [FDA] [UNVERIFIED-KNOWLEDGE]."] },
-  adult: [["Women", "Start 5 mg (immediate release) once nightly [FDA]."], ["Men", "Start 5 mg, 7.5 mg (capsule) or 10 mg once nightly [FDA]."], ["Increase", "If 5 mg is not effective: 7.5 mg or 10 mg once nightly [FDA]."], ["Hepatic", "Mild–moderate: lower dose (5 mg); severe: avoid (encephalopathy) [FDA] [UNVERIFIED-KNOWLEDGE]."], ["Timing", "Immediately before bed with at least 7–8 hours available [FDA] [UNVERIFIED-KNOWLEDGE]."]],
+  adult: [["Women", "Start 5 mg (immediate release) once nightly [FDA]."], ["Men", "Start 5 mg, 7.5 mg (capsule) or 10 mg once nightly [FDA]."], ["Increase", "If 5 mg is not effective: 7.5 mg or 10 mg once nightly [FDA]."], ["Hepatic", "Mild–moderate: lower dose (5 mg); severe: avoid (encephalopathy) [FDA]."], ["Timing", "Immediately before bed with at least 7–8 hours available [FDA] [UNVERIFIED-KNOWLEDGE]."]],
   paed: { tiers: ["Not established [FDA] [UNVERIFIED-KNOWLEDGE]."], transition: "Adults.", calcNote: "Adult only." },
   adj: { renal: NEP, hepatic: "Severe: avoid [FDA].", pregnancy: NEP, other: "Elderly: lowest dose (avoid the 7.5 mg capsule) [FDA]." },
   tox: { human: "Somnolence to coma, respiratory depression with other depressants [FDA] [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive; flumazenil may help [FDA] [UNVERIFIED-KNOWLEDGE]." },

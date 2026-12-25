@@ -402,7 +402,7 @@ FDB_M("lenvatinib", {
   moa: "Inhibits VEGFR1–3, FGFR, PDGFR-alpha, KIT and RET [UNVERIFIED-KNOWLEDGE].",
   pk: ["Once daily [FDA]."],
   ind: { adult: ["Radioiodine-refractory differentiated thyroid cancer; renal cell carcinoma (with pembrolizumab or everolimus); hepatocellular carcinoma; endometrial carcinoma (with pembrolizumab) [FDA]."], paed: ["Not established [FDA]."] },
-  adult: [["Thyroid cancer", "24 mg once daily [FDA]."], ["Hepatocellular carcinoma", "12 mg once daily (≥ 60 kg) or 8 mg (< 60 kg) [FDA]."], ["Endometrial (with pembrolizumab)", "20 mg once daily [FDA]."], ["Severe kidney or liver impairment", "Lower doses per label (e.g. DTC 14 mg) [UNVERIFIED-KNOWLEDGE]."]],
+  adult: [["Thyroid cancer", "24 mg once daily [FDA]."], ["Hepatocellular carcinoma", "12 mg once daily (≥ 60 kg) or 8 mg (< 60 kg) [FDA]."], ["Endometrial (with pembrolizumab)", "20 mg once daily [FDA]."], ["Severe kidney or liver impairment", "Lower doses per label (e.g. DTC 14 mg) [FDA]."]],
   paed: { tiers: ["Not established [FDA]."], transition: "Adults.", calcNote: "HCC dose by weight band." },
   adj: { renal: "Mild–moderate: no adjustment; severe: reduce [FDA] [UNVERIFIED-KNOWLEDGE].", pregnancy: "Embryo-fetal toxicity [UNVERIFIED-KNOWLEDGE].", other: "Hold before surgery (wound healing) [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "No specific antidote [UNVERIFIED-KNOWLEDGE].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Supportive." },

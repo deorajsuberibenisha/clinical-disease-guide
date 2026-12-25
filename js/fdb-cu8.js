@@ -102,7 +102,7 @@ FDB_M("rivastigmine", {
   moa: "Inhibits acetyl- and butyrylcholinesterase, raising brain acetylcholine [FDA].",
   pk: ["Hydrolysed by cholinesterases; little CYP involvement [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Mild-to-moderate Alzheimer's dementia [FDA].", "Mild-to-moderate Parkinson's disease dementia [FDA]."], paed: ["Not indicated [NEP]."] },
-  adult: [["Alzheimer's", "1.5 mg twice daily with meals; increase to 3, 4.5, then 6 mg twice daily at intervals of at least 2 weeks; usual 6–12 mg/day [FDA]."], ["Parkinson's dementia", "Same steps at intervals of at least 4 weeks [FDA]."], ["Missed > 3 days", "Restart at 1.5 mg twice daily and re-titrate [UNVERIFIED-KNOWLEDGE]."]],
+  adult: [["Alzheimer's", "1.5 mg twice daily with meals; increase to 3, 4.5, then 6 mg twice daily at intervals of at least 2 weeks; usual 6–12 mg/day [FDA]."], ["Parkinson's dementia", "Same steps at intervals of at least 4 weeks [FDA]."], ["Missed > 3 days", "Restart at 1.5 mg twice daily and re-titrate [FDA]."]],
   paed: { tiers: ["Not indicated [NEP]."], transition: "Adults.", calcNote: "Starting dose." },
   adj: { renal: "Moderate–severe: may tolerate only lower doses [FDA].", hepatic: "Mild–moderate: may tolerate only lower doses; severe: no data [FDA].", other: "Under 50 kg: titrate carefully [FDA]. If GI side effects occur, pause several doses then restart at the same or lower dose [FDA]." },
   tox: { human: "Cholinergic crisis: severe nausea, vomiting, salivation, sweating, bradycardia, hypotension, convulsions, weakness [FDA].", animal: LD, manage: "Atropine for severe cholinergic effects; supportive [FDA]." },

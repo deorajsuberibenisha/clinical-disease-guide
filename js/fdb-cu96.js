@@ -30,7 +30,7 @@ FDB_M("spironolactone-hydrochlorothiazide", {
   moa: "Thiazide natriuresis with aldosterone antagonism limiting potassium loss [FDA].",
   pk: ["Single or divided daily doses [FDA].", COMBO],
   ind: { adult: ["Oedema (heart failure, cirrhosis, nephrotic syndrome) and hypertension, when the fixed ratio suits the patient [FDA]."], paed: ["Not established for the fixed combination [UNVERIFIED-KNOWLEDGE]."] },
-  adult: [["Oedema", "Usual maintenance 100 mg of each component daily (single or divided); range 25–200 mg of each, after titration of the components [FDA]."], ["Hypertension", "Usually 50–100 mg of each component daily after titration [UNVERIFIED-KNOWLEDGE]."]],
+  adult: [["Oedema", "Usual maintenance 100 mg of each component daily (single or divided); range 25–200 mg of each, after titration of the components [FDA]."], ["Hypertension", "Usually 50–100 mg of each component daily after titration [FDA]."]],
   paed: { tiers: ["Not established [UNVERIFIED-KNOWLEDGE]."], transition: "Adults.", calcNote: "Tablet strengths; no calculator." },
   adj: { renal: "Contraindicated in anuria, acute renal insufficiency or significant renal impairment [FDA]." },
   tox: { human: "Electrolyte imbalance, dehydration, hyperkalaemia [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive; treat hyperkalaemia [UNVERIFIED-KNOWLEDGE]." },

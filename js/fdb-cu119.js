@@ -102,7 +102,7 @@ FDB_M("captopril-hydrochlorothiazide", {
   moa: "ACE inhibition plus thiazide diuresis [FDA].",
   pk: ["Take 1 h before meals [UNVERIFIED-KNOWLEDGE].", COMBO],
   ind: { adult: ["Hypertension; may be initial therapy or replace titrated components [FDA]."], paed: ["Not established [FDA]."] },
-  adult: [["Initial", "25/15 mg once daily; adjust at 6-week intervals [FDA]."], ["Maximum", "Captopril 150 mg and HCTZ 50 mg daily [UNVERIFIED-KNOWLEDGE]."]],
+  adult: [["Initial", "25/15 mg once daily; adjust at 6-week intervals [FDA]."], ["Maximum", "Captopril 150 mg and HCTZ 50 mg daily [FDA]."]],
   paed: { tiers: ["Not established [FDA]."], transition: "Adults.", calcNote: "Tablet strengths; no calculator." },
   adj: { renal: "Reduce dose / prefer loop diuretic in severe impairment [UNVERIFIED-KNOWLEDGE].", preg: "Stop as soon as pregnancy is detected [FDA]." },
   tox: { human: "Hypotension [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive; haemodialysis removes captopril [UNVERIFIED-KNOWLEDGE]." },
