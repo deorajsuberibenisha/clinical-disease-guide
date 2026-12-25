@@ -83,7 +83,7 @@ FDB_M("sertraline", {
     C("sertraline", "mdd", "Depression / OCD (13 y+) — start 50 mg once daily", "PO", pop(156, null, null, null), "fixed", 50, 24, { formulations: [{ form: "tablet", strength: 50, unit: "mg", whole: true }], rounding: "1 tablet", flags: ["Panic, PTSD, social anxiety: start 25 mg", "Max 200 mg/day"] }),
     C("sertraline", "ocd6", "OCD, 6–12 years — start 25 mg once daily", "PO", pop(72, 156, null, null), "fixed", 25, 24, { formulations: [{ form: "tablet", strength: 25, unit: "mg", whole: true }], rounding: "1 tablet", flags: ["Titrate weekly; max 200 mg/day"] })
   ],
-  sources: [["FDA", "Sertraline hydrochloride tablets — FDA label (DailyMed)", S2_DM("1a58062b-e635-431a-908d-2651c6a4a21c")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Sertraline hydrochloride tablets — FDA label (DailyMed)", S2_DM("1a58062b-e635-431a-908d-2651c6a4a21c")], NEML_SRC],
   dose: { tagline: "SSRI for depression and anxiety disorders — 50 mg daily (25 mg for panic/PTSD/young OCD), up to 200 mg.",
     boxedTitle: "Suicidal thoughts and behaviors",
     boxed: "Antidepressants increased the risk of suicidal thoughts and behavior in pediatric and young adult patients in short-term studies. Closely monitor all antidepressant-treated patients for clinical worsening, and for emergence of suicidal thoughts and behaviors [FDA].",
@@ -407,7 +407,7 @@ FDB_M("sodium-benzoate", {
   monitor: ["Plasma ammonia, electrolytes, glucose, acid–base, neurological status [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,
   calc: [],
-  sources: [["FDA", "Sodium phenylacetate and sodium benzoate injection — FDA label (DailyMed)", S2_DM("cee1e9a2-bbe5-2419-e053-2a95a90ac3ef")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Sodium phenylacetate and sodium benzoate injection — FDA label (DailyMed)", S2_DM("cee1e9a2-bbe5-2419-e053-2a95a90ac3ef")], NEML_SRC],
   dose: { tagline: "Nitrogen scavenger for urea-cycle hyperammonaemia — weight/BSA loading then 24-h infusion via central line.",
     cautionTitle: "Use with care",
     caution: "Central venous line only — peripheral or extravasated infusion causes burns. Specialist metabolic dosing with arginine and dialysis readiness [FDA].",

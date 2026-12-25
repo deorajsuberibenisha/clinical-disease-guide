@@ -32,7 +32,7 @@ FDB_M("elexacaftor-tezacaftor-ivacaftor", {
   monitor: [LFTSCHED, "Eye examinations in children [FDA].", "Mood [FDA]."],
   local: notBT(),
   calc: [],
-  sources: [FDA("TRIKAFTA (elexacaftor, tezacaftor, ivacaftor; ivacaftor) tablets and granules — Vertex", "f354423a-85c2-41c3-a9db-0f3aee135d8d", "2026-06-22"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("TRIKAFTA (elexacaftor, tezacaftor, ivacaftor; ivacaftor) tablets and granules — Vertex", "f354423a-85c2-41c3-a9db-0f3aee135d8d", "2026-06-22"), NEML_SRC],
   dose: { tagline: "Triple CFTR modulator for CF (2 years +) — two combination tablets in the morning, ivacaftor in the evening, with fatty food; strict liver-test schedule.",
     boxedTitle: "Drug-induced liver injury and liver failure", boxed: DILIBOX,
     adult: [{ ind: "CF", text: "AM: 2 × 100/50/75 mg; PM: ivacaftor 150 mg; with fat." }],
@@ -55,7 +55,7 @@ FDB_M("lumacaftor-ivacaftor", {
   monitor: ["Transaminases and bilirubin before starting, every 3 months for the first year, then yearly [FDA].", "Blood pressure periodically [FDA].", "Eye examinations in children [FDA]."],
   local: notBT(),
   calc: [],
-  sources: [FDA("ORKAMBI (lumacaftor, ivacaftor) tablets and granules — Vertex", "3fc1c40e-cfac-47a1-9e1a-61ead3570600", "2026-03-24"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("ORKAMBI (lumacaftor, ivacaftor) tablets and granules — Vertex", "3fc1c40e-cfac-47a1-9e1a-61ead3570600", "2026-03-24"), NEML_SRC],
   dose: { tagline: "CFTR modulator for F508del homozygous CF (1 year +) — twice daily with fatty food; induces CYP3A (contraceptives fail).",
     adult: [{ ind: "CF, F508del/F508del", text: "Two 200/125 mg tablets every 12 h with fat." }],
     child: [{ ind: "1–5 years", text: "Granule packet by weight every 12 h." }, { ind: "6–11 years", text: "Two 100/125 mg tablets every 12 h." }] }
@@ -69,7 +69,7 @@ FDB_M("tezacaftor-ivacaftor", {
   pk: ["Take with fat-containing food; swallow whole [FDA]."],
   ind: { adult: ["CF in patients homozygous for F508del, or with at least one responsive CFTR mutation [FDA]."], paed: ["Children 6 years and over [FDA]."] },
   adult: [["CF (12 years and over)", "Morning one 100/150 mg tablet; evening one ivacaftor 150 mg tablet, 12 hours apart [FDA]."]],
-  paed: { tiers: ["6 to < 12 years, < 30 kg: morning 50/75 mg; evening ivacaftor 75 mg [FDA].", "6 to < 12 years, ≥ 30 kg: adult dose [FDA]."], transition: "Adult dose from 12 years or 30 kg.", calcNote: "Fixed tablets — no calculator." },
+  paed: { tiers: ["6 to < 12 years, < 30 kg: morning 50/75 mg; evening ivacaftor 75 mg [FDA].", "6 to < 12 years, ≥ 30 kg: adult dose [FDA].", "6 to under 12 years, 30 kg and over: tezacaftor 100 mg/ivacaftor 150 mg in the morning and ivacaftor 150 mg in the evening (Harriet Lane)"], transition: "Adult dose from 12 years or 30 kg.", calcNote: "Fixed tablets — no calculator." },
   adj: { hepatic: "Reduce dose in moderate and severe hepatic impairment [FDA].", preg: "Limited human data [FDA].", other: "Reduce dose with strong (e.g. ketoconazole) or moderate (e.g. fluconazole) CYP3A inhibitors; avoid grapefruit [FDA]." },
   tox: CFTOX,
   contra: ["None in label [FDA]."],
@@ -77,10 +77,10 @@ FDB_M("tezacaftor-ivacaftor", {
   monitor: ["ALT/AST before starting, every 3 months in year one, then yearly [FDA].", "Eye examinations in children [FDA]."],
   local: notBT(),
   calc: [],
-  sources: [FDA("SYMDEKO (tezacaftor, ivacaftor; ivacaftor) tablets — Vertex", "302ae804-37db-44fd-ac2f-3dbdeda9aa4b", "2026-08-21"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("SYMDEKO (tezacaftor, ivacaftor; ivacaftor) tablets — Vertex", "302ae804-37db-44fd-ac2f-3dbdeda9aa4b", "2026-08-21"), NEML_SRC],
   dose: { tagline: "CFTR modulator (6 years +) — combination tablet in the morning, ivacaftor in the evening, with fatty food.",
     adult: [{ ind: "CF", text: "AM 100/150 mg; PM ivacaftor 150 mg." }],
-    child: [{ ind: "6 to < 12 years, < 30 kg", text: "AM 50/75 mg; PM ivacaftor 75 mg." }] }
+    child: [{ ind: "6 to < 12 years, < 30 kg", text: "AM 50/75 mg; PM ivacaftor 75 mg." }, { ind: "6–11 years, 30 kg+", text: "100/150 mg morning + ivacaftor 150 mg evening (Harriet Lane)." }] }
 });
 
 FDB_M("vanzacaftor-tezacaftor-deutivacaftor", {

@@ -138,7 +138,7 @@ FDB_M("rizatriptan", {
       dose: { value: 0, unit: "mg", per: "dose" }, interval_h: null, caps: {}, weight_basis: "actual", formulations: [{ form: "tab", strength: 5, unit: "mg/tab" }, { form: "tab", strength: 10, unit: "mg/tab" }], renal: [],
       flags: ["One dose in 24 h (repeat dosing not established)", "On propranolol: ≥ 40 kg one 5 mg dose; < 40 kg do not use"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "MAXALT / MAXALT-MLT (rizatriptan) — Organon (NDA020864, NDA020865), label effective 2026-01-29", CU_DM("007b4644-e0e7-4863-9ae3-fe09676b3f5f")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "MAXALT / MAXALT-MLT (rizatriptan) — Organon (NDA020864, NDA020865), label effective 2026-01-29", CU_DM("007b4644-e0e7-4863-9ae3-fe09676b3f5f")], NEML_SRC],
   dose: { tagline: "Fast triptan for a migraine attack — 10 mg, may repeat after 2 h (max 30 mg/day); 5 mg with propranolol.",
     adult: [{ ind: "Migraine attack", text: "5–10 mg; repeat ≥ 2 h; max 30 mg/24 h.", calc: ["adult"] }],
     child: [{ ind: "6–17 y", text: "< 40 kg 5 mg; ≥ 40 kg 10 mg — single dose.", calc: ["child"] }] }

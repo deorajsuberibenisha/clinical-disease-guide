@@ -151,7 +151,7 @@ FDB_M("liquid-paraffin", {
       basis: "fixed", dose: { value: 5, value_max: 15, unit: "mL", per: "dose" }, interval_h: 24, caps: { max_single: 15, max_daily: 15, unit: "mL" }, weight_basis: "NEP",
       formulations: [], rounding: "Teaspoon (5 mL)", flags: ["Under 6 y: ask a doctor"], sources: ["FDA-OTC-oral"] }
   ],
-  sources: [["FDA-OTC-oral", "Humco Mineral Oil USP Heavy — US OTC drug facts label, 2023-12-15", CU_DM("9f943fdf-5058-4e18-ba96-6be112bf72ca")], ["FDA-OTC-enema", "Enema, Mineral Oil (Dynarex) — US OTC drug facts label, 2024-11-20", CU_DM("9e51c852-9477-5cf5-e053-2a95a90a97db")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA-OTC-oral", "Humco Mineral Oil USP Heavy — US OTC drug facts label, 2023-12-15", CU_DM("9f943fdf-5058-4e18-ba96-6be112bf72ca")], ["FDA-OTC-enema", "Enema, Mineral Oil (Dynarex) — US OTC drug facts label, 2024-11-20", CU_DM("9e51c852-9477-5cf5-e053-2a95a90a97db")], NEML_SRC],
   dose: { tagline: "Lubricant laxative — 15–30 mL at bedtime (6–12 y 5–15 mL), or a mineral-oil enema; max 1 week.",
     adult: [{ ind: "Constipation (oral)", text: "15–30 mL at bedtime.", calc: ["oral12"] }, { ind: "Enema", text: "1 bottle once daily." }],
     child: [{ ind: "6–12 y (oral)", text: "5–15 mL at bedtime.", calc: ["oral6"] }, { ind: "2–12 y (enema)", text: "½ bottle once daily." }] }

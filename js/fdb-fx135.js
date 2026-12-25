@@ -90,7 +90,7 @@ FDB_M("immunoglobulin-human-normal-iv", {
   pk: ["Start infusion at 0.5 mg/kg/min (0.005 mL/kg/min) and increase as tolerated [FDA]."],
   ind: { adult: ["Primary humoral immunodeficiency (replacement) [FDA].", "Chronic immune thrombocytopenia, 15 years and older [FDA].", "CIDP in adults (maintenance not studied beyond 6 months) [FDA]."], paed: ["Primary immunodeficiency — studied in children and adolescents [FDA].", "Chronic ITP from 15 years [FDA]."] },
   adult: [["Primary immunodeficiency", "200–800 mg/kg every 3–4 weeks; rate up to 8 mg/kg/min [FDA]."], ["Chronic ITP", "1 g/kg daily for 2 consecutive days; rate up to 4 mg/kg/min [FDA]."], ["CIDP", "Loading 2 g/kg over 2–5 days; maintenance 1 g/kg over 1–2 days every 3 weeks; rate up to 8 mg/kg/min [FDA]."]],
-  paed: { tiers: ["PI: same mg/kg dosing as adults [UNVERIFIED-KNOWLEDGE].", "ITP: from 15 years, 1 g/kg/day × 2 days [FDA]."], transition: "mg/kg dosing throughout.", calcNote: "Weight-based (mg/kg); infusion rate titrated — no calculator block yet." },
+  paed: { tiers: ["PI: same mg/kg dosing as adults [UNVERIFIED-KNOWLEDGE].", "ITP: from 15 years, 1 g/kg/day × 2 days [FDA].", "Kawasaki disease: 2 g/kg once, within the first 10 days (Harriet Lane)", "Antibody deficiency replacement: 400–500 mg/kg every 4 weeks (loading 400 mg/kg daily for 2 days if IgG very low) (Harriet Lane)"], transition: "mg/kg dosing throughout.", calcNote: "Weight-based (mg/kg); infusion rate titrated — no calculator block yet." },
   adj: { renal: "Renal dysfunction, acute renal failure, osmotic nephrosis and death may occur in predisposed patients (renal insufficiency, diabetes, age > 65, volume depletion, sepsis, paraproteinaemia, nephrotoxic drugs) — use lowest dose and rate [FDA]." },
   tox: { human: "Fluid overload and hyperviscosity, especially elderly or renal impairment [FDA].", animal: NOLD, manage: "Stop infusion; supportive care [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Anaphylactic or severe systemic reaction to human immune globulin [FDA].", "Hyperprolinaemia (contains L-proline) [FDA].", "IgA deficiency with anti-IgA antibodies and hypersensitivity history [FDA]."],
@@ -98,11 +98,11 @@ FDB_M("immunoglobulin-human-normal-iv", {
   monitor: ["Renal function and urine output in at-risk patients [FDA].", "Haemoglobin for haemolysis — risk with high dose and non-O blood group [FDA].", "Hydrate before infusion [FDA]."],
   local: notBT("Specialist/referral product [UNVERIFIED-KNOWLEDGE]."),
   calc: [],
-  sources: [FDA("PRIVIGEN (immune globulin intravenous [human], 10% liquid) — CSL Behring", "7e5649da-75be-4a42-8eeb-4aeba562c401", "2026-05-04"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("PRIVIGEN (immune globulin intravenous [human], 10% liquid) — CSL Behring", "7e5649da-75be-4a42-8eeb-4aeba562c401", "2026-05-04"), NEML_SRC],
   dose: { tagline: "Pooled IgG by IV infusion — 200–800 mg/kg every 3–4 weeks for immunodeficiency; 1 g/kg × 2 days for chronic ITP; hydrate and go slow.",
     boxedTitle: "Thrombosis, renal dysfunction and acute renal failure", boxed: IGTHROMB + " Renal dysfunction, acute renal failure, osmotic nephrosis and death may occur with IVIG in predisposed patients (translated from label).",
     adult: [{ ind: "Primary immunodeficiency", text: "200–800 mg/kg IV every 3–4 weeks." }, { ind: "Chronic ITP", text: "1 g/kg/day × 2 days." }, { ind: "CIDP", text: "2 g/kg load, then 1 g/kg every 3 weeks." }],
-    child: [{ ind: "Primary immunodeficiency", text: "mg/kg dosing as for adults (specialist)." }] }
+    child: [{ ind: "Primary immunodeficiency", text: "mg/kg dosing as for adults (specialist)." }, { ind: "Kawasaki disease", text: "2 g/kg once (Harriet Lane)." }, { ind: "Antibody replacement", text: "400–500 mg/kg every 4 weeks (Harriet Lane)." }] }
 });
 
 FDB_M("immunoglobulin-human-normal-sc", {

@@ -47,7 +47,7 @@ FDB_M("carbamide", {
   pk: ["Topical; mechanism of absorption not known [FDA-SPL]."],
   ind: { adult: ["Hyperkeratotic conditions: dry rough skin, xerosis, ichthyosis, cracks and fissures, dermatitis, eczema, psoriasis, keratoses, calluses [FDA-SPL]."], paed: ["Not stated [FDA-SPL]."] },
   adult: [["Hyperkeratosis", "Apply as directed by a physician (consumer 40% products: twice daily, rubbed in) [FDA-SPL]."]],
-  paed: { tiers: ["Not stated [FDA-SPL]."], transition: "—", calcNote: "Topical." },
+  paed: { tiers: ["Not stated [FDA-SPL].", "Ear wax: under 12 years 1–5 drops by size, twice daily; 12 years and over 5–10 drops twice daily (Harriet Lane)"], transition: "—", calcNote: "Topical." },
   adj: { preg: "Only if clearly needed (no data) [FDA-SPL]." },
   tox: { human: "Not described [NEP].", animal: LD, manage: "Not applicable [NEP]." },
   contra: ["Hypersensitivity to any ingredient [FDA-SPL]."],
@@ -55,10 +55,10 @@ FDB_M("carbamide", {
   monitor: ["Skin response; stop if worse [FDA-SPL]."],
   local: notBT("Emollients (white soft paraffin) per NEML."),
   calc: [],
-  sources: [["FDA-SPL", "Urea 40 Percent Cream (Bryant Ranch Prepack) — US prescription drug listing (DailyMed), 2026-04-24", CU_DM("6701225c-2c2e-41e8-8d43-ef77c00a9946")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA-SPL", "Urea 40 Percent Cream (Bryant Ranch Prepack) — US prescription drug listing (DailyMed), 2026-04-24", CU_DM("6701225c-2c2e-41e8-8d43-ef77c00a9946")], NEML_SRC],
   dose: { tagline: "40% urea cream to soften thick, scaly skin, calluses and nails — apply as directed, usually twice daily.",
     adult: [{ ind: "Hyperkeratosis", text: "Apply as directed (usually twice daily)." }],
-    child: [{ ind: "—", text: "Not stated." }] }
+    child: [{ ind: "—", text: "Not stated." }, { ind: "Ear wax", text: "Under 12 y 1–5 drops, 12 y+ 5–10 drops, twice daily (Harriet Lane)." }] }
 });
 
 })();

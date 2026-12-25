@@ -39,7 +39,7 @@ FDB_M("azelastine-fluticasone", {
   monitor: ["Nasal mucosa; growth in children [FDA]."],
   local: notBT(),
   calc: [],
-  sources: [FDA("DYMISTA (azelastine HCl and fluticasone propionate) nasal spray — Viatris", "4c557ec4-c4cf-11df-851a-0800200c9a66", "2024-12-04"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("DYMISTA (azelastine HCl and fluticasone propionate) nasal spray — Viatris", "4c557ec4-c4cf-11df-851a-0800200c9a66", "2024-12-04"), NEML_SRC],
   dose: { tagline: "Antihistamine + steroid nasal spray — 1 spray each nostril twice daily (≥ 6 years).",
     adult: [{ ind: "Seasonal allergic rhinitis", text: "1 spray/nostril BD." }],
     child: [{ ind: "≥ 6 years", text: "1 spray/nostril BD." }] }

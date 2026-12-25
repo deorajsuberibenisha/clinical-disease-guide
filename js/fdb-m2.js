@@ -135,7 +135,7 @@ FDB_M("methadone", {
   pk: ["Long, variable half-life (8–59 hours) — peak respiratory depression comes later than peak pain relief; accumulates over days [FDA] [UNVERIFIED-KNOWLEDGE].", "CYP3A4, 2B6, 2C19 substrate — inducers and inhibitors change levels [FDA]."],
   ind: { adult: ["Detoxification and maintenance treatment of opioid addiction (licensed programmes) [FDA].", "Severe pain needing long-term opioids (other products) [UNVERIFIED-KNOWLEDGE]."], paed: ["Not established [FDA]."] },
   adult: [["Opioid addiction — start", "A single dose of 20–30 mg may suppress withdrawal [FDA]; first-day total usually no more than 40 mg [UNVERIFIED-KNOWLEDGE]."], ["Maintenance", "Clinical stability usually at 80–120 mg/day [FDA]."], ["Stopping", "Do not reduce rapidly or stop abruptly in a dependent patient [FDA]."], ["Naloxone", "Offer naloxone at start and renewal [FDA]."]],
-  paed: { tiers: ["Not established under 18 years [FDA]."], transition: "—", calcNote: "Specialist titration — no calculator." },
+  paed: { tiers: ["Pain (starting dose): 0.7 mg/kg/day divided every 4–6 h as needed, maximum 10 mg per dose. Builds up over days — specialist use (Harriet Lane)"], transition: "—", calcNote: "Specialist titration — no calculator." },
   adj: { renal: "Caution [UNVERIFIED-KNOWLEDGE].", hepatic: "Caution [UNVERIFIED-KNOWLEDGE].", pregnancy: "Neonatal opioid withdrawal syndrome — maintenance is continued under specialist care [FDA] [UNVERIFIED-KNOWLEDGE].", other: "QT prolongation — ECG; avoid with benzodiazepines and other CNS depressants [FDA]." },
   tox: { human: "Respiratory depression, stupor, coma, flaccidity, miosis, pulmonary oedema, bradycardia, death [FDA].", animal: LD, manage: "Airway and ventilation; naloxone — may need repeated doses or infusion because methadone lasts longer [FDA] [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Significant respiratory depression [FDA].", "Acute or severe asthma without monitoring and resuscitation equipment [FDA].", "Known or suspected GI obstruction including paralytic ileus [FDA].", "Hypersensitivity [FDA]."],
@@ -143,11 +143,11 @@ FDB_M("methadone", {
   monitor: ["Sedation and breathing during the first days and dose changes; ECG; signs of misuse [FDA]."],
   local: notBT,
   calc: [],
-  sources: [["FDA", "Methadose (methadone) oral concentrate — FDA label (DailyMed)", M2_DM("808a9d0b-720b-4034-a862-5122ff514608")], ISMP_SRC, NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Methadose (methadone) oral concentrate — FDA label (DailyMed)", M2_DM("808a9d0b-720b-4034-a862-5122ff514608")], ISMP_SRC, NEML_SRC],
   dose: { tagline: "Long-acting opioid for opioid-use disorder — slow, careful start; QT risk.",
     boxedTitle: "Life-threatening respiratory depression, QT prolongation, accidental ingestion, abuse, CYP450 interactions and treatment for opioid addiction", boxed: "Life-Threatening Respiratory Depression Respiratory depression, including fatal cases, have been reported during initiation and conversion of patients to methadone, and even when the drug has been used as recommended and not misused or abused. Proper dosing and titration are essential and METHADOSE should only be prescribed by healthcare professionals who are knowledgeable in the use of methadone for detoxification and maintenance treatment of opioid addiction. Monitor for respiratory depression, especially during initiation of METHADOSE or following a dose increase. The peak respiratory depressant effect of methadone occurs later, and persists longer than the peak pharmacologic effect, especially during the initial dosing period. Managing Risks from Concomitant Use with Benzodiazepines or Other CNS Depressants Concomitant use with benzodiazepines or other central nervous system (CNS) depressants, including alcohol, is a risk factor for respiratory depression and death. Reserve concomitant prescribing of benzodiazepines or other CNS depressants in patients in methadone treatment to those for whom alternatives to benzodiazepines or other CNS depressants are inadequate. Follow patients for signs and symptoms of respiratory depression and sedation. If the patient is visibly sedated, evaluate the cause of sedation and consider delaying or omitting daily methadone dosing. Life-Threatening QT Prolongation QT interval prolongation and serious arrhythmia ( torsades de pointes ) have occurred during treatment with methadone [FDA].",
     adult: [{ ind: "Opioid addiction", text: "Start 20–30 mg; maintenance usually 80–120 mg/day." }],
-    child: [{ ind: "Children", text: "Not established." }] }
+    child: [{ ind: "Pain (starting dose)", text: "0.7 mg/kg/day every 4–6 h; max 10 mg per dose — specialist (Harriet Lane)." }] }
 });
 
 FDB_M("methylphenidate", {
@@ -158,7 +158,7 @@ FDB_M("methylphenidate", {
   pk: ["Immediate-release effect lasts about 3–4 hours [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["ADHD [FDA].", "Narcolepsy [FDA]."], paed: ["ADHD, 6 years and older [FDA]."] },
   adult: [["Adults (Ritalin)", "Average 20–30 mg/day in 2–3 doses, 30–45 minutes before meals; maximum 60 mg/day [FDA]."]],
-  paed: { tiers: ["6 years and older: start 5 mg twice daily before breakfast and lunch; increase by 5–10 mg weekly; above 60 mg/day not recommended [FDA]."], transition: "Adult dosing.", calcNote: "Fixed titration." },
+  paed: { tiers: ["6 years and older: start 5 mg twice daily before breakfast and lunch; increase by 5–10 mg weekly; above 60 mg/day not recommended [FDA].", "Immediate release, 6 years and over: 0.3 mg/kg (or 2.5–5 mg) before breakfast and lunch; increase weekly; usual 0.3–1 mg/kg/day; maximum 2 mg/kg/day or 60 mg/day (100 mg/day over 50 kg) (Harriet Lane)"], transition: "Adult dosing.", calcNote: "Fixed titration." },
   adj: { renal: NEP, hepatic: NEP, pregnancy: NEP, other: "Screen for heart disease, family history of sudden death, tics; MAOIs contraindicated [FDA]." },
   tox: { human: "Agitation, tachycardia, hypertension, hyperthermia, seizures, psychosis [FDA] [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive; benzodiazepines [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity to methylphenidate [FDA].", "MAOI use within 14 days [FDA]."],
@@ -166,11 +166,11 @@ FDB_M("methylphenidate", {
   monitor: ["Blood pressure, heart rate, height and weight; misuse [FDA]."],
   local: notBT,
   calc: [],
-  sources: [["FDA", "Ritalin (methylphenidate) tablets — FDA label (DailyMed)", M2_DM("d6fb2750-cdab-4749-ba0d-7534840a5892")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Ritalin (methylphenidate) tablets — FDA label (DailyMed)", M2_DM("d6fb2750-cdab-4749-ba0d-7534840a5892")], NEML_SRC],
   dose: { tagline: "First-line ADHD stimulant — titrate weekly, maximum 60 mg/day.",
     boxedTitle: "Abuse, misuse, and addiction", boxed: "Ritalin has a high potential for abuse and misuse, which can lead to the development of a substance use disorder, including addiction. Misuse and abuse of CNS stimulants, including Ritalin, can result in overdose and death, and this risk is increased with higher doses or unapproved methods of administration, such as snorting or injection. Before prescribing Ritalin, assess each patient's risk for abuse, misuse, and addiction. Educate patients and their families about these risks, proper storage of the drug, and proper disposal of any unused drug. Throughout Ritalin treatment, reassess each patient's risk of abuse, misuse, and addiction and frequently monitor for signs and symptoms of abuse, misuse, and addiction [FDA].",
     adult: [{ ind: "ADHD", text: "20–30 mg/day in 2–3 doses before meals; maximum 60 mg/day." }],
-    child: [{ ind: "ADHD (6 years+)", text: "5 mg twice daily, up by 5–10 mg weekly; maximum 60 mg/day." }] }
+    child: [{ ind: "ADHD (6 years+)", text: "5 mg twice daily, up by 5–10 mg weekly; maximum 60 mg/day." }, { ind: "Weight-based (Harriet Lane)", text: "0.3 mg/kg twice daily to start; usual 0.3–1 mg/kg/day; max 2 mg/kg/day or 60 mg (Harriet Lane)." }] }
 });
 
 FDB_M("methenamine", {
@@ -373,7 +373,7 @@ FDB_M("methylthioninium-chloride", {
   pk: [NEP],
   ind: { adult: ["Acquired methaemoglobinaemia [FDA]."], paed: ["Same [FDA]."] },
   adult: [["Methaemoglobinaemia", "1 mg/kg IV over 5–30 minutes; repeat up to 1 mg/kg after 1 hour if methaemoglobin stays above 30% or symptoms persist [FDA]."], ["No response after 2 doses", "Consider other treatment (e.g. exchange transfusion, hyperbaric oxygen) [FDA] [UNVERIFIED-KNOWLEDGE]."], ["Kidney impairment (eGFR 15–59)", "Single dose of 1 mg/kg only [FDA]."]],
-  paed: { tiers: ["Same 1 mg/kg dosing [FDA]."], transition: "Same.", calcNote: "1 mg/kg IV." },
+  paed: { tiers: ["Same 1 mg/kg dosing [FDA].", "Methaemoglobinaemia: 1–2 mg/kg (or 25–50 mg/m²) IV over 5 min; may repeat in 1 h (Harriet Lane)"], transition: "Same.", calcNote: "1 mg/kg IV." },
   adj: { renal: "eGFR 15–59: single 1 mg/kg dose [FDA].", hepatic: NEP, pregnancy: "Fetal harm reported — use only if life-threatening [FDA] [UNVERIFIED-KNOWLEDGE].", other: "Never SC; ensure a patent IV line [FDA]. Turns urine and skin blue; pulse oximetry reads falsely low [FDA]." },
   tox: { human: "At 3 mg/kg or more: hypotension, wheezing, low oxygenation; at 7 mg/kg or more cumulative: nausea, vomiting, chest pain, fever, haemolysis [FDA].", animal: LD, manage: "Supportive [FDA]." },
   contra: ["Severe hypersensitivity to methylene blue or other thiazine dyes [FDA].", "G6PD deficiency (haemolysis) [FDA]."],
@@ -383,11 +383,11 @@ FDB_M("methylthioninium-chloride", {
   calc: [
     { drug: "methylthioninium-chloride", indication_id: "metHb", label: "Methaemoglobinaemia — 1 mg/kg IV over 5–30 min", route: "IV", population: ALL, basis: "mg_per_kg", dose: { value: 1, unit: "mg", per: "dose" }, interval_h: null, divided_doses: 1, caps: {}, weight_basis: "actual", formulations: [{ form: "inj", strength: 5, unit: "mg/mL" }], rounding: "0.1 mL", renal: [], flags: ["May repeat once after 1 hour", "Contraindicated in G6PD deficiency"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Methylene blue injection — FDA label (DailyMed)", M2_DM("691a6872-bc2f-d492-11c6-c3eec25aa3d3")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Methylene blue injection — FDA label (DailyMed)", M2_DM("691a6872-bc2f-d492-11c6-c3eec25aa3d3")], NEML_SRC],
   dose: { tagline: "Antidote for methaemoglobinaemia — 1 mg/kg IV; not in G6PD deficiency.",
     boxedTitle: "Serotonin syndrome with serotonergic drugs and opioids", boxed: "Methylene blue may cause serious or fatal serotonergic syndrome when used in combination with serotonergic drugs and opioids. Avoid concomitant use of methylene blue with selective serotonin reuptake inhibitors (SSRIs), serotonin norepinephrine reuptake inhibitors (SNRIs), monoamine oxidase inhibitors (MAOIs) and opioids [FDA].",
     adult: [{ ind: "Methaemoglobinaemia", text: "1 mg/kg IV over 5–30 minutes; repeat once after 1 hour if needed.", calc: ["metHb"] }],
-    child: [{ ind: "Methaemoglobinaemia", text: "1 mg/kg IV.", calc: ["metHb"] }] }
+    child: [{ ind: "Methaemoglobinaemia", text: "1 mg/kg IV.", calc: ["metHb"] }, { ind: "Dose range (Harriet Lane)", text: "1–2 mg/kg IV over 5 min; may repeat in 1 h (Harriet Lane)." }] }
 });
 
 FDB_M("metirosine", {

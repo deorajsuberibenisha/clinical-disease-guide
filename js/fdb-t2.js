@@ -209,7 +209,7 @@ FDB_M("trimethobenzamide", {
   pk: ["Renal elimination — reduce in kidney impairment [FDA]."],
   ind: { adult: ["Postoperative nausea and vomiting, and nausea from gastroenteritis [FDA] [UNVERIFIED-KNOWLEDGE]."], paed: ["Injection not for children [FDA]."] },
   adult: [["Injection", "200 mg (2 mL) IM three or four times daily; deep IM into the upper outer gluteal quadrant; not IV [FDA]."], ["Capsules", "300 mg three or four times daily [FDA] [UNVERIFIED-KNOWLEDGE]."], ["Kidney / elderly", "CrCl 70 mL/min/1.73 m² or less: reduce dose or lengthen the interval [FDA]."]],
-  paed: { tiers: ["Injection: not for paediatric use [FDA].", "Capsules: avoid in children with viral illness (Reye's-like risk) [FDA] [UNVERIFIED-KNOWLEDGE]."], transition: "Adults.", calcNote: "Fixed adult dose." },
+  paed: { tiers: ["Injection: not for paediatric use [FDA].", "Capsules: avoid in children with viral illness (Reye's-like risk) [FDA] [UNVERIFIED-KNOWLEDGE].", "By mouth: 15–20 mg/kg/day in 3–4 doses (under 13.6 kg 100 mg; 13.6–40 kg 100–200 mg; over 40 kg 300 mg per dose) (Harriet Lane)"], transition: "Adults.", calcNote: "Fixed adult dose." },
   adj: { renal: "Reduce dose or extend interval at CrCl 70 or less [FDA].", hepatic: NEP, pregnancy: NEP, other: "Can cause drowsiness [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: NEP, animal: LD, manage: "Supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity [FDA]", "Injection in children [FDA]"],
@@ -217,10 +217,10 @@ FDB_M("trimethobenzamide", {
   monitor: [NEP],
   local: notBT,
   calc: [C("trimethobenzamide", "im", "Nausea — 200 mg IM three or four times daily", "IM", ADULT, "fixed", 200, 6, { formulations: [{ form: "inj", strength: 100, unit: "mg/mL" }], rounding: "0.1 mL", renal: [{ crcl_min: 0, crcl_max: 70, action: "renal_note", note: "CrCl 70 or less: reduce dose or lengthen interval" }], flags: ["Deep IM only; not IV", "Or every 8 h (three times daily)"] })],
-  sources: [["FDA", "Trimethobenzamide hydrochloride — FDA label (DailyMed)", T2_DM("147def93-cd3d-4e42-89ad-6a6b413bf362")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Trimethobenzamide hydrochloride — FDA label (DailyMed)", T2_DM("147def93-cd3d-4e42-89ad-6a6b413bf362")], NEML_SRC],
   dose: { tagline: "Antiemetic — 200 mg IM (or 300 mg oral) three or four times daily; less in kidney impairment.",
     adult: [{ ind: "Nausea and vomiting", text: "200 mg IM or 300 mg oral 3–4 times daily.", calc: ["im"] }],
-    child: [{ ind: "Children", text: "Injection not for children." }] }
+    child: [{ ind: "Children", text: "Injection not for children." }, { ind: "By mouth (Harriet Lane)", text: "15–20 mg/kg/day in 3–4 doses (Harriet Lane)." }] }
 });
 
 FDB_M("trimethoprim", {

@@ -159,7 +159,7 @@ FDB_M("colestyramine", {
       formulations: [], rounding: "Fraction of a 4 g pouch",
       flags: ["Usually ≤ 8 g/day", "Mix with fluid", "Watch for hyperchloraemic acidosis"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Cholestyramine for oral suspension USP light — Zydus (ANDA202902), label effective 2026-10-28", CU_DM("d7c6bc5e-1916-43bf-b943-98f00f41b8de")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Cholestyramine for oral suspension USP light — Zydus (ANDA202902), label effective 2026-10-28", CU_DM("d7c6bc5e-1916-43bf-b943-98f00f41b8de")], NEML_SRC],
   dose: { tagline: "Bile-acid resin — 4 g sachet 1–2 × daily, up to 24 g/day; separate other medicines by 1 h before / 4–6 h after.",
     adult: [{ ind: "Hypercholesterolaemia / cholestatic itch", text: "4 g 1–2 × daily → 8–16 g/day; max 24 g.", calc: ["adult"] }],
     child: [{ ind: "Children", text: "240 mg/kg/day in 2–3 doses (≤ 8 g/day).", calc: ["child"] }] }

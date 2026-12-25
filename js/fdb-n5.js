@@ -634,7 +634,7 @@ FDB_M("phenylephrine", {
   pk: ["IV onset within a minute; short action [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Hypotension from vasodilation during anaesthesia; vasodilatory shock [FDA] [BT-NEML]."], paed: ["Bhutan NEMF: hypotension in children 2 years and over [BT-NEML]. FDA: not established [FDA]."] },
   adult: [["Perioperative hypotension — bolus", "50–250 microgram IV (dilute first) (FDA); Bhutan NEMF 0.1–0.5 mg IV, not over 0.5 mg per dose [FDA] [BT-NEML]."], ["Perioperative hypotension — infusion", "0.5–1.4 microgram/kg/minute titrated [FDA]."], ["Vasodilatory shock", "0.5–6 microgram/kg/minute titrated [FDA]."], ["IM/SC (Bhutan NEMF)", "2–5 mg every 1–2 h if needed [BT-NEML]."]],
-  paed: { tiers: ["2 years and over (Bhutan NEMF): IM/SC 0.1 mg/kg every 1–2 h (maximum 5 mg); IV 5–20 microgram/kg once, then 0.1–0.5 microgram/kg/minute [BT-NEML]."], transition: "Adult doses.", calcNote: "Concentrate is 10 mg/mL — dilute before IV bolus." },
+  paed: { tiers: ["2 years and over (Bhutan NEMF): IM/SC 0.1 mg/kg every 1–2 h (maximum 5 mg); IV 5–20 microgram/kg once, then 0.1–0.5 microgram/kg/minute [BT-NEML].", "Nasal drops: 2 to under 6 years 0.125%, 1–3 drops each nostril every 4 h as needed; 6–12 years 0.25% (Harriet Lane)", "Eye drops to dilate pupils: under 1 year 2.5%; 1 year and over 2.5% or 10%, one drop (Harriet Lane)"], transition: "Adult doses.", calcNote: "Concentrate is 10 mg/mL — dilute before IV bolus." },
   adj: { renal: N5_NEP, hepatic: N5_NEP, pregnancy: N5_NEP, other: "Potentiated by oxytocics; can cause severe bradycardia and fall in cardiac output [FDA]. Extravasation necrosis [FDA]. Contains sulfite [FDA]." },
   tox: { human: "Severe hypertension, reflex bradycardia, arrhythmia [FDA] [UNVERIFIED-KNOWLEDGE].", animal: N5_LD, manage: "Stop; alpha-blocker (phentolamine) for severe hypertension [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity to the product [FDA].", "Bhutan NEMF: severe hypertension, angle-closure glaucoma, severe hyperthyroidism, ventricular tachycardia [BT-NEML]."],
@@ -642,12 +642,12 @@ FDB_M("phenylephrine", {
   monitor: ["Continuous blood pressure and heart rate [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: { neml: "On the Bhutan NEML 2025: phenylephrine 10 mg/mL injection [BT-NEML].", strengths: "10 mg/mL.", stg: "Spinal-anaesthesia hypotension; shock (ICU) [BT-NEML] [UNVERIFIED-KNOWLEDGE]." },
   calc: [],
-  sources: [["FDA", "Phenylephrine hydrochloride injection 10 mg/mL — FDA label (DailyMed)", N5_DM("0bb7af81-62ec-4ae7-8055-89453f7a161d")], N5_BT, ["ISMP", "High-alert medications in acute care settings — ISMP (now part of ECRI), 2024 list", "https://home.ecri.org/blogs/guidance-insights-tools/high-alert-medications-in-acute-care-settings"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Phenylephrine hydrochloride injection 10 mg/mL — FDA label (DailyMed)", N5_DM("0bb7af81-62ec-4ae7-8055-89453f7a161d")], N5_BT, ["ISMP", "High-alert medications in acute care settings — ISMP (now part of ECRI), 2024 list", "https://home.ecri.org/blogs/guidance-insights-tools/high-alert-medications-in-acute-care-settings"]],
   dose: { tagline: "Pure vasoconstrictor for anaesthetic hypotension — dilute the 10 mg/mL ampoule.",
     cautionTitle: "Use with care",
     caution: "The 10 mg/mL ampoule must be diluted before IV use — a bolus is micrograms, not milligrams. Watch for bradycardia; extravasation causes necrosis [FDA].",
     adult: [{ ind: "Perioperative hypotension", text: "50–250 microgram IV bolus (diluted), or 0.5–1.4 microgram/kg/minute infusion.", bt: "Bhutan NEML: 10 mg/mL." }, { ind: "Vasodilatory shock", text: "0.5–6 microgram/kg/minute." }],
-    child: [{ ind: "2 years and over (Bhutan NEMF)", text: "IV 5–20 microgram/kg once, then 0.1–0.5 microgram/kg/minute." }] }
+    child: [{ ind: "2 years and over (Bhutan NEMF)", text: "IV 5–20 microgram/kg once, then 0.1–0.5 microgram/kg/minute." }, { ind: "Nasal drops (Harriet Lane)", text: "2–5 y 0.125%, 6–12 y 0.25%: 1–3 drops every 4 h (Harriet Lane)." }] }
 });
 
 FDB_M("antisnake-venom", {

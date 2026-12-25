@@ -46,7 +46,7 @@ FDB_M("sodium-fluoride", {
   pk: ["Chew or dissolve at bedtime after brushing [FDA]."],
   ind: { adult: ["Not indicated in adults (tablets) [FDA]."], paed: ["Caries prevention in children 3–16 y where drinking water has ≤ 0.6 ppm fluoride [FDA]."] },
   adult: [["Adults", "Tablets not indicated [FDA]."]],
-  paed: { tiers: ["Water < 0.3 ppm: 3–6 y 0.5 mg; > 6–16 y 1 mg daily [FDA].", "Water 0.3–0.6 ppm: 3–6 y 0.25 mg; > 6–16 y 0.5 mg daily [FDA].", "Water > 0.6 ppm: none [FDA].", "Under 3 y: chewable tablets not to be used [FDA]."], transition: "Stop at 16.", calcNote: "Doses are in mg of fluoride ion; depend on water fluoride — check before using the calculator." },
+  paed: { tiers: ["Water < 0.3 ppm: 3–6 y 0.5 mg; > 6–16 y 1 mg daily [FDA].", "Water 0.3–0.6 ppm: 3–6 y 0.25 mg; > 6–16 y 0.5 mg daily [FDA].", "Water > 0.6 ppm: none [FDA].", "Under 3 y: chewable tablets not to be used [FDA].", "6 months to 3 years (water under 0.3 ppm): 0.25 mg daily; none under 6 months (Harriet Lane)"], transition: "Stop at 16.", calcNote: "Doses are in mg of fluoride ion; depend on water fluoride — check before using the calculator." },
   adj: { other: "Know the local water fluoride level and other fluoride sources first [FDA]." },
   tox: { human: "Long-term excess under 6 y: dental fluorosis [FDA]. Acute ingestion: nausea, vomiting, abdominal pain, hypocalcaemia [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Calcium or milk orally; supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Water fluoride > 0.6 ppm [FDA].", "1 mg tablets: water > 0.3 ppm or child under 6 [FDA].", "Any chewable tablet: under 3 y [FDA]."],
@@ -61,10 +61,10 @@ FDB_M("sodium-fluoride", {
       basis: "fixed", dose: { value: 1, unit: "mg", per: "dose" }, interval_h: 24, caps: { max_single: 1, max_daily: 1, unit: "mg" }, weight_basis: "NEP",
       formulations: [{ form: "chewable tablet", strength: 1, unit: "mg", whole: true }], rounding: "1 tablet at bedtime", flags: ["Only if water fluoride < 0.3 ppm", "Water 0.3–0.6 ppm: 0.5 mg"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Sodium fluoride chewable tablets 0.5 mg F — US prescribing information, label 2025-11-13", CU_DM("11bb5a3d-abc5-4460-99d8-09d849491446")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Sodium fluoride chewable tablets 0.5 mg F — US prescribing information, label 2025-11-13", CU_DM("11bb5a3d-abc5-4460-99d8-09d849491446")], NEML_SRC],
   dose: { tagline: "Fluoride tablets for children in low-fluoride areas — 0.25–1 mg daily by age and water fluoride; none if water > 0.6 ppm.",
     adult: [{ ind: "—", text: "Not indicated." }],
-    child: [{ ind: "3–6 y (water < 0.3 ppm)", text: "0.5 mg daily.", calc: ["low_3_6"] }, { ind: "> 6–16 y (water < 0.3 ppm)", text: "1 mg daily.", calc: ["low_6_16"] }, { ind: "Water 0.3–0.6 ppm", text: "Halve: 0.25 mg / 0.5 mg." }] }
+    child: [{ ind: "3–6 y (water < 0.3 ppm)", text: "0.5 mg daily.", calc: ["low_3_6"] }, { ind: "> 6–16 y (water < 0.3 ppm)", text: "1 mg daily.", calc: ["low_6_16"] }, { ind: "Water 0.3–0.6 ppm", text: "Halve: 0.25 mg / 0.5 mg." }, { ind: "6 months–3 years", text: "0.25 mg daily if water under 0.3 ppm; none under 6 months (Harriet Lane)." }] }
 });
 
 FDB_M("silver-nitrate", {

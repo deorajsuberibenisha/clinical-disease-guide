@@ -153,7 +153,7 @@ FDB_M("pancrelipase", {
       formulations: [], rounding: "Nearest capsule strength",
       flags: ["Per main meal; half with snacks", "Max 2,500 units/kg/meal or 10,000 units/kg/day", "Sprinkle on applesauce — do not crush"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "CREON (pancrelipase) delayed-release capsules — US prescribing information, label 2024-02-28", CU_DM("073201aa-556d-4a70-918e-84e9616fd88d")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "CREON (pancrelipase) delayed-release capsules — US prescribing information, label 2024-02-28", CU_DM("073201aa-556d-4a70-918e-84e9616fd88d")], NEML_SRC],
   dose: { tagline: "Pancreatic enzymes with every meal — start 500 lipase units/kg/meal (1,000 under 4 y); max 2,500 units/kg/meal.",
     adult: [{ ind: "EPI", text: "500 units/kg/meal.", calc: ["ge4"] }],
     child: [{ ind: "Infants", text: "3,000 units per 120 mL feed." }, { ind: "1–< 4 y", text: "1,000 units/kg/meal.", calc: ["1to4"] }, { ind: "≥ 4 y", text: "500 units/kg/meal.", calc: ["ge4"] }] }

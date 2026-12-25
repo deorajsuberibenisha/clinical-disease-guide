@@ -27,7 +27,7 @@ FDB_M("digoxin-immune-fab", {
   monitor: ["Potassium often, especially in the first hours [FDA].", "ECG.", "Standard serum digoxin assays read falsely high after Fab — use free digoxin if needed [FDA]."],
   local: notBT(),
   calc: [],
-  sources: [FDA("DIGIFAB (Digoxin Immune Fab [Ovine]) — BTG International", "c05ee6a5-c98b-45f4-83fd-40781639d653", "2026-09-29"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("DIGIFAB (Digoxin Immune Fab [Ovine]) — BTG International", "c05ee6a5-c98b-45f4-83fd-40781639d653", "2026-09-29"), NEML_SRC],
   dose: { tagline: "Digoxin antidote — vials = mg ingested ÷ 0.5, or level × kg ÷ 100; unknown acute 20 vials, unknown chronic 6 vials.",
     cautionTitle: "Potassium drop", caution: "Serum potassium can fall rapidly after DIGIFAB — monitor often, especially in the first hours (translated from label section 5.1).",
     adult: [{ ind: "Amount known", text: "Vials = mg ingested ÷ 0.5." }, { ind: "Level known", text: "Vials = level (ng/mL) × kg ÷ 100." }, { ind: "Acute, unknown", text: "20 vials (10 + 10)." }, { ind: "Chronic, unknown", text: "6 vials." }],

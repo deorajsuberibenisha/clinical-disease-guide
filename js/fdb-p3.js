@@ -256,7 +256,7 @@ FDB_M("pyridostigmine", {
   pk: ["Short action — several doses a day [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Myasthenia gravis [FDA].", "Reversal of non-depolarising neuromuscular block (injection) [UNVERIFIED-KNOWLEDGE].", "Military: pretreatment against soman nerve agent [FDA]."], paed: ["Myasthenia gravis — used with weight-based dosing [UNVERIFIED-KNOWLEDGE]."] },
   adult: [["Myasthenia gravis", "Average ten 60 mg tablets daily, spaced through the day; mild cases one to six tablets a day; severe cases as many as twenty-five tablets a day [FDA]."], ["Titration", "Adjust size and timing to symptoms; cholinergic excess (cramps, sweating, salivation) means too much [FDA] [UNVERIFIED-KNOWLEDGE]."], ["Soman pretreatment (military)", "Per the military label; stop and give atropine + pralidoxime at first sign of poisoning [FDA]."]],
-  paed: { tiers: ["Myasthenia gravis: about 7 mg/kg/day in 5–6 doses [UNVERIFIED-KNOWLEDGE]."], transition: "Adult dosing at adult weight.", calcNote: "Titrated to symptoms — no calculator." },
+  paed: { tiers: ["Myasthenia gravis: about 7 mg/kg/day in 5–6 doses [UNVERIFIED-KNOWLEDGE].", "Myasthenia: newborn 1 mg/kg every 4 h by mouth (maximum 7 mg/kg/day); IM/IV 0.05–0.15 mg/kg every 4–6 h, maximum 10 mg per dose (Harriet Lane)"], transition: "Adult dosing at adult weight.", calcNote: "Titrated to symptoms — no calculator." },
   adj: { renal: "Lower doses may be needed in kidney impairment [UNVERIFIED-KNOWLEDGE].", hepatic: NEP, pregnancy: NEP, other: "Distinguish myasthenic from cholinergic crisis [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Cholinergic crisis: weakness, salivation, sweating, bradycardia, bronchospasm, diarrhoea [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Stop; atropine; ventilatory support [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Mechanical intestinal or urinary obstruction [FDA] [UNVERIFIED-KNOWLEDGE]", "Hypersensitivity to anticholinesterases or bromides [FDA] [UNVERIFIED-KNOWLEDGE]"],
@@ -264,10 +264,10 @@ FDB_M("pyridostigmine", {
   monitor: ["Muscle strength and cholinergic side effects [UNVERIFIED-KNOWLEDGE]."],
   local: { neml: "Not found on the Bhutan NEML 2025 text extract [BT-NEML].", strengths: "Not available through the Bhutan formulary.", stg: "Not in Bhutan STG 2024 [BT-STG]." },
   calc: [],
-  sources: [["FDA", "Pyridostigmine bromide tablets 60 mg — FDA label (DailyMed)", P3_DM("0a114d99-e50b-49fe-9e0f-ccce279ffb4f")], ["FDA", "Pyridostigmine bromide 30 mg (soman pretreatment) — FDA label (DailyMed)", P3_DM("52d6f195-165a-400b-a13b-489e94bcf0b0")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Pyridostigmine bromide tablets 60 mg — FDA label (DailyMed)", P3_DM("0a114d99-e50b-49fe-9e0f-ccce279ffb4f")], ["FDA", "Pyridostigmine bromide 30 mg (soman pretreatment) — FDA label (DailyMed)", P3_DM("52d6f195-165a-400b-a13b-489e94bcf0b0")], NEML_SRC],
   dose: { tagline: "Cholinesterase inhibitor for myasthenia gravis — average ten 60 mg tablets a day, spread out and titrated to strength.",
     adult: [{ ind: "Myasthenia gravis", text: "One to twenty-five 60 mg tablets a day in divided doses; average ten tablets a day." }],
-    child: [{ ind: "Myasthenia gravis", text: "About 7 mg/kg/day in 5–6 doses (titrate)." }] }
+    child: [{ ind: "Myasthenia gravis", text: "About 7 mg/kg/day in 5–6 doses (titrate)." }, { ind: "Newborn and IM/IV (Harriet Lane)", text: "Newborn oral 1 mg/kg every 4 h; IM/IV 0.05–0.15 mg/kg (max 10 mg) (Harriet Lane)." }] }
 });
 
 FDB_M("pyrimethamine", {

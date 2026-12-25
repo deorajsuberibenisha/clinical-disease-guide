@@ -127,7 +127,7 @@ FDB_M("benztropine", {
   pk: ["Cumulative action — start low and increase every 5–6 days [FDA]."],
   ind: { adult: ["Adjunct for all forms of parkinsonism [FDA].", "Extrapyramidal disorders caused by antipsychotics (not tardive dyskinesia) [FDA]."], paed: ["Contraindicated under 3 years; caution in older children [FDA]."] },
   adult: [["Parkinsonism", "Usual 1–2 mg/day (range 0.5–6 mg); idiopathic: start 0.5–1 mg at bedtime; increase by 0.5 mg every 5–6 days; max 6 mg/day [FDA]."], ["Drug-induced EPS", "1–4 mg once or twice a day; early EPS: 1–2 mg two or three times a day [FDA]."], ["Acute dystonia", "1–2 mL of the injection (1–2 mg), then 1–2 mg tablets twice a day [FDA]."]],
-  paed: { tiers: ["Under 3 years: contraindicated [FDA].", "Older children: caution; no label dose [FDA]."], transition: "Adults.", calcNote: "Adult doses only." },
+  paed: { tiers: ["Under 3 years: contraindicated [FDA].", "Older children: caution; no label dose [FDA].", "Drug-induced movement problems, over 3 years: 0.02–0.05 mg/kg once or twice daily (Harriet Lane)", "Acute dystonia: 0.02 mg/kg IM/IV once (maximum 1 mg) (Harriet Lane)"], transition: "Adults.", calcNote: "Adult doses only." },
   adj: { other: "Elderly and thin patients tolerate large doses poorly [FDA]. Heat illness (reduced sweating) [FDA]. Can worsen tardive dyskinesia [FDA]." },
   tox: { human: "Anticholinergic toxicity: confusion, hallucinations, hyperthermia, dry flushed skin, dilated pupils, tachycardia, urinary retention [FDA].", animal: LD, manage: "Supportive; physostigmine in severe cases [FDA]." },
   contra: ["Hypersensitivity [FDA].", "Children under 3 years [FDA]."],
@@ -142,8 +142,8 @@ FDB_M("benztropine", {
       basis: "fixed", dose: { value: 0.5, value_max: 1, unit: "mg", per: "dose" }, interval_h: 24, caps: { max_daily: 6, unit: "mg" }, weight_basis: "NEP",
       formulations: [{ form: "tab", strength: 0.5, unit: "mg/tab" }, { form: "tab", strength: 1, unit: "mg/tab" }], rounding: "Whole tablets", flags: ["Increase by 0.5 mg every 5–6 days; usual 1–2 mg/day, max 6 mg"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Benztropine mesylate tablets — label effective 2026-11-11 (repackager listing)", CU_DM("01688e6f-7b22-41bf-9a85-1c88d90f99b6")], NEML_SRC],
-  dose: { tagline: "Anticholinergic for antipsychotic EPS and parkinsonism; not under 3 years.", adult: [{ ind: "Drug-induced EPS", text: "1–2 mg twice daily (max 6 mg/day).", calc: ["eps"] }, { ind: "Parkinsonism", text: "0.5–1 mg at bedtime, slowly up to 1–2 mg/day.", calc: ["pd"] }], child: [{ ind: "< 3 y", text: "Contraindicated." }] }
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Benztropine mesylate tablets — label effective 2026-11-11 (repackager listing)", CU_DM("01688e6f-7b22-41bf-9a85-1c88d90f99b6")], NEML_SRC],
+  dose: { tagline: "Anticholinergic for antipsychotic EPS and parkinsonism; not under 3 years.", adult: [{ ind: "Drug-induced EPS", text: "1–2 mg twice daily (max 6 mg/day).", calc: ["eps"] }, { ind: "Parkinsonism", text: "0.5–1 mg at bedtime, slowly up to 1–2 mg/day.", calc: ["pd"] }], child: [{ ind: "< 3 y", text: "Contraindicated." }, { ind: "Drug-induced movement problems, over 3 years", text: "0.02–0.05 mg/kg once or twice daily (Harriet Lane)." }, { ind: "Acute dystonia", text: "0.02 mg/kg IM/IV once, max 1 mg (Harriet Lane)." }] }
 });
 
 FDB_M("terazosin", {

@@ -43,7 +43,7 @@ FDB_M("levalbuterol", {
   pk: ["Onset within minutes [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Treatment or prevention of bronchospasm in reversible obstructive airway disease, from 4 years [FDA]."], paed: ["From 4 years (inhaler) [FDA]."] },
   adult: [["Bronchospasm", "2 puffs (90 mcg) every 4–6 hours; 1 puff every 4 hours may be enough [FDA]."]],
-  paed: { tiers: ["4 years and older: as adults [FDA]."], transition: "—", calcNote: "Puffs." },
+  paed: { tiers: ["4 years and older: as adults [FDA].", "Nebuliser: 4 years and under (limited data) start 0.31 mg every 4–6 h as needed, up to 1.25 mg; 5–11 years start 0.31 mg every 8 h, up to 0.63 mg (Harriet Lane)"], transition: "—", calcNote: "Puffs." },
   adj: { other: "Needing more than usual is a sign of worsening asthma — review controller treatment [FDA]. Caution in heart disease, seizures, hyperthyroidism, diabetes [FDA]." },
   tox: { human: "Tachycardia, tremor, hypokalaemia, chest pain, seizures [FDA].", animal: LD, manage: "Stop; consider a cardioselective beta-blocker with care [FDA]." },
   contra: ["Hypersensitivity to levalbuterol or racemic salbutamol [FDA]."],
@@ -55,8 +55,8 @@ FDB_M("levalbuterol", {
       basis: "fixed", dose: { value: 90, unit: "mcg", per: "dose" }, interval_h: 4, caps: { max_single: 90, max_daily: 540, unit: "mcg" }, weight_basis: "NEP",
       formulations: [{ form: "puff", strength: 45, unit: "mcg/puff" }], rounding: "Whole puffs", flags: ["Every 4–6 h; 1 puff may be enough", "Shake; prime with 4 sprays if unused > 3 days"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "XOPENEX HFA (levalbuterol tartrate) inhalation aerosol — Lupin, label effective 2025-06-02", CU_DM("70a35706-d7a8-4a48-98c6-1cab1c42fe8d")], NEML_SRC],
-  dose: { tagline: "Reliever inhaler (R-salbutamol): 2 puffs every 4–6 h.", adult: [{ ind: "Bronchospasm", text: "2 puffs (90 mcg) every 4–6 h.", calc: ["hfa"] }], child: [{ ind: "≥ 4 y", text: "As adults.", calc: ["hfa"] }] }
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "XOPENEX HFA (levalbuterol tartrate) inhalation aerosol — Lupin, label effective 2025-06-02", CU_DM("70a35706-d7a8-4a48-98c6-1cab1c42fe8d")], NEML_SRC],
+  dose: { tagline: "Reliever inhaler (R-salbutamol): 2 puffs every 4–6 h.", adult: [{ ind: "Bronchospasm", text: "2 puffs (90 mcg) every 4–6 h.", calc: ["hfa"] }], child: [{ ind: "≥ 4 y", text: "As adults.", calc: ["hfa"] }, { ind: "Nebuliser, under 12 years (Harriet Lane)", text: "Start 0.31 mg (4 y and under every 4–6 h, up to 1.25 mg; 5–11 y every 8 h, up to 0.63 mg) (Harriet Lane)." }] }
 });
 
 FDB_M("dextromethorphan", {
@@ -118,7 +118,7 @@ FDB_M("pyrantel", {
   pk: ["Poorly absorbed [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Pinworm (OTC) [FDA]."], paed: ["From 2 years and 25 lb (11.3 kg) [FDA]."] },
   adult: [["Pinworm", "Single dose of 11 mg/kg pyrantel base (5 mg per lb), max 1 g; treat the whole household [FDA]."]],
-  paed: { tiers: ["Under 2 years or under 25 lb: only if a doctor directs [FDA].", "Label weight table (tablets of 62.5 mg): 25–37 lb 125 mg; 38–62 lb 250 mg; 63–87 lb 375 mg; 88–112 lb 500 mg; 113–137 lb 625 mg; 138–162 lb 750 mg; 163–187 lb 875 mg; 188 lb or more 1 g [FDA]."], transition: "—", calcNote: "Label weight table." },
+  paed: { tiers: ["Under 2 years or under 25 lb: only if a doctor directs [FDA].", "Label weight table (tablets of 62.5 mg): 25–37 lb 125 mg; 38–62 lb 250 mg; 63–87 lb 375 mg; 88–112 lb 500 mg; 113–137 lb 625 mg; 138–162 lb 750 mg; 163–187 lb 875 mg; 188 lb or more 1 g [FDA].", "2 years and over: 11 mg/kg once (pyrantel base); pinworm — repeat after 2 weeks; hookworm — once daily for 3 days (Harriet Lane)"], transition: "—", calcNote: "Label weight table." },
   adj: { other: "One dose only — do not repeat unless a doctor advises [FDA]. Ask a doctor first in liver disease or pregnancy [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "GI upset [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive." },
   contra: ["Hypersensitivity [UNVERIFIED-KNOWLEDGE]."],
@@ -130,8 +130,8 @@ FDB_M("pyrantel", {
       basis: "band", bands: [{ min_weight_kg: 11.34, max_weight_kg: 17.24, text: "125 mg once (2 tablets of 62.5 mg)", daily: 125 }, { min_weight_kg: 17.24, max_weight_kg: 28.58, text: "250 mg once (4 tablets)", daily: 250 }, { min_weight_kg: 28.58, max_weight_kg: 39.92, text: "375 mg once (6 tablets)", daily: 375 }, { min_weight_kg: 39.92, max_weight_kg: 51.26, text: "500 mg once (8 tablets)", daily: 500 }, { min_weight_kg: 51.26, max_weight_kg: 62.6, text: "625 mg once (10 tablets)", daily: 625 }, { min_weight_kg: 62.6, max_weight_kg: 73.94, text: "750 mg once (12 tablets)", daily: 750 }, { min_weight_kg: 73.94, max_weight_kg: 85.28, text: "875 mg once (14 tablets)", daily: 875 }, { min_weight_kg: 85.28, max_weight_kg: null, text: "1,000 mg once (16 tablets)", daily: 1000 }],
       weight_basis: "Actual body weight", rounding: "Label table", flags: ["One dose only; treat the household", "Under 2 years or 11.3 kg: doctor's advice only"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Pyrantel pamoate tablets (OTC pinworm treatment) — YYBA Corp, effective 2026-12-03", CU_DM("5dbc74dd-8f25-2c7f-e063-6294a90afcc6")], NEML_SRC],
-  dose: { tagline: "Single-dose pinworm treatment — 11 mg/kg base, max 1 g; treat everyone at home.", adult: [{ ind: "Pinworm", text: "11 mg/kg once (max 1 g).", calc: ["pinworm"] }], child: [{ ind: "≥ 2 y and ≥ 11.3 kg", text: "Label weight table.", calc: ["pinworm"] }] }
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Pyrantel pamoate tablets (OTC pinworm treatment) — YYBA Corp, effective 2026-12-03", CU_DM("5dbc74dd-8f25-2c7f-e063-6294a90afcc6")], NEML_SRC],
+  dose: { tagline: "Single-dose pinworm treatment — 11 mg/kg base, max 1 g; treat everyone at home.", adult: [{ ind: "Pinworm", text: "11 mg/kg once (max 1 g).", calc: ["pinworm"] }], child: [{ ind: "≥ 2 y and ≥ 11.3 kg", text: "Label weight table.", calc: ["pinworm"] }, { ind: "By weight (Harriet Lane)", text: "11 mg/kg once; repeat in 2 weeks for pinworm (Harriet Lane)." }] }
 });
 
 FDB_M("imipenem-cilastatin", {

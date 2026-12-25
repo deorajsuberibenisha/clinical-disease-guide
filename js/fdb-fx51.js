@@ -106,7 +106,7 @@ FDB_M("sodium-citrate", {
   pk: ["Metabolised; excreted in urine [FDA]."],
   ind: { adult: ["Chronic metabolic acidosis (CKD, RTA) when potassium salts are unwanted; urinary alkalinisation; pre-anaesthetic gastric buffer [FDA]."], paed: ["Same [FDA]."] },
   adult: [["Alkalinisation", "10–30 mL diluted in water after meals and at bedtime [FDA]."], ["Gastric buffer", "15 mL with 15 mL water as a single dose [FDA]."]],
-  paed: { tiers: ["5–15 mL diluted after meals and at bedtime; < 2 y on physician advice [FDA]."], transition: "Adult dose in adults.", calcNote: "mL dosing (1 mEq/mL) — no calculator." },
+  paed: { tiers: ["5–15 mL diluted after meals and at bedtime; < 2 y on physician advice [FDA].", "2–3 mEq/kg/day in 3–4 doses (or 5–15 mL every 6–8 h), after meals (Harriet Lane)"], transition: "Adult dose in adults.", calcNote: "mL dosing (1 mEq/mL) — no calculator." },
   adj: { renal: "Contraindicated in severe renal impairment [FDA]." },
   tox: { human: "Alkalosis, hypernatraemia, tetany, convulsions [FDA].", animal: LD, manage: "Stop; correct electrolytes [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Sodium-restricted diet [FDA].", "Severe renal impairment [FDA]."],
@@ -114,10 +114,10 @@ FDB_M("sodium-citrate", {
   monitor: ["Serum bicarbonate, sodium; urine pH [UNVERIFIED-KNOWLEDGE]."],
   local: notBT(),
   calc: [],
-  sources: [DM("Sodium Citrate and Citric Acid Oral Solution USP", "PAI Pharma", "2026-10", "63201a61-6ac5-41ae-8b2d-ff0d3a8ddfd5"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], DM("Sodium Citrate and Citric Acid Oral Solution USP", "PAI Pharma", "2026-10", "63201a61-6ac5-41ae-8b2d-ff0d3a8ddfd5"), NEML_SRC],
   dose: { tagline: "Citrate alkaliniser (1 mEq/mL) for metabolic acidosis, urine alkalinisation and pre-op antacid — 10–30 mL after meals.",
     adult: [{ ind: "Alkalinisation", text: "10–30 mL QDS." }],
-    child: [{ ind: "Alkalinisation", text: "5–15 mL QDS." }] }
+    child: [{ ind: "Alkalinisation", text: "5–15 mL QDS." }, { ind: "Weight-based (Harriet Lane)", text: "2–3 mEq/kg/day in 3–4 doses, after meals (Harriet Lane)." }] }
 });
 
 FDB_M("pyrethrum", {

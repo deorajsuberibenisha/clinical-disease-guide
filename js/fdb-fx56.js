@@ -109,7 +109,7 @@ FDB_M("varicella-zoster-immune-globulin", {
         { min_weight_kg: 40.0001, max_weight_kg: null, text: "625 IU (5 vials, 6.0 mL) IM once", daily: 625 }],
       caps: { max_single: 625, unit: "IU" }, weight_basis: "actual", formulations: [], rounding: "Label table", flags: ["As soon as possible, ideally within 96 h", "Divide between two or more IM sites"], sources: ["FDA"] }
   ],
-  sources: [DM("VARIZIG (varicella zoster immune globulin (human)) injection", "Kamada", "2026-10", "f367f996-aafa-4b8b-8cb4-63a009cd2015"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], DM("VARIZIG (varicella zoster immune globulin (human)) injection", "Kamada", "2026-10", "f367f996-aafa-4b8b-8cb4-63a009cd2015"), NEML_SRC],
   dose: { tagline: "Passive varicella prophylaxis for high-risk exposed people — one IM dose by weight (62.5–625 IU), ideally within 96 h.",
     adult: [{ ind: "Post-exposure", text: "625 IU IM once (> 40 kg).", calc: ["pep"] }],
     child: [{ ind: "Post-exposure", text: "62.5–500 IU by weight band.", calc: ["pep"] }] }

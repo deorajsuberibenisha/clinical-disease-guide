@@ -79,7 +79,7 @@ FDB_M("fluticasone-propionate-salmeterol", {
   monitor: [GROWTH, "Mouth for candidiasis [FDA].", NOTACUTE, NOLABA],
   local: notBT(BTALT),
   calc: [],
-  sources: [FDA("ADVAIR DISKUS (fluticasone propionate and salmeterol) inhalation powder — GSK", "4eeb5f6a-593f-4a9e-9692-adefa2caf8fc", "2026-03-26"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("ADVAIR DISKUS (fluticasone propionate and salmeterol) inhalation powder — GSK", "4eeb5f6a-593f-4a9e-9692-adefa2caf8fc", "2026-03-26"), NEML_SRC],
   dose: { tagline: "Twice-daily ICS/LABA Diskus for asthma from 4 years and COPD — 1 inhalation twice daily.",
     adult: [{ ind: "Asthma", text: "1 inhalation of 100/50–500/50 mcg twice daily." }, { ind: "COPD", text: "1 inhalation of 250/50 mcg twice daily." }],
     child: [{ ind: "Asthma 4–11 y", text: "1 inhalation of 100/50 mcg twice daily." }] }

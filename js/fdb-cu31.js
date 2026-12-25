@@ -101,7 +101,7 @@ FDB_M("phenazopyridine", {
   pk: ["Turns urine reddish-orange; stains fabric and contact lenses [FDA]."],
   ind: { adult: ["Symptom relief of pain, burning, urgency, frequency from lower urinary tract irritation (infection, trauma, surgery, procedures, catheters) [FDA]."], paed: ["Not established [UNVERIFIED-KNOWLEDGE]."] },
   adult: [["Dysuria", "200 mg three times a day after meals (100 mg tablets: 2 tablets) [FDA]."], ["With an antibiotic for UTI", "Not more than 2 days [FDA]."]],
-  paed: { tiers: ["Not established [UNVERIFIED-KNOWLEDGE]."], transition: "Adults.", calcNote: "Fixed." },
+  paed: { tiers: ["Painful urination with UTI (with an antibiotic), 6 to under 12 years: 12 mg/kg/day in 3 doses for up to 2 days; maximum 200 mg per dose (Harriet Lane)"], transition: "Adults.", calcNote: "Fixed." },
   adj: { renal: "Contraindicated in renal insufficiency (common in elderly) [FDA].", other: "Does not treat infection — do not delay diagnosis [FDA]. Interferes with urine dipstick colour tests [FDA]." },
   tox: { human: "Methaemoglobinaemia after massive overdose; haemolytic anaemia, kidney and liver toxicity [FDA].", animal: LD, manage: "Methylene blue 1–2 mg/kg IV or ascorbic acid 100–200 mg orally [FDA]." },
   contra: ["Hypersensitivity [FDA].", "Renal insufficiency [FDA]."],
@@ -115,10 +115,10 @@ FDB_M("phenazopyridine", {
       renal: [{ crcl_min: 0, crcl_max: 59.999, action: "avoid", note: "Contraindicated in renal insufficiency" }],
       flags: ["Max 2 days with an antibiotic", "Urine turns orange"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "PYRIDIUM (phenazopyridine HCl) tablets — label effective 2023-12-16", CU_DM("165d01d4-a9f7-2293-e054-00144ff8d46c")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "PYRIDIUM (phenazopyridine HCl) tablets — label effective 2023-12-16", CU_DM("165d01d4-a9f7-2293-e054-00144ff8d46c")], NEML_SRC],
   dose: { tagline: "Urinary pain reliever — 200 mg three times daily for up to 2 days; urine turns orange; avoid in kidney impairment.",
     adult: [{ ind: "Dysuria", text: "200 mg TDS after meals, ≤ 2 days.", calc: ["adult"] }],
-    child: [{ ind: "—", text: "Not established." }] }
+    child: [{ ind: "UTI pain, 6–11 years", text: "12 mg/kg/day in 3 doses, up to 2 days; max 200 mg per dose (Harriet Lane)." }] }
 });
 
 FDB_M("molnupiravir", {

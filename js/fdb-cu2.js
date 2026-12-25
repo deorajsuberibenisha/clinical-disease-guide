@@ -21,7 +21,7 @@ FDB_M("chlorphenamine", {
   pk: ["Doses at least 4 hours apart [UK-SmPC]."],
   ind: { adult: ["Allergic rhinitis, urticaria, angioedema, food and drug reactions, insect bites; itch of chickenpox [UK-SmPC] [FDA]."], paed: ["From 1 year (syrup); tablets from 6 years [UK-SmPC]."] },
   adult: [["Allergy", "4 mg every 4–6 h; maximum 24 mg in 24 h [FDA] [UK-SmPC]."], ["Elderly", "Consider a maximum of 12 mg in 24 h (more anticholinergic effects) [UK-SmPC]."]],
-  paed: { tiers: ["1–2 years: 1 mg (2.5 mL syrup) twice daily; max 2 mg/day [UK-SmPC].", "2–6 years: 1 mg every 4–6 h; max 6 mg/day [UK-SmPC].", "6–12 years: 2 mg every 4–6 h; max 12 mg/day [UK-SmPC].", "Under 1 year: not recommended [UK-SmPC]."], transition: "12 years: adult dose.", calcNote: "Use the 2 mg/5 mL syrup in small children." },
+  paed: { tiers: ["1–2 years: 1 mg (2.5 mL syrup) twice daily; max 2 mg/day [UK-SmPC].", "2–6 years: 1 mg every 4–6 h; max 6 mg/day [UK-SmPC].", "6–12 years: 2 mg every 4–6 h; max 12 mg/day [UK-SmPC].", "Under 1 year: not recommended [UK-SmPC].", "Under 12 years: 0.35 mg/kg/day in 4–6 doses. Harriet Lane gives no dose under 2 years (Harriet Lane)"], transition: "12 years: adult dose.", calcNote: "Use the 2 mg/5 mL syrup in small children." },
   adj: { renal: "Seek advice before use; no dose given [UK-SmPC].", hepatic: "Seek advice before use; no dose given [UK-SmPC].", pregnancy: "Avoid unless needed; third-trimester use may affect the newborn [UNVERIFIED-KNOWLEDGE].", other: "Causes drowsiness — no driving; avoid alcohol [UK-SmPC] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Anticholinergic toxicity: sedation, CNS excitation, seizures, dilated pupils, urinary retention, tachycardia; children can have hallucinations and convulsions [BT-STG] [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive; treat as anticholinergic poisoning [BT-STG]." },
   contra: ["Hypersensitivity to antihistamines [UK-SmPC].", "MAOI treatment within the last 14 days [UK-SmPC]."],
@@ -42,12 +42,12 @@ FDB_M("chlorphenamine", {
       basis: "fixed", dose: { value: 1, unit: "mg", per: "dose" }, interval_h: 12, caps: { max_single: 1, max_daily: 2, unit: "mg" }, weight_basis: "NEP",
       formulations: [{ form: "syrup", strength: 2, unit: "mg/5mL" }], rounding: "0.5 mL", flags: ["Twice daily only; max 2 mg/day", "Not under 1 year"], sources: ["UK-SmPC"] }
   ],
-  sources: [["FDA", "Chlorpheniramine maleate 4 mg tablets (OTC, monograph M012) — SPRINSOL, Fortune Pharmacal, label effective 2026-09-17", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01a1a91e-04ba-4526-8946-10483932b30c"],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Chlorpheniramine maleate 4 mg tablets (OTC, monograph M012) — SPRINSOL, Fortune Pharmacal, label effective 2026-09-17", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01a1a91e-04ba-4526-8946-10483932b30c"],
     ["UK-SmPC", "Piriton Syrup — SmPC, Haleon, revised 14 Apr 2023 (electronic medicines compendium)", "https://www.medicines.org.uk/emc/product/3928/smpc"],
     ["UK-SmPC", "Piriton Allergy Tablets 4 mg — SmPC, Haleon, revised 14 Apr 2023 (electronic medicines compendium)", "https://www.medicines.org.uk/emc/product/3927/smpc"],
     ["BT-STG", "Standard Treatment Guidelines 2024 — Ministry of Health, Bhutan (anticholinergic poisoning)", ""], NEML_SRC],
   dose: { tagline: "Sedating antihistamine for allergy and itch; from 1 year as syrup.", adult: [{ ind: "Allergy, itch", text: "4 mg every 4–6 h (max 24 mg/day).", calc: ["adult"] }],
-    child: [{ ind: "6–12 years", text: "2 mg every 4–6 h (max 12 mg/day).", calc: ["c6_12"] }, { ind: "2–6 years", text: "1 mg every 4–6 h (max 6 mg/day).", calc: ["c2_6"] }, { ind: "1–2 years", text: "1 mg twice daily.", calc: ["c1_2"] }] }
+    child: [{ ind: "6–12 years", text: "2 mg every 4–6 h (max 12 mg/day).", calc: ["c6_12"] }, { ind: "2–6 years", text: "1 mg every 4–6 h (max 6 mg/day).", calc: ["c2_6"] }, { ind: "1–2 years", text: "1 mg twice daily.", calc: ["c1_2"] }, { ind: "Weight-based (Harriet Lane)", text: "0.35 mg/kg/day in 4–6 doses; no HL dose under 2 years (Harriet Lane)." }] }
 });
 
 FDB_M("butylscopolamine", {

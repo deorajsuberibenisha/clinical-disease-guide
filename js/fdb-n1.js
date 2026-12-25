@@ -1219,7 +1219,7 @@ FDB_M("enalapril", {
       basis: "mg_per_kg", dose: { value: 0.08, unit: "mg", per: "dose" }, interval_h: 24, caps: { max_single: 5, unit: "mg" }, weight_basis: "actual",
       formulations: [{ form: "tab", strength: 5, unit: "mg/tab" }], rounding: "Quarter tablets", renal: [{ crcl_min: 0, crcl_max: 29.999, action: "avoid", text: "eGFR under 30: not recommended in children" }], flags: ["Not above 0.58 mg/kg or 40 mg/day"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "VASOTEC (enalapril maleate) tablets — Bausch Health (NDA018998), label effective 2026-01-23", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39631f1f-5d19-43c1-b504-bf56d991ed97"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""], ["BT-STG", "Standard Treatment Guidelines 2024 — Ministry of Health, Bhutan", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "VASOTEC (enalapril maleate) tablets — Bausch Health (NDA018998), label effective 2026-01-23", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39631f1f-5d19-43c1-b504-bf56d991ed97"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""], ["BT-STG", "Standard Treatment Guidelines 2024 — Ministry of Health, Bhutan", ""]],
   dose: { tagline: "ACE inhibitor for hypertension and heart failure in adults and children.",
     boxedTitle: "Fetal toxicity",
     boxed: "When pregnancy is detected, discontinue VASOTEC as soon as possible. Drugs that act directly on the renin-angiotensin system can cause injury and death to the developing fetus [FDA].",

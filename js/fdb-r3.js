@@ -333,7 +333,7 @@ FDB_M("scopolamine", {
   pk: ["Patch delivers about 1 mg over 72 hours [FDA]."],
   ind: { adult: ["Prevention of nausea and vomiting from motion sickness [FDA].", "Postoperative nausea and vomiting (anaesthesia/opioids) [FDA]."], paed: ["Not established [FDA]."] },
   adult: [["Motion sickness", "1 patch to hairless skin behind one ear at least 4 hours before needed; lasts up to 3 days; then a new patch behind the other ear [FDA]."], ["PONV", "1 patch the evening before surgery (1 hour before caesarean section); remove 24 hours after surgery [FDA] [UNVERIFIED-KNOWLEDGE]."], ["Handling", "One patch at a time; do not cut; wash hands after (pupil dilation if touched to eyes) [FDA]."], ["Stopping", "Withdrawal symptoms possible after several days' use [FDA] [UNVERIFIED-KNOWLEDGE]."]],
-  paed: { tiers: ["Not established — children are more sensitive [FDA]."], transition: "Adults.", calcNote: "Patch — no calculator." },
+  paed: { tiers: ["Vomiting after surgery, patch behind the ear the evening before (limited data): under 2 years ¼ patch; 2–6 years ½ patch; 6–12 years ½–1 patch; remove the morning after surgery (Harriet Lane)"], transition: "Adults.", calcNote: "Patch — no calculator." },
   adj: { renal: "Caution — CNS effects [FDA] [UNVERIFIED-KNOWLEDGE].", hepatic: "Caution [FDA] [UNVERIFIED-KNOWLEDGE].", pregnancy: NEP, other: "Remove before MRI (metal backing) [FDA] [UNVERIFIED-KNOWLEDGE]. Older adults: confusion risk [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Anticholinergic toxicity: confusion, hallucinations, dilated pupils, tachycardia, urinary retention [FDA] [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Remove patch; supportive; physostigmine in severe cases [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Angle-closure glaucoma [FDA]", "Hypersensitivity to scopolamine or belladonna alkaloids [FDA]"],
@@ -341,10 +341,10 @@ FDB_M("scopolamine", {
   monitor: ["Eye pain or vision change; confusion [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,
   calc: [],
-  sources: [["FDA", "Transderm Scop (scopolamine) transdermal system — FDA label (DailyMed)", R3_DM("b877a694-a1d0-4280-937a-a06820b12a88")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Transderm Scop (scopolamine) transdermal system — FDA label (DailyMed)", R3_DM("b877a694-a1d0-4280-937a-a06820b12a88")], NEML_SRC],
   dose: { tagline: "Antimuscarinic patch for motion sickness and PONV — one patch behind the ear every 3 days.",
     adult: [{ ind: "Motion sickness", text: "1 patch behind the ear 4 h before; change every 3 days." }, { ind: "PONV", text: "1 patch the evening before surgery; remove 24 h after." }],
-    child: [{ ind: "Children", text: "Not established." }] }
+    child: [{ ind: "Post-operative vomiting (limited data)", text: "Patch: ¼ under 2 y, ½ at 2–6 y, ½–1 at 6–12 y (Harriet Lane)." }] }
 });
 
 FDB_M("sebelipase-alfa", {

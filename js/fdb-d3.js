@@ -322,7 +322,7 @@ FDB_M("dornase-alfa-desoxyribonuclease-", {
   pk: ["Acts locally in the airway [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Cystic fibrosis, with standard therapies, to improve pulmonary function [FDA]."], paed: ["Children with cystic fibrosis [FDA]."] },
   adult: [["Cystic fibrosis", "2.5 mg (one ampoule) inhaled once daily by a recommended jet or vibrating-mesh nebuliser; some patients benefit from twice daily [FDA]."], ["Administration", "Do not dilute or mix with other drugs in the nebuliser [FDA] [UNVERIFIED-KNOWLEDGE]."]],
-  paed: { tiers: ["Same dose as adults [FDA]."], transition: "Adult dose.", calcNote: "Fixed 2.5 mg." },
+  paed: { tiers: ["Same dose as adults [FDA].", "3 months to under 5 years (limited data): 2.5 mg nebulised once daily; some benefit from twice daily (Harriet Lane)"], transition: "Adult dose.", calcNote: "Fixed 2.5 mg." },
   adj: { renal: "Not applicable (inhaled) [NEP].", hepatic: "Not applicable (inhaled) [NEP].", pregnancy: "Not established in primary source. [NEP]", other: "Refrigerate and protect from light [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Not established in primary source. [NEP]", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Not established in primary source. [NEP]" },
   contra: ["Known hypersensitivity to dornase alfa, Chinese hamster ovary cell products, or any component [FDA]."],
@@ -332,10 +332,10 @@ FDB_M("dornase-alfa-desoxyribonuclease-", {
   calc: [
     { drug: "dornase-alfa-desoxyribonuclease-", indication_id: "cf", label: "Cystic fibrosis — 2.5 mg nebulised once daily", route: "Inhaled", population: { min_age_months: null, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 2.5, unit: "mg", per: "dose" }, interval_h: 24, divided_doses: 1, caps: { max_single: 2.5, max_daily: 5, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "inj", strength: 1, unit: "mg/mL" }], rounding: "Whole ampoule", renal: [], flags: ["Some patients benefit from twice daily", "One 2.5 mL ampoule, undiluted"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Pulmozyme (dornase alfa) — FDA label (DailyMed)", D3_DM("d8c78a7e-ff99-48f3-8952-643ec2ea0f86")], D3_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Pulmozyme (dornase alfa) — FDA label (DailyMed)", D3_DM("d8c78a7e-ff99-48f3-8952-643ec2ea0f86")], D3_BT],
   dose: { tagline: "Daily nebulised mucolytic for cystic fibrosis.",
     adult: [{ ind: "Cystic fibrosis", text: "2.5 mg nebulised once daily (some twice daily).", calc: ["cf"] }],
-    child: [{ ind: "Cystic fibrosis", text: "2.5 mg nebulised once daily.", calc: ["cf"] }] }
+    child: [{ ind: "Cystic fibrosis", text: "2.5 mg nebulised once daily.", calc: ["cf"] }, { ind: "Under 5 years (Harriet Lane, limited data)", text: "2.5 mg nebulised once daily (Harriet Lane)." }] }
 });
 
 /* ---------- DOSTARLIMAB (FDA JEMPERLI BLA761174) ---------- */

@@ -592,7 +592,7 @@ FDB_M("paromomycin", {
   monitor: ["Stool for cysts after treatment [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,
   calc: [C("paromomycin", "amoeba", "Intestinal amoebiasis — 25–35 mg/kg/day in 3 doses", "PO", { min_age_months: null, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, "mg_per_kg", 25, 8, { dose: { value: 25, value_max: 35, unit: "mg", per: "day" }, divided_doses: 3, formulations: [{ form: "capsule", strength: 250, unit: "mg" }], rounding: "nearest capsule", flags: ["With meals, 5–10 days"] })],
-  sources: [["FDA", "Humatin (paromomycin) capsules — FDA label (DailyMed)", O2_DM("a725f022-ec3c-430d-8021-96c861b9893c")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Humatin (paromomycin) capsules — FDA label (DailyMed)", O2_DM("a725f022-ec3c-430d-8021-96c861b9893c")], NEML_SRC],
   dose: { tagline: "Luminal amoebicide — 25–35 mg/kg/day in three doses for 5–10 days.",
     adult: [{ ind: "Intestinal amoebiasis", text: "25–35 mg/kg/day in 3 doses with meals.", calc: ["amoeba"] }, { ind: "Hepatic coma", text: "4 g/day divided, 5–6 days." }],
     child: [{ ind: "Intestinal amoebiasis", text: "25–35 mg/kg/day in 3 doses.", calc: ["amoeba"] }] }

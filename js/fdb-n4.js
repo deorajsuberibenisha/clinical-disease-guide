@@ -222,7 +222,7 @@ FDB_M("pilocarpine", {
   pk: ["Local action; some systemic absorption [FDA]."],
   ind: { adult: ["Raised IOP in open-angle glaucoma or ocular hypertension; acute angle-closure glaucoma; prevention of IOP rise after laser surgery; induction of miosis [FDA] [BT-NEML]."], paed: ["Established in children; caution in congenital glaucoma (paradoxical IOP rise) [FDA]."] },
   adult: [["Open-angle glaucoma", "1 drop up to four times daily; start with 1% in pilocarpine-naive patients [FDA]."], ["Acute angle-closure", "After IOP is lowered below 50 mmHg with secretory suppressants and osmotics: 1 drop of 1% or 2% up to three times over 30 minutes [FDA]."], ["Before laser surgery / miosis", "1 drop (or 2 drops 5 minutes apart) 15–60 minutes before [FDA]."], ["Punctal occlusion", "Press the inner corner for 2 minutes to limit systemic effects [FDA]."]],
-  paed: { tiers: ["Same as adults; caution in primary congenital glaucoma [FDA]."], transition: "Same.", calcNote: "Drops — no calculator." },
+  paed: { tiers: ["Same as adults; caution in primary congenital glaucoma [FDA].", "Raised eye pressure: under 2 years one drop of 1% three times daily; 2 years and over 1–2 drops up to 4 times daily (Harriet Lane)"], transition: "Same.", calcNote: "Drops — no calculator." },
   adj: { renal: "Not applicable. [NEP]", hepatic: "Not applicable. [NEP]", pregnancy: "Not established in primary source. [NEP]", other: "Dim vision in poor light — caution with night driving [FDA]. Examine the retina before starting (retinal detachment reported) [FDA]." },
   tox: { human: "Sweating, salivation, nausea, tremor, bradycardia, hypotension (ingestion) [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "IV fluids; atropine for severe poisoning [FDA]." },
   contra: ["None (FDA) [FDA].", "Use with caution in iritis [FDA]."],
@@ -230,10 +230,10 @@ FDB_M("pilocarpine", {
   monitor: ["IOP; retina before starting [FDA]."],
   local: { neml: "On the Bhutan NEML 2025: pilocarpine 2% eye drops (till RRH; for iris thinning and angle widening) [BT-NEML].", strengths: "2%, 5 mL.", stg: "Angle-closure glaucoma — ophthalmologist [BT-NEML]." },
   calc: [],
-  sources: [["FDA", "Pilocarpine hydrochloride ophthalmic solution — FDA label (DailyMed)", "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=189762b1-608a-4240-b1b5-0db3278224bb"], ["BT-NEML", "National Essential Medicines Formulary 2022 and NEML 2025 — Ministry of Health, Bhutan", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Pilocarpine hydrochloride ophthalmic solution — FDA label (DailyMed)", "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=189762b1-608a-4240-b1b5-0db3278224bb"], ["BT-NEML", "National Essential Medicines Formulary 2022 and NEML 2025 — Ministry of Health, Bhutan", ""]],
   dose: { tagline: "Miotic drop for angle-closure and open-angle glaucoma.",
     adult: [{ ind: "Acute angle-closure (after IOP-lowering)", text: "1 drop of 1–2% up to three times over 30 minutes.", bt: "Bhutan NEML: 2% eye drops." }, { ind: "Open-angle glaucoma", text: "1 drop up to four times daily." }],
-    child: [{ ind: "Children", text: "Same; caution in congenital glaucoma." }] }
+    child: [{ ind: "Children", text: "Same; caution in congenital glaucoma." }, { ind: "Under 2 years", text: "One drop of 1% three times daily (Harriet Lane)." }] }
 });
 
 FDB_M("piroxicam", {

@@ -90,7 +90,7 @@ FDB_M("sumatriptan", {
       formulations: [{ form: "tab", strength: 50, unit: "mg/tab", whole: true }, { form: "tab", strength: 100, unit: "mg/tab", whole: true }, { form: "tab", strength: 25, unit: "mg/tab", whole: true }], rounding: "Whole tablets",
       flags: ["25 mg is also a label dose", "Second dose only if some response, at least 2 h later; max 200 mg/24 h", "Liver impairment: max 50 mg per dose"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "IMITREX (sumatriptan) tablets — GlaxoSmithKline, label effective 2025-12-09", CU_DM("584abe73-8290-4484-ff8e-5890831c095e")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "IMITREX (sumatriptan) tablets — GlaxoSmithKline, label effective 2025-12-09", CU_DM("584abe73-8290-4484-ff8e-5890831c095e")], NEML_SRC],
   dose: { tagline: "Migraine attack triptan — never with heart disease, stroke or uncontrolled BP.", adult: [{ ind: "Migraine attack", text: "50–100 mg; repeat after ≥ 2 h; max 200 mg/day.", calc: ["migraine"] }], child: [{ ind: "—", text: "Not established." }] }
 });
 

@@ -76,7 +76,7 @@ FDB_M("sulfacetamide", {
   monitor: ["Stop at the first rash or sign of hypersensitivity [UNVERIFIED-KNOWLEDGE]."],
   local: notBT("Tetracycline 1% eye ointment is the NEML eye antibiotic [BT-NEML]."),
   calc: [],
-  sources: [["FDA", "Sulfacetamide sodium ophthalmic solution 10% (ANDA040066), label effective 2024-06-20", CU_DM("9910ec80-e37c-6a83-e053-2995a90a8237")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Sulfacetamide sodium ophthalmic solution 10% (ANDA040066), label effective 2024-06-20", CU_DM("9910ec80-e37c-6a83-e053-2995a90a8237")], NEML_SRC],
   dose: { tagline: "Sulfonamide eye drops — 1–2 drops every 2–3 h, then less often, for 7–10 days.",
     adult: [{ ind: "Conjunctivitis", text: "1–2 drops every 2–3 h." }],
     child: [{ ind: "≥ 2 months", text: "As adults." }] }
