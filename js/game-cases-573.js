@@ -196,7 +196,7 @@
      "multi": true,
      "q": "Uric acid 11.8, creatinine doubled, potassium 5.1. Chemotherapy begins the day after tomorrow. What do you start tonight? Select all that apply.",
      "sec": "manage",
-     "teach": "WATER: 3 LITRES per m²: √(126 × 24 ÷ 3,600) = 0.92 m² → about 2.7 litres in 24 h, WITHOUT POTASSIUM. URINE ≥ 4 ml/kg/h ≈ 100 ml/h. RASBURICASE 0.2 mg/kg = 4.8 mg once a day (G6PD deficiency: NO!); not obtainable: ALLOPURINOL 10 mg/kg a day = 80 mg × 3. BLOOD every 6 h. NO calcium without cramps. DIALYSIS team told.",
+     "teach": "WATER: 3 LITRES per m²: √(126 × 24 ÷ 3,600) = 0.92 m² → about 2.7 litres in 24 h, WITHOUT POTASSIUM. URINE ≥ 4 ml/kg/h ≈ 100 ml/h. RASBURICASE 0.2 mg/kg = 4.8 mg once a day (G6PD deficiency: NO!); not obtainable: ALLOPURINOL 10 mg/kg a day = 240 mg, HALF when the kidney's weak: 40 mg × 3. BLOOD every 6 h. NO calcium without cramps. DIALYSIS team told.",
      "options": [
       {
        "t": "Fluid without potassium, about 2.7 litres in 24 hours, urine measured every hour",
@@ -205,7 +205,7 @@
        "ref": "Burkitt chapter, glance (aggressive hydration), pearls (no TLS prevention); numbers STANDARD (TLS consensus)"
       },
       {
-       "t": "Rasburicase 4.8 mg after a G6PD test, or allopurinol 80 mg three times a day",
+       "t": "Rasburicase 4.8 mg after a G6PD test, or, only if it can't be had, allopurinol 40 mg three times a day (half, because of the kidney)",
        "ok": true,
        "why": "Rasburicase dissolves the uric acid within hours. Allopurinol only stops new acid.",
        "ref": "Burkitt chapter, subtitle (rasburicase), drugs, bt note; doses STANDARD"

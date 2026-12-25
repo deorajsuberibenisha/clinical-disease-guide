@@ -518,7 +518,7 @@
      "tag": "Two illnesses",
      "q": "The houseman: 'But where has the acid gone?' How do you explain it?",
      "sec": "patho",
-     "teach": "GAP too big by: 30 − 12 = 18. Bicarbonate SHOULD be: 24 − 18 = 6. IT IS 24: so 18 have been added: VOMITING (loses acid) + dryness. WITHOUT vomiting: pH ~7.0. TREAT BOTH: insulin for the ketones, SALT WATER + POTASSIUM for the vomiting part. CHLORIDE 88: low = sign of vomiting. NO bicarbonate.",
+     "teach": "GAP too big by: 30 − 12 = 18. Bicarbonate SHOULD be: 24 − 18 = 6. IT IS 24: so 18 have been added: VOMITING (loses acid) + dryness. WITHOUT vomiting: pH ~7.17. TREAT BOTH: insulin for the ketones, SALT WATER + POTASSIUM for the vomiting part. CHLORIDE 88: low = sign of vomiting. NO bicarbonate.",
      "options": [
       {
        "t": "'The ketones have used up 18, and four days of vomiting have put 18 back in. Without the vomiting she'd be at 6'",
@@ -841,7 +841,7 @@
      "tag": "In the corridor",
      "q": "While you're ringing he sits down on the floor: pressure in the chest, grey, cold sweat. ECG: the ST segments at the front tower up. What do you do?",
      "sec": "complications",
-     "teach": "STENT SHUT = biggest INFARCTION: MINUTES. DEFIBRILLATOR beside him. ASPIRIN 300 chewed + CLOPIDOGREL 300–600 (or ticagrelor 180). HEART CATHETER ≤ 120 min reachable? YES: there. NO (Mongar!): DISSOLVE within 10–30 min: TENECTEPLASE 70–79 kg: 40 mg (or streptokinase 1.5 million) + ENOXAPARIN 30 mg i.v. + 70 mg under the skin. THEN catheter within 3–24 h.",
+     "teach": "STENT SHUT = biggest INFARCTION: MINUTES. DEFIBRILLATOR beside him. ASPIRIN 300 chewed + CLOPIDOGREL 300 (600 or ticagrelor 180 only if he goes straight to the catheter, NOT with dissolving). HEART CATHETER ≤ 120 min reachable? YES: there. NO (Mongar!): DISSOLVE within 10–30 min: TENECTEPLASE 70–79 kg: 40 mg (or streptokinase 1.5 million) + ENOXAPARIN 30 mg i.v. + 70 mg under the skin. THEN catheter within 3–24 h.",
      "options": [
       {
        "t": "Defibrillator to him, aspirin 300 mg, clopidogrel 300 mg, clot-dissolving within 30 minutes, helicopter to the heart centre",

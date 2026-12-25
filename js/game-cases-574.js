@@ -563,10 +563,10 @@
      "tag": "The sample glows",
      "q": "Only C3 glows, inflammation active, creatinine rising. What next?",
      "sec": "drugs",
-     "teach": "MILD (protein < 0.5–1 g, stable): only enalapril. MIDDLING/SEVERE: MYCOPHENOLATE 600 mg/m² × 2: √(154 × 42 ÷ 3,600) = 1.34 m² → about 750 mg × 2 + PREDNISOLONE 1 mg/kg (max 60) = 40 mg, reduce over months. NEW: IPTACOPAN, PEGCETACOPLAN close the tap: BEFORE that VACCINES: meningococci, pneumococci, Haemophilus. FAST crescents: methylprednisolone.",
+     "teach": "MILD (protein < 0.5–1 g, stable): only enalapril. MIDDLING/SEVERE: MYCOPHENOLATE 600 mg/m² × 2: √(154 × 42 ÷ 3,600) = 1.34 m² → about 750 mg × 2 + PREDNISOLONE 1 mg/kg (max 60) = 40 mg, reduce over months. NEW: PEGCETACOPLAN (from 12 years), IPTACOPAN (adults only so far) close the tap: BEFORE that VACCINES: meningococci, pneumococci, Haemophilus. FAST crescents: methylprednisolone.",
      "options": [
       {
-       "t": "Mycophenolate 750 mg twice daily with prednisolone 40 mg, and ask about a tap closer such as iptacopan through the referral committee",
+       "t": "Mycophenolate 750 mg twice daily with prednisolone 40 mg, and ask about a tap closer such as pegcetacoplan through the referral committee",
        "ok": true,
        "why": "First what's there, and at the same time a letter for what isn't there yet.",
        "ref": "C3G chapter, subtitle (MMF plus glucocorticoids; iptacopan, pegcetacoplan), manage, bt note"
@@ -579,7 +579,7 @@
        "why": "A kidney only complains when three quarters are gone."
       },
       {
-       "t": "Iptacopan at once, vaccinate later",
+       "t": "Pegcetacoplan at once, vaccinate later",
        "ok": false,
        "harm": 95,
        "pit": "drug",
