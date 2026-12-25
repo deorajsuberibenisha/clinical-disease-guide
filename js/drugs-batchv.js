@@ -20,7 +20,7 @@ nystatin: {
   moa: "<p>Binds ergosterol in the fungal cell membrane; not absorbed from the gut, so it acts only where it touches.</p>",
   ind: "<p>Oral thrush (oral candidiasis) in infants; candida nappy dermatitis; maternal nipple thrush.</p>",
   ci: "<p>Hypersensitivity.</p>",
-  adult: "<p>Oral candidiasis: 100,000 IU four times daily after food, for 7 days and 48 hours after clearance. Nipple thrush in breastfeeding mothers: apply after feeds (with treatment of the baby).</p>",
+  adult: "<p>Oral candidiasis: 100,000 IU four times daily after food (UK dose), for 7 days and 48 hours after clearance. The US label uses 400,000–600,000 IU four times daily (4–6 mL of suspension), half in each side of the mouth, held before swallowing. Nipple thrush in breastfeeding mothers: apply after feeds (with treatment of the baby).</p>",
   child: "<p><b>Bhutan IMNCI:</b> nystatin paste (4 × 500,000 IU tablets crushed in 10 mL glycerin) applied to the mouth 6-hourly after feeds for 7 days; no feeding for 20 minutes after. BNFc oral suspension: 100,000 IU four times daily.</p><p><b>Harriet Lane:</b> suspension 100,000 units/mL: preterm 0.5 mL to each side of the mouth; term infant 1–4 mL to each side; children 4–6 mL swish and swallow — 4 times daily.</p>",
   neo: "<p>Same; check and treat the mother's nipples; sterilise or replace feeding bottles (cup feeding preferred).</p>",
   preg: "<p>Not absorbed: safe.</p>", bf: "<p>Safe.</p>",

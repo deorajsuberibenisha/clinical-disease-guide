@@ -44,7 +44,7 @@ sacubitril: {
   moa: "<p>Combines valsartan (angiotensin II receptor blocker) with sacubitril (a neprilysin inhibitor that raises beneficial natriuretic peptides). Compared with an ACE inhibitor it reduces death and heart-failure hospitalisation in HFrEF (PARADIGM-HF).</p>",
   ind: "<p>Chronic HFrEF — replaces an ACE inhibitor/ARB as the first-line renin–angiotensin agent.</p>",
   ci: "<ul><li><b>Never combine with an ACE inhibitor</b> (angioedema) — wait 36 hours after the last ACEi dose before starting.</li><li>History of angioedema; pregnancy.</li></ul>",
-  adult: "<p><b>Start 24/26 mg twice daily</b>, double every 2–4 weeks to the target <b>97/103 mg twice daily</b>. Start at 24/26 mg in those not already on an ACEi/ARB. Check blood pressure, potassium and creatinine during titration.</p>",
+  adult: "<p><b>Start 49/51 mg twice daily</b> (FDA label), double every 2–4 weeks to the target <b>97/103 mg twice daily</b>. Start lower, at <b>24/26 mg twice daily</b>, if not already on an ACE inhibitor or ARB (or only on a low dose), eGFR under 30, moderate liver impairment, or older age. Stop an ACE inhibitor 36 hours before the first dose. Check blood pressure, potassium and creatinine during titration.</p>",
   child: "<p>Not established for routine paediatric use; specialist decision only.</p>",
   preg: "<p><b>Contraindicated</b> (fetotoxic, as with other RAS blockers).</p>", bf: "<p>Avoid (no data).</p>",
   renal: "<p>Start at 24/26 mg BD when eGFR is 30–60; use caution below 30. Watch potassium.</p>",
