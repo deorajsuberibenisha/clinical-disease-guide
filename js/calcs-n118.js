@@ -68,7 +68,7 @@
   ,
     scarletrx(el, U) {
       el.innerHTML = `<h4>Scarlet fever / strep throat: antibiotic dose</h4>
-<div class="row">${num("wt", "Weight (kg)", "e.g. 20")}${sel("reg", "Regimen", [["amox", "Amoxicillin (STG / Merck)"], ["penv", "Penicillin V (Merck)"], ["bpg", "Benzathine penicillin IM, single dose (Merck)"], ["azi", "Azithromycin (penicillin allergy)"]])}</div>
+<div class="row">${num("wt", "Weight (kg)", "e.g. 20")}${sel("reg", "Regimen", [["amox", "Amoxicillin (STG / Merck)"], ["penv", "Penicillin V (Merck)"], ["bpg", "Benzathine penicillin IM, single dose (STG weight bands)"], ["azi", "Azithromycin (penicillin allergy)"]])}</div>
 <div class="checks">${chk("shock", "Very unwell: low BP, confusion, spreading limb pain/swelling")}${chk("arf", "Past rheumatic fever / rheumatic heart disease")}</div>
 <div class="out" aria-live="polite"></div>`;
       const out = U.$(".out", el);
@@ -86,7 +86,7 @@
         } else if (reg === "penv") {
           L.push(`Penicillin V ${wt < 27 ? "250" : "500"} mg every 8–12 hours for 10 days (Merck: 250 mg if < 27 kg).`);
         } else if (reg === "bpg") {
-          L.push(`Benzathine penicillin G ${wt < 27 ? "600,000" : "1.2 million"} units deep IM once (Merck: < 27 kg vs ≥ 27 kg). Bhutan STG uses a 30 kg cut-off for rheumatic fever prophylaxis doses.`);
+          L.push(`Benzathine penicillin G ${wt < 30 ? "600,000" : "1.2 million"} units deep IM once (1.2 million from 30 kg: Bhutan STG weight bands, given for rheumatic fever; Merck changes at 27 kg).`);
         } else {
           L.push(`Azithromycin ${Math.min(500, r1(wt * 12))} mg once daily for 5 days (12 mg/kg, max 500 mg) — penicillin allergy only; macrolide resistance exists (Merck; dose expert).`);
         }

@@ -90,7 +90,7 @@ ${tbl(["Condition", "Distinguish"], [
 ${tbl(["Drug", "Dose", "Source"], [
 ["Penicillin V", "250 mg (< 27 kg) or 500 mg every 8–12 h × 10 days", "Merck"],
 [dr("amoxicillin"), "Child 15 mg/kg TDS (STG) or 50 mg/kg once daily (max 1 g) × 10 days (Merck)", "STG; Merck"],
-[dr("benzathine_pen"), "600,000 U IM (< 27 kg); 1.2 million U (≥ 27 kg) once", "Merck (STG 30 kg cut-off for prophylaxis)"],
+[dr("benzathine_pen"), "Under 30 kg 600,000 U; 30 kg and over 1.2 million U; IM once", "STG weight bands, given for rheumatic fever; Merck uses 27 kg"],
 [dr("azithromycin"), "Penicillin allergy — 12 mg/kg (max 500 mg) × 5 days", LB.exp() + "; macrolide resistance (Merck)"],
 [dr("cefalexin"), "Non-severe penicillin allergy", LB.exp()]])}
 ` },

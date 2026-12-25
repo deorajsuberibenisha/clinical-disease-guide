@@ -65,7 +65,7 @@ ${box("red", "Danger signs", `<ul><li>Stridor, drooling, cannot swallow, sitting
 <li>No antibiotics, antihistamines or cough syrups. Tell parents the usual course and when to return.</li></ul>
 <h3>B. Streptococcal tonsillitis and scarlet fever</h3>
 <ul><li>${dr("amoxicillin")} 50 mg/kg once daily (max 1 g) or 25 mg/kg twice daily (max 500 mg) for <b>10 days</b> (STG alternative 15 mg/kg TDS).</li>
-<li>${dr("benzathine_pen", "Benzathine penicillin")} IM once: under 27 kg 600,000 units; 27 kg and over 1.2 million units — good when adherence is a worry.</li>
+<li>${dr("benzathine_pen", "Benzathine penicillin")} IM once: under 30 kg 600,000 units; 30 kg and over 1.2 million units (STG weight bands, given for rheumatic fever) — good when adherence is a worry.</li>
 <li>Penicillin allergy: azithromycin 12 mg/kg (max 500 mg) once daily for 5 days.</li>
 <li>Back to school after 24 hours of antibiotics.</li></ul>
 <h3>C. Acute sinusitis</h3>
@@ -82,7 +82,7 @@ ${box("red", "Danger signs", `<ul><li>Stridor, drooling, cannot swallow, sitting
 { id: "drugs", title: "Medicines", html: `
 ${tbl(["Drug", "Child dose", "Notes"], [
 [dr("amoxicillin"), "Strep: 50 mg/kg OD (max 1 g) × 10 days; sinusitis 80–90 mg/kg/day in 2 doses", "STG: 15 mg/kg TDS"],
-[dr("benzathine_pen"), "Under 27 kg 600,000 U; 27 kg+ 1.2 MU IM once", "Deep IM"],
+[dr("benzathine_pen"), "Under 30 kg 600,000 U; 30 kg+ 1.2 MU IM once", "Deep IM"],
 [dr("azithromycin"), "12 mg/kg daily × 5 days (throat)", "Penicillin allergy"],
 [dr("paracetamol"), "15 mg/kg 6-hourly", "Max 60 mg/kg/day"]])}
 ` },
@@ -110,7 +110,7 @@ ${tbl(["Mistake", "Why harmful", "Prevention"], [["Examining the throat in suspe
 
 { id: "qbank", title: "Question bank", html: `
 ${qa("Student", "Why is strep throat important to treat in school-age children?", "To shorten illness and prevent rheumatic fever and suppurative complications.")}
-${qa("Intern/MO", "Benzathine penicillin dose for a 20 kg child with strep throat?", "600,000 units deep IM once (under 27 kg).")}
+${qa("Intern/MO", "Benzathine penicillin dose for a 20 kg child with strep throat?", "600,000 units deep IM once (under 30 kg).")}
 ${qa("Specialist", "What are the Paradise criteria for tonsillectomy?", "7 or more documented episodes in 1 year, 5 a year for 2 years, or 3 a year for 3 years.")}
 ` },
 

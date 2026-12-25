@@ -102,7 +102,7 @@ ${tbl(["Feature", "Consider"], [
 <ul>
 <li><b>All:</b> fluids, rest, ${dr("paracetamol")} or ${dr("ibuprofen")}; warm salt-water gargles ${r(1)} ${r(2)}.</li>
 <li><b>Viral:</b> no antibiotics; review in 2–3 days if not better ${r(2)}.</li>
-<li><b>Strep (likely/proven):</b> ${dr("amoxicillin")} adult 500 mg TDS, child 15 mg/kg TDS for 7–10 days (STG) — or penicillin V 250 mg BD (&lt; 27 kg) / 500 mg BD (&gt; 27 kg) for 10 days; or ${dr("benzathine_pen")} 1.2 million units IM once (600,000 units ≤ 27 kg) if adherence is doubtful ${r(1)} ${r(2)}.</li>
+<li><b>Strep (likely/proven):</b> ${dr("amoxicillin")} adult 500 mg TDS, child 15 mg/kg TDS for 7–10 days (STG) — or penicillin V 250 mg BD (&lt; 27 kg) / 500 mg BD (&gt; 27 kg) for 10 days; or ${dr("benzathine_pen")} 1.2 million units IM once (600,000 units under 30 kg) if adherence is doubtful ${r(1)} ${r(2)}.</li>
 <li>Penicillin allergy: macrolide (${dr("azithromycin")}), first-generation cephalosporin (${dr("cefalexin")}), or clindamycin ${r(1)}.</li>
 <li>Optional single dose of ${dr("dexamethasone")} for severe pain ${r(1)}.</li>
 <li><b>Refer:</b> peritonsillar abscess, deep neck infection, recurrent tonsillitis for tonsillectomy, airway compromise ${r(2)}.</li>
@@ -112,7 +112,7 @@ ${tbl(["Feature", "Consider"], [
 { id: "drugs", title: "Medicines", html: `${tbl(["Medicine", "Dose"], [
 [dr("amoxicillin"), "Adult 500 mg TDS; child 15 mg/kg TDS × 7–10 days (STG) " + r(2)],
 ["Penicillin V", "250 mg BD (< 27 kg), 500 mg BD (> 27 kg) × 10 days " + r(1)],
-[dr("benzathine_pen"), "1.2 MU IM once (600,000 U if ≤ 27 kg) " + r(1)],
+[dr("benzathine_pen"), "1.2 MU IM once (600,000 U under 30 kg; STG weight bands, given for rheumatic fever; Merck uses 27 kg) " + r(2) + " " + r(1)],
 [dr("azithromycin") + " / " + dr("cefalexin"), "Penicillin allergy " + r(1) + " " + LB.exp("MACROLIDE DOSE")],
 [dr("dexamethasone"), "10 mg IM once (adult) — optional " + r(1)],
 [dr("paracetamol") + ", " + dr("ibuprofen"), "Pain, fever " + r(2)]
@@ -164,7 +164,7 @@ ${tbl(["Mistake", "Why harmful", "Prevention"], [
 { id: "qbank", title: "Question bank", html: `
 ${qa("Intern/MO", "Four modified Centor criteria?", "Fever, tonsillar exudate, absent cough, tender anterior cervical nodes.")}
 ${qa("Intern/MO", "STG amoxicillin dose for a child with strep throat?", "15 mg/kg TDS for 7–10 days.")}
-${qa("Registrar", "Single-dose alternative when adherence is poor?", "Benzathine penicillin 1.2 MU IM (600,000 U ≤ 27 kg).")}
+${qa("Registrar", "Single-dose alternative when adherence is poor?", "Benzathine penicillin 1.2 MU IM (600,000 U under 30 kg).")}
 ${qa("Specialist", "Merck criteria for tonsillectomy?", "> 6 episodes/yr, > 4/yr for 2 yr, > 3/yr for 3 yr; also OSA, recurrent quinsy, suspected cancer.")}
 ` },
 

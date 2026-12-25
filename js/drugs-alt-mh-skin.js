@@ -118,10 +118,10 @@ benzathine_pen: {
   ind: "<p>Group A streptococcal pharyngitis when adherence to 10 days of oral treatment is doubtful (single dose); secondary prophylaxis of rheumatic fever; syphilis.</p>",
   ci: "<p>Penicillin anaphylaxis. Never give intravenously.</p>",
   adult: "<p>Strep throat: 1.2 million units deep IM once. Rheumatic fever prophylaxis: 1.2 million units every 3–4 weeks.</p>",
-  child: "<p>Under 27 kg (or under 6 years): 600,000 units deep IM once; 27 kg and over: 1.2 million units.</p>",
+  child: "<p>Under 30 kg (or under 6 years): 600,000 units deep IM once; 30 kg and over: 1.2 million units.</p>",
   preg: "<p>Safe.</p>",
   ae: "<p>Painful injection (dilute with lidocaine where the product allows); anaphylaxis is rare but observe for 30 minutes.</p>",
-  src: "<p>WHO AWaRe Antibiotic Book 2022; IDSA 2012; WHO 2024 rheumatic heart disease guideline; NEML 2025.</p>"
+  src: "<p>Bhutan STG 2024 rheumatic fever section (30 kg weight bands); WHO AWaRe Antibiotic Book 2022; IDSA 2012; WHO 2024 rheumatic heart disease guideline; NEML 2025.</p>"
 },
 td_vaccine: {
   name: "Tetanus–diphtheria vaccine (Td)", cls: "Toxoid vaccine",

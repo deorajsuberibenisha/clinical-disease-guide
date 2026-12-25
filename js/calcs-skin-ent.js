@@ -73,7 +73,7 @@ window.EXTRA_CALCS = Object.assign(window.EXTRA_CALCS || {}, {
       if (age < 3) L.push("Under 3 years, streptococcal pharyngitis and rheumatic fever are rare: most sore throats are viral (IDSA 2012). Look for other foci.");
       const child = w > 0 && w < 40;
       const amox = child ? `amoxicillin ${Math.min(Math.round(50 * w / 25) * 25, 1000)} mg once daily (50 mg/kg, max 1 g) or ${Math.min(Math.round(25 * w / 25) * 25, 500)} mg twice daily (IDSA), or STG ${Math.min(Math.round(15 * w / 25) * 25, 500)} mg three times daily` : "amoxicillin 500 mg three times daily or 1 g twice daily";
-      const bpg = w > 0 ? (w < 27 ? "600,000 units" : "1.2 million units") : "600,000 units (under 27 kg) or 1.2 million units";
+      const bpg = w > 0 ? (w < 30 ? "600,000 units" : "1.2 million units") : "600,000 units (under 30 kg) or 1.2 million units";
       const rfAge = age >= 3 && age <= 25;
       if (fp <= 1 && ce <= 2 && !c("rf")) L.push("<b>No antibiotic.</b> Most sore throats are viral and settle in about a week. Salt-water gargles, paracetamol or ibuprofen, fluids (STG). Return if not better in 3–5 days or worse.");
       else if ((fp <= 3 && ce <= 3) && !c("rf")) L.push(`<b>No antibiotic or a back-up (delayed) prescription</b> (NICE NG84). ${rfAge ? "In Bhutan, where rheumatic heart disease still occurs, a lower threshold is reasonable for children and young adults with exudate and tender nodes." : ""} If treating: ${amox} for <b>10 days</b>.`);

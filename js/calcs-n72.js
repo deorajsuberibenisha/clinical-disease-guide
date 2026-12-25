@@ -28,7 +28,7 @@
           const am = kid || wt < 40 ? Math.min(15 * wt, 500) : 500;
           L.push(`Amoxicillin (STG): ${am.toFixed(0)} mg TDS for 7–10 days` + (kid || wt < 40 ? " (15 mg/kg, max 500 mg)." : " (adult)."));
           L.push(`Penicillin V (Merck): ${wt > 27 ? "500" : "250"} mg BD for 10 days.`);
-          if (c("adh")) L.push(`Benzathine penicillin IM once: ${wt > 27 ? "1.2 million units" : "600,000 units"}.`);
+          if (c("adh")) L.push(`Benzathine penicillin IM once: ${wt >= 30 ? "1.2 million units" : "600,000 units"} (STG weight bands).`);
         } else L.push("Enter weight for doses.");
       }
       const e1 = parseFloat(g("e1").value), e2 = parseFloat(g("e2").value), e3 = parseFloat(g("e3").value);
