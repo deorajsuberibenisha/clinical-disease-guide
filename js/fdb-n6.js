@@ -52,7 +52,7 @@ FDB_M("sodium-chloride", {
   pk: ["3% contains 513 mmol/L each of sodium and chloride, osmolarity about 1,030 mOsm/L [FDA] [BT-NEML]."],
   ind: { adult: ["0.9%: water and electrolyte replacement; peri-operative fluid; drug diluent [FDA] [BT-NEML].", "3%: hyponatraemic seizures; cerebral oedema and raised intracranial pressure (Bhutan NEMF) [BT-NEML]; severe hyponatraemia and hypochloraemia [FDA].", "3% eye drops: corneal oedema after cataract surgery [BT-NEML]."], paed: ["Same [BT-NEML]."] },
   adult: [["0.9% fluid", N6_FLUID + " Typical rate during surgery 5 mL/kg/hour (Bhutan NEMF) [BT-NEML]."], ["3% — hyponatraemic seizures", "1 mL/kg IV to raise sodium to 125 mmol/L or above (Bhutan NEMF) [BT-NEML]. 3 mL/kg raises sodium by about 2–3 mmol/L [BT-NEML]."], ["3% — raised ICP", "3–5 mL/kg IV over 10–20 minutes, central line (Bhutan NEMF) [BT-NEML]."], ["3% eye drops", "1–2 drops every 3–4 hours [BT-NEML]."]],
-  paed: { tiers: ["3% for raised ICP: 3–5 mL/kg over 10–20 minutes [BT-NEML].", "Maintenance and resuscitation volumes: see the disease pages [UNVERIFIED-KNOWLEDGE]."], transition: "Same mL/kg.", calcNote: "Hypertonic saline in mL/kg." },
+  paed: { tiers: ["3% for raised ICP: 3–5 mL/kg over 10–20 minutes [BT-NEML].", "Maintenance and resuscitation volumes: see the disease pages [UNVERIFIED-KNOWLEDGE].", "Raised intracranial pressure with acute deterioration: 3% saline 5–10 mL/kg; continuous infusion 0.1–1 mL/kg/h. Symptomatic low sodium: hypertonic saline over 3–4 h to raise sodium by about 5 mmol/L (Harriet Lane)"], transition: "Same mL/kg.", calcNote: "Hypertonic saline in mL/kg." },
   adj: { renal: "Restrict in kidney impairment, heart failure, hypertension and oedema [BT-NEML].", hepatic: N6_NEP, pregnancy: "Restrict in toxaemia of pregnancy [UNVERIFIED-KNOWLEDGE].", other: "Correct chronic hyponatraemia slowly — too fast a rise causes osmotic demyelination [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Hypernatraemia, fluid overload, hyperchloraemic acidosis [FDA] [UNVERIFIED-KNOWLEDGE].", animal: N6_LD, manage: "Stop infusion; correct sodium slowly [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypertonic saline: hypernatraemia or fluid retention [UNVERIFIED-KNOWLEDGE]."],
@@ -63,12 +63,12 @@ FDB_M("sodium-chloride", {
     { drug: "sodium-chloride", indication_id: "icp", label: "Raised ICP — 3% saline 3–5 mL/kg over 10–20 min", route: "IV", population: N6_ALL, basis: "mg_per_kg", dose: { value: 3, unit: "mL", per: "dose", value_max: 5 }, interval_h: null, divided_doses: 1, caps: {}, weight_basis: "actual", formulations: [], rounding: "1 mL", renal: [], flags: ["HIGH_ALERT", "Central line preferred; check sodium"], sources: ["BT-NEML"] },
     { drug: "sodium-chloride", indication_id: "hypona", label: "Hyponatraemic seizures — 3% saline 1 mL/kg", route: "IV", population: N6_ALL, basis: "mg_per_kg", dose: { value: 1, unit: "mL", per: "dose" }, interval_h: null, divided_doses: 1, caps: {}, weight_basis: "actual", formulations: [], rounding: "1 mL", renal: [], flags: ["HIGH_ALERT", "Recheck sodium; aim for 125 mmol/L or above"], sources: ["BT-NEML"] }
   ],
-  sources: [["FDA", "0.9% Sodium Chloride Injection — FDA label (DailyMed)", N6_DM("123bd10a-90c7-499e-97f6-acf7e0f0fb4e")], ["FDA-2", "3% and 5% Sodium Chloride Injection — FDA label (DailyMed)", N6_DM("f2475fa3-ab1d-4b81-8127-b58cd0790a54")], N6_ISMP, N6_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "0.9% Sodium Chloride Injection — FDA label (DailyMed)", N6_DM("123bd10a-90c7-499e-97f6-acf7e0f0fb4e")], ["FDA-2", "3% and 5% Sodium Chloride Injection — FDA label (DailyMed)", N6_DM("f2475fa3-ab1d-4b81-8127-b58cd0790a54")], N6_ISMP, N6_BT],
   dose: { tagline: "0.9% for fluids; 3% hypertonic for raised ICP and hyponatraemic seizures.",
     cautionTitle: "Hypertonic saline",
     caution: "Sodium chloride stronger than 0.9% is a high-alert medicine (ISMP). Check sodium often and avoid a fast rise in chronic hyponatraemia.",
     adult: [{ ind: "Raised ICP", text: "3% saline 3–5 mL/kg over 10–20 minutes.", calc: ["icp"] }, { ind: "Hyponatraemic seizures", text: "3% saline 1 mL/kg; 3 mL/kg raises sodium about 2–3 mmol/L.", calc: ["hypona"] }, { ind: "Fluid", text: "0.9% by clinical need." }],
-    child: [{ ind: "Raised ICP", text: "3% saline 3–5 mL/kg over 10–20 minutes.", calc: ["icp"] }] }
+    child: [{ ind: "Raised ICP", text: "3% saline 3–5 mL/kg over 10–20 minutes.", calc: ["icp"] }, { ind: "Raised ICP (Harriet Lane)", text: "3% saline 5–10 mL/kg for acute deterioration; infusion 0.1–1 mL/kg/h." }] }
 });
 
 FDB_M("compound-sodium-lactate", {

@@ -42,7 +42,7 @@ FDB_M("ferrous-fumarate", {
   pk: ["Absorption reduced after gastrectomy [UK-SmPC]."],
   ind: { adult: ["Prevention and treatment of iron deficiency [UK-SmPC]."], paed: ["Same; premature infants of low birth weight who are solely breastfed (prophylaxis) [UK-SmPC]."] },
   adult: [["Prevention", "5 mL syrup (45 mg iron) twice daily [UK-SmPC]."], ["Treatment", "10 mL syrup (90 mg iron) twice daily; usually ≤ 6 months (3 months after anaemia corrected) [UK-SmPC]."]],
-  paed: { tiers: ["Treatment (term infants and children): 3–6 mg elemental iron/kg/day in 2–3 doses, max 180 mg/day [UK-SmPC].", "Prevention (elemental iron/day): 6–24 months 12.5 mg; 2–5 y 20–30 mg; 6–11 y 30–60 mg; older 60 mg [UK-SmPC].", "Preterm low-birth-weight, exclusively breastfed: 5 mg/day (up to 2 mg/kg/day) from 4–6 weeks until mixed feeding [UK-SmPC]."], transition: "Adult doses from adolescence.", calcNote: "All doses in mg ELEMENTAL iron (syrup 9 mg iron/mL)." },
+  paed: { tiers: ["Treatment (term infants and children): 3–6 mg elemental iron/kg/day in 2–3 doses, max 180 mg/day [UK-SmPC].", "Prevention (elemental iron/day): 6–24 months 12.5 mg; 2–5 y 20–30 mg; 6–11 y 30–60 mg; older 60 mg [UK-SmPC].", "Preterm low-birth-weight, exclusively breastfed: 5 mg/day (up to 2 mg/kg/day) from 4–6 weeks until mixed feeding [UK-SmPC].", "Treatment: preterm 2–4 mg elemental iron/kg/day (maximum 15 mg/day); child 3–6 mg/kg/day in 2–3 doses (Harriet Lane)", "Prevention: preterm 2 mg/kg/day and term infant 1–2 mg/kg/day (maximum 15 mg/day); 2–12 years 2 mg/kg/day (maximum 30 mg/day) (Harriet Lane)"], transition: "Adult doses from adolescence.", calcNote: "All doses in mg ELEMENTAL iron (syrup 9 mg iron/mL)." },
   adj: { other: "Screen microcytic anaemia not responding to iron for B12/folate deficiency [UK-SmPC]." },
   tox: { human: "≥ 20 mg/kg elemental iron potentially toxic; 200–250 mg/kg potentially fatal: vomiting, GI bleeding, shock, acidosis, liver necrosis, later strictures [UK-SmPC].", animal: LD, manage: "Serum iron ~4 h; supportive; desferrioxamine for severe poisoning [UK-SmPC]." },
   contra: ["Hypersensitivity [UK-SmPC].", "Paroxysmal nocturnal haemoglobinuria; haemosiderosis, haemochromatosis [UK-SmPC].", "Active peptic ulcer; regional enteritis, ulcerative colitis [UK-SmPC].", "Repeated blood transfusions; anaemias not due to iron deficiency [UK-SmPC]."],
@@ -60,10 +60,10 @@ FDB_M("ferrous-fumarate", {
       basis: "mg_per_kg", dose: { value: 3, value_max: 6, unit: "mg", per: "day" }, interval_h: 8, divided_doses: 3, caps: { max_daily: 180, unit: "mg" }, weight_basis: "actual",
       formulations: [{ form: "syrup (elemental iron)", strength: 9, unit: "mg/mL" }], rounding: "Nearest 0.5 mL", flags: ["mg = elemental iron", "Under medical advice"], sources: ["UK-SmPC"] }
   ],
-  sources: [UK("Fersamal (ferrous fumarate 140 mg/5 mL) syrup", 2822, "23 Jul 2026"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], UK("Fersamal (ferrous fumarate 140 mg/5 mL) syrup", 2822, "23 Jul 2026"), NEML_SRC],
   dose: { tagline: "Oral iron syrup — adults 10 mL twice daily to treat; children 3–6 mg iron/kg/day in divided doses.",
     adult: [{ ind: "Iron deficiency", text: "10 mL (90 mg iron) BD; prevention 5 mL BD.", calc: ["treat", "prev"] }],
-    child: [{ ind: "Iron deficiency", text: "3–6 mg iron/kg/day ÷ 2–3 (max 180).", calc: ["child"] }] }
+    child: [{ ind: "Iron deficiency", text: "3–6 mg iron/kg/day ÷ 2–3 (max 180).", calc: ["child"] }, { ind: "Prevention (Harriet Lane)", text: "Preterm 2 mg/kg/day; term infant 1–2 mg/kg/day (max 15 mg); 2–12 years 2 mg/kg/day (max 30 mg) elemental iron." }] }
 });
 
 FDB_M("sodium-feredetate", {

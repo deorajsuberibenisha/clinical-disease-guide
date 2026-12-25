@@ -100,7 +100,7 @@ FDB_M("sodium-phosphate", {
   pk: ["IV after dilution [FDA]."],
   ind: { adult: ["Prevent or correct hypophosphataemia in patients with little or no oral intake; additive to IV fluids and PN [FDA]."], paed: ["Infants on PN [FDA]."] },
   adult: [["Parenteral nutrition", "About 12–15 mmol phosphorus per litre of PN with 250 g dextrose; more in hypermetabolic states [FDA]."], ["Rate", "Infuse slowly; dose guided by serum phosphorus, calcium and sodium [FDA]."]],
-  paed: { tiers: ["Infants on PN: 1.5–2 mmol/kg/day [FDA]."], transition: "Adult per-litre PN dosing.", calcNote: "Infant PN 1.5–2 mmol/kg/day." },
+  paed: { tiers: ["Infants on PN: 1.5–2 mmol/kg/day [FDA].", "Phosphate enema, single dose: 2–4 years 33 mL (half a paediatric enema); 5–11 years 66 mL; 12 years and over 133 mL. Do not repeat or retain — risk of high phosphate and low calcium (Harriet Lane)"], transition: "Adult per-litre PN dosing.", calcNote: "Infant PN 1.5–2 mmol/kg/day." },
   adj: { renal: "Sodium retention and aluminium accumulation in kidney impairment [FDA].", other: "Care in heart failure and oedema (sodium load) [FDA]." },
   tox: { human: "Phosphorus intoxication: low calcium, tetany [FDA].", animal: LD, manage: "Stop infusion; correct calcium and sodium [FDA]." },
   contra: ["High phosphorus or low calcium states; hypernatraemia [FDA]."],
@@ -112,10 +112,10 @@ FDB_M("sodium-phosphate", {
       basis: "mg_per_kg", dose: { value: 1.5, value_max: 2, unit: "mmol", per: "day" }, interval_h: null, divided_doses: 1, caps: {}, weight_basis: "actual",
       formulations: [{ form: "concentrate", strength: 3, unit: "mmol/mL" }], rounding: "Add to PN", flags: ["Total over 24 h, added to IV fluids", "Must be diluted", "Monitor calcium (precipitation, tetany)"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Sodium phosphates injection 3 mmol P/mL — Glenmark (ANDA220683), label effective 2026-03-12", CU_DM("c968f70b-a670-4aef-a7e0-89468ad62d9c")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Sodium phosphates injection 3 mmol P/mL — Glenmark (ANDA220683), label effective 2026-03-12", CU_DM("c968f70b-a670-4aef-a7e0-89468ad62d9c")], NEML_SRC],
   dose: { tagline: "IV phosphate (with sodium) — 12–15 mmol per litre of PN; infants 1.5–2 mmol/kg/day.",
     adult: [{ ind: "PN", text: "12–15 mmol P per litre." }],
-    child: [{ ind: "Infant PN", text: "1.5–2 mmol/kg/day.", calc: ["infant"] }] }
+    child: [{ ind: "Infant PN", text: "1.5–2 mmol/kg/day.", calc: ["infant"] }, { ind: "Enema (Harriet Lane)", text: "2–4 years 33 mL; 5–11 years 66 mL; 12 years+ 133 mL, once. Not under 2 years." }] }
 });
 
 FDB_M("sorbitol", {
