@@ -344,7 +344,7 @@
         { t: "Cultures from the septic women", tier: 2, tat: 60, a: "<b>Two ESBL E. coli resistant to amoxicillin.</b>", k: "key", why: "Resistant organisms follow routine antibiotic use.", sec: "manage" }
       ] },
       { type: "choose", tag: "Prophylaxis", q: "New prophylaxis policy?", sec: "manage",
-        teach: "WHO 2015: give prophylaxis for caesarean (single dose of a first-generation cephalosporin or penicillin before skin incision; vaginal povidone-iodine), manual removal of the placenta, third- or fourth-degree tear, PPROM, intrapartum GBS. Not routinely for uncomplicated vaginal birth, episiotomy, operative vaginal birth, meconium, term PROM.",
+        teach: "WHO 2015: give prophylaxis for caesarean (single dose of a first-generation cephalosporin or penicillin before skin incision; vaginal povidone-iodine), manual removal of the placenta, third- or fourth-degree tear, PPROM, intrapartum GBS. WHO 2021 adds forceps and vacuum birth: one IV dose of amoxicillin-clavulanate within 6 hours. Not routinely for uncomplicated vaginal birth, episiotomy, meconium, term PROM.",
         options: [
           { t: "Stop routine antibiotics after uncomplicated vaginal birth; give prophylaxis only for WHO indications such as caesarean before incision, manual removal and 3rd/4th-degree tears", ok: true, why: "Targeted prophylaxis prevents infection without driving resistance.", ref: "WHO 2015 peripartum infections" },
           { t: "Continue antibiotics after every birth but switch to ceftriaxone", ok: false, harm: 15, pit: "routine", why: "Routine antibiotics are not recommended and Watch drugs worsen resistance." },

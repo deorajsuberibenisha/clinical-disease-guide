@@ -335,7 +335,7 @@
         { t: "The rescuer", a: "<b>Touched victim on a live wire.</b>", k: "key", min: 1, why: "Switch off first — second victim.", sec: "pearls" }
       ] },
       { type: "exam", q: "Protocol check.", hint: "Each step takes about 1 minute.", items: [
-        { t: "Fluids", a: "<b>Parkland formula by burn area.</b>", k: "key", min: 1, why: "Titrate to urine 0.5–1 mL/kg/h instead.", sec: "pearls" }
+        { t: "Fluids", a: "<b>Parkland formula by burn area.</b>", k: "key", min: 1, why: "Titrate to urine instead: more while it is dark.", sec: "pearls" }
       ] },
       { type: "tests", q: "Data.", items: [
         { t: "Risk groups", tier: 1, tat: 60, a: "<b>Linemen, construction workers, children with cords, farmers in monsoon lightning.</b>", k: "key", why: "Targets prevention and preparedness.", sec: "glance" }
@@ -365,11 +365,11 @@
           { t: "Judge severity by the skin burn", ok: false, harm: 20, pit: "deep", why: "The skin burn hides deep injury." }
         ] },
       { type: "choose", tag: "Fluids", q: "Fluids for a 70 kg lineman with dark urine.", sec: "glance",
-        teach: "Not by burn area formulas: titrate to urine 0.5–1 mL/kg/h (35–70 mL/h for 70 kg); alkalinisation may help in myoglobinuria (specialist).",
+        teach: "Not by burn area formulas: titrate to urine. DARK urine (muscle pigment): 1–1.5 mL/kg/h = about 75–100 mL/h until it clears, watching potassium and overload. Clear urine: 0.5–1 mL/kg/h (35–70 mL/h for 70 kg). Alkalinisation may help in myoglobinuria (specialist).",
         options: [
-          { t: "Titrate fluids to urine output of 35–70 mL/hour (0.5–1 mL/kg/h)", ok: true, why: "Burn formulas under-resuscitate.", ref: "Merck" },
+          { t: "Titrate fluids to a urine output of about 75–100 mL/hour until the urine is clear, then 35–70 mL/hour", ok: true, why: "Burn formulas under-resuscitate, and muscle pigment blocks the kidneys.", ref: "Merck; pigment target STANDARD (burn-unit protocols)" },
           { t: "Parkland formula alone", ok: false, harm: 15, pit: "deep", why: "Parkland alone under-resuscitates." },
-          { t: "Target urine 350–700 mL/hour", ok: false, harm: 20, pit: "deep", why: "That is tenfold the target." },
+          { t: "Target urine 750–1,000 mL/hour", ok: false, harm: 20, pit: "deep", why: "That is tenfold the target." },
           { t: "Restrict fluids", ok: false, harm: 20, pit: "deep", why: "Myoglobin causes kidney failure." }
         ] },
       { type: "choose", tag: "Low voltage", q: "Toddler bit a charger cord; pregnant woman shocked by kettle at 28 weeks.", sec: "scenarios",
@@ -383,7 +383,7 @@
     ],
     debrief: `<ul><li><b>Switch off first</b>; lightning → <b>reverse triage</b> (CPR the non-breathing first).</li>
       <li>High voltage: ECG, CK, urine myoglobin, compartments, burn unit — don't judge by the skin.</li>
-      <li>Fluids to <b>urine 0.5–1 mL/kg/h</b>, not Parkland.</li>
+      <li>Fluids to <b>urine 75–100 mL/h while it is dark, then 0.5–1 mL/kg/h</b>, not Parkland.</li>
       <li>Cord bite: warn of late lip bleed; pregnancy: fetal monitoring.</li></ul>`
   });
 })();

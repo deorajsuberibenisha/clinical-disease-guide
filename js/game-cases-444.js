@@ -807,10 +807,10 @@
      "multi": true,
      "q": "What treatment for the abscess? Select all.",
      "sec": "manage",
-     "teach": "Ceftriaxone 2 g daily + metronidazole 500 mg 8-hourly, at least 4 weeks; percutaneous drainage for > 5 cm. (With eye spread: higher-dose ceftriaxone by specialist, STANDARD.) Control glucose; treat the biliary cause.",
+     "teach": "Abscess alone: ceftriaxone 2 g daily + metronidazole 500 mg 8-hourly, at least 4 weeks; percutaneous drainage for > 5 cm. HERE the eye is involved: ceftriaxone 2 g every 12 HOURS, and the eye surgeon today (antibiotic into the eye), STANDARD. Control glucose; treat the biliary cause.",
      "options": [
       {
-       "t": "Ceftriaxone 2 g IV daily with metronidazole 500 mg 8-hourly, for at least 4 weeks",
+       "t": "Ceftriaxone 2 g IV every 12 hours (his eye is involved) with metronidazole 500 mg 8-hourly, for at least 4 weeks",
        "ok": true,
        "why": "It covers bacteria and amoeba.",
        "ref": "Liver abscess chapter, management"

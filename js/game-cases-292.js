@@ -191,9 +191,9 @@
         { t: "Repeat creatinine and gentamicin level", tier: 2, tat: 60, a: "<b>Creatinine 190 µmol/L; gentamicin trough high.</b>", k: "key", why: "AKI and high levels confirm accumulation.", sec: "drugs" }
       ] },
       { type: "choose", tag: "Clearance", q: "Was her kidney function really normal at a creatinine of 110?", sec: "scenarios",
-        teach: "Estimate creatinine clearance (Cockcroft–Gault). 82-year-old, 45 kg, creatinine 110: CrCl ~28 — adjust despite 'normal' creatinine. Trusting a 'normal' creatinine in the old (low muscle mass) is a mistake. Renal clearance at 80 is about half that at 30.",
+        teach: "Estimate creatinine clearance (Cockcroft–Gault). 82-year-old woman, 45 kg, creatinine 110: (140 − 82) × 45 × 1.04 ÷ 110 = ~25 mL/min (1.04 for women, 1.23 for men) — adjust despite 'normal' creatinine. Trusting a 'normal' creatinine in the old (low muscle mass) is a mistake. Renal clearance at 80 is about half that at 30.",
         options: [
-          { t: "No — her estimated creatinine clearance was about 28 mL/min; low muscle mass hides poor function", ok: true, why: "Cockcroft–Gault shows severe impairment that the creatinine number hides.", ref: "Cockcroft–Gault 1976; Merck" },
+          { t: "No — her estimated creatinine clearance was about 25 mL/min; low muscle mass hides poor function", ok: true, why: "Cockcroft–Gault shows severe impairment that the creatinine number hides.", ref: "Cockcroft–Gault 1976; Merck" },
           { t: "Yes — creatinine 110 is in the normal range, so full doses were fine", ok: false, harm: 20, pit: "creat", why: "Older, small patients have low muscle mass, so creatinine underestimates impairment." },
           { t: "Kidney function doesn't change with age", ok: false, harm: 15, pit: "creat", why: "Renal clearance at 80 is about half that at 30." },
           { t: "Only urine output matters", ok: false, harm: 10, why: "Calculated clearance guides dosing." }
@@ -231,7 +231,7 @@
           { t: "Leave dosing to each doctor's memory", ok: false, harm: 10, why: "Systems beat memory for safety." }
         ] }
     ],
-    debrief: `<ul><li><b>Calculate CrCl</b> (Cockcroft–Gault): 82 y, 45 kg, creatinine 110 → ~28 mL/min despite a 'normal' value.</li>
+    debrief: `<ul><li><b>Calculate CrCl</b> (Cockcroft–Gault): 82 y, 45 kg, creatinine 110 → ~25 mL/min (woman: factor 1.04) despite a 'normal' value.</li>
       <li>Gentamicin: extend interval, levels; gabapentin reduce; metformin reduce at CrCl 30–45; nitrofurantoin avoid.</li>
       <li>Avoid <b>NSAID + ACEi + diuretic</b>.</li>
       <li>Liver: <b>no sedatives or NSAIDs</b>; paracetamol 2–3 g/day max; lactulose if encephalopathy risk.</li></ul>`

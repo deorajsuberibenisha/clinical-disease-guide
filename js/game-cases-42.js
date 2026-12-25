@@ -212,9 +212,9 @@
           { t: "Treat with traction for 6 weeks", ok: false, harm: 20, pit: "delay-surgery", why: "Surgery is the standard of care." }
         ] },
       { type: "choose", tag: "Pain", q: "Analgesia for 50 kg?", sec: "manage", heal: 15,
-        teach: "Paracetamol 1 g 6-hourly + fascia iliaca block with bupivacaine (up to 2 mg/kg → 100 mg max); cautious opioid.",
+        teach: "Paracetamol 15 mg/kg = 750 mg 6-hourly (50 kg and frail: at most 3 g a day) + fascia iliaca block with bupivacaine (up to 2 mg/kg → 100 mg max); cautious opioid.",
         options: [
-          { t: "Paracetamol 1 g 6-hourly plus fascia iliaca block with bupivacaine up to 100 mg (2 mg/kg)", ok: true, why: "Effective pain relief with less opioid and delirium.", ref: "Chapter" },
+          { t: "Paracetamol 750 mg 6-hourly plus fascia iliaca block with bupivacaine up to 100 mg (2 mg/kg)", ok: true, why: "Effective pain relief with less opioid and delirium.", ref: "Chapter" },
           { t: "Bupivacaine 1,000 mg", ok: false, harm: 35, pit: "dose-error", why: "A tenfold error — cardiotoxic." },
           { t: "No analgesia until surgery", ok: false, harm: 20, pit: "no-block", why: "Untreated pain causes delirium." },
           { t: "Large doses of morphine only", ok: false, harm: 15, why: "Delirium and respiratory risk." }

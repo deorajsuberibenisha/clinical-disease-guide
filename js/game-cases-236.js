@@ -209,9 +209,9 @@
           { t: "Routine IV midazolam sedation", ok: false, harm: 30, pit: "sedation", why: "Sedatives are dangerous in DM1." }
         ] },
       { type: "choose", tag: "Myotonia", q: "Disabling myotonia. Mexiletine?", sec: "drugs",
-        teach: "Mexiletine for disabling myotonia after cardiology check; not with heart block. Alternatives carbamazepine, lamotrigine.",
+        teach: "Mexiletine for disabling myotonia only after a cardiology check; not with heart block. Carbamazepine and lamotrigine can worsen a conduction block too: not without the cardiologist.",
         options: [
-          { t: "Not with his conduction disease — cardiology first; consider carbamazepine", ok: true, why: "Mexiletine is avoided with heart block.", ref: "Myotonic dystrophy chapter [1]" },
+          { t: "Not with his conduction disease, and no carbamazepine either: cardiology first (ECG, 24-hour ECG, pacemaker?); warm hands, avoid cold", ok: true, why: "Mexiletine is avoided with heart block.", ref: "Myotonic dystrophy chapter [1]" },
           { t: "Start mexiletine now", ok: false, harm: 30, pit: "mexil", why: "Mexiletine is avoided with heart block." },
           { t: "Quinine", ok: false, harm: 15, why: "Quinine is not a listed option here." },
           { t: "Nothing helps myotonia", ok: false, harm: 10, why: "Drug options for myotonia exist." }

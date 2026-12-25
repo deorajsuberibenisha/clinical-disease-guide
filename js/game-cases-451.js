@@ -1088,13 +1088,13 @@
      "tag": "Drug",
      "q": "Which aciclovir for her (20 kg)?",
      "sec": "manage",
-     "teach": "IV 10 mg/kg 8-hourly = 200 mg over 1 hour (children < 12: 500 mg/m² 8-hourly, STANDARD); fluids and creatinine watch. Oral is absorbed poorly.",
+     "teach": "Leukaemia + under 12 years: IV 20 mg/kg (or 500 mg/m²) 8-hourly = 400 mg over 1 hour, STANDARD; less if the kidneys are weak; fluids and creatinine watch. 10 mg/kg is the dose for adults. Oral is absorbed poorly.",
      "options": [
       {
-       "t": "Aciclovir IV 200 mg (10 mg/kg) at least every 8 hours over 1 hour, with fluids; oncology decides on the higher surface-area dose",
+       "t": "Aciclovir IV 400 mg (20 mg/kg) every 8 hours, each over 1 hour, with fluids; call oncology today",
        "ok": true,
        "why": "Only the vein gives enough drug.",
-       "ref": "Chickenpox chapter, drugs; surface-area dose STANDARD"
+       "ref": "Chickenpox chapter, drugs; dose for immunocompromised children STANDARD (US label)"
       },
       {
        "t": "Oral aciclovir at home",
@@ -1104,7 +1104,7 @@
        "why": "It reaches too low a level."
       },
       {
-       "t": "Aciclovir 2 g IV fast",
+       "t": "Aciclovir 4 g IV fast",
        "ok": false,
        "harm": 55,
        "pit": "drug",

@@ -312,13 +312,13 @@
           { t: "Albendazole", ok: false, harm: 20, why: "Albendazole does not treat toxoplasmosis." },
           { t: "Steroids alone", ok: false, harm: 20, why: "The infection needs antimicrobial treatment." }
         ] },
-      { type: "choose", tag: "Marrow", q: "Pyrimethamine arrives (100 mg day 1, then 25–50 mg daily). What goes with it?", sec: "drugs",
-        teach: "Pyrimethamine causes marrow suppression: give leucovorin (folinic acid) 5–25 mg with each dose — not folic acid — and check FBC weekly.",
+      { type: "choose", tag: "Marrow", q: "Pyrimethamine arrives (55 kg: 200 mg once, then 50 mg daily, with sulfadiazine 1 g 6-hourly). What goes with it?", sec: "drugs",
+        teach: "Pyrimethamine causes marrow suppression: give leucovorin (folinic acid) 10–25 mg daily — not folic acid — and check FBC weekly. Brain disease with HIV: 200 mg once, then 50 mg daily under 60 kg (75 mg from 60 kg), at least 6 weeks. 100 mg then 25–50 mg is the dose for the EYE.",
         options: [
           { t: "Leucovorin (folinic acid) with each dose and weekly FBC", ok: true, why: "Folinic acid protects the marrow; folic acid does not.", ref: "CDC 2026" },
           { t: "Folic acid 5 mg daily", ok: false, harm: 20, pit: "folic", why: "Folic acid is the wrong drug for marrow protection." },
           { t: "No blood tests needed", ok: false, harm: 20, why: "Weekly FBC detects marrow suppression." },
-          { t: "Pyrimethamine 1,000 mg on day 1", ok: false, harm: 30, why: "This is ten times the 100 mg loading dose." }
+          { t: "Pyrimethamine 2,000 mg on day 1", ok: false, harm: 30, why: "This is ten times the 200 mg loading dose." }
         ] },
       { type: "choose", tag: "Day 14", q: "Day 14: his weakness and headache are no better, and the lesions are unchanged.", sec: "flows",
         teach: "No improvement by 14 days: brain biopsy / refer — consider primary CNS lymphoma, TB, cryptococcus.",

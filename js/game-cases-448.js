@@ -564,7 +564,7 @@
      "multi": true,
      "q": "What do you order after surgery? Select all.",
      "sec": "manage",
-     "teach": "Full weight-bearing, up on day 1, enoxaparin 40 mg daily (20 mg if creatinine clearance < 30, STANDARD), delirium prevention, food, bone protection: alendronate 70 mg weekly after vitamin D and calcium. CrCl: (140 − 84) × 45 × 0.85 ÷ (72 × 1.6) = 18.6.",
+     "teach": "Full weight-bearing, up on day 1, enoxaparin 40 mg daily (20 mg if creatinine clearance < 30, STANDARD), delirium prevention, food, bone protection: vitamin D and calcium first. CrCl: (140 − 84) × 45 × 0.85 ÷ (72 × 1.6) = 18.6: NO alendronate for her (not under 35); specialist: denosumab, watching calcium closely.",
      "options": [
       {
        "t": "Out of bed on day 1 with full weight on the leg",

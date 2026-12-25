@@ -103,9 +103,9 @@
           { t: "Daily vaginal examinations", ok: false, harm: 15, why: "Digital examinations introduce infection." }
         ] },
       { type: "choose", tag: "Infection", scene: "<p>Two days later: fever 38.6 °C, tender uterus, fetal tachycardia, foul liquor.</p>", q: "What now?", sec: "manage",
-        teach: "PPROM with chorioamnionitis: IV ampicillin 1 g 8-hourly + metronidazole 500 mg 8-hourly until delivery; refer; induce (oxytocin or misoprostol by Bishop score). No steroids or tocolysis with infection.",
+        teach: "PPROM with chorioamnionitis: IV ampicillin 2 g 6-hourly + GENTAMICIN 5 mg/kg once daily (WHO first choice; covers E. coli), + metronidazole 500 mg 8-hourly, above all for caesarean (Bhutan: ampicillin 1 g + metronidazole 8-hourly), until delivery; refer; induce (oxytocin or misoprostol by Bishop score). No steroids or tocolysis with infection.",
         options: [
-          { t: "Chorioamnionitis: IV ampicillin + metronidazole and deliver (induce); no tocolysis", ok: true, why: "Infection is treated by antibiotics and delivery.", ref: "Bhutan Midwifery Standards" },
+          { t: "Chorioamnionitis: IV ampicillin + gentamicin + metronidazole and deliver (induce); no tocolysis", ok: true, why: "Infection is treated by antibiotics and delivery.", ref: "Bhutan Midwifery Standards; gentamicin WHO" },
           { t: "Tocolysis to buy time", ok: false, harm: 25, pit: "tocolysis-pprom", why: "Never give tocolysis with infection." },
           { t: "Oral amoxicillin and wait", ok: false, harm: 20, why: "Needs IV antibiotics and delivery." },
           { t: "Paracetamol only", ok: false, harm: 20, why: "Paracetamol alone misses sepsis." }

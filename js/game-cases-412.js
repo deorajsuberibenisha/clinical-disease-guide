@@ -265,9 +265,9 @@
         { t: "Oxygen sources", tier: 1, tat: 60, a: "<b>Concentrators and cylinders; frequent power cuts.</b>", k: "key", why: "Plan for both sources.", sec: "glance" }
       ] },
       { type: "choose", tag: "Targets", q: "Oxygen targets?", sec: "glance",
-        teach: "Child: oxygen if SpO₂ under 90% or severe distress; nasal prongs 0.5–2 L/min to keep SpO₂ over 90% (IMNCI 2024). Adult acute: SpO₂ ≤88% or hypoxaemia with distress. At altitude normal SpO₂ is lower — interpret with usual value and signs (chapter notes not in source). COPD: controlled oxygen.",
+        teach: "Child: oxygen if SpO₂ under 90% or severe distress; nasal prongs 0.5–2 L/min to keep SpO₂ over 90% (IMNCI 2024). Adult acute: oxygen below 90%, and at once in shock or severe distress; aim for 92–96%. COPD: 88–92%. (≤88% is the limit for oxygen at HOME, not for the acutely ill.) At altitude normal SpO₂ is lower — interpret with usual value and signs (chapter notes not in source). COPD: controlled oxygen.",
         options: [
-          { t: "Children: oxygen below 90% via prongs 0.5–2 L/min to keep above 90%; adults by hypoxaemia and distress; COPD controlled", ok: true, why: "Titrated oxygen avoids under- and over-treatment.", ref: "IMNCI 2024; oxygen-therapy chapter" },
+          { t: "Children: oxygen below 90% via prongs 0.5–2 L/min to keep above 90%; adults below 90% or in severe distress; COPD 88–92%", ok: true, why: "Titrated oxygen avoids under- and over-treatment.", ref: "IMNCI 2024; oxygen-therapy chapter" },
           { t: "Oxygen for everyone who looks breathless", ok: false, harm: 15, pit: "guess", why: "Guessing under- or over-treats." },
           { t: "10 L/min for COPD", ok: false, harm: 20, pit: "guess", why: "High-flow oxygen risks CO₂ narcosis in COPD." },
           { t: "Children's prongs at 10 L/min", ok: false, harm: 15, pit: "guess", why: "Prongs run at 0.5–2 L/min." }

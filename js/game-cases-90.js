@@ -118,9 +118,9 @@
           { t: "Drunk — sleep it off", ok: false, harm: 35, why: "K 1.9 can cause arrhythmia; this needs treatment." }
         ] },
       { type: "choose", tag: "Potassium", q: "He can swallow. 60 kg. Plan?", sec: "manage", heal: 15,
-        teach: "Oral KCl 0.2–0.4 mmol/kg every 30 min (max 200–250/day): 60 × 0.2–0.4 = 12–24 mmol per dose. Avoid glucose/saline drips. IV only if unable to swallow, in mannitol, ≤ 20 mmol/h, ECG. TPP: KCl with close K monitoring.",
+        teach: "Oral KCl 0.2–0.4 mmol/kg every 30 min : 60 × 0.2–0.4 = 12–24 mmol per dose. In THYROTOXIC paralysis the body's potassium is normal: measure before repeating, stop when strength returns, and stay at or under about 90 mmol in 24 h (rebound high potassium). The 200–250/day limit is for the inherited form. Avoid glucose/saline drips. IV only if unable to swallow, in mannitol, ≤ 20 mmol/h, ECG. TPP: KCl with close K monitoring.",
         options: [
-          { t: "Oral KCl 12–24 mmol every 30 min with close K monitoring; no glucose drip", ok: true, why: "0.2–0.4 mmol/kg × 60 kg = 12–24 mmol.", ref: "Periodic paralysis chapter [2]" },
+          { t: "Oral KCl 12–24 mmol, measure K before repeating, stop when strength returns (about 90 mmol/24 h at most); no glucose drip", ok: true, why: "0.2–0.4 mmol/kg × 60 kg = 12–24 mmol.", ref: "Periodic paralysis chapter [2]" },
           { t: "IV KCl in 5% dextrose", ok: false, harm: 35, pit: "glucose", why: "Glucose drives potassium into cells and worsens weakness." },
           { t: "Oral KCl 120–240 mmol per dose", ok: false, harm: 40, pit: "dose-error", why: "Tenfold error: 12–24 mmol per dose." },
           { t: "Normal saline 2 L fast", ok: false, harm: 25, pit: "glucose", why: "The chapter says avoid glucose and saline drips." }
@@ -143,7 +143,7 @@
         ] }
     ],
     debrief: `<ul><li><b>Alert, flaccid, areflexic, K low</b> = periodic paralysis; check thyroid.</li>
-      <li><b>Oral KCl 0.2–0.4 mmol/kg</b> every 30 min (60 kg → 12–24 mmol).</li>
+      <li><b>Oral KCl 0.2–0.4 mmol/kg</b> (60 kg → 12–24 mmol), K before each repeat, at most about 90 mmol/24 h: rebound.</li>
       <li><b>No glucose or saline drips.</b></li>
       <li><b>TPP:</b> propranolol + carbimazole.</li></ul>`
   });

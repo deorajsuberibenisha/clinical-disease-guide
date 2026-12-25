@@ -377,12 +377,12 @@
           { t: "Always assume OI with blue sclerae", ok: false, harm: 15, pit: "brittle-accept", why: "Abuse can coexist with OI and must be assessed." },
           { t: "Labels don't matter", ok: false, harm: 10, why: "They change the child's safety and care." }
         ] },
-      { type: "choose", tag: "Dose", q: "She later has 3 fractures in a year. Oral alendronate is chosen. Dose for 8 kg? (NEML has only 70 mg adult weekly tablets.)", sec: "drugs",
-        teach: "Bisphosphonates raise bone density and cut pain and fractures: alendronate 1 mg/kg (max 20 mg) orally once daily; pamidronate 0.5–3 mg/kg IV daily × 3 days every 4–6 months; zoledronic acid 0.0125–0.025 mg/kg IV every 3–6 months. Using adult 70 mg weekly dosing in a child is wrong.",
+      { type: "choose", tag: "Dose", q: "At 5 years she has 3 fractures in a year. She swallows tablets and can sit upright for half an hour. The specialist chooses oral alendronate. Dose for 16 kg? (NEML has only 70 mg adult weekly tablets.)", sec: "drugs",
+        teach: "Bisphosphonates raise bone density and cut pain and fractures: alendronate 1 mg/kg (max 20 mg) orally once daily; INFANTS can't take it safely (gullet burns): pamidronate by vein, specialist only, about 0.5 mg/kg daily × 3 days under 2 years, about 1 mg/kg later, after vitamin D and calcium; zoledronic acid 0.0125–0.025 mg/kg IV every 3–6 months. Using adult 70 mg weekly dosing in a child is wrong.",
         options: [
-          { t: "8 mg once daily (1 mg/kg), specialist-led", ok: true, why: "1 mg/kg × 8 kg = 8 mg daily, below the 20 mg maximum.", ref: "Merck 2025" },
+          { t: "16 mg once daily (1 mg/kg), specialist-led", ok: true, why: "1 mg/kg × 16 kg = 16 mg daily, below the 20 mg maximum.", ref: "Merck 2025" },
           { t: "70 mg once weekly", ok: false, harm: 25, pit: "adult-alendronate", why: "That is the adult osteoporosis dose." },
-          { t: "80 mg once daily", ok: false, harm: 30, why: "This is a tenfold overdose." },
+          { t: "160 mg once daily", ok: false, harm: 30, why: "This is a tenfold overdose." },
           { t: "No treatment despite frequent fractures", ok: false, harm: 15, why: "Bisphosphonates reduce fractures." }
         ] },
       { type: "choose", tag: "Abuse pattern", q: "A different infant has posterior rib fractures, normal sclerae and no family history.", sec: "scenarios",
@@ -402,7 +402,7 @@
           { t: "Strict immobilisation to avoid fractures", ok: false, harm: 15, why: "Immobility weakens muscle and bone." }
         ] }
     ],
-    debrief: "<ul><li>Infant fracture with blue sclerae and a fracturing parent: investigate OI AND abuse together — skeletal survey (any child <24 months), bone bloods, genetics, joint child-protection review.</li><li>Abuse-specific fractures: metaphyseal, posterior/first rib, scapular, sternal, spinous process — act on these.</li><li>OI type I: COL1A1/2, autosomal dominant; never label without work-up either way.</li><li>Child alendronate is 1 mg/kg daily (max 20 mg) — 8 kg = 8 mg, not the adult 70 mg weekly; or IV pamidronate/zoledronic acid.</li><li>Hearing tests, dental care, physio, rodding, genetic counselling.</li></ul>"
+    debrief: "<ul><li>Infant fracture with blue sclerae and a fracturing parent: investigate OI AND abuse together — skeletal survey (any child <24 months), bone bloods, genetics, joint child-protection review.</li><li>Abuse-specific fractures: metaphyseal, posterior/first rib, scapular, sternal, spinous process — act on these.</li><li>OI type I: COL1A1/2, autosomal dominant; never label without work-up either way.</li><li>Child alendronate is 1 mg/kg daily (max 20 mg) — 16 kg = 16 mg, not the adult 70 mg weekly, and only if she can swallow and sit upright; infants: IV by a specialist.</li><li>Hearing tests, dental care, physio, rodding, genetic counselling.</li></ul>"
   });
 
   /* ===================== 5. Salivary glands: post-operative parotitis — and the lump nobody biopsied properly ===================== */

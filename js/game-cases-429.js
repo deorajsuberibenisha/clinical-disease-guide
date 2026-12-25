@@ -70,7 +70,7 @@
           { t: "Continue to delivery at 40 weeks", ok: false, harm: 5, pit: "prev", why: "Aspirin stops at 36 weeks." }
         ] },
       { type: "choose", tag: "Act", q: "BP 150/96 at 32 weeks in a BHU; another gained 3 kg in a month.", sec: "scenarios",
-        teach: "BP 150/96: refer to hospital within 24 h — same day if symptoms. Rapid weight gain: check BP, urine, oedema (pre-eclampsia), glucose.",
+        teach: "From 140/90 after 20 weeks: urine protein, symptoms, assessment within 24 h. BP 150/96: refer to hospital within 24 h — same day if symptoms. From 160/110: an emergency, treat and refer now. Rapid weight gain: check BP, urine, oedema (pre-eclampsia), glucose.",
         options: [
           { t: "Refer the hypertensive woman within 24 hours (same day if symptoms); check BP, urine, oedema and glucose after the weight gain", ok: true, why: "Both may be pre-eclampsia.", ref: "NICE; antenatal-care chapter" },
           { t: "Recheck BP next month", ok: false, harm: 20, pit: "prev", why: "Pre-eclampsia progresses." },
@@ -81,7 +81,7 @@
     debrief: `<ul><li><b>BP, urine, weight, fundal height, fetal heart, danger signs at every contact</b> (follow the national schedule — WHO 8-contact not read, flagged).</li>
       <li>Date by the first scan; book late arrivals fully.</li>
       <li>Folic acid 0.4–0.8 mg <b>before conception</b> (4–5 mg after NTD); iron.</li>
-      <li><b>Aspirin 150 mg 12–16 → 36 weeks</b> if at risk; BP ≥150/96 → refer within 24 h.</li></ul>`
+      <li><b>Aspirin 150 mg 12–16 → 36 weeks</b> if at risk; BP ≥140/90 → urine and assessment within 24 h; ≥160/110 or symptoms → treat and refer now.</li></ul>`
   });
 
   /* ===================== 2. AUB ===================== */

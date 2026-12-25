@@ -277,12 +277,12 @@
           { t: "Herpes", ok: false, harm: 10, why: "There are no vesicles or ulcers." }
         ] },
       { type: "choose", tag: "Treat", q: "Treatment?", sec: "drugs",
-        teach: "Likely STI (anal-receptive): ceftriaxone 250 mg IM once + doxycycline 100 mg orally twice daily × 7 days; treat partners. Both NEML.",
+        teach: "Likely STI (anal-receptive): ceftriaxone 500 mg IM once + doxycycline 100 mg orally twice daily × 7 days; treat partners. Blood, ulcers or tenesmus with a positive chlamydia test: LGV, so doxycycline for 21 days. Both NEML.",
         options: [
-          { t: "Ceftriaxone 250 mg IM once + doxycycline 100 mg twice daily for 7 days", ok: true, why: "The chapter's empirical regimen.", ref: "Proctitis chapter [1]" },
-          { t: "Ceftriaxone 2,500 mg IM once", ok: false, harm: 25, pit: "dose", why: "This is tenfold the 250 mg dose." },
+          { t: "Ceftriaxone 500 mg IM once + doxycycline 100 mg twice daily for 7 days; 21 days if the chlamydia test is positive, because he bleeds (LGV)", ok: true, why: "The older 250 mg is too little for today's gonorrhoea.", ref: "CDC STI guideline 2021; Proctitis chapter [1]" },
+          { t: "Ceftriaxone 5,000 mg IM once", ok: false, harm: 25, pit: "dose", why: "This is tenfold the 500 mg dose." },
           { t: "Doxycycline alone", ok: false, harm: 20, why: "Gonorrhoea needs ceftriaxone." },
-          { t: "Ceftriaxone 250 mg orally", ok: false, harm: 25, pit: "dose", why: "Ceftriaxone is given IM, not orally." }
+          { t: "Ceftriaxone 500 mg orally", ok: false, harm: 25, pit: "dose", why: "Ceftriaxone is given IM, not orally." }
         ] },
       { type: "choose", tag: "Trace", multi: true, q: "Also — select all.", sec: "manage",
         teach: "Treat sexual partners and offer HIV and syphilis testing as in the STI page.",
@@ -302,7 +302,7 @@
         ] }
     ],
     debrief: `<ul><li><b>Tenesmus + mucus/pus + inflamed mucosa = proctitis</b>, not haemorrhoids.</li>
-      <li>After receptive anal sex: swabs, syphilis, HIV; <b>ceftriaxone 250 mg IM + doxycycline 100 mg bd × 7 d</b>.</li>
+      <li>After receptive anal sex: swabs, syphilis, HIV; <b>ceftriaxone 500 mg IM + doxycycline 100 mg bd × 7 d (21 d if LGV)</b>.</li>
       <li>Treat partners.</li>
       <li>Radiation proctitis: sucralfate enema 2 g bd, steroid enema; C. difficile: oral vancomycin.</li></ul>`
   });
