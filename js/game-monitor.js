@@ -50,6 +50,16 @@
     rstrain(L) { L.I.s = -.4; L.I.q = 0; L.I.er = .1; L.II.q = -.1; L.II.t = .05; L.I.t = .2; L.V1.r = .4; L.V1.t = -.25; L.V2.t = -.3; L.V3.t = -.28; L.V4.t = -.12; L.V6.s = -.35; each(L, ["V1", "V2", "V3"], l => { l.st = 0; }); },
     rvh(L) { L.II.p = .3; L.I.p = .05; L.I.r = .2; L.I.s = -.65; L.II.r = .8; L.II.s = -.2; L.V1.r = 1.1; L.V1.s = -.3; L.V4R.r = .9; L.V2.r = 1.0; L.V2.s = -.9; L.V5.s = -.8; L.V6.r = .6; L.V6.s = -.75; each(L, ["V1", "V2", "V3"], l => { l.t = -.22; l.st = -.03; }); },
     rax(L) { L.I.r = .25; L.I.s = -.55; L.II.p = .18; L.V5.s = -.55; L.V6.s = -.4; },
+    // patterns added for the learning section (26 Dec 2026)
+    hypoca(L) { for (const n of BASE) { L[n].lst = 1; L[n].st *= .3; } },
+    lmain(L) { const a = { I: -.15, II: -.18, V1: .09, V2: -.02, V3: -.15, V4: -.28, V5: -.3, V6: -.24 }; for (const n in a) { L[n].st = a[n]; L[n].t = n === "V1" ? .1 : .14; L[n].flat = 1; } },
+    lat(L) { L.I.st = .16; L.I.t = .34; L.II.st = -.05; L.II.t = .1; L.V5.st = .13; L.V5.t = .45; L.V6.st = .14; L.V6.t = .38; L.V1.st = -.05; },
+    aneur(L) { const a = { V1: [-1.0, .14, .12], V2: [-1.5, .26, .16], V3: [-1.3, .24, .14], V4: [-.8, .14, .08] }; for (const n in a) { const l = L[n]; l.x = [[.42, .42, a[n][0]]]; l.st = a[n][1]; l.t = a[n][2]; } L.V5.r = .6; L.V5.t = .1; },
+    saht(L) { const a = { I: -.25, II: -.4, V2: -.7, V3: -1.0, V4: -1.05, V5: -.9, V6: -.6 }; for (const n in a) { L[n].t = a[n]; L[n].st = -.02; L[n].wt = 1; } },
+    dext(L) { L.I.p = -.08; L.I.q = 0; L.I.r = .08; L.I.s = -.68; L.I.t = -.2; L.II.p = .06; L.II.r = .35; L.II.t = .1; const a = { V1: [.5, -.5], V2: [.35, -.5], V3: [.25, -.45], V4: [.18, -.4], V5: [.12, -.32], V6: [.08, -.25] }; for (const n in a) { L[n].q = 0; L[n].r = a[n][0]; L[n].s = a[n][1]; L[n].t = n === "V1" ? .12 : .08; L[n].st = 0; L[n].p = .03; } },
+    digef(L) { const a = { I: -.1, II: -.12, V4: -.14, V5: -.2, V6: -.18, V3: -.05 }; for (const n in a) { L[n].st = -.03; L[n].t = a[n]; L[n].ta = 1; } },
+    // turns the main direction of the Q to any axis, in degrees (theory page and axis practice)
+    ax(L, deg) { const v = (n, a) => { const m = 1.05 * Math.cos((deg - a) * Math.PI / 180), l = L[n]; l.q = 0; if (m >= 0) { l.r = m + .08; l.s = -.08; } else { l.r = .08; l.s = m - .08; } }; v("I", 0); v("II", 60); },
     low(L) { for (const n of BASE) { const l = L[n], k = n[0] === "V" ? .42 : .34; ["q", "r", "s", "t", "st"].forEach(a => { l[a] *= k; }); l.p *= .6; } },
     alt(L) { MOD.low(L); L.II.r = .46; L.V4.r = .75; L.V5.r = .75; },
     hypok(L) { for (const n of BASE) { L[n].t *= .22; L[n].st = n[0] === "V" && n !== "V1" ? -.06 : -.04; } L.I.u = .05; L.II.u = .13; L.V1.u = .05; L.V2.u = .2; L.V3.u = .22; L.V4.u = .18; L.V5.u = .12; L.V6.u = .08; },
@@ -89,7 +99,7 @@
     const wrMax = o.catq ? 80 : 110, avail = QT - D, len = Math.ceil((QT + 420 + PRE) / DT), out = {};
     for (const n of BASE) {
       const l = L[n], a = new Float32Array(len), q = qrsOf(l, n);
-      let wr = Math.min(wrMax - 6, avail * .42), wl = Math.min(wr * 1.35, Math.max(avail * .45, avail - wr - 55)); if (l.tent) { wr = Math.min(62, avail * .3); wl = wr * 1.05; } if (l.ta) { wl = Math.min(avail - wr * .7, wr * 2); wr *= .7; } if (l.sw) { wr = avail * .5; wl = avail * .5; }
+      let wr = Math.min(wrMax - 6, avail * .42), wl = Math.min(wr * 1.35, Math.max(avail * .45, avail - wr - 55)); if (l.tent) { wr = Math.min(62, avail * .3); wl = wr * 1.05; } if (l.ta) { wl = Math.min(avail - wr * .7, wr * 2); wr *= .7; } if (l.sw) { wr = avail * .5; wl = avail * .5; } if (l.lst) { wr = 82; wl = 105; } if (l.wt) { wr = avail * .4; wl = avail * .45; }
       const tp = QT - wr;
       for (let i = 0; i < len; i++) {
         const t = i * DT - PRE; let v = 0;
@@ -147,11 +157,11 @@
     const wideT = (m, d) => extra([m], d, Math.min(clamp(qtAt(rr) + 40, d + 130, 560), Math.max(d + 120, rr - 20)));
     const gap = s.gap ? s.gap.map(x => x * 1000) : null;   // [start s, length s]: nothing conducts
     let W, W2, step, fib = null, atrial = null;
-    const sinusStep = () => {
+    let sn = 0; const sinusStep = () => {
       let r = rr * (1 + (s.steady ? 0 : .022 * Math.sin(t / 1000 * 1.35)) + (R() - .5) * .01);
       if (s.seq) r = s.seq[n % s.seq.length] * 1000;
       if (gap && t < gap[0] && t + r > gap[0]) { t = gap[0] + gap[1]; } else t += r;
-      if (s.run && n === s.run[0]) { W = W || wideT("ventB", 150); const rw = 60000 / s.run[2]; let x = t - r * .35; for (let i = 0; i < s.run[1]; i++) { beat(x, W, 1, .4); x += rw * (1 + (R() - .5) * .04); } t = x + r * .6; }
+      sn++; if (s.run && (s.rep ? sn % s.rep === 0 : n === s.run[0])) { W = W || wideT("ventB", 150); const rw = 60000 / s.run[2]; let x = t - r * .35; for (let i = 0; i < s.run[1]; i++) { beat(x, W, 1, .4); x += rw * (1 + (R() - .5) * .04); } t = x + r * .6; }
       A.push(t - pr); beat(t, N, has("alt") ? (n % 2 ? .52 : 1) : 1);
       if (s.pvc && n % s.pvc === s.pvc - 1) { W = W || wideT("ventB", 145); const c = t + r * .56; beat(c, W, 1, .35); if (s.pairs) { beat(c + r * .5, W, 1, .3); t = c + r * .5 + r * .45; } else t += r; }   // full compensatory pause
       if (s.pacb && n % s.pacb === s.pacb - 1) { const c = t + 300; A.push(c); t = c + pr; }   // an early P in the T wave that finds the AV node asleep: no QRS, then a pause

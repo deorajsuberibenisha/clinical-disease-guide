@@ -92,5 +92,5 @@
     el.querySelectorAll("[data-p]").forEach(b => b.onclick = async () => { const p = PRE[+b.dataset.p], me = ++job; cancelAnimationFrame(raf); Object.assign(v, { co2: 40, hco3: 24, ph: 7.4, na: 140, cl: 105, alb: 40, type: "Arterial" }, p[5] || {}); ["na", "cl", "alb", "type"].forEach(k => { q(`[data-o=${k}]`).value = v[k]; }); trail = [[7.4, 24]]; say.innerHTML = `<b>1. The disease.</b> ${p[3]}`; await go(p[1], 1700); if (me !== job) return; await new Promise(r => setTimeout(r, 1500)); if (me !== job || !el.isConnected) return; say.innerHTML = `<b>1. The disease.</b> ${p[3]}<br><b>2. The body answers.</b> ${p[4]}`; await go(p[2], 1900); });
     show(); return { stop() { job++; cancelAnimationFrame(raf); } };
   }
-  window.CDG_GAS = { read, slip, tool, slipHtml, bic, pH, baro };
+  window.CDG_GAS = { stepsHtml, read, slip, tool, slipHtml, bic, pH, baro };
 })();

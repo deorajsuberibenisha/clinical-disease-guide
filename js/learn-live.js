@@ -25,7 +25,14 @@
       S.push({ from, base: base - (next.pause || 0), quiet: next.pause || 0, shock: next.shock, M, st: next });
       if (S.length > 4) S.splice(1, S.length - 4); return from;
     }
+    // recording faults for the theory page: the two arm wires exchanged, muscle tremor, mains hum, a moving baseline
+    const SW = { I: ["I", -1], II: ["III", 1], III: ["II", 1], aVR: ["aVL", 1], aVL: ["aVR", 1] };
     function volt(lead, ms) {
+      const w = o.swap && SW[lead]; let v = w ? w[1] * raw(w[0], ms) : raw(lead, ms); const p = lead.charCodeAt(lead.length - 1), x = ms / 1000;
+      if (o.art === "tremor") v += (lead[0] === "V" ? .03 : .1) * Math.sin(x * 2 * Math.PI * 5.2 + p + Math.sin(x * 2.1)) * (.7 + .3 * Math.sin(x * 3.3 + p)); if (o.art === "mains") v += .07 * Math.sin(x * 2 * Math.PI * 50 + p); if (o.art === "wander") v += .32 * Math.sin(x * 2 * Math.PI * .24 + p * .4);
+      return v;
+    }
+    function raw(lead, ms) {
       const g = at(ms), d = ms - g.from;
       if (g.shock && d >= 0 && d < 420) { const k = { I: .8, II: 1, III: .7, aVR: -.9, aVL: .3, aVF: .9 }[lead] || 1; return k * (d < 12 ? d / 12 * 4 : d < 24 ? 4 - (d - 12) / 12 * 6 : -2 * Math.exp(-(d - 24) / 110)); }
       if (g.quiet && d < g.quiet) return .012 * Math.sin(ms / 310) + rough(lead, ms);
@@ -41,8 +48,8 @@
     box.innerHTML = '<div class="lv-scr"><canvas class="lv-bg" aria-hidden="true"></canvas><canvas class="lv-fg" role="img" aria-label="' + (o.label || "Live ECG") + '"></canvas><div class="lv-num" aria-live="off"></div><div class="lv-cal" hidden></div></div>';
     const scr = box.firstChild, bg = scr.children[0], fg = scr.children[1], num = scr.children[2], cal = scr.children[3], b = bg.getContext("2d"), g = fg.getContext("2d");
     let S = story(o, 11), mode = o.mode || "paper", W = 0, H = 0, clock = 9000, last = 0, raf = 0, frozen = still(), vis = true, cells = [], mm = 4, gain = 10, nn = 0, drag = null, off = false;
-    const resp = ms => { const r = S.state(ms).rr || o.rr; if (!r) return 0; const u = (ms / (60000 / r)) % 1, q = u < .4 ? Math.sin(u / .4 * Math.PI / 2) : Math.cos((u - .4) / .6 * Math.PI / 2); return q * q; };
-    const spanOf = (M, lead) => { const r = M.range(lead); return [r[0], r[1]]; };
+    const resp = ms => { const q0 = S.state(ms).rr, r = q0 == null ? o.rr : q0; if (!r) return 0; const u = (ms / (60000 / r)) % 1, q = u < .4 ? Math.sin(u / .4 * Math.PI / 2) : Math.cos((u - .4) / .6 * Math.PI / 2); return q * q; };
+    const spanOf = (M, lead) => { const m = o.swap && { II: "III", III: "II", aVR: "aVL", aVL: "aVR" }[lead], r = M.range(m || lead); return o.swap && lead === "I" ? [-r[1], -r[0]] : [r[0], r[1]]; };
     function layout() {
       W = scr.clientWidth; if (!W) return false; const nar = W < 620; cells = [];
       const M = S.last().M; scr.dataset.mode = mode;
@@ -71,7 +78,7 @@
     }
     const val = (c, ms) => c.l === "pl" ? c.z - S.pleth(ms, resp(ms)) * (c.h - 22) : c.l === "rr" ? c.z - resp(ms) * (c.h - 22) : clamp(c.z - S.volt(c.l, ms) * c.mv, c.y + 1, c.y + c.h - 1);
     function seg(c, a, e) {
-      const span = c.w / c.px, step = c.mon ? 5 : 4; let from = a;
+      const span = c.w / c.px, step = c.mon ? 5 : o.art === "mains" ? 2 : 4; let from = a;
       while (from < e) {
         const o0 = from % span, to = Math.min(e, from + span - o0), x0 = c.x + o0 * c.px, x1 = x0 + (to - from) * c.px, gap = c.strip || c.mon ? 16 : 9;
         g.save(); g.beginPath(); g.rect(c.x, c.y, c.w, c.h); g.clip(); g.clearRect(x0 - .3, c.y, x1 - x0 + gap, c.h); if (x1 + gap > c.x + c.w) g.clearRect(c.x, c.y, x1 + gap - c.x - c.w, c.h);
@@ -82,8 +89,8 @@
     function paint() { if (!layout()) return; g.clearRect(0, 0, W, H); cells.forEach(c => seg(c, Math.max(0, clock - c.w / c.px + 40), clock)); numbers(); }
     function numbers() {
       const s = S.state(clock), r = S.rate(clock), M = S.last().M, hr = s.dead ? 0 : r == null ? "– –" : r;
-      num.innerHTML = mode === "paper" ? `<span>25 mm/s</span><span>${gain} mm/mV</span>${gain === 5 ? "<span>half size</span>" : ""}<span class="r">${r == null ? "Rate cannot be counted" : hr + " a minute"}</span>`
-        : `<b class="h"><i>HR</i>${hr}</b><b class="s"><i>SpO₂</i>${s.sp ? s.sp : "– –"}</b><b class="p"><i>BP</i>${s.bp || "– –"}</b><b class="q"><i>RR</i>${s.rr || "– –"}</b>`;
+      num.innerHTML = mode === "paper" ? `<span>25 mm/s</span><span>${gain} mm/mV</span>${gain === 5 ? "<span>half size</span>" : ""}<span class="r"${o.norate ? " hidden" : ""}>${r == null ? "Rate cannot be counted" : hr + " a minute"}</span>`
+        : `<b class="h"><i>HR</i>${hr}</b><b class="s"><i>SpO₂</i>${s.sp ? s.sp : "– –"}</b><b class="p"><i>BP</i>${s.bp || "– –"}</b><b class="q"><i>RR</i>${s.rr ? Math.round(s.rr) : "– –"}</b>`;
     }
     function frame(t) { raf = 0; if (off) return; if (!fg.isConnected) return stop(); if (frozen || !vis || document.hidden) return; const d = Math.min(70, t - last); last = t; const a = clock; clock += d; if (W) cells.forEach(c => seg(c, a, clock)); if (clock > nn) { numbers(); nn = clock + 800; } raf = requestAnimationFrame(frame); }
     const go = () => { if (!raf && !frozen && vis && !document.hidden && !off) { last = performance.now(); raf = requestAnimationFrame(frame); } };
@@ -92,11 +99,11 @@
     /* calipers: drag on the paper */
     const pt = e => { const r = scr.getBoundingClientRect(); return [clamp(e.clientX - r.left, 0, W), clamp(e.clientY - r.top, 0, H)]; };
     fg.addEventListener("pointerdown", e => { if (mode !== "paper" || (e.pointerType === "touch" && !frozen)) return; drag = pt(e); fg.setPointerCapture(e.pointerId); if (!frozen) api.freeze(true); });
-    fg.addEventListener("pointermove", e => { if (!drag) return; const p = pt(e), x = Math.min(p[0], drag[0]), y = Math.min(p[1], drag[1]), w = Math.abs(p[0] - drag[0]), h = Math.abs(p[1] - drag[1]); if (w < 3 && h < 3) return; const ms = Math.round(w / (mm * 25) * 1000 / 10) * 10, mv = (h / mm / gain).toFixed(1);
-      cal.hidden = false; cal.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; cal.innerHTML = `<span style="${x > W * .6 ? "right:0" : "left:0"};${y < 46 ? "top:calc(100% + 4px)" : "bottom:calc(100% + 4px)"}"><b>${ms} ms</b>${ms >= 200 ? " · " + Math.round(60000 / ms) + " a minute" : ""} · ${mv} mV</span>`; });
+    fg.addEventListener("pointermove", e => { if (!drag) return; const p = pt(e), x = Math.min(p[0], drag[0]), y = Math.min(p[1], drag[1]), w = Math.abs(p[0] - drag[0]), h = Math.abs(p[1] - drag[1]); if (w < 3 && h < 3) return; const ms = Math.round(w / (mm * 25) * 1000 / 10) * 10, mv = (h / mm / gain).toFixed(1); api.last = { ms, mv: +mv, rw: w / (mm * 25) * 1000 }; if (api.onmeasure) api.onmeasure(api.last);
+      cal.hidden = false; cal.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; cal.innerHTML = `<span style="${x > W * .6 ? "right:0" : "left:0"};${y < 46 ? "top:calc(100% + 4px)" : "bottom:calc(100% + 4px)"}"><b>${ms} ms</b>${ms >= 200 && !o.norate ? " · " + Math.round(60000 / ms) + " a minute" : ""} · ${mv} mV</span>`; });
     const end = () => { drag = null; }; fg.addEventListener("pointerup", end); fg.addEventListener("pointercancel", end);
     const api = {
-      stop, paint, get frozen() { return frozen; }, get mode() { return mode; }, get clock() { return clock; },
+      stop, paint, get frozen() { return frozen; }, get mode() { return mode; }, get clock() { return clock; }, get story() { return S; },
       freeze(v) { frozen = v; scr.classList.toggle("frozen", v); if (!v) cal.hidden = true; if (api.onfreeze) api.onfreeze(v); go(); },
       view(m) { mode = m; cal.hidden = true; paint(); },
       change(n) { if (frozen) api.freeze(false); const t = S.change(n, clock); nn = 0; if (mode !== "paper") setTimeout(() => !off && numbers(), Math.max(0, t - clock) + 60); return t - clock; },
