@@ -17,7 +17,7 @@
     "ed-52-diabetic-atenolol-gtn-chestpain": { it: { 2: [{ s: S("qold") }] } }, "periop-colectomy-rcri3-day1": { m: S("qold"), v: "aVF" }, "three-months-after-the-tablet-62m": { m: S("qold"), v: "aVF" },
     "myocarditis-after-flu": { m: S("diffuse"), v: "V5" }, "since-the-second-pressure-tablet-54m": { m: S("peri"), v: "V5" },
     // atrial fibrillation
-    "thyroid-storm-postpartum": { m: AF, at: { 11: S("low") } }, "caa-lobar-bleed-aspirin-tingling": { m: AF }, "stroke-af": { m: AF }, "dental-valve-warfarin-stent": { m: AF }, "hf-third-admission-diclofenac": { m: AF },
+    "thyroid-storm-postpartum": { m: AF, at: { 11: S("low") } }, "caa-lobar-bleed-aspirin-tingling": { m: AF }, "stroke-af": { m: AF }, "three-on-blood-thinners-one-list-69m": { m: AF }, "dental-valve-warfarin-stent": { m: AF }, "hf-third-admission-diclofenac": { m: AF },
     "rhd-ms-af-apixaban-26w-pregnant": { m: AF }, "epistaxis-warfarin-posterior-foley-asleep-hypoxia": { m: AF }, "cold-white-leg-69f": { m: AF }, "sma-embolus-af": { m: AF }, "after-the-tooth-34f": { m: AF }, "day-six-heart-races-66m": { m: AF },
     "stone-pain-without-a-stone-66m": { m: AF }, "rhd-ms-pregnant-gelephu": { m: AF }, "thinner-with-his-heart-tablet-68m": { m: AF }, "liver-values-of-seven-thousand-56f": { m: AF }, "the-tablet-for-a-number-79f": { m: AF },
     "the-lump-that-steals-the-beat-72f": { m: AF }, "a-liver-that-beats-61f": { m: AF }, "warfarin-metronidazole-inr": { m: AF }, "crao-cherry-red-morning": { m: AF }, "af-mitral": { m: AF }, "headache-valve-tablets-61f": { m: AF }, "dic-sepsis-warfarin-ooze": { m: AF },
