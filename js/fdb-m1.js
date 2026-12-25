@@ -156,7 +156,7 @@ FDB_M("mebendazole", {
   pk: ["Poorly absorbed; acts in the gut [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Roundworm (Ascaris) and whipworm (Trichuris) [FDA]."], paed: ["1 year and older [FDA]."] },
   adult: [["Roundworm, whipworm", "500 mg chewable tablet once, chewed completely [FDA]."], ["Other regimen", "100 mg twice daily for 3 days (100 mg tablets) [UNVERIFIED-KNOWLEDGE]."]],
-  paed: { tiers: ["1 year and older: 500 mg once; for those who cannot chew, soften the tablet in 2–3 mL water on a spoon [FDA]."], transition: "Same dose.", calcNote: "Fixed dose." },
+  paed: { tiers: ["1 year and older: 500 mg once; for those who cannot chew, soften the tablet in 2–3 mL water on a spoon [FDA].", "Pinworm: 100 mg once, repeat after 2 weeks (Harriet Lane)", "Roundworm, hookworm, whipworm: 100 mg twice daily for 3 days, or 500 mg once; repeat in 3–4 weeks if not cured (Harriet Lane)", "Under 2 years: limited experience — use only if benefit is clear (Harriet Lane)"], transition: "Same dose.", calcNote: "Fixed dose." },
   adj: { renal: NEP, hepatic: NEP, pregnancy: "Avoid in the first trimester [UNVERIFIED-KNOWLEDGE].", other: "Metronidazole with mebendazole: SJS/TEN reported — avoid [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "High or prolonged doses: alopecia, raised transaminases, hepatitis, agranulocytosis, neutropenia [FDA].", animal: LD, manage: "Supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity to mebendazole or excipients [FDA]."],
@@ -164,10 +164,10 @@ FDB_M("mebendazole", {
   monitor: ["Blood counts and liver tests with prolonged high doses [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,
   calc: [],
-  sources: [["FDA", "Vermox Chewable (mebendazole) 500 mg — FDA label (DailyMed)", M1_DM("a720c424-517a-461b-8e13-6c37caf8aa3f")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Vermox Chewable (mebendazole) 500 mg — FDA label (DailyMed)", M1_DM("a720c424-517a-461b-8e13-6c37caf8aa3f")], NEML_SRC],
   dose: { tagline: "Single 500 mg chewable dose for roundworm and whipworm.",
     adult: [{ ind: "Roundworm, whipworm", text: "500 mg chewed once." }],
-    child: [{ ind: "1 year and older", text: "500 mg chewed once (or softened in water)." }] }
+    child: [{ ind: "1 year and older", text: "500 mg chewed once (or softened in water)." }, { ind: "Pinworm", text: "100 mg once; repeat after 2 weeks (Harriet Lane)." }, { ind: "Roundworm / hookworm / whipworm", text: "100 mg twice daily for 3 days, or 500 mg once (Harriet Lane)." }] }
 });
 
 FDB_M("mecamylamine", {

@@ -74,7 +74,7 @@ FDB_M("clobazam", {
   pk: ["Steady state takes 5 days (clobazam) and 9 days (active metabolite) — titrate no faster than weekly [FDA].", "Alcohol raises levels by about 50% [FDA]."],
   ind: { adult: ["Adjunctive treatment of seizures in Lennox-Gastaut syndrome [FDA]."], paed: ["2 years and over [FDA]."] },
   adult: [["30 kg or less", "5 mg daily, then 10 mg from day 7, 20 mg from day 14 [FDA]."], ["Over 30 kg", "10 mg daily, then 20 mg from day 7, 40 mg from day 14 [FDA]."], ["Doses above 5 mg/day", "Give in 2 divided doses [FDA]."]],
-  paed: { tiers: ["Same weight bands from 2 years [FDA]."], transition: "Same bands [FDA].", calcNote: "Starting dose by weight band." },
+  paed: { tiers: ["Same weight bands from 2 years [FDA].", "Under 2 years (limited data): start 0.5–1 mg/kg/day in 2 doses, maximum 5 mg/day at the start (Harriet Lane)"], transition: "Same bands [FDA].", calcNote: "Starting dose by weight band." },
   adj: { renal: "Not established in primary source. [NEP]", hepatic: "Mild–moderate: start 5 mg/day and titrate to half the usual target; severe: no data [FDA].", preg: "Neonatal sedation and withdrawal [FDA].", other: "Elderly and CYP2C19 poor metabolisers: lower starting dose and slower titration [FDA]. Taper to stop [FDA]." },
   tox: { human: "Drowsiness to coma, ataxia, hypotonia, respiratory depression [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Supportive; flumazenil may precipitate seizures [NEP]." },
   contra: ["Hypersensitivity to clobazam or ingredients [FDA]."],
@@ -85,7 +85,7 @@ FDB_M("clobazam", {
     { drug: "clobazam", indication_id: "s", label: "30 kg or less — start 5 mg daily (max 20 mg/day)", route: "PO", population: { min_age_months: 24, max_age_months: null, min_weight_kg: null, max_weight_kg: 30.0001 }, basis: "fixed", dose: { value: 5, unit: "mg", per: "dose" }, interval_h: 24, divided_doses: 1, caps: { max_daily: 20, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "tab", strength: 5, unit: "mg/tab" }], rounding: "Whole tablets", renal: [], flags: ["Day 7: 10 mg/day; day 14: 20 mg/day, in 2 doses"], sources: ["FDA"] },
     { drug: "clobazam", indication_id: "l", label: "Over 30 kg — start 5 mg twice daily (max 40 mg/day)", route: "PO", population: { min_age_months: 24, max_age_months: null, min_weight_kg: 30.0001, max_weight_kg: null }, basis: "fixed", dose: { value: 5, unit: "mg", per: "dose" }, interval_h: 12, divided_doses: 2, caps: { max_daily: 40, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "tab", strength: 5, unit: "mg/tab" }], rounding: "Whole tablets", renal: [], flags: ["Day 7: 20 mg/day; day 14: 40 mg/day, in 2 doses"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "ONFI (clobazam) tablets and oral suspension — Lundbeck, label effective 2026-10-16", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de03bd69-2dca-459c-93b4-541fd3e9571c"], ["BT-NEML", "Bhutan National Essential Medicines List 2025", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "ONFI (clobazam) tablets and oral suspension — Lundbeck, label effective 2026-10-16", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de03bd69-2dca-459c-93b4-541fd3e9571c"], ["BT-NEML", "Bhutan National Essential Medicines List 2025", ""]],
   dose: { tagline: "Benzodiazepine antiseizure add-on for Lennox-Gastaut; titrate weekly.",
     boxedTitle: "Risks from concomitant use with opioids; abuse, misuse, and addiction; and dependence and withdrawal reactions",
     boxed: "Concomitant use of benzodiazepines and opioids may result in profound sedation, respiratory depression, coma, and death. Reserve concomitant prescribing of these drugs for patients for whom alternative treatment options are inadequate. Limit dosages and durations to the minimum required. Follow patients for signs and symptoms of respiratory depression and sedation. The use of benzodiazepines, including ONFI, exposes users to risks of abuse, misuse, and addiction, which can lead to overdose or death. Abuse and misuse of benzodiazepines commonly involve concomitant use of other medications, alcohol, and/or illicit substances, which is associated with an increased frequency of serious adverse outcomes. Before prescribing ONFI and throughout treatment, assess each patient’s risk for abuse, misuse, and addiction. The continued use of benzodiazepines, including ONFI, may lead to clinically significant physical dependence. The risks of dependence and withdrawal increase with longer treatment duration and higher daily dose. Abrupt discontinuation or rapid dosage reduction of ONFI after continued use may precipitate acute withdrawal reactions, which can be life-threatening. To reduce the risk of withdrawal reactions, use a gradual taper to discontinue ONFI or reduce the dosage.",
@@ -93,7 +93,7 @@ FDB_M("clobazam", {
       { ind: "LGS, over 30 kg", text: "10 mg/day (5 mg twice daily) → 20 mg/day at day 7 → 40 mg/day at day 14.", calc: ["l"] },
       { ind: "LGS, 30 kg or less", text: "5 mg/day → 10 mg/day at day 7 → 20 mg/day at day 14.", calc: ["s"] }
     ],
-    child: [{ ind: "2 years and over", text: "Same weight-band schedule.", calc: ["s", "l"] }] }
+    child: [{ ind: "2 years and over", text: "Same weight-band schedule.", calc: ["s", "l"] }, { ind: "Under 2 years (limited data)", text: "Start 0.5–1 mg/kg/day in 2 doses; initial maximum 5 mg/day (Harriet Lane)." }] }
 });
 
 /* ---------- CLOBETASOL (FDA clobetasol propionate 0.05% ointment ANDA211295; BYQLOVI eye suspension NDA218158; original TEMOVATE) ---------- */
@@ -1052,7 +1052,7 @@ FDB_M("cyanocobalamin", {
   pk: ["IV route wastes most of the dose in urine — avoid IV [FDA]."],
   ind: { adult: ["B12 deficiency from malabsorption: pernicious anaemia, GI disease or surgery, fish tapeworm, pancreatic/bowel malignancy, folate deficiency [FDA]."], paed: ["Children [NEP]."] },
   adult: [["Pernicious anaemia", "100 micrograms IM or deep SC daily for 6–7 days; if responding, alternate days for 7 doses, then every 3–4 days for 2–3 weeks; then 100 micrograms monthly for life [FDA]."], ["Normal absorption", "Oral replacement usually adequate; injection course as above if not [FDA]."]],
-  paed: { tiers: ["Not established in primary source. [NEP]"], transition: "Adults [FDA].", calcNote: "Fixed doses — no calculator." },
+  paed: { tiers: ["Vitamin B12 deficiency (IM or deep SC): 100 micrograms daily for 10–15 days, then 100 micrograms once or twice weekly; maintenance at least 60 micrograms a month (Harriet Lane)"], transition: "Adults [FDA].", calcNote: "Fixed doses — no calculator." },
   adj: { renal: "Not applicable. [NEP]", hepatic: "Not applicable. [NEP]", preg: "Safe at replacement doses [NEP].", other: "Give folic acid as needed [FDA]. Check potassium in the first days of severe megaloblastic anaemia (hypokalaemia) [NEP]. Do not give folic acid alone in B12 deficiency (neurological damage) [NEP]." },
   tox: { human: "Not established in primary source. [NEP]", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Not established in primary source. [NEP]" },
   contra: ["Sensitivity to cobalt or vitamin B12 [FDA]."],
@@ -1060,10 +1060,10 @@ FDB_M("cyanocobalamin", {
   monitor: ["Reticulocytes, haemoglobin, potassium; B12 levels [NEP]."],
   local: { neml: "Cyanocobalamin is in multivitamin B-complex products only [BT-NEML].", strengths: "—", stg: "Not mentioned in Bhutan STG 2024 [BT-STG]." },
   calc: [],
-  sources: [["FDA", "Cyanocobalamin injection USP (ANDA080515), label effective 2026-11-09", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=409ef9c7-bc19-4d23-8e32-cd5bc8dacc50"], ["BT-NEML", "Bhutan National Essential Medicines List 2025", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Cyanocobalamin injection USP (ANDA080515), label effective 2026-11-09", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=409ef9c7-bc19-4d23-8e32-cd5bc8dacc50"], ["BT-NEML", "Bhutan National Essential Medicines List 2025", ""]],
   dose: { tagline: "Vitamin B12 injection for pernicious anaemia and malabsorption — lifelong monthly.",
     adult: [{ ind: "Pernicious anaemia", text: "100 micrograms IM daily × 6–7 days, then alternate days × 7, then every 3–4 days × 2–3 weeks, then 100 micrograms monthly for life." }],
-    child: [{ ind: "Children", text: "Not established in the label." }] }
+    child: [{ ind: "B12 deficiency (IM/SC)", text: "100 micrograms daily for 10–15 days, then once or twice weekly; maintenance at least 60 micrograms/month (Harriet Lane)." }] }
 });
 
 /* ---------- CYCLOBENZAPRINE (FDA cyclobenzaprine tablets, ANDA072854, eff. 2026-10-15; original FLEXERIL) ---------- */

@@ -25,7 +25,7 @@ FDB_M("thiamine", {
   pk: ["Excess is excreted in urine; doses above about 30 mg three times a day are not used effectively [FDA]."],
   ind: { adult: ["Thiamine deficiency and beriberi (dry or wet) [FDA].", "Wernicke's encephalopathy; before or with IV dextrose in people with marginal thiamine status [FDA].", "Alcohol-related presentations (Bhutan STG) [BT-STG]."], paed: ["Infantile beriberi [FDA]."] },
   adult: [["Bhutan STG (alcohol-related)", "100 mg IV stat (if available), then 75 mg orally two or three times a day for up to three months [BT-STG]."], ["Wernicke-Korsakoff (label)", "100 mg IV initially, then 50–100 mg IM daily until eating a balanced diet [FDA]."], ["Beriberi (label)", "10–20 mg IM three times daily for up to 2 weeks, then oral multivitamin with 5–10 mg thiamine daily for a month [FDA]."], ["Wet beriberi with heart failure", "Emergency — give slowly IV [FDA]."], ["Neuritis of pregnancy with severe vomiting", "5–10 mg IM daily [FDA]."], ["With IV dextrose", "Give thiamine first in people at risk of deficiency [FDA]."]],
-  paed: { tiers: ["Infantile beriberi: mild may respond to oral therapy; with collapse, 25 mg may be given cautiously IV [FDA]."], transition: "Adult doses for adults.", calcNote: "Fixed doses." },
+  paed: { tiers: ["Infantile beriberi: mild may respond to oral therapy; with collapse, 25 mg may be given cautiously IV [FDA].", "Beriberi: 10–25 mg IM/IV daily if critically ill, or 10–50 mg by mouth daily for 2 weeks; then 5–10 mg daily for 1 month (Harriet Lane)"], transition: "Adult doses for adults.", calcNote: "Fixed doses." },
   adj: { renal: "Injection contains aluminium — caution with prolonged use in kidney impairment [FDA].", hepatic: NEP, pregnancy: "Used for neuritis of pregnancy [FDA].", other: "Skin test (1/100 of the dose intradermally, watch 30 min) if prior reaction or drug allergy is suspected [FDA]." },
   tox: { human: "Parenteral doses of 100–500 mg singly have been given without toxic effects [FDA].", animal: LD, manage: "Supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["History of sensitivity to thiamine or any ingredient [FDA]."],
@@ -36,12 +36,12 @@ FDB_M("thiamine", {
     C("thiamine", "iv", "Wernicke / alcohol-related — 100 mg IV stat", "IV", ADULT, "fixed", 100, null, { formulations: [{ form: "inj", strength: 100, unit: "mg/mL" }], rounding: "1 mL", sources: ["BT-STG", "FDA"], flags: ["Give before or with IV dextrose", "Label: then 50–100 mg IM daily"] }),
     C("thiamine", "po", "After IV dose — 75 mg orally (two or three times a day, up to 3 months)", "PO", ADULT, "fixed", 75, 8, { formulations: [{ form: "tablet", strength: 75, unit: "mg", whole: true }], rounding: "1 tablet", sources: ["BT-STG"], flags: ["Two or three times a day (every 8–12 h)"] })
   ],
-  sources: [["FDA", "Thiamine hydrochloride injection (ANDA080571) — FDA label (DailyMed)", N10_DM("06446e9a-0e85-0623-e063-6294a90ac403")], STG_SRC, NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Thiamine hydrochloride injection (ANDA080571) — FDA label (DailyMed)", N10_DM("06446e9a-0e85-0623-e063-6294a90ac403")], STG_SRC, NEML_SRC],
   dose: { tagline: "Vitamin B1 — 100 mg IV stat for Wernicke/alcohol-related illness (before dextrose), then 75 mg oral 2–3 times daily.",
     cautionTitle: "Use with care",
     caution: "Serious hypersensitivity and anaphylaxis can occur, especially after repeated injections; deaths have followed IV or IM use. Give IV doses slowly and have resuscitation ready [FDA].",
     adult: [{ ind: "Wernicke / alcohol-related (Bhutan STG)", text: "100 mg IV stat, then 75 mg orally 2–3 times daily up to 3 months.", calc: ["iv", "po"] }, { ind: "Beriberi (label)", text: "10–20 mg IM three times daily up to 2 weeks." }],
-    child: [{ ind: "Infantile beriberi with collapse", text: "25 mg cautiously IV (label)." }] }
+    child: [{ ind: "Infantile beriberi with collapse", text: "25 mg cautiously IV (label)." }, { ind: "Beriberi", text: "10–25 mg IM/IV daily (critically ill) or 10–50 mg oral daily for 2 weeks, then 5–10 mg daily for 1 month (Harriet Lane)." }] }
 });
 
 FDB_M("tetanus-immunoglobulin", {

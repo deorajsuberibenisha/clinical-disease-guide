@@ -13,7 +13,7 @@ FDB_M("baclofen", {
   pk: ["Excreted mainly unchanged by the kidneys [FDA].", "Half-life about 5 h (oral solution) [FDA].", "Adds to the sedation of alcohol and other CNS depressants [FDA]."],
   ind: { adult: ["Spasticity from multiple sclerosis — flexor spasms, pain, clonus, rigidity [FDA].", "May help spasticity from spinal cord injury or disease [FDA].", "Not for muscle spasm from rheumatic disorders [FDA]."], paed: ["Safety and effectiveness below 12 years not established [FDA]."] },
   adult: [["Spasticity — titration", "5 mg three times daily for 3 days, then 10 mg, 15 mg, 20 mg three times daily, each for 3 days. Usual effective dose 40–80 mg/day. Maximum 80 mg/day (20 mg four times daily) [FDA]."], ["Stopping", "Reduce slowly — never stop abruptly [FDA]."]],
-  paed: { tiers: ["12 years and over: adult titration [FDA].", "Under 12 years: not established in the label [FDA]."], transition: "Adult dosing from 12 years [FDA].", calcNote: "Fixed titration doses; maximum 80 mg/day." },
+  paed: { tiers: ["12 years and over: adult titration [FDA].", "Child: start at bedtime — under 20 kg 2.5 mg; 20–50 kg 5 mg; over 50 kg 10 mg; increase by the same step as needed. Maximum: 2–7 years 60 mg/day; 8–16 years 80 mg/day; over 16 years 120 mg/day (Harriet Lane)"], transition: "Adult dosing from 12 years [FDA].", calcNote: "Fixed titration doses; maximum 80 mg/day." },
   adj: { renal: "Excreted unchanged by the kidneys — use with caution; dose reduction may be needed [FDA].", hepatic: "Not established in primary source. [NEP]", preg: "Animal data suggest possible fetal harm; taper and stop before delivery to avoid neonatal withdrawal [FDA].", other: "Stroke patients tolerate it poorly and benefit little. May worsen psychosis, confusion, autonomic dysreflexia and epilepsy [FDA]." },
   tox: { human: "Overdose: drowsiness, dizziness, accommodation disorders, respiratory depression, seizures, hypotonia, coma [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Gastric decontamination, airway and breathing support [FDA]." },
   contra: ["Hypersensitivity to baclofen [FDA]."],
@@ -24,7 +24,7 @@ FDB_M("baclofen", {
     { drug: "baclofen", indication_id: "start", label: "Start — 5 mg three times daily (days 1–3)", route: "PO", population: { min_age_months: 144, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 5, unit: "mg", per: "dose" }, interval_h: 8, divided_doses: 3, caps: { max_single: 20, max_daily: 80, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "tab", strength: 10, unit: "mg/tab" }, { form: "soln", strength: 10, unit: "mg/5mL" }], rounding: "Half tablets", renal: [], renal_note: "Excreted unchanged by the kidneys — use with caution; dose reduction may be needed.", flags: [], sources: ["FDA"] },
     { drug: "baclofen", indication_id: "max", label: "Maximum — 20 mg four times daily (80 mg/day)", route: "PO", population: { min_age_months: 144, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 20, unit: "mg", per: "dose" }, interval_h: 6, divided_doses: 4, caps: { max_single: 20, max_daily: 80, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "tab", strength: 10, unit: "mg/tab" }, { form: "soln", strength: 10, unit: "mg/5mL" }], rounding: "Whole tablets", renal: [], renal_note: "Excreted unchanged by the kidneys — use with caution; dose reduction may be needed.", flags: [], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Baclofen tablets USP — Medcore (ANDA214099), label effective 2026-04-01", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13eca70c-3cc8-4317-83cf-ade3327e48c0"], ["FDA", "Baclofen oral solution 10 mg/5 mL — Acella (NDA208193), label effective 2026-10-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=231ef477-822c-46fe-9bf3-d55cdf9bd4c2"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Baclofen tablets USP — Medcore (ANDA214099), label effective 2026-04-01", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13eca70c-3cc8-4317-83cf-ade3327e48c0"], ["FDA", "Baclofen oral solution 10 mg/5 mL — Acella (NDA208193), label effective 2026-10-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=231ef477-822c-46fe-9bf3-d55cdf9bd4c2"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""]],
   dose: { tagline: "Oral muscle relaxant for spasticity from multiple sclerosis or spinal cord disease.",
     cautionTitle: "Never stop suddenly",
     caution: "Abrupt discontinuation of baclofen has resulted in serious adverse reactions including death; therefore, reduce the dosage slowly when baclofen is discontinued. (FDA label, Warnings 5.1)",
@@ -32,10 +32,7 @@ FDB_M("baclofen", {
       { ind: "Spasticity — build up every 3 days", text: "5 mg three times daily → 10 mg → 15 mg → 20 mg three times daily, each step for 3 days. Usual 40–80 mg a day. Maximum 80 mg a day (20 mg four times daily).", calc: ["start", "max"] },
       { ind: "Kidney impairment", text: "Use with caution; a lower dose may be needed." }
     ],
-    child: [
-      { ind: "12 years and over", text: "Adult titration.", calc: ["start"] },
-      { ind: "Under 12 years", text: "Not established in the FDA label." }
-    ] }
+    child: [{ ind: "12 years and over", text: "Adult titration.", calc: ["start"] }, { ind: "Spasticity, child (Harriet Lane)", text: "Start at bedtime: under 20 kg 2.5 mg; 20–50 kg 5 mg; over 50 kg 10 mg; step up as needed. Max 60 mg/day (2–7 y), 80 mg/day (8–16 y)." }] }
 });
 
 /* ---------- BALOXAVIR MARBOXIL (FDA XOFLUZA, NDA210854, eff. 2026-04-24) ---------- */

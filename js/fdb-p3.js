@@ -95,7 +95,7 @@ FDB_M("propylthiouracil", {
   pk: ["Short half-life — three times daily [FDA] [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Graves' disease or toxic multinodular goitre in patients intolerant of methimazole and not candidates for surgery/radioiodine [FDA].", "Before surgery or radioiodine in methimazole-intolerant patients [FDA]."], paed: ["Generally not recommended except when alternatives are unsuitable [FDA]."] },
   adult: [["Start", "300 mg/day in 3 doses about 8 hours apart; severe disease or large goitre 400 mg/day; occasionally 600–900 mg/day [FDA]."], ["Maintenance", "100–150 mg/day [FDA]."], ["First trimester", "Preferred over methimazole in the first trimester (methimazole embryopathy); switch afterwards [FDA] [UNVERIFIED-KNOWLEDGE]."], ["Thyroid storm", "Used for its T4→T3 blocking effect [UNVERIFIED-KNOWLEDGE]."]],
-  paed: { tiers: ["6 years and over (only if no alternative): start 50 mg daily, titrate carefully by TSH and free T4 [FDA]."], transition: "Adult dosing.", calcNote: "Adult starting dose." },
+  paed: { tiers: ["6 years and over (only if no alternative): start 50 mg daily, titrate carefully by TSH and free T4 [FDA].", "Newborn: 5–10 mg/kg/day in 3 doses (Harriet Lane)", "Child: start 5–7 mg/kg/day in 3 doses (or 6–10 years 50–150 mg/day; over 10 years 150–300 mg/day); lower the dose once euthyroid (Harriet Lane)"], transition: "Adult dosing.", calcNote: "Adult starting dose." },
   adj: { renal: NEP, hepatic: "Severe liver injury risk — avoid in liver disease [FDA].", pregnancy: "First trimester preferred agent; methimazole later [FDA] [UNVERIFIED-KNOWLEDGE].", other: "Warfarin effect may increase [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Nausea, vomiting, epigastric pain, headache, fever, arthralgia, rash, pancytopenia [FDA] [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity [FDA]."],
@@ -103,12 +103,12 @@ FDB_M("propylthiouracil", {
   monitor: ["Liver tests and symptoms of liver injury; blood count if fever or sore throat; TSH and free T4 [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,
   calc: [C("propylthiouracil", "start", "Hyperthyroidism — start 100 mg every 8 hours (300 mg/day)", "PO", ADULT, "fixed", 100, 8, { formulations: [{ form: "tablet", strength: 50, unit: "mg", whole: true }], rounding: "whole tablets", flags: ["Severe: 400 mg/day", "Maintenance 100–150 mg/day"] })],
-  sources: [["FDA", "Propylthiouracil tablets — FDA label (DailyMed)", P3_DM("d819e532-09ac-434a-84a6-636c4204c7aa")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Propylthiouracil tablets — FDA label (DailyMed)", P3_DM("d819e532-09ac-434a-84a6-636c4204c7aa")], NEML_SRC],
   dose: { tagline: "Antithyroid drug — 300 mg/day in three doses; second line (except first trimester) because of liver failure risk.",
     boxedTitle: "Severe liver injury and acute liver failure",
     boxed: "Severe liver injury and acute liver failure, in some cases fatal, have been reported in patients treated with propylthiouracil. These reports of hepatic reactions include cases requiring liver transplantation in adult and pediatric patients. Propylthiouracil should be reserved for patients who cannot tolerate methimazole and in whom radioactive iodine therapy or surgery are not appropriate treatments for the management of hyperthyroidism. Propylthiouracil may be the treatment of choice when an antithyroid drug is indicated during or just prior to the first trimester of pregnancy [FDA].",
     adult: [{ ind: "Hyperthyroidism", text: "100 mg every 8 h (300 mg/day); maintenance 100–150 mg/day.", calc: ["start"] }],
-    child: [{ ind: "6 years+ (only if no alternative)", text: "50 mg daily, titrated carefully." }] }
+    child: [{ ind: "6 years+ (only if no alternative)", text: "50 mg daily, titrated carefully." }, { ind: "Hyperthyroidism, by weight (Harriet Lane)", text: "Newborn 5–10 mg/kg/day; child 5–7 mg/kg/day — in 3 doses. Liver injury risk: methimazole preferred." }] }
 });
 
 FDB_M("protein-c", {

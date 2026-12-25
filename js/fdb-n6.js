@@ -312,7 +312,7 @@ FDB_M("colecalciferol", {
   pk: ["Fat-soluble; long half-life [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Osteoporosis (with calcium); hypoparathyroidism; vitamin D-resistant rickets; familial hypophosphataemia (Bhutan NEMF) [BT-NEML]."], paed: ["Rickets [BT-NEML] [UNVERIFIED-KNOWLEDGE]."] },
   adult: [["Osteoporosis (over 50 years)", "800–1,000 IU daily with calcium [BT-NEML]."], ["Hypoparathyroidism", "50,000–200,000 IU daily with calcium (Bhutan NEMF) [BT-NEML]."], ["Familial hypophosphataemia", "10,000–60,000 IU daily with phosphate [BT-NEML]."]],
-  paed: { tiers: ["Vitamin D-resistant rickets: 12,000–500,000 IU daily (Bhutan NEMF, specialist) [BT-NEML].", "Nutritional rickets: see the rickets page [UNVERIFIED-KNOWLEDGE]."], transition: "Adult doses.", calcNote: "No calculator." },
+  paed: { tiers: ["Vitamin D-resistant rickets: 12,000–500,000 IU daily (Bhutan NEMF, specialist) [BT-NEML].", "Nutritional rickets: see the rickets page [UNVERIFIED-KNOWLEDGE].", "Prevention: preterm 200–400 IU/day; infants 400 IU/day; 1 year and over 400–600 IU/day (Harriet Lane)", "Deficiency (25-OH vitamin D under 12 ng/mL): under 1 year 2000–4000 IU daily; 1 year and over 5000–6000 IU daily or 50,000 IU once weekly. Insufficiency (12–20 ng/mL): under 1 year 1000 IU daily; 1 year and over 2000 IU daily (Harriet Lane)"], transition: "Adult doses.", calcNote: "No calculator." },
   adj: { renal: "Avoid in severe kidney impairment (needs active vitamin D) [BT-NEML].", hepatic: N6_NEP, pregnancy: N6_NEP, other: "Check calcium twice weekly during titration; stop if hypercalcaemic [BT-NEML]." },
   tox: { human: "Hypercalcaemia: nausea, constipation, polyuria, kidney stones [BT-NEML] [UNVERIFIED-KNOWLEDGE].", animal: N6_LD, manage: "Stop; fluids; treat hypercalcaemia [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypercalcaemia, hypervitaminosis D, hypercalciuria, severe kidney impairment, nephrolithiasis (Bhutan NEMF) [BT-NEML]."],
@@ -320,10 +320,10 @@ FDB_M("colecalciferol", {
   monitor: ["Serum calcium during high-dose treatment [BT-NEML]."],
   local: { neml: "On the Bhutan NEML 2025: vitamin D3 60,000 IU; with calcium carbonate [BT-NEML].", strengths: "60,000 IU; 250 IU.", stg: N6_NEP },
   calc: [],
-  sources: [N6_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], N6_BT],
   dose: { tagline: "Vitamin D3 — 800–1,000 IU daily with calcium for bone health.",
     adult: [{ ind: "Osteoporosis", text: "800–1,000 IU daily with calcium.", bt: "Bhutan NEML: 60,000 IU powder." }],
-    child: [{ ind: "Rickets", text: "See the rickets page; specialist doses for resistant rickets." }] }
+    child: [{ ind: "Rickets", text: "See the rickets page; specialist doses for resistant rickets." }, { ind: "Prevention", text: "Preterm 200–400 IU/day; infants 400 IU/day; 1 year+ 400–600 IU/day (Harriet Lane)." }, { ind: "Vitamin D deficiency", text: "Under 1 year 2000–4000 IU daily; 1 year+ 5000–6000 IU daily or 50,000 IU weekly; then recheck level (Harriet Lane)." }] }
 });
 
 FDB_M("streptokinase", {

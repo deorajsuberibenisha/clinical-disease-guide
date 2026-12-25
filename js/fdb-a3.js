@@ -198,7 +198,7 @@ FDB_M("amitriptyline", {
   pk: ["CYP2D6 poor metabolisers have higher levels; topiramate can raise levels markedly [FDA].", "Never with MAO inhibitors (allow 14 days); allow at least 5 weeks after fluoxetine [FDA]."],
   ind: { adult: ["Symptoms of depression [FDA]."], paed: ["Not established in primary source for children under 12. [NEP]"] },
   adult: [["Depression", "Outpatients: 75 mg/day in divided doses, up to 150 mg/day; or 50–100 mg at bedtime increased by 25–50 mg to 150 mg. Inpatients: 100 mg/day up to 200 mg (a few up to 300 mg). Maintenance 50–100 mg/day (40 mg may suffice), often as one bedtime dose [FDA]."]],
-  paed: { tiers: ["Adolescents (and older adults): 10 mg three times daily plus 20 mg at bedtime may suffice [FDA].", "Children under 12: not established [NEP]."], transition: "Lower doses in adolescents.", calcNote: "Fixed doses; no weight calculation." },
+  paed: { tiers: ["Adolescents (and older adults): 10 mg three times daily plus 20 mg at bedtime may suffice [FDA].", "Chronic pain (child): start 0.1 mg/kg at bedtime; increase over 2–3 weeks to 0.5–2 mg/kg at bedtime (Harriet Lane)", "Doses above 3 mg/kg/day: monitor ECG, blood pressure and heart rate (Harriet Lane)"], transition: "Lower doses in adolescents.", calcNote: "Fixed doses; no weight calculation." },
   adj: { other: "Older adults: lower doses (10 mg three times daily + 20 mg at bedtime) [FDA]." },
   tox: { human: "Overdose can be fatal: arrhythmias, severe hypotension, seizures, coma; QRS widening [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Hospital monitoring; contact a poisons centre; sodium bicarbonate for QRS widening [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity [FDA].", "With MAO inhibitors or within 14 days [FDA].", "Acute recovery phase after myocardial infarction [FDA]."],
@@ -207,12 +207,12 @@ FDB_M("amitriptyline", {
   local: { neml: "On the Bhutan NEML 2025: amitriptyline 25 mg tablet [BT-NEML].", strengths: "25 mg.", stg: "Included in Bhutan STG 2024 [BT-STG]." },
   verify: [["Adult depression dose", "25 mg at night, increasing to 75–100 mg (STG 12.5–100 mg)", "75 mg/day divided or 50–100 mg at bedtime, up to 150 mg (outpatients) [FDA]", "⚠ Discrepancy", "Guide card starts lower (common practice); FDA start shown here"], ["Neuropathic pain", "10–25 mg at night", "Not an FDA-labelled use", "ℹ Off-label", "Keep in guide card; not in label"]],
   calc: [],
-  sources: [["FDA", "Amitriptyline hydrochloride tablets — PD-Rx, label effective 2026-11-12", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1523a2b4-f9d6-4d3c-a370-df579ed36911"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""], ["BT-STG", "Standard Treatment Guidelines 2024 — Ministry of Health, Bhutan", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Amitriptyline hydrochloride tablets — PD-Rx, label effective 2026-11-12", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1523a2b4-f9d6-4d3c-a370-df579ed36911"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""], ["BT-STG", "Standard Treatment Guidelines 2024 — Ministry of Health, Bhutan", ""]],
   dose: { tagline: "Tricyclic antidepressant, also used in low doses for nerve pain and IBS.",
     boxedTitle: "Suicidality and antidepressant drugs",
     boxed: "Antidepressants increased the risk compared to placebo of suicidal thinking and behavior in children, adolescents and young adults in short-term studies of major depressive disorder and other psychiatric disorders. Balance this risk with clinical need, and monitor all patients started on antidepressants for clinical worsening, suicidality or unusual changes in behavior [FDA].",
     adult: [{ ind: "Depression", text: "75 mg/day in divided doses (or 50–100 mg at bedtime), increasing to 150 mg/day; maintenance 50–100 mg/day. Older adults: 10 mg three times daily + 20 mg at bedtime.", bt: "Bhutan STG starts lower (about 25 mg at night)." }],
-    child: [{ ind: "Adolescents", text: "10 mg three times daily + 20 mg at bedtime may suffice." }, { ind: "Children under 12", text: "Not established." }] }
+    child: [{ ind: "Adolescents", text: "10 mg three times daily + 20 mg at bedtime may suffice." }, { ind: "Chronic pain", text: "Start 0.1 mg/kg at bedtime; increase over 2–3 weeks to 0.5–2 mg/kg at bedtime (Harriet Lane)." }] }
 });
 
 FDB_M("amlodipine", {
@@ -223,7 +223,7 @@ FDB_M("amlodipine", {
   pk: ["Terminal half-life 30–50 h (56 h in liver failure) [FDA].", "CYP3A inhibitors raise levels; with simvastatin do not exceed 20 mg simvastatin daily [FDA]."],
   ind: { adult: ["Hypertension [FDA].", "Chronic stable and vasospastic angina; coronary artery disease without heart failure [FDA]."], paed: ["Hypertension, 6–17 years [FDA]."] },
   adult: [["Hypertension", "5 mg once daily; maximum 10 mg; wait 7–14 days between steps. Small, frail or older patients, or liver impairment: start 2.5 mg [FDA]."], ["Angina, CAD", "5–10 mg once daily [FDA]."]],
-  paed: { tiers: ["6–17 years: 2.5–5 mg once daily; doses above 5 mg not studied [FDA]."], transition: "Adult dosing from 18 years.", calcNote: "Fixed dose; paediatric maximum 5 mg in the label." },
+  paed: { tiers: ["6–17 years: 2.5–5 mg once daily; doses above 5 mg not studied [FDA].", "Under 6 years: start 0.1 mg/kg (maximum 5 mg) once or twice daily; increase slowly to at most 0.6 mg/kg/day, not above 5 mg/day (Harriet Lane)", "6–17 years: start 2.5 mg once daily, up to 10 mg/day (Harriet Lane)"], transition: "Adult dosing from 18 years.", calcNote: "Fixed dose; paediatric maximum 5 mg in the label." },
   adj: { hepatic: "Start 2.5 mg; titrate slowly in severe impairment [FDA].", other: "Severe aortic stenosis: risk of symptomatic hypotension [FDA]." },
   tox: { human: "Marked hypotension from vasodilatation, possible reflex tachycardia [FDA].", animal: "Oral lethal doses: mice 40 mg/kg, rats 100 mg/kg (as amlodipine) [FDA].", manage: "Supportive: elevate legs, fluids, vasopressors; calcium may help [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Known sensitivity to amlodipine [FDA]."],
@@ -232,6 +232,7 @@ FDB_M("amlodipine", {
   local: { neml: "On the Bhutan NEML 2025: amlodipine 5 mg tablet (to PHC) [BT-NEML].", strengths: "5 mg.", stg: "Bhutan STG 2024 and hypertension protocol use amlodipine as a first-line antihypertensive [BT-STG]." },
   verify: [["Adult dose", "5 mg once daily; max 10 mg", "Same [FDA]", "✅ Match", "Keep"], ["Child dose", "1–5 y 0.1 mg/kg/day (max 0.6 mg/kg/day, 5 mg); 6 y and over 2.5 mg, max 10 mg/day (AAP 2017)", "6–17 y: 2.5–5 mg once daily; above 5 mg not studied [FDA]", "⚠ Discrepancy", "Guide card follows AAP 2017; FDA label caps at 5 mg — both shown"]],
   calc: [
+    { drug: "amlodipine", indication_id: "htn_u6", label: "Hypertension, under 6 years — start 0.1 mg/kg (Harriet Lane)", route: "PO", population: { min_age_months: 1, max_age_months: 72, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 0.1, unit: "mg", per: "dose" }, interval_h: 24, divided_doses: 1, caps: { unit: "mg", max_single: 5, max_daily: 5 }, weight_basis: "actual", formulations: [], rounding: "Exact mL", renal: [], flags: [], sources: ["Harriet Lane"] },
     { drug: "amlodipine", indication_id: "htn", label: "Hypertension — adult", route: "PO", population: { min_age_months: 216, max_age_months: null, min_weight_kg: null, max_weight_kg: null },
       basis: "fixed", dose: { value: 5, unit: "mg", per: "dose" }, interval_h: 24, divided_doses: 1, caps: { max_single: 10, unit: "mg" }, weight_basis: "NEP",
       formulations: [{ form: "tab", strength: 5, unit: "mg/tab" }], rounding: "Whole or half tablets", renal: [], flags: [], sources: ["FDA"] },
@@ -239,10 +240,10 @@ FDB_M("amlodipine", {
       basis: "fixed", dose: { value: 2.5, value_max: 5, unit: "mg", per: "dose" }, interval_h: 24, divided_doses: 1, caps: { max_single: 5, unit: "mg" }, weight_basis: "NEP",
       formulations: [{ form: "tab", strength: 5, unit: "mg/tab" }], rounding: "Half tablets", renal: [], flags: [], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Amlodipine besylate tablets — PD-Rx, label effective 2026-07-17", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1080fcea-a5da-499d-a855-690c13559071"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""], ["BT-STG", "Standard Treatment Guidelines 2024 — Ministry of Health, Bhutan", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Amlodipine besylate tablets — PD-Rx, label effective 2026-07-17", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1080fcea-a5da-499d-a855-690c13559071"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""], ["BT-STG", "Standard Treatment Guidelines 2024 — Ministry of Health, Bhutan", ""]],
   dose: { tagline: "Once-daily calcium-channel blocker for high blood pressure and angina.",
     adult: [{ ind: "Hypertension", text: "5 mg once daily; up to 10 mg. Frail, older or liver impairment: start 2.5 mg.", calc: ["htn"], bt: "Bhutan NEML: 5 mg tablets, available to PHC." }],
-    child: [{ ind: "Hypertension, 6–17 years", text: "2.5–5 mg once daily (doses above 5 mg not studied in the FDA label; AAP 2017 allows up to 10 mg).", calc: ["htn_child"] }] }
+    child: [{ ind: "Hypertension, 6–17 years", text: "2.5–5 mg once daily (doses above 5 mg not studied in the FDA label; AAP 2017 allows up to 10 mg).", calc: ["htn_child"] }, { ind: "Hypertension, under 6 years", text: "Start 0.1 mg/kg once or twice daily; maximum 0.6 mg/kg/day and 5 mg/day (Harriet Lane).", calc: ["htn_u6"] }] }
 });
 
 FDB_M("amoxicillin", {
@@ -742,7 +743,7 @@ FDB_M("ascorbic-acid", {
   pk: ["Half-life about 7 hours after IV dosing (small study) [FDA]."],
   ind: { adult: ["Short-term (up to 1 week) IV treatment of scurvy when oral treatment is not possible [FDA]."], paed: ["Same, from 5 months [FDA]."] },
   adult: [["Scurvy (IV, up to 1 week)", "200 mg once daily (adults and children 11 years and older) [FDA]."]],
-  paed: { tiers: ["5 to under 12 months: 50 mg once daily [FDA].", "1 to under 11 years: 100 mg once daily [FDA].", "11 years and older: 200 mg once daily [FDA]."], transition: "Adult dose from 11 years.", calcNote: "Age bands." },
+  paed: { tiers: ["5 to under 12 months: 50 mg once daily [FDA].", "1 to under 11 years: 100 mg once daily [FDA].", "11 years and older: 200 mg once daily [FDA].", "Scurvy, by mouth or injection: 100–300 mg/day in 1–2 doses for at least 2 weeks (Harriet Lane)"], transition: "Adult dose from 11 years.", calcNote: "Age bands." },
   adj: { renal: "Risk of oxalate nephropathy with high doses or kidney disease [FDA].", preg: "Pregnancy, lactation and G6PD deficiency: do not exceed the recommended dietary allowance [FDA]." },
   tox: { human: "Nausea, vomiting, diarrhoea, flushing, rash, headache, fatigue, poor sleep [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Stop; supportive care [FDA]." },
   contra: ["None [FDA]."],
@@ -755,10 +756,10 @@ FDB_M("ascorbic-acid", {
       bands: [{ min_weight_kg: 0.3, max_weight_kg: null, text: "5–11 months: 50 mg; 1–10 years: 100 mg; 11 years and older: 200 mg — once daily, up to 1 week", daily: null }],
       caps: { max_single: 200, unit: "mg" }, weight_basis: "NEP", formulations: [], rounding: "By age", renal: [], flags: [], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Ascorbic acid injection — Fresenius Kabi, label effective 2025-12-17", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1606e29f-0e80-4069-b688-daab9cbff20a"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Ascorbic acid injection — Fresenius Kabi, label effective 2025-12-17", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1606e29f-0e80-4069-b688-daab9cbff20a"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""]],
   dose: { tagline: "Vitamin C; IV form for short-term scurvy treatment when oral use is not possible.",
     adult: [{ ind: "Scurvy (IV, up to 1 week)", text: "200 mg IV once daily by slow infusion; switch to oral when possible.", calc: ["scurvy_iv"], bt: "Bhutan NEML: vitamin C 250 mg tablets." }],
-    child: [{ ind: "Scurvy (IV)", text: "5–11 months: 50 mg; 1–10 years: 100 mg; 11 years and older: 200 mg — once daily, up to 1 week.", calc: ["scurvy_iv"] }] }
+    child: [{ ind: "Scurvy (IV)", text: "5–11 months: 50 mg; 1–10 years: 100 mg; 11 years and older: 200 mg — once daily, up to 1 week.", calc: ["scurvy_iv"] }, { ind: "Scurvy (oral)", text: "100–300 mg/day in 1–2 doses for at least 2 weeks (Harriet Lane)." }] }
 });
 
 FDB_M("asenapine", {

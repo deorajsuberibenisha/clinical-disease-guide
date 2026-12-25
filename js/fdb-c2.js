@@ -422,7 +422,7 @@ FDB_M("cetirizine", {
   pk: ["Mainly excreted unchanged in urine [NEP]."],
   ind: { adult: ["Runny nose, sneezing, itchy watery eyes, itchy nose or throat from hay fever or other upper respiratory allergies [FDA]."], paed: ["2 years and over (OTC label); under 2 years: ask a doctor [FDA]."] },
   adult: [["Adults and children 6 years and over", "5 mg or 10 mg once daily; not more than 10 mg in 24 hours [FDA]."], ["Adults 65 and over", "5 mg once daily; not more than 5 mg in 24 hours [FDA]."]],
-  paed: { tiers: ["2 to under 6 years: 2.5 mg once daily; may increase to 5 mg once daily or 2.5 mg every 12 h; not more than 5 mg in 24 hours [FDA].", "6 years and over: 5–10 mg once daily [FDA].", "Under 2 years: ask a doctor [FDA]."], transition: "Adult dose from 6 years [FDA].", calcNote: "Age-band doses from the OTC label." },
+  paed: { tiers: ["2 to under 6 years: 2.5 mg once daily; may increase to 5 mg once daily or 2.5 mg every 12 h; not more than 5 mg in 24 hours [FDA].", "6 years and over: 5–10 mg once daily [FDA].", "6 months to under 2 years: 2.5 mg once daily; 12–23 months may increase to 2.5 mg every 12 h (Harriet Lane)"], transition: "Adult dose from 6 years [FDA].", calcNote: "Age-band doses from the OTC label." },
   adj: { renal: "Ask a doctor — a lower dose may be needed [FDA].", hepatic: "Ask a doctor — a lower dose may be needed [FDA].", preg: "Ask a health professional; breastfeeding not recommended [FDA].", other: "Drowsiness may occur; avoid alcohol and sedatives [FDA]." },
   tox: { human: "Somnolence; restlessness and irritability in children [NEP].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Supportive; poison control [FDA]." },
   contra: ["Previous allergic reaction to cetirizine, its ingredients, or hydroxyzine [FDA]."],
@@ -434,17 +434,13 @@ FDB_M("cetirizine", {
     { drug: "cetirizine", indication_id: "adult", label: "6 years and over — 5–10 mg once daily", route: "PO", population: { min_age_months: 72, max_age_months: 780, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 5, unit: "mg", per: "dose", value_max: 10 }, interval_h: 24, divided_doses: 1, caps: { max_single: 10, max_daily: 10, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "tab", strength: 10, unit: "mg/tab" }], rounding: "Half or whole tablet", renal: [], renal_note: "Kidney disease: ask a doctor (a lower dose may be needed)", flags: [], sources: ["FDA"] },
     { drug: "cetirizine", indication_id: "old", label: "65 years and over — 5 mg once daily", route: "PO", population: { min_age_months: 780, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 5, unit: "mg", per: "dose" }, interval_h: 24, divided_doses: 1, caps: { max_single: 5, max_daily: 5, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "tab", strength: 10, unit: "mg/tab" }], rounding: "Half tablet", renal: [], renal_note: "Kidney disease: ask a doctor (a lower dose may be needed)", flags: [], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Children's ZYRTEC (cetirizine) chewable tablets — OTC Drug Facts (NDA021621), effective 2025-04-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0adb3617-3528-4d64-a9ad-b4545ec9d7b9"], ["BT-NEML", "Bhutan National Essential Medicines List 2025", ""], ["BT-STG", "Bhutan Standard Treatment Guidelines 2024", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Children's ZYRTEC (cetirizine) chewable tablets — OTC Drug Facts (NDA021621), effective 2025-04-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0adb3617-3528-4d64-a9ad-b4545ec9d7b9"], ["BT-NEML", "Bhutan National Essential Medicines List 2025", ""], ["BT-STG", "Bhutan Standard Treatment Guidelines 2024", ""]],
   dose: { tagline: "Once-daily non-sedating (mildly sedating) antihistamine.",
     adult: [
       { ind: "Allergic rhinitis; urticaria", text: "10 mg once daily (5 mg if mild). Maximum 10 mg a day.", calc: ["adult"] },
       { ind: "65 years and over", text: "5 mg once daily.", calc: ["old"] }
     ],
-    child: [
-      { ind: "2 to under 6 years", text: "2.5 mg once daily; up to 5 mg a day.", calc: ["c26"] },
-      { ind: "6 years and over", text: "5–10 mg once daily.", calc: ["adult"] },
-      { ind: "Under 2 years", text: "Ask a doctor (not covered by the OTC label)." }
-    ] }
+    child: [{ ind: "2 to under 6 years", text: "2.5 mg once daily; up to 5 mg a day.", calc: ["c26"] }, { ind: "6 years and over", text: "5–10 mg once daily.", calc: ["adult"] }, { ind: "6 months to under 2 years", text: "2.5 mg once daily; 12–23 months up to 2.5 mg every 12 h (Harriet Lane)." }] }
 });
 
 /* ---------- CETRORELIX (FDA CETROTIDE, EMD Serono, NDA021197, eff. 2025-09-22) ---------- */

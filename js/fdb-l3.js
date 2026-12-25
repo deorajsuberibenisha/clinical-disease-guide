@@ -63,7 +63,7 @@ FDB_M("loratadine", {
     C("loratadine", "a6", "Allergy 6 years+ — 10 mg once daily", "PO", pop(72, null, null, null), "fixed", 10, 24, { caps: { max_single: 10, unit: "mg" }, formulations: [{ form: "chewable tab", strength: 5, unit: "mg/tab" }], rounding: "Whole chewable tablets", flags: ["Not more than 10 mg in 24 h"] }),
     C("loratadine", "c2", "Allergy 2 to under 6 years — 5 mg once daily", "PO", pop(24, 72, null, null), "fixed", 5, 24, { caps: { max_single: 5, unit: "mg" }, formulations: [{ form: "chewable tab", strength: 5, unit: "mg/tab" }], rounding: "Whole chewable tablet", flags: ["Not more than 1 chewable tablet in 24 h", "Under 2 years: ask a doctor"] })
   ],
-  sources: [["FDA", "CLARITIN chewable (loratadine 5 mg) — FDA OTC label (DailyMed)", L3_DM("0371368b-dca6-af2f-e063-6394a90a0ac0")], ["PubChem", "Loratadine — PubChem compound summary (CID 3957)", "https://pubchem.ncbi.nlm.nih.gov/compound/3957"], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "CLARITIN chewable (loratadine 5 mg) — FDA OTC label (DailyMed)", L3_DM("0371368b-dca6-af2f-e063-6394a90a0ac0")], ["PubChem", "Loratadine — PubChem compound summary (CID 3957)", "https://pubchem.ncbi.nlm.nih.gov/compound/3957"], NEML_SRC],
   dose: { tagline: "Non-sedating once-daily antihistamine — 10 mg (5 mg at 2–5 years).",
     adult: [{ ind: "Allergic rhinitis", text: "10 mg once daily.", calc: ["a6"] }],
     child: [{ ind: "6 years+", text: "10 mg once daily.", calc: ["a6"] }, { ind: "2–5 years", text: "5 mg once daily.", calc: ["c2"] }] }

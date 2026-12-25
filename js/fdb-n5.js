@@ -311,7 +311,7 @@ FDB_M("senna", {
   pk: ["Acts in 6–12 hours — take at night [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Constipation; bowel preparation [BT-NEML]."], paed: ["Constipation, 6 years and older [BT-NEML]."] },
   adult: [["Constipation", "15–30 mg once daily, usually at night; start low and increase [BT-NEML]."], ["Bowel preparation", "130 mg between 2 and 4 pm the day before the procedure [BT-NEML]."], ["Duration", "No more than 7 days without review [BT-NEML]."]],
-  paed: { tiers: ["6–17 years: 15–30 mg once daily at night [BT-NEML].", "Under 6 years: not recommended (tablets) [BT-NEML]."], transition: "Same.", calcNote: "Fixed dose." },
+  paed: { tiers: ["6–17 years: 15–30 mg once daily at night [BT-NEML].", "Under 6 years: not recommended (tablets) [BT-NEML].", "Sennosides syrup at bedtime: 1 month–2 years 2.2–4.4 mg; 2–5 years 4.4–6.6 mg; 6–12 years 8.8–13.2 mg (Harriet Lane)"], transition: "Same.", calcNote: "Fixed dose." },
   adj: { renal: N5_NEP, hepatic: N5_NEP, pregnancy: "Category C; compatible with breastfeeding [BT-NEML].", other: "Discolours urine [BT-NEML]." },
   tox: { human: "Diarrhoea, electrolyte loss [BT-NEML].", animal: N5_LD, manage: "Fluids and electrolytes [UNVERIFIED-KNOWLEDGE]." },
   contra: ["GI obstruction, appendicitis, faecal impaction, GI or rectal bleeding [BT-NEML].", "Children under 6 years [BT-NEML]."],
@@ -319,10 +319,10 @@ FDB_M("senna", {
   monitor: ["Bowel habit; potassium with prolonged use [UNVERIFIED-KNOWLEDGE]."],
   local: { neml: "On the Bhutan NEML 2025: senna 15 mg tablet [BT-NEML].", strengths: "15 mg.", stg: "Constipation; opioid-induced constipation [BT-NEML] [UNVERIFIED-KNOWLEDGE]." },
   calc: [],
-  sources: [N5_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], N5_BT],
   dose: { tagline: "Night-time stimulant laxative — short courses.",
     adult: [{ ind: "Constipation", text: "15–30 mg at night.", bt: "Bhutan NEML: 15 mg tablet." }, { ind: "Bowel preparation", text: "130 mg in the afternoon the day before." }],
-    child: [{ ind: "6–17 years", text: "15–30 mg at night." }, { ind: "Under 6 years", text: "Not recommended." }] }
+    child: [{ ind: "6–17 years", text: "15–30 mg at night." }, { ind: "Under 6 years", text: "Not recommended." }, { ind: "Sennosides by age (Harriet Lane)", text: "At bedtime: 1 month–2 years 2.2–4.4 mg; 2–5 years 4.4–6.6 mg; 6–12 years 8.8–13.2 mg." }] }
 });
 
 FDB_M("vasopressin", {
@@ -334,7 +334,7 @@ FDB_M("vasopressin", {
   pk: ["Short half-life — infusion [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Vasodilatory shock (septic or post-cardiotomy) despite fluids and catecholamines [FDA].", "Diabetes insipidus; variceal bleeding (Bhutan NEMF) [BT-NEML]."], paed: ["Diabetes insipidus; variceal bleeding (Bhutan NEMF) [BT-NEML]."] },
   adult: [["Septic shock", "0.01–0.07 units/minute IV infusion (FDA); Bhutan NEMF 0.01–0.04 units/minute [FDA] [BT-NEML]."], ["Post-cardiotomy shock", "0.03–0.1 units/minute [FDA]."], ["Dilution", "Dilute to 0.1 or 1 unit/mL in 0.9% sodium chloride or 5% dextrose [FDA]."], ["Diabetes insipidus (Bhutan NEMF)", "5–10 units IM or SC every 8–12 h [BT-NEML]."], ["Variceal bleeding (Bhutan NEMF)", "20 units IV over 15 minutes [BT-NEML]."]],
-  paed: { tiers: ["Diabetes insipidus: 2.5–10 units every 8–12 h (Bhutan NEMF) [BT-NEML].", "Variceal bleeding: 0.3 units/kg, maximum 20 units (Bhutan NEMF) [BT-NEML]."], transition: "Adult doses.", calcNote: "Infusion in units/minute — no dose calculator." },
+  paed: { tiers: ["Diabetes insipidus: 2.5–10 units every 8–12 h (Bhutan NEMF) [BT-NEML].", "Variceal bleeding: 0.3 units/kg, maximum 20 units (Bhutan NEMF) [BT-NEML].", "GI bleeding (limited data): infusion starting 0.002–0.005 units/kg/min, up to 0.01 units/kg/min (Harriet Lane)", "Diabetes insipidus (SC/IM): 2.5–10 units 2–4 times daily (Harriet Lane)"], transition: "Adult doses.", calcNote: "Infusion in units/minute — no dose calculator." },
   adj: { renal: N5_NEP, hepatic: N5_NEP, pregnancy: "Category C [BT-NEML].", other: "Can worsen cardiac function; reversible diabetes insipidus after stopping [FDA]. Caution in coronary disease [BT-NEML]." },
   tox: { human: "Ischaemia (cardiac, mesenteric, digital), water intoxication, hyponatraemia [BT-NEML] [UNVERIFIED-KNOWLEDGE].", animal: N5_LD, manage: "Stop; fluid restriction; supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Allergy to 8-L-arginine vasopressin (or chlorobutanol in multi-dose vials) [FDA].", "Chronic nephritis; cardiac insufficiency (Bhutan NEMF) [BT-NEML]."],
@@ -342,12 +342,12 @@ FDB_M("vasopressin", {
   monitor: ["Blood pressure, urine output, sodium, ECG, peripheral perfusion [UNVERIFIED-KNOWLEDGE]."],
   local: { neml: "On the Bhutan NEML 2025: vasopressin 20 IU/mL injection [BT-NEML].", strengths: "20 units/mL.", stg: "Septic shock (ICU), variceal bleeding, diabetes insipidus [BT-NEML]." },
   calc: [],
-  sources: [["FDA", "Vasostrict (vasopressin) — FDA label (DailyMed)", N5_DM("b1147beb-743e-4c62-8927-91192447f8b8")], N5_BT, ["ISMP", "High-alert medications in acute care settings — ISMP (now part of ECRI), 2024 list", "https://home.ecri.org/blogs/guidance-insights-tools/high-alert-medications-in-acute-care-settings"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Vasostrict (vasopressin) — FDA label (DailyMed)", N5_DM("b1147beb-743e-4c62-8927-91192447f8b8")], N5_BT, ["ISMP", "High-alert medications in acute care settings — ISMP (now part of ECRI), 2024 list", "https://home.ecri.org/blogs/guidance-insights-tools/high-alert-medications-in-acute-care-settings"]],
   dose: { tagline: "Second vasopressor for septic shock — units per minute, not per kg.",
     cautionTitle: "Use with care",
     caution: "Septic-shock doses are in units per MINUTE (0.01–0.07) — not units/kg. Ischaemia of heart, gut and digits can occur [FDA] [BT-NEML].",
     adult: [{ ind: "Septic shock", text: "0.01–0.04 units/minute IV infusion (FDA up to 0.07).", bt: "Bhutan NEML: 20 IU/mL." }, { ind: "Variceal bleeding", text: "20 units IV over 15 minutes (Bhutan NEMF)." }],
-    child: [{ ind: "Diabetes insipidus", text: "2.5–10 units every 8–12 h." }, { ind: "Variceal bleeding", text: "0.3 units/kg (maximum 20 units)." }] }
+    child: [{ ind: "Diabetes insipidus", text: "2.5–10 units every 8–12 h." }, { ind: "Variceal bleeding", text: "0.3 units/kg (maximum 20 units)." }, { ind: "GI bleeding infusion (Harriet Lane)", text: "Start 0.002–0.005 units/kg/min; maximum 0.01 units/kg/min." }] }
 });
 
 FDB_M("lipid-emulsion", {
