@@ -138,7 +138,7 @@
     s.x.forEach(m => { const [n, g] = m.split("*"); MOD[n](L, g ? +g : 1); });
     const has = m => s.x.some(q => q.split("*")[0] === m);
     const qtAt = r => clamp(s.qtc * Math.sqrt(r / 1000), 190, 760);
-    const D = s.d || Math.round((has("rbbb") ? 140 : 90) * kid), QT = Math.max(qtAt(rr), D + (s.k === "sinus" ? 110 : 90)), pr = s.pr || Math.round(clamp((160 - (hr - 70) * .25) * (kid < 1 ? kid + .08 : 1), 92, 200)), pw = Math.min(has("pm") ? 122 : 96 * (kid < 1 ? kid + .05 : 1), pr - 14);
+    const D = s.d || Math.round((has("rbbb") || has("bifas") ? 140 : 90) * kid), QT = Math.max(qtAt(rr), D + (s.k === "sinus" ? 110 : 90)), pr = s.pr || Math.round(clamp((160 - (hr - 70) * .25) * (kid < 1 ? kid + .08 : 1), 92, 200)), pw = Math.min(has("pm") ? 122 : 96 * (kid < 1 ? kid + .05 : 1), pr - 14);
     const o = { catq: !!s.ca }, N = table(L, D, QT, o), P = pTable(L, pr, pw);
     const extra = (mods, d, qt) => { const M = leadsFor(age); mods.forEach(m => MOD[m](M, 1)); return table(M, d, qt, {}); };
     const B = [], A = [], Z = []; let t = 0, n = 0, end = 0, lastRR = rr;
