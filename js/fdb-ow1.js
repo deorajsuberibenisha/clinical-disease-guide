@@ -18,7 +18,7 @@ FDB_M("polystyrene-sulfonate", {
   pk: ["Lowers potassium over hours to days — not enough alone for emergencies [FDA].", "Binds other oral drugs: give at least 3 h before or after them (6 h in gastroparesis) [FDA]."],
   ind: { adult: ["Hyperkalaemia [FDA]."], paed: ["Effectiveness in children not established; contraindicated in neonates [FDA]."] },
   adult: [["Oral", "15 g (60 mL) one to four times daily; average 15–60 g/day [FDA]."], ["Rectal (less effective)", "Enema 30 g (120 mL) to 50 g (200 mL) every 6 h, retained as long as possible, then a sodium-free cleansing enema [FDA]."], ["Position", "Give upright (aspiration risk) [FDA]."]],
-  paed: { tiers: ["Smaller children and infants: lower doses, calculated on about 1 mEq potassium bound per gram of resin [FDA].", "Neonates: oral or rectal use contraindicated [FDA]."], transition: "Adult dose in older children at the clinician's judgement [NEP].", calcNote: "No weight-based label dose — no child calculator." },
+  paed: { tiers: ["Smaller children and infants: lower doses, calculated on about 1 mEq potassium bound per gram of resin [FDA].", "Neonates: oral or rectal use contraindicated [FDA].", "Infant and child: 1 g/kg per dose — by mouth every 6 h (maximum 15 g per dose) or rectally every 2–6 h (maximum 30–50 g); not in newborns with slow gut (Harriet Lane)"], transition: "Adult dose in older children at the clinician's judgement [NEP].", calcNote: "No weight-based label dose — no child calculator." },
   adj: { renal: "Used in kidney failure; sodium load (one-third of resin sodium delivered) may worsen oedema or heart failure [FDA].", other: "Stop if constipation develops [FDA]." },
   tox: { human: "Hypokalaemia, hypocalcaemia, hypomagnesaemia; weakness to paralysis or apnoea, tetany, arrhythmias [FDA].", animal: LD, manage: "Correct potassium, calcium, magnesium; remove resin with laxatives or enemas [FDA]." },
   contra: ["Hypokalaemia [FDA].", "Hypersensitivity to polystyrene sulfonate resins [FDA].", "Obstructive bowel disease [FDA].", "Oral or rectal use in neonates [FDA]."],
@@ -33,12 +33,12 @@ FDB_M("polystyrene-sulfonate", {
       basis: "fixed", dose: { value: 30, unit: "g", per: "dose", value_max: 50 }, interval_h: 6, caps: { max_single: 50, unit: "g" }, weight_basis: "NEP",
       formulations: [{ form: "suspension", strength: 0.25, unit: "g/mL" }], rounding: "120–200 mL", flags: ["Less effective than oral", "Follow with sodium-free cleansing enema"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Sodium polystyrene sulfonate suspension (SPS) — US prescribing information, label 2026-10-06", CU_DM("3c3b02a3-9a75-40a5-889d-97318faf881f")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Sodium polystyrene sulfonate suspension (SPS) — US prescribing information, label 2026-10-06", CU_DM("3c3b02a3-9a75-40a5-889d-97318faf881f")], NEML_SRC],
   dose: { tagline: "Sodium resin for hyperkalaemia — 15 g orally 1–4 times daily; slow onset, watch for bowel necrosis and low potassium.",
     cautionTitle: "Intestinal necrosis",
     caution: "Cases of intestinal necrosis, which may be fatal, and other serious gastrointestinal adverse events (bleeding, ischemic colitis, perforation) have been reported in association with sodium polystyrene sulfonate use. The majority of these cases reported the concomitant use of sorbitol. Concomitant administration of additional sorbitol is not recommended. Use only in patients who have normal bowel function. Discontinue use in patients who develop constipation. [FDA]",
     adult: [{ ind: "Hyperkalaemia (oral)", text: "15 g 1–4 times daily.", calc: ["oral"] }, { ind: "Hyperkalaemia (enema)", text: "30–50 g every 6 h.", calc: ["rectal"] }],
-    child: [{ ind: "Infants/children", text: "Lower doses (≈ 1 mEq K per g resin); not in neonates." }] }
+    child: [{ ind: "Infants/children", text: "Lower doses (≈ 1 mEq K per g resin); not in neonates." }, { ind: "High potassium (Harriet Lane)", text: "1 g/kg per dose: oral every 6 h (max 15 g), rectal every 2–6 h (max 30–50 g)." }] }
 });
 
 FDB_M("sodium-zirconium-cyclosilicate", {

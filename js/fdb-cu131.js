@@ -104,7 +104,7 @@ FDB_M("atropine-pralidoxime", {
   ind: { adult: ["Poisoning by susceptible organophosphorus nerve agents in adults (military/first-responder use) [FDA]. Organophosphate pesticides: same mechanism [UNVERIFIED-KNOWLEDGE]."], paed: ["Not established [FDA]."] },
   adult: [["Mild symptoms", "1 injection IM; if not relieved after 10–15 min and severe symptoms develop, 2 more in rapid succession (total 3) [FDA]."],
     ["Severe symptoms", "3 injections IM in rapid succession immediately; then definitive care (further atropine titrated to secretions; benzodiazepine for seizures) [FDA]."]],
-  paed: { tiers: ["Not established [FDA] — use separate atropine and pralidoxime by weight [UNVERIFIED-KNOWLEDGE]."], transition: "Adults.", calcNote: "Fixed auto-injector; see atropine and pralidoxime monographs for weight-based dosing." },
+  paed: { tiers: ["Under 40 kg: pralidoxime 15 mg/kg IM from a vial (the fixed autoinjector gives 600 mg), repeat every 15 min as needed to a total of 45 mg/kg. 40 kg and over: one autoinjector (600 mg), up to 3 (1,800 mg). IV pralidoxime: 20–50 mg/kg, maximum 2 g (Harriet Lane)"], transition: "Adults.", calcNote: "Fixed auto-injector; see atropine and pralidoxime monographs for weight-based dosing." },
   adj: { renal: "Severe renal impairment: less frequent doses after the first (pralidoxime) [FDA].", hepatic: "Severe hepatic impairment: less frequent doses may be needed [FDA]." },
   tox: { human: "Atropinism (tachycardia, hyperthermia, delirium); pralidoxime: blurred vision, diplopia, dizziness, hypertension, neuromuscular weakness [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive; stop further doses [UNVERIFIED-KNOWLEDGE]." },
   contra: ["None in the life-threatening setting [FDA]."],
@@ -112,10 +112,10 @@ FDB_M("atropine-pralidoxime", {
   monitor: ["Secretions, heart rate, pupils, breathing; seizures [UNVERIFIED-KNOWLEDGE]."],
   local: notBT("The NEML lists pralidoxime 25 mg/mL injection and atropine injection separately [BT-NEML]."),
   calc: [],
-  sources: [FDA("ATNAA (atropine and pralidoxime chloride injection) auto-injector — Rx", "596c7a8f-27cd-4de2-9491-476f43570b8b", "2026-11-09"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("ATNAA (atropine and pralidoxime chloride injection) auto-injector — Rx", "596c7a8f-27cd-4de2-9491-476f43570b8b", "2026-11-09"), NEML_SRC],
   dose: { tagline: "Atropine/pralidoxime auto-injector — 1 IM for mild nerve-agent symptoms; 3 in rapid succession if severe.",
     adult: [{ ind: "Mild", text: "1 IM; if not better in 10–15 min, 2 more." }, { ind: "Severe", text: "3 IM in rapid succession." }],
-    child: [{ ind: "Children", text: "Not established — use separate drugs by weight." }] }
+    child: [{ ind: "Organophosphate poisoning (Harriet Lane)", text: "Under 40 kg: pralidoxime 15 mg/kg IM from a vial, repeat every 15 min to a total of 45 mg/kg — the 600 mg autoinjector is for 40 kg+ (max 3). Atropine by weight alongside." }] }
 });
 
 FDB_M("enalaprilat", {

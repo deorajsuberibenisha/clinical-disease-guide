@@ -129,7 +129,7 @@ FDB_M("potassium-citrate", {
   pk: ["Take with meals or within 30 min after meals or bedtime snack [FDA]."],
   ind: { adult: ["Renal tubular acidosis with calcium stones [FDA].", "Hypocitraturic calcium oxalate stones [FDA].", "Uric acid stones with or without calcium stones [FDA]."], paed: ["Not established [UNVERIFIED-KNOWLEDGE]."] },
   adult: [["Severe hypocitraturia (< 150 mg/day)", "Start 30 mEq/day: 15 mEq twice or 10 mEq three times daily with meals [FDA]."], ["Titration", "Use 24-h urine citrate and pH; target citrate > 320 mg/day and pH 6–7 [FDA]."], ["Maximum", "Avoid > 100 mEq/day [FDA]."], ["Diet", "Limit salt; urine ≥ 2 L/day [FDA]."]],
-  paed: { tiers: ["Not established [UNVERIFIED-KNOWLEDGE]."], transition: "Adults.", calcNote: "Fixed (mEq)." },
+  paed: { tiers: ["Alkalinising (citrate mixtures): infant and child 2–3 mmol/kg/day in 3–4 doses, after meals (Harriet Lane)"], transition: "Adults.", calcNote: "Fixed (mEq)." },
   adj: { renal: "Contraindicated if GFR < 0.7 mL/kg/min; avoid in chronic renal failure — hyperkalaemia and cardiac arrest [FDA].", other: "Contraindicated with potassium-sparing diuretics [FDA]. Swallow whole [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Hyperkalaemia — often silent; ECG peaked T, lost P, ST depression, QT prolongation; late paralysis and cardiac arrest [FDA].", animal: LD, manage: "Stop potassium; treat hyperkalaemia (glucose/insulin, bicarbonate, resins, dialysis) [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hyperkalaemia or conditions predisposing to it (chronic renal failure, uncontrolled diabetes, acute dehydration, adrenal insufficiency, tissue breakdown, potassium-sparing diuretics) [FDA].", "Delayed tablet passage through the gut (oesophageal compression, delayed gastric emptying, obstruction, stricture) [FDA].", "Peptic ulcer disease [FDA].", "Active urinary tract infection [FDA].", "Renal insufficiency, GFR < 0.7 mL/kg/min [FDA]."],
@@ -143,10 +143,10 @@ FDB_M("potassium-citrate", {
       renal: [{ crcl_min: 0, crcl_max: 49.999, action: "avoid", note: "Contraindicated: GFR < 0.7 mL/kg/min (about 49 mL/min at 70 kg) — hyperkalaemia, soft-tissue calcification" }],
       flags: ["With meals", "Or 10 mEq three times daily", "Never > 100 mEq/day"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "UROCIT-K (potassium citrate) ER tablets — Mission Pharmacal, label effective 2026-12-02", CU_DM("72cdea1b-2240-41db-987d-86d5c6aaa978")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "UROCIT-K (potassium citrate) ER tablets — Mission Pharmacal, label effective 2026-12-02", CU_DM("72cdea1b-2240-41db-987d-86d5c6aaa978")], NEML_SRC],
   dose: { tagline: "Urinary alkaliniser for stones — start 30 mEq/day with meals, max 100 mEq; avoid in kidney failure.",
     adult: [{ ind: "Stones / RTA", text: "30 mEq/day in 2–3 doses.", calc: ["adult"] }],
-    child: [{ ind: "—", text: "Not established." }] }
+    child: [{ ind: "Alkalinising (Harriet Lane)", text: "2–3 mmol/kg/day in 3–4 doses after meals." }] }
 });
 
 })();

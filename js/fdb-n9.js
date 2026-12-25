@@ -81,7 +81,7 @@ FDB_M("magnesium-hydroxide", {
   pk: ["Some magnesium is absorbed — accumulates in kidney disease [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Occasional constipation — bowel movement in ½ to 6 hours [FDA]."], paed: ["Occasional constipation 6 years and older [FDA]."] },
   adult: [["Constipation (12 years and over)", "30–60 mL once daily, preferably at bedtime, or in divided doses; a full glass of liquid with each dose [FDA]."], ["Limit", "Not for more than 1 week without a doctor [FDA]."]],
-  paed: { tiers: ["6–11 years: 15–30 mL once daily or divided [FDA].", "Under 6 years: ask a doctor [FDA]."], transition: "12 years: adult dose.", calcNote: "Volume of 80 mg/mL suspension." },
+  paed: { tiers: ["6–11 years: 15–30 mL once daily or divided [FDA].", "Laxative (400 mg/5 mL suspension): under 2 years 0.5 mL/kg; 2–5 years 5–15 mL; 6–11 years 15–30 mL; 12 years and over 30–60 mL — daily or split (Harriet Lane)"], transition: "12 years: adult dose.", calcNote: "Volume of 80 mg/mL suspension." },
   adj: { renal: "Kidney disease: ask a doctor (magnesium accumulation) [FDA].", hepatic: NEP, pregnancy: "Ask a health professional [FDA].", other: "May interact with prescription drugs — separate doses [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Diarrhoea; hypermagnesaemia in kidney failure [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive; calcium gluconate for severe hypermagnesaemia [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Ask a doctor first: kidney disease, magnesium-restricted diet, abdominal pain, nausea or vomiting, bowel change over 14 days [FDA]."],
@@ -92,10 +92,10 @@ FDB_M("magnesium-hydroxide", {
     C("magnesium-hydroxide", "adult", "Constipation 12 y+ — 30–60 mL (2,400–4,800 mg) once daily", "PO", pop(144, null, null, null), "fixed", 2400, 24, { dose: { value: 2400, unit: "mg", per: "dose", value_max: 4800 }, caps: { max_single: 4800, unit: "mg" }, formulations: [{ form: "suspension (1,200 mg/15 mL)", strength: 80, unit: "mg/mL" }], rounding: "Dosing cup", flags: ["Bedtime, or divided", "Full glass of liquid", "Kidney disease: ask a doctor first"] }),
     C("magnesium-hydroxide", "child", "Constipation 6–11 y — 15–30 mL (1,200–2,400 mg) once daily", "PO", pop(72, 144, null, null), "fixed", 1200, 24, { dose: { value: 1200, unit: "mg", per: "dose", value_max: 2400 }, caps: { max_single: 2400, unit: "mg" }, formulations: [{ form: "suspension (1,200 mg/15 mL)", strength: 80, unit: "mg/mL" }], rounding: "Dosing cup", flags: ["Under 6 years: ask a doctor"] })
   ],
-  sources: [["FDA", "Milk of Magnesia (magnesium hydroxide) oral suspension — FDA OTC label (DailyMed)", N9_DM("003a3c0d-7a48-e44d-e063-6394a90a3f4a")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Milk of Magnesia (magnesium hydroxide) oral suspension — FDA OTC label (DailyMed)", N9_DM("003a3c0d-7a48-e44d-e063-6394a90a3f4a")], NEML_SRC],
   dose: { tagline: "Osmotic laxative — 30–60 mL at bedtime (15–30 mL at 6–11 y); not in kidney disease without advice.",
     adult: [{ ind: "Occasional constipation", text: "30–60 mL once daily.", calc: ["adult"] }],
-    child: [{ ind: "6–11 years", text: "15–30 mL once daily.", calc: ["child"] }] }
+    child: [{ ind: "6–11 years", text: "15–30 mL once daily.", calc: ["child"] }, { ind: "Laxative, by age (Harriet Lane)", text: "400 mg/5 mL: under 2 years 0.5 mL/kg; 2–5 years 5–15 mL; 6–11 years 15–30 mL; 12 years+ 30–60 mL a day." }] }
 });
 
 FDB_M("aluminium-hydroxide", {

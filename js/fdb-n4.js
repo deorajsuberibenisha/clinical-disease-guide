@@ -10,7 +10,7 @@ FDB_M("hyaluronidase", {
   pk: ["Acts locally; effect lasts 24–48 hours [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Adjuvant to increase dispersion of injected drugs, including local anaesthetic for eye surgery [FDA] [BT-NEML].", "Subcutaneous fluid administration (hypodermoclysis) [FDA] [BT-NEML].", "Extravasation or haematoma (Bhutan NEMF) [BT-NEML]."], paed: ["Hypodermoclysis — control rate and volume carefully [FDA] [BT-NEML]."] },
   adult: [["Hypodermoclysis (Bhutan NEMF)", "1,500 units in 1 mL water for injection or 0.9% sodium chloride, given before 500–1,000 mL of infusion fluid [BT-NEML]. FDA (150 units/mL product): 150 units facilitates absorption of 1,000 mL or more [FDA]."], ["With local anaesthetic (eye blocks)", "1,500 units mixed with the local anaesthetic; in ophthalmology about 15 units/mL [BT-NEML]."], ["Drug dispersion (FDA)", "50–300 units (usually 150 units) before the drug [FDA]."], ["Extravasation (Bhutan NEMF)", "1,500 units in 1 mL infiltrated into the area as soon as possible [BT-NEML]."]],
-  paed: { tiers: ["Hypodermoclysis: rate and volume must not exceed those used for IV infusion; avoid overhydration, especially in renal impairment [FDA] [BT-NEML]."], transition: "Same.", calcNote: "Units vary by product (150 vs 1,500 units/mL) — no calculator." },
+  paed: { tiers: ["Hypodermoclysis: rate and volume must not exceed those used for IV infusion; avoid overhydration, especially in renal impairment [FDA] [BT-NEML].", "IV extravasation, infant and child: 1 mL (150 units) as five 0.2 mL injections around the edge of the area; a 15 units/mL dilution has also been used (Harriet Lane)"], transition: "Same.", calcNote: "Units vary by product (150 vs 1,500 units/mL) — no calculator." },
   adj: { renal: "Avoid overhydration in renal impairment [BT-NEML].", hepatic: "Not applicable. [NEP]", pregnancy: "No adequate studies [BT-NEML].", other: "Check compatibility before mixing; do not inject into infected or malignant areas [BT-NEML]." },
   tox: { human: "Not established in primary source. [NEP]", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Not applicable. [NEP]" },
   contra: ["Hypersensitivity to hyaluronidase or excipients [FDA].", "Bhutan NEMF: not for IV use; not on the cornea; not at infected or malignant sites; not for bites or stings; not for anaesthesia in unexplained premature labour [BT-NEML]."],
@@ -18,10 +18,10 @@ FDB_M("hyaluronidase", {
   monitor: ["Fluid balance during hypodermoclysis, especially in infants, the elderly and renal impairment [BT-NEML]."],
   local: { neml: "On the Bhutan NEML 2025: hyaluronidase 1,500 IU/mL injection [BT-NEML].", strengths: "1,500 IU/mL.", stg: "Eye surgery blocks; hypodermoclysis [BT-NEML]." },
   calc: [],
-  sources: [["FDA", "Hylenex recombinant (hyaluronidase) — FDA label (DailyMed)", "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=3023cc56-ed4b-4e87-b3a1-81b20943f658"], ["BT-NEML", "National Essential Medicines Formulary 2022 and NEML 2025 — Ministry of Health, Bhutan", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Hylenex recombinant (hyaluronidase) — FDA label (DailyMed)", "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=3023cc56-ed4b-4e87-b3a1-81b20943f658"], ["BT-NEML", "National Essential Medicines Formulary 2022 and NEML 2025 — Ministry of Health, Bhutan", ""]],
   dose: { tagline: "Spreading enzyme for eye blocks and subcutaneous fluids — never IV.",
     adult: [{ ind: "Hypodermoclysis", text: "1,500 units in 1 mL before 500–1,000 mL of subcutaneous fluid.", bt: "Bhutan NEML: 1,500 IU/mL." }, { ind: "Eye block", text: "1,500 units mixed with the local anaesthetic." }],
-    child: [{ ind: "Hypodermoclysis", text: "Same; control rate and volume closely." }] }
+    child: [{ ind: "Hypodermoclysis", text: "Same; control rate and volume closely." }, { ind: "Extravasation", text: "150 units (1 mL) as five 0.2 mL injections around the edge (Harriet Lane)." }] }
 });
 
 FDB_M("iodixanol", {

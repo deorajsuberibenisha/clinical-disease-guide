@@ -79,7 +79,7 @@ FDB_M("zinc-acetate", {
   pk: ["—"],
   ind: { adult: ["Maintenance in Wilson's disease after initial chelation [FDA]."], paed: ["Wilson's disease from 10 years [FDA]."] },
   adult: [["Wilson's disease", "50 mg zinc three times daily on an empty stomach (1 h before or 2–3 h after meals) [FDA]."], ["Lower dose", "25 mg three times daily may suffice in children ≥ 10 y and in pregnancy; raise to 50 mg if control lessens [FDA]."]],
-  paed: { tiers: ["≥ 10 years: 25 mg three times daily [FDA]."], transition: "50 mg TDS in adults.", calcNote: "Doses are elemental zinc." },
+  paed: { tiers: ["≥ 10 years: 25 mg three times daily [FDA].", "Wilson disease (elemental zinc): 5–9 years 75 mg/day in 3 doses; 10 years and over 75–150 mg/day in 3 doses. Deficiency: 0.5–2 mg/kg/day (Harriet Lane)"], transition: "50 mg TDS in adults.", calcNote: "Doses are elemental zinc." },
   adj: { pregnancy: "25 mg three times daily may be used [FDA]." },
   tox: { human: "Gastric upset; large overdose causes vomiting [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity to the capsule components [FDA]."],
@@ -94,10 +94,10 @@ FDB_M("zinc-acetate", {
       basis: "fixed", dose: { value: 25, unit: "mg", per: "dose" }, interval_h: 8, caps: { max_single: 50, unit: "mg" }, weight_basis: "NEP",
       formulations: [{ form: "capsule", strength: 25, unit: "mg", whole: true }], rounding: "Whole capsules", flags: ["Elemental zinc", "Raise to 50 mg TDS if control lessens"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "GALZIN (zinc acetate) capsules — Eton, label effective 2026-11-30", CU_DM("2c4fb943-4b2f-273d-e063-6394a90abb47")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "GALZIN (zinc acetate) capsules — Eton, label effective 2026-11-30", CU_DM("2c4fb943-4b2f-273d-e063-6394a90abb47")], NEML_SRC],
   dose: { tagline: "Zinc for Wilson's disease maintenance — 50 mg elemental zinc three times daily (25 mg in children ≥ 10 y and pregnancy).",
     adult: [{ ind: "Wilson's disease", text: "50 mg TDS, empty stomach.", calc: ["adult"] }],
-    child: [{ ind: "≥ 10 years", text: "25 mg TDS.", calc: ["child"] }] }
+    child: [{ ind: "≥ 10 years", text: "25 mg TDS.", calc: ["child"] }, { ind: "Wilson disease (Harriet Lane)", text: "5–9 years 75 mg/day; 10 years+ 75–150 mg/day elemental zinc, in 3 doses. Deficiency 0.5–2 mg/kg/day." }] }
 });
 
 FDB_M("secobarbital", {

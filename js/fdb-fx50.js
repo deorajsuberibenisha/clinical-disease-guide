@@ -111,7 +111,7 @@ FDB_M("magnesium-oxide", {
   pk: ["Poorly absorbed; renal excretion of absorbed Mg [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Magnesium supplementation; antacid; laxative [UNVERIFIED-KNOWLEDGE]."], paed: ["Doctor-directed [UNVERIFIED-KNOWLEDGE]."] },
   adult: [["Supplement (label)", "2 × 400 mg tablets daily with food [FDA]."], ["Hypomagnesaemia (oral)", "Dose by serum Mg and response [UNVERIFIED-KNOWLEDGE]."]],
-  paed: { tiers: ["Doctor-directed [UNVERIFIED-KNOWLEDGE]."], transition: "Adults.", calcNote: "400 mg tablets." },
+  paed: { tiers: ["Doses as magnesium oxide salt: supplementation 5–10 mg/kg/day in 3–4 doses; low magnesium 65–130 mg/kg/day in 4 doses. Care in kidney impairment (Harriet Lane)"], transition: "Adults.", calcNote: "400 mg tablets." },
   adj: { renal: "Consult a doctor in kidney disease — risk of hypermagnesaemia [FDA]." },
   tox: { human: "Hypermagnesaemia in renal failure: hypotension, weakness, arrhythmia [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "IV calcium; dialysis [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Severe renal impairment (relative) [UNVERIFIED-KNOWLEDGE]."],
@@ -125,10 +125,10 @@ FDB_M("magnesium-oxide", {
       renal: [{ crcl_min: 0, crcl_max: 29.999, action: "avoid", note: "Kidney disease: ask a doctor first (risk of high magnesium)" }],
       flags: ["May cause diarrhoea", "Separate from interacting drugs"], sources: ["FDA"] }
   ],
-  sources: [DM("Magnesium Oxide 400 mg tablets (dietary supplement label)", "Rising Pharma", "2026-10", "7e9446e1-81d5-45da-8c1d-9087a6f5cdb9"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], DM("Magnesium Oxide 400 mg tablets (dietary supplement label)", "Rising Pharma", "2026-10", "7e9446e1-81d5-45da-8c1d-9087a6f5cdb9"), NEML_SRC],
   dose: { tagline: "Magnesium salt for supplementation, antacid or laxative use — 400 mg tablets; caution in kidney disease.",
     adult: [{ ind: "Supplement", text: "800 mg daily.", calc: ["supp"] }],
-    child: [{ ind: "—", text: "Doctor-directed." }] }
+    child: [{ ind: "Magnesium oxide salt (Harriet Lane)", text: "Supplement 5–10 mg/kg/day in 3–4 doses; low magnesium 65–130 mg/kg/day in 4 doses. Monitor levels in kidney impairment." }] }
 });
 
 

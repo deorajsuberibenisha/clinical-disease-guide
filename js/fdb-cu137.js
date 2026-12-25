@@ -37,7 +37,7 @@ FDB_M("potassium-phosphates", {
   adult: [["Hypophosphataemia (only if serum K < 4 mEq/L)", "Initial/single dose by serum phosphorus: 1.8 mg/dL to lower normal → 0.16–0.31 mmol/kg; 1–1.7 mg/dL → 0.32–0.43 mmol/kg; < 1 mg/dL → 0.44–0.64 mmol/kg. Max single dose 45 mmol (K 66 mEq) [FDA]."],
     ["Infusion rate (≥ 12 years)", "Dilute in NS or D5W (100–250 mL). Max peripheral 6.8 mmol P/h (K 10 mEq/h); central 15 mmol P/h (K 22 mEq/h); ECG monitoring for faster rates [FDA]."],
     ["Parenteral nutrition", "20–40 mmol phosphorus/day [FDA]."]],
-  paed: { tiers: ["Hypophosphataemia: same mmol/kg table as adults (infants < 12 months judged against a lower normal of 4 mg/dL) [FDA].", "PN < 12 months: 2 mmol/kg/day [FDA].", "PN 1–11 years: 1 mmol/kg/day, up to 40 mmol/day [FDA]."], transition: "Adult PN dose from 12 years.", calcNote: "mmol/kg by serum phosphorus band; check potassium load (1.47 mEq K per mmol P)." },
+  paed: { tiers: ["Hypophosphataemia: same mmol/kg table as adults (infants < 12 months judged against a lower normal of 4 mg/dL) [FDA].", "PN < 12 months: 2 mmol/kg/day [FDA].", "PN 1–11 years: 1 mmol/kg/day, up to 40 mmol/day [FDA].", "Low phosphate: acute IV 0.16–0.32 mmol/kg over 6 h; IV maintenance 0.5–1.5 mmol/kg over 24 h; oral 1–3 mmol/kg/day in 3–4 doses (Harriet Lane)"], transition: "Adult PN dose from 12 years.", calcNote: "mmol/kg by serum phosphorus band; check potassium load (1.47 mEq K per mmol P)." },
   adj: { renal: "eGFR 30–60: start at the low end. eGFR < 30 or ESRD: contraindicated [FDA].", other: "Use sodium phosphates if serum potassium ≥ 4 mEq/L [FDA]. Calcium–phosphate precipitation in PN [FDA]." },
   tox: { human: "Hyperkalaemia (arrhythmia, arrest), hyperphosphataemia, hypocalcaemia/tetany, metastatic calcification [FDA].", animal: LD, manage: "Stop; treat hyperkalaemia and hypocalcaemia; dialysis if needed [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hyperkalaemia [FDA].", "Severe renal impairment (eGFR < 30) or ESRD [FDA].", "Hyperphosphataemia [FDA].", "Hypercalcaemia or significant hypocalcaemia [FDA]."],
@@ -45,10 +45,10 @@ FDB_M("potassium-phosphates", {
   monitor: ["Phosphorus, potassium, calcium, magnesium, creatinine; ECG at higher rates [FDA]."],
   local: notBT(),
   calc: [],
-  sources: [FDA("Potassium phosphates injection USP (phosphorus 3 mmol/mL, potassium 4.4 mEq/mL) — Rx", "fbbd8380-9848-4862-8c73-2f53fcdf7120", "2026-09-17"), ISMP_SRC, NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("Potassium phosphates injection USP (phosphorus 3 mmol/mL, potassium 4.4 mEq/mL) — Rx", "fbbd8380-9848-4862-8c73-2f53fcdf7120", "2026-09-17"), ISMP_SRC, NEML_SRC],
   dose: { tagline: "Potassium phosphates IV — 0.16–0.64 mmol/kg by serum phosphate (max 45 mmol), diluted; max 6.8 mmol/h peripheral; only if K < 4.",
     adult: [{ ind: "Hypophosphataemia", text: "0.16–0.64 mmol/kg by level; max 45 mmol." }, { ind: "PN", text: "20–40 mmol/day." }],
-    child: [{ ind: "PN < 12 months", text: "2 mmol/kg/day." }, { ind: "PN 1–11 years", text: "1 mmol/kg/day (max 40 mmol)." }] }
+    child: [{ ind: "PN < 12 months", text: "2 mmol/kg/day." }, { ind: "PN 1–11 years", text: "1 mmol/kg/day (max 40 mmol)." }, { ind: "Low phosphate (Harriet Lane)", text: "IV 0.16–0.32 mmol/kg over 6 h; oral 1–3 mmol/kg/day in 3–4 doses." }] }
 });
 
 FDB_M("trace-elements", {

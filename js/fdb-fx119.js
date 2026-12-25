@@ -113,7 +113,7 @@ FDB_M("iron-dextran", {
   pk: ["Stop oral and other iron before starting [FDA]."],
   ind: { adult: ["Documented iron deficiency with intolerance or poor response to oral iron [FDA]."], paed: ["From 4 months [FDA]."] },
   adult: [["Test dose", "0.5 mL IV over at least 30 seconds (or IM); wait at least 1 hour before the first full dose [FDA]."], ["Total dose (> 15 kg)", "mL = 0.0442 × (desired Hb − observed Hb) × LBW + 0.26 × LBW [FDA]."], ["Daily", "No more than 2 mL (100 mg) a day, undiluted IV at ≤ 50 mg/min, until the total is given [FDA]."]],
-  paed: { tiers: ["Over 15 kg: formula using lean body weight [FDA].", "5–15 kg: mL = 0.0442 × (desired Hb − observed Hb) × W + 0.26 × W; target Hb 12 g/dL [FDA].", "IM daily maximum: 0.5 mL under 5 kg, 1 mL under 10 kg, otherwise 2 mL — deep IM upper outer buttock only [FDA].", "Under 4 months: not recommended [FDA]."], transition: "Formula-based.", calcNote: "Total-dose formula (Hb deficit × weight) — use the formula in the text." },
+  paed: { tiers: ["Over 15 kg: formula using lean body weight [FDA].", "5–15 kg: mL = 0.0442 × (desired Hb − observed Hb) × W + 0.26 × W; target Hb 12 g/dL [FDA].", "IM daily maximum: 0.5 mL under 5 kg, 1 mL under 10 kg, otherwise 2 mL — deep IM upper outer buttock only [FDA].", "Under 4 months: not recommended [FDA].", "Test dose (IV over 5 minutes or IM): under 10 kg 10 mg; 10–20 kg 15 mg; 20 kg and over 25 mg; treatment can start 1 h later (Harriet Lane)"], transition: "Formula-based.", calcNote: "Total-dose formula (Hb deficit × weight) — use the formula in the text." },
   adj: { hepatic: "Monitor for iron toxicity in serious liver impairment [FDA].", other: HSR },
   tox: FETOX,
   contra: ["Previous hypersensitivity to iron dextran [FDA]."],
@@ -121,10 +121,10 @@ FDB_M("iron-dextran", {
   monitor: ["Hb, Hct, serum iron, TIBC, TSAT [FDA]."],
   local: notBT(IVFE),
   calc: [],
-  sources: [FDA("INFeD (iron dextran injection USP) — Allergan/AbbVie", "99bf34be-cb8a-46d1-9637-5544dc2da287", "2026-04-15"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("INFeD (iron dextran injection USP) — Allergan/AbbVie", "99bf34be-cb8a-46d1-9637-5544dc2da287", "2026-04-15"), NEML_SRC],
   dose: { tagline: "Iron dextran — test dose 0.5 mL, then total-dose formula given as ≤ 2 mL (100 mg) a day.",
     boxedTitle: "Anaphylactic-type reactions", boxed: "Fatal anaphylactic-type reactions have followed iron dextran. Have resuscitation ready, give a test dose before the first therapeutic dose, and observe during every dose (translated from label).",
     adult: [{ ind: "Iron deficiency", text: "Test 0.5 mL; then ≤ 2 mL/day to the formula total." }],
-    child: [{ ind: "4 months+", text: "Test dose, then formula total at ≤ 2 mL/day." }] }
+    child: [{ ind: "4 months+", text: "Test dose, then formula total at ≤ 2 mL/day." }, { ind: "Test dose by weight", text: "Under 10 kg 10 mg; 10–20 kg 15 mg; 20 kg+ 25 mg, then wait 1 h (Harriet Lane)." }] }
 });
 })();

@@ -17,7 +17,7 @@ FDB_M("cortisone", {
   pk: ["Needs hepatic activation to hydrocortisone [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Primary or secondary adrenal insufficiency (hydrocortisone or cortisone first choice; add mineralocorticoid where needed) [FDA].", "Congenital adrenal hyperplasia and other steroid-responsive endocrine, rheumatic, allergic, skin, eye, respiratory, blood and GI disorders [FDA]."], paed: ["Adrenal insufficiency in infancy needs mineralocorticoid supplement [FDA]."] },
   adult: [["Dosing", "Individualised: initial 25–300 mg/day depending on the disease (lower in mild disease, higher in severe); then lowest dose that controls it [FDA]."], ["Stress", "Temporary increase during surgery, infection or trauma [FDA]."], ["Stopping", "After more than a few days, withdraw gradually [FDA]."]],
-  paed: { tiers: ["Individualised by disease and response [FDA]."], transition: "Same principles.", calcNote: "No calculator — dose individualised." },
+  paed: { tiers: ["Individualised by disease and response [FDA].", "Anti-inflammatory dose: 2.5–10 mg/kg/day in 3–4 doses (Harriet Lane)"], transition: "Same principles.", calcNote: "No calculator — dose individualised." },
   adj: { pregnancy: "Weigh benefit against risk; watch the newborn for hypoadrenalism after high maternal doses [UNVERIFIED-KNOWLEDGE].", other: "No live vaccines on immunosuppressive doses [FDA]." },
   tox: { human: "Chronic excess: Cushingoid features, hyperglycaemia, hypertension, hypokalaemia [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive; taper rather than stop abruptly [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Systemic fungal infections [FDA].", "Hypersensitivity [FDA]."],
@@ -25,10 +25,10 @@ FDB_M("cortisone", {
   monitor: ["Blood pressure, glucose, potassium, weight; bone health on long courses [UNVERIFIED-KNOWLEDGE]."],
   local: notBT("Hydrocortisone and prednisolone are the NEML steroids [BT-NEML]."),
   calc: [],
-  sources: [["FDA", "Cortisone acetate tablets 25 mg — Chartwell (ANDA080694), label effective 2026-12-02", CU_DM("cc158d11-f356-4696-8b73-5d2681dcbcf2")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Cortisone acetate tablets 25 mg — Chartwell (ANDA080694), label effective 2026-12-02", CU_DM("cc158d11-f356-4696-8b73-5d2681dcbcf2")], NEML_SRC],
   dose: { tagline: "Oral glucocorticoid (becomes hydrocortisone) — 25–300 mg/day individualised; adrenal replacement.",
     adult: [{ ind: "Steroid-responsive disease", text: "25–300 mg/day, individualised." }],
-    child: [{ ind: "Adrenal insufficiency", text: "Individualised; add mineralocorticoid in infants." }] }
+    child: [{ ind: "Adrenal insufficiency", text: "Individualised; add mineralocorticoid in infants." }, { ind: "Anti-inflammatory", text: "2.5–10 mg/kg/day in 3–4 doses (Harriet Lane)." }] }
 });
 
 FDB_M("thiosulfate", {

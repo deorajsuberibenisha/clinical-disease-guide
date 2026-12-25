@@ -57,7 +57,7 @@ FDB_M("budesonide-formoterol", {
   monitor: [GROWTH, "Mouth for candidiasis [FDA].", NOTACUTE, NOLABA],
   local: notBT(BTALT),
   calc: [],
-  sources: [FDA("SYMBICORT (budesonide and formoterol fumarate dihydrate) inhalation aerosol — AstraZeneca", "fafa4cf1-99c2-43d5-73ad-51f256de3be0", "2019-07-24"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("SYMBICORT (budesonide and formoterol fumarate dihydrate) inhalation aerosol — AstraZeneca", "fafa4cf1-99c2-43d5-73ad-51f256de3be0", "2019-07-24"), NEML_SRC],
   dose: { tagline: "Twice-daily ICS/LABA aerosol for asthma from 6 years and COPD — 2 puffs twice daily.",
     adult: [{ ind: "Asthma", text: "2 puffs of 80/4.5 or 160/4.5 mcg twice daily." }, { ind: "COPD", text: "2 puffs of 160/4.5 mcg twice daily." }],
     child: [{ ind: "Asthma 6–11 y", text: "2 puffs of 80/4.5 mcg twice daily." }] }

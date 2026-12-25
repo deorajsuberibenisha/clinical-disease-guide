@@ -492,7 +492,7 @@ FDB_M("rifaximin", {
   pk: ["Less than 0.4% absorbed [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Travellers' diarrhoea from non-invasive E. coli (12 years+) [FDA].", "Reduce recurrence of overt hepatic encephalopathy [FDA].", "IBS with diarrhoea [FDA]."], paed: ["Travellers' diarrhoea, 12 years and over [FDA]."] },
   adult: [["Travellers' diarrhoea", "200 mg three times daily for 3 days [FDA]."], ["Hepatic encephalopathy", "550 mg twice daily (usually with lactulose) [FDA]."], ["IBS-D", "550 mg three times daily for 14 days; up to 2 retreatments [FDA]."], ["Not for", "Diarrhoea with fever or blood in stool [FDA] [UNVERIFIED-KNOWLEDGE]."]],
-  paed: { tiers: ["Travellers' diarrhoea, 12 years+: 200 mg three times daily × 3 days [FDA]."], transition: "Same.", calcNote: "Fixed doses." },
+  paed: { tiers: ["Travellers' diarrhoea, 12 years+: 200 mg three times daily × 3 days [FDA].", "Bacterial overgrowth (limited data): 3–7 years 200 mg three times daily; 8 years and over 200–550 mg three times daily, for 7–14 days (Harriet Lane)"], transition: "Same.", calcNote: "Fixed doses." },
   adj: { renal: NEP, hepatic: "Caution in Child-Pugh C [FDA] [UNVERIFIED-KNOWLEDGE].", pregnancy: NEP, other: "P-gp inhibitors (ciclosporin) raise exposure [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: NEP, animal: LD, manage: "Supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity to rifaximin or rifamycins [FDA]."],
@@ -504,10 +504,10 @@ FDB_M("rifaximin", {
     C("rifaximin", "he", "Hepatic encephalopathy — 550 mg twice daily", "PO", ADULT, "fixed", 550, 12, { formulations: [{ form: "tablet", strength: 550, unit: "mg", whole: true }], rounding: "1 tablet", flags: ["Usually with lactulose"] }),
     C("rifaximin", "ibsd", "IBS-D — 550 mg three times daily × 14 days", "PO", ADULT, "fixed", 550, 8, { formulations: [{ form: "tablet", strength: 550, unit: "mg", whole: true }], rounding: "1 tablet" })
   ],
-  sources: [["FDA", "Xifaxan (rifaximin) — FDA label (DailyMed)", R2_DM("7afafa63-3236-4212-9589-045db6b01c0b")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Xifaxan (rifaximin) — FDA label (DailyMed)", R2_DM("7afafa63-3236-4212-9589-045db6b01c0b")], NEML_SRC],
   dose: { tagline: "Gut-selective antibiotic — 550 mg twice daily for hepatic encephalopathy; 200 mg three times daily for travellers' diarrhoea.",
     adult: [{ ind: "Hepatic encephalopathy", text: "550 mg twice daily.", calc: ["he"] }, { ind: "Travellers' diarrhoea", text: "200 mg three times daily × 3 days.", calc: ["td"] }, { ind: "IBS-D", text: "550 mg three times daily × 14 days.", calc: ["ibsd"] }],
-    child: [{ ind: "12 years+ (travellers' diarrhoea)", text: "200 mg three times daily × 3 days.", calc: ["td"] }] }
+    child: [{ ind: "12 years+ (travellers' diarrhoea)", text: "200 mg three times daily × 3 days.", calc: ["td"] }, { ind: "Bacterial overgrowth (limited data)", text: "3–7 years 200 mg; 8 years+ 200–550 mg — three times daily for 7–14 days (Harriet Lane)." }] }
 });
 
 FDB_M("rilpivirine", {

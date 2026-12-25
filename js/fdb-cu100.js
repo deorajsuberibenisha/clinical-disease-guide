@@ -97,7 +97,7 @@ FDB_M("ipratropium-salbutamol", {
   pk: ["Onset within 15 min [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["COPD on a regular aerosol bronchodilator with continuing bronchospasm who need a second bronchodilator [FDA]."], paed: ["Not established [UNVERIFIED-KNOWLEDGE]."] },
   adult: [["COPD (Respimat)", "1 inhalation four times daily; extra inhalations as needed, max 6 in 24 h [FDA]."], ["Priming", "Prime before first use; re-prime after 3 days unused [FDA]."], ["Nebuliser (3 mL vial)", "1 vial four times daily, up to 2 extra doses a day [UNVERIFIED-KNOWLEDGE]."]],
-  paed: { tiers: ["Not established [UNVERIFIED-KNOWLEDGE]."], transition: "Adults.", calcNote: "Fixed inhaled dose; no calculator." },
+  paed: { tiers: ["Acute asthma: ipratropium under 12 years 250–500 micrograms per nebule (12 years and over 500 micrograms) every 20 minutes for 3 doses, then every 2–4 h; the combined vial gives 500 micrograms with salbutamol 2.5 mg (Harriet Lane)"], transition: "Adults.", calcNote: "Fixed inhaled dose; no calculator." },
   adj: { other: "Caution in narrow-angle glaucoma, prostatic hyperplasia, cardiac disease [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Tachycardia, tremor, hypokalaemia (salbutamol) [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive; cardioselective β-blocker with care [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity to any ingredient [FDA].", "Hypersensitivity to atropine or its derivatives [FDA]."],
@@ -105,10 +105,10 @@ FDB_M("ipratropium-salbutamol", {
   monitor: ["Symptoms, heart rate [UNVERIFIED-KNOWLEDGE]."],
   local: notBT(),
   calc: [],
-  sources: [FDA("COMBIVENT RESPIMAT (ipratropium bromide and albuterol) inhalation spray — Boehringer Ingelheim", "9832312e-0310-4ab6-8501-afa976fc7eb2", "2025-12-01"), NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], FDA("COMBIVENT RESPIMAT (ipratropium bromide and albuterol) inhalation spray — Boehringer Ingelheim", "9832312e-0310-4ab6-8501-afa976fc7eb2", "2025-12-01"), NEML_SRC],
   dose: { tagline: "SAMA + SABA inhaler for COPD — 1 puff QDS, max 6 puffs/day.",
     adult: [{ ind: "COPD", text: "1 inhalation QDS (max 6/day)." }],
-    child: [{ ind: "—", text: "Not established." }] }
+    child: [{ ind: "Acute asthma (Harriet Lane)", text: "Ipratropium 250–500 micrograms (under 12 years) or 500 micrograms (12+) every 20 min × 3, then every 2–4 h; combined vial = 0.5 mg + salbutamol 2.5 mg." }] }
 });
 
 FDB_M("aclidinium-formoterol", {

@@ -152,7 +152,7 @@ FDB_M("calcium-carbonate", {
   pk: ["Absorption best with meals and in doses of 500 mg elemental or less [BT-NEML]."],
   ind: { adult: ["Calcium deficiency prophylaxis; osteoporosis; CKD hyperphosphataemia; pre-eclampsia prevention in low-intake populations [BT-NEML].", "Heartburn (OTC) [FDA]."], paed: ["Calcium requirements by age [BT-NEML]."] },
   adult: [["Daily elemental calcium", "19–70 years 1,000 mg/day; over 70 and women 51–70: 1,200 mg/day, in divided doses (Bhutan NEMF) [BT-NEML]."], ["Pregnancy (low-intake populations)", "1.5–2 g elemental calcium/day to prevent pre-eclampsia (WHO, cited in Bhutan NEMF) [BT-NEML]."], ["CKD hyperphosphataemia", "No more than 2,000 mg/day elemental (stage 3–5); 1,500 mg/day (stage 5) [BT-NEML]."], ["Antacid (OTC)", "Follow the pack maximum per 24 hours; pregnancy has a lower maximum [FDA]."]],
-  paed: { tiers: ["Elemental calcium per day (Bhutan NEMF): 0–6 months 200 mg; 7–12 months 260 mg; 1–3 years 700 mg; 4–8 years 1,000 mg; 9–18 years 1,300 mg [BT-NEML]."], transition: "Adult needs from 19 years.", calcNote: "Doses are elemental calcium." },
+  paed: { tiers: ["Elemental calcium per day (Bhutan NEMF): 0–6 months 200 mg; 7–12 months 260 mg; 1–3 years 700 mg; 4–8 years 1,000 mg; 9–18 years 1,300 mg [BT-NEML].", "Low calcium, by mouth (elemental calcium): newborn 50–150 mg/kg/day in 4–6 doses (maximum 1 g/day); child 45–65 mg/kg/day in 4 doses (Harriet Lane)"], transition: "Adult needs from 19 years.", calcNote: "Doses are elemental calcium." },
   adj: { renal: "Hypercalcaemia risk — monitor calcium in CKD [BT-NEML] [UNVERIFIED-KNOWLEDGE].", hepatic: N6_NEP, pregnancy: "Category C (Bhutan NEMF) [BT-NEML].", other: "Separate from levothyroxine, iron, tetracyclines and quinolones by 2–4 hours [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Hypercalcaemia, milk-alkali syndrome [BT-NEML].", animal: N6_LD, manage: "Stop; fluids [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypercalcaemia, hypercalciuria, renal calculi, hypophosphataemia, suspected digoxin toxicity (Bhutan NEMF) [BT-NEML]."],
@@ -160,10 +160,10 @@ FDB_M("calcium-carbonate", {
   monitor: ["Serum calcium and phosphate in CKD [UNVERIFIED-KNOWLEDGE]."],
   local: { neml: "On the Bhutan NEML 2025: calcium carbonate 1,250 mg (500 mg elemental) and with vitamin D3 250 IU [BT-NEML].", strengths: "500 mg elemental.", stg: "Osteoporosis, CKD, antenatal calcium [BT-NEML]." },
   calc: [],
-  sources: [N6_BT, ["FDA", "Tums (calcium carbonate) — OTC label (DailyMed)", N6_DM("036ef1ed-32ef-46b8-8817-b3f63a014280")]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], N6_BT, ["FDA", "Tums (calcium carbonate) — OTC label (DailyMed)", N6_DM("036ef1ed-32ef-46b8-8817-b3f63a014280")]],
   dose: { tagline: "Calcium supplement and phosphate binder — doses are elemental calcium.",
     adult: [{ ind: "Supplement", text: "1,000–1,200 mg elemental calcium a day in divided doses with meals.", bt: "Bhutan NEML: 500 mg elemental tablet; with vitamin D3." }, { ind: "Pregnancy (low intake)", text: "1.5–2 g elemental a day." }],
-    child: [{ ind: "Daily need", text: "200 mg (infant) to 1,300 mg (9–18 years) elemental a day." }] }
+    child: [{ ind: "Daily need", text: "200 mg (infant) to 1,300 mg (9–18 years) elemental a day." }, { ind: "Low calcium (elemental calcium)", text: "Newborn 50–150 mg/kg/day in 4–6 doses (max 1 g/day); child 45–65 mg/kg/day in 4 doses (Harriet Lane)." }] }
 });
 
 FDB_M("calcium-polystyrene-sulfonate", {
@@ -439,7 +439,7 @@ FDB_M("lidocaine-prilocaine", {
   monitor: ["Skin; colour and oxygen saturation in infants [UNVERIFIED-KNOWLEDGE]."],
   local: { neml: "On the Bhutan NEML 2025: lignocaine 2.5% + prilocaine 2.5% gel 5 g [BT-NEML].", strengths: "2.5% + 2.5%.", stg: N6_NEP },
   calc: [],
-  sources: [["FDA", "Lidocaine and prilocaine cream — FDA label (DailyMed)", N6_DM("0a3b26d3-7a32-4403-88ab-0924356b5214")], N6_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Lidocaine and prilocaine cream — FDA label (DailyMed)", N6_DM("0a3b26d3-7a32-4403-88ab-0924356b5214")], N6_BT],
   dose: { tagline: "Numbing cream before needles — strict grams-and-area limits in infants.",
     adult: [{ ind: "Venepuncture", text: "2.5 g over 20–25 cm² under a dressing for at least 1 hour.", bt: "Bhutan NEML: 5 g gel." }],
     child: [{ ind: "Maximum by age", text: "Under 3 months 1 g; 3–12 months 2 g; 1–6 years 10 g; 7–12 years 20 g." }] }
