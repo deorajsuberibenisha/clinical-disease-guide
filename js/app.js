@@ -95,7 +95,8 @@
   }).catch(() => { txtP = null; }));
   // monographs: names from the catalog until the record itself is loaded
   const FL = {};
-  const addFL = (id, inn, atc, cls, names) => { const fresh = !FL[id]; FL[id] = { inn, atc, cls, names };
+  let flV = 0;   // goes up whenever the medicine list changes
+  const addFL = (id, inn, atc, cls, names) => { const fresh = !FL[id]; flV++; FL[id] = { inn, atc, cls, names };
     if (fresh) INDEX.push({ kind: "Drug", title: inn, sub: cls + (names ? " · " + names : ""), text: [inn, cls, atc, names].join(" "), href: `#/fdb/${id}`, w: 4 }); return fresh; };
   if (CAT) Object.entries(CAT.fdb).forEach(([id, a]) => addFL(id, ...a));
   const syncFL = () => { let n = 0; Object.entries(window.FDB || {}).forEach(([id, d]) => { if (FL[id]) return; const br = d.brands || {};
@@ -842,7 +843,10 @@
   const fdbSlug = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   // index row → written monograph: exact key or INN first, then the slug of the index name or of its US name (e.g. "thiamine (vit b1)" → thiamine, "acetylsalicylic acid" US "aspirin" → aspirin)
   const FDB_ALIAS = { "thyrotropin": "thyrotropin-alfa", "senna glycosides": "senna", "glucose": "dextrose", "vasopressin (argipressin)": "vasopressin", "tiotropium bromide": "tiotropium", "nitroprusside": "sodium-nitroprusside", "polystyrene sulfonate": "calcium-polystyrene-sulfonate", "4-aminosalicylic acid": "para-aminosalicylic-acid", "rocuronium bromide": "rocuronium", "thiamazole": "methimazole", "benzatropine": "benztropine", "etynodiol": "ethynodiol-ethinylestradiol", "sodium aminosalicylate": "para-aminosalicylic-acid", "potassium clorazepate": "clorazepate", "orphenadrine (chloride)": "orphenadrine", "retinol (vit a)": "retinol" };
-  const fdbKey = (n, us) => (FDB_ALIAS[n] && FL[FDB_ALIAS[n]] ? FDB_ALIAS[n] : undefined) || Object.keys(FL).find(k => k === n || (FL[k].inn || "").toLowerCase() === n) || (FL[fdbSlug(n)] ? fdbSlug(n) : (us && FL[fdbSlug(us)] ? fdbSlug(us) : undefined));
+  // name → the first medicine in the list whose key or INN is that name (made once, made again when the list changes)
+  let FKM = null;
+  const fkMap = () => { if (FKM && FKM.v === flV) return FKM.m; const m = new Map(); for (const k of Object.keys(FL)) { const i = (FL[k].inn || "").toLowerCase(); if (!m.has(k)) m.set(k, k); if (!m.has(i)) m.set(i, k); } FKM = { v: flV, m }; return m; };
+  const fdbKey = (n, us) => (FDB_ALIAS[n] && FL[FDB_ALIAS[n]] ? FDB_ALIAS[n] : undefined) || fkMap().get(n) || (FL[fdbSlug(n)] ? fdbSlug(n) : (us && FL[fdbSlug(us)] ? fdbSlug(us) : undefined));
   let fdbLetter = "A", fdbQ = "";
   // Row → monograph key, cached (fdbKey scans every record). Rows added below carry their key in r.k.
   let FDB_KC = new WeakMap();
@@ -1122,13 +1126,23 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   let SCR = {}; try { SCR = JSON.parse(sessionStorage.getItem("cdg-scroll") || "{}"); } catch (e) {}
   addEventListener("scroll", () => { if (curKey && !navBusy) SCR[curKey] = Math.round(scrollY); }, { passive: true });
-  const saveScr = () => { try { const ks = Object.keys(SCR); ks.slice(0, Math.max(0, ks.length - 150)).forEach(k => delete SCR[k]); sessionStorage.setItem("cdg-scroll", JSON.stringify(SCR)); } catch (e) {} };
+  // Long lists lay out only the part on screen, so a scroll number alone is not exact: the item at the top of the screen and its height are kept too.
+  const PLACE = "[data-id],.dz,.lib-item,.cx";
+  const placeKey = e => e.dataset.id || e.getAttribute("href") || (e.querySelector("[data-calc]") || { dataset: {} }).dataset.calc || "";
+  const placeNow = () => { if (scrollY < 40) return null; for (let py = 120; py < innerHeight; py += 30) { const e = document.elementFromPoint(innerWidth / 2, py), t = e && view.contains(e) && e.closest(PLACE), k = t && placeKey(t);
+    if (k) return [k, Math.round(t.getBoundingClientRect().top)]; } return null; };
+  let POS = {}; try { POS = JSON.parse(sessionStorage.getItem("cdg-place") || "{}"); } catch (e) {}
+  const saveScr = () => { try { if (curKey && !navBusy && !current) POS[curKey] = placeNow(); Object.keys(POS).slice(0, -150).forEach(k => delete POS[k]); sessionStorage.setItem("cdg-place", JSON.stringify(POS)); } catch (e) {} try { const ks = Object.keys(SCR); ks.slice(0, Math.max(0, ks.length - 150)).forEach(k => delete SCR[k]); sessionStorage.setItem("cdg-scroll", JSON.stringify(SCR)); } catch (e) {} };
   addEventListener("pagehide", saveScr);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveScr(); });
   let navBusy = false;
-  function restoreScroll(y) {   // twice: once now, once after images above have taken their height
-    navBusy = true; jump(y);
-    requestAnimationFrame(() => { jump(y); setTimeout(() => { if (Math.abs(scrollY - y) > 4 && document.documentElement.scrollHeight > y) jump(y); navBusy = false; }, 250); });
+  function restoreScroll(y, place) {   // again after images above, or list parts that come into view, have taken their height
+    navBusy = true; let moved = false; const stop = () => { moved = true; }, evs = ["wheel", "touchstart", "keydown", "pointerdown"]; evs.forEach(n => addEventListener(n, stop, { passive: true }));
+    const item = place && [...view.querySelectorAll(PLACE)].find(e => placeKey(e) === place[0]);
+    const go = far => { if (moved) return; if (item && item.isConnected) { for (let i = 0; i < 3; i++) { const d = item.getBoundingClientRect().top - place[1]; if (Math.abs(d) < 2) break; jump(scrollY + d); } }
+      else if (Math.abs(scrollY - y) > far && document.documentElement.scrollHeight > y) jump(y); };
+    jump(y); go(0);
+    requestAnimationFrame(() => { go(0); requestAnimationFrame(() => go(4)); setTimeout(() => { go(4); evs.forEach(n => removeEventListener(n, stop)); navBusy = false; }, 250); });
   }
   const routeKey = hh => (hh || "").replace(/^#\/?/, "").split("/").slice(0, 2).join("/");
   function stampEntry() {
@@ -1187,7 +1201,7 @@
     closeToc(); dock.hidden = !location.hash.startsWith("#/d/");
     if (!location.hash.startsWith("#/d/")) { $("#brandSub").textContent = "Evidence-based · Bhutan & South Asia"; $("#progress").style.width = "0"; }
     if (history.state && history.state.ov && !openOv()) { ovSkip = true; history.back(); return; }   // a stale pop-up entry: step over it
-    if (curKey && !navBusy) SCR[curKey] = Math.round(scrollY);   // where the reader was on the screen being left
+    if (curKey && !navBusy) { SCR[curKey] = Math.round(scrollY); if (!current) POS[curKey] = placeNow(); }   // where the reader was on the screen being left
     const st = stampEntry(), y = st.fresh ? null : SCR[st.k];
     curKey = st.k; lastDepth = st.d || 0;
     updateBack(st);
@@ -1203,7 +1217,7 @@
       Promise.resolve(need).then(() => {
         clearTimeout(t); if (tok !== navTok) return;
         render();
-        if (top) { if (y != null) restoreScroll(y); else jump(0); }
+        if (top) { if (y != null) restoreScroll(y, POS[st.k]); else jump(0); }
         view.classList.remove("fade-in"); void view.offsetWidth; view.classList.add("fade-in");
         finish();
       }, err => { clearTimeout(t); if (tok === navTok) failView(err); });
@@ -1266,7 +1280,9 @@
   function firstDone() {
     if (warmed) return; warmed = true;
     const idle = fn => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 900));
-    idle(() => ensureUses().then(warmCalcs).catch(() => {}));
+    // OPD is made ready in small steps once the shared files are in (only from its pack, so it never holds up a page being opened)
+    const c = navigator.connection || {}, small = c.saveData || /2g/.test(c.effectiveType || "") || (navigator.deviceMemory || 8) < 3;
+    idle(() => ensureUses().then(() => { warmCalcs(); if (!small && packUrl("opd", OPDL)) setTimeout(() => idle(() => ensureOpd().catch(() => {})), 2500); }).catch(() => {}));
     // offline copy of every chapter and monograph, fetched by the service worker in the background (not run)
     setTimeout(() => { const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
       const inPack = new Set(), packs = []; [["core", CORE], ["opd", OPDL]].forEach(([n, l]) => { const u = packUrl(n, l); if (u) { packs.push(u); l.forEach(x => inPack.add(x)); } });

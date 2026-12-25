@@ -95,7 +95,6 @@ sup{line-height:0}
 .res-fix{padding:8px 12px 4px;color:var(--muted);font-size:14px}
 .res small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .results{overscroll-behavior:contain}
-.azp-sec{content-visibility:auto;contain-intrinsic-size:auto 700px}
 @media (max-width:760px){.brand-txt,.kbd,.aa-txt{display:none}.topbar{gap:10px}.aa{padding:7px 11px}}
 
 /* ---------- 5. Home and specialty views ---------- */
@@ -1362,3 +1361,5 @@ body{overflow-x:clip}
 .conn-rest:not([hidden]){display:contents}.cpill.conn-more{cursor:pointer;color:var(--accent);background:var(--panel);border-style:dashed}
 .arr-btn[hidden]{display:none}
 .azp-fix:empty{display:none}
+/* long lists */
+@media screen{.azp-sec{content-visibility:auto;contain-intrinsic-size:auto 2000px}.dz{content-visibility:auto;contain-intrinsic-size:auto 92px}.cx{content-visibility:auto;contain-intrinsic-size:auto 66px}.lib-item{content-visibility:auto;contain-intrinsic-size:auto 78px}html.arranging .azp-sec{content-visibility:visible}}@media screen and (max-width:640px){.azp-sec{contain-intrinsic-size:auto 7000px}.dz{contain-intrinsic-size:auto 200px}.cx{contain-intrinsic-size:auto 88px}.lib-item{contain-intrinsic-size:auto 72px}}
