@@ -16,6 +16,7 @@
     "unstable-angina-58m-sildenafil-nitrate-verapamil": { m: S("stdep"), v: "V5", at: { 6: S("") } },
     "ed-52-diabetic-atenolol-gtn-chestpain": { it: { 2: [{ s: S("qold") }] } }, "periop-colectomy-rcri3-day1": { m: S("qold"), v: "aVF" }, "three-months-after-the-tablet-62m": { m: S("qold"), v: "aVF" },
     "myocarditis-after-flu": { m: S("diffuse"), v: "V5" }, "since-the-second-pressure-tablet-54m": { m: S("peri"), v: "V5" },
+    "the-thigh-that-keeps-growing-81f": { m: AF }, "three-tablets-and-a-father-dead-at-forty-24m": { m: S("hypok"), v: "V3", at: { 6: S("") } }, "the-strip-says-no-protein-68m": { m: S("", { qtc: 335 }), v: "V3" },
     // atrial fibrillation
     "thyroid-storm-postpartum": { m: AF, at: { 11: S("low") } }, "caa-lobar-bleed-aspirin-tingling": { m: AF }, "stroke-af": { m: AF }, "three-on-blood-thinners-one-list-69m": { m: AF }, "dental-valve-warfarin-stent": { m: AF }, "hf-third-admission-diclofenac": { m: AF },
     "rhd-ms-af-apixaban-26w-pregnant": { m: AF }, "epistaxis-warfarin-posterior-foley-asleep-hypoxia": { m: AF }, "cold-white-leg-69f": { m: AF }, "sma-embolus-af": { m: AF }, "after-the-tooth-34f": { m: AF }, "day-six-heart-races-66m": { m: AF },
@@ -102,7 +103,7 @@
     return [{ s: specAt(c.id, i) }];
   }
   // numbers the case text gives for a later step
-  const VIT = { "the-stairs-without-a-warning-74m": { 5: { BP: "78/40" }, 6: { BP: "112/70" } }, "a-spike-and-nothing-behind-it-71f": { 5: { BP: "108/64" } }, "the-pain-is-gone-now-49m": { 5: { BP: "142/88", SpO2: "96%" } }, "one-spray-and-he-went-down-36m": { 5: { BP: "114/70", Pulse: "88" } }, "the-big-quiet-heart-52f": { 6: { BP: "88/70", Pulse: "112" }, 7: { BP: "122/80", Pulse: "70" } },
+  const VIT = { "three-tablets-and-a-father-dead-at-forty-24m": { 6: { BP: "132/82" } }, "the-thigh-that-keeps-growing-81f": { 4: { BP: "112/66", Pulse: "92" }, 6: { BP: "124/72", Pulse: "78" } }, "the-girl-in-the-third-chair-20f": { 4: { BP: "108/66", Pulse: "70" } }, "two-hundred-and-four-58f": { 6: { BP: "158/96" } }, "the-word-on-the-lab-slip-71f": { 6: { BP: "112/64", Pulse: "88", Temp: "37.8 °C", RR: "18" } }, "the-stairs-without-a-warning-74m": { 5: { BP: "78/40" }, 6: { BP: "112/70" } }, "a-spike-and-nothing-behind-it-71f": { 5: { BP: "108/64" } }, "the-pain-is-gone-now-49m": { 5: { BP: "142/88", SpO2: "96%" } }, "one-spray-and-he-went-down-36m": { 5: { BP: "114/70", Pulse: "88" } }, "the-big-quiet-heart-52f": { 6: { BP: "88/70", Pulse: "112" }, 7: { BP: "122/80", Pulse: "70" } },
     "arrest-vf-opd": { 8: { Pulse: "104", BP: "92/60", SpO2: "88%" } }, "madhoney-inferior-mi-lookalike-pulse-34": { 5: { BP: "78/46" }, 6: { BP: "118/70" } }, "ge-tshechu-60-metformin-enalapril-k-6-2": { 6: { BP: "116/70" } },
     "wide-fast-and-smiling-61m": { 6: { BP: "70/40" } }, "the-nose-drops-on-the-shelf-2f": { 6: { BP: "60/34" } }, "sleeping-tablets-for-pain-31f": { 6: { BP: "74/40" } }, "the-line-came-out-sitting-50m": { 4: { BP: "82/50" } } };
   const vitAt = (id, i) => { const v = VIT[id]; let o = {}; if (v) for (const k in v) if (i >= +k) o = v[k]; return o; };
