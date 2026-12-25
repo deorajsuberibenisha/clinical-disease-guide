@@ -30,7 +30,7 @@
   let readyP = null;
   function ready() {
     if (!tpl()) return Promise.resolve();
-    return readyP || (readyP = Promise.all([loadJs(srcOf("game-art.js")), loadJs(srcOf("game-index.js"))]).then(() => {
+    return readyP || (readyP = Promise.all([loadJs(srcOf("game-art.js")), loadJs(srcOf("game-index.js")), loadJs(srcOf("game-monitor.js")), loadJs(srcOf("game-ecg.js"))]).then(() => {
       const ix = window.CDG_GIX; if (!ix) return;
       ix.c.forEach(r => { if (BY[r[0]]) return; const c = { id: r[0], chapter: r[1], title: r[2], teaser: r[3], specialty: r[4], ward: r[5], diff: r[6], band: r[7], badge: r[8], patient: r[9], setting: r[10], dx: r[11], target: r[12], n: r[13], f: r[14], u: r[15], stub: true }; CASES.push(c); BY[c.id] = c; });
       const known = new Set(ix.files.concat(ix.ups).map(f => "js/" + f));
@@ -195,14 +195,58 @@
   }
   const wrist = (txt, cls = "") => { const b = band(txt); return `<span class="gq-wrist ${cls}" aria-hidden="true">${b.age ? `<b>${b.age}<i>${b.unit}</i></b>${b.sx ? `<small>${b.sx}</small>` : ""}` : b.sx ? `<b>${b.sx}</b>` : I.people}</span>`; };
   const VIT = k => /^(hr|pulse|heart|fhr|fetal)/i.test(k) ? "v-hr" : /^(spo|sat)/i.test(k) ? "v-ox" : /^(bp|map)/i.test(k) ? "v-bp" : /^(rr|resp)/i.test(k) ? "v-rr" : /^(temp|t$|fever)/i.test(k) ? "v-t" : "";
+  /* The bedside monitor. Numbers are the case's own; only the heart rate is counted live from the ECG being drawn.
+     A value the case does not give stays "– –": nothing is invented. Patients without a recorded pulse get the plain list. */
+  const E = () => window.CDG_MON && window.CDG_ECG;
+  const ageOf = c => { const b = band(c.patient), n = parseFloat(b.age); return !b.age ? 40 : b.unit === "" ? n : b.unit === "mo" ? n / 12 : b.unit === "wk" ? n / 52 : n / 365; };
+  function vitals(c) {
+    const v = Object.assign({}, run.vit, E() ? E().vitAt(c.id, run.i) : {}), ks = Object.keys(v), used = {}, take = (...res) => { for (const re of res) { const k = ks.find(q => re.test(q) && /\d/.test(v[q])); if (k) { used[k] = 1; return String(v[k]); } } return ""; };
+    const hk = ks.find(k => /^(hr|pulse)$/i.test(k)), hr = hk ? parseFloat(v[hk]) || 0 : 0; if (hk) used[hk] = 1;
+    const split = (t, re) => { const m = t.match(re); return m ? [m[1], t.slice(m[0].length).replace(/^[\s,;(]+|[)\s]+$/g, "")] : ["", t]; };
+    const o = { hr, ox: split(take(/^spo.?2?$/i, /^spo.*(rest|right)/i), /^(\d+)\s*%?/), rr: split(take(/^(rr|resp)$/i), /^(\d+)/), bp: split(take(/^bp$/i, /^bp (right|lying|right arm)$/i), /^(\d+\/\d+)/), t: split(take(/^(t|temp)$/i), /^(\d+(?:\.\d+)?)\s*°?C?/) };
+    const m = o.bp[0].split("/"); o.map = m.length === 2 ? Math.round((+m[0] + 2 * m[1]) / 3) : 0;
+    o.rest = ks.filter(k => !used[k]).map(k => [k, v[k]]); return o;
+  }
+  const specOf = c => E() ? E().specAt(c.id, run.i) : null;
+  const wired = (c, V, sp) => !!E() && (V.hr >= 20 || !!sp.hr || /^(vf|torsades|asystole)$/.test(sp.k)) && !/^hod-/.test(c.id);
+  const condHtml = () => { const [lab, cls] = condState(run.cond); return `<div class="gq-cond ${cls}" title="Patient condition"><span>Condition</span><span class="gq-cond-bar" role="meter" aria-label="Patient condition" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${run.cond}"><i style="transform:scaleX(${run.cond / 100})"></i></span><b>${lab}</b></div>`; };
+  const cell = (cls, lab, unit, [n, note], sub) => `<div class="gq-num ${cls}"><small>${lab}<i>${unit}</i></small><b>${n ? esc(n) : "– –"}</b>${sub ? `<span>${sub}</span>` : note ? `<span>${esc(note)}</span>` : ""}</div>`;
+  const listHtml = L => L.length ? `<div class="gq-vits">${L.map(([k, v]) => `<span class="gq-vit ${VIT(k)}${String(v).length > 9 ? " long" : ""}"><small>${esc(k)}</small><b>${esc(v)}</b></span>`).join("")}</div>` : "";
+  const numsHtml = V => { const no = ["", ""], d = run.dead; return `<div class="gq-num v-hr"><small>HR<i>/min</i></small><b data-hr>– –</b></div>${cell("v-ox", "SpO₂", "%", d ? no : V.ox)}${cell("v-bp", "BP", "mmHg", d ? no : V.bp, !d && V.map ? "mean " + V.map : "")}${cell("v-rr", "RR", "/min", d ? ["0", ""] : V.rr)}${cell("v-t", "Temp", "°C", V.t)}`; };
+  let MON = null, monFull = false;
+  const monOpt = (c, V, sp) => ({ spec: sp, hr: V.hr, sp: V.ox[0], rr: parseFloat(V.rr[0]) || 0, age: ageOf(c), dead: run.dead, v2: E().leadOf(c.id), seed: c.id.length * 7 + 3 });
   function monitor(c) {
-    const [lab, cls] = condState(run.cond), hk = Object.keys(run.vit).find(k => /^(hr|pulse)$/i.test(k)), hr = hk ? parseFloat(run.vit[hk]) : 0;
-    const vit = Object.entries(run.vit).map(([k, v]) => `<span class="gq-vit ${VIT(k)}${String(v).length > 9 ? " long" : ""}"><small>${esc(k)}</small><b>${esc(v)}</b></span>`).join("");
-    const wave = hr >= 20 && hr <= 300 && A() && !run.dead ? `<div class="gq-wave" aria-hidden="true"><svg viewBox="0 0 960 36" preserveAspectRatio="none" style="--beat:${(60 / hr).toFixed(3)}s"><path d="${A().plethPath(17)}"/></svg></div>` : `<div class="gq-wave flat" aria-hidden="true"></div>`;
-    return `<div class="gq-mon-id">${wrist(c.patient)}<div class="gq-pt"><b>${esc(c.patient)}</b><span>${esc(c.setting)}</span></div>
-        <div class="gq-mon-r"><span class="gq-chip" title="Time spent on this patient">${I.clock}<b>${run.clock}</b> min</span><span class="gq-chip" title="Score">${I.star}<b>${run.score}</b></span></div></div>
-      <div class="gq-vits">${vit}</div>${wave}
-      <div class="gq-cond ${cls}" title="Patient condition"><span>Condition</span><span class="gq-cond-bar" role="meter" aria-label="Patient condition" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${run.cond}"><i style="transform:scaleX(${run.cond / 100})"></i></span><b>${lab}</b></div>`;
+    const V = vitals(c), sp = specOf(c), on = wired(c, V, sp || {});
+    const head = `<div class="gq-mon-id">${wrist(c.patient)}<div class="gq-pt"><b>${esc(c.patient)}</b><span>${esc(c.setting)}</span></div>
+        <div class="gq-mon-r"><span class="gq-chip" title="Time spent on this patient">${I.clock}<b>${run.clock}</b> min</span><span class="gq-chip" title="Score">${I.star}<b>${run.score}</b></span></div></div>`;
+    if (!on) return head + listHtml(Object.entries(run.vit)) + `<div class="gq-wave flat" aria-hidden="true"></div>` + condHtml();
+    return head + `<div class="gq-scr${monFull ? " full" : ""}"><div class="gq-scr-t"><canvas aria-hidden="true"></canvas><span class="gq-scr-l" aria-hidden="true">II</span><button type="button" class="gq-scr-l" data-lead title="Change the second lead">V5</button></div><div class="gq-nums">${numsHtml(V)}</div>
+        <div class="gq-scr-b"><button type="button" data-freeze aria-pressed="false">Freeze</button><button type="button" class="more" data-more aria-expanded="${monFull}">${monFull ? "Fewer traces" : "All traces"}</button><span>25 mm/s, simulated from the case</span></div></div>${listHtml(V.rest)}` + condHtml();
+  }
+  function mountMon(c, mon) {   // called after every change of vital signs, rhythm or outcome
+    const V = vitals(c), sp = specOf(c), on = wired(c, V, sp || {}), scr = mon.querySelector(".gq-scr");
+    if (MON && scr && on && MON.id === c.id && MON.el === scr) { scr.querySelector(".gq-nums").innerHTML = numsHtml(V); MON.api.set(monOpt(c, V, sp)); return; }
+    if (MON) { MON.api.off(); MON = null; }
+    mon.innerHTML = monitor(c);
+    const el = mon.querySelector(".gq-scr"); if (!el) return;
+    MON = { id: c.id, el, api: window.CDG_MON.monitor(el, monOpt(c, V, sp)) };
+    el.querySelector("[data-more]").addEventListener("click", () => { monFull = el.classList.contains("full"); });
+  }
+  // The 12-lead sheet under an ECG result. The caption says only what kind of recording it is.
+  const SHEETS = new Map();
+  function ecgFig(c, i, j) {
+    if (!E()) return "";
+    return E().figs(c, i, j).map((f, n) => `<figure class="img gq-fig gq-ecg" data-ecg="${i}:${j}:${n}"><div class="pic" role="button" tabindex="0"></div><figcaption>${f.l ? `<b class="t">${esc(f.l)}</b>` : ""}<div class="lic"></div></figcaption></figure>`).join("");
+  }
+  function drawEcgs(c, root, st) {
+    if (!E()) return;
+    root.querySelectorAll(".gq-ecg[data-ecg]").forEach(el => {
+      const [i, j, n] = el.dataset.ecg.split(":").map(Number), f = E().figs(c, i, j)[n], narrow = innerWidth < 620, key = c.id + el.dataset.ecg + narrow; el.removeAttribute("data-ecg"); if (!f) { el.remove(); return; }
+      const hk = Object.keys((st || run).vit).find(k => /^(hr|pulse)$/i.test(k)), hr = hk ? parseFloat((st || run).vit[hk]) || 0 : 0;
+      let s = SHEETS.get(key); if (!s) { s = window.CDG_MON.sheet(f.s, f.s.hr || hr || 75, ageOf(c), narrow); SHEETS.set(key, s); if (SHEETS.size > 8) SHEETS.delete(SHEETS.keys().next().value); }
+      const kind = f.s.strip ? "Rhythm strip, lead " + f.s.strip : "12-lead ECG", p = el.querySelector(".pic"); p.dataset.full = s.url; p.dataset.cap = kind; p.dataset.page = ""; p.setAttribute("aria-label", "Enlarge: " + kind);
+      p.innerHTML = `<img src="${s.url}" alt="${kind}. The finding is written in the result." width="${s.w}" height="${s.h}">`; el.querySelector(".lic").textContent = `${kind}, 25 mm/s, ${s.gain} mm/mV. Simulated from the case.`;
+    });
   }
   const steps = c => c.stages.map((s, j) => `<li class="${j < run.i || (j === run.i && run.done[j]) ? "done" : ""}${j === run.i ? " on" : ""}"><span>${TYPE_IC[s.type]}</span><small>${STAGE_ICON[s.type]}</small></li>`).join("");
   // Everything found so far stays in view: the reader reasons from the notes, not from memory of an earlier screen.
@@ -237,18 +281,18 @@
     if (!sh || sh.dataset.id !== c.id || shellRun !== run) {   // build the frame once; later taps only change what changed, so nothing flickers
       view.innerHTML = `<div class="wrap gq gq-case" data-id="${esc(c.id)}">${topbar(c)}<section class="gq-mon" aria-label="Patient monitor"></section><ol class="gq-steps" aria-label="Case progress"></ol>
         <div class="gq-work"><section class="gq-card" id="gqCard"></section><aside class="gq-notes" id="gqNotes" aria-label="Patient notes"></aside></div></div>`;
-      sh = view.querySelector(".gq-case"); shellRun = run; monKey = ""; wire(c);
+      sh = view.querySelector(".gq-case"); shellRun = run; monKey = ""; if (MON) { MON.api.off(); MON = null; } wire(c);
     }
     refresh(c);
-    const card = sh.querySelector("#gqCard"); card.innerHTML = body; card.classList.remove("rise"); if (fresh) { void card.offsetWidth; card.classList.add("rise"); }
+    const card = sh.querySelector("#gqCard"); card.innerHTML = body; drawEcgs(c, card); card.classList.remove("rise"); if (fresh) { void card.offsetWidth; card.classList.add("rise"); }
     justSeen = "";
   }
 
   function refresh(c) {
     const sh = view.querySelector(".gq-case");
-    const mon = sh.querySelector(".gq-mon"), mk = JSON.stringify(run.vit) + run.dead;
-    if (mk !== monKey) { mon.innerHTML = monitor(c); monKey = mk; }
-    else {   // keep the running wave; update numbers and the condition bar in place
+    const mon = sh.querySelector(".gq-mon"), mk = JSON.stringify([run.vit, run.dead, specOf(c), E() && E().vitAt(c.id, run.i)]);
+    if (mk !== monKey) { mountMon(c, mon); monKey = mk; }
+    {   // the traces keep running; numbers and the condition bar change in place
       const [lab, cls] = condState(run.cond), cd = mon.querySelector(".gq-cond"), ch = mon.querySelectorAll(".gq-chip b");
       ch[0].textContent = run.clock; ch[1].textContent = run.score; cd.className = "gq-cond " + cls; cd.querySelector("i").style.transform = `scaleX(${run.cond / 100})`; cd.querySelector("b").textContent = lab; cd.querySelector(".gq-cond-bar").setAttribute("aria-valuenow", run.cond);
     }
@@ -280,7 +324,7 @@
       const show = seen || (answered && x.k === "key");
       return `<li class="gq-item${seen ? " seen" : ""}${justSeen === run.i + ":" + j ? " new" : ""}${answered ? " fin k-" + x.k : ""}">
         <button type="button" class="gq-ask" data-j="${j}"${seen || answered ? " disabled" : ""}><span class="gq-ask-t">${esc(x.t)}</span>${tier}</button>
-        ${show ? `<div class="gq-ans">${x.a}${x.img && seen ? picture(x.img) : ""}${answered && x.why ? `<p class="gq-why">${x.why}</p>` : ""}</div>` : ""}${verdict}</li>`;
+        ${show ? `<div class="gq-ans">${x.a}${seen ? ecgFig(run && BY[run.id], run.i, j) : ""}${x.img && seen ? picture(x.img) : ""}${answered && x.why ? `<p class="gq-why">${x.why}</p>` : ""}</div>` : ""}${verdict}</li>`;
   }
 
   const guideBtn = (s, answered) => answered || !guideSec(s) ? "" :
@@ -358,7 +402,7 @@
         saveRun();
         if (run.dead) { finishStage(c, s); return; }
         const li = ask.closest(".gq-item"), t = document.createElement("template"); t.innerHTML = itemHtml(s, x, j, false);   // tapItem: only this line changes
-        li.replaceWith(t.content.firstElementChild); justSeen = "";
+        const ni = t.content.firstElementChild; li.replaceWith(ni); drawEcgs(c, ni); justSeen = "";
         const ct = card.querySelector(".gq-count"); if (ct) ct.textContent = s.items.filter((q, n) => run.seen[run.i + ":" + n]).length + " chosen";
         if (x.k === "harm") flash = "hit";
         refresh(c); return;
@@ -558,7 +602,8 @@
   const doseRing = (pct, cls) => `<svg class="gq-ring ${cls}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle class="v" cx="50" cy="50" r="43" pathLength="100" style="--p:${pct}"/></svg>`;
   function endView(c, res, r) {
     document.title = (res.alive ? "Case complete" : "Case stopped") + " · Clinical Quest";
-    shellRun = null;
+    shellRun = null; if (MON) { MON.api.off(); MON = null; }
+    const taught = E() ? E().teach(c.id) : [];
     const missed = [], pics = [];
     c.stages.forEach((s, i) => { if (s.img) pics.push(s.img);
       if (s.type !== "choose") s.items.forEach((x, j) => { if (x.k === "key" && !r.seen[i + ":" + j]) missed.push(`<li><small>${esc(x.t)}</small><div>${x.a}</div></li>`); if (x.img && r.seen[i + ":" + j]) pics.push(x.img); });
@@ -592,6 +637,7 @@
         <p class="gq-reflect"><b>Reflect.</b> Which single finding made the diagnosis, and when did you first suspect it? What will you do differently for the next patient like this?</p>
         ${masteryLine(res)}</section>
       ${pics.length ? `<section class="gq-card gq-debrief"><h2>${I.eye} What the image${pics.length > 1 ? "s" : ""} showed</h2>${pics.map(p => picture(p, true)).join("")}</section>` : ""}
+      ${taught.length ? `<section class="gq-card gq-debrief gq-rhythm"><h2>${I.pulse} What the monitor showed</h2>${taught.map(t => `<div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join("")}</section>` : ""}
       <a class="gq-chap" href="#/d/${esc(c.chapter)}">${I.book}<span><small>The evidence behind every answer</small><b>${esc(c.chapterTitle)}</b></span>${I.go}</a>
       ${same.length ? `<div class="gq-list-h"><h2>More patients with this condition</h2></div><div class="gq-rows">${same.slice(0, 4).map(k => row(k, prof())).join("")}</div>` : ""}
       <div class="gq-act center"><button type="button" class="gq-btn" id="gqAgain">${I.retry}<span>Play again</span></button>${nx ? `<a class="gq-btn pri" href="#/game/${esc(nx.id)}"><span>Next patient</span>${I.go}</a>` : ""}</div>
@@ -664,7 +710,7 @@
     const rs = load(RUN, null), rc = rs && caseOf(rs.id), dc = dailyCase(), did = !!p.daily[today()];
     const streak = p.streak.day && dayNo(today()) - dayNo(p.streak.day) <= 1 ? p.streak.n : 0;
     const due = ordered().filter(k => { const m = p.mastery[k.id]; return m && m.due && m.due <= today(); }), q = board(p, 8), first = rc || q[0], nSaved = Object.values(p.best).filter(b => b.alive).length;
-    frame("", "", `<section class="gq-hero"><div class="gq-hero-w" aria-hidden="true">${A() ? `<svg viewBox="0 0 960 36" preserveAspectRatio="none" style="--beat:.857s"><path d="${A().plethPath(17)}"/></svg>` : ""}</div>
+    frame("", "", `<section class="gq-hero"><div class="gq-hero-w" aria-hidden="true"><canvas></canvas></div>
         <div class="gq-hero-t"><h1>Clinical Quest</h1><p>Real decisions, one patient at a time. Take the history, examine, test, decide, and answer for the outcome.</p>
           ${first ? `<a class="gq-btn go" href="#/game/${esc(first.id)}">${I.play}<span>${rc ? "Return to your patient" : "See the next patient"}</span></a>${rc ? `<small class="gq-hero-s">${esc(tagless(rc.title))}, step ${rs.i + 1} of ${rc.n || (rc.stages || []).length}</small>` : ""}` : ""}</div>
         <a class="gq-rank" href="#/game/career">${A() ? A().emblem(ri) : ""}<span class="gq-rank-t"><small>Your rank</small><b>${esc(r[1])}</b>${bar(nx ? p.xp - r[0] : 1, nx ? nx[0] - r[0] : 1)}<em>${esc(need)}</em></span></a>
@@ -676,6 +722,7 @@
         ${due.length ? `<div class="gq-panel"><small>${I.retry} Due for review</small><ul class="gq-due">${due.slice(0, 5).map(k => `<li><a href="#/game/${esc(k.id)}">${esc(tagless(k.title))}</a></li>`).join("")}</ul><span>Reviews come back after ${BOXES.join(", ")} days, just before you would forget.</span></div>` : ""}
         <div class="gq-panel gq-mode"><span><b>Professor mode</b><small>Choose the reason before the action. Slower, and it trains the logic itself.</small></span><button type="button" class="gq-switch" id="gqProf" role="switch" aria-checked="${!!p.profMode}" aria-label="Professor mode"><i></i></button></div>
       </aside></div>`);
+    if (E()) window.CDG_MON.monitor(view.querySelector(".gq-hero-w"), { spec: { k: "sinus", x: [] }, hr: 72, age: 40, one: 1, seed: 5 });   // stops by itself when the page changes
     const on = (id, ev, f) => { const e = view.querySelector(id); if (e) e.addEventListener(ev, f); };
     const redo = f => { const q = prof(); f(q); save(KEY, q); const y = scrollY; hub(); scrollTo(0, y); };
     on("#gqProf", "click", () => redo(q => { q.profMode = !q.profMode; }));
