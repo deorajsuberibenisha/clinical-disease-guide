@@ -471,3 +471,16 @@
   .flow{break-inside:avoid!important;page-break-inside:avoid!important}
 }
 :root:is([data-rf="kalam"],[data-rf="patrick"],[data-rf="caveat"],[data-rf="shantell"],[data-rf="cursive"],[data-rt="journal"]:not([data-rf]),[data-rt="notebook"]:not([data-rf])) article table.cards td::before{font-family:var(--hf);text-transform:none;letter-spacing:0;font-size:1.05em;font-weight:700;color:var(--accent)}
+
+/* ===== 14. CONNECTED PAGES: long link lists fold away ===== */
+.conn h3:has(.rd-conn-tg){margin:0}
+.rd-conn-tg{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;cursor:pointer;padding:2px 0;font:700 11.5px var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.rd-conn-tg b{font-weight:600;letter-spacing:0;padding:1px 8px;border-radius:999px;background:var(--panel2);color:var(--ink2)}
+.rd-conn-tg i{margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-135deg);transition:transform .2s}
+.rd-conn-shut .rd-conn-tg i{transform:rotate(45deg) translate(-2px,-2px)}
+.rd-conn-tg:hover,.rd-conn-tg:focus-visible{color:var(--accent)}
+.rd-conn-tg:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.conn-row:not(.rd-conn-shut) .rd-conn-tg+*{margin-top:9px}
+.conn-row:not(.rd-conn-shut):has(.rd-conn-tg) .conn-pills{margin-top:10px}
+.rd-conn-shut .conn-pills{display:none}
+@media print{.rd-conn-shut .conn-pills{display:flex}.rd-conn-tg i{display:none}}

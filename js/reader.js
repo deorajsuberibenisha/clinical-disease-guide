@@ -401,5 +401,29 @@
     if (P.rb) buildBar();
     addEventListener("resize", function () { var tb = $("#topbar"); if (tb) root.style.setProperty("--rd-top", tb.offsetHeight + "px"); }, { passive: true });
   }
+  /* ---------- Connected pages: long link lists fold away; plain-language footer note ---------- */
+  var NOTE = "Written for doctors, nurses and pharmacists. Please check each dose against the product you are giving and your local protocol before prescribing.";
+  function tidyDrugPage() {
+    $$(".conn-row:not([data-rdc])").forEach(function (row) {
+      row.setAttribute("data-rdc", "1");
+      var h = $("h3", row), pills = $$(".cpill:not(.conn-more)", row);
+      if (!h || pills.length <= 10) return;
+      var title = h.textContent.trim();
+      h.innerHTML = '<button type="button" class="rd-conn-tg" aria-expanded="false"><span>' + esc(title) + '</span><b>' + pills.length + '</b><i aria-hidden="true"></i></button>';
+      row.classList.add("rd-conn-shut");
+    });
+    var n = $(".dref-note:not([data-rdn])");
+    if (n) { n.setAttribute("data-rdn", "1"); var t = n.firstChild; if (t && t.nodeType === 3) t.nodeValue = NOTE; }
+    var k = $(".dref-note .unv-key:not([data-rdn])");
+    if (k) { k.setAttribute("data-rdn", "1"); k.textContent = " † A dagger marks a point still being checked against a primary source."; }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".rd-conn-tg"); if (!b) return;
+    var row = b.closest(".conn-row"), open = row.classList.toggle("rd-conn-shut") === false;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) { $$(".conn-rest", row).forEach(function (r) { r.hidden = false; }); $$(".conn-more", row).forEach(function (m) { m.remove(); }); }
+  });
+  new MutationObserver(function () { tidyDrugPage(); }).observe(document.documentElement, { childList: true, subtree: true });
+
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
 })();
