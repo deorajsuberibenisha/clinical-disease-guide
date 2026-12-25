@@ -36,14 +36,45 @@ window.CDG_PDF = (function () {
     }
     ["stack", "text", "ul", "ol", "columns"].forEach(k => Array.isArray(node[k]) && node[k].forEach(tidy));
     if (node.nodeName === "H2" || node.nodeName === "H3" || node.nodeName === "H4") node.headlineLevel = 1;
+    // html-to-pdfmake puts a div's classes on its children, so a box is a DIV whose every child carries "box"
+    const kids = Array.isArray(node.stack) ? node.stack.filter(x => x && typeof x === "object") : [];
+    const all = c => kids.length > 0 && kids.every(k => [].concat(k.style || []).includes(c));
+    const cls = kids.length ? [].concat(kids[0].style || []) : [];
+    if (node.nodeName === "DIV" && all("box")) {
+      const kind = ["red", "amber", "green", "blue", "bt"].find(k => cls.includes(k)) || "blue";
+      const col = { red: C.red, amber: C.amber, green: C.green, blue: C.blue, bt: C.bt }[kind];
+      const fill = { red: "#FBEFEE", amber: "#FBF4E6", green: "#EEF5F1", blue: "#EEF2F8", bt: "#F3EFF8" }[kind];
+      const inner = Object.assign({}, node); ["style", "nodeName", "margin"].forEach(k => delete inner[k]);
+      Object.keys(node).forEach(k => delete node[k]);
+      node.table = { widths: ["*"], body: [[Object.assign({ fillColor: fill }, inner.stack ? { stack: inner.stack } : inner.text ? { text: inner.text } : { stack: [inner] })]] };
+      node.layout = { hLineWidth: () => 0, vLineWidth: i => i === 0 ? 2.2 : 0, vLineColor: () => col, paddingLeft: () => 9, paddingRight: () => 8, paddingTop: () => 6, paddingBottom: () => 5 };
+      node.margin = [0, 4, 0, 8];
+      return;
+    }
+    if (node.nodeName === "DIV" && kids.length > 1 && kids.every(k => k.nodeName === "DIV" && Array.isArray(k.stack) && k.stack.length && k.stack.every(g => !g || typeof g !== "object" || [].concat(g.style || []).includes("glance")))) {
+      const cells = kids;
+      cells.forEach(c => { const h = c.stack.find(g => g && g.nodeName === "H4"); if (h) Object.assign(h, { color: C.hot, fontSize: 7.5, bold: true, characterSpacing: 0.7, margin: [0, 0, 0, 3], text: typeof h.text === "string" ? h.text.toUpperCase() : h.text }); });
+      const rows = []; for (let i = 0; i < cells.length; i += 3) rows.push([0, 1, 2].map(j => cells[i + j] ? Object.assign({ fillColor: C.soft }, { stack: [cells[i + j]] }) : { text: "" }));
+      Object.keys(node).forEach(k => delete node[k]);
+      node.table = { widths: ["*", "*", "*"], body: rows };
+      node.layout = { hLineWidth: () => 3, vLineWidth: () => 3, hLineColor: () => "#FFFFFF", vLineColor: () => "#FFFFFF", paddingLeft: () => 7, paddingRight: () => 7, paddingTop: () => 6, paddingBottom: () => 6 };
+      node.margin = [0, 4, 0, 8];
+      return;
+    }
   }
 
   async function build(article, o, progress) {
     progress = progress || (() => {});
+    // reading theme ink (js/reader.js); falls back to the guide's navy
+    const ink = (window.CDG_READER && CDG_READER.pdfInk()) || { head: C.head, accent: C.green, hot: C.green, soft: "#F6F5F1" };
+    C.head = ink.head; C.acc = ink.accent; C.hot = ink.hot; C.soft = ink.soft;
     progress(5, "Preparing the chapter…");
     const art = article.cloneNode(true);
     art.querySelectorAll("details").forEach(d => d.open = true);
     const kill = [".no-print", ".calc", ".sec-nav", ".art-actions", ".mobile-toc", ".crumb", ".back-chip", ".vtabs", ".related", "button", "script", "style", ".pic::after", ".hero-fig", "header.art-head", "p.foot"];
+    // section titles sit inside fold buttons (13 Dec 2026): keep their words before buttons are removed
+    art.querySelectorAll("section > h2 > button.sec-tg").forEach(b => { b.querySelectorAll(".sec-chev,svg").forEach(x => x.remove()); b.replaceWith(...b.childNodes); });
+    art.querySelectorAll(".fold-sec.shut").forEach(x => x.classList.remove("shut"));
     const sk = o.skip || {};
     if (sk.images) kill.push("#images", "figure.img");
     if (sk.flows) kill.push("#flows");
@@ -73,9 +104,9 @@ window.CDG_PDF = (function () {
     let content = htmlToPdfmake(art.innerHTML, {
       tableAutoSize: false, removeExtraBlanks: true, collapseMargins: true, replaceText: fixText,
       defaultStyles: {
-        h2: { fontSize: 14, bold: true, color: C.head, margin: [0, 14, 0, 5] }, h3: { fontSize: 11.5, bold: true, color: C.head, margin: [0, 9, 0, 3] },
+        h2: { fontSize: 15, bold: true, color: C.head, margin: [0, 16, 0, 6] }, h3: { fontSize: 11.5, bold: true, color: C.acc, margin: [0, 9, 0, 3] },
         h4: { fontSize: 10.5, bold: true, color: C.head, margin: [0, 7, 0, 2] }, p: { margin: [0, 2, 0, 5] }, a: { color: C.blue, decoration: "" },
-        li: { margin: [0, 1, 0, 1] }, th: { bold: true, fillColor: "#EEF1F4" }, table: { margin: [0, 3, 0, 8] }, figcaption: { fontSize: 8.5, color: C.muted, margin: [0, 2, 0, 8] }
+        li: { margin: [0, 1, 0, 1] }, th: { bold: true, color: C.acc, fillColor: C.soft }, table: { margin: [0, 3, 0, 8] }, figcaption: { fontSize: 8.5, color: C.muted, margin: [0, 2, 0, 8] }
       }
     });
     tidy(content);
@@ -85,17 +116,18 @@ window.CDG_PDF = (function () {
       defaultStyle: st,
       styles: {
         box: { margin: [0, 4, 0, 8] }, danger: { color: C.red }, warn: { color: C.amber }, good: { color: C.green }, info: { color: C.blue }, bt: { color: C.bt },
-        lbl: { fontSize: 7, bold: true, color: C.muted }, ref: { fontSize: 7, color: C.blue }, "sec-lead": { italics: true, color: C.muted }, n: { color: C.muted }
+        lbl: { fontSize: 7, bold: true, color: C.muted }, ref: { fontSize: 7, color: C.blue }, "sec-lead": { italics: true, color: C.muted }, n: { color: C.hot }
       },
-      header: (page, pages) => page === 1 ? null : { text: o.title, fontSize: 7.5, color: C.muted, margin: [42, 24, 42, 0] },
-      footer: (page, pages) => ({ columns: [{ text: "Clinical Disease Guide · check doses against your local formulary", fontSize: 7, color: C.muted }, { text: `Page ${page} of ${pages}`, alignment: "right", fontSize: 7.5, color: C.muted }], margin: [42, 16, 42, 0] }),
+      header: (page, pages) => page === 1 ? null : { columns: [{ text: fixText(o.title), fontSize: 7.5, color: C.muted }, { text: "Clinical Disease Guide", alignment: "right", fontSize: 7.5, color: C.muted }], margin: [42, 24, 42, 0] },
+      footer: (page, pages) => ({ columns: [{ text: "Clinical Disease Guide · check doses against your local formulary", fontSize: 7, color: C.muted }, { text: `${page} / ${pages}`, alignment: "right", fontSize: 7.5, color: C.muted }], margin: [42, 16, 42, 0] }),
       // keep a heading with its text: move it to the next page when it starts in the last ~15% of the page
       pageBreakBefore: (cur, next) => cur.headlineLevel === 1 && cur.nodeName && /H[234]/.test(cur.nodeName) && (next.length === 0 || (cur.startPosition && cur.startPosition.top > 690)),
       content: [
-        { text: fixText(o.title), fontSize: 20, bold: true, color: C.head, margin: [0, 0, 0, 4] },
+        { text: "DISEASE CHAPTER", fontSize: 7.5, bold: true, color: C.acc, characterSpacing: 1.2, margin: [0, 0, 0, 4] },
+        { text: fixText(o.title), fontSize: 24, bold: true, color: C.head, margin: [0, 0, 0, 5] },
         o.sub ? { text: fixText(o.sub), fontSize: 10.5, color: C.muted, margin: [0, 0, 0, 6] } : "",
         o.meta ? { text: fixText(o.meta), fontSize: 8, color: C.muted, margin: [0, 0, 0, 10] } : "",
-        { canvas: [{ type: "line", x1: 0, y1: 0, x2: 511, y2: 0, lineWidth: 0.8, lineColor: C.line }], margin: [0, 0, 0, 8] },
+        { canvas: [{ type: "rect", x: 0, y: 0, w: 46, h: 2.4, r: 1.2, color: C.hot }], margin: [0, 2, 0, 12] },
         ...[].concat(content)
       ]
     };

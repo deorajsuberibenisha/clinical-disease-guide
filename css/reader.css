@@ -1,0 +1,430 @@
+/* =====================================================================
+   CLINICAL DISEASE GUIDE — reading themes layer (25 Dec 2026)
+   Sits on top of guide.css and changes nothing there. Driven by attributes on <html>
+   set by js/reader.js:
+     data-rt  theme   classic (no attribute = the original look) · lavender · ivory · sage · notebook · sepia · midnight · graphite
+     data-rf  font    literata · garamond · palatino · sans · hyper · kalam · patrick · caveat (none = the theme's own fonts)
+     data-rl  layout  side (contents beside the text) · full (full page, no side panel)
+     data-rj  justify 1 = justified, hyphenated text
+     data-rb  section bar 1 = slim bar of chapter sections under the top bar
+   Screen colours live in @media screen so the print rules (bottom) stay in charge of paper.
+   ===================================================================== */
+
+/* ---------- 1. Theme palettes (screen) ---------- */
+@media screen{
+/* Lavender calm — taken from the owner's lymphoma slides: blue-grey page, navy, indigo, one raspberry accent */
+:root[data-rt="lavender"]{
+  --bg:#F3F5F9;--panel:#FFFFFF;--panel2:#EEF0F7;--ink:#2A2C47;--ink2:#474A68;--muted:#6A6E8C;--line:#DCDFEE;--rule:#E4E7F2;
+  --head:#29294F;--accent:#3F4796;--accent-soft:#E6E8F5;--navy:#29294F;--link:#3F4796;
+  --red:#A8325A;--red-soft:#FBEEF3;--amber:#8A5A12;--amber-soft:#FBF4E6;--green:#2D6A5C;--green-soft:#EAF4F0;
+  --blue:#3F4796;--blue-soft:#ECEEF8;--violet:#5D4F96;--violet-soft:#F0EEF9;
+  --bar:rgba(243,245,249,.9);--shadow:0 1px 2px rgba(41,41,79,.04),0 8px 24px rgba(41,41,79,.05);--shadow-lg:0 22px 60px rgba(41,41,79,.20);
+  --img-bg:#E9ECF4;--tile-l:92%;--tile-s:32%;--tile-ink:34%;--on-navy:#FFFFFF;
+  --hf:"Palatino Linotype",Palatino,"Book Antiqua",Lora,Georgia,serif;--body:"Segoe UI","Source Sans 3",-apple-system,Roboto,sans-serif;--serif:var(--hf);
+  --rd-num:#6A70AE;--rd-hot:#CF4B72;
+}
+/* Ivory book — a printed textbook: warm ivory paper, ink-black text, oxblood details, book serif */
+:root[data-rt="ivory"]{
+  --bg:#F6F1E6;--panel:#FCFAF4;--panel2:#F3EDE0;--ink:#26221D;--ink2:#433C33;--muted:#756B5E;--line:#E3DACA;--rule:#ECE4D6;
+  --head:#2A201A;--accent:#8C2F2F;--accent-soft:#F4E6E1;--navy:#2A201A;--link:#7A2A2A;
+  --red:#9B2C2C;--red-soft:#F8ECE8;--amber:#80540F;--amber-soft:#F8F0DF;--green:#3D6650;--green-soft:#EBF2EA;
+  --blue:#2F5284;--blue-soft:#EBEFF5;--violet:#5E4A7E;--violet-soft:#F1EDF4;
+  --bar:rgba(246,241,230,.9);--shadow:0 1px 2px rgba(60,40,20,.05),0 6px 20px rgba(60,40,20,.05);--shadow-lg:0 22px 60px rgba(60,40,20,.2);
+  --img-bg:#EFE8DA;--tile-l:91%;--tile-s:28%;--tile-ink:32%;--on-navy:#FCFAF4;
+  --hf:Literata,"Iowan Old Style",Georgia,serif;--body:Literata,"Iowan Old Style",Georgia,serif;--serif:var(--hf);
+  --rd-num:#8C2F2F;--rd-hot:#8C2F2F;
+}
+/* Sage study — soft green paper, forest headings, calm for long sessions */
+:root[data-rt="sage"]{
+  --bg:#EDF2EC;--panel:#F9FBF7;--panel2:#EEF3EC;--ink:#1F2B26;--ink2:#3A4A42;--muted:#62736A;--line:#D8E2D7;--rule:#E3EBE2;
+  --head:#1D4A3C;--accent:#3A6B5C;--accent-soft:#E1ECE5;--navy:#1D4A3C;--link:#2E6A57;
+  --red:#9B2E2E;--red-soft:#F9EEEC;--amber:#7E5410;--amber-soft:#F7F0DF;--green:#2F6656;--green-soft:#E6F0EA;
+  --blue:#2F5A8A;--blue-soft:#EAF0F5;--violet:#5A4C86;--violet-soft:#EFEDF5;
+  --bar:rgba(237,242,236,.9);--shadow:0 1px 2px rgba(20,50,35,.04),0 6px 20px rgba(20,50,35,.05);--shadow-lg:0 22px 60px rgba(20,50,35,.2);
+  --img-bg:#E4EBE3;--tile-l:91%;--tile-s:24%;--tile-ink:30%;--on-navy:#F9FBF7;
+  --hf:Lora,Georgia,serif;--body:"Source Sans 3",-apple-system,"Segoe UI",Roboto,sans-serif;--serif:Lora,Georgia,serif;
+  --rd-num:#3A6B5C;--rd-hot:#B5543C;
+}
+/* Notebook — ruled note paper, blue-black ink, red margin line, highlighter on key words, neat handwriting */
+:root[data-rt="notebook"]{
+  --bg:#EFEBE1;--panel:#FFFDF6;--panel2:#FBF7EA;--ink:#1F2A44;--ink2:#34405E;--muted:#6B7284;--line:#E2DCCB;--rule:#DCE6F2;
+  --head:#1D3A8A;--accent:#C0392B;--accent-soft:#FBE9E6;--navy:#1D3A8A;--link:#1D3A8A;
+  --red:#B3261E;--red-soft:#FCEDEA;--amber:#8A5A00;--amber-soft:#FFF6D9;--green:#2A6B4F;--green-soft:#EAF5EE;
+  --blue:#1D3A8A;--blue-soft:#ECF1FB;--violet:#5B3E96;--violet-soft:#F2EEFA;
+  --bar:rgba(239,235,225,.92);--shadow:0 1px 2px rgba(40,35,20,.06),0 10px 26px rgba(40,35,20,.07);--shadow-lg:0 22px 60px rgba(40,35,20,.22);
+  --img-bg:#F4EFE2;--tile-l:92%;--tile-s:30%;--tile-ink:32%;--on-navy:#FFFDF6;
+  --hf:Caveat,Kalam,"Segoe Print","Comic Sans MS",cursive;--body:Kalam,"Segoe Print","Comic Sans MS",cursive;--serif:var(--hf);
+  --rd-num:#1D3A8A;--rd-hot:#C0392B;--rd-ruled:#D3DFEE;--rd-margin:#E8968D;--rd-hl:rgba(255,226,64,.55);
+}
+/* Sepia — classic e-reader sepia, warm brown ink */
+:root[data-rt="sepia"]{
+  --bg:#F1E7D0;--panel:#F8F0DE;--panel2:#F1E6CC;--ink:#4A3826;--ink2:#5E4A35;--muted:#86704F;--line:#E2D3B2;--rule:#E9DCC0;
+  --head:#5A361A;--accent:#9A5B2A;--accent-soft:#F0E0C6;--navy:#5A361A;--link:#8A4E1E;
+  --red:#9A2F22;--red-soft:#F5E1D2;--amber:#7E5410;--amber-soft:#F3E5C6;--green:#4B6A3A;--green-soft:#E7EBD3;
+  --blue:#3E5A80;--blue-soft:#E6E6DC;--violet:#6A4A7A;--violet-soft:#EEE2DC;
+  --bar:rgba(241,231,208,.92);--shadow:0 1px 2px rgba(80,50,20,.06),0 6px 20px rgba(80,50,20,.06);--shadow-lg:0 22px 60px rgba(80,50,20,.22);
+  --img-bg:#EADCBE;--tile-l:88%;--tile-s:30%;--tile-ink:30%;--on-navy:#F8F0DE;
+  --hf:Lora,Georgia,serif;--body:Literata,Georgia,serif;--serif:Lora,Georgia,serif;
+  --rd-num:#9A5B2A;--rd-hot:#9A2F22;
+}
+/* Midnight — the lavender look after dark: deep indigo night, lilac headings, raspberry accent */
+:root[data-rt="midnight"]{
+  --bg:#121528;--panel:#191D35;--panel2:#20253F;--ink:#DADDF0;--ink2:#BCC0DB;--muted:#9094B5;--line:#2C3152;--rule:#272C4A;
+  --head:#D4D6F7;--accent:#959CE6;--accent-soft:#262B4D;--navy:#D4D6F7;--link:#AEB4F2;
+  --red:#F29AB4;--red-soft:#3A2236;--amber:#EAC57E;--amber-soft:#362D1E;--green:#94CDB8;--green-soft:#1E3330;
+  --blue:#AEB4F2;--blue-soft:#232948;--violet:#C9B8F2;--violet-soft:#2B2547;
+  --bar:rgba(18,21,40,.9);--shadow:none;--shadow-lg:0 22px 60px rgba(0,0,0,.55);
+  --img-bg:#0D1020;--tile-l:22%;--tile-s:24%;--tile-ink:82%;--on-navy:#121528;
+  --hf:"Palatino Linotype",Palatino,"Book Antiqua",Lora,Georgia,serif;--body:"Segoe UI","Source Sans 3",-apple-system,Roboto,sans-serif;--serif:var(--hf);
+  --rd-num:#6A70AE;--rd-hot:#E0668C;
+  color-scheme:dark;
+}
+/* Graphite — quiet neutral dark, warm off-white text (easy in a dark ward at night) */
+:root[data-rt="graphite"]{
+  --bg:#141517;--panel:#1B1D20;--panel2:#222428;--ink:#E4E2DC;--ink2:#C9C6BE;--muted:#9A978F;--line:#2F3135;--rule:#292B2F;
+  --head:#F1EBDD;--accent:#9DC5B0;--accent-soft:#233029;--navy:#F1EBDD;--link:#A9C6E6;
+  --red:#F2A79C;--red-soft:#3A2522;--amber:#E9C47E;--amber-soft:#372D1C;--green:#9DC5B0;--green-soft:#22302A;
+  --blue:#A9C6E6;--blue-soft:#232D38;--violet:#CDBBEE;--violet-soft:#2D283A;
+  --bar:rgba(20,21,23,.9);--shadow:none;--shadow-lg:0 22px 60px rgba(0,0,0,.6);
+  --img-bg:#0F1011;--tile-l:20%;--tile-s:14%;--tile-ink:82%;--on-navy:#141517;
+  --hf:Lora,Georgia,serif;--body:"Source Sans 3",-apple-system,"Segoe UI",Roboto,sans-serif;--serif:Lora,Georgia,serif;
+  --rd-num:#5E8C78;--rd-hot:#E59A8E;
+  color-scheme:dark;
+}
+}
+
+/* ---------- 2. Font choices (screen and print) ---------- */
+:root[data-rf="literata"]{--hf:Literata,Georgia,serif;--body:Literata,Georgia,serif;--serif:Literata,Georgia,serif}
+:root[data-rf="garamond"]{--hf:"EB Garamond",Garamond,Georgia,serif;--body:"EB Garamond",Garamond,Georgia,serif;--serif:"EB Garamond",Garamond,Georgia,serif;--rd-boost:1.09}
+:root[data-rf="palatino"]{--hf:"Palatino Linotype",Palatino,"Book Antiqua",Lora,Georgia,serif;--body:"Palatino Linotype",Palatino,"Book Antiqua",Lora,Georgia,serif;--serif:var(--hf)}
+:root[data-rf="sans"]{--hf:"Source Sans 3","Segoe UI",-apple-system,Roboto,sans-serif;--body:"Source Sans 3","Segoe UI",-apple-system,Roboto,sans-serif}
+:root[data-rf="hyper"]{--hf:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;--body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;--serif:var(--hf)}
+:root[data-rf="kalam"]{--hf:Caveat,Kalam,cursive;--body:Kalam,"Segoe Print",cursive;--serif:var(--hf)}
+:root[data-rf="patrick"]{--hf:Caveat,"Patrick Hand",cursive;--body:"Patrick Hand","Segoe Print",cursive;--serif:var(--hf);--rd-boost:1.06}
+:root[data-rf="caveat"]{--hf:Caveat,cursive;--body:Caveat,"Segoe Print",cursive;--serif:var(--hf);--rd-boost:1.3}
+/* hand and Garamond faces are small on the body: lift their size so the reading size stays the same */
+@media screen{
+  :root[data-rf="garamond"],:root[data-rf="patrick"],:root[data-rf="caveat"]{--fs:calc(17px * var(--scale) * var(--rd-boost))}
+  :root[data-rt="notebook"]:not([data-rf]){--fs:calc(16.5px * var(--scale))}
+}
+@media screen and (max-width:520px){
+  :root[data-rf="garamond"],:root[data-rf="patrick"],:root[data-rf="caveat"]{--fs:calc(16.5px * var(--scale) * var(--rd-boost))}
+}
+/* handwriting headings read better a little larger and without the tight serif tracking */
+:root[data-rf="kalam"] article h2,:root[data-rf="patrick"] article h2,:root[data-rf="caveat"] article h2,:root[data-rt="notebook"]:not([data-rf]) article h2{letter-spacing:0;font-weight:700}
+:root[data-rf="kalam"] .art-head h1,:root[data-rf="patrick"] .art-head h1,:root[data-rf="caveat"] .art-head h1,:root[data-rt="notebook"]:not([data-rf]) .art-head h1{font-size:clamp(34px,4.6vw,50px);font-weight:700;letter-spacing:0;line-height:1.08}
+:root[data-rf="kalam"] article section>h2,:root[data-rf="patrick"] article section>h2,:root[data-rf="caveat"] article section>h2,:root[data-rt="notebook"]:not([data-rf]) article section>h2{font-size:clamp(27px,2.8vw,33px)}
+:root[data-rf="kalam"] article h3,:root[data-rf="patrick"] article h3,:root[data-rf="caveat"] article h3,:root[data-rt="notebook"]:not([data-rf]) article h3{font-size:1.4em;font-weight:700}
+
+/* ---------- 3. Shared refinements for every new theme (screen) ---------- */
+@media screen{
+:root[data-rt] body{text-rendering:optimizeLegibility;font-optical-sizing:auto}
+:root[data-rt] article p,:root[data-rt] article li{text-wrap:pretty}
+:root[data-rt] article b,:root[data-rt] article strong{color:var(--head)}
+:root[data-rt] ::selection{background:color-mix(in srgb,var(--accent) 26%,transparent)}
+/* chapter header: open, airy, like the title slide */
+:root[data-rt] .art-head{border-color:transparent;box-shadow:var(--shadow)}
+:root[data-rt] .art-head::before{background:var(--rd-hot)}
+:root[data-rt] .art-head h1{letter-spacing:-.01em}
+:root[data-rt] .eyebrow{color:var(--accent)}
+/* section heading: filled number disc like the route slide */
+:root[data-rt] article section>h2 .n{background:var(--rd-num);border-color:var(--rd-num);color:#fff;font-family:var(--hf);font-weight:600;font-size:14px}
+:root[data-rt="midnight"] article section>h2 .n,:root[data-rt="graphite"] article section>h2 .n{color:var(--bg)}
+:root[data-rt] article section:not(.shut)>h2 .n{background:var(--rd-hot);border-color:var(--rd-hot)}
+/* tables: no boxes, hairline rules, quiet header (the slide table) */
+:root[data-rt] th{color:var(--muted);border-bottom:1px solid var(--line);font-size:11.5px}
+:root[data-rt] td{border-bottom:1px solid var(--rule)}
+:root[data-rt] td:first-child{color:var(--accent)}
+/* glance cells: soft tiles without borders */
+:root[data-rt] .glance>div{background:var(--panel2);border-color:transparent;border-radius:14px}
+:root[data-rt] .glance h4{color:var(--rd-hot)}
+:root[data-rt] .chain li::before{background:var(--rd-num);color:#fff}
+:root[data-rt] .chain li:not(:last-child)::after{border-top-color:var(--rd-num)}
+:root[data-rt] .chain li{border-color:transparent}
+:root[data-rt] .flow{border-color:transparent}
+:root[data-rt] details{border-color:var(--line)}
+:root[data-rt] .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-navy)}
+:root[data-rt] .toc li a.on{border-left-color:var(--rd-hot)}
+
+/* Lavender and Midnight: content sits on the page like a slide; sections are calm white sheets */
+:root[data-rt="lavender"] article section{border-color:transparent}
+:root[data-rt="lavender"] article section>h2,:root[data-rt="midnight"] article section>h2{font-weight:600;border-bottom-color:var(--rule)}
+
+/* Ivory book: one continuous printed page; justified serif, old-style figures, small-caps labels */
+:root[data-rt="ivory"] article section{background:var(--panel);border-color:transparent;border-radius:6px;box-shadow:0 1px 0 rgba(60,40,20,.04),0 0 0 1px rgba(60,40,20,.03)}
+:root[data-rt="ivory"] .art-head{border-radius:6px}
+:root[data-rt="ivory"] article p,:root[data-rt="ivory"] article li{font-variant-numeric:oldstyle-nums proportional-nums}
+:root[data-rt="ivory"] table{font-variant-numeric:lining-nums tabular-nums}
+:root[data-rt="ivory"] .art-head h1{font-weight:600}
+:root[data-rt="ivory"] article section>h2{font-weight:600;border-bottom:1px solid var(--line)}
+:root[data-rt="ivory"] article section>h2 .n{background:none;color:var(--accent);border:1.5px solid var(--accent)}
+:root[data-rt="ivory"] article section:not(.shut)>h2 .n{background:var(--accent);color:var(--panel)}
+:root[data-rt="ivory"] .sec-lead{font-style:italic;border-left-color:var(--accent)}
+
+/* Notebook: ruled lines that follow the text size, a red margin rule, highlighter on bold words */
+:root[data-rt="notebook"]{--rd-rlh:calc(var(--fs) * var(--lh))}
+:root[data-rt="notebook"] body{background-color:var(--bg);background-image:radial-gradient(rgba(120,100,60,.06) 1px,transparent 1px);background-size:14px 14px}
+:root[data-rt="notebook"] .art-head,:root[data-rt="notebook"] article section{background-color:var(--panel);border-color:transparent;border-radius:4px 14px 14px 4px;box-shadow:var(--shadow)}
+:root[data-rt="notebook"] article section .sec-in{background-image:linear-gradient(to bottom,transparent calc(var(--rd-rlh) - 1px),var(--rd-ruled) calc(var(--rd-rlh) - 1px),var(--rd-ruled) var(--rd-rlh));background-size:100% var(--rd-rlh);background-position:0 .2em}
+:root[data-rt="notebook"] article section::before,:root[data-rt="notebook"] .art-head::before{content:"";position:absolute;top:0;bottom:0;left:18px;width:0;border-left:2px solid var(--rd-margin);background:none;border-radius:0;z-index:1;pointer-events:none}
+:root[data-rt="notebook"] article section,:root[data-rt="notebook"] .art-head{padding-left:calc(var(--pad) + 22px)}
+:root[data-rt="notebook"] article b,:root[data-rt="notebook"] article strong{background:linear-gradient(transparent 58%,var(--rd-hl) 58%);color:var(--ink);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:root[data-rt="notebook"] .box>b:first-child,:root[data-rt="notebook"] .glance b,:root[data-rt="notebook"] td b,:root[data-rt="notebook"] figure b,:root[data-rt="notebook"] figure strong,:root[data-rt="notebook"] summary b,:root[data-rt="notebook"] .calc b,:root[data-rt="notebook"] .calc strong{background:none}
+:root[data-rt="notebook"] article section>h2{border-bottom:0;color:var(--head)}
+:root[data-rt="notebook"] article section>h2 .n{background:none;border:2px solid var(--accent);color:var(--accent);font-family:var(--hf);font-size:18px;transform:rotate(-4deg)}
+:root[data-rt="notebook"] article section:not(.shut)>h2 .n{background:none;border-color:var(--accent)}
+:root[data-rt="notebook"] .art-head h1{color:var(--head)}
+:root[data-rt="notebook"] .glance>div,:root[data-rt="notebook"] .chain li,:root[data-rt="notebook"] .flow,:root[data-rt="notebook"] details,:root[data-rt="notebook"] .tbl,:root[data-rt="notebook"] .calc,:root[data-rt="notebook"] figure{background-color:var(--panel2);position:relative;z-index:2}
+:root[data-rt="notebook"] .box{position:relative;z-index:2}
+/* small UI labels stay in a clean sans so numbers and doses are never misread */
+:root[data-rt="notebook"] table,:root[data-rt="notebook"] .calc,:root[data-rt="notebook"] .chip,:root[data-rt="notebook"] .qa,:root[data-rt="notebook"] .drug{font-family:"Source Sans 3","Segoe UI",sans-serif}
+
+/* Sepia: soft, borderless cards */
+:root[data-rt="sepia"] article section,:root[data-rt="sepia"] .art-head{border-color:transparent}
+
+/* Dark themes: images and figures sit on a dark mat, no glare */
+:root[data-rt="midnight"] img,:root[data-rt="graphite"] img{filter:brightness(.92)}
+}
+
+/* any handwriting font: tables, calculators and drug doses keep a clean, unambiguous face */
+:root[data-rf="kalam"] table,:root[data-rf="patrick"] table,:root[data-rf="caveat"] table,
+:root[data-rf="kalam"] .calc,:root[data-rf="patrick"] .calc,:root[data-rf="caveat"] .calc,
+:root[data-rf="kalam"] .chip,:root[data-rf="patrick"] .chip,:root[data-rf="caveat"] .chip{font-family:"Source Sans 3","Segoe UI",sans-serif}
+
+/* ---------- 4. Justified text ---------- */
+:root[data-rj="1"] article .sec-in>p,:root[data-rj="1"] article .sec-in li,:root[data-rj="1"] article .box p,:root[data-rj="1"] .art-head .sub{text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}
+
+/* ---------- 5. Layout: full page (no side contents panel) ---------- */
+@media screen{
+:root[data-rl="full"] .page{grid-template-columns:minmax(0,var(--rd-measure,880px))!important;justify-content:center}
+:root[data-rl="full"] .toc,:root[data-rl="full"] .toc-tab{display:none!important}
+:root[data-rl="full"][data-width="narrow"]{--rd-measure:720px}
+:root[data-rl="full"][data-width="wide"]{--rd-measure:1080px}
+}
+
+/* ---------- 6. Instant jumps ---------- */
+:root[data-rinstant="1"]{scroll-behavior:auto!important}
+.rd-flash>h2{animation:rdflash 1.1s ease-out}
+@keyframes rdflash{0%{background:color-mix(in srgb,var(--rd-hot,var(--accent)) 22%,transparent)}100%{background:transparent}}
+
+/* ---------- 7. Section bar (slim chips under the top bar) ---------- */
+.rd-bar{display:none}
+@media screen{
+:root[data-rb="1"] .rd-bar.on{display:flex;position:sticky;top:var(--rd-top,60px);z-index:15;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 4px;padding:8px 2px;
+  background:linear-gradient(var(--bg) 70%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.rd-bar::-webkit-scrollbar{display:none}
+.rd-bar button{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:999px;padding:5px 12px 5px 6px;font:600 13px/1.2 var(--ui);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.rd-bar button i{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--panel2);color:var(--muted);font:700 11px var(--ui)}
+.rd-bar button:hover{border-color:var(--accent);color:var(--head)}
+.rd-bar button.on{background:var(--head);border-color:var(--head);color:var(--panel)}
+.rd-bar button.on i{background:var(--rd-hot,var(--accent));color:#fff}
+/* on wide screens with the contents panel open the bar is not needed */
+@media (min-width:1101px){:root[data-rb="1"]:not([data-rl="full"]):not([data-toc="closed"]):not([data-style="focus"]) .rd-bar.on{display:none}}
+}
+
+/* ---------- 8. Selection toolbar: dictionary, search, AI ---------- */
+.rd-sel{position:absolute;z-index:60;display:flex;gap:2px;padding:4px;border-radius:12px;background:var(--head);color:var(--panel);box-shadow:var(--shadow-lg);font:600 13px var(--ui);max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;animation:rdpop .14s ease-out}
+.rd-sel::-webkit-scrollbar{display:none}
+@keyframes rdpop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.rd-sel button{flex:none;display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:inherit;padding:7px 9px;border-radius:8px;font:inherit;cursor:pointer;white-space:nowrap}
+.rd-sel button:hover,.rd-sel button:focus-visible{background:rgba(255,255,255,.16);outline:0}
+.rd-sel svg{width:15px;height:15px;flex:none}
+.rd-sel .sep{width:1px;margin:5px 2px;background:rgba(255,255,255,.22);flex:none}
+:root[data-rt="midnight"] .rd-sel,:root[data-rt="graphite"] .rd-sel,:root[data-tint="sepia"]:not([data-rt]) .rd-sel{color:var(--bg)}
+:root[data-rt="midnight"] .rd-sel button:hover,:root[data-rt="graphite"] .rd-sel button:hover,:root[data-tint="sepia"]:not([data-rt]) .rd-sel button:hover{background:rgba(0,0,0,.12)}
+/* definition card */
+.rd-def{position:absolute;z-index:61;width:min(380px,calc(100vw - 16px));max-height:min(60vh,440px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:14px 16px 12px;font:15px/1.5 var(--ui);animation:rdpop .16s ease-out}
+.rd-def h5{margin:0;font:600 22px/1.2 var(--hf);color:var(--head)}
+.rd-def .ph{color:var(--muted);font-size:13.5px;margin:2px 0 6px}
+.rd-def .pos{display:inline-block;margin:8px 0 2px;font:700 11px var(--ui);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rd-def ol{margin:2px 0 4px;padding-left:1.2em}
+.rd-def li{margin:3px 0}
+.rd-def .ex{color:var(--muted);font-style:italic}
+.rd-def .more{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.rd-def .more a{font:600 12.5px var(--ui);padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--ink2);text-decoration:none}
+.rd-def .x{position:absolute;right:8px;top:8px;width:30px;height:30px;border:0;border-radius:50%;background:var(--panel2);color:var(--ink2);font-size:18px;cursor:pointer}
+.rd-def .ld{color:var(--muted)}
+.rd-def audio{display:none}
+.rd-def .say{border:0;background:var(--panel2);color:var(--accent);border-radius:999px;width:28px;height:28px;cursor:pointer;vertical-align:middle;margin-left:6px}
+.rd-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:var(--head);color:var(--panel);padding:10px 16px;border-radius:12px;font:600 14px var(--ui);box-shadow:var(--shadow-lg);max-width:calc(100vw - 32px);text-align:center;animation:rdpop .16s ease-out}
+:root[data-rt="midnight"] .rd-toast,:root[data-rt="graphite"] .rd-toast{color:var(--bg)}
+
+/* ---------- 9. Reading settings additions ---------- */
+.rd-opts .opt{margin-top:14px}
+.rd-themes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.rd-themes button{position:relative;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;background:var(--panel);color:var(--ink)}
+.rd-themes button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
+.rd-themes .sw{display:block;height:56px;padding:9px 10px;position:relative}
+.rd-themes .sw b{display:block;font-size:17px;line-height:1.1}
+.rd-themes .sw s{display:block;text-decoration:none;height:4px;border-radius:3px;margin-top:6px;width:72%;opacity:.35}
+.rd-themes .sw s+s{width:52%}
+.rd-themes .sw u{position:absolute;right:9px;top:9px;width:14px;height:14px;border-radius:50%}
+.rd-themes .nm{display:block;padding:6px 10px 8px;font:600 13px/1.25 var(--ui)}
+.rd-themes .nm small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.rd-themes button[aria-pressed="true"] .nm::after{content:"✓";position:absolute;right:10px;bottom:8px;color:var(--accent);font-weight:700}
+.rd-fonts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rd-fonts button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 6px 7px;cursor:pointer;text-align:center}
+.rd-fonts button b{display:block;font-size:22px;font-weight:500;line-height:1.15}
+.rd-fonts button small{display:block;font:600 11.5px/1.2 var(--ui);color:var(--muted);margin-top:3px}
+.rd-fonts button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.rd-opts .seg{margin-top:2px}
+.rd-sample{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--rule);font:var(--fs)/var(--lh) var(--body);color:var(--ink)}
+.rd-sample b{font-family:var(--hf);color:var(--head);display:block;font-size:1.2em;margin-bottom:2px}
+@media (max-width:420px){.rd-fonts{grid-template-columns:repeat(2,1fr)}}
+
+/* =====================================================================
+   10. PRINT / SAVE AS PDF — a typeset book chapter
+   guide.css already lays the chapter out for A4; this adds the book finish:
+   page numbers and a running title in the margins, a title block, theme ink colours, chosen font.
+   ===================================================================== */
+@media print{
+  @page{size:A4;margin:17mm 16mm 18mm 16mm}
+  /* theme ink on white paper (dark themes print with their light partner) */
+  :root[data-rt="lavender"],:root[data-rt="midnight"]{--head:#29294F;--accent:#3F4796;--accent-soft:#ECEEF8;--navy:#29294F;--link:#3F4796;--red:#A8325A;--red-soft:#FBEFF3;--violet:#5D4F96;--violet-soft:#F2F0F9;--blue:#3F4796;--blue-soft:#EEF0F8;--panel2:#F3F5F9;--rule:#E2E5F1;--line:#D3D7E8;--rd-num:#6A70AE;--rd-hot:#CF4B72;--hf:"Palatino Linotype",Palatino,"Book Antiqua",Lora,Georgia,serif;--body:"Segoe UI","Source Sans 3",sans-serif}
+  :root[data-rt="ivory"],:root[data-rt="sepia"]{--head:#2A201A;--accent:#8C2F2F;--accent-soft:#F6ECE8;--navy:#2A201A;--link:#7A2A2A;--panel2:#F8F4EC;--rule:#ECE4D6;--line:#DDD3C2;--rd-num:#8C2F2F;--rd-hot:#8C2F2F;--hf:Literata,Georgia,serif;--body:Literata,Georgia,serif}
+  :root[data-rt="sage"],:root[data-rt="graphite"]{--head:#1D4A3C;--accent:#3A6B5C;--accent-soft:#E6F0EA;--navy:#1D4A3C;--link:#2E6A57;--panel2:#F2F6F1;--rule:#E3EBE2;--line:#D4DFD3;--rd-num:#3A6B5C;--rd-hot:#B5543C;--hf:Lora,Georgia,serif;--body:"Source Sans 3",sans-serif}
+  :root[data-rt="notebook"]{--head:#1D3A8A;--accent:#C0392B;--accent-soft:#FBE9E6;--navy:#1D3A8A;--link:#1D3A8A;--panel2:#FBF8EE;--rule:#DCE6F2;--line:#D9D3C2;--rd-num:#1D3A8A;--rd-hot:#C0392B;--hf:Caveat,Kalam,cursive;--body:Kalam,cursive}
+  :root{--rd-num:#0F2C59;--rd-hot:#3A6B5C}
+  /* the reader's font choice wins in print too */
+  :root[data-rf="literata"]{--hf:Literata,Georgia,serif;--body:Literata,Georgia,serif}
+  :root[data-rf="garamond"]{--hf:"EB Garamond",Garamond,serif;--body:"EB Garamond",Garamond,serif}
+  :root[data-rf="palatino"]{--hf:"Palatino Linotype",Palatino,"Book Antiqua",serif;--body:"Palatino Linotype",Palatino,"Book Antiqua",serif}
+  :root[data-rf="sans"]{--hf:"Source Sans 3",sans-serif;--body:"Source Sans 3",sans-serif}
+  :root[data-rf="hyper"]{--hf:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",sans-serif;--body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",sans-serif}
+  :root[data-rf="kalam"]{--hf:Caveat,Kalam,cursive;--body:Kalam,cursive}
+  :root[data-rf="patrick"]{--hf:Caveat,"Patrick Hand",cursive;--body:"Patrick Hand",cursive}
+  :root[data-rf="caveat"]{--hf:Caveat,cursive;--body:Caveat,cursive}
+  body{font-family:var(--body)!important}
+  :root[data-rf="garamond"] body{font-size:10.4pt!important}
+  :root[data-rf="patrick"] body,:root[data-rt="notebook"]:not([data-rf]) body,:root[data-rf="kalam"] body{font-size:10pt!important}
+  :root[data-rf="caveat"] body{font-size:12.2pt!important;line-height:1.3!important}
+  h1,h2,h3,h4{font-family:var(--hf)!important;color:var(--head)}
+  article p,article li{text-wrap:pretty;hyphens:auto;-webkit-hyphens:auto}
+  :root[data-rj="1"] article .sec-in>p,:root[data-rj="1"] article .sec-in li{text-align:justify}
+
+  /* title block — like the opening page of a book chapter */
+  .art-head{padding:0 0 10pt!important;border-bottom:0!important;margin-bottom:4pt}
+  .art-head::after{content:"";display:block;margin-top:9pt;height:2.2pt;width:58pt;border-radius:2pt;background:var(--rd-hot)}
+  .art-head .eyebrow{color:var(--accent)!important;letter-spacing:.14em}
+  .art-head h1{font-size:27pt!important;line-height:1.08!important;font-weight:600;letter-spacing:-.01em;color:var(--head)!important}
+  .art-head .sub{font-size:11pt!important;color:#4b505c!important;line-height:1.4}
+  .chip{background:none!important;border:0!important;padding:0 8pt 0 0!important;color:#6a6f7a!important}
+  .chip+.chip::before{content:"·";margin-right:8pt;color:#aab}
+  .mobile-toc{background:var(--panel2)!important;border:0!important;border-radius:8pt!important;padding:9pt 12pt!important}
+  .mobile-toc h2{color:var(--accent)!important}
+  .mobile-toc ol{font-family:var(--body)}
+
+  /* section heads: number disc in the theme colour, quiet rule */
+  article section>h2{border-bottom:.6pt solid var(--line)!important;padding-bottom:4pt!important;font-size:14.5pt!important;font-weight:600}
+  article section>h2 .n{background:var(--rd-num)!important;border-color:var(--rd-num)!important;color:#fff!important;font-family:var(--hf)!important}
+  article section>h2 .sec-chev{display:none!important}
+  article section>h2 button{all:unset;display:flex;gap:8pt;align-items:center}
+  h3{color:var(--accent)!important}
+
+  /* tables: hairlines, header in small caps of the theme colour */
+  th{color:var(--accent)!important;border-bottom:.8pt solid var(--accent)!important}
+  td{border-bottom:.4pt solid var(--rule)!important}
+  td:first-child{color:var(--head)!important}
+  .glance>div{background:var(--panel2)!important;border:0!important}
+  .glance h4{color:var(--rd-hot)!important}
+  .chain li{background:var(--panel2)!important;border:0!important}
+  .chain li::before{background:var(--rd-num)!important}
+  .flow{background:var(--panel2)!important;border:0!important}
+  :root[data-rt="notebook"] article b,:root[data-rt="notebook"] article strong{background:linear-gradient(transparent 60%,rgba(255,226,64,.55) 60%)}
+
+  /* the reader's own extras never print */
+  .rd-bar,.rd-sel,.rd-def,.rd-toast{display:none!important}
+}
+
+/* sections land below the top bar and the section bar */
+@media screen{:root[data-rb="1"] article section.fold-sec{scroll-margin-top:calc(var(--rd-top,60px) + 58px)}}
+
+/* =====================================================================
+   12. HANDWRITTEN BOOK — a real book written by hand
+   Aged paper with grain, pages with a bound edge and soft shadow, natural handwriting
+   (Shantell Sans, informal + a little bounce, very legible) with Caveat headings in ink,
+   hand-drawn underlines and circles, marker highlights, taped notes, page numbers like "— 8 —".
+   Tables, doses and calculators stay in a clean face so numbers are never misread.
+   ===================================================================== */
+@media screen{
+:root[data-rt="journal"]{
+  --bg:#E9DFC9;--panel:#FBF4E4;--panel2:#F4EAD3;--ink:#2B2A3F;--ink2:#3E3D55;--muted:#7A6F5C;--line:#E0D2B4;--rule:#E6DAC0;
+  --head:#1F2D6B;--accent:#B23A2E;--accent-soft:#F6E2D6;--navy:#1F2D6B;--link:#1F2D6B;
+  --red:#A92E25;--red-soft:#F8E4DA;--amber:#8A5A00;--amber-soft:#FBEFCF;--green:#2E6448;--green-soft:#E6EEDC;
+  --blue:#1F2D6B;--blue-soft:#E6E9F0;--violet:#5A3E8E;--violet-soft:#EEE6F2;
+  --bar:rgba(233,223,201,.92);--shadow:0 1px 1px rgba(70,50,20,.08),0 10px 30px rgba(70,50,20,.10);--shadow-lg:0 22px 60px rgba(70,50,20,.25);
+  --img-bg:#EFE4CC;--tile-l:90%;--tile-s:30%;--tile-ink:30%;--on-navy:#FBF4E4;
+  --hf:Caveat,"Segoe Print",cursive;--body:"Shantell Sans",Kalam,"Segoe Print",cursive;--serif:var(--hf);
+  --rd-num:#1F2D6B;--rd-hot:#B23A2E;--rd-hl:rgba(255,214,70,.5);
+  --rd-grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --fs:calc(17px * var(--scale));
+}
+:root[data-rt="journal"] body{background-color:var(--bg);background-image:var(--rd-grain),radial-gradient(ellipse at top,rgba(255,255,255,.35),transparent 60%)}
+:root[data-rt="journal"] body{font-variation-settings:"INFM" 70,"BNCE" 25}
+/* pages: paper grain, a bound left edge, soft shadow, slightly uneven corners */
+:root[data-rt="journal"] .art-head,:root[data-rt="journal"] article section{background-color:var(--panel);background-image:var(--rd-grain),linear-gradient(90deg,rgba(90,60,20,.13),rgba(90,60,20,0) 26px);border:0;border-radius:3px 10px 12px 3px;box-shadow:var(--shadow);counter-increment:rdpage}
+:root[data-rt="journal"] article{counter-reset:rdpage}
+:root[data-rt="journal"] article section:not(.shut){padding-bottom:calc(var(--pad) + 20px)}
+:root[data-rt="journal"] article section>h2 .sec-tt{flex:0 1 auto}
+:root[data-rt="journal"] article section>h2 .sec-chev{margin-left:auto}
+:root[data-rt="journal"] article section:not(.shut)::after{content:"— " counter(rdpage) " —";position:absolute;right:22px;bottom:10px;font:600 20px var(--hf);color:var(--muted)}
+:root[data-rt="journal"] .art-head::before{display:none}
+/* headings in ink, with a hand-drawn underline */
+:root[data-rt="journal"] .art-head h1{font-weight:700;font-size:clamp(38px,5vw,56px);line-height:1.02;letter-spacing:0;color:var(--head)}
+:root[data-rt="journal"] .art-head h1::after{content:"";display:block;height:2px;width:110px;margin-top:12px;border-radius:2px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--head) 45%,transparent) 12%,color-mix(in srgb,var(--head) 30%,transparent) 80%,transparent)}
+:root[data-rt="journal"] article section>h2{border-bottom:0;font-size:clamp(29px,3vw,36px);font-weight:700;letter-spacing:0}
+:root[data-rt="journal"] article section>h2 .sec-tt{padding-bottom:2px}
+:root[data-rt="journal"] article h3{font-family:var(--hf);font-size:1.5em;font-weight:700;color:var(--accent);letter-spacing:0}
+:root[data-rt="journal"] article h4{font-family:var(--hf);font-size:1.3em;font-weight:700;letter-spacing:0}
+/* section number: a circle drawn by hand */
+:root[data-rt="journal"] article section>h2 .n,:root[data-rt="journal"] article section:not(.shut)>h2 .n{background:none;border:2px solid var(--accent);border-radius:52% 46% 55% 44%/48% 55% 45% 52%;color:var(--accent);font:700 20px var(--hf);width:34px;height:34px;transform:rotate(-6deg)}
+/* marker highlight on bold words, ink-blue for key terms */
+:root[data-rt="journal"] article b,:root[data-rt="journal"] article strong{background:linear-gradient(100deg,transparent .3em,var(--rd-hl) .4em,var(--rd-hl) calc(100% - .35em),transparent calc(100% - .2em)) 0 62%/100% 48% no-repeat;color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .15em}
+:root[data-rt="journal"] .box>b:first-child,:root[data-rt="journal"] .glance b,:root[data-rt="journal"] td b,:root[data-rt="journal"] th b,:root[data-rt="journal"] figure b,:root[data-rt="journal"] figure strong,:root[data-rt="journal"] summary b,:root[data-rt="journal"] .calc b,:root[data-rt="journal"] .calc strong{background:none;padding:0}
+:root[data-rt="journal"] a{text-decoration-style:solid;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+/* notes taped to the page */
+:root[data-rt="journal"] .box{position:relative;border-left-width:0;border-radius:2px;box-shadow:0 1px 1px rgba(70,50,20,.08),0 6px 14px rgba(70,50,20,.08);padding-top:16px}
+:root[data-rt="journal"] .box::before{content:"";position:absolute;top:-9px;left:50%;width:84px;height:20px;transform:translateX(-50%) rotate(-2deg);background:rgba(235,225,190,.75);box-shadow:0 1px 2px rgba(70,50,20,.15);border-left:1px dashed rgba(120,100,60,.25);border-right:1px dashed rgba(120,100,60,.25)}
+:root[data-rt="journal"] .box>b:first-child{font-family:var(--hf);font-size:22px;letter-spacing:0;text-transform:none}
+:root[data-rt="journal"] .glance>div{background:rgba(255,250,235,.7);border:1.5px dashed var(--line);border-radius:10px 14px 9px 13px}
+:root[data-rt="journal"] .glance h4{font-family:var(--hf);font-size:21px;letter-spacing:0;text-transform:none;color:var(--accent)}
+:root[data-rt="journal"] .chain li{background:rgba(255,250,235,.7);border:1.5px dashed var(--line)}
+:root[data-rt="journal"] .chain li::before{background:none;border:2px solid var(--rd-num);color:var(--rd-num);font:700 16px/21px var(--hf);border-radius:52% 46% 55% 44%}
+:root[data-rt="journal"] .flow{background:rgba(255,250,235,.6);border:1.5px dashed var(--line)}
+:root[data-rt="journal"] .sec-lead{font-family:var(--hf);font-size:1.38em;line-height:1.3;border-left:0;padding-left:0;color:var(--ink2)}
+:root[data-rt="journal"] .eyebrow{font-family:var(--hf);font-size:19px;letter-spacing:.02em;text-transform:none;color:var(--accent)}
+:root[data-rt="journal"] th{font-family:var(--hf);font-size:18px;letter-spacing:0;text-transform:none;color:var(--accent);border-bottom:1.5px solid var(--accent)}
+:root[data-rt="journal"] .toc li a{font-size:15.5px}
+/* clean, unambiguous face where numbers and doses matter */
+:root[data-rt="journal"] td,:root[data-rt="journal"] .calc,:root[data-rt="journal"] .chip,:root[data-rt="journal"] .drug,:root[data-rt="journal"] details.qa{font-family:"Source Sans 3","Segoe UI",sans-serif;font-variation-settings:normal}
+:root[data-rt="journal"] td{font-size:.95em}
+}
+/* a natural handwriting font for any theme */
+:root[data-rf="shantell"]{--hf:Caveat,"Shantell Sans",cursive;--body:"Shantell Sans",Kalam,cursive;--serif:var(--hf)}
+:root[data-rf="shantell"] body{font-variation-settings:"INFM" 70,"BNCE" 25}
+:root[data-rf="cursive"]{--hf:"Dancing Script",cursive;--body:"Dancing Script",cursive;--serif:var(--hf);--rd-boost:1.22}
+:root[data-rf="typewriter"]{--hf:"Courier Prime","Courier New",monospace;--body:"Courier Prime","Courier New",monospace;--serif:var(--hf);--rd-boost:.98}
+@media screen{:root[data-rf="cursive"],:root[data-rf="typewriter"]{--fs:calc(17px * var(--scale) * var(--rd-boost))}}
+:root[data-rf="shantell"] table,:root[data-rf="cursive"] table,:root[data-rf="shantell"] .calc,:root[data-rf="cursive"] .calc{font-family:"Source Sans 3","Segoe UI",sans-serif;font-variation-settings:normal}
+:root[data-rf="shantell"] article section>h2,:root[data-rf="cursive"] article section>h2{font-size:clamp(27px,2.8vw,33px);letter-spacing:0}
+@media print{
+  :root[data-rt="journal"]{--head:#1F2D6B;--accent:#B23A2E;--accent-soft:#F6E2D6;--navy:#1F2D6B;--link:#1F2D6B;--panel2:#FBF5E8;--rule:#E6DAC0;--line:#DCCDAE;--rd-num:#1F2D6B;--rd-hot:#B23A2E;--hf:Caveat,cursive;--body:"Shantell Sans",Kalam,cursive}
+  :root[data-rt="journal"] body{font-size:10pt!important}
+  :root[data-rt="journal"] h1{font-size:34pt!important}
+  :root[data-rt="journal"] article section>h2{font-size:20pt!important}
+  :root[data-rt="journal"] h3{font-size:14pt!important}
+  :root[data-rt="journal"] article b,:root[data-rt="journal"] article strong{background:linear-gradient(transparent 55%,rgba(255,214,70,.5) 55%)}
+  :root[data-rt="journal"] td,:root[data-rt="journal"] table{font-family:"Source Sans 3",sans-serif!important}
+  :root[data-rf="shantell"]{--hf:Caveat,cursive;--body:"Shantell Sans",cursive}
+  :root[data-rf="cursive"]{--hf:"Dancing Script",cursive;--body:"Dancing Script",cursive}
+  :root[data-rf="cursive"] body{font-size:11.6pt!important}
+  :root[data-rf="typewriter"]{--hf:"Courier Prime",monospace;--body:"Courier Prime",monospace}
+}
+@media print{
+  .box>b:first-child,.box>strong:first-child,.glance h4,figcaption{break-after:avoid;page-break-after:avoid}
+  .box p:first-of-type{orphans:3}
+  .mobile-toc .toc-quest{display:none!important}
+  :root[data-rt="journal"] article section>h2 .n,:root[data-rf="kalam"] article section>h2 .n,:root[data-rf="caveat"] article section>h2 .n,:root[data-rf="patrick"] article section>h2 .n,:root[data-rf="shantell"] article section>h2 .n{font-size:12pt!important;font-weight:700}
+}
+.rd-more{border:0;background:none;padding:0 2px;color:var(--link);font:600 .9em var(--ui);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+@media print{.rd-more{display:none}}
