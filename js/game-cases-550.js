@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 550 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: the question behind the complaint.
+/* Clinical Quest cases, set 550 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -488,7 +488,7 @@
      "tag": "The antidote",
      "q": "'Flumazenil 0.2 mg?' asks the young doctor. What do you say?",
      "sec": "glance",
-     "teach": "NO: dependent for 3 years (withdrawal FITS, and then diazepam no longer works), unknown mixture, tricyclic/wide QRS, epilepsy. Also wears off in 20–120 min: asleep again. ONLY: child/adult not used to it, oversedated by US with midazolam: 0.2 mg steps, max 1 mg.",
+     "teach": "NO: dependent for 3 years (withdrawal FITS, and then diazepam no longer works), unknown mixture, tricyclic/wide QRS, epilepsy. Also wears off in 20–120 min: asleep again. ONLY: patient not used to it, oversedated by US with midazolam: ADULT 0.2 mg steps, max 1 mg; CHILD 0.01 mg/kg steps (max 0.2 mg), total max 0.05 mg/kg or 1 mg.",
      "options": [
       {
        "t": "'No. She's been taking it for three years: it could give her fits, and we don't know what else she's swallowed. She needs a free airway and time'",
@@ -1290,7 +1290,7 @@
      "multi": true,
      "q": "She wants a child next year. And what else belongs to the plan? Select all.",
      "sec": "populations",
-     "teach": "LUNG PRESSURE + pregnancy: mother dies in up to ~1 in 4–10: ADVISE AGAINST, safe contraception (coil/implant; not oestrogen); talk gently, adoption. Without it: ≥ 6 months calm, hydroxychloroquine stays, anti-Ro (child's heart), no mycophenolate/methotrexate/ERA. YEARLY echo + gas transfer. Vaccines, eyes (HCQ), bones, warm hands, no smoking.",
+     "teach": "LUNG PRESSURE + pregnancy: mother dies in up to ~1 in 4–10: ADVISE AGAINST, safe contraception (coil; implant not alone with bosentan; not oestrogen); talk gently, adoption. Without it: ≥ 6 months calm, hydroxychloroquine stays, anti-Ro (child's heart), no mycophenolate/methotrexate/ERA. YEARLY echo + gas transfer. Vaccines, eyes (HCQ), bones, warm hands, no smoking.",
      "options": [
       {
        "t": "With high lung pressure a pregnancy's life-threatening: say so honestly, take time, and offer safe contraception",

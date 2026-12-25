@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 547 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: what everyone missed on the surface.
+/* Clinical Quest cases, set 547 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -1500,7 +1500,7 @@
      "tag": "Tonight",
      "q": "RR 54, chest sinks in, 88% asleep, feeds take an hour. What do you do today?",
      "sec": "manage",
-     "teach": "BREATH: suck out, chest physio/cough assist, on her side; night mask ventilation (NIV) rather than oxygen ALONE (hides rising CO₂). FOOD: tube today: ~150 mL/kg/day = 780 mL in 8 = ~97 mL; NO long fasting (> 4–6 h). RSV/pneumo/flu vaccines. Fever/cough: antibiotic early.",
+     "teach": "BREATH: suck out, chest physio/cough assist, on her side; night mask ventilation (NIV) rather than oxygen ALONE (hides rising CO₂). FOOD: tube today: ~150 mL/kg/day = 780 mL in 8 = ~97 mL; NO long fasting (> 4–6 h). Pneumo vaccine; RSV antibody if available; flu vaccine from 6 months, the family now. Fever/cough: antibiotic early.",
      "options": [
       {
        "t": "Feeding tube, help with clearing phlegm, mask ventilation at night, and never let her fast for long",

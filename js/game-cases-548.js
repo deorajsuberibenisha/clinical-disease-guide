@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 548 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: don't silence the alarm.
+/* Clinical Quest cases, set 548 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -1078,8 +1078,8 @@
      "hint": "Each step takes about 1 minute.",
      "items": [
       {
-       "t": "Posture: head down?; mouth, lips, teeth, fungus; swallows how often in 1 min; water test 3 teaspoons, then 50 mL; voice; lungs; tone, speed; awake, attention; bladder felt?; pupils",
-       "a": "<b>Chin on chest; swallows once in a minute; coughs at 50 mL; crackles right below; bladder full up to the navel; pupils wide.</b>",
+       "t": "Posture: head down?; mouth, lips, teeth, fungus; swallows how often in 3 min; water test 3 teaspoons, then 50 mL; voice; lungs; tone, speed; awake, attention; bladder felt?; pupils",
+       "a": "<b>Chin on chest; mouth full of saliva, yet he doesn't swallow once in three minutes; coughs at 50 mL; crackles right below; bladder full up to the navel; pupils wide.</b>",
        "k": "key",
        "min": 1,
        "why": "Wide pupils + full bladder + confused + fast pulse: hyoscine.",
@@ -1206,13 +1206,13 @@
      "tag": "The next step",
      "q": "With head and watch it's half as much, still two towels. What comes next?",
      "sec": "drugs",
-     "teach": "GLYCOPYRRONIUM: hardly into the brain: 1 mg × 2 → × 3 (max ~ 2 mg × 3); watch urine, stool. Or ATROPINE 1% eye drops UNDER the tongue 1(–2) drops × 1–2: careful: may confuse. Then BOTULINUM into the glands (parotid, submandibular), every 3–4 months: safest for the head. Radiation: last.",
+     "teach": "GLYCOPYRRONIUM: hardly into the brain: 1 mg × 2 → × 3 (max ~ 2 mg × 3); but NOT after urinary retention (as here), big prostate, narrow-angle glaucoma, kidney < 30; the same goes for ATROPINE drops under the tongue (and they may confuse). BOTULINUM into the glands (parotid, submandibular), every 3–4 months: spares head AND bladder; experienced hand, because swallowing can get worse for a while. Radiation: last.",
      "options": [
       {
-       "t": "Glycopyrronium 1 mg twice daily, because it hardly enters the brain. If that's not enough: botulinum toxin into the salivary glands",
+       "t": "Botulinum toxin into the salivary glands, by an experienced hand because he already chokes. Glycopyrronium would spare his brain, but could shut his bladder again",
        "ok": true,
        "why": "One towel, and none at the assembly.",
-       "ref": "Sialorrhoea chapter, glance, drugs and scenarios; doses STANDARD"
+       "ref": "Sialorrhoea chapter, glance, drugs and scenarios; urinary retention as a contraindication STANDARD (glycopyrronium SmPC, section 4.3)"
       },
       {
        "t": "Trihexyphenidyl, it dries and helps Parkinson's",
@@ -1316,7 +1316,7 @@
      ]
     }
    ],
-   "debrief": "<ul><li><b>Drooling: usually too little swallowing, not too much saliva. Head up, reminders, levodopa well set.</b></li><li>Parkinson and forgetful: no hyoscine. Confused, dry, no urine: patch off.</li><li>Glycopyrronium, then botulinum toxin.</li><li>Coughs, pneumonias: it's running down behind too. Test the swallow, clean the teeth.</li></ul>"
+   "debrief": "<ul><li><b>Drooling: usually too little swallowing, not too much saliva. Head up, reminders, levodopa well set.</b></li><li>Parkinson and forgetful: no hyoscine. Confused, dry, no urine: patch off.</li><li>Glycopyrronium, then botulinum toxin. After urinary retention: botulinum toxin straight away.</li><li>Coughs, pneumonias: it's running down behind too. Test the swallow, clean the teeth.</li></ul>"
   });
 
   add({

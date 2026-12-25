@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 552 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: look once more, ask once more.
+/* Clinical Quest cases, set 552 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -504,7 +504,7 @@
      "tag": "The paper strip",
      "q": "Urine: blood +, protein trace, creatinine normal. What do you make of it?",
      "sec": "scenarios",
-     "teach": "KIDNEY: repeat in days, then every 1–2 weeks × 4–8, monthly to 6 months (IgA longest); PRESSURE too. NEPHROLOGIST/biopsy: protein ≥ 1 g/day, red-cell casts, creatinine ↑, pressure ↑: SOON (ANCA!). Protein/creatinine ratio.",
+     "teach": "KIDNEY: repeat in days, then every 1–2 weeks × 4–8, monthly to 6 months (IgA longest); PRESSURE too. NEPHROLOGIST/biopsy: protein ≥ 0.5 g/day (with blood: refer now; biopsy if it stays > 4 weeks), red-cell casts, creatinine ↑, pressure ↑: SOON (ANCA!). Protein/creatinine ratio.",
      "options": [
       {
        "t": "Repeat it in a few days with a measured protein, and then regularly for months. If protein or creatinine rise: kidney doctor, soon",
@@ -1259,7 +1259,7 @@
      "multi": true,
      "q": "When does she come back, and what do you teach? Select all.",
      "sec": "ddx",
-     "teach": "COME: warm/red/pus/fever; dark urine, puffy face 1–3 weeks after impetigo (kidney); FAMILY starts to itch (scabies after all); blisters on mucosa; weight. SWELLS up/breathless after a sting: adrenaline 0.01 mg/kg = 0.17 mg IM. Brown marks fade over months: sun protection. School: not infectious.",
+     "teach": "COME: warm/red/pus/fever; dark urine, puffy face in the weeks after impetigo, up to 6 (kidney); FAMILY starts to itch (scabies after all); blisters on mucosa; weight. SWELLS up/breathless after a sting: adrenaline 0.01 mg/kg = 0.17 mg IM. Brown marks fade over months: sun protection. School: not infectious.",
      "options": [
       {
        "t": "If a spot turns hot, weeps or she gets a fever",

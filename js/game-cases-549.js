@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 549 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: the simple test nobody did.
+/* Clinical Quest cases, set 549 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -577,7 +577,7 @@
      "tag": "Which drug",
      "q": "His urine burns again. The BHU still has ciprofloxacin. What do you write?",
      "sec": "populations",
-     "teach": "FLUOROQUINOLONE: tendon tear for months after, more with steroid, > 60 y, kidney. NEVER again for him. Instead: culture; nitrofurantoin 100 mg × 2, 5–7 days (man: prostate? → co-trimoxazole 960 mg × 2 for 7 days after culture). NO steroid injection INTO a tendon. Prednisolone: shortest.",
+     "teach": "FLUOROQUINOLONE: tendon tear for months after, more with steroid, > 60 y, kidney. NEVER again for him. Instead: culture; nitrofurantoin 100 mg × 2 for 7 days (fever or prostate suspected: not nitrofurantoin → co-trimoxazole 960 mg × 2 for 14 days if the culture fits, then review). NO steroid injection INTO a tendon. Prednisolone: shortest.",
      "options": [
       {
        "t": "No ciprofloxacin or levofloxacin again, with a red note in his book. Culture, and another drug",
