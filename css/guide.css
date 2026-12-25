@@ -1363,3 +1363,7 @@ body{overflow-x:clip}
 .azp-fix:empty{display:none}
 /* long lists */
 @media screen{.azp-sec{content-visibility:auto;contain-intrinsic-size:auto 2000px}.dz{content-visibility:auto;contain-intrinsic-size:auto 92px}.cx{content-visibility:auto;contain-intrinsic-size:auto 66px}.lib-item{content-visibility:auto;contain-intrinsic-size:auto 78px}html.arranging .azp-sec{content-visibility:visible}}@media screen and (max-width:640px){.azp-sec{contain-intrinsic-size:auto 7000px}.dz{contain-intrinsic-size:auto 200px}.cx{contain-intrinsic-size:auto 88px}.lib-item{contain-intrinsic-size:auto 72px}}
+/* folded sections */
+@media screen{.fold-sec.shut:not(.closing) .sec-in{content-visibility:hidden}}
+@media print{.sec-in{content-visibility:visible!important}}
+.calcs .calc-q{display:block;max-width:560px;margin:14px 0 6px}.cx[hidden],.sys[hidden]{display:none}

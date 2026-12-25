@@ -3,20 +3,41 @@
      (no more waiting for a slow network before anything shows). First visit: network.
    - App files (css/js/icons, versioned with ?v=): cache first.
    - "precache" message from the app: chapters and monographs are saved in the background (not run) for offline use.
-   - Fonts and Wikimedia images: served from cache, refreshed in the background.
+   - An address with ?v= always holds the same content: at an update, saved files whose address did not change are moved to the new
+     version instead of being downloaded again. A new version, or a newer page, is used only after the files of its first screen are saved.
+   - Fonts and Wikimedia images: served from cache, refreshed in the background. Fonts stay through updates.
    - Content-stamped files (?v=h<hash>, chapters and monographs) live in FILES, which survives updates: a file is only
      downloaded again when its content changed. FILES is pruned to the current file list on each precache.
    Change VERSION to drop old caches (FILES is kept). Only cdg-* caches are ever deleted: Clinical Reference and
    Aexyron Notes live on the same web address and keep their own caches. */
-const VERSION = "cdg-20261231nwq6";
-const FILES = "cdg-files";
+const VERSION = "cdg-20261231nwq7";
+const FILES = "cdg-files", FONTS = "cdg-fonts";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
+const stamped = u => /[?&]v=h[0-9a-f]+/.test(u);
+// the files of the first screen, read from the page itself (what stands inside <template> is loaded later, when it is needed)
+const startFiles = html => [...new Set([...html.replace(/<template[\s\S]*?<\/template>/g, "").matchAll(/<(?:script|link)\b[^>]*?\s(?:src|href)="((?:js|css)\/[^"]+)"/g)].map(m => m[1]))];
+async function saveStart(html) {   // fails when a file cannot be fetched: then the version already on the device stays in use
+  const c = await caches.open(VERSION), f = await caches.open(FILES);
+  await Promise.all(startFiles(html).map(async u => { const to = stamped(u) ? f : c, url = new URL(u, self.registration.scope).href;
+    if (await to.match(url)) return; const r = await fetch(url); if (r.ok) await to.put(url, r); else if (r.status !== 404) throw new Error(u + " " + r.status); }));
+}
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const c = await caches.open(VERSION);
+    await c.addAll(CORE.map(u => new Request(u, { cache: "reload" })));
+    const html = await (await c.match("index.html")).text(), app = (html.match(/js\/app\.js\?v=([^"]+)"/) || [])[1], root = self.registration.scope.length;
+    for (const k of await caches.keys()) { if (!/^cdg-\d/.test(k) || k === VERSION || k === VERSION + "-ext") continue;
+      const old = await caches.open(k), ext = k.endsWith("-ext"), to = ext ? await caches.open(FONTS) : c;
+      for (const r of await old.keys()) { const mark = r.url.split("?v=")[1];
+        if (ext ? !/fonts\.(googleapis|gstatic)\.com/.test(r.url) : !(mark && (mark === app || html.includes(r.url.slice(root) + '"')))) continue;
+        try { if (!(await to.match(r.url))) await to.put(r.url, await old.match(r.url)); } catch (err) {} } }
+    await saveStart(html);
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("cdg-") && k !== VERSION && k !== VERSION + "-ext" && k !== FILES).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("cdg-") && ![VERSION, VERSION + "-ext", FILES, FONTS].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // files the reader is waiting for right now: background saving stops until they have arrived
 let inUse = 0;
@@ -25,7 +46,6 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 self.addEventListener("message", e => {
   const d = e.data || {};
   if (d.type !== "precache" || !Array.isArray(d.urls)) return;
-  const stamped = u => /[?&]v=h[0-9a-f]+/.test(u);
   e.waitUntil(Promise.all([caches.open(VERSION), caches.open(FILES)]).then(async ([cv, cf]) => {
     const want = new Set(d.urls.map(u => new URL(u, self.registration.scope).href));
     for (const r of await cf.keys()) if (!want.has(r.url)) await cf.delete(r);   // drop files no longer used
@@ -44,20 +64,22 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (req.mode === "navigate") {
+    const own = url.origin === location.origin && /^(index\.html)?$/.test(url.pathname.slice(new URL(self.registration.scope).pathname.length));
+    if (!own && /\.\w+$/.test(url.pathname)) return;   // another file opened by its own address
     e.respondWith(caches.open(VERSION).then(c => c.match("index.html").then(hit => {
-      const net = fetch(req).then(r => { if (r.ok && url.origin === location.origin) c.put("index.html", r.clone()); return r; });
+      const net = fetch(req).then(r => { if (r.ok && own) { const copy = r.clone(); e.waitUntil(copy.text().then(async html => { await saveStart(html); await c.put("index.html", new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } })); }).catch(() => {})); } return r; });
       if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
       return net.catch(() => caches.match("./"));
     })));
     return;
   }
   if (url.origin === location.origin) {
-    const store = /[?&]v=h[0-9a-f]+/.test(url.search) ? FILES : VERSION;
+    const store = stamped(url.search) ? FILES : VERSION;
     e.respondWith(caches.match(req).then(hit => hit || wanted(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(store).then(c => c.put(req, copy)); } return r; })));
     return;
   }
   if (/fonts\.(googleapis|gstatic)\.com|upload\.wikimedia\.org/.test(url.host)) {
-    e.respondWith(caches.open(VERSION + "-ext").then(c => c.match(req).then(hit => {
+    e.respondWith(caches.open(/fonts\./.test(url.host) ? FONTS : VERSION + "-ext").then(c => c.match(req).then(hit => {
       const net = fetch(req).then(r => { if (r.ok || r.type === "opaque") c.put(req, r.clone()); return r; }).catch(() => hit);
       return hit || net;
     })));

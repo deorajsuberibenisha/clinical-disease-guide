@@ -18,7 +18,7 @@
   let opdP = null;
   const ensureOpd = () => opdP || (opdP = loadPack("opd", OPDL).catch(e => { opdP = null; throw e; }));
   const V = ((document.querySelector('script[src*="js/app.js"]') || {}).src || "").split("?v=")[1] || "";
-  const withV = f => f + (V ? "?v=" + V : "");
+  const withV = f => f + (V && PACKS.app === V && PACKS.v && PACKS.v[f] ? "?v=" + PACKS.v[f] : V ? "?v=" + V : "");   // big shared files keep their own mark, so a change in this file does not fetch them again
   const jsLoads = new Map();
   const loadJs = (src, ownLine = false) => {   // ownLine: a file nothing else depends on, so it must not wait behind (or hold up) the ordered files
     if (!jsLoads.has(src)) jsLoads.set(src, new Promise((ok, no) => {
@@ -80,8 +80,11 @@
 
   /* ---------- search index: pages, sections, drugs ---------- */
   const INDEX = [];
+  const LINKS = new Map(); PAGES.forEach(p => (p.related || []).forEach(r => LINKS.set(r, (LINKS.get(r) || 0) + 1)));   // the main chapter on a subject is the one most chapters link to
+  const ADULT = new Map(PAGES.filter(p => / — Adults/.test(p.title)).map(p => [p.title.split(" — ")[0], p.id])), pop1 = id => Math.min(40, 4 * Math.sqrt(LINKS.get(id) || 0));
+  const popOf = p => { const a = ADULT.get(p.title.split(" — ")[0]); return a && a !== p.id ? Math.min(pop1(p.id), pop1(a) - 7) : pop1(p.id); };   // the adult chapter stands before the child chapter of the same name
   const addPageIdx = p => {
-    INDEX.push({ kind: "Disease", title: p.title, sub: p.subtitle, text: (p.keywords || []).join(" ") + " " + p.title, href: `#/d/${p.id}`, w: 3 });
+    INDEX.push({ kind: "Disease", title: p.title, sub: p.subtitle, text: (p.keywords || []).join(" ") + " " + p.title, href: `#/d/${p.id}`, w: 3, pop: popOf(p) });
     p.sections.forEach(s => {
       INDEX.push({ kind: "Section", title: `${s.title}`, sub: p.title, text: s.html != null ? strip(s.html) : s.title, href: `#/d/${p.id}/${s.id}`, w: 1, pid: p.id, sid: s.id });
     });
@@ -96,8 +99,10 @@
   // monographs: names from the catalog until the record itself is loaded
   const FL = {};
   let flV = 0;   // goes up whenever the medicine list changes
+  // well-known trade names that are not in the monographs' own lists, so that they lead to the right medicine
+  const BRANDS = { "Paracetamol (acetaminophen)": "Panadol, Tylenol, Calpol, Crocin", Ibuprofen: "Advil, Nurofen", Pantoprazole: "Pantocid, Protonix", Metformin: "Glucophage", Amlodipine: "Amlong, Norvasc", Montelukast: "Montair, Singulair", "Salbutamol (albuterol)": "Ventolin, Proventil", "Hyoscine butylbromide (butylscopolamine)": "Buscopan", Fluoxetine: "Prozac", "Co-trimoxazole (sulfamethoxazole + trimethoprim)": "Cotrimoxazole, Septran, Bactrim, Septra", "Furosemide (frusemide)": "Lasix", Diclofenac: "Voltaren, Voltarol", Ondansetron: "Zofran", Atorvastatin: "Lipitor", Rosuvastatin: "Crestor", Simvastatin: "Zocor", Clopidogrel: "Plavix", Enoxaparin: "Lovenox", Diazepam: "Valium", Alprazolam: "Xanax", Ranitidine: "Zantac, Zinetac", Esomeprazole: "Nexium", Omeprazole: "Losec, Prilosec, Omez", Azithromycin: "Zithromax, Azee", Cefalexin: "Cephalexin, Keflex", Ceftriaxone: "Rocephin", Fluconazole: "Diflucan", "Methylprednisolone (sodium succinate, injection)": "Solu-Medrol", Dexamethasone: "Decadron", Loratadine: "Claritin", Cetirizine: "Zyrtec", Aciclovir: "Acyclovir", "Ibuprofen + paracetamol (acetaminophen) (oral, OTC)": "Combiflam", Warfarin: "Coumadin", Losartan: "Cozaar", Atenolol: "Tenormin", "Levothyroxine sodium": "Synthroid, Eltroxin, Thyronorm", Gabapentin: "Neurontin", Pregabalin: "Lyrica", Carbamazepine: "Tegretol", Phenytoin: "Dilantin", Levetiracetam: "Keppra", Haloperidol: "Haldol", Sertraline: "Zoloft", Escitalopram: "Lexapro, Cipralex", Sildenafil: "Viagra", Loperamide: "Imodium", Bisacodyl: "Dulcolax", Tramadol: "Ultram", Naloxone: "Narcan", "Epinephrine (adrenaline)": "EpiPen", Semaglutide: "Ozempic", Dapagliflozin: "Farxiga, Forxiga", Hydroxychloroquine: "Plaquenil", Azathioprine: "Imuran", Domperidone: "Motilium", Metoclopramide: "Reglan, Maxolon", Prochlorperazine: "Stemetil", Metoprolol: "Lopressor", Telmisartan: "Telma, Micardis", Nifedipine: "Adalat", Oxytocin: "Syntocinon", Misoprostol: "Cytotec" };
   const addFL = (id, inn, atc, cls, names) => { const fresh = !FL[id]; flV++; FL[id] = { inn, atc, cls, names };
-    if (fresh) INDEX.push({ kind: "Drug", title: inn, sub: cls + (names ? " · " + names : ""), text: [inn, cls, atc, names].join(" "), href: `#/fdb/${id}`, w: 4 }); return fresh; };
+    if (fresh) INDEX.push({ kind: "Drug", title: inn, sub: cls + (names || BRANDS[inn] ? " · " + [names, BRANDS[inn]].filter(Boolean).join(", ") : ""), text: [inn, cls, atc, names, BRANDS[inn] || ""].join(" "), names: [names, BRANDS[inn]].filter(Boolean).join(" "), href: `#/fdb/${id}`, w: 4 }); return fresh; };
   if (CAT) Object.entries(CAT.fdb).forEach(([id, a]) => addFL(id, ...a));
   const syncFL = () => { let n = 0; Object.entries(window.FDB || {}).forEach(([id, d]) => { if (FL[id]) return; const br = d.brands || {};
     const names = [...(Array.isArray(br.IN) ? br.IN : []), ...(Array.isArray(br.BD) ? br.BD : [])].map(x => x[0]).join(", ");
@@ -115,32 +120,42 @@
   let active = -1;
   /* Search (25 Dec 2026): best match first (whole word, then start of a word, then anywhere), short forms (TB, MI, HTN),
      British or American spelling, and a nearest-word fix for typing mistakes. Section text is read only when titles are not enough. */
-  const nrm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2019'`]/g, "").replace(/ae|oe/g, "e").replace(/our\b/g, "or").replace(/sulph/g, "sulf").replace(/[^a-z0-9+%.]+/g, " ").trim();
+  const nrm = s => String(s).toLowerCase().replace(/[\u2122\u00ae]/g, "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2019'`]/g, "").replace(/ae|oe/g, "e").replace(/goiter/g, "goitre").replace(/iz(e|ation|ing)/g, "is$1").replace(/our\b/g, "or").replace(/sulph/g, "sulf").replace(/[^a-z0-9+%.]+/g, " ").trim();
   const ukForm = w => w.replace(/^hem/, "haem").replace(/^edem/, "oedem").replace(/^esoph/, "oesoph").replace(/emia$/, "aemia").replace(/rrhea/, "rrhoea").replace(/^(tum|hum)or/, "$1our").replace(/^pedia/, "paedia").replace(/anesth/, "anaesth").replace(/^gynec/, "gynaec").replace(/^orthoped/, "orthopaed").replace(/^sulf/, "sulph");
-  const SHORT = { tb: "tuberculosis", mi: "acute coronary", "heart attack": "acute coronary", stemi: "acute coronary", acs: "acute coronary", htn: "hypertension", "high bp": "hypertension", bp: "hypertension", "high blood pressure": "hypertension", dm: "diabetes mellitus", sugar: "diabetes mellitus", hf: "heart failure", chf: "heart failure", af: "atrial fibrillation", ckd: "chronic kidney disease", aki: "acute kidney injury", uti: "urinary tract infection", urti: "upper respiratory", cva: "stroke", tia: "transient ischaemic", pe: "pulmonary embolism", dvt: "deep vein thrombosis", dka: "diabetic ketoacidosis", ra: "rheumatoid arthritis", sle: "lupus", oa: "osteoarthritis", pph: "postpartum haemorrhage", gdm: "diabetes in pregnancy", ibs: "irritable bowel", ibd: "inflammatory bowel", gord: "reflux", gerd: "reflux", bph: "prostat", pcos: "polycystic ovary", nec: "necrotising enterocolitis", rds: "respiratory distress", hiv: "hiv", itp: "immune thrombocytopen", ich: "intracerebral haemorrhage", sah: "subarachnoid haemorrhage", ards: "acute respiratory distress", cap: "pneumonia", fits: "epilepsy", piles: "haemorrhoid", jaundice: "jaundice", "kidney stone": "urolithiasis", worms: "worm" };
-  const KW = { Open: 40, Disease: 45, Drug: 10, Formulary: 8, Calculator: 8, Section: 0 };
-  const prep = it => { if (it._t !== it.title) { it._t = it.title; it._n = " " + nrm(it.title); it._bt = /child|neonat|infant|pregnan/i.test(it.title) && !/adult/i.test(it.title) ? "" : nrm(String(it.title).replace(/\([^)]*\)/g, "").split(/ [+—]/)[0]); it._l = String(it.title).toLowerCase(); } if (it.kind !== "Section" && it._ks !== it.text) { it._ks = it.text; it._k = " " + nrm(it.text) + " "; } return it; };
+  const SHORT = { tb: "tuberculosis", mi: "acute coronary", "heart attack": "acute coronary", stemi: "acute coronary", acs: "acute coronary", htn: "hypertension", "high bp": "hypertension", bp: "hypertension", "high blood pressure": "hypertension", dm: "diabetes mellitus", sugar: "diabetes mellitus", hf: "heart failure", chf: "heart failure", af: "atrial fibrillation", ckd: "chronic kidney disease", aki: "acute kidney injury", uti: "urinary tract infection", urti: "sore throat", cva: "stroke", tia: "transient ischaemic", pe: "pulmonary embolism", dvt: "deep vein thrombosis", dka: "diabetic ketoacidosis", ra: "rheumatoid arthritis", sle: "lupus", oa: "osteoarthritis", pph: "postpartum haemorrhage", gdm: "diabetes in pregnancy", ibs: "irritable bowel", ibd: "inflammatory bowel", gord: "reflux", gerd: "reflux", bph: "prostat", pcos: "polycystic ovary", nec: "necrotising enterocolitis", rds: "respiratory distress", hiv: "hiv", itp: "immune thrombocytopen", ich: "intracerebral haemorrhage", sah: "subarachnoid haemorrhage", ards: "acute respiratory distress", cap: "pneumonia", fits: "epilepsy", piles: "haemorrhoid", jaundice: "jaundice", "kidney stone": "kidney stones", "renal stone": "kidney stones", worms: "worm",
+    alzheimer: "dementia", alzheimers: "dementia", "alzheimers disease": "dementia", "memory loss": "dementia", downs: "down syndrome", "trisomy 21": "down syndrome", "high potassium": "hyperkal", "low potassium": "hypokal", "high sodium": "hypernat", "low sodium": "hyponat", "high calcium": "hypercalc", "low calcium": "hypocalc", "low magnesium": "hypomagn", "low bp": "hypotension", "low blood pressure": "hypotension", "low sugar": "hypoglyc", "high sugar": "diabetes mellitus", "iron deficiency": "anaemia", "iron deficiency anaemia": "anaemia", "iron deficiency anemia": "anaemia", hives: "urticaria", cholesterol: "dyslipid", "high cholesterol": "dyslipid",
+    itching: "generalised itch", itch: "generalised itch", pruritus: "generalised itch", "hepatitis b": "viral hepatitis", "hep b": "viral hepatitis", hbv: "viral hepatitis", "hepatitis c": "viral hepatitis", "hep c": "viral hepatitis", hcv: "viral hepatitis", vaccine: "immunisation schedule", vaccines: "immunisation schedule", vaccination: "immunisation schedule", immunization: "immunisation schedule", pregnancy: "antenatal care", pregnant: "antenatal care",
+    "loose motion": "diarrhoea", "loose motions": "diarrhoea", "loose stool": "diarrhoea", "burning urine": "urinary tract infection", dysuria: "urinary tract infection", "hair fall": "hair loss", "period pain": "painful periods", "heavy periods": "abnormal uterine", "missed period": "amenorr", "white discharge": "vaginal discharge", heartburn: "reflux", "heart burn": "reflux", acidity: "reflux", "kidney failure": "chronic kidney disease", "renal failure": "chronic kidney disease", "pink eye": "red eye", lockjaw: "tetanus", paralysis: "stroke", ams: "altitude", hace: "altitude", hape: "altitude", "altitude sickness": "altitude", overdose: "poisoning", sti: "sexually transmitted", std: "sexually transmitted",
+    gbs: "guillain", ms: "multiple sclerosis", mg: "myasthenia", als: "motor neuro", mnd: "motor neuro", pd: "parkinson", nafld: "fatty liver", masld: "fatty liver", pud: "peptic ulcer", ugib: "upper gi bleeding", lgib: "lower gi bleeding", pid: "pelvic inflammatory", aph: "antepartum haemorrhage", hg: "hyperemesis", ihd: "coronary", cad: "coronary", svt: "supraventricular", vt: "ventricular tachycardia", pad: "peripheral arter", aaa: "aortic aneurysm", ie: "infective endocarditis", rhd: "rheumatic", ild: "interstitial lung", osa: "obstructive sleep", sam: "malnutrition", mam: "malnutrition", dmd: "duchenne", cp: "cerebral palsy", asd: "autis", adhd: "attention", ocd: "obsessive", ptsd: "ptsd", mdd: "depression", hcc: "hepatocellular", dic: "disseminated intravascular", ttp: "ttp", hus: "ttp", sjs: "stevens", cah: "congenital adrenal", pcod: "polycystic ovary", pews: "early warning", sofa: "sepsis", ranson: "acute pancreatitis", cellulitis: "skin and soft tissue", "vomiting blood": "upper gi bleeding", hematemesis: "upper gi bleeding", melena: "upper gi bleeding" };
+  // short names of scores and tools, by the words in the tool's own title
+  const TOOL = { gcs: "glasgow coma", chads: "cha2ds2 vasc", chads2: "cha2ds2 vasc", "chads vasc": "cha2ds2 vasc", chadsvasc: "cha2ds2 vasc", chadvasc: "cha2ds2 vasc", gfr: "egfr", crcl: "creatinine clearance", "cr cl": "creatinine clearance", parkland: "burns area", tbsa: "burns area", "burns fluid": "burns area", "due date": "edd", edd: "edd", lmp: "edd", epds: "edinburgh postnatal", cows: "cows", ciwa: "ciwa", framingham: "cvd risk", qrisk: "cvd risk", "corrected calcium": "calcium correct", "adjusted calcium": "calcium correct", "sodium correction": "corrected sodium", "light criteria": "lights criteria", "maintenance fluid": "iv fluids", "maintenance fluids": "iv fluids", "plan c": "dehydration classify", "plan b": "dehydration classify", "opioid conversion": "opioid conver", "morphine conversion": "opioid conver", news: "news2", sofa: "phoenix sepsis" };
+  const KW = { Open: 40, Disease: 45, Drug: 14, Formulary: 8, Calculator: 20, Section: 0 };
+  const prep = it => { if (it._t !== it.title) { it._t = it.title; it._n = " " + nrm(it.title); it._bt = /child|neonat|infant|pregnan/i.test(it.title) && !/adult/i.test(it.title) ? "" : nrm(String(it.title).replace(/\([^)]*\)/g, "").split(/ [+—]/)[0].split(":")[0].replace(/^(an )?approach to (the )?/i, "").replace(/ in adults? *$/i, ""));
+    it._alt = (it.kind === "Drug" || it.kind === "Formulary") && !/[+]| and /.test(it.title) ? new Set([it._bt, ...(String(it.title).match(/\([^)]*\)/g) || []).join(",").replace(/[()]/g, "").split(/[,;\/]| or /).map(nrm)]) : null; } if (it.kind !== "Section" && it._ks !== it.text) { it._ks = it.text; it._k = " " + nrm(it.text) + " "; } return it; };
   const LIM = 14;
   function rank(q, deep) {
-    const raw = q.toLowerCase().split(/\s+/).filter(Boolean), words = nrm(q).split(" ").filter(Boolean), whole = nrm(q), out = []; let titled = 0;
-    if (!words.length) return { out, titled };
+    const raw = q.toLowerCase().split(/\s+/).filter(Boolean), words = nrm(q).split(" ").filter(Boolean), whole = nrm(q), out = []; let titled = 0, soft = 0;
+    if (!words.length) return { out, titled, soft };
     const scan = pass => INDEX.forEach(it => {
       const sec = it.kind === "Section"; if (sec !== pass) return;
-      prep(it); let score = KW[it.kind] || 0, hit = 0, body = null; const n = it._n + " ";
+      prep(it); let score = KW[it.kind] || 0, hit = 0, body = null, low = 99; const n = it._n + " ";
       for (let i = 0; i < words.length; i++) { const w = words[i]; let p = 0;
-        if (n.includes(" " + w + " ")) p = 90; else if (n.startsWith(" " + w)) p = 75; else if (n.includes(" " + w)) p = 48; else if (w.length > 2 && n.includes(w)) p = 14;
+        if (n.includes(" " + w + " ")) p = 90; else if (n.startsWith(" " + w)) p = 75; else if (n.includes(" " + w + "s ")) p = 86; else if (n.includes(" " + w)) p = 48; else if (w.length > 4 && w.endsWith("s") && n.includes(" " + w.slice(0, -1) + " ")) p = 70; else if (w.length > 2 && n.includes(w)) p = 14;
         if (sec) p *= .3; if (p) hit++;
-        if (!sec && p < 80 && it._k.includes(" " + w + " ")) p = it.kind === "Disease" ? 80 : Math.max(p, 30);
+        if (!sec && p < 72 && it._k.includes(" " + w + " ")) p = it.kind === "Disease" ? 72 : Math.max(p, 30);
         else if (!sec && !p && it._k.includes(" " + w)) p = 26;
-        if (!p && w.length > 2) { if (sec) { if (it._bsrc !== it.text) { it._bsrc = it.text; it._b = String(it.text).toLowerCase(); } body = it._b; } else body = it._k;
+        if (!p && w.length > (sec ? 2 : 4)) { if (sec) { if (it._bsrc !== it.text) { it._bsrc = it.text; it._b = String(it.text).toLowerCase(); } body = it._b; } else body = it._k;
           const r = sec ? raw[i] || w : w; if (body.includes(r) || (sec && (body.includes(w) || body.includes(ukForm(w))))) p = 4; }
-        if (!p) return; score += p; }
-      if (n.startsWith(" " + whole)) score += 25 + (it._bt === whole ? 40 : 0) + (/ adults? /.test(n) ? 6 : 0); else if (words.length > 1 && n.includes(" " + whole)) score += 30;
-      if (hit) titled++;
+        if (!p) return; score += p; if (p < low) low = p; }
+      if (!sec) { if (it._bt && (it._bt === whole || it._bt === whole + "s") || it._alt && it._alt.has(whole)) score += (it.kind === "Disease" ? 60 : it.kind === "Calculator" ? 20 : 80) + (/ adults? /.test(n) ? 6 : 0);
+        else if (it.names != null && low === 30 && (it._nm || (it._nm = " " + nrm(it.title + " " + it.names) + " ")).includes(" " + whole + " ")) score += 110;
+        else if (n.startsWith(" " + whole)) score += it.kind === "Drug" && it.pop ? 47 : words.length > 1 ? 36 : 12; else if (words.length > 1 && n.includes(" " + whole)) score += 30; else if (it.kind === "Drug" && low === 90) score += 25;
+        score += (it.pop || 0) * (hit ? 1 : .4); }
+      if (!sec) { if (low > (it.href.startsWith("drug:") ? 47 : it.kind === "Drug" ? 26 : 25)) titled++; else if (it.kind === "Drug" && low === 26 && it.href[0] === "#") soft++; }   // a real match: every word is in the name or the keywords
       out.push({ it, score: score - Math.min(12, n.length / 9) });
     });
-    scan(false); if (deep && whole.length > 2 && out.length < LIM) scan(true);
-    return { out, titled };
+    scan(false); if (deep && whole.length > 2 && titled < LIM) scan(true);
+    return { out, titled, soft };
   }
   // vocabulary of title words, for typing mistakes
   let vocab = null, vocabN = 0;
@@ -150,27 +165,51 @@
     for (let i = 1; i <= a.length; i++) { const c = [i]; let lo = i;
       for (let j = 1; j <= b.length; j++) { let v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1); c[j] = v; if (v < lo) lo = v; }
       if (lo > max) return 99; p2 = p; p = c; } return p[b.length]; };
-  const fixWord = w => { if (w.length < 4) return w; const V1 = words1(); for (const v of V1.keys()) if (v.startsWith(w)) return w;
-    const max = w.length > 6 ? 2 : 1; let best = w, bs = 99;
-    V1.forEach((f, v) => { if (Math.abs(v.length - w.length) > max) return; const d = dist(w, v, max); if (d > max) return; const s = d * 10 + (v[0] === w[0] ? 0 : 6) - Math.min(4, Math.log2(1 + f)); if (s < bs) { bs = s; best = v; } });
-    return best; };
+  // a four-letter word is only corrected for swapped, missing or extra letters (never to another word one letter away: "sofa" is not "soft")
+  const canFix = (w, v) => w.length > 4 || v.length !== w.length || [...w].sort().join("") === [...v].sort().join("");
+  // spelling: up to three likely words for each word typed, then the likeliest set that really occurs together in a name or its keywords.
+  // A word known only from medicine names is not offered when two letters and the first letter differ (one medicine must not turn into another)
+  const nearWords = w => { if (w.length < 4 || /\d/.test(w)) return [[w, 0]]; const V1 = words1(), max = w.length > 6 ? 2 : 1, L = []; let pre = false;
+    V1.forEach((f, v) => { if (v.startsWith(w)) { pre = true; return; } if (Math.abs(v.length - w.length) > max || !canFix(w, v)) return; const d = dist(w, v, max); if (d > max || (d > 1 && v[0] !== w[0] && f < 3)) return; L.push([v, d * 10 + (v[0] === w[0] ? 0 : 6) - Math.min(4, Math.log2(1 + f))]); });
+    L.sort((a, b) => a[1] - b[1]); L.length = Math.min(L.length, 3); return pre || !L.length ? [[w, 0], ...L] : L; };
+  const respell = (n, most) => { let C = [[[], 0]]; const ws = n.split(" "); if (ws.length > 6) return ""; ws.forEach(w => { const c = nearWords(w); C = C.flatMap(([a, s]) => c.map(([v, z]) => [[...a, v], s + z])).sort((a, b) => a[1] - b[1]).slice(0, 16); });
+    const has = l => INDEX.some(it => it.kind !== "Section" && l.every(v => prep(it)._n.includes(" " + v) || it._k.includes(" " + v)));
+    const g = C.find(([l, s]) => l.join(" ") !== n && s <= most && has(l)); return g ? g[0].join(" ") : ""; };
   // nearest spelling taken from the names of one list (used by the A–Z, Drugs and Drug library boxes)
   const nearName = (q, names) => { const m = new Set(); names.forEach(s => nrm(s).split(" ").forEach(w => { if (w.length > 3 && !/\d/.test(w)) m.add(w); }));
     const f = nrm(q).split(" ").map(w => { if (w.length < 4) return w; const max = w.length > 6 ? 2 : 1; let best = w, bs = 99;
-      for (const v of m) { if (v.startsWith(w)) return w; if (Math.abs(v.length - w.length) > max) continue; const d = dist(w, v, max); if (d > max) continue; const s = d * 10 + (v[0] === w[0] ? 0 : 6); if (s < bs) { bs = s; best = v; } }
+      for (const v of m) { if (v.startsWith(w)) return w; if (Math.abs(v.length - w.length) > max || !canFix(w, v)) continue; const d = dist(w, v, max); if (d > max) continue; const s = d * 10 + (v[0] === w[0] ? 0 : 6); if (s < bs) { bs = s; best = v; } }
       return best; }).join(" "); return f === nrm(q) ? "" : f; };
   const nameRank = (name, q) => { const n = " " + nrm(name), w = nrm(q); return n.startsWith(" " + w) ? 0 : n.includes(" " + w) ? 1 : 2; };
   const fixNote = f => f ? `<div class="res-fix">Showing results for <b>${esc(f)}</b></div>` : "";
   let fixedTo = "";
+  // names typed joined or split: "curb65" finds CURB-65, "childpugh" finds Child-Pugh
+  const joined = n => { const s = n.replace(/ /g, ""); if (s.length < 4) return []; const re = new RegExp(" " + [...s].map(c => c.replace(/[.+]/, "\\$&")).join(" ?"));
+    const out = []; INDEX.forEach(it => { if (it.kind === "Section") return; const m = re.exec(prep(it)._n), k = !m && it.kind === "Disease" && re.test(it._k); if (m || k) out.push({ it, score: (m ? 90 : 60) + (KW[it.kind] || 0) + (m && !m.index ? 40 : 0) + (it.pop || 0) - Math.min(12, it._n.length / 9) }); }); return out; };
+  const byScore = (a, b) => b.score - a.score;
+  let drugPop = false;
+  function popDrugs() { if (drugPop || !window.FORMULARY) return; drugPop = true; const F = new Set(FORMULARY.map(d => nrm(d.n)));
+    INDEX.forEach(it => { if (it.kind === "Drug" && it.href[0] === "#" && prep(it)._alt && [...it._alt].some(a => F.has(a))) it.pop = 16; }); }
+  const named = (al, kind, k) => al ? rank(al, false).out.filter(x => x.it.kind === kind && x.it._n.includes(" " + nrm(al))).sort(byScore).slice(0, k) : [];
   function search(q, deep = true) {
-    fixedTo = ""; let { out, titled } = rank(q, deep); const n = nrm(q), al = SHORT[n];
-    if (!titled && n.length > 3) { const f = n.split(" ").map(fixWord).join(" "); if (f !== n) { const r = rank(f, deep); if (r.titled) { fixedTo = f; out = r.out; } } }
-    out.sort((a, b) => b.score - a.score);
-    if (al) { const top = rank(al, false).out.filter(x => x.it.kind === "Disease" && x.it._n.includes(" " + nrm(al))).sort((a, b) => b.score - a.score).slice(0, 5), seen = new Set(top.map(x => x.it)); out = [...top, ...out.filter(x => !seen.has(x.it))]; }
+    popDrugs(); fixedTo = ""; let { out, titled, soft } = rank(q, deep), n = nrm(q);
+    if (!titled && n.length > 2 && !SHORT[n] && !TOOL[n]) { const j = joined(n);
+      if (j.length) { const seen = new Set(j.map(x => x.it)); out = [...j, ...out.filter(x => !seen.has(x.it))]; }
+      else if (n.length > 3) { const f = respell(n, soft ? 10 : 99); if (f) { const old = soft ? out.filter(x => x.it.kind === "Drug" && x.it.href[0] === "#").map(x => ({ it: x.it, score: 0 })) : []; fixedTo = n = f; out = rank(f, deep).out; const seen = new Set(out.map(x => x.it)); out.push(...old.filter(x => !seen.has(x.it))); } } }
+    // a score or tool whose name is not also the name of a disease comes first
+    const ws = n.split(" "), whole = x => { const s = x.it._n + " "; return ws.every(w => s.includes(" " + w + " ") || s.includes(" " + w + "s ")); };
+    if (!out.some(x => x.it.kind === "Disease" && whole(x))) out.forEach(x => { if (x.it.kind === "Calculator" && whole(x)) x.score += /^s? /.test((x.it._n + " ").slice(n.length + 1)) && x.it._n.startsWith(" " + n) ? 75 : 30; });
+    out.sort(byScore);
+    const top = [...named(TOOL[n], "Calculator", 3), ...named(SHORT[n], "Disease", 5)];
+    if (top.length) { const seen = new Set(top.map(x => x.it)); out = [...top, ...out.filter(x => !seen.has(x.it))]; }
+    // one row for one drug: the full page is shown, not the short card with the same name
+    const full = new Set(); out.forEach(x => { if (x.it.kind === "Drug" && x.it.href[0] === "#") full.add(x.it._bt); });
+    if (full.size) out = out.filter(x => !(x.it.href.startsWith("drug:") && full.has(x.it._bt)));
     const w0 = (fixedTo || q).toLowerCase().split(/\s+/)[0];
     return out.slice(0, 25).map(({ it, score }) => { let snip = ""; if (it.kind === "Section" && it._b) { let i = it._b.indexOf(w0); if (i < 0) i = it._b.indexOf(ukForm(w0)); if (i > -1) snip = it.text.slice(Math.max(0, i - 50), i + 90); } return { ...it, score, snip }; });
   }
-  const hi = (s, q) => { let h = esc(s); q.split(/\s+/).filter(w => w.length > 1).forEach(w => { h = h.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>"); }); return h; };
+  const hi = (s, q) => { const ws = [...new Set(q.split(/\s+/).filter(w => w.length > 1))].sort((a, b) => b.length - a.length); if (!ws.length) return esc(s);
+    return String(s).split(new RegExp("(" + ws.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "i" + "g")).map((x, i) => i % 2 ? "<mark>" + esc(x) + "</mark>" : esc(x)).join(""); };
   let deepTimer = 0;
   function showResults(deep) {   // names at once; chapter text a moment later, when typing pauses
     clearTimeout(deepTimer); deep = deep === true;
@@ -191,7 +230,7 @@
   const queueResults = () => { clearTimeout(searchTimer); searchTimer = setTimeout(showResults, 50); };
   qEl.addEventListener("input", queueResults);
   qEl.addEventListener("focus", showResults);
-  const warmSearch = () => { ensureCore().then(() => setTimeout(words1, 60)).catch(() => {}); ensureText().then(() => { if (qEl.value.trim() && document.activeElement === qEl) showResults(); }); };
+  const warmSearch = () => { ensureUses().then(warmCalcs).catch(() => {}); ensureCore().then(() => setTimeout(words1, 60)).catch(() => {}); ensureText().then(() => { if (qEl.value.trim() && document.activeElement === qEl) showResults(); }); };
   qEl.addEventListener("focus", warmSearch, { once: true });
   qEl.addEventListener("input", warmSearch, { once: true });
   qEl.addEventListener("keydown", e => {
@@ -458,17 +497,28 @@
 
   /* every calculator used in any chapter, found by scanning the chapter HTML */
   let CIDX;
+  const COLL = new Intl.Collator();   // much faster than localeCompare for long lists
   const calcT = new Map();
   const calcTitle = k => { if (calcT.has(k)) return calcT.get(k); const el = document.createElement("div");
     try { (CALCS[k] || (window.EXTRA_CALCS || {})[k])?.(el, CALC_UTIL); } catch (e) {}
     const t = (el.querySelector("h4")?.textContent || k).trim(); calcT.set(k, t); return t; };
-  // names of the calculators, read a few at a time while nothing else is happening, so the Calculators page opens at once
+  // names of the calculators, read a few at a time while nothing else is happening; kept on this device until a calculator file changes
+  const CT_KEY = "cdg-calc-names", ctSig = () => (/^http/.test(location.protocol) && CORE.length && CORE.every(x => /\?v=h[0-9a-f]+$/.test(x)) ? sigOf(CORE) : "");
+  let warming = false, calcsIn = false;
   function warmCalcs() {
-    if (CIDX || !("requestIdleCallback" in window)) return;
-    const ks = Object.keys(CALCS).concat(Object.keys(window.EXTRA_CALCS || {})); let i = 0;
-    const step = d => { while (i < ks.length && d.timeRemaining() > 6) calcTitle(ks[i++]); if (i < ks.length) requestIdleCallback(step); };
-    requestIdleCallback(step);
+    if (warming) return; warming = true;
+    const sig = ctSig(); if (sig) try { const o = JSON.parse(localStorage.getItem(CT_KEY) || "null"); if (o && o.s === sig) Object.entries(o.t).forEach(([k, n]) => calcT.set(k, n)); } catch (e) {}
+    const ks = Object.keys(CALCS).concat(Object.keys(window.EXTRA_CALCS || {})).filter(k => !calcT.has(k)), fresh = ks.length; let i = 0;
+    const later = window.requestIdleCallback ? f => requestIdleCallback(f) : f => setTimeout(() => { const t = performance.now(); f({ timeRemaining: () => 14 - (performance.now() - t) }); }, 40);
+    const step = d => { while (i < ks.length && d.timeRemaining() > 6) calcTitle(ks[i++]); if (i < ks.length) return later(step);
+      if (sig && fresh) try { localStorage.setItem(CT_KEY, JSON.stringify({ s: sig, t: Object.fromEntries(calcT) })); } catch (e) {}
+      later(() => calcsToSearch()); };
+    later(step);
   }
+  // every calculator can be found from the main search box and opens at once
+  function calcsToSearch() { if (calcsIn) return; calcsIn = true;
+    calcIndex().forEach(c => { const n = c.uses.map(([p]) => p.title.split(" — ")[0]); INDEX.push({ kind: "Calculator", title: c.title, sub: [...new Set(n)].slice(0, 3).join(" · "), text: c.title + " " + n.join(" "), href: "#/calcs/" + encodeURIComponent(c.k) }); });
+    if (qEl.value.trim() && document.activeElement === qEl && !resEl.hidden && active < 0) showResults(); }
   function calcIndex() {
     if (CIDX) return CIDX;
     const m = new Map();
@@ -476,26 +526,43 @@
     CIDX = [...m.entries()].map(([k, uses]) => {
       const title = calcTitle(k);
       return { k, title, uses, spec: uses[0][0].specs.find(x => SYS[x]) || uses[0][0].specs[0] };
-    }).sort((a, b) => a.title.localeCompare(b.title));
+    }).sort((a, b) => COLL.compare(a.title, b.title));
     return CIDX;
   }
-  function calcsPage() {
+  function calcsPage(openK, fresh) {
     document.title = "Calculators · Clinical Disease Guide";
-    const by = new Map();
-    calcIndex().forEach(c => { const g = SYS[c.spec] || SPEC_BY[c.spec]?.[1] || "Other"; if (!by.has(g)) by.set(g, { id: c.spec, list: [] }); by.get(g).list.push(c); });
+    const by = new Map(), all = calcIndex(), BYK = new Map(all.map(c => [c.k, c]));
+    all.forEach(c => { const g = SYS[c.spec] || SPEC_BY[c.spec]?.[1] || "Other"; if (!by.has(g)) by.set(g, { id: c.spec, list: [] }); by.get(g).list.push(c); });
     const nm = p => p.title.split(" — ")[0] + (p.age === "Adults" ? "" : " · " + p.age);
-    view.innerHTML = `<div class="wrap"><div class="crumb"><a href="#/">Home</a> › Calculators</div>
-      <div class="spec-head" style="--h:150"><span class="sq xl" style="--h:150">${IC2.calc}</span><div><h1>Calculators and scores</h1><small>${calcIndex().length} working tools. Each opens here and links to the chapter that explains how to use the result.</small></div></div>
+    view.innerHTML = `<div class="wrap calcs"><div class="crumb"><a href="#/">Home</a> › Calculators</div>
+      <div class="spec-head" style="--h:150"><span class="sq xl" style="--h:150">${IC2.calc}</span><div><h1>Calculators and scores</h1><small>${all.length} working tools. Each opens here and links to the chapter that explains how to use the result.</small></div></div>
+      <label class="azp-q calc-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="calcQ" type="search" placeholder="Find a calculator or score…" aria-label="Find a calculator or score" autocomplete="off"></label>
+      <div class="azp-fix"></div>
       ${[...by.entries()].map(([g, o]) => `<section class="sys"><h2 class="sys-h">${SPEC_BY[o.id] ? sq(o.id, SPEC_BY[o.id][2]) : ""}<span>${esc(g)}</span></h2>
-        ${o.list.map(c => `<details class="cx"><summary><b>${esc(c.title)}</b><small>${c.uses.map(([p]) => esc(nm(p))).join(" · ")}</small></summary>
-          <div class="calc" data-calc="${c.k}"></div><p class="cx-links">${c.uses.map(([p, s]) => `<a href="#/d/${p.id}/${s.id}">Read it in ${esc(nm(p))} →</a>`).join("")}</p></details>`).join("")}</section>`).join("")}</div>`;
-    // each tool is built when its row is opened (building all of them at once froze the page)
-    const openTool = d => $$(".calc", d).forEach(el => { if (el._built) return; el._built = 1; const k = el.dataset.calc; try { (CALCS[k] || (window.EXTRA_CALCS || {})[k])?.(el, CALC_UTIL); } catch (e) { console.warn(k, e); } });
-    $$("details.cx", view).forEach(d => { d.addEventListener("toggle", () => { if (d.open) openTool(d); }); $("summary", d).addEventListener("pointerdown", () => openTool(d), { passive: true }); });
+        ${o.list.map(c => `<details class="cx" data-id="${esc(c.k)}"><summary><b>${esc(c.title)}</b><small>${c.uses.map(([p]) => esc(nm(p))).join(" · ")}</small></summary></details>`).join("")}</section>`).join("")}
+      <p class="azp-none" hidden>No calculator matches that name.</p></div>`;
+    // the tool itself is built when its row is opened (building all of them at once froze the page)
+    const root = $(".calcs", view), rows = $$(".cx", root);
+    const openTool = d => { const c = BYK.get(d.dataset.id); if (!c || d._built) return; d._built = 1;
+      d.insertAdjacentHTML("beforeend", `<div class="calc" data-calc="${c.k}"></div><p class="cx-links">${c.uses.map(([p, s]) => `<a href="#/d/${p.id}/${s.id}">Read it in ${esc(nm(p))} →</a>`).join("")}</p>`);
+      try { (CALCS[c.k] || (window.EXTRA_CALCS || {})[c.k])?.($(".calc", d), CALC_UTIL); } catch (e) { console.warn(c.k, e); } };
+    root.addEventListener("toggle", e => { if (e.target.open && e.target.matches(".cx")) openTool(e.target); }, true);
+    root.addEventListener("pointerdown", e => { const s = e.target.closest("summary"); if (s && s.parentElement.matches(".cx")) openTool(s.parentElement); }, { passive: true });
+    const hay = new Map(all.map(c => [c.k, " " + nrm(c.title) + " " + nrm(c.uses.map(([p]) => p.title.split(" — ")[0]).join(" "))])), qi = $("#calcQ");
+    let ct = 0; const filter = () => { const q = nrm(qi.value), al = SHORT[q]; let find = al ? [q, nrm(al)] : [q], fixed = "", any = false;
+      const has = (n, s) => s.split(" ").every(w => n.includes(w.length < 3 ? " " + w : w)), hit = n => find.some(s => has(n, s));
+      if (q.length > 3 && ![...hay.values()].some(hit)) { const f = nearName(q, all.map(c => c.title)); if (f && [...hay.values()].some(n => has(n, f))) { find = [f]; fixed = f; } }
+      rows.forEach(d => { d.hidden = !!q && !hit(hay.get(d.dataset.id)); });
+      $$(".sys", root).forEach(s => { s.hidden = !$(".cx:not([hidden])", s); if (!s.hidden) any = true; });
+      $(".azp-fix", root).innerHTML = fixNote(fixed); $(".azp-none", root).hidden = any; };
+    qi.addEventListener("input", () => { clearTimeout(ct); ct = setTimeout(filter, 40); });
+    qi.addEventListener("keydown", e => { if (e.key === "Enter") { clearTimeout(ct); filter(); const d = $(".cx:not([hidden])", root); if (d && qi.value.trim()) { d.open = true; openTool(d); } } });
+    // opened from the search: go to that tool
+    const d = openK && rows.find(x => x.dataset.id === openK); if (d) { d.open = true; openTool(d); if (fresh) setTimeout(() => restoreScroll(scrollY, [openK, 100]), 0); }
   }
   function az() {
     document.title = "Diseases A–Z · Clinical Disease Guide";
-    const gs = groupsFor(PAGES).sort((a, b) => a.name.localeCompare(b.name));
+    const gs = groupsFor(PAGES).sort((a, b) => COLL.compare(a.name, b.name));
     const by = new Map();
     gs.forEach(g => { const l = /[a-z]/i.test(g.name[0]) ? g.name[0].toUpperCase() : "#"; if (!by.has(l)) by.set(l, []); by.get(l).push(g); });
     const vl = { Adults: "Adult", Children: "Child", Pregnancy: "Pregnancy" };
@@ -559,6 +626,7 @@
     if (!sec || sec.classList.contains("shut") === !open) return;
     const b = sec.querySelector(".sec-tg");
     if (anim && open) { sec.classList.add("opening"); clearTimeout(sec._ot); sec._ot = setTimeout(() => sec.classList.remove("opening"), 420); }
+    if (anim && !open) { sec.classList.add("closing"); clearTimeout(sec._ct); sec._ct = setTimeout(() => sec.classList.remove("closing"), 420); }
     if (!anim) { sec.classList.add("noanim"); requestAnimationFrame(() => requestAnimationFrame(() => sec.classList.remove("noanim"))); }
     sec.classList.toggle("shut", !open); if (b) b.setAttribute("aria-expanded", String(open));
   }
@@ -1228,7 +1296,7 @@
     } else if (a === "drugs") { current = ""; show(ensureCore(), drugList); }
     else if (a === "drug" && b) { current = ""; show(ensureUses(), () => drugPage(b)); }   // ensureUses: the "chapters" buttons need catalog-uses.js
     else if (a === "spec" && b) { current = ""; show(null, () => spec(b)); }
-    else if (a === "calcs") { current = ""; show(ensureUses(), calcsPage); }
+    else if (a === "calcs") { current = ""; const k = b ? decodeURIComponent(b) : ""; show(ensureUses(), () => calcsPage(k, y == null)); }
     else if (a === "fdb") { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? Promise.all([ensureFdb(id), ensureUses()]) : (NEWFDB.length ? ensureFdb(null) : null), () => id ? fdbPage(id) : fdbIndex()); }
     else if (a === "az") { current = ""; show(null, az); }
     else if (a === "game" && window.CDG_GAME) { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? CDG_GAME.ensure(id) : CDG_GAME.ready(), () => CDG_GAME.render(view, id)); }   // Clinical Quest game
