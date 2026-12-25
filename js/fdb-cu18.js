@@ -129,7 +129,7 @@ FDB_M("sodium-picosulfate", {
   paed: { tiers: ["12 years and over: as adults [UK-SmPC].", "Under 12: not with this product [UK-SmPC]."], transition: "Same from 12 years.", calcNote: "Fixed nightly dose." },
   adj: { other: "Bowel-prep sachets have separate dosing and fluid rules [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Diarrhoea, cramps, fluid and potassium loss; colonic ischaemia at very high doses; chronic abuse: hypokalaemia, alkalosis, renal calculi [UK-SmPC].", animal: LD, manage: "Replace fluid and electrolytes (especially in elderly and young); antispasmodic may help [UK-SmPC]." },
-  contra: ["Ileus or obstruction; acute surgical abdomen; acute inflammatory bowel disease; severe dehydration [UK-SmPC].", "Hypersensitivity [UK-SmPC]."],
+  contra: ["Ileus or obstruction; acute surgical abdomen; acute inflammatory bowel disease; severe dehydration [UK-SmPC].", "Severe renal impairment (CrCl under 30 mL/min — magnesium accumulates); bowel perforation; toxic colitis or toxic megacolon; gastric retention [FDA].", "Hypersensitivity [UK-SmPC]."],
   ae: { common: ["Abdominal discomfort, diarrhoea [UNVERIFIED-KNOWLEDGE]."], serious: ["Dehydration and electrolyte loss [UK-SmPC]"] },
   monitor: ["Avoid prolonged daily use without a cause found [UNVERIFIED-KNOWLEDGE]."],
   local: notBT("Senna is the NEML stimulant laxative [BT-NEML]."),

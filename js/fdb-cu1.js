@@ -148,7 +148,7 @@ FDB_M("tizanidine", {
   paed: { tiers: ["Not established [FDA]."], transition: "Adults.", calcNote: "Starting dose only." },
   adj: { renal: "CrCl under 25: clearance falls by about half — use with caution and lower individual doses [FDA].", hepatic: "Not recommended — extensively metabolised by the liver [FDA].", pregnancy: "May cause fetal harm (animal data) [FDA].", other: "Elderly: clearance falls four-fold — use with caution [FDA]." },
   tox: { human: "Drowsiness, hypotension, bradycardia, respiratory depression, coma [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive [UNVERIFIED-KNOWLEDGE]." },
-  contra: ["With potent CYP1A2 inhibitors such as fluvoxamine or ciprofloxacin [FDA]."],
+  contra: ["With potent CYP1A2 inhibitors such as fluvoxamine or ciprofloxacin [FDA].", "Hypersensitivity to tizanidine or the tablet ingredients [FDA]."],
   ae: { common: ["Dry mouth (49%), somnolence (48%), asthenia (41%), dizziness (16%), urinary infection, constipation, abnormal liver tests [FDA]."], serious: ["Hypotension [UNVERIFIED-KNOWLEDGE]", "Liver injury [UNVERIFIED-KNOWLEDGE]", "Withdrawal rebound hypertension and tachycardia [FDA]"] },
   monitor: ["Blood pressure; liver tests (baseline, then periodically) [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,

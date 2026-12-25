@@ -558,7 +558,7 @@ FDB_M("bupropion", {
   paed: { tiers: ["Not established [FDA]."], transition: "Adults only [FDA].", calcNote: "Fixed doses." },
   adj: { renal: "Consider reducing dose and/or frequency [FDA].", hepatic: "Moderate–severe: 150 mg every other day (XL). Mild: consider reducing dose/frequency [FDA].", preg: "First-trimester data have not shown increased malformations [FDA].", other: "Raise doses gradually to limit seizure risk [FDA]." },
   tox: { human: "Overdoses up to 30 g: seizures (about one third), hallucinations, tachycardia, conduction disturbances, coma [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Supportive care; treat seizures; ECG monitoring [NEP]." },
-  contra: ["Seizure disorder [FDA].", "Current or prior bulimia or anorexia nervosa [FDA].", "Abrupt stop of alcohol, benzodiazepines, barbiturates or antiepileptics [NEP].", "MAOI within 14 days [NEP]."],
+  contra: ["Seizure disorder [FDA].", "Current or prior bulimia or anorexia nervosa [FDA].", "Abrupt stop of alcohol, benzodiazepines, barbiturates or antiepileptics [FDA].", "MAOI within 14 days (and linezolid or IV methylene blue) [FDA]."],
   ae: { common: ["Dry mouth, nausea, insomnia, dizziness, anxiety, tremor, sweating [NEP]."], serious: ["Suicidal thoughts in young people (boxed) [FDA]", "Seizures (dose-related) [FDA]", "Neuropsychiatric events in smoking cessation [FDA]", "Hypertension; mania; angle-closure glaucoma [FDA]"] },
   monitor: ["Mood, suicidality [FDA].", "Blood pressure [FDA]."],
   local: { neml: "Not on the Bhutan NEML 2025 [BT-NEML].", strengths: "Not supplied in Bhutan.", stg: "Not mentioned in Bhutan STG 2024 [BT-STG]." },

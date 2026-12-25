@@ -75,6 +75,7 @@ FDB_M("ruxolitinib", {
   ],
   sources: [["FDA", "JAKAFI / JAKAFI XR (ruxolitinib) — US prescribing information, label 2026-07-20", CU_DM("f1c82580-87ae-11e0-bc84-0002a5d5c51b")], NEML_SRC],
   dose: { tagline: "JAK inhibitor — myelofibrosis 5–20 mg twice daily by platelet count; PV 10 mg BD; GVHD 5–10 mg BD; adjust for kidneys and platelets.",
+    boxedTitle: "Cream (Opzelura): JAK-inhibitor class warning", boxed: "The ruxolitinib cream label carries the JAK-inhibitor class boxed warning: serious infections (including TB, fungal and opportunistic), higher mortality, lymphoma and other cancers, major cardiovascular events and thrombosis, seen with oral JAK inhibitors in inflammatory conditions. Do not use in active serious infection. The Jakafi tablet label has no boxed warning [FDA].",
     adult: [{ ind: "Myelofibrosis", text: "15–20 mg BD by platelets.", calc: ["mf_200", "mf_100"] }, { ind: "PV", text: "10 mg BD.", calc: ["pv"] }, { ind: "Acute GVHD", text: "5 mg BD.", calc: ["agvhd"] }],
     child: [{ ind: "GVHD ≥ 12 y", text: "As adults.", calc: ["agvhd"] }] }
 });

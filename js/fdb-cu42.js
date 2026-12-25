@@ -154,6 +154,7 @@ FDB_M("belzutifan", {
   ],
   sources: [["UK-SmPC", "Welireg (belzutifan) 40 mg tablets — SmPC, eMC product 14126, revised 23 Sep 2026", EMC(14126)], NEML_SRC],
   dose: { tagline: "HIF-2α inhibitor for VHL tumours, advanced RCC and PPGL — 120 mg once daily; watch Hb and oxygen.",
+    boxedTitle: "Embryo-fetal toxicity", boxed: "Belzutifan can harm the fetus. Check for pregnancy before starting. Patients need effective non-hormonal contraception, because belzutifan can make some hormonal contraceptives ineffective [FDA].",
     adult: [{ ind: "VHL / RCC / PPGL", text: "120 mg daily.", calc: ["adult"] }],
     child: [{ ind: "PPGL ≥ 12 y", text: "120 mg daily.", calc: ["adult"] }] }
 });

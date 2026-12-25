@@ -313,7 +313,7 @@ FDB_M("amphotericin-b", {
   sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "AmBisome (amphotericin B liposome for injection) — Astellas, label effective 2026-10-02", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f7be6506-4d20-401e-a0ff-02ad7c33158a"], ["BT-HIV", "National Guidelines on Treatment and Management of HIV & AIDS 2024 — Ministry of Health, Bhutan", ""], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""]],
   dose: { tagline: "Liposomal IV antifungal for serious fungal infections, cryptococcal meningitis and kala-azar.",
     cautionTitle: "Amphotericin products are not interchangeable",
-    caution: "AmBisome is not interchangeable or substitutable on a mg per mg basis with other amphotericin B products; different products are not equivalent in pharmacodynamics, pharmacokinetics and dosing [FDA].",
+    caution: "AmBisome is not interchangeable or substitutable on a mg per mg basis with other amphotericin B products; different products are not equivalent in pharmacodynamics, pharmacokinetics and dosing [FDA]. Conventional (deoxycholate) amphotericin B carries a boxed warning: never give more than 1.5 mg/kg per day — overdose has caused fatal cardiac or cardiopulmonary arrest; check the product name and dose before every infusion [FDA].",
     adult: [{ ind: "Systemic Aspergillus, Candida, Cryptococcus", text: "3–5 mg/kg/day IV over about 2 hours (empirical febrile neutropenia: 3 mg/kg/day).", calc: ["systemic"] }, { ind: "Cryptococcal meningitis in HIV", text: "FDA: 6 mg/kg/day. Bhutan HIV 2024 / WHO preferred: one dose of 10 mg/kg with 14 days of flucytosine and fluconazole.", calc: ["crypto_single"], bt: "Bhutan HIV guideline 2024 uses the single 10 mg/kg dose." }, { ind: "Visceral leishmaniasis", text: "3 mg/kg on days 1–5, 14 and 21 (immunocompromised: 4 mg/kg on days 1–5, 10, 17, 24, 31, 38)." }],
     child: [{ ind: "Children", text: "Same mg/kg doses as adults.", calc: ["systemic"] }] }
 });
@@ -906,7 +906,7 @@ FDB_M("apraclonidine", {
   paed: { tiers: ["12 years and older: as adults [FDA].", "Under 12: do not use [FDA]."], transition: "Adult use from 12 years.", calcNote: "Eye drop; no calculation." },
   adj: { other: "Remove contact lenses; wait 10 minutes; space other eye products by 5 minutes [FDA]." },
   tox: { human: "Not established in primary source. [NEP]", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Not applicable." },
-  contra: ["Not established in primary source (OTC label). [NEP]"],
+  contra: ["Hypersensitivity to apraclonidine, any component, or clonidine [FDA].", "Patients taking MAO inhibitors [FDA]."],
   ae: { common: ["Not established in primary source (OTC label). [NEP]"], serious: ["Not established in primary source. [NEP]"] },
   monitor: ["Ask a doctor if redness persists or vision changes [FDA]."],
   local: { neml: "Not on the Bhutan NEML 2025 [BT-NEML].", strengths: "Not available through the Bhutan formulary.", stg: "Not in Bhutan STG 2024 [BT-STG]." },
@@ -1002,7 +1002,7 @@ FDB_M("asparaginase", {
   paed: { tiers: ["1 month and older: same mg/m² schedules [FDA]."], transition: "Same at all ages.", calcNote: "mg/m² — needs height and weight." },
   adj: {},
   tox: { human: "Not established in primary source. [NEP]", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Supportive care. [NEP]" },
-  contra: ["Serious hypersensitivity to Erwinia asparaginase [FDA].", "History of serious pancreatitis, thrombosis or haemorrhagic events with previous asparaginase [FDA]."],
+  contra: ["Serious hypersensitivity to Erwinia asparaginase [FDA].", "History of serious pancreatitis, thrombosis or haemorrhagic events with previous asparaginase [FDA].", "Severe hepatic impairment [FDA]."],
   ae: { common: ["Abnormal liver tests, nausea, musculoskeletal pain, infection, fatigue, headache, febrile neutropenia, fever, haemorrhage, stomatitis (over 20%) [FDA]."], serious: ["Anaphylaxis; pancreatitis; thrombosis; haemorrhage; hepatotoxicity; glucose intolerance [FDA]"] },
   monitor: ["Glucose, liver tests, amylase/lipase, coagulation [FDA]."],
   local: { neml: "Not on the Bhutan NEML 2025 [BT-NEML].", strengths: "Not available through the Bhutan formulary.", stg: "Not in Bhutan STG 2024 [BT-STG]." },

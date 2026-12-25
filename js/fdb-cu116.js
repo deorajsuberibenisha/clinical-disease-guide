@@ -34,7 +34,7 @@ FDB_M("omeprazole-sodium-bicarbonate", {
   paed: { tiers: ["Not established [UNVERIFIED-KNOWLEDGE]."], transition: "Adults.", calcNote: "Fixed capsule; no calculator." },
   adj: { other: "Sodium load (~300 mg per capsule) — caution in sodium-restricted diets or metabolic alkalosis [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Not described [NEP].", animal: LD, manage: "Supportive [UNVERIFIED-KNOWLEDGE]." },
-  contra: ["See a doctor first for dysphagia, GI bleeding, chest pain or heartburn with sweating/dizziness [FDA].", "Rilpivirine-containing products [UNVERIFIED-KNOWLEDGE]."],
+  contra: ["See a doctor first for dysphagia, GI bleeding, chest pain or heartburn with sweating/dizziness [FDA].", "Rilpivirine-containing products [FDA].", "Prescription capsules: hypersensitivity to substituted benzimidazoles or any component [FDA]."],
   ae: { common: ["Headache, diarrhoea, abdominal pain, nausea [UNVERIFIED-KNOWLEDGE]."], serious: ["C. difficile; hypomagnesaemia; fractures with long use [UNVERIFIED-KNOWLEDGE]", "Metabolic alkalosis; sodium overload [UNVERIFIED-KNOWLEDGE]"] },
   monitor: ["Magnesium with long-term use [UNVERIFIED-KNOWLEDGE]."],
   local: notBT(),
