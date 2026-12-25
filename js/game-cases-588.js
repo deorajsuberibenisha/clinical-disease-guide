@@ -665,7 +665,7 @@
    "chapter": "primary-angiitis-cns",
    "chapterTitle": "Primary angiitis of the central nervous system (PACNS)",
    "title": "Lost on his own stairs",
-   "teaser": "A headache for three months, dull, every day. Then he forgot the way to the office. Then his left hand. Two weeks later his speech. Three small strokes in three places, three blood thinners, and the clots keep on coming. 'It's strange,' says his wife, 'the blood's perfect, the heart's perfect, the neck arteries are perfect.' She's just made half the diagnosis.",
+   "teaser": "A headache for three months, dull, every day. Then he forgot the way to the office. Then his left hand. Two weeks later his speech. Three small strokes in three places, two blood thinners, and the clots keep on coming. 'It's strange,' says his wife, 'the blood's perfect, the heart's perfect, the neck arteries are perfect.' She's just made half the diagnosis.",
    "specialty": "Nerves and vessels",
    "hue": 246,
    "level": 3,

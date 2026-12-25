@@ -302,13 +302,13 @@
      "tag": "Twenty more years",
      "q": "What do you tell the 24-year-old when he asks: 'And me? The machine at 42 too?'",
      "sec": "followup",
-     "teach": "RANGE: 30–70 years, differs within the same family. NO tablet against the fault yet. SLOW it: no NSAIDs, no doubtful HERBS, pressure < 130/80, no smoking, enough water (no salt tablets: loses salt!), SGLT2 blocker talk. EVERY 6 months: creatinine, uric acid, Hb, potassium, vitamin D. eGFR < 20: TRANSPLANT list BEFORE the machine. CHILD wish: 50%, advice.",
+     "teach": "RANGE: 30–70 years, differs within the same family. NO tablet against the fault yet. SLOW it: no NSAIDs, no doubtful HERBS, pressure < 130/80, no smoking, enough water, no strict low-salt diet and WATER tablets only if really needed (this kidney already loses salt, and uric acid climbs), SGLT2 blocker talk. EVERY 6 months: creatinine, uric acid, Hb, potassium, vitamin D. eGFR < 20: TRANSPLANT list BEFORE the machine. CHILD wish: 50%, advice.",
      "options": [
       {
        "t": "'Perhaps, perhaps much later. We know it early, so we'll plan a new kidney before you ever need a machine. And there's a lot you can do until then'",
        "ok": true,
        "why": "He wrote down 'before the machine' and underlined it twice.",
-       "ref": "ADTKD chapter, subtitle (kidney failure typically at 30–70 years; transplant), manage; CKD care STANDARD (KDIGO 2024)"
+       "ref": "ADTKD chapter, subtitle (kidney failure typically at 30–70 years; transplant), manage; CKD care STANDARD (KDIGO 2024); salt and water tablets STANDARD (ADTKD review 2023)"
       },
       {
        "t": "'Yes, like your father'",
@@ -563,13 +563,13 @@
      "tag": "Kidney or cancer?",
      "q": "High-grade, 2.8 cm, kidney congested, eGFR 36. What's the plan?",
      "sec": "conflicts",
-     "teach": "HIGH risk (high-grade, > 2 cm, congested, invades): out with KIDNEY + TUBE + CUFF of bladder (leaving the tube = recurrence); then MITOMYCIN ONCE into the bladder within days: fewer relapses. CHEMO: PLATINUM needs KIDNEY: better BEFORE the operation while there are two; afterwards eGFR ~20–25: DIALYSIS plan, fistula, talk. LOW risk (small, low-grade): laser, kidney stays.",
+     "teach": "HIGH risk (high-grade, > 2 cm, congested, invades): out with KIDNEY + TUBE + CUFF of bladder (leaving the tube = recurrence); then MITOMYCIN ONCE into the bladder within days: fewer relapses. CHEMO beforehand would be CISPLATIN, and that needs eGFR ≥ 50 (split dose ≥ 45): at 36 NOT for her; carboplatin isn't given beforehand. AFTERWARDS eGFR ~20–25: no platinum at all (carboplatin needs ≥ 30): DIALYSIS plan, fistula, talk. LOW risk (small, low-grade): laser, kidney stays.",
      "options": [
       {
-       "t": "Decide together with kidney and cancer doctors: kidney with tube and bladder cuff out, perhaps chemotherapy beforehand while both kidneys work, and prepare her for the kidney loss",
+       "t": "Decide together with kidney and cancer doctors: kidney with tube and bladder cuff out, no cisplatin beforehand because eGFR 36 is too low for it, and prepare her for the kidney loss",
        "ok": true,
-       "why": "The order decides whether the best medicine's possible at all.",
-       "ref": "Upper tract urothelial carcinoma chapter, glance (nephroureterectomy with a single bladder instillation; platinum chemotherapy), subtitle"
+       "why": "At 36 the strongest medicine is too hard on her kidneys. So the operation comes first.",
+       "ref": "Upper tract urothelial carcinoma chapter, glance (nephroureterectomy with a single bladder instillation; platinum chemotherapy), subtitle; kidney limits for platinum STANDARD (EAU upper tract guideline)"
       },
       {
        "t": "Only take out the kidney, leave the tube",
@@ -600,7 +600,7 @@
      "multi": true,
      "q": "She's having the operation tomorrow. What must have been discussed or done? Select all that apply.",
      "sec": "followup",
-     "teach": "BLOOD: 9.1: IRON/EPO beforehand, 2 units ready. KIDNEY afterwards: nobody promises 'one's enough'. NO NSAID, no gentamicin, contrast sparing. SIDE marked. CLOTS: enoxaparin adjusted (eGFR < 30: 20 mg). ARM saved for a fistula (no drips left forearm). LYNCH questions. BLADDER afterwards: in 1 of 3–2 cancer: camera 3 months, then regularly. RIGHT side too: CT/cells for life.",
+     "teach": "BLOOD: 9.1: IRON beforehand if low, no EPO (active cancer, treated for cure), 2 units ready. KIDNEY afterwards: nobody promises 'one's enough'. NO NSAID, no gentamicin, contrast sparing. SIDE marked. CLOTS: enoxaparin adjusted (eGFR < 30: 20 mg). ARM saved for a fistula (no drips left forearm). LYNCH questions. BLADDER afterwards: in 1 of 3–2 cancer: camera 3 months, then regularly. RIGHT side too: CT/cells for life.",
      "options": [
       {
        "t": "Tell her honestly that the remaining kidney is weak and dialysis is possible",

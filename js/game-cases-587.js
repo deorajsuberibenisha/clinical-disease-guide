@@ -1218,13 +1218,13 @@
      "tag": "Not today, but some time",
      "q": "Weeks later she asks: 'Will I ever be able to have a normal relationship?' What do you tell her?",
      "sec": "manage",
-     "teach": "YES. WHEN: only when SHE wants, no hurry, not for a wedding date someone else has set. FIRST choice: gentle DILATION, step by step at home, guided by a nurse/physio, over months: works for > 90%. OPERATION only if that fails, and then also dilation. FEELING, desire, orgasm: normal. INFECTIONS possible: protection. PAP according to programme/local plan. KNOW: 1 in 4,500.",
+     "teach": "YES. WHEN: only when SHE wants, no hurry, not for a wedding date someone else has set. FIRST choice: gentle DILATION, step by step at home, guided by a nurse/physio, over months: works for > 90%. OPERATION only if that fails, and then also dilation. FEELING, desire, orgasm: normal. INFECTIONS possible: protection. NO cervix, so no PAP smear; HPV vaccine yes; bleeding or a sore place: have it looked at. KNOW: 1 in 4,500.",
      "options": [
       {
        "t": "'Yes. When and whether you want it. It works for more than nine in ten without an operation, step by step, with a specially trained nurse'",
        "ok": true,
        "why": "'And nobody will notice?' 'Nobody, unless you tell them.'",
-       "ref": "Müllerian anomalies chapter, glance (vaginal dilators first for MRKH with psychological support), subtitle (dilation first-line before surgery)"
+       "ref": "Müllerian anomalies chapter, glance (vaginal dilators first for MRKH with psychological support), subtitle (dilation first-line before surgery); no smear without a cervix STANDARD (ACOG)"
       },
       {
        "t": "'Operation next week, before the wedding'",

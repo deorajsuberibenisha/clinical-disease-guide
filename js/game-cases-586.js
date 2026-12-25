@@ -518,7 +518,7 @@
      "tag": "Which tablet?",
      "q": "Pouchitis, first time, 58 kg. What do you prescribe?",
      "sec": "drugs",
-     "teach": "FIRST attack: CIPROFLOXACIN 500 mg × 2 for 14 days (tendons! no iron/calcium/milk within 2 h: swallowed up!) or METRONIDAZOLE 400–500 mg × 3 (no ara, metal taste, tingling feet). BETTER in 2–4 days. SALT water (ORS), POTASSIUM, IRON later. IBUPROFEN stop. LOPERAMIDE only when C. diff negative + no fever. Bhutan's TB: don't hand out ciprofloxacin endlessly.",
+     "teach": "FIRST attack: CIPROFLOXACIN 500 mg × 2 for 14 days (tendons! no iron/calcium/milk for 2 h before or after, after IRON better 4 h: they swallow it up!) or METRONIDAZOLE 400–500 mg × 3 (no ara, metal taste, tingling feet). BETTER in 2–4 days. SALT water (ORS), POTASSIUM, IRON later. IBUPROFEN stop. LOPERAMIDE only when C. diff negative + no fever. Bhutan's TB: don't hand out ciprofloxacin endlessly.",
      "options": [
       {
        "t": "Ciprofloxacin 500 mg twice daily for two weeks, away from iron and milk, no more ibuprofen, plenty of salty fluid",
@@ -882,7 +882,7 @@
       {
        "t": "'No: this break goes right through and swings like two levers. He needs rods, soon; I'm calling Thimphu now'",
        "ok": true,
-       "why": "Helicopter, eleven hours, eight screws. He walked out.",
+       "why": "Helicopter, eleven hours, twelve screws. He walked out.",
        "ref": "Ankylosed spine fracture surgery STANDARD (AO Spine); DISH chapter, complications (unstable fracture)"
       },
       {

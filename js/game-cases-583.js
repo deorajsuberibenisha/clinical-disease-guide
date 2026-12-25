@@ -1298,13 +1298,13 @@
      "tag": "Stuck at the wedding",
      "q": "Another patient, 62: at a wedding a piece of pork gets stuck. He sits there, saliva runs out of his mouth, can speak and breathe. The guests are banging him on the back. What's right?",
      "sec": "scenarios",
-     "teach": "CAN SPEAK/breathe = in the GULLET, not the windpipe: DON'T bang, don't push after. SALIVA runs = shut completely: CAMERA within 2–6 h (max 24). SIT, spit out, nothing by mouth, drip. NO glucagon hope, NO papain/meat tenderiser. SHARP bone, battery: AT ONCE. CAN'T speak/blue: belly thrusts! AFTERWARDS: samples (eosinophils), RING stretched, omeprazole, chew.",
+     "teach": "CAN SPEAK/breathe = in the GULLET, not the windpipe: DON'T bang, don't push after. SALIVA runs = shut completely: CAMERA within 2 h if possible, 6 h at the latest (up to 24 h only if his saliva still goes down). SIT, spit out, nothing by mouth, drip. NO glucagon hope, NO papain/meat tenderiser. SHARP bone, battery: AT ONCE. CAN'T speak/blue: belly thrusts! AFTERWARDS: samples (eosinophils), RING stretched, omeprazole, chew.",
      "options": [
       {
-       "t": "He can speak, so it's in the gullet: let him sit, nothing by mouth, and to the endoscope today, because he can't even swallow his saliva",
+       "t": "He can speak, so it's in the gullet: let him sit, nothing by mouth, and to the endoscope within hours, because he can't even swallow his saliva",
        "ok": true,
        "why": "Breathing first, then the pork.",
-       "ref": "Oesophageal webs chapter, scenarios (meat stuck, drooling: urgent endoscopy), populations"
+       "ref": "Oesophageal webs chapter, scenarios (meat stuck, drooling: urgent endoscopy), populations; time limits STANDARD (ESGE 2016)"
       },
       {
        "t": "Wash it down with a lot of water",
@@ -1330,7 +1330,7 @@
      ]
     }
    ],
-   "debrief": "<ul><li><b>Puts a drop on the nail.</b></li><li>Ask every anaemic woman: 'Does food get stuck?' High up, only solid, for years, with spoon nails: web from lack of iron.</li><li>Iron, away from tea, and look for the thief: period, worm, gut.</li><li>If it still sticks: stretch it carefully, once. Keep an eye on it because of cancer.</li><li>Quickly worse, weight, then liquid too: cancer until disproved. Can't swallow saliva: endoscope today.</li></ul>"
+   "debrief": "<ul><li><b>Puts a drop on the nail.</b></li><li>Ask every anaemic woman: 'Does food get stuck?' High up, only solid, for years, with spoon nails: web from lack of iron.</li><li>Iron, away from tea, and look for the thief: period, worm, gut.</li><li>If it still sticks: stretch it carefully, once. Keep an eye on it because of cancer.</li><li>Quickly worse, weight, then liquid too: cancer until disproved. Can't swallow saliva: endoscope within 2 to 6 hours.</li></ul>"
   });
 
   add({
