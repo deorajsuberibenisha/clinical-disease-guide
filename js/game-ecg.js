@@ -36,6 +36,17 @@
     "the-harmless-injection-34f": { m: S("", { qtc: 540 }), v: "V3", at: { 4: K("torsades"), 5: S("", { hr: 48, qtc: 540 }) }, it: { 2: [{ s: S("", { qtc: 540 }) }, { m: "Monitor strip", s: K("torsades", { strip: "II" }) }] } },
     "arrest-vf-opd": { m: K("vf"), at: { 8: S("", { hr: 104 }) } }, "the-ball-hit-him-in-the-chest-13m": { m: K("vf"), at: { 6: S("", { hr: 82 }) }, it: { 2: [{ s: S("", { hr: 82 }) }] } },
     "thirty-two-weeks-corridor-30f": { m: S("", { hr: 70, nopulse: 1 }), it: { 2: [{ m: "Rhythm on", s: S("", { hr: 70, strip: "II" }) }] } },
+    // the 25 Dec heart round: left bundle, back wall, front artery, wires, extra beats
+    "the-ecg-says-cannot-be-read-67f": { m: S("lbbbmi", { d: 150 }), v: "V5", at: { 6: S("lbbb", { d: 150 }) }, it: { 2: [{ l: "Now", s: S("lbbbmi", { d: 150 }) }, { l: "Two years ago", s: S("lbbb", { d: 150, hr: 72 }) }] } },
+    "the-stairs-without-a-warning-74m": { m: S("bifas", { d: 150, pr: 215 }), v: "V1", at: { 5: K("chb", { pa: 78, hr: 30, esc: "w" }), 6: K("paced", { hr: 70 }) } },
+    "only-a-little-depression-55m": { m: S("post"), v: "V2" },
+    "the-pain-is-gone-now-49m": { m: S("well"), v: "V3", at: { 5: S("dewint", { hr: 96 }), 7: S("well*1", { hr: 72 }) } },
+    "a-spike-and-nothing-behind-it-71f": { m: K("nocap", { hr: 32 }), v: "V1", at: { 5: K("paced", { hr: 70 }) } },
+    "a-quarter-of-all-beats-38f": { m: S("", { pvc: 4 }), v: "V1", at: { 7: S("", { hr: 72 }) } },
+    "eighty-four-pauses-in-one-night-72m": { m: S("", { pacb: 4 }), v: "V1", at: { 7: S("", { hr: 70 }) } },
+    "forty-four-a-minute-22m": { m: S("athl", { pr: 220 }), v: "V4", it: { 2: [{ s: S("athl", { pr: 220 }) }, { m: "24-hour", s: K("wenck", { pa: 48, hr: 36, strip: "II" }) }] } },
+    "one-spray-and-he-went-down-36m": { m: S("hcm"), v: "V4", at: { 5: S("hcm", { hr: 88 }) } },
+    "the-big-quiet-heart-52f": { m: S("low"), v: "V3", at: { 6: S("alt", { hr: 112 }), 7: S("", { hr: 70 }) } },
     // slow rhythms and block
     "pulse-thirty-four-71m": { m: K("chb", { pa: 80, esc: "w" }), v: "V1", at: { 6: K("paced", { hr: 70 }) } },
     "too-young-for-a-pacemaker-39f": { m: K("chb", { pa: 84, esc: "w" }), v: "V1", at: { 4: K("paced", { hr: 70 }) } },
@@ -91,7 +102,8 @@
     return [{ s: specAt(c.id, i) }];
   }
   // numbers the case text gives for a later step
-  const VIT = { "arrest-vf-opd": { 8: { Pulse: "104", BP: "92/60", SpO2: "88%" } }, "madhoney-inferior-mi-lookalike-pulse-34": { 5: { BP: "78/46" }, 6: { BP: "118/70" } }, "ge-tshechu-60-metformin-enalapril-k-6-2": { 6: { BP: "116/70" } },
+  const VIT = { "the-stairs-without-a-warning-74m": { 5: { BP: "78/40" }, 6: { BP: "112/70" } }, "a-spike-and-nothing-behind-it-71f": { 5: { BP: "108/64" } }, "the-pain-is-gone-now-49m": { 5: { BP: "142/88", SpO2: "96%" } }, "one-spray-and-he-went-down-36m": { 5: { BP: "114/70", Pulse: "88" } }, "the-big-quiet-heart-52f": { 6: { BP: "88/70", Pulse: "112" }, 7: { BP: "122/80", Pulse: "70" } },
+    "arrest-vf-opd": { 8: { Pulse: "104", BP: "92/60", SpO2: "88%" } }, "madhoney-inferior-mi-lookalike-pulse-34": { 5: { BP: "78/46" }, 6: { BP: "118/70" } }, "ge-tshechu-60-metformin-enalapril-k-6-2": { 6: { BP: "116/70" } },
     "wide-fast-and-smiling-61m": { 6: { BP: "70/40" } }, "the-nose-drops-on-the-shelf-2f": { 6: { BP: "60/34" } }, "sleeping-tablets-for-pain-31f": { 6: { BP: "74/40" } }, "the-line-came-out-sitting-50m": { 4: { BP: "82/50" } } };
   const vitAt = (id, i) => { const v = VIT[id]; let o = {}; if (v) for (const k in v) if (i >= +k) o = v[k]; return o; };
   const leadOf = id => (C[id] && C[id].v) || "V5";
@@ -120,6 +132,15 @@
     brugada: ["Brugada pattern, type 1", "In V1 and V2 the ST starts at least 2 mm high, slopes down, and ends in an inverted T. Fever can bring it out."],
     arvc: ["Right ventricular cardiomyopathy pattern", "T waves are inverted in V1 to V3 in an adult, and a small notch, the epsilon wave, follows the QRS in V1."],
     rbbb: ["Right bundle branch block", "The QRS is 120 ms or more, with a second R wave in V1 and a broad S in I and V6."],
+    lbbb: ["Left bundle branch block", "The QRS is 120 ms or more, broad and notched in I and V6, deep and downward in V1. ST and T point away from the QRS, and that is normal here."],
+    lbbbmi: ["Infarct hidden in a left bundle branch block", "ST rises by 1 mm or more in a lead where the QRS points UP. Without an infarct, ST points the other way (Sgarbossa)."],
+    bifas: ["Two of three wires blocked", "Right bundle branch block in V1, and a QRS that points up in I but down in II and aVF: the left front branch is blocked too."],
+    post: ["Posterior infarct", "ST is flat and low in V1 to V3, with a tall R and an upright T: the mirror image of an ST rise on the back. Leads V7 to V9 prove it."],
+    well: ["Wellens pattern", "Deep, symmetrical T inversion in V2 and V3 while there is NO pain. It points to a tight narrowing high in the front artery."],
+    dewint: ["De Winter pattern", "ST starts low and climbs steeply into a tall, symmetrical T in V2 to V5: a blocked front artery without ST elevation."],
+    athl: ["Trained heart", "Slow pulse, tall chest voltages and a slightly raised, upward-curving ST with a tall upright T. T waves stay upright in V5 and V6."],
+    wenck: ["Wenckebach block", "PR grows from beat to beat until one P wave has no QRS. Then it starts again with a short PR."],
+    nocap: ["Pacemaker without capture", "Spikes come on time, but no QRS follows them. The slow, broad beats are the heart's own emergency rhythm."],
     tca: ["Sodium-channel block", "The QRS is wider than 100 ms, with a tall R at the end of the QRS in aVR (over 3 mm)."],
     delta: ["Pre-excitation (WPW)", "PR is under 120 ms and the QRS starts with a slow slur, the delta wave."],
     pvc: ["Ventricular extra beats", "An early, broad beat with no P wave before it, followed by a pause."],
@@ -143,6 +164,8 @@
     const all = [e.m].concat(Object.values(e.at || {}), ...Object.values(e.it || {}).map(v => v.map(f => f.s))).filter(Boolean);
     all.forEach(s => { if (s.k !== "sinus") add(s.k); s.x.forEach(x => add(x.split("*")[0])); if (s.pvc) add("pvc");
       if (s.seq || s.gap && s.k !== "flutter") L.some(q => q[0] === "Sinus pause") || L.push(["Sinus pause", "No P wave and no QRS for several seconds, then the rhythm starts again. A pause of 3 seconds or more with symptoms matters."]);
+      if (s.pacb) L.push(["Blocked early atrial beat", "Before the pause, an early P wave sits hidden in the T wave. The pause is harmless and isn't heart block."]);
+      if (s.pac) L.push(["Early atrial beat", "An early P wave of another shape, then a normal narrow QRS."]);
       if (s.pr >= 210) L.push(["First-degree block", "PR is longer than 200 ms (five small squares), and every P is still followed by a QRS."]);
       if (s.qtc && s.qtc <= 350) L.push(["Short QT", "QTc is under 350 ms and the T wave starts almost at once after the QRS. High calcium is a common cause."]);
       if (s.qtc >= 470 && !L.some(q => q[0] === "Long QT")) L.push(["Long QT", (s.ca ? "The ST segment is stretched and the T wave looks normal: the pattern of low calcium. " : "") + "The T wave ends beyond the middle of the RR interval. QTc above 500 ms carries a high risk of torsades."]); });
