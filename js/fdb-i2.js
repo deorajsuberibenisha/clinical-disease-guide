@@ -436,7 +436,7 @@ FDB_M("isoprenaline", {
   pk: ["Very short acting — given by infusion [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Haemodynamic support in distributive shock and low-output shock [FDA].", "Bronchospasm during anaesthesia [FDA]."], paed: [NEP] },
   adult: [["Shock", "0.5–5 mcg/min IV infusion: e.g. 1 mg (5 mL) in 500 mL D5W = 2 mcg/mL; 0.25–2.5 mL/min. Rates over 30 mcg/min have been used in advanced shock [FDA]."], ["Bronchospasm (anaesthesia)", "10–20 mcg IV injection (after dilution) [FDA]."], ["Titrate", "By heart rate, CVP, BP and urine flow; if heart rate over 110/min, reduce or stop [FDA]."]],
-  paed: { tiers: [NEP], transition: "Adults.", calcNote: "Infusion rate — no calculator." },
+  paed: { tiers: ["IV infusion: 0.05–2 micrograms/kg/min; start low and increase by 0.1 microgram/kg/min every 5–10 min; maximum 2 micrograms/kg/min (Harriet Lane)"], transition: "Adults.", calcNote: "Infusion rate — no calculator." },
   adj: { renal: NEP, hepatic: NEP, pregnancy: NEP, other: "Other sympathomimetics add effects [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Tachycardia, arrhythmias, hypotension or hypertension [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Stop the infusion; supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Tachycardia [FDA].", "Ventricular arrhythmias [FDA].", "Angina pectoris [FDA]."],
@@ -444,10 +444,10 @@ FDB_M("isoprenaline", {
   monitor: ["Continuous ECG, BP, heart rate, urine output [FDA]."],
   local: notBT,
   calc: [],
-  sources: [["FDA", "Isoproterenol hydrochloride injection — FDA label (DailyMed)", I2_DM("051acbc2-7bf8-4059-e063-6394a90a115b")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Isoproterenol hydrochloride injection — FDA label (DailyMed)", I2_DM("051acbc2-7bf8-4059-e063-6394a90a115b")], NEML_SRC],
   dose: { tagline: "Beta-agonist infusion — 0.5–5 mcg/min; slow down if heart rate over 110.",
     adult: [{ ind: "Shock", text: "0.5–5 mcg/min IV infusion (2 mcg/mL in D5W)." }, { ind: "Bronchospasm under anaesthesia", text: "10–20 mcg IV." }],
-    child: [{ ind: "Children", text: NEP }] }
+    child: [{ ind: "IV infusion", text: "0.05–2 micrograms/kg/min, titrated every 5–10 min (Harriet Lane)." }] }
 });
 
 FDB_M("isopropanol", {
@@ -510,7 +510,7 @@ FDB_M("isotretinoin", {
   monitor: ["Monthly pregnancy tests (iPLEDGE) [FDA] [UNVERIFIED-KNOWLEDGE].", "Fasting lipids and liver tests before and during [FDA].", "Mood every visit [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,
   calc: [C("isotretinoin", "std", "Severe nodular acne (12 y+) — 0.5–1 mg/kg/day ÷ twice daily", "PO", pop(144, null, null, null), "mg_per_kg", 0.5, 12, { dose: { value: 0.5, unit: "mg", per: "day", value_max: 1 }, divided_doses: 2, formulations: [{ form: "cap", strength: 10, unit: "mg/cap" }, { form: "cap", strength: 20, unit: "mg/cap" }], rounding: "Whole capsules — never split", flags: ["With food; 15–20 weeks", "Adults with very severe disease: up to 2 mg/kg/day", "CLARAVIS-type capsules only — ABSORICA doses differ", "Pregnancy excluded (iPLEDGE)"] })],
-  sources: [["FDA", "CLARAVIS (isotretinoin) capsules — FDA label (DailyMed)", I2_DM("a31fd109-d0fd-4ab9-ba98-a3d64333c18d")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "CLARAVIS (isotretinoin) capsules — FDA label (DailyMed)", I2_DM("a31fd109-d0fd-4ab9-ba98-a3d64333c18d")], NEML_SRC],
   dose: { tagline: "Severe nodular acne — 0.5–1 mg/kg/day in two doses with food; absolutely no pregnancy (iPLEDGE).",
     boxedTitle: "Embryo-fetal toxicity — contraindicated in pregnancy", boxed: "Claravis can cause life-threatening birth defects and is contraindicated in pregnancy. There is an extremely high risk that life-threatening birth defects will result if pregnancy occurs while taking any amount of Claravis even for short periods of time. Potentially any fetus exposed during pregnancy can be affected. There are no accurate means of determining prenatally whether an exposed fetus has been affected. If pregnancy occurs, discontinue Claravis immediately and refer the patient to an Obstetrician-Gynecologist experienced in reproductive toxicity for further evaluation and counseling. Because of the risk of embryo-fetal toxicity, Claravis is available only through a restricted program under a Risk Evaluation and Mitigation Strategy (REMS) called the iPLEDGE REMS [FDA].",
     adult: [{ ind: "Severe nodular acne", text: "0.5–1 mg/kg/day in 2 doses × 15–20 weeks.", calc: ["std"] }],

@@ -234,7 +234,7 @@ FDB_M("pseudoephedrine", {
   pk: [NEP],
   ind: { adult: ["Nasal and sinus congestion from colds, hay fever or allergy (over the counter) [FDA]."], paed: ["12-hour product: not for under 12 years [FDA]."] },
   adult: [["12-hour ER (120 mg)", "1 tablet every 12 hours; no more than 2 in 24 hours [FDA]."], ["Immediate release", "60 mg every 4–6 hours; max 240 mg/day [UNVERIFIED-KNOWLEDGE]."]],
-  paed: { tiers: ["12-hour product: not under 12 years [FDA].", "Decongestants are not recommended in young children [UNVERIFIED-KNOWLEDGE]."], transition: "Adult dosing from 12 years.", calcNote: "Fixed OTC doses." },
+  paed: { tiers: ["12-hour product: not under 12 years [FDA].", "Decongestants are not recommended in young children [UNVERIFIED-KNOWLEDGE].", "Children's liquid: 4–5 years 15 mg every 4–6 h (maximum 60 mg/day); 6–12 years 30 mg every 4–6 h (maximum 120 mg/day). Over-the-counter cough and cold products are not advised under 4 years (Harriet Lane)"], transition: "Adult dosing from 12 years.", calcNote: "Fixed OTC doses." },
   adj: { renal: "Reduce in severe impairment [UNVERIFIED-KNOWLEDGE].", hepatic: NEP, pregnancy: "Avoid in the first trimester [UNVERIFIED-KNOWLEDGE].", other: "Not with MAOIs or within 2 weeks of stopping [FDA]. Ask a doctor first with heart disease, hypertension, thyroid disease, diabetes, prostate enlargement [FDA]." },
   tox: { human: "Agitation, hypertension, tachycardia, arrhythmia, seizures [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive; benzodiazepines [UNVERIFIED-KNOWLEDGE]." },
   contra: ["MAOI use within 2 weeks [FDA]."],
@@ -242,10 +242,10 @@ FDB_M("pseudoephedrine", {
   monitor: ["Blood pressure in hypertensive patients [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,
   calc: [C("pseudoephedrine", "er12", "Nasal congestion (12-hour ER), 12 years+ — 120 mg every 12 hours", "PO", pop(144, null, null, null), "fixed", 120, 12, { formulations: [{ form: "ER tablet", strength: 120, unit: "mg", whole: true }], rounding: "1 tablet", flags: ["Max 2 tablets in 24 hours", "Stop if nervousness, dizziness or sleeplessness"] })],
-  sources: [["FDA", "Pseudoephedrine HCl 12-hour tablets — FDA OTC label (DailyMed)", P3_DM("00a8327b-41f0-4498-ad13-331256b539f9")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Pseudoephedrine HCl 12-hour tablets — FDA OTC label (DailyMed)", P3_DM("00a8327b-41f0-4498-ad13-331256b539f9")], NEML_SRC],
   dose: { tagline: "Oral decongestant — 120 mg ER every 12 hours from 12 years; avoid with MAOIs.",
     adult: [{ ind: "Nasal congestion", text: "120 mg ER every 12 h (max 240 mg/day).", calc: ["er12"] }],
-    child: [{ ind: "Under 12 years", text: "Not with this product." }] }
+    child: [{ ind: "Under 12 years", text: "Not with this product." }, { ind: "Children's liquid (Harriet Lane)", text: "4–5 years 15 mg, 6–12 years 30 mg, every 4–6 h; not under 4 years (Harriet Lane)." }] }
 });
 
 FDB_M("pyridostigmine", {
@@ -351,7 +351,7 @@ FDB_M("quinidine", {
   pk: ["Hepatic metabolism; strong CYP2D6 inhibitor [FDA] [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Conversion and prevention of atrial fibrillation/flutter [FDA].", "Suppression of documented life-threatening ventricular arrhythmias [FDA].", "Plasmodium falciparum malaria (IV, historical) [FDA] [UNVERIFIED-KNOWLEDGE]."], paed: ["Malaria data only [FDA]."] },
   adult: [["AF conversion (ER gluconate)", "Start in hospital with ECG monitoring; e.g. 648 mg every 8 hours, increased cautiously; per label schedule [FDA] [UNVERIFIED-KNOWLEDGE]."], ["Rate control first", "Control ventricular rate (digoxin, beta-blocker) before conversion — quinidine can speed AV conduction [FDA] [UNVERIFIED-KNOWLEDGE]."], ["Tablets", "ER tablets may be halved; not crushed [FDA]."]],
-  paed: { tiers: ["Antiarrhythmic use not established [FDA] [UNVERIFIED-KNOWLEDGE]."], transition: "Adults.", calcNote: "Specialist titration — no calculator." },
+  paed: { tiers: ["Arrhythmia (not first line, specialist): as sulfate 15–60 mg/kg/day in 4 doses; maximum 2,400 mg/day (Harriet Lane)"], transition: "Adults.", calcNote: "Specialist titration — no calculator." },
   adj: { renal: "Caution [FDA] [UNVERIFIED-KNOWLEDGE].", hepatic: "Reduce dose [FDA] [UNVERIFIED-KNOWLEDGE].", pregnancy: NEP, other: "Raises digoxin levels (halve digoxin) [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "QT prolongation, torsades, cinchonism, hypotension [FDA] [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "ECG; magnesium/pacing for torsades; supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Prior thrombocytopenic purpura with quinidine/quinine [FDA] [UNVERIFIED-KNOWLEDGE]", "Complete AV block or pacemaker-dependent rhythms without pacing [FDA] [UNVERIFIED-KNOWLEDGE]", "Myasthenia gravis [FDA] [UNVERIFIED-KNOWLEDGE]", "With QT-prolonging drugs (ritonavir etc.) [FDA] [UNVERIFIED-KNOWLEDGE]"],
@@ -359,12 +359,12 @@ FDB_M("quinidine", {
   monitor: ["ECG (QT); blood counts; liver tests; levels if available [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,
   calc: [],
-  sources: [["FDA", "Quinidine gluconate ER tablets — FDA label (DailyMed)", P3_DM("ad2ad985-cca2-25b5-e053-2995a90a402f")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Quinidine gluconate ER tablets — FDA label (DailyMed)", P3_DM("ad2ad985-cca2-25b5-e053-2995a90a402f")], NEML_SRC],
   dose: { tagline: "Class IA antiarrhythmic — hospital initiation with ECG; raised mortality in AF trials.",
     boxedTitle: "Mortality",
     boxed: "In many trials of antiarrhythmic therapy for non-life-threatening arrhythmias, active antiarrhythmic therapy has resulted in increased mortality; the risk of active therapy is probably greatest in patients with structural heart disease. In the case of quinidine used to prevent or defer recurrence of atrial flutter/fibrillation, the best available data come from a meta-analysis described under CLINICAL PHARMACOLOGY/Clinical Effects above. In the patients studied in the trials there analyzed, the mortality associated with the use of quinidine was more than three times as great as the mortality associated with the use of placebo. Another meta-analysis, also described under CLINICAL PHARMACOLOGY/Clinical Effects, showed that in patients with various non-life-threatening ventricular arrhythmias, the mortality associated with the use of quinidine was consistently greater than that associated with the use of any of a variety of alternative antiarrhythmics [FDA].",
     adult: [{ ind: "AF/flutter; ventricular arrhythmias", text: "Specialist titration with ECG monitoring (label schedule)." }],
-    child: [{ ind: "Children", text: "Not established (antiarrhythmic)." }] }
+    child: [{ ind: "Arrhythmia (specialist)", text: "Sulfate 15–60 mg/kg/day in 4 doses; max 2,400 mg/day (Harriet Lane)." }] }
 });
 
 FDB_M("quizartinib", {
@@ -457,7 +457,7 @@ FDB_M("raltegravir", {
     C("raltegravir", "bid", "HIV, 25 kg+ — 400 mg twice daily", "PO", pop(null, null, 25, null), "fixed", 400, 12, { formulations: [{ form: "tablet", strength: 400, unit: "mg", whole: true }], rounding: "1 tablet", flags: ["With rifampicin: 800 mg twice daily"] }),
     C("raltegravir", "od", "HIV, naive/suppressed adults and 40 kg+ — 1,200 mg once daily (2 × 600 mg HD)", "PO", pop(null, null, 40, null), "fixed", 1200, 24, { formulations: [{ form: "HD tablet", strength: 600, unit: "mg", whole: true }], rounding: "2 tablets", flags: ["HD tablets only"] })
   ],
-  sources: [["FDA", "Isentress / Isentress HD (raltegravir) — FDA label (DailyMed)", P3_DM("7e659505-c902-4906-9461-1cc83e2236d2")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Isentress / Isentress HD (raltegravir) — FDA label (DailyMed)", P3_DM("7e659505-c902-4906-9461-1cc83e2236d2")], NEML_SRC],
   dose: { tagline: "Integrase inhibitor for HIV — 400 mg twice daily or 1,200 mg once daily; weight tables in children.",
     adult: [{ ind: "HIV-1", text: "400 mg twice daily, or 1,200 mg once daily (naive/suppressed).", calc: ["bid", "od"] }],
     child: [{ ind: "25 kg and over", text: "400 mg twice daily.", calc: ["bid"] }, { ind: "Under 25 kg / neonates", text: "Chewable or suspension by weight (label tables)." }] }

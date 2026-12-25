@@ -264,15 +264,15 @@ FDB_M("iloprost", {
   pk: ["Half-life 20–30 min [FDA]."],
   ind: { adult: ["Severe frostbite, to reduce the risk of digit amputation [FDA]."], paed: ["Not established [FDA]."] },
   adult: [["Severe frostbite", "IV infusion starting 0.5 ng/kg/min, increase by 0.5 ng/kg/min every 30 min as tolerated to a maximum of 2 ng/kg/min; 6 h each day for up to 8 days [FDA]."], ["eGFR < 30 or Child-Pugh B/C", "Start 0.5 ng/kg/min (kidney) or 0.25 ng/kg/min (liver); may lower to 0.25 if not tolerated [FDA]."]],
-  paed: { tiers: ["Not established [FDA]."], transition: "Adults.", calcNote: "ng/kg/min infusion." },
+  paed: { tiers: ["Pulmonary hypertension, inhaled (limited data, specialist): start 2.5 micrograms per dose (1.25 micrograms in infants and small children), then 5 micrograms 6–9 times a day (every 2–3 h while awake) (Harriet Lane)"], transition: "Adults.", calcNote: "ng/kg/min infusion." },
   adj: { renal: "eGFR < 30: may lower to 0.25 ng/kg/min [FDA].", hepatic: "Child-Pugh B/C: start 0.25 ng/kg/min [FDA].", other: "Correct hypotension first [FDA]." },
   tox: { human: "Hypotension, headache, flushing [UNVERIFIED-KNOWLEDGE].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Stop or slow the infusion." },
   contra: ["None in the label [FDA]."],
   ae: { common: ["Headache, flushing, palpitations, nausea, hypotension [UNVERIFIED-KNOWLEDGE]."], serious: ["Symptomatic hypotension [FDA]"] },
   monitor: ["Vital signs before and with every dose increase [FDA]."],
   local: { neml: "Not on the Bhutan NEML 2025 [BT-NEML].", strengths: "Not available through the Bhutan formulary.", stg: "Frostbite care per Bhutan STG high-altitude section [BT-STG]." }, calc: [],
-  sources: [["FDA", "AURLUMYN (iloprost) injection — BTG, label effective 2026-08-13", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34036fc0-6832-d066-e063-6394a90a18a4"], NEML_SRC],
-  dose: { tagline: "IV prostacyclin to save digits in severe frostbite.", adult: [{ ind: "Severe frostbite", text: "0.5 → max 2 ng/kg/min, 6 h daily for up to 8 days." }], child: [{ ind: "—", text: "Not established." }] }
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "AURLUMYN (iloprost) injection — BTG, label effective 2026-08-13", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=34036fc0-6832-d066-e063-6394a90a18a4"], NEML_SRC],
+  dose: { tagline: "IV prostacyclin to save digits in severe frostbite.", adult: [{ ind: "Severe frostbite", text: "0.5 → max 2 ng/kg/min, 6 h daily for up to 8 days." }], child: [{ ind: "Pulmonary hypertension, inhaled (specialist)", text: "Start 2.5 micrograms (1.25 in infants), then 5 micrograms 6–9 times daily (Harriet Lane)." }] }
 });
 
 FDB_M("imatinib", {
@@ -358,7 +358,7 @@ FDB_M("imipramine", {
   ae: { common: ["Dry mouth, constipation, drowsiness, dizziness; in enuresis — nervousness, sleep disorders, tiredness, mild GI upset [FDA]."], serious: ["Suicidality in young people [FDA]", "Arrhythmias, orthostatic hypotension [UNVERIFIED-KNOWLEDGE]", "Seizures; angle-closure glaucoma [UNVERIFIED-KNOWLEDGE]"] },
   monitor: ["Mood and suicidal thoughts; ECG in cardiac disease [FDA]."],
   local: notBT, calc: [],
-  sources: [["FDA", "Imipramine hydrochloride tablets — Bryant Ranch, label effective 2026-11-04", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=20af582f-08ba-4281-a2df-0bcf68c58594"], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Imipramine hydrochloride tablets — Bryant Ranch, label effective 2026-11-04", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=20af582f-08ba-4281-a2df-0bcf68c58594"], NEML_SRC],
   dose: { tagline: "Tricyclic antidepressant; also short-term for childhood bedwetting.", boxedTitle: "Suicidality and antidepressant drugs", boxed: "Suicidality and Antidepressant Drugs Antidepressants increased the risk compared to placebo of suicidal thinking and behavior (suicidality) in children, adolescents, and young adults in short-term studies of major depressive disorder (MDD) and other psychiatric disorders. Anyone considering the use of imipramine hydrochloride or any other antidepressant in a child, adolescent, or young adult must balance this risk with the clinical need. Short-term studies did not show an increase in the risk of suicidality with antidepressants compared to placebo in adults beyond age 24; there was a reduction in risk with antidepressants compared to placebo in adults aged 65 and older. Depression and certain other psychiatric disorders are themselves associated with increases in the risk of suicide. Patients of all ages who are started on antidepressant therapy should be monitored appropriately and observed closely for clinical worsening, suicidality, or unusual changes in behavior. Families and caregivers should be advised of the need for close observation and communication with the prescriber. Imipramine hydrochloride is not approved for use in pediatric patients [FDA].",
     adult: [{ ind: "Depression", text: "75 mg/day → 150 mg/day; max 200 mg/day (outpatients)." }], child: [{ ind: "Enuresis, 6 years+", text: "25 mg at bedtime; up to 50 mg (< 12 y) or 75 mg (> 12 y)." }] }
 });

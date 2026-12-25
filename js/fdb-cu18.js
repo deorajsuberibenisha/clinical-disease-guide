@@ -152,7 +152,7 @@ FDB_M("docusate-sodium", {
   pk: ["Acts in the gut; some absorption and biliary excretion; may increase absorption of other drugs [UK-SmPC]."],
   ind: { adult: ["Chronic constipation, haemorrhoids or fissure (soften stools, reduce straining) [UK-SmPC].", "Adjunct in abdominal radiology [UK-SmPC]."], paed: ["Not established 0–11 years [UK-SmPC]."] },
   adult: [["Constipation", "Up to 500 mg daily in divided doses; start high and reduce as it improves [UK-SmPC]."], ["Barium meal", "400 mg with the meal [UK-SmPC]."]],
-  paed: { tiers: ["0–11 years: not established [UK-SmPC]."], transition: "Adult dosing from 12 years.", calcNote: "Fixed divided doses." },
+  paed: { tiers: ["By mouth: under 3 years 10–40 mg/day; 3–6 years 20–60 mg/day; 6–12 years 40–150 mg/day, in 1–4 doses (Harriet Lane)", "Enema: 2 to under 12 years one 100 mg or 283 mg mini-enema once daily (Harriet Lane)"], transition: "Adult dosing from 12 years.", calcNote: "Fixed divided doses." },
   adj: { other: "Elderly: as adults [UK-SmPC]." },
   tox: { human: "Rarely water and electrolyte loss [UK-SmPC].", animal: LD, manage: "Oral fluids; replace electrolytes [UK-SmPC]." },
   contra: ["Abdominal pain, nausea, vomiting or intestinal obstruction [UK-SmPC].", "Hypersensitivity [UK-SmPC]."],
@@ -164,10 +164,10 @@ FDB_M("docusate-sodium", {
       basis: "fixed", dose: { value: 100, unit: "mg", per: "dose" }, interval_h: 8, caps: { max_daily: 500, unit: "mg" }, weight_basis: "NEP",
       formulations: [{ form: "capsule", strength: 100, unit: "mg", whole: true }], rounding: "Whole capsules", flags: ["Start higher, reduce as stools soften", "Max 500 mg/day"], sources: ["UK-SmPC"] }
   ],
-  sources: [["UK-SmPC", "Dioctyl 100 mg capsules (docusate sodium) — SmPC, revised Aug 2023 (electronic medicines compendium)", "https://www.medicines.org.uk/emc/product/6218/smpc"], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["UK-SmPC", "Dioctyl 100 mg capsules (docusate sodium) — SmPC, revised Aug 2023 (electronic medicines compendium)", "https://www.medicines.org.uk/emc/product/6218/smpc"], NEML_SRC],
   dose: { tagline: "Stool softener — up to 500 mg/day in divided doses.",
     adult: [{ ind: "Constipation", text: "Up to 500 mg/day divided.", calc: ["adult"] }],
-    child: [{ ind: "< 12 years", text: "Not established." }] }
+    child: [{ ind: "By mouth", text: "Under 3 y 10–40, 3–6 y 20–60, 6–12 y 40–150 mg/day (Harriet Lane)." }, { ind: "Mini-enema, 2–11 years", text: "One 100 or 283 mg enema once daily (Harriet Lane)." }] }
 });
 
 

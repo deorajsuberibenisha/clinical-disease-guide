@@ -52,7 +52,7 @@ FDB_M("pimecrolimus", {
   monitor: ["Response by 6 weeks; infections; persistent lymph nodes [FDA]."],
   local: notBT("Topical steroids (NEML) are first line [UNVERIFIED-KNOWLEDGE]."),
   calc: [],
-  sources: [["FDA", "Pimecrolimus cream 1% (NDA021302), label effective 2026-04-30", CU_DM("6601e43e-ce7d-446a-8568-8e7b24b86f06")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Pimecrolimus cream 1% (NDA021302), label effective 2026-04-30", CU_DM("6601e43e-ce7d-446a-8568-8e7b24b86f06")], NEML_SRC],
   dose: { tagline: "Steroid-sparing eczema cream — thin layer twice daily, short courses, from 2 years.",
     boxedTitle: "Long-term safety of topical calcineurin inhibitors has not been established",
     boxed: "Although a causal relationship has not been established, rare cases of malignancy (e.g., skin and lymphoma) have been reported in patients treated with topical calcineurin inhibitors, including Pimecrolimus Cream, 1%. Therefore: Continuous long-term use of topical calcineurin inhibitors, including Pimecrolimus Cream, 1%, in any age group should be avoided and application limited to areas of involvement with atopic dermatitis. Pimecrolimus Cream, 1% is not indicated for use in children less than 2 years of age. [FDA].",

@@ -224,7 +224,7 @@ FDB_M("oxycodone", {
   pk: ["CYP3A4 (and 2D6) metabolism — CYP3A4 inhibitors raise levels [FDA] [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Pain severe enough to need an opioid when alternatives are inadequate [FDA]."], paed: ["IR tablets: not established [FDA] [UNVERIFIED-KNOWLEDGE]."] },
   adult: [["Opioid-naive start (IR)", "5–15 mg every 4–6 hours as needed; titrate to the lowest effective dose [FDA]."], ["Acute pain", "Usually a few days only [FDA] [UNVERIFIED-KNOWLEDGE]."], ["Stopping", "Taper gradually in dependent patients — do not stop abruptly [FDA]."], ["Naloxone", "Discuss and offer naloxone [FDA]."]],
-  paed: { tiers: ["Not established for IR tablets [FDA] [UNVERIFIED-KNOWLEDGE]."], transition: "Adults.", calcNote: "Adult starting dose." },
+  paed: { tiers: ["Pain (immediate release): 6 months and under 0.025–0.05 mg/kg every 4–6 h as needed; over 6 months and under 50 kg 0.05–0.15 mg/kg every 4–6 h, maximum 5 mg per starting dose; 50 kg and over 5–10 mg every 4–6 h (Harriet Lane)"], transition: "Adults.", calcNote: "Adult starting dose." },
   adj: { renal: "Start lower (about one-third to one-half) and titrate carefully [FDA] [UNVERIFIED-KNOWLEDGE].", hepatic: "Start at one-third to one-half the usual dose [FDA] [UNVERIFIED-KNOWLEDGE].", pregnancy: "Neonatal opioid withdrawal with prolonged use [FDA].", other: "Avoid benzodiazepines and other CNS depressants [FDA]." },
   tox: { human: "Respiratory depression, pinpoint pupils, coma [FDA] [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Naloxone; airway and ventilation [FDA]." },
   contra: ["Significant respiratory depression [FDA]", "Acute or severe asthma without monitoring [FDA]", "Known or suspected GI obstruction [FDA]", "Hypersensitivity [FDA]"],
@@ -232,12 +232,12 @@ FDB_M("oxycodone", {
   monitor: ["Respiratory rate and sedation, especially in the first 72 hours; bowel function [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,
   calc: [C("oxycodone", "ir", "Pain, opioid-naive — 5–15 mg every 4–6 h as needed", "PO", ADULT, "fixed", 5, 4, { dose: { value: 5, value_max: 15, unit: "mg", per: "dose" }, formulations: [{ form: "tablet", strength: 5, unit: "mg", whole: true }], rounding: "whole tablets", flags: ["Every 4–6 h as needed", "Lowest effective dose; offer naloxone"], renal_note: "Kidney impairment: start lower and titrate carefully [FDA]." })],
-  sources: [["FDA", "Oxycodone hydrochloride tablets — FDA label (DailyMed)", O2_DM("094b64b3-cd32-4de5-afb6-ea00d9caad74")], ISMP_SRC, NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Oxycodone hydrochloride tablets — FDA label (DailyMed)", O2_DM("094b64b3-cd32-4de5-afb6-ea00d9caad74")], ISMP_SRC, NEML_SRC],
   dose: { tagline: "Strong oral opioid — 5–15 mg every 4–6 h as needed in opioid-naive adults.",
     boxedTitle: "Serious and life-threatening risks from use of oxycodone",
     boxed: "Addiction, Abuse, and Misuse Because the use of oxycodone HCl exposes patients and other users to the risks of opioid addiction, abuse, and misuse, which can lead to overdose and death, assess each patient's risk prior to prescribing and reassess all patients regularly for the development of these behaviors and conditions. Life-Threatening Respiratory Depression Serious, life-threatening, or fatal respiratory depression may occur with use of oxycodone HCl, especially during initiation or following a dosage increase. To reduce the risk of respiratory depression, proper dosing and titration of oxycodone HCl are essential. Accidental Ingestion Accidental ingestion of even one dose of oxycodone HCl, especially by children, can result in a fatal overdose of oxycodone. Risks from Concomitant Use with Benzodiazepines or Other CNS Depressants Concomitant use of opioids with benzodiazepines or other central nervous system (CNS) depressants, including alcohol, may result in profound sedation, respiratory depression, coma, and death. Reserve concomitant prescribing of oxycodone HCl and benzodiazepines or other CNS depressants for use in patients for whom alternative treatment options are inadequate. Neonatal Opioid Withdrawal Syndrome (NOWS) Advise pregnant women using opioids for an extended period of time of the risk of Neonatal Opioid Withdrawal Syndrome, which may be life-threatening if not recognized and treated. Ensure that management by neonatology experts will be available at delivery [FDA].",
     adult: [{ ind: "Severe pain", text: "5–15 mg every 4–6 h as needed.", calc: ["ir"] }],
-    child: [{ ind: "Children", text: "Not established (IR tablets)." }] }
+    child: [{ ind: "Pain (immediate release)", text: "Up to 6 months 0.025–0.05 mg/kg; older, under 50 kg 0.05–0.15 mg/kg (max 5 mg) every 4–6 h (Harriet Lane)." }] }
 });
 
 FDB_M("oxymorphone", {
@@ -606,7 +606,7 @@ FDB_M("paroxetine", {
   pk: ["Potent CYP2D6 inhibitor [FDA] [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Major depression, OCD, panic disorder, social anxiety, generalised anxiety, PTSD [FDA].", "CR: depression, panic, social anxiety, PMDD [FDA]."], paed: ["Not approved [FDA] [UNVERIFIED-KNOWLEDGE]."] },
   adult: [["IR — depression / OCD / PTSD / SAD / GAD", "Start 20 mg once daily; increase by 10 mg weekly; max 50 mg (depression, PTSD) or 60 mg (OCD, panic) [FDA]."], ["IR — panic", "Start 10 mg daily [FDA]."], ["CR", "Depression 25 mg (max 62.5); panic 12.5 mg (max 75); SAD 12.5 mg (max 37.5); PMDD 12.5 mg (max 25) [FDA]."], ["Elderly, severe kidney or liver impairment", "IR start 10 mg, max 40 mg; CR start 12.5 mg, max 50 mg [FDA] [UNVERIFIED-KNOWLEDGE]."], ["Stopping", "Taper — discontinuation symptoms are common [FDA]."]],
-  paed: { tiers: ["Not approved [FDA] [UNVERIFIED-KNOWLEDGE]."], transition: "Adults.", calcNote: "Adult IR starting dose." },
+  paed: { tiers: ["Not approved [FDA] [UNVERIFIED-KNOWLEDGE].", "OCD, 7–17 years (limited data, specialist): start 10 mg once daily; increase by no more than 10 mg each week to at most 60 mg/day. Watch closely for suicidal thoughts (Harriet Lane)"], transition: "Adults.", calcNote: "Adult IR starting dose." },
   adj: { renal: "Severe (CrCl under 30): start 10 mg, max 40 mg [FDA] [UNVERIFIED-KNOWLEDGE].", hepatic: "Severe: start 10 mg, max 40 mg [FDA] [UNVERIFIED-KNOWLEDGE].", pregnancy: "First-trimester exposure: cardiac malformation signal — avoid if possible [FDA] [UNVERIFIED-KNOWLEDGE].", other: "Tamoxifen effect reduced (CYP2D6) [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Drowsiness, vomiting, tachycardia, seizures, serotonin syndrome [FDA] [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive; activated charcoal [FDA] [UNVERIFIED-KNOWLEDGE]." },
   contra: ["MAOIs within 14 days; linezolid or IV methylene blue [FDA]", "Thioridazine or pimozide [FDA]", "Hypersensitivity [FDA]"],
@@ -614,12 +614,12 @@ FDB_M("paroxetine", {
   monitor: ["Mood and suicidality early on and after dose changes; sodium in older adults [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,
   calc: [C("paroxetine", "ir", "Depression / anxiety (IR) — start 20 mg once daily", "PO", ADULT, "fixed", 20, 24, { formulations: [{ form: "tablet", strength: 20, unit: "mg", whole: true }], rounding: "1 tablet", renal: [{ crcl_min: 0, crcl_max: 29.999, action: "reduce_dose", factor: 0.5, interval_h: 24 }], flags: ["Panic disorder: start 10 mg", "Increase by 10 mg weekly; taper when stopping"] })],
-  sources: [["FDA", "Paroxetine tablets — FDA label (DailyMed)", O2_DM("009d8b89-eab9-43ba-b077-86bfa993a745")], ["FDA", "Paroxetine extended-release tablets — FDA label (DailyMed)", O2_DM("087ff0d3-1761-47ea-a8c1-7c4cb679af97")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Paroxetine tablets — FDA label (DailyMed)", O2_DM("009d8b89-eab9-43ba-b077-86bfa993a745")], ["FDA", "Paroxetine extended-release tablets — FDA label (DailyMed)", O2_DM("087ff0d3-1761-47ea-a8c1-7c4cb679af97")], NEML_SRC],
   dose: { tagline: "SSRI for depression and anxiety disorders — 20 mg daily (10 mg for panic); taper to stop.",
     boxedTitle: "Suicidal thoughts and behaviors",
     boxed: "Antidepressants increased the risk of suicidal thoughts and behaviors in pediatric and young adult patients in short-term studies. Closely monitor all antidepressant-treated patients for clinical worsening, and for emergence of suicidal thoughts and behaviors. Paroxetine tablets are not approved for use in pediatric patients [FDA].",
     adult: [{ ind: "Depression / OCD / PTSD / anxiety", text: "20 mg once daily; up to 50–60 mg.", calc: ["ir"] }, { ind: "Panic disorder", text: "Start 10 mg daily." }],
-    child: [{ ind: "Children", text: "Not approved." }] }
+    child: [{ ind: "Children", text: "Not approved." }, { ind: "OCD (specialist, limited data)", text: "Start 10 mg daily; +10 mg weekly at most; max 60 mg/day (Harriet Lane)." }] }
 });
 
 FDB_M("pasireotide", {

@@ -150,7 +150,7 @@ FDB_M("hydrocortisone-butyrate", {
   monitor: ["Response at 2 weeks [FDA]."],
   local: { neml: "Not on the Bhutan NEML 2025 (hydrocortisone 1% cream is) [BT-NEML].", strengths: "Not available.", stg: "Not in Bhutan STG 2024 [BT-STG]." },
   calc: [],
-  sources: [["FDA", "Hydrocortisone butyrate lotion 0.1% — Bryant Ranch, label effective 2026-10-21", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ce135638-e551-4bb0-bd2b-f97d381a8c7c"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Hydrocortisone butyrate lotion 0.1% — Bryant Ranch, label effective 2026-10-21", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ce135638-e551-4bb0-bd2b-f97d381a8c7c"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""]],
   dose: { tagline: "Medium-potency steroid for atopic dermatitis from 3 months.",
     adult: [{ ind: "Atopic dermatitis", text: "Twice daily up to 2 weeks." }], child: [{ ind: "Atopic dermatitis, 3 months+", text: "Twice daily up to 2 weeks." }] }
 });

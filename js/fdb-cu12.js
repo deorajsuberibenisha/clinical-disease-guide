@@ -177,7 +177,7 @@ FDB_M("tiagabine", {
   pk: ["Half-life 7–9 h; 2–5 h with enzyme inducers (carbamazepine, phenytoin, primidone, phenobarbital) [FDA].", "Doses are based on induced patients; non-induced patients need lower doses and slower titration [FDA]."],
   ind: { adult: ["Adjunct for partial seizures [FDA]."], paed: ["Adjunct for partial seizures from 12 years [FDA]."] },
   adult: [["Partial seizures (on enzyme inducers)", "4 mg once daily; raise by 4–8 mg/day weekly to response, up to 56 mg/day in 2–4 doses [FDA]."], ["Not on inducers", "Lower doses and slower titration [FDA]."], ["Rules", "With food; no loading dose; no rapid escalation; don't double a missed dose [FDA]."]],
-  paed: { tiers: ["12–18 years (induced): 4 mg once daily; +4 mg at week 2; then +4–8 mg weekly to 32 mg/day in 2–4 doses [FDA].", "Under 12: not established [FDA]."], transition: "Adult maximum 56 mg/day.", calcNote: "Fixed titration." },
+  paed: { tiers: ["12–18 years (induced): 4 mg once daily; +4 mg at week 2; then +4–8 mg weekly to 32 mg/day in 2–4 doses [FDA].", "Under 12: not established [FDA].", "2 years and over (limited data): start 0.25 mg/kg/day in 3 doses; raise every 4 weeks to 0.5, 1, then 1.5 mg/kg/day (Harriet Lane)"], transition: "Adult maximum 56 mg/day.", calcNote: "Fixed titration." },
   adj: { hepatic: "Reduce dose or lengthen interval in hepatic impairment [FDA].", pregnancy: "Teratogenic in animals [FDA].", other: "Off-label use in people without epilepsy caused new seizures and status epilepticus [FDA]." },
   tox: { human: "Up to 800 mg: somnolence, confusion, agitation, myoclonus, status epilepticus, coma [FDA].", animal: LD, manage: "Supportive; seizure control [FDA]." },
   contra: ["Hypersensitivity [FDA]."],
@@ -190,10 +190,10 @@ FDB_M("tiagabine", {
       formulations: [{ form: "tab", strength: 4, unit: "mg/tab" }, { form: "tab", strength: 2, unit: "mg/tab" }], rounding: "Whole tablets",
       flags: ["With food", "Raise by 4–8 mg/day weekly; total in 2–4 doses", "Max 56 mg/day adults, 32 mg/day ages 12–18", "Not on inducers: lower doses, slower"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Tiagabine hydrochloride tablets — Novadoz (ANDA214816), label effective 2021-03-01", CU_DM("7c034fe0-cdac-49e1-8e39-592846ea3bec")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Tiagabine hydrochloride tablets — Novadoz (ANDA214816), label effective 2021-03-01", CU_DM("7c034fe0-cdac-49e1-8e39-592846ea3bec")], NEML_SRC],
   dose: { tagline: "Add-on for partial seizures (12 y +) — start 4 mg daily, build slowly; never used off-label.",
     adult: [{ ind: "Partial seizures", text: "4 mg daily → max 56 mg/day in 2–4 doses.", calc: ["start"] }],
-    child: [{ ind: "12–18 years", text: "4 mg daily → max 32 mg/day.", calc: ["start"] }] }
+    child: [{ ind: "12–18 years", text: "4 mg daily → max 32 mg/day.", calc: ["start"] }, { ind: "2–11 years (Harriet Lane, limited data)", text: "Start 0.25 mg/kg/day in 3 doses; step up every 4 weeks (Harriet Lane)." }] }
 });
 
 

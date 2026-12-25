@@ -420,7 +420,7 @@ FDB_M("metolazone", {
   pk: ["Diuresis starts within 1 hour and lasts 24 hours or more [FDA]."],
   ind: { adult: ["Oedema of heart failure or kidney disease, including nephrotic syndrome and reduced kidney function [FDA].", "Hypertension [FDA]."], paed: ["Not established [FDA]."] },
   adult: [["Oedema (heart failure or kidney disease)", "5–20 mg once daily [FDA]."], ["Hypertension", "2.5–5 mg once daily [FDA]."], ["With a loop diuretic", "Profound diuresis and electrolyte loss — start low and monitor closely [FDA] [UNVERIFIED-KNOWLEDGE]."]],
-  paed: { tiers: ["Not established; limited experience [FDA]."], transition: "—", calcNote: "Fixed range." },
+  paed: { tiers: ["Oedema: 0.2–0.4 mg/kg/day in 1–2 doses (Harriet Lane)"], transition: "—", calcNote: "Fixed range." },
   adj: { renal: "Effective in reduced kidney function; contraindicated in anuria [FDA].", hepatic: "Contraindicated in hepatic coma or precoma [FDA].", pregnancy: NEP, other: "Hypokalaemia raises digoxin toxicity [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Orthostatic hypotension, dizziness, drowsiness, syncope, electrolyte disturbance [FDA].", animal: LD, manage: "Fluids and electrolyte replacement [FDA] [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Anuria [FDA].", "Hepatic coma or precoma [FDA].", "Hypersensitivity to metolazone [FDA]."],
@@ -428,11 +428,11 @@ FDB_M("metolazone", {
   monitor: ["Potassium, sodium, creatinine, weight — closely when combined with a loop diuretic [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,
   calc: [],
-  sources: [["FDA", "Metolazone tablets — FDA label (DailyMed)", M2_DM("1e566c10-4498-4f79-8874-4cc8c4216213")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Metolazone tablets — FDA label (DailyMed)", M2_DM("1e566c10-4498-4f79-8874-4cc8c4216213")], NEML_SRC],
   dose: { tagline: "Thiazide-like diuretic that works at low GFR — powerful with loop diuretics.",
     cautionTitle: "Do not interchange metolazone products", caution: "Mykrox (0.5 mg, rapid) and other metolazone tablets are not bioequivalent — do not swap mg for mg.",
     adult: [{ ind: "Oedema", text: "5–20 mg once daily." }, { ind: "Hypertension", text: "2.5–5 mg once daily." }],
-    child: [{ ind: "Children", text: "Not established." }] }
+    child: [{ ind: "Oedema", text: "0.2–0.4 mg/kg/day in 1–2 doses (Harriet Lane)." }] }
 });
 
 FDB_M("metreleptin", {

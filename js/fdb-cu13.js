@@ -113,7 +113,7 @@ FDB_M("triamterene", {
   pk: ["Onset 2–4 h; effect lasts 7–9 h [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Oedema of heart failure, cirrhosis, nephrotic syndrome; steroid-induced, idiopathic oedema; oedema from secondary hyperaldosteronism [FDA]."], paed: ["Not established [FDA]."] },
   adult: [["Oedema", "100 mg twice daily after meals; lower when combined with other diuretics; max 300 mg/day [FDA]."], ["Potassium", "Stop all potassium supplements when starting [FDA]."]],
-  paed: { tiers: ["Not established [FDA]."], transition: "Adults.", calcNote: "Fixed dose." },
+  paed: { tiers: ["Hypertension: 1–2 mg/kg/day in 2 doses; up to 3–4 mg/kg/day, maximum 300 mg/day (Harriet Lane)"], transition: "Adults.", calcNote: "Fixed dose." },
   adj: { renal: "Contraindicated in anuria and severe or progressive kidney disease [FDA].", hepatic: "Contraindicated in severe hepatic disease [FDA]." },
   tox: { human: "Electrolyte imbalance, especially hyperkalaemia; nausea, vomiting, weakness, hypotension [FDA].", animal: LD, manage: "Treat hyperkalaemia; supportive [FDA]." },
   contra: ["Anuria; severe or progressive kidney disease; severe hepatic disease [FDA].", "Pre-existing hyperkalaemia; other potassium-sparing drugs or potassium supplements [FDA]."],
@@ -126,12 +126,12 @@ FDB_M("triamterene", {
       formulations: [{ form: "cap", strength: 100, unit: "mg/cap" }, { form: "cap", strength: 50, unit: "mg/cap" }], rounding: "Whole capsules",
       renal_note: "Contraindicated in anuria and severe or progressive kidney disease.", flags: ["After meals", "Lower dose with other diuretics", "Stop potassium supplements", "Max 300 mg/day"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Triamterene capsules — Prasco (NDA013174), label effective 2023-07-03", CU_DM("a09c2212-1dd5-4fbe-ad09-2a57aeabcaea")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Triamterene capsules — Prasco (NDA013174), label effective 2023-07-03", CU_DM("a09c2212-1dd5-4fbe-ad09-2a57aeabcaea")], NEML_SRC],
   dose: { tagline: "Potassium-sparing diuretic — 100 mg twice daily (max 300 mg); check potassium often.",
     boxedTitle: "Hyperkalaemia",
     boxed: "Abnormal elevation of serum potassium levels (greater than or equal to 5.5 mEq/liter) can occur with all potassium-sparing agents, including triamterene capsules. Hyperkalemia is more likely to occur in patients with renal impairment and diabetes (even without evidence of renal impairment), and in the elderly or severely ill. Since uncorrected hyperkalemia may be fatal, serum potassium levels must be monitored at frequent intervals especially in patients receiving triamterene capsules, when dosages are changed or with any illness that may influence renal function. [FDA].",
     adult: [{ ind: "Oedema", text: "100 mg twice daily; max 300 mg/day.", calc: ["adult"] }],
-    child: [{ ind: "—", text: "Not established." }] }
+    child: [{ ind: "Hypertension", text: "1–2 mg/kg/day in 2 doses; max 3–4 mg/kg/day (300 mg) (Harriet Lane)." }] }
 });
 
 FDB_M("procainamide", {

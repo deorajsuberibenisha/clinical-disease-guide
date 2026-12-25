@@ -164,7 +164,7 @@ FDB_M("ofloxacin", {
     { drug: "ofloxacin", indication_id: "po400", label: "Pneumonia / skin / PID — 400 mg every 12 hours", route: "PO", population: ADULT, basis: "fixed", dose: { value: 400, unit: "mg", per: "dose" }, interval_h: 12, divided_doses: null, caps: {}, weight_basis: "actual", formulations: [{ form: "tablet", strength: 400, unit: "mg", whole: true }], rounding: "1 tablet", renal: [{ crcl_min: 20, crcl_max: 49.999, action: "extend_interval", factor: 24 }, { crcl_min: 0, crcl_max: 19.999, action: "reduce_dose", factor: 0.5, interval_h: 24 }], flags: ["First dose is the normal dose even in kidney impairment", "Separate from antacids/iron by 2 h"], sources: ["FDA"] },
     { drug: "ofloxacin", indication_id: "po200", label: "Cystitis / complicated UTI — 200 mg every 12 hours", route: "PO", population: ADULT, basis: "fixed", dose: { value: 200, unit: "mg", per: "dose" }, interval_h: 12, divided_doses: null, caps: {}, weight_basis: "actual", formulations: [{ form: "tablet", strength: 200, unit: "mg", whole: true }], rounding: "1 tablet", renal: [{ crcl_min: 20, crcl_max: 49.999, action: "extend_interval", factor: 24 }, { crcl_min: 0, crcl_max: 19.999, action: "reduce_dose", factor: 0.5, interval_h: 24 }], flags: ["3–10 days by type"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Ofloxacin tablets — FDA label (DailyMed)", O1_DM("93ed9f70-b44f-496b-bdfc-c1bd5f1c260b")], ["FDA", "Ofloxacin otic solution 0.3% — FDA label (DailyMed)", O1_DM("42366170-e536-46a1-9735-d76e5820a9de")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Ofloxacin tablets — FDA label (DailyMed)", O1_DM("93ed9f70-b44f-496b-bdfc-c1bd5f1c260b")], ["FDA", "Ofloxacin otic solution 0.3% — FDA label (DailyMed)", O1_DM("42366170-e536-46a1-9735-d76e5820a9de")], NEML_SRC],
   dose: { tagline: "Fluoroquinolone — 200–400 mg every 12 h orally; ear drops once daily for otitis externa.",
     boxedTitle: "Serious adverse reactions including tendinitis, tendon rupture, peripheral neuropathy, CNS effects and exacerbation of myasthenia gravis",
     boxed: "Fluoroquinolones, including ofloxacin, have been associated with disabling and potentially irreversible serious adverse reactions that have occurred together, including: • Tendinitis and tendon rupture • Peripheral neuropathy • Central nervous system effects. Discontinue ofloxacin immediately and avoid the use of fluoroquinolones, including ofloxacin, in patients who experience any of these serious adverse reactions. • Fluoroquinolones, including ofloxacin, may exacerbate muscle weakness in persons with myasthenia gravis. Avoid ofloxacin in patients with a known history of myasthenia gravis. •Because fluoroquinolones, including ofloxacin, have been associated with serious adverse reactions, reserve ofloxacin for use in patients who have no alternative treatment options for the following indications: o Acute exacerbation of chronic bronchitis o Uncomplicated cystitis [FDA].",
@@ -308,7 +308,7 @@ FDB_M("olopatadine", {
   pk: [NEP],
   ind: { adult: ["Itchy eyes from allergens (pollen, grass, animal dander) [FDA].", "Nasal spray: seasonal allergic rhinitis [UNVERIFIED-KNOWLEDGE]."], paed: ["Eye drops (once-daily product): 2 years and over [FDA]."] },
   adult: [["Eye drops (0.2% once-daily)", "1 drop in the affected eye(s) once daily; no more than once a day [FDA]."], ["Other drops", "Wait at least 5 minutes between products [FDA]."]],
-  paed: { tiers: ["2 years and over: 1 drop once daily [FDA].", "Under 2 years: ask a doctor [FDA]."], transition: "Same.", calcNote: "Eye drops — no calculator." },
+  paed: { tiers: ["2 years and over: 1 drop once daily [FDA].", "Under 2 years: ask a doctor [FDA].", "0.1% drops from 2 years: 1 drop twice daily, 6–8 h apart (0.2% and 0.7%: once daily) (Harriet Lane)"], transition: "Same.", calcNote: "Eye drops — no calculator." },
   adj: { renal: NEP, hepatic: NEP, pregnancy: NEP, other: "Remove soft contact lenses; reinsert after 10 minutes [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: NEP, animal: LD, manage: "Rinse eye [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity [UNVERIFIED-KNOWLEDGE]."],
@@ -316,10 +316,10 @@ FDB_M("olopatadine", {
   monitor: [NEP],
   local: notBT,
   calc: [],
-  sources: [["FDA", "Pataday Once Daily Relief (olopatadine 0.2%) — FDA OTC label (DailyMed)", O1_DM("1c7d2342-ba1c-4244-9814-d92a05725d4e")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Pataday Once Daily Relief (olopatadine 0.2%) — FDA OTC label (DailyMed)", O1_DM("1c7d2342-ba1c-4244-9814-d92a05725d4e")], NEML_SRC],
   dose: { tagline: "Antihistamine eye drop for allergic itch — 1 drop once daily from 2 years.",
     adult: [{ ind: "Allergic eye itch", text: "1 drop once daily." }],
-    child: [{ ind: "2 years and over", text: "1 drop once daily." }] }
+    child: [{ ind: "2 years and over", text: "1 drop once daily." }, { ind: "0.1% drops", text: "1 drop twice daily, 6–8 h apart (Harriet Lane)." }] }
 });
 
 FDB_M("olsalazine", {

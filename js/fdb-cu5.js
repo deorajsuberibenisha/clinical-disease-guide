@@ -18,7 +18,7 @@ FDB_M("trazodone", {
   pk: ["CYP3A4 substrate — strong inhibitors raise levels; take after food [FDA]."],
   ind: { adult: ["Major depressive disorder [FDA].", "Low-dose use for insomnia is off-label [UNVERIFIED-KNOWLEDGE]."], paed: ["Not approved in children [FDA]."] },
   adult: [["Depression", "150 mg/day in divided doses after food; increase by 50 mg/day every 3–4 days; outpatients max 400 mg/day, inpatients max 600 mg/day [FDA]."], ["Stopping", "Reduce gradually [FDA]."]],
-  paed: { tiers: ["Not approved [FDA]."], transition: "Adults.", calcNote: "Starting dose." },
+  paed: { tiers: ["Not approved [FDA].", "Sleep problems with a psychiatric condition (limited data, specialist): 18 months to under 3 years start 1–2 mg/kg at bedtime (max 25 mg), up to 100 mg/day; 3–5 years start 1–2 mg/kg (max 50 mg), up to 150 mg/day; over 5 years 25–50 mg, up to 200 mg/day; increase by 12.5–25 mg every 2 weeks (Harriet Lane)"], transition: "Adults.", calcNote: "Starting dose." },
   adj: { hepatic: "Not specified in label [NEP].", other: "QT prolongation — avoid with other QT-prolonging drugs or known long QT [FDA]. Priapism — seek care if an erection lasts over 4 hours [FDA]. Serotonin syndrome with other serotonergic drugs [FDA]." },
   tox: { human: "Drowsiness, vomiting; priapism, respiratory arrest, seizures and ECG changes reported; fatal with other CNS depressants [FDA].", animal: LD, manage: "Supportive; ECG monitoring; no antidote [FDA]." },
   contra: ["MAOIs now or within 14 days, including linezolid or IV methylene blue [FDA]."],
@@ -30,9 +30,9 @@ FDB_M("trazodone", {
       basis: "fixed", dose: { value: 150, unit: "mg", per: "day" }, interval_h: 8, divided_doses: 3, caps: { max_daily: 400, unit: "mg" }, weight_basis: "NEP",
       formulations: [{ form: "tab", strength: 50, unit: "mg/tab" }], rounding: "Whole or half tablets", flags: ["After food", "Increase by 50 mg/day every 3–4 days; outpatient max 400 mg/day"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Trazodone hydrochloride tablets — label effective 2026-07-14 (repackager listing)", CU_DM("007f38e0-653b-43e4-a1c1-b59997b2762a")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Trazodone hydrochloride tablets — label effective 2026-07-14 (repackager listing)", CU_DM("007f38e0-653b-43e4-a1c1-b59997b2762a")], NEML_SRC],
   dose: { tagline: "Sedating antidepressant; watch for priapism, QT and serotonin syndrome.", boxedTitle: "Suicidal thoughts and behaviors", boxed: "Antidepressants increased the risk of suicidal thoughts and behaviors in pediatric and young adult patients in short-term studies. Closely monitor all antidepressant-treated patients for clinical worsening, and for emergence of suicidal thoughts and behaviors. Trazodone is not approved for use in pediatric patients [FDA].",
-    adult: [{ ind: "Depression", text: "150 mg/day divided, up to 400 mg/day.", calc: ["mdd"] }], child: [{ ind: "—", text: "Not approved." }] }
+    adult: [{ ind: "Depression", text: "150 mg/day divided, up to 400 mg/day.", calc: ["mdd"] }], child: [{ ind: "—", text: "Not approved." }, { ind: "Insomnia (specialist, limited data)", text: "Start 1–2 mg/kg at bedtime (over 5 years 25–50 mg); max 100–200 mg/day by age (Harriet Lane)." }] }
 });
 
 FDB_M("topiramate", {
@@ -65,7 +65,7 @@ FDB_M("topiramate", {
       basis: "band", bands: [{ min_weight_kg: 0, max_weight_kg: 12, text: "150–250 mg/day in two doses", daily: 250 }, { min_weight_kg: 12, max_weight_kg: 23, text: "200–300 mg/day in two doses", daily: 300 }, { min_weight_kg: 23, max_weight_kg: 32, text: "200–350 mg/day in two doses", daily: 350 }, { min_weight_kg: 32, max_weight_kg: 38.001, text: "250–350 mg/day in two doses", daily: 350 }, { min_weight_kg: 38.001, max_weight_kg: null, text: "250–400 mg/day in two doses", daily: 400 }],
       weight_basis: "Actual body weight", rounding: "Sprinkle capsules or tablets", flags: ["Start 25 mg nightly; increase by 25–50 mg/day each week over 5–7 weeks", "Label table: up to 11, 12–22, 23–31, 32–38, over 38 kg"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Topiramate tablets — label effective 2026-06-08 (repackager listing)", CU_DM("021005ab-6a00-40d8-9aee-20c91613b4d5")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Topiramate tablets — label effective 2026-06-08 (repackager listing)", CU_DM("021005ab-6a00-40d8-9aee-20c91613b4d5")], NEML_SRC],
   dose: { tagline: "Slow-titration antiepileptic and migraine preventer; halve if CrCl < 70.", adult: [{ ind: "Epilepsy", text: "Titrate from 25 mg twice daily to 200 mg twice daily.", calc: ["mono"] }, { ind: "Migraine prevention", text: "Titrate to 50 mg twice daily.", calc: ["migraine"] }], child: [{ ind: "Epilepsy 2–9 y", text: "Weight-based maintenance 150–400 mg/day.", calc: ["child"] }] }
 });
 

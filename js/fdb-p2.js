@@ -498,7 +498,7 @@ FDB_M("pentobarbital", {
   monitor: ["Airway, breathing, blood pressure throughout IV use [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,
   calc: [],
-  sources: [["FDA", "Pentobarbital sodium injection — FDA label (DailyMed)", P2_DM("e9f4b344-b092-4eec-b49d-d8cfe8ebc05d")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Pentobarbital sodium injection — FDA label (DailyMed)", P2_DM("e9f4b344-b092-4eec-b49d-d8cfe8ebc05d")], NEML_SRC],
   dose: { tagline: "Short-acting barbiturate for sedation and refractory seizures — slow IV titration with airway support.",
     cautionTitle: "Use with care",
     caution: "Inject slowly (no faster than 50 mg/min) with airway support ready — respiratory depression and hypotension. Avoid extravasation and intra-arterial injection [FDA].",

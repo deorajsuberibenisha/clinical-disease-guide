@@ -293,7 +293,7 @@ FDB_M("zolmitriptan", {
   monitor: ["Cardiovascular assessment in at-risk patients [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,
   calc: [C("zolmitriptan", "nasal", "Acute migraine — 2.5 mg nasal (max 5 mg per dose, 10 mg/day)", "Nasal", pop(144, null, null, null), "fixed", 2.5, null, { caps: { max_single: 5, max_daily: 10, unit: "mg" }, rounding: "One spray", flags: ["May repeat after 2 hours", "Maximum 10 mg in 24 hours"] })],
-  sources: [["FDA", "Zolmitriptan nasal spray — FDA label (DailyMed)", X2_DM("05a40502-149d-41bd-966e-771e937a955b")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Zolmitriptan nasal spray — FDA label (DailyMed)", X2_DM("05a40502-149d-41bd-966e-771e937a955b")], NEML_SRC],
   dose: { tagline: "Triptan nasal spray for acute migraine.",
     adult: [{ ind: "Acute migraine", text: "2.5 mg; up to 5 mg per dose; 10 mg/day max.", calc: ["nasal"] }],
     child: [{ ind: "12 years+", text: "Adult dosing.", calc: ["nasal"] }] }

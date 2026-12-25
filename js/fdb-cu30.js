@@ -123,7 +123,7 @@ FDB_M("dolasetron", {
       basis: "mg_per_kg", dose: { value: 1.8, unit: "mg", per: "dose" }, interval_h: null, caps: { max_single: 100, unit: "mg" }, weight_basis: "actual",
       formulations: [{ form: "tablet", strength: 50, unit: "mg" }], rounding: "Nearest 25 mg or oral solution from injection", flags: ["Within 1 h before chemotherapy", "Max 100 mg"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "ANZEMET (dolasetron mesylate) tablets — Validus, label effective 2023-12-12", CU_DM("201b0eb8-4a1e-4e22-ab4b-addb642710d6")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "ANZEMET (dolasetron mesylate) tablets — Validus, label effective 2023-12-12", CU_DM("201b0eb8-4a1e-4e22-ab4b-addb642710d6")], NEML_SRC],
   dose: { tagline: "5-HT3 antiemetic before chemotherapy — 100 mg orally (child 1.8 mg/kg, max 100 mg); watch QT.",
     adult: [{ ind: "Chemotherapy", text: "100 mg PO 1 h before.", calc: ["adult"] }],
     child: [{ ind: "2–16 y", text: "1.8 mg/kg PO, max 100 mg.", calc: ["child"] }] }

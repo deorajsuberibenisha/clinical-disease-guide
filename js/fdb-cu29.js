@@ -19,7 +19,7 @@ FDB_M("treprostinil", {
   pk: ["Terminal half-life about 4 h (SC) [FDA].", "Not removed by dialysis; no kidney adjustment [FDA]."],
   ind: { adult: ["Pulmonary arterial hypertension (WHO group 1, NYHA II–IV) to reduce exercise symptoms [FDA].", "To reduce deterioration when switching from epoprostenol [UNVERIFIED-KNOWLEDGE]."], paed: ["Not established [FDA]."] },
   adult: [["PAH, new to prostacyclin", "Continuous SC infusion (preferred) or IV: start 1.25 ng/kg/min; increase by 1.25 ng/kg/min weekly for 4 weeks, then by 2.5 ng/kg/min weekly [FDA]."], ["Not tolerated at start", "Reduce to 0.625 ng/kg/min [FDA]."], ["Mild–moderate liver impairment", "Start 0.625 ng/kg/min [FDA]."], ["From epoprostenol", "Increase treprostinil while lowering epoprostenol, with close observation [FDA]."], ["Stopping", "Avoid abrupt cessation or large sudden cuts [FDA]."]],
-  paed: { tiers: ["Not established [FDA]."], transition: "Adults.", calcNote: "Continuous infusion in ng/kg/min — pump settings by specialist team." },
+  paed: { tiers: ["Pulmonary hypertension (limited data, specialist): IV/SC start 2 nanograms/kg/min with careful increases; inhaled 1–9 breaths every 6 h (Harriet Lane)"], transition: "Adults.", calcNote: "Continuous infusion in ng/kg/min — pump settings by specialist team." },
   adj: { renal: "No adjustment [FDA].", hepatic: "Mild–moderate: start 0.625 ng/kg/min; severe: not studied [FDA].", other: "IV route via central line carries bloodstream infection risk [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Flushing, headache, hypotension, nausea, vomiting, diarrhoea — usually settle with dose reduction [FDA].", animal: LD, manage: "Reduce or hold infusion; supportive [FDA]." },
   contra: ["None [FDA]."],
@@ -27,10 +27,10 @@ FDB_M("treprostinil", {
   monitor: ["Symptoms, exercise capacity, BP, infusion site, pump function [UNVERIFIED-KNOWLEDGE]."],
   local: notBT("Specialist PAH centre only; sildenafil is the usual PAH option."),
   calc: [],
-  sources: [["FDA", "Treprostinil injection — label effective 2026-11-24 (generic of Remodulin)", CU_DM("4a684b13-669d-4721-8ed4-30cc7762b0b8")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Treprostinil injection — label effective 2026-11-24 (generic of Remodulin)", CU_DM("4a684b13-669d-4721-8ed4-30cc7762b0b8")], NEML_SRC],
   dose: { tagline: "Continuous SC/IV prostacyclin for PAH — start 1.25 ng/kg/min, raise weekly; never stop suddenly.",
     adult: [{ ind: "PAH", text: "Start 1.25 ng/kg/min SC/IV; +1.25 weekly × 4, then +2.5 weekly." }],
-    child: [{ ind: "—", text: "Not established." }] }
+    child: [{ ind: "Pulmonary hypertension (specialist)", text: "IV/SC start 2 nanograms/kg/min; inhaled 1–9 breaths every 6 h (Harriet Lane)." }] }
 });
 
 FDB_M("vorapaxar", {

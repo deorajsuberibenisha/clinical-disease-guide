@@ -470,7 +470,7 @@ FDB_M("rifabutin", {
   pk: ["Weaker CYP3A inducer than rifampicin — used with some HIV protease inhibitors [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Prevention of disseminated MAC in advanced HIV [FDA].", "TB treatment in place of rifampicin when interactions prevent rifampicin (guideline use) [UNVERIFIED-KNOWLEDGE]."], paed: ["Not established [FDA]."] },
   adult: [["MAC prophylaxis", "300 mg once daily; 150 mg twice daily with food if GI upset [FDA]."], ["Severe kidney impairment (CrCl under 30)", "Consider halving the dose if toxicity is suspected [FDA]."], ["With HIV protease inhibitors", "Usually 150 mg daily (guideline dosing) [UNVERIFIED-KNOWLEDGE]."]],
-  paed: { tiers: ["Not established [FDA]."], transition: "Adults.", calcNote: "Fixed dose." },
+  paed: { tiers: ["MAC prevention in HIV: over 5 years 300 mg once daily (or 150 mg twice daily if stomach upset) (Harriet Lane)", "MAC treatment (with ethambutol and a macrolide): 5 mg/kg once daily, maximum 300 mg/day (Harriet Lane)"], transition: "Adults.", calcNote: "Fixed dose." },
   adj: { renal: "CrCl under 30: consider 50% reduction if toxicity [FDA].", hepatic: "Caution [FDA] [UNVERIFIED-KNOWLEDGE].", pregnancy: NEP, other: "Colours urine, sweat and tears orange; stains contact lenses [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: NEP, animal: LD, manage: "Supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity to rifabutin or other rifamycins [FDA]."],
@@ -478,10 +478,10 @@ FDB_M("rifabutin", {
   monitor: ["Blood counts; eye symptoms; exclude active TB before MAC prophylaxis [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: notBT,
   calc: [C("rifabutin", "mac", "MAC prophylaxis — 300 mg once daily", "PO", ADULT, "fixed", 300, 24, { formulations: [{ form: "capsule", strength: 150, unit: "mg", whole: true }], rounding: "2 capsules", renal: [{ crcl_min: 0, crcl_max: 29.999, action: "reduce_dose", factor: 0.5, interval_h: 24 }], flags: ["Or 150 mg twice daily with food", "Exclude active TB first"] })],
-  sources: [["FDA", "Rifabutin capsules — FDA label (DailyMed)", R2_DM("25a60937-cbbe-4a50-994f-2ce15203f589")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Rifabutin capsules — FDA label (DailyMed)", R2_DM("25a60937-cbbe-4a50-994f-2ce15203f589")], NEML_SRC],
   dose: { tagline: "Rifamycin for MAC prophylaxis (and TB when rifampicin interacts) — 300 mg daily.",
     adult: [{ ind: "MAC prophylaxis", text: "300 mg once daily (or 150 mg twice daily).", calc: ["mac"] }],
-    child: [{ ind: "Children", text: "Not established." }] }
+    child: [{ ind: "MAC prevention, over 5 years", text: "300 mg once daily (Harriet Lane)." }, { ind: "MAC treatment (combination)", text: "5 mg/kg once daily; max 300 mg (Harriet Lane)." }] }
 });
 
 FDB_M("rifaximin", {
@@ -573,7 +573,7 @@ FDB_M("rimantadine", {
     C("rimantadine", "adult", "Influenza A, 10 years+ — 100 mg twice daily", "PO", pop(120, null, null, null), "fixed", 100, 12, { formulations: [{ form: "tablet", strength: 100, unit: "mg", whole: true }], rounding: "1 tablet", renal: [{ crcl_min: 0, crcl_max: 29.999, action: "reduce_dose", set_value: 100, interval_h: 24 }], flags: ["Check local resistance; oseltamivir usually preferred"] }),
     C("rimantadine", "child", "Influenza A prophylaxis, 1–9 years — 5 mg/kg once daily (max 150 mg)", "PO", pop(12, 120, null, null), "mg_per_kg", 5, 24, { caps: { max_single: 150, unit: "mg" }, formulations: [{ form: "tablet", strength: 100, unit: "mg" }], rounding: "compounded suspension", flags: ["Adamantane resistance common"] })
   ],
-  sources: [["FDA", "Rimantadine hydrochloride tablets — FDA label (DailyMed)", R2_DM("49f7d69a-820b-4c75-a31d-b2104c019c12")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Rimantadine hydrochloride tablets — FDA label (DailyMed)", R2_DM("49f7d69a-820b-4c75-a31d-b2104c019c12")], NEML_SRC],
   dose: { tagline: "Adamantane for influenza A — 100 mg twice daily; widespread resistance, oseltamivir usually preferred.",
     cautionTitle: "Use with care",
     caution: "Most current influenza A viruses are resistant to adamantanes — check local guidance; oseltamivir is usually preferred. Not active against influenza B [UNVERIFIED-KNOWLEDGE].",

@@ -100,7 +100,7 @@ FDB_M("lansoprazole", {
   pk: ["Take before a meal [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Duodenal and gastric ulcer; H. pylori eradication; NSAID ulcer healing and prevention; GERD and erosive oesophagitis; Zollinger-Ellison [FDA]."], paed: ["GERD and erosive oesophagitis from 1 year [FDA]."] },
   adult: [["Duodenal ulcer", "15 mg once daily for 4 weeks [FDA]."], ["Gastric ulcer; NSAID ulcer healing", "30 mg once daily for up to 8 weeks [FDA]."], ["GERD", "15 mg once daily up to 8 weeks; erosive oesophagitis 30 mg once daily up to 8 weeks [FDA]."], ["H. pylori triple therapy", "30 mg twice daily with amoxicillin 1 g and clarithromycin 500 mg twice daily for 10–14 days [FDA]."]],
-  paed: { tiers: ["1–11 years, GERD/erosive oesophagitis: ≤ 30 kg 15 mg once daily; > 30 kg 30 mg once daily, up to 12 weeks [FDA].", "12–17 years: adult GERD doses [FDA]."], transition: "Adult doses from 12 years.", calcNote: "Weight band in children." },
+  paed: { tiers: ["1–11 years, GERD/erosive oesophagitis: ≤ 30 kg 15 mg once daily; > 30 kg 30 mg once daily, up to 12 weeks [FDA].", "12–17 years: adult GERD doses [FDA].", "Infant 3 months and over (limited data): 15 mg/day in 1–2 doses; newborn 0.5–1.5 mg/kg/day (Harriet Lane)"], transition: "Adult doses from 12 years.", calcNote: "Weight band in children." },
   adj: { renal: "No adjustment [UNVERIFIED-KNOWLEDGE].", hepatic: "Severe impairment: lower dose [FDA].", other: "Long-term: low magnesium, B12, fractures [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "No specific toxicity [UNVERIFIED-KNOWLEDGE].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Supportive." },
   contra: ["Hypersensitivity to any component [FDA]."],
@@ -112,8 +112,8 @@ FDB_M("lansoprazole", {
       basis: "band", bands: [{ min_weight_kg: 0, max_weight_kg: 30.001, text: "15 mg once daily (up to 12 weeks)", daily: 15 }, { min_weight_kg: 30.001, max_weight_kg: null, text: "30 mg once daily (up to 12 weeks)", daily: 30 }],
       dose: { value: 0, unit: "mg", per: "dose" }, interval_h: 24, caps: {}, weight_basis: "actual", formulations: [{ form: "cap", strength: 15, unit: "mg/cap" }], renal: [], flags: [], sources: ["FDA"] }
   ],
-  sources: [["FDA", "PREVACID (lansoprazole) — Takeda, label effective 2025-07-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=71ba78cb-7e46-43eb-9425-fa130f537f84"], NEML_SRC],
-  dose: { tagline: "Proton-pump inhibitor for ulcers, reflux and H. pylori.", adult: [{ ind: "Reflux / ulcer", text: "15–30 mg once daily; H. pylori 30 mg twice daily." }], child: [{ ind: "GERD, 1–11 years", text: "≤ 30 kg 15 mg; > 30 kg 30 mg once daily.", calc: ["child"] }] }
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "PREVACID (lansoprazole) — Takeda, label effective 2025-07-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=71ba78cb-7e46-43eb-9425-fa130f537f84"], NEML_SRC],
+  dose: { tagline: "Proton-pump inhibitor for ulcers, reflux and H. pylori.", adult: [{ ind: "Reflux / ulcer", text: "15–30 mg once daily; H. pylori 30 mg twice daily." }], child: [{ ind: "GERD, 1–11 years", text: "≤ 30 kg 15 mg; > 30 kg 30 mg once daily.", calc: ["child"] }, { ind: "Infants (Harriet Lane)", text: "3 months+ 15 mg/day in 1–2 doses; newborn 0.5–1.5 mg/kg/day (Harriet Lane)." }] }
 });
 
 FDB_M("lanthanum-carbonate", {

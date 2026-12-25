@@ -142,7 +142,7 @@ FDB_M("nicardipine", {
   pk: ["Hepatic metabolism; onset within minutes [FDA] [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Short-term treatment of hypertension when oral therapy is not feasible [FDA]."], paed: ["Not established by label; used in paediatric hypertensive emergencies [UNVERIFIED-KNOWLEDGE]."] },
   adult: [["Not on oral nicardipine", "Start 5 mg/h; increase by 2.5 mg/h every 5–15 minutes to a maximum of 15 mg/h [FDA]."], ["Rates", "0.1 mg/mL: 5 mg/h = 50 mL/h; 0.2 mg/mL: 5 mg/h = 25 mL/h [FDA]."], ["Replacing oral", "20 mg every 8 h ≈ 0.5 mg/h; 30 mg ≈ 1.2 mg/h; 40 mg ≈ 2.2 mg/h [FDA]."], ["Hypotension or tachycardia", "Stop; restart at 3–5 mg/h when stable [FDA]."]],
-  paed: { tiers: ["Not established by label [FDA].", "Practice: 0.5–3 microgram/kg/min [UNVERIFIED-KNOWLEDGE]."], transition: "Adult rates.", calcNote: "Infusion in mg/h — not calculated here." },
+  paed: { tiers: ["Practice: 0.5–3 microgram/kg/min [UNVERIFIED-KNOWLEDGE].", "Severe hypertension, IV infusion: start 0.5–1 microgram/kg/min, increase every 15–30 min as needed to at most 4–5 micrograms/kg/min (Harriet Lane)"], transition: "Adult rates.", calcNote: "Infusion in mg/h — not calculated here." },
   adj: { renal: "Titrate carefully [FDA] [UNVERIFIED-KNOWLEDGE].", hepatic: "Consider lower doses; monitor closely [FDA].", pregnancy: NEP, other: "Change the peripheral site every 12 hours to reduce phlebitis [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Marked hypotension, bradycardia, drowsiness, confusion [FDA] [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Stop infusion; fluids, vasopressors; IV calcium [FDA] [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Advanced aortic stenosis [FDA]."],
@@ -150,12 +150,12 @@ FDB_M("nicardipine", {
   monitor: ["Blood pressure and heart rate continuously during titration [FDA]."],
   local: notBT,
   calc: [],
-  sources: [["FDA", "Cardene IV (nicardipine) premixed injection — FDA label (DailyMed)", N8_DM("5499cfac-9147-4d5d-a8cb-f8d64f1481af")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Cardene IV (nicardipine) premixed injection — FDA label (DailyMed)", N8_DM("5499cfac-9147-4d5d-a8cb-f8d64f1481af")], NEML_SRC],
   dose: { tagline: "IV calcium channel blocker for acute hypertension — 5 mg/h, up 2.5 mg/h every 5–15 min to 15 mg/h.",
     cautionTitle: "Use with care",
     caution: "Titrate with continuous blood-pressure monitoring; stop for hypotension or tachycardia. Contraindicated in advanced aortic stenosis [FDA].",
     adult: [{ ind: "Hypertension (IV)", text: "5 mg/h; +2.5 mg/h every 5–15 min; max 15 mg/h." }],
-    child: [{ ind: "Children", text: "Not established by label." }] }
+    child: [{ ind: "Severe hypertension (IV)", text: "Start 0.5–1 microgram/kg/min; up to 4–5 micrograms/kg/min (Harriet Lane)." }] }
 });
 
 FDB_M("nicotine", {

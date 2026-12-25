@@ -503,7 +503,7 @@ FDB_M("selenium-sulfide", {
   monitor: [NEP],
   local: notBT,
   calc: [],
-  sources: [["FDA", "Selenium sulfide lotion 2.5% — FDA label (DailyMed)", R3_DM("28b84e3c-ae44-40bb-93c4-2625e19f7e61")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Selenium sulfide lotion 2.5% — FDA label (DailyMed)", R3_DM("28b84e3c-ae44-40bb-93c4-2625e19f7e61")], NEML_SRC],
   dose: { tagline: "Topical for dandruff and tinea versicolor — twice weekly for 2 weeks, then as needed.",
     adult: [{ ind: "Dandruff / seborrhoeic dermatitis", text: "Twice weekly × 2 weeks, then weekly or less." }, { ind: "Tinea versicolor", text: "10 minutes daily for 7 days." }],
     child: [{ ind: "Children", text: "Not in infants." }] }

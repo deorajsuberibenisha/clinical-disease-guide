@@ -57,7 +57,7 @@ FDB_M("sucralfate", {
   pk: ["Minimal absorption; small amounts of aluminium are absorbed [FDA]."],
   ind: { adult: ["Short-term (up to 8 weeks) treatment of active duodenal ulcer [FDA]."], paed: ["Not established [FDA]."] },
   adult: [["Active duodenal ulcer", "1 g (10 mL) four times daily on an empty stomach for 4–8 weeks [FDA]."]],
-  paed: { tiers: ["Not established [FDA]."], transition: "Adults.", calcNote: "Fixed dose." },
+  paed: { tiers: ["Stomach or duodenal ulcer: 40–80 mg/kg/day in 4 doses; maximum 1 g per dose (Harriet Lane)", "Mouth sores: 5–10 mL of suspension swished 4 times daily (Harriet Lane)"], transition: "Adults.", calcNote: "Fixed dose." },
   adj: { renal: "Kidney failure and dialysis: aluminium accumulates (osteodystrophy, encephalopathy) — use with caution [FDA].", other: "Keep antacids 30 minutes apart; it binds and lowers absorption of other drugs (e.g. quinolones, digoxin, levothyroxine) — space them 2 hours [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Low risk in overdose [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive." },
   contra: ["Hypersensitivity to sucralfate or any excipient [FDA]."],
@@ -70,8 +70,8 @@ FDB_M("sucralfate", {
       formulations: [{ form: "suspension", strength: 100, unit: "mg/mL" }, { form: "tab", strength: 1000, unit: "mg/tab" }], rounding: "10 mL or 1 tablet",
       renal_note: "Kidney failure or dialysis: aluminium accumulates — use with caution [FDA]", flags: ["Empty stomach", "4–8 weeks"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "CARAFATE (sucralfate) oral suspension — Allergan, label effective 2023-06-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fb67b1c-b4c0-46f2-8a81-df1510e006aa"], NEML_SRC],
-  dose: { tagline: "Ulcer-coating medicine; 1 g four times a day.", adult: [{ ind: "Duodenal ulcer", text: "1 g four times daily for 4–8 weeks.", calc: ["du"] }], child: [{ ind: "—", text: "Not established." }] }
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "CARAFATE (sucralfate) oral suspension — Allergan, label effective 2023-06-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fb67b1c-b4c0-46f2-8a81-df1510e006aa"], NEML_SRC],
+  dose: { tagline: "Ulcer-coating medicine; 1 g four times a day.", adult: [{ ind: "Duodenal ulcer", text: "1 g four times daily for 4–8 weeks.", calc: ["du"] }], child: [{ ind: "Ulcer", text: "40–80 mg/kg/day in 4 doses; max 1 g per dose (Harriet Lane)." }] }
 });
 
 FDB_M("tinidazole", {
@@ -120,7 +120,7 @@ FDB_M("terbinafine", {
   pk: ["Concentrates in nail and skin; the nail looks better months after the course ends [FDA]."],
   ind: { adult: ["Onychomycosis of the toenail or fingernail due to dermatophytes, confirmed by KOH, culture or biopsy [FDA]."], paed: ["Not established for onychomycosis [FDA]."] },
   adult: [["Fingernail onychomycosis", "250 mg once daily for 6 weeks [FDA]."], ["Toenail onychomycosis", "250 mg once daily for 12 weeks [FDA]."]],
-  paed: { tiers: ["Not established [FDA]."], transition: "Adults.", calcNote: "Fixed dose." },
+  paed: { tiers: ["Tinea capitis: 4–6 mg/kg once daily (maximum 250 mg), or by weight: 10–20 kg 62.5 mg; 20–40 kg 125 mg; over 40 kg 250 mg (Harriet Lane)"], transition: "Adults.", calcNote: "Fixed dose." },
   adj: { renal: "CrCl 50 or less: not adequately studied [FDA].", hepatic: "Contraindicated in chronic or active liver disease [FDA].", other: "Check for liver disease before starting [FDA]." },
   tox: { human: "Overdose: nausea, vomiting, abdominal pain, dizziness, rash [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive." },
   contra: ["Chronic or active liver disease [FDA].", "Previous allergic reaction to oral terbinafine (anaphylaxis risk) [FDA]."],
@@ -133,8 +133,8 @@ FDB_M("terbinafine", {
       formulations: [{ form: "tab", strength: 250, unit: "mg/tab" }], rounding: "Whole tablets",
       renal_note: "CrCl 50 or less: not adequately studied [FDA]", flags: ["Fingernail 6 weeks; toenail 12 weeks", "Check liver first"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Terbinafine tablets USP 250 mg — Preferred Pharmaceuticals (ANDA078297), label effective 2026-09-30", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=085e0809-6b7f-447e-976e-8276c29daad6"], NEML_SRC],
-  dose: { tagline: "Oral antifungal for fungal nail infection; check the liver first.", adult: [{ ind: "Onychomycosis", text: "250 mg daily — 6 weeks (fingernail) or 12 weeks (toenail).", calc: ["nail"] }], child: [{ ind: "—", text: "Not established." }] }
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Terbinafine tablets USP 250 mg — Preferred Pharmaceuticals (ANDA078297), label effective 2026-09-30", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=085e0809-6b7f-447e-976e-8276c29daad6"], NEML_SRC],
+  dose: { tagline: "Oral antifungal for fungal nail infection; check the liver first.", adult: [{ ind: "Onychomycosis", text: "250 mg daily — 6 weeks (fingernail) or 12 weeks (toenail).", calc: ["nail"] }], child: [{ ind: "Tinea capitis", text: "4–6 mg/kg daily (max 250 mg): 10–20 kg 62.5 mg, 20–40 kg 125 mg, over 40 kg 250 mg (Harriet Lane)." }] }
 });
 
 FDB_M("tizanidine", {

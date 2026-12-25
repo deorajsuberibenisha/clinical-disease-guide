@@ -121,7 +121,7 @@ FDB_M("palivizumab", {
       formulations: [{ form: "vial", strength: 100, unit: "mg/mL" }], rounding: "Volume = dose ÷ 100 mg/mL",
       flags: ["Monthly through RSV season", "Extra dose after cardiopulmonary bypass", "Prevention only — not treatment"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "SYNAGIS (palivizumab) injection — Sobi, label effective 2026-01-21", CU_DM("3a0096c7-8139-44cd-bba4-520ab05c2cb2")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "SYNAGIS (palivizumab) injection — Sobi, label effective 2026-01-21", CU_DM("3a0096c7-8139-44cd-bba4-520ab05c2cb2")], NEML_SRC],
   dose: { tagline: "RSV-preventing antibody for high-risk infants — 15 mg/kg IM every month through the RSV season.",
     adult: [{ ind: "—", text: "Not indicated." }],
     child: [{ ind: "RSV prevention (high-risk ≤ 24 months)", text: "15 mg/kg IM monthly.", calc: ["child"] }] }

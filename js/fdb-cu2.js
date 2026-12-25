@@ -121,7 +121,7 @@ FDB_M("prochlorperazine", {
     ["Nausea and vomiting — IV", "2.5–10 mg by slow injection or infusion (not over 5 mg/min, no bolus); max 10 mg per dose, 40 mg/day [FDA]."],
     ["Schizophrenia", "5–10 mg three or four times daily; severe illness 100–150 mg/day [FDA]."]
   ],
-  paed: { tiers: ["Oral, by weight: 9–13 kg 2.5 mg once or twice daily (max 7.5 mg/day); 14–17 kg 2.5 mg 2–3 times daily (max 10 mg/day); 18–38 kg 2.5 mg three times or 5 mg twice daily (max 15 mg/day) [FDA].", "Under 2 years or 9 kg: do not use [FDA]."], transition: "Adult dosing above 38 kg.", calcNote: "Weight bands from the label (20–29, 30–39, 40–85 lb)." },
+  paed: { tiers: ["Oral, by weight: 9–13 kg 2.5 mg once or twice daily (max 7.5 mg/day); 14–17 kg 2.5 mg 2–3 times daily (max 10 mg/day); 18–38 kg 2.5 mg three times or 5 mg twice daily (max 15 mg/day) [FDA].", "Under 2 years or 9 kg: do not use [FDA].", "0.4 mg/kg/day in 3–4 doses as needed, maximum 10 mg per dose (Harriet Lane)"], transition: "Adult dosing above 38 kg.", calcNote: "Weight bands from the label (20–29, 30–39, 40–85 lb)." },
   adj: { renal: "No dose given [NEP].", hepatic: "Cholestatic jaundice reported — stop if liver tests become abnormal [FDA].", other: "Elderly: lower doses, watch for hypotension and movement reactions [FDA]. Children are prone to dystonia, especially when ill or dehydrated [FDA]." },
   tox: { human: "Extrapyramidal reactions, CNS depression, hypotension, seizures, arrhythmia [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Supportive; diphenhydramine or benztropine for dystonia [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity to phenothiazines [FDA].", "Coma or large amounts of CNS depressants [FDA].", "Paediatric surgery; children under 2 years or 9 kg [FDA]."],
@@ -139,11 +139,11 @@ FDB_M("prochlorperazine", {
       basis: "band", bands: [{ min_weight_kg: 9.07, max_weight_kg: 13.61, text: "2.5 mg once or twice a day (max 7.5 mg/day)", daily: 7.5 }, { min_weight_kg: 13.61, max_weight_kg: 18.14, text: "2.5 mg 2 or 3 times a day (max 10 mg/day)", daily: 10 }, { min_weight_kg: 18.14, max_weight_kg: 38.6, text: "2.5 mg 3 times a day or 5 mg twice a day (max 15 mg/day)", daily: 15 }],
       dose: { value: 0, unit: "mg", per: "dose" }, interval_h: null, caps: {}, weight_basis: "actual", formulations: [{ form: "tab", strength: 5, unit: "mg/tab" }], renal: [], flags: ["More than 1 day is seldom needed", "Children are prone to dystonia"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Prochlorperazine maleate tablets — Direct_Rx (ANDA040268), label effective 2025-01-22", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02069e43-5245-20dc-e063-6294a90a9dcd"],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Prochlorperazine maleate tablets — Direct_Rx (ANDA040268), label effective 2025-01-22", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02069e43-5245-20dc-e063-6294a90a9dcd"],
     ["FDA", "Prochlorperazine edisylate injection — Avet (ANDA204147), label effective 2024-12-06", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0338b221-db43-45c9-a829-d970fe6643ab"], NEML_SRC],
   dose: { tagline: "Phenothiazine antiemetic (tablet or IM); watch for dystonia.", boxedTitle: "Increased mortality in elderly patients with dementia-related psychosis", boxed: "Elderly patients with dementia-related psychosis treated with antipsychotic drugs are at an increased risk of death. Analyses of seventeen placebo-controlled trials (modal duration of 10 weeks), largely in patients taking atypical antipsychotic drugs, revealed a risk of death in drug-treated patients of between 1.6 to 1.7 times the risk of death in placebo-treated patients. Over the course of a typical 10-week controlled trial, the rate of death in drug-treated patients was about 4.5%, compared to a rate of about 2.6% in the placebo group. Although the causes of death were varied, most of the deaths appeared to be either cardiovascular (e.g., heart failure, sudden death) or infectious (e.g., pneumonia) in nature. Observational studies suggest that, similar to atypical antipsychotic drugs, treatment with conventional antipsychotic drugs may increase mortality. The extent to which the findings of increased mortality in observational studies may be attributed to the antipsychotic drug as opposed to some characteristic(s) of the patients is not clear. Prochlorperazine Edisylate Injection, USP is not approved for the treatment of patients with dementia-related psychosis. [FDA].",
     adult: [{ ind: "Nausea and vomiting — oral", text: "5–10 mg 3–4 times daily (max 40 mg/day).", calc: ["po"] }, { ind: "Nausea and vomiting — IM", text: "5–10 mg; repeat every 3–4 h (max 40 mg/day).", calc: ["im"] }],
-    child: [{ ind: "Severe vomiting, 2 years+ and ≥ 9 kg", text: "2.5–5 mg by weight band.", calc: ["child"] }] }
+    child: [{ ind: "Severe vomiting, 2 years+ and ≥ 9 kg", text: "2.5–5 mg by weight band.", calc: ["child"] }, { ind: "Weight-based (Harriet Lane)", text: "0.4 mg/kg/day in 3–4 doses; max 10 mg per dose (Harriet Lane)." }] }
 });
 
 FDB_M("mebeverine", {
@@ -178,7 +178,7 @@ FDB_M("bisacodyl", {
   pk: ["Tablets act in 6–12 hours [FDA]; suppositories in 15–60 minutes [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Occasional constipation [FDA]."], paed: ["12 years and older; younger children — ask a doctor [FDA]."] },
   adult: [["Constipation", "5–15 mg (1–3 tablets) once daily; swallow whole [FDA]."]],
-  paed: { tiers: ["12 years and older: adult dose [FDA].", "Under 12 years: on medical advice only [FDA]."], transition: "12 years: adult dose.", calcNote: "Fixed dose." },
+  paed: { tiers: ["12 years and older: adult dose [FDA].", "Under 12 years: on medical advice only [FDA].", "By mouth: 3–10 years 5 mg once daily; over 10 years 5–10 mg once daily (Harriet Lane)", "Suppository: 2–10 years 5 mg once daily (Harriet Lane)"], transition: "12 years: adult dose.", calcNote: "Fixed dose." },
   adj: { other: "Not within 1 hour of antacids or milk (the coating dissolves early) [FDA]. More than 1 week of use needs medical review [FDA]." },
   tox: { human: "Diarrhoea, cramps, fluid and electrolyte loss [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Fluids and electrolytes [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Unable to swallow without chewing (tablets) [FDA].", "Bowel obstruction, acute abdomen [UNVERIFIED-KNOWLEDGE]."],
@@ -190,8 +190,8 @@ FDB_M("bisacodyl", {
       basis: "fixed", dose: { value: 5, unit: "mg", per: "dose", value_max: 15 }, interval_h: 24, caps: { max_single: 15, max_daily: 15, unit: "mg" }, weight_basis: "NEP",
       formulations: [{ form: "tab", strength: 5, unit: "mg/tab", whole: true }], rounding: "Whole tablets — do not crush or chew", flags: ["Once daily", "Not within 1 hour of antacids or milk", "See a doctor if needed for more than 1 week"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Bisacodyl 5 mg enteric-coated tablets (OTC) — SDA Laboratories, label effective 2025-05-16", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=017bc27d-a951-48a4-8f65-90fcbe6dbea0"], NEML_SRC],
-  dose: { tagline: "Stimulant laxative tablet; works overnight.", adult: [{ ind: "Constipation", text: "5–15 mg once daily, swallowed whole.", calc: ["po"] }], child: [{ ind: "Under 12", text: "On medical advice only." }] }
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Bisacodyl 5 mg enteric-coated tablets (OTC) — SDA Laboratories, label effective 2025-05-16", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=017bc27d-a951-48a4-8f65-90fcbe6dbea0"], NEML_SRC],
+  dose: { tagline: "Stimulant laxative tablet; works overnight.", adult: [{ ind: "Constipation", text: "5–15 mg once daily, swallowed whole.", calc: ["po"] }], child: [{ ind: "Under 12", text: "On medical advice only." }, { ind: "By age (Harriet Lane)", text: "Oral 3–10 years 5 mg, over 10 years 5–10 mg; suppository 2–10 years 5 mg — once daily (Harriet Lane)." }] }
 });
 
 FDB_M("ispaghula", {

@@ -143,7 +143,7 @@ FDB_M("trifluridine", {
   pk: [NEP],
   ind: { adult: ["Primary keratoconjunctivitis and recurrent epithelial keratitis due to herpes simplex 1 and 2 [FDA]."], paed: ["Same [FDA] [UNVERIFIED-KNOWLEDGE]."] },
   adult: [["Herpes keratitis", "1 drop onto the cornea every 2 hours while awake, maximum 9 drops a day, until the ulcer re-epithelialises [FDA]."], ["Then", "1 drop every 4 hours while awake (at least 5 drops a day) for 7 more days [FDA]."], ["Limits", "Change therapy if no improvement by 7 days or not healed by 14 days; avoid use beyond 21 days [FDA]."]],
-  paed: { tiers: ["Same [FDA] [UNVERIFIED-KNOWLEDGE]."], transition: "Same.", calcNote: "Eye drops — no calculator." },
+  paed: { tiers: ["Same [FDA] [UNVERIFIED-KNOWLEDGE].", "From 6 years: 1 drop every 2 h while awake (maximum 9 drops a day), then every 4 h once healing begins (Harriet Lane)"], transition: "Same.", calcNote: "Eye drops — no calculator." },
   adj: { renal: NEP, hepatic: NEP, pregnancy: NEP, other: "Oral trifluridine/tipiracil is a different product." },
   tox: { human: NEP, animal: LD, manage: "Rinse eye [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity [FDA] [UNVERIFIED-KNOWLEDGE]."],
@@ -151,10 +151,10 @@ FDB_M("trifluridine", {
   monitor: ["Corneal healing [FDA]."],
   local: notBT,
   calc: [],
-  sources: [["FDA", "Trifluridine ophthalmic solution 1% — FDA label (DailyMed)", T2_DM("abc1d07f-91ee-4421-bc9b-457d0ed41f4c")], NEML_SRC],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Trifluridine ophthalmic solution 1% — FDA label (DailyMed)", T2_DM("abc1d07f-91ee-4421-bc9b-457d0ed41f4c")], NEML_SRC],
   dose: { tagline: "Antiviral eye drop for herpes keratitis — every 2 h while awake (max 9/day), then every 4 h for a week.",
     adult: [{ ind: "Herpes simplex keratitis", text: "1 drop every 2 h awake (max 9/day), then every 4 h × 7 days." }],
-    child: [{ ind: "Children", text: "Same." }] }
+    child: [{ ind: "Children", text: "Same." }, { ind: "Age limit", text: "From 6 years (Harriet Lane)." }] }
 });
 
 FDB_M("triheptanoin", {
