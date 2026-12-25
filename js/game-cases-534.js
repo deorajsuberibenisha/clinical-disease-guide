@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 534 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: time, trigger, pattern.
+/* Clinical Quest cases, set 534 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -735,7 +735,7 @@
      "items": [
       {
        "t": "Bone pain at night, fractures; weight, sweats, infections; tired since when; breathless, swollen legs; frothy urine; tingling feet; tongue, bruises around the eyes, carpal tunnel on both sides; family; what does he believe it is?",
-       "a": "<b>Nothing of all this; tired since he hasn't slept.</b>",
+       "a": "<b>Nothing of all this; tired for months, worse since he hasn't slept.</b>",
        "k": "key",
        "min": 1,
        "why": "Tingling, froth, tongue, eyelids: the protein harms (amyloid).",
@@ -976,7 +976,7 @@
       {
        "t": "Look for the true reason for his tiredness",
        "ok": true,
-       "why": "The spike doesn't make tired. Three weeks of fear do.",
+       "why": "The spike doesn't make tired. And he was tired before the fear.",
        "ref": "MGUS chapter, presentation (asymptomatic); fatigue STANDARD"
       },
       {

@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 529 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: look beyond the first answer.
+/* Clinical Quest cases, set 529 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -1376,7 +1376,7 @@
      "items": [
       {
        "t": "Period from the beginning; pregnancy?; hot, dry, sleep, mood; weight, sport, eating; milk from the breast, headache; chemotherapy, radiation, operation, mumps; thyroid, adrenal, vitiligo, sugar; mother/sisters: menopause when? Learning difficulties in boys of the family (FMR1); height, heart",
-       "a": "<b>Regular until last year; no weight loss, no sport; an operation for a cyst at 24; mother at 50; HER BROTHER'S SON: 'slow at school, flaps his hands'.</b>",
+       "a": "<b>Regular until last year; no weight loss, no sport; an operation for a cyst at 24; mother at 50; HER SISTER'S SON: 'slow at school, flaps his hands'.</b>",
        "k": "key",
        "min": 1,
        "why": "The nephew can be the key to the aunt.",
@@ -1518,7 +1518,7 @@
      "tag": "Hormones",
      "q": "'Hormones? They cause breast cancer!' What do you answer?",
      "sec": "manage",
-     "teach": "That study: women over 60 (average 63). She only gets back what others her age have: until ~50. Estradiol patch 50–100 µg/day or tablet 2–4 mg + progestogen (womb!), or the pill. Without: bone, heart, brain. Not after breast cancer.",
+     "teach": "That study: women of 50 to 79 (average 63). She only gets back what others her age have: until ~50. Estradiol patch 50–100 µg/day or tablet 2–4 mg + progestogen (womb!), or the pill. Without: bone, heart, brain. Not after breast cancer.",
      "options": [
       {
        "t": "'You only get back what every other 31-year-old has. Up to about fifty this protects bones and heart, and does not raise the risk above that of others'",
@@ -1577,7 +1577,7 @@
        "why": "Most carriers have children."
       },
       {
-       "t": "Tell the brother on the telephone, without her",
+       "t": "Tell the sister on the telephone, without her",
        "ok": false,
        "harm": 80,
        "pit": "miss",

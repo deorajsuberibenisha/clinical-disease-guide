@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 532 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: listen, look, then decide.
+/* Clinical Quest cases, set 532 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -110,7 +110,7 @@
        "t": "Growth curve with all weights",
        "tier": 1,
        "tat": 3,
-       "a": "<b>From the 50th to the 75th line.</b>",
+       "a": "<b>Climbing steadily, just under the 50th line.</b>",
        "k": "key",
        "why": "The most important test, and it's in the mother's handbook.",
        "sec": "invest"
@@ -1160,7 +1160,7 @@
     {
      "type": "choose",
      "tag": "Until then",
-     "q": "Angiography is only possible abroad, in eight days. What do you do meanwhile?",
+     "q": "The fistula can only be closed abroad, in eight days. What do you do meanwhile?",
      "sec": "manage",
      "teach": "No steroid, no straining/heavy lifting, no more lumbar punctures, avoid pressure swings. Bladder: catheter (4–6-hourly). Pressure sores: turn. Clots: enoxaparin 40 mg after discussion. Ring TODAY, send pictures, strength daily: worsening = sooner.",
      "options": [

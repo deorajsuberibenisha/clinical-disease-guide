@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 533 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: question the easy answer.
+/* Clinical Quest cases, set 533 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -409,7 +409,7 @@
      "items": [
       {
        "t": "Since when, swings during the day?; NEW drugs, also from the shop; pain, burning, fever, shivers; urine: amount, dribbling; last stool; eating, drinking; falls, head; alcohol; sight, hearing; how was he a week ago?",
-       "a": "<b>Five days: syrup with diphenhydramine for sleep; no stool for six days; dribbles; no burning, no fever; fell on his behind, not on the head.</b>",
+       "a": "<b>Five days: syrup with diphenhydramine for sleep; no stool for five days; dribbles; no burning, no fever; fell on his behind, not on the head.</b>",
        "k": "key",
        "min": 1,
        "why": "Anticholinergic: dries mouth, bowel, bladder and mind.",
@@ -1620,7 +1620,7 @@
      "multi": true,
      "q": "What else belongs to it? Select all.",
      "sec": "scenarios",
-     "teach": "Suicide: ask each time, safety plan. Someone else also believes it: take care of both, treat HER first. Grandchild: safe? (creams, poisons). Working drug: at least 3–6 months, then taper slowly. Psychiatrist + skin doctor in ONE room.",
+     "teach": "Suicide: ask each time, safety plan. Someone else also believes it: take care of both, treat HER first. Grandchild: safe? (creams, poisons). Working drug: at least 1 year after the symptoms have gone, then taper slowly. Psychiatrist + skin doctor in ONE room.",
      "options": [
       {
        "t": "Ask each time whether she still wants to live, and agree what she does if it gets bad",

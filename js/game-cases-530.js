@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 530 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: count, measure, wait for the name.
+/* Clinical Quest cases, set 530 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -1501,7 +1501,7 @@
      "tag": "Tonight",
      "q": "She is afraid, wants to go up to the roof. How do you help her tonight?",
      "sec": "manage",
-     "teach": "Ground floor, someone beside her ALWAYS, quiet, light, one voice, no ropes. By mouth: lorazepam 1–2 mg or olanzapine 5 mg at night (or risperidone 1–2 mg). Refuses + danger: IM one of them. NOT IM olanzapine together with a benzodiazepine. Sleep heals.",
+     "teach": "Ground floor, someone beside her ALWAYS, quiet, light, one voice, no ropes. By mouth: lorazepam 1–2 mg or olanzapine 5 mg at night (or risperidone 1–2 mg). Refuses + danger: IM lorazepam OR olanzapine (risperidone IM is only a slow depot). NOT IM olanzapine together with a benzodiazepine. Sleep heals.",
      "options": [
       {
        "t": "A quiet room on the ground floor with a familiar person all the time, and by mouth a small dose of olanzapine or lorazepam for sleep",
