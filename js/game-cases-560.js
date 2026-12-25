@@ -860,7 +860,7 @@
      "multi": true,
      "q": "What do you treat today? Select all that apply.",
      "sec": "manage",
-     "teach": "BRAKES: CONSTIPATION (morphine always WITH a laxative): bisacodyl 10 mg + enema today. THRUSH: fluconazole. GREASY stool: PANCREAS ENZYMES 40,000–50,000 units with each meal, 25,000 with snacks. FULL/NAUSEA: metoclopramide 10 mg 30 min before meals (not if blocked). PAIN: background + rescue. SAD: talk, treat. SUGAR < 180. Doses STANDARD.",
+     "teach": "BRAKES: CONSTIPATION (morphine always WITH a laxative): bisacodyl 10 mg today + enema (on chemotherapy FIRST check white cells and platelets). THRUSH: fluconazole. GREASY stool: PANCREAS ENZYMES 40,000–50,000 units with each meal, 25,000 with snacks. FULL/NAUSEA: metoclopramide 5 mg × 3, 30 min before meals, 5 days at most (under 60 kg; not if blocked). PAIN: background + rescue. SAD: talk, treat. SUGAR < 180. Doses STANDARD.",
      "options": [
       {
        "t": "Pancreas enzymes with every meal",
@@ -869,7 +869,7 @@
        "ref": "Cancer cachexia chapter, scenarios (pancreatic cancer: enzyme replacement); dose STANDARD"
       },
       {
-       "t": "Enema and laxative every day, as long as morphine is running",
+       "t": "An enema now if her blood count allows it, and a laxative every day as long as morphine is running",
        "ok": true,
        "why": "A full bowel takes away all appetite.",
        "ref": "Cancer cachexia chapter, manage, pearls (untreated constipation)"
@@ -894,7 +894,7 @@
      "tag": "The appetite tablet",
      "q": "A week later: stool, mouth and nausea better, but still no hunger. The naming day is in two weeks. What can you offer?",
      "sec": "drugs",
-     "teach": "DEXAMETHASONE 4 mg in the MORNING for 1–3 WEEKS: more appetite and spirit, NO muscle; then stop. Costs: sugar, thrush, sleep, thigh muscles. OLANZAPINE 2.5–5 mg at night: appetite, nausea, sleep. MEGESTROL: CLOTS, and she's at high risk with pancreatic cancer. VITAMIN drips: no effect.",
+     "teach": "DEXAMETHASONE 4 mg in the MORNING for 1–3 WEEKS: more appetite and spirit, NO muscle; then stop. Costs: sugar, thrush, sleep, thigh muscles. OLANZAPINE 2.5–5 mg at night: appetite, nausea, sleep; NOT together with metoclopramide. MEGESTROL: CLOTS, and she's at high risk with pancreatic cancer. VITAMIN drips: no effect.",
      "options": [
       {
        "t": "Dexamethasone 4 mg in the morning for two weeks with sugar checks, or olanzapine 2.5 mg at night",

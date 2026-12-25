@@ -10,7 +10,7 @@
    "chapter": "campylobacter-infection",
    "chapterTitle": "Campylobacter enteritis",
    "title": "First the belly, then the legs",
-   "teaser": "The surgeon already has the consent form for the appendix. Three days ago, he ate chicken skewers at a stall. His belly hurts low on the right, his fever is 39.4 °C, and his stools are bloody. In two weeks he'll be back, and it won't be about his belly.",
+   "teaser": "The surgeon already has the consent form for the appendix. Six days ago, he ate chicken skewers at a stall. His belly hurts low on the right, his fever is 39.4 °C, and his stools are bloody. In two weeks he'll be back, and it won't be about his belly.",
    "specialty": "Infection and nerves",
    "hue": 16,
    "level": 3,

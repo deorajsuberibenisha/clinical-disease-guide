@@ -947,7 +947,7 @@
        "ref": "BPD chapter, manage (smoke-free home), complications (RSV)"
       },
       {
-       "t": "Vaccines by date of birth, at 2 months as usual",
+       "t": "Vaccines by date of birth, at 6, 10 and 14 weeks: so now",
        "ok": true,
        "why": "Preterm babies need them most of all.",
        "ref": "BPD chapter, manage (vaccines); chronological age STANDARD"
@@ -1191,7 +1191,7 @@
      "tag": "6.2 centimetres",
      "q": "Adenoma, 6.2 cm, woman, pill. What do you recommend?",
      "sec": "manage",
-     "teach": "ADENOMA: STOP OESTROGEN (pill, hormone coil too). LOSE WEIGHT. < 5 cm: MRI after 6 months, it often shrinks. ≥ 5 cm, or a MAN, or beta-catenin type: danger of BLEEDING and CANCER: check after 6 months without the pill; stays ≥ 5: cut out or burn. MEN: always out.",
+     "teach": "ADENOMA: STOP OESTROGEN (combined pill, patch, ring). LOSE WEIGHT. < 5 cm: MRI after 6 months, it often shrinks. ≥ 5 cm, or a MAN, or beta-catenin type: danger of BLEEDING and CANCER: check after 6 months without the pill; stays ≥ 5: cut out or burn. MEN: always out.",
      "options": [
       {
        "t": "Stop the pill today, lose weight, liver surgeon now, MRI again in six months: if it stays at 5 cm or more, it comes out",

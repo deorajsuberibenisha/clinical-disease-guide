@@ -1116,7 +1116,7 @@
        "t": "Troponin now and after 1 to 3 hours",
        "tier": 1,
        "tat": 120,
-       "a": "<b>18, then 41 ng/L (normal up to 14).</b>",
+       "a": "<b>12, then 41 ng/L (normal up to 14).</b>",
        "k": "key",
        "why": "Hardly raised, but rising. In this pattern it can even be normal.",
        "sec": "invest"

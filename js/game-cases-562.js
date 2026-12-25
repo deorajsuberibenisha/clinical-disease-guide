@@ -1076,7 +1076,7 @@
      "items": [
       {
        "t": "Pain and breathless on effort; FAINTED on effort?; stumbling; brother: exactly how?; others dead young; high pressure, murmur known?; what has he had today: spray, water tablet, sildenafil; fluid losses: diarrhoea, heat, alcohol",
-       "a": "<b>Fainted once last year on a steep path; never high pressure; two sprays today; six watery stools; brother dead in seconds, never examined.</b>",
+       "a": "<b>Fainted once last year on a steep path; never high pressure; one spray today; six watery stools; brother dead in seconds, never examined.</b>",
        "k": "key",
        "min": 1,
        "why": "Fainting on effort and a brother dead at 24: that's the diagnosis, before any machine.",
@@ -1261,7 +1261,7 @@
     {
      "type": "choose",
      "tag": "Sudden death",
-     "q": "Brother dead at 24, fainted himself, two runs of tachycardia, 22 mm. The calculator says 7.1% in five years. What does that mean?",
+     "q": "Brother dead at 24, fainted himself, two runs of tachycardia, 22 mm. The calculator says about 20% in five years. What does that mean?",
      "sec": "manage",
      "teach": "HCM RISK-SCD (age, wall, upper chamber, gradient, family death, runs, faint): ≥ 6% DEFIBRILLATOR recommended; 4–6% can be considered; < 4% usually not; also scar, weak heart. ALREADY survived standstill: always. UNTIL THEN: no racing, no heavy carrying, never alone in water; family learns to press.",
      "options": [
@@ -1272,7 +1272,7 @@
        "ref": "HCM chapter, manage (≥ 6% ICD), glance, bt note (ICD needs referral)"
       },
       {
-       "t": "Under 10%: wait",
+       "t": "Four out of five have no attack in five years: wait",
        "ok": false,
        "harm": 95,
        "pit": "miss",

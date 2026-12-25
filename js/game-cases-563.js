@@ -195,7 +195,7 @@
      "tag": "The first hour",
      "q": "60 kg, 88/52, potassium 5.6, sugar 168. How do you begin?",
      "sec": "manage",
-     "teach": "1 SALINE 0.9% 1 litre in the first hour (less in heart failure). 2 INSULIN 0.1 units/kg/h = 6 units/h, WITH GLUCOSE 5–10% FROM THE START, as sugar < 250. No glucose: sugar crashes and ketones stay. 3 POTASSIUM: 5.6 = none yet; from < 5.0–5.5 add 20–40 mmol per litre. 4 every HOUR: sugar, ketones; potassium every 2–4 h. STANDARD.",
+     "teach": "1 SALINE 0.9% 1 litre in the first hour (less in heart failure). 2 INSULIN 0.1 units/kg/h = 6 units/h, WITH GLUCOSE 5–10% FROM THE START, as sugar < 250. No glucose: sugar crashes and ketones stay. 3 POTASSIUM: 5.6 = none yet; from < 5.0–5.5 add 20–40 mmol per litre, less and with closer checks while he hardly passes urine. 4 every HOUR: sugar, ketones; potassium every 2–4 h. STANDARD.",
      "options": [
       {
        "t": "1 litre of saline in the first hour, insulin 6 units an hour together with glucose, potassium as soon as it falls below 5",
@@ -1559,13 +1559,13 @@
      "tag": "The bowel",
      "q": "The polyp is out. When does she come again, and what else protects her?",
      "sec": "followup",
-     "teach": "COLONOSCOPY every 2 YEARS: from 25 with MLH1/MSH2, from 35 with MSH6/PMS2. Here a polyp turns to cancer in 1–3 years instead of 10. ASPIRIN 150 mg daily (300 from about 70 kg) for at least 2 years: about HALF as many bowel cancers later. NOT with ulcer, before testing for HELICOBACTER. No smoking, weight.",
+     "teach": "COLONOSCOPY every 2 YEARS: from 25 with MLH1/MSH2, from 35 with MSH6/PMS2. Here a polyp turns to cancer in 1–3 years instead of 10. ASPIRIN 75 mg daily (150 from BMI 30) for at least 2 years: about HALF as many bowel cancers later. NOT with ulcer, before testing for HELICOBACTER. No smoking, weight.",
      "options": [
       {
-       "t": "Every two years, and aspirin 150 mg daily after looking for Helicobacter",
+       "t": "Every two years, and aspirin 75 mg daily after looking for Helicobacter",
        "ok": true,
        "why": "One takes out the precursors, the other slows their growth.",
-       "ref": "Lynch chapter, glance (2-yearly colonoscopy), subtitle (aspirin 150–300 mg, H. pylori)"
+       "ref": "Lynch chapter, glance (2-yearly colonoscopy), subtitle (aspirin, H. pylori); dose STANDARD (CaPP3; UK Lynch advice 2025: 75 mg)"
       },
       {
        "t": "In ten years, like everyone else",
