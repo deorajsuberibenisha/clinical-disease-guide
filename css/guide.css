@@ -1360,3 +1360,5 @@ article .sec-in table{max-width:100%}
 body{overflow-x:clip}
 .azp-head .azp-q{margin-left:auto}.azp-head{justify-content:flex-start}
 .conn-rest:not([hidden]){display:contents}.cpill.conn-more{cursor:pointer;color:var(--accent);background:var(--panel);border-style:dashed}
+.arr-btn[hidden]{display:none}
+.azp-fix:empty{display:none}

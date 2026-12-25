@@ -153,6 +153,13 @@
     const max = w.length > 6 ? 2 : 1; let best = w, bs = 99;
     V1.forEach((f, v) => { if (Math.abs(v.length - w.length) > max) return; const d = dist(w, v, max); if (d > max) return; const s = d * 10 + (v[0] === w[0] ? 0 : 6) - Math.min(4, Math.log2(1 + f)); if (s < bs) { bs = s; best = v; } });
     return best; };
+  // nearest spelling taken from the names of one list (used by the A–Z, Drugs and Drug library boxes)
+  const nearName = (q, names) => { const m = new Set(); names.forEach(s => nrm(s).split(" ").forEach(w => { if (w.length > 3 && !/\d/.test(w)) m.add(w); }));
+    const f = nrm(q).split(" ").map(w => { if (w.length < 4) return w; const max = w.length > 6 ? 2 : 1; let best = w, bs = 99;
+      for (const v of m) { if (v.startsWith(w)) return w; if (Math.abs(v.length - w.length) > max) continue; const d = dist(w, v, max); if (d > max) continue; const s = d * 10 + (v[0] === w[0] ? 0 : 6); if (s < bs) { bs = s; best = v; } }
+      return best; }).join(" "); return f === nrm(q) ? "" : f; };
+  const nameRank = (name, q) => { const n = " " + nrm(name), w = nrm(q); return n.startsWith(" " + w) ? 0 : n.includes(" " + w) ? 1 : 2; };
+  const fixNote = f => f ? `<div class="res-fix">Showing results for <b>${esc(f)}</b></div>` : "";
   let fixedTo = "";
   function search(q, deep = true) {
     fixedTo = ""; let { out, titled } = rank(q, deep); const n = nrm(q), al = SHORT[n];
@@ -494,10 +501,11 @@
     const letOf = g => /[a-z]/i.test(g.name[0]) ? g.name[0].toUpperCase() : "#";
     const pinIds = (layGet()["az-pin"] || []).filter(k => gs.some(g => g.k === k)), pinned = pinIds.map(k => gs.find(g => g.k === k));
     const card = g => { const all = pagesOf(g.k).slice().sort((x, y) => vOrder[variant(x)] - vOrder[variant(y)]);
-      return `<div class="azc" data-id="${esc(g.k)}" data-home="az-${letOf(g)}" data-n="${esc(g.name.toLowerCase())}">${GRIP}<a class="azc-name" href="#/d/${all[0].id}">${esc(g.name)}</a>${all.length > 1 ? `<span class="azc-v">${all.map(p => `<a class="vtag v-${variant(p).toLowerCase()}" href="#/d/${p.id}">${vl[variant(p)]}</a>`).join("")}</span>` : ""}</div>`; };
+      return `<div class="azc" data-id="${esc(g.k)}" data-home="az-${letOf(g)}" data-n="${esc(" " + nrm(g.name))}">${GRIP}<a class="azc-name" href="#/d/${all[0].id}">${esc(g.name)}</a>${all.length > 1 ? `<span class="azc-v">${all.map(p => `<a class="vtag v-${variant(p).toLowerCase()}" href="#/d/${p.id}">${vl[variant(p)]}</a>`).join("")}</span>` : ""}</div>`; };
     view.innerHTML = `<div class="wrap azp lay-list"><div class="crumb"><a href="#/">Home</a> › Diseases A–Z</div>
       <header class="azp-head"><div><h1>Diseases A–Z</h1><p>${gs.length} diseases</p></div>
         <label class="azp-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="azQ" type="search" placeholder="Filter diseases" aria-label="Filter diseases" autocomplete="off"></label>${ARR_BTN()}</header>
+      <div class="azp-fix"></div>
       <nav class="azp-jump" aria-label="Jump to letter">${[...by.keys()].map(l => `<button type="button" data-l="${l}">${l}</button>`).join("")}</nav>
       <section class="azp-sec pin-sec${pinned.length ? "" : " empty"}" data-pinsec><h2>Pinned<small>Drag a disease here to keep it at the top</small></h2><div class="azp-grid" data-lay="az-pin" data-pin>${pinned.map(card).join("")}</div></section>
       ${[...by.entries()].map(([l, list]) => `<section class="azp-sec" id="az-${l}"><h2>${l}</h2><div class="azp-grid" data-lay="az-${l}">${ordered(list.filter(g => !pinIds.includes(g.k)), "az-" + l, g => g.k).map(card).join("")}</div></section>`).join("")}
@@ -506,8 +514,11 @@
     arrangeInit(listReset("az-", az));
     $$(".azp-jump button").forEach(b => b.onclick = () => { const t = document.getElementById("az-" + b.dataset.l); if (t) revealEl(t).scrollIntoView({ behavior: "smooth", block: "start" }); });
     const qi = $("#azQ");
-    qi.addEventListener("input", () => { const q = qi.value.toLowerCase().trim(); let any = false;
-      $$(".azp-sec").forEach(sec => { let n = 0; $$(".azc", sec).forEach(c => { const ok = !q || c.dataset.n.includes(q); c.hidden = !ok; if (ok) n++; }); sec.hidden = sec.hasAttribute("data-pinsec") && !q ? false : !n; if (n) any = true; });
+    qi.addEventListener("input", () => { const q = nrm(qi.value); let any = false; const names = gs.map(g => " " + nrm(g.name));
+      const has = (n, s) => s.split(" ").every(w => n.includes(w.length < 3 ? " " + w : w)); let find = [q], fixed = "";
+      if (SHORT[q]) find.push(nrm(SHORT[q])); if (q.length > 3 && !names.some(n => find.some(s => has(n, s)))) { const f = nearName(q, gs.map(g => g.name)); if (f && names.some(n => has(n, f))) { find = [f]; fixed = f; } }
+      $(".azp-fix").innerHTML = fixNote(fixed);
+      $$(".azp-sec").forEach(sec => { let n = 0; $$(".azc", sec).forEach(c => { const ok = !q || find.some(s => has(c.dataset.n, s)); c.hidden = !ok; if (ok) n++; }); sec.hidden = sec.hasAttribute("data-pinsec") && !q ? false : !n; if (n) any = true; });
       $$(".azp-jump button").forEach(b => { const sec = document.getElementById("az-" + b.dataset.l); b.disabled = !!(sec && sec.hidden); });
       $(".azp-none").hidden = any; });
   }
@@ -781,23 +792,26 @@
   }
   const title = s => String(s).toLowerCase().replace(/(^|[\s\-(/])([a-z])/g, (m, a, b) => a + b.toUpperCase());
   let libState = { q: "", lv: "" };
-  function drugList() {
+  function drugList(typing) {
     syncForm();
     document.title = "Drug library · Clinical Disease Guide";
     const q = libState.q.toLowerCase(), lv = libState.lv;
-    const hits = FORM.filter(d => (!q || (d.n + " " + d.g + " " + d.sub + " " + (d.f25 || []).map(x => x.i).join(" ")).toLowerCase().includes(q)) && (!lv || (d.lv || []).includes(lv)));
+    const find = s => FORM.filter(d => (!s || (d._hay || (d._hay = (h => h + " " + nrm(h))((d.n + " " + d.g + " " + d.sub + " " + (d.f25 || []).map(x => x.i).join(" ")).toLowerCase()))).includes(s)) && (!lv || (d.lv || []).includes(lv)));
+    let hits = find(q.trim()), fixed = ""; if (!hits.length && q.trim().length > 3) { const f = nearName(q, FORM.map(d => d.n + " " + d.sub)); if (f && (hits = find(f)).length) fixed = f; }
     const groups = {}; hits.forEach(d => (groups[d.sec || "Other"] = groups[d.sec || "Other"] || []).push(d));
     const secs = Object.keys(groups).sort((a, b) => (parseInt(a) || 99) - (parseInt(b) || 99));
+    const out = () => `${fixNote(fixed)}<p class="lib-count">${hits.length} medicine${hits.length === 1 ? "" : "s"}</p>
+      ${secs.map(s => `<section class="lib-sec"><h2>${esc(title(s.replace(/^\d+\.\s*/, "")))}</h2><div class="lib-grid">${groups[s].sort((a, b) => a.n.localeCompare(b.n)).map(d => `<a class="lib-item" href="#/drug/${encodeURIComponent(d.k)}"><b>${esc(title(d.n))}</b><small>${esc((d.g || "").replace(/\.$/, ""))}</small><span class="lvs">${LEVELS.map(l => `<i class="${(d.lv || []).includes(l) ? "on" : ""}">${l}</i>`).join("")}</span></a>`).join("")}</div></section>`).join("") || `<div class="note">No medicine matches “${esc(libState.q)}”.</div>`}`;
+    if (typing && $("#libOut")) { $("#libOut").innerHTML = out(); return; }   // only the list changes while typing: the box and the keyboard stay as they are
     view.innerHTML = `<div class="wrap lib">
       <div class="crumb"><a href="#/">Home</a> › Drug library</div>
       <div class="hero lib-hero"><h1>Drug library</h1><p>${FORM.length} medicines from Bhutan's National Essential Medicines Formulary, with the facility levels from the NEML 2025. Tap a medicine for its full monograph.</p>
         <div class="lib-tools"><input id="libQ" type="search" placeholder="Search a medicine, class or use…" value="${esc(libState.q)}" aria-label="Search the drug library">
         <div class="seg lib-lv">${["", ...LEVELS].map(l => `<button type="button" data-lv="${l}" aria-pressed="${lv === l}">${l || "All levels"}</button>`).join("")}</div></div></div>
-      <p class="lib-count">${hits.length} medicine${hits.length === 1 ? "" : "s"}</p>
-      ${secs.map(s => `<section class="lib-sec"><h2>${esc(title(s.replace(/^\d+\.\s*/, "")))}</h2><div class="lib-grid">${groups[s].sort((a, b) => a.n.localeCompare(b.n)).map(d => `<a class="lib-item" href="#/drug/${encodeURIComponent(d.k)}"><b>${esc(title(d.n))}</b><small>${esc((d.g || "").replace(/\.$/, ""))}</small><span class="lvs">${LEVELS.map(l => `<i class="${(d.lv || []).includes(l) ? "on" : ""}">${l}</i>`).join("")}</span></a>`).join("")}</div></section>`).join("") || `<div class="note">No medicine matches “${esc(libState.q)}”.</div>`}
+      <div id="libOut">${out()}</div>
       <p class="foot">Source: Bhutan National Essential Medicines Formulary 2022 and National Essential Medicines List 2025, as held in the Bhutan Clinical Reference app. Always check the current formulary.</p></div>`;
     const qi = $("#libQ");
-    qi.addEventListener("input", () => { libState.q = qi.value; const pos = qi.selectionStart; drugList(); const n = $("#libQ"); n.focus(); n.setSelectionRange(pos, pos); });
+    qi.addEventListener("input", () => { libState.q = qi.value; drugList(true); });
     $$(".lib-lv button").forEach(b => b.onclick = () => { libState.lv = b.dataset.lv; drugList(); });
   }
   function drugPage(k) {
@@ -871,32 +885,37 @@
   const fdbLetterRows = l => (fdbShown()[l] || []).concat(fdbExtra().filter(r => r.l === l)).sort((a, b) => a[0].localeCompare(b[0]));
   // search text: master-list name, US name, ATC, plus the monograph's own name (e.g. "hyoscine butylbromide" finds butylscopolamine)
   const fdbHay = r => { const k = rk(r); return (r[0] + " " + (r[3] || "") + " " + r[1] + " " + (k ? FL[k].inn || "" : "")).toLowerCase(); };
-  function fdbIndex() {
+  function fdbIndex(typing) {
     document.title = "Drugs A–Z · Clinical Disease Guide";
     const letters = Object.keys(fdbShown()).filter(l => l !== "#" && fdbLetterRows(l).length).sort();
     const doneAll = Object.keys(FL).length, q = fdbQ.toLowerCase().trim();
     const rid = r => (rk(r) || "") + "|" + r[0], all = Object.values(fdbShown()).flat().concat(fdbExtra());
     const pinIds = q ? [] : (layGet()["fdb-pin"] || []), pinned = pinIds.map(k => all.find(r => rid(r) === k)).filter(Boolean);
-    const rows = q ? all.filter(r => fdbHay(r).includes(q)) : ordered(fdbLetterRows(fdbLetter).filter(r => !pinIds.includes(rid(r))), "fdb-" + fdbLetter, rid);
+    const find = s => all.filter(r => fdbHay(r).includes(s) || (r._nr || (r._nr = nrm(r[0]))).includes(nrm(s) || s)).map((r, i) => [nameRank(r[0], s), i, r]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+    let fixed = "", found = q ? find(q) : []; if (q.length > 3 && !found.length) { const f = nearName(q, all.map(r => r[0] + " " + (r[3] || ""))); if (f && (found = find(f)).length) fixed = f; }
+    const rows = q ? found : ordered(fdbLetterRows(fdbLetter).filter(r => !pinIds.includes(rid(r))), "fdb-" + fdbLetter, rid);
     const homeOf = r => { const c = (r.l || r[0].charAt(0)).toUpperCase(); return "fdb-" + (/[A-Z]/.test(c) ? c : "#"); };
     const rowHtml = r => { const k = rk(r), at = `data-id="${esc(rid(r))}" data-home="${homeOf(r)}"`;
         return k ? `<a class="fdb-row done" ${at} href="#/fdb/${k}">${GRIP}<b>${esc(r.k ? r[0] : title(r[0]))}</b><small>${esc(r[1])}${r[3] ? " · US: " + esc(r[3]) : ""}</small><span class="fdb-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a>`
           : `<div class="fdb-row" ${at}><b>${esc(title(r[0]))}</b><small>${esc(r[1])}</small></div>`; };
+    const out = () => `${fixNote(fixed)}${q ? "" : `<section class="pin-sec${pinned.length ? "" : " empty"}"><h2>Pinned<small>Drag a medicine here to keep it at the top</small></h2><div class="fdb-list" data-lay="fdb-pin" data-pin>${pinned.map(rowHtml).join("")}</div></section>`}
+      <p class="lib-count">${q ? `${rows.length} match${rows.length === 1 ? "" : "es"}` : `${fdbLetter} · ${rows.length} medicine${rows.length === 1 ? "" : "s"}`}</p>
+      <div class="fdb-list"${q ? "" : ` data-lay="fdb-${fdbLetter}"`}>${rows.slice(0, 600).map(rowHtml).join("") || `<div class="note">No drug matches “${esc(fdbQ)}”.</div>`}</div>`;
+    const settle = () => { $("#arrBtn").hidden = !!q; if (q) { if (arranging) setArrange(false); $("#arrBar").hidden = true; } else arrangeInit(listReset("fdb-", fdbIndex)); };
+    if (typing && $("#fdbOut")) { $("#fdbOut").innerHTML = out(); $$(".fdb-az button").forEach(b => b.setAttribute("aria-pressed", String(!q && b.dataset.l === fdbLetter))); settle(); return; }
     view.innerHTML = `<div class="wrap lib fdb lay-list">
       <div class="crumb"><a href="#/">Home</a> › Drugs A–Z</div>
-      <div class="hero lib-hero"><div class="lib-top"><h1>Drugs A–Z</h1>${q ? "" : ARR_BTN()}</div>
+      <div class="hero lib-hero"><div class="lib-top"><h1>Drugs A–Z</h1>${ARR_BTN()}</div>
         <p><b>${fdbShownCount().toLocaleString()}</b> medicines</p>
         <div class="lib-tools"><input id="fdbQ" type="search" placeholder="Search any drug, US name or ATC code…" value="${esc(fdbQ)}" aria-label="Search the drug database"></div>
         <div class="fdb-az" role="tablist">${letters.map(l => { const n = fdbLetterRows(l).filter(rk).length;
           return `<button type="button" data-l="${l}" aria-pressed="${!q && l === fdbLetter}">${l}${n ? `<i>${n}</i>` : ""}</button>`; }).join("")}</div></div>
-      ${q ? "" : `<section class="pin-sec${pinned.length ? "" : " empty"}"><h2>Pinned<small>Drag a medicine here to keep it at the top</small></h2><div class="fdb-list" data-lay="fdb-pin" data-pin>${pinned.map(rowHtml).join("")}</div></section>`}
-      <p class="lib-count">${q ? `${rows.length} match${rows.length === 1 ? "" : "es"}` : `${fdbLetter} · ${rows.length} medicine${rows.length === 1 ? "" : "s"}`}</p>
-      <div class="fdb-list"${q ? "" : ` data-lay="fdb-${fdbLetter}"`}>${rows.slice(0, 600).map(rowHtml).join("") || `<div class="note">No drug matches “${esc(fdbQ)}”.</div>`}</div>
+      <div id="fdbOut">${out()}</div>
       <p class="foot">Master list: WHO ATC classification via NLM RxClass${FIDX.built ? ", " + esc(FIDX.built) : ""}.</p></div>`;
-    const qi = $("#fdbQ"); qi.addEventListener("input", () => { fdbQ = qi.value; const p = qi.selectionStart; fdbIndex(); const n = $("#fdbQ"); n.focus(); n.setSelectionRange(p, p); });
+    const qi = $("#fdbQ"); qi.addEventListener("input", () => { fdbQ = qi.value; fdbIndex(true); });
     $$(".fdb-az button").forEach(b => b.onclick = () => { fdbLetter = b.dataset.l; fdbQ = ""; fdbIndex(); });
     view.insertAdjacentHTML("beforeend", ARR_BAR("Drag ⠿ to pin or reorder"));
-    if (q) { if (arranging) setArrange(false); $("#arrBar").hidden = true; } else arrangeInit(listReset("fdb-", fdbIndex));
+    settle();
   }
   const { fnum, compute: fdbCompute, volume: fdbVolume, infusion: fdbInfusion } = window.FDBCalc;   // engine: js/fdb-calc.js (tested by _work/tools/fdb-calc-test.js)
   /* ----- patient bar: one entry doses every drug in the app (stored on this device only) ----- */
