@@ -12,21 +12,23 @@
   const n = x => !isNaN(x);
   window.EXTRA_CALCS = Object.assign(window.EXTRA_CALCS || {}, {
     aviancalc(el, U) {
-      build(el, U, "Avian influenza exposure", [["days", "Days since last exposure", "e.g. 3"], ["wt", "Weight (kg)", "e.g. 60"], ["crcl", "Creatinine clearance (mL/min)", "e.g. 90"]], [["bird", "Contact with sick/dead poultry, wild birds or infected mammals (or raw milk)"], ["case", "Unprotected contact with confirmed/probable human case"], ["sym", "Fever / respiratory symptoms"], ["conj", "Conjunctivitis"], ["sev", "Pneumonia, hypoxia or ICU-level illness"]], (v, g) => {
+      build(el, U, "Avian influenza exposure", [["days", "Days since last exposure", "e.g. 3"], ["wt", "Weight (kg)", "e.g. 60"], ["crcl", "Creatinine clearance (mL/min)", "e.g. 90"]], [["bird", "Contact with sick/dead poultry, wild birds or infected mammals (or raw milk)"], ["case", "Unprotected contact with confirmed/probable human case"], ["ongoing", "Exposure is continuing (e.g. same household)"], ["sym", "Fever / respiratory symptoms"], ["conj", "Conjunctivitis"], ["sev", "Pneumonia, hypoxia or ICU-level illness"]], (v, g) => {
         const d = v("days"), w = v("wt"), cr = v("crcl"), L = [];
         if (!n(d) || d < 0 || d > 60 || !n(w) || w < 2 || w > 250 || !n(cr) || cr < 0 || cr > 250) return null;
         const exp = (g("bird") || g("case")) && d <= 10;
         if (!exp) { L.push((g("bird") || g("case")) ? "Exposure > 10 days ago: outside incubation window — routine assessment." : "No qualifying exposure: avian influenza unlikely; routine influenza pathway."); return L; }
-        const renal = cr < 30 ? "30 mg" : cr < 60 ? "30 mg (reduce)" : "75 mg";
-        const child = w < 40;
+        const child = w <= 40;
+        const adult = cr > 60 ? "75 mg twice daily" : cr > 30 ? "30 mg twice daily" : cr > 10 ? "30 mg ONCE daily" : "";
+        const kid = (w <= 15 ? "30 mg" : w <= 23 ? "45 mg" : "60 mg") + " twice daily (age 1 year or over)" + (w <= 12 ? "; under 1 year, born at term and at least 14 days old: 3 mg/kg = " + Math.round(w * 3) + " mg twice daily" : "") + (cr <= 60 ? "; kidney impairment: reduce, ask a specialist" : "");
+        const dose = child ? kid : adult;
         if (g("sym") || g("conj") || g("sev")) {
           L.push("POSSIBLE CASE: isolate (airborne + contact + eye protection), notify public health NOW, NP/throat" + (g("conj") ? " + conjunctival" : "") + " swabs for influenza A PCR with H5 subtyping.");
-          L.push("Start oseltamivir now: " + (child ? "weight-based paediatric dose (≤ 15 kg 30 mg, 15–23 kg 45 mg, 23–40 kg 60 mg)" : renal) + " twice daily, " + (g("sev") ? "~10 days (severe) — ICU care, lung-protective ventilation; avoid high-dose steroids." : "5 days."));
+          L.push(!dose ? "Oseltamivir: creatinine clearance 10 or less — give only with dialysis; call the kidney specialist now for the dose." : "Start oseltamivir now: " + dose + ", " + (g("sev") ? "~10 days (severe) — ICU care, lung-protective ventilation; avoid high-dose steroids." : "5 days."));
         } else {
           L.push("Exposed, well: monitor temperature/symptoms daily until day 10 after exposure.");
-          L.push("Post-exposure prophylaxis: oseltamivir " + (child ? "weight-based" : renal) + " (once daily, or per local guidance) for 7–10 days after last exposure.");
+          L.push(!dose ? "Post-exposure prophylaxis: creatinine clearance 10 or less — oseltamivir only with dialysis; ask the kidney specialist." : "Post-exposure prophylaxis" + (g("case") ? "" : " (consider, by degree of exposure)") + ": oseltamivir " + dose + " (treatment dose) for " + (g("ongoing") ? "10 days, because exposure continues." : "5 days from the last exposure; 10 days if exposure continues.") + " Start ideally within 48 hours of the first exposure.");
         }
-        if (cr < 60) L.push("Renal impairment: oseltamivir dose adjusted (CrCl " + cr + ").");
+        if (cr <= 60 && !child && dose) L.push("Kidney impairment: oseltamivir dose adjusted (CrCl " + cr + ").");
         return L;
       });
     },

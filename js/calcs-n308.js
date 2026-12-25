@@ -15,7 +15,7 @@
       build(el, U, "Liver fluke tool", [["years", "Years living in/visiting endemic area", "e.g. 5"], ["eos", "Eosinophils (×10⁹/L)", "e.g. 0.8"]], [["fish", "Eats raw/fermented freshwater fish"], ["ruq", "RUQ pain/dyspepsia"], ["chol", "Cholangitis (fever, jaundice, pain)"], ["eggs", "Eggs in stool"], ["painless", "Painless jaundice/weight loss"], ["usdil", "Bile duct dilatation/periductal echogenicity on US"]], (v, g) => {
         const y = v("years"), e = v("eos"), L = [];
         if (!n(y) || y < 0 || y > 100 || !n(e) || e < 0 || e > 50) return null;
-        if (g("eggs")) L.push("Liver fluke infection confirmed: praziquantel (specialist dosing); counsel on cooking fish.");
+        if (g("eggs")) L.push("Liver fluke infection confirmed: praziquantel 25 mg/kg three times a day with meals for 2 days (WHO 2–3 days); counsel on cooking fish.");
         else if (g("fish") && (g("ruq") || g("chol") || e >= 0.5 || g("usdil"))) L.push("Suspected liver fluke: repeat stool microscopy (Kato-Katz) ± serology/PCR; ultrasound.");
         else if (!g("fish")) L.push("No raw fish exposure — liver fluke unlikely.");
         else L.push("Exposure only: stool microscopy if symptoms.");
