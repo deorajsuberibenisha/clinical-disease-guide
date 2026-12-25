@@ -10,7 +10,7 @@
    calcitriol or cinacalcet if PTH rising/very high (>9× ULN); dialysis when symptoms not controlled medically; pericarditis, encephalopathy, seizures in
    advanced CKD).
    Bhutan STG 2024 §6.6 AKI: dialysis for hyperkalaemia and pulmonary oedema; avoid nephrotoxins (gentamicin, NSAIDs); §6.7 CKD: antihypertensives, glucose
-   control, calcium and vitamin D, iron and folic acid, refer for RRT evaluation. Acute hyperkalaemia regimen: see potassium-adult page (UKKA 2023) —
+   control, calcium and vitamin D, iron and folic acid, refer for RRT evaluation. Acute hyperkalaemia regimen: see potassium-adult page (UKKA July 2026) —
    not repeated here. Classic urgent-dialysis indications (AEIOU) are standard teaching, partly in sources — marked. NEML: sodium bicarbonate tablets,
    calcium carbonate, calcitriol, sevelamer not individually checked — marked. */
 (function () {
@@ -22,7 +22,7 @@ subtitle: "In CKD watch potassium (and the drugs that raise it), correct acidosi
 age: "Adult", specs: ["neph", "medicine"],
 keywords: ["CKD electrolytes", "hyperkalaemia CKD", "metabolic acidosis CKD", "sodium bicarbonate CKD", "hyperphosphataemia", "phosphate binders", "calcium acetate", "sevelamer", "CKD mineral bone disorder", "CKD-MBD", "secondary hyperparathyroidism", "renal osteodystrophy", "calcitriol", "fluid overload CKD", "indications for dialysis", "uraemia"],
 related: ["ckd-adult", "aki-adult", "potassium-adult", "acidbase-adult", "calcium-adult", "sodium-adult", "dialysis-adult", "kidney-transplant-adult", "hf-adult", "dm-adult", "htn-adult", "ckd-child"],
-updated: "4 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
+updated: "26 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [
 
 { id: "glance", title: "At a glance", html: `
@@ -50,7 +50,7 @@ ${tbl(["Problem", "Key facts " + r(1)], [
 
 { id: "conflicts", title: "Where guidance differs", html: `
 ${tbl(["Topic", "Position"], [
-["Bicarbonate target", "&gt;18 mmol/L (Merck) " + r(1) + " " + LB.exp("OTHER TARGETS NOT READ")],
+["Bicarbonate target", "&gt;18 mmol/L (Merck) " + r(1) + ". UK Kidney Association 2026: give bicarbonate in CKD when the level is under 22 mmol/L " + r(3)],
 ["Binder choice", "Non-calcium (sevelamer) if hypercalcaemia, adynamic bone or vascular calcification; calcium total ≤2000 mg/day " + r(1)],
 ["PTH target in G3a–5 (not on dialysis)", "Optimal level unknown; treat if rising or &gt;9× ULN " + r(1)]
 ])}
@@ -64,7 +64,7 @@ ${tbl(["Topic", "Position"], [
 <li>Advanced uraemia: itching (phosphate), cramps, neuropathy, pericarditis, encephalopathy, seizures ${r(1)}.</li>
 </ul>
 <h3>The typical patient</h3>
-<p>A 60-year-old with diabetic CKD (eGFR 22) on enalapril has K 6.0, HCO₃ 16, phosphate 2.1 mmol/L and itching. → ECG; review enalapril/NSAIDs and diet; sodium bicarbonate 1 g BD; phosphate diet + binder; check Ca, PTH, vitamin D; nephrology referral for dialysis planning ${r(1)} ${r(2)}.</p>
+<p>A 60-year-old with diabetic CKD (eGFR 22) on enalapril has K 6.0, HCO₃ 16, phosphate 2.1 mmol/L and itching. → K 6.0 is moderate: ECG now and repeat K within a day ${r(3)}; stop enalapril and any NSAID for now and review diet; sodium bicarbonate 1 g BD; phosphate diet + binder; check Ca, PTH, vitamin D; nephrology referral for dialysis planning ${r(1)} ${r(2)}.</p>
 ` },
 
 { id: "ddx", title: "Other causes to consider", html: `
@@ -87,7 +87,7 @@ ${tbl(["Finding", "Also think of"], [
 { id: "staging", title: "CKD electrolyte check", html: `<div class="calc" data-calc="ckdlytes"></div>` },
 
 { id: "manage", title: "Management", html: `
-<h3>Potassium ${r(1)}</h3><ul><li>Review drugs (ACEi/ARB, NSAIDs, co-trimoxazole; spironolactone ${LB.exp("NOT IN EXTRACT")}) and diet; acute hyperkalaemia per ${P("potassium-adult", "Potassium page")}.</li></ul>
+<h3>Potassium ${r(1)}</h3><ul><li>Review drugs (ACEi/ARB, NSAIDs, co-trimoxazole; spironolactone ${LB.exp("NOT IN EXTRACT")}) and diet; acute hyperkalaemia per ${P("potassium-adult", "Potassium page")}.</li><li>5.5–5.9: repeat within 3 days. 6.0–6.4: repeat within 1 day, with an ECG. 6.5 or more, ECG change or unwell: hospital now ${r(3)}.</li><li>Binders for lasting high K: the UK now uses sodium zirconium cyclosilicate or patiromer and no longer suggests calcium polystyrene ${r(3)}. Calcium polystyrene is the only one on the Bhutan list, so use it with that in mind.</li></ul>
 <h3>Acidosis ${r(1)}</h3><ul><li>Sodium bicarbonate 1–2 g orally twice daily, titrated to HCO₃ &gt;18, unless sodium overload; or more fruit and vegetables.</li></ul>
 <h3>Phosphate and calcium ${r(1)} ${r(2)}</h3>
 <ul>
@@ -130,7 +130,7 @@ ${tbl(["Situation", "What to do"], [
 { id: "images", title: "Images", html: `<p>No licensed image used.</p>` },
 
 { id: "flows", title: "Flowchart", html: `
-${F.chart("CKD bloods", [F.d("K high?"), F.a, F.b([["≥6.5 or ECG change", F.s("Emergency — potassium page")], ["Mild", F.s("Drugs, diet; recheck")]]), F.a, F.s("HCO₃ &lt;18 → bicarbonate / fruit-veg"), F.a, F.s("PO₄ high → diet, binder; Ca/PTH/vit D"), F.a, F.e("Not controllable → dialysis planning")])}
+${F.chart("CKD bloods", [F.d("K high?"), F.a, F.b([["≥6.5 or ECG change", F.s("Emergency — potassium page")], ["6.0–6.4", F.s("ECG; drugs, diet; repeat within 1 day")], ["5.5–5.9", F.s("Drugs, diet; repeat within 3 days")]]), F.a, F.s("HCO₃ &lt;18 → bicarbonate / fruit-veg"), F.a, F.s("PO₄ high → diet, binder; Ca/PTH/vit D"), F.a, F.e("Not controllable → dialysis planning")])}
 ` },
 
 { id: "pearls", title: "Pearls and pitfalls", html: `
@@ -151,10 +151,11 @@ ${qa("Registrar", "When to start monitoring PTH and vitamin D in CKD?", "From st
 <ol>
 <li id="ref-1">Merck Manual Professional. Chronic kidney disease. Last updated Feb 2026. <a href="https://www.merckmanuals.com/professional/genitourinary-disorders/chronic-kidney-disease/chronic-kidney-disease" target="_blank" rel="noopener">merckmanuals.com</a> (cites KDIGO 2024).</li>
 <li id="ref-2">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024, §6.6 Acute kidney injury and §6.7 Chronic kidney disease.</li>
+<li id="ref-3">UK Kidney Association. Clinical practice guideline: management of hyperkalaemia in adults, updated July 2026. <a href="https://www.ukkidney.org/sites/default/files/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf" target="_blank" rel="noopener">ukkidney.org (PDF)</a></li>
 </ol>
 ` },
 
-{ id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [["Merck CKD", "<span class='pass'>Read</span>", "Feb 2026"], ["Bhutan STG AKI/CKD", "<span class='pass'>Read</span>", "Dialysis, Ca/vit D"], ["KDIGO 2024 directly", "<span class='unv'>Not read</span>", "Via Merck"], ["NEML items (bicarbonate, binders)", "<span class='unv'>Not checked</span>", "Marked"], ["Calculator PO₄/Ca cut-offs (1.5, 2.1, 2.6)", "<span class='unv'>Usual lab ranges</span>", "Not from source"]], "qc")}` }
+{ id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [["Merck CKD", "<span class='pass'>Read</span>", "Feb 2026"], ["Bhutan STG AKI/CKD", "<span class='pass'>Read</span>", "Dialysis, Ca/vit D"], ["UKKA hyperkalaemia, July 2026", "<span class='pass'>Read</span>", "Potassium bands, recheck times, binders, bicarbonate"], ["KDIGO 2024 directly", "<span class='unv'>Not read</span>", "Via Merck"], ["NEML items (bicarbonate, binders)", "<span class='unv'>Not checked</span>", "Marked"], ["Calculator PO₄/Ca cut-offs (1.5, 2.1, 2.6)", "<span class='unv'>Usual lab ranges</span>", "Not from source"]], "qc")}` }
 ]
 });
 })();

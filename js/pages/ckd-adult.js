@@ -207,7 +207,7 @@ ${tbl(["Nutrient", "Advice", "Source"], [
 <h3>8. Complications</h3>
 ${tbl(["Complication", "Target / threshold", "Treatment"], [
 ["<b>Metabolic acidosis</b>", "Treat when bicarbonate is under 18 mmol/L (KDIGO PP 3.10.1); NICE under 20 with eGFR under 30", dr("sodium_bicarbonate", "Oral sodium bicarbonate") + " 500 mg 2–3 times daily, titrated; do not exceed the upper normal limit"],
-["<b>Hyperkalaemia</b>", "K⁺ over 5.5 persistently", "Diet review, loop diuretic, correct acidosis, " + dr("polystyrene") + " (Bhutan) or " + dr("szc") + "; keep the RAS blocker if possible"],
+["<b>Hyperkalaemia</b>", "K⁺ over 5.5 persistently", "Diet review, loop diuretic, correct acidosis, " + dr("polystyrene") + " (only binder on the Bhutan list; the UK no longer suggests it, 2026) or " + dr("szc") + "; keep the RAS blocker if possible"],
 ["<b>Anaemia</b>", "Investigate when Hb is under 13 (men) or 12 (women)", "Correct iron first (" + dr("ferrous", "oral iron") + ", or " + dr("iron_sucrose", "IV iron") + " when KDIGO 2026 thresholds are met: not on dialysis, ferritin under 100 with TSAT under 40%, or ferritin 100–300 with TSAT under 25%); then " + dr("epoetin", "ESA") + " for symptomatic anaemia, generally at Hb 8.5–10, keeping Hb at or below 11.5 g/dL"],
 ["<b>CKD-MBD</b>", "Phosphate toward normal; avoid hypercalcaemia; PTH trend", "Diet, then binder (" + dr("calcium_carbonate") + " with meals, max 1,500 mg elemental Ca/day, or " + dr("sevelamer") + "); correct vitamin D deficiency; " + dr("calcitriol") + " only for severe, progressive hyperparathyroidism in G4–G5"],
 ["Hyperuricaemia", "Symptomatic gout only", "Xanthine oxidase inhibitor (allopurinol, dose-adjusted) after first gout attack; do not treat asymptomatic urate to slow CKD (2D)"],

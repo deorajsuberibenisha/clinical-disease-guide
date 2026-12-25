@@ -88,7 +88,7 @@
       if (!(hr > 0)) { out.textContent = "Enter the heart rate."; return; }
       const r1 = v => Math.round(v * 10) / 10;
       if (hr < 60) {
-        if (c("k")) L.push("<b>Hyperkalaemia possible: calcium gluconate 10% 10 mL IV over 10 min first</b>, then insulin–glucose; check potassium.");
+        if (c("k")) L.push("<b>Hyperkalaemia possible: calcium gluconate 10% " + (child ? "0.5 mL/kg (max 20 mL)" : "30 mL") + " IV over 10 min first</b>, then insulin–glucose; check potassium.");
         if (c("drug")) L.push("Stop the slowing drug; beta-blocker/CCB overdose: glucagon (specialist).");
         if (c("unst") || c("asys")) {
           L.push(child ? "Child: oxygenate and ventilate first (hypoxia is the usual cause); then adrenaline per paediatric life support." : "<b>Atropine 500 mcg IV</b> (NEML ampoule 0.6 mg), repeat to max 3 mg.");

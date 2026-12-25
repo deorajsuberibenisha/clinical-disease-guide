@@ -55,7 +55,7 @@ ${box("bt", "Bhutan note", `<p>In Bhutan, rising caesarean rates make scar pregn
 ` },
 
 { id: "drugs", title: "Medicines", html: `
-<p>${dr("methotrexate")} (systemic/local); ${dr("tranexamic_acid")}; anti-D if RhD negative.</p>
+<p>${dr("methotrexate")} (systemic/local); ${dr("tranexamic_acid")}; anti-D for RhD-negative women: none up to 11+6 weeks; from 12+0 weeks at least 250 IU with medical or surgical treatment (NICE, June 2026, covers up to 12+6 weeks).${r(4)}</p>
 ` },
 
 { id: "populations", title: "Special groups", html: `
@@ -96,7 +96,8 @@ ${qa("Specialist", "Delivery timing if continued?", "34+0 to 35+6 weeks.")}
 <ol>
 <li id="ref-1">SMFM Consult Series #63: Cesarean scar ectopic pregnancy (via search summary). <a href="https://pubmed.ncbi.nlm.nih.gov/35850938/" target="_blank" rel="noopener">PubMed</a></li>
 <li id="ref-2">Jauniaux E. CSP surgical evacuation review (via search summary). <a href="https://discovery.ucl.ac.uk/10176876/2/Jauniaux_Expert%20review%20CSP_Surgical%20evacuation.pdf" target="_blank" rel="noopener">UCL</a></li>
-<li id="ref-3">RCOG Green-top 21 Ectopic pregnancy (recalled). <a href="https://www.rcog.org.uk/" target="_blank" rel="noopener">RCOG</a></li></ol>
+<li id="ref-3">RCOG Green-top 21 Ectopic pregnancy (recalled). <a href="https://www.rcog.org.uk/" target="_blank" rel="noopener">RCOG</a></li>
+<li id="ref-4">NICE NG126. Anti-D immunoglobulin prophylaxis (updated June 2026). <a href="https://www.nice.org.uk/guidance/ng126/chapter/Anti-D-immunoglobulin-prophylaxis" target="_blank" rel="noopener">NICE</a></li></ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `

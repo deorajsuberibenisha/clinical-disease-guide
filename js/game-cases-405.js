@@ -54,9 +54,9 @@
           { t: "Cough syrup", ok: false, harm: 20, why: "Cough remedies with codeine or atropine are harmful." }
         ] },
       { type: "choose", tag: "Dose", q: "Non-severe pneumonia, 10 kg child. Amoxicillin?", sec: "glance",
-        teach: "WHO: amoxicillin 40 mg/kg per dose twice daily for 3 days (5 in high HIV) — 10 kg = 400 mg BD. Bhutan STG 2024: 15 mg/kg/dose 8-hourly — lower than WHO; flag this discrepancy to the programme.",
+        teach: "WHO: amoxicillin 40 mg/kg per dose twice daily; 10 kg = 400 mg BD. Give 5 days: always for chest indrawing, and for fast breathing in Bhutan IMNCI 2025 (WHO accepts 3 days for fast breathing alone where HIV is uncommon). Bhutan doses are lower: IMNCI 2025 25 mg/kg twice daily, STG 2024 15 mg/kg 8-hourly. Flag this to the programme.",
         options: [
-          { t: "400 mg twice daily (40 mg/kg/dose) for 3 days, and flag the STG's lower dose to the programme", ok: true, why: "High-dose amoxicillin overcomes rising pneumococcal resistance; the discrepancy is raised, not hidden.", ref: "WHO 2014/2024; pneumonia-child chapter" },
+          { t: "400 mg twice daily (40 mg/kg/dose) for 5 days, and flag the STG's lower dose to the programme", ok: true, why: "High-dose amoxicillin overcomes rising pneumococcal resistance; the discrepancy is raised, not hidden.", ref: "WHO 2014/2024; pneumonia-child chapter" },
           { t: "4,000 mg twice daily", ok: false, harm: 25, pit: "abx", why: "Tenfold the 400 mg dose for a 10 kg child." },
           { t: "40 mg twice daily", ok: false, harm: 20, pit: "abx", why: "One-tenth of the dose — treatment fails." },
           { t: "Quietly change the department's dose without telling the programme", ok: false, harm: 10, why: "Guideline inconsistencies must be flagged, not fixed silently." }
@@ -80,7 +80,7 @@
     ],
     debrief: `<ul><li><b>Count a full minute</b>, calm, chest bare; ≥60 (<2 mo), ≥50 (2–11 mo), ≥40 (1–5 y).</li>
       <li><b>Under 2 months, fast breathing = admit.</b> Danger signs or SpO₂ <90% = severe.</li>
-      <li>Amoxicillin <b>40 mg/kg/dose BD</b> (10 kg = 400 mg) × 3 days — <b>flag the STG's 15 mg/kg TDS</b>. Severe: ampicillin + gentamicin; oximeter on every ward.</li>
+      <li>Amoxicillin <b>40 mg/kg/dose BD</b> (10 kg = 400 mg) × 5 days; <b>flag the STG's 15 mg/kg TDS</b>. Severe: ampicillin + gentamicin; oximeter on every ward.</li>
       <li>No response at 48 h: TB, HIV, staph, empyema, foreign body.</li></ul>`
   });
 

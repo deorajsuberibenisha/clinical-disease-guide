@@ -6,7 +6,7 @@
    first line and exceptions, beta-blocker or diltiazem/verapamil, digoxin for sedentary, combinations, no amiodarone for long-term rate control,
    emergency cardioversion, < 48 h rate or rhythm, 3 weeks anticoagulation before cardioversion, no CCB/magnesium for cardioversion, amiodarone in LV
    impairment); ESC 2024 AF-CARE (from the previous version of this page — CHA2DS2-VA); Bhutan STG 2024 (no AF section; RHD and heart failure
-   chapters); NEML 2025 text (apixaban 5/2.5 mg; warfarin 1/3 mg; digoxin tab/inj; diltiazem injection only; bisoprolol 5 mg; metoprolol succinate
+   chapters); NEML 2025 text (apixaban 2.5 mg tablet only, NRH/RRH; warfarin 1/3 mg; digoxin tab/inj; diltiazem injection only; bisoprolol 5 mg; metoprolol succinate
    25 mg; propranolol; verapamil 40 mg; amiodarone tab/inj; heparin; enoxaparin — dabigatran and rivaroxaban NOT found; previous page error corrected). */
 (function () {
 const D = (id, t) => `<a href="#/fdb/${id}">${t}</a>`;
@@ -28,7 +28,7 @@ sections: [
 <div><h4>Stroke</h4><p>CHA₂DS₂-VASc ≥ 2 → anticoagulate (men with 1: consider). Apixaban, or warfarin INR 2–3; warfarin only with moderate–severe mitral stenosis or mechanical valve ${r(1)} ${r(2)}.</p></div>
 <div><h4>Never</h4><p>Aspirin alone for stroke prevention; do not withhold anticoagulation just for age or falls ${r(2)} ${r(3)}.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>The Bhutan STG has no AF section ${r(4)}. NEML 2025 has <b>apixaban 5 mg and 2.5 mg</b>, warfarin 1 mg and 3 mg, digoxin tablets and injection, bisoprolol 5 mg, metoprolol succinate 25 mg, propranolol, verapamil 40 mg, amiodarone tablets and injection, diltiazem <b>injection only</b>, heparin and enoxaparin; <b>dabigatran and rivaroxaban are not listed</b> ${r(5)}. INR monitoring is needed for warfarin — check local laboratory access before starting ${LB.loc()}. Patients with rheumatic mitral stenosis and AF must take warfarin, not apixaban ${r(1)} ${r(3)} ${P("rhd-adult", "RHD")}.</p>`)}
+${box("bt", "Bhutan note", `<p>The Bhutan STG has no AF section ${r(4)}. NEML 2025 has <b>apixaban 2.5 mg tablets only</b> (national and regional referral hospitals; a 5 mg dose = 2 tablets), warfarin 1 mg and 3 mg, digoxin tablets and injection, bisoprolol 5 mg, metoprolol succinate 25 mg, propranolol, verapamil 40 mg, amiodarone tablets and injection, diltiazem <b>injection only</b>, heparin and enoxaparin; <b>dabigatran and rivaroxaban are not listed</b> ${r(5)}. INR monitoring is needed for warfarin — check local laboratory access before starting ${LB.loc()}. Patients with rheumatic mitral stenosis and AF must take warfarin, not apixaban ${r(1)} ${r(3)} ${P("rhd-adult", "RHD")}.</p>`)}
 ` },
 { id: "overview", title: "Types and causes", html: `${tbl(["Type", "Definition"], [
 ["Paroxysmal", "Episodes of less than 7 days " + r(1)],
@@ -53,7 +53,7 @@ ${tbl(["Precipitants / risk factors", ""], [
 ["Check pulse in", "Breathlessness, palpitations, syncope, dizziness, chest discomfort, stroke or TIA " + r(2)],
 ["Immediate intervention indicators", "SBP ≤ 90, HR > 150 or < 50, ongoing angina, heart failure, TIA/stroke, major bleed on anticoagulant " + r(1)]
 ])}
-<h3>The typical patient</h3><p>A 66-year-old hypertensive man in Paro has 2 days of palpitations; pulse irregular 128, BP 140/90, no heart failure; echo LVEF 55%, no mitral stenosis. This is new AF, haemodynamically stable: rate control with a beta-blocker; CHA₂DS₂-VASc = 2 (age 65–74, hypertension) → apixaban 5 mg twice daily; check TSH, alcohol intake, BP control ${r(1)} ${r(2)}.</p>` },
+<h3>The typical patient</h3><p>A 66-year-old hypertensive man in Paro has 2 days of palpitations; pulse irregular 128, BP 140/90, no heart failure; echo LVEF 55%, no mitral stenosis. This is new AF, haemodynamically stable: rate control with a beta-blocker; CHA₂DS₂-VASc = 2 (age 65–74, hypertension) → apixaban 5 mg (two 2.5 mg tablets) twice daily; check TSH, alcohol intake, BP control ${r(1)} ${r(2)}.</p>` },
 { id: "ddx", title: "Differential diagnosis", html: `${tbl(["Condition", "Clue"], [
 ["Atrial flutter", "Saw-tooth waves, often regular ~150 — manage stroke risk the same way " + r(2)],
 ["Multifocal atrial tachycardia", "Varying P waves, lung disease " + LB.exp()],
@@ -91,7 +91,7 @@ ${tbl(["Precipitants / risk factors", ""], [
 <h3>4. Long-term rhythm control</h3><p>Beta-blocker first; amiodarone if LV impairment/heart failure; specialist options (flecainide, propafenone, sotalol, dronedarone, ablation) ${r(1)} ${r(2)}.</p>
 <h3>5. Package of care</h3><p>Education on stroke, anticoagulation, rate and rhythm, who to contact; risk-factor and lifestyle modification ${r(1)} ${r(2)}.</p>` },
 { id: "drugs", title: "Medicines", html: `${tbl(["Drug", "Use", "Bhutan NEML"], [
-[D("apixaban", "Apixaban"), "5 mg twice daily; 2.5 mg twice daily if 2 of: age ≥ 80, weight ≤ 60 kg, creatinine ≥ 133 µmol/L " + LB.exp("DOSE-REDUCTION CRITERIA FROM PREVIOUS PAGE (ESC) — CHECK LABEL"), "5 mg, 2.5 mg " + r(5)],
+[D("apixaban", "Apixaban"), "5 mg (2 tablets) twice daily; 2.5 mg (1 tablet) twice daily if 2 of: age ≥ 80, weight ≤ 60 kg, creatinine ≥ 133 µmol/L " + LB.exp("DOSE-REDUCTION CRITERIA FROM PREVIOUS PAGE (ESC) — CHECK LABEL"), "2.5 mg tablet only (NRH, RRH) " + r(5)],
 [D("warfarin", "Warfarin"), "Target INR 2–3 " + r(1), "1 mg, 3 mg " + r(5)],
 [D("bisoprolol", "Bisoprolol"), "Rate control " + r(2), "5 mg " + r(5)],
 [D("metoprolol", "Metoprolol"), "Rate control " + r(1), "Succinate 25 mg " + r(5)],
@@ -141,7 +141,7 @@ ${qa("Specialist", "When must warfarin be used instead of a DOAC?", "Moderate–
 ["ICMR STW 2026", "<span class='pass'>Checked</span>", "Read in full"],
 ["NICE NG196", "<span class='pass'>Checked</span>", "Read"],
 ["ESC 2024", "<span class='unv'>Carried over</span>", "From previous page version; not re-read"],
-["NEML DOACs", "<span class='pass'>Corrected</span>", "Dabigatran not on NEML 2025 (previous page wrong)"],
+["NEML DOACs", "<span class='pass'>Corrected</span>", "Apixaban 2.5 mg only; dabigatran not on NEML 2025 (previous page wrong)"],
 ["Calculators", "<span class='pass'>Kept</span>", "chadsvasc, hasbled"],
 ["Images", "<span class='pass'>Checked</span>", "Licensed Commons ECG"]
 ], "qc")}` }

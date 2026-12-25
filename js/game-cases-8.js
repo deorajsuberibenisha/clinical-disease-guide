@@ -78,7 +78,7 @@
         { t: "Teething", ok: false, why: "Not a cause." }
       ] },
       { type: "choose", tag: "A different child", scene: "<p><b>A different child</b>, 18 months: cough and fever 3 days, RR 52, mild lower chest indrawing, drinking well, alert, SpO₂ 95%.</p>", q: "What is right?", sec: "manage", options: [
-        { t: "Non-severe pneumonia: oral amoxicillin 40 mg/kg per dose twice daily for 3 days at home; review after 3 days or at once if worse", ok: true, why: "WHO high dose. Bhutan STG uses 15 mg/kg 8-hourly: a discrepancy the chapter flags." },
+        { t: "Non-severe pneumonia: oral amoxicillin 40 mg/kg per dose twice daily for 5 days at home; review after 3 days or at once if worse", ok: true, why: "WHO dose; chest indrawing needs 5 days, not 3. Bhutan IMNCI 2025 also treats at home for 5 days (25 mg/kg twice daily). The STG 2024 uses 15 mg/kg 8-hourly and refers for chest indrawing." },
         { t: "Admit for IV ampicillin and gentamicin", ok: false, why: "No danger signs and SpO₂ normal." },
         { t: "No antibiotic: just a cold", ok: false, harm: 20, why: "Fast breathing at 1–5 years is 40 or more: pneumonia." },
         { t: "Chest X-ray and bloods before deciding", ok: false, why: "Do not over-investigate an alert, well child." }
@@ -92,7 +92,7 @@
     ],
     debrief: `<ul><li><b>Count the rate for a full minute:</b> 60 or more under 2 months, 50 or more at 2–11 months, 40 or more at 1–5 years; look for indrawing.</li>
       <li><b>Severe</b> = danger sign, stridor when calm, or SpO₂ under 90% → admit, oxygen, ampicillin 50 mg/kg 6-hourly + gentamicin 7.5 mg/kg daily for at least 5 days.</li>
-      <li><b>Non-severe:</b> amoxicillin 40 mg/kg/dose BD for 3 days; review at 3 days.</li>
+      <li><b>Non-severe:</b> amoxicillin 40 mg/kg/dose BD for 5 days (always 5 with chest indrawing); review at 3 days.</li>
       <li><b>No better at 48 h:</b> staph, empyema, TB, HIV, foreign body. Staph: cloxacillin + gentamicin.</li>
       <li><b>Prevent:</b> Hib and pneumococcal vaccines, breastfeeding, less indoor smoke.</li></ul>`
   });

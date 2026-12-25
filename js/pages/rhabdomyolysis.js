@@ -104,8 +104,8 @@ ${tbl(["Test", "Finding"], [
 { id: "drugs", title: "Medicines", html: `
 ${tbl(["Drug", "Use", "Note"], [
 ["0.9% saline / Ringer's lactate", "Volume and urine flow", "Titrate to urine output and overload"],
-[dr("calcium_gluconate"), "Hyperkalaemia with ECG changes", "10 mL 10% IV over 5–10 min"],
-[dr("insulin_soluble") + " + " + dr("dextrose"), "Shift potassium", "10 units with 25 g glucose " + LB.exp()],
+[dr("calcium_gluconate"), "Hyperkalaemia with ECG changes", "30 mL 10% IV over 10 min; repeat if the ECG has not improved " + r(3)],
+[dr("insulin_soluble") + " + " + dr("dextrose"), "Shift potassium", "10 units (0.25 mL of 40 units/mL) with 25 g glucose " + r(3)],
 [dr("salbutamol"), "Shift potassium", "10–20 mg nebulised"],
 [dr("thiamine"), "Alcohol-related cases", "Before glucose"]])}
 <p>Avoid nephrotoxins (NSAIDs such as ${dr("ibuprofen")}, aminoglycosides, contrast) during the acute phase.</p>
@@ -170,11 +170,13 @@ ${qa("Specialist", "Name 3 drug classes causing rhabdomyolysis.", "Statins, anti
 <ol>
 <li id="ref-1">Merck Manual Professional Version. Rhabdomyolysis. <a href="https://www.merckmanuals.com/professional/genitourinary-disorders/acute-kidney-injury/rhabdomyolysis" target="_blank" rel="noopener">merckmanuals.com</a></li>
 <li id="ref-2">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024 (no rhabdomyolysis section).</li>
+<li id="ref-3">UK Kidney Association. Clinical practice guideline: management of hyperkalaemia in adults, updated July 2026. <a href="https://www.ukkidney.org/sites/default/files/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf" target="_blank" rel="noopener">ukkidney.org (PDF)</a></li>
 </ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [
 ["Bhutan STG", "<span class='pass'>Read</span>", "Not covered"],
+["UKKA hyperkalaemia, July 2026", "<span class='pass'>Read directly</span>", "Calcium and insulin doses"],
 ["Merck rhabdomyolysis", "<span class='pass'>Read directly</span>", "Diagnosis, causes, treatment"],
 ["Fluid rates and targets, bicarbonate/mannitol, calcium handling, Bhutan causes", "<span class='warn'>Expert opinion / local</span>", "Marked"],
 ["Calculator", "<span class='pass'>Tested</span>", "rhabdoplan"]], "qc")}` }

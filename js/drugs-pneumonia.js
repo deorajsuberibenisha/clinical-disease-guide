@@ -5,12 +5,12 @@ Object.assign(GUIDE.drugs, {
 
 amoxicillin: {
   name: "Amoxicillin", cls: "Aminopenicillin (beta-lactam)", brands: "Amoxil, Mox, many generics",
-  bt: "Listed — 250 mg / 500 mg capsules and syrup (down to PHC)",
+  bt: "Listed: 250 mg capsule and 125 mg/5 mL syrup (down to PHC), 1 g tablet (hospitals, listed for H. pylori)",
   moa: "<p>Kills dividing bacteria by blocking cell-wall synthesis. It covers <i>Streptococcus pneumoniae</i> (where penicillin-susceptible), many streptococci, and (with clavulanate) <i>Haemophilus influenzae</i> and <i>Moraxella catarrhalis</i>.</p>",
   ind: "<p>First-line oral antibiotic for community-acquired pneumonia in adults and for non-severe pneumonia in children.</p>",
   ci: "<ul><li>Penicillin anaphylaxis (not just a mild rash).</li><li>Infectious mononucleosis (almost always causes a rash).</li></ul>",
   adult: "<p><b>CAP: 500 mg–1 g three times daily</b>. ATS/IDSA 2019 recommends 1 g three times daily for otherwise healthy outpatients; Bhutan STG 2024 uses 500 mg three times daily for 7 days.</p>",
-  child: "<p><b>Non-severe pneumonia (WHO high-dose): 40 mg/kg per dose twice daily</b> (80 mg/kg/day), for <b>3 days</b> (low HIV prevalence) or <b>5 days</b> (high HIV prevalence). Bhutan STG 2024 uses 15 mg/kg per dose three times daily. General upper limit 1 g per dose.</p>",
+  child: "<p><b>Non-severe pneumonia (WHO high-dose): 40 mg/kg per dose twice daily</b> (80 mg/kg/day) for <b>5 days</b>. Chest indrawing is always 5 days; WHO accepts 3 days only for fast breathing alone where HIV prevalence is low. Bhutan IMNCI 2025 uses 25 mg/kg per dose twice daily for 5 days; Bhutan STG 2024 uses 15 mg/kg per dose three times daily. General upper limit 1 g per dose.</p>",
   neo: "<p>Used in neonatal sepsis/infection at 50 mg/kg per dose 12-hourly (specialist care).</p>",
   preg: "<p>Safe in pregnancy.</p>", bf: "<p>Compatible; small amounts in milk.</p>",
   renal: "<p>CrCl 10–30 mL/min: increase the interval to every 12 hours; below 10 mL/min or dialysis: every 24 hours.</p>",
@@ -20,7 +20,7 @@ amoxicillin: {
   ae: "<p>Nausea, diarrhoea, rash (maculopapular; with mononucleosis almost universal), and rarely anaphylaxis or antibiotic-associated colitis.</p>",
   mon: "<p>Clinical response; watch for rash and diarrhoea.</p>",
   tox: "<p>Large doses rarely cause crystalluria (keep fluids up); otherwise low toxicity.</p>",
-  src: "<p>Bhutan STG 2024 §3.1 and §12.2.1; ATS/IDSA CAP 2019; WHO Pocket Book 2013; BNF/BnFC.</p>"
+  src: "<p>Bhutan STG 2024 §3.1 and §12.2.1; Bhutan IMNCI 2025; Bhutan NEML 2025; ATS/IDSA CAP 2019; WHO pneumonia and diarrhoea guideline 2024; WHO Pocket Book 2013; BNF/BnFC.</p>"
 },
 
 coamoxiclav: {

@@ -1,5 +1,5 @@
 /* Heparin-induced thrombocytopenia (HIT). NEW disease (batch N-89, 9 Dec 2026). Related: vte-adult, itp.
-   Sources read: Bhutan STG 2024 (no section). NEML 2025: apixaban 2.5/5 mg; heparin and enoxaparin; no argatroban/fondaparinux.
+   Sources read: Bhutan STG 2024 (no section). NEML 2025: apixaban 2.5 mg tablet only (NRH/RRH); heparin and enoxaparin; no argatroban/fondaparinux.
    Merck Manual Professional, Heparin-induced thrombocytopenia (Jun 2026, read this session: immune — antibodies to heparin–platelet
    factor 4 complex activate platelets → thrombocytopenia and paradoxical thrombosis (venous and arterial); occurs in up to ~2.4% with
    unfractionated heparin, less with LMWH; suspect if platelet count falls > 50%, usually 5–10 days after starting heparin; 4Ts score —
@@ -26,7 +26,7 @@ sections: [
 <div><h4>Do</h4><p>Stop all heparin; non-heparin anticoagulant.</p></div>
 <div><h4>Don't</h4><p>Warfarin before platelets recover.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>No Bhutan STG section. NEML has apixaban, which Merck lists as an option; argatroban, bivalirudin and fondaparinux are not on NEML. PF4–heparin antibody testing is unlikely to be available locally — use the 4Ts score and act clinically. Check the platelet count before and during heparin therapy so a fall is noticed.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>No Bhutan STG section. NEML 2025 has apixaban as a 2.5 mg tablet (national and regional referral hospitals; 5 mg = 2 tablets, 10 mg = 4 tablets), which Merck lists as an option; argatroban, bivalirudin and fondaparinux are not on NEML. PF4–heparin antibody testing is unlikely to be available locally — use the 4Ts score and act clinically. Check the platelet count before and during heparin therapy so a fall is noticed.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "The disease", html: `
@@ -82,7 +82,7 @@ ${tbl(["Test", "Note"], [
 ` },
 
 { id: "drugs", title: "Medicines", html: `${tbl(["Medicine", "Use (Merck)", "Notes"], [
-["Apixaban", "Non-heparin anticoagulant", "NEML"],
+["Apixaban", "Non-heparin anticoagulant", "NEML: 2.5 mg tablet (NRH, RRH)"],
 ["Argatroban, bivalirudin", "IV options", "Not on NEML"],
 ["Fondaparinux, rivaroxaban", "Options", "Not on NEML"],
 ["Warfarin", "Only after platelet recovery", ""],
@@ -133,7 +133,7 @@ ${qa("Specialist", "4Ts high band?", "6–8 (Merck).")}
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [
-["Bhutan STG / NEML", "<span class='pass'>Checked</span>", "No section; apixaban on NEML"],
+["Bhutan STG / NEML", "<span class='pass'>Checked</span>", "No section; apixaban 2.5 mg on NEML"],
 ["Merck", "<span class='pass'>Read directly</span>", "Jun 2026"],
 ["Second source", "<span class='unv'>1 source</span>", ""],
 ["Calculator", "<span class='pass'>Tested</span>", "fourts"]], "qc")}` }

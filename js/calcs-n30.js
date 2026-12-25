@@ -41,7 +41,7 @@
         const t = [];
         if (hr > 80) t.push(`HR ${hr} → target 60–80`);
         if (sbp > 120) t.push(`SBP ${sbp} → target ≤120`);
-        if (t.length) L.push("<b>" + t.join("; ") + "</b>: IV beta-blocker first (metoprolol, esmolol, labetalol); verapamil/diltiazem if intolerant.");
+        if (t.length) L.push("<b>" + t.join("; ") + "</b>: IV beta-blocker first (metoprolol, esmolol, labetalol; labetalol 5 mg/mL injection is the one on NEML 2025, down to district hospital); verapamil/diltiazem if intolerant.");
         else if (hr > 0 && sbp > 0) L.push("HR and SBP within target — keep monitoring perfusion (urine, mental state).");
         if (sbp > 110 && c("bb")) L.push("SBP still &gt;110 on beta-blockade: add nitroprusside infusion.");
         else if (sbp > 110) L.push("Do NOT start a vasodilator before beta-blockade.");

@@ -1138,7 +1138,7 @@
      "multi": true,
      "q": "The QRS is narrow again. What next? Select all.",
      "sec": "manage",
-     "teach": "Insulin 10 units + 25 g glucose (50 mL of 50%); glucose checks for 6 h; salbutamol 10–20 mg nebulised (lower 10 mg with heart disease); bicarbonate as acidotic; dialysis as oliguric.",
+     "teach": "Insulin 10 units (0.25 mL of 40 units/mL) + 25 g glucose (100 mL of 25% or 50 mL of 50%); glucose checks for 6 h, and 10% glucose 50 mL/h for 5 h if it was under 7 mmol/L before insulin; salbutamol 10–20 mg nebulised (lower 10 mg with heart disease); bicarbonate as acidotic; dialysis as oliguric.",
      "options": [
       {
        "t": "Soluble insulin 10 units IV with 25 g of glucose, and glucose checks for 6 hours",

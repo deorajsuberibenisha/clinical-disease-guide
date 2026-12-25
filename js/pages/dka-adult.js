@@ -157,7 +157,7 @@ ${tbl(["Setting", "What to do"], [
 ${tbl(["Drug", "Dose", "Notes"], [
 [dr("insulin_soluble"), "0.1 unit/kg/h IV; 0.05 unit/kg/h once glucose under 250", "50 units in 50 mL saline; NEML"],
 [dr("insulin_analogue"), "SC every 1–2 h for mild DKA (e.g. 0.2 unit/kg then 0.1 unit/kg hourly)", "Where available"],
-[dr("kcl"), "20–30 mmol/L of fluid; 10 mmol/h if K under 3.5", "Never as IV bolus; maximum 20 mmol/h peripherally"],
+[dr("kcl"), "20–30 mmol/L of fluid; 10 mmol/h if K under 3.5", "Never as IV bolus. Add up all the potassium running: 30 mmol/L at 500 mL/h is 15 mmol/h. Above 10 mmol/h keep a cardiac monitor on; do not go above 20 mmol/h"],
 [dr("ringer_lactate"), "500–1000 mL/h first 2–4 h", "Balanced crystalloid; NEML"],
 [dr("dextrose"), "5–10% when glucose under 250 mg/dL", "With continued insulin"],
 [dr("sodium_bicarbonate"), "100 mmol (8.4%) in 400 mL water over 2 h if pH under 7.0", "Rarely needed"],

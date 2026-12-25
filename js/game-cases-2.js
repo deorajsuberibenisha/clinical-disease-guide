@@ -93,7 +93,7 @@
         q: "What changes?", sec: "manage", options: [
         { t: "Give KCl 10 mmol/hour through a large vein with a cardiac monitor, and hold insulin until K is over 3.5", ok: true, why: "Insulin would drive potassium lower; a level of 2.5 or under during treatment triples mortality." },
         { t: "Start insulin anyway; add potassium later", ok: false, harm: 40, why: "Insulin pushes potassium into cells. Starting it at 3.1 can cause a fatal arrhythmia." },
-        { t: "Give 20 mmol KCl as an IV push", ok: false, harm: 60, why: "Potassium is never given as an IV bolus: it can stop the heart. Maximum 20 mmol/h peripherally." },
+        { t: "Give 20 mmol KCl as an IV push", ok: false, harm: 60, why: "Potassium is never given as an IV bolus: it can stop the heart. Here it goes in by pump at 10 mmol/h, on a monitor." },
         { t: "Nothing changes", ok: false, harm: 40, why: "Potassium under 3.5 changes everything: replace it first, hold insulin." }
       ] },
       { type: "choose", tag: "Management", scene: "<p><b>Six hours later.</b> Glucose is now <b>230 mg/dL</b>, but the bicarbonate is only 14 and urine ketones are still 2+.</p>", vitals: { Pulse: "100", BP: "110/70" },

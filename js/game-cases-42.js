@@ -120,7 +120,7 @@
       ] },
       { type: "tests", q: "Tests.", items: [
         { t: "Glucose", tier: 1, tat: 2, a: "<b>486 mg/dL (27 mmol/L).</b>", k: "key", why: "Diabetes.", sec: "glance" },
-        { t: "Venous gas, ketones", tier: 2, tat: 20, a: "<b>pH 7.12; HCO₃ 8; ketones 5.2.</b>", k: "key", why: "Moderate–severe DKA.", sec: "manage" },
+        { t: "Venous gas, ketones", tier: 2, tat: 20, a: "<b>pH 7.12; HCO₃ 8; ketones 5.2.</b>", k: "key", why: "Moderate DKA: pH 7.10–7.19, bicarbonate 5–10. Severe is pH under 7.1 or bicarbonate under 5.", sec: "manage" },
         { t: "Potassium", tier: 2, tat: 30, a: "K 4.6.", k: "key", why: "Before potassium and insulin.", sec: "manage" }
       ] },
       { type: "choose", tag: "Diagnose", q: "Thirst, bedwetting, vomiting, deep breathing, glucose 486, pH 7.12.", sec: "glance",

@@ -31,7 +31,7 @@ sections: [
 <div><h4>Pregnancy</h4><p>Heparin + low-dose aspirin; heparin for 6 weeks after delivery (Merck).</p></div>
 <div><h4>Emergency</h4><p>Catastrophic APS: ≥ 3 organs within days — ICU care.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Bhutan STG 2024 lists APS (with SLE) as a <b>high-risk factor for pre-eclampsia</b>. NEML has <b>warfarin</b> 1, 3 and 5 mg, <b>heparin</b> 5000 IU/mL, <b>enoxaparin</b>, <b>aspirin 75 mg</b>, <b>hydroxychloroquine</b> 200 mg and <b>methylprednisolone</b> 500 mg. Antibody tests (especially lupus anticoagulant) may need referral to JDWNRH or a lab outside the country — send samples <b>before</b> starting anticoagulation where possible. DOACs and eculizumab are not on the NEML.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>Bhutan STG 2024 lists APS (with SLE) as a <b>high-risk factor for pre-eclampsia</b>. NEML has <b>warfarin</b> 1, 3 and 5 mg, <b>heparin</b> 5000 IU/mL, <b>enoxaparin</b>, <b>aspirin 75 mg</b>, <b>hydroxychloroquine</b> 200 mg and <b>methylprednisolone</b> 500 mg. Antibody tests (especially lupus anticoagulant) may need referral to JDWNRH or a lab outside the country — send samples <b>before</b> starting anticoagulation where possible. The only DOAC on the NEML is apixaban (2.5 mg tablet, national and regional referral hospitals), but DOACs should be avoided in high-risk APS. Eculizumab is not on the NEML.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "The disease", html: `
@@ -119,7 +119,7 @@ ${tbl(["Test", "Notes"], [
 [dr("aspirin"), "High-risk carriers; pregnancy", "NEML 75 mg"],
 [dr("hydroxychloroquine"), "SLE-associated", "NEML"],
 [dr("methylprednisolone"), "CAPS", "NEML 500 mg"],
-["DOACs (rivaroxaban, apixaban)", "Avoid in high-risk APS", "Not on NEML"]])}` },
+["DOACs (rivaroxaban, apixaban)", "Avoid in high-risk APS", "Apixaban 2.5 mg on NEML (NRH, RRH); rivaroxaban not on NEML"]])}` },
 
 { id: "populations", title: "Special groups", html: `
 ${tbl(["Group", "Point"], [

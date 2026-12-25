@@ -1,6 +1,7 @@
 /* Diabetic ketoacidosis — children and adolescents
    Sources: Bhutan STG 5.4; Bhutan Hospital IMNCI 2024 (DKA only as a cause of breathlessness); ICMR Guidelines for Management of Type 1 Diabetes 2022 (ch. 5, read in full);
-   ISPAD 2022 (Glaser, doi 10.1111/pedi.13406 — full text not accessible; only its listed changes used); PECARN FLUID trial (NEJM 2018); Muir 2004 cerebral oedema criteria. */
+   ISPAD 2022 (Glaser, doi 10.1111/pedi.13406 — full text not accessible; only its listed changes used);
+   ISPAD 2026 (Glaser, doi 10.1159/hrp/adaag078, published 3 Dec 2026: abstract only, full text not accessible); PECARN FLUID trial (NEJM 2018); Muir 2004 cerebral oedema criteria. */
 registerPage({
 id: "dka-child",
 title: "Diabetic Ketoacidosis (DKA) — Children and Adolescents",
@@ -8,7 +9,7 @@ subtitle: "Spot DKA in a breathless, vomiting or drowsy child; restore circulati
 age: "Children and adolescents", specs: ["paeds", "endo", "picu", "emerg"],
 keywords: ["paediatric DKA", "childhood DKA", "cerebral oedema", "cerebral edema", "ISPAD", "PECARN", "new onset type 1 diabetes", "insulin infusion child", "mannitol", "hypertonic saline", "fluid deficit", "Holliday-Segar", "sick day rules child"],
 related: ["dka-adult", "dm-child", "hypo-child", "sepsis-child", "icp-child", "ge-child", "shock-child"],
-updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
+updated: "26 Dec 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [
 
 { id: "glance", title: "At a glance", html: `
@@ -16,12 +17,12 @@ sections: [
 <div class="glance">
 <div><h4>Suspect</h4><p>Vomiting with deep fast breathing, weight loss, bed-wetting, thirst; abdominal pain; drowsiness; candidal nappy rash in infants. <b>Check glucose in every sick child who is breathing fast without a chest cause.</b></p></div>
 <div><h4>Diagnose</h4><p>Glucose over 200 mg/dL (11 mmol/L) + pH under 7.3 or bicarbonate under 18 + ketones (blood 3 mmol/L or more, or urine 2+).</p></div>
-<div><h4>Circulation</h4><p>Shock: 0.9% saline 20 mL/kg, reassess. No shock: 10 mL/kg (to 20 mL/kg) over 20–60 minutes.</p></div>
+<div><h4>Circulation</h4><p>Shock: 0.9% saline 20 mL/kg, reassess. No shock: 10 mL/kg over 30–60 minutes (ISPAD 2022 allows 10–20 mL/kg over 20–30 minutes).</p></div>
 <div><h4>Deficit</h4><p>Assume 5–10% (ICMR: 3, 6 or 9%) and replace evenly over 24–48 h with maintenance. Use the calculator.</p></div>
 <div><h4>Insulin</h4><p>${dr("insulin_soluble")} 0.05–0.1 unit/kg/h, started <b>at least 1 hour after</b> fluids, <b>no bolus</b>, only once potassium is above 3.3.</p></div>
 <div><h4>Brain</h4><p>Headache, slowing pulse, rising BP, falling GCS, incontinence: ${dr("mannitol")} 0.5–1 g/kg or ${dr("hypertonic_saline", "3% saline")} 2.5–5 mL/kg at once, before any scan.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>STG 5.4 makes hydration the mainstay, starting with a 20 mL/kg bolus and maintenance, with referral to a higher centre. The Hospital IMNCI 3rd edition (2024) lists DKA only as a metabolic cause of fast breathing. There is no national paediatric DKA protocol, so this chapter follows ICMR 2022 (India) and ISPAD 2022. A practical point: a 20 mL/kg bolus is right for a shocked child, but a child who is not shocked should get 10 mL/kg and slow deficit replacement. Children are cared for at JDWNRH and regional referral hospitals. Soluble insulin, KCl, mannitol and 0.9% saline are on NEML 2025. Blood ketone meters are scarce, so use urine ketones with venous gas or serum bicarbonate. ${LB.bt()}</p>`)}
+${box("bt", "Bhutan note", `<p>STG 5.4 makes hydration the mainstay, starting with a 20 mL/kg bolus and maintenance, with referral to a higher centre. The Hospital IMNCI 3rd edition (2024) lists DKA only as a metabolic cause of fast breathing. There is no national paediatric DKA protocol, so this chapter follows ICMR 2022 (India) and ISPAD 2022. ISPAD published a new edition in December 2026; what is known of it is under "Where guidance differs". A practical point: a 20 mL/kg bolus is right for a shocked child, but a child who is not shocked should get 10 mL/kg and slow deficit replacement. Children are cared for at JDWNRH and regional referral hospitals. Soluble insulin, KCl, mannitol and 0.9% saline are on NEML 2025. Blood ketone meters are scarce, so use urine ketones with venous gas or serum bicarbonate. ${LB.bt()}</p>`)}
 ` },
 
 { id: "overview", title: "What it is and who is at risk", html: `
@@ -62,6 +63,7 @@ ${tbl(["Topic", "Bhutan STG", "ICMR 2022", "ISPAD 2022 / BSPED", "This guide and
 ["Insulin", "—", "0.05–0.1 unit/kg/h, 1 h after fluids, no bolus", "0.05–0.1 unit/kg/h, 1–2 h after fluids, no bolus", "Same; 0.05 in young children and mild DKA"],
 ["Delay insulin if K under", "—", "3.3", "ISPAD: replace K first if hypokalaemic", "3.3"],
 ["Mannitol dose", "—", "0.25–1 g/kg over 20 min", "0.5–1 g/kg over 10–15 min", "0.5–1 g/kg"]])}
+<p><b>ISPAD 2026 (published 3 December 2026).</b> Its summary lists these changes from 2022: more treatment options for mild DKA and for hyperosmolar DKA; basal insulin given early, while the IV insulin is still running, to ease the change to SC insulin; continuous glucose monitoring as an extra aid; and, for HHS, a venous pH above 7.30 and 0.45% to 0.9% saline. Only the summary could be read, so the doses in this chapter are still those of ICMR 2022 and ISPAD 2022. Check the full guideline before changing local practice.${r(7)}</p>
 ` },
 
 { id: "presentation", title: "Clinical presentation", html: `
@@ -144,7 +146,8 @@ ${tbl(["Criteria (Muir 2004)", "Features"], [
 <li>CT only after stabilisation, to exclude thrombosis or haemorrhage.${r(1, 4)}</li></ol>
 <h3>G. Switching to subcutaneous insulin</h3>
 <ul><li>When glucose is under 200 mg/dL, the child is eating, and at least two of: pH over 7.30, bicarbonate 15 or more (18 by ISPAD 2022), anion gap under 12, β-hydroxybutyrate under 1.</li>
-<li>Give SC insulin before a meal; stop the infusion 30–60 minutes later (rapid-acting) or 1–2 hours later (soluble). Usual total 0.7–1 unit/kg/day for a new diagnosis (adolescents up to 1.2), as basal-bolus or twice-daily premixed. See <a href="#/d/dm-child">diabetes in children</a>.${r(1)}</li></ul>
+<li>Give SC insulin before a meal; stop the infusion 30–60 minutes later (rapid-acting) or 1–2 hours later (soluble). Usual total 0.7–1 unit/kg/day for a new diagnosis (adolescents up to 1.2), as basal-bolus or twice-daily premixed. See <a href="#/d/dm-child">diabetes in children</a>.${r(1)}</li>
+<li>ISPAD 2026 also recommends giving basal insulin early, while the IV insulin is still running, to make this change easier. Its dose and timing could not be read, so agree them with the paediatric diabetes team.${r(7)} Keep checking glucose hourly: in one study of early glargine, low glucose was more common while the infusion was running and less common after it stopped.${r(8)}</li></ul>
 <h3>H. Working in Bhutan</h3>
 ${tbl(["Setting", "What to do"], [
 ["BHU or PHC", "Glucose and urine ketones in any vomiting, breathless or drowsy child. Shock: 20 mL/kg 0.9% saline; no shock: 10 mL/kg, then maintenance. Refer urgently with a nurse. No insulin without a potassium result unless told to by a referral-hospital doctor"],
@@ -166,7 +169,7 @@ ${tbl(["Drug", "Dose", "Notes"], [
 { id: "populations", title: "Special groups", html: `
 <ul><li><b>Infants and under-5s:</b> highest risk of cerebral oedema; 0.05 unit/kg/h insulin; half-hourly neuro checks; PICU.</li>
 <li><b>Adolescents with recurrent DKA:</b> nearly always missed insulin — explore cost, supply, mood, eating disorders and family conflict; supervised injections.</li>
-<li><b>Mixed DKA/HHS</b> (glucose over 600 mg/dL, osmolality over 320): larger fluid volumes, slower insulin (0.025–0.05 unit/kg/h once glucose stops falling with fluids), PICU.</li>
+<li><b>Mixed DKA/HHS</b> (glucose over 600 mg/dL, osmolality over 320): larger fluid volumes, slower insulin (0.025–0.05 unit/kg/h once glucose stops falling with fluids), PICU. In HHS without DKA the venous pH is above 7.30 (ISPAD 2026, now the same as in adults).${r(7)}</li>
 <li><b>Malnourished children:</b> cautious fluids; watch for refeeding and heart failure.</li></ul>
 ` },
 
@@ -243,6 +246,8 @@ ${qa("Specialist", "Give the Muir criteria that trigger treatment for cerebral o
 <li id="ref-4">Muir AB, Quisling RG, Yang MCK, Rosenbloom AL. Cerebral edema in childhood diabetic ketoacidosis: natural history, radiographic findings, and early identification. <i>Diabetes Care</i> 2004;27:1541–1546. <a href="https://doi.org/10.2337/diacare.27.7.1541" target="_blank" rel="noopener">doi:10.2337/diacare.27.7.1541</a></li>
 <li id="ref-5">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024, §5.4; Hospital IMNCI 3rd edition, 2024.</li>
 <li id="ref-6">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
+<li id="ref-7">Glaser N, Novoa-Medina Y, Alonso GT et al. ISPAD Clinical Practice Consensus Guidelines 2026: diabetic ketoacidosis and hyperglycemic hyperosmolar state. <i>Horm Res Paediatr</i> 2026 (published online 3 December 2026; summary read, full text not accessible). <a href="https://doi.org/10.1159/hrp/adaag078" target="_blank" rel="noopener">doi:10.1159/hrp/adaag078</a></li>
+<li id="ref-8">Ohman-Hanson R, Alonso GT, Pyle L, McDonough R, Clements M. Management of diabetic ketoacidosis in children: does early insulin glargine help improve outcomes? <i>J Diabetes</i> 2024;16(8):e13597. <a href="https://doi.org/10.1111/1753-0407.13597" target="_blank" rel="noopener">doi:10.1111/1753-0407.13597</a></li>
 </ol>
 ` },
 
@@ -251,6 +256,7 @@ ${tbl(["Check", "Result", "Note"], [
 ["Bhutan STG / IMNCI", "<span class='pass'>Read</span>", "STG 5.4; no paediatric DKA protocol"],
 ["India", "<span class='pass'>Read in full</span>", "ICMR T1D 2022 chapter 5"],
 ["ISPAD 2022", "<span class='flag'>Partial</span>", "Full text not accessible (publisher block); only its listed changes used"],
+["ISPAD 2026", "<span class='flag'>Partial</span>", "Summary read; full text not accessible. Fluid, insulin, potassium, bicarbonate and cerebral oedema doses still to be checked against it"],
 ["Calculator", "<span class='pass'>Hand-checked</span>", "20 kg, pH 7.08 → about 100 mL/h"],
 ["DOIs", "<span class='pass'>Verified</span>", "Crossref"]], "qc")}
 ` }

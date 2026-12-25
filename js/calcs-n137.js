@@ -113,7 +113,7 @@
         if (st === "tx") {
           const lmwh = g("gi") || g("int") || g("vomit") || crcl < 30;
           if (crcl < 30) L.push("CrCl < 30: avoid DOACs; LMWH with dose adjustment or unfractionated heparin (ITAC: LMWH when CrCl ≥ 30; expert).");
-          L.push(lmwh ? `<b>LMWH preferred</b> (${[g("gi") && "luminal GI/GU cancer", g("int") && "drug interactions", g("vomit") && "poor absorption"].filter(Boolean).join(", ") || "renal"}) — enoxaparin 1 mg/kg twice daily${wt > 0 ? ` (≈ ${Math.round(wt)} mg)` : ""} (ASH/ESC via summary; dose expert).` : "Options: <b>apixaban</b> 10 mg BD × 7 days then 5 mg BD (ASCO 2023), edoxaban or rivaroxaban, or LMWH (ASCO; doses expert).");
+          L.push(lmwh ? `<b>LMWH preferred</b> (${[g("gi") && "luminal GI/GU cancer", g("int") && "drug interactions", g("vomit") && "poor absorption"].filter(Boolean).join(", ") || "renal"}) — enoxaparin 1 mg/kg twice daily${wt > 0 ? ` (≈ ${Math.round(wt)} mg)` : ""} (ASH/ESC via summary; dose expert).` : "Options: <b>apixaban</b> 10 mg BD × 7 days then 5 mg BD (ASCO 2023; Bhutan 2.5 mg tablets: 4, then 2, each dose), edoxaban or rivaroxaban, or LMWH (ASCO; doses expert).");
           L.push("Duration: <b>at least 6 months</b>, continue while cancer active or on treatment (ASCO; ESC).");
           L.push("Warfarin is less effective in cancer — avoid if alternatives (expert).");
         } else {

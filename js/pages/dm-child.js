@@ -6,7 +6,7 @@ subtitle: "Type 1 diabetes from diagnosis to school and adolescence, DKA by weig
 age: "Children & adolescents", specs: ["paeds", "endo", "picu", "emerg", "neo"],
 keywords: ["type 1 diabetes child", "T1D", "juvenile diabetes", "childhood diabetes", "paediatric DKA", "pediatric DKA", "cerebral oedema", "insulin child", "honeymoon", "neonatal diabetes", "MODY", "youth type 2 diabetes", "ISPAD", "hypoglycaemia child", "sick day child"],
 related: ["dm-adult", "dm-pregnancy", "aki-child"],
-updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
+updated: "26 Dec 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [
 
 { id: "glance", title: "At a glance", html: `
@@ -57,7 +57,7 @@ F.s("Puberty: growth hormone causes insulin resistance → doses rise to 1.2–2
 { id: "conflicts", title: "Where guidelines disagree", html: `
 ${tbl(["Topic", "Positions", "This guide"], [
 ["Insulin bolus in DKA", "ICMR DKA workflow: 0.1 unit/kg IV bolus · ISPAD 2022 and BSPED: <b>no bolus in children</b>", "<b>No bolus</b>: it raises cerebral oedema risk and gives no benefit"],
-["Initial fluid in DKA", "Bhutan STG: 20 mL/kg bolus then maintenance · ISPAD: 10–20 mL/kg over 20–60 min, 20 mL/kg only for shock", "Follow ISPAD; the STG figure is a primary-care resuscitation step before transfer"],
+["Initial fluid in DKA", "Bhutan STG: 20 mL/kg bolus then maintenance · ISPAD 2022: 10–20 mL/kg over 20–30 min if not shocked, 20 mL/kg rapidly for shock", "Not shocked: 10 mL/kg over 30–60 min. Shocked: 20 mL/kg rapidly (the STG gives this volume to all)"],
 ["Rescue glucose", "ICMR: 1–2 mL/kg of 25% dextrose · ISPAD/BSPED: 2 mL/kg of 10%", "10% glucose (gentler on small veins); if only 25% is available, give 1 mL/kg slowly into a good vein"],
 ["Insulin regimen", "ISPAD: basal–bolus or pump preferred · Resource-limited settings: twice-daily NPH + soluble is acceptable", "Basal–bolus where families can manage; twice-daily mixed regimen otherwise, with fixed meal times"]])}
 ` },
@@ -94,9 +94,10 @@ ${tbl(["Severity (ISPAD 2022)", "pH", "Bicarbonate (mmol/L)"], [["Mild", "Under 
 
 { id: "manage", title: "Management", html: `
 <h3>A. DKA in children (ISPAD 2022)</h3>
+<p>ISPAD published a new DKA edition in December 2026. Only its summary could be read, so the doses here are still from 2022. The listed changes are in <a href="#/d/dka-child">DKA in children</a>.${r(8)}</p>
 <div class="calc" data-calc="dkafluid"></div>
 <ol><li><b>ABC</b>, two IV lines, weigh the child, bloods and gas, monitor glucose hourly and electrolytes 2–4-hourly, neuro observations hourly.</li>
-<li><b>Fluid bolus:</b> 10 mL/kg of 0.9% saline over 30 minutes (ISPAD allows 10–20 mL/kg over 20–30 minutes); for shock, 20 mL/kg as fast as possible and reassess. BSPED subtracts a non-shock 10 mL/kg bolus from the deficit.</li>
+<li><b>Fluid bolus:</b> 10 mL/kg of 0.9% saline over 30–60 minutes (ISPAD 2022 allows 10–20 mL/kg over 20–30 minutes); for shock, 20 mL/kg as fast as possible and reassess. BSPED subtracts a non-shock 10 mL/kg bolus from the deficit.</li>
 <li><b>Then</b> replace the deficit (5–10% of body weight) evenly over <b>48 hours</b> plus maintenance. Do not include later urine losses.</li>
 <li><b>Potassium:</b> ${dr("kcl", "KCl 40 mmol/L")} in the fluid once K⁺ is known and under 5.5 and the child passes urine.</li>
 <li><b>Insulin:</b> ${dr("insulin_soluble", "soluble insulin")} <b>0.05–0.1 unit/kg/hour</b> (0.05 is usually enough unless severe or an adolescent), starting <b>1–2 hours after</b> fluids begin. <b>No bolus.</b> If K⁺ is under 3 mmol/L, give potassium first and delay insulin.</li>
@@ -208,19 +209,21 @@ ${qa("Intern/MO", "Sick-day extra insulin with ketones 1.8 mmol/L?", "About 10�
 
 { id: "refs", title: "References", html: `
 <ol>
-<li id="ref-1">ISPAD Clinical Practice Consensus Guidelines 2022 (Pediatric Diabetes 2022;23(8)): definition and classification; insulin treatment; glycaemic targets; DKA and HHS (Glaser N et al.); hypoglycaemia; sick-day management; microvascular and macrovascular complications; type 2 diabetes in youth. <a href="https://www.ispad.org/page/ISPADGuidelines2022" target="_blank" rel="noopener">ispad.org</a></li>
+<li id="ref-1">ISPAD Clinical Practice Consensus Guidelines 2022 (Pediatric Diabetes 2022;23(8)): definition and classification; insulin treatment; glycaemic targets; DKA and HHS (Glaser N et al.); hypoglycaemia; sick-day management; microvascular and macrovascular complications; type 2 diabetes in youth. <a href="https://www.ispad.org/resources/ispad-clinical-practice-consensus-guidelines/2022-ispad-clinical-practice-consensus-guidelines.html" target="_blank" rel="noopener">ispad.org</a></li>
 <li id="ref-2">British Society for Paediatric Endocrinology and Diabetes. Integrated care pathway for the management of children and young people with DKA (2021). <a href="https://www.bsped.org.uk/clinical-resources/bsped-dka-guidelines/" target="_blank" rel="noopener">bsped.org.uk</a></li>
 <li id="ref-3">ICMR STW: Diabetes Mellitus Type 1; Diabetic Ketoacidosis (2022); ICMR Guidelines for Management of Type 1 Diabetes (2022).</li>
 <li id="ref-4">Bhutan STG 2024 §5.3–5.5; Bhutan NEML 2025.</li>
 <li id="ref-5">American Diabetes Association. Standards of Care in Diabetes—2026, Section 14: Children and adolescents. <i>Diabetes Care</i> 2026;49(Suppl 1).</li>
 <li id="ref-6">Kuppermann N et al. (PECARN FLUID) Clinical trial of fluid infusion rates for pediatric DKA. <i>N Engl J Med</i> 2018;378:2275–2287. <a href="https://doi.org/10.1056/NEJMoa1716816" target="_blank" rel="noopener">doi:10.1056/NEJMoa1716816</a></li>
 <li id="ref-7">Kliegman RM et al. Nelson Textbook of Pediatrics, 22nd ed. 2024 — diabetes mellitus in children (foundational; local copy excerpts only).</li>
+<li id="ref-8">Glaser N, Novoa-Medina Y, Alonso GT et al. ISPAD Clinical Practice Consensus Guidelines 2026: diabetic ketoacidosis and hyperglycemic hyperosmolar state. <i>Horm Res Paediatr</i> 2026 (published online 3 December 2026; summary read, full text not accessible). <a href="https://doi.org/10.1159/hrp/adaag078" target="_blank" rel="noopener">doi:10.1159/hrp/adaag078</a></li>
 </ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `
 ${tbl(["Check", "Result", "Note"], [
 ["ISPAD DKA protocol and doses", "<span class='pass'>Checked</span>", "Independent verification of ISPAD/BSPED figures requested"],
+["ISPAD 2026 DKA edition", "<span class='flag'>Partial</span>", "Summary read; full text not accessible, so doses are not yet checked against it"],
 ["Insulin dose ranges", "<span class='pass'>Checked</span>", "ISPAD 2022"],
 ["Bhutan incidence", "<span class='flag'>Evidence gap</span>", "—"]], "qc")}
 ` }

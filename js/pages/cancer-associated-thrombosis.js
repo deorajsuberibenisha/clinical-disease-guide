@@ -6,7 +6,7 @@
    apixaban/rivaroxaban weak for extended post-surgical prophylaxis); Caravaggio abstract (apixaban 10 mg BD × 7 d then 5 mg BD vs dalteparin
    200 IU/kg then 150 IU/kg; 6 months; non-inferior, no excess major bleeding); CLOT abstract (dalteparin vs coumarin: recurrence 9% vs 17%);
    Hokusai VTE Cancer record; AVERT abstract (apixaban 2.5 mg BD, Khorana ≥ 2, VTE 4.2% vs 10.2%, more major bleeding); Khorana 2008 abstract
-   (score items and risk bands). Bhutan: STG 2024 no VTE section; NEML 2025 apixaban 5/2.5 mg, enoxaparin 60 mg/0.6 mL (DH with specialist),
+   (score items and risk bands). Bhutan: STG 2024 no VTE section; NEML 2025 apixaban 2.5 mg tablet only (NRH/RRH), enoxaparin 60 mg/0.6 mL (DH with specialist),
    heparin, warfarin; rivaroxaban, edoxaban, dalteparin, dabigatran not listed. Marked LB.exp: rivaroxaban/edoxaban regimens beyond NICE
    wording, platelet thresholds, CrCl cut-offs, ESC/ASH/ITAC positions (via summaries in the 16 Dec claim). */
 registerPage({
@@ -29,7 +29,7 @@ sections: [
 <div><h4>Prophylaxis</h4><p>Ambulatory Khorana ≥ 2: consider apixaban 2.5 mg BD.${r(6)}</p></div>
 <div><h4>Warfarin</h4><p>Less effective in cancer — recurrence 17% vs 9% with LMWH.${r(5)}</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>The Bhutan STG 2024 has no VTE section. NEML 2025 lists <b>${dr("apixaban")} 5 mg and 2.5 mg</b>, ${dr("enoxaparin")} 60 mg/0.6 mL prefilled syringes (district hospitals with a medical specialist, gynaecologist or surgeon), ${dr("heparin_ufh")} and ${dr("warfarin")} (where INR testing exists); rivaroxaban, edoxaban and dalteparin are not listed ${r(9)}. So in Bhutan: <b>apixaban</b> for most; <b>enoxaparin</b> for luminal GI/GU tumours, vomiting or interactions; warfarin only if neither is possible ${LB.loc()}. Oncology is centred at JDWNRH; many patients come back from treatment in India on anticoagulants — check which drug and dose ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>The Bhutan STG 2024 has no VTE section. NEML 2025 lists <b>${dr("apixaban")} as a 2.5 mg tablet only</b> (national and regional referral hospitals; 10 mg = 4 tablets, 5 mg = 2 tablets), ${dr("enoxaparin")} 60 mg/0.6 mL prefilled syringes (district hospitals with a medical specialist, gynaecologist or surgeon), ${dr("heparin_ufh")} and ${dr("warfarin")} (where INR testing exists); rivaroxaban, edoxaban and dalteparin are not listed ${r(9)}. So in Bhutan: <b>apixaban</b> for most; <b>enoxaparin</b> for luminal GI/GU tumours, vomiting or interactions; warfarin only if neither is possible ${LB.loc()}. Oncology is centred at JDWNRH; many patients come back from treatment in India on anticoagulants — check which drug and dose ${LB.loc()}.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Who is at risk", html: `
@@ -118,7 +118,7 @@ ${tbl(["Test", "Note"], [
 
 { id: "drugs", title: "Medicines", html: `
 ${tbl(["Drug", "Dose", "Source"], [
-[dr("apixaban"), "Treatment: 10 mg BD × 7 days, then 5 mg BD (6 months in trial). Prophylaxis: 2.5 mg BD", "Caravaggio; AVERT; ASCO 2023"],
+[dr("apixaban"), "Treatment: 10 mg BD × 7 days (4 × 2.5 mg tablets each dose), then 5 mg BD (2 tablets each dose; 6 months in trial). Prophylaxis: 2.5 mg BD (1 tablet)", "Caravaggio; AVERT; ASCO 2023"],
 [dr("enoxaparin"), "1 mg/kg SC every 12 h (or 1.5 mg/kg daily) " + LB.exp("cancer-specific"), "vte-adult page; expert"],
 ["Dalteparin", "200 IU/kg SC daily × 1 month, then ~150 IU/kg daily (not on NEML)", "CLOT; Caravaggio"],
 ["Edoxaban", "60 mg daily after ≥ 5 days LMWH (not on NEML) " + LB.exp("dose"), "NICE (LMWH then edoxaban); Hokusai"],
@@ -173,7 +173,7 @@ ${tbl(["Mistake", "Why harmful", "Prevention"], [
 { id: "qbank", title: "Question bank", html: `
 ${qa("Student", "Name the five Khorana variables.", "Cancer site, platelets ≥ 350, Hb &lt; 100 g/L or ESA, WBC &gt; 11, BMI ≥ 35.")}
 ${qa("Student", "Define active cancer (NICE).", "Treatment ongoing, within the last 6 months, or palliative.")}
-${qa("Intern/MO", "Apixaban dose for cancer-associated PE?", "10 mg twice daily for 7 days, then 5 mg twice daily (Caravaggio; ASCO).")}
+${qa("Intern/MO", "Apixaban dose for cancer-associated PE?", "10 mg twice daily for 7 days, then 5 mg twice daily (Caravaggio; ASCO). With the Bhutan 2.5 mg tablet: 4 tablets, then 2 tablets, each dose.")}
 ${qa("Intern/MO", "Which anticoagulant for DVT in unresected stomach cancer?", "LMWH — DOACs raise GI bleeding with luminal tumours.")}
 ${qa("Specialist", "What did AVERT show?", "Apixaban 2.5 mg BD in Khorana ≥ 2 outpatients: VTE 4.2% vs 10.2%, more major bleeding.")}
 ${qa("Specialist", "What did CLOT show?", "Dalteparin halved recurrent VTE vs coumarin (9% vs 17%) without more bleeding.")}
@@ -200,7 +200,7 @@ ${qa("Specialist", "What did CLOT show?", "Dalteparin halved recurrent VTE vs co
 ["Merck DVT", "<span class='pass'>Read directly</span>", "Epidemiology"],
 ["Apixaban dose", "<span class='pass'>Two sources</span>", "Caravaggio + vte-adult/NICE-era practice"],
 ["Rivaroxaban, edoxaban doses; platelet/CrCl rules", "<span class='warn'>Not read</span>", "Marked expert"],
-["Bhutan NEML", "<span class='pass'>Read directly</span>", "Apixaban, enoxaparin, heparin, warfarin"],
+["Bhutan NEML", "<span class='pass'>Read directly</span>", "Apixaban 2.5 mg tablet, enoxaparin, heparin, warfarin"],
 ["Calculator", "<span class='pass'>Tested</span>", "catplan"]], "qc")}` }
 ]
 });

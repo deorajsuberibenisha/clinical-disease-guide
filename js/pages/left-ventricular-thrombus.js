@@ -18,7 +18,7 @@ sections: [
 <div><h4>Duration</h4><p>~3 months.</p></div>
 <div><h4>Risk</h4><p>Stroke.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>After an anterior MI, look for LV thrombus on pre-discharge echo at JDWNRH; warfarin with INR monitoring or a DOAC (apixaban/dabigatran) are options ${LB.loc()}. Keep triple therapy (aspirin + clopidogrel + anticoagulant) as short as possible and give a PPI ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>After an anterior MI, look for LV thrombus on pre-discharge echo at JDWNRH; warfarin with INR monitoring or a DOAC are options ${LB.loc()}. On NEML 2025 the only DOAC is apixaban (2.5 mg tablet, 5 mg = 2 tablets); dabigatran is not listed. Keep triple therapy (aspirin + clopidogrel + anticoagulant) as short as possible and give a PPI ${LB.loc()}.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Overview", html: `

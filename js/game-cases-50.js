@@ -40,7 +40,7 @@
         { t: "Creatinine, gas", tier: 2, tat: 30, a: "Creatinine 310; pH 7.30.", k: "ok", why: "Kidney function; acidosis.", sec: "manage" }
       ] },
       { type: "choose", tag: "Urgency", q: "K 7.2 with peaked T and wide QRS.", sec: "glance",
-        teach: "The ECG, not the number alone, sets urgency. Treat K ≥ 6.5 or any ECG change as an emergency.",
+        teach: "Treat K ≥ 6.5 or any ECG change as an emergency. A normal ECG does not make a high potassium safe.",
         options: [
           { t: "Life-threatening hyperkalaemia — treat now", ok: true, why: "ECG changes mean imminent arrhythmia.", ref: "UK Kidney Association; chapter" },
           { t: "Repeat potassium tomorrow", ok: false, harm: 30, why: "Wide QRS can progress to arrest." },
@@ -48,7 +48,7 @@
           { t: "Probably haemolysed sample", ok: false, harm: 25, why: "ECG confirms real hyperkalaemia." }
         ] },
       { type: "choose", tag: "Treat", q: "Orders?", sec: "manage", heal: 15,
-        teach: "Calcium gluconate 10% 30 mL IV over 10 min (repeat if ECG persists); insulin 10 units + 25 g glucose IV (glucose checks for 6 h); salbutamol 10–20 mg neb; bicarbonate only if acidotic; calcium polystyrene 15 g QDS; dialysis if refractory. Repeat K at 1, 2, 4, 6, 24 h.",
+        teach: "Calcium gluconate 10% 30 mL IV over 10 min (repeat if ECG persists); insulin 10 units (0.25 mL of 40 units/mL) + 25 g glucose IV (glucose checks for 6 h; if glucose was under 7 before insulin, 10% glucose 50 mL/h for 5 h); salbutamol 10–20 mg neb as an add-on; bicarbonate only if acidotic; dialysis if refractory; calcium polystyrene 15 g QDS is slow. Repeat K at 1, 2, 4, 6, 24 h.",
         options: [
           { t: "Calcium gluconate 10% 30 mL over 10 min, insulin 10 units + 25 g glucose, salbutamol 10 mg neb, stop the drugs", ok: true, why: "Protects the heart, then shifts potassium.", ref: "Chapter" },
           { t: "Insulin 100 units", ok: false, harm: 35, pit: "dose-error", why: "A tenfold error — 10 units." },
@@ -72,7 +72,7 @@
           { t: "Potassium supplements", ok: false, harm: 25, why: "Extra potassium is obviously harmful." }
         ] },
       { type: "choose", tag: "Low K", scene: "<p><b>Another patient</b> after diarrhoea: K 2.2, weak, U waves on ECG.</p>", q: "Replace how?", sec: "manage",
-        teach: "Severe (< 2.5, ECG change, paralysis): IV KCl by pump ≤ 10 mmol/h peripherally; correct magnesium; treat cause. Mild: oral KCl 40–80 mmol/day.",
+        teach: "Severe (< 2.5, ECG change, paralysis): IV KCl by pump ≤ 10 mmol/h peripherally; correct magnesium; treat cause. Mild: oral KCl 24 mmol (3 tablets) 2–3 times daily.",
         options: [
           { t: "IV KCl by pump at no more than 10 mmol/h peripherally, check and correct magnesium, cardiac monitoring", ok: true, why: "Safe rate with magnesium correction.", ref: "Chapter" },
           { t: "KCl 20 mmol IV push", ok: false, harm: 35, pit: "fast-kcl", why: "Bolus potassium can cause cardiac arrest." },
@@ -80,7 +80,7 @@
           { t: "Ignore magnesium", ok: false, harm: 15, why: "Low Mg stops K correcting." }
         ] }
     ],
-    debrief: `<ul><li><b>ECG sets urgency:</b> K ≥ 6.5 or ECG change = emergency.</li>
+    debrief: `<ul><li><b>Emergency:</b> K ≥ 6.5 (even with a normal ECG) or any ECG change.</li>
       <li><b>Protect:</b> calcium gluconate 10% 30 mL over 10 min. <b>Shift:</b> insulin 10 units + 25 g glucose, salbutamol 10–20 mg. <b>Remove:</b> resin, dialysis.</li>
       <li><b>Stop</b> ACE-i/ARB/spironolactone/NSAIDs/trimethoprim.</li>
       <li><b>Low K:</b> IV ≤ 10 mmol/h peripherally; correct magnesium.</li></ul>`

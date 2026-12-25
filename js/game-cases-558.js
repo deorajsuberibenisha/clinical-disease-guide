@@ -600,7 +600,7 @@
      "multi": true,
      "q": "What must be ready before the suction starts? Select all that apply. She's O negative.",
      "sec": "glance",
-     "teach": "READY: 4 units crossmatched, 2 wide lines, tranexamic acid 1 g, FOLEY catheter to press from inside (30–60 mL in the balloon), consent also for open surgery and, if all fails, removal of the womb. AFTER: ANTI-D within 72 HOURS (before 12 weeks at least 50 µg; 300 µg is fine). Don't put stitches or balloon off. STANDARD.",
+     "teach": "READY: 4 units crossmatched, 2 wide lines, tranexamic acid 1 g, FOLEY catheter to press from inside (30–60 mL in the balloon), consent also for open surgery and, if all fails, removal of the womb. ANTI-D: none up to 11+6 weeks (NICE, June 2026); the older British guideline (BSH 2014) gives 250 IU (50 µg), so follow your unit. Don't put stitches or balloon off. STANDARD.",
      "options": [
       {
        "t": "Four crossmatched units of blood, and theatre ready for open surgery",
@@ -615,10 +615,10 @@
        "ref": "Non-tubal ectopic chapter, scenarios (tamponade); volume STANDARD"
       },
       {
-       "t": "Anti-D within 72 hours afterwards",
+       "t": "The week and the blood group written down, and the unit's anti-D rule checked",
        "ok": true,
-       "why": "Otherwise her antibodies may attack the next baby.",
-       "ref": "Non-tubal ectopic chapter, drugs (anti-D if RhD negative)"
+       "why": "At 7 weeks NICE (June 2026) gives no anti-D; it starts at 12+0 weeks. Some units still follow the older 250 IU advice.",
+       "ref": "Non-tubal ectopic chapter, drugs; NICE NG126, June 2026"
       },
       {
        "t": "Oxytocin as the only means against bleeding",
@@ -666,7 +666,7 @@
      ]
     }
    ],
-   "debrief": "<ul><li><b>Where is the sac?</b></li><li>After a caesarean: early scan. Cavity and cervix empty, sac in the front wall: scar pregnancy.</li><li>Never blind scraping, never waiting, and not methotrexate into the muscle alone.</li><li>Suction under ultrasound or surgery, with blood, balloon and theatre ready. Anti-D if negative.</li><li>hCG down to zero. In the next pregnancy a scan at six to seven weeks.</li></ul>"
+   "debrief": "<ul><li><b>Where is the sac?</b></li><li>After a caesarean: early scan. Cavity and cervix empty, sac in the front wall: scar pregnancy.</li><li>Never blind scraping, never waiting, and not methotrexate into the muscle alone.</li><li>Suction under ultrasound or surgery, with blood, balloon and theatre ready. Anti-D is not given up to 11+6 weeks (NICE, June 2026).</li><li>hCG down to zero. In the next pregnancy a scan at six to seven weeks.</li></ul>"
   });
 
   add({

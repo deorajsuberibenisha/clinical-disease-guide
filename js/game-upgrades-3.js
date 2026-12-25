@@ -96,7 +96,7 @@
         opts: { "The fast rate bursts brain vessels": { why: "The rate does not burst vessels; clots from the atrium block them." } } },
       7: { teach: "Rheumatic moderate–severe mitral stenosis with AF needs warfarin (INR 2–3), not a DOAC.",
         opts: { "Warfarin, target INR 2–3": { ref: "ESC 2024; NICE NG196" }, "Apixaban 5 mg twice daily": { pit: "doac-ms" }, "Aspirin alone": { pit: "aspirin-af" } } },
-      8: { teach: "Non-valvular AF with CHA₂DS₂-VASc 2 or more: anticoagulate; apixaban 5 mg twice daily is on the NEML. Never aspirin alone, never withhold for age.",
+      8: { teach: "Non-valvular AF with CHA₂DS₂-VASc 2 or more: anticoagulate; apixaban 5 mg twice daily (two 2.5 mg tablets each dose; NEML 2025 lists only the 2.5 mg tablet). Never aspirin alone, never withhold for age.",
         opts: { "Apixaban 5 mg twice daily": { ref: "ESC 2024" }, "Aspirin 75 mg": { pit: "aspirin-af" }, "No anticoagulation because of his age": { pit: "withhold" } } },
       9: { teach: "A high bleeding score means fix the modifiable risks (BP, NSAIDs, alcohol), not withhold anticoagulation; apixaban dose reduction has its own criteria.",
         opts: { "Withhold anticoagulation": { pit: "withhold" } } },

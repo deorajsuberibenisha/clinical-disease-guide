@@ -38,7 +38,7 @@
         if (g("cerv")) L.push("Cervical: MTX (systemic/local) ± UAE; prepare for haemorrhage.");
         if (g("ivf")) L.push("Heterotopic: surgical removal of ectopic preserving intrauterine pregnancy (no MTX).");
         if (!g("scar") && !g("inter") && !g("cerv") && !g("ivf")) L.push("Site unclear: expert TVUS ± MRI; follow tubal ectopic/PUL pathway.");
-        L.push("Anti-D if RhD negative; serial hCG to negative.");
+        L.push("RhD-negative: no anti-D up to 11+6 weeks; from 12+0 weeks at least 250 IU with medical or surgical treatment (NICE, June 2026, covers up to 12+6 weeks). Serial hCG to negative.");
         return L;
       });
     },

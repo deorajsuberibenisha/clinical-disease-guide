@@ -807,7 +807,7 @@
      "tag": "Tonight",
      "q": "Potassium 6.4, creatinine 7.9, both kidneys dammed. What is the order?",
      "sec": "manage",
-     "teach": "1) Calcium gluconate 10% 10–30 mL, insulin 10 units + glucose 25 g. 2) Drain tonight: tubes through the back or stents. 3) Then CT and cause. After: urine flood, watch salts.",
+     "teach": "1) Calcium gluconate 10% 30 mL over 10 min (the ECG has changed), insulin 10 units + glucose 25 g. 2) Drain tonight: tubes through the back or stents. 3) Then CT and cause. After: urine flood, watch salts.",
      "options": [
       {
        "t": "Protect the heart with calcium, lower the potassium, and drain the kidneys tonight",

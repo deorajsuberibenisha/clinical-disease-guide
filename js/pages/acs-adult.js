@@ -133,7 +133,7 @@ ${tbl(["Finding", "Criteria (Fourth Universal Definition / ESC 2023)", "Meaning"
 ["<b>Posterior MI</b>", "ST depression in V1–V3 (often with tall R waves); confirm with ST elevation ≥0.5 mm in V7–V9", "A STEMI equivalent; treat as STEMI"],
 ["<b>Right ventricular MI</b>", "ST elevation ≥1 mm in V4R (with inferior STEMI)", "Give fluids; avoid nitrates and diuretics"],
 ["<b>LBBB or paced rhythm</b>", "Use Sgarbossa criteria; new LBBB with ongoing ischaemic symptoms is treated as STEMI", "Discuss urgently with the Heart Centre"],
-["<b>Left main / multivessel ischaemia</b>", "ST depression ≥1 mm in 8 or more leads with ST elevation in aVR (and/or V1)", "Very high risk; immediate angiography"],
+["<b>Left main / multivessel ischaemia</b>", "ST depression ≥1 mm in 6 or more leads with ST elevation in aVR (and/or V1)", "Very high risk; immediate angiography"],
 ["<b>De Winter T waves; Wellens pattern</b>", "Upsloping ST depression with tall T waves in V1–V6 (proximal LAD occlusion); deep T inversion in V2–V3 after pain (critical LAD stenosis)", "STEMI equivalent (de Winter); urgent angiography, avoid stress testing (Wellens)"],
 ["<b>NSTE-ACS</b>", "ST depression ≥0.5 mm, T-wave inversion, or a normal ECG", "Serial troponin; risk score"]])}
 <p class="qn">Criteria from the Fourth Universal Definition and ESC 2023.${r(7, 4)}</p>

@@ -188,7 +188,7 @@ dextrose: {
 
 kcl: {
   name: "Potassium chloride (IV)", cls: "Electrolyte replacement",
-  bt: "Check local store: potassium chloride concentrate for infusion",
+  bt: "Listed: 15% injection, 10 mL ampoule (20 mmol; must be diluted; down to district hospitals) and 600 mg tablet (8 mmol)",
   moa: "<p>Insulin drives potassium into cells, so total-body potassium deficit in DKA and HHS is unmasked once treatment starts. Replacing it prevents dangerous hypokalaemia and arrhythmia.</p>",
   ind: "<p>DKA and HHS once urine output is confirmed and K⁺ is under about 5.5 mmol/L; hypokalaemia.</p>",
   ci: "<p>K⁺ over 5.5 mmol/L; anuria (until assessed).</p>",
@@ -197,7 +197,7 @@ kcl: {
   other: "<p class='warn'><b>Never give potassium concentrate as an IV push.</b> Use pre-mixed bags where available; store concentrate separately from other ampoules.</p>",
   ae: "<p>Hyperkalaemia, phlebitis.</p>",
   mon: "<p>K⁺ at 1–2 hours, then 2–4-hourly; ECG if abnormal.</p>",
-  src: "<p>JBDS-IP Management of DKA in Adults (2023); Umpierrez et al. Diabetes Care 2024; ISPAD 2022 DKA chapter.</p>"
+  src: "<p>JBDS-IP Management of DKA in Adults (2023); Umpierrez et al. Diabetes Care 2024; ISPAD 2022 DKA chapter; NHS Specialist Pharmacy Service, Treating acute hypokalaemia in adults (Dec 2026); Bhutan NEML 2025.</p>"
 },
 
 aspirin: {

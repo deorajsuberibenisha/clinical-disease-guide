@@ -46,9 +46,9 @@
           { t: "Only test children with known diabetes", ok: false, harm: 20, pit: "brain", why: "Most are diagnosed in DKA." }
         ] },
       { type: "choose", tag: "Fluids", q: "20 kg child in DKA, not shocked. First fluid?", sec: "glance",
-        teach: "Shock: 0.9% saline 20 mL/kg, reassess. No shock: 10 mL/kg (to 20) over 20–60 min — 20 kg = 200 mL. Deficit 5–10% replaced over 24–48 h with maintenance. STG 5.4 starts 20 mL/kg — right if shocked; flag that non-shocked children get 10 mL/kg.",
+        teach: "Shock: 0.9% saline 20 mL/kg, reassess. No shock: 10 mL/kg over 30–60 min; 20 kg = 200 mL. Deficit 5–10% replaced over 24–48 h with maintenance. STG 5.4 starts 20 mL/kg — right if shocked; flag that non-shocked children get 10 mL/kg.",
         options: [
-          { t: "200 mL (10 mL/kg) over 20–60 minutes, then deficit over 24–48 hours — noting the STG's 20 mL/kg suits only shocked children", ok: true, why: "Measured correction reduces cerebral oedema risk.", ref: "ISPAD 2022; ICMR 2022" },
+          { t: "200 mL (10 mL/kg) over 30–60 minutes, then deficit over 24–48 hours — noting the STG's 20 mL/kg suits only shocked children", ok: true, why: "Measured correction reduces cerebral oedema risk.", ref: "ISPAD 2022; ICMR 2022" },
           { t: "Two 20 mL/kg boluses routinely", ok: false, harm: 20, pit: "fluid", why: "Fluid overload without shock." },
           { t: "2,000 mL bolus", ok: false, harm: 25, pit: "fluid", why: "Tenfold the 200 mL bolus." },
           { t: "No fluids until insulin is running", ok: false, harm: 15, pit: "fluid", why: "Fluids come first, before insulin." }

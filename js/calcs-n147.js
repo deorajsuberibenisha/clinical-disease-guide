@@ -84,7 +84,7 @@
         if ((!isNaN(a) && (a < 18 || a > 110)) || (!isNaN(w) && (w < 25 || w > 300)) || (!isNaN(cr) && (cr < 20 || cr > 2000)) || (!isNaN(last) && (last < 0 || last > 240))) { out.innerHTML = ul(["Check values."]); return; }
         let crcl = NaN;
         if (!isNaN(a) && !isNaN(w) && !isNaN(cr)) { crcl = (140 - a) * w * (v("sex") === "f" ? 1.04 : 1.23) / cr; L.push(`CrCl (Cockcroft-Gault) ≈ <b>${Math.round(crcl)} mL/min</b>.`); }
-        if (d === "api" && !isNaN(a) && !isNaN(w) && !isNaN(cr)) { const n = (a >= 80) + (w <= 60) + (cr >= 133); L.push(`Apixaban AF dose: ${n >= 2 ? "<b>2.5 mg twice daily</b>" : "5 mg twice daily"} (${n} of 3 reduction criteria).`); }
+        if (d === "api" && !isNaN(a) && !isNaN(w) && !isNaN(cr)) { const n = (a >= 80) + (w <= 60) + (cr >= 133); L.push(`Apixaban AF dose: ${n >= 2 ? "<b>2.5 mg twice daily</b> (1 × 2.5 mg tablet each dose)" : "5 mg twice daily (2 × 2.5 mg tablets each dose)"} (${n} of 3 reduction criteria).`); }
         if (d === "riv" && !isNaN(crcl)) L.push(`Rivaroxaban AF dose: ${crcl < 15 ? "avoid" : crcl < 50 ? "<b>15 mg daily</b>" : "20 mg daily"} with food.`);
         if (d === "edo" && !isNaN(crcl)) L.push(`Edoxaban: ${crcl < 15 ? "avoid" : (crcl <= 50 || w <= 60) ? "<b>30 mg daily</b>" : "60 mg daily"}.`);
         if (d === "dab" && !isNaN(crcl)) L.push(`Dabigatran: ${crcl < 30 ? "<b>avoid</b>" : (a >= 80) ? "110 mg twice daily" : "150 mg twice daily (110 mg if high bleed risk)"}.`);

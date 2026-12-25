@@ -110,7 +110,7 @@
         { t: "Prescriptions", a: "<b>Aspirin 75 mg for most; CHA₂DS₂-VASc rarely recorded.</b>", k: "key", min: 1, why: "Aspirin gives little stroke benefit and still bleeds.", sec: "pearls" }
       ] },
       { type: "tests", q: "Data.", items: [
-        { t: "Drugs and INR access", tier: 1, tat: 60, a: "<b>Apixaban 5 and 2.5 mg, warfarin, digoxin, bisoprolol, diltiazem injection only on NEML; INR at district labs.</b>", k: "key", why: "Shapes regimens.", sec: "glance" }
+        { t: "Drugs and INR access", tier: 1, tat: 60, a: "<b>Apixaban 2.5 mg tablets only (5 mg = 2 tablets), warfarin, digoxin, bisoprolol, diltiazem injection only on NEML; INR at district labs.</b>", k: "key", why: "Shapes regimens.", sec: "glance" }
       ] },
       { type: "choose", tag: "Stroke", q: "Stroke prevention rule?", sec: "glance",
         teach: "CHA₂DS₂-VASc ≥2 → anticoagulate (men with 1: consider; woman with score 1 from sex only: none). Apixaban, or warfarin INR 2–3; warfarin only with moderate–severe MS or mechanical valve. Never aspirin alone; don't withhold for age or falls.",

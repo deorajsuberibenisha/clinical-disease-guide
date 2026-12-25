@@ -3,7 +3,7 @@
    anticoagulation, D-dimer (age-adjusted > 50, point-of-care), PERC, CTPA/V/Q, outpatient low-risk PE, apixaban or rivaroxaban first, LMWH + VKA
    alternative, renal impairment, extremes of weight, cancer (DOAC), haemodynamically unstable PE (UFH + consider thrombolysis), no thrombolysis in
    stable PE, catheter-directed lysis for iliofemoral DVT, IVC filter only if anticoagulation contraindicated, 3-month review, provoked vs unprovoked;
-   ESC 2019 PE and ASH 2020 (from the previous page version); Bhutan STG 2024 (no VTE section); NEML 2025 text (apixaban 5/2.5 mg, enoxaparin, heparin,
+   ESC 2019 PE and ASH 2020 (from the previous page version); Bhutan STG 2024 (no VTE section); NEML 2025 text (apixaban 2.5 mg tablet only, NRH/RRH; enoxaparin, heparin,
    warfarin, alteplase 50 mg vial, tenecteplase replacing streptokinase; dabigatran and rivaroxaban NOT listed — previous page corrected). */
 registerPage({
 id: "vte-adult",
@@ -19,10 +19,10 @@ sections: [
 <div class="glance">
 <div><h4>Assess</h4><p>Two-level Wells score: unlikely → D-dimer; likely → imaging (leg ultrasound for DVT, CTPA for PE) ${r(4)}.</p></div>
 <div><h4>Don't wait</h4><p>If imaging or D-dimer will take more than 4 hours, start interim therapeutic anticoagulation ${r(4)}.</p></div>
-<div><h4>Treat</h4><p>Apixaban 10 mg twice daily for 7 days then 5 mg twice daily; or enoxaparin 1 mg/kg 12-hourly with warfarin until INR ≥ 2 twice ${r(4)} ${r(2)}.</p></div>
+<div><h4>Treat</h4><p>Apixaban 10 mg (four 2.5 mg tablets) twice daily for 7 days then 5 mg (two tablets) twice daily; or enoxaparin 1 mg/kg 12-hourly with warfarin until INR ≥ 2 twice ${r(4)} ${r(2)}.</p></div>
 <div><h4>Shock</h4><p>PE with haemodynamic instability: UFH infusion and thrombolysis (alteplase) ${r(4)} ${r(1)}.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>The Bhutan STG has no VTE section ${r(6)}. NEML 2025 lists apixaban 5 mg and 2.5 mg, enoxaparin, heparin, warfarin, alteplase 50 mg vials, and tenecteplase (replacing streptokinase); <b>dabigatran and rivaroxaban are not listed</b> ${r(5)}. CT pulmonary angiography is available at JDWNRH and some regional hospitals; elsewhere use leg ultrasound and bedside echo ${LB.loc()}.</p>`)}
+${box("bt", "Bhutan note", `<p>The Bhutan STG has no VTE section ${r(6)}. NEML 2025 lists apixaban as a <b>2.5 mg tablet only</b>, at national and regional referral hospitals (10 mg = 4 tablets, 5 mg = 2 tablets), enoxaparin, heparin, warfarin, alteplase 50 mg vials, and tenecteplase (replacing streptokinase); <b>dabigatran and rivaroxaban are not listed</b> ${r(5)}. CT pulmonary angiography is available at JDWNRH and some regional hospitals; elsewhere use leg ultrasound and bedside echo ${LB.loc()}.</p>`)}
 ` },
 { id: "overview", title: "Risk factors", html: `${tbl(["Strong", "Moderate"], [["Major surgery, hip/knee replacement, major trauma, spinal injury", "Pregnancy and postpartum, oestrogen pill, cancer, chemotherapy"], ["Previous VTE", "Heart failure, stroke with paralysis, long travel, obesity, thrombophilia, high altitude and dehydration"]])}${r(1, 2)}` },
 { id: "patho", title: "Pathophysiology", html: `${F.chart("Virchow's triad", [F.s("Stasis + endothelial injury + hypercoagulability"), F.a, F.s("Leg vein thrombus"), F.a, F.e("Embolus → RV strain → shock and death")])}` },
@@ -49,7 +49,7 @@ ${box("bt", "Bhutan note", `<p>The Bhutan STG has no VTE section ${r(6)}. NEML 2
 { id: "manage", title: "Management", html: `
 <ul>
 <li><b>Interim anticoagulation</b> while waiting for tests if results will take more than 4 hours — preferably a drug that can be continued ${r(4)}.</li>
-<li><b>Confirmed proximal DVT or PE:</b> apixaban 10 mg twice daily for 7 days then 5 mg twice daily (or rivaroxaban); if unsuitable, LMWH for ≥ 5 days then dabigatran/edoxaban, or LMWH with warfarin for ≥ 5 days and until INR ≥ 2.0 on two readings ${r(4)} ${r(2)}.</li>
+<li><b>Confirmed proximal DVT or PE:</b> apixaban 10 mg (4 × 2.5 mg tablets) twice daily for 7 days then 5 mg (2 × 2.5 mg tablets) twice daily (or rivaroxaban); if unsuitable, LMWH for ≥ 5 days then dabigatran/edoxaban, or LMWH with warfarin for ≥ 5 days and until INR ≥ 2.0 on two readings ${r(4)} ${r(2)}.</li>
 <li>Enoxaparin 1 mg/kg SC 12-hourly (1 mg/kg daily if CrCl under 30) ${r(2)} ${LB.exp("RENAL DOSE FROM PREVIOUS PAGE")}.</li>
 <li><b>Renal impairment</b> (CrCl 15–50): apixaban, rivaroxaban, LMWH then edoxaban/dabigatran (if CrCl ≥ 30), or LMWH/UFH with VKA ${r(4)}.</li>
 <li><b>Weight under 50 or over 120 kg:</b> monitor therapeutic levels ${r(4)}.</li>
@@ -62,7 +62,7 @@ ${box("bt", "Bhutan note", `<p>The Bhutan STG has no VTE section ${r(6)}. NEML 2
 </ul>
 ${box("amber", "Prevention", `<p>Assess VTE risk on admission and before surgery; pharmacological prophylaxis (e.g. enoxaparin) or mechanical measures by risk ${r(1)} ${LB.exp()}.</p>`)}` },
 { id: "drugs", title: "Medicines", html: `${tbl(["Drug", "Dose", "Bhutan NEML"], [
-[dr("apixaban"), "10 mg twice daily × 7 days → 5 mg twice daily " + r(2), "5 mg, 2.5 mg " + r(5)],
+[dr("apixaban"), "10 mg twice daily × 7 days (4 tablets each dose) → 5 mg twice daily (2 tablets each dose) " + r(2), "2.5 mg tablet only (NRH, RRH) " + r(5)],
 [dr("enoxaparin"), "1 mg/kg 12-hourly SC " + r(2), "Yes " + r(5)],
 [dr("warfarin"), "Overlap with LMWH ≥ 5 days until INR ≥ 2 twice; target 2–3 " + r(4), "1 mg, 3 mg " + r(5)],
 [dr("heparin_ufh", "Unfractionated heparin"), "80 units/kg bolus → 18 units/kg/h " + r(1), "Yes " + r(5)],
@@ -78,6 +78,6 @@ ${box("amber", "Prevention", `<p>Assess VTE risk on admission and before surgery
 { id: "pearls", title: "Pearls", html: `${tbl(["Mistake", "Why harmful", "Prevention"], [["D-dimer in high-probability patients", "False reassurance", "Image directly"], ["Waiting for imaging before anticoagulating", "Early death", "Start if likely and safe"], ["DOAC in pregnancy", "Fetal harm", "LMWH"]])}` },
 { id: "qbank", title: "Question bank", html: `${qa("Intern/MO", "Enoxaparin treatment dose for 70 kg?", "70 mg SC 12-hourly.")}${qa("Intern/MO", "Two-level PE Wells score threshold for 'likely'?", "More than 4 points — go straight to CTPA.")}${qa("Registrar", "Should a normotensive PE with RV dilatation be thrombolysed?", "No (NICE) — anticoagulate and monitor; thrombolyse only if haemodynamic instability develops.")}${qa("Registrar", "How long to treat a provoked DVT after surgery?", "Review at 3 months; stop if the provoking factor has gone and the course was uncomplicated.")}` },
 { id: "refs", title: "References", html: `<ol><li id="ref-1">Konstantinides SV, Meyer G, Becattini C, et al. 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism. Eur Heart J. 2020;41:543-603. <a href="https://doi.org/10.1093/eurheartj/ehz405" target="_blank" rel="noopener">doi</a></li><li id="ref-2">Ortel TL, Neumann I, Ageno W, et al. American Society of Hematology 2020 guidelines for management of venous thromboembolism: treatment of DVT and PE. Blood Adv. 2020;4:4693-4738. <a href="https://doi.org/10.1182/bloodadvances.2020001830" target="_blank" rel="noopener">doi</a></li><li id="ref-3">Wells PS, Anderson DR, Rodger M, et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med. 2003;349:1227-1235. <a href="https://doi.org/10.1056/NEJMoa023153" target="_blank" rel="noopener">doi</a></li><li id="ref-4">National Institute for Health and Care Excellence. Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158), 2020, updated 2023.</li><li id="ref-5">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li><li id="ref-6">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024 (no VTE section).</li></ol>` },
-{ id: "qc", title: "Quality check", html: `${tbl(["Check", "Result", "Note"], [["DOIs (ESC, ASH, Wells)", "<span class='pass'>Verified</span>", "Crossref (previous version)"], ["NICE NG158", "<span class='pass'>Checked</span>", "Read 27 Nov 2026"], ["NEML", "<span class='pass'>Corrected</span>", "Dabigatran/rivaroxaban not on NEML 2025"], ["Bhutan STG", "<span class='pass'>Checked</span>", "No VTE section"], ["Calculator", "<span class='pass'>Kept</span>", "wells"], ["Images", "<span class='pass'>Checked</span>", "Licensed Commons images"]], "qc")}` }
+{ id: "qc", title: "Quality check", html: `${tbl(["Check", "Result", "Note"], [["DOIs (ESC, ASH, Wells)", "<span class='pass'>Verified</span>", "Crossref (previous version)"], ["NICE NG158", "<span class='pass'>Checked</span>", "Read 27 Nov 2026"], ["NEML", "<span class='pass'>Corrected</span>", "Apixaban 2.5 mg only; dabigatran/rivaroxaban not on NEML 2025"], ["Bhutan STG", "<span class='pass'>Checked</span>", "No VTE section"], ["Calculator", "<span class='pass'>Kept</span>", "wells"], ["Images", "<span class='pass'>Checked</span>", "Licensed Commons images"]], "qc")}` }
 ]
 });

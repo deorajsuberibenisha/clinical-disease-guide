@@ -126,7 +126,7 @@
       6: { teach: "Acidosis and lack of insulin shift potassium out of cells, so the serum level looks normal or high while the body is depleted. Insulin pushes it back in: know the potassium before you start." },
       7: { teach: "First hour: 0.9% saline or Ringer's 500–1,000 mL/h, fixed-rate IV insulin 0.1 unit/kg/h, potassium by level (none if 5.0 or more), and treat the trigger. Bicarbonate only if pH is under 7.0.",
         opts: { "0.9% saline": { ref: "JBDS 2023; Bhutan STG 2024 §5.4" }, "Fixed-rate IV soluble insulin": { ref: "2024 consensus" }, "10 units of insulin IV stat": { pit: "stop-insulin" } } },
-      8: { teach: "Potassium under 3.5: replace it first (10 mmol/h through a large vein with a monitor; never as a push; maximum 20 mmol/h peripherally) and hold the insulin until it rises.",
+      8: { teach: "Potassium under 3.5: replace it first (10 mmol/h through a large vein with a monitor; never as a push; faster, up to 20 mmol/h, only with a central line) and hold the insulin until it rises.",
         opts: { "Start insulin anyway": { pit: "k-first" } } },
       9: { teach: "When glucose falls below about 250 mg/dL but ketones persist, add 5–10% dextrose and reduce the insulin to 0.05 unit/kg/h. Never stop the insulin until the DKA has resolved.",
         opts: { "Stop the insulin": { pit: "stop-insulin" } } },

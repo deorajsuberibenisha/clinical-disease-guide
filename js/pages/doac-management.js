@@ -18,7 +18,7 @@ sections: [
 <div><h4>No bridge</h4><p>No heparin.</p></div>
 <div><h4>Bleed</h4><p>Specific reversal/PCC.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Availability of DOACs, idarucizumab, andexanet and PCC in Bhutan is limited and may change; warfarin remains common ${LB.loc()}. Check the current national formulary and blood bank stocks before relying on reversal agents ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>Apixaban is the only DOAC on NEML 2025: 2.5 mg tablet, national and regional referral hospitals (5 mg = 2 tablets, 10 mg = 4 tablets). Dabigatran, rivaroxaban and edoxaban are not listed. Supply of idarucizumab, andexanet and PCC is limited and may change; warfarin remains common ${LB.loc()}. Check the current national formulary and blood bank stocks before relying on reversal agents ${LB.loc()}.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Agents and dosing", html: `

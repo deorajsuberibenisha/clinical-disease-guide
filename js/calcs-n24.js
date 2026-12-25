@@ -94,7 +94,7 @@
       const e = n("egfr"), k = n("k"), h = n("hco"), po = n("po"), ca = n("ca");
       if (e > 0) L.push(`eGFR ${e}: ${e < 15 ? "stage G5 — dialysis/transplant planning" : e < 30 ? "G4 — nephrology, prepare for renal replacement" : e < 45 ? "G3b" : e < 60 ? "G3a — start monitoring Ca, PO₄, PTH, 25-OH-D, ALP" : "G1–2 (if kidney damage present)"}.`);
       if (k >= 6.5 || c("ecg")) L.push("<b>Hyperkalaemia emergency</b> — treat now per the Potassium page (calcium, insulin–glucose, salbutamol); dialysis if refractory (STG).");
-      else if (k >= 5.5) L.push(`K ${k}: review drugs${c("drug") ? " (ACEi/ARB, NSAID, co-trimoxazole flagged)" : ""} and high-potassium foods; recheck soon.`);
+      else if (k >= 5.5) L.push(`K ${k}: review drugs${c("drug") ? " (ACEi/ARB, NSAID, co-trimoxazole flagged)" : ""} and high-potassium foods; ${k >= 6 ? "moderate: ECG now, repeat K within 1 day, see the Potassium page" : "mild: repeat K within 3 days"}. Hospital if unwell or AKI.`);
       if (h > 0 && h <= 18) L.push(`HCO₃ ${h}: treat acidosis — sodium bicarbonate 1–2 g orally twice daily, titrate to &gt;18 (watch sodium/fluid), or more fruit and vegetables.`);
       if (po > 1.5) L.push(`Phosphate ${po} mmol/L high — dietary phosphate 0.8–1 g/day; phosphate binder (calcium acetate/carbonate or sevelamer).`);
       if (ca > 0 && ca < 2.1) L.push(`Calcium ${ca} low — vitamin D (STG: calcium + vitamin D); check PTH; specialist for calcitriol if PTH rising.`);

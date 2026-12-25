@@ -54,7 +54,7 @@
             else L.push("Incomplete abortion &lt; 13 weeks: misoprostol 600 µg oral or 400 µg sublingual, or vacuum aspiration.");
           }
           if (g("heavy") && !shock) L.push("Heavy bleeding: oxytocin/misoprostol, check Hb.");
-          if (g("rhneg")) L.push("Rh-negative: give anti-D.");
+          if (g("rhneg")) L.push(isNaN(ga) ? "Rh-negative: enter the weeks. Anti-D is advised from 12 weeks (WHO 2022, NICE 2025)." : ga < 12 ? "Rh-negative, under 12 weeks: anti-D not advised (WHO 2022 and NICE 2025 for abortion; NICE June 2026 for miscarriage). The older BSH 2014 guideline gives 250 IU." : "Rh-negative, 12 weeks or more: give anti-D within 72 h (at least 250 IU before 20 weeks).");
           L.push("Offer contraception (including immediate IUD/implant), analgesia, counselling; screen for violence.");
           return L;
         });

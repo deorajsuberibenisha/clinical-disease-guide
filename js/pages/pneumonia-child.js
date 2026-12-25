@@ -6,7 +6,7 @@ subtitle: "WHO/IMNCI classification, fast breathing and danger signs, and the ri
 age: "Children", specs: ["paeds", "resp", "id", "ph"],
 keywords: ["pneumonia", "child pneumonia", "fast breathing", "chest indrawing", "danger signs", "IMNCI", "IMCI", "severe pneumonia", "amoxicillin", "ampicillin", "gentamicin", "bronchiolitis", "wheeze", "hypoxia", "oxygen", "RSV", "Streptococcus pneumoniae"],
 related: ["pneumonia-adult", "tb-child"],
-updated: "22 Nov 2026", review: "Nov 2027 (or sooner if WHO IMNCI guidance changes)", evidenceTo: "Nov 2026",
+updated: "26 Dec 2026", review: "Dec 2027 (or sooner if WHO IMNCI guidance changes)", evidenceTo: "Dec 2026",
 sections: [
 
 { id: "glance", title: "At a glance", html: `
@@ -14,14 +14,14 @@ sections: [
 <div class="glance">
 <div><h4>Diagnose</h4><p>Cough or difficult breathing <b>+</b> fast breathing (≥50/min at 2–11 months; ≥40/min at 1–5 years; ≥60/min under 2 months) or chest indrawing.</p></div>
 <div><h4>Severe = danger signs</h4><p>Unable to drink/breastfeed, vomiting everything, convulsions, lethargy, stridor in a calm child — or SpO₂ &lt;90% — means <b>severe pneumonia</b>: admit.</p></div>
-<div><h4>Non-severe (home)</h4><p>Oral ${dr("amoxicillin")} <b>40 mg/kg per dose twice daily for 3 days</b> (5 days in high HIV). Review after 3 days.</p></div>
+<div><h4>Non-severe (home)</h4><p>Oral ${dr("amoxicillin")} <b>40 mg/kg per dose twice daily for 5 days</b>. With chest indrawing it is always 5 days. Review after 3 days.</p></div>
 <div><h4>Severe (hospital)</h4><p>${dr("ampicillin")} 50 mg/kg 6-hourly (or benzylpenicillin) <b>+</b> ${dr("gentamicin")} 7.5 mg/kg once daily, for at least 5 days.</p></div>
 <div><h4>Oxygen</h4><p>Give when SpO₂ is <b>below 90%</b>; aim to keep it above 90% (ideally ≥92%).</p></div>
 <div><h4>Red flags</h4><ul><li>Any danger sign or stridor</li><li>SpO₂ &lt;90%, grunting, cyanosis</li><li>No improvement in 48 h</li></ul></div>
 <div><h4>Always</h4><p>Count the rate over a full minute when calm; think TB and HIV if not improving; check the vaccination record.</p></div>
 </div>
 <div class="calc" data-calc="imncipneumonia"></div>
-${box("bt", "Bhutan note", `<p>The STG 2024 treats child pneumonia with <b>amoxicillin 15 mg/kg/dose (20–40 mg/kg/day) 8-hourly</b>, oxygen where needed, paracetamol, and <b>referral if there is respiratory distress</b>. Note this amoxicillin dose is <b>lower</b> than the WHO high-dose (40 mg/kg/dose twice daily) recommended internationally — a discrepancy worth flagging to the programme. ${LB.bt()}</p>`)}
+${box("bt", "Bhutan note", `<p><b>Bhutan's own documents differ.</b> ${LB.bt()}</p><ul><li><b>IMNCI 2025 (health centres):</b> amoxicillin <b>25 mg/kg per dose twice daily for 5 days</b>, for fast breathing or chest indrawing. Treat at home and review in 3 days.${r(11)}</li><li><b>STG 2024:</b> amoxicillin <b>15 mg/kg per dose (20–40 mg/kg/day) 8-hourly</b>, no duration given. It lists chest indrawing under respiratory distress and says to <b>refer</b> these children.${r(1)}</li><li><b>WHO 2024:</b> at least <b>40 mg/kg per dose twice daily</b>, higher than both.${r(9)}</li></ul><p>For a 10 kg child: WHO 40 × 10 = 400 mg twice daily (16 mL of 125 mg/5 mL); STG 15 × 10 = 150 mg 8-hourly (6 mL); IMNCI 25 × 10 = 250 mg twice daily (10 mL), though its own weight table gives 15 mL (375 mg) for 10 to under 14 kg.</p>`)}
 ` },
 
 { id: "overview", title: "What childhood pneumonia is and who gets it", html: `
@@ -74,13 +74,16 @@ F.ok("Early amoxicillin, oxygen when SpO₂ under 90%, and vaccination save live
 ` },
 
 { id: "conflicts", title: "Where the guidelines differ", html: `
-${tbl(["Topic", "WHO (Pocket Book / IMNCI)", "Bhutan STG 2024", "India (IMNCI/ICMR)", "This guide"], [
-["Non-severe pneumonia antibiotic", "High-dose amoxicillin 40 mg/kg/dose twice daily", "Amoxicillin 15 mg/kg/dose 8-hourly", "Amoxicillin (high-dose per IMNCI)", "Use WHO high-dose amoxicillin; note the Bhutan dose is lower"],
-["Duration (non-severe)", "3 days (low HIV) or 5 days (high HIV)", "Not specified", "3–5 days", "3 days (5 in high HIV)"],
-["Severe pneumonia", "Ampicillin + gentamicin ≥5 days", "\"Refer if respiratory distress\" (no specific severe regimen)", "Ampicillin + gentamicin", "Ampicillin/benzylpenicillin + gentamicin, admit"],
-["Chest indrawing", "Non-severe (home) for 2–59 months (2014 IMNCI)", "Not classified", "Non-severe for 2–59 months", "Treat as non-severe if no danger signs"],
-["Severe = ?", "Any danger sign, stridor, SpO₂ &lt;90%, or severe respiratory distress", "Respiratory distress", "Danger signs + stridor + SpO₂ &lt;90%", "Danger signs / stridor / hypoxaemia / severe distress"],
-["Young infant (&lt;2 months)", "Any fast breathing (≥60) or danger sign = admit", "Refer if respiratory distress", "Admit all", "Admit: young infants decompensate fast"]])}
+${tbl(["Topic", "WHO (2024, 2014, Pocket Book)", "Bhutan (STG 2024, IMNCI)", "India (F-IMNCI 2023, ICMR)", "This guide"], [
+["Non-severe pneumonia antibiotic", "Amoxicillin, at least 40 mg/kg/dose twice daily", "STG: amoxicillin 15 mg/kg/dose 8-hourly. IMNCI 2025: 25 mg/kg/dose twice daily", "Oral amoxicillin (the pneumonia charts give no mg/kg dose)", "Use WHO high-dose amoxicillin; note both Bhutan doses are lower"],
+["Duration: fast breathing only", "5 days; 3 days in areas with low HIV prevalence", "STG: not specified. IMNCI 2025: 5 days", "5 days", "5 days, as in Bhutan IMNCI (WHO accepts 3 days where HIV is uncommon)"],
+["Duration: chest indrawing", "<b>5 days</b> in every setting", "STG: not specified. IMNCI 2025: 5 days", "5 days", "<b>5 days</b>, never 3"],
+["Review on oral treatment", "After 3 days", "IMNCI 2025: after 3 days. STG: return if distress develops", "After 2 days", "After 3 days, or at once if worse"],
+["Severe pneumonia, first line", "Ampicillin (or benzylpenicillin) + gentamicin, at least 5 days", "STG: refer. Hospital IMNCI 2024: ampicillin or benzylpenicillin + gentamicin 5–7.5 mg/kg; if well after 5 days, oral amoxicillin 25 mg/kg twice daily to a total of 7–10 days", "Ampicillin + gentamicin; total 7 days (F-IMNCI) or 5–7 days (ICMR)", "Ampicillin/benzylpenicillin + gentamicin, admit"],
+["Severe pneumonia, second line", "Ceftriaxone 80 mg/kg once daily", "Hospital IMNCI 2024: ceftriaxone 80 mg/kg once daily for 7–10 days if no better at 48 hours", "Cefotaxime or ceftriaxone + gentamicin, 10 days (F-IMNCI)", "Ceftriaxone if no better at 48 hours, after looking for complications"],
+["Chest indrawing", "Home treatment at 2–59 months if no danger sign or hypoxaemia. With HIV: treat in hospital (2013 and 2014 documents)", "IMNCI 2025: pneumonia, home treatment. STG: a sign of respiratory distress, refer", "Pneumonia, oral amoxicillin (severe indrawing = severe pneumonia)", "Home treatment if no danger sign and SpO₂ is 90% or more; admit if the child has HIV or severe acute malnutrition, or if indrawing is severe"],
+["Severe = ?", "Any danger sign, stridor, SpO₂ &lt;90%, or severe respiratory distress", "STG: respiratory distress. IMNCI 2025: danger sign, stridor when calm, or SpO₂ &lt;90%", "Danger signs + stridor + SpO₂ &lt;90%", "Danger signs / stridor / hypoxaemia / severe distress"],
+["Young infant (&lt;2 months)", "Any fast breathing (≥60) or danger sign = admit", "STG: refer if respiratory distress. IMNCI 2025: fast breathing (≥60), severe indrawing or a danger sign = refer urgently", "Admit all", "Admit: young infants decompensate fast"]])}
 ` },
 
 { id: "presentation", title: "Clinical presentation", html: `
@@ -111,7 +114,7 @@ ${tbl(["Diagnosis", "Supports", "Argues against", "Best test to separate"], [
 ["Whooping cough (pertussis)", "Paroxysmal cough with whoop, post-tussive vomiting", "No fast breathing between paroxysms", "Clinical; PCR where available"],
 ["Malaria (where endemic)", "Fever, splenomegaly, travel", "Respiratory signs prominent", "Blood film / rapid test"]])}
 <h3>The typical patient</h3>
-<p>An 18-month-old has coughed for three days with fever and is now breathing at 52 breaths a minute with mild lower-chest indrawing, but drinks well and is alert. This is <b>non-severe pneumonia</b>: fast breathing with indrawing and no danger signs. She can be treated at home with high-dose amoxicillin and reviewed in three days. If she could not drink, was drowsy, or had SpO₂ under 90%, she would have severe pneumonia and need admission.</p>
+<p>An 18-month-old has coughed for three days with fever and is now breathing at 52 breaths a minute with mild lower-chest indrawing, but drinks well and is alert. This is <b>non-severe pneumonia</b>: fast breathing with indrawing and no danger signs. If her SpO₂ is 90% or more, she can be treated at home with high-dose amoxicillin for <b>5 days</b> and reviewed in three days (Bhutan IMNCI 2025 also treats at home for 5 days; the STG 2024 would refer her because of the indrawing). If she could not drink, was drowsy, or had SpO₂ under 90%, she would have severe pneumonia and need admission.</p>
 ` },
 
 { id: "invest", title: "Investigations", html: `
@@ -131,7 +134,7 @@ ${box("amber", "Do not over-investigate", `<p>An alert, well child with non-seve
 <h3>Children 2 months to 5 years</h3>
 ${tbl(["Class", "Signs", "Where to treat"], [
 ["<b>Severe pneumonia / very severe disease</b>", "Cough/difficult breathing + <b>any</b> danger sign (cannot drink/breastfeed, vomiting everything, convulsions, lethargy), or stridor in a calm child, or SpO₂ &lt;90%, or severe respiratory distress", "Admit; oxygen + IV/IM antibiotics"],
-["<b>Pneumonia (non-severe)</b>", "Fast breathing (≥50/min 2–11 mo; ≥40/min 1–5 y) or chest indrawing, with no danger signs", "Home; oral amoxicillin"],
+["<b>Pneumonia (non-severe)</b>", "Fast breathing (≥50/min 2–11 mo; ≥40/min 1–5 y) or chest indrawing, with no danger signs", "Home; oral amoxicillin for 5 days (chest indrawing with HIV or severe acute malnutrition: admit)"],
 ["<b>No pneumonia (cough or cold)</b>", "No fast breathing, no chest indrawing", "Home care; no antibiotic"]])}
 <h3>Young infants (under 2 months)</h3>
 ${tbl(["Class", "Signs", "Where to treat"], [
@@ -143,8 +146,10 @@ ${tbl(["Class", "Signs", "Where to treat"], [
 { id: "manage", title: "Management: antibiotics, oxygen and supportive care", html: `
 <h3>Treatment by class</h3>
 ${tbl(["Class", "Antibiotic", "Details"], [
-["Non-severe (home)", dr("amoxicillin") + " 40 mg/kg per dose twice daily", "For <b>3 days</b> (5 days in high HIV prevalence). Review after 3 days"],
-["Severe (hospital)", dr("ampicillin") + " 50 mg/kg IV/IM 6-hourly (or " + dr("benzylpenicillin") + " 50,000 U/kg) <b>+</b> " + dr("gentamicin") + " 7.5 mg/kg once daily", "For at least 5 days; switch to oral amoxicillin when improving and able to take oral"],
+["Non-severe (home)", dr("amoxicillin") + " 40 mg/kg per dose twice daily", "<b>Chest indrawing: 5 days</b>, whatever the HIV prevalence. <b>Fast breathing only: 5 days</b> (Bhutan IMNCI 2025); WHO accepts 3 days where HIV prevalence is low. Review after 3 days. Example, 10 kg: 40 × 10 = 400 mg twice daily = 16 mL of 125 mg/5 mL." + r(9, 11)],
+["Severe (hospital)", dr("ampicillin") + " 50 mg/kg IV/IM 6-hourly (or " + dr("benzylpenicillin") + " 50,000 U/kg) <b>+</b> " + dr("gentamicin") + " 7.5 mg/kg once daily", "For at least 5 days; switch to oral amoxicillin when improving and able to take oral. Bhutan hospital IMNCI 2024: gentamicin 5–7.5 mg/kg, and a total course of 7–10 days." + r(10, 12)],
+["Severe, no better at 48 hours", dr("ceftriaxone") + " 80 mg/kg IV/IM once daily", "WHO second line. Bhutan hospital IMNCI 2024: for 7–10 days. First look for effusion, staphylococcus, TB and HIV. If staphylococcus is likely, use cloxacillin + gentamicin." + r(2, 12)],
+["HIV infected or exposed, with chest indrawing or severe pneumonia", dr("ampicillin") + " + " + dr("gentamicin") + ", or " + dr("ceftriaxone"), "Admit; do not treat at home. Ampicillin + gentamicin for 10 days. At 2 months to under 1 year also treat for PCP; at 1 to 5 years only if there are signs of PCP. Co-trimoxazole: WHO 8 mg/kg of trimethoprim three times a day for 3 weeks; Bhutan HIV guideline 2024 15–20 mg/kg/day in 3–4 doses for 21 days." + r(2, 10, 14)],
 ["Suspected staphylococcal", dr("cloxacillin") + " 50 mg/kg 6-hourly + gentamicin", "Think staph with rapid deterioration, pneumatocoeles, empyema or post-influenza; treat about 3 weeks"],
 ["Atypical (older child, Mycoplasma)", dr("azithromycin") + " (macrolide)", "10 mg/kg day 1 then 5 mg/kg days 2–5"]])}
 
@@ -159,23 +164,24 @@ ${tbl(["Intervention", "How"], [
 <h3>Review and escalation</h3>
 <ul>
 <li>Review the child on oral treatment after <b>3 days</b> — or at once if they worsen.</li>
-<li>In hospital, reassess at <b>48 hours</b>: if not improving, think staphylococcus, effusion/empyema, TB, HIV, foreign body or a wrong diagnosis.</li>
+<li>At the 3-day review: if breathing is slower, there is no indrawing, fever is less and the child eats better, complete the <b>5 days</b>. If no better or worse, refer or admit.</li>
+<li>In hospital, reassess at <b>48 hours</b>: if not improving, change to ceftriaxone (cloxacillin + gentamicin if staphylococcus is likely) and think of effusion/empyema, TB, HIV, foreign body or a wrong diagnosis.</li>
 <li>Watch for danger signs at every contact, and treat hypoxaemia the moment it appears.</li></ul>
 ` },
 
 { id: "drugs", title: "Medicines and doses", html: `
 <p>Tap any medicine for its full card. All child doses are weight-based with a ceiling, never above the adult maximum.</p>
 ${tbl(["Drug", "Child dose", "Key cautions"], [
-[dr("amoxicillin"), "40 mg/kg/dose twice daily (non-severe); 15 mg/kg/dose 8-hourly per Bhutan STG", "Penicillin allergy"],
+[dr("amoxicillin"), "40 mg/kg/dose twice daily for 5 days (non-severe, WHO). Bhutan IMNCI 2025: 25 mg/kg/dose twice daily for 5 days. Bhutan STG 2024: 15 mg/kg/dose 8-hourly", "Penicillin allergy"],
 [dr("ampicillin"), "50 mg/kg/dose IV/IM 6-hourly (severe)", "Rash; penicillin allergy"],
 [dr("benzylpenicillin"), "50,000 U/kg IV/IM 6-hourly", "Penicillin allergy"],
-[dr("gentamicin"), "7.5 mg/kg IV/IM once daily", "Nephro-/ototoxicity"],
+[dr("gentamicin"), "7.5 mg/kg IV/IM once daily (Bhutan hospital IMNCI: 5–7.5 mg/kg)", "Nephro-/ototoxicity"],
 [dr("cloxacillin"), "50 mg/kg/dose 6-hourly (staph)", "Penicillin allergy"],
-[dr("ceftriaxone"), "50–80 mg/kg once daily (max 2 g)", "Not with calcium in neonates"],
+[dr("ceftriaxone"), "Second line for severe pneumonia: 80 mg/kg once daily (max 2 g)", "Not with calcium in neonates"],
 [dr("cefotaxime"), "50 mg/kg/dose 6–8-hourly", "Neonatal sepsis/pneumonia"],
 [dr("azithromycin"), "10 mg/kg day 1, then 5 mg/kg days 2–5", "Atypical pneumonia"],
 [dr("salbutamol"), "Nebulised for wheeze", "Only if wheeze; reassess"],
-[dr("cotrimoxazole", "Co-trimoxazole"), "5 mg/kg trimethoprim once daily (PCP in HIV)", "From 6 weeks of age"]])}
+[dr("cotrimoxazole", "Co-trimoxazole"), "Prevention of PCP in HIV: 5 mg/kg trimethoprim once daily (Bhutan bands: 20 mg at 2.5–4.9 kg, 40 mg at 5–13.9 kg). Treatment of PCP for 3 weeks: WHO 8 mg/kg trimethoprim three times a day; Bhutan 15–20 mg/kg/day in 3–4 doses", "From 6 weeks of age"]])}
 ` },
 
 { id: "populations", title: "Neonates, HIV and malnutrition", html: `
@@ -187,17 +193,19 @@ ${tbl(["Drug", "Child dose", "Key cautions"], [
 <h3>HIV</h3>
 <ul>
 <li>Pneumonia in an HIV-infected child is often severe and may be <i>Pneumocystis jirovecii</i> (PCP): add high-dose co-trimoxazole and start ART early.</li>
-<li>Non-severe pneumonia in high-HIV settings is treated for <b>5 days</b>, not 3.</li>
+<li>A child with HIV <b>and chest indrawing</b> is admitted and treated as severe pneumonia, not sent home on oral amoxicillin.${r(2, 10)} The WHO 2024 guideline gives no separate rule for these children.${r(9)}</li>
+<li>In high-HIV settings, fast breathing alone is also treated for <b>5 days</b>, not 3. Chest indrawing is 5 days everywhere.${r(9)}</li>
 <li>Test every child with severe or recurrent pneumonia for HIV.</li></ul>
 <h3>Malnutrition</h3>
 <ul>
 <li>Malnutrition raises pneumonia risk and mortality; treat both together with therapeutic feeding.</li>
-<li>Classify by the same signs, but have a lower threshold for admission — a malnourished child has less reserve.</li></ul>
+<li>Classify by the same signs, but have a lower threshold for admission — a malnourished child has less reserve.</li>
+<li><b>Severe acute malnutrition with chest indrawing:</b> refer or admit, do not treat at home (Bhutan IMNCI 2025).${r(11)}</li></ul>
 ` },
 
 { id: "scenarios", title: "Non-response, staphylococcal disease and complications", html: `
 ${tbl(["Situation", "What to do"], [
-["Not improving at 48 h", "Re-examine; reconsider the diagnosis; think TB, HIV, staph, effusion/empyema, foreign body; check the CXR"],
+["Not improving at 48 h", "Re-examine; reconsider the diagnosis; think TB, HIV, staph, effusion/empyema, foreign body; check the CXR. In hospital on ampicillin + gentamicin, change to ceftriaxone 80 mg/kg once daily (cloxacillin + gentamicin if staphylococcus is likely)"],
 ["Staphylococcal pneumonia", "Rapid deterioration, pneumatocoeles, pneumothorax or empyema, or post-influenza → cloxacillin + gentamicin, about 3 weeks"],
 ["Pleural effusion / empyema", "Persistent fever, dullness, effusion on CXR → diagnostic tap and chest drainage for pus/large effusion"],
 ["Pneumothorax", "Sudden worsening, shifted apex, hyper-resonance → urgent decompression and chest drain"],
@@ -253,7 +261,7 @@ F.s("Count respiratory rate for a full minute (calm, undressed) + look for indra
 F.d("Any danger sign, stridor in calm child, or SpO₂ &lt;90%?"), F.a,
 F.b([["Yes", F.e("Severe pneumonia / very severe disease: admit, oxygen, IV ampicillin + gentamicin")], ["No", F.s("Fast breathing or chest indrawing?")]]), F.a,
 F.d("Fast breathing (≥50/min 2–11 mo, ≥40/min 1–5 y) or indrawing?"), F.a,
-F.b([["Yes", F.ok("Pneumonia: home oral amoxicillin 40 mg/kg/dose BD ×3 days")], ["No", F.ok("No pneumonia (cough/cold): home care, no antibiotic")]])])}
+F.b([["Yes", F.ok("Pneumonia: home oral amoxicillin 40 mg/kg/dose BD × 5 days, review after 3 days. Indrawing with HIV or severe acute malnutrition: admit")], ["No", F.ok("No pneumonia (cough/cold): home care, no antibiotic")]])])}
 ${F.chart("2 · Young infant (under 2 months)", [
 F.s("Infant under 2 months with cough or difficult breathing"), F.a,
 F.d("Danger sign, fast breathing ≥60/min, or severe indrawing?"), F.a,
@@ -262,7 +270,7 @@ ${F.chart("3 · Not improving at 48 hours", [
 F.s("Child not improving (or worsening) on antibiotics"), F.a,
 F.s("Re-examine, check SpO₂, reconsider the classification and CXR"), F.a,
 F.d("Pneumatocoeles, effusion, or rapid deterioration?"), F.a,
-F.b([["Yes", F.s("Staphylococcus: cloxacillin + gentamicin; drain effusion/empyema")], ["No", F.s("Think TB, HIV, foreign body, or wrong diagnosis")]]), F.a,
+F.b([["Yes", F.s("Staphylococcus: cloxacillin + gentamicin; drain effusion/empyema")], ["No", F.s("If on ampicillin + gentamicin, change to ceftriaxone 80 mg/kg once daily; think TB, HIV, foreign body, or wrong diagnosis")]]), F.a,
 F.ok("Investigate and adjust; never ignore a child who is getting worse")])}
 ` },
 
@@ -277,7 +285,8 @@ F.ok("Investigate and adjust; never ignore a child who is getting worse")])}
 ${tbl(["Mistake", "Why it is harmful", "Prevention"], [
 ["Counting fast breathing while the child cries", "Over-diagnosis and unnecessary antibiotics", "Count when calm, over a full minute"],
 ["Giving antibiotics for a simple cough or cold", "Antibiotic overuse and side effects", "Classify: no fast breathing/indrawing = no antibiotic"],
-["Using low-dose amoxicillin when high-dose is recommended", "Treatment failure as pneumococcal resistance rises", "Use 40 mg/kg/dose twice daily (flag the Bhutan STG dose)"],
+["Using low-dose amoxicillin when high-dose is recommended", "Treatment failure as pneumococcal resistance rises", "Use 40 mg/kg/dose twice daily (flag the lower Bhutan STG and IMNCI doses)"],
+["Stopping amoxicillin at 3 days in a child with chest indrawing", "The 3-day course is only for fast breathing alone", "Give the full 5 days"],
 ["Giving cough remedies with codeine, atropine or alcohol", "Respiratory depression and harm", "Safe home remedies only"],
 ["Delaying oxygen when SpO₂ is below 90%", "Preventable death", "Oxygen the moment hypoxaemia is found"],
 ["Forgetting TB or HIV when pneumonia does not respond", "Missed diagnosis", "Reconsider at 48 h of non-response"],
@@ -288,10 +297,10 @@ ${tbl(["Mistake", "Why it is harmful", "Prevention"], [
 <div class="qgroup"><h3>Classification</h3>
 ${qa("Student", "What are the fast-breathing cut-offs for pneumonia?", "2–11 months: 50 breaths/min or more; 1–5 years: 40/min or more; under 2 months: 60/min or more.")}
 ${qa("Intern/MO", "What makes a child's pneumonia severe?", "Any general danger sign (cannot drink or breastfeed, vomiting everything, convulsions, lethargy), stridor in a calm child, SpO₂ under 90%, or severe respiratory distress.")}
-${qa("Intern/MO", "A 3-year-old has fast breathing but no indrawing and no danger signs. Classify and manage.", "Non-severe pneumonia: oral amoxicillin 40 mg/kg per dose twice daily for 3 days, review after 3 days.")}
+${qa("Intern/MO", "A 3-year-old has fast breathing but no indrawing and no danger signs. Classify and manage.", "Non-severe pneumonia: oral amoxicillin 40 mg/kg per dose twice daily, review after 3 days. Give 5 days (Bhutan IMNCI 2025); WHO accepts 3 days for fast breathing alone where HIV prevalence is low. If there were chest indrawing, it would be 5 days in every setting.")}
 </div>
 <div class="qgroup"><h3>Treatment</h3>
-${qa("Intern/MO", "Antibiotics for severe pneumonia in a child?", "Ampicillin 50 mg/kg IV/IM every 6 hours (or benzylpenicillin 50,000 U/kg) plus gentamicin 7.5 mg/kg once daily, for at least 5 days.")}
+${qa("Intern/MO", "Antibiotics for severe pneumonia in a child?", "Ampicillin 50 mg/kg IV/IM every 6 hours (or benzylpenicillin 50,000 U/kg) plus gentamicin 7.5 mg/kg once daily, for at least 5 days. If no better at 48 hours: ceftriaxone 80 mg/kg once daily, or cloxacillin + gentamicin if staphylococcus is likely.")}
 ${qa("Intern/MO", "When do you give oxygen to a child with pneumonia?", "When SpO₂ is below 90%; aim to keep it above 90% (ideally 92% or more).")}
 ${qa("Intern/MO", "A child with severe pneumonia has pneumatocoeles and is not better after 48 h. What do you do?", "Suspect staphylococcus: cloxacillin 50 mg/kg every 6 hours plus gentamicin, total about 3 weeks.")}
 ${qa("Specialist", "Why is the WHO high-dose amoxicillin (40 mg/kg/dose BD) preferred over lower doses?", "Rising pneumococcal resistance means higher amoxicillin exposures are needed to reliably clear non-severe pneumonia.")}
@@ -310,9 +319,15 @@ ${qa("Viva", "Why is a young infant (under 2 months) treated so differently from
 <li id="ref-3">World Health Organization. Integrated Management of Childhood Illness (IMCI/IMNCI) chart booklet. Geneva, 2014. <a href="https://www.who.int/publications/i/item/9789241506823" target="_blank" rel="noopener">who.int</a></li>
 <li id="ref-4">Metlay JP, Waterer GW, Long AC, et al. Diagnosis and Treatment of Adults with Community-acquired Pneumonia: ATS/IDSA Guideline. Am J Respir Crit Care Med 2019;200(7):e45–e67. <a href="https://doi.org/10.1164/rccm.201908-1581ST" target="_blank" rel="noopener">doi:10.1164/rccm.201908-1581ST</a></li>
 <li id="ref-5">World Health Organization. The WHO AWaRe (Access, Watch, Reserve) antibiotic book. Geneva, 2022. <a href="https://www.who.int/publications/i/item/WHO-MHP-HPS-EML-2022.02" target="_blank" rel="noopener">who.int</a></li>
-<li id="ref-6">ICMR, Department of Health Research, India. Standard Treatment Workflows: Paediatric Pneumonia and Severe Pneumonia. New Delhi, 2022. <a href="https://stw.icmr.org.in" target="_blank" rel="noopener">stw.icmr.org.in</a></li>
+<li id="ref-6">ICMR, Department of Health Research, India. Standard Treatment Workflow: Severe Pneumonia in Children. October 2019. <a href="https://icmr.gov.in/icmrobject/uploads/STWs/1725952336_paediatrics_severe_pneumonia.pdf" target="_blank" rel="noopener">icmr.gov.in (PDF)</a></li>
 <li id="ref-7">World Health Organization. Pneumonia — fact sheet (2019 estimates). <a href="https://www.who.int/news-room/fact-sheets/detail/pneumonia" target="_blank" rel="noopener">who.int</a></li>
 <li id="ref-8">Nelson Textbook of Pediatrics, 21st ed.; WHO Pocket Book 2013 — foundational pathophysiology, paraphrased.</li>
+<li id="ref-9">World Health Organization. Guideline on management of pneumonia and diarrhoea in children up to 10 years of age. Geneva, 2024. <a href="https://www.who.int/publications/i/item/9789240103412" target="_blank" rel="noopener">who.int</a></li>
+<li id="ref-10">World Health Organization. Revised WHO classification and treatment of childhood pneumonia at health facilities: evidence summaries. Geneva, 2014. <a href="https://iris.who.int/handle/10665/137319" target="_blank" rel="noopener">iris.who.int</a></li>
+<li id="ref-11">Ministry of Health, Bhutan. IMNCI Chart Booklet, 4th ed. 2025 (pneumonia, pages 2 and 11; malnutrition, page 7). <a href="https://moh.gov.bt/wp-content/uploads/2026/01/Final-PHC-MNCI-Chartbooklet-10.11.25.pdf" target="_blank" rel="noopener">moh.gov.bt (PDF)</a></li>
+<li id="ref-12">Ministry of Health, Bhutan. Hospital Based IMNCI, 3rd ed. October 2024 (Module 3, pneumonia). <a href="https://moh.gov.bt/wp-content/uploads/2025/01/Hospital-Based-IMNCI-3rd-edition-2024.pdf" target="_blank" rel="noopener">moh.gov.bt (PDF)</a></li>
+<li id="ref-13">Ministry of Health and Family Welfare, India. Facility Based IMNCI (F-IMNCI) Chart Booklet, 2023 (charts 3.2 to 3.4). <a href="https://nhm.gov.in/images/pdf/programmes/child-health/guidelines/Revised-F-IMNCI-Modules-2023/FIMNCI-Chart-Booklet-2023.pdf" target="_blank" rel="noopener">nhm.gov.in (PDF)</a></li>
+<li id="ref-14">Ministry of Health, Bhutan. National Guidelines on Treatment and Management of HIV &amp; AIDS. Thimphu, 2024 (Tables 19 and 21, children).</li>
 </ol>
 ` },
 
@@ -320,9 +335,9 @@ ${qa("Viva", "Why is a young infant (under 2 months) treated so differently from
 ${tbl(["Check", "Result", "Note"], [
 ["WHO/IMNCI classification and thresholds", "<span class='pass'>Verified</span>", "Fast breathing 50/40/60; danger signs; SpO₂ &lt;90%"],
 ["Severe pneumonia antibiotics", "<span class='pass'>Verified</span>", "Ampicillin/benzylpenicillin + gentamicin ≥5 days (WHO)"],
-["High-dose amoxicillin", "<span class='pass'>Verified</span>", "40 mg/kg/dose BD (WHO); Bhutan STG uses a lower dose — flagged"],
-["Bhutan STG child treatment", "<span class='pass'>Verified</span>", "Read directly from STG 2024 §12.2.1"],
-["Amoxicillin dose discrepancy (WHO vs Bhutan)", "<span class='flag'>Flag</span>", "15 mg/kg/dose TID vs 40 mg/kg/dose BD — worth raising with the programme"],
+["Amoxicillin dose and duration", "<span class='pass'>Verified</span>", "WHO 2024: at least 40 mg/kg/dose BD; 5 days for chest indrawing, 3 or 5 days for fast breathing alone"],
+["Bhutan child treatment", "<span class='pass'>Verified</span>", "Read directly from STG 2024 §12.2.1, IMNCI 2025 and Hospital IMNCI 2024"],
+["Amoxicillin dose discrepancy (WHO vs Bhutan)", "<span class='flag'>Flag</span>", "STG 15 mg/kg/dose TID, IMNCI 2025 25 mg/kg/dose BD, WHO 40 mg/kg/dose BD. The STG also refers chest indrawing, IMNCI treats it at home. Worth raising with the programme"],
 ["Bhutan childhood pneumonia figure", "<span class='flag'>Evidence gap</span>", "Not in the sources reviewed"],
 ["Images", "<span class='pass'>Done</span>", "Two Commons images; licences checked (CC BY-SA 4.0, CC BY 4.0)"],
 ["References", "<span class='pass'>Done</span>", "All traceable; DOIs/links where available"]], "qc")}

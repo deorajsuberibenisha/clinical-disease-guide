@@ -1136,7 +1136,7 @@
      "tag": "First 24 hours",
      "q": "Potassium 2.6, pH 7.52, dry. What comes first?",
      "sec": "manage",
-     "teach": "Stomach tube: drain. 0.9% saline + potassium 40 mmol/L (max 0.3–0.5 mmol/kg/h = 10–17; STANDARD), phosphate, magnesium. THIAMINE 100–200 mg before any sugar.",
+     "teach": "Stomach tube: drain. 0.9% saline + potassium 40 mmol/L (ward 0.2 mmol/kg/h = about 7 mmol/h; critical care 0.4 = about 14 mmol/h with ECG; RCH Melbourne), phosphate, magnesium. THIAMINE 100–200 mg before any sugar.",
      "options": [
       {
        "t": "Drain the stomach by a tube, saline with potassium, phosphate and magnesium, and thiamine",

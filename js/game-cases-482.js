@@ -807,7 +807,7 @@
      "tag": "Potassium",
      "q": "Potassium is 6.7, and the T waves are tall. What first?",
      "sec": "drugs",
-     "teach": "Calcium gluconate 10% 30 mL IV over 5–10 min, insulin 10 units + 25 g glucose, salbutamol, bicarbonate as acid is severe (doses STANDARD). Then dialysis.",
+     "teach": "Calcium gluconate 10% 30 mL IV over 10 min, insulin 10 units + 25 g glucose, salbutamol, bicarbonate as acid is severe (doses STANDARD). Then dialysis.",
      "options": [
       {
        "t": "Calcium gluconate 30 mL of 10% IV, and then insulin with glucose",

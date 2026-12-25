@@ -520,9 +520,9 @@
           { t: "2,000,000 IU", ok: false, harm: 30, pit: "dose-error", why: "A tenfold error — recheck the per-kg arithmetic." }
         ] },
       { type: "choose", tag: "Pneumonia", q: "Chest indrawing, crackles, SpO₂ 94%. Antibiotic?", sec: "manage",
-        teach: "Pneumonia: amoxicillin 40 mg/kg 12-hourly (11 kg → 440 mg); severe: ampicillin + gentamicin. Diarrhoea: ORS + zinc.",
+        teach: "Pneumonia: amoxicillin 40 mg/kg 12-hourly for 5 days (11 kg → 440 mg); severe: ampicillin + gentamicin. Diarrhoea: ORS + zinc.",
         options: [
-          { t: "Amoxicillin 440 mg (40 mg/kg) 12-hourly; ampicillin + gentamicin if severe; ORS and zinc", ok: true, why: "Pneumonia is the commonest cause of measles death.", ref: "WHO Pocket Book" },
+          { t: "Amoxicillin 440 mg (40 mg/kg) 12-hourly for 5 days; ampicillin + gentamicin if severe; ORS and zinc", ok: true, why: "Pneumonia is the commonest cause of measles death.", ref: "WHO Pocket Book" },
           { t: "No antibiotics — measles is viral", ok: false, harm: 20, why: "Secondary bacterial pneumonia is common." },
           { t: "Amoxicillin 4,400 mg", ok: false, harm: 30, pit: "dose-error", why: "A tenfold error — recheck the per-kg arithmetic." },
           { t: "Antiviral", ok: false, why: "No antiviral for measles." }

@@ -18,7 +18,7 @@ sections: [
 <div><h4>Treat</h4><p>Rivaroxaban.</p></div>
 <div><h4>Refractory</h4><p>IVIG.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>In Bhutan, rivaroxaban and apixaban may be limited — LMWH, warfarin or aspirin plus pentoxifylline are alternatives; thrombophilia testing is partly available at JDWNRH ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>Rivaroxaban is not on NEML 2025. Apixaban is listed as a 2.5 mg tablet at national and regional referral hospitals (5 mg = 2 tablets). LMWH, warfarin or aspirin plus pentoxifylline are alternatives; thrombophilia testing is partly available at JDWNRH ${LB.loc()}.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Overview", html: `

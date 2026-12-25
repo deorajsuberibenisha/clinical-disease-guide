@@ -13,7 +13,8 @@
    TEE 97–99%, MRA for stable; troponin; ICU, arterial line, cross-match 4–6 units; SBP ≤120 and HR 60–80 with IV beta-blocker (metoprolol, esmolol,
    labetalol), non-DHP CCB if intolerant, nitroprusside only after beta-blockade if SBP >110; type A surgery; type B medical unless complicated → endovascular;
    surgical mortality ~20%; poor-outcome predictors). Bhutan STG: no aortic section. NEML 2025: metoprolol tablets, verapamil tablets, diltiazem injection,
-   sodium nitroprusside listed; labetalol and esmolol not found. Thoracic aneurysm thresholds not read — not covered. */
+   sodium nitroprusside listed; labetalol 5 mg/mL injection (20 mL) listed at NRH/RRH/DH (corrected 26 Dec 2026); esmolol not found.
+   IV labetalol doses, read 26 Dec 2026 in full text: Mancusi 2025 (Italian Society of Hypertension) and Kulkarni 2023 (British and Irish Hypertension Society). Thoracic aneurysm thresholds not read — not covered. */
 (function () {
 const P = (id, t) => `<a href="#/d/${id}">${t}</a>`;
 registerPage({
@@ -31,10 +32,10 @@ sections: [
 <div class="glance">
 <div><h4>Rupture</h4><p>Abdominal/back pain + hypotension + tachycardia in an older smoker — emergency vascular transfer within 30 min of acceptance; permissive hypotension ${r(1)} ${r(2)}.</p></div>
 <div><h4>Dissection</h4><p>Abrupt tearing chest/back pain, pulse or BP difference, new AR murmur, neuro deficit → CT angiogram ${r(3)}.</p></div>
-<div><h4>Control</h4><p>IV beta-blocker to HR 60–80 and SBP ≤120; vasodilator only after beta-blockade ${r(3)}.</p></div>
+<div><h4>Control</h4><p>IV beta-blocker (labetalol in Bhutan) to HR 60–80 and SBP ≤120; vasodilator only after beta-blockade ${r(3)}.</p></div>
 <div><h4>Elective AAA</h4><p>Refer ≥5.5 cm within 2 weeks; 3.0–5.4 cm within 12 weeks; stop smoking, treat BP ${r(1)}.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>No aortic section exists in the Bhutan STG. The NEML 2025 lists metoprolol tablets, verapamil tablets, diltiazem injection and sodium nitroprusside; IV labetalol and esmolol were not found ${r(4)}. CT angiography is at referral hospitals and aortic surgery/EVAR may need referral abroad — stabilise, control heart rate and BP, cross-match, and arrange transfer early ${LB.exp("LOCAL SERVICE PATHWAY")} ${LB.loc()}.</p>`)}
+${box("bt", "Bhutan note", `<p>No aortic section exists in the Bhutan STG. The NEML 2025 lists <b>IV labetalol</b> 5 mg/mL (20 mL vial = 100 mg) at national, regional and district hospitals, so it can be started before transfer. It also lists metoprolol tablets, verapamil tablets, diltiazem injection and sodium nitroprusside; esmolol was not found ${r(4)}. CT angiography is at referral hospitals and aortic surgery/EVAR may need referral abroad — stabilise, control heart rate and BP, cross-match, and arrange transfer early ${LB.exp("LOCAL SERVICE PATHWAY")} ${LB.loc()}.</p>`)}
 ` },
 
 { id: "overview", title: "Types and risk factors", html: `
@@ -54,7 +55,9 @@ ${tbl(["Condition", "Key facts"], [
 ${tbl(["Topic", "Position"], [
 ["Screening", "NICE: men ≥66 (national programme); women ≥70 with risk factors consider ultrasound " + r(1) + "; Bhutan has no screening programme " + LB.loc()],
 ["Repair method", "NICE: open repair default; EVAR for hostile abdomen; EVAR or conservative if unfit " + r(1) + "; Merck: surgery or stent graft " + r(2)],
-["Ruptured AAA resuscitation", "Restrictive fluids (permissive hypotension) during transfer " + r(1) + " " + LB.exp("TARGET BP NOT STATED")]
+["Ruptured AAA resuscitation", "Restrictive fluids (permissive hypotension) during transfer " + r(1) + " " + LB.exp("TARGET BP NOT STATED")],
+["Heart rate target in dissection", "Merck: 60–80/min " + r(3) + "; British and Irish Hypertension Society: under 60/min " + r(6)],
+["IV labetalol dose in dissection", "Italian Society of Hypertension: 20 mg, then 20–80 mg every 10 min, total 300 mg " + r(5) + "; British and Irish Hypertension Society: usually 50 mg over 1–2 min, repeat within 5 min if needed, total 200 mg " + r(6) + ". This guide starts with the smaller 20 mg dose"]
 ])}
 ` },
 
@@ -113,6 +116,7 @@ ${tbl(["Condition", "Clue"], [
 <ul>
 <li>ICU, arterial line, urinary catheter; intubate if unstable; IV opioid for pain.</li>
 <li>Target HR 60–80 and SBP ≤120 (lowest that keeps brain, heart, kidneys perfused): IV beta-blocker first (metoprolol, esmolol, ${dr("labetalol")}); verapamil/diltiazem if beta-blocker not tolerated.</li>
+<li><b>IV labetalol dose</b> (vial 5 mg/mL): 20 mg = 4 mL slowly, then 20–80 mg (4–16 mL) every 10 min until the targets are met; total not over 300 mg (60 mL = 3 vials). Or infusion 0.5–2 mg/min ${r(5)}. Not in asthma, second or third degree heart block, bradycardia or systolic heart failure ${r(5)}.</li>
 <li>If SBP still &gt;110: nitroprusside infusion — <b>never a vasodilator without beta-blockade</b> (reflex tachycardia worsens shear stress).</li>
 <li>Type A → urgent surgery (mortality ~20%). Type B → medical; endovascular repair if malperfusion, persistent pain/hypertension, expansion, extension or rupture.</li>
 </ul>
@@ -121,7 +125,7 @@ ${tbl(["Condition", "Clue"], [
 { id: "drugs", title: "Medicines", html: `
 ${tbl(["Drug", "Use", "NEML 2025"], [
 [dr("metoprolol"), "First-line HR/BP control in dissection (IV in source) " + r(3), "Tablets listed " + r(4)],
-[dr("labetalol"), "IV alpha+beta blocker for dissection " + r(3), "Not found"],
+[dr("labetalol"), "IV alpha+beta blocker for dissection " + r(3) + ": 20 mg (4 mL), then 20–80 mg every 10 min, total 300 mg " + r(5), "5 mg/mL, 20 mL vial (NRH, RRH, DH) " + r(4)],
 ["Esmolol", "Short-acting IV beta-blocker " + r(3), "Not found"],
 ["Diltiazem / verapamil", "If beta-blocker not tolerated " + r(3), "Diltiazem inj., verapamil tab. listed " + r(4)],
 ["Sodium nitroprusside", "Add-on after beta-blockade if SBP &gt;110 " + r(3), "Listed " + r(4)],
@@ -152,7 +156,7 @@ ${tbl(["Situation", "What to do"], [
 { id: "images", title: "Images", html: `<p>No licensed image used.</p>` },
 
 { id: "flows", title: "Flowchart", html: `
-${F.chart("Suspected acute aortic emergency", [F.s("ABC, two large IV lines, cross-match, BP both arms, pulses"), F.a, F.d("Shock + abdominal/back pain + AAA?"), F.a, F.b([["Yes", F.s("Ruptured AAA: permissive hypotension, vascular transfer <30 min")], ["Chest/back tearing pain", F.s("CXR, ECG, CT angiogram; beta-blocker to HR 60–80, SBP ≤120")]]), F.a, F.e("Type A → surgery; type B → medical ± endovascular")])}
+${F.chart("Suspected acute aortic emergency", [F.s("ABC, two large IV lines, cross-match, BP both arms, pulses"), F.a, F.d("Shock + abdominal/back pain + AAA?"), F.a, F.b([["Yes", F.s("Ruptured AAA: permissive hypotension, vascular transfer <30 min")], ["Chest/back tearing pain", F.s("CXR, ECG, CT angiogram; IV labetalol to HR 60–80, SBP ≤120")]]), F.a, F.e("Type A → surgery; type B → medical ± endovascular")])}
 ` },
 
 { id: "pearls", title: "Pearls and pitfalls", html: `
@@ -177,10 +181,12 @@ ${qa("Specialist", "Indications for endovascular repair in type B dissection?", 
 <li id="ref-2">Merck Manual Professional. Abdominal aortic aneurysms. Dec 2024. <a href="https://www.merckmanuals.com/professional/cardiovascular-disorders/diseases-of-the-aorta-and-its-branches/abdominal-aortic-aneurysms-aaa" target="_blank" rel="noopener">merckmanuals.com</a></li>
 <li id="ref-3">Merck Manual Professional. Aortic dissection. Dec 2024. <a href="https://www.merckmanuals.com/professional/cardiovascular-disorders/diseases-of-the-aorta-and-its-branches/aortic-dissection" target="_blank" rel="noopener">merckmanuals.com</a></li>
 <li id="ref-4">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
+<li id="ref-5">Mancusi C, Basile C, Fucile I, et al. Aortic remodeling in patients with arterial hypertension: position paper from the Heart and Hypertension Working Group of the Italian Society of Hypertension. High Blood Press Cardiovasc Prev 2025;32:255–273. <a href="https://doi.org/10.1007/s40292-025-00710-3" target="_blank" rel="noopener">doi:10.1007/s40292-025-00710-3</a></li>
+<li id="ref-6">Kulkarni S, Glover M, Kapil V, et al. Management of hypertensive crisis: British and Irish Hypertension Society position document. J Hum Hypertens 2023;37:863–879. <a href="https://doi.org/10.1038/s41371-022-00776-9" target="_blank" rel="noopener">doi:10.1038/s41371-022-00776-9</a></li>
 </ol>
 ` },
 
-{ id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [["NICE NG156", "<span class='pass'>Read</span>", "1.1–1.5"], ["Merck AAA + dissection", "<span class='pass'>Read</span>", "Dec 2024"], ["Thoracic aneurysm", "<span class='unv'>Not covered</span>", "—"], ["IV drug doses", "<span class='unv'>Not in source</span>", "Marked"]], "qc")}` }
+{ id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [["NICE NG156", "<span class='pass'>Read</span>", "1.1–1.5"], ["Merck AAA + dissection", "<span class='pass'>Read</span>", "Dec 2024"], ["Thoracic aneurysm", "<span class='unv'>Not covered</span>", "—"], ["Labetalol on NEML 2025", "<span class='pass'>Corrected</span>", "5 mg/mL injection, NRH/RRH/DH"], ["IV labetalol dose", "<span class='pass'>Read</span>", "Two position papers"], ["Other IV drug doses", "<span class='unv'>Not in source</span>", "Not given"]], "qc")}` }
 ]
 });
 })();

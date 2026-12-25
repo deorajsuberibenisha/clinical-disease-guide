@@ -47,7 +47,7 @@
       else if (!c("pain") && h < 1500) t = "<b>Methotrexate first-line</b> (no significant pain, no heartbeat, hCG under 1500, mass under 35 mm). Expectant management is also an option if hCG under 1000 and falling.";
       else t = "<b>Methotrexate or surgery</b> — offer a choice (hCG 1500–5000 without significant pain), explaining the 1 in 4 chance of needing a second dose or surgery.";
       if (ht > 0 && w > 0 && !c("rup")) { const bsa = Math.sqrt(ht * w / 3600); t += `<br>Dose if used: BSA ${bsa.toFixed(2)} m² → <b>methotrexate ${Math.round(50 * bsa)} mg IM</b> once (50 mg/m²). hCG on days 4 and 7: needs a 15% fall from day 4 to day 7.`; }
-      out.innerHTML = `<p style="margin:0">${t}</p><p class="warn" style="margin:8px 0 0">Rh-negative: anti-D after surgery (and consider after medical treatment). Any pain, dizziness or shoulder-tip pain during follow-up: return immediately.</p>`;
+      out.innerHTML = `<p style="margin:0">${t}</p><p class="warn" style="margin:8px 0 0">Rh-negative: no anti-D up to 11+6 weeks; from 12+0 to 12+6 weeks at least 250 IU with medical or surgical treatment (NICE, June 2026). Any pain, dizziness or shoulder-tip pain during follow-up: return immediately.</p>`;
     });
   },
 
@@ -65,7 +65,7 @@
       };
       let s = T[t];
       if (sh) s = "<b>Resuscitate first:</b> 2 large IV lines, 20 mL/kg fluid, crossmatch; remove products from the os with sponge forceps (relieves cervical shock); oxytocin 10 units IM or misoprostol; urgent evacuation. Then: " + s;
-      if (rh && t !== "thr") s += "<br><b>Anti-D 250 IU IM</b> within 72 h if surgical evacuation or over 12 weeks (RCOG); many protocols give it to all Rh-negative women.";
+      if (rh) s += t === "mol" ? "<br><b>Anti-D 250 IU IM</b> within 72 h of evacuation (BSH 2014)." : ga > 0 && ga < 12 ? "<br>Rh-negative: <b>no anti-D</b> up to 11+6 weeks (NICE, June 2026)." : ga >= 13 ? "<br>Rh-negative, 13 weeks or more: <b>anti-D at least 250 IU IM</b> within 72 h of the event (500 IU after 20 weeks, BSH 2014)." : t === "thr" ? "<br>Rh-negative: no anti-D up to 11+6 weeks; at 12+0 to 12+6 weeks consider <b>at least 250 IU</b> if bleeding is heavy or recurrent (NICE, June 2026)." : "<br>Rh-negative: from 12+0 weeks <b>anti-D at least 250 IU IM</b> within 72 h with medical or surgical management; none up to 11+6 weeks (NICE, June 2026).";
       U.$(".out", el).innerHTML = `<p style="margin:0">${s}</p><p class="warn" style="margin:8px 0 0">Always exclude ectopic pregnancy when the uterus is empty and the pregnancy test is positive. Offer contraception and counselling.</p>`;
     };
     el.addEventListener("input", go); go();

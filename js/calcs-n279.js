@@ -81,7 +81,7 @@
         L.push("Haematoma " + size + " (" + p + "% of sac); risk level " + (risk >= 3 ? "HIGHER" : risk >= 1 ? "moderate" : "low") + " for miscarriage/abruption/preterm birth.");
         if (g("fh")) L.push("Live IUP: reassure (good prognosis), normal activity (bed rest not recommended), return for heavy bleeding, pain, fever or fainting.");
         if (g("prev") && ga < 16) L.push("Bleeding + previous miscarriage: vaginal micronised progesterone 400 mg twice daily until 16 weeks (NICE/PRISM).");
-        if (g("rhneg")) L.push("RhD-negative: anti-D " + (ga >= 12 ? "recommended (≥ 12 weeks)." : "if heavy/repeated bleeding or pain (< 12 weeks, local policy)."));
+        if (g("rhneg")) L.push(ga < 12 ? "RhD-negative: no anti-D for threatened miscarriage up to 11+6 weeks (NICE, June 2026)." : ga < 13 ? "RhD-negative, 12+0 to 12+6 weeks: consider anti-D, at least 250 IU, if bleeding is heavy or recurrent (NICE, June 2026)." : "RhD-negative, 13 weeks or more: anti-D within 72 h of a bleed; see the Rh isoimmunisation chapter for the dose.");
         if (size !== "small") L.push("Repeat ultrasound in 1–2 weeks; consider later growth and placental surveillance.");
         return L;
       });

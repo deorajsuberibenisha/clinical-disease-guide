@@ -152,7 +152,7 @@
       <li><b>Targets:</b> HR 60–80, SBP 120 or less. <b>IV beta-blocker first</b>; nitroprusside only after beta-blockade if SBP stays above 110; verapamil or diltiazem if beta-blockers are not tolerated.</li>
       <li><b>Type A</b> → surgery. <b>Type B</b> → medical; endovascular repair for malperfusion, persistent pain or hypertension, expansion, extension or rupture.</li>
       <li><b>Ruptured AAA:</b> permissive hypotension, cross-match, vascular team, leave within 30 minutes. Elective AAA 5.5 cm or more: refer within 2 weeks.</li>
-      <li><b>Note:</b> the chapter could not confirm IV labetalol on the NEML (the SAH chapter lists it): check local stock.</li></ul>`
+      <li><b>Bhutan:</b> IV labetalol 5 mg/mL (20 mL vial) is on NEML 2025 at national, regional and district hospitals.</li></ul>`
   });
 
   /* ===================== 2. Mushroom poisoning: the monsoon curry ===================== */

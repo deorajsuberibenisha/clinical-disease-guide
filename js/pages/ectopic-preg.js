@@ -146,7 +146,7 @@ ${qa("Specialist", "Salpingectomy or salpingotomy?", "Salpingectomy unless infer
 { id: "refs", title: "References", html: `
 <ol>
 <li id="ref-1">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024, §11.3 Ectopic pregnancy and ruptured ectopic pregnancy.</li>
-<li id="ref-2">National Institute for Health and Care Excellence. Ectopic pregnancy and miscarriage: diagnosis and initial management (NG126). London: NICE; 2019, updated 2023. <a href="https://www.nice.org.uk/guidance/ng126" target="_blank" rel="noopener">nice.org.uk</a></li>
+<li id="ref-2">National Institute for Health and Care Excellence. Ectopic pregnancy and miscarriage: diagnosis and initial management (NG126). London: NICE; 2019, last updated June 2026 (anti-D). <a href="https://www.nice.org.uk/guidance/ng126" target="_blank" rel="noopener">nice.org.uk</a></li>
 <li id="ref-3">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
 </ol>
 ` },

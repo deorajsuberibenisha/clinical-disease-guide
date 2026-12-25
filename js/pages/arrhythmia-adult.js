@@ -108,7 +108,7 @@ ${tbl(["Looks like", "Could be", "Clue"], [
 <ul>
 <li>Life-threatening features: ${dr("atropine")} 500 mcg IV, repeat to a maximum of 3 mg ${r(2)}.</li>
 <li>No response, or <b>risk of asystole</b> (recent asystole, Mobitz II, complete block with broad QRS, pause over 3 s): adrenaline 2–10 mcg/min IV, isoprenaline 5 mcg/min, or ${dr("dopamine")}; transcutaneous pacing; arrange transvenous pacing ${r(2)} ${r(4)}.</li>
-<li>Beta-blocker or calcium-channel blocker overdose: glucagon; hyperkalaemia: calcium gluconate 10 mL of 10% over 10 min, insulin–glucose ${r(2)} ${r(4)}. See ${P("potassium-adult", "Potassium")}.</li>
+<li>Beta-blocker or calcium-channel blocker overdose: glucagon; hyperkalaemia: calcium gluconate 10% 30 mL over 10 min (UK Kidney Association 2026; ICMR gives 10 mL over 10 min, so repeat it if the ECG has not improved), then insulin–glucose ${r(2)} ${r(4)} ${r(7)}. See ${P("potassium-adult", "Potassium")}.</li>
 <li>Stop the offending drug ${r(4)}.</li>
 <li><b>Permanent pacing</b> (refer): complete or advanced AV block, Mobitz II, symptomatic sinus pauses over 3 s or awake HR under 40, unexplained syncope with bundle branch block ${r(4)}.</li>
 </ul>
@@ -130,7 +130,7 @@ ${tbl(["Drug", "Dose", "NEML 2025"], [
 [F2("verapamil", "Verapamil"), "IV in RCUK algorithm " + r(1), "40 mg tab only " + r(6)],
 [dr("digoxin"), "AF rate control " + r(1), "Tab, inj " + r(6)],
 [dr("dopamine"), "Bradycardia bridge to pacing " + r(4), "40 mg/mL " + r(6)],
-[dr("calcium_gluconate"), "10 mL 10% over 10 min (hyperkalaemia) " + r(4), "Yes"]
+[dr("calcium_gluconate"), "30 mL 10% over 10 min for hyperkalaemia with ECG changes " + r(7) + "; ICMR 10 mL, repeat if needed " + r(4), "Yes"]
 ])}
 ` },
 
@@ -182,10 +182,11 @@ ${qa("Specialist", "Permanent pacing indications (ICMR)?", "Complete/advanced AV
 <li id="ref-4">Indian Council of Medical Research / Department of Health Research. Standard Treatment Workflow: Bradyarrhythmias in symptomatic patients. January 2025.</li>
 <li id="ref-5">Ministry of Health, Bhutan. Emergency Medicine Clinical Guidelines booklet 2018 (via the Bhutan Clinical Reference SVT and bradycardia topics).</li>
 <li id="ref-6">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
+<li id="ref-7">UK Kidney Association. Clinical practice guideline: management of hyperkalaemia in adults, updated July 2026. <a href="https://www.ukkidney.org/sites/default/files/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf" target="_blank" rel="noopener">ukkidney.org (PDF)</a></li>
 </ol>
 ` },
 
-{ id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [["RCUK 2025 algorithms", "<span class='pass'>Read</span>", "PDFs, 27 Nov 2026"], ["ICMR STWs (brady 2025, tachy 2024)", "<span class='pass'>Read</span>", "Library PDFs"], ["Bhutan EM booklet", "<span class='unv'>Indirect</span>", "Via BCR topics"], ["Atropine/adenosine dose conflicts", "<span class='flag'>Shown</span>", "RCUK vs local teaching"], ["NEML 2025", "<span class='flag'>Gap</span>", "No IV verapamil/metoprolol, no isoprenaline"], ["Calculator", "<span class='pass'>New</span>", "arrhyplan"]], "qc")}` }
+{ id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [["RCUK 2025 algorithms", "<span class='pass'>Read</span>", "PDFs, 27 Nov 2026"], ["ICMR STWs (brady 2025, tachy 2024)", "<span class='pass'>Read</span>", "Library PDFs"], ["UKKA hyperkalaemia, July 2026", "<span class='pass'>Read</span>", "Calcium dose"], ["Bhutan EM booklet", "<span class='unv'>Indirect</span>", "Via BCR topics"], ["Atropine/adenosine dose conflicts", "<span class='flag'>Shown</span>", "RCUK vs local teaching"], ["NEML 2025", "<span class='flag'>Gap</span>", "No IV verapamil/metoprolol, no isoprenaline"], ["Calculator", "<span class='pass'>New</span>", "arrhyplan"]], "qc")}` }
 ]
 });
 })();

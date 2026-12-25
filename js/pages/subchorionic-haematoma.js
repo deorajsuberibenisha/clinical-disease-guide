@@ -2,14 +2,14 @@
 registerPage({
 id: "subchorionic-haematoma",
 title: "Subchorionic haematoma",
-subtitle: "A collection of blood between the chorion (or placenta) and the uterine wall, seen on ultrasound in early pregnancy. Found in about 1–3% of first-trimester scans overall, and in up to about 20% of women with threatened miscarriage. A common cause of first-trimester vaginal bleeding. Appearance: crescent-shaped hypo- or anechoic collection adjacent to the gestational sac. Size is usually described as a proportion of the gestational sac (small under 20%, moderate 20–50%, large over 50%) or by volume. Significance (meta-analyses, recalled): associated with modestly increased risks of miscarriage, placental abruption, preterm birth, preterm prelabour rupture of membranes and fetal growth restriction. Risk is higher with large haematomas, early gestation (under 8–9 weeks), older maternal age and heavy bleeding. Most small haematomas resolve with a normal outcome. Management: Assess as threatened miscarriage: haemodynamic status, speculum examination, ultrasound for viability, location (exclude ectopic) and haematoma size; blood group (anti-D per local policy: NICE does not require anti-D for threatened miscarriage under 12 weeks unless bleeding is heavy, repeated or with pain); Reassure: a live intrauterine pregnancy with a fetal heartbeat has a good prognosis; Advise to return if bleeding is heavy, there is severe pain, fever or fainting; No proven treatment: bed rest is not recommended. Progesterone: NICE NG126 (2023) recommends vaginal micronised progesterone 400 mg twice daily for women with bleeding in early pregnancy and a previous miscarriage (PRISM trial), continued to 16 weeks; not specifically for haematoma; Large haematoma or persistent bleeding: repeat ultrasound; consider increased surveillance later in pregnancy (growth, placental assessment), with awareness of abruption and preterm labour risk;",
+subtitle: "A collection of blood between the chorion (or placenta) and the uterine wall, seen on ultrasound in early pregnancy. Found in about 1–3% of first-trimester scans overall, and in up to about 20% of women with threatened miscarriage. A common cause of first-trimester vaginal bleeding. Appearance: crescent-shaped hypo- or anechoic collection adjacent to the gestational sac. Size is usually described as a proportion of the gestational sac (small under 20%, moderate 20–50%, large over 50%) or by volume. Significance (meta-analyses, recalled): associated with modestly increased risks of miscarriage, placental abruption, preterm birth, preterm prelabour rupture of membranes and fetal growth restriction. Risk is higher with large haematomas, early gestation (under 8–9 weeks), older maternal age and heavy bleeding. Most small haematomas resolve with a normal outcome. Management: Assess as threatened miscarriage: haemodynamic status, speculum examination, ultrasound for viability, location (exclude ectopic) and haematoma size; blood group (anti-D for RhD-negative women, NICE June 2026: none for threatened miscarriage up to 11+6 weeks; from 12+0 to 12+6 weeks consider at least 250 IU if bleeding is heavy or recurrent); Reassure: a live intrauterine pregnancy with a fetal heartbeat has a good prognosis; Advise to return if bleeding is heavy, there is severe pain, fever or fainting; No proven treatment: bed rest is not recommended. Progesterone: NICE NG126 (2023) recommends vaginal micronised progesterone 400 mg twice daily for women with bleeding in early pregnancy and a previous miscarriage (PRISM trial), continued to 16 weeks; not specifically for haematoma; Large haematoma or persistent bleeding: repeat ultrasound; consider increased surveillance later in pregnancy (growth, placental assessment), with awareness of abruption and preterm labour risk;",
 age: "Women in early pregnancy", specs: ["obg"],
 keywords: ["subchorionic haematoma","subchorionic hemorrhage","first trimester bleeding ultrasound","threatened miscarriage haematoma","crescent collection gestational sac","miscarriage risk subchorionic","placental abruption risk","vaginal progesterone PRISM trial","NICE NG126 threatened miscarriage","anti-D threatened miscarriage","bed rest not recommended","large haematoma preterm birth"],
 related: ["miscarriage-preg","ectopic-preg","pregnancy-unknown-location","aph-preg","pretermlabour-preg","fetal-growth-restriction","prelabour-rupture-of-membranes","antenatal-care","recurrent-miscarriage","abdominal-pain-pregnancy"],
 updated: "22 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [
 { id: "glance", title: "At a glance", html: `
-<p class="lead">A crescent of blood beside the gestational sac is common in early-pregnancy bleeding; confirm a live intrauterine pregnancy and exclude ectopic, reassure (most resolve), give safety-net advice, consider anti-D per policy, offer vaginal progesterone if there is bleeding with a previous miscarriage (NICE/PRISM), avoid bed rest, and increase later surveillance for large haematomas (abruption, preterm birth, FGR).${r(1,2,3)}</p>
+<p class="lead">A crescent of blood beside the gestational sac is common in early-pregnancy bleeding; confirm a live intrauterine pregnancy and exclude ectopic, reassure (most resolve), give safety-net advice, no anti-D up to 11+6 weeks (NICE 2026), offer vaginal progesterone if there is bleeding with a previous miscarriage (NICE/PRISM), avoid bed rest, and increase later surveillance for large haematomas (abruption, preterm birth, FGR).${r(1,2,3)}</p>
 <div class="glance">
 <div><h4>Seen in</h4><p>~20% threatened.</p></div>
 <div><h4>Confirm</h4><p>Live IUP.</p></div>
@@ -55,7 +55,7 @@ ${box("bt", "Bhutan note", `<p>In Bhutan, women with first-trimester bleeding sh
 ` },
 
 { id: "drugs", title: "Medicines", html: `
-<p>Vaginal micronised progesterone (NICE); anti-D immunoglobulin per policy.</p>
+<p>Vaginal micronised progesterone (NICE); anti-D immunoglobulin for RhD-negative women: none up to 11+6 weeks; at 12+0 to 12+6 weeks consider at least 250 IU if bleeding is heavy or recurrent (NICE, June 2026).${r(3)}</p>
 ` },
 
 { id: "populations", title: "Special groups", html: `
@@ -96,11 +96,11 @@ ${qa("Specialist", "Progesterone indication (NICE)?", "Bleeding + previous misca
 <ol>
 <li id="ref-1">Tuuli MG, et al. Subchorionic hematoma meta-analysis (Obstet Gynecol 2011) (recalled, not searched). <a href="https://pubmed.ncbi.nlm.nih.gov/21860287/" target="_blank" rel="noopener">PubMed</a></li>
 <li id="ref-2">Coomarasamy A, et al. PRISM trial (NEJM 2019) (recalled). <a href="https://pubmed.ncbi.nlm.nih.gov/31067371/" target="_blank" rel="noopener">PubMed</a></li>
-<li id="ref-3">NICE NG126. Ectopic pregnancy and miscarriage (recalled). <a href="https://www.nice.org.uk/guidance/ng126" target="_blank" rel="noopener">NICE</a></li></ol>
+<li id="ref-3">NICE NG126. Ectopic pregnancy and miscarriage, last updated June 2026 (anti-D section read; the rest recalled). <a href="https://www.nice.org.uk/guidance/ng126/chapter/Anti-D-immunoglobulin-prophylaxis" target="_blank" rel="noopener">NICE</a></li></ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `
-${tbl(["Check", "Result", "Note"], [["Prevalence, risks, management", "<span class='warn'>Recalled</span>", "Not searched — review"],["Calculator", "<span class='pass'>Tested</span>", "subchoriocalc"]], "qc")}
+${tbl(["Check", "Result", "Note"], [["Prevalence, risks, management", "<span class='warn'>Recalled</span>", "Not searched — review"],["Anti-D", "<span class='pass'>Read</span>", "NICE NG126, June 2026"],["Calculator", "<span class='pass'>Tested</span>", "subchoriocalc"]], "qc")}
 ` }
 ]
 });

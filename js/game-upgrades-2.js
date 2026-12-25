@@ -433,8 +433,8 @@
       6: { teach: "Not improving at 48 hours: think empyema (often staphylococcal), TB, HIV or a foreign body. An empyema must be drained, with cloxacillin cover for staphylococcus.",
         opts: { "Keep the same antibiotics": { pit: "wait-48" } } },
       7: { teach: "A non-responding pneumonia in a child: check for TB (Xpert on gastric aspirate, contacts), HIV and an inhaled foreign body." },
-      8: { teach: "Fast breathing (40 or more at 1–5 years) with mild indrawing, no danger sign and normal SpO₂ is non-severe pneumonia: oral amoxicillin at home (WHO 40 mg/kg twice daily; the STG dose differs).",
-        opts: { "Non-severe pneumonia": { ref: "WHO 2014 IMCI update" }, "Chest X-ray and bloods": { pit: "overinvestigate" }, "Admit for IV ampicillin": { pit: "overinvestigate", why: "Without danger signs and with normal SpO₂ she can be treated at home." } } },
+      8: { teach: "Fast breathing (40 or more at 1–5 years) with mild indrawing, no danger sign and normal SpO₂ is non-severe pneumonia: oral amoxicillin at home for 5 days (WHO 40 mg/kg twice daily; Bhutan IMNCI 25 mg/kg twice daily for 5 days; the STG gives 15 mg/kg 8-hourly and refers for chest indrawing).",
+        opts: { "Non-severe pneumonia": { ref: "WHO 2024 pneumonia guideline; Bhutan IMNCI 2025" }, "Chest X-ray and bloods": { pit: "overinvestigate" }, "Admit for IV ampicillin": { pit: "overinvestigate", why: "Without danger signs and with normal SpO₂ she can be treated at home." } } },
       9: { teach: "Prevention: Hib and pneumococcal vaccination, exclusive breastfeeding to 6 months and continued, and cleaner indoor air.",
         opts: { "Nothing can prevent pneumonia": { why: "Vaccines, breastfeeding and clean air prevent much child pneumonia." } } }
     }

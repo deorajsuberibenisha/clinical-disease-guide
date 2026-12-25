@@ -22,11 +22,11 @@ alteplase: {
 
 apixaban: {
   name: "Apixaban", cls: "Direct oral anticoagulant (factor Xa inhibitor)", brands: "Eliquis",
-  bt: "Listed: <b>2.5 mg tablet only</b> (NRH/RRH). A 5 mg dose is two tablets. Dabigatran and warfarin are the other listed options.",
+  bt: "Listed: <b>2.5 mg tablet only</b> (NRH/RRH). A 5 mg dose is two tablets; a 10 mg dose is four. Warfarin is the other listed oral anticoagulant. Dabigatran and rivaroxaban are not on NEML 2025.",
   moa: "<p>Directly blocks factor Xa, preventing thrombin generation and clot formation in the fibrillating left atrium. Compared with warfarin it prevents more strokes, causes about half the intracranial bleeds, and needs no INR monitoring (ARISTOTLE).</p>",
   ind: "<p>Stroke prevention in <b>non-valvular atrial fibrillation</b> with CHA₂DS₂-VA(Sc) score ≥2 (consider at 1); treatment and prevention of DVT/PE. <b>Not</b> for mechanical heart valves or moderate–severe mitral stenosis (use warfarin).</p>",
   ci: "<ul><li>Active major bleeding; mechanical valve; moderate/severe rheumatic mitral stenosis.</li><li>CrCl under 15 mL/min (not recommended); severe liver disease with coagulopathy.</li><li>Pregnancy and breastfeeding.</li></ul>",
-  adult: "<p><b>AF:</b> <b>5 mg twice daily</b> (two 2.5 mg tablets). <b>Reduce to 2.5 mg twice daily</b> if at least <b>2 of</b>: age ≥80 years, weight ≤60 kg, creatinine ≥1.5 mg/dL (≥133 µmol/L) (NEMF; label).</p><p><b>After stroke with AF:</b> start once the infarct size allows. A pragmatic rule is minor stroke within about 48 h, moderate at days 3–5, severe at days 6–14, after a repeat scan excludes haemorrhagic transformation (ELAN 2023 supports early start).</p><p><b>DVT/PE:</b> 10 mg twice daily for 7 days, then 5 mg twice daily.</p>",
+  adult: "<p><b>AF:</b> <b>5 mg twice daily</b> (two 2.5 mg tablets). <b>Reduce to 2.5 mg twice daily</b> if at least <b>2 of</b>: age ≥80 years, weight ≤60 kg, creatinine ≥1.5 mg/dL (≥133 µmol/L) (NEMF; label).</p><p><b>After stroke with AF:</b> start once the infarct size allows. A pragmatic rule is minor stroke within about 48 h, moderate at days 3–5, severe at days 6–14, after a repeat scan excludes haemorrhagic transformation (ELAN 2023 supports early start).</p><p><b>DVT/PE:</b> 10 mg (four 2.5 mg tablets) twice daily for 7 days, then 5 mg (two tablets) twice daily.</p>",
   child: "<p>Not routinely used; specialist only.</p>",
   preg: "<p>Avoid; use LMWH.</p>", bf: "<p>Avoid.</p>",
   renal: "<p>CrCl 15–29: 2.5 mg twice daily (AF); avoid under 15.</p>", hep: "<p>Avoid in Child-Pugh C; caution in B.</p>",

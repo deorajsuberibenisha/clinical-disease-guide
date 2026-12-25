@@ -43,11 +43,11 @@ calcium_gluconate: {
 
 insulin_glucose: {
   name: "Soluble insulin with glucose", cls: "Potassium shift therapy", brands: "Actrapid, Huminsulin R",
-  bt: "Listed — <b>insulin soluble 40 IU/mL</b> (U-40); dextrose 50% and 25% listed",
+  bt: "Listed — <b>insulin soluble 40 IU/mL</b> (U-40; 10 units = 0.25 mL); dextrose 25% (100 mL) is in district hospitals, 50% only at referral hospitals",
   moa: "<p>Insulin drives potassium into cells by stimulating Na⁺/K⁺-ATPase. It lowers serum K⁺ by about 0.6–1.0 mmol/L starting within 15 minutes and peaking at 30–60 minutes. The effect then wanes over the next few hours (RCH: 2–3 hours), so K⁺ <b>rebounds</b> unless potassium is also removed. Glucose is given to prevent hypoglycaemia.</p>",
   ind: "<p>Moderate or severe hyperkalaemia (K⁺ 6.0 mmol/L or more), or any hyperkalaemia with ECG changes, after calcium.</p>",
   ci: "<p>None absolute in the emergency. In marked hyperglycaemia many units reduce or omit the glucose; this is local practice, not a UKKA recommendation. </p>",
-  adult: "<ul><li><b>UK Kidney Association (July 2026):</b> 10 units soluble insulin in 25 g glucose by IV infusion over 15 minutes, for moderate (6.0–6.4) or severe (≥6.5 mmol/L) hyperkalaemia (25 g = 50 mL of 50% or 125 mL of 20%). If the pre-treatment glucose was under 7.0 mmol/L, follow with 10% glucose at 50 mL/h for 5 hours.</li><li><b>ICMR India:</b> 10 units in 50 mL of 50% dextrose or 100 mL of 25% dextrose.</li><li>Check capillary glucose before treatment and regularly for at least 6 hours (UKKA 2026 returned to a 6-hour monitoring period). Hypoglycaemia peaks at 1–3 hours and is more common in kidney failure.</li></ul>",
+  adult: "<ul><li><b>UK Kidney Association (July 2026):</b> 10 units soluble insulin in 25 g glucose by IV infusion over 15 minutes, for moderate (6.0–6.4) or severe (≥6.5 mmol/L) hyperkalaemia (25 g = 100 mL of 25%, 50 mL of 50%, 125 mL of 20% or 250 mL of 10%). If the pre-treatment glucose was under 7.0 mmol/L, follow with 10% glucose at 50 mL/h for 5 hours.</li><li><b>ICMR India:</b> 10 units in 50 mL of 50% dextrose or 100 mL of 25% dextrose.</li><li>Check capillary glucose before treatment and regularly for at least 6 hours (UKKA 2026 returned to a 6-hour monitoring period). Hypoglycaemia peaks at 1–3 hours and is more common in kidney failure.</li></ul>",
   child: "<p><b>Severe:</b> glucose 10% 5 mL/kg IV bolus (if not hyponatraemic), then soluble insulin <b>0.1 unit/kg IV, max 10 units</b>, then an insulin–glucose infusion. <b>Moderate:</b> 10% glucose with 0.9% saline at maintenance plus insulin infusion 0.1 unit/kg/h. Check glucose every 30–60 minutes.<sup>RCH Aug 2024</sup></p>",
   neo: "<p>Neonatal units use insulin infusions (typically 0.1 unit/kg/h) with glucose, under neonatal specialist direction. Glucose checks every 30 minutes initially.</p>",
   preg: "<p>Safe.</p>", bf: "<p>Safe.</p>",
@@ -117,7 +117,7 @@ szc: {
   child: "<p>Not licensed for children. Specialist use only.</p>",
   preg: "<p>Not absorbed; limited data.</p>", bf: "<p>Not absorbed; likely compatible.</p>",
   ae: "<p>Oedema, hypokalaemia.</p>",
-  src: "<p>UKKA 2020/2023; product SmPC.</p>"
+  src: "<p>UK Kidney Association, Management of Hyperkalaemia in Adults (updated July 2026); product SmPC.</p>"
 },
 
 noradrenaline: {

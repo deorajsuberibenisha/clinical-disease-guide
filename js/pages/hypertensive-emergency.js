@@ -18,7 +18,7 @@ sections: [
 <div><h4>Target</h4><p>MAP ↓ 20–25%.</p></div>
 <div><h4>Dissection</h4><p>SBP &lt; 120.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>IV labetalol and hydralazine are available in referral hospitals; nicardipine and nitroprusside often are not ${LB.loc()}. In BHUs give oral amlodipine/nifedipine SR for urgency and refer emergencies; do not use sublingual nifedipine capsules ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>NEML 2025 lists IV labetalol 5 mg/mL (20 mL vial) at national, regional and district hospitals, hydralazine injection 20 mg/mL down to PHC, and sodium nitroprusside 50 mg powder at national and regional referral hospitals. Nicardipine is not listed; check stock ${LB.loc()}. In BHUs give oral amlodipine/nifedipine SR for urgency and refer emergencies; do not use sublingual nifedipine capsules ${LB.loc()}.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Overview", html: `

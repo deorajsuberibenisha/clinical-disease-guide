@@ -24,7 +24,7 @@ sections: [
 <div><h4>Antibiotics?</h4><p>Only for infection beyond the pulp (abscess, cellulitis) or when the dentist cannot see the patient soon; amoxicillin first choice ${r(1)} ${r(2)}.</p></div>
 <div><h4>Definitive care</h4><p>Dentist: drainage, root canal or extraction — antibiotics do not cure a dead tooth ${r(2)}.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>STG: if infected, amoxicillin capsules 8-hourly for 5 days (strength unreadable in our copy), paracetamol for pain and fever, warm salt-water rinses, cold compresses, and referral to the dental team ${r(1)}. NEML amoxicillin is 250 mg capsules and 125 or 250 mg/5 mL syrups; metronidazole 400 mg; no chlorhexidine mouthwash listed ${r(3)}. Doma (areca nut) chewing and sugary snacks are common risks for gum disease and caries ${LB.loc()}.</p>`)}
+${box("bt", "Bhutan note", `<p>STG: if infected, amoxicillin capsules 8-hourly for 5 days (strength unreadable in our copy), paracetamol for pain and fever, warm salt-water rinses, cold compresses, and referral to the dental team ${r(1)}. NEML amoxicillin is 250 mg capsules and 125 mg/5 mL syrup; metronidazole 400 mg; no chlorhexidine mouthwash listed ${r(3)}. Doma (areca nut) chewing and sugary snacks are common risks for gum disease and caries ${LB.loc()}.</p>`)}
 ` },
 { id: "overview", title: "Causes", html: `${tbl(["Cause", "Pain pattern"], [
 ["Caries / reversible pulpitis", "Brief pain with cold, sweets; stops when stimulus removed " + r(2)],

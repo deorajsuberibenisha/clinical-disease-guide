@@ -551,7 +551,7 @@
      "tag": "Anti-D",
      "q": "She is O negative and was 7 weeks pregnant. Does she need anti-D?",
      "sec": "manage",
-     "teach": "Bhutan page (NICE 2025 update): no anti-D up to 11+6 weeks. From 12+0 to 12+6: at least 250 IU. (Older NICE advised it for surgical ectopic at any gestation: check your unit.)",
+     "teach": "Bhutan page (NICE, June 2026 update): no anti-D up to 11+6 weeks. From 12+0 to 12+6: at least 250 IU. (Older NICE advised it for surgical ectopic at any gestation: check your unit.)",
      "options": [
       {
        "t": "No: below 12 weeks it is not given by the current advice",

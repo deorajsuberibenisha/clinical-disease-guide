@@ -247,7 +247,7 @@ ${box("bt", "Bhutan referral reality", `<p>Haemodialysis and nephrology care are
 
 ${box("red", "Emergency hyperkalaemia (adults)", `<p><b>Severity (UKKA):</b> mild 5.5–5.9 · moderate 6.0–6.4 · severe ≥6.5 mmol/L.</p>
 <ol><li><b>Protect the heart</b> if the ECG shows changes: ${dr("calcium_gluconate")} 10%, <b>30 mL IV over 10 min</b> (ICMR uses 10 mL over 2–5 min, repeatable up to 3 times). Repeat the ECG; repeat the dose if changes persist.</li>
-<li><b>Shift potassium into cells:</b> ${dr("insulin_glucose", "soluble insulin 10 units with 25 g glucose")} IV over 15 min (e.g. 50 mL of 50% dextrose). <b>Bhutan: 10 units = 0.25 mL of 40 units/mL insulin.</b> If pre-treatment glucose is under 7 mmol/L, follow with 10% glucose 50 mL/h for 5 h. Check glucose for 6 h.</li>
+<li><b>Shift potassium into cells:</b> ${dr("insulin_glucose", "soluble insulin 10 units with 25 g glucose")} IV over 15 min (100 mL of 25% dextrose, or 50 mL of 50% at referral hospitals). <b>Bhutan: 10 units = 0.25 mL of 40 units/mL insulin.</b> If pre-treatment glucose is under 7 mmol/L, follow with 10% glucose 50 mL/h for 5 h. Check glucose for 6 h.</li>
 <li><b>Add</b> ${dr("salbutamol")} 10–20 mg nebulised (avoid or reduce if ischaemic heart disease or tachyarrhythmia).</li>
 <li><b>Bicarbonate</b> only if acidotic: ${dr("sodium_bicarbonate")} IV, separate line from calcium.</li>
 <li><b>Remove potassium:</b> ${dr("polystyrene")} 15 g orally 3–4 times daily if no newer binder is available (slow and unreliable; UKKA 2026 no longer recommends it routinely); diuretics if passing urine and not dry; <b>dialysis</b> if refractory.</li>
@@ -306,7 +306,7 @@ ${tbl(["Need", "If unavailable", "Do this"], [
 <p>Tap any drug name to open its full card (mechanism, contraindications, and doses in pregnancy, kidney and liver failure).</p>
 <h3>Treatment doses</h3>
 ${tbl(["Drug", "Adult dose", "Notes"], [
-[dr("calcium_gluconate"), "30 mL IV over 5–10 min (UKKA); ICMR: 10 mL over 2–5 min, up to 3 times", "Cardiac protection only; does not lower K⁺"],
+[dr("calcium_gluconate"), "30 mL IV over 10 min (UKKA); ICMR: 10 mL over 2–5 min, up to 3 times", "Cardiac protection only; does not lower K⁺"],
 [dr("insulin_glucose"), "10 units + 25 g glucose IV over 15 min", "Bhutan U-40: 0.25 mL. Monitor glucose 6 h"],
 [dr("salbutamol"), "10–20 mg nebulised", "Add-on, never alone"],
 [dr("sodium_bicarbonate"), "50–100 mmol IV for severe acidosis (7.5% ≈ 0.9 mmol/mL)", "Not with calcium; sodium load"],
@@ -527,7 +527,7 @@ ${qa("Viva", "Explain the triple whammy.", "NSAIDs remove afferent vasodilatatio
 <li id="ref-9">STARRT-AKI Investigators. Timing of initiation of RRT in acute kidney injury. <i>N Engl J Med</i> 2020;383:240–251. <a href="https://doi.org/10.1056/NEJMoa2000741" target="_blank" rel="noopener">doi:10.1056/NEJMoa2000741</a></li>
 <li id="ref-10">Semler MW et al. (SMART) Balanced crystalloids versus saline in critically ill adults. <i>N Engl J Med</i> 2018;378:829–839. <a href="https://doi.org/10.1056/NEJMoa1711584" target="_blank" rel="noopener">doi:10.1056/NEJMoa1711584</a></li>
 <li id="ref-11">Weisbord SD et al. (PRESERVE) Outcomes after angiography with sodium bicarbonate and acetylcysteine. <i>N Engl J Med</i> 2018;378:603–614. <a href="https://doi.org/10.1056/NEJMoa1710933" target="_blank" rel="noopener">doi:10.1056/NEJMoa1710933</a></li>
-<li id="ref-12">UK Kidney Association. Clinical Practice Guidelines: Treatment of Acute Hyperkalaemia in Adults. July 2020, updated October 2023 and July 2026. <a href="https://www.ukkidney.org/health-professionals/guidelines/guidelines-commentaries" target="_blank" rel="noopener">ukkidney.org</a>. MHRA Drug Safety Update: calcium chloride and calcium gluconate — risk of under-dosing with calcium gluconate in severe hyperkalaemia (2023).</li>
+<li id="ref-12">UK Kidney Association. Clinical Practice Guidelines: Treatment of Acute Hyperkalaemia in Adults. July 2020, updated October 2023 and July 2026. <a href="https://www.ukkidney.org/sites/default/files/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf" target="_blank" rel="noopener">ukkidney.org</a>. MHRA Drug Safety Update: calcium chloride and calcium gluconate — risk of under-dosing with calcium gluconate in severe hyperkalaemia (2023).</li>
 <li id="ref-13">Chawla LS et al. Development and standardisation of a furosemide stress test. <i>Crit Care</i> 2013;17:R207. <a href="https://doi.org/10.1186/cc13015" target="_blank" rel="noopener">doi:10.1186/cc13015</a></li>
 <li id="ref-14">Angeli P et al. Diagnosis and management of AKI in cirrhosis: ICA consensus. <i>J Hepatol</i> 2015;62:968–974. <a href="https://doi.org/10.1016/j.jhep.2014.12.029" target="_blank" rel="noopener">doi:10.1016/j.jhep.2014.12.029</a></li>
 <li id="ref-15">Davenport MS et al. Use of IV iodinated contrast media in patients with kidney disease: ACR–NKF consensus. <i>Radiology</i> 2020;294:660–668. <a href="https://doi.org/10.1148/radiol.2019192094" target="_blank" rel="noopener">doi:10.1148/radiol.2019192094</a></li>
@@ -544,7 +544,7 @@ ${tbl(["Check", "Result", "Note"], [
 ["Adult doses, routes, units", "<span class='pass'>Verified</span>", "Against UKKA, ICMR 2026, product labels"],
 ["Maximum therapeutic doses separate from toxicity", "<span class='pass'>Done</span>", "Drug cards hold the toxicity notes; no LD50 values used"],
 ["Guideline conflicts shown, not merged", "<span class='pass'>Done</span>", "Section 4"],
-["References genuine and traceable", "<span class='pass'>Done</span>", "UKKA and NICE pages could not be re-opened online today; content from the published versions"],
+["References genuine and traceable", "<span class='pass'>Done</span>", "UKKA July 2026 guideline read on 26 Dec 2026. The NICE page could not be re-opened; content from the published version"],
 ["Images authentic and licensed", "<span class='pass'>Done</span>", "All CC BY / CC BY-SA / public domain; schematic labelled"],
 ["Flowcharts match the text", "<span class='pass'>Checked</span>", "—"],
 ["Bhutan adaptations labelled", "<span class='pass'>Done</span>", "Purple labels and boxes"],

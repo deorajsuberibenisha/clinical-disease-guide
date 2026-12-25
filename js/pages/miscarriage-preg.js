@@ -50,7 +50,7 @@ ${tbl(["Topic", "Bhutan STG 2024", "NICE NG126 / WHO", "This guide"], [
 ["Threatened miscarriage", "Complete bed rest, folic acid", "No bed rest advice; progesterone 400 mg BD vaginally to 16 weeks if previous miscarriage", "Reassure; progesterone if previous miscarriage " + r(1) + r(2) + r(3)],
 ["Incomplete / missed", "Refer for evacuation", "Expectant first line (7–14 days) unless risk; medical or MVA as alternatives", "Offer choices where follow-up and drugs exist; evacuate if bleeding heavy or infected " + r(2) + " " + LB.loc()],
 ["Missed miscarriage medicine", "—", "Mifepristone 200 mg then misoprostol 800 µg at 48 h (NICE); misoprostol alone if no mifepristone (WHO)", "Misoprostol alone (no mifepristone on NEML) " + r(2) + r(3)],
-["Anti-D", "—", "Only from 12+0 weeks with medical or surgical management", "NICE " + r(2)]
+["Anti-D (RhD-negative)", "—", "None up to 11+6 weeks. 12+0 to 12+6: at least 250 IU with medical or surgical management; consider it in threatened miscarriage with heavy or recurrent bleeding", "NICE " + r(2)]
 ])}
 ` },
 { id: "presentation", title: "Assessment", html: `
@@ -95,7 +95,7 @@ ${box("red", "Emergency", `<ul><li>Shock — including 'cervical shock' from pro
 <h3>Molar pregnancy</h3>
 <ul><li>Refer for suction evacuation (not medical) ${r(1)}.</li><li>Serum hCG weekly until 3 consecutive normal results, then monthly for 3 months (complete mole) or 1 month (partial mole) ${r(1)}.</li><li>Avoid pregnancy until follow-up is complete; early scan in the next pregnancy ${r(1)}.</li><li>Rising or plateauing hCG: gestational trophoblastic neoplasia — refer for chemotherapy ${r(1)}.</li></ul>
 <h3>After every miscarriage</h3>
-<p>Watch for bleeding and infection; contraception and preconception counselling; emotional support ${r(1)}. Anti-D only from 12+0 weeks with medical or surgical management (at least 250 IU) ${r(2)}.</p>
+<p>Watch for bleeding and infection; contraception and preconception counselling; emotional support ${r(1)}. Anti-D for RhD-negative women: none up to 11+6 weeks; from 12+0 to 12+6 weeks at least 250 IU with medical or surgical management, and consider it in threatened miscarriage with heavy or recurrent bleeding ${r(2)}.</p>
 ` },
 { id: "drugs", title: "Medicines", html: `
 ${tbl(["Drug", "Dose", "Notes"], [
@@ -143,7 +143,7 @@ ${qa("Specialist", "Who should get vaginal progesterone?", "Women with bleeding,
 { id: "refs", title: "References", html: `
 <ol>
 <li id="ref-1">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024, §11.2 Abortion and §11.4 Molar pregnancy.</li>
-<li id="ref-2">National Institute for Health and Care Excellence. Ectopic pregnancy and miscarriage: diagnosis and initial management (NG126). London: NICE; 2019, updated 2023. <a href="https://www.nice.org.uk/guidance/ng126" target="_blank" rel="noopener">nice.org.uk</a></li>
+<li id="ref-2">National Institute for Health and Care Excellence. Ectopic pregnancy and miscarriage: diagnosis and initial management (NG126). London: NICE; 2019, last updated June 2026 (anti-D). <a href="https://www.nice.org.uk/guidance/ng126" target="_blank" rel="noopener">nice.org.uk</a></li>
 <li id="ref-3">World Health Organization. Medical management of abortion. Geneva: WHO; 2018; Coomarasamy A, Devall AJ, Cheed V, et al. A randomized trial of progesterone in women with bleeding in early pregnancy (PRISM). N Engl J Med 2019;380:1815–1824. <a href="https://doi.org/10.1056/NEJMoa1813730" target="_blank" rel="noopener">doi:10.1056/NEJMoa1813730</a></li>
 <li id="ref-4">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
 </ol>

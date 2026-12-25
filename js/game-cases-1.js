@@ -434,7 +434,7 @@
         teach: "Leads map to territory: II, III, aVF inferior (right coronary artery, sometimes circumflex); V1–V4 anterior/septal (LAD); I, aVL, V5–V6 lateral (circumflex or diagonal).", options: [
         { t: "Right coronary artery (sometimes the circumflex)", ok: true, why: "II, III and aVF are the inferior leads, usually supplied by the right coronary artery, which also supplies the right ventricle." },
         { t: "Left anterior descending artery", ok: false, why: "LAD occlusion gives ST elevation in V1–V4." },
-        { t: "Left main stem", ok: false, why: "Left main or multivessel ischaemia shows ST depression in 8 or more leads with ST elevation in aVR." },
+        { t: "Left main stem", ok: false, why: "Left main or multivessel ischaemia shows ST depression in 6 or more leads with ST elevation in aVR." },
         { t: "Pulmonary artery", ok: false, why: "The pulmonary artery is not a coronary artery; pulmonary embolism gives right-heart strain, not territorial ST elevation." }
       ] },
       { type: "choose", tag: "Immediate care", multi: true, q: "In the first 10 minutes, what do you do? Select all that apply.", sec: "manage", heal: 10,

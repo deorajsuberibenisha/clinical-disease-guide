@@ -1,5 +1,6 @@
 /* Pneumonia calculators: CURB-65/CRB-65 (adults) and WHO/IMNCI child-pneumonia classification.
-   Sources: BTS 2009 (CURB-65); WHO Pocket Book 2013 / IMNCI chart booklet (child classification). */
+   Sources: BTS 2009 (CURB-65); WHO Pocket Book 2013 / IMNCI chart booklet (child classification);
+   WHO 2024 and Bhutan IMNCI 2025 (child amoxicillin duration). */
 window.EXTRA_CALCS = Object.assign(window.EXTRA_CALCS || {}, {
 
   /* CURB-65 and CRB-65 (BTS 2009). Confusion, Urea >7 mmol/L, RR ≥30, BP <90/≤60, age ≥65. */
@@ -60,7 +61,7 @@ window.EXTRA_CALCS = Object.assign(window.EXTRA_CALCS || {}, {
         return;
       }
       if (fast || ind) {
-        out.innerHTML = `<b>PNEUMONIA (non-severe)</b> — home treatment with oral <b>amoxicillin 40 mg/kg per dose twice daily for 3 days</b> (5 days in high HIV prevalence). Review after 3 days, or sooner if worse.`;
+        out.innerHTML = `<b>PNEUMONIA (non-severe)</b> — home treatment with oral <b>amoxicillin 40 mg/kg per dose twice daily for 5 days</b>${ind ? " (chest indrawing: 5 days in every setting). Admit instead if the child has HIV or severe acute malnutrition, or the indrawing is severe. Bhutan STG 2024 refers a child with chest indrawing; Bhutan IMNCI 2025 treats at home" : " (Bhutan IMNCI 2025; WHO accepts 3 days for fast breathing alone where HIV prevalence is low)"}. Bhutan doses are lower: IMNCI 25 mg/kg twice daily, STG 15 mg/kg 8-hourly. Review after 3 days, or sooner if worse.`;
       } else {
         out.innerHTML = `<b>No pneumonia (cough or cold).</b> No antibiotic. Home care: fluids, breastfeeding, clear the nose, and return if fast breathing, indrawing or a danger sign appears.`;
       }

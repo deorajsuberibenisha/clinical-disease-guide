@@ -64,7 +64,7 @@
           if (g("trapped")) L.push(`<b>Before release: IV/IO access, isotonic saline ${child ? "10–15 mL/kg/h" : "~1 L/h"} if possible; ECG monitor; calcium ready. Don't delay extrication for fluids.</b>`);
           if (!isNaN(h)) L.push(h >= 1 ? "Compression ≥ 1 h: high risk of crush syndrome." : "Short compression: lower risk, still monitor.");
           if (g("ecg") || (!isNaN(k) && k >= 6.5)) L.push("<b>Hyperkalaemia emergency: IV calcium gluconate 10% 30 mL (child 0.5 mL/kg), insulin–glucose, salbutamol; urgent dialysis if refractory.</b>");
-          else if (!isNaN(k) && k >= 5.5) L.push("K⁺ 5.5–6.4: insulin–glucose, salbutamol, repeat 1–2 hourly; avoid potassium-containing fluids.");
+          else if (!isNaN(k) && k >= 5.5) L.push(k >= 6 ? "K⁺ 6.0–6.4: insulin–glucose, salbutamol, repeat 1–2 hourly; avoid potassium-containing fluids." : "K⁺ 5.5–5.9: ECG and repeat 1–2 hourly (it can climb fast after crush); avoid potassium-containing fluids.");
           if (!isNaN(ck)) L.push(ck > 15000 ? "CK &gt; 15,000: high AKI risk." : ck > 5000 ? "CK 5,000–15,000: moderate AKI risk." : "CK &lt; 5,000: lower risk.");
           if (g("overload") || (!isNaN(uo) && uo < 20 && !g("trapped"))) L.push("<b>Oliguria/overload: stop/restrict fluids, plan dialysis (transfer early).</b>");
           else if (!g("trapped")) L.push("After release: isotonic saline titrated to urine output ~200–300 mL/h (adult) until myoglobinuria clears.");

@@ -182,7 +182,7 @@
      "tag": "Ten minutes later",
      "q": "Tall T waves appear, and he feels faint. What do you give first?",
      "sec": "manage",
-     "teach": "Calcium gluconate 10%, 10–30 mL IV over 5–10 minutes (dose STANDARD). Then insulin with glucose, and salbutamol. Potassium 7.1 confirms it.",
+     "teach": "Calcium gluconate 10%, 30 mL IV over 10 minutes (UK Kidney Association 2026). Then insulin with glucose, and salbutamol. Potassium 7.1 confirms it.",
      "options": [
       {
        "t": "Calcium gluconate IV now, then insulin with glucose, and salbutamol",

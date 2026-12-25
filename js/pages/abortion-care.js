@@ -15,7 +15,7 @@ sections: [
 <div><h4>PAC</h4><p>Always provide.</p></div>
 <div><h4>Incomplete</h4><p>Misoprostol or MVA.</p></div>
 <div><h4>Septic</h4><p>Antibiotics + evacuate.</p></div>
-<div><h4>Rh−</h4><p>Anti-D.</p></div>
+<div><h4>Rh−</h4><p>Anti-D from 12 weeks.</p></div>
 <div><h4>After</h4><p>Contraception.</p></div>
 </div>
 ${box("bt", "Bhutan note", `<p>Abortion is legally restricted in Bhutan; women may present after unsafe procedures elsewhere — provide confidential, non-judgemental post-abortion care, misoprostol or MVA for incomplete abortion, and contraception ${LB.loc()}.</p>${LB.bt()}`)}
@@ -30,7 +30,7 @@ ${box("bt", "Bhutan note", `<p>Abortion is legally restricted in Bhutan; women m
 ` },
 
 { id: "conflicts", title: "Where sources differ", html: `
-<p>Legal frameworks vary by country.${r(2)}</p>
+<p>Legal frameworks vary by country.${r(2)} Anti-D for RhD-negative women having an abortion: WHO 2022${r(3)} and NICE (May 2025)${r(4)} advise none up to 11+6 weeks; give it from 12 weeks. The older British guideline (BSH 2014) gives 250 IU before 12 weeks too.${r(3)} NICE (June 2026) also gives none up to 11+6 weeks for miscarriage and ectopic pregnancy.${r(5)}</p>
 ` },
 
 { id: "presentation", title: "Clinical features", html: `
@@ -51,7 +51,7 @@ ${box("bt", "Bhutan note", `<p>Abortion is legally restricted in Bhutan; women m
 ` },
 
 { id: "manage", title: "Management", html: `
-<ul><li>Incomplete: misoprostol or vacuum aspiration.</li><li>Haemorrhage: resuscitate, uterotonics, evacuate.</li><li>Sepsis: antibiotics, evacuate, look for perforation.</li><li>Contraception, anti-D, counselling.${r(1)}</li></ul>
+<ul><li>Incomplete: misoprostol or vacuum aspiration.</li><li>Haemorrhage: resuscitate, uterotonics, evacuate.</li><li>Sepsis: antibiotics, evacuate, look for perforation.</li><li>Contraception, counselling${r(1)}; anti-D from 12 weeks if RhD-negative.${r(3,4)}</li></ul>
 ` },
 
 { id: "drugs", title: "Medicines", html: `
@@ -95,11 +95,14 @@ ${qa("Specialist", "Septic abortion steps?", "Resuscitate, broad-spectrum antibi
 { id: "refs", title: "References", html: `
 <ol>
 <li id="ref-1">WHO. Abortion care guideline: executive summary (2022) (via search summary). <a href="https://www.who.int/publications-detail-redirect/9789240045163" target="_blank" rel="noopener">WHO</a></li>
-<li id="ref-2">WHO Abortion care guideline — law and policy (NBK578936) (via search summary). <a href="https://ncbi.nlm.nih.gov/books/NBK578936" target="_blank" rel="noopener">NCBI</a></li></ol>
+<li id="ref-2">WHO Abortion care guideline — law and policy (NBK578936) (via search summary). <a href="https://ncbi.nlm.nih.gov/books/NBK578936" target="_blank" rel="noopener">NCBI</a></li>
+<li id="ref-3">Gemzell-Danielsson K, Cameron S, Bombas T, et al. Rhesus testing and anti-D prophylaxis in RhD-negative women undergoing first-trimester abortion: systematic review and opinion. Int J Gynaecol Obstet 2026;172:759–771. <a href="https://doi.org/10.1002/ijgo.70404" target="_blank" rel="noopener">doi:10.1002/ijgo.70404</a></li>
+<li id="ref-4">NICE NG140. Abortion care: anti-D prophylaxis (updated May 2025). <a href="https://www.nice.org.uk/guidance/ng140/chapter/Recommendations" target="_blank" rel="noopener">NICE</a></li>
+<li id="ref-5">NICE NG126. Anti-D immunoglobulin prophylaxis (updated June 2026). <a href="https://www.nice.org.uk/guidance/ng126/chapter/Anti-D-immunoglobulin-prophylaxis" target="_blank" rel="noopener">NICE</a></li></ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `
-${tbl(["Check", "Result", "Note"], [["Consolidation, medical regimen, cervical priming", "<span class='warn'>Search summary</span>", "WHO 2022"],["Incomplete abortion doses, sepsis care, Bhutan law", "<span class='warn'>Recalled</span>", "Marked — verify national law"],["Calculator", "<span class='pass'>Tested</span>", "paccalc"]], "qc")}
+${tbl(["Check", "Result", "Note"], [["Consolidation, medical regimen, cervical priming", "<span class='warn'>Search summary</span>", "WHO 2022"],["Incomplete abortion doses, sepsis care, Bhutan law", "<span class='warn'>Recalled</span>", "Marked — verify national law"],["Anti-D threshold", "<span class='pass'>Read</span>", "2026 review; NICE NG140 and NG126"],["Calculator", "<span class='pass'>Tested</span>", "paccalc"]], "qc")}
 ` }
 ]
 });

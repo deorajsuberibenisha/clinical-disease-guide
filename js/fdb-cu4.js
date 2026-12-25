@@ -139,7 +139,7 @@ FDB_M("rivaroxaban", {
   contra: ["Active pathological bleeding [FDA].", "Severe hypersensitivity [FDA]."],
   ae: { common: ["Bleeding [FDA]."], serious: ["Major and fatal bleeding [FDA]", "Spinal/epidural haematoma with neuraxial anaesthesia [FDA]"] },
   monitor: ["Kidney function, haemoglobin, signs of bleeding [FDA]."],
-  local: notBT("Apixaban 2.5 and 5 mg is the DOAC on the NEML [BT-NEML]."),
+  local: notBT("Apixaban 2.5 mg tablet is the only DOAC on the NEML [BT-NEML]."),
   calc: [
     { drug: "rivaroxaban", indication_id: "af", label: "Non-valvular AF — stroke prevention", route: "PO", population: ADULT,
       basis: "fixed", dose: { value: 20, unit: "mg", per: "dose" }, interval_h: 24, caps: { max_single: 20, max_daily: 20, unit: "mg" }, weight_basis: "NEP",
