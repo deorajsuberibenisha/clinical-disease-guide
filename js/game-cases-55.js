@@ -120,7 +120,7 @@
           { t: "Normal — babies breathe fast", ok: false, harm: 25, why: "RR 68 with poor growth is not normal." }
         ] },
       { type: "choose", tag: "Stabilise", q: "4 kg. Orders?", sec: "manage", heal: 15,
-        teach: "Propped up, oxygen to keep SpO₂ ≥ 92%, small frequent feeds or NG feeds if tiring, treat hypoglycaemia; hydrochlorothiazide 1–2 mg/kg per dose once or twice daily (Bhutan STG) — 4 kg → 4–8 mg per dose; refer for echo.",
+        teach: "Propped up, oxygen to keep SpO₂ ≥ 92%, small frequent feeds or NG feeds if tiring, treat hypoglycaemia; hydrochlorothiazide 1–2 mg/kg per dose once or twice daily (Bhutan STG; Harriet Lane caps the total near 2 mg/kg/day) — 4 kg → 4–8 mg per dose, about 8 mg a day in total; refer for echo.",
         options: [
           { t: "Propped up, oxygen to SpO₂ ≥ 92%, NG feeds if tiring, hydrochlorothiazide 4–8 mg once or twice daily, refer", ok: true, why: "STG first-line stabilisation.", ref: "Bhutan STG" },
           { t: "Hydrochlorothiazide 40 mg twice daily", ok: false, harm: 35, pit: "dose-error", why: "A tenfold error — 1–2 mg/kg is 4–8 mg." },

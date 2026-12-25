@@ -45,7 +45,7 @@ warfarin: {
   ind: "<p><b>Mechanical heart valves</b> and <b>AF with moderate–severe rheumatic mitral stenosis</b> (where DOACs are not used); AF when a DOAC is unsuitable or unaffordable; DVT/PE.</p>",
   ci: "<ul><li>Active bleeding, recent haemorrhagic stroke, severe uncontrolled hypertension.</li><li>Pregnancy (embryopathy in weeks 6–12), unless a mechanical valve makes it necessary (specialist).</li><li>Inability to monitor the INR or unreliable adherence.</li></ul>",
   adult: "<p><b>Start 5 mg daily</b> (NEMF induction 10 mg daily for 2 days in younger patients; use 2–5 mg in the elderly, low weight, liver disease or interacting drugs), then adjust to INR: usual maintenance 3–9 mg/day.</p><p><b>Target INR:</b> <b>2.0–3.0</b> for AF and DVT/PE; <b>2.5–3.5</b> for mechanical mitral valves (and higher-risk valves).</p><p>Check INR daily or alternate days until stable for two readings, then weekly, then up to every 4–12 weeks.</p>",
-  child: "<p>Specialist (e.g. 0.2 mg/kg on day 1, max 10 mg, then INR-guided).</p>",
+  child: "<p>Specialist (e.g. 0.2 mg/kg on day 1, max 10 mg, then INR-guided).</p><p><b>Harriet Lane:</b> day-1 loading 0.2 mg/kg (maximum 7.5 mg); use 0.05–0.1 mg/kg (maximum 5 mg) with liver disease or interacting drugs; then INR-guided.</p>",
   preg: "<p>Avoid (teratogenic; fetal bleeding); LMWH instead except for mechanical valves (specialist).</p>", bf: "<p>Compatible.</p>",
   renal: "<p>No dose change; higher bleeding risk.</p>", hep: "<p>Increased sensitivity; avoid in severe disease.</p>",
   elderly: "<p>Lower doses; falls are not by themselves a reason to withhold anticoagulation.</p>",
@@ -53,7 +53,7 @@ warfarin: {
   ae: "<p>Bleeding; skin necrosis (rare, early); purple toe syndrome.</p>",
   mon: "<p>INR as above; Hb if bleeding.</p>",
   tox: "<p>INR 5–8 without bleeding: hold 1–2 doses, vitamin K 1–2.5 mg orally if high risk; INR over 8: vitamin K 1–5 mg orally; major bleeding: stop, vitamin K 5–10 mg IV and prothrombin complex concentrate or FFP (NEMF: vitamin K 5 mg slow IV).</p>",
-  src: "<p>NEMF 2022 / NEML 2025; ESC 2024 AF guideline; ESC/EACTS 2021 valvular heart disease guideline; BNF.</p>"
+  src: "<p>NEMF 2022 / NEML 2025; ESC 2024 AF guideline; ESC/EACTS 2021 valvular heart disease guideline; BNF; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 mannitol: {

@@ -17,7 +17,7 @@ sections: [
 <div><h4>Left failure</h4><p>Tachypnoea, exertional dyspnoea (poor feeding), cough with frothy sputum, wheeze and crepitations.</p></div>
 <div><h4>Right failure</h4><p>Raised JVP, enlarged tender liver, dependent oedema.</p></div>
 <div><h4>First steps</h4><p>Airway/breathing/circulation, propped up, oxygen, keep feeding (NG if needed), and <b>refer</b>.</p></div>
-<div><h4>Diuretic</h4><p>${dr("hydrochlorothiazide")} 1–2 mg/kg per dose once or twice daily (Bhutan STG), then refer for specialist care.</p></div>
+<div><h4>Diuretic</h4><p>${dr("hydrochlorothiazide")} 1–2 mg/kg per dose once or twice daily (Bhutan STG), then refer for specialist care.</p><p class="muted">Harriet Lane and the FDA label give 1–2 mg/kg per <b>day</b> (maximum 37.5 mg/day under 2 years). Given twice daily, the STG figure reaches 2–4 mg/kg/day, so stay at the lower end and do not exceed about 2 mg/kg/day (3 mg/kg/day under 6 months) without specialist advice.</p></div>
 <div><h4>Red flags</h4><ul><li>Grunting, cyanosis, poor perfusion</li><li>Too breathless to feed</li><li>Drowsiness or a fit</li></ul></div>
 </div>
 ${box("bt", "Bhutan note", `<p>The STG 2024 manages childhood heart failure with <b>ABC, propped-up position, bed rest, oxygen, continued (or NG) feeding, and hydrochlorothiazide 1–2 mg/kg per dose once or twice daily</b>, then <b>referral to a higher centre for expert management</b>, with 3-monthly follow-up for medication adherence. The causes are mostly congenital or rheumatic heart disease. ${LB.bt()}</p>`)}
@@ -219,7 +219,7 @@ ${qa("Intern/MO", "What are the main causes of childhood heart failure in South 
 ${qa("Intern/MO", "What is the most reliable sign of right-heart congestion in a child?", "An enlarged, tender liver (the child's equivalent of a raised JVP).")}
 </div>
 <div class="qgroup"><h3>Management</h3>
-${qa("Intern/MO", "First-line diuretic for childhood heart failure in Bhutan?", "Hydrochlorothiazide 1–2 mg/kg per dose once or twice daily.")}
+${qa("Intern/MO", "First-line diuretic for childhood heart failure in Bhutan?", "Hydrochlorothiazide 1–2 mg/kg per dose once or twice daily (Bhutan STG). Harriet Lane gives 1–2 mg/kg per day, so keep the total near 2 mg/kg/day.")}
 ${qa("Intern/MO", "Which drugs should not be started in a child with heart failure without specialist input?", "Digoxin, ACE inhibitors and beta-blockers.")}
 ${qa("Viva", "Why is prompt referral so important in childhood heart failure?", "Because most causes are structural (congenital or valve disease) and are treatable — early diagnosis and definitive repair determine the outcome.")}
 </div>

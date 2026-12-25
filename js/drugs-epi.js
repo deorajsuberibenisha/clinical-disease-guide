@@ -11,7 +11,7 @@ levetiracetam: {
   ind: "<p><b>Second-line drug for status epilepticus</b> (as effective as phenytoin and valproate in ESETT and EcLiPSE, with fewer cardiac and tissue risks). Focal and generalised epilepsy; first choice for women who may become pregnant (with lamotrigine).</p>",
   ci: "<p>Hypersensitivity. Caution in depression or psychosis history.</p>",
   adult: "<p><b>Status epilepticus: 60 mg/kg IV (maximum 4500 mg) over 10–15 minutes</b> (ESETT; NICE allows 40–60 mg/kg). Dilute in 100 mL saline.</p><p><b>Epilepsy:</b> 250 mg twice daily for 1–2 weeks, then 500 mg twice daily; increase by 250–500 mg twice daily every 2 weeks as needed; maximum 1.5 g twice daily.</p>",
-  child: "<p><b>Status epilepticus: 40 mg/kg IV (maximum 3 g) over 5 minutes</b> (EcLiPSE, ConSEPT; APLS).</p><p><b>Epilepsy (1 month and over, under 50 kg):</b> 10 mg/kg once daily or 5 mg/kg twice daily to start (7 mg/kg once daily under 6 months); increase every 2 weeks to 20–30 mg/kg twice daily (maximum 30 mg/kg twice daily). 50 kg and over: adult dose. Tablets can be crushed into water.</p>",
+  child: "<p><b>Status epilepticus: 40 mg/kg IV (maximum 3 g) over 5 minutes</b> (EcLiPSE, ConSEPT; APLS).</p><p><b>Epilepsy (1 month and over, under 50 kg):</b> 10 mg/kg once daily or 5 mg/kg twice daily to start (7 mg/kg once daily under 6 months); increase every 2 weeks to 20–30 mg/kg twice daily (maximum 30 mg/kg twice daily). 50 kg and over: adult dose. Tablets can be crushed into water.</p><p><b>Harriet Lane:</b> from 6 months start 10 mg/kg twice daily, increase every 2 weeks by 10 mg/kg per dose to 30 mg/kg twice daily (maximum 3 g/day); 1–5 months start 7 mg/kg twice daily.</p>",
   neo: "<p>Second-line for neonatal seizures after phenobarbital in some units (specialist): 40–60 mg/kg loading.</p>",
   preg: "<p><b>One of the safest anti-seizure medicines in pregnancy</b> (no clear increase in malformations in registries). Levels fall in pregnancy; review dose. Folic acid 5 mg daily before conception.</p>", bf: "<p>Compatible; watch the baby for sleepiness.</p>",
   renal: "<p>Reduce: CrCl 50–79: max 1 g twice daily; 30–49: max 750 mg twice daily; under 30: max 500 mg twice daily; dialysis: 500 mg–1 g daily plus a dose after dialysis.</p>",
@@ -20,7 +20,7 @@ levetiracetam: {
   inter: "<p>Very few clinically important interactions.</p>",
   ae: "<p>Sleepiness, dizziness, <b>irritability, low mood, aggression</b> (ask families; about 1 in 10), rarely psychosis or suicidal thoughts.</p>",
   mon: "<p>Mood and behaviour; no routine blood levels.</p>",
-  src: "<p>BNF/BNFc; NICE NG217; Kapur J et al. NEJM 2019 (ESETT); Lyttle MD et al. and Dalziel SR et al. Lancet 2019; Bhutan NEML 2025.</p>"
+  src: "<p>BNF/BNFc; NICE NG217; Kapur J et al. NEJM 2019 (ESETT); Lyttle MD et al. and Dalziel SR et al. Lancet 2019; Bhutan NEML 2025; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 valproate: {
   name: "Sodium valproate", cls: "Broad-spectrum anti-seizure medicine", brands: "Epilim, Valparin, Encorate",
@@ -46,7 +46,7 @@ carbamazepine: {
   ind: "<p><b>Focal epilepsy</b> (with or without secondary generalisation); trigeminal neuralgia; bipolar disorder. WHO mhGAP lists it as a first-line drug in low-resource settings.</p><p><b>Can worsen</b> absence and myoclonic seizures (generalised epilepsies): avoid there.</p>",
   ci: "<ul><li>AV block, bone marrow depression, acute porphyria</li><li><b>HLA-B*15:02 positive</b> (high risk of Stevens–Johnson syndrome/TEN; carriers are common in South and South-East Asian populations — Bhutanese frequency not known, test where possible)</li></ul>",
   adult: "<p><b>Epilepsy:</b> 100–200 mg once or twice daily, increase by 100–200 mg every 1–2 weeks to usual 400–600 mg twice daily; maximum 1.6–2 g/day. Start low: autoinduction lowers levels after 2–4 weeks.</p>",
-  child: "<p><b>Epilepsy:</b> 5 mg/kg at night, increase by 2.5–5 mg/kg every 3–7 days; usual 5 mg/kg two or three times daily (maximum 20 mg/kg/day, BNFc).</p>",
+  child: "<p><b>Epilepsy:</b> 5 mg/kg at night, increase by 2.5–5 mg/kg every 3–7 days; usual 5 mg/kg two or three times daily (maximum 20 mg/kg/day, BNFc).</p><p><b>Harriet Lane:</b> under 6 years start 10–20 mg/kg/day in 2–3 doses, up to 35 mg/kg/day; 6–12 years start 10 mg/kg/day, usual maintenance 20–30 mg/kg/day.</p>",
   preg: "<p>Malformation risk about 3–5% (neural tube, cleft); lower than valproate, higher than lamotrigine/levetiracetam. Folic acid 5 mg; vitamin K for the baby. Reduces hormonal contraceptive effect — use a copper IUD or depot.</p>", bf: "<p>Compatible; watch the baby for poor feeding or jaundice.</p>",
   renal: "<p>No change; caution in severe impairment.</p>",
   hep: "<p>Avoid in severe liver disease; can cause hepatitis.</p>",
@@ -54,7 +54,7 @@ carbamazepine: {
   inter: "<p><b>Many:</b> lowers levels of contraceptives, warfarin, DOACs, rifampicin-sensitive drugs, ARVs, steroids; isoniazid, erythromycin, clarithromycin, fluconazole raise carbamazepine to toxic levels.</p>",
   ae: "<p>Dizziness, double vision, ataxia, nausea; rash (stop if severe — SJS/TEN, DRESS), low sodium, low white cells, liver injury.</p>",
   mon: "<p>Sodium, CBC and LFT at baseline and in the first months; levels (4–12 mg/L) if toxicity or poor control.</p>",
-  src: "<p>BNF/BNFc; NICE NG217; WHO mhGAP 2023; CPIC/FDA HLA-B*15:02 guidance; Bhutan NEML 2025.</p>"
+  src: "<p>BNF/BNFc; NICE NG217; WHO mhGAP 2023; CPIC/FDA HLA-B*15:02 guidance; Bhutan NEML 2025; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 lamotrigine: {
   name: "Lamotrigine", cls: "Anti-seizure medicine (sodium-channel blocker)", brands: "Lamictal, Lametec, Lamitor",

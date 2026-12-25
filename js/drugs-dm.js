@@ -165,10 +165,10 @@ glucagon: {
   ind: "<p>Severe hypoglycaemia when the person cannot swallow and IV access is not available, given by family or ambulance staff.</p>",
   ci: "<p>Phaeochromocytoma, insulinoma.</p>",
   adult: "<p><b>1 mg IM or SC</b>; nasal glucagon 3 mg (one puff). If no response in 10–15 minutes, give IV glucose. Give oral carbohydrate as soon as the person can swallow.</p>",
-  child: "<p><b>Under 25 kg (or under 6–8 years): 0.5 mg IM/SC; 25 kg or more: 1 mg</b>. Nasal glucagon 3 mg from age 4 years (ISPAD 2022).</p>",
+  child: "<p><b>Under 25 kg (or under 6–8 years): 0.5 mg IM/SC; 25 kg or more: 1 mg</b>. Nasal glucagon 3 mg from age 4 years (ISPAD 2022).</p><p><b>Harriet Lane:</b> under 20 kg 0.5 mg (or 0.02–0.03 mg/kg); 20 kg and over 1 mg. May repeat after 15–20 minutes.</p>",
   preg: "<p>Can be used.</p>", bf: "<p>Compatible.</p>",
   ae: "<p>Nausea and vomiting (place the person on their side).</p>",
-  src: "<p>ISPAD 2022 (hypoglycaemia chapter); ADA Standards of Care; product labels.</p>"
+  src: "<p>ISPAD 2022 (hypoglycaemia chapter); ADA Standards of Care; product labels; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 dextrose: {

@@ -73,7 +73,7 @@ ethambutol: {
   ind: "<p>The fourth drug of the intensive phase (2HRZE), especially useful where isoniazid resistance is possible; part of the retreatment and several DR-TB regimens.</p>",
   ci: "<ul><li>Known optic neuritis from ethambutol.</li><li>Children too young to report changes in vision (under about 5 years) are usually <b>not</b> given it, unless disease is severe or drug resistance is suspected, because toxicity cannot be monitored by symptoms.</li></ul>",
   adult: "<p><b>15–25 mg/kg once daily, usually 15–20 mg/kg; maximum 1,600 mg/day.</b> Bhutan weight bands give 800–1,200 mg/day. Stop if the patient reports blurred vision or loss of red–green colour vision.</p>",
-  child: "<p><b>20 mg/kg once daily (range 15–25), maximum 1,200 mg/day</b> (BT-PED), as the 100 mg dispersible tablet. Avoid in children under about 5 years unless essential, because optic neuritis cannot be caught early by symptoms.</p>",
+  child: "<p><b>20 mg/kg once daily (range 15–25), maximum 1,200 mg/day</b> (BT-PED), as the 100 mg dispersible tablet. Avoid in children under about 5 years unless essential, because optic neuritis cannot be caught early by symptoms.</p><p><b>Harriet Lane:</b> under 15 years and under 40 kg: 15–25 mg/kg once daily, maximum 1 g/day.</p>",
   neo: "<p>Not used routinely in neonates (vision cannot be tested); specialist decision only.</p>",
   preg: "<p>Safe.</p>", bf: "<p>Compatible.</p>",
   renal: "<p>Cleared by the kidney. If creatinine clearance is below 30 mL/min or the person is on dialysis: <b>15–25 mg/kg three times a week</b>. Check vision (and ask about it) regularly in kidney failure.</p>",
@@ -83,7 +83,7 @@ ethambutol: {
   ae: "<p><b>Optic neuritis:</b> reduced visual acuity and red–green colour loss, usually reversible if stopped early. Test and ask about vision at baseline, and stop the drug on the first complaint. Other effects: hyperuricaemia.</p>",
   mon: "<p>Baseline visual acuity and colour vision; ask about vision at each monthly review; eye referral if any change.</p>",
   tox: "<p>Overdose causes optic nerve damage; there is no specific antidote. Prognosis relates to the size of the dose and how quickly the drug is stopped.</p>",
-  src: "<p>BT-INT 2024 (Annex 1); BT-PED 2024 (Table 4.1); WHO Module 4; ATS/CDC/IDSA 2019; BNF.</p>"
+  src: "<p>BT-INT 2024 (Annex 1); BT-PED 2024 (Table 4.1); WHO Module 4; ATS/CDC/IDSA 2019; BNF; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 rifapentine: {

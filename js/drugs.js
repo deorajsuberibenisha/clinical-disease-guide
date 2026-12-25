@@ -9,7 +9,7 @@ furosemide: {
   ind: "<p>Treats fluid overload (pulmonary oedema, hypertension from volume) in AKI and CKD. It does <b>not</b> treat or shorten AKI. Using it to turn oliguria into non-oliguria does not improve survival or recovery.<sup>KDIGO 2012; KDIGO AKI/AKD draft 2026</sup> It can also be used as a <i>furosemide stress test</i> to predict progression.</p>",
   ci: "<ul><li>Hypovolaemia or dehydration: it worsens pre-renal AKI.</li><li>Anuria from obstruction: relieve the obstruction first.</li><li>Severe hypokalaemia or hyponatraemia; hepatic precoma.</li><li>Sulfonamide allergy: cross-reactivity is rare, but take care.</li></ul>",
   adult: "<ul><li><b>Fluid overload in AKI:</b> 40–80 mg IV bolus. Patients already on loop diuretics, or with a low GFR, usually need more; titrate to response. Give no faster than 4 mg/min.</li><li><b>Furosemide stress test (euvolaemic or hypervolaemic stage 1–2 AKI):</b> 1 mg/kg IV if loop-naïve, 1.5 mg/kg if previously exposed. Replace urine losses. Less than 200 mL urine in 2 hours predicts progression to stage 3.<sup>Chawla 2013</sup></li><li><b>CKD oedema or hypertension:</b> 40 mg orally once or twice daily, increased as needed. Advanced CKD often needs 80–250 mg/day.</li><li>No response to a large IV dose (roughly 160–250 mg) is itself information: start planning RRT rather than escalating further.</li></ul>",
-  child: "<p><b>0.5–1 mg/kg per dose</b> IV or orally, every 6–12 hours. Oliguric AKI under specialist care may use up to 2 mg/kg per dose. IV rate no faster than 0.5 mg/kg/min (max 4 mg/min).</p><p class='warn'>⚠ Upper caps differ between paediatric formularies (BNFC, RCH, Lexicomp). Confirm the maximum against your unit's formulary before going above 1 mg/kg per dose.</p>",
+  child: "<p><b>0.5–1 mg/kg per dose</b> IV or orally, every 6–12 hours. Oliguric AKI under specialist care may use up to 2 mg/kg per dose. IV rate no faster than 0.5 mg/kg/min (max 4 mg/min).</p><p class='warn'>⚠ Upper caps differ between paediatric formularies (BNFC, RCH, Lexicomp). Confirm the maximum against your unit's formulary before going above 1 mg/kg per dose.</p><p><b>Harriet Lane:</b> IV 0.5–2 mg/kg per dose every 6–12 h (maximum 6 mg/kg per dose, never above 200 mg). Oral: start 2 mg/kg; oral absorption is poor in newborns.</p>",
   neo: "<p>0.5–1 mg/kg IV or oral every 12–24 hours. Use every 24 hours if postmenstrual age is under 31 weeks. The half-life in preterm babies can exceed 24 hours, so drug builds up with repeated doses. Monitor sodium, potassium and calcium (hypercalciuria and nephrocalcinosis), and hearing.</p>",
   preg: "<p>Use only for pulmonary oedema or heart failure. Avoid it for pre-eclampsia or gestational hypertension, where it lowers placental perfusion.</p>",
   bf: "<p>Passes into milk in small amounts. High doses may suppress lactation. Short courses are acceptable.</p>",
@@ -20,7 +20,7 @@ furosemide: {
   ae: "<p>Hypokalaemia, hyponatraemia, hypomagnesaemia, metabolic alkalosis, dehydration, hyperuricaemia, ototoxicity (rapid IV or high doses), hypercalciuria in infants.</p>",
   mon: "<p>Urine output, weight, BP, electrolytes and creatinine daily in hospital. Hearing if repeated high doses are given.</p>",
   tox: "<p>Overdose causes profound diuresis, hypovolaemia and electrolyte loss. Treat with fluids and electrolyte replacement. Ototoxicity relates to peak concentration (fast IV push), not only to total dose.</p>",
-  src: "<p>KDIGO AKI 2012 §3.4; KDIGO AKI/AKD 2026 public draft §3.3 and 2.3; Chawla LS et al. Crit Care 2013;17:R207; BNF/BNFC monographs; Bhutan NEML 2025.</p>"
+  src: "<p>KDIGO AKI 2012 §3.4; KDIGO AKI/AKD 2026 public draft §3.3 and 2.3; Chawla LS et al. Crit Care 2013;17:R207; BNF/BNFC monographs; Bhutan NEML 2025; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 calcium_gluconate: {
@@ -127,13 +127,13 @@ noradrenaline: {
   ind: "<p>Hypotension not corrected by an initial fluid bolus in patients with or at risk of AKI. Fluids and vasopressors are used together, not one instead of the other.<sup>KDIGO 2026 draft PP 3.2.2</sup> Target MAP above 65 mmHg in most adults (Rec 3.2.1, 2C); higher in chronic hypertension.</p>",
   ci: "<p>Uncorrected hypovolaemia (fill first). Extravasation causes tissue necrosis.</p>",
   adult: "<p>Start <b>0.05–0.1 microgram/kg/min</b> and titrate to MAP. Usual range up to 0.5 microgram/kg/min; above this, add vasopressin or other agents in ICU. Central line preferred; short-term peripheral use through a large proximal vein with close watching is acceptable.</p>",
-  child: "<p><b>0.05–1 microgram/kg/min</b>, titrated to age-appropriate BP targets.</p>",
+  child: "<p><b>0.05–1 microgram/kg/min</b>, titrated to age-appropriate BP targets.</p><p><b>Harriet Lane:</b> start 0.05–0.1 micrograms/kg/min and titrate; maximum 2 micrograms/kg/min.</p>",
   neo: "<p>0.05–1 microgram/kg/min under NICU care.</p>",
   preg: "<p>Use when needed to maintain maternal perfusion.</p>",
   renal: "<p>No adjustment.</p>",
   ae: "<p>Arrhythmia, peripheral and gut ischaemia, extravasation necrosis.</p>",
   mon: "<p>Continuous BP (arterial line ideally), urine output, lactate, peripheries.</p>",
-  src: "<p>KDIGO AKI/AKD 2026 public draft §3.2; Surviving Sepsis Campaign 2021; Bhutan NEML 2025.</p>"
+  src: "<p>KDIGO AKI/AKD 2026 public draft §3.2; Surviving Sepsis Campaign 2021; Bhutan NEML 2025; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 theophylline: {
@@ -276,12 +276,12 @@ epoetin: {
   ind: "<p>Anaemia of CKD after iron deficiency and other causes are corrected. KDIGO 2026: consider an ESA for symptomatic renal anaemia, generally at <b>Hb 8.5–10 g/dL</b>, after correcting iron deficiency; the decision is individualised. The aim is to avoid transfusion, not to normalise Hb.</p>",
   ci: "<p>Uncontrolled hypertension; active malignancy (use caution); pure red-cell aplasia after ESA.</p>",
   adult: "<p>Usual starting dose <b>20–50 IU/kg three times weekly</b> (SC or IV; KDIGO 2012 dosing), adjusted no more often than every 4 weeks. KDIGO 2026: aim for Hb of about <b>10–11.5 g/dL</b> and do not exceed 11.5 g/dL; never aim above 13 g/dL, because higher targets increased stroke and cardiovascular events (TREAT, CHOIR). ICMR India: titrate to Hb 10–11 g/dL.</p>",
-  child: "<p>KDIGO 2026 individualises the Hb target in children; the optimal target is not known (KDIGO 2012 had suggested 11–12 g/dL). Weight-based dosing; younger children often need higher per-kg doses. Prescribe through a paediatric nephrologist.</p>",
+  child: "<p>KDIGO 2026 individualises the Hb target in children; the optimal target is not known (KDIGO 2012 had suggested 11–12 g/dL). Weight-based dosing; younger children often need higher per-kg doses. Prescribe through a paediatric nephrologist.</p><p><b>Harriet Lane:</b> start 50 units/kg three times a week; reported range in children 50–250 units/kg per dose. Keep Hb no higher than 12 g/dL.</p>",
   preg: "<p>Can be used; requirements rise in pregnancy.</p>", bf: "<p>Compatible (not orally absorbed).</p>",
   renal: "<p>The SC route is preferred before dialysis.</p>",
   ae: "<p>Hypertension, seizures (with a rapid Hb rise), access thrombosis, headache.</p>",
   mon: "<p>Hb every month while starting, then every 3 months; BP; iron status.</p>",
-  src: "<p>KDIGO 2026 Clinical Practice Guideline for the Management of Anemia in CKD (Kidney Int 2026;109(1S):S1–S99; executive summary doi:10.1016/j.kint.2025.06.005); ICMR STW CKD 2026; Bhutan NEML 2025.</p>"
+  src: "<p>KDIGO 2026 Clinical Practice Guideline for the Management of Anemia in CKD (Kidney Int 2026;109(1S):S1–S99; executive summary doi:10.1016/j.kint.2025.06.005); ICMR STW CKD 2026; Bhutan NEML 2025; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 iron_sucrose: {

@@ -91,13 +91,13 @@ montelukast: {
   ind: "<p>Add-on preventer when ICS alone is insufficient; an alternative first preventer in children; exercise-induced and aspirin-exacerbated asthma.</p>",
   ci: "<p>Hypersensitivity; caution with neuropsychiatric effects.</p>",
   adult: "<p><b>10 mg once daily</b> in the evening.</p>",
-  child: "<p><b>4 mg</b> once daily (2–5 years); <b>5 mg</b> (6–14 years); <b>10 mg</b> (15 years and over).</p>",
+  child: "<p><b>4 mg</b> once daily (2–5 years); <b>5 mg</b> (6–14 years); <b>10 mg</b> (15 years and over).</p><p><b>Harriet Lane:</b> 4 mg from 6 months to 5 years; 5 mg at 6–14 years; 10 mg from 15 years — at bedtime.</p>",
   preg: "<p>Usable when clearly indicated (ICS is preferred).</p>", bf: "<p>Compatible (small amounts in milk).</p>",
   renal: "<p>No dose change.</p>", hep: "<p>Caution in severe liver disease.</p>",
   inter: "<p>Few; enzyme inducers (rifampicin) can lower levels.</p>",
   ae: "<p>Headache, abdominal pain, and rare neuropsychiatric effects (sleep disturbance, mood change — advise families to report these).</p>",
   mon: "<p>Symptom control; mood/sleep in children.</p>",
-  src: "<p>GINA 2026; BTS/SIGN 158; BNF/BnFC.</p>"
+  src: "<p>GINA 2026; BTS/SIGN 158; BNF/BnFC; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 magnesium_sulfate: {
@@ -107,12 +107,12 @@ magnesium_sulfate: {
   ind: "<p>Severe or life-threatening acute asthma not responding to initial inhaled bronchodilators and steroids (GINA 2026: reserve for non-responders with persistent hypoxaemia).</p>",
   ci: "<p>Significant renal impairment (accumulation); myasthenia gravis; heart block.</p>",
   adult: "<p><b>2 g IV over 20 minutes</b> (as a single dose), in severe or life-threatening attacks.</p>",
-  child: "<p><b>25–50 mg/kg IV over 20 minutes (maximum 2 g)</b>, under specialist direction.</p>",
+  child: "<p><b>25–50 mg/kg IV over 20 minutes (maximum 2 g)</b>, under specialist direction.</p><p><b>Harriet Lane:</b> severe asthma 25–75 mg/kg IV once over 20 minutes, maximum 2 g.</p>",
   preg: "<p>Safe and used in severe asthma (also used in eclampsia).</p>", bf: "<p>Compatible.</p>",
   renal: "<p class='warn'>Renally cleared — reduce the dose and monitor in kidney impairment; watch for magnesium toxicity.</p>",
   ae: "<p>Flushing, hypotension, and (at high levels) loss of deep-tendon reflexes, respiratory depression and arrhythmia.</p>",
   mon: "<p>BP, heart rate, respiratory rate and reflexes during the infusion.</p>",
   tox: "<p>Toxicity (areflexia, respiratory depression, hypotension) at high serum magnesium; treat with IV calcium gluconate and supportive care.</p>",
-  src: "<p>GINA 2026; BTS/SIGN 158; BNF/BnFC.</p>"
+  src: "<p>GINA 2026; BTS/SIGN 158; BNF/BnFC; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 }
 });

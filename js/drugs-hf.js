@@ -10,7 +10,7 @@ hydrochlorothiazide: {
   ind: "<p>Mild fluid overload in chronic heart failure; hypertension; childhood heart failure (Bhutan STG).</p>",
   ci: "<ul><li>Anuria; severe kidney impairment (ineffective below about CrCl 30 mL/min).</li><li>Sulfonamide allergy (cross-reactivity).</li><li>Refractory hypokalaemia or hyponatraemia.</li></ul>",
   adult: "<p><b>12.5–25 mg once daily</b> (up to 50 mg daily in resistant oedema). In heart failure it is usually an add-on to a loop diuretic rather than a replacement.</p>",
-  child: "<p><b>1–2 mg/kg per dose once or twice daily</b> (Bhutan STG, childhood heart failure), maximum 50 mg/day.</p>",
+  child: "<p><b>Bhutan STG (childhood heart failure):</b> 1–2 mg/kg per dose once or twice daily, maximum 50 mg/day.</p><p><b>Harriet Lane:</b> 1–2 mg/kg per <b>day</b> in 1–2 doses from 6 months; daily maximum 37.5 mg under 2 years, 100 mg at 2–12 years. Given twice daily, the STG figure reaches 2–4 mg/kg/day — stay at the lower end unless a specialist advises more.</p>",
   preg: "<p>Not first-line in pregnancy (can reduce placental perfusion); use only if clearly needed.</p>", bf: "<p>Can reduce milk supply with high doses; otherwise compatible.</p>",
   renal: "<p>Ineffective when CrCl is below about 30 mL/min — use a loop diuretic instead.</p>",
   hep: "<p>Caution in severe liver disease (electrolyte disturbance precipitates encephalopathy).</p>",
@@ -18,7 +18,7 @@ hydrochlorothiazide: {
   inter: "<p>Lithium (levels rise), NSAIDs (blunt effect), digoxin (hypokalaemia increases toxicity).</p>",
   ae: "<p>Hypokalaemia, hyponatraemia, hyperuricaemia/gout, hyperglycaemia, hypercalcaemia, and raised lipids.</p>",
   mon: "<p>Potassium, sodium, creatinine and glucose periodically.</p>",
-  src: "<p>Bhutan STG 2024 §12.3.1 and PEN 2011; ESC 2021 HF guideline; BNF/BnFC.</p>"
+  src: "<p>Bhutan STG 2024 §12.3.1 and PEN 2011; ESC 2021 HF guideline; BNF/BnFC; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 spironolactone: {
@@ -28,14 +28,14 @@ spironolactone: {
   ind: "<p>Chronic HFrEF (NYHA II–IV) as one of the four pillars of therapy; ascites/oedema from hyperaldosteronism.</p>",
   ci: "<ul><li>Serum potassium over 5.0 mmol/L at start, or over 5.5 mmol/L during treatment.</li><li>eGFR under 30 mL/min/1.73 m² (or severe kidney failure) — caution.</li><li>Anuria.</li></ul>",
   adult: "<p><b>25 mg once daily</b>, increasing to 50 mg once daily after about 4 weeks if tolerated. Start low (12.5 mg on alternate days) in kidney impairment. Recheck potassium and creatinine at 1, 4, 8 and 12 weeks after any change.</p>",
-  child: "<p>Specialist use in heart failure, typically 1 mg/kg once daily (maximum 25–50 mg/day), with careful potassium monitoring.</p>",
+  child: "<p>Specialist use in heart failure, typically 1 mg/kg once daily (maximum 25–50 mg/day), with careful potassium monitoring.</p><p><b>Harriet Lane:</b> 1–3 mg/kg/day in 2–4 doses; maximum 3.3 mg/kg/day (or 100 mg/day) for hypertension.</p>",
   preg: "<p>Avoid (anti-androgenic effects).</p>", bf: "<p>Compatible (levels in milk are low).</p>",
   renal: "<p class='warn'>Hyperkalaemia risk rises as eGFR falls. Avoid starting when eGFR is under 30; if already on it, stop if potassium is over 5.5 or eGFR falls below 15.</p>",
   hep: "<p>Caution in severe liver disease.</p>",
   inter: "<p>Ace inhibitors/ARBs, potassium supplements, trimethoprim, NSAIDs — all raise potassium; avoid combining casually.</p>",
   ae: "<p>Hyperkalaemia, gynaecomastia and breast tenderness (dose-related), menstrual irregularity, worsening kidney function.</p>",
   mon: "<p>Potassium and creatinine at baseline and 1–2 weeks after any dose change, then periodically.</p>",
-  src: "<p>Pitt B et al. RALES, N Engl J Med 1999;341:709–717; ESC 2021/2023; ACC/AHA 2022; PEN 2011.</p>"
+  src: "<p>Pitt B et al. RALES, N Engl J Med 1999;341:709–717; ESC 2021/2023; ACC/AHA 2022; PEN 2011; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 sacubitril: {
@@ -113,13 +113,13 @@ hydralazine: {
   ind: "<p>HFrEF in people who cannot tolerate an ACE inhibitor, ARB or ARNI (renal failure, hyperkalaemia, or as an add-on in refractory cases).</p>",
   ci: "<ul><li>Systemic lupus erythematosus (hydralazine can cause a lupus-like syndrome).</li><li>Severe aortic stenosis; hypotension.</li></ul>",
   adult: "<p><b>Hydralazine 25–50 mg three times daily</b> (target 75 mg TID) <b>with isosorbide dinitrate 20–40 mg three times daily</b> (target 40 mg TID).</p>",
-  child: "<p>Specialist use only.</p>",
+  child: "<p>Specialist use only.</p><p><b>Harriet Lane:</b> IV or IM 0.1–0.2 mg/kg every 4–6 h as needed (usual range 0.2–0.6 mg/kg), maximum 20 mg per dose. Oral: start 0.75–1 mg/kg/day in 2–4 doses.</p>",
   preg: "<p>Hydralazine is safe in pregnancy; isosorbide dinitrate is used for pre-eclampsia prevention in selected cases.</p>", bf: "<p>Compatible.</p>",
   renal: "<p>No dose change — a useful option when ACE inhibitors/ARBs are limited by kidney function.</p>",
   hep: "<p>Caution in severe liver disease.</p>",
   inter: "<p>Other vasodilators (additive hypotension).</p>",
   ae: "<p>Headache, flushing, palpitations, fluid retention, and a drug-induced lupus syndrome with prolonged hydralazine.</p>",
   mon: "<p>BP, heart rate, and symptoms.</p>",
-  src: "<p>Taylor AL et al. A-HeFT, N Engl J Med 2004;351:2049–2057; ESC 2021/2023; ACC/AHA 2022.</p>"
+  src: "<p>Taylor AL et al. A-HeFT, N Engl J Med 2004;351:2049–2057; ESC 2021/2023; ACC/AHA 2022; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 }
 });

@@ -104,10 +104,10 @@ ispaghula: {
   ind: "<p>First-line for IBS (soluble fibre effective for global symptoms: ACG 2021, BSG 2021), especially IBS-C; insoluble bran worsens bloating and is not recommended.</p>",
   ci: "<p>Bowel obstruction, faecal impaction, difficulty swallowing.</p>",
   adult: "<p>Start 3–4 g daily (one sachet or about 1 teaspoon) in at least 150 mL water; increase gradually to 10–20 g/day (up to 25–35 g total dietary fibre) over 3–4 weeks to limit bloating.</p>",
-  child: "<p>Older children: half the adult dose with plenty of water.</p>",
+  child: "<p>Older children: half the adult dose with plenty of water.</p><p><b>Harriet Lane:</b> under 6 years 1.25–2.5 g 1–3 times daily (maximum 7.5 g/day); 6–11 years 2.5–3.75 g 1–3 times daily (maximum 15 g/day), each with a full glass of water.</p>",
   preg: "<p>Safe.</p>", bf: "<p>Safe.</p>",
   ae: "<p>Bloating and gas early (start low); obstruction if taken without enough water.</p>",
-  src: "<p>ACG IBS 2021; BSG IBS 2021.</p>"
+  src: "<p>ACG IBS 2021; BSG IBS 2021; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 }
 });
 

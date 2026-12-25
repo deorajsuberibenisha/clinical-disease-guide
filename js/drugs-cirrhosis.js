@@ -66,13 +66,13 @@ lactulose: {
   ind: "<p>Treatment of overt hepatic encephalopathy; secondary prevention after a first episode; constipation.</p>",
   ci: "<p>Bowel obstruction; galactosaemia.</p>",
   adult: "<p><b>Acute encephalopathy:</b> 25–30 mL orally (or by nasogastric tube) every 1–2 hours until a soft stool is passed, then <b>15–30 mL two to three times daily</b>, adjusted to <b>2–3 soft stools a day</b> (STG and NEMF: 30 mL 8-hourly). In coma: <b>lactulose enema</b> 300 mL in 700 mL water, retained 30–60 minutes, every 4–6 hours.</p><p><b>Prevention after an episode:</b> continue indefinitely, titrated to 2–3 soft stools.</p>",
-  child: "<p>Encephalopathy (12–17 years): as adult. Younger children: specialist dosing (about 1–2 mL/kg/day in divided doses).</p>",
+  child: "<p>Encephalopathy (12–17 years): as adult. Younger children: specialist dosing (about 1–2 mL/kg/day in divided doses).</p><p><b>Harriet Lane:</b> encephalopathy: infants 2.5–10 mL/day, children 40–90 mL/day, in 3–4 doses, aiming for 2–3 soft stools. Constipation: 1.5–3 mL/kg/day (maximum 90 mL).</p>",
   preg: "<p>Safe.</p>", bf: "<p>Safe.</p>",
   renal: "<p>No dose change; watch for dehydration and hypernatraemia from over-purging.</p>", hep: "<p>This is the main indication.</p>",
   elderly: "<p>Same; watch fluid balance.</p>",
   ae: "<p>Bloating, flatulence, cramps; <b>over-use causes dehydration, hypernatraemia and AKI, which worsen encephalopathy.</b> Aim for 2–3 soft stools, not diarrhoea.</p>",
   mon: "<p>Stool frequency, sodium, creatinine.</p>",
-  src: "<p>Bhutan STG 2024 §4.7; NEMF 2022; EASL 2022 hepatic encephalopathy guideline; AASLD/EASL 2014 HE guideline.</p>"
+  src: "<p>Bhutan STG 2024 §4.7; NEMF 2022; EASL 2022 hepatic encephalopathy guideline; AASLD/EASL 2014 HE guideline; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 rifaximin: {
@@ -82,11 +82,11 @@ rifaximin: {
   ind: "<p>Add-on to lactulose to prevent recurrence after a second episode of overt hepatic encephalopathy.</p>",
   ci: "<p>Hypersensitivity to rifamycins; bowel obstruction.</p>",
   adult: "<p><b>550 mg twice daily</b> (or 400 mg three times daily), long term, with lactulose.</p>",
-  child: "<p>Not established under 18.</p>",
+  child: "<p>Not established under 18.</p><p><b>Harriet Lane:</b> limited child data, mostly for bacterial overgrowth: 3–7 years 200 mg three times daily; 8 years and over 200–550 mg three times daily.</p>",
   preg: "<p>Avoid (limited data).</p>", bf: "<p>Probably compatible (minimal absorption).</p>",
   renal: "<p>No dose change.</p>", hep: "<p>No dose change; caution in Child-Pugh C (higher absorption).</p>",
   ae: "<p>Nausea, dizziness, peripheral oedema; rarely <i>C. difficile</i>.</p>",
-  src: "<p>Bass NM et al. N Engl J Med 2010;362:1071–81; EASL 2022 HE guideline.</p>"
+  src: "<p>Bass NM et al. N Engl J Med 2010;362:1071–81; EASL 2022 HE guideline; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 metronidazole: {
@@ -173,12 +173,12 @@ thiamine: {
   ind: "<p>Every patient with harmful drinking, alcohol withdrawal, malnutrition or alcohol-related liver disease; suspected Wernicke's encephalopathy (treat on suspicion).</p>",
   ci: "<p>Hypersensitivity (rare anaphylaxis with IV use; have resuscitation available).</p>",
   adult: "<p><b>Bhutan STG:</b> 100 mg IV stat, then 75 mg orally two to three times daily for up to 3 months.</p><p><b>Suspected Wernicke's (international, e.g. RCP/NICE):</b> <b>500 mg IV three times daily for 3 days</b>, then 250 mg daily for 3–5 days, then oral. <b>At-risk patients (prophylaxis):</b> 250 mg IV/IM daily for 3–5 days, then oral 100 mg two to three times daily.</p><p><b>Always give thiamine before or with any glucose.</b></p>",
-  child: "<p>Wernicke's/at risk: specialist dosing (e.g. 100 mg IV daily in adolescents).</p>",
+  child: "<p>Wernicke's/at risk: specialist dosing (e.g. 100 mg IV daily in adolescents).</p><p><b>Harriet Lane:</b> deficiency: 10–25 mg IM/IV daily if critically ill, or 10–50 mg by mouth daily for 2 weeks, then 5–10 mg daily for a month.</p>",
   preg: "<p>Safe; essential in hyperemesis gravidarum.</p>", bf: "<p>Safe.</p>",
   renal: "<p>No change.</p>", hep: "<p>No change.</p>",
   ae: "<p>Rare anaphylaxis (IV); give by slow infusion over 30 minutes.</p>",
   other: "<p class='warn'>The STG IV dose (100 mg once) is lower than the dose international guidance uses to <b>treat</b> Wernicke's encephalopathy. Use the higher regimen when Wernicke's is suspected (confusion, ataxia or ophthalmoplegia in a drinker).</p>",
-  src: "<p>Bhutan STG 2024 §10.2.2; NEMF 2022; NICE CG100 (alcohol-use disorders: physical complications); EFNS 2010 Wernicke guideline.</p>"
+  src: "<p>Bhutan STG 2024 §10.2.2; NEMF 2022; NICE CG100 (alcohol-use disorders: physical complications); EFNS 2010 Wernicke guideline; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 norfloxacin: {
