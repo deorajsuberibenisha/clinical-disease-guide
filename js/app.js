@@ -13,6 +13,10 @@
   const CAT = window.CDG_CAT || null, TPL = document.getElementById("lazyjs");
   const LZ = TPL ? [...TPL.content.querySelectorAll("script[src]")].map(x => x.getAttribute("src")) : [];
   const bare = x => x.split("?")[0];
+  // OPD consult: its files sit in <template id="lazyopd"> and load when OPD is opened (or quietly after the first screen)
+  const OTPL = document.getElementById("lazyopd"), OPDL = OTPL ? [...OTPL.content.querySelectorAll("script[src]")].map(x => x.getAttribute("src")) : [];
+  let opdP = null;
+  const ensureOpd = () => opdP || (opdP = loadAll(OPDL).catch(e => { opdP = null; throw e; }));
   const V = ((document.querySelector('script[src*="js/app.js"]') || {}).src || "").split("?v=")[1] || "";
   const withV = f => f + (V ? "?v=" + V : "");
   const jsLoads = new Map();
@@ -94,38 +98,70 @@
 
   const qEl = $("#q"), resEl = $("#results");
   let active = -1;
-  function search(q) {
-    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) return [];
-    const out = [];
-    INDEX.forEach(it => {
-      // lower-case copies are made once per entry (and again only when its text changes), not on every keystroke
-      const t = it._t || (it._t = String(it.title).toLowerCase());
-      if (it._bsrc !== it.text) { it._bsrc = it.text; it._b = String(it.text).toLowerCase(); }
-      const body = it._b;
-      let score = 0;
-      for (const w of words) {
-        if (t.includes(w)) score += 10 * it.w;
-        else if (body.includes(w)) score += 1 * it.w;
-        else return;
-      }
-      let snip = "";
-      const i = body.indexOf(words[0]);
-      if (i > -1 && it.kind === "Section") snip = it.text.slice(Math.max(0, i - 50), i + 90);
-      out.push({ ...it, score, snip });
+  /* Search (25 Dec 2026): best match first (whole word, then start of a word, then anywhere), short forms (TB, MI, HTN),
+     British or American spelling, and a nearest-word fix for typing mistakes. Section text is read only when titles are not enough. */
+  const nrm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2019'`]/g, "").replace(/ae|oe/g, "e").replace(/our\b/g, "or").replace(/sulph/g, "sulf").replace(/[^a-z0-9+%.]+/g, " ").trim();
+  const ukForm = w => w.replace(/^hem/, "haem").replace(/^edem/, "oedem").replace(/^esoph/, "oesoph").replace(/emia$/, "aemia").replace(/rrhea/, "rrhoea").replace(/^(tum|hum)or/, "$1our").replace(/^pedia/, "paedia").replace(/anesth/, "anaesth").replace(/^gynec/, "gynaec").replace(/^orthoped/, "orthopaed").replace(/^sulf/, "sulph");
+  const SHORT = { tb: "tuberculosis", mi: "acute coronary", "heart attack": "acute coronary", stemi: "acute coronary", acs: "acute coronary", htn: "hypertension", "high bp": "hypertension", bp: "hypertension", "high blood pressure": "hypertension", dm: "diabetes mellitus", sugar: "diabetes mellitus", hf: "heart failure", chf: "heart failure", af: "atrial fibrillation", ckd: "chronic kidney disease", aki: "acute kidney injury", uti: "urinary tract infection", urti: "upper respiratory", cva: "stroke", tia: "transient ischaemic", pe: "pulmonary embolism", dvt: "deep vein thrombosis", dka: "diabetic ketoacidosis", ra: "rheumatoid arthritis", sle: "lupus", oa: "osteoarthritis", pph: "postpartum haemorrhage", gdm: "diabetes in pregnancy", ibs: "irritable bowel", ibd: "inflammatory bowel", gord: "reflux", gerd: "reflux", bph: "prostat", pcos: "polycystic ovary", nec: "necrotising enterocolitis", rds: "respiratory distress", hiv: "hiv", itp: "immune thrombocytopen", ich: "intracerebral haemorrhage", sah: "subarachnoid haemorrhage", ards: "acute respiratory distress", cap: "pneumonia", fits: "epilepsy", piles: "haemorrhoid", jaundice: "jaundice", "kidney stone": "urolithiasis", worms: "worm" };
+  const KW = { Open: 40, Disease: 45, Drug: 10, Formulary: 8, Calculator: 8, Section: 0 };
+  const prep = it => { if (it._t !== it.title) { it._t = it.title; it._n = " " + nrm(it.title); it._bt = /child|neonat|infant|pregnan/i.test(it.title) && !/adult/i.test(it.title) ? "" : nrm(String(it.title).replace(/\([^)]*\)/g, "").split(/ [+—]/)[0]); it._l = String(it.title).toLowerCase(); } if (it.kind !== "Section" && it._ks !== it.text) { it._ks = it.text; it._k = " " + nrm(it.text) + " "; } return it; };
+  const LIM = 14;
+  function rank(q, deep) {
+    const raw = q.toLowerCase().split(/\s+/).filter(Boolean), words = nrm(q).split(" ").filter(Boolean), whole = nrm(q), out = []; let titled = 0;
+    if (!words.length) return { out, titled };
+    const scan = pass => INDEX.forEach(it => {
+      const sec = it.kind === "Section"; if (sec !== pass) return;
+      prep(it); let score = KW[it.kind] || 0, hit = 0, body = null; const n = it._n + " ";
+      for (let i = 0; i < words.length; i++) { const w = words[i]; let p = 0;
+        if (n.includes(" " + w + " ")) p = 90; else if (n.startsWith(" " + w)) p = 75; else if (n.includes(" " + w)) p = 48; else if (w.length > 2 && n.includes(w)) p = 14;
+        if (sec) p *= .3; if (p) hit++;
+        if (!sec && p < 80 && it._k.includes(" " + w + " ")) p = it.kind === "Disease" ? 80 : Math.max(p, 30);
+        else if (!sec && !p && it._k.includes(" " + w)) p = 26;
+        if (!p && w.length > 2) { if (sec) { if (it._bsrc !== it.text) { it._bsrc = it.text; it._b = String(it.text).toLowerCase(); } body = it._b; } else body = it._k;
+          const r = sec ? raw[i] || w : w; if (body.includes(r) || (sec && (body.includes(w) || body.includes(ukForm(w))))) p = 4; }
+        if (!p) return; score += p; }
+      if (n.startsWith(" " + whole)) score += 25 + (it._bt === whole ? 40 : 0) + (/ adults? /.test(n) ? 6 : 0); else if (words.length > 1 && n.includes(" " + whole)) score += 30;
+      if (hit) titled++;
+      out.push({ it, score: score - Math.min(12, n.length / 9) });
     });
-    return out.sort((a, b) => b.score - a.score).slice(0, 25);
+    scan(false); if (deep && whole.length > 2 && out.length < LIM) scan(true);
+    return { out, titled };
+  }
+  // vocabulary of title words, for typing mistakes
+  let vocab = null, vocabN = 0;
+  const words1 = () => { if (vocab && vocabN === INDEX.length) return vocab; vocabN = INDEX.length; const m = new Map();
+    INDEX.forEach(it => { if (it.kind === "Section" || it.kind === "Formulary") return; const g = it.kind === "Disease" ? 3 : 1; prep(it)._n.split(" ").forEach(w => { if (w.length > 3 && !/\d/.test(w)) m.set(w, (m.get(w) || 0) + g); }); }); return (vocab = m); };
+  const dist = (a, b, max) => { let p2 = [], p = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { const c = [i]; let lo = i;
+      for (let j = 1; j <= b.length; j++) { let v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1); c[j] = v; if (v < lo) lo = v; }
+      if (lo > max) return 99; p2 = p; p = c; } return p[b.length]; };
+  const fixWord = w => { if (w.length < 4) return w; const V1 = words1(); for (const v of V1.keys()) if (v.startsWith(w)) return w;
+    const max = w.length > 6 ? 2 : 1; let best = w, bs = 99;
+    V1.forEach((f, v) => { if (Math.abs(v.length - w.length) > max) return; const d = dist(w, v, max); if (d > max) return; const s = d * 10 + (v[0] === w[0] ? 0 : 6) - Math.min(4, Math.log2(1 + f)); if (s < bs) { bs = s; best = v; } });
+    return best; };
+  let fixedTo = "";
+  function search(q, deep = true) {
+    fixedTo = ""; let { out, titled } = rank(q, deep); const n = nrm(q), al = SHORT[n];
+    if (!titled && n.length > 3) { const f = n.split(" ").map(fixWord).join(" "); if (f !== n) { const r = rank(f, deep); if (r.titled) { fixedTo = f; out = r.out; } } }
+    out.sort((a, b) => b.score - a.score);
+    if (al) { const top = rank(al, false).out.filter(x => x.it.kind === "Disease" && x.it._n.includes(" " + nrm(al))).sort((a, b) => b.score - a.score).slice(0, 5), seen = new Set(top.map(x => x.it)); out = [...top, ...out.filter(x => !seen.has(x.it))]; }
+    const w0 = (fixedTo || q).toLowerCase().split(/\s+/)[0];
+    return out.slice(0, 25).map(({ it, score }) => { let snip = ""; if (it.kind === "Section" && it._b) { let i = it._b.indexOf(w0); if (i < 0) i = it._b.indexOf(ukForm(w0)); if (i > -1) snip = it.text.slice(Math.max(0, i - 50), i + 90); } return { ...it, score, snip }; });
   }
   const hi = (s, q) => { let h = esc(s); q.split(/\s+/).filter(w => w.length > 1).forEach(w => { h = h.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>"); }); return h; };
-  function showResults() {
+  let deepTimer = 0;
+  function showResults(deep) {   // names at once; chapter text a moment later, when typing pauses
+    clearTimeout(deepTimer); deep = deep === true;
     const q = qEl.value.trim();
     if (!q) { resEl.hidden = true; return; }
-    const res = search(q);
+    const res = search(q, deep);
+    if (!deep && q.length > 2 && res.length < LIM) deepTimer = setTimeout(() => { if (qEl.value.trim() === q && !resEl.hidden && active < 0) showResults(true); }, 160);
     active = -1;
-    resEl.innerHTML = res.length ? res.map((x, i) => `<a class="res" data-i="${i}" href="${x.href.startsWith("drug:") ? "#" : x.href}" ${x.href.startsWith("drug:") ? `data-drugopen="${x.href.slice(5)}"` : ""}><span class="kind">${x.kind}</span><b>${hi(x.title, q)}</b><small>${esc(x.sub || "")}${x.snip ? " — …" + hi(x.snip, q) + "…" : ""}</small></a>`).join("")
-      : `<div class="res-empty">${txtP && !window.CDG_TXT && CAT ? "Searching chapter text…" : `Nothing found for “${esc(q)}”.`}</div>`;
-    resEl.hidden = false;
+    resEl.innerHTML = res.length ? (fixedTo ? `<div class="res-fix">Showing results for <b>${esc(fixedTo)}</b></div>` : "") + res.map((x, i) => `<a class="res" data-i="${i}" href="${x.href.startsWith("drug:") ? "#" : x.href}" ${x.href.startsWith("drug:") ? `data-drugopen="${x.href.slice(5)}"` : ""}><span class="kind">${x.kind}</span><b>${hi(x.title, fixedTo || q)}</b><small>${esc(x.sub || "")}${x.snip ? " — …" + hi(x.snip, fixedTo || q) + "…" : ""}</small></a>`).join("")
+      : `<div class="res-empty">${!deep || (txtP && !window.CDG_TXT && CAT) ? "Searching chapter text…" : `Nothing found for “${esc(q)}”.`}</div>`;
+    resEl.hidden = false; resEl.scrollTop = 0; shownFor = q;
   }
+  let shownFor = "";
   if (!LZ.length) afterCore();
   // typing stays smooth: the typed letter paints first, then the search runs in its own task, only for the latest keystroke
   // (web.dev INP guidance; a plain timer, because requestAnimationFrame is slowed to ~1/s in background or low-power windows)
@@ -133,15 +169,15 @@
   const queueResults = () => { clearTimeout(searchTimer); searchTimer = setTimeout(showResults, 50); };
   qEl.addEventListener("input", queueResults);
   qEl.addEventListener("focus", showResults);
-  const warmSearch = () => { ensureCore(); ensureText().then(() => { if (qEl.value.trim() && document.activeElement === qEl) showResults(); }); };
+  const warmSearch = () => { ensureCore().then(() => setTimeout(words1, 60)).catch(() => {}); ensureText().then(() => { if (qEl.value.trim() && document.activeElement === qEl) showResults(); }); };
   qEl.addEventListener("focus", warmSearch, { once: true });
   qEl.addEventListener("input", warmSearch, { once: true });
   qEl.addEventListener("keydown", e => {
     const items = $$(".res", resEl);
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault(); active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+      e.preventDefault(); if (!items.length) return; active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
       items.forEach((x, i) => x.classList.toggle("on", i === active)); items[active]?.scrollIntoView({ block: "nearest" });
-    } else if (e.key === "Enter") { (items[active] || items[0])?.click(); }
+    } else if (e.key === "Enter") { if (shownFor !== qEl.value.trim()) { clearTimeout(searchTimer); showResults(); } ($$(".res", resEl)[active] || $(".res", resEl))?.click(); }
     else if (e.key === "Escape") { resEl.hidden = true; qEl.blur(); }
   });
   resEl.addEventListener("click", e => {
@@ -229,12 +265,14 @@
   const vOrder = { Adults: 0, Children: 1, Pregnancy: 2 };
   const PAED = new Set(["paeds", "neo", "nicu", "picu"]);
   const chaptersIn = id => PAGES.filter(p => p.specs.includes(id) || (id === "paeds" && isChild(p))).filter(p => PAED.has(id) ? isChild(p) : !isChild(p));
+  let byBase = null, byBaseN = 0;
+  const pagesOf = k => { if (!byBase || byBaseN !== PAGES.length) { byBaseN = PAGES.length; byBase = new Map(); PAGES.forEach(p => { const b = baseId(p.id); if (!byBase.has(b)) byBase.set(b, []); byBase.get(b).push(p); }); } return byBase.get(k) || []; };
   function groupsFor(list) {
     const g = new Map();
     list.forEach(p => { const k = baseId(p.id); if (!g.has(k)) g.set(k, []); g.get(k).push(p); });
     return [...g.entries()].map(([k, ps]) => {
       ps.sort((x, y) => vOrder[variant(x)] - vOrder[variant(y)]);
-      const all = PAGES.filter(p => baseId(p.id) === k), lead = all.find(p => variant(p) === "Adults") || all[0];
+      const all = pagesOf(k), lead = all.find(p => variant(p) === "Adults") || all[0];
       return { k, name: lead.title.split(" — ")[0].replace(/ in Pregnancy$/, ""), sub: ps[0].subtitle, pages: ps };
     });
   }
@@ -267,6 +305,8 @@
     ["#/spec/emerg", "ambul", 8, "Emergency", () => "Resuscitation and acute care"],
     ["#/opd", "opd", 280, "OPD consult", () => "History, approach, tests, medicines"],
     ["#/game", "game", 250, "Clinical Quest", () => (window.CDG_GAME ? CDG_GAME.count : 0).toLocaleString() + " patients to treat"]];
+  QUICK.forEach(x => INDEX.push({ kind: "Open", title: x[3], sub: x[0] === "#/opd" ? "Clinic screen" : "Main screen", text: x[3] + (x[0] === "#/calcs" ? " calculator score dose" : x[0] === "#/game" ? " game cases" : x[0] === "#/opd" ? " outpatient clinic" : ""), href: x[0] }));
+  SPECS.forEach(s => INDEX.push({ kind: "Open", title: s[1], sub: "Specialty", text: s[1], href: "#/spec/" + s[0] }));
   /* ----- home layout: tiles can be dragged into any order (saved on this device) ----- */
   const LAY_KEY = "cdg-layout-v1";
   const layGet = () => { try { return JSON.parse(localStorage.getItem(LAY_KEY) || "{}") || {}; } catch (e) { return {}; } };
@@ -418,7 +458,9 @@
       ${[...by.entries()].map(([g, o]) => `<section class="sys"><h2 class="sys-h">${SPEC_BY[o.id] ? sq(o.id, SPEC_BY[o.id][2]) : ""}<span>${esc(g)}</span></h2>
         ${o.list.map(c => `<details class="cx"><summary><b>${esc(c.title)}</b><small>${c.uses.map(([p]) => esc(nm(p))).join(" · ")}</small></summary>
           <div class="calc" data-calc="${c.k}"></div><p class="cx-links">${c.uses.map(([p, s]) => `<a href="#/d/${p.id}/${s.id}">Read it in ${esc(nm(p))} →</a>`).join("")}</p></details>`).join("")}</section>`).join("")}</div>`;
-    initCalcs();
+    // each tool is built when its row is opened (building all of them at once froze the page)
+    const openTool = d => $$(".calc", d).forEach(el => { if (el._built) return; el._built = 1; const k = el.dataset.calc; try { (CALCS[k] || (window.EXTRA_CALCS || {})[k])?.(el, CALC_UTIL); } catch (e) { console.warn(k, e); } });
+    $$("details.cx", view).forEach(d => { d.addEventListener("toggle", () => { if (d.open) openTool(d); }); $("summary", d).addEventListener("pointerdown", () => openTool(d), { passive: true }); });
   }
   function az() {
     document.title = "Diseases A–Z · Clinical Disease Guide";
@@ -428,7 +470,7 @@
     const vl = { Adults: "Adult", Children: "Child", Pregnancy: "Pregnancy" };
     const letOf = g => /[a-z]/i.test(g.name[0]) ? g.name[0].toUpperCase() : "#";
     const pinIds = (layGet()["az-pin"] || []).filter(k => gs.some(g => g.k === k)), pinned = pinIds.map(k => gs.find(g => g.k === k));
-    const card = g => { const all = PAGES.filter(p => baseId(p.id) === g.k).sort((x, y) => vOrder[variant(x)] - vOrder[variant(y)]);
+    const card = g => { const all = pagesOf(g.k).slice().sort((x, y) => vOrder[variant(x)] - vOrder[variant(y)]);
       return `<div class="azc" data-id="${esc(g.k)}" data-home="az-${letOf(g)}" data-n="${esc(g.name.toLowerCase())}">${GRIP}<a class="azc-name" href="#/d/${all[0].id}">${esc(g.name)}</a>${all.length > 1 ? `<span class="azc-v">${all.map(p => `<a class="vtag v-${variant(p).toLowerCase()}" href="#/d/${p.id}">${vl[variant(p)]}</a>`).join("")}</span>` : ""}</div>`; };
     view.innerHTML = `<div class="wrap azp lay-list"><div class="crumb"><a href="#/">Home</a> › Diseases A–Z</div>
       <header class="azp-head"><div><h1>Diseases A–Z</h1><p>${gs.length} diseases</p></div>
@@ -1134,9 +1176,15 @@
     else if (a === "fdb") { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? Promise.all([ensureFdb(id), ensureUses()]) : (NEWFDB.length ? ensureFdb(null) : null), () => id ? fdbPage(id) : fdbIndex()); }
     else if (a === "az") { current = ""; show(null, az); }
     else if (a === "game" && window.CDG_GAME) { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? CDG_GAME.ensure(id) : CDG_GAME.ready(), () => CDG_GAME.render(view, id)); }   // Clinical Quest game
-    else if (a === "opd" && window.OPD) { current = ""; show(ensureCore(), () => { document.title = "OPD consult · Clinical Disease Guide"; OPD.render(view); }); }
+    else if (a === "opd" && (window.OPD || OPDL.length)) { current = ""; show(Promise.all([ensureCore(), ensureOpd()]), () => { document.title = "OPD consult · Clinical Disease Guide"; OPD.render(view); }); }
     else { current = ""; show(null, home); }
   }
+  // start fetching a page the moment a link is touched or pointed at, so it is ready when the tap ends
+  const warmLink = e => { const l = e.target.closest && e.target.closest('a[href^="#/"]'); if (!l) return;
+    const [k, id] = l.getAttribute("href").slice(2).split("/"), go = p => p && p.catch && p.catch(() => {});
+    if (k === "d" && id) go(ensurePage(id)); else if (k === "fdb" && id) go(ensureFdb(decodeURIComponent(id))); else if (k === "opd") go(ensureOpd()); else if (k === "drugs" || k === "calcs") go(ensureCore()); };
+  document.addEventListener("pointerdown", warmLink, { passive: true });
+  document.addEventListener("pointerover", e => { if (e.pointerType === "mouse") warmLink(e); }, { passive: true });
   addEventListener("hashchange", () => { resEl.hidden = true; qEl.blur(); route(); });
 
   /* ---------- pop-ups as history entries ---------- */
@@ -1176,10 +1224,11 @@
   function firstDone() {
     if (warmed) return; warmed = true;
     const idle = fn => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 900));
-    idle(() => ensureCore().catch(() => {}));
+    const thrifty = navigator.connection && navigator.connection.saveData;
+    idle(() => ensureCore().then(() => { if (!thrifty) setTimeout(() => idle(() => ensureOpd().catch(() => {})), 1200); }).catch(() => {}));
     // offline copy of every chapter and monograph, fetched by the service worker in the background (not run)
     setTimeout(() => { const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
-      if (sw && LZ.length && !(navigator.connection && navigator.connection.saveData)) sw.postMessage({ type: "precache", urls: [...LZ, ...(window.CDG_GAME ? CDG_GAME.files() : []), withV("js/catalog-uses.js"), withV("js/search-text.js"), ...PDF_LIBS.map(withV)] }); }, 6000);
+      if (sw && LZ.length && !(navigator.connection && navigator.connection.saveData)) sw.postMessage({ type: "precache", urls: [...LZ, ...(window.CDG_GAME ? CDG_GAME.files() : []), withV("js/catalog-uses.js"), withV("js/search-text.js"), ...OPDL, ...PDF_LIBS.map(withV)] }); }, 6000);
   }
 
   const tt = $("#toTop");

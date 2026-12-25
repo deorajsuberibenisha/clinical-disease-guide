@@ -92,6 +92,10 @@ sup{line-height:0}
 .res .kind{float:right;font:700 10.5px var(--ui);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-top:3px}
 .res mark{background:var(--amber-soft);color:inherit;border-radius:3px;padding:0 1px}
 .res-empty{padding:12px;color:var(--muted)}
+.res-fix{padding:8px 12px 4px;color:var(--muted);font-size:14px}
+.res small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.results{overscroll-behavior:contain}
+.azp-sec{content-visibility:auto;contain-intrinsic-size:auto 700px}
 @media (max-width:760px){.brand-txt,.kbd,.aa-txt{display:none}.topbar{gap:10px}.aa{padding:7px 11px}}
 
 /* ---------- 5. Home and specialty views ---------- */
