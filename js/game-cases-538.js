@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 538 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: one question nobody asked.
+/* Clinical Quest cases, set 538 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -930,7 +930,7 @@
      "tag": "Feed her",
      "q": "BMI 17.1, phosphate 2.3, magnesium 1.4, hardly eaten for weeks. 'As many calories as possible, from today!'",
      "sec": "pearls",
-     "teach": "REFEEDING: thiamine 200–300 mg/day BEFORE; start 10–15 kcal/kg = 410–615 kcal, up over 5–7 days; phosphate, potassium, magnesium daily. B12 1 mg IM every other day × 2 weeks (nerves!) – NEVER folate alone. Vitamin A, D, E, K; MCT fat; small meals.",
+     "teach": "REFEEDING: thiamine 200–300 mg/day BEFORE; start 10–15 kcal/kg = 410–615 kcal, up over 5–7 days; phosphate, potassium, magnesium daily. B12 1 mg IM every other day until the nerves improve no further, then every 2 months – NEVER folate alone. Vitamin A, D, E, K; MCT fat; small meals.",
      "options": [
       {
        "t": "Slowly: thiamine first, about 10 to 15 kcal per kilo, up over a week, measure salts daily. B12 by injection",
@@ -1604,7 +1604,7 @@
      "multi": true,
      "q": "What do you pass on? Select all.",
      "sec": "manage",
-     "teach": "COOK through (≥ 63–70 °C) or freeze −20 °C ≥ 3–5 days. Lemon, vinegar, chilli, alcohol, fermenting do NOT kill it. Gloves with raw freshwater fish; clean water. Colleagues, family: ask. Back: liver, blood count, swelling diary. Raw fish also: liver fluke → bile duct cancer.",
+     "teach": "COOK through (≥ 63–70 °C) or freeze −20 °C for 7 days. Lemon, vinegar, chilli, alcohol, fermenting do NOT kill it. Gloves with raw freshwater fish; clean water. Colleagues, family: ask. Back: liver, blood count, swelling diary. Raw fish also: liver fluke → bile duct cancer.",
      "options": [
       {
        "t": "Lemon, chilli and vinegar don't kill the worm. Only cooking through, or deep freezing for days",

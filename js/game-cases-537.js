@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 537 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: when the easy explanation is wrong.
+/* Clinical Quest cases, set 537 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -809,7 +809,7 @@
        "sec": "invest"
       },
       {
-       "t": "Skin biopsy, 3 mm above the ankle",
+       "t": "Skin biopsy, 3 mm wide, 10 cm above the outer ankle",
        "tier": 3,
        "tat": 30,
        "a": "<b>Few nerve endings left.</b>",
@@ -1134,7 +1134,7 @@
        "tat": 40,
        "a": "<b>Small signals, no block.</b>",
        "k": "key",
-       "why": "Rules out myasthenia and Guillain–Barré.",
+       "why": "Speaks against myasthenia and the usual Guillain–Barré. The axonal form can look alike: here the history (weak only after sepsis, face spared) decides; in doubt, spinal fluid.",
        "sec": "invest"
       },
       {
@@ -1563,10 +1563,10 @@
      "tag": "How long",
      "q": "The fever's gone on the third day. The ward asks: 'Tablets and home?'",
      "sec": "pearls",
-     "teach": "NO. UNCOMPLICATED (clean ≤ 72–96 h, no focus, no metal, echo clean): ≥ 14 days IV from the first CLEAN culture. COMPLICATED (spine, valve, > 72 h positive): ≥ 4–6 weeks; spine ~6–8. Ring infectious diseases.",
+     "teach": "NO. UNCOMPLICATED (clean ≤ 72–96 h, no focus, no metal, echo clean): ≥ 14 days IV from the first CLEAN culture. COMPLICATED (spine, valve, > 72 h positive): ≥ 4–6 weeks; spine ≥ 6, with MRSA often ≥ 8 (fewer relapses). Ring infectious diseases.",
      "options": [
       {
-       "t": "No: fourteen days by vein would be the minimum. With the disc of his spine at least six weeks, counted from the first clean culture",
+       "t": "No: fourteen days by vein would be the minimum. With the disc of his spine at least six weeks, with this germ often eight or more, counted from the first clean culture",
        "ok": true,
        "why": "The fever goes first, the germ last.",
        "ref": "MRSA chapter, glance, scenarios and pearls; spine duration STANDARD"
@@ -1590,7 +1590,7 @@
        "ok": false,
        "harm": 70,
        "pit": "drug",
-       "why": "Six weeks heal it, for life only harms."
+       "why": "Some weeks heal it, for life only harms."
       }
      ]
     },
@@ -1673,6 +1673,6 @@
      ]
     }
    ],
-   "debrief": "<ul><li><b>Fever + red drip site: cannula out, cultures twice.</b></li><li>Staphylococcus aureus in the blood is never contamination: heart ultrasound, cultures until clean.</li><li>Vancomycin 25 mg/kg first, slowly. At least 14 days, with the spine or valve 6 weeks.</li><li>Boil: cut it open. Every cannula needs a reason every day.</li></ul>"
+   "debrief": "<ul><li><b>Fever + red drip site: cannula out, cultures twice.</b></li><li>Staphylococcus aureus in the blood is never contamination: heart ultrasound, cultures until clean.</li><li>Vancomycin 25 mg/kg first, slowly. At least 14 days, with a valve or the spine at least 6 weeks (MRSA in the spine often 8).</li><li>Boil: cut it open. Every cannula needs a reason every day.</li></ul>"
   });
 })();

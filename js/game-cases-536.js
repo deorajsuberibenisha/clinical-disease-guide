@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 536 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: the simple look that solves it.
+/* Clinical Quest cases, set 536 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -1135,7 +1135,7 @@
        "tat": 3,
        "a": "<b>Normal.</b>",
        "k": "key",
-       "why": "Stone and ectopic pregnancy excluded.",
+       "why": "Makes a stone less likely (some show no blood). In a woman, a negative pregnancy test speaks against an ectopic.",
        "sec": "invest"
       },
       {

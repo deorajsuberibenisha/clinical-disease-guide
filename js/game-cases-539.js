@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 539 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: one disease behind several complaints.
+/* Clinical Quest cases, set 539 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -583,7 +583,7 @@
     {
      "type": "choose",
      "tag": "The tail",
-     "q": "On day six prednisolone is reduced from 40 to 10 mg. NPH now stands at 18 units. What happens to it?",
+     "q": "The attack dragged on, so the course ran longer than the usual 5 days. On the sixth day of insulin prednisolone is reduced from 40 to 10 mg. NPH now stands at 18 units. What happens to it?",
      "sec": "scenarios",
      "teach": "IN PARALLEL: prednisolone −75% → NPH down by about as much: 18 → ~4–6, or stop if he's under 140 before dinner. A 5-day course: insulin ends WITH the last tablet. Write both in ONE line on the chart. Gliclazide: same.",
      "options": [

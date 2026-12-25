@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 540 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: a picture, a number, a silence.
+/* Clinical Quest cases, set 540 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -10,7 +10,7 @@
    "chapter": "meniscal-tear",
    "chapterTitle": "Meniscal tear",
    "title": "The picture wants an operation",
-   "teaser": "The MRI says 'tear'. The word sounds like repair. The date for the keyhole operation has already been offered to her. But she's never twisted her knee. Among people of her age without any pain, every third has the same picture.",
+   "teaser": "The MRI says 'tear'. The word sounds like repair. The date for the keyhole operation has already been offered to her. But she's never twisted her knee. Among people over forty without any pain, about every fifth has the same picture.",
    "specialty": "Orthopaedics",
    "hue": 192,
    "level": 3,
@@ -139,7 +139,7 @@
      "tag": "What the picture says",
      "q": "She asks: 'Something's torn. Must it be sewn?' What do you say?",
      "sec": "glance",
-     "teach": "Without accident, > 40–45: degenerative tear: in ~⅓ of painless people of this age. No sewing (no blood supply). Trials: arthroscopy = no better than exercise/sham; more arthrosis later. Traumatic tear in the young: other world.",
+     "teach": "Without accident, > 40–45: degenerative tear: in ~1 in 5 painless people over 40. No sewing (no blood supply). Trials: arthroscopy = no better than exercise/sham; more arthrosis later. Traumatic tear in the young: other world.",
      "options": [
       {
        "t": "'No. It's frayed, not torn off, as in many people of your age without pain. What helps is a strong thigh'",
@@ -1204,7 +1204,7 @@
     {
      "type": "choose",
      "tag": "For ever",
-     "q": "The type 1 ECG is there by itself, and he probably had an arrhythmia at night. What protects him?",
+     "q": "The type 1 ECG is still there after the fever has gone, and he probably had an arrhythmia at night. What protects him?",
      "sec": "drugs",
      "teach": "ICD: after arrest or fainting by arrhythmia + spontaneous type 1. Quinidine: storm/ICD impossible. LIST brugadadrugs.org: NOT: flecainide, propafenone, tricyclics, lithium, bupivacaine/propofol long, cocaine. Not much alcohol, no large meal late, treat every FEVER. Beta-blocker: doesn't help here (helps LQT, CPVT).",
      "options": [
@@ -1462,7 +1462,7 @@
      "tag": "The tablet",
      "q": "He's holding the box of allopurinol. What do you say?",
      "sec": "glance",
-     "teach": "No gout, no stones = NO tablet (ACR, EULAR, KDIGO; Japan ≥ 9 with illnesses: different). ~4 in 5 at 8–9 never/not within years get gout; no proof for heart or kidney. Risk: DRESS/SJS-TEN, esp. in the first 8 weeks, HLA-B*58:01 (more common in East/Southeast Asia), kidney disease, high starting dose.",
+     "teach": "No gout, no stones = NO tablet (ACR, EULAR, KDIGO; Japan ≥ 8 with illnesses, ≥ 9 without: different). ~4 in 5 at 8–9 never/not within years get gout; no proof for heart or kidney. Risk: DRESS/SJS-TEN, esp. in the first 8 weeks, HLA-B*58:01 (more common in East/Southeast Asia), kidney disease, high starting dose.",
      "options": [
       {
        "t": "'Don't take it. You've no gout. It would bring you no benefit, and in rare cases a life-threatening rash'",

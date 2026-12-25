@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 535 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: read the pattern, spare the harm.
+/* Clinical Quest cases, set 535 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -610,7 +610,7 @@
       {
        "t": "Look through his tablets: some burn a hole when they lie in the pouch",
        "ok": true,
-       "why": "His diabetes tablet came out again next day.",
+       "why": "One of his tablets came out again next day.",
        "ref": "Zenker chapter, presentation; tablet advice STANDARD"
       },
       {
@@ -1235,7 +1235,7 @@
      "tag": "The TB patient",
      "q": "A man in his fourth month of TB treatment has joint pain and ANA. 'Then stop isoniazid at once!' What do you say?",
      "sec": "populations",
-     "teach": "ANA from isoniazid: ~1 in 5, WITHOUT illness: no reason to stop. Joints: pyrazinamide (uric acid) more often. True drug lupus: TB specialist CHANGES the plan (never one drug simply out: resistance).",
+     "teach": "ANA from isoniazid: ~1 in 5, WITHOUT illness: no reason to stop. Joints in the first 2 months: more often pyrazinamide (uric acid); in month 4 it's normally already stopped. True drug lupus: TB specialist CHANGES the plan (never one drug simply out: resistance).",
      "options": [
       {
        "t": "Not without the TB team: antibodies alone are common and harmless. If it really is lupus, the plan will be changed, not simply shortened",
