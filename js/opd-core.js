@@ -1441,12 +1441,16 @@
       const v = pt ? (c.bands ? pt.wt : pt.ageM) : null, b = v == null ? null : (c.bands || c.ageBands).find(r => (r.from == null || v >= r.from) && (r.to == null || v < r.to));
       return v == null ? `${t} (enter the ${c.bands ? "weight" : "age"} to calculate)` : b ? `${t} (= ${b.text} for ${c.bands ? pt.wt + " kg" : pt.ageM < 24 ? pt.ageM + " months" : Math.floor(pt.ageM / 12) + " years"})` : t;
     }
-    if (!pt || pt.wt == null) return t + " (set the patient's weight to calculate)";
+    // byAge: another dose per kilo, or one fixed dose, at some ages (adenosine); noWeight: the table by age for when nobody has weighed the child (adrenaline)
+    const ofAge = l => (pt && pt.ageM != null && l || []).find(r => (r.from == null || pt.ageM >= r.from) && (r.to == null || pt.ageM < r.to)), years = () => (pt.ageM < 24 ? pt.ageM + " months" : Math.floor(pt.ageM / 12) + " years");
+    const aged = ofAge(c.byAge), table = ofAge(c.noWeight);
+    if (aged && aged.text) return `${t} (= ${aged.text} for ${years()})`;
+    if (!pt || pt.wt == null) return t + (table ? ` (no weight entered, so by age: ${table.text} for ${years()})` : " (set the patient's weight to calculate)");
     // fluids for the day by weight: 4 mL/kg an hour for the first 10 kg, 2 for the next 10, 1 for the rest
     if (c.hourly) return `${t} (= ${Math.min(100, Math.round(4 * Math.min(pt.wt, 10) + 2 * Math.min(Math.max(pt.wt - 10, 0), 10) + Math.max(pt.wt - 20, 0)))} mL an hour for ${pt.wt} kg)`;
     // two amounts: "first 300 mL, then 700 mL"
     if (c.parts) return `${t} (for ${pt.wt} kg: ${c.parts.map(x => `${x.say} ${Math.min(x.maxMg, +(Math.round(pt.wt * x.mgPerKg / (x.roundTo || 1)) * (x.roundTo || 1)).toFixed(2))} ${c.unit || "mg"}`).join(", ")})`;
-    const raw = pt.wt * (c.under && pt.wt < c.under.kg ? c.under.mgPerKg : c.mgPerKg), unit = c.unit || "mg";     // under: a smaller dose for the smallest
+    const raw = pt.wt * (c.under && pt.wt < c.under.kg ? c.under.mgPerKg : aged ? aged.mgPerKg : c.mgPerKg), unit = c.unit || "mg";     // under: a smaller dose for the smallest
     // a liquid whose label gives its strength, like RIG: 300 IU in each mL
     const mL = amt => (c.perMl ? `, ${Math.round(amt / c.perMl * 10) / 10} mL` : "");
     if (c.maxMg != null && c.maxFromKg != null && pt.wt >= c.maxFromKg) return `${t} (= ${c.maxMg} ${unit}${mL(c.maxMg)} per ${c.per} for ${pt.wt} kg)`;

@@ -303,6 +303,12 @@ def check(root):
                 for r in (c or {}).get("parts") or []:
                     if not r.get("say") or not number(r.get("mgPerKg")) or not number(r.get("maxMg")):
                         err(f"{wo}: a part of a dose needs say, mgPerKg and maxMg")
+                for r in (c or {}).get("byAge") or []:
+                    if not (r.get("text") or number(r.get("mgPerKg"))) or not (number(r.get("from")) or number(r.get("to"))):
+                        err(f"{wo}: byAge needs from and/or to in months, and mgPerKg or a text")
+                for r in (c or {}).get("noWeight") or []:
+                    if not r.get("text") or not (number(r.get("from")) or number(r.get("to"))):
+                        err(f"{wo}: noWeight needs from and/or to in months, and a text")
                 m = (o.get("avoidIn") or {}).get("minAgeM")
                 if m is not None and not (band and number(m)):
                     err(f"{wo}: minAgeM is an age in months, for a child's dose")

@@ -9563,11 +9563,11 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "alternative",
     "dose": {
-     "text": "Deep IM once: 600,000 units up to 27 kg, 1.2 million units above it",
+     "text": "Deep IM once: 600,000 units under 30 kg, 1.2 million units from 30 kg",
      "calc": {
       "bands": [
-       {"to": 27, "text": "600,000 units"},
-       {"from": 27, "text": "1.2 million units"}
+       {"to": 30, "text": "600,000 units"},
+       {"from": 30, "text": "1.2 million units"}
       ]
      }
     },
@@ -9575,7 +9575,7 @@ OPD_DATA.add("childDdx", {
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["guide"]
+    "sources": ["stg2024", "guide"]
    },
    {
     "child": true,
@@ -10999,8 +10999,8 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "5 mg/kg by mouth 3 times daily for 5 days",
-     "calc": {"mgPerKg": 5, "maxMg": 400, "per": "dose", "roundTo": 25}
+     "text": "7.5 mg/kg by mouth 3 times daily for 5 days",
+     "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "dose", "roundTo": 25}
     },
     "note": "After food. The tablet is bitter: crush it into something sweet.",
     "link": "#/drug/metronidazole",
@@ -11008,7 +11008,7 @@ OPD_DATA.add("childDdx", {
     "renal": [
      {"belowCrcl": 10, "action": "warn", "text": "NEMF: CrCl under 10, half the dose or every 12 hours."}
     ],
-    "sources": ["who-pocket2013", "stg2024"]
+    "sources": ["guide", "who-pocket2013"]
    },
    {
     "child": true,
@@ -13282,14 +13282,24 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "0.1 mg/kg pushed fast into a big vein, with a flush at once; if no change after 2 minutes, 0.2 mg/kg (at most 12 mg)",
-     "calc": {"mgPerKg": 0.1, "maxMg": 6, "per": "dose", "roundTo": 0.1, "perMl": 3}
+     "text": "Pushed fast into a big vein, with a flush at once: under 1 year 0.15 mg/kg, 1 to 11 years 0.1 mg/kg, 12 years 3 mg",
+     "calc": {
+      "mgPerKg": 0.1,
+      "maxMg": 6,
+      "per": "dose",
+      "roundTo": 0.1,
+      "perMl": 3,
+      "byAge": [
+       {"to": 12, "mgPerKg": 0.15},
+       {"from": 144, "text": "3 mg, 1 mL"}
+      ]
+     }
     },
-    "note": "Only for a fast regular heart, with the ECG running. First ice-cold water to the face, or blowing into a syringe.",
+    "note": "No change after 2 minutes: 0.05 to 0.1 mg/kg more, and so on, at most 0.5 mg/kg under 1 year and 12 mg after it; at 12 years 6 mg, then 12 mg. Only for a fast regular heart, with the ECG running. First ice-cold water to the face, or blowing into a syringe.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["guide"]
+    "sources": ["neml2025", "guide"]
    }
   ],
   "weights": {"chest-pain": 0.7, "breathlessness": 0.5, "dizziness": 0.7}
@@ -13637,19 +13647,24 @@ OPD_DATA.add("childDdx", {
     "dose": {
      "text": "0.01 mL/kg of 1 mg/mL into the outer thigh now; again after 5 minutes if no better",
      "calc": {
-      "ageBands": [
-       {"to": 6, "text": "0.1 mL into the thigh"},
-       {"from": 6, "to": 72, "text": "0.15 mL into the thigh"},
-       {"from": 72, "to": 144, "text": "0.3 mL into the thigh"},
-       {"from": 144, "to": 156, "text": "0.5 mL into the thigh (0.3 mL if small)"}
+      "mgPerKg": 0.01,
+      "maxMg": 0.5,
+      "per": "dose",
+      "roundTo": 0.01,
+      "unit": "mL",
+      "noWeight": [
+       {"to": 6, "text": "0.1 mL"},
+       {"from": 6, "to": 72, "text": "0.15 mL"},
+       {"from": 72, "to": 144, "text": "0.3 mL"},
+       {"from": 144, "to": 156, "text": "0.5 mL (0.3 mL if small)"}
       ]
      }
     },
-    "note": "By age: 6 months to 5 years 0.15 mL, 6 to 11 years 0.3 mL, 12 years 0.5 mL (0.3 mL if small). Give it before anything else.",
+    "note": "At most 0.5 mL; use a 1 mL syringe. Give it before anything else. Weight not known? Do not wait, go by age: under 6 months 0.1 mL, 6 months to 5 years 0.15 mL, 6 to 11 years 0.3 mL, 12 years 0.5 mL (0.3 mL if small).",
     "link": "#/drug/adrenaline_im",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["guide"]
+    "sources": ["guide", "snakebite-bt2024"]
    },
    {
     "child": true,
@@ -19517,19 +19532,24 @@ OPD_DATA.add("childDdx", {
     "dose": {
      "text": "0.01 mL/kg of 1 mg/mL into the outer thigh now; again after 5 minutes if no better",
      "calc": {
-      "ageBands": [
-       {"to": 6, "text": "0.1 mL into the thigh"},
-       {"from": 6, "to": 72, "text": "0.15 mL into the thigh"},
-       {"from": 72, "to": 144, "text": "0.3 mL into the thigh"},
-       {"from": 144, "to": 156, "text": "0.5 mL into the thigh (0.3 mL if small)"}
+      "mgPerKg": 0.01,
+      "maxMg": 0.5,
+      "per": "dose",
+      "roundTo": 0.01,
+      "unit": "mL",
+      "noWeight": [
+       {"to": 6, "text": "0.1 mL"},
+       {"from": 6, "to": 72, "text": "0.15 mL"},
+       {"from": 72, "to": 144, "text": "0.3 mL"},
+       {"from": 144, "to": 156, "text": "0.5 mL (0.3 mL if small)"}
       ]
      }
     },
-    "note": "By age: 6 months to 5 years 0.15 mL, 6 to 11 years 0.3 mL, 12 years 0.5 mL (0.3 mL if small). Give it before anything else.",
+    "note": "At most 0.5 mL; use a 1 mL syringe. Give it before anything else. Weight not known? Do not wait, go by age: under 6 months 0.1 mL, 6 months to 5 years 0.15 mL, 6 to 11 years 0.3 mL, 12 years 0.5 mL (0.3 mL if small).",
     "link": "#/drug/adrenaline_im",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["guide"]
+    "sources": ["guide", "snakebite-bt2024"]
    },
    {
     "child": true,
@@ -20104,24 +20124,24 @@ OPD_DATA.add("childDdx", {
   "treatment": [
    {
     "child": true,
-    "formulary": "PROMETHAZINE",
-    "formulation": "Promethazine hydrochloride 10mg tablet",
+    "formulary": "CETIRIZINE",
+    "formulation": "Cetirizine 10mg tablet",
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "Twice a day for 3 days: 2 to 9 years 5 mg, from 10 years 10 mg",
+     "text": "Once daily for 3 days: 5 mg from 2 to 5 years, 10 mg from 6 years",
      "calc": {
       "ageBands": [
-       {"from": 24, "to": 120, "text": "5 mg: half a tablet"},
-       {"from": 120, "text": "10 mg: 1 tablet"}
+       {"from": 24, "to": 72, "text": "half a tablet"},
+       {"from": 72, "text": "1 tablet"}
       ]
      }
     },
-    "note": "Makes the child sleepy. Not under 2 years.",
-    "link": "#/drug/promethazine",
+    "note": "For the itch and the rash.",
+    "link": "#/drug/cetirizine",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 2},
     "renal": [],
-    "sources": ["neml2025"]
+    "sources": ["neml2025", "guide"]
    },
    {
     "child": true,
@@ -23555,7 +23575,7 @@ OPD_DATA.add("childDdx", {
      "text": "7.5 mg/kg by mouth 3 times a day for 3 days",
      "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "dose", "roundTo": 25}
     },
-    "note": "Together with the other one. Bitter: crush it into something sweet.",
+    "note": "Together with the other one, never alone. Under 12 years and co-trimoxazole does not suit: co-amoxiclav into the vein, from the district hospital up. Bitter: crush it into something sweet.",
     "link": "#/drug/metronidazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -23573,11 +23593,11 @@ OPD_DATA.add("childDdx", {
      "text": "2.2 mg/kg by mouth twice a day for 3 days",
      "calc": {"mgPerKg": 2.2, "maxMg": 100, "per": "dose", "roundTo": 5, "perMl": 10}
     },
-    "note": "Instead of co-trimoxazole, always with metronidazole; NICE's choice from 12 years. Open the capsule into 10 mL of water (10 mg in each mL) for a small dose. Upright for 30 minutes after.",
+    "note": "Only from 12 years. Instead of co-trimoxazole, always with metronidazole. Open the capsule into 10 mL of water (10 mg in each mL) for a small dose. Upright for 30 minutes after.",
     "link": "#/drug/doxycycline",
-    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 12},
     "renal": [],
-    "sources": ["nice-ng184", "guide"]
+    "sources": ["nice-ng184", "neml2025"]
    },
    {
     "child": true,
@@ -23816,7 +23836,7 @@ OPD_DATA.add("childDdx", {
      "text": "7.5 mg/kg by mouth 3 times a day for 5 days, 7 if slow",
      "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "dose", "roundTo": 25}
     },
-    "note": "Together with the other one. Bitter: crush it into something sweet.",
+    "note": "Together with the other one, never alone. Under 12 years and co-trimoxazole does not suit: co-amoxiclav into the vein, from the district hospital up. Bitter: crush it into something sweet.",
     "link": "#/drug/metronidazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -23834,11 +23854,11 @@ OPD_DATA.add("childDdx", {
      "text": "2.2 mg/kg by mouth twice a day for 5 days",
      "calc": {"mgPerKg": 2.2, "maxMg": 100, "per": "dose", "roundTo": 5, "perMl": 10}
     },
-    "note": "Instead of co-trimoxazole, always with metronidazole; NICE's choice from 12 years. Open the capsule into 10 mL of water (10 mg in each mL) for a small dose. Upright for 30 minutes after.",
+    "note": "Only from 12 years. Instead of co-trimoxazole, always with metronidazole. Open the capsule into 10 mL of water (10 mg in each mL) for a small dose. Upright for 30 minutes after.",
     "link": "#/drug/doxycycline",
-    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 12},
     "renal": [],
-    "sources": ["nice-ng184", "guide"]
+    "sources": ["nice-ng184", "neml2025"]
    },
    {
     "child": true,
@@ -24881,7 +24901,7 @@ OPD_DATA.add("childDdx", {
      "text": "7.5 mg/kg by mouth 3 times a day for 3 days",
      "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "dose", "roundTo": 25}
     },
-    "note": "Together with the other one. Bitter: crush it into something sweet.",
+    "note": "Together with the other one, never alone. Under 12 years and co-trimoxazole does not suit: co-amoxiclav into the vein, from the district hospital up. Bitter: crush it into something sweet.",
     "link": "#/drug/metronidazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -24899,11 +24919,11 @@ OPD_DATA.add("childDdx", {
      "text": "2.2 mg/kg by mouth twice a day for 3 days",
      "calc": {"mgPerKg": 2.2, "maxMg": 100, "per": "dose", "roundTo": 5, "perMl": 10}
     },
-    "note": "Instead of co-trimoxazole, always with metronidazole; NICE's choice from 12 years. Open the capsule into 10 mL of water (10 mg in each mL) for a small dose. Upright for 30 minutes after.",
+    "note": "Only from 12 years. Instead of co-trimoxazole, always with metronidazole. Open the capsule into 10 mL of water (10 mg in each mL) for a small dose. Upright for 30 minutes after.",
     "link": "#/drug/doxycycline",
-    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 12},
     "renal": [],
-    "sources": ["nice-ng184", "guide"]
+    "sources": ["nice-ng184", "neml2025"]
    },
    {
     "child": true,

@@ -2670,14 +2670,22 @@ OPD_DATA.add("infantDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "0.1 mg/kg pushed fast into a big vein, with a flush at once; if no change after 2 minutes, 0.2 mg/kg",
-     "calc": {"mgPerKg": 0.1, "maxMg": 0.6, "per": "dose", "roundTo": 0.05}
+     "text": "Pushed fast into a big vein, with a flush at once: first month 0.1 mg/kg, from 1 month 0.15 mg/kg",
+     "calc": {
+      "mgPerKg": 0.1,
+      "maxMg": 0.9,
+      "per": "dose",
+      "roundTo": 0.05,
+      "byAge": [
+       {"from": 1, "mgPerKg": 0.15}
+      ]
+     }
     },
-    "note": "3 mg in each mL: dilute with saline to measure it. Heart rate over 220, regular. First a cloth with ice water on the face for 10 seconds.",
+    "note": "No change after 2 minutes: 0.05 to 0.1 mg/kg more, at most 0.5 mg/kg. 3 mg in each mL: dilute with saline to measure it. Heart rate over 220, regular. First a cloth with ice water on the face for 10 seconds.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["guide"]
+    "sources": ["neml2025", "guide"]
    }
   ],
   "weights": {"breathlessness": 0.4, "dizziness": 0.4}
@@ -3340,7 +3348,7 @@ OPD_DATA.add("infantDdx", {
      "text": "1 mg once (born early: 0.4 mg/kg, at most 1 mg); slowly into a vein if already bleeding",
      "calc": null
     },
-    "note": "This ampoule holds 10 mg in 1 mL: 1 mg is only 0.1 mL.",
+    "note": "This ampoule holds 10 mg in 1 mL: 1 mg is only 0.1 mL. Use a 1 mL syringe, and let a second person check it.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -6168,19 +6176,24 @@ OPD_DATA.add("infantDdx", {
     "dose": {
      "text": "0.01 mL/kg of 1 mg/mL into the outer thigh now; again after 5 minutes if no better",
      "calc": {
-      "ageBands": [
-       {"to": 6, "text": "0.1 mL into the thigh"},
-       {"from": 6, "to": 72, "text": "0.15 mL into the thigh"},
-       {"from": 72, "to": 144, "text": "0.3 mL into the thigh"},
-       {"from": 144, "to": 156, "text": "0.5 mL into the thigh (0.3 mL if small)"}
+      "mgPerKg": 0.01,
+      "maxMg": 0.5,
+      "per": "dose",
+      "roundTo": 0.01,
+      "unit": "mL",
+      "noWeight": [
+       {"to": 6, "text": "0.1 mL"},
+       {"from": 6, "to": 72, "text": "0.15 mL"},
+       {"from": 72, "to": 144, "text": "0.3 mL"},
+       {"from": 144, "to": 156, "text": "0.5 mL (0.3 mL if small)"}
       ]
      }
     },
-    "note": "By age: 6 months to 5 years 0.15 mL, 6 to 11 years 0.3 mL, 12 years 0.5 mL (0.3 mL if small). Give it before anything else.",
+    "note": "At most 0.5 mL; use a 1 mL syringe. Give it before anything else. Weight not known? Do not wait, go by age: under 6 months 0.1 mL, 6 months to 5 years 0.15 mL, 6 to 11 years 0.3 mL, 12 years 0.5 mL (0.3 mL if small).",
     "link": "#/drug/adrenaline_im",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["guide"]
+    "sources": ["guide", "snakebite-bt2024"]
    },
    {
     "child": true,

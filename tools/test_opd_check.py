@@ -356,6 +356,16 @@ class OpdCheckTest(unittest.TestCase):
         self.fever()["ddx"][0]["onlyHere"] = "yes"
         self.assertOneError(self.write(), "onlyHere")
 
+    def test_doses_that_go_by_age(self):
+        dose = self.scrub()["treatment"][0]["dose"]
+        dose["calc"] = {"mgPerKg": 0.1, "maxMg": 6, "per": "dose", "byAge": [{"to": 12, "mgPerKg": 0.15}, {"from": 144, "text": "3 mg"}], "noWeight": [{"to": 6, "text": "0.1 mL"}]}
+        self.assertEqual(self.write(), [])
+        dose["calc"]["byAge"][0] = {"to": 12}
+        self.assertOneError(self.write(), "byAge")
+        dose["calc"]["byAge"] = []
+        dose["calc"]["noWeight"] = [{"text": "0.1 mL"}]
+        self.assertOneError(self.write(), "noWeight")
+
     def test_first_test_words(self):
         self.scrub()["first"] = [{"test": "scrub-igm", "when": None, "needs": []}]
         self.assertOneError(self.write(), "needs")
