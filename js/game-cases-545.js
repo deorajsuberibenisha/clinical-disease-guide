@@ -1263,7 +1263,7 @@
      "multi": true,
      "q": "He's well again. What do you do so that it doesn't happen again? Select all.",
      "sec": "pearls",
-     "teach": "WHY empty: BHU had none/money/way? Valproate again in his old dose, TODAY (level zero: loading 20 mg/kg = 1,240 mg IV when no vomiting/liver ok), 2 months' stock, reminder. FAMILY: on the side, nothing in the mouth, time it, > 5 min: help/midazolam. Shoulder + tongue check. Tell: fever, pus, breathless: come. Driving/height/water.",
+     "teach": "WHY empty: BHU had none/money/way? Valproate again in his old dose, TODAY (level zero: loading 20 mg/kg = 1,240 mg IV if the liver is healthy), 2 months' stock, reminder. FAMILY: on the side, nothing in the mouth, time it, > 5 min: help/midazolam. Shoulder + tongue check. Tell: fever, pus, breathless: come. Driving/height/water.",
      "options": [
       {
        "t": "Ask why the packet was empty, and give it again today with a reserve",

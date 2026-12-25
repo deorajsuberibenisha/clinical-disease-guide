@@ -515,10 +515,10 @@
      "tag": "Potassium 1.9",
      "q": "pH 7.21, bicarbonate 11, potassium 1.9, legs weak. What comes first?",
      "sec": "scenarios",
-     "teach": "POTASSIUM FIRST (bicarbonate + glucose drip push it lower → breathing stops!). 40 kg: KCl 0.3–0.5 mmol/kg/h = 12–20 mmol/h, monitor, large vein, in 0.9% saline (no glucose), ≤ 40 mmol/L peripheral; + by mouth. Mg, phosphate. K > 3: then bicarbonate/citrate. Count breath hourly.",
+     "teach": "POTASSIUM FIRST (bicarbonate + glucose drip push it lower → breathing stops!). 40 kg: arm vein: ≤ 10 mmol/h, ≤ 40 mmol/L, in 0.9% saline (no glucose), on the monitor, + by mouth. Intensive care, central line: up to 0.4 mmol/kg/h = 16 mmol/h. Measure K every 1–2 h. Mg, phosphate. K > 3: then bicarbonate/citrate. Count breath hourly.",
      "options": [
       {
-       "t": "Potassium first, 12 to 20 mmol an hour on the monitor, in saline without glucose. Bicarbonate only when potassium's above 3",
+       "t": "Potassium first, on the monitor, in saline without glucose: 10 mmol an hour by arm vein, up to 16 in intensive care through a central line. Bicarbonate only when potassium's above 3",
        "ok": true,
        "why": "Acid can wait two hours. His diaphragm can't.",
        "ref": "Volatile substance chapter, glance, drugs, scenarios and pearls; rate and order STANDARD"
@@ -590,7 +590,7 @@
      "teach": "NITROUS OXIDE uses up B12: spinal cord + nerves (like vegetarian B12 lack, quicker). B12 may be NORMAL: homocysteine/MMA high. HYDROXOCOBALAMIN 1 mg IM every other day/daily until no more improvement, at once, don't wait; folic acid only after. STOP. MRI neck. Folate alone harms.",
      "options": [
       {
-       "t": "Laughing gas has made her vitamin B12 useless: hydroxocobalamin 1 mg into the muscle now and again, and no balloon any more",
+       "t": "Laughing gas has made her vitamin B12 useless: hydroxocobalamin 1 mg into the muscle today, then every other day, and no balloon any more",
        "ok": true,
        "why": "The B12 value in the blood may lie. Her feet don't.",
        "ref": "Volatile substance chapter, glance, invest, drugs, scenarios and pearls; regimen STANDARD"

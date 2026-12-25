@@ -1475,7 +1475,7 @@
      "tag": "What first",
      "q": "26 years, tumour exactly in the middle, 'unknown origin'. What do you do in this hour?",
      "sec": "scenarios",
-     "teach": "MIDLINE + young man (< 50) = GERM CELL until disproved: AFP + hCG + LDH today; testicles. Curable in ~50–80% even when spread. 'Unknown primary' always: search the FAVOURABLE groups (~20%).",
+     "teach": "MIDLINE + young man (< 50) = GERM CELL until disproved: AFP + hCG + LDH today; testicles. Often curable even when spread (starting in the middle of the chest: about half). 'Unknown primary' always: search the FAVOURABLE groups (~20%).",
      "options": [
       {
        "t": "Blood for AFP and beta-hCG, today, and examine his testicles",

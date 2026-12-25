@@ -304,7 +304,7 @@
      "multi": true,
      "q": "What belongs to the years after? Select all.",
      "sec": "glance",
-     "teach": "PRAZIQUANTEL: Clonorchis/Opisthorchis 25 mg/kg × 3 for 1(–2) days = 1,125 → 1,200 mg × 3; family too. Fish COOKED. CANCER: ultrasound/MRI + CA 19-9 every 6–12 months for life; weight loss, itch, yellow without pain: at once. CARD: 'fever + yellow = drain'. Remaining stones: next session.",
+     "teach": "PRAZIQUANTEL: Clonorchis/Opisthorchis 25 mg/kg × 3 a day for 2 days (WHO 2–3) = 1,125 → 1,200 mg × 3; family too. Fish COOKED. CANCER: ultrasound/MRI + CA 19-9 every 6–12 months for life; weight loss, itch, yellow without pain: at once. CARD: 'fever + yellow = drain'. Remaining stones: next session.",
      "options": [
       {
        "t": "Praziquantel against the liver fluke, for all who ate along, and only cook fish through",
