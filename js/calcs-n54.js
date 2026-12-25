@@ -33,7 +33,7 @@
         if (g("dehyd")) L.push("Treat dehydration first with ORS (STG) — pregnant women and infants dehydrate easily (Merck).");
         if (g("preg")) L.push("Pregnancy: the sources read give no preferred drug — rehydrate and get specialist/obstetric advice before any antiparasitic.");
         if (a >= 12) L.push("<b>Bhutan STG</b>: metronidazole 400 mg 8-hourly for 5 days (NEML).");
-        else L.push("Metronidazole: the STG gives the adult dose only — use the national paediatric formulary for a child's mg/kg dose.");
+        else L.push(`<b>Bhutan hospital IMNCI</b>: metronidazole <b>${Math.min(400, r0(5 * w))} mg 8-hourly for 5 days</b> (5 mg/kg, max 400 mg). The STG gives the adult dose only.`);
         if (a > 3) L.push(`Tinidazole (not on NEML): <b>${a >= 18 ? 2000 : r0(Math.min(50 * w, 2000))} mg once</b> with food (FDA: adults 2 g; children over 3 years 50 mg/kg, max 2 g). No alcohol for 3 days after.`);
         else L.push("Tinidazole: FDA label covers children over 3 years only.");
         if (a >= 1) { const d = a >= 12 ? 500 : a >= 4 ? 200 : 100; L.push(`Nitazoxanide (not on NEML): <b>${d} mg every 12 hours for 3 days</b> with food (FDA, by age band).`); }

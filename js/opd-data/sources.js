@@ -234,5 +234,9 @@ OPD_DATA.add("sources", {
  "who-pocket2013": {
   "cite": "World Health Organization. Pocket book of hospital care for children, 2nd edition, 2013.",
   "url": "https://www.who.int/publications/i/item/978-92-4-154837-3"
+ },
+ "imnci-hosp2024": {
+  "cite": "Ministry of Health, Bhutan. Hospital Based Integrated Management of Neonatal and Childhood Illness (IMNCI), 3rd edition, October 2024.",
+  "url": "https://moh.gov.bt/wp-content/uploads/2025/01/Hospital-Based-IMNCI-3rd-edition-2024.pdf"
  }
 });

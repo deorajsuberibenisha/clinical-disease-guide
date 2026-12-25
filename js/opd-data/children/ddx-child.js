@@ -10990,7 +10990,7 @@ OPD_DATA.add("childDdx", {
     "against": "One clear sample does not exclude it"
    }
   ],
-  "sources": ["stg2024", "who-pocket2013", "guide"],
+  "sources": ["stg2024", "imnci-hosp2024", "guide"],
   "treatment": [
    {
     "child": true,
@@ -10999,8 +10999,8 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "7.5 mg/kg by mouth 3 times daily for 5 days",
-     "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "dose", "roundTo": 25}
+     "text": "5 mg/kg by mouth 3 times daily for 5 days",
+     "calc": {"mgPerKg": 5, "maxMg": 400, "per": "dose", "roundTo": 25}
     },
     "note": "After food. The tablet is bitter: crush it into something sweet.",
     "link": "#/drug/metronidazole",
@@ -11008,7 +11008,7 @@ OPD_DATA.add("childDdx", {
     "renal": [
      {"belowCrcl": 10, "action": "warn", "text": "NEMF: CrCl under 10, half the dose or every 12 hours."}
     ],
-    "sources": ["guide", "who-pocket2013"]
+    "sources": ["imnci-hosp2024"]
    },
    {
     "child": true,
