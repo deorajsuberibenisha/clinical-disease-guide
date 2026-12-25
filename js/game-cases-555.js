@@ -735,7 +735,7 @@
      "t": "Delaying essential care."
     }
    ],
-   "intro": "<p><b>Lump in front of the left ear for eight years.</b> <b>Growing for three months, painful at night.</b> <b>Left side of the face weak for eight days.</b> Given prednisolone for 'Bell's palsy'.</p>",
+   "intro": "<p><b>Lump in front of the left ear for eight years.</b> <b>Growing for three months, painful at night.</b> <b>Left side of the face weaker and weaker over three weeks, hardly moving for eight days.</b> Given prednisolone for 'Bell's palsy'.</p>",
    "stages": [
     {
      "type": "history",

@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 553 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: ask where, ask when.
+/* Clinical Quest cases, set 553 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -1067,7 +1067,7 @@
      "items": [
       {
        "t": "Since when, at NIGHT, on standing; swelling, warm; fall, sudden worse (break!); fever, weight, sweat; cancer earlier; pregnancy: worse then?; stones, thirst, constipation, mood (calcium); other bones; who carries wood, water; pregnant now?; breastfeeding",
-       "a": "<b>Began in late pregnancy; no fever, weight steady; no stones, no thirst; still breastfeeding; not pregnant.</b>",
+       "a": "<b>Began three months after the birth; no fever, weight steady; no stones, no thirst; still breastfeeding; not pregnant.</b>",
        "k": "key",
        "min": 1,
        "why": "Pregnancy can make this one grow faster.",

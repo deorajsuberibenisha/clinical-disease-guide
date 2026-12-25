@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 554 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: the look nobody took.
+/* Clinical Quest cases, set 554 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -1089,7 +1089,7 @@
      "items": [
       {
        "t": "Warm, skin to skin while examining!; weight, LENGTH, HEAD on curves: only thin (asymmetrical) or everything small?; awake, trembles, floppy; colour: dark red?; breath, heart; liver/spleen, petechiae, eyes (cataract); face, hands; palate; anus",
-       "a": "<b>Weight under the 3rd centile, length and head normal; dark red; slightly trembly; liver normal, no spots.</b>",
+       "a": "<b>Weight under the 3rd centile, length and head normal; dark red; not trembling, good tone; liver normal, no spots.</b>",
        "k": "key",
        "min": 1,
        "why": "Head normal, body thin: the food ran short, late. Everything small + big liver: infection or genes, early.",
@@ -1178,9 +1178,9 @@
     {
      "type": "choose",
      "tag": "32",
-     "q": "32 mg/dL, trembles slightly, sucks. What do you do in the next ten minutes?",
+     "q": "32 mg/dL, awake, doesn't tremble, sucks well. What do you do in the next ten minutes?",
      "sec": "scenarios",
-     "teach": "GEL 40% 200 mg/kg = 0.5 mL/kg = 1 mL into the cheek + BREAST/expressed milk at once, skin to skin; again in 30 MIN. Goal ≥ 45. STILL < 45, < 25 or FIT/floppy/won't suck: VEIN: glucose 10% 2 mL/kg = 4 mL slowly, then 80 mL/kg/day = 164 mL/day ≈ 6.8 mL/h (~5.5 mg/kg/min). Not 25–50%!",
+     "teach": "GEL 40% 200 mg/kg = 0.5 mL/kg = 1 mL into the cheek + BREAST/expressed milk at once, skin to skin; again in 30 MIN. Goal ≥ 45. STILL < 45, < 25 or TREMBLING/FIT/floppy/won't suck: VEIN: glucose 10% 2 mL/kg = 4 mL slowly, then 80 mL/kg/day = 164 mL/day ≈ 6.8 mL/h (~5.5 mg/kg/min). Not 25–50%!",
      "options": [
       {
        "t": "1 mL of glucose gel into his cheek, straight to the breast skin to skin, and measure again after 30 minutes. If it stays low: glucose by vein",
@@ -1326,7 +1326,7 @@
      ]
     }
    ],
-   "debrief": "<ul><li><b>Small for dates: measure sugar in the first 1–2 hours and before feeds for at least 24 hours, even if he's lively.</b></li><li>Low: 0.5 mL/kg gel + breast, again in 30 minutes. Otherwise 2 mL/kg of glucose 10%.</li><li>Skin to skin. Cold uses up sugar.</li><li>Everything small, big liver, spots: look for infection (CMV).</li></ul>"
+   "debrief": "<ul><li><b>Small for dates: measure sugar in the first 1–2 hours and before feeds for at least 24 hours, even if he's lively.</b></li><li>Low but well: 0.5 mL/kg gel + breast, again in 30 minutes. Trembling, floppy, fit or still low: 2 mL/kg of glucose 10% by vein.</li><li>Skin to skin. Cold uses up sugar.</li><li>Everything small, big liver, spots: look for infection (CMV).</li></ul>"
   });
 
   add({

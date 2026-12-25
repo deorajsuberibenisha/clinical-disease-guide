@@ -674,7 +674,7 @@
    "chapter": "periprocedural-anticoagulation",
    "chapterTitle": "Periprocedural management of anticoagulants and antiplatelets",
    "title": "Three thinners, one theatre list",
-   "teaser": "Tomorrow's list: three patients, all on blood thinners. Somebody has written the same sentence on every chart: 'Stop 5 days, give enoxaparin.' For one it's right, for one it's harmful, and for one it's a stroke waiting to happen.",
+   "teaser": "Next week's list: three patients, all on blood thinners. Somebody has written the same sentence on every chart: 'Stop 5 days, give enoxaparin.' For one it's right, for one it's harmful, and for one it's a stroke waiting to happen.",
    "specialty": "Before surgery",
    "hue": 228,
    "level": 3,
