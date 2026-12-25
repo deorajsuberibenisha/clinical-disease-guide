@@ -230,10 +230,10 @@
      "tag": "The young colleague",
      "q": "'But 4 g is the normal dose!' What do you explain?",
      "sec": "populations",
-     "teach": "MAX 4 g is for ≥ 50 kg, well fed. < 50 kg: 15 mg/kg per dose = 39 × 15 = 585 → 500 mg, max 4 × (60 mg/kg/day = 2.3 g); OLD, thin, liver, alcohol, starving: MAX 2–3 g/day. CHECK: hidden paracetamol in combination tablets. WEIGH every patient. LONGER than a few days: 'Does she still need it?'",
+     "teach": "MAX 4 g is for ≥ 50 kg, well fed. < 50 kg: 15 mg/kg per dose = 39 × 15 = 585 → 500 mg, max 4 × (60 mg/kg/day = 2.3 g); OLD, thin, liver, alcohol, starving: MAX 2–3 g/day. CHECK: hidden paracetamol in combination tablets. WEIGH every patient. LONGER than a few days: 'Does she still need it?' AFTER this acid: none now, it can come back; later only if she's well fed, low and short, if at all.",
      "options": [
       {
-       "t": "'For someone who's well fed and weighs over 50 kilos. She's 39 and starving: 500 mg, at most 2 g a day, and check daily whether it's needed'",
+       "t": "'For someone who's well fed and weighs over 50 kilos. She's 39 and starving: 500 mg, at most 2 g a day, would have been right. After this acid she gets none'",
        "ok": true,
        "why": "The chart needs a line for the weight.",
        "ref": "Pyroglutamic acidosis chapter, populations (low body weight: dose-reduce), pearls (full-dose paracetamol in the frail)"
@@ -246,7 +246,7 @@
        "why": "It was arithmetic, and it can be avoided."
       },
       {
-       "t": "'Then paracetamol is forbidden from now on'",
+       "t": "'Then paracetamol is forbidden for everybody from now on'",
        "ok": false,
        "harm": 45,
        "pit": "miss",
@@ -823,7 +823,7 @@
      "tag": "Open the file",
      "q": "'ALS', ten years, still walking, no brisk reflexes. What do you think?",
      "sec": "scenarios",
-     "teach": "ALS average 2–4 YEARS; signs from ABOVE (brisk, stiff) + below. DOUBT if: > 5 years slow, NO brisk reflexes, FEELING affected, family, breasts, only one arm. THINK: KENNEDY (man, X), late SMA, MMN (hand, blocks: IMMUNOGLOBULIN heals!), inclusion body myositis, neck spinal cord, B12. EVERY 'ALS' deserves a second look at 12 months.",
+     "teach": "ALS average 2–4 YEARS; signs from ABOVE (brisk, stiff) + below. DOUBT if: > 5 years slow, NO brisk reflexes, FEELING affected, family, breasts, only one arm. THINK: KENNEDY (man, X), late SMA, MMN (hand, blocks: IMMUNOGLOBULIN helps, again and again!), inclusion body myositis, neck spinal cord, B12. EVERY 'ALS' deserves a second look at 12 months.",
      "options": [
       {
        "t": "Reopen it: man, slow, chin, breasts, mother's brother: Kennedy disease, gene test",
@@ -859,7 +859,7 @@
      "tag": "'What does that mean?'",
      "q": "The gene's found. What do you say in the first minute?",
      "sec": "glance",
-     "teach": "FIRST: 'You WON'T die of it soon: near-normal lifespan.' SLOW: stick ~50, wheelchair for some ~60–70. NO medicine against the cause yet. MUCH helps: swallowing, exercise, sugar. TEN YEARS lost: listen, say sorry on behalf of medicine; mourning + joy at once. LETTER to the earlier hospital. MONEY, work, plans: new.",
+     "teach": "FIRST: 'You WON'T die of it soon: near-normal lifespan.' SLOW: handrail on the stairs ~50, stick ~60, wheelchair for some after 60. NO medicine against the cause yet. MUCH helps: swallowing, exercise, sugar. TEN YEARS lost: listen, say sorry on behalf of medicine; mourning + joy at once. LETTER to the earlier hospital. MONEY, work, plans: new.",
      "options": [
       {
        "t": "'It was the wrong illness. This one's slow. You'll most likely grow old with it'",

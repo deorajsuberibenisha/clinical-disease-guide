@@ -853,7 +853,7 @@
      "teach": "FIRST what's DANGEROUS now: GLIBENCLAMIDE (sugar low; kidney): STOP. PROCHLORPERAZINE: STOP. IBUPROFEN: STOP. AMITRIPTYLINE 25: → 10 for 2 weeks → stop. AMLODIPINE 10 → 5, FUROSEMIDE out (sodium, potassium). SLOWLY (never abruptly): BETA-blocker, BENZODIAZEPINE (−10–25% every 2 weeks), stomach tablet, cortisone, antidepressant. ONE group per visit, look after 1–2 weeks.",
      "options": [
       {
-       "t": "Stop glibenclamide, prochlorperazine and ibuprofen, begin to reduce amitriptyline; the rest on the next visits",
+       "t": "Stop glibenclamide, prochlorperazine, ibuprofen and furosemide, begin to reduce amitriptyline; the rest on the next visits",
        "ok": true,
        "why": "First what throws her over tonight.",
        "ref": "Polypharmacy chapter, glance (prioritise harm first; one at a time), ddx (sulfonylureas, anticholinergics, NSAIDs)"
@@ -997,7 +997,7 @@
    "chapter": "long-term-steroid-therapy",
    "chapterTitle": "Long-term steroid (glucocorticoid) therapy — safe use",
    "title": "The powder that heals everything",
-   "teaser": "Ten paper sachets a month, from a man at the market, against knee pain. It works wonderfully: on the third day she danced. That was two years ago. Now her face is round as the full moon, her arms are thin, and she bruises if someone shakes her hand. 'It's purely herbal,' she says. 'I don't take any medicines.'",
+   "teaser": "Sixty paper sachets a month, from a man at the market, against knee pain. It works wonderfully: on the third day she danced. That was two years ago. Now her face is round as the full moon, her arms are thin, and she bruises if someone shakes her hand. 'It's purely herbal,' she says. 'I don't take any medicines.'",
    "specialty": "Hormones",
    "hue": 112,
    "level": 3,

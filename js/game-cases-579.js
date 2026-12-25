@@ -365,7 +365,7 @@
     "grace": 69,
     "every": 5,
     "drop": 3,
-    "why": "In raw river fish sits a worm as big as a sunflower seed. It crawls up into the bile duct, stays for up to twenty years and scratches at the wall every day. It hardly hurts. But a wall that's scratched and healed for twenty years sometimes begins to grow wrongly. That's why this isn't the story of a worm, but of a race against cancer."
+    "why": "In raw river fish sits a larva too small to see. It crawls up into the bile duct, grows to the size of a sunflower seed, stays for up to twenty years and scratches at the wall every day. It hardly hurts. But a wall that's scratched and healed for twenty years sometimes begins to grow wrongly. That's why this isn't the story of a worm, but of a race against cancer."
    },
    "objectives": [
     {
@@ -1597,10 +1597,10 @@
      "multi": true,
      "q": "Standing 84/54, potassium 3.0. What does she need today, even before the first tablet works? Select all that apply.",
      "sec": "manage",
-     "teach": "ORS: 1 packet/LITRE: 2 L in 4 h, then 200 ml after EACH stool. DRIP if she vomits/shock: saline + 20–40 mmol POTASSIUM/L, max 10 mmol/h; NEVER as a push. POTASSIUM tablets 40 mmol/day, bananas. EAT: rice, dal, egg, curd. LOPERAMIDE: 2 mg only without blood/fever, short. MILK less for 2 weeks. NO work for a few days.",
+     "teach": "ORS: 1 packet/LITRE: 75 ml/kg × 50 kg = 3.75 L in 4 h, then 200 ml after EACH stool. DRIP if she vomits/shock: saline + 20–40 mmol POTASSIUM/L, max 10 mmol/h; NEVER as a push. POTASSIUM tablets 40 mmol/day, bananas. EAT: rice, dal, egg, curd. LOPERAMIDE: 2 mg only without blood/fever, short. MILK less for 2 weeks. NO work for a few days.",
      "options": [
       {
-       "t": "Two litres of ORS in four hours, then a glass after every stool",
+       "t": "Nearly four litres of ORS in four hours, in small sips, then a glass after every stool",
        "ok": true,
        "why": "The salt pulls the water in. Water alone runs through.",
        "ref": "Cyclosporiasis chapter, manage (rehydration); WHO dehydration plan STANDARD"

@@ -563,7 +563,7 @@
      "tag": "Reading the fluid",
      "q": "Protein ratio 0.75, lymphocytes 92%, ADA 78, GeneXpert negative. What do you conclude?",
      "sec": "staging",
-     "teach": "INFLAMED if: protein ÷ blood > 0.5, or LDH ÷ blood > 0.6, or LDH > ⅔ of the upper limit. OTHERWISE: heart, liver, kidney. LYMPHOCYTES + ADA > 40 + fever + young/contact = TB (GeneXpert in fluid finds only 1 in 3–5). PUS / pH < 7.2 / sugar < 60 / germs = DRAIN TODAY. BLOODY, > 50, lump: TUMOUR cells × 2, pleura sample.",
+     "teach": "INFLAMED if: protein ÷ blood > 0.5, or LDH ÷ blood > 0.6, or LDH > ⅔ of the upper limit. OTHERWISE: heart, liver, kidney. LYMPHOCYTES + ADA > 40 + fever + young/contact = TB (GeneXpert in fluid finds only 1 in 3–5). PUS or germs in the Gram stain = DRAIN TODAY. With PNEUMONIA also: pH < 7.2 or sugar < 60 (plain TB fluid can be that low too: no drain for that alone). BLOODY, > 50, lump: TUMOUR cells × 2, pleura sample.",
      "options": [
       {
        "t": "TB of the pleura: ADA high, lymphocytes, a sister with TB; the negative GeneXpert doesn't rule it out",
@@ -599,7 +599,7 @@
      "tag": "Treatment",
      "q": "TB of the pleura, 50 kg. The remaining water? The tablets?",
      "sec": "manage",
-     "teach": "HRZE 2 months + HR 4: 38–54 kg: 3 tablets/day, VITAMIN B6, reported. WATER: dries up in 6–8 weeks; again only if she's short of breath. BLOWING exercises. CORTISONE: not routinely. HOUSEHOLD checked. FEVER can last 2–4 weeks. LIVER: yellow, vomiting: stop + come. X-RAY at 2 + 6 months: thick skin: often harmless.",
+     "teach": "HRZE 2 months + HR 4: 35–54 kg: 3 tablets/day, VITAMIN B6, reported. WATER: dries up in 6–8 weeks; again only if she's short of breath. BLOWING exercises. CORTISONE: not routinely. HOUSEHOLD checked. FEVER can last 2–4 weeks. LIVER: yellow, vomiting: stop + come. X-RAY at 2 + 6 months: thick skin: often harmless.",
      "options": [
       {
        "t": "Three combination tablets a day for two months, then four months with two medicines; breathing exercises, needle again only if she's short of breath",
@@ -666,7 +666,7 @@
      ]
     }
    ],
-   "debrief": "<ul><li><b>Listens to the cough.</b></li><li>Ultrasound immediately before the needle, and always above the upper edge of the rib.</li><li>At most 1 to 1.5 litres. Cough, pain or tightness: close the clamp at once.</li><li>Lymphocytes and high ADA: TB, even with a negative GeneXpert.</li><li>pH below 7.2 or pus: drain today. Never clamp a bubbling drain.</li></ul>"
+   "debrief": "<ul><li><b>Listens to the cough.</b></li><li>Ultrasound immediately before the needle, and always above the upper edge of the rib.</li><li>At most 1 to 1.5 litres. Cough, pain or tightness: close the clamp at once.</li><li>Lymphocytes and high ADA: TB, even with a negative GeneXpert.</li><li>Pus, or pneumonia with pH below 7.2: drain today. Never clamp a bubbling drain.</li></ul>"
   });
 
   add({
@@ -1181,7 +1181,7 @@
      "tag": "Operate?",
      "q": "The surgeon: 'With this liver I'd rather not touch him. A plaster on it, and wait.' What do you say?",
      "sec": "manage",
-     "teach": "BURST + only dressing: MORE THAN HALF die (infection). OPERATION: ~1 in 10–20. WITHIN 24–72 H after preparation (kidney, clotting, infection). CLOSE edge to edge; MESH only when clean + water under control. WATER kept away AFTERWARDS: tap/drain, water tablets when kidney's OK, SHUNT (TIPS). WHERE: hospital with intensive care + liver team: referral TODAY.",
+     "teach": "BURST + only dressing: MORE THAN HALF die (infection). OPERATION in an emergency: ~1 in 8 (1 in 5–16). WITHIN 24–72 H after preparation (kidney, clotting, infection). CLOSE edge to edge; MESH only when clean + water under control. WATER kept away AFTERWARDS: tap/drain, water tablets when kidney's OK, SHUNT (TIPS). WHERE: hospital with intensive care + liver team: referral TODAY.",
      "options": [
       {
        "t": "'Without an operation more than half die. Prepare today, send him to JDWNRH, close it within one to three days'",
@@ -1217,7 +1217,7 @@
      "tag": "Day three",
      "q": "After the operation, wound dry. He's confused, 37.9 °C, belly slightly painful. What do you check first?",
      "sec": "complications",
-     "teach": "CONFUSED with cirrhosis: LOOK FOR THE CAUSE: BELLY WATER infected (≥ 250 neutrophils), BLEEDING, constipation, sodium, potassium, morphine/sleeping tablet, kidney. + ALCOHOL withdrawal day 2–4 (trembles, sweats, sees things): THIAMINE, LORAZEPAM small. TAP + CEFTRIAXONE 2 g + ALBUMIN 1.5 g/kg day 1 = 96 g, 1 g/kg day 3. LACTULOSE 20–30 ml until 2–3 soft stools.",
+     "teach": "CONFUSED with cirrhosis: LOOK FOR THE CAUSE: BELLY WATER infected (≥ 250 neutrophils), BLEEDING, constipation, sodium, potassium, morphine/sleeping tablet, kidney. + ALCOHOL withdrawal day 2–4 (trembles, sweats, sees things): THIAMINE, LORAZEPAM small. TAP: ≥ 250 on day three of ceftriaxone = a germ it doesn't reach: PIPERACILLIN-TAZOBACTAM 4.5 g × 3 (or meropenem) + ALBUMIN 1.5 g/kg day 1 = 96 g, 1 g/kg day 3. LACTULOSE 20–30 ml until 2–3 soft stools.",
      "options": [
       {
        "t": "Tap the belly water and count the cells, lactulose, thiamine, look for bleeding and alcohol withdrawal",
@@ -1253,7 +1253,7 @@
      "tag": "So that it holds",
      "q": "Going home. What decides whether the seam still holds in three months?",
      "sec": "followup",
-     "teach": "WATER away = seam holds: salt < 5 g; SPIRONOLACTONE 100 mg + FUROSEMIDE 40 mg when kidney + sodium allow; weigh daily; TAP before it gets tight; TABLETS never run out. ARA zero: best medicine for the liver: baclofen, group. COUGH, constipation treated. PROTEIN, late snack. BELT. VARICES: camera; ultrasound every 6 months. TRANSPLANT talk.",
+     "teach": "WATER away = seam holds: salt < 5 g; SPIRONOLACTONE 100 mg + FUROSEMIDE 40 mg when kidney + sodium allow; weigh daily; TAP before it gets tight; TABLETS never run out. ARA zero: best medicine for the liver: group, family; BACLOFEN only with a clear head and a good kidney. COUGH, constipation treated. PROTEIN, late snack. BELT. VARICES: camera; ultrasound every 6 months. TRANSPLANT talk.",
      "options": [
       {
        "t": "Control the water: tablets for three months, weigh every day, tap early, no salt, not a drop of ara",

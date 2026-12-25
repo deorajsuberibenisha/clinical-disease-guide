@@ -126,12 +126,12 @@
        "sec": "invest"
       },
       {
-       "t": "3 blood cultures BEFORE any antibiotic",
+       "t": "3 blood cultures, although she's had injections",
        "tier": 1,
        "tat": 7200,
        "a": "<b>Empty after 5 days.</b>",
        "k": "key",
-       "why": "Fever + noise + crumbs: valve infection must be asked. It says no.",
+       "why": "Fever + noise + crumbs: valve infection must be asked. After penicillin injections empty bottles prove little; the clean valve speaks against it.",
        "sec": "invest"
       },
       {
@@ -744,7 +744,7 @@
      "items": [
       {
        "t": "SINCE when, growth; pain; beating, NOISE in the ear in time with the pulse; hoarse, swallowing, choking, tongue crooked, shoulder; HEADACHE, SWEATING, racing HEART in attacks (hormones); faint on pressure; ALTITUDE, years; lung/heart illness; FAMILY: lumps in the neck, high pressure, sudden death; other side?; TB, weight, fever; smoking",
-       "a": "<b>No attacks; ear doesn't hum; hoarse for four months; her mother and an aunt 'had the same, everybody up there knows it'.</b>",
+       "a": "<b>No attacks; ear doesn't hum; hoarse for four months; her father and his sister 'had the same, everybody up there knows it'.</b>",
        "k": "key",
        "min": 1,
        "why": "Altitude AND family: both can be true. The gene test decides, not the guess.",
@@ -930,10 +930,10 @@
      "tag": "In the valley",
      "q": "She asks: 'Should I move down?' And: 'Does everybody up there have to be examined?' What do you answer?",
      "sec": "patho",
-     "teach": "ALTITUDE > 2,500–3,000 m for decades: ~10 × more often; mostly WOMEN, one-sided, slow, benign. MOVING down: hardly shrinks what's there. HOME matters. FAMILY with the gene: from ~8–10 years: pressure + metanephrines yearly, MRI every 2–3 years; SDHD: ill only if from the FATHER! VILLAGE: health worker: 'Neck lump that beats: no needle, no massage: send in.'",
+     "teach": "ALTITUDE > 2,500–3,000 m for decades: ~10 × more often; mostly WOMEN, one-sided, slow, benign. MOVING down: hardly shrinks what's there. HOME matters. FAMILY with the gene: from ~8–10 years: pressure + metanephrines yearly, MRI every 2–3 years; SDHD: ill only if it came from the FATHER, as with her! HER children: 1 in 2 carries it, but hardly ever falls ill. VILLAGE: health worker: 'Neck lump that beats: no needle, no massage: send in.'",
      "options": [
       {
-       "t": "'You may stay at home. But your siblings and children should be tested, and the health worker should know: a lump that beats isn't pricked'",
+       "t": "'You may stay at home. But your brothers and sisters should be tested, and the health worker should know: a lump that beats isn't pricked'",
        "ok": true,
        "why": "Three weeks later the health worker sent a photo of a neck.",
        "ref": "Head and neck paraganglioma chapter, bt note (higher rates at high altitude), patho (chronic hypoxia), subtitle"
@@ -1361,7 +1361,7 @@
     "grace": 69,
     "every": 5,
     "drop": 3,
-    "why": "In the appendix, a dead-end tube, there sometimes sits a small slime factory. It fills the tube till it bursts, it hurts for a few days, somebody gives antibiotics, and everything's fine. Only the slime's outside now, and goes on working quietly. Four years later the belly's full. The best moment to stop this was a small paper nobody asked for: the report on an appendix."
+    "why": "In the appendix, a dead-end tube, there sometimes sits a small slime factory. It fills the tube till it bursts, it hurts for a few days, somebody gives antibiotics, and everything's fine. Only the slime's outside now, and goes on working quietly. Four years later the belly's full. The best moment to stop this was a date nobody kept: the check-up six weeks later."
    },
    "objectives": [
     {

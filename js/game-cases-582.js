@@ -302,7 +302,7 @@
      "tag": "The card",
      "q": "She's going home at 43 kg. What do you give her so that a sixth surgeon isn't washing in half a year?",
      "sec": "pearls",
-     "teach": "CARD: 'PSEUDO-obstruction, systemic sclerosis. BEFORE a knife: CT with contrast + phone …. NO opioids, NO hyoscine, NO prednisolone > 15 mg. Potassium!' KNIFE only for: hard belly, fever, lactate, narrow place. SCLERODERMA: PRESSURE weekly (> 150/90: CAPTOPRIL), LUNG + heart yearly, FINGERS warm, nifedipine. APOLOGY for years. PATIENT group.",
+     "teach": "CARD: 'PSEUDO-obstruction, systemic sclerosis. BEFORE a knife: CT with contrast + phone …. NO opioids, NO hyoscine, NO prednisolone > 15 mg. Potassium!' KNIFE only for: hard belly, fever, lactate, narrow place. SCLERODERMA: PRESSURE weekly (> 150/90: CAPTOPRIL), LUNG + heart yearly, FINGERS warm; NIFEDIPINE only if needed, low: it slows the gut too. APOLOGY for years. PATIENT group.",
      "options": [
       {
        "t": "A card with the name of the illness, 'CT before the knife', forbidden medicines, and your phone number",
@@ -454,7 +454,7 @@
        "tat": 40,
        "a": "<b>Pumping power 61%; chamber slightly big, wall normal; strands 2.1 : 1; relaxes excellently.</b>",
        "k": "key",
-       "why": "Over 2 'fulfils' the old measure. But up to 1 in 5 athletes do that.",
+       "why": "Over 2 'fulfils' the old measure. But up to 1 in 12 athletes do that, and nearly 1 in 5 have more strands than usual.",
        "sec": "invest"
       },
       {
@@ -504,7 +504,7 @@
        "ok": false,
        "harm": 80,
        "pit": "miss",
-       "why": "Then one in five in the team would have to go to hospital."
+       "why": "Then up to one in twelve in the team would have to go to hospital."
       },
       {
        "t": "The slow pulse: he needs a pacemaker",
@@ -599,7 +599,7 @@
      "tag": "The other one",
      "q": "The same week: woman, 34, same finding '2.4 : 1', breathless on the stairs, pumping power 32%. Brother died suddenly at 29. What's different?",
      "sec": "scenarios",
-     "teach": "HERE it's an ILLNESS: weak pump + family: treat HEART FAILURE: RAMIPRIL/sacubitril, BISOPROLOL, SPIRONOLACTONE, DAPAGLIFLOZIN; contraception talk (tablets harm the baby; pregnancy risky). CLOT? RHYTHM: 24 h. DEFIBRILLATOR if < 35% after 3 months. GENE + ALL first-degree relatives: ECG + ultrasound. IRON, thyroid, ara, birth (peripartum)?",
+     "teach": "HERE it's an ILLNESS: weak pump + family: treat HEART FAILURE: RAMIPRIL or sacubitril-valsartan (never both), BISOPROLOL, SPIRONOLACTONE, DAPAGLIFLOZIN; contraception talk (tablets harm the baby; pregnancy risky). CLOT? RHYTHM: 24 h. DEFIBRILLATOR if < 35% after 3 months. GENE + ALL first-degree relatives: ECG + ultrasound. IRON, thyroid, ara, birth (peripartum)?",
      "options": [
       {
        "t": "Here the heart's weak and a brother dead: treat heart failure, look for clots and rhythm, examine the family",
@@ -1585,10 +1585,10 @@
      "tag": "Haemoglobin 7.4",
      "q": "The third day: no fever, worm gone, she's eating. Now to the 7.4 in week 22. What do you do?",
      "sec": "complications",
-     "teach": "IRON lack from HOOKWORM + pregnancy + little meat + CLAY (binds iron). WEEK 13–34 + Hb 7–10: iron by mouth 100–120 mg/day + folic acid; badly tolerated/< 8/late: IRON INTO THE VEIN: need = 48 × (11 − 7.4) × 2.4 + 500 = ~915 mg → e.g. 1,000 mg in 1–2 goes. BLOOD: < 7 near birth/unwell/< 5–6. NOT with tea/clay. CHECK 4 weeks: +2.",
+     "teach": "IRON lack from HOOKWORM + pregnancy + little meat + CLAY (binds iron). WEEK 13–34 + Hb 7–10: iron by mouth 100–120 mg/day + folic acid; badly tolerated/< 8/late: IRON INTO THE VEIN: need = 48 × (11 − 7.4) × 2.4 + 500 = ~915 mg → IRON SUCROSE 200 mg × 5, at most 3 × a week, never more at once; begin when the infection is over. BLOOD: < 7 near birth/unwell/< 5–6. NOT with tea/clay. CHECK 4 weeks: +2.",
      "options": [
       {
-       "t": "Iron into the vein, about 1,000 mg in one or two goes, folic acid, and worm tablets, then check in four weeks",
+       "t": "Once the infection is over, iron sucrose into the vein, 200 mg five times, at most three a week; folic acid, worm tablets, check in four weeks",
        "ok": true,
        "why": "The birth's in four months. By then the store must be full.",
        "ref": "Soil-transmitted helminths chapter, subtitle (hookworm: major cause of anaemia in pregnancy; treat iron deficiency); iron dose STANDARD (Ganzoni; WHO/FOGSI)"

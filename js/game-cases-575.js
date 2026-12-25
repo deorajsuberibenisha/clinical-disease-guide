@@ -1218,7 +1218,7 @@
      "tag": "Treatment",
      "q": "TB of the kidney, bladder and womb. 47 kg. What does she get?",
      "sec": "manage",
-     "teach": "REPORT, TB programme. 2 MONTHS HRZE + 4 MONTHS HR: 38–54 kg: 3 COMBINATION tablets (75/150/400/275) daily on an empty stomach. PYRIDOXINE 10–25 mg. EYES (ethambutol). LIVER. PILL loses effect through rifampicin: another method. KIDNEY weak: ethambutol/pyrazinamide 3 × a week. HOUSEHOLD checked. CONGESTION: see next!",
+     "teach": "REPORT, TB programme. 2 MONTHS HRZE + 4 MONTHS HR: 35–54 kg: 3 COMBINATION tablets (75/150/400/275) daily on an empty stomach. PYRIDOXINE 10–25 mg. EYES (ethambutol). LIVER. PILL loses effect through rifampicin: another method. KIDNEY weak: ethambutol/pyrazinamide 3 × a week. HOUSEHOLD checked. CONGESTION: see next!",
      "options": [
       {
        "t": "Three combination tablets a day for two months, then isoniazid and rifampicin for four, with vitamin B6 and observed intake",

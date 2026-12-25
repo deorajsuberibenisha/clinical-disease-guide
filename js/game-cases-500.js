@@ -532,7 +532,7 @@
      "tag": "Treat",
      "q": "Skin TB is proven. What is the treatment, at 45 kg?",
      "sec": "manage",
-     "teach": "2 months HRZE + 4 months HR, daily, by weight (3 tablets of the fixed combination at 38–54 kg: STANDARD). Pyridoxine. No steroid. Improves after 4–6 weeks.",
+     "teach": "2 months HRZE + 4 months HR, daily, by weight (3 tablets of the fixed combination at 35–54 kg: Bhutan TB guideline 2024). Pyridoxine. No steroid. Improves after 4–6 weeks.",
      "options": [
       {
        "t": "The full TB treatment for six months, and stop the steroid cream",
