@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 543 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: the clue that everybody passed by.
+/* Clinical Quest cases, set 543 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -614,7 +614,7 @@
      "tag": "The next three",
      "q": "Which of these gets NO steroid?",
      "sec": "scenarios",
-     "teach": "A Boy, 6, wandering spots, cough, eos 22%, ASCARIS: Löffler: wait/albendazole 400 mg after the lung stage: no steroid. B Woman on NITROFURANTOIN: stop, sometimes steroid. C Asthma, weeks, 'butterfly upside down' at the edges: CHRONIC: prednisolone 0.5 mg/kg, months, relapses.",
+     "teach": "A Boy, 6, wandering spots, cough, eos 22%, ASCARIS: Löffler: wait/albendazole 400 mg after the lung stage: no steroid. B Man on NITROFURANTOIN: stop, sometimes steroid. C Asthma, weeks, 'butterfly upside down' at the edges: CHRONIC: prednisolone 0.5 mg/kg, months, relapses.",
      "options": [
       {
        "t": "The boy of six with a mild cough, wandering shadows and Ascaris",
@@ -1620,7 +1620,7 @@
      "multi": true,
      "q": "After four cycles his markers are normal. What now? Select all.",
      "sec": "manage",
-     "teach": "Markers + CT: monthly/quarterly year 1–2, 5+ years. REST lump > 1 cm: cut out (teratoma grows on). Other testicle: check himself monthly. Late: kidney, ears, lungs (bleomycin: tell the anaesthetist: low oxygen; diving no), heart, testosterone. Work, soul, wish for children.",
+     "teach": "Markers + CT: monthly/quarterly year 1–2, 5+ years. REST lump > 1 cm: cut out (teratoma grows on). Scarred right testicle (perhaps a burnt-out primary): urology, usually taken out after the chemo. The other: check himself monthly. Late: kidney, ears, lungs (bleomycin: tell the anaesthetist: low oxygen; diving no), heart, testosterone. Work, soul, wish for children.",
      "options": [
       {
        "t": "Remove what's left of the lump, if it can be reached: living tumour could still be sitting in it",

@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 544 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: look somewhere else first.
+/* Clinical Quest cases, set 544 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -294,7 +294,7 @@
      "multi": true,
      "q": "Whose right valve would you also look at particularly? Select all.",
      "sec": "populations",
-     "teach": "NEEDLES + fever + spots in the lung: right-sided ENDOCARDITIS (staph): cultures, cloxacillin/vancomycin; clean needles, help. PACEMAKER lead: leak new: lead through the valve. Before MITRAL operation: ring ≥ 40. Lung pressure. Epstein in the young. Carcinoid.",
+     "teach": "NEEDLES + fever + spots in the lung: right-sided ENDOCARDITIS (staph): cultures, cloxacillin/vancomycin; clean needles, help. PACEMAKER lead: leak new: lead through the valve. Before MITRAL operation: ring ≥ 40. Lung pressure. Ebstein anomaly in the young. Carcinoid.",
      "options": [
       {
        "t": "The young man who injects, with a fever and several spots in his lungs",

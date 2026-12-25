@@ -1,4 +1,4 @@
-/* Clinical Quest cases, set 542 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: danger on a quiet ward.
+/* Clinical Quest cases, set 542 (23 Dec 2026, session f75a768b): CONSULTANT band 6 — common Bhutan diseases: new.
    Every finding, threshold and dose is taken from the named chapter (js/pages/<chapter>.js); points not in it are labelled
    STANDARD (not in chapter). */
 (function () {
@@ -285,7 +285,7 @@
      "multi": true,
      "q": "What belongs to his next two weeks? Select all.",
      "sec": "populations",
-     "teach": "FOOD: protein 1.5 g/kg = 75 g/day, tube if < 60% eaten; refeeding check (thiamine, phosphate). COUGH: salbutamol, physio, pillow pressed on the belly, no smoke. Steroid: lowest dose, stress cover 50 mg hydrocortisone. Enoxaparin 40 mg. Sugar 140–180. Laxative. Binder. HELICOBACTER!",
+     "teach": "FOOD: protein 1.5 g/kg = 75 g/day, tube if < 60% eaten; refeeding check (thiamine, phosphate). COUGH: salbutamol, physio, pillow pressed on the belly, no smoke. Steroid: lowest dose, stress cover hydrocortisone 100 mg i.v. at the operation, then 50 mg every 6 h until he eats, then back to his usual dose. Enoxaparin 40 mg. Sugar 140–180. Laxative. Binder. HELICOBACTER!",
      "options": [
       {
        "t": "Feed him: about 75 g of protein a day, by tube if necessary",
