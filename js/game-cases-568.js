@@ -1300,12 +1300,12 @@
      "multi": true,
      "q": "Follow-ups and similar cases. Which decisions are right? Select all that apply.",
      "sec": "scenarios",
-     "teach": "PLATELETS, white cells or Hb FALL: MARROW: aplastic anaemia, lymphoma sometimes hide behind it. RELAPSE when going down: a step back + methotrexate. TINGLING in three fingers: squeezed nerve, improves along with it, splint at night. FINGERS white + hard + PRESSURE 190: scleroderma KIDNEY: CAPTOPRIL now, and NO high cortisone.",
+     "teach": "PLATELETS, white cells or Hb FALL: STOP METHOTREXATE first (it can do this), then MARROW: aplastic anaemia, lymphoma sometimes hide behind it. RELAPSE when going down: a step back + methotrexate. TINGLING in three fingers: squeezed nerve, improves along with it, splint at night. FINGERS white + hard + PRESSURE 190: scleroderma KIDNEY: CAPTOPRIL now, and NO high cortisone.",
      "options": [
       {
-       "t": "In him platelets fall to 60,000 in the third month: bone marrow examination",
+       "t": "In him platelets fall to 60,000 in the third month: stop methotrexate at once, then examine the bone marrow",
        "ok": true,
-       "why": "Sometimes a marrow illness hides behind the fasciitis.",
+       "why": "Methotrexate itself can do this. And sometimes a marrow illness hides behind the fasciitis.",
        "ref": "Eosinophilic fasciitis chapter, scenarios (cytopenias: marrow assessment)"
       },
       {
@@ -1330,7 +1330,7 @@
      ]
     }
    ],
-   "debrief": "<ul><li><b>Lifts the arm.</b></li><li>Hard forearms, soft fingers, no white fingers: not scleroderma. A furrow along the vein is the sign.</li><li>Take the sample deep, down to the muscle. The small punch says 'normal'.</li><li>Before cortisone, ivermectin: strongyloides kills under cortisone.</li><li>Methotrexate once a week. Stretch every day. Falling blood cells: marrow.</li></ul>"
+   "debrief": "<ul><li><b>Lifts the arm.</b></li><li>Hard forearms, soft fingers, no white fingers: not scleroderma. A furrow along the vein is the sign.</li><li>Take the sample deep, down to the muscle. The small punch says 'normal'.</li><li>Before cortisone, ivermectin: strongyloides kills under cortisone.</li><li>Methotrexate once a week. Stretch every day. Falling blood cells: stop methotrexate, then look at the marrow.</li></ul>"
   });
 
   add({

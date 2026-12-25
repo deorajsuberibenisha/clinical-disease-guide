@@ -860,7 +860,7 @@
      "multi": true,
      "q": "Light chains will take three days, calcium 12.8, urine 200 ml a day. What do you begin tonight? Select all that apply.",
      "sec": "manage",
-     "teach": "STOP: diclofenac, enalapril, water tablets, contrast, gentamicin. SALINE: 200 ml/h, goal 3 LITRES of urine a day; listen to the lungs, stop if nothing comes. DEXAMETHASONE 40 mg daily × 4 days on SUSPICION (over 75: 20 mg). CALCIUM: fluid, then DENOSUMAB or slow, reduced ZOLEDRONATE; calcitonin. POTASSIUM. DIALYSIS if needed.",
+     "teach": "STOP: diclofenac, enalapril, water tablets, contrast, gentamicin. SALINE: 200 ml/h, goal 3 LITRES of urine a day; listen to the lungs, stop if nothing comes. DEXAMETHASONE 40 mg daily × 4 days on SUSPICION (over 75: 20 mg). CALCIUM: fluid, calcitonin, then DENOSUMAB (watch for LOW calcium afterwards); NO ZOLEDRONATE under 30 ml/min (slow, reduced PAMIDRONATE only if there's no denosumab). PAIN: no MORPHINE. POTASSIUM. DIALYSIS if needed.",
      "options": [
       {
        "t": "Saline by drip with an hourly check of urine and lungs",
@@ -875,9 +875,9 @@
        "ref": "Cast nephropathy chapter, glance (dexamethasone at once), bt note, pearls (delay in steroids)"
       },
       {
-       "t": "Stop diclofenac for ever, paracetamol and small doses of morphine or fentanyl instead",
+       "t": "Stop diclofenac for ever, paracetamol and small, watched doses of fentanyl or buprenorphine instead, not morphine",
        "ok": true,
-       "why": "Diclofenac narrows the vessels exactly where the glue sits.",
+       "why": "Diclofenac narrows the vessels exactly where the glue sits. And morphine's waste piles up when the kidney's failing.",
        "ref": "Cast nephropathy chapter, pearls (NSAIDs for bone pain), subtitle"
       },
       {
@@ -1079,7 +1079,7 @@
        "a": "<b>All tablets taken, box counted; no liquorice, no injections; sister, 20, 'also has pressure'; two litres of urine at night; no attacks.</b>",
        "k": "key",
        "min": 1,
-       "why": "Three generations in the same way: half of the children each time. That's the signature of ONE gene.",
+       "why": "Two generations in the same way, brother and sister alike, none skipped. That's the signature of ONE gene.",
        "sec": "presentation"
       }
      ]
@@ -1559,7 +1559,7 @@
      "tag": "The fit",
      "q": "She has a second fit. The nurse draws up valproate, 'as always'. What do you say?",
      "sec": "drugs",
-     "teach": "VALPROATE: poison for these power stations: LIVER failure, more fits: FORBIDDEN. INSTEAD: LORAZEPAM/diazepam 10 mg, then LEVETIRACETAM 60 mg/kg = 44 × 60 = 2,640 mg over 10 min. ALSO AVOID: METFORMIN (acid!), long FASTING, propofol for days, LINEZOLID, GENTAMICIN (ear), Ringer's LACTATE. ANAESTHESIA: announce.",
+     "teach": "VALPROATE: poison for these power stations: LIVER failure, more fits: FORBIDDEN. INSTEAD: LORAZEPAM 4 mg OR DIAZEPAM 10 mg slowly i.v., then LEVETIRACETAM 60 mg/kg = 44 × 60 = 2,640 mg over 10 min. ALSO AVOID: METFORMIN (acid!), long FASTING, propofol for days, LINEZOLID, GENTAMICIN (ear), Ringer's LACTATE. ANAESTHESIA: announce.",
      "options": [
       {
        "t": "'Not valproate! Levetiracetam 2,600 mg into the vein, after diazepam 10 mg'",

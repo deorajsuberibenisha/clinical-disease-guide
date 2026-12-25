@@ -1647,7 +1647,7 @@
        "ref": "XLH chapter, subtitle (dental abscesses, dental care)"
       },
       {
-       "t": "X-ray of her own stiff, painful hips",
+       "t": "Examine and picture her own stiff, painful hips: MRI without contrast while she's pregnant; an X-ray only if there's no MRI and it can't wait",
        "ok": true,
        "why": "She may have cracks in the bone, and those can be treated.",
        "ref": "XLH chapter, scenarios (adult with pseudofractures), subtitle (adults)"
