@@ -380,7 +380,7 @@ FDB_M("gatifloxacin", {
   monitor: ["Response in 2–3 days [UNVERIFIED-KNOWLEDGE]."],
   local: F4_LOC,
   calc: [],
-  sources: [["FDA", "Zymaxid (gatifloxacin ophthalmic solution) — FDA label (DailyMed)", F4_DM("1160b16c-929a-4e85-9c0b-1d8c96a7678b")], F4_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Zymaxid (gatifloxacin ophthalmic solution) — FDA label (DailyMed)", F4_DM("1160b16c-929a-4e85-9c0b-1d8c96a7678b")], F4_BT],
   dose: { tagline: "Fluoroquinolone eye drop for bacterial conjunctivitis.",
     adult: [{ ind: "Bacterial conjunctivitis", text: "Day 1: every 2 h while awake (up to 8 times); days 2–7: 2–4 times daily." }],
     child: [{ ind: "1 year and older", text: "Same as adults." }] }

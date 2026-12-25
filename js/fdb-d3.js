@@ -18,7 +18,7 @@ FDB_M("diphenhydramine", {
   pk: ["Not established in primary source. [NEP]"],
   ind: { adult: ["Allergic reactions to blood or plasma; anaphylaxis as an adjunct to adrenaline; other allergic conditions when oral therapy is impractical [FDA].", "Motion sickness [FDA] [UNVERIFIED-KNOWLEDGE].", "Parkinsonism and drug-induced extrapyramidal reactions [FDA] [UNVERIFIED-KNOWLEDGE]."], paed: ["Same, except premature infants and neonates [FDA]."] },
   adult: [["IV or deep IM", "10–50 mg IV (rate generally not over 25 mg/min) or deep IM; 100 mg if required; maximum 400 mg/day [FDA]."]],
-  paed: { tiers: ["Children (not premature infants or neonates): 5 mg/kg/24 h or 150 mg/m²/24 h, divided into four doses, IV (not over 25 mg/min) or deep IM; maximum 300 mg/day [FDA].", "Neonates and premature infants: contraindicated [FDA]."], transition: "Adult dose.", calcNote: "50 mg/mL injection." },
+  paed: { tiers: ["Children (not premature infants or neonates): 5 mg/kg/24 h or 150 mg/m²/24 h, divided into four doses, IV (not over 25 mg/min) or deep IM; maximum 300 mg/day [FDA].", "Neonates and premature infants: contraindicated [FDA].", "1–2 mg/kg per dose every 6 h (usually 5 mg/kg/day); maximum 50 mg per dose and 300 mg/day (Harriet Lane)"], transition: "Adult dose.", calcNote: "50 mg/mL injection." },
   adj: { renal: "Not established in primary source. [NEP]", hepatic: "Not established in primary source. [NEP]", pregnancy: "Contraindicated in nursing mothers [FDA].", other: "Additive CNS depression with alcohol, hypnotics, sedatives; MAOIs prolong anticholinergic effects [FDA] [UNVERIFIED-KNOWLEDGE]. Elderly: dizziness, sedation, hypotension [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "CNS depression or stimulation (stimulation particularly likely in children); atropine-like signs — dry mouth, fixed dilated pupils, flushing, GI symptoms [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Supportive; vasopressors for hypotension; do not use stimulants [FDA] [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Neonates or premature infants [FDA].", "Nursing mothers [FDA].", "Use as a local anaesthetic (risk of local necrosis) [FDA].", "Hypersensitivity to diphenhydramine or similar antihistamines [FDA] [UNVERIFIED-KNOWLEDGE]."],
@@ -29,10 +29,10 @@ FDB_M("diphenhydramine", {
     { drug: "diphenhydramine", indication_id: "adult", label: "Adult IV/IM — 10–50 mg (100 mg if required; max 400 mg/day)", route: "IV/IM", population: D3_ADULT, basis: "fixed", dose: { value: 10, unit: "mg", per: "dose", value_max: 50 }, interval_h: null, divided_doses: 1, caps: { max_single: 100, max_daily: 400, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "inj", strength: 50, unit: "mg/mL" }], rounding: "0.1 mL", renal: [], flags: ["IV no faster than 25 mg/min", "Maximum 400 mg/day"], sources: ["FDA"] },
     { drug: "diphenhydramine", indication_id: "child", label: "Child IV/IM — 5 mg/kg/day in 4 doses (max 300 mg/day)", route: "IV/IM", population: { min_age_months: 1, max_age_months: 216, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 5, unit: "mg", per: "day" }, interval_h: 6, divided_doses: 4, caps: { max_daily: 300, unit: "mg" }, weight_basis: "actual", formulations: [{ form: "inj", strength: 50, unit: "mg/mL" }], rounding: "0.05 mL", renal: [], flags: ["Not in neonates or premature infants", "IV no faster than 25 mg/min"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Diphenhydramine hydrochloride injection USP — FDA label (DailyMed)", D3_DM("00f862aa-6917-45c7-b6aa-1bebb0a45e14")], D3_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Diphenhydramine hydrochloride injection USP — FDA label (DailyMed)", D3_DM("00f862aa-6917-45c7-b6aa-1bebb0a45e14")], D3_BT],
   dose: { tagline: "Sedating antihistamine injection — not in neonates or nursing mothers.",
     adult: [{ ind: "Allergic reactions (IV/IM)", text: "10–50 mg; 100 mg if needed; maximum 400 mg/day.", calc: ["adult"] }],
-    child: [{ ind: "Allergic reactions (IV/IM)", text: "5 mg/kg/day in 4 doses; maximum 300 mg/day.", calc: ["child"] }] }
+    child: [{ ind: "Allergic reactions (IV/IM)", text: "5 mg/kg/day in 4 doses; maximum 300 mg/day.", calc: ["child"] }, { ind: "Per-dose limit (Harriet Lane)", text: "1–2 mg/kg every 6 h; max 50 mg per dose, 300 mg/day (Harriet Lane)." }] }
 });
 
 /* ---------- DIPYRIDAMOLE (FDA injection ANDA074521, for thallium imaging) ---------- */
@@ -500,7 +500,7 @@ FDB_M("dronabinol", {
   pk: ["90–95% absorbed but extensive first-pass metabolism [FDA]."],
   ind: { adult: ["Anorexia with weight loss in AIDS [FDA].", "Chemotherapy-induced nausea and vomiting after failure of conventional antiemetics [FDA]."], paed: ["Not established [FDA]."] },
   adult: [["AIDS anorexia", "Start 2.5 mg twice daily, 1 hour before lunch and dinner; titrate to effect (2.5–20 mg/day used in studies) [FDA]."], ["Chemotherapy nausea", "5 mg/m² 1–3 hours before chemotherapy, then every 2–4 hours after, for 4–6 doses per day; first dose on an empty stomach. Titrate in 2.5 mg/m² steps to a maximum of 15 mg/m² per dose [FDA]."]],
-  paed: { tiers: ["Not established — children may be more sensitive [FDA]."], transition: "Adult dose.", calcNote: "Adult only." },
+  paed: { tiers: ["Chemotherapy vomiting: 5 mg/m² 1–3 h before chemotherapy, then every 2–4 h (up to 4–6 doses a day); may increase by 2.5 mg/m² steps to 15 mg/m² (Harriet Lane)"], transition: "Adult dose.", calcNote: "Adult only." },
   adj: { renal: "Not established in primary source. [NEP]", hepatic: "Not established in primary source. [NEP]", pregnancy: "Not established in primary source. [NEP]", other: "Psychiatric effects, seizures, cardiovascular effects; controlled substance; additive CNS depression [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Drowsiness, euphoria, heightened sensory awareness, altered time perception, red eyes, dry mouth, tachycardia [FDA].", animal: "LD50 oral rat 730–1,270 mg/kg [PubChem].", manage: "Supportive; quiet environment, reassurance [FDA] [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity to dronabinol or sesame oil [FDA]."],
@@ -511,10 +511,10 @@ FDB_M("dronabinol", {
     { drug: "dronabinol", indication_id: "aids", label: "AIDS anorexia — 2.5 mg twice daily before lunch and dinner", route: "PO", population: D3_ADULT, basis: "fixed", dose: { value: 2.5, unit: "mg", per: "dose" }, interval_h: 12, divided_doses: 2, caps: {}, weight_basis: "NEP", formulations: [{ form: "cap", strength: 2.5, unit: "mg/cap" }], rounding: "Whole capsules", renal: [], flags: ["1 hour before lunch and dinner"], sources: ["FDA"] },
     { drug: "dronabinol", indication_id: "cinv", label: "Chemotherapy nausea — 5 mg/m² per dose (4–6 doses/day)", route: "PO", population: D3_ADULT, basis: "mg_per_m2", dose: { value: 5, unit: "mg", per: "dose" }, interval_h: null, divided_doses: 1, caps: {}, weight_basis: "actual", formulations: [], rounding: "Nearest available capsule strength (2.5, 5, 10 mg)", renal: [], flags: ["1–3 h before chemotherapy, then every 2–4 h, 4–6 doses/day", "Maximum 15 mg/m² per dose"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Dronabinol capsules — FDA label (DailyMed)", D3_DM("fd8c5d57-0173-4f62-8ff0-d8147986a976")], ["PubChem", "Dronabinol — PubChem CID 16078 (toxicity)", "https://pubchem.ncbi.nlm.nih.gov/compound/16078"], D3_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Dronabinol capsules — FDA label (DailyMed)", D3_DM("fd8c5d57-0173-4f62-8ff0-d8147986a976")], ["PubChem", "Dronabinol — PubChem CID 16078 (toxicity)", "https://pubchem.ncbi.nlm.nih.gov/compound/16078"], D3_BT],
   dose: { tagline: "THC capsule for AIDS anorexia and refractory chemotherapy nausea.",
     adult: [{ ind: "AIDS anorexia", text: "2.5 mg twice daily before lunch and dinner.", calc: ["aids"] }, { ind: "Chemotherapy nausea", text: "5 mg/m² before chemotherapy, then every 2–4 h (4–6 doses/day); maximum 15 mg/m² per dose.", calc: ["cinv"] }],
-    child: [{ ind: "Children", text: "Not established." }] }
+    child: [{ ind: "Chemotherapy vomiting", text: "5 mg/m² before chemo, then every 2–4 h (max 4–6 doses/day); up to 15 mg/m² (Harriet Lane)." }] }
 });
 
 /* ---------- DRONEDARONE (FDA MULTAQ NDA022425) ---------- */

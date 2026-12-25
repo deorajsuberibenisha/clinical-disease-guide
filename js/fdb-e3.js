@@ -142,19 +142,19 @@ FDB_M("ergocalciferol", {
   pk: ["Fat-soluble; stored — toxicity can be prolonged [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Hypoparathyroidism [FDA].", "Refractory (vitamin D-resistant) rickets [FDA].", "Familial hypophosphataemia [FDA] [UNVERIFIED-KNOWLEDGE]."], paed: ["Vitamin D-resistant rickets [FDA]."] },
   adult: [["Vitamin D-resistant rickets", "12,000–500,000 IU daily, individualised under close supervision [FDA]."], ["Hypoparathyroidism", "50,000–200,000 IU daily with calcium lactate 4 g six times a day [FDA]."], ["Warning", "The range between therapeutic and toxic doses is narrow [FDA]."]],
-  paed: { tiers: ["Vitamin D-resistant rickets: individualised as adults (12,000–500,000 IU daily) [FDA]."], transition: "—", calcNote: "High-dose capsule — no calculator; nutritional vitamin D doses are different." },
+  paed: { tiers: ["Vitamin D-resistant rickets: individualised as adults (12,000–500,000 IU daily) [FDA].", "Prevention: infants 400 IU/day; 1 year and over 400–600 IU/day (Harriet Lane)"], transition: "—", calcNote: "High-dose capsule — no calculator; nutritional vitamin D doses are different." },
   adj: { renal: E3_NEP, hepatic: E3_NEP, pregnancy: E3_NEP, other: "Check calcium and phosphate every 2 weeks or more often; bone X-rays monthly until stable [FDA]." },
   tox: { human: "Hypervitaminosis D: hypercalcaemia, weakness, nausea, polyuria, renal damage, metastatic calcification [FDA] [UNVERIFIED-KNOWLEDGE].", animal: E3_LD, manage: "Stop vitamin D; low-calcium diet, fluids; corticosteroids or other hypercalcaemia treatment [FDA] [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypercalcaemia [FDA].", "Malabsorption syndrome [FDA].", "Abnormal sensitivity to the toxic effects of vitamin D [FDA].", "Hypervitaminosis D [FDA]."],
   ae: { common: ["Generally related to hypercalcaemia [FDA] [UNVERIFIED-KNOWLEDGE]."], serious: ["Hypercalcaemia and nephrocalcinosis [FDA] [UNVERIFIED-KNOWLEDGE]"] },
   monitor: ["Serum calcium and phosphorus every 2 weeks or more often; monthly bone X-rays until stable [FDA]."],
   local: E3_LOC, calc: [],
-  sources: [["FDA", "Ergocalciferol capsules USP — FDA label (DailyMed)", E3_DM("4ae38744-020d-4c37-a6f1-88f55c2f1047")], E3_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Ergocalciferol capsules USP — FDA label (DailyMed)", E3_DM("4ae38744-020d-4c37-a6f1-88f55c2f1047")], E3_BT],
   dose: { tagline: "High-dose vitamin D2 for hypoparathyroidism and resistant rickets — narrow margin.",
     cautionTitle: "Narrow therapeutic range",
     caution: "THE RANGE BETWEEN THERAPEUTIC AND TOXIC DOSES IS NARROW. DOSAGE MUST BE INDIVIDUALIZED UNDER CLOSE MEDICAL SUPERVISION [FDA].",
     adult: [{ ind: "Hypoparathyroidism", text: "50,000–200,000 IU daily with calcium." }, { ind: "Resistant rickets", text: "12,000–500,000 IU daily (specialist)." }],
-    child: [{ ind: "Resistant rickets", text: "Individualised (specialist)." }] }
+    child: [{ ind: "Resistant rickets", text: "Individualised (specialist)." }, { ind: "Prevention", text: "Infants 400 IU/day; 1 year+ 400–600 IU/day (Harriet Lane)." }] }
 });
 
 /* ---------- ERIBULIN (FDA HALAVEN NDA201532) ---------- */
@@ -277,7 +277,7 @@ FDB_M("escitalopram", {
   calc: [
     { drug: "escitalopram", indication_id: "std", label: "MDD / GAD — 10 mg once daily", route: "PO", population: { min_age_months: 144, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 10, unit: "mg", per: "dose" }, interval_h: 24, divided_doses: 1, caps: { max_single: 20, max_daily: 20, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "tab", strength: 10, unit: "mg/tab" }], rounding: "Whole tablets", renal: [], flags: ["Maximum 20 mg/day", "Elderly or hepatic impairment: 10 mg"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Escitalopram tablets — FDA label (DailyMed)", E3_DM("253e8d6c-0c6a-4fa4-83fc-5cfbf4b08c0a")], E3_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Escitalopram tablets — FDA label (DailyMed)", E3_DM("253e8d6c-0c6a-4fa4-83fc-5cfbf4b08c0a")], E3_BT],
   dose: { tagline: "Well-tolerated SSRI for depression and anxiety — 10 mg once daily.",
     boxedTitle: "Suicidal thoughts and behaviors", boxed: "Antidepressants increased the risk of suicidal thoughts and behaviors in pediatric and young adult patients in short-term studies. Closely monitor all antidepressant-treated patients for clinical worsening, and for emergence of suicidal thoughts and behaviors. Escitalopram tablets are not approved for use in pediatric patients less than 12 years of age [FDA].",
     adult: [{ ind: "Depression / anxiety", text: "10 mg once daily; maximum 20 mg.", calc: ["std"] }],
@@ -370,7 +370,7 @@ FDB_M("esomeprazole", {
   pk: ["Severe hepatic impairment: exposure markedly increased [FDA].", "Less than 1% excreted unchanged in urine — no renal adjustment [FDA]."],
   ind: { adult: ["Healing and maintenance of erosive oesophagitis; symptomatic GERD [FDA].", "H. pylori eradication (with amoxicillin and clarithromycin) [FDA] [UNVERIFIED-KNOWLEDGE].", "Reduce NSAID gastric ulcer risk; Zollinger-Ellison [FDA] [UNVERIFIED-KNOWLEDGE]."], paed: ["From 1 month (weight-based) [FDA]."] },
   adult: [["Erosive oesophagitis healing", "20 or 40 mg once daily for 4–8 weeks (some need another 4–8 weeks) [FDA]."], ["Maintenance of healed EE", "20 mg once daily [FDA]."], ["Symptomatic GERD", "20 mg once daily for 4 weeks [FDA]."], ["Severe hepatic impairment", "Maximum 20 mg once daily [FDA]."]],
-  paed: { tiers: ["12–17 years: EE 20 or 40 mg once daily for 4–8 weeks [FDA].", "1 month–11 years: weight-based per label [FDA]."], transition: "Adult dose.", calcNote: "Capsules; suspension for younger children." },
+  paed: { tiers: ["12–17 years: EE 20 or 40 mg once daily for 4–8 weeks [FDA].", "1 month–11 years: weight-based per label [FDA].", "Reflux: 1 month to under 1 year 3–5 kg 2.5 mg, over 5–7.5 kg 5 mg, over 7.5 kg 10 mg once daily (up to 6 weeks); 1–11 years under 20 kg 10 mg, 20 kg and over 10–20 mg once daily (Harriet Lane)"], transition: "Adult dose.", calcNote: "Capsules; suspension for younger children." },
   adj: { renal: "No adjustment [FDA].", hepatic: "Child-Pugh C: maximum 20 mg/day [FDA].", pregnancy: E3_NEP, other: "Reduces clopidogrel activation; long-term PPI risks [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: E3_NEP, animal: E3_LD, manage: "Supportive [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Hypersensitivity to substituted benzimidazoles or any component (anaphylaxis, angioedema, bronchospasm, interstitial nephritis, urticaria) [FDA].", "Rilpivirine-containing products [FDA] [UNVERIFIED-KNOWLEDGE]."],
@@ -380,10 +380,10 @@ FDB_M("esomeprazole", {
   calc: [
     { drug: "esomeprazole", indication_id: "ee", label: "Erosive oesophagitis — 20–40 mg once daily", route: "PO", population: { min_age_months: 144, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 20, unit: "mg", per: "dose", value_max: 40 }, interval_h: 24, divided_doses: 1, caps: { max_single: 40, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "cap", strength: 20, unit: "mg/cap" }], rounding: "Whole capsules", renal: [], flags: ["4–8 weeks", "Severe hepatic impairment: maximum 20 mg"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Nexium (esomeprazole magnesium) — FDA label (DailyMed)", E3_DM("f4853677-1622-4037-688b-fdf533a11d96")], E3_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Nexium (esomeprazole magnesium) — FDA label (DailyMed)", E3_DM("f4853677-1622-4037-688b-fdf533a11d96")], E3_BT],
   dose: { tagline: "PPI for reflux oesophagitis — 20 mg maximum in severe liver disease.",
     adult: [{ ind: "Erosive oesophagitis", text: "20–40 mg once daily for 4–8 weeks, then 20 mg.", calc: ["ee"] }, { ind: "Symptomatic GERD", text: "20 mg once daily for 4 weeks." }],
-    child: [{ ind: "12–17 years", text: "20–40 mg once daily.", calc: ["ee"] }] }
+    child: [{ ind: "12–17 years", text: "20–40 mg once daily.", calc: ["ee"] }, { ind: "Reflux, 1 month–11 years (Harriet Lane)", text: "Infant 2.5–10 mg by weight; 1–11 years 10 mg (20 kg+ 10–20 mg) once daily (Harriet Lane)." }] }
 });
 
 /* ---------- ESTAZOLAM (FDA tablets ANDA074818) ---------- */
@@ -509,7 +509,7 @@ FDB_M("etanercept", {
   calc: [
     { drug: "etanercept", indication_id: "paed", label: "pJIA / paediatric psoriasis — 0.8 mg/kg once weekly (max 50 mg)", route: "SC", population: { min_age_months: 24, max_age_months: 216, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 0.8, unit: "mg", per: "dose" }, interval_h: null, divided_doses: 1, caps: { max_single: 50, unit: "mg" }, weight_basis: "actual", formulations: [], rounding: "Multidose vial for small doses", renal: [], flags: ["Once weekly", "Maximum 50 mg per week"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Enbrel (etanercept) — FDA label (DailyMed)", E3_DM("a002b40c-097d-47a5-957f-7a7b1807af7f")], E3_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Enbrel (etanercept) — FDA label (DailyMed)", E3_DM("a002b40c-097d-47a5-957f-7a7b1807af7f")], E3_BT],
   dose: { tagline: "Weekly TNF blocker for inflammatory arthritis and psoriasis — screen for TB.",
     boxedTitle: "Serious infections and malignancies", boxed: "SERIOUS INFECTIONS: Increased risk of serious infections leading to hospitalization or death, including tuberculosis (TB), bacterial sepsis, invasive fungal infections (such as histoplasmosis), and infections due to other opportunistic pathogens. Enbrel should be discontinued if a patient develops a serious infection or sepsis during treatment. Perform test for latent TB; if positive, start treatment for TB prior to starting Enbrel. Monitor all patients for active TB during treatment, even if initial latent TB test is negative. MALIGNANCIES: Lymphoma and other malignancies, some fatal, have been reported in children and adolescent patients treated with TNF-blockers, including Enbrel [FDA].",
     adult: [{ ind: "RA, PsA, AS", text: "50 mg SC once weekly." }, { ind: "Plaque psoriasis", text: "50 mg twice weekly × 3 months, then weekly." }],

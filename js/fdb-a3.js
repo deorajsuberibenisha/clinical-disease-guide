@@ -124,7 +124,7 @@ FDB_M("aminocaproic-acid", {
   pk: ["Terminal half-life about 2 h [FDA]."],
   ind: { adult: ["Bleeding where fibrinolysis contributes (after cardiac surgery or portacaval shunt, aplastic anaemia, abruptio placentae, cirrhosis, some cancers, urinary fibrinolysis) [FDA]."], paed: ["Not established in primary source. [NEP]"] },
   adult: [["Acute fibrinolytic bleeding", "5 g in the first hour (oral or IV), then 1 g per hour (oral tablets) or 1.25 g per hour (oral solution) for about 8 hours or until bleeding is controlled [FDA]."]],
-  paed: { tiers: ["Not established. [NEP]"], transition: "Not applicable.", calcNote: "Fixed loading then hourly dose." },
+  paed: { tiers: ["Bleeding (IV or oral): loading 100–200 mg/kg, then 50–100 mg/kg every 4–6 h; maximum 24–30 g/day (Harriet Lane)"], transition: "Not applicable.", calcNote: "Fixed loading then hourly dose." },
   adj: { renal: "Upper urinary tract bleeding: risk of intrarenal obstruction — avoid unless benefit outweighs risk [FDA].", other: "Exclude DIC before use (platelets usually low in DIC, normal in primary fibrinolysis) [FDA]." },
   tox: { human: "IV overdose: from no effect to hypotension and fatal acute kidney failure; seizures after an 8 g bolus in one patient [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Supportive care. [NEP]" },
   contra: ["Active intravascular clotting (DIC) [FDA]."],
@@ -132,10 +132,10 @@ FDB_M("aminocaproic-acid", {
   monitor: ["CK in patients on long-term treatment [FDA]."],
   local: { neml: "Not on the Bhutan NEML 2025; tranexamic acid (tablets and injection) is the listed antifibrinolytic [BT-NEML].", strengths: "Not available through the Bhutan formulary.", stg: "Not in Bhutan STG 2024 [BT-STG]." },
   calc: [],
-  sources: [["FDA", "Aminocaproic acid tablets and oral solution — Hikma, label effective 2024-01-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b8f0ddb-00fd-4c22-afae-afe636f95f3a"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Aminocaproic acid tablets and oral solution — Hikma, label effective 2024-01-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b8f0ddb-00fd-4c22-afae-afe636f95f3a"]],
   dose: { tagline: "Antifibrinolytic for bleeding driven by excess clot breakdown; tranexamic acid is the Bhutan alternative.",
     adult: [{ ind: "Acute fibrinolytic bleeding", text: "5 g in the first hour, then 1 g every hour (1.25 g with oral solution) for about 8 hours or until controlled. Exclude DIC first.", bt: "Bhutan NEML lists tranexamic acid instead." }],
-    child: [{ ind: "Children", text: "Not established." }] }
+    child: [{ ind: "Bleeding", text: "Load 100–200 mg/kg, then 50–100 mg/kg every 4–6 h; max 24–30 g/day (Harriet Lane)." }] }
 });
 
 FDB_M("aminophylline", {

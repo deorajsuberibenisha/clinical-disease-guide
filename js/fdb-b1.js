@@ -728,7 +728,7 @@ FDB_M("benzoyl-peroxide", {
   monitor: ["Skin irritation [FDA]."],
   local: { neml: "Not on the Bhutan NEML 2025 [BT-NEML].", strengths: "2.5% or 5% gel.", stg: "Bhutan STG 2024: for mild acne, clindamycin gel and 2.5% or 5% benzoyl peroxide gel alone or together [BT-STG]." },
   calc: [],
-  sources: [["FDA", "Benzoyl peroxide 5% acne lotion — Drug Facts under FDA OTC monograph M006 (acne drug products), label effective 2026-10-19", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=039ac054-3eb2-5beb-e063-6394a90a561a"], ["FDA", "Clindamycin phosphate 1.2% and benzoyl peroxide 2.5% gel — Sun Pharma (ANDA206575), label effective 2025-07-03", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a98fc1e-be75-4c22-a7a7-2e4f033b3701"], ["BT-STG", "Standard Treatment Guidelines 2024 — Ministry of Health, Bhutan", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Benzoyl peroxide 5% acne lotion — Drug Facts under FDA OTC monograph M006 (acne drug products), label effective 2026-10-19", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=039ac054-3eb2-5beb-e063-6394a90a561a"], ["FDA", "Clindamycin phosphate 1.2% and benzoyl peroxide 2.5% gel — Sun Pharma (ANDA206575), label effective 2025-07-03", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a98fc1e-be75-4c22-a7a7-2e4f033b3701"], ["BT-STG", "Standard Treatment Guidelines 2024 — Ministry of Health, Bhutan", ""]],
   dose: { tagline: "First-line topical for mild acne, alone or with clindamycin.",
     adult: [
       { ind: "Mild acne (2.5–10% leave-on)", text: "Thin layer over the whole affected area once daily, building up to two or three times daily. Cut back if very dry or peeling. Use sunscreen." },
@@ -865,7 +865,7 @@ FDB_M("betamethasone", {
   monitor: ["Area and duration of topical use, especially in children [NEP].", "Glucose, BP and mood with systemic use [NEP]."],
   local: { neml: "Betamethasone dipropionate 0.05% is on the Bhutan NEML 2025 (supplied to regional referral hospitals) [BT-NEML].", strengths: "0.05% topical.", stg: "Not mentioned in Bhutan STG 2024 [BT-STG]." },
   calc: [],
-  sources: [["FDA", "Betamethasone dipropionate ointment 0.05% — Fougera (NDA019141), label effective 2026-07-29", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0173ed23-9f7c-466e-9eba-f6859d05f987"], ["FDA", "CELESTONE SOLUSPAN (betamethasone sodium phosphate and acetate) injectable suspension — label effective 2026-04-24", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=95a19c2f-c329-4ce1-a0a7-174814aac3ad"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Betamethasone dipropionate ointment 0.05% — Fougera (NDA019141), label effective 2026-07-29", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0173ed23-9f7c-466e-9eba-f6859d05f987"], ["FDA", "CELESTONE SOLUSPAN (betamethasone sodium phosphate and acetate) injectable suspension — label effective 2026-04-24", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=95a19c2f-c329-4ce1-a0a7-174814aac3ad"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""]],
   dose: { tagline: "Potent topical steroid for dermatoses; also a long-acting injectable steroid.",
     adult: [
       { ind: "Skin (dipropionate 0.05%)", text: "Thin film once daily, twice if needed. No occlusive dressings." },
@@ -1320,7 +1320,7 @@ FDB_M("bosentan", {
   pk: ["Half-life about 5 h [FDA].", "CYP2C9/CYP3A substrate and inducer; lowers hormonal contraceptive effect [FDA]."],
   ind: { adult: ["PAH (WHO group 1), to improve exercise ability and reduce clinical worsening [FDA]."], paed: ["Idiopathic or congenital PAH, 3 years and over [FDA]."] },
   adult: [["PAH, over 12 years and over 40 kg", "62.5 mg twice daily for 4 weeks, then 125 mg twice daily [FDA]."], ["Over 12 years, under 40 kg", "62.5 mg twice daily [FDA]."], ["Liver enzymes over 3 × ULN", "Reduce the dose or interrupt per label; stop if with symptoms or bilirubin ≥2 × ULN [FDA]."]],
-  paed: { tiers: ["12 years and under, twice daily: 4–8 kg 16 mg; >8–16 kg 32 mg; >16–24 kg 48 mg; >24–40 kg 64 mg [FDA]."], transition: "Adult dosing over 12 years [FDA].", calcNote: "Weight bands (dispersible 32 mg tablets)." },
+  paed: { tiers: ["12 years and under, twice daily: 4–8 kg 16 mg; >8–16 kg 32 mg; >16–24 kg 48 mg; >24–40 kg 64 mg [FDA].", "PAH by weight (AHA/ATS 2015): under 10 kg start 1 mg/kg twice daily, then 2 mg/kg twice daily; 10–20 kg 15.6 then 31.25 mg twice daily; over 20–40 kg 31.25 then 62.5 mg twice daily (Harriet Lane)"], transition: "Adult dosing over 12 years [FDA].", calcNote: "Weight bands (dispersible 32 mg tablets)." },
   adj: { renal: "Not established in primary source. [NEP]", hepatic: "Monthly aminotransferases; modify per label [FDA].", preg: "Contraindicated — exclude pregnancy; contraception before, during and 1 month after [FDA].", other: "Doses above 125 mg twice daily gave no extra benefit and more liver toxicity [FDA]." },
   tox: { human: "Up to 2,400 mg single dose or 2,000 mg/day for 2 months without major consequences; headache [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Supportive; monitor BP [NEP]." },
   contra: ["Pregnancy [FDA].", "With ciclosporin A [FDA].", "With glibenclamide (glyburide) [FDA].", "Hypersensitivity [FDA]."],
@@ -1333,7 +1333,7 @@ FDB_M("bosentan", {
       bands: [{ min_weight_kg: 4, max_weight_kg: 8.0001, text: "16 mg twice daily (½ × 32 mg dispersible)", daily: 32 }, { min_weight_kg: 8.0001, max_weight_kg: 16.0001, text: "32 mg twice daily", daily: 64 }, { min_weight_kg: 16.0001, max_weight_kg: 24.0001, text: "48 mg twice daily (1½ × 32 mg)", daily: 96 }, { min_weight_kg: 24.0001, max_weight_kg: 40.0001, text: "64 mg twice daily (2 × 32 mg)", daily: 128 }],
       caps: { max_single: 64, max_daily: 128, unit: "mg" }, weight_basis: "actual", formulations: [], rounding: "Dispersible tablet halves", renal: [], flags: [], sources: ["FDA"] }
   ],
-  sources: [["FDA", "TRACLEER (bosentan) tablets and tablets for oral suspension — Actelion, label effective 2025-11-17", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=749e42fb-2fe0-45dd-9268-b43bb3f4081c"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "TRACLEER (bosentan) tablets and tablets for oral suspension — Actelion, label effective 2025-11-17", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=749e42fb-2fe0-45dd-9268-b43bb3f4081c"]],
   dose: { tagline: "Oral endothelin blocker for pulmonary arterial hypertension; monthly liver tests.",
     boxedTitle: "Hepatotoxicity and embryo-fetal toxicity",
     boxed: "TRACLEER is available only through a restricted distribution program called the Bosentan Risk Evaluation and Mitigation Strategy (REMS) because of the risk of hepatotoxicity: Elevations of liver aminotransferases (ALT, AST) and liver failure have been reported with TRACLEER. Measure liver aminotransferases prior to initiation of treatment and then monthly. Discontinue TRACLEER if aminotransferase elevations are accompanied by signs or symptoms of liver dysfunction or injury or increases in bilirubin ≥2×ULN. Based on animal data, TRACLEER may cause fetal harm if used during pregnancy. Females of reproductive potential: Exclude pregnancy before initiating treatment. Use effective contraception prior to initiation of treatment, during treatment and for one month after stopping TRACLEER. When pregnancy is detected, discontinue TRACLEER as soon as possible.",
@@ -1341,7 +1341,7 @@ FDB_M("bosentan", {
       { ind: "PAH — over 12 years and over 40 kg", text: "62.5 mg twice daily for 4 weeks, then 125 mg twice daily.", calc: ["adult"] },
       { ind: "Over 12 years, 40 kg or under", text: "62.5 mg twice daily." }
     ],
-    child: [{ ind: "PAH, 3–12 years (dispersible tablets)", text: "Twice daily: 4–8 kg 16 mg; >8–16 kg 32 mg; >16–24 kg 48 mg; >24–40 kg 64 mg.", calc: ["child"] }] }
+    child: [{ ind: "PAH, 3–12 years (dispersible tablets)", text: "Twice daily: 4–8 kg 16 mg; >8–16 kg 32 mg; >16–24 kg 48 mg; >24–40 kg 64 mg.", calc: ["child"] }, { ind: "PAH by weight (Harriet Lane)", text: "Under 10 kg 1 → 2 mg/kg; 10–20 kg 15.6 → 31.25 mg; 20–40 kg 31.25 → 62.5 mg — twice daily (Harriet Lane)." }] }
 });
 
 /* ---------- BOSUTINIB (FDA BOSULIF, Pfizer, NDA203341, eff. 2026-05-28) ---------- */

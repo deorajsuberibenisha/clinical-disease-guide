@@ -286,7 +286,7 @@ FDB_M("clonidine", {
   pk: ["Elimination half-life 12–16 h; up to 41 h in severe kidney impairment [FDA].", "Minimal removal by haemodialysis — no supplement needed [FDA]."],
   ind: { adult: ["Hypertension, alone or with other drugs [FDA]."], paed: ["Not established for hypertension in primary source [NEP]."] },
   adult: [["Oral", "Start 0.1 mg twice daily (morning and bedtime); increase by 0.1 mg/day weekly; usual 0.2–0.6 mg/day in divided doses; maximum effective 2.4 mg/day (rarely used) [FDA]."], ["Patch", "Start 0.1 mg/day patch once every 7 days on hairless upper arm or chest; increase after 1–2 weeks if needed; rotate sites [FDA]."]],
-  paed: { tiers: ["Not established in primary source. [NEP]"], transition: "Adults [FDA].", calcNote: "Fixed dose." },
+  paed: { tiers: ["Hypertension: 2–5 micrograms/kg every 6–8 h, increasing every 5–7 days to at most 10 micrograms/kg every 6–8 h; maximum 0.8 mg/day (Harriet Lane)", "ADHD, 6 years and over: start 0.05 mg at bedtime, increase by 0.05 mg/day every 3–7 days (Harriet Lane)"], transition: "Adults [FDA].", calcNote: "Fixed dose." },
   adj: { renal: "Lower starting dose; monitor carefully [FDA].", hepatic: "Not established in primary source. [NEP]", preg: "Not established in primary source. [NEP]", other: "Never stop abruptly — taper over 2–4 days to avoid rebound hypertension [NEP]. Elderly: lower initial dose [FDA]. Remove patch before MRI/cardioversion [NEP]." },
   tox: { human: "Early hypertension then hypotension, bradycardia, respiratory depression, hypothermia, miosis, drowsiness; as little as 0.1 mg toxic in children [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Supportive; remove patch; atropine for bradycardia; naloxone may help [NEP]." },
   contra: ["Hypersensitivity to clonidine or patch components [FDA]."],
@@ -294,13 +294,13 @@ FDB_M("clonidine", {
   monitor: ["BP and heart rate [NEP]."],
   local: { neml: "Not on the Bhutan NEML 2025 [BT-NEML].", strengths: "Not supplied in Bhutan.", stg: "Not mentioned in Bhutan STG 2024 [BT-STG]." },
   calc: [{ drug: "clonidine", indication_id: "po", label: "Hypertension — start 0.1 mg twice daily", route: "PO", population: { min_age_months: 216, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 0.1, unit: "mg", per: "dose" }, interval_h: 12, divided_doses: 2, caps: { max_daily: 2.4, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "tab", strength: 0.1, unit: "mg/tab" }], rounding: "Whole tablets", renal: [], renal_note: "Kidney impairment: consider a lower starting dose", flags: ["Usual 0.2–0.6 mg/day"], sources: ["FDA"] }],
-  sources: [["FDA", "Clonidine HCl tablets USP (ANDA070974), label effective 2026-09-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c6d67a-bb11-4884-9eeb-4e1b8701a08b"], ["FDA", "Clonidine transdermal system USP — TruPharma (NDA018891), label effective 2026-10-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05d520bf-3ab7-4337-9f38-4418e5e7e1e9"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Clonidine HCl tablets USP (ANDA070974), label effective 2026-09-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c6d67a-bb11-4884-9eeb-4e1b8701a08b"], ["FDA", "Clonidine transdermal system USP — TruPharma (NDA018891), label effective 2026-10-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05d520bf-3ab7-4337-9f38-4418e5e7e1e9"]],
   dose: { tagline: "Central alpha-2 agonist antihypertensive; never stop suddenly.",
     adult: [
       { ind: "Hypertension (oral)", text: "0.1 mg twice daily; increase by 0.1 mg/day weekly; usual 0.2–0.6 mg/day.", calc: ["po"] },
       { ind: "Hypertension (patch)", text: "0.1 mg/day patch weekly; titrate after 1–2 weeks." }
     ],
-    child: [{ ind: "Children", text: "Not established in the label for hypertension." }] }
+    child: [{ ind: "Hypertension", text: "2–5 micrograms/kg every 6–8 h, up to 10 micrograms/kg; max 0.8 mg/day (Harriet Lane)." }, { ind: "ADHD, 6 years+", text: "Start 0.05 mg at bedtime; step up 0.05 mg every 3–7 days (Harriet Lane)." }] }
 });
 
 /* ---------- CLOPIDOGREL (FDA clopidogrel tablets ANDA076274, eff. 2026-11-11; original PLAVIX) ---------- */
@@ -351,7 +351,7 @@ FDB_M("clotrimazole", {
   monitor: ["Response [NEP]."],
   local: { neml: "Clotrimazole 100 mg vaginal tablet/pessary, pack of 6 with applicator [BT-NEML].", strengths: "100 mg pessary.", stg: "Bhutan STG 2024: vulvovaginal candidiasis — clotrimazole pessary 200 mg at night for 3 nights [BT-STG]." },
   calc: [],
-  sources: [["FDA", "Clotrimazole topical solution USP 1% — ScieGen (ANDA216569), label effective 2026-04-30", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=15368c2a-572f-41fb-a3a1-7b1eb842faa8"], ["FDA", "Clotrimazole troche 10 mg — Hikma (ANDA076387), label effective 2021-07-30", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0bc4b876-ddee-4f03-b44f-544348739a26"], ["BT-NEML", "Bhutan National Essential Medicines List 2025", ""], ["BT-STG", "Bhutan Standard Treatment Guidelines 2024", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Clotrimazole topical solution USP 1% — ScieGen (ANDA216569), label effective 2026-04-30", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=15368c2a-572f-41fb-a3a1-7b1eb842faa8"], ["FDA", "Clotrimazole troche 10 mg — Hikma (ANDA076387), label effective 2021-07-30", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0bc4b876-ddee-4f03-b44f-544348739a26"], ["BT-NEML", "Bhutan National Essential Medicines List 2025", ""], ["BT-STG", "Bhutan Standard Treatment Guidelines 2024", ""]],
   dose: { tagline: "Topical, oral-lozenge and vaginal imidazole antifungal.",
     adult: [
       { ind: "Vaginal candidiasis", text: "200 mg pessary at night for 3 nights (Bhutan STG), or 100 mg for 6 nights." },
@@ -882,7 +882,7 @@ FDB_M("corticotropin", {
   monitor: ["BP, glucose, urine, electrolytes, weight; infection [NEP]."],
   local: { neml: "Not on the Bhutan NEML 2025 [BT-NEML].", strengths: "Not supplied in Bhutan.", stg: "Not mentioned in Bhutan STG 2024 [BT-STG]." },
   calc: [{ drug: "corticotropin", indication_id: "is", label: "Infantile spasms — 75 U/m² IM twice daily × 2 weeks", route: "IM", population: { min_age_months: null, max_age_months: 24, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_m2", dose: { value: 75, unit: "units", per: "dose" }, interval_h: 12, divided_doses: 2, caps: {}, weight_basis: "actual", formulations: [{ form: "gel", strength: 80, unit: "units/mL" }], rounding: "Nearest 0.05 mL", renal: [], flags: ["Then taper over 2 weeks per the label"], sources: ["FDA"] }],
-  sources: [["FDA", "ACTHAR Gel (repository corticotropin injection) — label effective 2026-10-13", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b48ddec-e815-45f4-9ca0-5c0daaf56f30"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "ACTHAR Gel (repository corticotropin injection) — label effective 2026-10-13", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b48ddec-e815-45f4-9ca0-5c0daaf56f30"]],
   dose: { tagline: "Repository ACTH gel; first-line for infantile spasms.",
     adult: [
       { ind: "MS exacerbation", text: "80–120 units IM/SC daily for 2–3 weeks." },
@@ -1106,7 +1106,7 @@ FDB_M("cyclopentolate", {
   monitor: ["Children for 30 min after drops [NEP]."],
   local: { neml: "Cyclopentolate 1% eye drops 5 mL [BT-NEML].", strengths: "1% eye drops.", stg: "Not mentioned in Bhutan STG 2024 [BT-STG]." },
   calc: [],
-  sources: [["FDA", "CYCLOGYL (cyclopentolate HCl ophthalmic solution) — Alcon, label effective 2024-06-25", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d008c76-7210-4ace-90fa-7cd22762e12e"], ["BT-NEML", "Bhutan National Essential Medicines List 2025", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "CYCLOGYL (cyclopentolate HCl ophthalmic solution) — Alcon, label effective 2024-06-25", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d008c76-7210-4ace-90fa-7cd22762e12e"], ["BT-NEML", "Bhutan National Essential Medicines List 2025", ""]],
   dose: { tagline: "Cycloplegic eye drop for refraction and fundus examination.",
     adult: [{ ind: "Mydriasis/cycloplegia", text: "1–2 drops; repeat after 5–10 min if needed." }],
     child: [

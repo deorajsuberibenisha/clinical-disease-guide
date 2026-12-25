@@ -11,7 +11,7 @@ FDB_M("atenolol", {
   pk: ["Elimination half-life about 6–7 h; effect lasts at least 24 h after 50–100 mg [FDA].", "Cleared by the kidneys; accumulates when CrCl falls below 35 mL/min/1.73 m²; removed by haemodialysis [FDA]."],
   ind: { adult: ["Hypertension [FDA].", "Long-term management of angina due to coronary atherosclerosis [FDA].", "Haemodynamically stable patients with definite or suspected acute MI, to reduce cardiovascular death [FDA]."], paed: ["Safety and effectiveness in children have not been established [FDA]."] },
   adult: [["Hypertension", "50 mg once daily, alone or with a diuretic; full effect in 1–2 weeks. May increase to 100 mg once daily; higher doses add little [FDA]."], ["Angina", "50 mg once daily; increase to 100 mg after 1 week if needed; some need 200 mg once daily [FDA]."], ["Kidney impairment", "CrCl 15–35 mL/min/1.73 m²: maximum 50 mg daily. Below 15: maximum 25 mg daily. Haemodialysis: 25–50 mg after each dialysis, in hospital [FDA]."]],
-  paed: { tiers: ["Not established in the FDA label [FDA]."], transition: "Adult dosing in adults only.", calcNote: "No paediatric calculator: no label dose." },
+  paed: { tiers: ["Hypertension: 0.5–1 mg/kg once or twice daily; maximum 2 mg/kg/day, not above 100 mg/day (Harriet Lane)", "Infantile haemangioma, under 2 years (limited data): 1 mg/kg once daily for about 6 months (Harriet Lane)"], transition: "Adult dosing in adults only.", calcNote: "No paediatric calculator: no label dose." },
   adj: { renal: "CrCl 15–35: max 50 mg/day; under 15: max 25 mg/day; haemodialysis 25–50 mg after each session [FDA].", hepatic: "No adjustment stated in the label [NEP].", pregnancy: "Can cause fetal harm; use from the second trimester has been linked with small-for-gestational-age babies [FDA].", other: "Older patients: start at the low end; some need 25 mg once daily [FDA]." },
   tox: { human: "Survival after acute doses up to 5 g; one death after about 10 g. Lethargy, poor respiratory drive, wheeze, sinus pause and bradycardia; also hypotension, heart failure, bronchospasm and hypoglycaemia [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Removable by haemodialysis. Bradycardia: IV atropine, then isoproterenol cautiously; pacing if refractory [FDA]." },
   contra: ["Sinus bradycardia, heart block greater than first degree, cardiogenic shock, overt cardiac failure [FDA].", "Hypersensitivity to atenolol or any component [FDA]."],
@@ -24,12 +24,12 @@ FDB_M("atenolol", {
       formulations: [{ form: "tab", strength: 25, unit: "mg/tab" }, { form: "tab", strength: 50, unit: "mg/tab" }], rounding: "Whole tablets",
       renal: [{ crcl_min: 0, crcl_max: 14.99, action: "reduce_dose", factor: 0.5, note: "CrCl below 15: maximum 25 mg daily [FDA]" }, { crcl_min: 15, crcl_max: 35, action: "reduce_dose", factor: 1, note: "CrCl 15–35: maximum 50 mg daily [FDA]" }], flags: [], sources: ["FDA"] }
   ],
-  sources: [["FDA", "TENORMIN (atenolol) tablets — Upsher-Smith, label effective 2025-09-18", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e850b1e-28a4-4ff8-8ed7-bb0b29faa28a"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "TENORMIN (atenolol) tablets — Upsher-Smith, label effective 2025-09-18", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e850b1e-28a4-4ff8-8ed7-bb0b29faa28a"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""]],
   dose: { tagline: "Once-daily cardioselective beta-blocker for blood pressure, angina and after MI.",
     cautionTitle: "Do not stop suddenly",
     caution: "Patients with coronary artery disease should not stop atenolol abruptly. Severe worsening of angina, myocardial infarction and ventricular arrhythmias have been reported after abrupt withdrawal of beta-blockers. Taper over about 2 weeks and watch closely [FDA].",
     adult: [{ ind: "Hypertension", text: "50 mg once daily; up to 100 mg once daily. CrCl 15–35: maximum 50 mg; below 15: maximum 25 mg.", calc: ["htn"] }, { ind: "Angina", text: "50 mg once daily; up to 100 mg, some need 200 mg once daily." }],
-    child: [{ ind: "All uses", text: "Not established in the FDA label." }] }
+    child: [{ ind: "Hypertension", text: "0.5–1 mg/kg once or twice daily; max 2 mg/kg/day (100 mg/day) (Harriet Lane)." }, { ind: "Infantile haemangioma (limited data)", text: "1 mg/kg once daily for about 6 months (Harriet Lane)." }] }
 });
 
 FDB_M("atorvastatin", {
@@ -158,7 +158,7 @@ FDB_M("azathioprine", {
   pk: ["Radioactivity half-life about 5 h (not the half-life of azathioprine itself) [FDA].", "Allopurinol: reduce azathioprine to about 1/3–1/4 of the usual dose — why: xanthine oxidase inactivates it; febuxostat: not recommended [FDA].", "About 45% removed by 8-hour haemodialysis [FDA]."],
   ind: { adult: ["Prevention of kidney-transplant rejection [FDA].", "Active rheumatoid arthritis [FDA]."], paed: ["Not established in primary source. [NEP]"] },
   adult: [["Kidney transplant", "Start 3–5 mg/kg once daily from the day of transplant; maintenance 1–3 mg/kg daily. Do not raise to toxic doses for threatened rejection [FDA]."], ["Rheumatoid arthritis", "Start about 1 mg/kg daily (50–100 mg) once or twice daily; after 6–8 weeks raise by 0.5 mg/kg daily every 4 weeks to a maximum of 2.5 mg/kg daily; judge response after at least 12 weeks; reduce gradually to the lowest effective dose [FDA]."], ["With allopurinol", "About 1/3–1/4 of the usual dose [FDA]."], ["TPMT or NUDT15 deficiency", "Homozygous: consider another drug. Heterozygous: reduce the dose [FDA]."]],
-  paed: { tiers: ["Not established in primary source. [NEP]"], transition: "Not applicable.", calcNote: "Adult mg/kg dosing." },
+  paed: { tiers: ["Immunosuppression: start 3–5 mg/kg/day once daily, maintenance 1–3 mg/kg/day; check TPMT/NUDT15 status first where possible (Harriet Lane)"], transition: "Not applicable.", calcNote: "Adult mg/kg dosing." },
   adj: { renal: "Oliguric patients (e.g. tubular necrosis after transplant) clear it more slowly and may need lower doses; label gives no CrCl bands [FDA].", hepatic: "Hepatotoxicity reported — monitor liver tests [FDA].", preg: "Can cause fetal harm; contraindicated for rheumatoid arthritis in pregnancy [FDA].", immuno: "Serious infections from immunosuppression; progressive multifocal leukoencephalopathy reported [FDA].", other: "TPMT/NUDT15 deficiency: severe marrow toxicity — test if severe cytopenia occurs [FDA]." },
   tox: { human: "A single 7,500 mg overdose (transplant patient): vomiting, diarrhoea, mild leucopenia and liver changes, normal by 6 days. Very large doses cause marrow hypoplasia, bleeding, infection and death [FDA].", animal: "LD50 oral: mouse 2,500 mg/kg, rat 400 mg/kg [FDA]. ⚠ DISCREPANCY: PubChem lists rat oral 535 mg/kg, mouse oral 1,389 mg/kg, rat intraperitoneal 300 mg/kg [NLM].", manage: "Supportive care; about 45% is removed by 8-hour haemodialysis [FDA]." },
   contra: ["Hypersensitivity [FDA].", "Rheumatoid arthritis in pregnancy [FDA].", "Rheumatoid arthritis previously treated with alkylating agents (cyclophosphamide, chlorambucil, melphalan) — why: prohibitive cancer risk [FDA].", "BOXED WARNING: chronic immunosuppression increases malignancy, including post-transplant lymphoma and hepatosplenic T-cell lymphoma in inflammatory bowel disease [FDA]."],
@@ -170,7 +170,7 @@ FDB_M("azathioprine", {
     { drug: "azathioprine", indication_id: "tx_maint", label: "Kidney transplant — maintenance 1–3 mg/kg/day", route: "PO", population: { min_age_months: 216, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 1, value_max: 3, unit: "mg", per: "day" }, interval_h: 24, divided_doses: 1, caps: {}, weight_basis: "actual", formulations: [{ form: "tab", strength: 50, unit: "mg/tab" }], rounding: "Nearest half tablet (25 mg) [NEP]", renal: [], flags: [], sources: ["FDA"] },
     { drug: "azathioprine", indication_id: "ra", label: "Rheumatoid arthritis — 1 mg/kg/day start, max 2.5 mg/kg/day", route: "PO", population: { min_age_months: 216, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 1, value_max: 2.5, unit: "mg", per: "day" }, interval_h: 24, divided_doses: 1, caps: {}, weight_basis: "actual", formulations: [{ form: "tab", strength: 50, unit: "mg/tab" }], rounding: "Nearest half tablet (25 mg) [NEP]", renal: [], flags: [], sources: ["FDA"] }
   ],
-  sources: [["FDA", "IMURAN (azathioprine) tablets — Legacy Pharma, label effective 2026-03-19", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d62b6e4-a9d4-4818-e063-6394a90aa208"], ["NLM", "PubChem CID 2265 — Non-human toxicity values", "https://pubchem.ncbi.nlm.nih.gov/compound/2265"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "IMURAN (azathioprine) tablets — Legacy Pharma, label effective 2026-03-19", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d62b6e4-a9d4-4818-e063-6394a90aa208"], ["NLM", "PubChem CID 2265 — Non-human toxicity values", "https://pubchem.ncbi.nlm.nih.gov/compound/2265"]],
   dose: { tagline: "Immunosuppressant tablet for transplant, rheumatoid arthritis and (off-label) IBD.",
     boxedTitle: "Malignancy risk with long-term use",
     boxed: "Chronic immunosuppression with azathioprine increases the risk of malignancy, including post-transplant lymphoma and hepatosplenic T-cell lymphoma in inflammatory bowel disease. Prescribers should know this risk, its mutagenic potential in men and women, and its blood toxicity, and should tell patients [FDA].",
@@ -181,7 +181,7 @@ FDB_M("azathioprine", {
       { ind: "Rheumatoid arthritis", text: "Start about 1 mg/kg daily (50–100 mg) once or twice daily. After 6–8 weeks, raise by 0.5 mg/kg daily every 4 weeks to a maximum of 2.5 mg/kg daily.", calc: ["ra"] },
       { ind: "With allopurinol", text: "About 1/3 to 1/4 of the usual dose." }
     ],
-    child: [{ ind: "Children", text: "Not established in the FDA label." }] }
+    child: [{ ind: "Immunosuppression", text: "Start 3–5 mg/kg/day, maintain 1–3 mg/kg/day, once daily (Harriet Lane)." }] }
 });
 
 /* ---------- ATRACURIUM (FDA atracurium besylate injection, Meitheal, eff. 2024-12-04) ---------- */
@@ -263,7 +263,7 @@ FDB_M("atovaquone", {
   pk: ["Absorption is poor and depends on food — always give with a meal; fatty food raises levels [FDA].", "Long half-life (about 2–3 days) from enterohepatic recycling; excreted almost entirely unchanged in faeces [FDA].", "Rifampicin or rifabutin markedly lower atovaquone levels — combination not recommended. Tetracycline and metoclopramide also lower levels [FDA]."],
   ind: { adult: ["Prevention of PCP in adults and adolescents 13 years and over who cannot tolerate co-trimoxazole [FDA].", "Oral treatment of mild-to-moderate PCP in people who cannot tolerate co-trimoxazole [FDA]."], paed: ["Safety and effectiveness not established at 12 years and younger [FDA]."] },
   adult: [["PCP prevention", "1,500 mg (10 mL) once daily with food [FDA]."], ["Mild–moderate PCP treatment", "750 mg (5 mL) twice daily with food for 21 days [FDA]."]],
-  paed: { tiers: ["13 years and over: adult doses [FDA].", "12 years and younger: not established [FDA]."], transition: "Adult doses from 13 years [FDA].", calcNote: "Fixed adult doses from 13 years." },
+  paed: { tiers: ["13 years and over: adult doses [FDA].", "Pneumocystis treatment (21 days): 30–40 mg/kg/day in 2 doses with fatty food (4–24 months may need 45 mg/kg/day); maximum 1,500 mg/day (Harriet Lane)", "Pneumocystis prophylaxis: 1–3 months and over 24 months 30 mg/kg once daily; 4–24 months 45 mg/kg once daily; maximum 1,500 mg/day (Harriet Lane)"], transition: "Adult doses from 13 years [FDA].", calcNote: "Fixed adult doses from 13 years." },
   adj: { renal: "No dose adjustment information in the label. [NEP]", hepatic: "Hepatitis and fatal liver failure reported — monitor in liver disease [FDA].", preg: "Not established in primary source. [NEP]", other: "Poor absorption with diarrhoea or other GI disorders — consider another drug [FDA]." },
   tox: { human: "Overdoses up to 31,500 mg reported; one patient also taking dapsone developed methaemoglobinaemia [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "No antidote; supportive care [FDA]." },
   contra: ["History of hypersensitivity to atovaquone or any component [FDA]."],
@@ -274,7 +274,7 @@ FDB_M("atovaquone", {
     { drug: "atovaquone", indication_id: "pcp_prev", label: "PCP prevention — 1,500 mg once daily with food", route: "PO", population: { min_age_months: 156, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 1500, unit: "mg", per: "dose" }, interval_h: 24, divided_doses: 1, caps: { max_single: 1500, max_daily: 1500, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "susp", strength: 750, unit: "mg/5mL" }], rounding: "Whole mL", renal: [], flags: [], sources: ["FDA"] },
     { drug: "atovaquone", indication_id: "pcp_treat", label: "PCP treatment — 750 mg twice daily with food × 21 days", route: "PO", population: { min_age_months: 156, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 750, unit: "mg", per: "dose" }, interval_h: 12, divided_doses: 2, caps: { max_single: 750, max_daily: 1500, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "susp", strength: 750, unit: "mg/5mL" }], rounding: "Whole mL", renal: [], flags: [], sources: ["FDA"] }
   ],
-  sources: [["FDA", "MEPRON (atovaquone) oral suspension — GlaxoSmithKline, current DailyMed label", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b426b6bf-f07e-4580-97ae-dfca1ddf5b8f"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "MEPRON (atovaquone) oral suspension — GlaxoSmithKline, current DailyMed label", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b426b6bf-f07e-4580-97ae-dfca1ddf5b8f"]],
   dose: { tagline: "Oral suspension to prevent or treat Pneumocystis pneumonia when co-trimoxazole can't be used.",
     cautionTitle: "Give with food",
     caution: "Failure to administer MEPRON oral suspension with food may result in lower plasma atovaquone concentrations and may limit response to therapy. (FDA label, Warnings 5.1)",
@@ -282,7 +282,7 @@ FDB_M("atovaquone", {
       { ind: "PCP prevention (13 years and over)", text: "1,500 mg (10 mL) once daily with food.", calc: ["pcp_prev"] },
       { ind: "Mild–moderate PCP treatment (13 years and over)", text: "750 mg (5 mL) twice daily with food for 21 days.", calc: ["pcp_treat"] }
     ],
-    child: [{ ind: "12 years and younger", text: "Safety and effectiveness not established." }] }
+    child: [{ ind: "Pneumocystis treatment", text: "30–40 mg/kg/day in 2 doses with fatty food (45 mg/kg/day at 4–24 months); max 1,500 mg/day (Harriet Lane)." }, { ind: "Pneumocystis prophylaxis", text: "30 mg/kg once daily (45 mg/kg at 4–24 months); max 1,500 mg/day (Harriet Lane)." }] }
 });
 
 /* ---------- ATOMOXETINE (FDA STRATTERA, Lilly, NDA021411) ---------- */
@@ -329,7 +329,7 @@ FDB_M("azelastine", {
   pk: ["Acts locally; some is absorbed and can cause drowsiness [FDA].", "Alcohol and other CNS depressants may add to drowsiness [FDA]."],
   ind: { adult: ["Temporary relief of hay fever or other upper respiratory allergy symptoms: runny nose, sneezing, itchy nose [FDA]."], paed: ["6 years and over [FDA]."] },
   adult: [["Allergic rhinitis, 12 years and over", "2 sprays in each nostril once daily, or 1–2 sprays in each nostril every 12 h. Maximum 4 sprays per nostril in 24 h [FDA]."]],
-  paed: { tiers: ["6–11 years: 1 spray in each nostril every 12 h; maximum 2 sprays per nostril in 24 h [FDA].", "Under 6 years: do not use [FDA]."], transition: "Adult dose from 12 years [FDA].", calcNote: "Sprays — no weight calculation." },
+  paed: { tiers: ["6–11 years: 1 spray in each nostril every 12 h; maximum 2 sprays per nostril in 24 h [FDA].", "Under 6 years: do not use [FDA].", "0.1% nasal spray from 2 years: 2–11 years 1 spray each nostril twice daily (Harriet Lane)"], transition: "Adult dose from 12 years [FDA].", calcNote: "Sprays — no weight calculation." },
   adj: { renal: "No adjustment information in the label. [NEP]", hepatic: "No adjustment information in the label. [NEP]", preg: "Ask a health professional before use if pregnant or breastfeeding [FDA].", other: "Avoid alcohol and sedatives; may cause drowsiness — take care when driving [FDA]." },
   tox: { human: "Not established in primary source. [NEP]", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Supportive care. [NEP]" },
   contra: ["Hypersensitivity to azelastine. [NEP]"],
@@ -337,13 +337,10 @@ FDB_M("azelastine", {
   monitor: ["Symptom relief; drowsiness [FDA]."],
   local: { neml: "Not on the Bhutan NEML 2025 [BT-NEML].", strengths: "Not available through the Bhutan formulary.", stg: "Not mentioned in Bhutan STG 2024 [BT-STG]." },
   calc: [],
-  sources: [["FDA", "Azelastine HCl nasal spray 0.15% (OTC, ANDA216421) — Drug Facts label, DailyMed", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=22d516d0-da22-4e3b-a4a5-135b009bc968"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Azelastine HCl nasal spray 0.15% (OTC, ANDA216421) — Drug Facts label, DailyMed", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=22d516d0-da22-4e3b-a4a5-135b009bc968"]],
   dose: { tagline: "Antihistamine nasal spray for hay fever and nasal allergy.",
     adult: [{ ind: "Allergic rhinitis — 12 years and over", text: "2 sprays in each nostril once daily, or 1–2 sprays in each nostril every 12 hours. No more than 4 sprays per nostril in 24 hours." }],
-    child: [
-      { ind: "6–11 years", text: "1 spray in each nostril every 12 hours. No more than 2 sprays per nostril in 24 hours." },
-      { ind: "Under 6 years", text: "Do not use." }
-    ] }
+    child: [{ ind: "6–11 years", text: "1 spray in each nostril every 12 hours. No more than 2 sprays per nostril in 24 hours." }, { ind: "Under 6 years", text: "Do not use." }, { ind: "0.1% spray, 2–11 years", text: "1 spray each nostril twice daily (Harriet Lane)." }] }
 });
 
 /* ---------- AZELAIC ACID (FDA AZELEX 20% cream, NDA020428) ---------- */

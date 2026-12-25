@@ -629,17 +629,17 @@ FDB_M("epoprostenol", {
   pk: ["Half-life about 6 minutes — interruption causes rebound [FDA] [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Pulmonary arterial hypertension (WHO Group 1) to improve exercise capacity [FDA]."], paed: ["Not established [FDA] [UNVERIFIED-KNOWLEDGE]."] },
   adult: [["Start", "2 ng/kg/min continuous IV via central line; increase by 2 ng/kg/min every 15 minutes or longer until dose-limiting effects or tolerance limit [FDA]."], ["Chronic adjustment", "Increase by 1–2 ng/kg/min if symptoms persist or recur; decrease in 2 ng/kg/min steps for adverse effects [FDA] [UNVERIFIED-KNOWLEDGE]."], ["Preparation", "Reconstitute only with Sterile Water or 0.9% sodium chloride; do not mix with other drugs or solutions [FDA]."]],
-  paed: { tiers: ["Not established [FDA] [UNVERIFIED-KNOWLEDGE]."], transition: "—", calcNote: "Infusion in ng/kg/min — specialist." },
+  paed: { tiers: ["Pulmonary hypertension (limited data, specialist): usual infusion newborn 20–40 nanograms/kg/min; children 40 to over 150 (average 80) nanograms/kg/min (Harriet Lane)"], transition: "—", calcNote: "Infusion in ng/kg/min — specialist." },
   adj: { renal: E2_NEP, hepatic: E2_NEP, pregnancy: E2_NEP, other: "Avoid abrupt withdrawal or interruption (rebound PH, death); additive hypotension and bleeding risk [FDA] [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Flushing, headache, hypotension, tachycardia, nausea, vomiting, diarrhoea [FDA] [UNVERIFIED-KNOWLEDGE].", animal: E2_LD, manage: "Reduce or stop the infusion; supportive [FDA] [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Heart failure from severe left ventricular systolic dysfunction (long-term use) [FDA].", "Pulmonary oedema during dose initiation [FDA] [UNVERIFIED-KNOWLEDGE].", "Hypersensitivity [FDA] [UNVERIFIED-KNOWLEDGE]."],
   ae: { common: ["Flushing, headache, jaw pain, nausea, diarrhoea, musculoskeletal pain [FDA] [UNVERIFIED-KNOWLEDGE]."], serious: ["Rebound pulmonary hypertension on interruption [FDA] [UNVERIFIED-KNOWLEDGE]", "Central-line sepsis [FDA] [UNVERIFIED-KNOWLEDGE]", "Hypotension, bleeding [FDA] [UNVERIFIED-KNOWLEDGE]"] },
   monitor: ["Blood pressure, heart rate, symptoms during titration; line care [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: E2_LOC, calc: [],
-  sources: [["FDA", "Veletri (epoprostenol) — FDA label (DailyMed)", E2_DM("df502787-46ec-4dd1-a2c0-be90f6d95a5d")], E2_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Veletri (epoprostenol) — FDA label (DailyMed)", E2_DM("df502787-46ec-4dd1-a2c0-be90f6d95a5d")], E2_BT],
   dose: { tagline: "Continuous IV prostacyclin for PAH — never interrupt the infusion.",
     adult: [{ ind: "Pulmonary arterial hypertension", text: "Start 2 ng/kg/min IV; increase by 2 ng/kg/min every 15 min or more to tolerance." }],
-    child: [{ ind: "Children", text: "Not established." }] }
+    child: [{ ind: "Pulmonary hypertension (specialist)", text: "Infusion: newborn 20–40, child about 80 (40–150+) nanograms/kg/min (Harriet Lane)." }] }
 });
 
 /* Brand names — BATCH E2 (India: PharmEasy; Bangladesh: MedEx; cleaned for product form) */

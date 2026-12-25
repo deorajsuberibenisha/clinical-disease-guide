@@ -1135,7 +1135,7 @@ FDB_M("miconazole", {
   monitor: ["No improvement in 4 weeks (2 weeks for jock itch): reassess [FDA]."],
   local: { neml: "On the Bhutan NEML 2025: miconazole 2% cream (15 g), all levels [BT-NEML].", strengths: "2% cream.", stg: "Topical antifungals are used for tinea in Bhutan STG 2024 [BT-STG]." },
   calc: [],
-  sources: [["FDA", "Miconazole nitrate 2% topical antifungal (OTC monograph) — Medline, label effective 2025-10-29", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=021b4a31-d7f6-4921-b4b1-cbe832eecd93"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""], ["BT-STG", "Standard Treatment Guidelines 2024 — Ministry of Health, Bhutan", ""]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Miconazole nitrate 2% topical antifungal (OTC monograph) — Medline, label effective 2025-10-29", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=021b4a31-d7f6-4921-b4b1-cbe832eecd93"], ["BT-NEML", "National Essential Medicines List 2025 — Ministry of Health, Bhutan", ""], ["BT-STG", "Standard Treatment Guidelines 2024 — Ministry of Health, Bhutan", ""]],
   dose: { tagline: "Topical antifungal cream for tinea and skin candidiasis.",
     adult: [{ ind: "Tinea (foot, groin, body)", text: "Thin layer twice daily: 4 weeks (foot, body), 2 weeks (groin).", bt: "Bhutan NEML: 2% cream (15 g)." }],
     child: [{ ind: "2 years and over", text: "Same, supervised." }] }

@@ -252,7 +252,7 @@ FDB_M("calcium-acetate", {
   pk: ["Take with meals [FDA].", "Avoid other calcium supplements and calcium-based antacids [FDA].", "May reduce absorption of some oral drugs (e.g. tetracyclines, fluoroquinolones) — separate doses [NEP]."],
   ind: { adult: ["Reduce serum phosphorus in end-stage kidney disease [FDA]."], paed: ["Not established in primary source. [NEP]"] },
   adult: [["ESKD hyperphosphataemia", "Start 2 capsules (1,334 mg) with each meal; increase every 2–3 weeks to target phosphate as long as calcium allows; most need 3–4 capsules with each meal [FDA]."]],
-  paed: { tiers: ["Not established in primary source. [NEP]"], transition: "Adults [FDA].", calcNote: "Per meal." },
+  paed: { tiers: ["High phosphate: start 667–1,000 mg with each meal; adjust every 2–4 weeks, keeping elemental calcium from binders at or below 1,500 mg/day (total calcium 2,000 mg/day) (Harriet Lane)"], transition: "Adults [FDA].", calcNote: "Per meal." },
   adj: { renal: "Indicated in ESKD [FDA].", hepatic: "Not applicable. [NEP]", preg: "Not established in primary source. [NEP]", other: "Hypercalcaemia worsens digitalis toxicity [FDA]." },
   tox: { human: "Hypercalcaemia [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Reduce or stop; severe cases may need haemodialysis [FDA]." },
   contra: ["Hypercalcaemia [FDA]."],
@@ -260,10 +260,10 @@ FDB_M("calcium-acetate", {
   monitor: ["Serum calcium twice weekly early, then regularly; phosphate [NEP]."],
   local: { neml: "Not on the Bhutan NEML 2025 [BT-NEML].", strengths: "Not supplied in Bhutan.", stg: "Not mentioned in Bhutan STG 2024 [BT-STG]." },
   calc: [{ drug: "calcium-acetate", indication_id: "eskd", label: "ESKD — 1,334 mg (2 caps) with each meal", route: "PO", population: { min_age_months: 216, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 1334, unit: "mg", per: "dose", value_max: 2668 }, interval_h: 8, divided_doses: 3, caps: { max_single: 2668, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "cap", strength: 667, unit: "mg/cap" }], rounding: "Whole capsules", renal: [], flags: [], sources: ["FDA"] }],
-  sources: [["FDA", "Calcium acetate capsules 667 mg (ANDA203135) — label effective 2026-11-11", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2072d9f4-abb1-4699-bde5-6041dd79cad5"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Calcium acetate capsules 667 mg (ANDA203135) — label effective 2026-11-11", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2072d9f4-abb1-4699-bde5-6041dd79cad5"]],
   dose: { tagline: "Calcium phosphate binder taken with meals in dialysis patients.",
     adult: [{ ind: "Hyperphosphataemia (ESKD)", text: "2 capsules (667 mg each) with each meal; raise every 2–3 weeks; usually 3–4 capsules per meal.", calc: ["eskd"] }],
-    child: [{ ind: "Children", text: "Not established." }] }
+    child: [{ ind: "High phosphate", text: "Start 667–1,000 mg with each meal; binder calcium ≤1,500 mg/day elemental (Harriet Lane)." }] }
 });
 
 /* ---------- CALCIUM CHLORIDE (FDA calcium chloride 10% injection, NDA021117, eff. 2026-10-27) ---------- */
@@ -638,7 +638,7 @@ FDB_M("captopril", {
   pk: ["Take 1 hour before meals [FDA].", "Half-life under 2–3 h; excreted by the kidneys — accumulates in kidney impairment [FDA].", "Removed by haemodialysis in adults; not by peritoneal dialysis [FDA]."],
   ind: { adult: ["Hypertension; heart failure; LV dysfunction after MI (EF ≤40%); diabetic nephropathy in type 1 diabetes with retinopathy [FDA]."], paed: ["Safety and effectiveness not established; infants and newborns are more sensitive to hypotension and oliguria [FDA]."] },
   adult: [["Hypertension", "25 mg two or three times daily; after 1–2 weeks may increase to 50 mg two or three times daily; usually not above 50 mg three times daily; maximum 450 mg/day [FDA]."], ["Heart failure", "25 mg three times daily (6.25–12.5 mg three times daily if volume-depleted or hypotensive); most respond to 50–100 mg three times daily; maximum 450 mg/day [FDA]."], ["After MI (from day 3)", "Test dose 6.25 mg, then 12.5 mg three times daily, rising to 25 mg three times daily and target 50 mg three times daily [FDA]."], ["Diabetic nephropathy", "25 mg three times daily [FDA]."]],
-  paed: { tiers: ["Not established in the label; reported weight-based doses are comparable to or lower than adult doses [FDA].", "Newborns and infants: risk of excessive, prolonged hypotension, oliguria and seizures [FDA]."], transition: "Adult doses [FDA].", calcNote: "Fixed adult doses." },
+  paed: { tiers: ["Newborns and infants: risk of excessive, prolonged hypotension, oliguria and seizures [FDA].", "Hypertension: newborn 0.01–0.05 mg/kg every 8–12 h (very sensitive to low blood pressure); infant start 0.05–0.3 mg/kg 2–3 times daily; child start 0.3–0.5 mg/kg 2–3 times daily; maximum 6 mg/kg/day (450 mg/day) (Harriet Lane)"], transition: "Adult doses [FDA].", calcNote: "Fixed adult doses." },
   adj: { renal: "Significant impairment: lower starting dose, smaller increments, slow titration (1–2 week intervals); prefer a loop diuretic [FDA].", hepatic: "Not established in primary source. [NEP]", preg: "Boxed: stop when pregnancy is detected [FDA].", other: "Neutropenia/agranulocytosis risk, especially with kidney impairment and collagen vascular disease [FDA]." },
   tox: { human: "Hypotension [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "IV normal saline volume expansion; haemodialysis removes captopril in adults [FDA]." },
   contra: ["Hypersensitivity to captopril or any ACE inhibitor (e.g. prior angioedema) [FDA].", "With aliskiren in diabetes [FDA].", "With a neprilysin inhibitor (sacubitril) or within 36 h [FDA]."],
@@ -649,7 +649,7 @@ FDB_M("captopril", {
     { drug: "captopril", indication_id: "htn", label: "Hypertension — 25 mg two or three times daily (max 450 mg/day)", route: "PO", population: { min_age_months: 216, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 25, unit: "mg", per: "dose", value_max: 50 }, interval_h: 8, divided_doses: 3, caps: { max_single: 150, max_daily: 450, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "tab", strength: 25, unit: "mg/tab" }], rounding: "Half tablets", renal: [], renal_note: "Significant kidney impairment: lower starting dose and slow titration.", flags: [], sources: ["FDA"] },
     { drug: "captopril", indication_id: "hf", label: "Heart failure — 25 mg three times daily (6.25–12.5 mg if hypotensive)", route: "PO", population: { min_age_months: 216, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 25, unit: "mg", per: "dose" }, interval_h: 8, divided_doses: 3, caps: { max_single: 150, max_daily: 450, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "tab", strength: 25, unit: "mg/tab" }], rounding: "Half/quarter tablets", renal: [], renal_note: "Significant kidney impairment: lower starting dose and slow titration.", flags: [], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Captopril tablets USP (ANDA074505) — label effective 2026-11-13", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=65ed6e70-f1ee-437e-965c-d1b1fdadd832"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Captopril tablets USP (ANDA074505) — label effective 2026-11-13", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=65ed6e70-f1ee-437e-965c-d1b1fdadd832"]],
   dose: { tagline: "Short-acting ACE inhibitor for hypertension, heart failure, post-MI and diabetic nephropathy.",
     boxedTitle: "Fetal toxicity",
     boxed: "When pregnancy is detected, discontinue captopril tablets as soon as possible. Drugs that act directly on the renin-angiotensin system can cause injury and death to the developing fetus.",
@@ -659,7 +659,7 @@ FDB_M("captopril", {
       { ind: "After MI (LVEF ≤40%)", text: "6.25 mg test dose, then 12.5 → 25 → 50 mg three times daily." },
       { ind: "Diabetic nephropathy", text: "25 mg three times daily." }
     ],
-    child: [{ ind: "Children", text: "Not established in the label; newborns are very sensitive to hypotension." }] }
+    child: [{ ind: "Hypertension", text: "Newborn 0.01–0.05 mg/kg every 8–12 h; infant 0.05–0.3 mg/kg; child 0.3–0.5 mg/kg 2–3 times daily; max 6 mg/kg/day (Harriet Lane)." }] }
 });
 
 /* ---------- CARBACHOL (FDA MIOSTAT 0.01% intraocular, Alcon, NDA016968, eff. 2023-02-10) ---------- */
@@ -730,7 +730,7 @@ FDB_M("carbinoxamine", {
   pk: ["Half-life about 17 h [FDA]."],
   ind: { adult: ["Seasonal/perennial/vasomotor rhinitis, allergic conjunctivitis, mild urticaria and angioedema, dermatographism; adjunct after acute anaphylaxis is controlled; reactions to blood or plasma [FDA]."], paed: ["2 years and over [FDA]."] },
   adult: [["Adults and 12 years and over", "6–16 mg (7.5–20 mL ER suspension) every 12 hours [FDA]."]],
-  paed: { tiers: ["Under 2 years: contraindicated — deaths reported [FDA].", "2–3 years: 3–4 mg (3.75–5 mL) every 12 h [FDA].", "4–5 years: 3–8 mg (3.75–10 mL) every 12 h [FDA].", "6–11 years: 6–12 mg (7.5–15 mL) every 12 h [FDA]."], transition: "Adult dose from 12 years [FDA].", calcNote: "Age bands from the ER suspension label (about 0.2–0.4 mg/kg/day)." },
+  paed: { tiers: ["Under 2 years: contraindicated — deaths reported [FDA].", "2–3 years: 3–4 mg (3.75–5 mL) every 12 h [FDA].", "4–5 years: 3–8 mg (3.75–10 mL) every 12 h [FDA].", "6–11 years: 6–12 mg (7.5–15 mL) every 12 h [FDA].", "Immediate-release liquid: 0.2–0.4 mg/kg/day in 3–4 doses (2–5 years 1–2 mg; 6–11 years 2–4 mg per dose); not under 2 years (Harriet Lane)"], transition: "Adult dose from 12 years [FDA].", calcNote: "Age bands from the ER suspension label (about 0.2–0.4 mg/kg/day)." },
   adj: { renal: "Not established in primary source. [NEP]", hepatic: "Not established in primary source. [NEP]", preg: "No identified drug-associated risk in decades of antihistamine use [FDA].", other: "Elderly: start low; watch for confusion and over-sedation [FDA]. Contains sodium metabisulfite [FDA]." },
   tox: { human: "CNS depression or stimulation, hallucinations, convulsions, death; atropine-like signs [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Supportive; monitor vital signs and ECG; do not induce vomiting [FDA]." },
   contra: ["Children under 2 years [FDA].", "Hypersensitivity to carbinoxamine or ingredients [FDA].", "Patients taking MAO inhibitors [FDA]."],
@@ -743,15 +743,10 @@ FDB_M("carbinoxamine", {
     { drug: "carbinoxamine", indication_id: "c611", label: "6–11 years — 6–12 mg every 12 h", route: "PO", population: { min_age_months: 72, max_age_months: 144, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 6, unit: "mg", per: "dose", value_max: 12 }, interval_h: 12, divided_doses: 2, caps: { max_single: 12, max_daily: 24, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "ER susp", strength: 0.8, unit: "mg/mL" }], rounding: "Nearest 0.5 mL", renal: [], flags: [], sources: ["FDA"] },
     { drug: "carbinoxamine", indication_id: "adult", label: "12 years and over — 6–16 mg every 12 h", route: "PO", population: { min_age_months: 144, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 6, unit: "mg", per: "dose", value_max: 16 }, interval_h: 12, divided_doses: 2, caps: { max_single: 16, max_daily: 32, unit: "mg" }, weight_basis: "NEP", formulations: [{ form: "ER susp", strength: 0.8, unit: "mg/mL" }], rounding: "Nearest 0.5 mL", renal: [], flags: [], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Carbinoxamine maleate extended-release oral suspension — Neos Therapeutics, label effective 2026-03-12", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=199f46e5-6288-5627-e063-6294a90ae086"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Carbinoxamine maleate extended-release oral suspension — Neos Therapeutics, label effective 2026-03-12", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=199f46e5-6288-5627-e063-6294a90ae086"]],
   dose: { tagline: "Sedating antihistamine; never under 2 years of age.",
     adult: [{ ind: "Allergic conditions (12 years and over)", text: "6–16 mg (ER suspension 7.5–20 mL) every 12 hours.", calc: ["adult"] }],
-    child: [
-      { ind: "Under 2 years", text: "Contraindicated — deaths reported." },
-      { ind: "2–3 years", text: "3–4 mg (3.75–5 mL) every 12 hours.", calc: ["c23"] },
-      { ind: "4–5 years", text: "3–8 mg (3.75–10 mL) every 12 hours.", calc: ["c45"] },
-      { ind: "6–11 years", text: "6–12 mg (7.5–15 mL) every 12 hours.", calc: ["c611"] }
-    ] }
+    child: [{ ind: "Under 2 years", text: "Contraindicated — deaths reported." }, { ind: "2–3 years", text: "3–4 mg (3.75–5 mL) every 12 hours.", calc: ["c23"] }, { ind: "4–5 years", text: "3–8 mg (3.75–10 mL) every 12 hours.", calc: ["c45"] }, { ind: "6–11 years", text: "6–12 mg (7.5–15 mL) every 12 hours.", calc: ["c611"] }, { ind: "Immediate-release (Harriet Lane)", text: "0.2–0.4 mg/kg/day in 3–4 doses; 2–5 years 1–2 mg, 6–11 years 2–4 mg per dose (Harriet Lane)." }] }
 });
 
 /* ---------- CARBOPLATIN (FDA carboplatin injection, Teva, ANDA077269; original PARAPLATIN discontinued) ---------- */
@@ -1048,7 +1043,7 @@ FDB_M("caspofungin", {
   pk: ["Long terminal phase, half-life 40–50 h [FDA].", "Not dialysable [FDA]."],
   ind: { adult: ["Empirical therapy in febrile neutropenia; candidaemia and intra-abdominal, peritoneal, pleural Candida; oesophageal candidiasis; invasive aspergillosis refractory to or intolerant of other therapy [FDA]."], paed: ["3 months of age and older [FDA]."] },
   adult: [["Most indications", "70 mg loading dose on day 1, then 50 mg once daily; may increase to 70 mg daily if response is inadequate [FDA]."], ["Oesophageal candidiasis", "50 mg once daily, no loading dose [FDA]."], ["With rifampicin", "70 mg once daily; consider 70 mg with nevirapine, efavirenz, carbamazepine, dexamethasone or phenytoin [FDA]."]],
-  paed: { tiers: ["3 months–17 years: 70 mg/m² loading dose on day 1, then 50 mg/m² once daily; never more than 70 mg per dose [FDA].", "Under 3 months: not established [FDA]."], transition: "Adult dosing from 18 years [FDA].", calcNote: "BSA dosing in children (needs height); IV over about 1 hour." },
+  paed: { tiers: ["3 months–17 years: 70 mg/m² loading dose on day 1, then 50 mg/m² once daily; never more than 70 mg per dose [FDA].", "Under 3 months: not established [FDA].", "Under 3 months: 25 mg/m² once daily (Harriet Lane)"], transition: "Adult dosing from 18 years [FDA].", calcNote: "BSA dosing in children (needs height); IV over about 1 hour." },
   adj: { renal: "No adjustment [FDA].", hepatic: "Moderate (adults): 35 mg once daily after 70 mg load where appropriate; no data in severe impairment or in children [FDA].", preg: "May cause fetal harm (animal data) [FDA].", other: "Do not use dextrose-containing diluents; do not give as IV bolus [FDA]." },
   tox: { human: "210 mg single dose: no significant reactions [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Supportive; not dialysable [FDA]." },
   contra: ["Hypersensitivity to any component [FDA]."],
@@ -1061,14 +1056,14 @@ FDB_M("caspofungin", {
     { drug: "caspofungin", indication_id: "pload", label: "Child (3 months–17 years) loading — 70 mg/m² on day 1 (max 70 mg)", route: "IV", population: { min_age_months: 3, max_age_months: 216, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_m2", dose: { value: 70, unit: "mg", per: "dose" }, interval_h: null, divided_doses: 1, caps: { max_single: 70, unit: "mg" }, weight_basis: "actual", formulations: [], rounding: "Nearest mg", renal: [], flags: [], sources: ["FDA"] },
     { drug: "caspofungin", indication_id: "pmaint", label: "Child (3 months–17 years) — 50 mg/m² once daily (max 70 mg)", route: "IV", population: { min_age_months: 3, max_age_months: 216, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_m2", dose: { value: 50, unit: "mg", per: "dose" }, interval_h: 24, divided_doses: 1, caps: { max_single: 70, max_daily: 70, unit: "mg" }, weight_basis: "actual", formulations: [], rounding: "Nearest mg", renal: [], flags: [], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Caspofungin acetate for injection — Fresenius Kabi (NDA206110), label effective 2026-01-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e76d8d83-3691-451c-a32c-d91448c54d16"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Caspofungin acetate for injection — Fresenius Kabi (NDA206110), label effective 2026-01-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e76d8d83-3691-451c-a32c-d91448c54d16"]],
   dose: { tagline: "IV echinocandin for invasive Candida, aspergillosis salvage and febrile neutropenia.",
     adult: [
       { ind: "Candidaemia, invasive candidiasis, febrile neutropenia, aspergillosis", text: "70 mg IV on day 1, then 50 mg once daily (70 mg if response is poor or with rifampicin).", calc: ["load", "maint"] },
       { ind: "Oesophageal candidiasis", text: "50 mg IV once daily, no loading dose.", calc: ["maint"] },
       { ind: "Moderate liver impairment", text: "70 mg on day 1 where appropriate, then 35 mg once daily." }
     ],
-    child: [{ ind: "3 months to 17 years", text: "70 mg/m² on day 1, then 50 mg/m² once daily; no dose above 70 mg.", calc: ["pload", "pmaint"] }] }
+    child: [{ ind: "3 months to 17 years", text: "70 mg/m² on day 1, then 50 mg/m² once daily; no dose above 70 mg.", calc: ["pload", "pmaint"] }, { ind: "Under 3 months", text: "25 mg/m² once daily (Harriet Lane)." }] }
 });
 
 /* ---------- CATRIDECACOG (FDA TRETTEN, Novo Nordisk, BLA125398, eff. 2020-06-30) ---------- */
@@ -1288,7 +1283,7 @@ FDB_M("cefiderocol", {
   pk: ["Half-life 2–3 h; about 60% removed by a 3–4 h haemodialysis [FDA]."],
   ind: { adult: ["18 years and over: cUTI and HABP/VABP caused by susceptible Gram-negative organisms [FDA]."], paed: ["Not established in primary source. [NEP]"] },
   adult: [["CrCl 60–119", "2 g every 8 h, each infused over 3 hours, for 7–14 days [FDA]."], ["CrCl 120 or more", "2 g every 6 h [FDA]."], ["CrCl 30–59", "1.5 g every 8 h [FDA]."], ["CrCl 15–29", "1 g every 8 h [FDA]."], ["CrCl under 15 (± haemodialysis)", "0.75 g every 12 h; give right after dialysis [FDA]."]],
-  paed: { tiers: ["Not established in primary source. [NEP]"], transition: "Adults [FDA].", calcNote: "Dose set by CrCl; 3-hour infusion." },
+  paed: { tiers: ["Limited data: 3 months to under 18 years — under 34 kg 60 mg/kg every 8 h; 34 kg and over 2 g every 8 h, each over 3 h. Under 3 months: 30–60 mg/kg every 8 h by age and gestation (Harriet Lane)"], transition: "Adults [FDA].", calcNote: "Dose set by CrCl; 3-hour infusion." },
   adj: { renal: "Adjust by CrCl (Cockcroft-Gault) — see adult rows; CRRT has its own table in the label [FDA].", hepatic: "Not established in primary source. [NEP]", preg: "Decades of cephalosporin use have not shown drug-associated risk [FDA].", other: "Higher all-cause mortality than best available therapy in carbapenem-resistant infections — monitor response closely [FDA]. False-positive urine dipstick (protein, ketones, blood) [FDA]." },
   tox: { human: "No overdose information [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Supportive; haemodialysis removes about 60% [FDA]." },
   contra: ["Severe hypersensitivity to cefiderocol, other beta-lactams or any component [FDA]."],
@@ -1296,10 +1291,10 @@ FDB_M("cefiderocol", {
   monitor: ["CrCl during treatment; clinical response [FDA]."],
   local: { neml: "Not on the Bhutan NEML 2025 [BT-NEML].", strengths: "Not supplied in Bhutan.", stg: "Not mentioned in Bhutan STG 2024 [BT-STG]." },
   calc: [{ drug: "cefiderocol", indication_id: "std", label: "2 g every 8 h over 3 hours (CrCl 60–119)", route: "IV", population: { min_age_months: 216, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 2000, unit: "mg", per: "dose" }, interval_h: 8, divided_doses: 3, caps: { max_single: 2000, max_daily: 8000, unit: "mg" }, weight_basis: "NEP", formulations: [], infusion: { duration_h: 3 }, rounding: "Whole vials", renal: [{ crcl_min: 120, crcl_max: null, action: "extend_interval", factor: 6 }, { crcl_min: 30, crcl_max: 59.999, action: "reduce_dose", set_value: 1500, interval_h: 8 }, { crcl_min: 15, crcl_max: 29.999, action: "reduce_dose", set_value: 1000, interval_h: 8 }, { crcl_min: 0, crcl_max: 14.999, action: "reduce_dose", set_value: 750, interval_h: 12 }], renal_note: "Haemodialysis: give right after the session; CRRT: label table", flags: [], sources: ["FDA"] }],
-  sources: [["FDA", "FETROJA (cefiderocol) for injection — Shionogi, label effective 2026-02-24", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=75c0c785-38e0-4049-a6fb-b77581f5b35c"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "FETROJA (cefiderocol) for injection — Shionogi, label effective 2026-02-24", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=75c0c785-38e0-4049-a6fb-b77581f5b35c"]],
   dose: { tagline: "Reserve IV cephalosporin for resistant Gram-negative cUTI and hospital pneumonia; dose by CrCl.",
     adult: [{ ind: "cUTI; HABP/VABP", text: "2 g IV every 8 h over 3 h (CrCl 60–119). CrCl ≥120: every 6 h; 30–59: 1.5 g; 15–29: 1 g every 8 h; <15: 0.75 g every 12 h.", calc: ["std"] }],
-    child: [{ ind: "Children", text: "Not established." }] }
+    child: [{ ind: "Limited data", text: "3 months+: under 34 kg 60 mg/kg, 34 kg+ 2 g — every 8 h. Under 3 months 30–60 mg/kg every 8 h (Harriet Lane)." }] }
 });
 
 /* ---------- CEFIXIME (FDA cefixime capsules/suspension, Lupin, NDA203195; original SUPRAX) ---------- */
@@ -1376,7 +1371,7 @@ FDB_M("cefotetan", {
   pk: ["Half-life 3–4.6 h; longer in kidney impairment [FDA]."],
   ind: { adult: ["UTI, lower respiratory, skin, gynaecological, intra-abdominal, bone and joint infections; perioperative prophylaxis [FDA]."], paed: ["Not established in primary source. [NEP]"] },
   adult: [["UTI", "500 mg every 12 h, or 1–2 g every 24 h, or 1–2 g every 12 h [FDA]."], ["Skin (mild–moderate)", "2 g every 24 h IV or 1 g every 12 h [FDA]."], ["Other sites", "1–2 g every 12 h [FDA]."], ["Severe", "2 g every 12 h IV [FDA]."], ["Life-threatening", "3 g every 12 h IV [FDA]."], ["Prophylaxis", "1–2 g IV once, 30–60 min before surgery; caesarean: at cord clamping [FDA]."]],
-  paed: { tiers: ["Not established in primary source. [NEP]"], transition: "Adults [FDA].", calcNote: "Fixed adult doses." },
+  paed: { tiers: ["Limited data: mild–moderate infection 60 mg/kg/day in 2 doses; severe 100 mg/kg/day in 2 doses; maximum 2 g per dose (3 g if severe), 6 g/day (Harriet Lane)", "Surgical prophylaxis: 40 mg/kg IV once (maximum 2 g) (Harriet Lane)"], transition: "Adults [FDA].", calcNote: "Fixed adult doses." },
   adj: { renal: "CrCl over 30: usual dose every 12 h; 10–30: every 24 h; under 10: every 48 h (or keep 12-hourly at half or quarter dose) [FDA].", hepatic: "Not established in primary source. [NEP]", preg: "Not established in primary source. [NEP]", other: "Immune haemolytic anaemia, sometimes fatal, reported with cephalosporins — cefotetan especially [FDA]." },
   tox: { human: "No human overdose information [FDA].", animal: "Animal LD50: Not established in primary source. [NEP]", manage: "Treat symptoms; consider haemodialysis, especially with kidney impairment [FDA]." },
   contra: ["Known allergy to cephalosporins [FDA].", "Previous cephalosporin-associated haemolytic anaemia [FDA]."],
@@ -1387,13 +1382,13 @@ FDB_M("cefotetan", {
     { drug: "cefotetan", indication_id: "proph", label: "Surgical prophylaxis — 1–2 g IV once", route: "IV", population: { min_age_months: 216, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 1000, unit: "mg", per: "dose", value_max: 2000 }, interval_h: null, divided_doses: 1, caps: { max_single: 2000, unit: "mg" }, weight_basis: "NEP", formulations: [], rounding: "Whole vials", renal: [], flags: [], sources: ["FDA"] },
     { drug: "cefotetan", indication_id: "tx", label: "Treatment — 1–2 g every 12 h", route: "IV", population: { min_age_months: 216, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "fixed", dose: { value: 1000, unit: "mg", per: "dose", value_max: 2000 }, interval_h: 12, divided_doses: 2, caps: { max_single: 3000, max_daily: 6000, unit: "mg" }, weight_basis: "NEP", formulations: [], rounding: "Whole vials", renal: [{ crcl_min: 10, crcl_max: 30, action: "extend_interval", factor: 24 }, { crcl_min: 0, crcl_max: 9.999, action: "extend_interval", factor: 48 }], flags: [], sources: ["FDA"] }
   ],
-  sources: [["FDA", "CEFOTAN (cefotetan for injection) — PAI Pharma, label effective 2024-04-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1510f5e-d001-44e0-accb-27cf79fd4f9a"]],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "CEFOTAN (cefotetan for injection) — PAI Pharma, label effective 2024-04-08", "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1510f5e-d001-44e0-accb-27cf79fd4f9a"]],
   dose: { tagline: "IV cephamycin with anaerobic cover, used mainly for surgical prophylaxis.",
     adult: [
       { ind: "Surgical prophylaxis", text: "1–2 g IV once, 30–60 min before surgery (caesarean: at cord clamping).", calc: ["proph"] },
       { ind: "Treatment", text: "1–2 g every 12 hours; severe 2 g every 12 h; life-threatening 3 g every 12 h.", calc: ["tx"] }
     ],
-    child: [{ ind: "Children", text: "Not established in the label." }] }
+    child: [{ ind: "Infection (limited data)", text: "60 mg/kg/day (severe 100) in 2 doses; max 2–3 g per dose (Harriet Lane)." }, { ind: "Surgical prophylaxis", text: "40 mg/kg once, max 2 g (Harriet Lane)." }] }
 });
 
 /* ---------- CEFOXITIN (FDA cefoxitin for injection, Fresenius Kabi ANDA065414; original MEFOXIN) ---------- */

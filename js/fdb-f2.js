@@ -181,7 +181,7 @@ FDB_M("fidaxomicin", {
   calc: [
     { drug: "fidaxomicin", indication_id: "tab", label: "CDAD — 200 mg twice daily × 10 days (adults; children 12.5 kg+)", route: "PO", population: { min_age_months: 6, max_age_months: null, min_weight_kg: 12.5, max_weight_kg: null }, basis: "fixed", dose: { value: 200, unit: "mg", per: "dose" }, interval_h: 12, divided_doses: 2, caps: { max_single: 200, unit: "mg" }, weight_basis: "actual", formulations: [{ form: "tab", strength: 200, unit: "mg/tab" }], rounding: "Whole tablets", renal: [], flags: ["10 days"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Dificid (fidaxomicin) — FDA label (DailyMed)", F2_DM("dd966338-c820-4270-b704-09ef75fa3ceb")], F2_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Dificid (fidaxomicin) — FDA label (DailyMed)", F2_DM("dd966338-c820-4270-b704-09ef75fa3ceb")], F2_BT],
   dose: { tagline: "Narrow-spectrum C. difficile treatment with fewer recurrences.",
     adult: [{ ind: "C. difficile diarrhoea", text: "200 mg twice daily for 10 days.", calc: ["tab"] }],
     child: [{ ind: "6 months+", text: "12.5 kg+: 200 mg twice daily; smaller: suspension by weight." }] }
@@ -206,7 +206,7 @@ FDB_M("filgrastim", {
   calc: [
     { drug: "filgrastim", indication_id: "chemo", label: "Chemotherapy neutropenia — 5 mcg/kg/day", route: "SC/IV", population: { min_age_months: null, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 5, unit: "mcg", per: "dose" }, interval_h: 24, divided_doses: 1, caps: {}, weight_basis: "actual", formulations: [{ form: "inj", strength: 600, unit: "mcg/mL" }], rounding: "Round to nearest syringe (300 or 480 mcg) per local practice", renal: [], flags: ["Start at least 24 h after chemotherapy", "BMT: 10 mcg/kg/day"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Releuko (filgrastim-ayow) — FDA label (DailyMed)", F2_DM("74e1ec6e-1630-4654-895c-2bd355f939e7")], F2_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Releuko (filgrastim-ayow) — FDA label (DailyMed)", F2_DM("74e1ec6e-1630-4654-895c-2bd355f939e7")], F2_BT],
   dose: { tagline: "G-CSF to shorten chemotherapy neutropenia — 5 mcg/kg daily.",
     adult: [{ ind: "Chemotherapy neutropenia", text: "5 mcg/kg/day SC or IV until ANC recovery.", calc: ["chemo"] }, { ind: "BMT / mobilisation", text: "10 mcg/kg/day." }],
     child: [{ ind: "Chemotherapy neutropenia", text: "5 mcg/kg/day.", calc: ["chemo"] }] }
@@ -405,7 +405,7 @@ FDB_M("flucytosine", {
   pk: ["Excreted mainly by the kidneys — accumulates in renal impairment [FDA]."],
   ind: { adult: ["Serious Candida and/or Cryptococcus infections (septicaemia, endocarditis, UTI, meningitis, pulmonary), with amphotericin B [FDA]."], paed: ["Used per label mg/kg [FDA] [UNVERIFIED-KNOWLEDGE]."] },
   adult: [["Serious Candida / Cryptococcus", "50–150 mg/kg/day in divided doses every 6 hours, with amphotericin B; give capsules a few at a time over 15 minutes to reduce nausea [FDA]."], ["Renal impairment", "Start at the lower dose; monitor blood levels and renal function [FDA]."]],
-  paed: { tiers: ["Same mg/kg/day, divided every 6 h [FDA] [UNVERIFIED-KNOWLEDGE]."], transition: "—", calcNote: "Capsules." },
+  paed: { tiers: ["Same mg/kg/day, divided every 6 h [FDA] [UNVERIFIED-KNOWLEDGE].", "Child: 50–150 mg/kg/day in 4 doses, guided by blood levels; newborn 75 mg/kg/day every 6–8 h by weight and age (Harriet Lane)"], transition: "—", calcNote: "Capsules." },
   adj: { renal: "Extreme caution: lower dose, blood levels [FDA].", hepatic: "Monitor liver function [FDA].", pregnancy: F2_NEP, other: "Contraindicated in complete DPD deficiency [FDA]." },
   tox: { human: "Myelosuppression, hepatotoxicity, GI toxicity [FDA] [UNVERIFIED-KNOWLEDGE].", animal: F2_LD, manage: "Haemodialysis removes it [FDA] [UNVERIFIED-KNOWLEDGE]." },
   contra: ["Known hypersensitivity [FDA].", "Known complete dihydropyrimidine dehydrogenase (DPD) deficiency [FDA]."],
@@ -415,11 +415,11 @@ FDB_M("flucytosine", {
   calc: [
     { drug: "flucytosine", indication_id: "std", label: "Serious Candida/Cryptococcus — 50–150 mg/kg/day in 4 doses", route: "PO", population: { min_age_months: null, max_age_months: null, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 50, unit: "mg", per: "day", value_max: 150 }, interval_h: 6, divided_doses: 4, caps: {}, weight_basis: "actual", formulations: [{ form: "cap", strength: 500, unit: "mg/cap" }], rounding: "Nearest capsule combination (250/500 mg)", renal: [], renal_note: "Renal impairment: use the lower end; monitor levels [FDA]", flags: ["With amphotericin B", "Every 6 hours"], sources: ["FDA"] }
   ],
-  sources: [["FDA", "Ancobon (flucytosine) — FDA label (DailyMed)", F2_DM("aea0df00-a88c-4a16-abcf-750f3ff2004e")], F2_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Ancobon (flucytosine) — FDA label (DailyMed)", F2_DM("aea0df00-a88c-4a16-abcf-750f3ff2004e")], F2_BT],
   dose: { tagline: "Antifungal partner to amphotericin B for cryptococcal meningitis — monitor counts and levels.",
     boxedTitle: "Use with extreme caution in renal impairment", boxed: "Use with extreme caution in patients with impaired renal function. Close monitoring of hematologic, renal and hepatic status of all patients is essential. These instructions should be thoroughly reviewed before administration of ANCOBON [FDA].",
     adult: [{ ind: "Cryptococcosis / candidiasis", text: "50–150 mg/kg/day in 4 doses with amphotericin B.", calc: ["std"] }],
-    child: [{ ind: "Serious fungal infections", text: "Same mg/kg/day.", calc: ["std"] }] }
+    child: [{ ind: "Serious fungal infections", text: "Same mg/kg/day.", calc: ["std"] }, { ind: "Dose range (Harriet Lane)", text: "Child 50–150 mg/kg/day in 4 doses; newborn 75 mg/kg/day — check levels (Harriet Lane)." }] }
 });
 
 /* ---------- FLUDARABINE (FDA injection ANDA220196) ---------- */
@@ -510,7 +510,7 @@ FDB_M("flunisolide", {
   ae: { common: ["Nasal burning/stinging, epistaxis, headache, altered taste [FDA] [UNVERIFIED-KNOWLEDGE]."], serious: ["Nasal septal perforation, candidiasis, glaucoma/cataract [FDA] [UNVERIFIED-KNOWLEDGE]"] },
   monitor: ["Nasal mucosa; growth in children [FDA] [UNVERIFIED-KNOWLEDGE]."],
   local: F2_LOC, calc: [],
-  sources: [["FDA", "Flunisolide nasal solution — FDA label (DailyMed)", F2_DM("50d87523-e1fb-4342-825f-9dba972c6a25")], F2_BT],
+  sources: [["Harriet Lane", "The Harriet Lane Handbook, 23rd ed. (Johns Hopkins Hospital; Elsevier 2023) — Chapter 30 Formulary and Chapter 31 Drugs in Kidney Failure; children's doses checked Dec 2026", ""], ["FDA", "Flunisolide nasal solution — FDA label (DailyMed)", F2_DM("50d87523-e1fb-4342-825f-9dba972c6a25")], F2_BT],
   dose: { tagline: "Steroid nasal spray for allergic rhinitis.",
     adult: [{ ind: "Rhinitis", text: "2 sprays each nostril twice daily (up to three times)." }],
     child: [{ ind: "6–14 years", text: "1 spray each nostril three times daily or 2 twice daily." }] }
