@@ -25,12 +25,12 @@ vitamin_b12: {
   ind: "<p>B12 deficiency: pernicious anaemia, strict vegetarian or vegan diet, gastrectomy, long-term metformin or PPI, malabsorption, fish tapeworm.</p>",
   ci: "<p>Known hypersensitivity (rare).</p>",
   adult: "<p><b>Hydroxocobalamin 1 mg IM three times a week for 2 weeks</b>, then 1 mg every 3 months for life (pernicious anaemia) — with neurological signs, 1 mg on alternate days until no further improvement, then every 2 months (BNF). <b>Dietary deficiency:</b> oral cyanocobalamin 50–150 micrograms daily (or 1 mg daily orally, which works even in pernicious anaemia through passive absorption).</p>",
-  child: "<p>Hydroxocobalamin 250 micrograms–1 mg IM by age and severity (specialist; BNFc), then maintenance. Infants of B12-deficient vegan mothers can present with developmental regression: treat urgently.</p>",
+  child: "<p>Hydroxocobalamin 250 micrograms–1 mg IM by age and severity (specialist; BNFc), then maintenance. Infants of B12-deficient vegan mothers can present with developmental regression: treat urgently.</p><p><b>Harriet Lane:</b> gives cyanocobalamin: 100 micrograms IM or deep SC daily for 10–15 days, then once or twice weekly; maintenance at least 60 micrograms a month.</p>",
   preg: "<p>Safe; treat deficiency.</p>", bf: "<p>Compatible.</p>",
   renal: "<p>No change.</p>", hep: "<p>No change.</p>",
   inter: "<p>Metformin, PPIs and H2 blockers reduce absorption over years.</p>",
   ae: "<p>Injection pain; <b>hypokalaemia</b> in the first days of treating severe megaloblastic anaemia (check potassium); rarely anaphylaxis.</p>",
-  src: "<p>BNF/BNFc; BSH guideline on cobalamin and folate disorders 2014; NEML 2025.</p>"
+  src: "<p>BNF/BNFc; BSH guideline on cobalamin and folate disorders 2014; NEML 2025; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 hbig: {
   name: "Hepatitis B immunoglobulin (HBIG)", cls: "Passive immunisation", brands: "Hepabig, HepaGam B",

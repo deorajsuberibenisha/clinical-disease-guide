@@ -98,13 +98,13 @@ polystyrene: {
   ind: "<p>Moderate hyperkalaemia, or after emergency treatment while waiting for dialysis or recovery. <b>UKKA 2026 no longer recommends calcium resonium routinely</b>, for either acute or chronic hyperkalaemia, because newer binders (SZC, patiromer) work faster and more reliably. In Bhutan it remains the only binder on the NEML, so it is still used here, with these limits in mind.</p>",
   ci: "<ul><li>Bowel obstruction, ileus, recent bowel surgery: risk of colonic necrosis.</li><li>Neonates by mouth (risk of necrosis and impaction).</li><li>Hypercalcaemia.</li></ul>",
   adult: "<p><b>15 g orally 3–4 times daily</b> in water (not fruit juice). Or 30 g rectally as a retention enema, held for 9 hours, then irrigate. Give lactulose to prevent constipation.</p>",
-  child: "<p><b>0.5–1 g/kg every 6 hours, max 30 g per dose</b>, oral or rectal, with lactulose.<sup>RCH Aug 2024</sup> Separate oral doses from other oral medicines by at least 3 hours.</p>",
+  child: "<p><b>0.5–1 g/kg every 6 hours, max 30 g per dose</b>, oral or rectal, with lactulose.<sup>RCH Aug 2024</sup> Separate oral doses from other oral medicines by at least 3 hours.</p><p><b>Harriet Lane:</b> 1 g/kg per dose; by mouth every 6 h with a maximum of 15 g per dose, rectally every 2–6 h with a maximum of 30–50 g per dose. Not in newborns with slow gut motility.</p>",
   neo: "<p>Rectal route only, under neonatal specialist advice. Oral use is avoided.</p>",
   preg: "<p>Not absorbed; acceptable if needed.</p>", bf: "<p>Not absorbed; compatible.</p>",
   inter: "<p>Binds other oral drugs (levothyroxine, lithium and others): separate by 3 hours or more. Avoid sorbitol (necrosis).</p>",
   ae: "<p>Constipation and faecal impaction, colonic necrosis (rare but serious), hypercalcaemia, hypomagnesaemia.</p>",
   mon: "<p>Potassium daily; bowel action.</p>",
-  src: "<p>UK Kidney Association, Management of Hyperkalaemia in Adults (July 2020; updated Oct 2023 and July 2026) (Guidelines 8.1 and 16.6); RCH Aug 2024; KDIGO CKD 2024 PP 3.11.2.1 (check local availability); Bhutan NEML 2025.</p>"
+  src: "<p>UK Kidney Association, Management of Hyperkalaemia in Adults (July 2020; updated Oct 2023 and July 2026) (Guidelines 8.1 and 16.6); RCH Aug 2024; KDIGO CKD 2024 PP 3.11.2.1 (check local availability); Bhutan NEML 2025; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 szc: {
@@ -291,11 +291,11 @@ iron_sucrose: {
   ind: "<p>Iron deficiency in CKD not responding to or not tolerating oral iron; all patients on haemodialysis who need iron. KDIGO 2026 (adults): <b>not on dialysis</b> — give iron if ferritin is under 100 ng/mL with TSAT under 40%, or ferritin 100–300 with TSAT under 25%; <b>on haemodialysis</b> — if ferritin is 500 or less and TSAT 30% or less. Withhold iron if ferritin is over 700 ng/mL or TSAT is 40% or more.</p>",
   ci: "<p>Previous serious reaction to IV iron; active bacteraemia; iron overload; first trimester.</p>",
   adult: "<p>100–200 mg slow IV per dose (max 200 mg per injection). Non-dialysis CKD course: 200 mg on 5 occasions over 14 days (1,000 mg total). Observe for 30 minutes after each dose.</p>",
-  child: "<p>Age 2 years or older (product label): <b>0.5 mg/kg, max 100 mg per dose</b>, every 2 weeks (haemodialysis) or every 4 weeks (non-dialysis or PD), for 12 weeks. Iron thresholds in children are individualised by the paediatric nephrologist (KDIGO 2026).</p>",
+  child: "<p>Age 2 years or older (product label): <b>0.5 mg/kg, max 100 mg per dose</b>, every 2 weeks (haemodialysis) or every 4 weeks (non-dialysis or PD), for 12 weeks. Iron thresholds in children are individualised by the paediatric nephrologist (KDIGO 2026).</p><p><b>Harriet Lane:</b> limited data in children on haemodialysis: about 1 mg/kg each dialysis to replete iron, 0.3 mg/kg each dialysis to maintain it.</p>",
   preg: "<p>Avoid in the first trimester; acceptable in the 2nd and 3rd.</p>", bf: "<p>Compatible.</p>",
   ae: "<p>Hypotension, hypersensitivity (rare), metallic taste, phlebitis.</p>",
   mon: "<p>Ferritin and TSAT at least every 3 months; do not check within 1 week of a dose.</p>",
-  src: "<p>KDIGO 2026 Anemia in CKD; Venofer product label; Bhutan NEML 2025.</p>"
+  src: "<p>KDIGO 2026 Anemia in CKD; Venofer product label; Bhutan NEML 2025; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 ferrous: {
@@ -320,11 +320,11 @@ calcitriol: {
   ind: "<p>Adults: not routinely used in CKD G3a–G5 before dialysis; reserve for severe and progressive hyperparathyroidism (KDIGO CKD-MBD 2017). Children: may be used to keep calcium in the age-appropriate range and to protect growth.</p>",
   ci: "<p>Hypercalcaemia; high phosphate (correct first).</p>",
   adult: "<p>0.25 microgram daily or on alternate days, adjusted by calcium, phosphate and PTH.</p>",
-  child: "<p>Specialist weight- and PTH-guided dosing.</p>",
+  child: "<p>Specialist weight- and PTH-guided dosing.</p><p><b>Harriet Lane:</b> for low calcium or hypoparathyroidism: start 0.25 micrograms once daily and step up every 2–4 weeks; usual maintenance under 1 year 0.02–0.06 micrograms/kg, 1–5 years 0.25–0.75 micrograms, over 6 years 0.5–2 micrograms a day.</p>",
   preg: "<p>Use only if clearly needed.</p>",
   ae: "<p>Hypercalcaemia, hyperphosphataemia, vascular calcification.</p>",
   mon: "<p>Calcium and phosphate every 1–3 months; PTH.</p>",
-  src: "<p>KDIGO 2017 Clinical Practice Guideline Update for CKD-MBD, Kidney Int Suppl 2017;7:1–59; Bhutan NEML 2025.</p>"
+  src: "<p>KDIGO 2017 Clinical Practice Guideline Update for CKD-MBD, Kidney Int Suppl 2017;7:1–59; Bhutan NEML 2025; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 calcium_carbonate: {
@@ -334,9 +334,9 @@ calcium_carbonate: {
   ind: "<p>Hyperphosphataemia in CKD G3a–G5D. KDIGO 2017 suggests <b>restricting</b> calcium-based binders in adults because of vascular calcification. ICMR India starts with calcium binders and switches to non-calcium binders if calcium is above 9 mg/dL, there is vascular calcification or PTH is low.</p>",
   ci: "<p>Hypercalcaemia; adynamic bone disease; extensive vascular calcification.</p>",
   adult: "<p>1–2 tablets (500–1,000 mg elemental calcium) with each main meal. Keep <b>elemental calcium from binders at or below 1,500 mg/day</b> (KDOQI 2003).</p>",
-  child: "<p>Dose by meal phosphate content and age; specialist and dietitian guided.</p>",
+  child: "<p>Dose by meal phosphate content and age; specialist and dietitian guided.</p><p><b>Harriet Lane:</b> as a phosphate binder, keep elemental calcium from binders at or below 1,500 mg/day and total calcium from all sources at or below 2,000 mg/day (KDOQI limits).</p>",
   ae: "<p>Hypercalcaemia, constipation.</p>",
-  src: "<p>KDIGO CKD-MBD 2017; KDOQI Bone Metabolism Guidelines 2003; ICMR STW CKD 2026; Bhutan NEML 2025.</p>"
+  src: "<p>KDIGO CKD-MBD 2017; KDOQI Bone Metabolism Guidelines 2003; ICMR STW CKD 2026; Bhutan NEML 2025; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 sevelamer: {

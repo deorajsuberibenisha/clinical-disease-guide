@@ -28,13 +28,13 @@ budesonide_formoterol: {
   ind: "<p>GINA 2026 Track 1 (preferred): low-dose ICS–formoterol as-needed (Steps 1–2) or as maintenance-and-reliever (SMART/MART) from Step 3. Also used as a fixed-dose ICS–LABA twice daily.</p>",
   ci: "<ul><li>Not for acute bronchospasm rescue in people on a different reliever unless prescribed as SMART.</li><li>Severe milk-protein allergy (some formulations).</li></ul>",
   adult: "<ul><li><b>As-needed only (AIR):</b> low-dose budesonide–formoterol 100/6 or 200/6 micrograms, 1–2 puffs when needed.</li><li><b>SMART/MART:</b> 1–2 puffs once or twice daily (maintenance) <b>plus</b> 1–2 puffs as needed for symptoms, to a maximum of about 8–12 puffs a day in exacerbations.</li></ul>",
-  child: "<p>Approved from 12 years for SMART; in 6–11 years it is used as twice-daily ICS–LABA or under specialist guidance. Always give through a spacer.</p>",
+  child: "<p>Approved from 12 years for SMART; in 6–11 years it is used as twice-daily ICS–LABA or under specialist guidance. Always give through a spacer.</p><p><b>Harriet Lane:</b> 5–11 years: 2 puffs of 80/4.5 twice daily; maximum 4 puffs a day.</p>",
   preg: "<p>ICS–LABA is safe in pregnancy; budesonide is the preferred corticosteroid.</p>", bf: "<p>Compatible.</p>",
   renal: "<p>No dose change.</p>", hep: "<p>No dose change.</p>",
   inter: "<p>Strong CYP3A4 inhibitors (clarithromycin, azoles) can raise systemic formoterol and budesonide exposure.</p>",
   ae: "<p>Oral candidiasis and dysphonia (rinse the mouth after use), tremor, palpitations, and — at high dose — the usual ICS local effects.</p>",
   mon: "<p>Inhaler technique, exacerbation frequency, and growth in children on long-term therapy.</p>",
-  src: "<p>GINA 2026 (Track 1, SMART/MART); BTS/SIGN 158; product labels.</p>"
+  src: "<p>GINA 2026 (Track 1, SMART/MART); BTS/SIGN 158; product labels; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 beclometasone: {

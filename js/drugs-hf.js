@@ -62,14 +62,14 @@ bisoprolol: {
   ind: "<p>Chronic HFrEF (once euvolaemic) as one of the four pillars; rate control in atrial fibrillation.</p>",
   ci: "<ul><li>Marked bradycardia, heart block, or cardiogenic shock.</li><li>Severe asthma (carvedilol and metoprolol are less beta-1 selective; use caution).</li><li><b>Do not start during acute decompensation</b> — start when stable and euvolaemic.</li></ul>",
   adult: "<p><b>Bisoprolol:</b> 1.25 mg once daily, double every 2–4 weeks to 10 mg once daily.<br><b>Carvedilol:</b> 3.125 mg twice daily, double to 25 mg twice daily (50 mg BD if over 85 kg).<br><b>Metoprolol succinate:</b> 12.5–25 mg once daily to 200 mg once daily.<br>Titrate to the highest tolerated dose; expect a small, transient worsening at first.</p>",
-  child: "<p>Specialist use in dilated cardiomyopathy (usually carvedilol), titrated slowly under paediatric cardiology care.</p>",
+  child: "<p>Specialist use in dilated cardiomyopathy (usually carvedilol), titrated slowly under paediatric cardiology care.</p><p><b>Harriet Lane:</b> no bisoprolol dose for children. For heart failure it gives carvedilol: start 0.1 mg/kg/day in 2 doses, double every 2 weeks as tolerated to 0.8–1 mg/kg/day (3 doses under 4 years).</p>",
   preg: "<p>Safe and preferred in pregnancy (may cause fetal bradycardia/growth restriction — monitor).</p>", bf: "<p>Compatible; bisoprolol and metoprolol are preferred.</p>",
   renal: "<p>No dose change.</p>", hep: "<p>Carvedilol needs caution in severe liver disease; bisoprolol/metoprolol are renally cleared.</p>",
   elderly: "<p>Start low; watch bradycardia and hypotension.</p>",
   inter: "<p>Verapamil/diltiazem (additive bradycardia/block), other negative chronotropes.</p>",
   ae: "<p>Bradycardia, hypotension, fatigue, dizziness, and (early) fluid retention or worsened breathlessness — treat with diuretics, not by stopping the beta-blocker.</p>",
   mon: "<p>Heart rate, BP and symptoms at each titration step.</p>",
-  src: "<p>CIBIS-II, MERIT-HF, COPERNICUS trials; ESC 2021/2023; ACC/AHA 2022; BNF.</p>"
+  src: "<p>CIBIS-II, MERIT-HF, COPERNICUS trials; ESC 2021/2023; ACC/AHA 2022; BNF; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 digoxin: {
@@ -79,7 +79,7 @@ digoxin: {
   ind: "<p>HFrEF with persistent symptoms despite GDMT, or heart failure with rapid atrial fibrillation.</p>",
   ci: "<ul><li>Heart block (without pacemaker); ventricular arrhythmias.</li><li>Hypertrophic cardiomyopathy (with outflow obstruction).</li><li>Hypokalaemia — correct before use.</li></ul>",
   adult: "<p><b>62.5–250 micrograms once daily</b>, chosen by age, kidney function and size (typically 62.5–125 micrograms in the elderly or in kidney impairment). If rapid control is needed, a loading dose of 0.5–1 mg is given in divided doses. Target level 0.5–0.9 ng/mL.</p>",
-  child: "<p>Specialist dosing by weight (digitalising then maintenance), under paediatric cardiology care.</p>",
+  child: "<p>Specialist dosing by weight (digitalising then maintenance), under paediatric cardiology care.</p><p><b>Harriet Lane:</b> total digitalising dose (mcg/kg, oral / IV): preterm 20 / 15; term newborn 30 / 20; 1 month–2 years 40–50 / 30–40; 2–10 years 30–40 / 20–30; over 10 years 10–15 / 8–12. Daily maintenance (oral) 5, 8–10, 10–12, 8–10 and 2.5–5 mcg/kg in the same age groups, split twice daily under 10 years.</p>",
   preg: "<p>Safe (monitor levels — they fall in pregnancy).</p>", bf: "<p>Compatible.</p>",
   renal: "<p class='warn'>Renally cleared with a narrow therapeutic index: reduce the dose in kidney impairment and monitor levels and toxicity closely.</p>",
   hep: "<p>No dose change.</p>",
@@ -87,7 +87,7 @@ digoxin: {
   ae: "<p>Nausea, anorexia, visual disturbance (yellow vision), confusion, and arrhythmias (ectopics, AV block, atrial tachycardia with block).</p>",
   mon: "<p>Potassium, kidney function, and digoxin levels when starting, changing dose, or in toxicity.</p>",
   tox: "<p>Toxicity is more likely with hypokalaemia, kidney failure or interacting drugs. Features are GI, visual and arrhythmic; severe toxicity is treated with digoxin-specific antibody fragments (where available) and supportive care.</p>",
-  src: "<p>Digitalis Investigation Group (DIG), N Engl J Med 1997;336:525–533; ESC 2021/2023; BNF.</p>"
+  src: "<p>Digitalis Investigation Group (DIG), N Engl J Med 1997;336:525–533; ESC 2021/2023; BNF; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 gtn: {
@@ -97,13 +97,13 @@ gtn: {
   ind: "<p>Acute pulmonary oedema / acute heart failure with a systolic BP over 110 mmHg.</p>",
   ci: "<ul><li>Systolic BP below about 90–100 mmHg, or aortic stenosis.</li><li>Recent phosphodiesterase-5 inhibitor (sildenafil/tadalafil) — profound hypotension.</li><li>Right ventricular infarction.</li></ul>",
   adult: "<p><b>Sublingual 0.4–0.8 mg</b> repeated, or <b>IV infusion 10–200 micrograms/min</b> titrated to BP and symptoms. Keep systolic BP above about 100 mmHg.</p>",
-  child: "<p>Specialist use only.</p>",
+  child: "<p>Specialist use only.</p><p><b>Harriet Lane:</b> IV infusion start 0.25–0.5 micrograms/kg/min, increase by 0.5–1 every 3–5 minutes; usual 1–5, maximum 20 micrograms/kg/min.</p>",
   preg: "<p>Use only if clearly needed.</p>", bf: "<p>Compatible.</p>",
   renal: "<p>No dose change.</p>", hep: "<p>Caution in severe liver disease.</p>",
   inter: "<p>Phosphodiesterase-5 inhibitors (contraindicated); other vasodilators.</p>",
   ae: "<p>Headache, flushing, hypotension, reflex tachycardia, and tolerance with continuous use.</p>",
   mon: "<p>BP continuously; titrate to symptom relief without dropping the pressure too far.</p>",
-  src: "<p>ESC 2021 acute HF guideline; Bhutan STG 2024; BNF.</p>"
+  src: "<p>ESC 2021 acute HF guideline; Bhutan STG 2024; BNF; Harriet Lane Handbook, 23rd ed. (2023).</p>"
 },
 
 hydralazine: {
