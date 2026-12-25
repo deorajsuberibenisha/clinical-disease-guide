@@ -120,7 +120,7 @@
       else if (inf === "pin") t = alb ? `<b>Albendazole ${alb} mg</b>, repeat after 2 weeks; treat the whole household; nails short, hand washing, wash bedding.` : "Under 1 year: hygiene measures; specialist advice.";
       else if (inf === "tape") t = `<b>Niclosamide ${age > 6 ? "2 g" : age >= 2 ? "1 g" : "500 mg"}</b> chewed once (or praziquantel 5–10 mg/kg once, not on NEML). If seizures or nodules: think neurocysticercosis — CT and refer.`;
       else if (inf === "strong") t = w > 0 ? `<b>Ivermectin ${r1(0.2 * w)} mg</b> (200 µg/kg) once daily for 2 days (over 15 kg). Treat before steroids in anyone from an endemic area (hyperinfection risk).` : "Enter weight.";
-      else if (inf === "giard") t = w > 0 ? `<b>Metronidazole ${age >= 12 ? "400 mg" : Math.min(400, Math.round(5 * w)) + " mg"} 8-hourly for 5 days</b> (STG; child 5 mg/kg/dose, hospital IMNCI 2024).` : "Enter weight.";
+      else if (inf === "giard") t = w > 0 ? `<b>Metronidazole ${age >= 13 ? "400 mg" : Math.min(400, Math.round(5 * w)) + " mg"} 8-hourly for 5 days</b> (STG; child under 13: 5 mg/kg/dose, hospital IMNCI 2024).` : "Enter weight.";
       else t = w > 0 ? `<b>Albendazole ${age >= 12 || w >= 60 ? "400 mg" : Math.min(400, Math.round(7.5 * w)) + " mg"} 12-hourly</b> (15 mg/kg/day, max 800 mg/day) for 1–3 months around surgery/PAIR; check LFT and FBC; refer.` : "Enter weight.";
       out.innerHTML = `<p style="margin:0">${t}</p>${an ? "<p style='margin:6px 0 0'>Anaemia (hookworm): give <b>iron + folic acid</b> for 3 months as well.</p>" : ""}<p class="warn" style="margin:8px 0 0">Prevention: toilets, shoes, hand washing with soap, safe water, cook pork and beef well, wash hands after handling dogs.</p>`;
     });
