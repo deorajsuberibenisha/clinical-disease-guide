@@ -94,6 +94,18 @@
     sqt(L) { const a = { I: .3, II: .5, V2: .85, V3: .9, V4: .8, V5: .6, V6: .4 }; for (const n in a) { L[n].t = a[n]; L[n].st = 0; } },
     hyper(L) { const a = { V1: [.04, .35], V2: [.1, 1.15], V3: [.12, 1.35], V4: [.09, 1.15], V5: [.03, .65] }; for (const n in a) { L[n].st = a[n][0]; L[n].t = a[n][1]; L[n].wt = 1; } L.V2.r = .3; L.V3.r = .5; L.V4.r = .9; L.II.st = -.04; L.II.t = .16; },
     hlat(L) { L.I.st = .11; L.I.t = .3; L.II.st = -.1; L.II.t = .08; L.V2.st = .17; L.V2.t = .55; L.V1.st = .02; L.V3.st = .04; L.V5.st = 0; L.V6.st = .02; },
+    // third set for the learning section (26 Dec 2026, night)
+    fasc(L) { const a = { I: [[.24, .24, .5], [.72, .28, -.4]], II: [[.14, .14, .18], [.52, .38, -1.0]], V1: [[.14, .14, .2], [.32, .14, -.22], [.66, .34, .95]], V2: [[.16, .16, .35], [.38, .16, -.3], [.7, .3, .7]], V3: [[.22, .22, .6], [.64, .34, -.6]], V4: [[.22, .22, .6], [.62, .36, -.8]], V5: [[.2, .2, .5], [.6, .38, -.9]], V6: [[.18, .18, .35], [.58, .4, -.85]] }, t = { I: .1, II: .3, V1: -.3, V2: -.25, V3: .15, V4: .25, V5: .28, V6: .25 }; for (const n in a) { const l = L[n]; l.x = a[n]; l.t = t[n]; l.st = 0; l.p = 0; } L.V4R.x = a.V1; L.V4R.t = -.2; },
+    rvot(L) { const a = { I: .15, II: 1.5, V1: -1.0, V2: -1.5, V3: -.7, V4: 1.2, V5: 1.4, V6: 1.2, V4R: -.8 }; wide(L, a, .3); L.V1.x = [[.1, .1, .12], [.56, .42, -1.05]]; L.V2.x = [[.1, .1, .2], [.56, .42, -1.6]]; L.V3.x = [[.16, .16, .45], [.6, .38, -.8]]; },
+    antid(L) { const a = { I: .55, II: .9, V1: .6, V2: 1.15, V3: 1.35, V4: 1.4, V5: 1.2, V6: .9, V4R: .4 }; for (const n of BASE) { const l = L[n], v = a[n]; l.x = [[.36, .36, v * .55], [.62, .34, v * .8]]; l.p = 0; l.q = 0; l.st = -v * .08; l.t = -v * .28; l.u = 0; } },
+    lpfb(L) { L.I.x = [[.14, .14, .2], [.54, .32, -.7]]; L.II.x = [[.48, .32, .8]]; L.I.t = .18; L.II.t = .28; L.V5.s = -.4; L.V6.s = -.25; L.V6.r = .8; },
+    rbant(L) { MOD.rbbb(L); const a = { V1: [.2, .35], V2: [.38, .6], V3: [.4, .65], V4: [.28, .55], V5: [.1, .3], I: [.08, .2], II: [-.1, .05] }; for (const n in a) { L[n].st = a[n][0]; L[n].t = a[n][1]; } L.V1.x = [[.16, .16, -.3], [.66, .34, .9]]; L.V2.x = [[.18, .18, -.45], [.68, .32, .75]]; L.V3.x = [[.18, .18, -.4], [.66, .34, .5]]; },
+    shark(L) { const a = { I: [.5, .55], II: [.35, -.45], V1: [.25, .2], V2: [1.0, 1.3], V3: [1.5, 1.9], V4: [1.6, 2.0], V5: [1.3, 1.6], V6: [.8, 1.0] }; for (const n in a) { const l = L[n]; l.q = 0; l.x = [[.48, .48, a[n][0]]]; l.cv = a[n][1]; l.cvs = 1; l.st = 0; l.t = 0; } L.V1.x = [[.2, .2, .15], [.55, .35, -.4]]; },
+    avl1(L) { L.I.st = -.06; L.I.t = -.04; L.II.st = .05; L.II.t = .42; L.V2.st = 0; },
+    dmd(L) { L.V1.r = 1.35; L.V1.s = -.45; L.V2.r = 1.6; L.V2.s = -.9; L.V1.t = .1; L.V2.t = .25; L.V4R.r = 1.0; L.I.q = -.28; L.V4.q = -.2; L.V5.q = -.5; L.V6.q = -.5; L.II.q = -.12; },
+    amyl(L) { MOD.low(L); L.II.q = -.12; L.II.qw = 1; L.V1.x = [[.45, .42, -.5]]; L.V2.x = [[.45, .42, -.7]]; L.V3.x = [[.12, .12, .05], [.52, .42, -.65]]; L.V4.r = .3; L.V4.s = -.4; L.V5.r = .45; L.V6.r = .4; for (const n of ["V4", "V5", "V6", "I", "II"]) L[n].t = .05; },
+    crvh(L) { L.I.r = .2; L.I.s = -.75; L.I.q = 0; L.II.r = .9; L.II.s = -.35; L.II.p = .26; L.V1.r = 1.7; L.V1.s = -.2; L.V1.t = .28; L.V4R.r = 1.4; L.V4R.t = .2; L.V2.r = 1.6; L.V2.s = -.8; L.V2.t = .15; L.V3.r = 1.2; L.V3.s = -1.1; L.V5.r = .8; L.V5.s = -.9; L.V6.r = .5; L.V6.s = -.85; L.V6.q = 0; },
+    notch(L) { const a = { I: .12, II: .24, V2: .32, V3: .36, V4: .34, V5: .28, V6: .2 }; for (const n in a) { L[n].t = a[n]; L[n].nt = a[n] * .95; } },
     // complexes that start in a ventricle: one broad deflection, with ST and T pointing the other way
     vent(L) { const a = { I: -.6, II: -.75, V1: 1.2, V2: 1.1, V3: .8, V4: -.6, V5: -.9, V6: -1.0, V4R: .9 }; wide(L, a, .32); },
     ventB(L) { const a = { I: .5, II: 1.1, V1: -1.0, V2: -1.4, V3: -1.0, V4: .9, V5: 1.2, V6: 1.0, V4R: -.8 }; wide(L, a, .32); },
@@ -109,6 +121,7 @@
     for (const n of BASE) {
       const l = L[n], a = new Float32Array(len), q = qrsOf(l, n);
       let wr = Math.min(wrMax - 6, avail * .42), wl = Math.min(wr * 1.35, Math.max(avail * .45, avail - wr - 55)); if (l.tent) { wr = Math.min(62, avail * .3); wl = wr * 1.05; } if (l.ta) { wl = Math.min(avail - wr * .7, wr * 2); wr *= .7; } if (l.sw) { wr = avail * .5; wl = avail * .5; } if (l.lst) { wr = 82; wl = 105; } if (l.wt) { wr = avail * .4; wl = avail * .45; }
+      if (l.nt) { wl = 62; wr = 78; }
       const tp = QT - wr;
       for (let i = 0; i < len; i++) {
         const t = i * DT - PRE; let v = 0;
@@ -118,7 +131,9 @@
         if (l.u) v += l.u * bump(t - QT - 75, 85);
         if (l.j) v += l.j * bump(t - D - 8, 26);
         if (l.eps) v += l.eps * bump(t - D - 26, 13);
-        if (l.cv && t > D * .62) v += l.cv * smooth(t, D * .62, D) * (1 - smooth(t, D, tp));
+        if (l.cvs) { if (t > D * .3) v += l.cv * smooth(t, D * .3, D * .6) * Math.max(0, 1 - Math.max(0, t - D * .6) / (QT - 40 - D * .6)); }
+        else if (l.cv && t > D * .62) v += l.cv * smooth(t, D * .62, D) * (1 - smooth(t, D, tp));
+        if (l.nt) v += l.nt * bump(t - tp + 118, t < tp - 118 ? 105 : 62);
         if (l.spike && t >= -8 && t <= -4) v += l.spike;
         a[i] = v;
       }
@@ -160,7 +175,7 @@
     const D = s.d || Math.round((has("rbbb") || has("bifas") ? 140 : 90) * kid), QT = Math.max(qtAt(rr), D + (s.k === "sinus" ? 110 : 90)), pr = s.pr || Math.round(clamp((160 - (hr - 70) * .25) * (kid < 1 ? kid + .08 : 1), 92, 200)), pw = Math.min(has("pm") ? 122 : 96 * (kid < 1 ? kid + .05 : 1), pr - 14);
     const o = { catq: !!s.ca }, N = table(L, D, QT, o), P = pTable(L, pr, pw);
     const extra = (mods, d, qt) => { const M = leadsFor(age); mods.forEach(m => MOD[m](M, 1)); return table(M, d, qt, {}); };
-    const B = [], A = [], Z = []; let t = 0, n = 0, end = 0, lastRR = rr;
+    const B = [], A = [], Z = [], X = []; let t = 0, n = 0, end = 0, lastRR = rr;
     // b: {t ms of QRS onset, T table, g gain, f pulse strength}
     const beat = (at, T, g, f) => { B.push({ t: at, T, g: g || 1, f: f == null ? 1 : f }); n++; };
     const wideT = (m, d) => extra([m], d, Math.min(clamp(qtAt(rr) + 40, d + 130, 560), Math.max(d + 120, rr - 20)));
@@ -182,8 +197,20 @@
       afchb() { fib = FIB; step = () => { t += rr; beat(t, N); }; },
       flutter() { const ar = 60000 / (s.ar || hr * 2), c = Math.round(rr / ar); atrial = { ar }; step = () => { let k = c; if (gap && t < gap[0] && t + c * ar > gap[0]) k = Math.round(gap[1] / ar); t += k * ar; beat(t, N); }; },
       svt() { step = () => { t += rr; beat(t, N); }; },
+      // flutter whose block changes from beat to beat: s.pat = flutter waves per beat
+      flutv() { const ar = 60000 / (s.ar || 300), pat = s.pat || [2, 4, 3, 2, 4, 4]; atrial = { ar }; step = () => { t += pat[n % pat.length] * ar; beat(t, N); }; },
+      // several spots in the atria: the P wave changes its shape, the PR and the RR interval change with it
+      mat() { const sh = [[1, 1, 1], [-.9, .5, 1.5], [1.9, 1.6, .4], [.35, -1, -1.2]].map(q => { const M = leadsFor(age); for (const b of BASE) M[b].p *= b === "I" ? q[0] : b === "II" ? q[1] : q[2]; return M; }), PRs = [150, 122, 175, 110], T = sh.map((m, i) => pTable(m, PRs[i], Math.min(pw, 92))); step = () => { t += rr * (.72 + .56 * R()); const i = Math.floor(R() * 4); X.push({ t: t - PRs[i], T: T[i] }); beat(t, N, 1, .8); }; },
+      // high-grade block: only every s.of-th P wave gets through, always with the same PR
+      hgb() { const of = s.of || 3; step = () => { t += rr; for (let i = 0; i < of; i++) A.push(t - pr + i * rr / of); beat(t, N); }; },
+      // P waves alone: the atria beat, the ventricles do not
+      pstand() { step = () => { t += rr; A.push(t); }; },
+      // two-chamber pacemaker: spike, P wave, spike, broad complex
+      ddd() { W = extra(["paced"], 160, clamp(qtAt(rr) + 40, 300, 560)); step = () => { t += rr; Z.push(t - pr - 14); A.push(t - pr); beat(t, W); }; },
+      // a pacemaker that does not see the heart's own beats: spikes march through and catch the ventricle now and then
+      blind() { W = extra(["paced"], 160, clamp(qtAt(rr) + 40, 300, 560)); const zr = 60000 / (s.pr0 || 60); let z = 700, last = -1e4, lastW = 0, c = 200; step = () => { c += rr; while (z < c) { if (z - last > (lastW ? 430 : 370)) { beat(z + 8, W, 1, .7); last = z + 8; lastW = 1; } else Z.push(z); z += zr; } A.push(c - pr); t = c; if (c - last > (lastW ? 440 : 260)) { beat(c, N); last = c; lastW = 0; } }; },
       junct() { step = () => { t += rr * (1 + (R() - .5) * .01); beat(t, N); }; },
-      vt() { W = wideT("vent", s.d || 170); const F = table(leadsFor(age), 90, 260, {}); let a = 200; step = () => { t += rr; const cap = n % 11 === 7; beat(cap ? t - rr * .12 : t, cap ? F : W, 1, .5); while (a < t) { A.push(a); a += 60000 / 82; } }; },
+      vt() { W = wideT(s.vm || "vent", s.d || 170); const F = table(leadsFor(age), 90, 260, {}); let a = 200; step = () => { t += rr; const cap = n % 11 === 7; beat(cap ? t - rr * .12 : t, cap ? F : W, 1, .5); while (a < t) { A.push(a); a += 60000 / 82; } }; },
       aivr() { W = wideT("ventB", 140); step = () => { t += rr; beat(t, W, 1, .8); }; },
       bidir() { W = wideT("ventC", 140); W2 = wideT("vent", 140); step = () => { t += rr; beat(t, n % 2 ? W : W2, 1, .4); }; },
       preaf() { const V = [115, 140, 165].map((d, i) => { const M = leadsFor(age); MOD.delta(M); for (const q of BASE) { const l = M[q]; l.x = [[.42, .42, l.x[0][2] * (1.6 + i)], [.6 - i * .03, .3 + i * .05, l.x[1][2] * (.9 + i * .08)]]; l.t = -.25 * Math.sign(l.x[1][2]); } return table(M, d, d + 130, {}); });
@@ -205,10 +232,12 @@
       for (let i = A.length - 1; i >= 0; i--) { const d = ms - A[i]; if (d < 0) continue; if (d > 400) break; v += look(P, lead, d); }
       for (let i = Z.length - 1; i >= 0; i--) { const d = ms - Z[i]; if (d < 0) continue; if (d < 9) v += SPK[lead]; break; }
       const x = ms / 1000;
+      for (let i = X.length - 1; i >= 0; i--) { const d = ms - X[i].t; if (d < 0) continue; if (d > 400) break; v += look(X[i].T, lead, d); }
+      if (s.tremor) { const w = 2 * Math.PI * 5.1 * x + .9 * Math.sin(x * 1.3), q = { I: 1, II: 1, III: 0, aVR: -1, aVL: .5, aVF: .5 }[lead]; v += s.tremor * (q == null ? .12 : q) * (Math.sin(w) + .35 * Math.sin(2 * w + .8)) * (.65 + .35 * Math.sin(x * 2.1) + .2 * Math.sin(x * .7 + 1)); }
       if (fib && !(gap && ms > gap[0])) { const p = lead.charCodeAt(lead.length - 1); v += fib[lead] * (Math.sin(x * 2 * Math.PI * f0 + ph[0] + p + 1.2 * Math.sin(x * 1.7)) * .6 + Math.sin(x * 2 * Math.PI * (f0 + 1.9) + ph[1] + p * .7) * .4 + Math.sin(x * 2 * Math.PI * 3.3 + ph[2]) * .3) * (.8 + .3 * Math.sin(x * .9)); }
       if (atrial) { const u = ((ms % atrial.ar) + atrial.ar) % atrial.ar / atrial.ar; const saw = u < .68 ? u / .68 : 1 - (u - .68) / .32; v += FLUT[lead] * (lead === "V1" || lead === "V4R" ? bump(u - .5, .3) * 1.1 : saw - .5); }
       if (s.k === "torsades") { const e = LEADS.includes(lead) && DERIVE[lead] ? null : 1; const g = q => TWIST[q] * twist(x, PHASE[q]); v = e ? g(lead) : DERIVE[lead][0] * g("I") + DERIVE[lead][1] * g("II"); }
-      if (s.k === "vf") { const g = q => CHAOS[q] * vf(x, PHASE[q]); v = DERIVE[lead] ? DERIVE[lead][0] * g("I") + DERIVE[lead][1] * g("II") : g(lead); }
+      if (s.k === "vf") { const g = q => CHAOS[q] * vf(x, PHASE[q]); v = (DERIVE[lead] ? DERIVE[lead][0] * g("I") + DERIVE[lead][1] * g("II") : g(lead)) * (s.amp || 1); }
       return v;
     }
     // torsades: broad complexes at 220 a minute whose size and direction wind around the baseline every few seconds
@@ -216,7 +245,7 @@
     const vf = (x, p) => (.75 + .35 * Math.sin(x * 1.3 + p) + .2 * Math.sin(x * 3.1)) * (Math.sin(2 * Math.PI * 4.7 * x + 1.9 * Math.sin(x * 2.3) + p) * .6 + Math.sin(2 * Math.PI * 6.3 * x + 1.4 * Math.sin(x * 3.7 + p) + 2 * p) * .4 + Math.sin(2 * Math.PI * 3.1 * x + p * 3) * .3);
     // the pulse seen by the finger probe: arrives about 200 ms after the QRS, weaker after a short filling time
     function pleth(ms, rp) {
-      if (s.nopulse || s.k === "vf" || s.k === "asystole") return 0;
+      if (s.nopulse || s.k === "vf" || s.k === "asystole" || s.k === "pstand") return 0;
       if (s.k === "torsades") return .16 * (1 + Math.sin(ms / 1000 * 2 * Math.PI * 1.9)) * .5;
       const m = ms - 200; upTo(ms); let i = B.length - 1; while (i > 0 && B[i].t > m) i--;
       const b = B[i]; if (!b || b.t > m) return 0; const pv = i ? b.t - B[i - 1].t : lastRR, nx = B[i + 1] ? B[i + 1].t - b.t : rr, w = Math.min(nx, 950), u = (m - b.t) / w; if (u >= 1) return 0;
@@ -225,10 +254,10 @@
       return amp * clamp(up * .95 + notch, 0, 1);
     }
     const chaos = /^(vf|asystole|torsades)$/.test(s.k);
-    const rate = ms => { if (chaos) return 0; upTo(ms); const w = B.filter(b => b.t <= ms && b.t > ms - 8000); return w.length > 2 ? Math.round(60000 * (w.length - 1) / (w[w.length - 1].t - w[0].t)) : Math.round(hr); };
+    const rate = ms => { if (chaos || s.k === "pstand") return 0; upTo(ms); const w = B.filter(b => b.t <= ms && b.t > ms - 8000); return w.length > 2 ? Math.round(60000 * (w.length - 1) / (w[w.length - 1].t - w[0].t)) : Math.round(hr); };
     const beatsIn = (a, b) => { upTo(b); return B.filter(q => q.t >= a && q.t < b).map(q => ({ t: q.t, D: q.T.D, QT: q.T.QT })); };
     let mx = .6, mn = -.4; const range = lead => { mx = .5; mn = -.35; for (let m = 0; m < 5000; m += 8) { const v = volt(lead, m); if (v > mx) mx = v; if (v < mn) mn = v; } return [mn, mx]; };
-    return { volt, pleth, rate, range, beatsIn, spec: s, D, QT, pr, hr, chaos, atria: () => A.slice(), spikes: () => Z.slice() };
+    return { volt, pleth, rate, range, beatsIn, spec: s, D, QT, pr, hr, chaos, atria: () => X.length ? X.map(q => q.t) : A.slice(), spikes: () => Z.slice() };
   }
 
   /* ---------- the 12-lead sheet: 25 mm/s, 10 mm/mV ---------- */
