@@ -526,7 +526,7 @@
     dose: [CEF], g: { bt: "The special scan is not available here: surgeon looks." },
     trap: [["Normal appendix removed, belly closed", "Look at the last metre of small bowel first."]],
     q: [{ q: "Child of 2 years, large red stools, no pain. What do you think of?", o: ["Meckel pouch", "Worms", "Piles", "Milk"], w: "Acid from the pouch makes an ulcer." }],
-    ch: [["meckel-diverticulum", "Meckel diverticulum"]], src: [CO("inflamed Meckel diverticulum", "Meckel-Divertikel_mit_akut-entzuendlichen_Veraenderungen_80W_-_CT_coronar_-_001.jpg"), M("Meckel's diverticulum in the 21st century, 2018", "30170459")] }
+    ch: [["meckel-diverticulum", "Meckel diverticulum"]], src: [CO("inflamed Meckel diverticulum", "Meckel-Divertikel_mit_akut-entzuendlichen_Veraenderungen_80W_-_CT_coronar_KM_pv_-_001.jpg"), M("Meckel's diverticulum in the 21st century, 2018", "30170459")] }
 
   ]);
 })();
