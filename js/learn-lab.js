@@ -191,5 +191,34 @@
     wire(el, st, draw); onW(A, draw); draw(); return { stop() {} };
   };
 
+  /* ---------- oxygen curve: Severinghaus 1979, shifted by pH (0.48 per unit) and temperature (0.024 per degree) ---------- */
+  LAB.odc = function (el) {
+    const st = { p: 90, ph: 7.4, t: 37, hb: 14 }, fmt = { ph: v => v.toFixed(2), t: v => v.toFixed(1) };
+    const sat = (p, ph, t) => { const q = p * Math.pow(10, .48 * (ph - 7.4) - .024 * (t - 37)); return 1 / (23400 / (q * q * q + 150 * q) + 1); };
+    el.innerHTML = `<div class="lb-two"><div><canvas data-a role="img" aria-label="Oxygen saturation against oxygen pressure"></canvas></div><div>${sl("p", "pO₂", 10, 150, 1, st.p, "mmHg")}${sl("ph", "pH", 6.9, 7.7, .02, "7.40", "")}${sl("t", "Temperature", 32, 42, .5, "37.0", "°C")}${sl("hb", "Haemoglobin", 4, 20, .5, st.hb, "g/dL")}<p class="lb-now" data-now aria-live="polite"></p></div></div><p class="lb-n">Calculated with the Severinghaus equation. The grey line is the normal curve: pH 7.40, 37 °C.</p>`;
+    const cv = el.querySelector("[data-a]"), now = el.querySelector("[data-now]");
+    const draw = () => {
+      const [g, W, H] = size(cv, w => Math.min(300, Math.max(220, w * .72))), L = 40, B = 30, X = p => L + p / 150 * (W - L - 10), Y = s => H - B - s * (H - B - 12), ink = css(el, "--ink"), mu = css(el, "--muted"), blue = css(el, "--blue") || "#3b82c4";
+      g.clearRect(0, 0, W, H); g.strokeStyle = mu; g.globalAlpha = .25; g.lineWidth = 1; g.beginPath(); for (let s = 0; s <= 1.001; s += .25) { g.moveTo(L, Y(s)); g.lineTo(W - 10, Y(s)); } for (let p = 0; p <= 150; p += 30) { g.moveTo(X(p), Y(0)); g.lineTo(X(p), Y(1)); } g.stroke(); g.globalAlpha = 1;
+      g.font = "12px system-ui,sans-serif"; g.fillStyle = mu; g.textAlign = "right"; [0, 50, 100].forEach(s => g.fillText(s + "%", L - 5, Y(s / 100) + 4)); g.textAlign = "center"; [30, 60, 90, 120].forEach(p => g.fillText(p, X(p), H - 12)); g.textAlign = "right"; g.fillText("pO₂ mmHg", W - 10, H - B - 6); g.textAlign = "left";
+      const line = (ph, t, c, w) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); for (let p = 0; p <= 150; p += 1.5) { const y = p ? sat(p, ph, t) : 0; p ? g.lineTo(X(p), Y(y)) : g.moveTo(X(0), Y(0)); } g.stroke(); };
+      line(7.4, 37, mu, 1.5); line(st.ph, st.t, blue, 2.6); const s = sat(st.p, st.ph, st.t), c = 1.34 * st.hb * s + .003 * st.p; g.fillStyle = "#c9443a"; g.beginPath(); g.arc(X(st.p), Y(s), 6.5, 0, 7); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 2; g.stroke();
+      const sh = sat(27, st.ph, st.t) - sat(27, 7.4, 37);
+      now.innerHTML = `Saturation <b>${(s * 100).toFixed(0)}%</b>, oxygen in the blood <b>${c.toFixed(1)}</b> mL per 100 mL. ${sh < -.03 ? "The curve has moved to the right: blood lets oxygen go more easily." : sh > .03 ? "The curve has moved to the left: blood holds on to its oxygen." : st.p > 60 ? "On the flat part a change of pO₂ hardly changes the saturation." : "On the steep part a small fall of pO₂ costs much saturation."}`;
+    };
+    wire(el, st, draw, fmt); const ro = onW(cv, draw); draw(); return { stop() { ro.disconnect(); } };
+  };
+
+  /* ---------- contrast clock: simplified enhancement against time after the injection ---------- */
+  LAB.phase = function (el) {
+    const st = { t: 35 }, bell = (t, m, a, b) => { const d = t - m; return Math.exp(-d * d / (2 * Math.pow(d < 0 ? a : b, 2))); }, rise = (t, m, w) => 1 / (1 + Math.exp(-(t - m) / w));
+    const R = [["Aorta", t => 45 + 290 * bell(t, 30, 8, 14) + 95 * rise(t, 45, 6) * Math.exp(-Math.max(0, t - 45) / 260)], ["Portal vein", t => 45 + 145 * bell(t, 65, 14, 40) + 60 * rise(t, 100, 14) * Math.exp(-Math.max(0, t - 100) / 260)], ["Healthy liver", t => 58 + 58 * bell(t, 72, 18, 60) + 22 * rise(t, 140, 20) * Math.exp(-Math.max(0, t - 140) / 260)], ["Liver cancer", t => 48 + 80 * bell(t, 36, 9, 22) + 22 * rise(t, 70, 14) * Math.exp(-Math.max(0, t - 70) / 240)], ["Spread from the colon", t => 38 + 24 * rise(t, 62, 16) * Math.exp(-Math.max(0, t - 100) / 500)], ["Rim of the kidney", t => 35 + 150 * bell(t, 40, 11, 40) + 85 * rise(t, 90, 12) * Math.exp(-Math.max(0, t - 90) / 260)], ["Kidney pelvis", t => 5 + 900 * rise(t, 230, 16)]];
+    const say = t => t < 20 ? "<b>Before contrast arrives.</b> Good for stones, fresh blood and chalk." : t < 28 ? "<b>Early arterial, about 20 to 25 seconds.</b> Only arteries shine: tear, blocked artery." : t < 50 ? "<b>Late arterial, about 35 to 40 seconds.</b> Tumours fed by arteries shine, such as liver cancer. Search for active bleeding." : t < 95 ? "<b>Portal phase, about 70 seconds.</b> The standard for the belly: liver bright, spread of cancer dark, veins filled." : t < 180 ? "<b>Late, 2 to 3 minutes.</b> Liver cancer has lost its contrast and is darker than the liver. A leak has spread. The whole kidney is even." : "<b>Urine phase, after 4 to 5 minutes.</b> Contrast is in kidney pelvis and ureters: leak or lump in the urinary tract.";
+    el.innerHTML = `${sl("t", "Time after the injection", 0, 300, 1, st.t, "s")}<div class="sc-bar">${[[22, "Early arterial"], [36, "Late arterial"], [70, "Portal"], [160, "Late"], [290, "Urine"]].map(b => `<button type="button" class="lr-chip" data-j="${b[0]}">${b[1]}</button>`).join("")}</div><div class="lb-ph" data-ph></div><p class="lb-now" data-now aria-live="polite"></p><p class="lb-n">A simple model for a healthy heart. The greys are drawn in a soft tissue window (width 350, level 70). A weak heart delays everything: good machines wait until the aorta lights up.</p>`;
+    const box = el.querySelector("[data-ph]"), now = el.querySelector("[data-now]");
+    const draw = () => { box.innerHTML = R.map(r => { const h = r[1](st.t), v = Math.round(clamp((h - (70 - 175)) / 350, 0, 1) * 255); return `<div><i style="background:rgb(${v},${v},${v})"></i><span>${r[0]}</span></div>`; }).join(""); now.innerHTML = say(st.t); };
+    el.addEventListener("click", e => { const b = e.target.closest("[data-j]"); if (b) { setS(el, st, "t", +b.dataset.j); draw(); } }); wire(el, st, draw); draw(); return { stop() {} };
+  };
+
   window.CDG_LAB = LAB;
 })();
