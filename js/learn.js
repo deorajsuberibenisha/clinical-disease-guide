@@ -5,7 +5,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const KEY = "cdg-learn-v1"; let P = {}; try { P = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
-  const SEC = [["ecg", "ECG", "Live 12-lead and monitor, with the treatment"], ["echo", "Echo", "Real moving hearts and what to do next"], ["usg", "Ultrasound", "Lungs, belly, injury, pregnancy, eyes and skin"], ["xray", "X-ray", "Real films with the findings marked"], ["ct", "CT", "Head, chest, belly and trauma scans"], ["mri", "MRI", "Brain scans, sequences and safety"], ["gas", "Blood gases", "ABG and VBG, read step by step"]];
+  const SEC = [["ecg", "ECG", "Live 12-lead and monitor, with the treatment"], ["echo", "Echo", "Real moving hearts and what to do next"], ["usg", "Ultrasound", "Lungs, belly, injury, pregnancy, eyes and skin"], ["xray", "X-ray", "Real films with the findings marked"], ["ct", "CT", "Head, chest, belly and trauma scans"], ["mri", "MRI", "Brain, spine, joints, belly and safety"], ["gas", "Blood gases", "ABG and VBG, read step by step"]];
   const L = {}; SEC.forEach(s => { L[s[0]] = []; }); const BY = {};
   let stopAll = []; const keep = x => { if (x && x.stop) stopAll.push(x); return x; };
   const clean = () => { stopAll.forEach(x => { try { x.stop(); } catch (e) {} }); stopAll = []; };
