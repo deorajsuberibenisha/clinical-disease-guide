@@ -21,7 +21,7 @@
     q: [{ q: "How do you prove on ultrasound that a leg vein is free of clot?", o: ["It flattens fully under pressure", "It looks black", "It is smaller than the artery", "It pulsates"], w: "Black content can be fresh clot. Only pressure proves it." }],
     ch: [["vte-adult", "Deep clots and lung clots"]], src: [CO("deep vein thrombosis", "DVTInGroinNoCompresible.png"), N("ng158", "Venous clots"), NEML] },
 
-  { id: "usg-cholecystitis", grp: G3, t: "Inflamed gallbladder", see: "Stones, a thick wall, and a dark strip of fluid around it.", tease: "A 72-year-old has had strong pain under the right ribs since yesterday. 38.4 °C.", dis: ["usg-gallstones", "usg-duct-stone", "usg-polyp"],
+  { id: "usg-cholecystitis", grp: G3, t: "Inflamed gallbladder", see: "Stones, a thick wall, and a dark strip of fluid around it.", tease: "A 72-year-old has had strong pain under the right ribs since yesterday. 38.4 °C.", dis: ["usg-hydronephrosis", "usg-duct-stone", "usg-polyp"],
     media: [X("Ultrasonography of cholecystitis.jpg", { cap: "A 72-year-old man after one day of strong pain: stones, thick wall, and a dark strand of fluid between gallbladder and liver.", alt: "Ultrasound of a gallbladder with stones and a thick wall", pts: [[60, 40, "Gallbladder"], [45, 72, "Stones"], [28, 50, "Thick wall"]] })],
     key: [["Stones, or one stuck in the neck"], ["Wall over 3 mm"], ["Dark strip of fluid around it"], ["Press with the probe right on it", "Strongest pain just there: Murphy sign."], ["Gas in the wall", "Bright line with a dirty shadow: emergency."]],
     rd: [["Stones", "Yes", 1], ["Wall", "Thick", 1], ["Fluid around", "Yes", 1]],
