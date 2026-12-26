@@ -61,6 +61,10 @@
   const NEWFDB = LZ.filter(x => /js\/fdb-/.test(x) && (!CAT || !knownFdb.has(bare(x))));
   let coreP = null;
   const ensureCore = () => coreP || (coreP = loadPack("core", CORE).then(() => loadAll(NEWPAGES)).then(() => afterCore()));
+  // OPD uses one of the core files, the Bhutan formulary, so it waits for that file alone and not for every calculator and drug card
+  // (the rest arrives after the first screen). If the file cannot be had, the core files bring it.
+  const MEDS = CORE.filter(x => bare(x) === "js/formulary.js");
+  const ensureMeds = () => window.FORMULARY ? Promise.resolve() : loadAll(MEDS).catch(() => {}).then(() => window.FORMULARY || ensureCore());
   const ensurePage = id => ensureCore().then(() => { const p = GUIDE.pages.find(x => x.id === id); return p && p.stub && p.f ? loadJs(lzFile(p.f), true) : null; });
   const fdbFilesFor = id => {
     if (!LZ.length) return [];
@@ -1313,14 +1317,14 @@
     else if (a === "fdb") { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? Promise.all([ensureFdb(id), ensureUses()]) : (NEWFDB.length ? ensureFdb(null) : null), () => id ? fdbPage(id) : fdbIndex()); }
     else if (a === "az") { current = ""; show(null, az); }
     else if (a === "game" && window.CDG_GAME) { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? CDG_GAME.ensure(id) : CDG_GAME.ready(), () => CDG_GAME.render(view, id)); }   // Clinical Quest game
-    else if (a === "opd" && (window.OPD || OPDL.length)) { current = ""; show(Promise.all([ensureCore(), ensureOpd()]), () => { document.title = "OPD consult · Clinical Disease Guide"; OPD.render(view); }); }
+    else if (a === "opd" && (window.OPD || OPDL.length)) { current = ""; show(Promise.all([ensureMeds(), ensureOpd()]), () => { document.title = "OPD consult · Clinical Disease Guide"; OPD.render(view); }); }
     else if (a === "learn" && LRNL.length) { current = ""; show(ensureLearn(), () => CDG_LEARN.render(view, b, c)); }
     else { current = ""; show(null, home); }
   }
   // start fetching a page the moment a link is touched or pointed at, so it is ready when the tap ends
   const warmLink = e => { const l = e.target.closest && e.target.closest('a[href^="#/"]'); if (!l) return;
     const [k, id] = l.getAttribute("href").slice(2).split("/"), go = p => p && p.catch && p.catch(() => {});
-    if (k === "d" && id) go(ensurePage(id)); else if (k === "fdb" && id) go(ensureFdb(decodeURIComponent(id))); else if (k === "opd") go(ensureOpd()); else if (k === "learn" && LRNL.length) go(ensureLearn()); else if (k === "drugs" || k === "calcs") go(ensureCore()); };
+    if (k === "d" && id) go(ensurePage(id)); else if (k === "fdb" && id) go(ensureFdb(decodeURIComponent(id))); else if (k === "opd") { go(ensureMeds()); go(ensureOpd()); } else if (k === "learn" && LRNL.length) go(ensureLearn()); else if (k === "drugs" || k === "calcs") go(ensureCore()); };
   document.addEventListener("pointerdown", warmLink, { passive: true });
   document.addEventListener("pointerover", e => { if (e.pointerType === "mouse") warmLink(e); }, { passive: true });
   addEventListener("hashchange", () => { resEl.hidden = true; qEl.blur(); route(); });
@@ -1368,7 +1372,7 @@
     // offline copy of every chapter and monograph, fetched by the service worker in the background (not run)
     setTimeout(() => { const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
       const inPack = new Set(), packs = []; [["core", CORE], ["opd", OPDL]].forEach(([n, l]) => { const u = packUrl(n, l); if (u) { packs.push(u); l.forEach(x => inPack.add(x)); } });
-      if (sw && LZ.length && !(navigator.connection && navigator.connection.saveData)) sw.postMessage({ type: "precache", urls: [...LZ, ...(window.CDG_GAME ? CDG_GAME.files() : []), withV("js/catalog-uses.js"), withV("js/search-text.js"), ...OPDL, ...LRNL, ...(NTPL ? [...NTPL.content.querySelectorAll("link[href]")].map(x => x.getAttribute("href")) : []), ...PDF_LIBS.map(withV)].filter(u => !inPack.has(u)).concat(packs) }); }, 6000);
+      if (sw && LZ.length && !(navigator.connection && navigator.connection.saveData)) sw.postMessage({ type: "precache", urls: [...LZ, ...(window.CDG_GAME ? CDG_GAME.files() : []), withV("js/catalog-uses.js"), withV("js/search-text.js"), ...OPDL, ...LRNL, ...(NTPL ? [...NTPL.content.querySelectorAll("link[href]")].map(x => x.getAttribute("href")) : []), ...PDF_LIBS.map(withV)].filter(u => !inPack.has(u)).concat(packs, MEDS) }); }, 6000);
   }
 
   const tt = $("#toTop");
