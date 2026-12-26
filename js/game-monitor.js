@@ -85,6 +85,15 @@
     pm(L) { L.II.pn = 1; L.I.pn = 1; L.II.p = .14; L.V1.pneg = -.09; },
     delta(L) { const a = { I: [.18, .6], II: [.32, .9], V1: [.22, .6], V2: [.36, 1.1], V3: [.38, 1.3], V4: [.42, 1.4], V5: [.34, 1.2], V6: [.26, .9], V4R: [.15, .4] };
       for (const n of BASE) { L[n].x = [[.32, .32, a[n][0]], [.64, .27, a[n][1]], [.88, .12, -.1]]; L[n].st = -.04; L[n].t = n === "V1" ? -.15 : .12; } },
+    // second set for the learning section (26 Dec 2026, evening)
+    lafb(L) { L.I.x = [[.1, .1, -.08], [.44, .28, .95]]; L.II.x = [[.15, .15, .22], [.56, .3, -.72]]; L.II.t = .2; L.V5.s = -.45; L.V6.s = -.4; L.V6.q = 0; },
+    pulm(L) { L.II.p = .3; L.I.p = .03; L.I.q = 0; L.I.r = .22; L.I.s = -.24; L.I.t = .08; L.II.r = .62; L.II.s = -.16; L.II.t = .18; const a = { V1: [.1, -.5], V2: [.14, -.75], V3: [.2, -.8], V4: [.4, -.75], V5: [.5, -.6], V6: [.5, -.5] }; for (const n in a) { L[n].q = 0; L[n].r = a[n][0]; L[n].s = a[n][1]; L[n].t *= .6; } },
+    asd(L) { L.V1.x = [[.14, .14, .22], [.42, .2, -.55], [.76, .22, .42]]; L.V2.x = [[.18, .18, .5], [.5, .24, -.95], [.82, .18, .18]]; L.V1.t = -.15; L.V4R.x = L.V1.x; L.II.x = [[.1, .1, -.05], [.34, .2, .9], [.62, .2, .78], [.88, .12, -.2]]; L.I.r = .5; L.I.s = -.35; L.V6.s = -.35; },
+    // the wires of both arms exchanged: lead I turns over, II shows III, aVR and aVL change places
+    swap(L) { const i = qrsOf(L.I, "I"), ii = qrsOf(L.II, "II"), neg = i.map(b => [b[0], b[1], -b[2]]); L.II.x = ii.concat(neg); L.I.x = neg; ["p", "t", "st"].forEach(k => { const a = L.I[k]; L.II[k] -= a; L.I[k] = -a; }); },
+    sqt(L) { const a = { I: .3, II: .5, V2: .85, V3: .9, V4: .8, V5: .6, V6: .4 }; for (const n in a) { L[n].t = a[n]; L[n].st = 0; } },
+    hyper(L) { const a = { V1: [.04, .35], V2: [.1, 1.15], V3: [.12, 1.35], V4: [.09, 1.15], V5: [.03, .65] }; for (const n in a) { L[n].st = a[n][0]; L[n].t = a[n][1]; L[n].wt = 1; } L.V2.r = .3; L.V3.r = .5; L.V4.r = .9; L.II.st = -.04; L.II.t = .16; },
+    hlat(L) { L.I.st = .11; L.I.t = .3; L.II.st = -.1; L.II.t = .08; L.V2.st = .17; L.V2.t = .55; L.V1.st = .02; L.V3.st = .04; L.V5.st = 0; L.V6.st = .02; },
     // complexes that start in a ventricle: one broad deflection, with ST and T pointing the other way
     vent(L) { const a = { I: -.6, II: -.75, V1: 1.2, V2: 1.1, V3: .8, V4: -.6, V5: -.9, V6: -1.0, V4R: .9 }; wide(L, a, .32); },
     ventB(L) { const a = { I: .5, II: 1.1, V1: -1.0, V2: -1.4, V3: -1.0, V4: .9, V5: 1.2, V6: 1.0, V4R: -.8 }; wide(L, a, .32); },
