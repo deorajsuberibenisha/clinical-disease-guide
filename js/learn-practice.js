@@ -45,11 +45,11 @@
 
   /* ---------- normal or not ---------- */
   const normals = s => L[s].filter(l => !l.th && /normal/.test(l.id) && !/ab?normal/.test(l.id.replace(/^.*?-(ab)normal/, "abnormal")));
-  const normPool = s => normals(s).filter(l => l.ecg || plain(l).length).concat(((window.CDG_NORMALS || {})[s] || []).map((m, i) => ({ id: "nx" + s + i, sec: s, t: m.t, see: m.see || "", media: [m], own: 1 })));
-  const illPool = s => spotable().filter(l => l.sec === s && !normals(s).includes(l) && !/sinus-arrhythmia|early-repol|altitude|thymus|variant|normal|wrong-way/.test(l.id));
+  const normPool = s => normals(s).filter(l => l.ecg || plain(l).length).concat(((window.CDG_NORMALS || {})[s] || []).map((m, i) => Object.assign({ id: "nx" + s + i, sec: s, t: m.t, see: m.see || "", own: 1 }, m.ecg ? { ecg: m.ecg } : { media: [m] })));
+  const illPool = s => spotable().filter(l => l.sec === s && !normals(s).includes(l) && !/sinus-arrhythmia|early-repol|altitude|thymus|variant|normal|wrong-way|arm-swap|filling-problem|coronary-sinus|arachnoid|empty-sella/.test(l.id));
   function normQ(one) {
     const S = one ? [one] : ["ecg", "xray", "usg", "echo", "ct", "mri"].filter(s => normPool(s).length), Q = [], used = new Set();
-    for (let i = 0; i < 40 && Q.length < 12; i++) { const s = S[i % S.length], good = Math.random() < .5; let l = pick(good ? normPool(s) : illPool(s)); if (!l || (used.has(l.id) && !l.ecg)) continue; used.add(l.id); if (good && l.ecg) l = Object.assign({}, l, { ecg: Object.assign({}, l.ecg, { hr: 62 + rnd(34), age: pick([24, 35, 47, 58]) }) }); Q.push({ id: "", sec: "norm", l: l.own ? null : l, t: esc(l.t), n: nameOf(s), h: "Normal or not?", sub: nameOf(s), pic: b => show(b, l), a: [["Normal", good ? 1 : 0], ["Not normal", good ? 0 : 1]], w: good ? `This is normal. ${esc(l.own ? l.t + ". " + l.see : l.see)}` : `This is ${esc(l.t)}. ${esc(l.see)}` }); }
+    for (let i = 0; i < 40 && Q.length < 12; i++) { const s = S[i % S.length], good = Math.random() < .5; let l = pick(good ? normPool(s) : illPool(s)); if (!l || (used.has(l.id) && (!l.ecg || l.own))) continue; used.add(l.id); if (good && l.ecg && !l.own) l = Object.assign({}, l, { ecg: Object.assign({}, l.ecg, { hr: 62 + rnd(34), age: pick([24, 35, 47, 58]) }) }); Q.push({ id: "", sec: "norm", l: l.own ? null : l, t: esc(l.t), n: nameOf(s), h: "Normal or not?", sub: l.ecg ? `ECG, ${l.ecg.age < 1 ? Math.round(l.ecg.age * 12) + " months" : l.ecg.age + " years"} old` : nameOf(s), pic: b => show(b, l), a: [["Normal", good ? 1 : 0], ["Not normal", good ? 0 : 1]], w: good ? `This is normal. ${esc(l.own ? l.t + ". " + l.see : l.see)}` : `This is ${esc(l.t)}. ${esc(l.see)}` }); }
     return Q;
   }
 
