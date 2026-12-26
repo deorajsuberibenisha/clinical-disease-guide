@@ -9,8 +9,10 @@
   P._sr = P._sr || {}; P._st = P._st || {};   // _sr: item → [step, day due]; _st: section or skill → [right, tried]
   const mark = (id, sec, ok) => { if (id) { const s = P._sr[id] || [0, 0], k = ok ? Math.min(5, s[0] + 1) : 0; P._sr[id] = [k, now() + (k ? STEP[k] : 0)]; } if (sec) { const t = P._st[sec] = P._st[sec] || [0, 0]; t[1]++; if (ok) t[0]++; } P._day = P._day && P._day[0] === now() ? [now(), P._day[1] + 1] : [now(), 1]; save(); };
   const plain = l => l.media ? l.media.filter(m => !m.tell) : [];
-  const spotable = () => Object.values(BY).filter(l => !l.th && l.dis && l.dis.length >= 3 && (l.ecg || l.gas || plain(l).length));
-  const crumbs = (t, r) => `<nav class="lr-back"><a href="#/learn">Interactive learning</a><a href="#/learn/practice">Practice</a>${r ? `<span data-r>${r}</span>` : ""}</nav>${t ? `<header class="lr-top"><h1>${t[0]}</h1>${t[1] ? `<p>${t[1]}</p>` : ""}</header>` : ""}`;
+  const inS = (l, s) => !s || (l.sec === s && (!GF[s] || l.grp === GF[s])), GF = {};   // GF: group chosen on the section page
+  const spotable = s => Object.values(BY).filter(l => !l.th && l.dis && l.dis.length >= 3 && inS(l, s) && (l.ecg || l.gas || plain(l).length));
+  let CUR = "";   // section whose practice is open
+  const crumbs = (t, r) => `<nav class="lr-back"><a href="#/learn">Interactive learning</a><a href="#/learn/practice">Practice</a>${CUR ? `<a href="#/learn/practice/${CUR}">${nameOf(CUR)}</a>` : ""}${r ? `<span data-r>${r}</span>` : ""}</nav>${t ? `<header class="lr-top"><h1>${t[0]}</h1>${t[1] ? `<p>${t[1]}</p>` : ""}</header>` : ""}`;
   const opts = (a, cls) => `<div class="lr-q big ${cls || ""}"><div>${a.map(x => `<button type="button" data-o="${x[1] ? 0 : 1}">${x[0]}</button>`).join("")}</div><div class="lr-ans" hidden></div></div>`;
   const show = (box, l) => { if (l.ecg) return keep(CDG_LIVE.live(box, Object.assign({}, l.ecg, { mode: "paper", label: "Live ECG to read" }))); if (l.gas) return keep(CDG_GAS.slip(box, l, true)); const m = pick(plain(l)); return keep((m.vid ? CDG_SCAN.clip : CDG_SCAN.film)(box, Object.assign({}, m, { cap: "", pts: null, alt: "Scan to read", note: "", mm: 0 }))); };
   // one question on the screen; done(ok) runs when the reader moves on
@@ -21,15 +23,15 @@
   }
   function result(v, R, again, extra) {
     clean(); const r = R.filter(x => x.ok).length, S = {}; R.forEach(x => { const s = S[x.sec] = S[x.sec] || [0, 0]; s[1]++; if (x.ok) s[0]++; });
-    v.innerHTML = `<div class="lr lr-pr">${crumbs([`${r} of ${R.length} correct`, extra || (r === R.length ? "Every one right." : "What you missed will come back tomorrow.")])}${Object.keys(S).length > 1 ? `<div class="lr-bars">${Object.keys(S).map(k => bar(k, S[k])).join("")}</div>` : ""}<div class="lr-rows">${R.map(x => `<${x.l ? `a href="${link(x.l)}"` : "div"} class="lr-row np"><span class="lr-tx"><b>${x.t}</b><small>${x.n || ""}</small></span><span class="lr-ok${x.ok ? "" : " x"}">${x.ok ? "Correct" : "Missed"}</span></${x.l ? "a" : "div"}>`).join("")}</div><p><button type="button" class="lr-btn pri" data-again>Go again</button> <a class="lr-btn" href="#/learn/practice">All practice</a></p></div>`; v.querySelector("[data-again]").onclick = again; scrollTo(0, 0);
+    v.innerHTML = `<div class="lr lr-pr">${crumbs([`${r} of ${R.length} correct`, extra || (r === R.length ? "Every one right." : "What you missed will come back tomorrow.")])}${Object.keys(S).length > 1 ? `<div class="lr-bars">${Object.keys(S).map(k => bar(k, S[k])).join("")}</div>` : ""}<div class="lr-rows">${R.map(x => `<${x.l ? `a href="${link(x.l)}"` : "div"} class="lr-row np"><span class="lr-tx"><b>${x.t}</b><small>${x.n || ""}</small></span><span class="lr-ok${x.ok ? "" : " x"}">${x.ok ? "Correct" : "Missed"}</span></${x.l ? "a" : "div"}>`).join("")}</div><p><button type="button" class="lr-btn pri" data-again>Go again</button> <a class="lr-btn" href="#/learn/practice${CUR ? "/" + CUR : ""}">${CUR ? nameOf(CUR) + " practice" : "All practice"}</a></p></div>`; v.querySelector("[data-again]").onclick = again; scrollTo(0, 0);
   }
-  const SK = { ms: "Measuring", tap: "Finding it on the picture", mon: "Watching the monitor", norm: "Normal or not", next: "Treatment", axis: "Axis" }, secName = k => SK[k] || nameOf(k);
+  const SK = { see: "Saying what you see", pic: "Finding the right picture", ms: "Measuring", tap: "Finding it on the picture", mon: "Watching the monitor", norm: "Normal or not", next: "Treatment", axis: "Axis" }, secName = k => SK[k] || nameOf(k);
   const bar = (k, s) => `<div><span>${secName(k)}</span><i><b style="width:${Math.round(s[0] / s[1] * 100)}%"></b></i><em>${s[0]}/${s[1]}</em></div>`;
 
   /* ---------- questions made from the lessons ---------- */
   const nameQ = l => { const D = mix(l.dis.slice()).slice(0, 3).map(d => [esc(BY[d] ? BY[d].t : d), 0]); return { id: "n:" + l.id, sec: l.sec, l, t: esc(l.t), h: "What is this?", sub: esc(l.tease || "Read it step by step, then choose."), pic: b => show(b, l), a: mix([[esc(l.t), 1]].concat(D)), w: `${esc(l.t)}. ${esc(l.see)}` }; };
   const careQ = (l, i) => { const q = l.q[i]; return { id: `q:${l.id}:${i}`, sec: "next", l, t: q.q, h: esc(l.t), q: q.q, a: mix(q.o.map((o, k) => [o, k === 0 ? 1 : 0])), w: q.w }; };
-  const allCare = () => Object.values(BY).filter(l => l.q).flatMap(l => l.q.map((q, i) => careQ(l, i)));
+  const allCare = s => Object.values(BY).filter(l => l.q && inS(l, s)).flatMap(l => l.q.map((q, i) => careQ(l, i)));
   function weighted(Q, n) {   // due today first, then new ones, then the rest
     const d = now(), w = q => { const s = P._sr[q.id]; return !s ? 1 : s[1] <= d ? 0 : 2; }; return mix(Q).sort((a, b) => w(a) - w(b)).slice(0, n);
   }
@@ -41,10 +43,12 @@
 
   /* ---------- normal or not ---------- */
   const normals = s => L[s].filter(l => !l.th && /normal/.test(l.id) && !/ab?normal/.test(l.id.replace(/^.*?-(ab)normal/, "abnormal")));
-  function normQ() {
-    const S = ["ecg", "xray", "usg", "echo", "ct", "mri"].filter(s => normals(s).some(l => l.ecg || plain(l).length)), Q = [];
-    for (let i = 0; i < 12; i++) { const s = S[i % S.length], good = Math.random() < .5, pool = good ? normals(s).filter(l => l.ecg || plain(l).length) : spotable().filter(l => l.sec === s && !normals(s).includes(l) && !/sinus-arrhythmia|early-repol|altitude|thymus|variant/.test(l.id)); let l = pick(pool); if (!l) continue; if (good && l.ecg) l = Object.assign({}, l, { ecg: Object.assign({}, l.ecg, { hr: 62 + rnd(34), age: pick([24, 35, 47, 58]) }) }); if (Q.some(q => q.l.id === l.id && !l.ecg)) continue; Q.push({ id: "", sec: "norm", l, t: esc(l.t), n: nameOf(s), h: "Normal or not?", sub: nameOf(s), pic: b => show(b, l), a: [["Normal", good ? 1 : 0], ["Not normal", good ? 0 : 1]], w: good ? `This is normal. ${esc(l.see)}` : `This is ${esc(l.t)}. ${esc(l.see)}` }); }
-    return mix(Q);
+  const normPool = s => normals(s).filter(l => l.ecg || plain(l).length).concat(((window.CDG_NORMALS || {})[s] || []).map((m, i) => ({ id: "nx" + s + i, sec: s, t: m.t, see: m.see || "", media: [m], own: 1 })));
+  const illPool = s => spotable().filter(l => l.sec === s && !normals(s).includes(l) && !/sinus-arrhythmia|early-repol|altitude|thymus|variant|normal|wrong-way/.test(l.id));
+  function normQ(one) {
+    const S = one ? [one] : ["ecg", "xray", "usg", "echo", "ct", "mri"].filter(s => normPool(s).length), Q = [], used = new Set();
+    for (let i = 0; i < 40 && Q.length < 12; i++) { const s = S[i % S.length], good = Math.random() < .5; let l = pick(good ? normPool(s) : illPool(s)); if (!l || (used.has(l.id) && !l.ecg)) continue; used.add(l.id); if (good && l.ecg) l = Object.assign({}, l, { ecg: Object.assign({}, l.ecg, { hr: 62 + rnd(34), age: pick([24, 35, 47, 58]) }) }); Q.push({ id: "", sec: "norm", l: l.own ? null : l, t: esc(l.t), n: nameOf(s), h: "Normal or not?", sub: nameOf(s), pic: b => show(b, l), a: [["Normal", good ? 1 : 0], ["Not normal", good ? 0 : 1]], w: good ? `This is normal. ${esc(l.own ? l.t + ". " + l.see : l.see)}` : `This is ${esc(l.t)}. ${esc(l.see)}` }); }
+    return Q;
   }
 
   /* ---------- measure it on the paper ---------- */
@@ -62,9 +66,9 @@
   }
 
   /* ---------- tap the finding ---------- */
-  function tapPool() { const o = []; Object.values(BY).forEach(l => (l.media || []).forEach((m, i) => { if (!m.vid && !m.tell && m.pts) m.pts.forEach((p, k) => o.push({ l, m, p, id: `t:${l.id}:${i}:${k}` })); })); return o; }
-  function tap(v) {
-    const seen = new Set(), Q = weighted(tapPool(), 60).filter(q => !seen.has(q.m) && seen.add(q.m)).slice(0, 8), R = []; let n = 0; const step = () => { clean(); if (n >= Q.length) return result(v, R, () => tap(v)); const { l, m, p, id } = Q[n]; const txt = p[2].split(":")[0];
+  function tapPool(s) { const o = []; Object.values(BY).filter(l => inS(l, s)).forEach(l => (l.media || []).forEach((m, i) => { if (!m.vid && !m.tell && m.pts) m.pts.forEach((p, k) => o.push({ l, m, p, id: `t:${l.id}:${i}:${k}` })); })); return o; }
+  function tap(v, s) {
+    const seen = new Set(), Q = weighted(tapPool(s), 60).filter(q => !seen.has(q.m) && seen.add(q.m)).slice(0, 8), R = []; let n = 0; const step = () => { clean(); if (n >= Q.length) return result(v, R, () => tap(v, s)); const { l, m, p, id } = Q[n]; const txt = p[2].split(":")[0];
       v.innerHTML = `<div class="lr lr-pr">${crumbs(["Tap it on the picture", ""], `${n + 1} of ${Q.length}`)}<p class="lr-qq">Tap: <b>${esc(txt)}</b></p><div class="lr-live" data-box></div><div class="lr-ans" aria-live="polite" hidden></div></div>`; scrollTo(0, 0); keep(CDG_SCAN.film(v.querySelector("[data-box]"), Object.assign({}, m, { pts: null, cap: "", note: "", alt: "Picture to search" }))); const w = v.querySelector(".fm-w"), inn = v.querySelector(".fm-in"); let dn = null, off = 0; w.style.cursor = "crosshair";
       w.addEventListener("pointerdown", e => { dn = [e.clientX, e.clientY]; }, true); w.addEventListener("click", e => { if (off || !dn || Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 9) return; off = 1; const r = inn.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100, ar = m.h / m.w, d = Math.hypot(x - p[0], (y - p[1]) * ar), ok = d <= (p[3] || 11), dot = (a, b, c) => inn.insertAdjacentHTML("beforeend", `<span class="lr-dot ${c}" style="left:${a}%;top:${b}%"></span>`); dot(p[0], p[1], "ok"); if (!ok) dot(x, y, "no"); mark(id, "tap", ok); R.push({ ok, sec: "tap", t: esc(txt), n: esc(l.t), l }); n++; const a = v.querySelector(".lr-ans"); a.hidden = false; a.innerHTML = `<p><b>${ok ? "Correct." : "Not there."}</b> ${esc(p[2])}. The picture shows: ${esc(l.t)}.</p><p><button type="button" class="lr-btn pri">${n < Q.length ? "Next" : "See the result"}</button> <a class="lr-btn" href="${link(l)}">Open the lesson</a></p>`; a.querySelector("button").onclick = step; a.scrollIntoView({ block: "nearest" }); }); }; step();
   }
@@ -109,6 +113,20 @@
     const Q = []; for (let i = 0; i < 8; i++) { const z = pick([0, 0, 1, 2, 3]), a = z === 0 ? pick([-15, 0, 15, 45, 60, 75]) : z === 1 ? pick([-45, -60, -75]) : z === 2 ? pick([105, 120, 135, 150]) : pick([-105, -120, -135, -150]), N = ["Normal axis", "Left axis deviation", "Right axis deviation", "Extreme axis"]; Q.push({ id: "", sec: "axis", t: `${N[z]}, ${a > 0 ? "+" : a < 0 ? "−" : ""}${Math.abs(a)}°`, h: "What is the axis?", sub: "Look at leads I, II and aVF.", pic: b => { const lk = keep(CDG_LIVE.live(b, { spec: { k: "sinus", x: ["ax*" + a], steady: 1 }, hr: 74, age: 40, label: "ECG to read" })); return lk; }, a: N.map((x, k) => [x, k === z ? 1 : 0]), w: `The axis is ${a > 0 ? "+" : a < 0 ? "−" : ""}${Math.abs(a)}°. ${["Leads I and II both point up.", "Lead I points up and lead II points down.", "Lead I points down and aVF points up.", "Leads I and aVF both point down."][z]}`, l: BY["ecg-axis"] || null }); } return Q;
   }
 
+  /* ---------- say what you see ---------- */
+  const seeQ = l => { const D = mix(l.dis.filter(d => BY[d] && BY[d].see && BY[d].see !== l.see)).slice(0, 3), more = D.length < 3 ? mix(spotable(l.sec).filter(x => x !== l && !D.includes(x.id) && x.grp !== l.grp)).slice(0, 3 - D.length).map(x => x.id) : []; return { id: "s:" + l.id, sec: "see", l, t: esc(l.t), n: nameOf(l.sec), h: "What do you see?", sub: "Choose the sentence that fits this picture.", pic: b => show(b, l), a: mix([[esc(l.see), 1]].concat(D.concat(more).map(d => [esc(BY[d].see), 0]))), w: `This is ${esc(l.t)}.` }; };
+
+  /* ---------- find the right picture among four ---------- */
+  const still1 = l => plain(l).filter(m => !m.top)[0], RHY = /^(Start here|Fast|Slow|Cardiac arrest|Extra beats)/, pickable = s => spotable(s).filter(l => l.ecg ? RHY.test(l.grp) && !/tamponade|alternans|normal/.test(l.id) : still1(l));   // a strip shows a rhythm, not a 12-lead pattern
+  function picks(v, s) {
+    const T = pickable(s), Q = weighted(T.map(l => ({ id: "p:" + l.id, l })), 8).map(q => q.l), R = []; let n = 0;
+    const cell = (l, i) => { const m = l.ecg ? null : still1(l); return `<button type="button" class="lr-pk" data-k="${i}" aria-label="Picture ${i + 1}">${l.ecg ? `<canvas data-c="${i}"></canvas>` : m.vid ? `<video src="${esc(Array.isArray(m.src) ? m.src[0] : m.src)}"${m.poster ? ` poster="${esc(m.poster)}"` : ""} muted loop playsinline autoplay></video>` : `<img src="${esc(m.src)}" alt="">`}<span>${"ABCD"[i]}</span></button>`; };
+    const step = () => { clean(); if (n >= Q.length) return result(v, R, () => picks(v, s)); const l = Q[n], near = l.dis.map(d => BY[d]).filter(x => x && x.sec === l.sec && pickable(l.sec).includes(x)), rest = mix(pickable(l.sec).filter(x => x !== l && !near.includes(x))), far = rest.filter(x => x.grp === l.grp).concat(rest.filter(x => x.grp !== l.grp)), set = mix([l].concat(mix(near).slice(0, 2), far).slice(0, 4));
+      v.innerHTML = `<div class="lr lr-pr">${crumbs(["Find the right picture", ""], `${n + 1} of ${Q.length}`)}<p class="lr-qq">Which one is: <b>${esc(l.t)}</b></p><div class="lr-pks${l.ecg ? " strip" : ""}">${set.map(cell).join("")}</div><div class="lr-ans" aria-live="polite" hidden></div></div>`; scrollTo(0, 0);
+      v.querySelectorAll("canvas[data-c]").forEach(c => { const x = set[+c.dataset.c]; CDG_LIVE.thumb(c, Object.assign({}, x.ecg, { lead: "II", h: 104, px: .1 })); });
+      v.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const g = set[+b.dataset.k], ok = g === l; mark("p:" + l.id, "pic", ok); R.push({ ok, sec: "pic", t: esc(l.t), n: ok ? nameOf(l.sec) : "You chose: " + esc(g.t), l }); n++; v.querySelectorAll("[data-k]").forEach(k => { k.disabled = true; const x = set[+k.dataset.k]; k.classList.add(x === l ? "ok" : k === b ? "no" : "off"); k.querySelector("span").textContent = x.t; }); const a = v.querySelector(".lr-ans"); a.hidden = false; a.innerHTML = `<p><b>${ok ? "Correct." : "Not this one."}</b> ${esc(l.see)}</p><p><button type="button" class="lr-btn pri">${n < Q.length ? "Next" : "See the result"}</button> <a class="lr-btn" href="${link(l)}">Open the lesson</a></p>`; a.querySelector("button").onclick = step; a.scrollIntoView({ block: "nearest" }); }); }; step();
+  }
+
   /* ---------- a whole reading, marked line by line ---------- */
   function full(v) {
     const pool = L.ecg.filter(l => !l.th && l.ecg && l.ecg.spec.k === "sinus" && l.rd && !/pea|alt/.test(l.id)), l = pick(pool), e = l.ecg, M = CDG_MON.model(e.spec, e.hr, e.age, 11), prs = e.nobeat ? null : M.pr, qtc = Math.round(M.QT / Math.sqrt(60 / e.hr)); clean();
@@ -120,23 +138,48 @@
   }
 
   /* ---------- timed examination ---------- */
-  function exam(v) {
-    const all = spotable(), secs = [...new Set(all.map(l => l.sec))], A = mix(secs.flatMap(s => mix(all.filter(l => l.sec === s)).slice(0, 2)).map(nameQ)).slice(0, 14), B = mix(allCare()).slice(0, 20 - A.length), Q = mix(A.concat(B)), R = [], end = Date.now() + 20 * 60000; let k = 0, over = 0, iv;
-    const fin = () => { if (over) return; over = 1; clearInterval(iv); while (R.length < Q.length) { const q = Q[R.length]; R.push({ ok: false, sec: q.sec, t: q.t, n: "Not answered", l: q.l }); } R.forEach((r, i) => { if (r.n !== "Not answered") mark(Q[i].id, Q[i].sec, r.ok); }); const g = R.filter(r => r.ok).length; P._ex = Math.max(P._ex || 0, g); save(); result(v, R, () => exam(v), `Your best is ${P._ex} of 20. Open what you missed: it will also come back in your daily set.`); };
-    const step = () => { if (over) return; if (k >= Q.length) return fin(); const q = Q[k]; ask(v, Object.assign({}, q, { hide: 1, prog: "", tick: null }), ok => { R.push({ ok, sec: q.sec, t: q.t, n: secName(q.sec), l: q.l }); k++; step(); }); v.querySelector(".lr-back").insertAdjacentHTML("beforeend", `<span data-clk></span>`); clk(); }; const clk = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)), c = v.querySelector("[data-clk]"); if (!/^#\/learn\/practice\/exam/.test(location.hash)) { over = 1; return clearInterval(iv); } if (c) c.textContent = `Question ${k + 1} of ${Q.length}, ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} left`; if (!s) fin(); };
-    v.innerHTML = `<div class="lr lr-pr">${crumbs(["Examination", "20 questions in 20 minutes. Answers are shown at the end."])}<p><button type="button" class="lr-btn pri">Start the clock</button></p></div>`; v.querySelector("button").onclick = () => { iv = setInterval(clk, 1000); step(); };
+  function exam(v, one) {
+    const N = one ? 15 : 20, mins = one ? 12 : 20, all = spotable(one), secs = [...new Set(all.map(l => l.sec))], A = one ? mix(mix(all).slice(0, 9).map((l, i) => i % 3 === 2 ? seeQ(l) : nameQ(l))) : mix(secs.flatMap(s => mix(all.filter(l => l.sec === s)).slice(0, 2)).map(nameQ)).slice(0, 14), B = mix(allCare(one)).slice(0, N - A.length), Q = mix(A.concat(B)), R = []; let end = Date.now() + mins * 60000; let k = 0, over = 0, iv;
+    const fin = () => { if (over) return; over = 1; clearInterval(iv); while (R.length < Q.length) { const q = Q[R.length]; R.push({ ok: false, sec: q.sec, t: q.t, n: "Not answered", l: q.l }); } R.forEach((r, i) => { if (r.n !== "Not answered") mark(Q[i].id, Q[i].sec, r.ok); }); const g = R.filter(r => r.ok).length; const X = P._exs = P._exs || {}, key = one || "all"; if (!one) X.all = Math.max(X.all || 0, P._ex || 0); X[key] = Math.max(X[key] || 0, g); save(); result(v, R, () => exam(v, one), `Your best is ${X[key]} of ${N}. Open what you missed: it will also come back in your daily set.`); };
+    const step = () => { if (over) return; if (k >= Q.length) return fin(); const q = Q[k]; ask(v, Object.assign({}, q, { hide: 1, prog: "", tick: null }), ok => { R.push({ ok, sec: q.sec, t: q.t, n: secName(q.sec), l: q.l }); k++; step(); }); v.querySelector(".lr-back").insertAdjacentHTML("beforeend", `<span data-clk></span>`); clk(); }; const clk = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)), c = v.querySelector("[data-clk]"); if (!/^#\/learn\/practice\/([a-z]+\.)?exam/.test(location.hash)) { over = 1; return clearInterval(iv); } if (c) c.textContent = `Question ${k + 1} of ${Q.length}, ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} left`; if (!s) fin(); };
+    v.innerHTML = `<div class="lr lr-pr">${crumbs([one ? nameOf(one) + " examination" : "Examination", `${Q.length} questions in ${mins} minutes. Answers are shown at the end.`])}<p><button type="button" class="lr-btn pri">Start the clock</button></p></div>`; v.querySelector("button").onclick = () => { end = Date.now() + mins * 60000; iv = setInterval(clk, 1000); step(); };
   }
 
   /* ---------- the practice page ---------- */
   const MODES = [
-    ["name", "Name it", "A live ECG, scan, film or gas. Four answers.", v => run(v, () => weighted(spotable().map(nameQ), 10))], ["next", "What next?", "Treatment and doses, from the lessons.", v => run(v, () => weighted(allCare(), 10))], ["monitor", "Watch the monitor", "The rhythm changes without warning. Notice it, name it, act.", watch], ["tap", "Tap the finding", "Find it on a real film or scan.", tap], ["normal", "Normal or not", "The first question at every bedside.", v => run(v, normQ)],
-    ["measure", "Measure it", "Calipers on ECG paper: rate, PR, QRS, QT.", measure], ["axis", "Axis", "Find the axis from the limb leads.", v => run(v, axisQ)], ["read", "Read a whole ECG", "Write a full reading and have it marked.", full], ["gas", "Blood gases", "New numbers every time, in four steps.", gases], ["exam", "Examination", "20 mixed questions in 20 minutes.", exam]
+    ["name", "Name it", "A live ECG, scan, film or gas. Four answers.", v => run(v, () => weighted(spotable().map(nameQ), 10))], ["next", "What next?", "Treatment and doses, from the lessons.", v => run(v, () => weighted(allCare(), 10))], ["monitor", "Watch the monitor", "The rhythm changes without warning. Notice it, name it, act.", watch], ["tap", "Tap the finding", "Find it on a real film or scan.", v => tap(v)], ["normal", "Normal or not", "The first question at every bedside.", v => run(v, () => normQ())], ["see", "Say what you see", "Find the sentence that fits the picture.", v => run(v, () => weighted(spotable().map(seeQ), 10))], ["pick", "Find the right picture", "One diagnosis, four pictures.", v => picks(v)],
+    ["measure", "Measure it", "Calipers on ECG paper: rate, PR, QRS, QT.", measure], ["axis", "Axis", "Find the axis from the limb leads.", v => run(v, axisQ)], ["read", "Read a whole ECG", "Write a full reading and have it marked.", full], ["gases", "Blood gases", "New numbers every time, in four steps.", gases], ["exam", "Examination", "20 mixed questions in 20 minutes.", v => exam(v)]
   ];
+  /* each section: its own set of exercises */
+  const SM = [
+    ["round", "Ten mixed questions", "What you missed first, then new ones.", (v, s) => run(v, () => { const n = weighted(spotable(s).map(nameQ), 4), e = weighted(spotable(s).map(seeQ), 2), c = weighted(allCare(s), 4); return mix(n.concat(e, c)); }), s => spotable(s).length + allCare(s).length > 5],
+    ["name", "Name it", "What is this? Four answers.", (v, s) => run(v, () => weighted(spotable(s).map(nameQ), 10)), s => spotable(s).length > 2],
+    ["see", "Say what you see", "Find the sentence that fits the picture.", (v, s) => run(v, () => weighted(spotable(s).map(seeQ), 10)), s => spotable(s).length > 3],
+    ["pick", "Find the right picture", "One diagnosis, four pictures or strips.", picks, s => s !== "gas" && pickable(s).length > 3],
+    ["normal", "Normal or not", "The first question at every bedside.", (v, s) => run(v, () => normQ(s)), s => s !== "gas" && normPool(s).length > (s === "ecg" ? 0 : 2)],
+    ["tap", "Tap the finding", "Find it on the picture.", tap, s => new Set(tapPool(s).map(x => x.m)).size > 3],
+    ["next", "What next?", "Treatment and next steps.", (v, s) => run(v, () => weighted(allCare(s), 10)), s => allCare(s).length > 2],
+    ["monitor", "Watch the monitor", "The rhythm changes without warning.", watch, s => s === "ecg"], ["measure", "Measure it", "Calipers on ECG paper: rate, PR, QRS, QT.", measure, s => s === "ecg"], ["axis", "Axis", "Find the axis from the limb leads.", v => run(v, axisQ), s => s === "ecg"], ["read", "Read a whole ECG", "Write a full reading and have it marked.", full, s => s === "ecg"], ["gas", "New gases without end", "New numbers every time, in four steps.", gases, s => s === "gas"],
+    ["exam", "Examination", "15 questions in 12 minutes, answers at the end.", exam, s => spotable(s).length > 4]
+  ];
+  const known = s => { const a = Object.values(BY).filter(l => l.sec === s && !l.th && l.dis); return [a.filter(l => ["n:", "s:", "p:"].some(k => P._sr[k + l.id] && P._sr[k + l.id][0] >= 2)).length, a.length]; };
+  function secHome(v, s) {
+    CUR = s; document.title = nameOf(s) + " practice · Interactive learning"; clean(); const G = [...new Set(L[s].filter(l => !l.th).map(l => l.grp))], k = known(s), best = (P._exs || {})[s];
+    v.innerHTML = `<div class="lr lr-pr"><nav class="lr-back"><a href="#/learn">Interactive learning</a><a href="#/learn/practice">Practice</a><a href="#/learn/${s}">${nameOf(s)} lessons</a></nav><header class="lr-top"><h1>${nameOf(s)} practice</h1><p>${k[0]} of ${k[1]} known${best ? `. Best examination: ${best} of 15` : ""}.</p></header>
+      ${G.length > 1 ? `<div class="lr-chips" role="group" aria-label="Part to practise"><button type="button" class="lr-chip" data-g="" aria-pressed="${!GF[s]}">Everything</button>${G.map(g => `<button type="button" class="lr-chip" data-g="${esc(g)}" aria-pressed="${GF[s] === g}">${esc(g)}</button>`).join("")}</div>` : ""}
+      <div class="lr-rows lr-modes">${SM.filter(m => m[4](s)).map(m => `<a class="lr-row np" href="#/learn/practice/${s}.${m[0]}"><span class="lr-tx"><b>${m[1]}</b><small>${m[2]}</small></span></a>`).join("")}</div></div>`;
+    v.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { GF[s] = b.dataset.g; secHome(v, s); v.querySelector(`[data-g="${CSS.escape(b.dataset.g)}"]`).focus({ preventScroll: true }); });
+  }
   function home(v) {
     document.title = "Practice · Interactive learning"; clean(); const d = now(), due = Object.values(P._sr).filter(s => s[1] <= d).length, st = Object.keys(P._st).filter(k => P._st[k][1] >= 3 && (SK[k] || L[k])).sort((a, b) => P._st[a][0] / P._st[a][1] - P._st[b][0] / P._st[b][1]), today = P._day && P._day[0] === d ? P._day[1] : 0;
     v.innerHTML = `<div class="lr lr-pr"><nav class="lr-back"><a href="#/learn">Interactive learning</a></nav><header class="lr-top"><h1>Practice</h1><p>Ten a day. What you miss comes back until you know it.</p></header><div class="lr-today"><div><b>Today's ten</b><span>${due ? `${due} to repeat today.` : "Chosen for you from every section."}${today ? ` ${today} answered so far.` : ""}</span></div><a class="lr-btn pri" href="#/learn/practice/daily">Start</a></div>
-      <div class="lr-rows lr-modes">${MODES.map(m => `<a class="lr-row np" href="#/learn/practice/${m[0]}"><span class="lr-tx"><b>${m[1]}</b><small>${m[2]}</small></span></a>`).join("")}</div>${st.length ? `<section class="lr-sec"><h2>How you are doing</h2><div class="lr-bars">${st.map(k => bar(k, P._st[k])).join("")}</div></section>` : ""}</div>`;
+      <section class="lr-sec"><h2>One section at a time</h2><div class="lr-secs">${LN.secs.filter(x => L[x[0]].length).map(x => { const k = known(x[0]); return `<a href="#/learn/practice/${x[0]}"><b>${x[1]}</b><small>${k[0]} of ${k[1]} known</small><i><b style="width:${Math.round(k[0] / (k[1] || 1) * 100)}%"></b></i></a>`; }).join("")}</div></section>
+      <section class="lr-sec"><h2>All sections mixed</h2><div class="lr-rows lr-modes">${MODES.map(m => `<a class="lr-row np" href="#/learn/practice/${m[0]}"><span class="lr-tx"><b>${m[1]}</b><small>${m[2]}</small></span></a>`).join("")}</div></section>${st.length ? `<section class="lr-sec"><h2>How you are doing</h2><div class="lr-bars">${st.map(k => bar(k, P._st[k])).join("")}</div></section>` : ""}</div>`;
   }
-  function render(v, m) { clean(); if (m === "daily") { document.title = "Today's ten · Practice"; return run(v, daily); } const x = MODES.find(q => q[0] === m); if (!x) return home(v); document.title = x[1] + " · Practice"; x[3](v); }
-  window.CDG_PRACTICE = { render, makeGas, measureQ, ST, EV, spotable, tapPool, allCare, normQ, axisQ };
+  function render(v, m) {
+    clean(); CUR = ""; const p = String(m || "").split("."); if (m === "daily") { document.title = "Today's ten · Practice"; return run(v, daily); }
+    if (L[p[0]] && L[p[0]].length) { const s = p[0], x = SM.find(q => q[0] === p[1]); if (!x || !x[4](s)) return secHome(v, s); CUR = s; document.title = `${x[1]} · ${nameOf(s)} practice`; return x[3](v, s); }
+    const x = MODES.find(q => q[0] === m); if (!x) return home(v); document.title = x[1] + " · Practice"; x[3](v);
+  }
+  window.CDG_PRACTICE = { render, makeGas, measureQ, ST, EV, spotable, tapPool, allCare, normQ, axisQ, SM, normPool, seeQ };
 })();
