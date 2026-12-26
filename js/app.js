@@ -21,7 +21,7 @@
   const NTPL = document.getElementById("lazylearn"), LRNL = NTPL ? [...NTPL.content.querySelectorAll("script[src]")].map(x => x.getAttribute("src")) : [];
   let lrnP = null;
   const ensureLearn = () => lrnP || (lrnP = new Promise(ok => { const c = NTPL.content.querySelector("link[href]"); if (!c) return ok(); const el = document.createElement("link"); el.rel = "stylesheet"; el.href = c.getAttribute("href"); el.onload = el.onerror = ok; document.head.appendChild(el); })
-    .then(() => loadAll(LRNL.filter(x => !/learn-map/.test(x) && !(window.CDG_MON && /game-monitor/.test(x))))).catch(e => { lrnP = null; throw e; }));
+    .then(() => loadAll(LRNL.filter(x => !/learn-map|learn-tests-\d/.test(x) && !(window.CDG_MON && /game-monitor/.test(x))))).catch(e => { lrnP = null; throw e; }));
   const V = ((document.querySelector('script[src*="js/app.js"]') || {}).src || "").split("?v=")[1] || "";
   const withV = f => f + (V && PACKS.app === V && PACKS.v && PACKS.v[f] ? "?v=" + PACKS.v[f] : V ? "?v=" + V : "");   // big shared files keep their own mark, so a change in this file does not fetch them again
   const jsLoads = new Map();
@@ -102,8 +102,8 @@
   GUIDE.onNewPage = p => { if (!GUIDE.byId) BY[p.id] = p; addPageIdx(p); };
   // names of the interactive lessons (js/learn-map.js): for search, and for the "See it live" row on a disease page
   let lmP = null;
-  const LSECN = { ecg: "ECG", echo: "Echo", usg: "Ultrasound", xray: "X-ray", ct: "CT", mri: "MRI", gas: "Blood gas" }, LMAP = LRNL.find(x => /learn-map/.test(x));
-  const ensureLmap = () => lmP || (lmP = !LMAP ? Promise.resolve([]) : loadJs(LMAP, true).then(() => { const m = window.CDG_LMAP || []; m.forEach(l => INDEX.push({ kind: "Lesson", title: l[2], sub: "Interactive learning, " + LSECN[l[0]], text: l[2] + " " + LSECN[l[0]] + " live interactive learning", href: `#/learn/${l[0]}/${l[1]}`, w: 1 })); return m; }).catch(() => { lmP = null; return []; }));
+  const LSECN = { ecg: "ECG", echo: "Echo", usg: "Ultrasound", xray: "X-ray", ct: "CT", mri: "MRI", gas: "Blood gas", lab: "Lab test" }, LMAP = LRNL.find(x => /learn-map/.test(x));
+  const ensureLmap = () => lmP || (lmP = !LMAP ? Promise.resolve([]) : loadJs(LMAP, true).then(() => { const m = window.CDG_LMAP || []; m.forEach(l => INDEX.push({ kind: "Lesson", title: l[2], sub: "Interactive learning, " + LSECN[l[0]], text: l[2] + " " + (l[4] || "") + " " + LSECN[l[0]] + " live interactive learning", href: `#/learn/${l[0]}/${l[1]}`, w: 1 })); return m; }).catch(() => { lmP = null; return []; }));
   // full section text for search arrives with js/search-text.js, fetched the first time someone uses the search box
   let txtP = null;
   const ensureText = () => txtP || (txtP = !(CAT && TPL) ? Promise.resolve() : loadJs(withV("js/search-text.js"), true).then(() => {
@@ -377,11 +377,11 @@
     ["#/fdb", "mono", 32, "Drugs", () => fdbShownCount().toLocaleString() + " medicines"],
     ["#/calcs", "calc", 150, "Calculators", () => (CIDX ? CIDX.length : CAT && CAT.nCalc ? CAT.nCalc : calcIndex().length) + " scores and dose tools"],
     ["#/az", "guide", 215, "Diseases", () => groupsFor(PAGES).length + " diseases"],
-    ["#/learn", "learn", 190, "Interactive learning", () => "Live ECG, echo, X-ray, CT, MRI, gases"],
+    ["#/learn", "learn", 190, "Interactive learning", () => "ECG, echo, X-ray, CT, MRI, gases, lab tests"],
     ["#/spec/emerg", "ambul", 8, "Emergency", () => "Resuscitation and acute care"],
     ["#/opd", "opd", 280, "OPD consult", () => "History, approach, tests, medicines"],
     ["#/game", "game", 250, "Clinical Quest", () => (window.CDG_GAME ? CDG_GAME.count : 0).toLocaleString() + " patients to treat"]];
-  QUICK.forEach(x => INDEX.push({ kind: "Open", title: x[3], sub: x[0] === "#/opd" ? "Clinic screen" : "Main screen", text: x[3] + (x[0] === "#/calcs" ? " calculator score dose" : x[0] === "#/game" ? " game cases" : x[0] === "#/opd" ? " outpatient clinic" : x[0] === "#/learn" ? " ecg ekg echo echocardiogram xray x-ray radiograph usg ultrasound ct scan mri computed tomography magnetic resonance abg vbg blood gas live simulator" : ""), href: x[0] }));
+  QUICK.forEach(x => INDEX.push({ kind: "Open", title: x[3], sub: x[0] === "#/opd" ? "Clinic screen" : "Main screen", text: x[3] + (x[0] === "#/calcs" ? " calculator score dose" : x[0] === "#/game" ? " game cases" : x[0] === "#/opd" ? " outpatient clinic" : x[0] === "#/learn" ? " ecg ekg echo echocardiogram xray x-ray radiograph usg ultrasound ct scan mri computed tomography magnetic resonance abg vbg blood gas live simulator lab laboratory blood test investigation cbc lft tft rft urine stool report normal range" : ""), href: x[0] }));
   SPECS.forEach(s => INDEX.push({ kind: "Open", title: s[1], sub: "Specialty", text: s[1], href: "#/spec/" + s[0] }));
   /* ----- home layout: tiles can be dragged into any order (saved on this device) ----- */
   const LAY_KEY = "cdg-layout-v1";

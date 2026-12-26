@@ -5,12 +5,12 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const KEY = "cdg-learn-v1"; let P = {}; try { P = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
-  const SEC = [["ecg", "ECG", "Live 12-lead and monitor, with the treatment"], ["echo", "Echo", "Real moving hearts and what to do next"], ["usg", "Ultrasound", "Lungs, belly, injury, pregnancy, eyes and skin"], ["xray", "X-ray", "Real films with the findings marked"], ["ct", "CT", "Head, chest, belly and trauma scans"], ["mri", "MRI", "Brain, spine, joints, belly and safety"], ["gas", "Blood gases", "ABG and VBG, read step by step"]];
+  const SEC = [["ecg", "ECG", "Live 12-lead and monitor, with the treatment"], ["echo", "Echo", "Real moving hearts and what to do next"], ["usg", "Ultrasound", "Lungs, belly, injury, pregnancy, eyes and skin"], ["xray", "X-ray", "Real films with the findings marked"], ["ct", "CT", "Head, chest, belly and trauma scans"], ["mri", "MRI", "Brain, spine, joints, belly and safety"], ["gas", "Blood gases", "ABG and VBG, read step by step"], ["lab", "Lab tests", "Blood, urine, stool and fluids, for adults and children"]];
   const L = {}; SEC.forEach(s => { L[s[0]] = []; }); const BY = {};
   let stopAll = []; const keep = x => { if (x && x.stop) stopAll.push(x); return x; };
   const clean = () => { stopAll.forEach(x => { try { x.stop(); } catch (e) {} }); stopAll = []; };
   addEventListener("hashchange", () => { if (!/^#\/learn/.test(location.hash)) clean(); });
-  function add(sec, list) { list.forEach(l => { if (BY[l.id]) return; l.sec = sec; BY[l.id] = l; L[sec].push(l); }); L[sec].sort((a, b) => (b.th ? 1 : 0) - (a.th ? 1 : 0)); }
+  function add(sec, list) { list.forEach(l => { if (BY[l.id]) { if (BY[l.id].stub && !l.stub) { Object.assign(BY[l.id], l); delete BY[l.id].stub; } return; } l.sec = sec; BY[l.id] = l; L[sec].push(l); }); L[sec].sort((a, b) => (b.th ? 1 : 0) - (a.th ? 1 : 0)); }
   const link = l => `#/learn/${l.sec}/${l.id}`;
   const nameOf = s => SEC.find(x => x[0] === s)[1];
 
@@ -21,7 +21,7 @@
     v.innerHTML = `<div class="lr lr-hub"><header class="lr-top"><h1>Interactive learning</h1><p>See it live, read it step by step, then treat it.</p></header>
       <div class="lr-hero" data-hero></div>
       <div class="lr-herocap"><span>Normal sinus rhythm, running now</span><a class="lr-btn pri" href="#/learn/practice">Practise</a></div>
-      <nav class="lr-doors" aria-label="Sections">${SEC.filter(s => L[s[0]].length).map(s => { const n = L[s[0]].length, d = L[s[0]].filter(l => P[l.id] && P[l.id].q).length; return `<a href="#/learn/${s[0]}"><span class="lr-pic" data-pic="${s[0]}"></span><b>${s[1]}</b><small>${s[2]}</small><em>${n} lesson${n > 1 ? "s" : ""}${d ? `, ${d} done` : ""}</em></a>`; }).join("")}</nav>
+      <nav class="lr-doors" aria-label="Sections">${SEC.filter(s => L[s[0]].length).map(s => { const n = L[s[0]].length, d = L[s[0]].filter(l => P[l.id] && P[l.id].q).length; return `<a href="#/learn/${s[0]}"${s[0] === "lab" ? ' class="wide"' : ""}><span class="lr-pic" data-pic="${s[0]}"></span><b>${s[1]}</b><small>${s[2]}</small><em>${n} ${s[0] === "lab" ? "test page" : "lesson"}${n > 1 ? "s" : ""}${d ? `, ${d} done` : ""}</em></a>`; }).join("")}</nav>
       ${last ? `<a class="lr-cont" href="${link(last)}"><small>Continue</small><b>${esc(last.t)}</b><span>${nameOf(last.sec)}</span></a>` : ""}
       ${done ? `<p class="lr-prog">${done} of ${all.length} lessons finished on this device.</p>` : ""}</div>`;
     keep(CDG_LIVE.live(v.querySelector("[data-hero]"), { spec: { k: "sinus", x: [] }, hr: 72, age: 40, mode: "monitor", v: "V5", sp: 98, bp: "118/74", rr: 14, label: "Live monitor, normal sinus rhythm" }));
@@ -31,12 +31,14 @@
     const l = L[s].find(x => x.cover) || L[s].find(x => !x.th) || L[s][0]; if (!l) return;
     if (l.ecg) { el.innerHTML = "<canvas></canvas>"; el.classList.add("ecg"); CDG_LIVE.thumb(el.firstChild, l.ecg); }
     else if (l.media) { const m = l.media[0]; el.innerHTML = m.poster || !m.vid ? `<img${m.top ? ' class="crop"' : ""} src="${esc(m.poster || m.src)}" alt="" loading="lazy" crossorigin="anonymous">` : ""; }
+    else if (s === "lab") el.innerHTML = '<span class="lr-gasp">Hb 7.4 L<br>MCV 62 L<br>TSH 2.1</span>';
     else if (s === "gas") el.innerHTML = '<span class="lr-gasp">pH 7.40<br>pCO₂ 40<br>HCO₃ 24</span>';
     else if (window.CDG_STACK && CDG_STACK.first("brain")) el.innerHTML = `<img src="${esc(CDG_STACK.first("brain"))}" alt="" loading="lazy" crossorigin="anonymous">`;
   }
 
   /* ---------- list of lessons ---------- */
   function list(v, s) {
+    if (s === "lab") return CDG_TESTS.list(v);
     document.title = nameOf(s) + " · Interactive learning"; const G = []; L[s].forEach(l => { let g = G.find(x => x[0] === l.grp); if (!g) G.push(g = [l.grp, []]); g[1].push(l); });
     v.innerHTML = `<div class="lr"><nav class="lr-back"><a href="#/learn">Interactive learning</a></nav><header class="lr-top"><h1>${nameOf(s)}</h1><p>${SEC.find(x => x[0] === s)[2]}</p><p><a class="lr-btn pri" href="#/learn/practice/${s}">Practise ${s === "gas" ? "blood gases" : nameOf(s)}</a></p></header>${s === "gas" && window.CDG_GAS ? '<section class="lr-tool" data-gas></section>' : ""}
       ${G.map(g => `<section class="lr-grp"><h2>${esc(g[0])}</h2><div class="lr-rows">${g[1].map(l => `<a class="lr-row" href="${link(l)}">${l.ecg ? `<span class="lr-th ecg"><canvas data-th="${l.id}"></canvas></span>` : l.th ? thTile(l) : l.media ? `<span class="lr-th">${l.media[0].poster || !l.media[0].vid ? `<img${l.media[0].top ? ' class="crop"' : ""} src="${esc(l.media[0].poster || l.media[0].src)}" alt="" loading="lazy" crossorigin="anonymous">` : ""}</span>` : `<span class="lr-th g">${esc(l.mini || "")}</span>`}<span class="lr-tx"><b>${esc(l.t)}</b><small>${esc(l.see)}</small></span>${P[l.id] && P[l.id].q ? `<span class="lr-ok">${P[l.id].q[0]}/${P[l.id].q[1]}</span>` : ""}</a>`).join("")}</div></section>`).join("")}</div>`;
@@ -90,6 +92,8 @@
   }
   function lesson(v, id) {
     const l = BY[id]; if (!l) { v.innerHTML = '<div class="lr"><p>This lesson was not found.</p><p><a href="#/learn">Interactive learning</a></p></div>'; return; }
+    if (l.stub) return CDG_TESTS.need(v, [l.n], () => lesson(v, id));
+    if (l.lt) return CDG_TESTS.page(v, l);
     if (l.th) return theory(v, l);
     document.title = l.t + " · Interactive learning"; P[id] = P[id] || {}; P[id].s = 1; P._last = id; save();
     if (l.ecg) ["nobeat", "lad", "qt"].forEach(k => { if (l[k] !== undefined && l.ecg[k] === undefined) l.ecg[k] = l[k]; });
@@ -123,6 +127,6 @@
   }
   const order = (n, s) => { const a = [...Array(n).keys()]; let x = s * 7919 + 13; for (let i = n - 1; i > 0; i--) { x = (x * 1103515245 + 12345) % 2147483648; const j = x % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };   // the first option in the data is the right one
 
-  function render(v, a, b) { clean(); if (a === "practice" || a === "test") CDG_PRACTICE.render(v, b); else if (a && b) lesson(v, decodeURIComponent(b)); else if (a && L[a] && L[a].length) list(v, a); else hub(v); }
-  window.CDG_LEARN = { add, render, by: BY, lists: L, clean, keep, link, nameOf, order, secs: SEC, P, save, esc };
+  function render(v, a, b) { clean(); if ((a === "practice" || a === "test") && /^lab/.test(b || "")) CDG_TESTS.need(v, null, () => CDG_PRACTICE.render(v, b)); else if (a === "practice" || a === "test") CDG_PRACTICE.render(v, b); else if (a === "lab" && window.CDG_INTERP && CDG_INTERP.is(b)) CDG_INTERP.open(v, b); else if (a && b) lesson(v, decodeURIComponent(b)); else if (a && L[a] && L[a].length) list(v, a); else hub(v); }
+  window.CDG_LEARN = { add, render, by: BY, lists: L, clean, keep, link, nameOf, order, quiz, secs: SEC, P, save, esc };
 })();
