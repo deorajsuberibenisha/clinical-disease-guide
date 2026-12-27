@@ -101,5 +101,5 @@
   // the module and every test page it reads from must be loaded first
   function open(v, id) { const n = NAMES.find(x => x.id === id); if (!n) return page(v, id); const ns = [...new Set((n.uses || []).map(u => BY[u]).filter(l => l && l.stub).map(l => l.n))]; T.need(v, MOD[id] ? ns : ns.concat(11), () => page(v, id)); }
   const cards = () => NAMES.length ? `<section class="lr-grp"><h2>Read a whole report</h2><div class="lt-list">${NAMES.map(n => `<a href="#/learn/lab/${n.id}" data-s="${esc([n.t, n.see].concat(n.also || []).join(" ").toLowerCase())}"><b>${esc(n.t)}</b><small>${esc(n.see)}</small></a>`).join("")}</div></section>` : "";
-  window.CDG_INTERP = { add: a => a.forEach(m => { MOD[m.id] = m; }), names: a => { NAMES = a; }, is: id => NAMES.some(n => n.id === id), open, cards, mods: MOD, read, page, real, report, said };
+  window.CDG_INTERP = { add: a => a.forEach(m => { MOD[m.id] = m; }), names: a => { NAMES = a; }, list: () => NAMES, is: id => NAMES.some(n => n.id === id), open, cards, mods: MOD, read, page, real, report, said };
 })();
