@@ -141,7 +141,7 @@
     dose: [{ d: "Ampicillin, gentamicin and metronidazole", c: "Ampicillin 50 mg/kg, gentamicin 4 mg/kg once a day, metronidazole 15 mg/kg first and then 7.5 mg/kg every 12 hours.", how: "How often ampicillin is given depends on age and weight: see the chapter.", bt: "Doses of the Hospital IMNCI 2024." }],
     g: { bt: "Hospital IMNCI 2024: measure the belly and the milk left in the stomach before each tube feed. More than 2 cm larger, or more than 25% left: stop and examine." },
     trap: [["Blood infection with a lazy bowel", "Swollen belly without gas in the wall."], ["Waiting for foam", "The first film can be normal. Treat on suspicion."]],
-    q: [{ q: "Which first sign should stop the milk at once?", o: ["Belly 2 cm larger than before", "Hiccups", "Yellow stool", "Hunger"], w: "Belly size is measured before every feed for this reason." }],
+    q: [{ q: "Which first sign should stop the milk at once?", o: ["Belly 2 cm larger than before", "Hiccups after the feed", "Yellow stool twice a day", "Crying from hunger"], w: "Belly size is measured before every feed for this reason." }],
     ch: [["nec-child", "Bowel inflammation of the preterm baby"]], src: [CO("gas in bowel wall and liver", "Pneumatosis_intestinalis_und_hepatis_bei_NEC_0W_-_CR_ap_-_001.jpg")] },
 
   { id: "xr-battery", grp: G4, t: "Coin or button battery?", see: "A white disc in the middle of the chest. Zoom in on its edge.", tease: "A 1-year-old drools and refuses to eat since this morning. The grandmother is missing a \"coin\".", dis: ["xr-peanut", "xr-croup", "xr-epiglottitis"],

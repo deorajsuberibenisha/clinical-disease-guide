@@ -76,7 +76,7 @@
     dose: [{ d: "Dexamethasone", a: "4 to 8 mg a day. With severe signs of pressure, 16 mg a day.", how: "Lower it slowly. Watch glucose.", no: "before a biopsy if lymphoma is likely, unless life is in danger.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "Refer to the national referral hospital.", sa: "First exclude tuberculoma and tapeworm cysts.", int: "European guideline (EANO and ESMO 2021)." },
     trap: [["No known cancer and only one spot", "Take tissue. It can be an abscess, tuberculoma or glioblastoma.", "mri-brain-abscess"]],
-    q: [{ q: "Several ring lesions in a young Bhutanese patient with no known cancer. What do you exclude first?", o: ["Tuberculosis and tapeworm cysts", "Meningioma", "Stroke", "Migraine"], w: "Here infection is more common than cancer at this age." }],
+    q: [{ q: "Several ring lesions in a young Bhutanese patient with no known cancer. What do you exclude first?", o: ["Tuberculosis and tapeworm cysts", "Meningioma and schwannoma", "Stroke in several places", "Migraine with white spots"], w: "Here infection is more common than cancer at this age." }],
     ch: [["brain-metastases", "Brain metastases"]], src: [P("Imaging of brain metastases (2013)", 3656556), P("Steroids for brain metastases (2010)", 2808527), NEML] },
 
   { id: "mri-pituitary", grp: G, t: "Tumour of the pituitary", see: "A small spot, or a large lump, in the bony saddle below the optic nerves.", tease: "A 29-year-old woman has milk from the breasts and no periods for six months. She is not pregnant.", dis: ["mri-meningioma", "mri-chiari", "mri-schwannoma"],
@@ -128,7 +128,7 @@
     dose: [{ d: "Magnesium sulphate, eclampsia", a: "By the eclampsia plan of the Standard Treatment Guideline. See the chapter.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "Eclampsia plan of the Standard Treatment Guideline 2024.", sa: "Eclampsia is a leading cause here.", int: "No single world guideline: remove the cause, lower the pressure smoothly." },
     trap: [["Clotted vein after birth", "Also headache and seizure. Look at the veins."], ["Stroke of the back of the brain", "Mostly dark on ADC.", "mri-stroke"], ["Normal pressure", "Possible, above all with tacrolimus."]],
-    q: [{ q: "Pressure 220/130 with PRES. How fast do you lower it?", o: ["By about a quarter in the first hours", "To 120/80 in 10 minutes", "Not at all", "After 3 days"], w: "A sudden fall starves the brain." }],
+    q: [{ q: "Pressure 220/130 with PRES. How fast do you lower it?", o: ["By about a quarter in the first hours", "To 120/80 within 10 minutes", "Not at all while she has fits", "By half, but only after 3 days"], w: "A sudden fall starves the brain." }],
     ch: [["pres", "PRES"], ["preeclampsia-preg", "Pre-eclampsia and eclampsia"]], src: [P("PRES: review (2026)", 12922249), STG] },
 
   { id: "mri-osmotic", grp: G, t: "Damage from raising sodium too fast", see: "A white area in the centre of the pons.", tease: "A man who drinks heavily had a sodium of 101, corrected in one day. A week later he can only move his eyes.", dis: ["mri-stroke", "mri-pres", "mri-wernicke"],
@@ -141,7 +141,7 @@
     dose: [{ d: "Limit for the rise of sodium", a: "Not more than 8 mmol/L in 24 hours in patients at risk. In others not more than 10.", how: "For seizures or coma from low sodium: raise it by 4 to 6 mmol/L in the first hours with 3% saline, then stop." }],
     g: { bt: "3% saline is stocked at regional and national hospitals. Measure sodium often.", int: "Pooled study 2025: a rise of more than 8 mmol/L in 24 hours goes with a higher risk." },
     trap: [["Slow correction does not protect everyone", "In one study 71% of cases had been corrected slowly. Risk factors count."], ["Wernicke", "Around the third ventricle, not in the pons.", "mri-wernicke"]],
-    q: [{ q: "Sodium was 108 this morning and is 122 after 12 hours. What do you do?", o: ["Stop, call a specialist, lower it again", "Continue: the aim is 140", "Give more 3% saline", "Give furosemide"], w: "A rise of 14 in 12 hours is far above the limit of 8 to 10 in 24 hours." }],
+    q: [{ q: "Sodium was 108 this morning and is 122 after 12 hours. What do you do?", o: ["Stop, call a specialist, lower it again", "Continue: the aim is 140 by tonight", "Give more 3% saline until 130", "Give furosemide and keep the drip"], w: "A rise of 14 in 12 hours is far above the limit of 8 to 10 in 24 hours." }],
     ch: [["hyponatraemia-adult", "Low sodium"]], src: [P("Speed of correction and risk: pooled study (2025)", 11833618), P("Osmotic demyelination: case (2023)", 10789428), P("Osmotic demyelination: series (2025)", 12797817)] },
 
   { id: "mri-wernicke", grp: G, t: "Wernicke: missing vitamin B1", see: "Matching white spots on both sides of the third ventricle.", tease: "A woman, 14 weeks pregnant, has vomited for six weeks. She is confused, unsteady, and sees double.", dis: ["mri-osmotic", "mri-stroke", "mri-pres"],
@@ -191,7 +191,7 @@
     dose: [{ d: "Albendazole", a: "15 mg/kg a day in 2 doses with food, maximum 1200 mg a day.", how: "In this form much longer than the usual 10 to 14 days, by a specialist.", no: "with untreated raised pressure, or before the eyes are checked.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "Standard Treatment Guideline 2024: albendazole and refer.", int: "Infectious Diseases Society of America with the American Society of Tropical Medicine and Hygiene, 2017." },
     trap: [["Tuberculous meningitis", "Also at the base, with large ventricles. Test the spinal fluid when it is safe."]],
-    q: [{ q: "Cysts at the base, ventricles large, patient drowsy. What first?", o: ["Neurosurgeon for a drain or shunt", "Albendazole today", "Praziquantel today", "Wait a month"], w: "Killing the worms adds swelling. With blocked fluid this can kill." }],
+    q: [{ q: "Cysts at the base, ventricles large, patient drowsy. What first?", o: ["Neurosurgeon for a drain or shunt", "Albendazole for 14 days, from today", "Praziquantel, a single high dose", "Wait a month and scan again"], w: "Killing the worms adds swelling. With blocked fluid this can kill." }],
     ch: [["neurocysticercosis", "Neurocysticercosis"]], src: [P("Neurocysticercosis: IDSA and ASTMH guideline 2017", 5928844), P("Neurocysticercosis: update (2022)", 9491409), STG, NEML] }
 
 

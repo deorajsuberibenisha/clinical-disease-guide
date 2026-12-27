@@ -128,7 +128,7 @@
     mx: { first: [["Right medicine in full dose, taken every day?"], ["Two medicines have failed", "Ask for epilepsy surgery: a third one helps few."]], after: ["6 to 7 of 10 are free of fits after surgery.", "No driving, no swimming alone."] },
     g: { bt: "MRI with the right slices at the national referral hospital, surgery in India." },
     trap: [["\"MRI normal\"", "A normal protocol misses it."]],
-    q: [{ q: "Fits go on in spite of two proper medicines. What is the next step?", o: ["Epilepsy centre: can surgery help?", "A fifth medicine", "Stop all", "Vitamins"], w: "A scar on one side is the best reason for surgery." }],
+    q: [{ q: "Fits go on in spite of two proper medicines. What is the next step?", o: ["Epilepsy centre: can surgery help?", "A third, fourth and fifth medicine", "Stop all medicines and watch", "High doses of vitamins"], w: "A scar on one side is the best reason for surgery." }],
     ch: [["epilepsy-adult", "Epilepsy"]], src: [CO("hippocampal sclerosis", "Left_Hippocampal_Sclerosis_on_MRI.jpg"), M("Surgery for temporal lobe epilepsy: trial, 2001", "11484687")] },
 
   { id: "mri-cjd", grp: G, t: "Dementia within weeks: prion disease", see: "The rim of the brain or the deep centres shine on DWI like a neon band.", tease: "A 65-year-old did his accounts in September. In November he does not know his wife, and jerks when a door slams.", dis: ["mri-herpes-encephalitis", "mri-stroke", "mri-pres"],
@@ -162,7 +162,7 @@
     dose: [{ d: "Rabies vaccine after a bite", a: "0.1 mL into the skin at 2 places on days 0, 3 and 7.", c: "The same dose at every age.", bt: "Free in Bhutan, down to health centres." }, { d: "Rabies immunoglobulin (horse), deep bites", a: "40 IU/kg (at most 3000 IU) into and around the wound, once, up to day 7.", bt: "At district hospitals and above." }],
     g: { bt: "Rabies lives along the southern border and has reached inner districts. Never wait to watch the dog." },
     trap: [["\"Only a scratch, long ago\"", "Vaccine is still right as long as there are no signs."]],
-    q: [{ q: "Dog bite with blood three weeks ago, the person is well. What now?", o: ["Wash, vaccine and check for immunoglobulin", "Too late", "Only tetanus", "Watch the dog"], w: "Before the first sign it is never too late." }],
+    q: [{ q: "Dog bite with blood three weeks ago, the person is well. What now?", o: ["Wash, vaccine and check for immunoglobulin", "Nothing: after a week it is too late", "Only a tetanus vaccine and a bandage", "Watch the dog for ten days first"], w: "Before the first sign it is never too late." }],
     ch: [["rabies-adult", "Rabies"]], src: [CO("rabies encephalitis", "Axial_T2-weighted_images_in_a_patient_with_rabies_due_to_Duvenhage_virus_infection,_at_day_6_after_admission.png"), STG] },
 
   { id: "mri-sspe", grp: G, t: "Late revenge of measles", see: "Within three months the brain of a child has shrunk.", tease: "An 11-year-old who was good at school forgets, stumbles, and every few seconds his body gives a jerk. He had measles as a baby.", dis: ["mri-ms", "mri-tuberous", "mri-herpes-encephalitis"],
@@ -185,7 +185,7 @@
     dose: [{ d: "Aspirin", c: "3 to 5 mg/kg once a day.", a: "75 mg once a day.", no: "with bleeding in the brain." }],
     g: { bt: "More frequent in Asia. Surgery in India." },
     trap: [["\"She only wants attention\"", "Weak on one side after crying: scan the arteries."]],
-    q: [{ q: "Weak arm for ten minutes after crying, 11 years. Why then?", o: ["Fast breathing narrows the brain arteries", "Tears lower the salt", "Fear", "Muscles are tired"], w: "Low CO₂ closes the last reserve." }],
+    q: [{ q: "Weak arm for ten minutes after crying, 11 years. Why then?", o: ["Fast breathing narrows the brain arteries", "Tears lower the salt in the blood", "Fear makes the arm feel weak", "The arm muscles are simply tired"], w: "Low CO₂ closes the last reserve." }],
     ch: [["moyamoya", "Moyamoya disease"], ["stroke-child", "Stroke in children"]], src: [CO("moyamoya disease", "MRA_Moya-moya-disease.JPG")] },
 
   { id: "mri-neck-disc", grp: S, t: "Slipped disc in the neck", see: "A disc bulges back and dents the bright fluid and the cord.", tease: "A 46-year-old has pain shooting from the neck into the middle finger. He cannot push himself up well with the right arm.", dis: ["mri-syrinx", "mri-myelitis", "mri-discitis"],
@@ -196,7 +196,7 @@
     mx: { first: [["Pain only, or little weakness: tablets, movement, time", "8 or 9 of 10 get well within 3 months."], ["Look at the LEGS as well", "Stiff, clumsy, quick reflexes: the cord."]], a: [["Cord pressed, or strength falling", [["Surgeon within days"]]]] },
     g: { bt: "MRI at the national referral hospital. No jerking of the neck by healers when arms or legs are weak." },
     trap: [["Burning hand called carpal tunnel", "Test neck and elbow too."]],
-    q: [{ q: "Neck disc on MRI. Which complaint makes it urgent?", o: ["Clumsy hands and stiff legs", "Neck pain", "Pain at night", "Headache"], w: "These come from the cord, not from one nerve." }],
+    q: [{ q: "Neck disc on MRI. Which complaint makes it urgent?", o: ["Clumsy hands and stiff legs", "Neck pain on turning", "Pain that wakes at night", "Headache at the back"], w: "These come from the cord, not from one nerve." }],
     ch: [["sciatica-radiculopathy", "Pinched nerve roots"], ["cervical-spondylotic-myelopathy", "Pressed cord in the neck"]], src: [CO("cervical disc herniation", "C6-C7-disc-herniation-cevical-mri-scan-cropped.jpg")] },
 
   { id: "mri-owl-eyes", grp: S, t: "Two bright eyes in the cord", see: "Cut across the neck: two bright dots side by side inside the cord, like the eyes of an owl.", tease: "A 71-year-old fell on his face. He can walk, but his hands are weak and burn.", dis: ["mri-ms", "mri-syrinx", "mri-myelitis"],
@@ -207,7 +207,7 @@
     mx: { first: [["Hold the neck still, full CT"], ["Mean pressure 85 to 90 in the first days", "The cord needs blood."], ["Speak with the spine surgeon early"], ["No routine steroid"]], after: ["Legs come back first, then bladder, fingers last."] },
     g: { bt: "A fall on the face in an old person with weak hands: collar and transfer, even if the X-ray is normal." },
     trap: [["\"He can walk, so the neck is fine\"", "Test the hands."]],
-    q: [{ q: "Fall on the face, X-ray normal, burning weak hands, legs fairly good. What is it?", o: ["Injury of the centre of the cord", "Carpal tunnel", "Panic", "Stroke"], w: "Typical in old narrow necks." }],
+    q: [{ q: "Fall on the face, X-ray normal, burning weak hands, legs fairly good. What is it?", o: ["Injury of the centre of the cord", "Pressed nerve at both wrists", "Panic after the accident", "Stroke on both sides"], w: "Typical in old narrow necks." }],
     ch: [["cervical-spondylotic-myelopathy", "Pressed cord in the neck"], ["spinal-injury-adult", "Injury of the spine"]], src: [CO("cervical myelopathy, owl eyes", "Zervikale_Myelopathie_posttraumatisch_71M_-_MR_T2_axial_-_001.jpg")] },
 
   { id: "mri-b12", grp: S, t: "Cord without vitamin B12", see: "A long bright line in the back part of the neck cord.", tease: "A 49-year-old strict vegetarian walks badly in the dark, and his feet feel wrapped in wool. The blood count is almost normal.", dis: ["mri-myelitis", "mri-ms", "mri-syrinx"],
@@ -243,7 +243,7 @@
     dose: [{ d: "Dexamethasone", a: "16 mg at once, then 16 mg a day.", how: "With a stomach protector. Watch the sugar. Lower it after radiation or surgery.", no: "before the needle if lymphoma is likely and the nerves are fine." }],
     g: { bt: "Give dexamethasone before the transfer. Radiation is mostly in India. Never forget tuberculosis of the spine." },
     trap: [["\"Rheumatism\" in a person with old breast cancer", "Night pain in the back is spread until shown otherwise."]],
-    q: [{ q: "Known cancer, back pain, legs weak since yesterday. What do you do first?", o: ["Dexamethasone and MRI today", "X-ray next week", "Massage", "Physiotherapy"], w: "After a day of paralysis little comes back." }],
+    q: [{ q: "Known cancer, back pain, legs weak since yesterday. What do you do first?", o: ["Dexamethasone and MRI today", "An X-ray next week", "Massage and warmth", "Physiotherapy today"], w: "After a day of paralysis little comes back." }],
     ch: [["cord-compression-adult", "Pressed spinal cord"], ["bone-metastases", "Cancer spread to bone"]], src: [CO("vertebral metastasis growing into the canal", "Spinalkanalstenose_durch_nach_intraspinal_einwachsende_Metastase_LWK_2_90W_-_MR_sagittal_-_001.jpg"), ["NICE NG234: spinal metastases and cord compression", "https://www.nice.org.uk/guidance/ng234"]] },
 
   { id: "mri-ocd-knee", grp: J, t: "Loose piece in the knee of a teenager", see: "At the inner knuckle of the thigh bone a small lens of bone is marked off by a line.", tease: "A 14-year-old footballer has had knee pain for months. Yesterday it locked.", dis: ["mri-meniscus", "mri-acl", "mri-osteomyelitis"],
@@ -320,7 +320,7 @@
     mx: { first: [["Do not cut, do not drain", "The needle must be placed by the team that will operate."], ["Bone tumour centre within days"], ["Chemotherapy first, then surgery or radiation"]], after: ["Not spread: about 7 of 10 are cured."] },
     g: { bt: "Refer to India at once. Bone pain at night in a child: X-ray the same week." },
     trap: [["\"Pus\" without germs", "Send tissue to the microscope, always."]],
-    q: [{ q: "Child, bone pain at night, fever, mass, cultures negative. What must follow?", o: ["Tissue under the microscope, at a tumour centre", "Longer antibiotic", "Plaster", "Vitamin D"], w: "Ewing's sarcoma imitates infection." }],
+    q: [{ q: "Child, bone pain at night, fever, mass, cultures negative. What must follow?", o: ["Tissue test at a tumour centre", "Antibiotics for six more weeks", "Plaster until the pain is gone", "Vitamin D in a high dose"], w: "Ewing's sarcoma imitates infection." }],
     ch: [["bone-tumours", "Bone tumours"]], src: [CO("Ewing's sarcoma", "Ewing's_sarcoma_MRI_nci-vol-1832-300.jpg")] },
 
   { id: "mri-crohn", grp: B, t: "Crohn's disease of the small bowel", see: "Low on the right a thick, shining piece of bowel, with healthy bowel beside it.", tease: "A 26-year-old has had pain low on the right and loose stool for eight months. He lost 9 kg.", dis: ["mri-mrcp-stone", "mri-fibroids", "mri-pyomyositis"],

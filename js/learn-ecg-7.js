@@ -61,7 +61,7 @@
     mx: { first: [["Treat the LUNG: oxygen 88 to 92%, inhaler, steroid, antibiotic if needed"], ["Magnesium and potassium", "Even when the blood level looks normal."], ["Theophylline: level or stop"], ["No shock", "There is no circle to break."]] },
     dose: [MG, KCL], g: { bt: "Aminophylline is still used here: ask how much, and how fast it ran in." },
     trap: [["Called atrial fibrillation, given digoxin", "It hardly works here and becomes poisonous with low potassium."], ["Beta blocker in wheezing lungs", "Closes them."]],
-    q: [{ q: "COPD, pulse 125 uneven, three kinds of P waves. What helps most?", o: ["Treating the lungs and magnesium", "Shock", "Digoxin", "Ablation"], w: "The rhythm is a sign of the ill lung." }],
+    q: [{ q: "COPD, pulse 125 uneven, three kinds of P waves. What helps most?", o: ["Treating the lungs and magnesium", "An urgent synchronised shock", "Digoxin, given by vein", "Ablation of the atrium"], w: "The rhythm is a sign of the ill lung." }],
     ch: [["copd-adult", "COPD"], ["theophylline-toxicity", "Too much theophylline"]], src: [E("Multifocal atrial tachycardia, 1998", "9440591"), E("Magnesium and potassium for this rhythm, 1985", "4050650")] },
 
   { id: "fascicular-vt", grp: "Fast and wide", t: "The VT that verapamil stops (fascicular)", see: "Only slightly wide, V1 points up, II and III point down.", tease: "A healthy 24-year-old, heart racing for two hours after football. Pressure 116/70. Adenosine did nothing.", dis: ["svt", "atrial-flutter", "nsvt"],
@@ -106,7 +106,7 @@
     mx: { first: [["No complaints: nothing"], ["Look at the medicines", "Beta blocker, diltiazem, digoxin, clonidine, donepezil."], ["Potassium, thyroid"], ["Faints or pauses over 3 seconds with signs: Holter, pacemaker"]] },
     dose: [ATR], g: GSLOW,
     trap: [["Pacemaker for the picture alone", "Only signs count."]],
-    q: [{ q: "Pause without P, exactly double the normal distance. What is it?", o: ["Exit block of the sinus node", "Mobitz II", "Blocked early P", "Asystole"], w: "One beat is missing, the clock goes on." }],
+    q: [{ q: "Pause without P, exactly double the normal distance. What is it?", o: ["Exit block of the sinus node", "Mobitz II block of the AV node", "An early P that is blocked", "Asystole that has just begun"], w: "One beat is missing, the clock goes on." }],
     ch: [["bradycardia-heart-block", "Slow heart and heart block"]], src: [PA21] },
 
   { id: "high-grade-block", grp: "Slow", t: "Only every third P wave gets through", see: "Three P waves for each QRS, always with the same PR before the beat that comes.", tease: "A 74-year-old fell in the kitchen and does not know why. Pulse 31.", dis: ["wenckebach", "junctional-rhythm", "sinus-bradycardia"],
@@ -152,7 +152,7 @@
     mx: { first: [["Ask for the pacemaker card"], ["Operation: does he depend on it?", "Tell the device team. Bipolar cautery, plate far from the box."], ["Do not read ST segments in paced beats as usual", "Same rules as in left bundle block."]] },
     g: { bt: "Pacemakers are checked at the national referral hospital." },
     trap: [["Wide beats called VT", "Look for the spikes. Many machines hide them."]],
-    q: [{ q: "Spike, P, spike, wide QRS, all day long. What is it?", o: ["A two-chamber pacemaker at work", "VT", "Broken pacemaker", "Complete block"], w: "Everything has an answer." }],
+    q: [{ q: "Spike, P, spike, wide QRS, all day long. What is it?", o: ["A two-chamber pacemaker at work", "Ventricular tachycardia", "A pacemaker that has failed", "Complete block with no pacing"], w: "Everything has an answer." }],
     ch: [["pacemaker-devices", "Pacemakers"]], src: [E("Pacemaker trouble in the emergency room, 2022", "36396215"), PA21] },
 
   { id: "blind-pacemaker", grp: "Slow", t: "Pacemaker that does not see", see: "Spikes march on like a clock, right through the patient's own beats.", tease: "A 77-year-old, pacemaker for eight years, feels hard thumps.", dis: ["two-chamber-pacemaker", "failure-to-capture", "mobitz-2"],
@@ -208,7 +208,7 @@
     mx: { first: FIRST.concat([["Again in 10 minutes: does III rise?", "Then it is an inferior STEMI.", "inferior-stemi"], ["Pain goes on: call the heart specialist now, with both sheets"]]) },
     dose: [DOSE[0]], g: GMI,
     trap: [["Trust in the machine", "It misses early infarcts. You read, not the printer."], ["T upside down in aVL alone", "Can be normal in some people. The pain and the next ECG decide."]],
-    q: [{ q: "Chest pain, only aVL is a little down. What do you do?", o: ["Repeat the ECG every 10 to 15 minutes", "Send home", "Antacid and sleep", "Holter"], w: "The infarct often shows itself in the second sheet." }],
+    q: [{ q: "Chest pain, only aVL is a little down. What do you do?", o: ["Repeat the ECG every 10 to 15 minutes", "Send home: one lead means nothing", "Give an antacid and let him sleep", "Order a Holter for next week"], w: "The infarct often shows itself in the second sheet." }],
     ch: CH, src: [E("aVL tells an inferior infarct from pericarditis, 2016", "26542793"), ESC] },
 
   { id: "carditis-pr", grp: "Heart muscle and lining", t: "Child with sore joints and a long PR", see: "The PR interval is far too long for a child, and the pulse is too fast for rest.", tease: "A 10-year-old: first the knee was hot, now the ankle. Three weeks ago he had a sore throat.", dis: ["sinus-arrhythmia", "svt", "wpw"],
@@ -278,7 +278,7 @@
     dose: [{ d: "Morphine, blue spell", c: "0.05 to 0.1 mg/kg IV or into the muscle.", how: "Watch the breathing." }],
     g: { bt: "Oxygen clip for every newborn after 24 hours. Children of the high villages have more right heart: compare with children of the same height." },
     trap: [["Adult rules for a child's ECG", "Use tables by age."]],
-    q: [{ q: "Child of 4 years, T wave upright in V1. What does it mean?", o: ["Right ventricle under pressure", "Normal", "Infarct", "Low potassium"], w: "At this age it should point down." }],
+    q: [{ q: "Child of 4 years, T wave upright in V1. What does it mean?", o: ["Right ventricle under pressure", "Normal for a child of this age", "Infarct of the front wall", "Potassium that is too low"], w: "At this age it should point down." }],
     ch: [["chd-child", "Heart defects of children"]], src: [["Rijnbeek and others: normal limits of the ECG of children, 2001", "https://doi.org/10.1053/euhj.2000.2399"], PM("Reading the ECG of infants and children (1999)", "3232475")] },
 
   { id: "pesticide-ecg", grp: "Salts and drugs", t: "Slow heart and long QT: pesticide", see: "Slow, with a very long QT.", tease: "A 29-year-old farm worker: wet with sweat and saliva, pinpoint pupils, smells of garlic.", dis: ["hypercalcaemia-ecg", "sinus-arrhythmia", "short-qt"],

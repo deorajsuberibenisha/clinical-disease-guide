@@ -16,7 +16,7 @@
     mx: { first: [["Hold the neck still, then ABC"], ["Collar, unless the neck is stiff and bent (Bechterew)", "Then support it in the position in which it lies."], ["CT if there is real danger", "Age 65 or more, a heavy crash, or tingling in arms or legs."], ["Power and feeling of arms and legs", "Write it down with the time."]], a: [["Break found", [["Call the spine surgeon", "Keep still until then."]]]], after: ["Low pressure with a slow pulse: look for bleeding first, then think of the cord.", "No routine steroid."] },
     g: { bt: "Standard Treatment Guideline 2024: turn like a log, collar, spine board, pain relief, refer. Spine surgery is at the national referral hospital.", int: "NICE NG41: Canadian neck rule." },
     trap: [["Normal film", "Does not rule out a break, above all in old people."], ["Child with weak legs and a normal film", "The cord can be hurt all the same."]],
-    q: [{ q: "The side film ends at the sixth neck bone. What do you do?", o: ["It is not complete: film again or CT", "Call it normal", "Take off the collar", "Film of the skull"], w: "Many breaks lie between the last neck bone and the first chest bone." }],
+    q: [{ q: "The side film ends at the sixth neck bone. What do you do?", o: ["It is not complete: film again or CT", "Call it normal: six are enough", "Take off the collar and test", "Film the skull from the side"], w: "Many breaks lie between the last neck bone and the first chest bone." }],
     ch: [["spinal-injury-adult", "Injury of the spine"]], src: [CO("fracture of the dens", "PdensfracX.png"), NK, N41, STG] },
 
   { id: "xr-spine", grp: G3, t: "Crushed bone in the lower back", see: "One block is lower than the blocks above and below it.", tease: "A 35-year-old fell from a roof onto his feet. The lower back hurts badly.", dis: ["xr-neck", "xr-bechterew", "xr-myeloma"],
@@ -95,7 +95,7 @@
     mx: { first: [["Tip", "Stiff shoe or boot, walk as pain allows."], ["Jones", "Cast without weight for 6 to 8 weeks. Screw in athletes."], ["Tip moved by more than 3 mm", "Surgeon."]] },
     g: { bt: "Standard Treatment Guideline 2024: splint, crutches, refer if pain stays." },
     trap: [["Pain that grew over weeks", "Stress fracture. It breaks fully if he goes on running."]],
-    q: [{ q: "Which break of the fifth long bone often fails to heal?", o: ["The Jones break, a little in front of the base", "The very tip", "The toe", "The heel"], w: "It lies in the dry zone between two blood supplies." }],
+    q: [{ q: "Which break of the fifth long bone often fails to heal?", o: ["The Jones break, a little in front of the base", "The break at the very tip of the base", "The break of the little toe itself", "The break of the heel bone beside it"], w: "It lies in the dry zone between two blood supplies." }],
     ch: [["foot-fractures", "Foot fractures"]], src: [CO("fracture of the base of the fifth metatarsal", "FractureBaseof5th.png"), UCT] },
 
   { id: "xr-boxer", grp: G3, t: "Broken hand after a punch", see: "The long bone behind the little finger is bent just below the knuckle.", tease: "A 23-year-old hit a wall. The knuckle of the little finger has gone.", dis: ["xr-scaphoid", "xr-colles", "xr-lunate"],

@@ -46,7 +46,7 @@
     mx: { first: [["No pacemaker"], ["Same care as for other extra beats from the atria", "Less tea, coffee, alcohol, tobacco. Check potassium and thyroid."], ["Fainting?", "Then this may not be the reason: Holter."]] },
     dose: [BB], g: { bt: "The Standard Treatment Guideline 2024 is silent on extra beats. Holter is at the national referral hospital." },
     trap: [["Commonest cause of a sudden pause", "Exactly this. Look for it before you say block."], ["In a newborn", "Can look like a slow heart of 70 to 80. Mostly harmless."]],
-    q: [{ q: "Sudden pause, steady PR, the T wave before it is taller than the others. What is it?", o: ["An early P wave without an answer", "Mobitz II", "Asystole", "High potassium"], w: "Compare every T wave with the one before the pause." }],
+    q: [{ q: "Sudden pause, steady PR, the T wave before it is taller than the others. What is it?", o: ["An early P wave without an answer", "Mobitz II block of the AV node", "A short spell of asystole", "High potassium with tall T waves"], w: "Compare every T wave with the one before the pause." }],
     ch: [["premature-atrial-complexes", "Extra beats from the atria"], ["bradycardia-heart-block", "Slow heart and heart block"]], src: [PM("Blocked atrial extra beats that look like sinus bradycardia", "13585674"), PM("Frequent premature atrial contractions: review (Cardiovasc Res 2023)", "10064848")] },
 
   { id: "bigeminy", grp: "Extra beats", t: "Bigeminy: every second beat is extra", see: "Narrow, wide, pause. Narrow, wide, pause.", tease: "A 47-year-old: the nurse counts a pulse of 39, the monitor shows 78.", dis: ["atrial-ectopics", "nsvt", "aivr-ecg"],
@@ -58,7 +58,7 @@
     mx: { first: [["How is the patient?", "Fainting, chest pain, breathless: ill until shown otherwise."], ["Potassium, magnesium, thyroid; medicines"], ["ECG and echo once"], ["Healthy heart, no trouble: explain, no tablets"]], a: [["Trouble from the beats", [["Beta blocker"]]], ["More than 10% of all beats on the Holter", [["Echo again every 6 to 12 months", "Very many extra beats can weaken the heart."], ["Heart gets weaker: ablation"]]]] },
     dose: [BB], g: { bt: "Holter at the national referral hospital, ablation abroad." },
     trap: [["\"Pulse 39, give atropine\"", "Look at the ECG first: the heart beats 78 times."]],
-    q: [{ q: "Pulse 39 at the wrist, monitor 78, patient reads the newspaper. What is likely?", o: ["Extra beat after each normal beat", "Complete block", "Monitor broken", "Cardiac arrest"], w: "Every second beat is too early to be felt." }],
+    q: [{ q: "Pulse 39 at the wrist, monitor 78, patient reads the newspaper. What is likely?", o: ["Extra beat after each normal beat", "Complete block of the AV node", "The monitor is broken", "Cardiac arrest with a slow pulse"], w: "Every second beat is too early to be felt." }],
     ch: [["premature-ventricular-complexes", "Extra beats from the ventricle"]], src: [PVCR, PVCE, NEML] },
 
   { id: "old-inferior-mi", grp: "Blocked artery", t: "Old inferior heart attack", see: "Deep, wide Q waves in III and aVF, and a flat ST segment: the storm is long over.", tease: "A 64-year-old with diabetes has a routine ECG. He never had chest pain, only a bad stomach last winter.", dis: ["inferior-stemi", "old-anterior-mi", "left-anterior-block"],
@@ -103,7 +103,7 @@
     mx: { first: FIRST.concat([["Do not leave the patient", "ECG every 10 to 15 minutes until pain or picture is clear."]]), a: [["ST reaches the limit, or the pain does not stop", REP]], after: AFTER },
     dose: EDOSE, g: GMI,
     trap: [["High potassium", "Ask for kidney disease. A blood gas gives potassium in two minutes.", "hyperkalaemia-early"], ["\"Normal ECG, troponin negative\"", "Both are too early. Repeat both."]],
-    q: [{ q: "Chest pain for 20 minutes, huge broad T waves in V2 to V4, ST 1 mm. What is right?", o: ["New ECG in 10 minutes, stay beside the patient", "Send home", "Calcium", "Appointment next week"], w: "This is the first page of a STEMI." }],
+    q: [{ q: "Chest pain for 20 minutes, huge broad T waves in V2 to V4, ST 1 mm. What is right?", o: ["New ECG in 10 minutes, stay beside the patient", "Send home with tablets for the stomach", "Calcium by vein for high potassium", "Appointment in the clinic next week"], w: "This is the first page of a STEMI." }],
     ch: CH, src: [ESC, HR, PM("Clot dissolved with only hyperacute T waves on the ECG: case report", "13815784")] },
 
   { id: "myocarditis-ecg", grp: "Heart muscle and lining", t: "Myocarditis: a young heart in trouble", see: "Fast pulse, ST a little up in many leads that do not belong to one artery.", tease: "A 24-year-old had fever last week. Now chest pain, short of breath on the stairs, troponin high.", dis: ["pericarditis", "anterior-stemi", "early-repolarisation"],

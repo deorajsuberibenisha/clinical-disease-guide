@@ -91,7 +91,7 @@
     dose: [{ d: "Methylprednisolone", a: "1 g IV once a day for 3 to 7 days.", how: "Over at least an hour. Watch glucose and pressure.", no: "with untreated infection.", bt: "500 mg vial on the Essential Medicines List 2025: 2 vials a dose." }],
     g: { bt: "MRI of the whole spine at the national referral hospital.", sa: "Exclude tuberculosis before long courses of steroid.", int: "High-dose steroid by vein, then plasma exchange if there is no response." },
     trap: [["Complete within minutes", "Blocked artery of the cord."], ["Guillain-Barré", "Also weak legs, but without a level on the trunk, and reflexes stay away."]],
-    q: [{ q: "Weak legs, a level at the navel, full bladder. Before giving steroid, what must you exclude?", o: ["Something pressing on the cord", "Migraine", "Gout", "Kidney stone"], w: "A pressed cord needs surgery within hours." }],
+    q: [{ q: "Weak legs, a level at the navel, full bladder. Before giving steroid, what must you exclude?", o: ["Something pressing on the cord", "Migraine with weak legs", "Gout of the spine joints", "A stone in the kidney"], w: "A pressed cord needs surgery within hours." }],
     ch: [["transverse-myelitis", "Transverse myelitis"], ["nmosd", "NMOSD"], ["ms-adult", "Multiple sclerosis"]], src: [P("Long lesions of the cord: review (2026)", 13110102), P("MRI signs in NMOSD (2026)", 13618010), NEML] },
 
   { id: "mri-acl", grp: J, t: "Torn front cross ligament (ACL)", see: "Where a tight dark band should be, there is only a bright blur.", tease: "A 21-year-old footballer turned, heard a pop, and the knee swelled within an hour.", dis: ["mri-meniscus", "mri-osteomyelitis", "mri-avascular-necrosis"],
@@ -153,7 +153,7 @@
     dose: [{ d: "Diclofenac, to prevent pancreatitis after ERCP", a: "100 mg into the rectum around the time of the ERCP.", no: "in kidney disease, stomach ulcer or allergy to this group." }],
     g: { bt: "Ultrasound first. ERCP is at the national referral hospital.", sa: "Think of worms in the duct.", int: "NICE CG188: MRCP if ultrasound shows no stone but the duct is wide or liver tests are abnormal." },
     trap: [["Air bubbles", "They float to the top. Stones sink."], ["Tiny stones", "Can be missed. MRCP finds about 93%."]],
-    q: [{ q: "Yellow eyes, 39.5 °C, pressure 85/50. Ultrasound: wide duct. What next?", o: ["Antibiotics, fluid, urgent drainage", "MRCP next week", "Wait for blood culture", "Low-fat diet"], w: "Pus under pressure in the duct is fatal without drainage." }],
+    q: [{ q: "Yellow eyes, 39.5 °C, pressure 85/50. Ultrasound: wide duct. What next?", o: ["Antibiotics, fluid, urgent drainage", "MRCP at the start of next week", "Wait for the blood culture first", "A low-fat diet and pain tablets"], w: "Pus under pressure in the duct is fatal without drainage." }],
     ch: [["choledocholithiasis", "Stones in the bile duct"], ["acute-cholangitis", "Infected bile ducts"], ["gallstones-adult", "Gallstones"]], src: [M("Ultrasound from inside or MRCP? Cochrane (2015)", 25719224), P("MRCP at 3 tesla (2019)", 6964331), N("cg188", "Gallstone disease")] },
 
   { id: "mri-fibroids", grp: B, t: "Fibroids of the womb", see: "Round, sharp, dark lumps in the wall of the womb.", tease: "A 42-year-old has bled heavily for a year and has a haemoglobin of 7.", dis: ["mri-mrcp-stone", "mri-osteomyelitis", "mri-lumbar-read"],

@@ -50,7 +50,7 @@
     dose: [{ d: "Fludrocortisone, pressure that falls on standing", a: "0.1 mg by mouth once a day, slowly up to 0.2 mg.", how: "Watch potassium and the pressure when lying.", no: "in heart failure." }],
     g: { bt: "Measuring pressure lying and standing is possible in every health centre." },
     trap: [["Pressure tablets continued although he faints", "Stop them first."]],
-    q: [{ q: "Sways, faints on standing, bladder silent. Which test needs only a cuff?", o: ["Pressure lying and standing", "MRI", "Gene test", "PET"], w: "The fall is the core of the disease." }],
+    q: [{ q: "Sways, faints on standing, bladder silent. Which test needs only a cuff?", o: ["Pressure lying and standing", "MRI with contrast", "Gene test from blood", "PET scan of the brain"], w: "The fall is the core of the disease." }],
     ch: [["multiple-system-atrophy", "Multiple system atrophy"]], src: [CO("multiple system atrophy", "MSA-C_MRI.jpg"), P("Movement Disorder Society: criteria, 2022", "35445419")] },
 
   { id: "mri-cadasil", grp: G, t: "Strokes that run in the family (CADASIL)", see: "White clouds in the white matter, also at the tips of the temporal lobes.", tease: "A 44-year-old with migraine since 28 has a second small stroke. No high pressure, never smoked. The father had strokes at 50.", dis: ["mri-metastases", "mri-herpes-encephalitis", "mri-subdural"],
@@ -61,7 +61,7 @@
     mx: { first: [["Stop smoking, treat pressure, sugar, fat"], ["Aspirin after a stroke", "Little proof, but usual."], ["No clot-dissolving drug lightly"], ["Advice for relatives before any test"]] },
     g: { bt: "Gene test abroad. A careful family tree costs nothing." },
     trap: [["Called multiple sclerosis", "MS likes the bar and stands upright on the chambers. Spinal cord?"]],
-    q: [{ q: "Young stroke, migraine, white temporal tips. What do you ask?", o: ["Strokes in the family", "Pets", "Diet", "Travel"], w: "One of the parents has it." }],
+    q: [{ q: "Young stroke, migraine, white temporal tips. What do you ask?", o: ["Strokes in the family", "Pets in the house", "Diet in childhood", "Travel last year"], w: "One of the parents has it." }],
     ch: [["cadasil", "CADASIL"]], src: [CO("CADASIL", "CADASIL.jpg"), P("AHA: CADASIL, 2023", "37602377")] },
 
   { id: "mri-small-vessels", grp: G, t: "White matter ruined by high pressure", see: "White caps and clouds lie around both fluid chambers.", tease: "A 70-year-old with pressure of 180 for twenty years walks in tiny steps, thinks slowly and cries easily.", dis: ["mri-metastases", "mri-schwannoma", "mri-cavernoma"],
@@ -83,7 +83,7 @@
     mx: { first: [["Measure the head"], ["Water rises: tube into the belly"], ["Heart, kidneys, eyes"], ["Exercise and speech training early"]], after: ["Advice before the next child."] },
     g: { bt: "Head tape at every vaccine visit finds it early." },
     trap: [["Large back of the head, \"like the grandfather\"", "Measure it against the curve."]],
-    q: [{ q: "What must be watched in this child?", o: ["Head size and signs of pressure", "Only the weight", "Teeth", "Skin"], w: "Water on the brain can be treated." }],
+    q: [{ q: "What must be watched in this child?", o: ["Head size and signs of pressure", "Weight and appetite only", "The number of teeth", "Spots on the skin"], w: "Water on the brain can be treated." }],
     ch: [["hydrocephalus-child", "Water on the brain of a child"]], src: [CO("Dandy-Walker variant", "Dandy-Walker-Variante_-_MRT_T2_sagittal.jpg"), P("Illnesses that go with Dandy-Walker, 2017", "28635420")] },
 
   { id: "mri-sturge-weber", grp: G, t: "Red mark on the face, vessels on the brain (Sturge-Weber)", see: "One half of the brain is smaller, and after contrast its surface lights up.", tease: "A 5-month-old with a wine-red mark on the forehead twitches in the right arm.", dis: ["mri-chiari", "mri-pituitary", "mri-hippocampus"],
@@ -116,7 +116,7 @@
     mx: { first: [["No fits: nothing"], ["Fits: medicine, epilepsy centre after two failures"], ["Never cut on the picture alone"]] },
     g: { bt: "Found by chance in many who never had a fit." },
     trap: [["Report says \"metastases\"", "They do not light up and are exactly bark-grey."]],
-    q: [{ q: "How do you prove that the beads are grey matter?", o: ["Same colour as bark on every sequence", "They light up", "They bleed", "They move"], w: "It is normal tissue in the wrong place." }],
+    q: [{ q: "How do you prove that the beads are grey matter?", o: ["Same colour as bark on every sequence", "They light up after contrast", "They bleed on the SWI picture", "They move between two scans"], w: "It is normal tissue in the wrong place." }],
     ch: [["epilepsy-adult", "Epilepsy"]], src: [CO("subependymal heterotopia", "Subependymale_Heterotopien_-_MRT_axial_T2.jpg"), P("Periventricular heterotopia and epilepsy, 2006", "16417536")] },
 
   { id: "mri-oligodendroglioma", grp: G, t: "Slow tumour that starts with a fit (oligodendroglioma)", see: "A large dark lump in the side of the brain, with little swelling around it.", tease: "A 39-year-old teacher has his first fit in the classroom. No headache, no weakness.", dis: ["mri-subdural", "mri-ms", "mri-sinus-clot"],
@@ -138,7 +138,7 @@
     mx: { first: [["Sleepy, slow pulse: brain surgeon NOW, drain the water"], ["Take it out completely", "The rest decides about life."], ["Then radiation"]], after: ["Comes back late: MRI for many years."] },
     g: { bt: "Morning vomiting with a crooked head: look into the eyes and refer the same day." },
     trap: [["\"Gastritis\" for three weeks", "Vomits in the morning, well at noon: head."]],
-    q: [{ q: "Child, vomits in the morning, sways. Where is the tumour most likely?", o: ["At the back, beside the cerebellum", "In front", "In the stomach", "In the neck"], w: "There it blocks the water." }],
+    q: [{ q: "Child, vomits in the morning, sways. Where is the tumour most likely?", o: ["At the back, beside the cerebellum", "In front, behind the forehead", "In the stomach, near its exit", "In the neck, beside the windpipe"], w: "There it blocks the water." }],
     ch: [["brain-tumours-child", "Brain tumours of children"]], src: [CO("ependymoma of the fourth ventricle", "Ependymom_ax_T2.jpg"), P("EANO: ependymal tumours, 2018", "29194500")] },
 
   { id: "mri-neurocytoma", grp: G, t: "Tumour inside the fluid chamber (neurocytoma)", see: "A bubbly lump sits in the side chamber on the middle wall.", tease: "A 36-year-old has had headache for two months, worse when he lies down.", dis: ["mri-sinus-clot", "mri-pres", "mri-herpes-encephalitis"],
@@ -149,7 +149,7 @@
     mx: { first: [["Pressure: drain"], ["Take it out: mostly cured"], ["Rest left: radiation"]] },
     g: { bt: "Headache worse lying down: look at the back of the eye." },
     trap: [["Migraine tablets for a new headache that wakes him", "New, worse lying, vomiting: picture."]],
-    q: [{ q: "Which headache needs a picture soon?", o: ["New, worse lying down, with vomiting", "The same since school", "Only when hungry", "After wine"], w: "Pressure rises when lying." }],
+    q: [{ q: "Which headache needs a picture soon?", o: ["New, worse lying down, with vomiting", "The same kind since school", "Only when hungry or tired", "After red wine, one-sided"], w: "Pressure rises when lying." }],
     ch: [["brain-tumour-adult", "Brain tumour"]], src: [CO("central neurocytoma", "Central_neurocytoma.jpg"), P("Review: central neurocytoma, 2004", "15015671")] },
 
   { id: "mri-dnet", grp: G, t: "Harmless bubbles in the bark that make fits (DNET)", see: "A small patch of bubbles sits in the bark, without swelling.", tease: "A 14-year-old stares and smacks his lips every week. School is still good.", dis: ["mri-pituitary", "mri-pres", "mri-schwannoma"],
@@ -160,7 +160,7 @@
     mx: { first: [["Medicine for fits"], ["Two medicines fail: cut it out", "Most are free of fits afterwards."], ["No radiation"]] },
     g: { bt: "Fits that two medicines do not stop: ask for MRI and a specialist." },
     trap: [["Ten years of changing tablets", "Surgery early keeps school and job."]],
-    q: [{ q: "When should epilepsy surgery be thought of?", o: ["After two good medicines have failed", "After ten medicines", "Never", "After the first fit"], w: "A third medicine helps very few." }],
+    q: [{ q: "When should epilepsy surgery be thought of?", o: ["After two good medicines have failed", "After ten medicines have failed", "Never: surgery is too risky", "Straight after the first fit"], w: "A third medicine helps very few." }],
     ch: [["epilepsy-child", "Epilepsy of a child"]], src: [CO("DNET", "DNET02.jpg"), P("DNET, a tumour that surgery cures, 1988", "3143922")] },
 
   { id: "mri-pineal-cyst", grp: G, t: "Cyst of the pineal gland, found by chance", see: "A small round water ball lies behind the third chamber, above the cerebellum.", tease: "A 32-year-old with common migraine is in fear: the report says \"cyst in the brain\".", dis: ["mri-pituitary", "mri-chiari", "mri-medulloblastoma"],
@@ -226,7 +226,7 @@
     mx: { first: [["Dexamethasone, pain relief"], ["Radiation to the place that hurts most"], ["Medicine by the cancer team in the strong"], ["Talk about time: mostly months"]] },
     g: { bt: "Exclude tuberculosis: it can be cured." },
     trap: [["Each nerve explained by its own cause", "Three nerves, one cancer: look at the skin."]],
-    q: [{ q: "Cancer and a numb chin. What does it mean?", o: ["Cancer in the jaw nerve or brain skin", "Tooth only", "Allergy", "Nothing"], w: "The numb chin is a red flag." }],
+    q: [{ q: "Cancer and a numb chin. What does it mean?", o: ["Cancer in the jaw nerve or brain skin", "A bad tooth and nothing more", "An allergy to the new medicine", "Nothing: numbness is common"], w: "The numb chin is a red flag." }],
     ch: [["brain-metastases", "Cancer in the brain"]], src: [CO("leptomeningeal spread of breast cancer", "Meningeosis_carcinomatosa_bei_Mamma-Ca_-_MRT_T1_KM_axial.jpg"), P("EANO and ESMO: cancer on the brain skin, 2023", "37863528")] },
 
   { id: "mri-meningitis", grp: G, t: "Bacterial meningitis on MRI", see: "After contrast the grooves on one side light up like a fine net.", tease: "A 34-year-old with fever, vomiting and a stiff neck since this morning. She answers slowly.", dis: ["mri-nph", "mri-hippocampus", "mri-chiari"],
@@ -285,7 +285,7 @@
     dose: [{ d: "Ceftriaxone with metronidazole", a: "Ceftriaxone 2 g IV every 12 hours, and metronidazole 500 mg IV every 8 hours.", c: "Ceftriaxone 100 mg/kg a day (at most 4 g), and metronidazole 7.5 mg/kg every 8 hours (at most 500 mg).", how: "Change by culture.", no: "ceftriaxone after a severe reaction to a cephalosporin.", bt: "Both are on the Essential Medicines List 2025." }],
     g: { bt: "First dose before the transfer." },
     trap: [["\"Insect bite\" on the forehead", "Doughy, headache, sinus: scan."]],
-    q: [{ q: "Teenager, sinusitis, doughy forehead. What do you fear most?", o: ["Pus inside the skull", "Cancer", "Allergy", "Pimple"], w: "More than half have it." }],
+    q: [{ q: "Teenager, sinusitis, doughy forehead. What do you fear most?", o: ["Pus inside the skull", "Cancer of the bone", "Allergy to dust", "A large pimple"], w: "More than half have it." }],
     ch: [["sinusitis-child", "Sinusitis of a child"]], src: [CO("Pott's puffy tumour", "Potts-puffy-tumor-004.jpg"), P("Review: pus between skull and brain, 1995", "7742444")] },
 
   { id: "mri-graves-eye", grp: G, t: "Bulging eyes in thyroid disease", see: "The muscles behind both eyes are thick, and the eyes stand out.", tease: "A 45-year-old smoker with an overactive thyroid sees double in the morning, and red looks brown.", dis: ["mri-pituitary", "mri-ms", "mri-sinus-clot"],
@@ -363,7 +363,7 @@
     mx: { first: [["No signs: MRI each year, many never grow"], ["Hands or legs get weaker: surgeon, early"], ["Hearing: learn signs before it is lost"]], after: ["Family advice."] },
     g: { bt: "Brain surgery at the national referral hospital, special centres in India." },
     trap: [["Type 1 and type 2 mixed up", "Type 1: brown skin spots. Type 2: ears."]],
-    q: [{ q: "Young person, tumours on both hearing nerves. What is it?", o: ["Neurofibromatosis type 2", "Type 1", "Old age", "Infection"], w: "Both sides alone prove it." }],
+    q: [{ q: "Young person, tumours on both hearing nerves. What is it?", o: ["Neurofibromatosis type 2", "Neurofibromatosis type 1", "Hearing loss of old age", "Infection of both ears"], w: "Both sides alone prove it." }],
     ch: [["spinal-cord-tumours", "Tumours of the cord"]], src: [CO("ependymomas in neurofibromatosis type 2", "NF2_multiple_intramedullary_ependymomas_002.jpg"), P("Criteria: neurofibromatosis type 2, 2022", "35674741")] },
 
   { id: "mri-tarlov", grp: S, t: "Water pockets on the sacral nerves", see: "White round pockets hang on the nerves inside the sacrum.", tease: "A 48-year-old, MRI for back pain. The internet told her that these cysts are the cause of everything.", dis: ["mri-discitis", "mri-spine-metastasis", "mri-cord-compression"],
@@ -408,7 +408,7 @@
     mx: { first: [["Crutches, take weight off, until it does not hurt", "It can break now."], ["Paracetamol, vitamin D, calcium"], ["No surgery"], ["MRI again if not better after 3 months"]] },
     g: { bt: "Without MRI: groin pain in pregnancy that stops her from walking needs crutches." },
     trap: [["\"Normal pain of pregnancy\"", "One-sided groin pain at each step: treat it as a bone about to break."]],
-    q: [{ q: "What tells this from dying bone?", o: ["No black line under the surface", "It is white", "It hurts", "It is on one side"], w: "The line marks the border of the dead piece." }],
+    q: [{ q: "What tells this from dying bone?", o: ["No black line under the surface", "The bone is white on STIR", "The hip hurts on walking", "It is on one side only"], w: "The line marks the border of the dead piece." }],
     ch: [["osteonecrosis", "Dead bone"]], src: [CO("transient osteoporosis after birth", "Transiente_Osteoporose_linke_Huefte_postpartal_37W_-_MR_STIR_coronar_-_001.jpg"), P("Review: transient osteoporosis of the hip, 2017", "28314897")] },
 
   { id: "mri-biceps", grp: J, t: "Biceps torn off at the elbow", see: "The dark tendon is missing at the forearm, and its end floats in white fluid above.", tease: "A 45-year-old wanted to catch a falling cupboard. A bang in the bend of the elbow, a bruise, and turning a screw is weak.", dis: ["mri-meniscus", "mri-ocd-knee", "mri-shoulder-after"],
@@ -431,7 +431,7 @@
     dose: [{ d: "Methotrexate, ONE day a week", a: "15 mg by mouth once a week, up to 25 mg.", how: "Folic acid 5 mg on another day. Blood count, liver and kidney tests.", no: "in pregnancy, with much alcohol, liver or kidney disease." }],
     g: { bt: "Methotrexate and sulfasalazine are available, antibodies are not." },
     trap: [["Steroid tablets for the joints", "When they stop, the skin can explode."]],
-    q: [{ q: "Sausage finger. What do you look for?", o: ["Scaly skin and pitted nails", "Kidney stones", "Goitre", "Worms"], w: "The skin may hide in the hair or navel." }],
+    q: [{ q: "Sausage finger. What do you look for?", o: ["Scaly skin and pitted nails", "Stones in the kidney", "A goitre in the neck", "Worms in the stool"], w: "The skin may hide in the hair or navel." }],
     ch: [["psoriatic-arthritis", "Joints in psoriasis"]], src: [CO("psoriatic arthritis of a finger", "Psoriatic_arthritis_digit_ar1934-2.gif"), P("EULAR: psoriatic arthritis, 2024", "38499325")] },
 
   { id: "mri-knee-wear", grp: J, t: "Worn knee: does it need an MRI?", see: "The dark cushion of cartilage is gone on the inner side, bone meets bone.", tease: "A 66-year-old, knee pain on stairs for years. He asks for \"the best scan\".", dis: ["mri-acl", "mri-osteomyelitis", "mri-ocd-knee"],
@@ -453,7 +453,7 @@
     mx: { first: [["Soft shoe or boot, crutches, 6 to 8 weeks"], ["Then more steps slowly"], ["Vitamin D, bones over 50"]] },
     g: { bt: "No MRI needed: squeeze, rest, X-ray again after 3 weeks." },
     trap: [["Steroid injection for \"heel spur\"", "Into a broken heel it does harm."]],
-    q: [{ q: "Heel pain, squeezing from both sides hurts. What is it?", o: ["Tired break of the heel", "Fascia pain", "Gout", "Corn"], w: "Fascia hurts from below." }],
+    q: [{ q: "Heel pain, squeezing from both sides hurts. What is it?", o: ["Tired break of the heel", "Pain of the foot fascia", "Gout of the ankle joint", "A corn under the heel"], w: "Fascia hurts from below." }],
     ch: [["stress-fractures", "Tired bones"]], src: [CO("calcaneal fracture hidden on X-ray", "STIR_MRI_of_calcaneal_fracture.jpg"), P("Review: stress fractures, AFP 2011", "21888126")] },
 
   { id: "mri-unhappy-triad", grp: J, t: "Three torn at once: the unhappy triad", see: "Front cross ligament, inner side ligament and inner meniscus are all torn in one knee.", tease: "A football player is hit from the outside. The knee folds inwards, and he hears a crack.", dis: ["mri-baker", "mri-osteomyelitis", "mri-kneecap-out"],
@@ -464,7 +464,7 @@
     mx: { first: [["Pulse and feeling of the foot", "Compare the pressure of both ankles."], ["Splint, cold, crutches"], ["Get the bend back, train the thigh"], ["Inner band heals in a brace, 6 weeks"], ["Cross ligament: surgery if the knee gives way"]] },
     g: { bt: "Good training comes first: arthroscopic repair is limited here." },
     trap: [["Knee dislocated and back by itself", "Pulse present today, clot tomorrow: check for 48 hours."]],
-    q: [{ q: "Two ligaments torn. What must be checked before all else?", o: ["Blood flow of the foot", "Hip", "Uric acid", "Shoe"], w: "The artery behind the knee may be torn inside." }],
+    q: [{ q: "Two ligaments torn. What must be checked before all else?", o: ["Blood flow of the foot", "Movement of the hip", "Uric acid in blood", "Size of the shoe"], w: "The artery behind the knee may be torn inside." }],
     ch: [["knee-ligament-injuries", "Torn ligaments of the knee"]], src: [CO("unhappy triad", "Unhappy_triad_-_MRT_PDW_SPIR_sag_cor_sag_001.jpg"), P("Several torn knee ligaments, 2020", "32296548")] },
 
   { id: "mri-dead-muscle", grp: J, t: "Thigh muscle dies in diabetes", see: "One group of thigh muscles is thick and bright, and the skin fat is full of water.", tease: "A 43-year-old with diabetes for 20 years: the thigh swells and hurts within days. No fever, no fall.", dis: ["mri-ewing", "mri-osteomyelitis", "mri-avascular-necrosis"],
@@ -564,7 +564,7 @@
     mx: { first: [["Dexamethasone 1 mg at night, cortisol in the morning"], ["Metanephrines if the density is over 10"], ["High pressure: aldosterone and renin"], ["All normal: never again"]] },
     g: { bt: "Cortisol test at the national referral hospital, the others are sent to India." },
     trap: [["Pressure in attacks with headache and sweat", "Adrenaline tumour: no needle, no beta blocker alone."]],
-    q: [{ q: "What does the drop of signal in the second picture prove?", o: ["Fat inside the cells", "Blood", "Cancer", "Chalk"], w: "Cancer rarely contains it." }],
+    q: [{ q: "What does the drop of signal in the second picture prove?", o: ["Fat inside the cells", "Blood in the lump", "Cancer in the lump", "Chalk in the wall"], w: "Cancer rarely contains it." }],
     ch: [["adrenal-incidentaloma", "Lump in the adrenal gland"]], src: [CO("adrenal adenoma", "Adenom_der_rechten_Nebenniere_-_in_phase_out_of_phase_55W_-_MR_T1_ip_op_axial_-_001.jpg"), P("ESE: adrenal incidentaloma, 2023", "37318239")] },
 
   { id: "mri-breast-cancer", grp: B, t: "Breast cancer lights up", see: "After contrast one part of the breast shines much brighter than the rest.", tease: "A 34-year-old whose mother and sister both lost a breast before 45. She feels nothing.", dis: ["mri-crohn", "mri-mrcp-stone", "mri-fibroids"],

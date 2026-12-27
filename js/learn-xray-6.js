@@ -49,7 +49,7 @@
     mx: { first: [["Draw off fluid: relief and cells", "Cells are often negative."], ["Tissue from the lung skin"], ["Medicines by the cancer team"], ["Glue the lung to the ribs so that the fluid stays away"]], after: ["Honest talk, pain relief from the first day."] },
     g: { bt: "The fluid can be drawn off at regional hospitals. Tissue and treatment: national referral hospital or abroad." },
     trap: [["Fluid with many lymph cells", "Tuberculosis is far more frequent here: test for it."]],
-    q: [{ q: "One side white, heart not pushed away. Name one reason.", o: ["The lung is locked in or collapsed", "Too much water", "Blood under pressure", "Normal"], w: "Simple fluid of that size pushes the heart." }],
+    q: [{ q: "One side white, heart not pushed away. Name one reason.", o: ["The lung is locked in or collapsed", "There is too much water", "The blood is under pressure", "This is normal at his age"], w: "Simple fluid of that size pushes the heart." }],
     ch: [["mesothelioma", "Mesothelioma"]], src: [CO("pleural mesothelioma", "Pleuramesotheliom_im_Roentgenbild_85M_-_CR_pa_-_001.jpg"), M("British Thoracic Society: mesothelioma, 2018", "29444986")] },
 
   { id: "xr-lymphoma", grp: G1, t: "Lymphoma in the middle of the chest", see: "The shadow in the middle bulges to the side above the heart.", tease: "A 23-year-old student itches all over, sweats at night and cannot button his collar.", dis: ["xr-pericardial", "xr-hiatus", "xr-lung-abscess"],
@@ -105,7 +105,7 @@
     mx: { first: [["Tell him and write it into his papers"], ["ECG with the leads in mirror"], ["Cough every day: CT for wide airways"]], after: ["Appendix pain is on the LEFT."] },
     g: { bt: "A card in the wallet helps the next doctor." },
     trap: [["ECG looks like an old infarct or swapped arms", "Repeat it on the right side of the chest."]],
-    q: [{ q: "Heart seems to lie on the right. What is the first thing you check?", o: ["The side mark on the film", "Troponin", "Kidneys", "Blood group"], w: "A turned film is far more frequent." }],
+    q: [{ q: "Heart seems to lie on the right. What is the first thing you check?", o: ["The side mark on the film", "The troponin in the blood", "The kidneys on ultrasound", "The blood group on the card"], w: "A turned film is far more frequent." }],
     ch: [["bronchiectasis-adult", "Wide airways"]], src: [CO("situs inversus", "Situs_inversus_chest_Nevit.jpg"), M("Review: primary ciliary dyskinesia, 2016", "26418604")] },
 
   { id: "xr-achalasia", grp: G1, t: "Food pipe that does not open", see: "The food pipe is as wide as an arm, filled white, and ends in a thin beak.", tease: "A 38-year-old: rice AND water stick behind the breastbone. At night old food lies on the pillow.", dis: ["xr-lung-cancer", "xr-air-mediastinum", "xr-coin"],
@@ -116,7 +116,7 @@
     mx: { first: [["Camera with samples"], ["Pressure test of the food pipe"], ["Widen with a balloon, or cut the ring"]], a: [["Too weak for this", [["Botulinum toxin: helps for months"]]]], after: ["Raise the head of the bed, eat slowly, nothing late in the evening."] },
     g: { bt: "Camera at referral hospitals. Pressure test and cutting the ring mostly abroad." },
     trap: [["Pneumonia again and again", "Food runs into the lungs at night."]],
-    q: [{ q: "Water sticks as much as rice, for two years. What is more likely?", o: ["The ring does not open", "Cancer", "Tonsils", "Asthma"], w: "Cancer stops solids first and moves fast." }],
+    q: [{ q: "Water sticks as much as rice, for two years. What is more likely?", o: ["The ring does not open", "Cancer of the gullet", "Swollen tonsils", "Asthma at night"], w: "Cancer stops solids first and moves fast." }],
     ch: [["achalasia-dysphagia", "Trouble with swallowing"]], src: [CO("achalasia", "Acha.JPG"), M("ACG: achalasia, 2020", "32773454")] },
 
   { id: "xr-toxic-colon", grp: G2, t: "Poisoned colon", see: "The large bowel is blown up wide, with a thin wall and lost folds.", tease: "A 34-year-old with bloody stools for two weeks. Today the belly is a drum, and suddenly there are fewer stools.", dis: ["xr-stones", "xr-free-gas", "xr-coin"],
@@ -140,7 +140,7 @@
     dose: [{ d: "Lactulose", c: "1 to 3 mL/kg a day, in 1 or 2 doses.", bt: "Bhutan guideline: with a glycerine suppository at night for 2 to 3 nights." }],
     g: { bt: "The Bhutan guideline gives 3 to 5 days. In most children it comes back unless you go on for months." },
     trap: [["\"Diarrhoea\" treated with a stopper", "It gets worse."]],
-    q: [{ q: "Child with hard belly and fluid stool in the pants. What is it?", o: ["Overflow around a stool lump", "Cholera", "Worms", "Bad behaviour"], w: "Only fluid finds its way past." }],
+    q: [{ q: "Child with hard belly and fluid stool in the pants. What is it?", o: ["Overflow around a stool lump", "Cholera from dirty water", "Worms in the bowel", "Bad behaviour at home"], w: "Only fluid finds its way past." }],
     ch: [["constipation-child", "Constipation of a child"]], src: [CO("constipation of a child", "Constipation(lots).png"), N("cg99", "Constipation in children")] },
 
   { id: "xr-ascaris", grp: G2, t: "Bowel full of roundworms", see: "Dark strings lie tangled in the white drink inside the bowel.", tease: "A 9-year-old with a big belly vomits, and in the bowl lies something that moves.", dis: ["xr-stones", "xr-coin", "xr-free-gas"],
@@ -243,7 +243,7 @@
     mx: { first: [["Stop marching, stiff shoe, about 6 weeks"], ["Then slowly more"], ["Woman, thin, no periods: food and hormones"]], a: [["Groin or thigh pain in a runner", [["Neck of the hip bone: no weight, film and MRI NOW"]]]] },
     g: { bt: "Seen in recruits and after long walks. Without MRI: treat it as broken and film again." },
     trap: [["Normal film, \"march on\"", "It breaks through."]],
-    q: [{ q: "Runner with groin pain, film normal. Why is this dangerous?", o: ["The hip neck can break through", "It is a hernia", "It is gout", "It is not"], w: "A complete break there can kill the head of the hip." }],
+    q: [{ q: "Runner with groin pain, film normal. Why is this dangerous?", o: ["The hip neck can break through", "It is a hernia that can jam", "It is gout that can spread", "It is not: he can run on"], w: "A complete break there can kill the head of the hip." }],
     ch: [["stress-fractures", "Tired bones"]], src: [CO("stress fracture of the second metatarsal", "Stress_fracture_of_the_second_metatarsal_bone1.jpg"), M("Review: stress fractures, AFP 2011", "21888126")] },
 
   { id: "xr-smith", grp: G3, t: "Broken wrist, bent to the palm", see: "The broken end of the radius is tilted towards the PALM.", tease: "A 57-year-old slipped backwards on ice and landed on the back of the bent hand.", dis: ["xr-lunate", "xr-scaphoid", "xr-boxer"],
@@ -276,7 +276,7 @@
     mx: { first: [["Little displaced: sling, MOVE from the first days", "Plaster makes it stiff for ever."], ["Can he turn the hand fully after pain relief?"]], a: [["Turning is blocked, several pieces, or elbow out", [["Bone surgeon"]]]] },
     g: { bt: "Treat it like a break even if you see no line, and look again after a week." },
     trap: [["\"No break\", sent back to work", "Look for the sails."]],
-    q: [{ q: "Adult, no line, but fat behind the elbow is seen. What is it?", o: ["Hidden break of the radius head", "Normal", "Gout", "Old age"], w: "Blood in the joint after a fall has a cause." }],
+    q: [{ q: "Adult, no line, but fat behind the elbow is seen. What is it?", o: ["Hidden break of the radius head", "A normal pad at any age", "Gout of the elbow joint", "Wear from old age"], w: "Blood in the joint after a fall has a cause." }],
     ch: [["elbow-injuries", "Injuries of the elbow"]], src: [CO("radial head fracture with sail sign", "Pradialheadfrac.png"), NG38] },
 
   { id: "xr-olecranon", grp: G3, t: "Broken tip of the elbow", see: "The tip of the elbow lies far away from its bone, pulled up by the muscle.", tease: "A 60-year-old fell on the bent elbow. He cannot stretch the arm against gravity.", dis: ["xr-elbow-out", "xr-monteggia", "xr-radial-head"],
@@ -309,7 +309,7 @@
     mx: { first: [["Splint straight"], ["Refer now: sew within 1 to 2 weeks", "Later the muscle has shrunk."]], after: ["Months of training."] },
     g: { bt: "Ask every \"sprained knee\" to lift the straight leg." },
     trap: [["\"No break on the film, so a sprain\"", "Found weeks later, hard to repair."]],
-    q: [{ q: "Fall, no break, cannot lift the straight leg. What is it?", o: ["Torn tendon of the knee", "Sprain", "Gout", "Meniscus"], w: "Nothing else takes this movement away so completely." }],
+    q: [{ q: "Fall, no break, cannot lift the straight leg. What is it?", o: ["Torn tendon of the knee", "Sprain of the knee", "Gout of the knee", "Tear of the meniscus"], w: "Nothing else takes this movement away so completely." }],
     ch: [["knee-extensor-mechanism-injuries", "Torn tendons at the knee"]], src: [CO("patellar and quadriceps tendon ruptures", "Patellarsehenruptur_Quadrizepssehnenruptur_Roe.jpg"), M("Review: torn extensor mechanism of the knee, 2016", "27423309")] },
 
   { id: "xr-jaw", grp: G3, t: "Broken jaw", see: "A fine dark line runs through the lower jaw. The teeth on one side no longer meet.", tease: "A 24-year-old after a fight: \"My teeth do not fit any more.\" Half of the lower lip is numb.", dis: ["xr-neck", "xr-epiglottitis", "xr-myeloma"],
@@ -332,7 +332,7 @@
     dose: [{ d: "Benzylpenicillin with clindamycin", a: "Benzylpenicillin 2 to 4 million units IV every 4 to 6 hours, and clindamycin 600 to 900 mg IV every 8 hours.", how: "Until the germ is known, add cover for other bacteria.", no: "penicillin after a severe reaction to it." }],
     g: { bt: "Leave dirty wounds OPEN. The first cut can be done at the hospital that has a theatre: do not travel for hours first." },
     trap: [["Marked with a pen and watched", "Hours decide."]],
-    q: [{ q: "Crackling skin, shock, gas on the film. What saves the patient?", o: ["Cutting out dead muscle now", "Tablets", "Ice", "MRI first"], w: "Antibiotics cannot reach dead tissue." }],
+    q: [{ q: "Crackling skin, shock, gas on the film. What saves the patient?", o: ["Cutting out dead muscle now", "Antibiotic tablets for a week", "Ice and raising the leg", "An MRI before anything else"], w: "Antibiotics cannot reach dead tissue." }],
     ch: [["wounds", "Wounds"]], src: [CO("gas gangrene", "Gas_Gangrene_in_XRay.jpg"), M("IDSA: skin and soft tissue infections, 2014", "24973422")] },
 
   { id: "xr-madura", grp: G3, t: "Foot eaten by a fungus", see: "All foot bones are melted into one spotted mass full of holes.", tease: "A 40-year-old farmer who works barefoot. The foot has swollen for years without pain, with holes from which black grains come.", dis: ["xr-lisfranc", "xr-calcaneus", "xr-fifth-toe"],
@@ -389,7 +389,7 @@
     dose: [{ d: "Amoxicillin with clavulanate", a: "500/125 mg by mouth 3 times a day for 5 days.", no: "in penicillin allergy.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "Smoke from the stove keeps it going." },
     trap: [["One side only, bloody, for months", "Tumour: ENT."]],
-    q: [{ q: "Cold for 5 days, face pressure, no fever. What do you give?", o: ["Salt water and paracetamol", "Antibiotic", "CT", "Operation"], w: "It is a virus and heals." }],
+    q: [{ q: "Cold for 5 days, face pressure, no fever. What do you give?", o: ["Salt water and paracetamol", "Antibiotic for ten days", "CT scan of the sinuses", "Operation on the sinus"], w: "It is a virus and heals." }],
     ch: [["rhinosinusitis-adult", "Inflamed sinuses"]], src: [CO("maxillary sinusitis", "Sinusitis_maxillaris_Roe_001.jpg"), N("ng79", "Sinusitis (acute)")] },
 
   { id: "xr-round-pneumonia", grp: G4, t: "Round pneumonia of a child", see: "One round white ball beside the heart.", tease: "A 15-year-old with fever and cough for three days. The report says: tumour?", dis: ["xr-pneumothorax", "xr-cdh", "xr-peanut"],
@@ -401,7 +401,7 @@
     dose: [{ d: "Amoxicillin", c: "40 mg/kg by mouth twice a day for 5 days.", kg: { n: "Each dose", per: 40, u: "mg", max: 1000 }, no: "in penicillin allergy.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "Contact with tuberculosis? Then test for it." },
     trap: [["CT and needle in the first week", "Wait for the second film."]],
-    q: [{ q: "Child, fever, round shadow. What next?", o: ["Amoxicillin and a second film", "Needle", "Chemotherapy", "Operation"], w: "It disappears." }],
+    q: [{ q: "Child, fever, round shadow. What next?", o: ["Amoxicillin and a second film", "A needle through the chest", "Chemotherapy this week", "An operation on the lung"], w: "It disappears." }],
     ch: [["pneumonia-child", "Pneumonia of a child"]], src: [CO("round pneumonia", "Rad_1300155_cr.jpg"), ["WHO: pneumonia in children", "https://www.who.int/news-room/fact-sheets/detail/pneumonia"]] },
 
   { id: "xr-growth-plate", grp: G4, t: "Break through the growth plate", see: "The cap at the end of the radius has slipped off its shaft.", tease: "A 9-year-old fell from a tree on the outstretched hand. The wrist looks like a fork.", dis: ["xr-buckle", "xr-scaphoid", "xr-greenstick"],
@@ -435,7 +435,7 @@
     mx: { first: [["Broken: sling, it heals", "Some cysts fill up by themselves afterwards."], ["Large, or in the THIGH: bone surgeon before it breaks"]], after: ["Film every some months until growth ends."] },
     g: { bt: "Refer cysts of the thigh early." },
     trap: [["Scraped out without a look at the film by an expert", "If unsure: centre for bone tumours first."]],
-    q: [{ q: "Which sign speaks for cancer and against a cyst?", o: ["New bone outside and an eaten wall", "Sharp thin edge", "Middle of the bone", "No pain"], w: "Harmless things grow slowly and stay inside." }],
+    q: [{ q: "Which sign speaks for cancer and against a cyst?", o: ["New bone outside and an eaten wall", "A sharp thin edge all around", "A place in the middle of the bone", "No pain until the bone breaks"], w: "Harmless things grow slowly and stay inside." }],
     ch: [["bone-tumours", "Tumours of bone"]], src: [CO("simple bone cyst", "Cisti_ossea_semplice_-RX.jpg"), M("Review: benign bone tumours of children, 2017", "28493806")] },
 
   { id: "xr-leave-me-alone", grp: G4, t: "Hole you must leave alone", see: "A bubbly pale spot with a white border sits at the EDGE of the bone.", tease: "A 14-year-old twists the ankle. Nothing is broken, but the film shows something else.", dis: ["xr-osteomyelitis", "xr-osteosarcoma", "xr-calcaneus"],

@@ -67,7 +67,7 @@
     mx: { first: [["Heart failure tablets for at least 3 months, in full dose"], ["Then measure the pump again"]], a: [["Pump 35% or less, still ill, left bundle branch block of 150 ms or more", [["Pacemaker with three wires", "It makes both sides beat together."]]]] },
     g: { bt: "These devices are implanted abroad. Choose the right patients with ECG and echo." },
     trap: [["\"Old heart attack\"", "Septum moves oddly but still gets thicker."], ["After heart surgery or with a pacemaker", "The same movement, no new disease."]],
-    q: [{ q: "Pump 28% after 4 months of good treatment, left bundle branch block of 164 ms. What can help?", o: ["Pacemaker with three wires", "More digoxin", "Stent", "Nothing"], w: "It brings the walls back into step." }],
+    q: [{ q: "Pump 28% after 4 months of good treatment, left bundle branch block of 164 ms. What can help?", o: ["Pacemaker with three wires", "A higher dose of digoxin", "A stent in the front artery", "No treatment can help now"], w: "It brings the walls back into step." }],
     ch: [["dilated-cardiomyopathy", "Large weak heart"], ["bundle-branch-block", "Bundle branch blocks"]], src: [EP("dyssynchrony", "Dyssynchronie_of_left_ventricle_E00868"), CRT] },
 
   { id: "echo-smoke", grp: G2, t: "Smoke in the ventricle", see: "Blood should be black and invisible. Here it swirls slowly like smoke.", tease: "A 52-year-old with a very weak heart. The nurse asks what the grey clouds in the picture are.", dis: ["echo-lv-thrombus", "echo-noncompaction", "echo-normal"],
@@ -78,7 +78,7 @@
     mx: { first: [["Search for a clot at the tip and in the left atrium"], ["Treat the weak heart"]], a: [["Clot found, or atrial fibrillation", [["Blood thinner"]]], ["Smoke only, normal rhythm", [["Echo again soon", "A blood thinner is a decision for the single patient."]]]] },
     g: { bt: "Any echo machine can show it. Warfarin with INR control is available in the districts." },
     trap: [["Smoke in the left atrium with a narrow mitral valve", "High risk of stroke: blood thinner."]],
-    q: [{ q: "How do you tell smoke from a clot?", o: ["Smoke swirls and has no edge", "Smoke is whiter", "A clot is black", "By the pulse"], w: "And a clot is seen in two views at the same place." }],
+    q: [{ q: "How do you tell smoke from a clot?", o: ["Smoke swirls and has no edge", "Smoke is whiter than clot", "A clot is always black", "The pulse is faster in smoke"], w: "And a clot is seen in two views at the same place." }],
     ch: [["left-ventricular-thrombus", "Clot in the left ventricle"], ["dilated-cardiomyopathy", "Large weak heart"]], src: [EP("spontaneous echo contrast", "Poor_left_ventricle_function,_spontaneous_echocontrast_E00838"), FULL] },
 
   { id: "echo-sarcoid", grp: G2, t: "Sarcoidosis of the heart", see: "A weak left ventricle whose dead parts fit no single artery.", tease: "A 43-year-old farmer has complete heart block. He is too young for worn-out wires.", dis: ["echo-takotsubo", "echo-noncompaction", "echo-arvc"],
@@ -112,7 +112,7 @@
     mx: { first: [["Three sets of blood cultures, then antibiotics"], ["Heart surgeon on the phone today", "A rocking valve needs an operation."], ["PR interval every day", "Longer PR: abscess near the wires."], ["No balloon pump", "It makes an aortic leak worse."]] },
     dose: [VANC, FURO], g: { bt: "Arrange the transfer to a heart centre in India on the first day. Send the operation note and the type of the valve." },
     trap: [["Antibiotics for fever without cultures", "The germ is then never found."]],
-    q: [{ q: "Artificial valve for 5 months, fever. What comes before the first antibiotic?", o: ["Three sets of blood cultures", "Chest CT", "Steroid", "Nothing"], w: "Then treat at once, do not wait for the result." }],
+    q: [{ q: "Artificial valve for 5 months, fever. What comes before the first antibiotic?", o: ["Three sets of blood cultures", "A CT scan of the chest", "A dose of steroid by vein", "Nothing: give it at once"], w: "Then treat at once, do not wait for the result." }],
     ch: [["prosthetic-heart-valves", "Artificial heart valves"], ["endocarditis-adult", "Infective endocarditis"]], src: [EP("rocking aortic valve prosthesis", "Rocking_aortic_valve_prosthesis_E00401"), IE, VHD] },
 
   { id: "echo-valve-clot", grp: G3, t: "Clot on an artificial valve", see: "Something soft sits on the artificial valve, and it can no longer open and close freely.", tease: "A 39-year-old with a metal valve stopped warfarin two weeks ago before a tooth was pulled. Now the click has gone and she cannot lie flat.", dis: ["echo-endocarditis", "echo-aortic-stenosis", "echo-myxoma"],
@@ -124,7 +124,7 @@
     dose: [{ d: "Heparin (unfractionated)", a: "80 units/kg IV (maximum 5000 units), then 18 units/kg an hour.", how: "Adjust by aPTT.", no: "with active bleeding." }],
     g: { bt: "INR can be measured in the districts. Simple dental work does not need warfarin to be stopped: check that the INR is in range." },
     trap: [["\"Stop warfarin for a week\"", "Do not do this with a metal valve without a plan for heparin."]],
-    q: [{ q: "Metal mitral valve, wants apixaban because INR checks are a burden. What do you say?", o: ["No, only warfarin protects this valve", "Yes, same effect", "Yes, half dose", "Aspirin is enough"], w: "Trials were stopped because of clots on the valve." }],
+    q: [{ q: "Metal mitral valve, wants apixaban because INR checks are a burden. What do you say?", o: ["No, only warfarin protects this valve", "Yes, the effect is the same", "Yes, but at half the dose", "No, but aspirin is enough"], w: "Trials were stopped because of clots on the valve." }],
     ch: [["prosthetic-heart-valves", "Artificial heart valves"]], src: [EP("thrombus of a prosthetic aortic valve", "Thrombus_of_prosthetic_aortic_valve_E00266"), VHD] },
 
   { id: "echo-pacemaker-infection", grp: G3, t: "Infected pacemaker wire", see: "A bright line in the right heart, and on it something that flutters.", tease: "A 71-year-old got a new pacemaker battery two months ago. Fever that comes back after every course of antibiotics.", dis: ["echo-normal-guests", "echo-myxoma", "echo-tricuspid-leak"],
@@ -135,7 +135,7 @@
     mx: { first: [["Blood cultures, three sets, before antibiotics"], ["Take out the WHOLE system", "Antibiotics alone do not cure it."], ["Antibiotic by vein for weeks"], ["Needs pacing?", "Outside pacemaker until the blood is clean."]] },
     dose: [VANC], g: { bt: "Removal of old wires needs a centre abroad. New pacemakers are put in at the national referral hospital." },
     trap: [["Needle into the swollen pocket", "Never: it carries germs in."], ["Fever without a source, pacemaker present", "This disease until proven otherwise."]],
-    q: [{ q: "Staphylococcus in the blood twice, growth on the wire. What cures?", o: ["Removing the whole system and antibiotics", "Two weeks of tablets", "New battery", "Steroid"], w: "The germ lives in a film on the wire." }],
+    q: [{ q: "Staphylococcus in the blood twice, growth on the wire. What cures?", o: ["Removing the whole system and antibiotics", "Two weeks of tablets, wires stay in", "A new battery and one antibiotic", "A steroid to calm the inflammation"], w: "The germ lives in a film on the wire." }],
     ch: [["pacemaker-devices", "Pacemakers"], ["endocarditis-adult", "Infective endocarditis"]], src: [EP("infected pacemaker lead", "Endocarditis_of_pacemaker_lead_E00430"), IE] },
 
   { id: "echo-carcinoid", grp: G3, t: "Carcinoid heart: a frozen valve", see: "The leaflets of the tricuspid valve stand still, half open, like a frozen door.", tease: "A 57-year-old has hot red attacks of the face and watery stool for a year. Now the legs swell.", dis: ["echo-ebstein", "echo-pe", "echo-endocarditis"],
@@ -170,7 +170,7 @@
     dose: [{ d: "Atorvastatin", a: "40 to 80 mg by mouth once a day.", bt: "Atorvastatin is on the Essential Medicines List 2025." }],
     g: { bt: "The view from above the breastbone takes a minute and is often forgotten." },
     trap: [["Mirror picture", "Look from another angle before you call it a clot."]],
-    q: [{ q: "TIA, no atrial fibrillation, neck arteries clean. Which echo view is easily forgotten?", o: ["From above the breastbone", "Four chambers", "Short view", "Two chambers"], w: "The arch lies on the way to the brain." }],
+    q: [{ q: "TIA, no atrial fibrillation, neck arteries clean. Which echo view is easily forgotten?", o: ["From above the breastbone", "Four chambers from the tip", "Short view of the ventricle", "Two chambers from the tip"], w: "The arch lies on the way to the brain." }],
     ch: [["stroke-adult", "Stroke"], ["cholesterol-embolisation-syndrome", "Cholesterol in the small arteries"]], src: [EP("mobile structure in the aortic arch", "Mobile_structure_in_arch_of_aorta_E00719"), FULL] },
 
   { id: "echo-normal-guests", grp: G0, t: "Harmless guests in the right atrium", see: "A thin net or a small flap waves in the right atrium. It looks alarming and is normal.", tease: "A healthy 33-year-old before a visa. The report asks: clot in the right atrium?", dis: ["echo-myxoma", "echo-pacemaker-infection", "echo-pe"],
