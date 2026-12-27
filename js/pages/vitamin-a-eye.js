@@ -11,7 +11,7 @@ title: "Vitamin A Deficiency & Xerophthalmia",
 subtitle: "A preventable cause of childhood blindness and death. Night blindness comes first, then dry conjunctiva, Bitot spots, and finally a melting cornea. Give vitamin A on day 1, day 2 and day 14 — and treat every child with measles or severe malnutrition as at risk",
 age: "Children & adults", specs: ["paeds", "eye", "ph", "medicine"],
 keywords: ["vitamin A deficiency", "VAD", "xerophthalmia", "night blindness", "nyctalopia", "chicken eyes", "Bitot spot", "Bitot's spots", "conjunctival xerosis", "corneal xerosis", "keratomalacia", "corneal ulcer malnutrition", "retinol", "vitamin A supplementation", "measles vitamin A", "SAM eye signs", "corneal melting", "xerophthalmic fundus"],
-related: ["sam-child", "measles", "diarrhoea-child", "redeye-child", "eye-injury", "nutrition-adult", "breastfeeding"],
+related: ["sam-child", "measles-child", "ge-child", "redeye-child", "eye-injury", "nutrition-adult", "breastfeeding"],
 updated: "4 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [
 
