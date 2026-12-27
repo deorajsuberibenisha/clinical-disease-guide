@@ -618,201 +618,365 @@ src:[["The normal ranges, bands and their sources are on the lab test pages link
 ["Severe piperacillin-tazobactam-induced liver injury: a case report and literature review (classes of the R value). Drug Healthc Patient Saf","https://doi.org/10.2147/DHPS.S643264"],
 ["The HELLP syndrome: clinical issues and management. A review. BMC Pregnancy Childbirth 2009","https://doi.org/10.1186/1471-2393-9-8"],
 ["Wilson disease: a summary of the updated AASLD practice guidance. Hepatol Commun","https://doi.org/10.1097/HC9.0000000000000150"]]}),
-({id:"read-kidney",t:"Kidney, salts and acid: read the whole report",see:"What can kill today, is the kidney failing, and which disease explains the salts?",
-also:["U&E interpreter","RFT interpreter","KFT interpreter","electrolyte interpreter","anion gap calculator","delta ratio","corrected sodium calculator","corrected calcium calculator","osmolal gap calculator","eGFR calculator","hyponatraemia calculator","urea creatinine ratio"],
+({id:"read-kidney",t:"Kidney tests: read the whole report",see:"Are the kidneys failing, is it new or old, where is the fault, and is dialysis needed today?",
+also:["RFT interpreter","KFT interpreter","AKI calculator","AKI stage","eGFR calculator","FENa calculator","urea creatinine ratio","dialysis indications"],
 age:[45,"y"],
 f:[
- {k:"cr",g:"Kidney",n:"Creatinine",u:"mg/dL",alt:[["µmol/L",88.4]],q:["lab-creat","Creatinine"]},
- {k:"base",g:"Kidney",n:"Earlier creatinine, the lowest known",u:"mg/dL",alt:[["µmol/L",88.4]]},
- {k:"ur",g:"Kidney",n:"Urea",u:"mg/dL",alt:[["mmol/L",0.1665],["BUN, mg/dL",0.467]],q:["lab-urea","Urea"]},
- {k:"na",g:"Salts",n:"Sodium",u:"mmol/L",alt:[["mEq/L",1]],q:["lab-na","Sodium"]},
- {k:"k",g:"Salts",n:"Potassium",u:"mmol/L",alt:[["mEq/L",1]],q:["lab-k","Potassium"]},
- {k:"cl",g:"Salts",n:"Chloride",u:"mmol/L",alt:[["mEq/L",1]],q:["lab-cl","Chloride"]},
- {k:"bic",g:"Salts",n:"Bicarbonate or total CO2",u:"mmol/L",alt:[["mEq/L",1]],q:["lab-cl","Bicarbonate (venous blood or total CO2)"]},
- {k:"ca",g:"Calcium, phosphate, magnesium",n:"Total calcium",u:"mg/dL",alt:[["mmol/L",0.2495]],q:["lab-ca","Total calcium"]},
- {k:"alb",g:"Calcium, phosphate, magnesium",n:"Albumin",u:"g/dL",alt:[["g/L",10]],q:["lab-albumin","Albumin"]},
- {k:"ph",g:"Calcium, phosphate, magnesium",n:"Phosphate",u:"mg/dL",alt:[["mmol/L",0.3229]],q:["lab-phos","Phosphate (as phosphorus)"]},
- {k:"mg",g:"Calcium, phosphate, magnesium",n:"Magnesium",u:"mg/dL",alt:[["mmol/L",0.4114],["mEq/L",0.8229]],q:["lab-mg","Magnesium"]},
- {k:"pth",g:"Calcium, phosphate, magnesium",n:"PTH, intact",u:"pg/mL",alt:[["pmol/L",0.1061]],q:["lab-pth","PTH, intact"]},
- {k:"glu",g:"Other blood values",n:"Glucose",u:"mg/dL",alt:[["mmol/L",0.05551]],q:["lab-glucose","Glucose, random"]},
- {k:"lac",g:"Other blood values",n:"Lactate",u:"mmol/L",alt:[["mg/dL",9.008]],q:["lab-lactate","Lactate (blood or plasma)"]},
- {k:"ck",g:"Other blood values",n:"Creatine kinase (CK)",u:"U/L",q:["lab-ck","Creatine kinase (CK)"]},
- {k:"posm",g:"Osmolality and urine",n:"Serum osmolality, measured",u:"mOsm/kg",q:["lab-osm","Serum osmolality"]},
- {k:"uosm",g:"Osmolality and urine",n:"Urine osmolality",u:"mOsm/kg"},
- {k:"una",g:"Osmolality and urine",n:"Urine sodium",u:"mmol/L"},
- {k:"uk",g:"Osmolality and urine",n:"Urine potassium",u:"mmol/L"},
- {k:"ucl",g:"Osmolality and urine",n:"Urine chloride",u:"mmol/L"},
- {k:"ket",g:"What you know",n:"Ketones in blood or urine",sel:[["pos","Positive"],["neg","Negative"]]},
- {k:"haem",g:"What you know",n:"The laboratory reported haemolysis",yn:1},{k:"brain",g:"What you know",n:"Confusion, drowsiness or a fit",yn:1},{k:"weak",g:"What you know",n:"Muscle weakness or palpitations",yn:1},{k:"vom",g:"What you know",n:"Vomiting or stomach tube",yn:1},{k:"dia",g:"What you know",n:"Diarrhoea or stoma",yn:1},{k:"oed",g:"What you know",n:"Leg swelling, ascites or heart failure",yn:1},{k:"diu",g:"What you know",n:"Takes a thiazide or loop diuretic",yn:1},{k:"ras",g:"What you know",n:"Takes an ACE inhibitor, ARB, spironolactone or co-trimoxazole",yn:1},{k:"met",g:"What you know",n:"Takes metformin",yn:1},{k:"ckd",g:"What you know",n:"Kidney disease known for over 3 months",yn:1},{k:"anu",g:"What you know",n:"Little or no urine",yn:1},{k:"pol",g:"What you know",n:"Passes a lot of urine",yn:1},{k:"htn",g:"What you know",n:"High blood pressure",yn:1},{k:"dark",g:"What you know",n:"Darker skin, low blood pressure or weight loss",yn:1}],
+ {k:"cre",g:"Blood",n:"Creatinine now",u:"mg/dL",alt:[["µmol/L",88.4]],q:["lab-creat","Creatinine"]},
+ {k:"prev",g:"Blood",n:"Earlier creatinine",u:"mg/dL",alt:[["µmol/L",88.4]]},
+ {k:"days",g:"Blood",n:"Days since the earlier value",u:"days"},
+ {k:"urea",g:"Blood",n:"Urea",u:"mg/dL",alt:[["mmol/L",0.1665],["BUN, mg/dL",0.467]],q:["lab-urea","Urea"]},
+ {k:"k",g:"Blood",n:"Potassium",u:"mmol/L",q:["lab-k","Potassium"]},
+ {k:"na",g:"Blood",n:"Sodium",u:"mmol/L",q:["lab-na","Sodium"]},
+ {k:"bic",g:"Blood",n:"Bicarbonate",u:"mmol/L",q:["lab-cl","Bicarbonate (venous blood or total CO2)"]},
+ {k:"phos",g:"Blood",n:"Phosphate",u:"mg/dL",alt:[["mmol/L",0.3229]],q:["lab-phos","Phosphate (as phosphorus)"]},
+ {k:"ca",g:"Blood",n:"Calcium, total",u:"mg/dL",alt:[["mmol/L",0.2495]],q:["lab-ca","Total calcium"]},
+ {k:"hb",g:"Blood",n:"Haemoglobin",u:"g/dL",alt:[["g/L",10]],q:["lab-hb","Haemoglobin"]},
+ {k:"plt",g:"Blood",n:"Platelets",u:"×10⁹/L",alt:[["per µL",1000],["lakh/µL",0.01]],q:["lab-plt","Platelet count"]},
+ {k:"uo",g:"Urine and size",n:"Urine passed, measured",u:"mL"},
+ {k:"uoh",g:"Urine and size",n:"Over how many hours",u:"hours"},
+ {k:"wt",g:"Urine and size",n:"Weight",u:"kg"},
+ {k:"ht",g:"Urine and size",n:"Height or length",u:"cm"},
+ {k:"una",g:"Urine and size",n:"Urine sodium",u:"mmol/L"},
+ {k:"ucr",g:"Urine and size",n:"Urine creatinine",u:"mg/dL",alt:[["mmol/L",0.0884]]},
+ {k:"vom",g:"What you know",n:"Vomiting or diarrhoea",yn:1},{k:"diur",g:"What you know",n:"Takes a diuretic",yn:1},{k:"nsaid",g:"What you know",n:"Painkiller (NSAID) or herbal medicine",yn:1},{k:"prost",g:"What you know",n:"Large prostate, full bladder or poor stream",yn:1},{k:"dip",g:"What you know",n:"Blood or protein in urine",yn:1},{k:"small",g:"What you know",n:"Small kidneys on ultrasound",yn:1},{k:"fever",g:"What you know",n:"Fever",yn:1},
+ {k:"lungs",g:"Danger signs",n:"Breathless with wet lungs",yn:1},{k:"urae",g:"Danger signs",n:"Drowsy, fits or heart-sac rub",yn:1},{k:"tox",g:"Danger signs",n:"Took methanol, ethylene glycol or lithium",yn:1}],
 run(h){
- const o={danger:[],dx:[],work:[],next:[],odd:[]},C=[],v=h.v,f=h.f,has=h.has,on=h.on,y=h.y,kid=y<18,nb=h.days<28,p=h.preg,f1=x=>f(Math.round(x*10)/10),f2=x=>f(Math.round(x*100)/100);
- const D=(s,...a)=>{const i=C.findIndex(x=>x[1]===a[0]);if(i<0)C.push([s,...a]);else if(C[i][0]<s)C[i]=[s,...a]},X=(a,b)=>o.danger.push([a,b]),N=x=>{if(!o.next.includes(x))o.next.push(x)},W=(a,b,c)=>o.work.push([a,b,c]);
- const bad=k=>{const b=h.band(k);return !!b&&b[4]==="d"},K=v("k"),NA=v("na"),HC=v("bic");
- /* numbers that cannot be true */
- [["cr","creatinine"],["ur","urea"],["na","sodium"],["k","potassium"],["cl","chloride"],["ca","calcium"],["alb","albumin"]].forEach(q=>{if(v(q[0])===0)o.odd.push("A result of 0 for "+q[1]+" is not possible in a living person. Check the typing and the sample.")});
- if(v("cr")>40)o.odd.push("Creatinine of "+f(v("cr"))+" mg/dL is not likely. It looks like µmol/L: change the unit.");
- if(v("alb")>7)o.odd.push("Albumin of "+f(v("alb"))+" g/dL is not possible. It looks like g/L: change the unit.");
- if(v("ca")>0&&v("ca")<4.2)o.odd.push("Calcium of "+f(v("ca"))+" mg/dL looks like mmol/L: change the unit.");
- if(K>=5.5&&h.low("ca")&&v("ca")<7&&!h.high("cr"))o.odd.push("High potassium with very low calcium and a normal creatinine: blood from a purple EDTA tube may have entered this sample. Take a new sample before you treat, unless the ECG is changed.");
- if(on("haem")&&K>=5.5)o.odd.push("Broken red cells in the tube raise potassium. Repeat with a clean, fast sample. Do an ECG meanwhile, because a real high potassium can hide behind this.");
- if(has("na","cl")&&v("cl")>=NA)o.odd.push("Chloride is not lower than sodium. Check the typing, or repeat.");
- /* sums */
- const gap=has("na","cl","bic")?NA-v("cl")-HC:NaN,gapc=isFinite(gap)&&has("alb")&&v("alb")<4&&v("alb")>0?gap+2.5*(4-v("alb")):gap,hiG=gapc>18;
- const bLo=p?18:kid?19:22,acid=HC<bLo,alk=h.high("bic"),nGap=isFinite(gap)&&!hiG;
- if(isFinite(gap)){W("Anion gap",f1(gap)+" mmol/L","Sodium − chloride − bicarbonate. "+(gap<0?"Below zero: a value is wrong. Repeat.":gap>18?"Over 18: an acid has been added.":gap<7?"Low: check albumin, or repeat. In an older person think of myeloma.":"Not raised."));
-  if(gapc!==gap)W("Anion gap corrected for albumin",f1(gapc)+" mmol/L","Gap + 2.5 × (4.0 − albumin). "+(hiG?(gap>18?"High.":"High: low albumin was hiding an acid."):"No hidden acid."));
-  if(hiG&&HC<24&&!nb&&!p){const r=(gapc-14)/(24-HC);W("Rise of the gap ÷ fall of bicarbonate",f1(r),"Uses 14 and 24 as usual values, so it is only a guide. "+(r<.4?"Under 0.4: a loss of bicarbonate, such as diarrhoea or saline, is there as well.":r>2?"Over 2: bicarbonate should be lower. Vomiting, a diuretic or long lung disease has raised it.":"One acid problem can explain it."))}
-  if(hiG&&!acid)o.odd.push("The gap is high but bicarbonate is not low. An added acid and an alkalosis can hide each other: ask about vomiting and diuretics, and do a blood gas.")}
- let nac=NaN;if(has("na","glu")&&v("glu")>=200){nac=kid?NA+(v("glu")*.05551-5)/3:NA+1.6*(v("glu")-100)/100;W("Sodium corrected for glucose",f1(nac)+" mmol/L",(kid?"Sodium + (glucose in mmol/L − 5) ÷ 3. ":"1.6 mmol/L for each 100 mg/dL of glucose over 100. ")+(nac<135?"Still low: sugar does not explain all of it.":nac>145?"High: much more water than salt is lost.":"Sugar explains the low sodium. It rises as glucose falls."))}
- const cosm=has("na","glu","ur")?2*NA+v("glu")/18+v("ur")/6:NaN,ogap=v("posm")-cosm;
- if(isFinite(cosm)){W("Osmolality, calculated",f1(cosm)+" mOsm/kg","2 × sodium + glucose ÷ 18 + urea ÷ 6, both in mg/dL.");if(isFinite(ogap))W("Osmolal gap",f1(ogap)+" mOsm/kg",ogap>=20?"20 or more: alcohol, methanol or glycol until excluded.":ogap>10?"Over 10: suspicious. Alcohol is the most frequent reason.":"Not raised. This does not exclude a late poisoning, when the alcohol has already turned into acid.")}
- let cac=NaN;if(has("ca","alb")&&!nb){if(kid)W("Calcium corrected for albumin","not calculated","The formula was made for adults. Ask for ionised calcium.");else{cac=v("ca")+.8*(4-v("alb"));W("Calcium corrected for albumin",f2(cac)+" mg/dL","Total + 0.8 × (4.0 − albumin). "+(cac>10.45?"High.":cac<8.8?"Low.":"Within the usual limits.")+" An estimate: ionised calcium is better in a very ill person.")}}
- const hiCa=isFinite(cac)?cac>10.45:h.high("ca"),loCa=isFinite(cac)?cac<8.8:h.low("ca");
- const crH=h.high("cr"),rat=has("cr","base")&&v("base")>0?v("cr")/v("base"):NaN,st=rat>=3||(rat>=1.5&&v("cr")>=4)?3:rat>=2?2:rat>=1.5?1:0,aki=st>0||(isFinite(rat)&&v("cr")-v("base")>=.3),renal=crH||aki;
- if(isFinite(rat))W("Creatinine now ÷ earlier",f1(rat)+" times",st?"Stage "+st+" injury if the rise came within 7 days.":aki?"Under 1.5 times, but a rise of 0.3 mg/dL within 48 hours is already stage 1.":"No injury by the ratio.");
- if(has("cr")&&v("cr")>0){if(kid)W("eGFR","not calculated","A child needs the height: use the calculator in the chapter on kidney function tests.");else if(p)W("eGFR","not calculated","The formula is not valid in pregnancy. Read creatinine against the range of the trimester.");else if(aki||on("anu"))W("eGFR","not calculated","Creatinine is changing, so every formula is wrong today.");else{const fe=h.sex==="f",k=fe?.7:.9,a=fe?-.241:-.302,c=v("cr")/k,e=142*Math.pow(Math.min(c,1),a)*Math.pow(Math.max(c,1),-1.2)*Math.pow(.9938,y)*(fe?1.012:1);W("eGFR, CKD-EPI 2021",f(Math.round(e))+" mL/min/1.73 m²","Only true if creatinine is steady. "+(e<15?"Under 15: kidney failure.":e<30?"15 to 29: severely reduced.":e<60?"30 to 59: reduced. Chronic disease needs 3 months of proof.":"60 or more: disease only if there is protein, blood or an abnormal scan."))}}
- const uc=has("ur","cr")&&v("cr")>0?v("ur")/v("cr"):NaN,dry=uc>=42.83&&h.high("ur");
- if(isFinite(uc)&&!kid)W("Urea ÷ creatinine",f1(uc),"As BUN ÷ creatinine "+f1(uc*.467)+". "+(uc>=42.83?"Over 20 as BUN: lack of water, bleeding in the gut, a blocked outflow, steroids or much protein.":uc<21.4?"Low: little protein, liver disease or muscle injury.":"Does not point to lack of water."));
+ const has=k=>h.has(k),v=h.v,on=h.on,f=h.f,y=h.y,days=h.days,pr=h.preg;
+ const danger=[],work=[],next=[],odd=[],D={};
+ const add=(n,s,why,how,ch)=>{if(!D[n])D[n]={s:0,why:[],how,ch,n};D[n].s+=s;if(why)D[n].why.push(why)};
+ const pos=k=>has(k)&&v(k)>0;
+ const neo=days<28,child=y<18,adult=y>=18;
+ const cre=pos("cre")?v("cre"):NaN,prev=pos("prev")?v("prev"):NaN,d=has("days")&&v("days")>=0?v("days"):NaN;
+ const r=h.r("cre"),up=r&&r.hi!=null?r.hi:NaN;
+ const creHigh=isFinite(cre)&&h.high("cre");
+ const lo=k=>has(k)&&h.low(k),hi=k=>has(k)&&h.high(k),tone=k=>{const b=h.band(k);return b?b[4]:""};
 
- /* danger, in order of what kills first */
- const hiK=has("k")&&(kid?h.high("k"):K>=5.5),loK=has("k")&&K<3.5;
- if(hiK&&(bad("k")||K>=6.5))X("Potassium "+f(K)+" mmol/L: dangerously high.","ECG and monitor now. ECG change: calcium by vein at once. Then insulin with glucose, salbutamol, and remove potassium. A normal ECG does not make it safe."+(renal?" The kidney is not clearing it: speak to a dialysis unit now.":"")+(nb||kid?" Use the doses for children.":""));
- else if(hiK&&K>=6)X("Potassium "+f(K)+" mmol/L.","ECG today, stop every drug that raises potassium, repeat within 24 hours or sooner if the patient is ill.");
- if(loK&&(K<=2.5||bad("k")))X("Potassium "+f(K)+" mmol/L: dangerously low.","ECG and monitor now. Watch the breathing muscles. Magnesium with potassium. Replace by vein with monitoring."+(acid&&!nb?" Potassium first, bicarbonate and insulin later: both push potassium into the cells and can stop the heart.":""));
- else if(loK&&(K<3||on("weak")))X("Potassium "+f(K)+" mmol/L"+(on("weak")?" with weakness or palpitations.":"."),"ECG and magnesium today. Replace today, and find the loss.");
- const trueLow=has("na")&&(p?h.low("na"):NA<135)&&!(nac>=135),hiNa=NA>145||nac>145;
- if(trueLow&&on("brain"))X("Low sodium with confusion or a fit.","Treat as brain swelling: hypertonic saline in small doses by the chapter, then stop the rise. Limit it to 8 to 10 mmol/L in 24 hours, and less if the low value is old, or with alcohol, hunger, low potassium or liver disease.");
- else if(trueLow&&NA<125)X("Sodium "+f(NA)+" mmol/L.","Admit. Look for headache, vomiting and drowsiness. Without them do not hurry: a rise over 8 to 10 mmol/L in 24 hours can destroy the brainstem. Check sodium every few hours.");
- if(NA>150)X("Sodium "+f(NA)+" mmol/L: water is missing.",(nb||y<2?"Treat shock first, then replace water slowly over 48 hours or more":"Treat shock first with 0.9% saline, then replace water over 48 hours")+". If it is old or its start is unknown, it should not fall faster than about 0.5 mmol/L per hour, because the brain can swell."+(NA>160?" Get intensive care help.":""));
- if(HC<=10&&has("bic"))X("Bicarbonate "+f(HC)+" mmol/L: the buffer is nearly used up.","Blood gas, glucose, ketones, lactate and creatinine now. Treat shock and the cause.");
- if(v("lac")>=5||h.band("lac")&&bad("lac"))X("Lactate "+f(v("lac"))+" mmol/L.","Shock, sepsis or dead bowel until excluded. Look at blood pressure, skin and belly now."+(on("met")?" Stop metformin. If acidosis is severe or the patient is getting worse, dialysis removes it.":""));
- if(ogap>=20&&acid)X("High osmolal gap with acidosis.","Methanol or glycol until excluded. Ask about home-made alcohol and blurred sight. Start treatment by the chapter without waiting for a level.");
- const CC=isFinite(cac)?cac:v("ca");
- if(CC>=14||(!kid&&CC>=12&&(on("brain")||renal)))X("Calcium "+f2(CC)+" mg/dL"+(CC>=14?": dangerously high.":" with "+(renal?"kidney injury.":"confusion.")),"Admit. ECG, saline by vein, then a drug against bone loss. Stop calcium, vitamin D and thiazide. Measure PTH before you treat, but do not wait for it.");
- if(has("ca")&&loCa&&(bad("ca")||!kid&&CC<=7.6))X("Calcium "+f2(CC)+" mg/dL: "+(CC<=6.01?"dangerously":"severely")+" low.","ECG. Cramps, spasm or a fit: calcium gluconate by vein now. Correct magnesium with it.");
- if(bad("mg"))X("Magnesium "+f(v("mg"))+" mg/dL: "+h.band("mg")[1].toLowerCase()+".",h.band("mg")[3]);
- if(bad("ph"))X("Phosphate "+f(v("ph"))+" mg/dL: "+h.band("ph")[1].toLowerCase()+".",h.band("ph")[3]);
- if(has("glu")&&v("glu")<70)X("Glucose "+f(v("glu"))+" mg/dL.","Give glucose now, before you read on."+(on("dark")||trueLow&&hiK?" With low sodium or high potassium think of adrenal failure: hydrocortisone.":""));
- if(st===3||on("anu"))X(st===3?"Creatinine 3 times the earlier value or more, or over 4: severe kidney injury.":"Little or no urine.","Feel or scan the bladder and pass a catheter if it is full. ECG, potassium, bicarbonate, lungs. Speak to a dialysis unit today.");
- if(v("ck")>4000)X("CK "+f(v("ck"))+" U/L: muscle breakdown.","It blocks the kidney and frees potassium. Urine colour, ECG, fluids by the chapter. Stop a statin.");
+ /* values that cannot be true */
+ if(has("cre")&&!(v("cre")>0))odd.push("A creatinine of 0 is not possible. Check the value.");
+ if(has("cre")&&v("cre")>25)odd.push("Creatinine "+f(v("cre"))+" mg/dL is very unusual. Check the unit: µmol/L is about 88 times the mg/dL figure.");
+ if(has("prev")&&v("prev")>25)odd.push("The earlier creatinine is very unusual for mg/dL. Check its unit.");
+ if(has("urea")&&v("urea")>600)odd.push("Urea "+f(v("urea"))+" mg/dL is very unusual. Check the unit and whether the slip gives BUN.");
+ if(has("k")&&(v("k")>12||v("k")<1))odd.push("A potassium of "+f(v("k"))+" mmol/L is hardly compatible with life. Think of a wrong sample or a typing error, take an ECG and repeat at once.");
+ if(has("na")&&(v("na")>200||v("na")<90))odd.push("This sodium is outside what is usually possible. Repeat it.");
+ if(has("bic")&&v("bic")>60)odd.push("This bicarbonate is outside what is usually possible. Check it.");
+ if(has("phos")&&v("phos")>30)odd.push("This phosphate is very unusual. Check the unit.");
+ if(has("ca")&&v("ca")>22)odd.push("This calcium is very unusual. Check the unit.");
+ if(has("hb")&&(v("hb")>26||v("hb")<=1))odd.push("This haemoglobin is very unusual. Check the unit and the sample.");
+ if(has("una")&&v("una")>400)odd.push("This urine sodium is very unusual. Check it.");
+ if(pos("ucr")&&isFinite(cre)&&v("ucr")<cre)odd.push("Urine creatinine is lower than blood creatinine. Urine normally holds many times more: check the units, or whether the tubes were swapped.");
+ if(has("ht")&&(v("ht")<30||v("ht")>230))odd.push("The height is not plausible. Give it in cm.");
+ if(has("wt")&&(v("wt")<0.4||v("wt")>300))odd.push("The weight is not plausible. Give it in kg.");
+ if(has("uoh")&&v("uoh")>48)odd.push("Count urine over hours, usually 6 to 24. Check the number of hours.");
+ if(has("prev")&&!has("cre"))odd.push("Type the creatinine of today as well. An earlier value alone cannot be read.");
 
- /* candidates */
- const dka=v("glu")>200&&(on("ket")||h.sel("ket")==="pos")&&(acid||!has("bic")),hhs=!kid&&v("glu")>=600&&h.sel("ket")!=="pos"&&(!acid||HC>=15);
- if(dka)X("High sugar with ketones"+(acid?" and acid blood: diabetic ketoacidosis.":": ketoacidosis until the gas is back."),"Blood gas and blood ketones now. Saline first. Insulin only when potassium is known and not under 3.5.");
- else if(hhs)X("Glucose "+f(v("glu"))+" mg/dL.","Hyperosmolar state: saline first and slowly, insulin at a low dose later. Look for infection and heart attack.");
- else if(v("glu")>=300&&!h.sel("ket"))X("Glucose "+f(v("glu"))+" mg/dL.","Ketones now, in blood or urine. Then the sugar and ketones reader.");
- if(dka)D(130,"Diabetic ketoacidosis","Without insulin the body burns fat, and the ketones use up bicarbonate.","ketones in blood, blood gas, potassium before insulin",kid?"dka-child":"dka-adult");
- if(hhs)D(118,"Hyperosmolar high-glucose state","Sugar drags water into the urine for days.","effective osmolality: 2 × sodium + glucose ÷ 18, over 300 to 320","hyperosmolar-hyperglycaemic-state");
- if(v("ck")>4000&&renal)D(122,"Rhabdomyolysis","Muscle pigment blocks the tubules, and dead muscle gives out potassium, phosphate and acid.","urine positive for blood without red cells. Ask about statins, a fall, a fit, heat, snakebite","rhabdomyolysis");
- if(hiG&&acid||hiG&&v("lac")>4){
-  if(v("lac")>4&&on("met")&&!dka)D(116,"Lactic acidosis with metformin","The liver cannot use up lactate, most often because a failing kidney holds metformin back.","creatinine, blood pressure, search for sepsis. Alcohol, hunger and fluid loss start it","metformin-lactic-acidosis");
-  if(v("lac")>4)D(on("met")?100:112,"Lactic acidosis from shock or sepsis","Tissue without enough oxygen makes lactate.","cultures, blood pressure, ECG, belly. Thiamine if hungry or drinking",kid?"sepsis-child":"sepsis-adult");
-  if(renal&&(v("ur")>=120||v("cr")>=4))D(104,"Acids held back by a failed kidney","Sulphate and phosphate stay in the blood.","urea, potassium, urine volume",on("ckd")?(kid?"ckd-child":"ckd-adult"):(kid?"aki-child":"aki-adult"));
-  if(!dka&&h.sel("ket")==="pos")D(96,"Ketones without high sugar","Hunger, alcohol, or an SGLT2 inhibitor in a diabetic.","glucose, drug list, ketones in blood",kid?"metabolic-acidosis":"alcoholic-ketoacidosis");
-  if(!dka&&!(v("lac")>4)&&!(renal&&v("ur")>=120))D(ogap>10?125:90,"Poison: methanol, glycol or salicylate","The body turns the poison into an acid that the machine does not measure.","osmolal gap, salicylate level, sight, urine crystals","toxic-alcohol-poisoning");
+ /* urine volume */
+ let uStage=0,uText="",anuria=false;
+ const uo=has("uo")&&v("uo")>=0?v("uo"):NaN,uoh=pos("uoh")?v("uoh"):NaN,wt=pos("wt")&&v("wt")>=0.4&&v("wt")<=300?v("wt"):NaN;
+ if(isFinite(uo)&&isFinite(uoh)){
+  anuria=uo===0&&uoh>=(days<2?24:adult?6:12);
+  const rate=isFinite(wt)?uo/wt/uoh:NaN;
+  if(uo===0&&uoh>=12&&!(days<2&&uoh<24))uStage=3;
+  else if(isFinite(rate)&&!(uo===0&&days<2&&uoh<24)){
+   if(neo){if(uoh>=24&&rate<0.3)uStage=3;else if(uoh>=12&&rate<0.5)uStage=2;else if(uoh>=24&&rate<=1)uStage=1}
+   else if(uoh>=24&&rate<0.3)uStage=3;else if(uoh>=12&&rate<0.5)uStage=2;else if(uoh>=6&&rate<0.5)uStage=1;
+  }
+  uText=isFinite(rate)?f(rate)+" mL/kg/hour over "+f(uoh)+" hours":f(uo)+" mL in "+f(uoh)+" hours";
+  work.push(["Urine output",isFinite(rate)?f(rate)+" mL/kg/hour":f(uo)+" mL",uStage?"Low enough for acute kidney injury stage "+uStage+(neo?" (newborn limits differ between definitions)":""):isFinite(rate)?(uo===0&&days<2&&uoh<24?"Many healthy babies pass no urine for some hours after birth. Feel the bladder, watch, and act if none has passed by 24 hours.":uoh<6?"Counted for less than 6 hours: too short to stage.":neo?"Not low by the limits used here. In a newborn 1 mL/kg/hour or less is already little: keep counting.":"Not under 0.5 mL/kg/hour for long enough to stage."):"Type the weight to judge it."]);
+ }else if(isFinite(uo))next.push("Add the number of hours over which the urine was collected.");
+
+ /* change in creatinine */
+ let acute=false,cStage=0,ratio=NaN,falling=false,maybe=false,grown=false;
+ const prevHigh=isFinite(prev)&&isFinite(up)&&prev>up;
+ if(isFinite(cre)&&isFinite(prev)){
+  ratio=cre/prev;const diff=cre-prev;
+  const by48=diff>=0.2999&&d<=2,byR=ratio>=1.4999;
+  grown=d>365&&!h.high("cre");
+  acute=by48||(byR&&!grown);
+  maybe=!acute&&diff>=0.2999&&!isFinite(d);
+  falling=ratio<=0.667;
+  let t=f(ratio)+" times the earlier value, change "+(diff>=0?"+":"")+f(diff)+" mg/dL.";
+  if(byR&&d>7)t+=" The earlier value is more than 7 days old: it is acute injury if the rise came in the last 7 days. Treat it so until shown otherwise.";
+  else if(byR&&!isFinite(d))t+=" It counts if the rise came within 7 days.";
+  else if(byR&&grown)t+=" The earlier value is more than a year old and today's value is within or below the range: growth, age or muscle can explain the change. Repeat if the patient is ill.";
+  else if(acute)t+=" This meets the definition of acute kidney injury.";
+  else if(maybe)t+=" A rise of 0.3 mg/dL or more counts if it came within 48 hours.";
+  else if(falling)t+=" Much lower than before: recovery, dilution by drip fluid, or an earlier value taken during illness.";
+  else t+=" No acute injury by these two values. A rise or a low urine output can still follow.";
+  work.push(["Change in creatinine",f(ratio)+" times",t]);
+  if(!isFinite(d))next.push("Find the date of the earlier creatinine. Acute and chronic are told apart by time.");
  }
- if(acid&&nGap&&!nb){
-  if(on("dia"))D(108,"Bicarbonate lost with diarrhoea","Stool carries bicarbonate and potassium away, and chloride takes its place.","history and signs of dryness",kid?"ge-child":"ge-adult");
-  if(!(on("dia")))D(loK?114:hiK?(on("ras")||renal?78:84):88,"Renal tubular acidosis","The tubules cannot throw out acid or keep bicarbonate."+(loK?" Potassium is lost with it.":hiK?" With high potassium it is type 4: too little aldosterone.":""),"urine pH, urine electrolytes, ultrasound for stones, then dry eyes and mouth, drugs and family","renal-tubular-acidosis");
-  if(!loK)D(70,"Much 0.9% saline, or fast breathing","Saline brings more chloride than blood holds. Long fast breathing lowers bicarbonate without any acid.","fluid chart, blood gas","metabolic-acidosis");
-  if(renal)D(82,"Kidney disease with a normal gap","A kidney with half its function already makes too little ammonia.","eGFR over time, urine protein",on("ckd")?"ckd-electrolytes":"metabolic-acidosis");
+ if(acute){
+  cStage=ratio>=2.9999||cre>=(neo?2.5:4)?3:ratio>=1.9999?2:1;
+  if(child&&y>=1&&pos("ht")&&0.413*v("ht")/cre<35&&cStage<3){cStage=3;work.push(["Staging rule in children","Stage 3","Under 18 years, KDIGO also counts an estimate under 35 mL/min/1.73 m² as stage 3. It is used here to stage only, not as a measure of filtration."])}
  }
- if(alk){
-  if(on("vom"))D(kid&&h.days<120?120:108,kid&&h.days<120?"Pyloric stenosis":"Stomach acid lost by vomiting",kid&&h.days<120?"A thick muscle closes the stomach exit, so only stomach acid is vomited.":"Acid and chloride leave, and the kidney keeps bicarbonate until chloride returns.",kid&&h.days<120?"ultrasound. Correct chloride and potassium before the operation":"urine chloride under 20. Saline with potassium corrects it",kid&&h.days<120?"pyloric-stenosis":"metabolic-alkalosis");
-  if(on("diu"))D(104,"Diuretic","Salt and potassium are pushed out, and bicarbonate stays.","drug list","metabolic-alkalosis");
-  if(loK&&on("htn"))D(on("diu")?98:112,"Too much aldosterone","The adrenal gland makes the kidney keep salt and lose potassium.","aldosterone and renin after potassium is corrected","primary-aldosteronism");
-  if(loK&&!on("vom")&&!on("diu")&&!on("htn"))D(v("ucl")>20?95:72,"Gitelman or Bartter syndrome, or a hidden cause","The tubule behaves as if a diuretic were taken.","urine chloride, magnesium, urine calcium. Ask about hidden vomiting, diuretics and laxatives","gitelman-bartter");
-  D(58,"Long carbon dioxide retention","The kidney keeps bicarbonate to answer slow breathing.","oxygen saturation, blood gas, lung history","blood-gas-interpretation");
+ const stage=Math.max(cStage,uStage),aki=stage>0;
+ const chronicOld=isFinite(prev)&&d>=90&&prevHigh&&creHigh&&!acute;
+ const chronic=chronicOld||(on("small")&&(creHigh||prevHigh));
+ const onTop=(acute||uStage>0||(on("small")&&prevHigh&&ratio>=1.2499&&d<=7))&&(on("small")||(prevHigh&&d>=90));
+ const bad=creHigh||aki||maybe;
+ const twice=isFinite(cre)&&tone("cre")==="d";
+
+ /* urea to creatinine */
+ let uc=NaN;
+ if(pos("urea")&&isFinite(cre)){
+  uc=v("urea")/cre;
+  if(child)work.push(["Urea ÷ creatinine","Not read in children","Creatinine is small in a child, so the adult limits do not apply. Read each against its own range."]);
+  else if(pr)work.push(["Urea ÷ creatinine","Not read in pregnancy","No pregnancy limits for this ratio were used. Read each against the range for pregnancy."]);
+  else work.push(["Urea ÷ creatinine (both mg/dL)",f(uc),"As BUN ÷ creatinine "+f(uc*0.467)+". "+(uc>=42.83?"High: slow urine flow (dry, heart, block) or more urea made (gut bleeding, steroids).":uc<21.4?"Low: fits tubular injury, low protein intake or liver failure when the kidneys are failing.":"Does not point to a cause.")+" A hint, never proof."]);
+  if(uc>600||uc<3)odd.push("Urea and creatinine do not fit each other. Check the units.");
  }
- if(hiK){
-  if(on("haem")||!renal&&!acid&&!on("ras")&&!on("dark"))D(on("haem")?106:86,"False high potassium","Cells broke in the tube, or the sample waited too long.","repeat without a tight tourniquet, carried by hand to the laboratory","potassium-adult");
-  if(renal)D(102,"Kidney that cannot clear potassium","Filtration and flow in the tubule are too low.","ECG, urine volume, ultrasound",on("ckd")?"ckd-electrolytes":kid?"aki-child":"aki-adult");
-  if(on("ras"))D(99,"Drug that keeps potassium","ACE inhibitor, ARB, spironolactone and co-trimoxazole block its way out.","stop it today and repeat","potassium-adult");
-  if(nb&&trueLow)D(125,"Congenital adrenal hyperplasia","The adrenal cannot make aldosterone and cortisol.","look at the genitals, glucose, 17-OH-progesterone. Give hydrocortisone and saline without waiting","congenital-adrenal-hyperplasia");
- }
- if(!nb&&(on("dark")&&(trueLow||hiK)||trueLow&&hiK&&!renal))D(on("dark")?(on("dark")&&trueLow?119:109):94,"Adrenal failure","Without cortisol and aldosterone the body loses salt and keeps water and potassium. Potassium can be normal.","cortisol in the morning with ACTH. If the patient is ill take blood and give hydrocortisone at once. Then look for TB","adrenal-insufficiency");
- if(loK&&!acid&&!alk){
-  if(on("vom")||on("dia"))D(92,"Potassium lost from the gut","Diarrhoea carries it out. In vomiting the kidney throws it away.","magnesium, bicarbonate","potassium-adult");
-  if(on("diu"))D(93,"Diuretic","More salt reaches the end of the tubule and is exchanged for potassium.","drug list, magnesium","potassium-adult");
-  if(on("weak")&&!on("diu")&&!on("vom")&&!on("dia"))D(96,"Periodic paralysis, also from an overactive thyroid","Potassium hides inside the muscle cells. The body does not lack it.","TSH. Urine potassium is low. Replace carefully, because potassium jumps up when it returns","periodic-paralysis");
-  D(66,"Too little eaten, or shift into cells","Insulin, salbutamol and feeding after hunger push potassium into cells.","drug and food history, phosphate, magnesium","potassium-adult");
- }
- if(loK&&h.low("mg"))D(90,"Low magnesium keeps potassium low","Without magnesium the tubule cannot hold potassium.","replace magnesium first or together","magnesium-adult");
- const dd=kid?"hyponatraemia-child":"hyponatraemia-adult";
- if(trueLow&&!dka&&!hhs){
-  if(v("uosm")<=100)D(105,"Too much water, or too little food","The kidney is doing right: the urine is thin.","how much and what is drunk, beer, tea and toast, psychiatric illness",dd);
-  else{
-   if(on("diu"))D(107,"Diuretic, above all a thiazide","Salt is lost while the kidney cannot make thin urine.","stop it. Do not give it again",dd);
-   if(on("oed"))D(108,"Heart failure, cirrhosis or nephrotic syndrome","The arteries feel empty, so the body holds water.","urine sodium under 30 before diuretics, albumin, echo",dd);
-   if((on("vom")||on("dia"))&&!(v("una")>30))D(106,"Salt lost from the gut","Thirst brings water back, but not salt.","urine sodium under 30, urea, signs of dryness",dd);
-   if(!on("oed")&&!on("diu")&&v("una")>30)D(on("dark")?90:101,"SIADH, after adrenal and thyroid failure are excluded","ADH stays on without need: lung infection, TB, brain disease, cancer, a drug.","cortisol, TSH, chest X-ray, drug list. Uric acid is low",dd);
-   if(!on("oed")&&!on("diu")&&!on("dark"))D(74,"Adrenal or thyroid failure","Without cortisol ADH is not switched off.","morning cortisol and TSH before you call it SIADH","adrenal-insufficiency");
-   if(!C.some(x=>x[4]===dd))D(80,"Low sodium of unknown type","Water has been added, or salt lost.","urine osmolality and urine sodium in a sample taken before fluids",dd);
+ const ucHigh=!child&&!pr&&uc>=42.83,ucLow=!child&&!pr&&uc<21.4;
+
+ /* eGFR */
+ const moving=aki||maybe||falling||(isFinite(ratio)&&Math.abs(ratio-1)>0.2&&!grown);
+ let egfr=NaN;
+ if(isFinite(cre)){
+  const nope=t=>work.push(["eGFR","Not calculated",t]);
+  if(pr)nope("The adult formulas are not valid in pregnancy. Judge creatinine against the range for the trimester.");
+  else if(y>=17&&y<18)nope("At 17 years neither formula applies here: the child formula was made up to 16 years, the adult one from 18.");
+  else if(moving||anuria)nope("Creatinine is moving or urine has fallen. A formula made for a steady state would be wrong.");
+  else if((on("vom")||on("fever")||on("prost")||on("diur")||twice&&!on("small"))&&!isFinite(prev)&&creHigh)nope("This may be a new rise and there is no earlier value, so creatinine cannot be taken as steady. Treat the cause and repeat it.");
+  else if(on("lungs")||on("urae")||on("tox"))nope("In an acutely ill patient the value cannot be taken as steady.");
+  else if(y<1)nope("No formula is used here under 1 year: filtration is still maturing. Follow creatinine for age.");
+  else if(y<17){
+   if(pos("ht")&&v("ht")>=30&&v("ht")<=230){egfr=0.413*v("ht")/cre;
+    work.push(["eGFR, child (bedside Schwartz)",f(egfr)+" mL/min/1.73 m²",(y<2?"Under 2 years the fixed limits do not apply.":egfr<15?"Kidney failure level.":egfr<60?"Clearly low.":egfr<90?"Low for a child over 2 years.":"Not low.")+" Only if creatinine is steady. The formula was made in children of 1 to 16 years with kidney disease and is less certain at high values."]);
+   }else{nope("A child needs a height: type it in.");next.push("Measure the child's height for the eGFR.")}
+  }
+  else if(adult){
+   const fem=h.sex==="f",k=fem?0.7:0.9,a=fem?-0.241:-0.302;
+   egfr=142*Math.pow(Math.min(cre/k,1),a)*Math.pow(Math.max(cre/k,1),-1.2)*Math.pow(0.9938,y)*(fem?1.012:1);
+   work.push(["eGFR (CKD-EPI 2021)",f(Math.round(egfr))+" mL/min/1.73 m²",(egfr<15?"G5 range.":egfr<30?"G4 range.":egfr<45?"G3b range.":egfr<60?"G3a range.":egfr<90?"G2 range: not kidney disease without another sign.":"Not low.")+" Valid only if creatinine is steady. It is chronic kidney disease only if it lasts 3 months."]);
   }
  }
- if(hiNa){
-  if(nb||h.days<60)D(115,"Too little milk","The baby gets too little water and loses weight quietly.","weight against birth weight, watch a feed","neonatal-hypernatraemic-dehydration");
-  else{D(on("vom")||on("dia")||!on("pol")?103:84,"Water lost and not drunk","Fever, vomiting, diarrhoea or high sugar take water, and the person cannot reach or ask for it.","weight, urine osmolality over 600",kid?"ge-child":"");
-   if(on("pol")||v("uosm")<300)D(v("uosm")<300?113:95,"Diabetes insipidus","ADH is missing or the kidney ignores it.","urine osmolality under 300 with a high sodium, calcium, potassium, lithium","diabetes-insipidus")}
+
+ /* FENa */
+ if(has("una")&&pos("ucr")&&pos("na")&&isFinite(cre)){
+  const fe=v("una")*cre/(v("na")*v("ucr"))*100;
+  if(neo)work.push(["FE<sub>Na</sub>","Not read in newborns","A newborn loses more sodium than an older child."]);
+  else if(on("diur"))work.push(["FE<sub>Na</sub>","Not read","A diuretic forces sodium into the urine. Use the urine strip, microscopy or the fractional excretion of urea."]);
+  else if(chronic||on("small"))work.push(["FE<sub>Na</sub>","Not read","In long-standing kidney disease sodium handling is already disturbed."]);
+  else if(!bad)work.push(["FE<sub>Na</sub>","Not read","It is meant for acute kidney injury with little urine. In other people it mostly shows how much salt was eaten."]);
+  else if(fe>100)odd.push("The sodium values give a fractional excretion above 100%, which is impossible. Check them.");
+  else{
+   work.push(["FE<sub>Na</sub>",f(fe)+" %",(fe<1?"Tubules hold sodium: fits low blood flow. Also seen in glomerulonephritis, contrast or pigment injury, heart or liver failure.":fe>2?"Tubules lose sodium: fits tubular injury.":"Between 1 and 2%: decides nothing.")+" Made for little urine, on urine taken before fluids."]);
+   if(fe<1){add("Before the kidney: loss of water, salt or blood",2,"FENa under 1%");add("Glomerulonephritis",0.3)}
+   else if(fe>2){add("Acute tubular injury",3,"FENa over 2%")}
+  }
+ }else if((has("una")||has("ucr"))&&bad)next.push("For the fractional excretion of sodium add urine sodium, urine creatinine, blood sodium and creatinine from the same time.");
+
+ /* causes */
+ const kHigh=hi("k"),kLow=lo("k"),kOk=has("k")&&h.ok("k"),naLow=lo("na"),anaemia=lo("hb"),lowPlt=lo("plt");
+ const urineSign=on("dip");
+ const sick=bad||(!isFinite(cre)&&uStage>0);
+ const pre="Before the kidney: loss of water, salt or blood",atn="Acute tubular injury",post="After the kidney: blocked outflow",gn="Glomerulonephritis",ck="Chronic kidney disease",pre2="Preeclampsia or HELLP syndrome";
+ if(sick){
+  if(chronicOld||on("small")){add(ck,chronicOld?6:5,chronicOld?"creatinine was already high at least 3 months ago":"the kidneys are small");}
+  if(anaemia&&!lowPlt&&!on("fever")&&!anuria)add(ck,0.8,"low haemoglobin");
+  if(hi("phos")&&lo("ca"))add(ck,0.8,"high phosphate with low calcium");
+  if(on("vom"))add(pre,3,"vomiting or diarrhoea");
+  if(on("diur"))add(pre,1.5,"a diuretic");
+  if(ucHigh){add(pre,2,"urea far ahead of creatinine");add(post,0.5)}
+  if(ucLow&&(aki||twice))add(atn,0.8,"urea not raised out of proportion");
+  if(has("una")&&!on("diur")&&!neo&&!chronic){if(v("una")<10)add(pre,1.5,"urine sodium under 10 mmol/L");else if(v("una")>40)add(atn,1.5,"urine sodium over 40 mmol/L")}
+  if(on("nsaid")){add(atn,1,"an NSAID or herbal medicine");add("Interstitial nephritis from a medicine",1.5,"an NSAID or herbal medicine")}
+  if(on("lungs")&&!aki)add("Heart failure",1.5,"wet lungs");
+  if(urineSign)add(gn,child?3.5:3,"blood or protein in the urine");
+  if(on("prost"))add(post,h.sex==="m"?5:3.5,h.sex==="m"&&adult?"a large prostate, full bladder or poor stream":"a full bladder or poor stream");
+  if(anuria)add(post,2,"no urine at all");
+  if(y<2&&h.sex==="m"&&!on("vom"))add(post,1,"a baby boy: valves in the urethra");
+  if(on("fever")&&!neo){add("Leptospirosis, scrub typhus, malaria, dengue or sepsis",3+(kLow||kOk?0.5:0)+(lowPlt?0.5:0),"fever"+(kLow?" with a low potassium, typical of leptospirosis":""))}
+  if(neo)add("Newborn causes: sepsis, birth asphyxia, dehydration, medicines, abnormal urinary tract",2.5,"a sick newborn");
+  if(anaemia&&lowPlt&&!pr&&!neo)add("Haemolytic uraemic syndrome or another clotting disease of small vessels",on("fever")&&!(child&&on("vom"))?3:6+(child&&on("vom")?1:0),"low haemoglobin and low platelets with a failing kidney");
+  else if(child&&anaemia&&on("vom")&&!has("plt"))add("Haemolytic uraemic syndrome or another clotting disease of small vessels",2.5,"a pale child after diarrhoea or vomiting: platelets and a smear are missing");
+  if(kHigh&&hi("phos")&&lo("ca")&&(aki||twice)&&!chronic)add("Muscle breakdown or tumour lysis",1.5,"high potassium and phosphate with low calcium");
+  if(hi("ca")&&adult&&!pr)add("Myeloma, vitamin D excess or another cause of high calcium",4,"kidney failure alone lowers calcium, here it is high");
+  if(aki||twice||maybe){add(pre,0.7);add(atn,0.6);add(post,0.4)}
  }
- if(hiCa){
-  if(has("pth")&&!h.low("pth"))D(120,"Overactive parathyroid gland","PTH should be switched off by high calcium. It is not.","PTH again, urine calcium, vitamin D, kidney scan for stones","hyperparathyroidism");
-  else{const s=has("pth")?118:92;D(s,"Too much vitamin D","It pulls calcium in from the gut and out of bone.","25-OH vitamin D. Ask about injections, drops and work with vitamin powder","hypercalcaemia");D(s-(kid||y<40?12:-1),"Cancer or myeloma","Tumours make a hormone like PTH or dissolve bone.","chest X-ray, blood film, protein electrophoresis"+(y>=40?"":". Rare at this age"),"hypercalcaemia");D(s-6,"TB or sarcoidosis","Granulomas switch on vitamin D by themselves.","chest X-ray, sputum, lymph nodes","hypercalcaemia");if(!has("pth"))D(94,"Overactive parathyroid gland","The most frequent cause in a person who feels well.","PTH in the same sample as calcium","hyperparathyroidism")}
+ if(kHigh&&naLow){
+  if(y<1)add("Adrenal failure, or salt loss from a blocked or infected urinary tract",h.sex==="m"&&sick?9:8,"low sodium with high potassium in a baby: congenital adrenal hyperplasia, or tubules that ignore aldosterone","17-hydroxyprogesterone, cortisol and glucose before steroid if this delays nothing; urine culture and ultrasound","congenital-adrenal-hyperplasia");
+  else if(!chronic&&!twice)add("Adrenal failure",3,"low sodium with high potassium","Cortisol, blood pressure, glucose");
  }
- if(loCa){
-  if(nb)D(98,"Low calcium of the newborn","The parathyroid gland is still asleep.","ionised calcium, magnesium, phosphate, vitamin D of the mother","neonatal-hypocalcaemia");
-  else if(renal&&(h.high("ph")||on("ckd")))D(100,"Chronic kidney disease","The kidney no longer switches on vitamin D and holds phosphate back.","PTH, ultrasound of the kidneys","ckd-mineral-bone-disorder");
-  else if(has("pth")&&!h.high("pth"))D(100,"Underactive parathyroid gland","PTH should be high when calcium is low.","magnesium first, neck operation, phosphate","hypoparathyroidism");
-  else D(acid&&loK?68:86,"Too little vitamin D","Less calcium is taken up from the gut.","25-OH vitamin D, ALP, phosphate","vitamin-d-deficiency");
-  if(h.low("mg"))D(97,"Low magnesium","PTH is not released and does not work.","replace magnesium: calcium will not hold without it","magnesium-adult");
+ if(pr>=2&&(creHigh||aki||maybe))add(pre2,7,"a creatinine above the pregnancy range","Blood pressure, urine protein, platelets, ALT, smear","preeclampsia-preg");
+ if(urineSign&&!sick)add("Kidney disease with normal filtration",3,"the filter can leak before creatinine rises","Repeat the strip, urine protein to creatinine ratio, blood pressure, glucose","glomerular-adult");
+ const ureaUp=hi("urea");
+ if(ureaUp&&!bad&&isFinite(cre)){
+  add(pr?"Dehydration or bleeding in pregnancy":"Urea up with a normal creatinine: dry, gut bleeding, steroids or much protein",2,"the kidneys still filter, urea is returned or made faster","Pulse, pressure, stool colour, medicines; repeat both","");
  }
- if(renal){
-  const ch=kid?"aki-child":"aki-adult";
-  if(on("anu")||on("oed")===false&&!kid&&h.sex==="m"&&y>60)D(on("anu")?100:72,"Blocked outflow","Urine cannot leave, and pressure stops filtration.","bladder scan, ultrasound",kid?ch:"acute-urinary-retention");
-  if(!on("ckd")&&(kid?on("vom")||on("dia"):dry||on("vom")||on("dia")))D(98,"Too little water or blood reaching the kidney","Pressure is too low to filter, but the tissue is still whole.","signs of dryness, urine sodium low, better within 1 to 3 days of fluid",ch);
-  if(on("oed")&&!on("ckd"))D(91,"Heart, liver or glomerular disease","Back pressure, or an inflamed filter.","urine protein and blood, echo, liver tests","glomerular-adult");
-  if(on("ckd")&&!aki)D(99,"Chronic kidney disease","Nephrons are lost for good.","old results, urine protein, small kidneys in the scan",kid?"ckd-child":"ckd-adult");
-  if(on("ckd")&&aki)D(101,"New injury on top of chronic disease","A weak kidney falls with a small push.","drugs, dryness, infection, bladder","aki-adult");
-  if(!nb)D(aki?88:76,aki?"Injury of the tubules":"Kidney injury, new or old","Shock, sepsis, leptospirosis, a drug, contrast or venom.","urine strip and microscope, old creatinine, repeat in 24 hours",ch);
+ if(!isFinite(cre)&&ureaUp)next.push("Add creatinine: urea alone cannot show kidney function.");
+ const info={
+  [pre]:["low pressure in the filter; the tissue is still whole and recovers if refilled","Pulse, blood pressure, weight, urine strip; creatinine should fall within days of refilling",child?"aki-child":"aki-adult"],
+  [atn]:["tubular cells are damaged by long low flow, sepsis, poisons or pigment","Urine microscopy for granular casts, CK if muscle pain or dark urine, medicine list",child?"aki-child":"aki-adult"],
+  [post]:["back pressure stops filtration","Feel the bladder, catheter or bladder scan, ultrasound of kidneys and bladder","hydronephrosis-adult"],
+  [gn]:["an inflamed filter","Urine microscopy for red cell casts, blood pressure, C3, ASO","glomerular-adult"],
+  [ck]:["lost nephrons over months","Old results, ultrasound, urine protein, calcium, phosphate, haemoglobin",child?"ckd-child":"ckd-adult"],
+  ["Interstitial nephritis from a medicine"]:["immune cells in the kidney tissue","White cells in urine without bacteria; stop the suspect medicine","acute-interstitial-nephritis"],
+  ["Heart failure"]:["low forward flow and congested kidney veins","Neck veins, swelling, ECG, ultrasound of the heart","cardiorenal-syndrome"],
+  ["Leptospirosis, scrub typhus, malaria, dengue or sepsis"]:["low flow, germ and toxin injure the tubules","Malaria test, blood culture, leptospira and scrub typhus tests, platelets; do not wait to start treatment","leptospirosis"],
+  ["Newborn causes: sepsis, birth asphyxia, dehydration, medicines, abnormal urinary tract"]:["the young kidney tolerates little","Weight, glucose, sepsis screen, gentamicin history, ultrasound","aki-child"],
+  ["Haemolytic uraemic syndrome or another clotting disease of small vessels"]:["clots block the small vessels of the kidney and break red cells","Smear for fragments, platelets, reticulocytes, LDH, stool","ttp-hus"],
+  ["Muscle breakdown or tumour lysis"]:["broken cells release potassium and phosphate, and pigment or crystals block tubules","CK, uric acid, LDH, urine strip","rhabdomyolysis"],
+  ["Myeloma, vitamin D excess or another cause of high calcium"]:["high calcium narrows kidney vessels; myeloma protein blocks tubules","Repeat calcium with albumin, protein electrophoresis, PTH, vitamin D history",""]
+ };
+ const ORDER=Object.values(D).filter(x=>x.s>=0.4&&x.why.length+x.s>0.4).sort((a,b)=>b.s-a.s);
+ const dx=ORDER.slice(0,6).map(x=>{const i=info[x.n]||[];const why=(x.why.length?"Points here: "+x.why.join(", ")+". ":x.n===post?"Always to be excluded: it is quick to cure. ":"Possible in any acute injury. ")+(i[0]?"How: "+i[0]+".":"");const ch=x.ch!=null?x.ch:i[2];return [x.n,why,x.how||i[1]||"",ch||undefined]});
+
+ /* danger */
+ const K=has("k")?v("k"):NaN;
+ const dial=[];
+ if(isFinite(K)){
+  if(tone("k")==="d"&&kHigh){danger.push(["Potassium "+f(K)+": dangerously high.","ECG and monitor now. Calcium for ECG change, then move potassium into cells and then remove it: the adult and child steps are on the Potassium page. Repeat within hours. If the patient is well and the sample may be haemolysed, repeat at once but do not delay if the ECG is changed."])}
+  else if(tone("k")==="d"){danger.push(["Potassium "+f(K)+": dangerously low.","ECG and monitor. Replace with care by the Potassium page, check magnesium, and check that urine is passed."])}
+  else if(kHigh&&bad&&K>(neo?6.5:5.9999))danger.push(["Potassium "+f(K)+" with failing kidneys.","ECG now, stop potassium in food, fluids and medicines, repeat within hours."]);
+  if(kHigh&&tone("k")!=="d"&&!bad&&K>=6&&y>=2)danger.push(["Potassium "+f(K)+": raised.","ECG today and repeat from a fresh sample taken without a tight fist. Stop potassium and medicines that raise it, and check creatinine."]);
+  if(kHigh&&tone("k")==="b"&&!bad&&y<2)danger.push(["Potassium "+f(K)+": high for this age.","Repeat from a vein now and do an ECG. Stop potassium in feeds, drips and medicines, and check sodium, creatinine and urine output."]);
+  if(K>6.5&&!neo&&(sick||!isFinite(cre)))dial.push("potassium above 6.5 that does not come down with treatment");
+  else if(neo&&tone("k")==="d"&&kHigh&&(sick||!isFinite(cre)))dial.push("very high potassium that does not come down with treatment");
  }
- if(isFinite(cac)&&h.low("ca")&&!loCa)N("The low total calcium is explained by low albumin. Do not give calcium for it.");
+ if(tone("bic")==="d"){danger.push(["Bicarbonate "+f(v("bic"))+": severe acidosis.","Blood gas now. Look for ketones, lactate, poisons and kidney failure. A pH under 7.2 with low or normal carbon dioxide is a reason for dialysis in acute kidney injury."]);if(bad)dial.push("severe acidosis that does not respond to treatment of its cause (confirm the pH)")}
+ if(on("lungs")){danger.push(["Wet lungs.","Sit up, give oxygen, stop all fluids"+(bad||anuria?", and call a dialysis unit if urine does not flow":"")+"."]);if(bad||anuria)dial.push("fluid in the lungs that does not clear with treatment")}
+ if(on("urae")){danger.push(["Drowsiness, fits or a heart-sac rub.","Airway, glucose, ECG, potassium. With kidney failure this is uraemia and needs dialysis whatever the creatinine."]);if(bad||anuria||(!isFinite(cre)&&ureaUp))dial.push("uraemic brain or heart signs")}
+ if(on("tox")){danger.push(["Dialysable poison.","Call the referral hospital now about an antidote and dialysis. Do not wait for kidney failure."]);dial.push("methanol, ethylene glycol or lithium taken: decide with the referral unit")}
+ if(anuria){danger.push(["No urine.","Feel the bladder and pass a catheter or scan it now. If the bladder is empty, check volume, potassium and lungs and arrange referral."]);dial.push("no urine for "+f(uoh)+" hours that does not return with volume correction or a catheter")}
+ else if(adult&&isFinite(uo)&&uoh>=12&&uo*12/uoh<200)dial.push("urine under 200 mL in 12 hours that does not improve after volume and blockage are corrected");
+ if(adult&&!pr&&has("urea")&&v("urea")>180&&bad)dial.push("urea above 180 mg/dL (KDIGO advises judging the whole patient and the trend, not one number)");
+ if(stage===3)danger.push(["Acute kidney injury stage 3.","Potassium and ECG, urine chart, lungs, bladder. Speak to a dialysis unit today."]);
+ else if(stage===2)danger.push(["Acute kidney injury stage 2.","Admit. Potassium and creatinine at least daily, urine chart, correct the cause, stop NSAIDs and gentamicin."]);
+ else if(twice&&!chronic&&!pr&&!falling)danger.push(["Creatinine at least twice the upper limit.","Treat as acute until an old result proves otherwise: potassium and ECG today, urine volume, bladder, ultrasound."]);
+ if(neo&&isFinite(cre)&&cre>=2.5&&stage<3)danger.push(["Newborn creatinine "+f(cre)+" mg/dL.","This is the stage 3 level of a newborn. Potassium and ECG now, catheter and ultrasound, call the referral hospital."]);
+ if(pr&&isFinite(cre)&&cre>0.87)danger.push(["Creatinine "+f(cre)+" in pregnancy.","This is high for pregnancy. Blood pressure, urine protein, platelets and ALT now; admit and involve obstetric and medical teams."]);
+ if(on("prost")&&(aki||maybe||twice||kHigh))danger.push(["Possible blocked outflow.","Catheter now if the bladder is full. Then count urine each hour and check sodium and potassium: large losses can follow."+(on("fever")?" With fever give antibiotics after a culture: a blocked infected kidney needs urgent drainage.":"")]);
+ if(on("fever")&&(aki||twice)&&!on("prost"))danger.push(["Fever with kidney injury.","Test for malaria, take a blood culture and start treatment for the likely infection without waiting for serology. Exclude an infected blocked kidney by ultrasound."]);
+ if(sick&&anaemia&&lowPlt)danger.push(["Low platelets and haemoglobin with kidney injury.","Smear today. No platelet transfusion unless bleeding or a procedure needs it. Refer to a unit with dialysis"+(pr?" and obstetric care.":".")]);
+ [["na","Sodium","Correct by the sodium page and limit how fast it changes."],["hb","Haemoglobin","Look for bleeding and haemolysis, group and save."],["plt","Platelets","Smear today and look for bleeding."],["ca","Calcium","ECG and repeat with albumin."],["phos","Phosphate","Act by the phosphate page."]].forEach(a=>{if(has(a[0])&&tone(a[0])==="d"){const b=h.band(a[0]);danger.push([a[1]+" "+f(v(a[0]))+": "+b[1].toLowerCase()+".",a[2]])}});
+ if(tone("urea")==="d"&&(v("urea")>120||pr))danger.push(["Urea "+f(v("urea"))+": very high.","Creatinine, potassium, bicarbonate and urine volume today. Look for drowsiness, a heart-sac rub, bleeding and dehydration."]);
+ if(dial.length){const t=dial.join("; ");danger.push(["Reasons for dialysis today.",t.charAt(0).toUpperCase()+t.slice(1)+". Treat at once what can be treated, and call the dialysis unit now."]);work.push(["Dialysis today",dial.length+(dial.length>1?" reasons":" reason"),t+"."])}
+ else if(sick)work.push(["Dialysis today","No reason in what was typed","This does not exclude it. Check potassium, acid, lungs, urine volume and mental state again, and follow the trend."]);
 
  /* next steps */
- if(nb&&h.days<3&&has("cr"))N("In the first days creatinine still shows the kidney of the mother. Judge urine volume and repeat.");
- if(has("na","bic")&&!has("cl"))N("Add chloride: without it there is no anion gap.");
- if(acid&&hiG&&!has("lac"))N("Lactate, glucose and ketones now.");
- if(trueLow&&(!has("uosm")||!has("una")))N("Urine osmolality and urine sodium, taken before fluids or diuretics.");
- if(trueLow&&!has("glu"))N("Glucose: high sugar lowers sodium.");
- if(loK&&!has("mg"))N("Magnesium.");
- if(v("uk")>15&&loK)N("Urine potassium is over 15: the kidney is losing it."+(acid&&nGap?" With acidosis this points to the tubules, not to the gut.":""));else if(has("uk")&&loK)N("Urine potassium is 15 or less: the kidney saves it. Look at the gut, food and shift into cells.");
- if(v("ucl")>20&&alk)N("Urine chloride is over 20: saline will not correct this. Think of a diuretic taken now, aldosterone, or low potassium.");else if(has("ucl")&&alk)N("Urine chloride is 20 or less: saline with potassium corrects this.");
- if(hiCa&&!has("pth"))N("PTH decides the direction in high calcium.");
- if(renal&&!has("base"))N("Find an old creatinine. New or old is the first question.");
- if(renal)N("Urine strip and microscope, ultrasound, and check the dose of every drug. Stop NSAIDs.");
- if(renal&&on("met")&&!v("lac"))N("Metformin: stop it until the kidney has recovered.");
- if((bad("k")||HC<=10||st===3)&&renal)N("Dialysis is decided by potassium, acid, water in the lungs, drowsiness or a rub over the heart, not by creatinine alone.");
- if(p&&renal)N("In pregnancy creatinine is naturally lower. Blood pressure, urine protein, platelets and liver tests today.");
- C.sort((a,b)=>b[0]-a[0]);o.dx=C.slice(0,6).map(x=>x.slice(1));
- const any=renal||hiK||loK||trueLow||hiNa||acid||alk||hiG||hiCa||loCa||h.high("ur")||h.low("mg")||h.high("mg")||h.low("ph")||h.high("ph")||h.high("lac")||nac<135||has("na")&&NA<135||has("glu")&&v("glu")>=200;
- const names=[aki?"kidney injury":crH&&"high creatinine",hiK?"high potassium":loK&&"low potassium",hiNa?"high sodium":trueLow?"low sodium":has("na")&&NA<135&&"sodium lowered by sugar",acid?(hiG?"acidosis with a high gap":nGap?"acidosis with a normal gap":"low bicarbonate"):hiG?"high anion gap":alk&&"high bicarbonate",hiCa?"high calcium":loCa&&"low calcium"].filter(Boolean),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
- o.sum=o.danger.length?["d",names.length?cap(names.join(", ")):"Dangerous result","Do the steps under Act now before you search for the cause."]:any?["b",names.length?cap(names.join(", ")):"Abnormal salts","No value is at an emergency level, but each needs a reason."]:o.odd.length?["w","The numbers do not agree","Check the sample before you interpret it."]:["n","No clear fault in the values entered","A creatinine inside the range can still be a rise for this person. Compare with an old result."];
- return o},
-how:[["Look for what kills today","Potassium, then sodium with a sick brain, then acid, then calcium. Creatinine comes after them."],["Correct before you believe","Sodium for sugar, calcium and the anion gap for albumin. Then ask if the sample was haemolysed."],["Split acidosis by the anion gap","High: an acid was added. Normal: bicarbonate was lost, or the tubules fail."],["Ask if the kidney failure is new","The earlier creatinine decides. A ratio of 1.5 within 7 days is injury."],["Let the salts name the disease","Low sodium with high potassium is the adrenal gland. Low potassium with acidosis is the gut or the tubules. High calcium with a switched-off PTH is not the parathyroid gland."]],
-limit:"This reads numbers, not the patient. It cannot see the ECG, the fluid state or the drug doses, and it does not read a blood gas: use the section on blood gases for that. The gap uses sodium without potassium.",
-rel:["lab-rft","lab-creat","lab-urea","lab-k","lab-na","lab-cl","lab-ca","lab-mg","lab-phos","lab-osm","lab-pth","lab-lactate"],
-ch:[["renal-function-tests","Kidney function tests"],["potassium-adult","Potassium disorders"],["hyponatraemia-adult","Low sodium in adults"],["metabolic-acidosis","Metabolic acidosis"],["hypercalcaemia","High calcium"]],
-cs:[
- {age:[79,"y"],s:"f",val:{cr:8.6,base:2.1,ur:250.5,na:137,k:9.3,cl:100,bic:9,ca:9.6,ph:8.2,mg:2.6,ck:24779,ras:true,ckd:true},story:"United States. One hour of chest pressure, and little urine for two days. Known chronic kidney disease and diabetes. She takes losartan, and her atorvastatin was raised from 10 to 40 mg two months ago. The ECG shows a new left bundle branch block.",dx:"Severe high potassium from rhabdomyolysis, probably caused by the statin, on top of chronic kidney disease",how:"Calcium, salbutamol, insulin with glucose and a potassium binder were not enough. After urgent dialysis potassium was 5.0. The bundle branch block was gone after the second session. She had dialysis until the kidney recovered, and went home.",lesson:"The new bundle branch block looked like a heart attack, and troponin was high. Potassium explained the ECG. The CK explained the potassium.",ask:"What must happen in the next minutes?",o:["Calcium by vein, then insulin with glucose, and call for dialysis","Treat as a heart attack and repeat potassium in the morning","Bicarbonate alone, because the acidosis explains the potassium","Stop the statin and losartan, and give fluids on the ward"],w:"Potassium of 9.3 with a wide QRS can stop the heart at any moment, and calcium protects it within minutes. Stopping the drugs is right but works over days. Bicarbonate alone lowers potassium too little.",src:["Chandok T, Lee S, Ali N, et al. Dynamic changes of EKG by severe hyperkalemia: transient left bundle branch block. Cureus 2023","https://doi.org/10.7759/cureus.36124"],expect:{first:"Rhabdomyolysis",danger:"Potassium 9.3",sum:"high potassium"}},
- {age:[66,"y"],s:"m",val:{cr:1.59,base:.92,ur:57.8,na:138,k:4.7,cl:103,bic:16.2,ca:8.6,alb:3.6,ph:3.7,mg:2,glu:98,lac:7.4,ket:"neg",met:true},story:"Japan. He fainted after a hot bath and 700 mL of beer. Blood pressure 68/43, but he is awake and can talk. He takes metformin 1,500 mg a day and empagliflozin.",dx:"Lactic acidosis with metformin, started by alcohol and lack of water",how:"Fluids were not enough, and he needed noradrenaline for about 12 hours. After 22 hours lactate was 1.1 and bicarbonate 22.8. Creatinine was 0.79 on day 3. Metformin was stopped for good.",lesson:"Sodium, potassium and chloride were all normal. Only the subtraction shows the hidden acid: 138 − 103 − 16.2 = 18.8, and 19.8 after the correction for albumin.",ask:"Which acid fills the gap?",o:["Lactate, held up by metformin, alcohol and a dry kidney","Ketones, because he takes empagliflozin","Uraemic acids from chronic kidney failure","No acid: the gap is normal for his age"],w:"Ketones were looked for and were negative, although empagliflozin made that a good question. Creatinine of 1.59 is too low to hold back much acid. A lactate of 7.4 is enough to explain it.",src:["Miyata Y, Fukaguchi K, Koyama H, Nakamura M. Metformin-associated lactic acidosis induced by even modest amounts of alcohol: a case report. Cureus 2025","https://doi.org/10.7759/cureus.95194"],expect:{first:"Lactic acidosis with metformin",danger:"Lactate 7.4",work:"19.8"}},
- {age:[50,"y"],s:"f",val:{cr:1,ur:29,na:148,k:1.6,cl:130,bic:7.1,ca:8.36,mg:2.5,glu:130,pth:145,uk:34.6,weak:true},story:"Nepal. Weak legs for two days, now also the arms. For three years she was treated for periodic paralysis, and potassium always helped. Her eyes feel sandy and her mouth is dry. No vomiting, diarrhoea or diuretic.",dx:"Renal tubular acidosis from Sjögren syndrome",how:"Potassium by a central line brought the power back within 12 hours. The Schirmer test and the Ro and La antibodies showed Sjögren syndrome. She was given prednisolone.",lesson:"Periodic paralysis has a normal bicarbonate between and during attacks. Nobody had put chloride and bicarbonate beside the potassium. The authors called it the distal type, although the urine pH of 5.0 was lower than that type usually gives.",ask:"Why is this not simple periodic paralysis?",o:["Bicarbonate is very low with a normal gap, and urine still loses potassium","Potassium of 1.6 is too low for periodic paralysis","The magnesium is high, which excludes it","Periodic paralysis does not occur in women"],w:"In periodic paralysis potassium only moves into the cells, so bicarbonate stays normal and the kidney saves potassium. Here the gap is 148 − 130 − 7.1 = 10.9, not raised, and the urine still holds 34.6 mmol/L of potassium.",src:["Sedhain A, Acharya K, Sharma A, et al. Renal tubular acidosis and hypokalemic paralysis as a first presentation of primary Sjögren's syndrome. Case Rep Nephrol 2018","https://doi.org/10.1155/2018/9847826"],expect:{first:"Renal tubular acidosis",danger:"Potassium 1.6",work:"10.9"}},
- {age:[67,"y"],s:"m",val:{cr:.6,ur:19,na:106,k:4.2,cl:76,bic:19,ca:8.8,ph:3,mg:1.4,glu:85,posm:230,uosm:538,una:191,vom:true,dark:true},story:"India. One day of vomiting and tiredness, then he fainted. His skin has become darker for 4 to 5 years, also in the creases of the palms and on the tongue. He takes only metformin. He was given strong saline and less water, and sodium fell to 101.",dx:"Addison disease",how:"Morning cortisol was 1.15 µg/dL with an ACTH of 752 pg/mL. With enough hydrocortisone and careful saline sodium reached 127 on day 8 and 139 after discharge. The slightly high TSH became normal without thyroid tablets.",lesson:"Potassium was normal. It is raised in only about a third of these patients, so a normal value does not exclude Addison disease. The skin gave the answer.",ask:"The urine is full of sodium and concentrated. Is this SIADH?",o:["Not before cortisol is known: his skin points to the adrenal gland","Yes: restrict water to one litre a day","No: it is water overload, because the osmolality is low","Yes: potassium is normal, so the adrenal gland is healthy"],w:"SIADH and adrenal failure give the same urine. Water restriction had already failed here. In water overload the urine would be thin, under 100 mOsm/kg.",src:["Anandan S, Rajendran S, Joy J, et al. Addison's disease mimicking cerebral salt wasting syndrome: a case of severe hyponatremia. Cureus 2026","https://doi.org/10.7759/cureus.117262"],expect:{first:"Adrenal failure",danger:"Sodium 106"}},
- {age:[25,"y"],s:"m",val:{cr:2.138,ur:68.5,na:148.8,k:4.06,ca:14.11,alb:4.78,pth:7.4},story:"China. One week without appetite and two days of vomiting. He takes no medicine. Chest and belly scans, protein studies and tumour markers show nothing.",dx:"Vitamin D poisoning by dust at work",how:"His 25-OH vitamin D was over 150 ng/mL. He had packed vitamin D3 powder in a factory for 2 to 3 months. Saline, furosemide and calcitonin brought calcium and creatinine back to normal.",lesson:"A low PTH clears the parathyroid gland. After that the history is the test: ask about injections, drops, and work.",ask:"PTH is 7.4. Which test comes next?",o:["25-OH vitamin D, with questions about drops, injections and work","A scan of the parathyroid glands","Urine calcium to look for a harmless family type","Bone marrow, and nothing else until it is back"],w:"With a gland that makes too much, or with the family type, PTH is normal or high. Here it is switched off, so something else pushes calcium up: vitamin D, cancer, or TB and sarcoidosis. Marrow disease is rare at 25.",src:["Zhu S, Chen L, Ying J, et al. Hypercalcemia and acute kidney injury caused by occupational inhalation of vitamin D3: a case report. Front Med 2026","https://doi.org/10.3389/fmed.2026.1932292"],expect:{first:"Too much vitamin D",danger:"Calcium 13.4",sum:"high calcium"}},
- {age:[21,"m"],s:"f",val:{cr:.68,ur:111.3,na:197,k:3.1,bic:26,ca:8,glu:245,brain:true,vom:true},story:"United States. Her mother found her limp in the morning. She has vomited after most feeds since birth and weighs far too little. Chloride was printed only as over 140.",dx:"Extreme high sodium from years of vomiting and too little water",how:"After fluid for shock, sodium was lowered by about 0.5 mmol/L per hour with sugar and salt drips, and was 180 after a day. The scan showed strokes deep in the brain. She went home after three weeks, still weak.",lesson:"Creatinine of 0.68 looks small, but it is clearly high for a child of 21 months. Potassium and phosphate fell again when feeding began: refeeding syndrome.",ask:"She is out of shock. How fast may sodium fall?",o:["About 0.5 mmol/L per hour, checked every few hours","To 145 within 6 hours, because 197 is deadly","As fast as she can drink plain water","It should be left alone until the scan is done"],w:"Her brain has had a long time to adapt. If water returns quickly it swells. Waiting is wrong as well, because she is still losing water.",src:["Tellerday JA, Calleo V. Massive chronic hypernatremia associated with failure to thrive in a pediatric patient. Cureus 2023","https://doi.org/10.7759/cureus.42179"],expect:{first:"Water lost",danger:"Sodium 197"}}
+ if(sick){
+  if(!has("k"))next.push("Potassium now: it is the value that can kill first.");
+  if(!on("dip"))next.push("Urine strip and microscopy if not yet done.");
+  if(!isFinite(prev))next.push("Look for an old creatinine: it separates new from old.");
+  if(!aki&&!uText)next.push("Count the urine each hour.");
+  next.push("Repeat creatinine and potassium in 12 to 24 hours.");
+  next.push("Stop NSAIDs and gentamicin, and set every medicine dose for the kidneys.");
+  if(on("vom")&&!on("lungs"))next.push("If dry, replace fluid by the plan for age and reassess pulse, lungs and urine after each step. Fluid helps only the dry patient.");
+  if(on("diur"))next.push("Hold the diuretic if the patient is dry.");
+  if(!on("small"))next.push("Ultrasound of kidneys and bladder.");
+ }
+ if(bad&&has("bic")&&v("bic")<15&&tone("bic")!=="d")next.push("Blood gas: in acute kidney injury a pH under 7.2 with low or normal carbon dioxide is a reason for dialysis.");
+ if(chronic&&twice)next.push("Refer to a kidney unit now to plan further care, including dialysis.");
+ if(child&&bad&&has("urea")&&v("urea")>180)next.push("Urea is very high for a child: discuss dialysis with a children's kidney unit, judging the whole patient.");
+ if(neo&&isFinite(cre)&&days<3)next.push("In the first days the creatinine is largely the mother's. Repeat and watch that it falls.");
+ if(y<1&&pos("urea")&&lo("urea"))next.push("Low urea in a sleepy or vomiting baby: measure ammonia.");
+
+ /* headline */
+ let sum;
+ const acuteName=stage?"Acute kidney injury, stage "+stage:"";
+ if(aki&&onTop)sum=[stage>1?"d":"b","Acute on chronic kidney injury, stage "+stage,"Function has fallen on top of older disease. Treat it as new until a recent value shows otherwise, and find what changed."];
+ else if(aki&&!uStage&&acute&&!(d<=7))sum=[stage>1?"d":"b","Possible acute kidney injury, stage "+stage,"Creatinine is much higher than before, but the time of the rise is not known. Treat it as new until a recent value shows otherwise."];
+ else if(aki)sum=[stage>1?"d":"b",acuteName,"A new fall in kidney function. Treat the danger first, then find whether the fault is before, in or after the kidney."];
+ else if(onTop)sum=["b","Acute on chronic kidney injury","A new rise on top of older disease. Find what changed."];
+ else if(chronic)sum=[isFinite(egfr)&&egfr<15?"d":"b","Chronic kidney disease likely","The fault looks long-standing. A new injury on top is still possible: compare with a recent value."];
+ else if(falling&&prevHigh)sum=["w","Creatinine is falling",(creHigh?"Still above the range. ":"")+"Likely recovery. Watch urine volume, sodium and potassium."];
+ else if(maybe)sum=["b","Possible acute kidney injury","Creatinine has risen: the time between the two values decides."];
+ else if(creHigh)sum=[twice?"d":"b",pr?"Creatinine high for pregnancy":"Raised creatinine for this person",isFinite(prev)?"Not acute by the two values given, and not yet shown to be chronic.":"Without an old value it cannot be called new or old: treat it as new until shown otherwise."];
+ else if(ureaUp&&isFinite(cre))sum=["w","Urea raised, creatinine within range","Filtration is largely kept. Look for dryness, gut bleeding and steroids."];
+ else if(danger.length)sum=["d","A result needs action now","See below."];
+ else if(o2())sum=["w",isFinite(cre)?"No kidney injury shown, some values are outside their range":"Some values are outside their range",isFinite(cre)?"Read each value below.":"Kidney function cannot be judged without creatinine."];
+ else sum=["n",isFinite(cre)?"No clearly abnormal value":"Nothing abnormal in these values",isFinite(cre)?"A normal creatinine does not exclude early injury or protein loss: urine volume and the strip complete the check.":"Add creatinine to judge the kidneys."];
+ function o2(){return urineSign||["urea","k","na","bic","phos","ca","hb","plt","cre"].some(k=>has(k)&&(tone(k)==="b"||tone(k)==="d"||(h.r(k)&&(h.low(k)&&k!=="urea"&&k!=="cre"||h.high(k)))))}
+ if(danger.length&&sum[0]==="n")sum=["d","A result or sign needs action now","See below."];
+ else if(danger.length&&sum[0]!=="d")sum=["d",sum[1],sum[2]];
+ if(neo&&sick)next.push("Feel the bladder, weigh the baby and ask about the urine stream.");
+ if(sum[0]==="d"&&!aki&&danger.length&&sum[2]!=="See below.")sum=[sum[0],sum[1],"Act on the warnings first. "+sum[2]];
+ return {sum,danger,dx,work,next,odd};
+},
+how:[
+ ["Danger first","Potassium, acid, water, urine volume and uraemic signs decide what happens in the next hour and whether dialysis is needed."],
+ ["New or old","Creatinine against the age range, then against an earlier value and the days between. A rise of 0.3 mg/dL in 48 hours or 1.5 times in 7 days is acute."],
+ ["Stage it","By the creatinine ratio and by urine volume; the worse of the two counts."],
+ ["Where is the fault","Before the kidney, in it or after it: history, urine strip, urea to creatinine ratio, sodium excretion and ultrasound."],
+ ["Formulas only where they hold","eGFR needs a steady creatinine and the right age. It is not calculated in acute injury or pregnancy."]
 ],
-src:[["The normal ranges, bands and their sources are on the lab test pages linked above",""],
-["NIDDK. GFR equations for adults: CKD-EPI 2021","https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults"],
-["Rudkin SE, et al. Delta anion gap to delta bicarbonate ratio in early lactic acidosis. Kidney360 2021 (summary)","https://doi.org/10.34067/kid.0000842019"],
-["The limits of the delta ratio and the order of the causes follow general medical teaching and the chapters of this guide",""]]}),
+rel:["lab-rft","lab-creat","lab-urea","lab-k","lab-phos","lab-osm"],
+ch:[["aki-adult","Acute kidney injury in adults"],["aki-child","Acute kidney injury in children"],["ckd-adult","Chronic kidney disease in adults"],["potassium-adult","Potassium disorders"],["dialysis-adult","Dialysis"]],
+limit:"This reads numbers and a few ticks. It cannot examine the lungs, the bladder or the volume state, and it does not see the drug chart.",
+cs:[
+ {age:[56,"y"],s:"f",p:0,val:{cre:7.83,k:3.6,na:123,hb:8.3,plt:78,uo:0,uoh:24,fever:true},
+  story:"A woman from the western Terai of Nepal had five days of fever with rigors, backache and joint pains, with yellow eyes and dark urine. Urine fell and then stopped.",
+  dx:"Severe leptospirosis with anuric acute kidney injury",how:"The first IgM test was negative; a repeat ten days into the illness was positive. She needed haemodialysis, stayed without urine for about a month, and creatinine was normal again by the fourth month.",
+  lesson:"A very high creatinine with a potassium that is not raised is a clue to leptospirosis. An early negative antibody test does not exclude it, and anuria does not either.",
+  ask:"What needs doing first for the kidneys, from these values?",
+  o:["Check the bladder, then arrange dialysis referral for anuria","Give repeated large saline boluses until urine starts to flow","Wait for a positive antibody test before acting on the kidneys","Treat as chronic kidney disease and review in three months"],
+  w:"No urine is stage 3 and a reason for dialysis if volume and a catheter do not restore it. Large boluses without urine fill the lungs. Serology can be negative in the first week. Nothing shows old disease: there is fever and a sudden stop of urine.",
+  src:["Khanal S and others. Anuria, an atypical presentation of leptospirosis: a case report. J Nepal Med Assoc 2022","https://doi.org/10.31729/jnma.6240"],conv:"Units converted: creatinine 692 µmol/L = 7.83 mg/dL. Anuria as reported, typed as 0 mL over 24 hours",
+  expect:{first:"Leptospirosis",danger:"No urine",sum:"stage 3"}},
+ {age:[12,"y"],s:"f",p:0,val:{cre:5.9,urea:195,k:4.2,na:138,bic:15.08,hb:8.5,plt:55,ht:151,wt:36,vom:true,dip:true},
+  story:"A girl in Nepal had six days of belly pain and loose stools, with blood from the second day. She was listless, puffy around the eyes and had oedema to the knees.",
+  dx:"Haemolytic uraemic syndrome with acute kidney injury",how:"The smear showed fragmented red cells and LDH was very high. C3 was low, so a complement cause was also considered. She had six haemodialysis sessions and transfusions, and left after 17 days with creatinine 1 mg/dL.",
+  lesson:"Diarrhoea does not make every kidney injury a dry one. Low platelets and low haemoglobin change the diagnosis and the fluid plan.",
+  ask:"Which explanation fits the whole report best?",
+  o:["Small-vessel clotting disease, such as haemolytic uraemic syndrome","Simple dehydration from diarrhoea that will clear with fluids alone","Chronic kidney disease with the anaemia that goes with it","Blocked outflow of both kidneys needing a catheter"],
+  w:"Dehydration does not lower platelets to 55 or give blood and protein with oedema. Chronic disease does not explain the low platelets. Nothing points to a block. Anaemia, low platelets and kidney failure after bloody diarrhoea belong together.",
+  src:["Gaire S and others. Hemolytic uremic syndrome: a case report. J Nepal Med Assoc 2023","https://doi.org/10.31729/jnma.8151"],conv:"The paper prints potassium and sodium in mg/dL; the figures can only be mmol/L",
+  expect:{first:"Haemolytic uraemic",danger:"platelets",not:"Chronic"}},
+ {age:[17,"y"],s:"m",p:0,val:{cre:10.6,urea:194,k:3.5,na:133,bic:12,phos:8.9,ca:5.8,hb:5.2,plt:165,dip:true,small:true,fever:true,lungs:true,urae:true},
+  story:"A young man in Delhi had two weeks of fever and breathlessness, then a few days of little urine and two fits. Both lung bases crackled and blood pressure was high.",
+  dx:"Kidney failure from long-standing disease: primary hyperoxaluria type 2",how:"Ultrasound showed small bright kidneys with stones. Urine and plasma oxalate were high and a gene test confirmed it. He was dialysed for severe acidosis and fluid overload. He died during a later admission.",
+  lesson:"A short history does not mean new disease. Small kidneys, very low haemoglobin, high phosphate and low calcium point to months or years.",
+  ask:"Which blood results, taken together, best suggest that this kidney failure is not new?",
+  o:["Very low haemoglobin with high phosphate and low calcium","High urea together with a very high creatinine value","Low bicarbonate, which shows that acid has built up","A normal potassium with a slightly low sodium"],
+  w:"Urea and creatinine can climb this high within days, and acidosis comes early in acute injury too. Potassium and sodium say nothing about time. A haemoglobin of 5.2 with high phosphate and low calcium suggests months, although each alone can occur in acute illness; small kidneys then settle it.",
+  src:["Garg M and others. Primary hyperoxaluria type 2 masquerading as chronic kidney disease of unknown origin. Cureus 2025","https://doi.org/10.7759/cureus.90466"],
+  expect:{first:"Chronic",danger:"Haemoglobin 5.2",work:"neither formula"}},
+ {age:[8,"y"],s:"f",p:0,val:{cre:1.2,urea:85.65,k:4.3,na:138,hb:14,plt:332,vom:true},
+  story:"An 8-year-old girl in Ethiopia became very ill six hours after a bean dish, with repeated vomiting and watery stools. She arrived unresponsive with very low blood pressure.",
+  dx:"Fluid loss from red kidney bean poisoning, kidney injury before the kidney",how:"Urine showed no blood, protein or casts. With saline boluses urine returned within 12 hours and creatinine was 0.5 mg/dL after 24 hours.",
+  lesson:"Creatinine 1.2 looks mild beside adult limits and is more than one and a half times the upper limit at 8 years.",
+  ask:"How should the creatinine of 1.2 mg/dL be read?",
+  o:["High for her age, most likely from fluid loss: refill and repeat","Within normal limits, so the kidneys need no further check","Proof of chronic kidney disease that was silent until now","A reason to start dialysis before any fluid is given"],
+  w:"The upper limit at 8 years is 0.75 mg/dL. Nothing suggests old disease: haemoglobin is normal and the story is hours long. Potassium is normal and fluid comes first in a shocked child.",
+  src:["Haile AM and others. Severe red kidney beans toxicity in an 8-year-old girl. Int J Emerg Med 2026","https://doi.org/10.1186/s12245-026-01141-0"],conv:"Units converted: BUN 40 mg/dL = urea 85.65 mg/dL",
+  expect:{first:"Before the kidney",sum:"Raised creatinine"}},
+ {age:[67,"y"],s:"m",p:0,val:{cre:8.27,urea:344.7,k:9.8,na:137,hb:8.7,plt:445,prost:true},
+  story:"A 67-year-old man in England came after a fall with worsening weakness of the legs and increasing trouble passing urine. The prostate was large.",
+  dx:"Blocked outflow from a bladder that could not empty because of multiple sclerosis, with dangerous potassium",how:"Imaging showed both kidneys dilated and a thick, ridged bladder. A catheter relieved it and potassium was treated. MRI and spinal fluid showed multiple sclerosis; a long-term catheter was kept.",
+  lesson:"A large prostate is the usual cause, not the only one. Whatever the cause, potassium and the full bladder come first.",
+  ask:"What should happen first?",
+  o:["Treat the potassium with ECG monitoring and relieve the bladder","Order MRI of the spine to explain the weak legs before treatment","Start a prostate medicine and repeat creatinine next week","Give a large fluid load to wash out the potassium"],
+  w:"Potassium 9.8 can stop the heart at any moment and the block is quickly relieved. Imaging the spine can follow. A prostate tablet acts far too slowly. Fluid into a blocked system does not clear potassium and can fill the lungs.",
+  src:["Jamil A and others. Progressive multiple sclerosis presenting with obstructive uropathy and acute kidney injury. Cureus 2025","https://doi.org/10.7759/cureus.89643"],conv:"Units converted: creatinine 731 µmol/L = 8.27 mg/dL (the text of the paper also gives 721), urea 57.4 mmol/L = 344.7 mg/dL, haemoglobin 87 g/L = 8.7 g/dL",
+  expect:{first:"blocked outflow",danger:"Potassium 9.8.*Reasons for dialysis"}},
+ {age:[4,"m"],s:"m",p:0,val:{cre:1.44,urea:230,k:8.4,na:123,bic:9,hb:9.6,plt:1032,vom:true},
+  story:"A 4-month-old boy in Bulgaria was admitted with a week of repeated vomiting and poor feeding. He was very thin and dry, weighing 2.8 kg.",
+  dx:"Salt loss with tubules that ignore aldosterone, from posterior urethral valves and urine infection",how:"Urine grew E. coli, imaging showed urethral valves with wide ureters, renin was very high and aldosterone high. Adrenal hyperplasia had been excluded. Fluids and antibiotics, later with salt and bicarbonate, normalised the salts within 5 days, and staged surgery was begun.",
+  lesson:"Low sodium, high potassium and acidosis in a baby boy is not always the adrenal gland: culture the urine and scan the urinary tract.",
+  ask:"Besides treating the potassium, what must be looked for at once?",
+  o:["Adrenal failure, and an infected or blocked urinary tract","A feeding error alone, as vomiting can explain every value","Long-standing anaemia as the cause of the high potassium","A haemolysed sample, holding treatment until it is repeated"],
+  w:"Vomiting alone does not usually give a high potassium with a low sodium. Anaemia does not raise potassium. A sample can be haemolysed, but with this whole picture treatment must not wait.",
+  src:["Elkina S and others. Secondary pseudohypoaldosteronism in early infancy: a case report. Pediatric Reports 2026","https://doi.org/10.3390/pediatric18020049"],conv:"Units converted: urea 38.3 mmol/L = 230 mg/dL, creatinine 127 µmol/L = 1.44 mg/dL, haemoglobin 96 g/L = 9.6 g/dL",
+  expect:{first:"Adrenal failure",danger:"Potassium 8.4"}}
+],
+src:[
+ ["KDIGO. Clinical practice guideline for acute kidney injury 2012","https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf"],
+ ["KDIGO. Clinical practice guideline for the evaluation and management of CKD 2024","https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"],
+ ["NIDDK. GFR equations for adults: CKD-EPI 2021","https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults"],
+ ["Schwartz GJ and others. New equations to estimate GFR in children with CKD. J Am Soc Nephrol 2009","https://doi.org/10.1681/asn.2008030287"],
+ ["Estimating the glomerular filtration rate in pregnancy: Nanra and CKD-EPI equations. Obstet Med 2021","https://doi.org/10.1177/1753495x20904177"],
+ ["Coleman C and others. Neonatal acute kidney injury. Front Pediatr 2022","https://doi.org/10.3389/fped.2022.842544"],
+ ["Acute kidney injury: diagnosis and management. Am Fam Physician 2019","https://www.aafp.org/pubs/afp/issues/2019/1201/p687.html"],
+ ["Acute kidney injury: a guide to diagnosis and management. Am Fam Physician 2012","https://www.aafp.org/pubs/afp/issues/2012/1001/p631.html"],
+ ["Gotfried J and others. Finding the cause of acute kidney injury: which index of fractional excretion is better? Cleve Clin J Med 2012","https://doi.org/10.3949/ccjm.79a.11030"],
+ ["Neonatal acute kidney injury: an Australian and New Zealand perspective. J Paediatr Child Health 2026","https://doi.org/10.1111/jpc.70464"],
+ ["Wiles K and others. Serum creatinine in pregnancy: a systematic review. Kidney Int Rep 2019","https://doi.org/10.1016/j.ekir.2018.10.015"],
+ ["New criterion to evaluate acute on chronic kidney injury. Am J Nephrol 2020","https://doi.org/10.1159/000506664"],
+ ["MSD Manual Professional. Care of the healthy term newborn","https://www.msdmanuals.com/professional/pediatrics/care-of-newborns-and-infants/care-of-the-healthy-term-newborn"],
+ ["MSD Manual Professional. Acute kidney injury","https://www.msdmanuals.com/professional/genitourinary-disorders/acute-kidney-injury/acute-kidney-injury-aki"]
+]
+}),
 ({id:"read-sodium",t:"Sodium and water: read the whole report",see:"Is the sodium real, why is it low or high, how fast may it change, and is an acid or a poison hiding?",
 also:["sodium calculator","hyponatraemia calculator","hypernatraemia","corrected sodium","osmolality calculator","osmolal gap","anion gap","water deficit","3% saline"],
 age:[35,"y"],
@@ -962,6 +1126,356 @@ cs:[
 ],
 limit:"This reads numbers and ticks, not the patient. It cannot judge the fluid state for you, and it does not correct the anion gap for albumin. Corrected sodium and water deficit are estimates: go by repeated measurements.",
 src:[["Normal ranges, limits and treatment: see the lab test pages linked above",""],["Spasovski G et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia. Eur J Endocrinol 2014","https://doi.org/10.1530/eje-13-1020"],["Society for Endocrinology. Emergency management of severe symptomatic hyponatraemia in adult patients. Endocr Connect 2016","https://doi.org/10.1530/EC-16-0058"],["Royal Children's Hospital Melbourne. Hyponatraemia","https://www.rch.org.au/clinicalguide/guideline_index/Hyponatraemia/"],["Royal Children's Hospital Melbourne. Hypernatraemia","https://www.rch.org.au/clinicalguide/guideline_index/Hypernatraemia/"],["Perth Children's Hospital. Sodium chloride 3% and 23.4% monograph","https://www.pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/HypertonicSaline.pdf"],["MSD Manual Professional. Hyponatremia","https://www.msdmanuals.com/professional/nephrology/electrolyte-disorders/hyponatremia"],["MSD Manual Professional. Metabolic acidosis","https://www.msdmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/metabolic-acidosis"],["Szczech L. Free water deficit in hypernatremia. MDCalc Journal 2025","https://doi.org/10.65357/001c.154432"],["Osmolal gap reference interval. Scand J Clin Lab Invest 2020","https://doi.org/10.1080/00365513.2019.1672086"],["Hyperglycemic crises in adults with diabetes: 2024 consensus. Diabetes Care 2024","https://doi.org/10.2337/dci24-0032"]]}),
+({id:"read-calcium",t:"Calcium, phosphate and bone: read the whole report",see:"Is calcium truly high or low, which gland, organ or vitamin is at fault, and does it need treatment now?",
+also:["calcium interpreter","bone profile interpreter","corrected calcium calculator","hypocalcaemia","hypercalcaemia","PTH interpreter","rickets interpreter","vitamin D interpreter","tetany"],
+age:[45,"y"],
+f:[
+ {k:"ca",g:"Calcium",n:"Total calcium",u:"mg/dL",alt:[["mmol/L",0.2495]],q:["lab-ca","Total calcium"]},
+ {k:"ion",g:"Calcium",n:"Ionised calcium",u:"mmol/L",alt:[["mg/dL",4.008]],q:["lab-ca","Ionised (free) calcium"]},
+ {k:"alb",g:"Calcium",n:"Albumin",u:"g/dL",alt:[["g/L",10]],q:["lab-albumin","Albumin"]},
+ {k:"ph",g:"Bone and salts",n:"Phosphate",u:"mg/dL",alt:[["mmol/L",0.3229]],q:["lab-phos","Phosphate (as phosphorus)"]},
+ {k:"mg",g:"Bone and salts",n:"Magnesium",u:"mg/dL",alt:[["mmol/L",0.4114],["mEq/L",0.8229]],q:["lab-mg","Magnesium"]},
+ {k:"alp",g:"Bone and salts",n:"Alkaline phosphatase (ALP)",u:"U/L",q:["lab-alp","Alkaline phosphatase (ALP)"]},
+ {k:"ggt",g:"Bone and salts",n:"GGT",u:"U/L",q:["lab-alp","GGT"]},
+ {k:"cre",g:"Bone and salts",n:"Creatinine",u:"mg/dL",alt:[["µmol/L",88.4]],q:["lab-creat","Creatinine"]},
+ {k:"k",g:"Bone and salts",n:"Potassium",u:"mmol/L",q:["lab-k","Potassium"]},
+ {k:"pth",g:"Hormones",n:"PTH, intact",u:"pg/mL",alt:[["pmol/L",0.1061]],q:["lab-pth","PTH, intact"]},
+ {k:"vd",g:"Hormones",n:"25-OH vitamin D",u:"ng/mL",alt:[["nmol/L",2.496]],q:["lab-vitd","25-hydroxyvitamin D"]},
+ {k:"rat",g:"Hormones",n:"Urine calcium to creatinine clearance ratio",u:"ratio",q:["lab-pth","Urine calcium to creatinine clearance ratio, when calcium and PTH are high"]},
+ {k:"tet",g:"Signs",n:"Cramps, spasm, noisy breathing or fits",yn:1},{k:"hyp",g:"Signs",n:"Confused, vomiting or very thirsty",yn:1},{k:"bone",g:"Signs",n:"Bone pain or fracture",yn:1},{k:"rick",g:"Signs",n:"Bowed legs, wide wrists or late walking",yn:1},{k:"wl",g:"Signs",n:"Long cough, fever or weight loss",yn:1},
+ {k:"canc",g:"History",n:"Known cancer",yn:1},{k:"thy",g:"History",n:"Thyroid or neck operation",yn:1},{k:"dvit",g:"History",n:"Vitamin D drops, tablets or injections",yn:1},{k:"anta",g:"History",n:"Many calcium tablets or antacids",yn:1},{k:"thz",g:"History",n:"Takes a thiazide or lithium",yn:1},{k:"gut",g:"History",n:"Long diarrhoea, alcohol, acid blocker or diuretic",yn:1},{k:"feed",g:"History",n:"Food restarted after hunger, or insulin drip",yn:1}],
+run(h){
+ const has=k=>h.has(k),v=h.v,on=h.on,f=h.f,y=h.y,days=h.days,pr=h.preg;
+ const danger=[],work=[],next=[],odd=[],D={};
+ const neo=days<28,child=y<18,adult=!child;
+ const zero=k=>v(k)===0&&!["pth","vd","ggt","rat"].includes(k);
+ const tone=k=>{const b=has(k)&&!zero(k)?h.band(k):null;return b?b[4]:""};
+ /* direction by the page: inside the band called normal = 0 */
+ const dir=k=>{if(!has(k)||zero(k)||tone(k)==="n")return 0;const r=h.r(k),x=v(k);if(!r)return 0;return r.lo!=null&&x<r.lo?-1:r.hi!=null&&x>r.hi?1:0};
+ const add=(n,s,why,how,ch,mech)=>{if(!D[n])D[n]={s:0,why:[],n,how,ch,mech};const d=D[n];d.s+=s;if(why)d.why.push(why);if(how)d.how=how;if(ch)d.ch=ch;if(mech)d.mech=mech};
+
+ /* values that cannot be true */
+ const NM={ca:"calcium",ion:"ionised calcium",alb:"albumin",ph:"phosphate",mg:"magnesium",alp:"ALP",cre:"creatinine",k:"potassium"};
+ Object.keys(NM).forEach(k=>{if(has(k)&&v(k)===0)odd.push("A result of 0 for "+NM[k]+" is not possible in a living person. Check the typing and the sample.")});
+ let ca=has("ca")&&v("ca")>=4&&v("ca")<=25?v("ca"):NaN,ion=has("ion")&&v("ion")>=0.2&&v("ion")<=2.5?v("ion"):NaN;
+ const caBad=has("ca")&&v("ca")>0&&!isFinite(ca);
+ if(caBad&&v("ca")<4)odd.push("Calcium "+f(v("ca"))+" mg/dL looks like a value in mmol/L. Change the unit. It is not read further here.");
+ else if(caBad)odd.push("Calcium "+f(v("ca"))+" mg/dL is hardly possible. Check the unit and repeat. It is not read further here.");
+ const ionU=has("ion")&&v("ion")>2.5;
+ if(ionU)odd.push("Ionised calcium "+f(v("ion"))+" looks like a value in mg/dL. Change the unit. It is not read further here.");
+ if(isFinite(ca)&&ca<5.01&&!(ion<1))odd.push("Calcium "+f(ca)+" mg/dL is rarely seen in a living person. The same figure in mmol/L is dangerously high, and in mEq/L it can be normal. Read the unit on the report before you give calcium.");
+ else if(has("ion")&&v("ion")>0&&v("ion")<0.2)odd.push("This ionised calcium is hardly possible. Repeat it.");
+ if(has("alb")&&v("alb")>7)odd.push("Albumin "+f(v("alb"))+" g/dL is not possible. Check the unit: g/L is ten times the g/dL figure.");
+ if(has("ph")&&v("ph")>30)odd.push("This phosphate is very unusual. Check the unit.");
+ if(has("mg")&&v("mg")>25)odd.push("This magnesium is very unusual. Check the unit.");
+ if(has("cre")&&v("cre")>25)odd.push("This creatinine is very unusual for mg/dL. Check the unit.");
+ if(has("rat")&&v("rat")>1)odd.push("A clearance ratio above 1 is not possible. Work it out again with the same units above and below.");
+ const alb=has("alb")&&v("alb")>0&&v("alb")<=7?v("alb"):NaN,albLow=isFinite(alb)&&dir("alb")<0,albHigh=isFinite(alb)&&dir("alb")>0;
+
+ /* which calcium counts */
+ let st=NaN,sev="",basis="",cor=NaN,fig=NaN,pseudo=false,hidden=false,unsure=false,soft=false,edge=0;
+ const grade=x=>x<6.0121?"d":x<7.61?"b":x<8.8?"w":x<10.4501?"n":x<12?"w":x<14?"b":"d";
+ const rank={"":0,n:0,w:1,b:2,d:3};
+ if(isFinite(ca)){
+  const t=tone("ca");fig=ca;basis="total";sev=t;st=t==="n"?0:ca<9?-1:1;
+  if(isFinite(alb)){
+   if(adult&&!pr){
+    if(alb>=1.5&&alb<=5){cor=ca+0.8*(4-alb);const s2=grade(cor),quiet=st===0&&!albLow&&!albHigh&&!(cor>=10.4501&&dir("pth")>0),d2=quiet?0:cor<8.8?-1:cor<10.4501?0:1;edge=quiet&&(cor<8.8?-1:cor>=10.4501?1:0);pseudo=st<0&&d2===0&&albLow;hidden=st===0&&d2===1||st<0&&d2===1;st=d2;sev=quiet?"n":s2;fig=cor;basis="corrected";
+     work.push(["Calcium corrected for albumin",f(cor)+" mg/dL","Total + 0.8 × (4.0 − albumin). "+(edge?"A little "+(edge<0?"low":"high")+", but calcium and albumin are both inside their limits, so this counts as normal.":d2<0?"Low.":d2>0?"High.":"Inside the usual limits.")+" An estimate: in a very ill person it often misses a low free calcium, so ionised calcium decides."])}
+    else{unsure=true;work.push(["Calcium corrected for albumin","Not calculated","The formula is not valid with albumin under 1.5 or over 5.0 g/dL. Measure ionised calcium."])}
+   }else if(child){work.push(["Calcium corrected for albumin","Not calculated","The formula was made for adults. In a child with abnormal albumin measure ionised calcium."]);if(albLow)unsure=true}
+   else{work.push(["Calcium corrected for albumin","Not calculated","The range for the trimester already allows for the usual fall of albumin in pregnancy. If albumin is under its own range, measure ionised calcium."]);if(albLow)unsure=true}
+  }
+ }
+ if(isFinite(ion)){
+  const lo=neo?1.1:1.14,hi=neo?1.5:1.3,i=ion<lo?-1:ion>hi?1:0,s=i<0?(ion<0.8001?"d":ion<1||neo?"b":"w"):i>0?(ion>=1.75?"d":"b"):"n",old=st;
+  soft=i>0&&!neo&&y<2.5&&ion<=1.4;
+  if(isFinite(old)&&old!==0&&i===0){odd.push("Total calcium is "+(old<0?"low":"high")+" but ionised calcium is normal. The free part counts: "+(old<0?(isFinite(alb)&&!albLow?"check both once more.":"low albumin is the usual reason."):"high protein, for example in myeloma, or a long tourniquet can raise the total."));pseudo=old<0&&!(isFinite(alb)&&!albLow);hidden=false}
+  else if(isFinite(old)&&old*i<0)odd.push("Total and ionised calcium point in opposite directions. Check the unit, the pH and the sampling, and repeat both.");
+  else if(old===0&&i!==0)odd.push("Total calcium is not "+(i<0?"low":"high")+" but ionised calcium is. Trust the ionised value if it was taken without air and measured soon. "+(i<0?"Alkaline blood and citrate from transfusions bind free calcium.":"Low albumin can hide a high calcium."));
+  if(!(isFinite(old)&&old===i&&rank[sev]>rank[s]))sev=i>0&&soft?"w":s;
+  st=i;basis="ionised";unsure=false;if(i!==0)pseudo=false;if(i<=0)hidden=false;
+  work.push(["Ionised calcium",f(ion)+" mmol/L","The free, active part, "+f(ion*4.008)+" mg/dL. "+(i<0?"Low.":i>0?(soft?"A little over the adult limit. Small children vary more: repeat before you act.":ion>=1.75?"Dangerously high: about half of a total calcium of 14 mg/dL is free, which is 1.75 mmol/L.":"High."):"Normal.")]);
+ }
+ const known=isFinite(st),low=st<0,high=st>0,okc=st===0,figT=basis==="corrected"?"corrected calcium "+f(cor)+" mg/dL":basis==="ionised"?"ionised calcium "+f(ion)+" mmol/L":"calcium "+f(ca)+" mg/dL";
+ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+ /* the other values */
+ const phD=dir("ph"),mgD=dir("mg"),alpD=dir("alp"),ggtUp=dir("ggt")>0,creUp=dir("cre")>0,creOk=has("cre")&&v("cre")>0&&!creUp,kUp=dir("k")>0;
+ const bony=on("bone")||on("rick"),P=has("pth")?v("pth"):NaN,pUp=dir("pth")>0,hasP=isFinite(P);
+ const phLow=phD<0||(adult&&!pr&&has("ph")&&v("ph")>0&&v("ph")<2.5&&(bony||high||pUp));
+ const phHigh=phD>0;
+ const vd=has("vd")?v("vd"):NaN,vdDef=vd<12,vdLow=vd<20,vdOk=vd>=20&&vd<100,vdTox=vd>=100;
+ const mg=has("mg")&&v("mg")>0?v("mg"):NaN,mgSev=mg<1.2501;
+ const alpBone=alpD>0&&!ggtUp;
+ const silent=P<20,bigCre=tone("cre")==="d";
+
+ /* sample spoiled by the purple tube */
+ const edta=isFinite(ca)&&!isFinite(ion)&&ca<7.61&&has("k")&&v("k")>=6&&kUp&&!creUp;
+ if(edta)odd.push("Potassium very high and calcium very low together: blood from a purple (EDTA) tube may have entered this sample. "+(on("tet")?"With cramps or fits treat the patient and send a new sample at the same time.":"Do an ECG and send a new sample from a fresh vein before you treat."));
+
+ const N={
+  mg:"Low magnesium",pl:"Too little PTH: the parathyroid glands do not answer",vd:child?"Lack of vitamin D: rickets":"Lack of vitamin D, with osteomalacia if bones hurt",ck:"Kidney failure",ps:"Resistance to PTH (pseudohypoparathyroidism)",cd:"Too little calcium in food, or poor absorption",
+  ph:"Overactive parathyroid gland",fh:"Inborn high calcium with low urine calcium (FHH)",tt:"Third stage parathyroid overactivity in kidney failure",pc:"Parathyroid cancer",ca:"Cancer that raises calcium",mm:"Myeloma",vt:"Too much vitamin D",gr:"Tuberculosis or sarcoidosis",ma:"Too many calcium tablets or antacids (milk-alkali)",tz:"Thiazide or lithium",
+  xl:"Phosphate lost by the kidney (inherited, tubular or from a tumour)",hb:"Hungry bone after a neck operation",cell:"Broken cells: muscle breakdown or tumour lysis",ref:"Refeeding, or insulin after ketoacidosis",ill:"Severe illness: sepsis or pancreatitis",nb1:"Early low calcium of the newborn",nb2:"Late low calcium of the newborn: PTH, vitamin D of mother and baby, feed",al:"Low albumin, free calcium normal",ed:"Spoiled sample (purple tube)",
+  liv:"ALP from the liver or bile ducts, not from bone",tr:"Harmless passing rise of ALP in a small child",pag:"Paget disease or a healing fracture",met:"Cancer in bone",mgh:"Magnesium not cleared, or given as medicine",vw:"Low vitamin D without bone or calcium change",vm:"Low vitamin D held up by PTH",npt:"High PTH with normal calcium: early disease of the gland",hp:"Hypophosphatasia (inborn low ALP)",pre:"Bone disease of a preterm baby, too little phosphate in the feed",nw:"Newborn or infant causes: wrong feed, fat necrosis, Williams syndrome",imm:"Long bed rest in a teenager",thx:"Overactive thyroid or adrenal failure",gutc:"Magnesium lost by gut or kidney",alk:"Alkaline blood that binds free calcium"};
+ const M={
+  [N.mg]:["without magnesium the gland does not release PTH and bone does not obey it","Replace magnesium first or together with calcium; PTH rises within minutes to hours, calcium over days. Then find the loss: gut, alcohol, acid blocker, diuretic","magnesium-adult"],
+  [N.pl]:["nothing moves calcium out of bone and nothing throws phosphate out","Magnesium first. Then ask about neck surgery; in a child also thrush, heart defect, many transfusions","hypoparathyroidism"],
+  [N.vd]:["the gut takes up too little calcium, PTH rescues it from bone and wastes phosphate","25-OH vitamin D, PTH, ALP"+(child?", X-ray of wrist and knee":"")+", and calcium in the food",child?"rickets-child":y>=18&&on("bone")?"osteomalacia-adult":"vitamin-d-deficiency"],
+  [N.ck]:["phosphate stays in and active vitamin D is not made","Urea, potassium, ultrasound, old creatinine",child?"ckd-child":"ckd-mineral-bone-disorder"],
+  [N.ps]:["the hormone is there, the kidney does not answer","Exclude low magnesium and lack of vitamin D first, which can look the same. Height, short fourth finger bone, TSH","pseudohypoparathyroidism"],
+  [N.cd]:["with little calcium coming in PTH must take it from bone","Milk and greens in the diet, coeliac antibodies, long diarrhoea, bowel surgery",child?"rickets-child":"osteomalacia-adult"],
+  [N.ph]:["high calcium should switch PTH off, here it does not","Repeat both after at least 2 weeks, creatinine, vitamin D, 24 hour urine calcium, kidney ultrasound"+(y<30?". Under 30 years ask for a gene test":""),"hyperparathyroidism"],
+  [N.fh]:["gland and kidney misread calcium from birth","Calcium of parents and children, 24 hour urine calcium and creatinine, gene test. No neck surgery","hyperparathyroidism"],
+  [N.tt]:["after years of stimulation the glands no longer obey, and the kidney keeps phosphate","Kidney history, ultrasound, kidney unit","ckd-mineral-bone-disorder"],
+  [N.pc]:["PTH and calcium are both extreme","Feel the neck, ultrasound, no needle into a lump, refer","parathyroid-carcinoma"],
+  [N.ca]:["the tumour makes a hormone like PTH that the PTH test does not see, or bone is dissolved",child?"Blood count and film, lymph nodes, belly, X-ray of painful bones and chest, ultrasound":"Examine breast, lymph nodes and belly, chest X-ray, blood count, ultrasound",child?"hypercalcaemia":"bone-metastases"],
+  [N.mm]:["marrow cells dissolve bone and their protein blocks the kidney","Total protein, blood count, ESR, protein electrophoresis, X-ray of painful bones","myeloma-adult"],
+  [N.vt]:["too much calcium is taken in from the gut and out of bone","25-OH vitamin D. Ask to see every bottle, and about injections and work with vitamin powder","vitamin-toxicity"],
+  [N.gr]:["cells of the granuloma make active vitamin D without control","Chest X-ray, sputum, lymph nodes. 25-OH vitamin D is not high, the active form is","tb-adult"],
+  [N.ma]:["calcium and alkali come in faster than the kidney can clear them","Bicarbonate, creatinine, the medicine bag","milk-alkali-syndrome"],
+  [N.tz]:["thiazide keeps calcium in the kidney, lithium raises the set point of the gland","Stop thiazide if safe, or discuss lithium with the prescriber, and repeat after some weeks. If it stays high it was the gland","hypercalcaemia"],
+  [N.xl]:["the tubule throws phosphate away, so bone cannot harden although calcium is normal","Fasting urine phosphate and creatinine with the blood sample (TmP/GFR), urine sugar, bicarbonate, family height, iron drip or tenofovir",child?"x-linked-hypophosphataemia":"osteomalacia-adult"],
+  [N.hb]:["the starved skeleton takes up calcium and phosphate at once","Calcium, phosphate and magnesium several times a day","hypoparathyroidism"],
+  [N.cell]:["dead cells give out phosphate, and phosphate binds calcium","CK, uric acid, potassium, LDH, urine colour","rhabdomyolysis"],
+  [N.ref]:["insulin drives phosphate, potassium and magnesium into cells","Potassium and magnesium now and each day, thiamine","refeeding-syndrome"],
+  [N.ill]:["PTH and active vitamin D fall, and calcium is bound in damaged tissue","Lipase, blood culture, lactate, ionised calcium",child?"":"sepsis-adult"],
+  [N.nb1]:["the glands are still asleep when the supply from the mother stops","Glucose and magnesium the same hour. Preterm, small baby, asphyxia, mother with diabetes. Test the mother's calcium if it lasts","neonatal-hypocalcaemia"],
+  [N.nb2]:["after 3 days the baby must hold calcium alone","Phosphate, magnesium, PTH, 25-OH vitamin D, calcium of the mother, heart murmur (22q11), what the baby drinks","neonatal-hypocalcaemia"],
+  [N.al]:["less calcium is carried by protein, the free part has not changed","Ionised calcium if there are symptoms. Then the reason for low albumin: urine protein, liver, infection, food",""],
+  [N.ed]:["EDTA holds calcium and magnesium and brings potassium with it","New sample, purple tube last",""],
+  [N.liv]:["GGT does not come from bone, so a raised GGT points to the liver","Bilirubin, ALT, ultrasound",""],
+  [N.tr]:["ALP is cleared more slowly for some weeks, bone and liver are healthy","Repeat in 2 to 3 months if the child is well, and calcium, phosphate, creatinine and GGT are normal",""],
+  [N.pag]:["bone is rebuilt too fast in one place","X-ray of the painful bone","paget-disease-bone"],
+  [N.met]:["the tumour drives bone cells to build, which raises ALP and can use up calcium","X-ray or bone scan. Ask about zoledronic acid or denosumab, which lower calcium further","bone-metastases"],
+  [N.mgh]:["healthy kidneys throw a surplus away","Antacid, laxative, magnesium drip, creatinine","magnesium-adult"],
+  [N.vw]:["the store is low before bone and calcium change","Sun, food, a daily dose; look at PTH and ALP if bones hurt",child?"rickets-child":"vitamin-d-deficiency"],
+  [N.vm]:["the glands work harder to hold calcium up, and bone pays","Treat vitamin D with calcium in the food, repeat PTH after some months","vitamin-d-deficiency"],
+  [N.npt]:["the gland may be too active before calcium rises","Only after vitamin D, kidney function, calcium intake, thiazide and lithium are in order","hyperparathyroidism"],
+  [N.nw]:["calcium is given, set free or taken up in excess","How the feed is mixed, drops, hard purple lumps after a difficult birth, heart murmur and face, calcium of the mother","williams-syndrome"],
+  [N.pre]:["the baby missed the last weeks of supply from the mother, and milk alone holds too little phosphate","Birth week and weight, feed and drip, repeat ALP and phosphate, X-ray of a limb. Do this before you look for a kidney loss","preterm-child"],
+  [N.hp]:["without this enzyme calcium and phosphate cannot enter bone and stay in the blood","Repeat ALP and exclude malnutrition and a purple tube sample. X-ray of wrist and knee, early loss of teeth, ALP of the parents. No vitamin D or calcium before a specialist has seen the child",""],
+  [N.imm]:["bone without load gives its calcium away","Plaster, spinal injury; PTH is low","hypercalcaemia"],
+  [N.thx]:["thyroid hormone speeds bone turnover, lack of cortisol dries the patient","TSH, sodium, potassium, cortisol","thyroid-adult"],
+  [N.alk]:["fast breathing or vomiting makes blood alkaline, and more calcium sticks to albumin","Blood gas, counted breathing, history of vomiting, diuretic or large transfusion (citrate does the same)","metabolic-alkalosis"],
+  [N.gutc]:["stool, alcohol, acid blockers and diuretics carry magnesium away","Medicine list, stool history, urine magnesium with creatinine before it is replaced","magnesium-adult"]
+ };
+
+ /* high calcium */
+ if(high){
+  const rat=has("rat")&&v("rat")<=1&&v("rat")>0?v("rat"):NaN;
+  if(hasP&&!silent){
+   if(creUp&&phHigh&&pUp)add(N.tt,9,"creatinine, phosphate and PTH are all high");
+   add(N.ph,7,"calcium is high and PTH "+f(P)+" is not switched off");if(phLow)add(N.ph,1,"phosphate is low");
+   if(rat<0.01)add(N.fh,10,"the clearance ratio "+f(rat)+" is under 0.01");else if(rat<0.02)add(N.fh,5,"the clearance ratio "+f(rat)+" is in the grey zone");else if(!isFinite(rat)&&fig<12&&!creUp)add(N.fh,y<30?3:1.2,"mild, and the urine calcium is not known");
+   if(on("thz"))add(N.tz,4,"a thiazide or lithium is taken");
+   if(fig>=14&&P>195&&!(creUp&&phHigh))add(N.pc,2.5,"calcium of 14 or more with PTH over 3 times the limit");
+   if(vdTox)add(N.vt,3,"25-OH vitamin D is very high");if(on("canc"))add(N.ca,1.5,"a cancer is known, although PTH should then be low");
+   if(neo)add(N.nw,2,"a newborn");
+  }else{
+   const q=hasP?1:0,why0=q?"PTH is low, so the gland is not the source":"";
+   if(!q&&adult)add(N.ph,fig<=12||!isFinite(fig)?6:fig>13?3:4.5,on("hyp")||on("canc")||fig>13?"":"the most frequent cause in a person who feels well");
+   else if(!q&&y>=1)add(N.ph,2,"possible until PTH is known");
+   if(q&&P>=10)add(N.ph,1.5,"PTH of 10 to 20 is a grey zone");
+   if(!q&&phLow){add(N.ph,1,"phosphate is low");add(N.ca,0.7,"a hormone like PTH also lowers phosphate")}
+   add(N.ca,adult?(y>=40?3.5:2)+q:y<1?1.2:2.6+q,why0);
+   if(on("canc"))add(N.ca,4,"a cancer is known");if(fig>13)add(N.ca,1,"calcium over 13 mg/dL");if(on("wl")&&y>=40)add(N.ca,1,"loss of weight or fever");
+   if(y>=40){add(N.mm,2.2+q*0.5,why0);if(on("bone"))add(N.mm,2.5,"bone pain or fracture");if(creUp)add(N.mm,1.7,"creatinine is raised")}
+   else if(on("bone"))add(N.ca,1,"bone pain or fracture");
+   if(!(vd<=100)){add(N.vt,(child?4:1.6)+q*0.5,why0);if(vdTox)add(N.vt,vd>150||child?8:6,"25-OH vitamin D "+f(vd)+" ng/mL is far too high");if(on("dvit"))add(N.vt,4,"vitamin D is taken");if(phHigh&&!creUp)add(N.vt,1,"phosphate is high too")}
+   add(N.gr,adult?2.6+q*0.5:y>=5?1.8+q*0.5:0.9,why0);if(on("wl"))add(N.gr,3.2,"long cough, fever or loss of weight");if(vd<=100&&q)add(N.gr,0.5,"25-OH vitamin D is not high");
+   if(on("anta"))add(N.ma,6+(creUp?1:0),"calcium tablets or antacids");else if(bigCre)add(N.ma,3.2,"kidney patients are often given calcium tablets and calcitriol");if(on("thz"))add(N.tz,fig<12?4.5:1.5,"a thiazide or lithium is taken");
+   if(y<1)add(N.nw,neo?5:2.5,"the age");if(dir("alp")<0&&child)add(N.hp,y<1||on("rick")?6:3,"ALP is low for the age");if(y>=11&&child)add(N.imm,2.7,"think of it after a fracture or spinal injury");
+   if(adult)add(N.thx,1,"");
+  }
+ }
+ /* low calcium */
+ if(low&&!(edta&&!on("tet"))){
+  const noAns=hasP&&!pUp;
+  if(mgD<0)add(N.mg,mgSev?(noAns?10:hasP?5:8.5):noAns?4:2.5,"magnesium "+f(mg)+" mg/dL"+(mgSev?" is low enough to silence the gland":" is a little low")+(noAns?" and PTH does not rise":""));
+  else if(!has("mg")&&on("gut"))add(N.mg,noAns?7:4,"diarrhoea, alcohol, an acid blocker or a diuretic, and magnesium not measured");
+  if(days<3.0001)add(N.nb1,9,"the first three days of life");
+  else if(neo)add(N.nb2,8,"a baby older than 3 days");
+  if(noAns)add(N.pl,neo?5:mgSev?(on("thy")?6:4):7,"PTH "+f(P)+" should be high when calcium is low");
+  if(on("thy")){add(N.pl,noAns?2:hasP?1.5:6.5,"an operation on the neck");if(phLow){add(N.hb,(alpBone?9:6)+(noAns?1:0),"calcium and phosphate are both low after a neck operation"+(alpBone?" and ALP is raised":""));add(N.pl,-3,"")}}
+  if(phHigh&&!creUp&&!pUp&&!(days<3))add(N.pl,hasP?1.5:creOk?5:3,"phosphate is high"+(creOk?" with a normal creatinine":""));
+  if(creUp){add(N.ck,phHigh?(pUp||!hasP?8:5):3.5,"creatinine is raised"+(phHigh?" and phosphate is held back":""));if(phHigh||kUp)add(N.cell,2+(kUp?1.5:0)+(on("canc")&&kUp&&phHigh?5.5:0),phHigh&&kUp?"phosphate and potassium are both high":phHigh?"phosphate is high":"potassium is high")}
+  else if(phHigh&&!has("cre"))add(N.ck,2.5,"phosphate is high and creatinine is missing");
+  if(phHigh&&kUp&&!creUp&&!neo)add(N.cell,3,"phosphate and potassium are both high");
+  /* vitamin D */
+  const vs=()=>{let s=neo?1:child?2.5:2;const w=[];
+   if(vdDef){s+=5;w.push("25-OH vitamin D "+f(vd)+" ng/mL is very low")}else if(vdLow){s+=2.5;w.push("25-OH vitamin D is low")}else if(vd>=20)s-=1.8;
+   if(pUp&&!creUp&&!vdOk){s+=3;w.push("PTH is high, so the gland answers")}if(alpBone&&!vdOk){s+=2;w.push("ALP is raised")}
+   if(phLow&&!vdOk){s+=2;w.push("phosphate is low")}if(on("rick")){s+=vdOk?1:3;w.push("signs of rickets")}if(on("bone")&&!vdOk){s+=1;w.push("bone pain")}
+   if(phHigh&&!vdDef)s-=1.5;if(noAns)s-=2;if(creUp&&!vdLow)s-=1;add(N.vd,Math.max(s,0.3),w.join(", "))};vs();
+  if(vdDef&&phHigh&&pUp)work.push(["Low calcium, high phosphate, high PTH","Vitamin D first","Severe lack of vitamin D can make the kidney deaf to PTH for a while, so phosphate is not always low. Treat it before you name an inherited resistance."]);
+  if(vdOk&&pUp&&!creUp){add(N.cd,phHigh?1.5:6.5,"PTH is high although vitamin D is enough");if(child&&!phHigh)M[N.cd][1]+=". If it does not heal: inherited rickets (vitamin D-dependent)"}
+  else if(on("gut")&&!hasP)add(N.cd,1.5,"long diarrhoea or poor absorption");
+  if(pUp&&phHigh&&!creUp)add(N.ps,neo?1:creOk?(vdLow||mgD<0?2.5:7.5):2.5,"PTH and phosphate are both high"+(creOk?" with a normal creatinine":""));
+  if(basis==="ionised"&&tone("ca")==="n"&&!albHigh)add(N.alk,6,"total calcium is normal and only the free part is low");
+  if(!neo)add(N.ill,1,"");
+  if(on("canc")&&alpBone)add(N.met,on("bone")||pUp?8:6,"a cancer is known and ALP is raised; growing bone can swallow calcium");
+  if(mgD>0&&v("mg")>4.86)add(N.mgh,1,"magnesium this high also lowers calcium");
+  if(vdTox)odd.push("Low calcium with a very high 25-OH vitamin D does not fit. Check both, and creatinine and magnesium.");
+ }
+ if(edta)add(N.ed,on("tet")?3:12,"potassium "+f(v("k"))+" with calcium "+f(ca));
+ if(pseudo)add(N.al,8,basis==="ionised"?"total calcium is low and ionised calcium is normal":"after the correction for albumin calcium is "+f(cor)+" mg/dL");
+ else if(low&&unsure&&albLow)add(N.al,sev==="d"||on("tet")?2:4.5,"albumin is low for this person, so part or all of the fall may be protein only");
+
+ /* calcium normal or not known */
+ if(!low&&!high){
+  if(pUp){
+   if(creUp)add(N.ck,8,"creatinine and PTH are high");
+   if(vdLow&&bony);else if(vdLow)add(N.vm,8,"PTH is high and vitamin D is low");
+   else if(!vdOk)add(N.vm,creUp?3:6,"PTH is high; vitamin D is the most frequent reason and is not known");
+   if(vdOk&&!creUp){add(N.cd,4.5,"PTH is high although vitamin D is enough");if(on("thz"))add(N.tz,4,"a thiazide or lithium is taken");if(okc&&creOk)add(N.npt,3.5,"vitamin D and creatinine do not explain the PTH")}
+  }
+  if(on("rick")||on("bone")||phLow){
+   const s=(on("rick")?3:0)+(on("bone")?1:0)+(alpBone?2.5:0)+(vdDef?3:vdLow?1.5:vdOk?-3:0)+(pUp?2:hasP?-1.5:0)+(phLow?1:0)+(phHigh?-2:0)+(child&&phLow&&!hasP&&!has("vd")?1.5:0);
+   if(s>=2&&!(vdLow&&pUp&&adult&&!on("bone")))add(N.vd,s,[on("rick")&&"signs of rickets",on("bone")&&"bone pain",alpBone&&"ALP is raised",vdLow&&"vitamin D is low",phLow&&"phosphate is low"].filter(Boolean).join(", "));
+  }
+  if(phLow&&days>=14&&y<0.75)add(N.pre,alpBone?6:4,"phosphate is low"+(alpBone?" and ALP is raised":"")+" in a small infant; only if the baby was born early");
+  if(phLow&&!on("feed")){const calm=hasP&&!pUp;add(N.xl,1.5+(calm?3.5:0)+(vdOk?2:0)+(bony?1.5:0)+(alpBone?1:0),"phosphate is low"+(okc?" with a normal calcium":"")+(calm?" and PTH does not explain it":""))}
+  if(on("rick")&&creUp)add(N.ck,8,"signs of rickets with a high creatinine");
+  if(dir("alp")<0&&bony)add(N.hp,4,"ALP is low although bone hurts or bends");
+  if(y>=40&&on("bone")&&creUp)add(N.mm,5,"bone pain with a raised creatinine; calcium can still be normal");
+  if(alpD>0){
+   if(ggtUp)add(N.liv,7,"GGT is raised as well");
+   else{
+    if(y>=0.17&&y<6&&v("alp")>1000&&!bony&&phD===0&&!pUp&&!creUp&&!vdDef&&!low)add(N.tr,7,"ALP is over 1,000 in a small child without bone signs");
+    if(y>=40){add(N.pag,on("bone")?3.5:3,"ALP is raised"+(has("ggt")?" and GGT is normal":""));add(N.met,(on("canc")?6:1.2)+(on("bone")?1:0),on("canc")?"a cancer is known":"")}
+    else if(on("canc"))add(N.met,5,"a cancer is known");
+    if(adult&&!pr&&!vdOk&&!bony)add(N.vd,3.5,"ALP is raised");
+    if(!has("ggt"))add(N.liv,bony||phLow?1:2.5,"GGT is missing")}
+  }
+  if(vdLow&&!pUp&&!D[N.vd])add(N.vw,vdDef?4:3,"25-OH vitamin D "+f(vd)+" ng/mL");
+  if(vdTox)add(N.vt,8,"25-OH vitamin D "+f(vd)+" ng/mL");
+  if(phHigh){if(creUp&&!D[N.ck])add(N.ck,8,"creatinine and phosphate are high");if(!creUp){if(hasP&&dir("pth")<0||on("thy"))add(N.pl,5,"phosphate is high"+(on("thy")?" after a neck operation":" and PTH is low"));if(!neo)add(N.cell,2+(kUp?3:0)+(on("canc")?1.5:0),"phosphate is high"+(kUp?" with a high potassium":""))}}
+  if(on("thy")&&P<10)add(N.pl,6,"PTH under 10 pg/mL after a neck operation");
+  if(okc&&hasP&&dir("pth")<0&&!on("thy")&&!pr&&!phHigh&&!D[N.pl]&&!vdTox)next.push("PTH is low with a normal calcium. Alone it is no disease: check magnesium, calcium and vitamin D tablets and biotin, then repeat.");
+ }
+ if(on("feed")&&(phLow||mgD<0||dir("k")<0))add(N.ref,9,"phosphate, magnesium or potassium fell after food or insulin");
+ if(mgD<0&&!low)add(N.gutc,on("gut")?6:4,"magnesium "+f(mg)+" mg/dL"+(on("gut")?" with a known way of losing it":""));
+ if(mgD>0)add(N.mgh,creUp?6:3.5,"magnesium is above its range"+(creUp?" and creatinine is high":""));
+
+ let dx=Object.values(D).filter(x=>x.s>=0.9).sort((a,b)=>b.s-a.s).slice(0,6).map(x=>{const i=M[x.n]||["","",""];return [x.n,(x.why.length?"Points here: "+x.why.join(", ")+". ":"Possible, nothing here proves it. ")+(i[0]?"How: "+i[0]+".":""),i[1]+".",i[2]||undefined]});
+
+ /* danger */
+ const gluA="calcium gluconate 10%, 10 to 20 mL in 50 to 100 mL of 5% glucose by vein over 10 minutes with ECG, and repeat until the signs stop",gluC="calcium gluconate 10%, 0.3 to 0.6 mL/kg (at most 20 mL), diluted with at least the same volume of 5% glucose, by vein over 10 to 60 minutes with ECG",gluN="calcium gluconate 10%, 2 mL/kg slowly by vein, over 30 minutes, watching the heart rate and the vein";
+ const glu=neo?gluN:child?gluC:gluA,mgT=!has("mg")?" Measure magnesium and correct it with the calcium.":mgD<0?" Give magnesium with it: calcium will not hold without it.":"";
+ const hold=bigCre||phHigh&&(creUp||kUp),ckT=hold?" Phosphate or creatinine is high: no large calcium drip, because calcium settles out with phosphate. Call the kidney team.":"";
+ if(pr>=2&&on("tet"))danger.push(["Fits in the second half of pregnancy are eclampsia until shown otherwise.","Blood pressure, urine protein and magnesium sulfate by the protocol now. Read calcium beside this, not instead of it."]);
+ if(on("tet")&&(low||pseudo&&basis==="corrected"||!known)){
+  if(low)danger.push([cap(figT)+" with cramps, spasm or fits.","Airway, ECG, glucose. "+(D[N.alk]&&ion>=0.9?"If fast breathing from fear is the cause, calm and slow the breathing first. If the spasm stays or the ECG is changed: ":"Now: ")+glu+"."+mgT+ckT+(adult?" In a patient on digoxin go slowly with a monitor.":"")]);
+  else danger.push(["Cramps, spasm or fits, and "+(known?"the corrected calcium is only an estimate.":"calcium is not known."),"Airway, ECG, glucose. Measure ionised calcium, magnesium and potassium now. If QT is long or spasm goes on, treat as low calcium: "+glu+"."]);
+ }else if(on("tet"))danger.push(["Cramps, spasm or fits without a low calcium.","Glucose, ionised calcium, magnesium and potassium now. Fast breathing or vomiting makes blood alkaline and gives cramps with a normal total calcium. Look for infection of the brain, epilepsy and medicines."]);
+ else if(low&&!edta){
+  if(sev==="d")danger.push([cap(figT)+": dangerously low.",(isFinite(ca)&&ca<5.01&&!(ion<1)?"First read the unit on the report: in mmol/L this would be dangerously high, and calcium by vein would do harm. ":"")+"ECG and monitor now, even without signs. "+cap(glu)+"."+mgT+ckT+(unsure?" Albumin is low as well: take ionised calcium first if it can be had at once.":"")]);
+  else if(sev==="b")danger.push([cap(figT)+": "+(basis==="ionised"?"clearly":"severely")+" low.",neo?(basis==="ionised"?"Glucose, magnesium and total calcium the same hour, ECG. Treat now if there are signs or the ECG is changed. ":"Glucose and magnesium the same hour, ECG. ")+"Under 8 mg/dL a term baby is treated also without signs, a preterm baby under 7: "+glu+".":child?"ECG and monitor today. "+(hold?"Calcium by vein only if there are signs or the ECG is changed. No large drip and no vitamin D now, because phosphate or creatinine is high.":"Calcium by vein if there are signs or the ECG is changed, otherwise by mouth with vitamin D or calcitriol.")+mgT+" Speak to a paediatrician.":(hold?"ECG today. Calcium by vein only for signs or ECG change, no large drip, because phosphate or creatinine is high. Call the kidney team.":"ECG today. Spasm can start at any time, so calcium by vein is advised at this level also without signs, after a tube error and low albumin are excluded.")+mgT]);
+ }
+ if(edta)danger.push(["Potassium "+f(v("k"))+" and calcium "+f(ca)+".","ECG now. If it is changed, treat both. If it is normal and the patient is well, a new sample comes first."]);
+ if(ionU&&v("ion")<4.4&&!isFinite(ca))danger.push(["The ionised calcium cannot be read.","In mg/dL "+f(v("ion"))+" is low"+(v("ion")<3.21?", even dangerously low":"")+". In mmol/L it is hardly possible. Find the unit, do an ECG now and repeat at once."]);
+ if(caBad&&v("ca")<4&&!isFinite(ion))danger.push(["The calcium cannot be read.","In mg/dL this value would be dangerously low"+(v("ca")>=3.5?", in mmol/L dangerously high":"")+". If the unit is not certain: ECG now and repeat at once."]);
+ const strong=high&&(basis==="ionised"?ion>=1.5||tone("ca")==="b"&&st===1&&ca>=12:fig>=12);
+ if(high&&!soft){
+  const drip=adult?(pr?"saline by vein with care for heart and kidneys. Drugs against bone loss are a specialist decision in pregnancy":"saline by vein, 4 to 6 litres in 24 hours if heart and kidneys allow, then zoledronic acid 4 mg over 15 minutes at a hospital that has it; ask about the dose if kidneys are weak"):"saline by vein and transfer to a children's specialist today";
+  if(sev==="d")danger.push([cap(figT)+": dangerously high.","Admit. ECG, creatinine, potassium, "+drip+". Stop calcium, vitamin D, antacids, thiazide and digoxin. Take PTH before treatment if this delays nothing."]);
+  else if(strong&&(on("hyp")||creUp||pr||child))danger.push([cap(figT)+(on("hyp")?" with confusion, vomiting or thirst.":creUp?" with a raised creatinine.":pr?" in pregnancy.":y<1?" in an infant.":" in a child."),"Admit today. ECG, creatinine, potassium, "+drip+". Stop calcium, vitamin D, antacids and thiazide."]);
+  else if(on("hyp"))danger.push([cap(figT)+" with confusion, vomiting or thirst.","Same day: ECG, creatinine, potassium, glucose and sodium. Fluids by vein if dry. Stop calcium, vitamin D, antacids and thiazide. Under 12 mg/dL calcium alone seldom causes confusion: look for another cause as well."]);
+  else if(strong)next.push("Calcium of 12 to 14 can rise further: ECG, creatinine and potassium the same day, much to drink, and no calcium, vitamin D or thiazide. Repeat within a day or two.");
+ }
+ if(has("mg")&&v("mg")>0){const b=h.band("mg"),x=v("mg");if((b&&b[4]==="d"||mgSev)&&edta&&x<2)odd.push("The magnesium is not to be trusted either: the same tube holds it back.");else if(b&&b[4]==="d"||mgSev)danger.push(["Magnesium "+f(x)+": "+b[1].toLowerCase()+".",b[3]]);else if(pr&&x>4.376&&x<=8.51)(x>7.2933||creUp?danger:next).push(x>7.2933||creUp?["Magnesium "+f(x)+" in pregnancy: "+b[1].toLowerCase()+".",creUp?"Creatinine is raised, so the drug builds up. Hold the next dose. Knee jerk, breathing, urine and ECG now, and repeat the level.":b[3]]:"Magnesium "+f(x)+" is the level aimed for during magnesium sulfate treatment. Check knee jerk, breathing and urine before each dose. If one is missing: no dose. If she has no such treatment: stop the source, ECG, creatinine.");
+ else if(x>8.5||(mgD>0&&x>4.86))danger.push(["Magnesium "+f(x)+": high.","Knee jerk, breathing rate, urine, ECG now. If a sign is missing give no more magnesium and support breathing. "+(creUp?"The kidney is not clearing it: call a dialysis unit.":"Look for antacid, laxative or a magnesium drip.")])}
+ if(has("ph")&&v("ph")>0){const b=h.band("ph");if(b&&b[4]==="d")danger.push(["Phosphate "+f(v("ph"))+": "+(v("ph")<1?"severely low.":"very high."),b[3]]);else if(phD<0&&v("ph")<2&&on("feed"))danger.push(["Phosphate falling after food or insulin.","Check potassium and magnesium now and each day. After hunger give thiamine, slow the feeds and replace what is low. In ketoacidosis go on with insulin."]);else if(phHigh&&kUp&&!edta&&(on("canc")||v("ph")>=(child&&!neo?8:6.5))&&!neo)danger.push(["Phosphate and potassium are both high.","Cells may be breaking down. ECG, CK, uric acid, creatinine and urine volume now."])}
+ if(vdTox&&(child||vd>=150))danger.push(["25-OH vitamin D "+f(vd)+" ng/mL: "+(child?"danger of poisoning.":"poisoning range."),(high?"":"Calcium, creatinine and PTH today. ")+"Stop all vitamin D and calcium. The store empties slowly, so watch for months."]);
+ if(bigCre)danger.push(["Creatinine "+f(v("cre"))+": at least twice the limit.","Potassium, ECG and urine volume today. Read it with the kidney interpreter."+(low?" Do not chase a slightly low calcium with much calcium.":"")]);
+ if(tone("k")==="d"&&!edta)danger.push(["Potassium "+f(v("k"))+": "+(kUp?"dangerously high.":"dangerously low."),"ECG and monitor now, and act by the potassium page."]);
+ if(on("thy")&&P<10&&!low&&!high)danger.push(["PTH under 10 after a neck operation.","Calcium often falls in the next two days. Do not send the patient home without calcium by mouth and calcitriol, a warning about tingling, and a calcium check next morning."]);
+ if(low&&on("rick")&&y<2)next.push("Listen to the heart and count breathing: low calcium in an infant can weaken the heart, and this can be cured.");
+
+ /* next */
+ const miss=[];if(known||bony||on("tet")){if(!isFinite(ca)&&!isFinite(ion))miss.push("calcium");if(isFinite(ca)&&!has("alb")&&!isFinite(ion))miss.push("albumin or ionised calcium");if(!has("mg")&&(low||on("tet")||on("gut")))miss.push("magnesium");if(low||high||bony){if(!has("ph"))miss.push("phosphate");if(!has("cre"))miss.push("creatinine");if(!has("alp")&&!pr)miss.push("ALP");if(!hasP)miss.push("PTH in the same sample time as calcium");if(!has("vd"))miss.push("25-OH vitamin D")}}
+ else if(!known)miss.push("calcium with albumin");
+ if(edta)next.push("New sample for potassium, calcium and magnesium before any further reading.");
+ if(miss.length&&!edta)next.push("Still missing: "+miss.join(", ")+".");
+ if(edge>0&&!isFinite(ion))next.push("Corrected calcium lies a little over the limit. If PTH is not low, or there are stones or bone pain, measure ionised calcium and repeat.");
+ if(alb<2)next.push("Albumin "+f(alb)+" is severely low. Find the reason now: urine protein, liver, infection, food.");
+ if(y<0.5&&ggtUp)next.push("GGT is high for a small infant: look at stool colour and measure conjugated bilirubin today.");
+ if(hidden)next.push("The high calcium was hidden by low albumin. Confirm it with ionised calcium.");
+ if(unsure&&!isFinite(ion))next.push("Ionised calcium decides here, because albumin is out of its range.");
+ if(low&&!pseudo&&mgD<0&&!edta)next.push("Magnesium first or together with calcium. Measure PTH again after magnesium is normal, before you say the glands are lost.");
+ if(low&&dir("pth")<0&&has("mg")&&mgD>=0&&!neo&&!D[N.hb])next.push("If PTH stays low, treatment is calcium by mouth and calcitriol. Keep calcium at the low end of normal and watch creatinine and urine calcium.");
+ if((low||on("rick")||on("bone"))&&(D[N.vd]&&D[N.vd].s>=4)&&!creUp&&!phHigh)next.push("Treat lack of vitamin D always together with calcium, by the vitamin D page. Check calcium, phosphate and ALP again after a month.");
+ if(!low&&!high&&creUp&&!D[N.ck])next.push("Creatinine is raised: read it with the kidney interpreter.");
+ if(phHigh&&(on("rick")||low)&&!has("cre"))next.push("Creatinine before any vitamin D: high phosphate can mean kidney failure.");
+ if(high&&hasP&&!silent){next.push("Do not look for the gland by scan before the blood picture is proved twice.");if(vdLow)next.push("Vitamin D is low as well. Correct it slowly, and only with calcium watched.");if(!has("rat")&&!pr&&fig<14&&!creUp)next.push("24 hour urine calcium with creatinine before anyone operates on the neck.")}
+ if(high&&hasP&&!silent&&pr)next.push("Refer to an obstetrician and a surgeon together. Tell the newborn team: the baby can have low calcium and fits in the first weeks.");
+ if(high&&hasP&&silent&&has("vd")&&vdLow)next.push("Do not treat the low vitamin D while calcium is high.");
+ if(has("rat")&&v("rat")>0&&v("rat")<=1){const r=v("rat");work.push(["Urine calcium to creatinine clearance ratio",f(r),high&&hasP&&!silent?(pr?"The limits were not made for pregnancy.":r<0.01?"Under 0.01: points to the harmless inborn type.":r<0.02?"0.01 to 0.02: grey zone. Correct vitamin D, stop thiazide, repeat.":"0.02 or more: points to an overactive gland."):"It is read only when calcium and PTH are both high."])}
+ if(hasP&&known)work.push(["PTH beside calcium",f(P)+" pg/mL",low?(pUp?"High, as it should be: the glands are healthy and the fault is elsewhere.":"Not high although calcium is low. This is wrong at any age"+(days<3?", but common in the first three days of life.":".")):high?(silent?"Under 20: the glands are switched off, calcium comes from elsewhere."+(y<1?" In an infant this limit is less certain.":""):"Not switched off. A PTH inside its range is not normal beside a high calcium."):pUp?"High: the glands may be paying for the normal calcium.":pr&&dir("pth")<0?"Low, and common in healthy pregnancy.":"Fits a normal calcium."]);
+ if(has("ph")&&child&&phD===0&&v("ph")>4.6)work.push(["Phosphate for age",f(v("ph"))+" mg/dL","Normal for this age. The same value would be high in an adult."]);
+ if(D[N.ref])next.push("After hunger: thiamine first, slow the feeds, and check phosphate, potassium and magnesium each day for the first days.");
+ if(pr===3&&has("alp")&&alpD>0)next.push("ALP above the range of late pregnancy: bilirubin, ALT, bile acids if she itches, blood pressure.");
+ if(alpD===0&&has("alp")&&on("rick"))next.push("A normal ALP does not exclude rickets. X-ray of wrist and knee decides.");
+ if(dir("alp")<0&&(bony||low)&&!edta)next.push("ALP is low for the age. Without malnutrition or a spoiled sample think of hypophosphatasia (inborn lack of ALP), and do not give vitamin D or calcium before it is excluded.");
+
+ /* headline */
+ const extra=["ph","mg","alp","vd","pth","cre","k","alb"].some(k=>!(k==="pth"&&pr&&dir(k)<0)&&(dir(k)!==0||["b","d"].includes(tone(k))));
+ let sum;
+ if(edta&&!on("tet"))sum=["b","Suspect a spoiled sample","Calcium very low with potassium very high fits blood from a purple tube. ECG and a new sample come first."];
+ else if(low&&isFinite(ca)&&ca<5.01&&!(ion<1))sum=["d","Calcium extremely low: check the unit and the tube first","Real values this low are rare. In mmol/L the same figure is dangerously high."];
+ else if(low&&unsure)sum=[sev,"Low total calcium, albumin is out of its range","The free calcium may be better than the total suggests. Measure ionised calcium."];
+ else if(low)sum=[sev,hasP?(pUp?"True low calcium, the glands answer":"True low calcium, PTH does not answer"):"Low calcium",hasP?(pUp?"PTH is high as it should be. The fault is supply, kidney or response, not the gland.":mgD<0?"First think of magnesium: it is quick to correct and copies a lost gland.":"PTH should be high. The gland is missing or asleep: magnesium tells which."):isFinite(alb)||isFinite(ion)?"Magnesium, phosphate and PTH divide the causes.":"Look at albumin first, then magnesium, phosphate and PTH."];
+ else if(high&&soft)sum=["w","Ionised calcium a little over the adult limit","Small children vary more. Repeat before you act."];
+ else if(high)sum=[sev,hasP?(silent?"High calcium, PTH switched off":"High calcium, PTH not switched off"):hidden?"High calcium hidden by low albumin":"High calcium",hasP?(silent?"The parathyroid glands are healthy. "+(y<1?"Look at the feed, the drops and the causes of infancy.":"Calcium comes from cancer, a granuloma, vitamin D or tablets."):creUp&&phHigh?"The glands drive calcium up, here with failing kidneys.":"The parathyroid gland drives calcium up, or it misreads calcium from birth."):"PTH from the same time divides the causes in two."];
+ else if(pseudo)sum=["w","Low total calcium explained by low albumin",basis==="ionised"?"The free calcium is normal. Do not give calcium for the number. Look for the reason of the low albumin.":"The free calcium is probably normal. In a very ill person measure ionised calcium, because the formula often misses a low one. Look for the reason of the low albumin."];
+ else if(okc&&unsure)sum=["b","Total calcium looks normal, but albumin is out of its range","Low albumin can hide a high calcium, and very high albumin a low one. Measure ionised calcium."];
+ else if((caBad||ionU||has("ca")&&!isFinite(ca))&&!known)sum=["b","The calcium cannot be read","Check the unit and the sample."];
+ else if(!known)sum=extra?["b","Bone or salt values are abnormal, calcium is missing","Add calcium with albumin. Without it the cause cannot be named."]:["n","No clear fault in these values","Calcium is missing: add it with albumin."];
+ else if(dx.length||extra)sum=[["ph","mg","pth","cre","k"].some(k=>["b","d"].includes(tone(k)))||bony&&dx.length?"b":"w","Calcium is normal, another value is not",pUp?"A normal calcium can be bought by a high PTH, and bone pays.":dx.length?"Read the causes below.":"Open the page of the marked value."];
+ else sum=["n","No clear fault in these values",bony?"Bone pain or bowed legs still need an X-ray.":"Calcium balance looks normal. If signs do not fit, measure ionised calcium."];
+ if(danger.length&&sum[0]!=="d")sum=[danger.length===1&&/^Cramps/.test(danger[0][0])&&sum[0]==="n"?"b":"d",sum[1]==="No clear fault in these values"?"Values are normal, but the signs need action":sum[1],sum[2]];
+ return {sum,danger,dx,work,next,odd};
+},
+how:[
+ ["Signs and ECG before arithmetic","Spasm, noisy breathing, fits or a long QT are treated as low calcium at once. Confusion, vomiting and thirst are read as high."],
+ ["Is it true?","Total calcium is allowed for albumin in adults only. Children, pregnant women and the very ill need ionised calcium. Very low calcium with very high potassium is a purple tube."],
+ ["PTH divides the causes","Calcium and PTH in opposite directions: the gland is healthy. In the same direction: the gland, or magnesium, is the fault."],
+ ["Phosphate and creatinine name the organ","Low phosphate: vitamin D or PTH at work. High phosphate: failing kidney or no PTH. High phosphate is normal in a small child, so the age range counts."],
+ ["Magnesium before the verdict","Low magnesium silences the gland. It is corrected first, then PTH is measured again."]
+],
+rel:["lab-ca","lab-phos","lab-mg","lab-alp","lab-albumin","lab-pth","lab-vitd"],
+ch:[["calcium-adult","Calcium disorders in adults"],["hypercalcaemia","High calcium"],["hyperparathyroidism","Overactive parathyroid"],["hypoparathyroidism","Underactive parathyroid"],["rickets-child","Rickets"],["neonatal-hypocalcaemia","Low calcium in the newborn"],["magnesium-adult","Magnesium disorders"],["phosphate-disorders","Phosphate disorders"]],
+limit:"This reads numbers and a few ticks. It does not see the ECG, the X-ray, the drug chart or the trend. The order of the causes is clinical judgement, not a tested score.",
+cs:[
+ {"age":[9,"m"],"s":"m","val":{"ca":6.9,"ion":0.81,"ph":4.1,"mg":2.17,"alp":467,"k":3,"pth":254,"vd":4},"story":"Italy, family from Afghanistan. Seven days of vomiting after feeds, up to eight times a day, with normal stools. He was breastfed, began other food at six months, and is mostly indoors. The soft spot of the skull is large, no bone looks deformed. The QT is long. Blood is alkaline, pH 7.64.","dx":"Rickets from severe lack of vitamin D, with low calcium and vomiting","how":"The wrist X-ray showed rickets. Calcium gluconate and potassium by vein stopped the vomiting and shortened the QT. Vitamin D and calcium by mouth followed, and two weeks after he went home calcium, phosphate and PTH were reported as normal.","lesson":"No bowed leg was seen and ALP was inside the range used here, yet the X-ray showed rickets. In a small infant low calcium comes before bent bones. Phosphate of 4.1 looks normal to an adult eye but is low at 9 months.","ask":"Which reading fits these values best?","o":["Lack of vitamin D, with healthy glands working at full power","Lost parathyroid glands, so nothing holds calcium up","Low magnesium that keeps the glands from answering","Vomiting alone: alkaline blood lowers only the free part"],"w":"Lost glands give a low PTH and a high phosphate; here PTH is 254 and phosphate is low for age. Magnesium of 2.17 is normal. Alkaline blood lowers the ionised part, but here total calcium is 6.9 as well.","src":["Francioni A and others. Atypical presentation of rickets with hypocalcemia-related emesis. Front Pediatr 2025","https://doi.org/10.3389/fped.2025.1627190"],"conv":"25-OH vitamin D was printed as less than 4 and is typed as 4","expect":{"first":"rickets","danger":"0\\.81","sum":"glands answer","not":"Too little PTH"}},
+ {"age":[35,"y"],"s":"f","val":{"ca":6.62,"mg":1,"pth":3.71,"vd":30.06,"tet":true,"thy":true},"story":"Honduras. She had a second neck operation for thyroid cancer. The next day her fingers tingled and her hands went into spasm. For five days she had calcium by drip and by mouth, and vitamin D, but calcium stayed between 6.48 and 7.36. Phosphate could not be measured.","dx":"Severe low magnesium that kept PTH low, after a neck operation","how":"Magnesium could be measured only on the sixth day. With magnesium by mouth calcium rose to 8.27, magnesium to 1.8, and the signs went. PTH had risen only a little, to 4.40, so some injury of the glands cannot be excluded.","lesson":"After neck surgery everybody thinks of the glands. When calcium does not hold in spite of large doses, measure magnesium on the first day, not on the sixth.","ask":"Calcium does not hold in spite of large doses. What is the most useful step now?","o":["Replace magnesium, go on with calcium, then repeat PTH","Double the calcium drip, because the glands are lost","Give a large dose of vitamin D and wait for its effect","Stop calcium, because low albumin explains the number"],"w":"Magnesium of 1.0 stops the release of PTH and makes bone deaf to it, so more calcium alone runs out again. Vitamin D is already 30. Low albumin does not give spasm.","src":["Flores CS and others. Delayed recognition of hypomagnesemia causing refractory hypocalcemia after reoperative neck surgery. Oxf Med Case Reports 2026","https://doi.org/10.1093/omcr/omag132"],"conv":"Calcium is from the first day, PTH and vitamin D from the fifth, magnesium from the sixth day after surgery","expect":{"first":"Low magnesium","top3":"Too little PTH","danger":"spasm"}},
+ {"age":[32,"y"],"s":"m","val":{"ion":0.62,"ph":4.955,"mg":2.188,"alp":109,"pth":2.5,"tet":true},"story":"Sri Lanka, during a dengue epidemic. Three days of fever and body aches, then painful spasms of the hands. White cells 3.2 and platelets 105 × 10⁹/L. He is short, and had both lenses replaced for cataract at 30 years. No neck operation, no medicine. Kidney tests and vitamin D are reported as normal.","dx":"Lifelong underactive parathyroid glands, uncovered by dengue fever","how":"Calcium gluconate by vein stopped the spasms. The CT of the brain showed calcium in the basal ganglia and cerebellum. Dengue antibodies were positive on day 8. He went home on calcium and alfacalcidol.","lesson":"Dengue can lower calcium a little, but rarely so far that hands go into spasm. Cataract at 30 and short stature were the old clues.","ask":"What explains the low calcium best?","o":["Missing PTH: the glands do not answer a very low calcium","Dengue alone, which will correct itself with the fever","Lack of vitamin D, with phosphate wasted by the kidney","Resistance to PTH, with a hormone that finds no answer"],"w":"PTH should be far above its range at a free calcium of 0.62, whatever the infection. Lack of vitamin D and resistance both give a high PTH, and lack of vitamin D usually a low phosphate and a high ALP.","src":["Higgoda R and others. Dengue fever manifesting with tetany as the first presentation of primary hypoparathyroidism. BMC Res Notes 2018","https://doi.org/10.1186/s13104-018-3701-2"],"conv":"Units converted: phosphate 1.6 mmol/L, magnesium 0.9 mmol/L. PTH was printed as less than 2.5 and is typed as 2.5","expect":{"first":"Too little PTH","danger":"spasm","not":"Low magnesium"}},
+ {"age":[42,"y"],"s":"f","p":2,"val":{"ca":17.996,"alb":3.26,"ph":2.013,"mg":1.677,"cre":0.724,"pth":621,"vd":18.8,"hyp":true},"story":"China, 15 weeks pregnant. Nausea and vomiting for over a month, treated as vomiting of pregnancy. She weighs 44 kg, is dry and a little sleepy. The ECG shows a second-degree heart block.","dx":"Overactive parathyroid gland (adenoma) in pregnancy, with calcium crisis","how":"Ultrasound showed a lump of 1.9 cm in the parathyroid region. After saline and furosemide calcium was 3.49 mmol/L, about 14 mg/dL, and the gland was removed at 15 weeks. Ten minutes later PTH was 43.8. She had a healthy girl by caesarean section at 39 weeks.","lesson":"Vomiting, thirst and sleepiness in early pregnancy are easily called normal. One calcium answers it. In pregnancy the total looks lower than it is, so any high value counts.","ask":"What do these values show?","o":["An overactive parathyroid gland and a dangerous calcium","Vomiting of pregnancy that has thickened the blood","Lack of vitamin D, with PTH rising as it should","A cancer hormone, with the parathyroid switched off"],"w":"Dryness can raise calcium a little, never to 18 with a PTH of 621. Lack of vitamin D gives a low or normal calcium. A cancer hormone would leave PTH low. High calcium, high PTH and low phosphate belong to the gland.","src":["Hao L and others. Primary hyperparathyroidism in pregnancy: a case report and review of the literature. Front Med 2026","https://doi.org/10.3389/fmed.2026.1912947"],"conv":"Units converted: calcium 4.49, phosphate 0.65, magnesium 0.69 mmol/L, creatinine 64 µmol/L, albumin 32.6 g/L","expect":{"first":"Overactive parathyroid","danger":"dangerously high","sum":"not switched off"}},
+ {"age":[28,"y"],"s":"m","val":{"ca":12.9,"ph":3.6,"mg":1.8,"cre":1.4,"k":3.3,"pth":0.3,"vd":28.26,"hyp":true,"wl":true},"story":"Iran, man from Afghanistan. Twenty days of belly pain that is worse after food, vomiting, constipation, fever, night sweats and weight loss. He passes urine often. No cough. Three sputum smears are negative. The report gives a corrected calcium of 14.1.","dx":"Disseminated tuberculosis with high calcium","how":"Sputum culture and PCR were positive, and so was pus from an abscess under the diaphragm. The bowel biopsy showed granulomas. Fluids and the usual treatment moved calcium only from 14.1 to 13.6. With four TB medicines it fell to 11 by discharge.","lesson":"There was no cough and the smears were negative. High calcium with PTH switched off in a young man who loses weight is a reason to look for TB. A 25-OH vitamin D that is not high does not exclude it: the granuloma makes the active form.","ask":"Which conclusion do the values allow?","o":["Not the parathyroid: look for TB, cancer or active vitamin D","An overactive parathyroid gland, hidden by low vitamin D","Poisoning by vitamin D tablets, proved by the level of 28","Failing kidneys that no longer remove calcium"],"w":"PTH under 0.3 excludes an overactive gland. A 25-OH vitamin D of 28 is not a poisoning level. Creatinine of 1.4 is only a little raised, as high calcium and vomiting dry the body; kidney failure by itself lowers calcium.","src":["Dehghan Manshadi SA and others. Disseminated tuberculosis presented with explicit hypercalcemia. Clin Case Rep 2024","https://doi.org/10.1002/ccr3.8507"],"conv":"PTH was printed as less than 0.3 and is typed as 0.3. Albumin was not printed","expect":{"first":"Tuberculosis","danger":"12\\.9","sum":"switched off","not":"Overactive parathyroid"}},
+ {"age":[84,"y"],"s":"f","val":{"ca":15.07,"alb":1.93,"cre":5.62,"k":3.92,"hyp":true,"bone":true},"story":"India. Bone pain for three months, for which she was given calcium. Now ten days of vomiting, constipation and much urine, and two days of confusion. She is dry and drowsy. Total protein is 9.27 g/dL and haemoglobin 6.5 g/dL.","dx":"Myeloma with high calcium and kidney failure","how":"The skull had many holes, the blood carried an M protein of 4.9 g/dL, and 60% of the marrow cells were plasma cells. Saline, calcitonin and zoledronic acid at a kidney dose were given, then myeloma treatment. After two weeks she was awake, with normal calcium and kidney values.","lesson":"Bone pain in an old person needs a blood count, creatinine, calcium and total protein before calcium tablets. Total protein of 9.27 with albumin of 1.93 leaves 7.34 of globulin.","ask":"How do you read the calcium of 15.07 with this albumin?","o":["It is even higher, about 16.7: ECG, saline and admission now","It is false: protein binds calcium, so the free part is normal","It is lower than printed, about 13.4, and can wait for PTH","It cannot be judged at all until the kidneys have recovered"],"w":"The missing albumin is 2.07 g/dL, and 2.07 × 0.8 = 1.66 is added, not taken away. A myeloma protein can rarely bind calcium and raise the total, but she is confused, dry and has failing kidneys: treat, and measure ionised calcium.","conv":"PTH was reported only as normal, without a number, so it is left out here","src":["Meena DS and others. Hypercalcemic encephalopathy as an initial presentation of multiple myeloma. Case Rep Emerg Med 2020","https://doi.org/10.1155/2020/4746865"],"expect":{"first":"Myeloma","danger":"dangerously high","work":"16\\.73"}},
+ {"age":[25,"y"],"s":"m","val":{"ca":14.108,"alb":4.78,"cre":2.138,"k":4.06,"pth":7.4,"hyp":true},"story":"China. One week without appetite, then two days of vomiting. He takes no medicine and no vitamins. Scans of chest and belly, bone scan, protein studies and tumour markers show nothing.","dx":"Vitamin D poisoning by dust at work","how":"25-OH vitamin D was over 150 ng/mL. He had packed vitamin D3 powder in a factory for two to three months. With saline, furosemide and calcitonin calcium and creatinine returned to normal.","lesson":"A low PTH clears the gland. After that the history is the test: drops, injections, tonics, and work.","ask":"Which test comes next?","o":["25-OH vitamin D, with questions about drops and work","A scan of the parathyroid glands to find an adenoma","24 hour urine calcium for the harmless inborn type","Bone marrow before any other blood test is done"],"w":"In an adenoma and in the inborn type PTH is high or not low; here it is 7.4. Marrow disease is unlikely at 25 with normal protein studies, and a blood test comes before a needle.","src":["Zhu S and others. Hypercalcemia and acute kidney injury caused by occupational inhalation of vitamin D3. Front Med 2026","https://doi.org/10.3389/fmed.2026.1932292"],"conv":"Units converted: calcium 3.52 mmol/L, creatinine 189 µmol/L, albumin 47.8 g/L","expect":{"top3":"vitamin D","danger":"13\\.48","sum":"switched off","not":"Overactive parathyroid"}}
+],
+src:[
+ ["MSD Manual Professional. Hypocalcemia","https://www.msdmanuals.com/professional/nephrology/electrolyte-disorders/hypocalcemia"],
+ ["MSD Manual Professional. Hypercalcemia","https://www.msdmanuals.com/professional/nephrology/electrolyte-disorders/hypercalcemia"],
+ ["MSD Manual Professional. Neonatal hypocalcemia","https://www.msdmanuals.com/professional/pediatrics/metabolic-electrolyte-and-toxic-disorders-in-neonates/neonatal-hypocalcemia"],
+ ["MSD Manual Professional. Neonatal hypercalcemia","https://www.msdmanuals.com/professional/pediatrics/metabolic-electrolyte-and-toxic-disorders-in-neonates/neonatal-hypercalcemia"],
+ ["MSD Manual Professional. Hypophosphatemic rickets","https://www.msdmanuals.com/professional/pediatrics/congenital-renal-transport-abnormalities/hypophosphatemic-rickets"],
+ ["Royal Children's Hospital Melbourne. Hypocalcaemia","https://www.rch.org.au/clinicalguide/guideline_index/Hypocalcaemia/"],
+ ["NHS Lanarkshire. Management of hypocalcaemia in secondary care, 2025","https://rightdecisions.scot.nhs.uk/media/tr1p2ucm/management-of-hypocalcaemia-in-secondary-care.pdf"],
+ ["NHS Lanarkshire. Hypercalcaemia in adult patients in secondary care, 2022","https://rightdecisions.scot.nhs.uk/media/2143/hypercalcaemia-in-adult-patients-in-secondary-care-13102022.pdf"],
+ ["A practical approach to hypercalcemia. Am Fam Physician 2003","https://www.aafp.org/pubs/afp/issues/2003/0501/p1959.html"],
+ ["Approach to the diagnosis and management of primary hyperparathyroidism. Diagnostics 2026","https://doi.org/10.3390/diagnostics16223900"],
+ ["Paradoxical inadequate PTH secretion secondary to severe hypomagnesemia. Kidney Med 2025","https://doi.org/10.1016/j.xkme.2025.101046"],
+ ["An update on the biochemical staging of nutritional rickets. Nutrients 2026","https://doi.org/10.3390/nu18233968"],
+ ["Albumin-corrected calcium in the intensive care unit. PLoS One 2026","https://doi.org/10.1371/journal.pone.0354233"],
+ ["Vitamin D status and calcium-phosphate metabolism in hypophosphatasia. Nutrients 2026","https://doi.org/10.3390/nu18193119"],
+ ["Recurrent severe hypocalcemia in advanced breast cancer. J Med Case Rep 2024","https://doi.org/10.1186/s13256-024-04478-3"],
+ ["Phosphate and metabolic bone disease of prematurity. BMC Pediatr 2026","https://doi.org/10.1186/s12887-026-06940-1"],
+ ["Ministry of Health, Bhutan. IMNCI guideline 2024",""]
+]}),
 ({id:"read-clot",t:"Clotting tests: read the whole report",see:"Which part of clotting has failed, how dangerous is it, and what must be done now?",
 also:["coagulation profile interpreter","coagulation screen","PT aPTT interpreter","DIC score calculator","ISTH score","mixing test","bleeding disorder calculator"],
 age:[35,"y"],
@@ -1183,6 +1697,211 @@ cs:[
  {"age":[30,"y"],"s":"f","p":0,"val":{"inr":1,"aptt":37.4,"plt":627,"hb":10.6,"bleed":true},"story":"A woman from Sri Lanka, 17 days after a second caesarean section, has severe lower abdominal pain. There is a large collection of blood in the abdominal wall and the scar bleeds. She has never had unusual bleeding before.","dx":"Acquired haemophilia A after childbirth","how":"She was operated on twice for haematomas without finding a bleeding vessel. Later the mix showed an inhibitor that acted with time, compatible with an antibody to factor VIII. She received activated factor VII, tranexamic acid and prednisone and improved within 48 hours. Factor VIII and the inhibitor level could not be measured, so the diagnosis rests on the mixing test and the course.","lesson":"The aPTT was barely above the range, and the obvious reading was a surgical bleed. In new bleeding after childbirth any long aPTT needs a mixing test with incubation.","ask":"The aPTT is only just long. What is the best next step?","o":["Mixing test with 2 hours of incubation, and factor VIII","Operate again at once to find the bleeding vessel","Give iron and call the clotting normal for this stage","Give vitamin K and repeat the PT the next day"],"w":"Surgery without knowing the clotting fault adds new wounds that bleed. A long aPTT with new bleeding cannot be called normal because the excess is small. The INR is 1.0, so vitamin K has nothing to correct.","src":["Rishard M et al. Postpartum-acquired hemophilia A presenting as a recurrent rectus sheath hematoma following cesarean section. J Med Case Rep 2026","https://doi.org/10.1186/s13256-026-06831-0"],"conv":"INR printed as 0.998, entered as 1.0.","expect":{"first":"acquired haemophilia","danger":"factor VIII"}}],
 limit:"This reads numbers, not the patient. It does not test platelet function or factor XIII, most clotting ranges were not measured in Bhutan, and it cannot see the drugs, the trend or a sampling error.",
 src:[["Normal ranges and bands: see the lab test pages linked above",""],["Ministry of Health, Bhutan. Integrated Management of Neonatal and Childhood Illness 2024",""],["Ministry of Health, Bhutan. Guideline on the appropriate clinical use of blood and blood products","https://bloodsafety.gov.bt/wp-content/uploads/2023/03/clinicalblooduse.pdf"],["Practical-Haemostasis.com. ISTH overt DIC score, 2025 update","https://practical-haemostasis.com/Clinical%20Prediction%20Scores/Formulae%20code%20and%20formulae/Formulae/DIC/isth_dic_score_2025.html"],["Bakhtiari K et al. Prospective validation of the ISTH scoring system for disseminated intravascular coagulation. Crit Care Med 2004","https://doi.org/10.1097/01.ccm.0000147769.07699.e3"],["Jonard M et al. Comparison of two diagnostic scores of DIC in pregnant women admitted to the ICU. PLoS One 2016","https://doi.org/10.1371/journal.pone.0166471"],["Australasian Neonatal Medicines Formulary. Vitamin K1 2021","https://www.seslhd.health.nsw.gov.au/sites/default/files/groups/neomed21vitaminK1.pdf"],["MSD Manual Professional. Excessive bleeding","https://www.msdmanuals.com/professional/hematology-and-oncology/hemostasis/excessive-bleeding"],["NHS England North West. Postpartum haemorrhage guideline, version 2","https://www.england.nhs.uk/north-west/wp-content/uploads/sites/48/2026/09/NW_PPH_Guideline_V2_FINAL.pdf"]]}),
+({id:"read-fever",t:"Fever in Bhutan: which disease do the tests support?",see:"What do these tests say on this day of fever, and which deadly but treatable disease must be covered now?",
+also:["fever interpreter","acute undifferentiated fever","AUFI","tropical fever panel","dengue or scrub typhus","NS1 negative","fever panel negative","co-infection"],
+age:[35,"y"],
+how:[["Danger and age first","A baby under 3 months, shock, confusion, bleeding or fast breathing cannot wait. The tests are taken beside the treatment."],
+ ["Read each test against the day of fever","NS1, the malaria film and the blood culture look for the germ, so they work early. IgM strips and Widal wait for the body's answer, so a negative one in the first days excludes nothing."],
+ ["Travel decides about malaria","WHO certified Bhutan malaria-free on 16 December 2026. Cases still arrive: 563 of 693 from 2013 to 2024 were imported. A journey in the last 12 months means film and rapid test now."],
+ ["Look at the pattern","White cells, platelets, haematocrit, liver, kidney and CRP each push one disease up and another down."],
+ ["Ask if one disease explains everything","A positive strip does not close the case. What does not fit points to a second infection or an old antibody."]],
+rel:["lab-fever","lab-malaria","lab-dengue","lab-scrub","lab-lepto","lab-typhoid","lab-cbc","lab-alt","lab-crp","lab-bcx"],
+ch:[["fever-approach","Approach to fever"],["dengue-adult","Dengue in adults"],["scrub-adult","Scrub typhus in adults"],["leptospirosis","Leptospirosis"],["malaria-adult","Malaria in adults"],["enteric-adult","Typhoid in adults"],["fever-returned-traveller","Fever in a returned traveller"],["sepsis-adult","Sepsis in adults"]],
+f:[
+ {k:"day",g:"Day of illness",n:"Day of fever today",u:"day",q:["lab-fever","Day of fever today"]},
+ {k:"hct0",g:"Blood count",n:"Haematocrit at the start (first 3 days)",u:"%",q:["lab-hb","Haematocrit"]},
+ {k:"hct",g:"Blood count",n:"Haematocrit now",u:"%",q:["lab-hb","Haematocrit"]},
+ {k:"hb",g:"Blood count",n:"Haemoglobin",u:"g/dL",alt:[["g/L",10]],q:["lab-hb","Haemoglobin"]},
+ {k:"wbc",g:"Blood count",n:"White cells, total",u:"×10⁹/L",alt:[["per µL",1000]],q:["lab-wbc","White cells, total"]},
+ {k:"neu",g:"Blood count",n:"Neutrophils",u:"×10⁹/L",alt:[["per µL",1000]],q:["lab-neut","Neutrophil count (ANC)"]},
+ {k:"eos",g:"Blood count",n:"Eosinophils",u:"×10⁹/L",alt:[["per µL",1000]],q:["lab-eos","Eosinophil count (AEC)"]},
+ {k:"plt",g:"Blood count",n:"Platelets",u:"×10⁹/L",alt:[["per µL",1000],["lakh/µL",0.01]],q:["lab-plt","Platelet count"]},
+ {k:"alt",g:"Liver, kidney, inflammation",n:"ALT (SGPT)",u:"U/L",q:["lab-alt","ALT (SGPT)"]},
+ {k:"ast",g:"Liver, kidney, inflammation",n:"AST (SGOT)",u:"U/L",q:["lab-alt","AST (SGOT)"]},
+ {k:"bili",g:"Liver, kidney, inflammation",n:"Total bilirubin",u:"mg/dL",alt:[["µmol/L",17.1]],q:["lab-bili","Total bilirubin"]},
+ {k:"creat",g:"Liver, kidney, inflammation",n:"Creatinine",u:"mg/dL",alt:[["µmol/L",88.4]],q:["lab-creat","Creatinine"]},
+ {k:"crp",g:"Liver, kidney, inflammation",n:"CRP",u:"mg/L",alt:[["mg/dL",0.1]],q:["lab-crp","CRP"]},
+ {k:"ns1",g:"Tests for the germ",n:"Dengue NS1",sel:[["pos","Positive"],["neg","Negative"],["nd","Not done"]]},
+ {k:"mal",g:"Tests for the germ",n:"Malaria film or rapid test",sel:[["pos","Positive: falciparum, or type not known"],["pv","Positive: vivax only"],["neg","Negative"],["nd","Not done"]]},
+ {k:"bcx",g:"Tests for the germ",n:"Blood culture",sel:[["pos","Positive: Salmonella Typhi or Paratyphi"],["oth","Positive: another germ, or name not known yet"],["neg","Negative so far"],["nd","Not done"]]},
+ {k:"igm",g:"Tests for antibodies",n:"Dengue IgM",sel:[["pos","Positive"],["neg","Negative"],["nd","Not done"]]},
+ {k:"igg",g:"Tests for antibodies",n:"Dengue IgG",sel:[["pos","Positive"],["neg","Negative"],["nd","Not done"]]},
+ {k:"scr",g:"Tests for antibodies",n:"Scrub typhus test",sel:[["pos","Positive"],["neg","Negative"],["nd","Not done"]]},
+ {k:"lep",g:"Tests for antibodies",n:"Leptospira test",sel:[["pos","Positive"],["neg","Negative"],["nd","Not done"]]},
+ {k:"wid",g:"Tests for antibodies",n:"Widal",sel:[["pos","Positive"],["neg","Negative"],["nd","Not done"]]},
+ {k:"travel",g:"What you know",n:"Stay in a malaria area in the last 12 months",yn:1},{k:"esc",g:"What you know",n:"Eschar: painless black scab",yn:1},{k:"water",g:"What you know",n:"Contact with flood water, mud or wet fields",yn:1},{k:"bleed",g:"What you know",n:"Bleeding",yn:1},{k:"warn",g:"What you know",n:"Belly pain, repeated vomiting or big liver",yn:1},{k:"conf",g:"What you know",n:"Confused, drowsy or fits",yn:1},{k:"shock",g:"What you know",n:"Cold hands, weak pulse or low blood pressure",yn:1},{k:"breath",g:"What you know",n:"Fast breathing or low oxygen",yn:1},{k:"abx",g:"What you know",n:"Antibiotic already taken",yn:1}],
+run(h){
+ const o={danger:[],dx:[],work:[],next:[],odd:[]},f=h.f,on=h.on,s=h.sel,preg=h.preg>0,tiny=h.days<91.3,kid=h.y<15,adult=h.y>=18,W=(...a)=>o.work.push(a),A=(...a)=>o.danger.push(a);
+ /* values that cannot be true are named, then left out */
+ const no={},wrong=(k,t)=>{no[k]=1;o.odd.push(t)};
+ [["hct","Haematocrit"],["hct0","First haematocrit"]].forEach(([k,n])=>{if(h.has(k)&&(h.v(k)>85||h.v(k)<5))wrong(k,`${n} ${f(h.v(k))} % cannot be true. Check the typing.`)});
+ if(h.has("hb")&&(h.v("hb")>30||h.v("hb")===0))wrong("hb",`Haemoglobin ${f(h.v("hb"))} g/dL cannot be true. If the report is in g/L, change the unit: 134 g/L is 13.4 g/dL.`);
+ [["wbc","White cells",1500],["neu","Neutrophils",1200],["eos","Eosinophils",200],["plt","Platelets",10000]].forEach(([k,n,m])=>{if(h.v(k)>m)wrong(k,`${n} ${f(h.v(k))} ×10⁹/L cannot be true. If the report is per µL, change the unit: 250,000 per µL is 250.`)});
+ if(h.v("bili")>90)wrong("bili",`Bilirubin ${f(h.v("bili"))} mg/dL cannot be true. If the report is in µmol/L, change the unit.`);
+ if(h.v("creat")>50)wrong("creat",`Creatinine ${f(h.v("creat"))} mg/dL cannot be true. If the report is in µmol/L, change the unit.`);
+ if(h.v("day")>1000)wrong("day","This day of fever cannot be right. Count the first day with fever as day 1.");
+ const has=k=>!no[k]&&h.has(k),v=k=>no[k]?NaN:h.v(k),hi=k=>!no[k]&&h.high(k),lo=k=>!no[k]&&h.low(k);
+ if(has("wbc")&&has("neu")&&v("neu")+(has("eos")?v("eos"):0)>v("wbc")*1.03){o.odd.push("The separate white cells add up to more than the total. Enter absolute counts, not percentages: total × % ÷ 100.");no.neu=no.eos=1}
+ if(has("hb")&&has("hct")&&(v("hct")/v("hb")<2.2||v("hct")/v("hb")>4))o.odd.push(`Haemoglobin ${f(v("hb"))} g/dL and haematocrit ${f(v("hct"))} % do not belong together: haemoglobin × 3 should be close to the haematocrit. Repeat the sample before you read a leak or a bleed from it.`);
+ if(has("day")&&v("day")<1)o.odd.push("The first day with fever is day 1, not day 0.");
+ const D=has("day")?Math.max(1,v("day")):NaN,known=isFinite(D),ds=known?"day "+f(D):"an unknown day",before=n=>known&&D<n,from=n=>known&&D>=n;
+ const ill=on("conf")||on("shock")||on("breath"),lowW=lo("wbc")||(!has("wbc")&&lo("neu")),dw=lowW||(!tiny&&v("wbc")<5),highW=hi("wbc")||hi("neu"),lowP=lo("plt")&&v("plt")<150,liver=["alt","ast"].some(k=>hi(k)&&v(k)>h.r(k).hi*1.5),top=Math.max(has("alt")?v("alt"):0,has("ast")?v("ast"):0),hep=top>=1000,yel=hi("bili"),kidney=hi("creat")&&v("creat")>h.r("creat").hi*1.2,bk=kidney?h.band("creat"):null,kbad=!!bk&&bk[4]==="d",crpHi=v("crp")>50,eos0=has("eos")&&v("eos")<=.01,neut0=v("neu")<.5;
+ const malP=s("mal")==="pos"||s("mal")==="pv",ns1P=s("ns1")==="pos",igmP=s("igm")==="pos",iggP=s("igg")==="pos",scrP=s("scr")==="pos",lepP=s("lep")==="pos",typ=s("bcx")==="pos",germ=s("bcx")==="oth",needMal=on("travel")&&!malP&&s("mal")!=="neg";
+ /* haematocrit against the patient's own start */
+ let rise=NaN,leak=false;
+ if(has("hct")&&has("hct0")){rise=(v("hct")-v("hct0"))/v("hct0")*100;const r=Math.round(rise);leak=rise>=20;W("Change of haematocrit",`${rise>0?"+":""}${f(r)} %`,leak?"20 % or more above the patient's own start: plasma is leaking out of the vessels.":rise>0?"Some rise. Poor drinking does this too, or the leak is starting. Repeat within the day.":rise<0?"A fall. With warm hands it means recovery or enough fluid. With a weak pulse it means bleeding.":"No change.")}
+ else if(has("hct")&&h.y>=.5&&h.y<18&&!preg){const u=h.y<2?36:h.y<6?37:h.y<12?40:h.sex==="m"?43:41,l=Math.round(u*1.2),over=v("hct")>=l;leak=over&&(lowP||!has("plt"));W("Haematocrit without a first value",`${f(v("hct"))} %`,`Usual at this age in the Bhutan dengue guideline: ${h.y>=12?"41 to 43":u} %. A rise of 20 % would be about ${l} %.${leak?" This child is there: treat it as a leak.":over?" This child is there, but the platelets are not low. Drinking too little or living high can do this. Repeat both within the day.":" A thin or anaemic child leaks at a lower number, so look for an old blood count."}`)}
+ const thick=!leak&&!has("hct0")&&hi("hct")&&(v("plt")<100)&&!tiny;
+ /* each test against the day */
+ const nd=known?"":" Without the day of fever nobody can read this result.",early=n=>`On ${ds} it is too early for antibodies.${n}`;
+ if(ns1P)W("Dengue NS1","Positive","Virus protein is in the blood: dengue now. It is almost never falsely positive, but it does not exclude a second infection."+(from(10)?" After day 9 it is unusual: check the day, or a new fever has begun.":""));
+ if(s("ns1")==="neg")W("Dengue NS1","Negative",!known?"It counts only in the first 5 days."+nd:D<2?"Too early. The protein appears after about 24 hours. Repeat tomorrow.":D<6?(iggP?"It carries less weight here: with old IgG in the blood NS1 finds only 67 to 77 % of cases.":"It speaks against a first dengue. In a second dengue NS1 finds only 67 to 77 %."):"The time of NS1 is over or ending. This result excludes nothing: read the IgM.");
+ if(igmP)W("Dengue IgM","Positive",before(4)?`On ${ds} this is early. It may come from an infection months ago, or the day is counted wrongly.`:"Fits dengue in this illness, but IgM can stay for months: probable, not proven."+nd);
+ if(s("igm")==="neg")W("Dengue IgM","Negative",before(5)?early(" It excludes nothing."):!known?"It counts only from day 5."+nd:D<8?"IgM is only starting. If the picture fits, repeat after 5 to 7 days.":"It speaks against a first dengue. In a second one IgM can be missing: look at IgG.");
+ if(iggP)W("Dengue IgG","Positive",h.y<1.5?"In a baby it can be the mother's antibody. It says nothing about this fever.":ns1P||igmP?"Together with NS1 or IgM it suggests a second dengue, which leaks more often. Watch closely.":"Alone it means an old infection, or a second one in which IgM is missing. It does not prove dengue now.");
+ if(s("igg")==="neg")W("Dengue IgG","Negative","No sign of an earlier dengue. In a first infection IgG comes only after about day 7.");
+ if(malP)W("Malaria test","Positive",s("mal")==="pv"?"Vivax now. Ask for the film: it shows species, count and a second species.":"Malaria now. The film gives species and count. A rapid test can stay positive for 1 to 5 weeks after treatment.");
+ if(s("mal")==="neg")W("Malaria test","Negative",on("travel")?"One negative test does not exclude malaria. Repeat the film every "+(ill?"6 to 12":"12 to 24")+" hours until three are negative.":"Malaria is very unlikely without travel to a malaria area.");
+ if(needMal)W("Malaria test","Missing","The journey makes this the first test of all. The result should be back within 1 hour.");
+ if(scrP)W("Scrub typhus test","Positive",before(5)?`Early for day ${f(D)}. It can come from a bite last year, but the drug is safe, so treat if it fits.`:"Supports scrub typhus. IgM can stay for up to 12 months, so the picture must fit and the fever should fall within 48 hours of doxycycline.");
+ if(s("scr")==="neg")W("Scrub typhus test","Negative",on("esc")?"Ignore it. The eschar is stronger than the strip on any day.":before(7)?early(" Scrub typhus is not excluded."):"Rapid tests find only about 66 % of cases. Scrub typhus is less likely, not excluded."+nd);
+ if(lepP)W("Leptospira test","Positive",before(5)?`Early for day ${f(D)}. About 1 in 5 adults in the south has old antibodies.`:"Supports leptospirosis, but about 1 in 5 adults in southern Bhutan has old antibodies. A second serum proves it.");
+ if(s("lep")==="neg")W("Leptospira test","Negative",before(8)?`Before the second week the strip finds only 63 to 72 % of cases. On ${ds} leptospirosis is not excluded.`:known?"After day 7 the strip finds over 90 %. Leptospirosis is now unlikely, unless an early antibiotic held back the antibodies.":"Before day 7 it misses about a third."+nd);
+ if(typ)W("Blood culture","Salmonella Typhi or Paratyphi","Proof of enteric fever. Read which drugs work.");
+ if(germ)W("Blood culture","Another germ","Living bacteria in the blood until shown to be skin germs. See the patient now.");
+ if(s("bcx")==="neg")W("Blood culture","Negative so far",`One culture finds only 59 of 100 typhoid cases${on("abx")?", and about a third fewer after an antibiotic":from(8)?", and about a third fewer in the second week":""}. Scrub typhus and leptospirosis never grow in normal bottles.`);
+ if(hi("eos"))W("Eosinophils",`${f(v("eos"))} ×10⁹/L`,"High. Typhoid, dengue and bacterial sepsis push them down, so look beyond these. Ask about new drugs, raw pork, worms and allergy.");
+ if(s("wid")==="pos")W("Widal","Positive","Do not treat this number. Of 100 people without typhoid it is wrong in 27, and old infections or vaccines leave it positive for years.");
+ if(s("wid")==="neg")W("Widal","Negative",before(8)?"In the first week it is mostly negative in true typhoid. It excludes nothing.":"It misses 37 of 100 cases. Typhoid is not excluded.");
+ /* what does not fit dengue alone */
+ const den=ns1P||igmP,odds=[highW&&"high white cells",crpHi&&"CRP above 50",yel&&v("bili")>=2&&"a bilirubin of 2 mg/dL or more",kidney&&!on("shock")&&"raised creatinine",on("esc")&&"an eschar",from(8)&&"fever after day 7",(typ||germ)&&"a germ in the blood culture"].filter(Boolean);
+ if(den&&odds.length&&!tiny)o.odd.push(`Dengue alone does not explain ${odds.join(", ")}. Look for a second, treatable infection: scrub typhus, leptospirosis, malaria after travel, bacterial sepsis.`);
+ if(malP&&!on("travel"))o.odd.push("Malaria without a known journey: ask again about the last 12 months, about work across the border and a blood transfusion. Report it today, because a local case would matter for the whole country.");
+ if([igmP&&!ns1P,scrP,lepP,s("wid")==="pos"].filter(Boolean).length>1)o.odd.push("More than one antibody test is positive. That can be old antibodies, a cross-reaction or two real infections. Treat what is treatable, and send a second serum after about 2 weeks.");
+ if(before(4)&&igmP&&!ns1P)o.odd.push("IgM before day 4 without NS1 does not fit a dengue that has just begun. Ask again when the first fever was, and if there was a fever in recent months.");
+ /* doses from the Bhutanese guidelines, as on the test pages */
+ const doxy=preg?"azithromycin 500 mg once daily for 7 days, instead of doxycycline":adult?"doxycycline 100 mg twice daily for 7 to 10 days":"doxycycline 2.2 mg/kg twice daily under 45 kg, 100 mg twice daily from 45 kg, for at least 7 days",cef=adult?"ceftriaxone 2 g into the vein":"ceftriaxone 80 to 100 mg/kg into the vein, not more than the adult dose",cefM=!on("conf")?cef:adult?"ceftriaxone 2 g into the vein every 12 hours, the dose for meningitis":"ceftriaxone 100 mg/kg into the vein once daily, the dose for meningitis, not more than the adult dose",doxS=preg?"azithromycin 500 mg once daily into the vein, and call the specialist":adult?"doxycycline 200 mg twice daily on day 1, then 100 to 200 mg twice daily, together with azithromycin 500 mg once daily, into the vein if possible":"doxycycline 2.2 mg/kg twice daily under 45 kg, 100 mg twice daily from 45 kg, together with azithromycin 10 mg/kg (at most 500 mg) once daily, into the vein if possible",sep=tiny?"neosepsis-child":h.y<18?"sepsis-child":"sepsis-adult",art="artesunate into the vein or muscle: 2.4 mg/kg, or 3.0 mg/kg under 20 kg";
+ /* babies under 3 months: sepsis first, whatever the strips say */
+ if(tiny){
+  A("Fever under 3 months.","Any day of fever is tested today, because a baby hides sepsis. Urine by catheter, blood count, blood culture and glucose. Under 28 days, or ill, or feeding badly: admit, lumbar puncture and antibiotics into the vein at once.");
+  if(ill)A(on("shock")?"Shock in a small baby.":on("conf")?"Drowsy or fitting baby.":"Baby with fast breathing or low oxygen.","Oxygen, warmth, glucose, blood culture and antibiotics into the vein within the hour, by the chapter on sepsis. Fluid in small measured steps. Call the child specialist now.");
+  if(germ||typ)A("A germ grows in the blood culture.","See the baby now, lumbar puncture when safe, antibiotics into the vein before the full name is known.");
+  if(leak)A("Plasma is leaking.","The haematocrit is 20 % or more above the start. Admit, fluid in small measured steps by the dengue chapter, haematocrit after each. Sepsis is still covered.");
+  if(on("bleed"))A("Bleeding in a small baby.","Platelets, PT and blood group now. Ask if vitamin K was given at birth.");
+  if(hep)A("Liver enzymes above 1000.","Glucose, INR and the child specialist now. Sepsis, shock and virus infection of the newborn do this.");
+  o.dx.push(["Sepsis, urine infection or meningitis","A small baby cannot keep germs in one place, and the signs are few.","urine by catheter, blood culture, lumbar puncture if ill or under 28 days",sep]);
+  if(malP){A("Malaria in a small baby.",`It can pass from mother to baby or come from a journey. Call the child specialist now. If the baby is drowsy, breathes fast or is in shock: ${art}.`);o.dx.push(["Malaria","Parasites are in the blood.","film with count, glucose, haemoglobin, film of the mother","malaria-child"])}
+  if(ns1P)o.dx.push(["Dengue as well","NS1 is virus protein from the baby itself. A mother ill near birth can pass it on.","haematocrit and platelets every day; sepsis is still covered","dengue-child"]);
+  if(scrP||on("esc"))o.dx.push(["Scrub typhus","Possible after a bite or from the mother. Antibodies alone may be the mother's.","skin of the baby, fever of the mother, PCR; ask the child specialist about treatment","scrub-child"]);
+  [["plt","Platelets","×10⁹/L"],["hb","Haemoglobin","g/dL"],["hct","Haematocrit","%"],["wbc","White cells","×10⁹/L"],["neu","Neutrophils","×10⁹/L"],["bili","Bilirubin","mg/dL"],["creat","Creatinine","mg/dL"]].forEach(([k,n,u])=>{if(!has(k))return;const z=h.band(k);if(z&&z[4]==="d"&&!(k==="hct"&&(leak||has("hb")&&lo("hct"))))A(`${n} ${f(v(k))} ${u}: ${z[1].charAt(0).toLowerCase()+z[1].slice(1)}.`,z[3])});
+  if(needMal)o.next.push("Malaria film and rapid test now, for the baby and for a mother with fever.");
+  o.next.push("Strips for tropical fevers must not delay cultures and antibiotics.","A low CRP or a normal white cell count does not make it safe to send this baby home.");
+  o.sum=["d","Fever under 3 months: sepsis until excluded","Cover now: bacterial sepsis and meningitis. The tropical tests come second."];return o;
+ }
+ /* weights: they only set the order, they are not a published score and are never shown */
+ let d=1,c=1,l=.5,m=0,t=1,b=.5,x=1.2;
+ if(ns1P)d+=8;if(igmP)d+=before(4)?1.5:4;if(iggP&&h.y>=1.5)d+=.5;if(lowW)d+=2;else if(dw)d+=1;if(highW)d-=2;if(lowP)d+=1.5;if(crpHi)d-=kid?1:2;if(leak)d+=3;else if(thick)d+=2;if(on("warn"))d+=.5;if(s("ns1")==="neg"&&D>=2&&D<6)d-=iggP?1:2;if(s("igm")==="neg"&&D>=8)d-=3;if(yel&&v("bili")>=3)d-=1;if(kbad)d-=1;if(from(7)&&!den)d-=1;if(D>14)d-=3;
+ if(on("esc"))c+=9;if(scrP)c+=before(5)?3:5;if(s("scr")==="neg"&&D>=8)c-=1.5;if(from(5))c+=1;if(lowP)c+=1.5;if(liver)c+=1;if(crpHi)c+=1;if(has("wbc"))c+=lowW?-.5:.5;if(D>21)c-=4;
+ if(on("water"))l+=2.5;if(lepP)l+=before(5)?2.5:4;if(s("lep")==="neg"&&D>=8)l-=2.5;if(highW)l+=1.5;if(yel)l+=1+(v("bili")>=3&&has("alt")&&v("alt")<300?1.5:0);if(kidney)l+=kbad?2.5:1;if(has("crp"))l+=crpHi?1:adult?-2:0;if(lowP)l+=.5;if(D>30)l-=2;
+ if(malP)m+=25;else if(on("travel")){m+=s("mal")==="neg"?(ill?2.5:1):5;if(lowP)m+=1;if(yel)m+=.5;if(lo("hb"))m+=1;if(crpHi)m+=.5}
+ if(typ)t+=20;if(from(5))t+=1;if(from(7))t+=1;if(eos0)t+=2;if(has("wbc")||has("neu"))t+=highW?-1:from(4)||eos0?1:0;if(lowP)t+=.3;if(crpHi)t+=.5;if(hi("eos"))t-=2.5;if(s("wid")==="pos")t+=.3;if(on("travel")&&from(7))t+=.5;
+ if(germ)b+=11;if(highW)b+=2.5;if(neut0)b+=5;if(on("shock"))b+=2.5;if(on("conf"))b+=2.5;if(on("breath"))b+=1.5;if(ill)x-=3;if(v("crp")>100)b+=1.5;
+ if(has("crp")&&v("crp")<=10)x+=2;if(before(5))x+=.6;if(lowP||highW||yel||kidney||liver||crpHi)x-=1;if(from(8))x-=1;if(den||malP||typ||germ||on("esc"))x-=3;
+ const sick=lowP||liver;
+ const cand=[
+  [d,ns1P?"Dengue":igmP?"Dengue, probable":"Dengue",ns1P?"NS1 is a piece of the virus itself."+(leak||thick?" The blood is getting thick because plasma leaves the vessels.":""):leak?"The blood has become thick because plasma leaves the vessels. Dengue is the main cause of this.":"The virus slows the marrow: white cells fall first, then platelets, and the haematocrit rises when plasma leaks.",ns1P||igmP?"blood count every day until 1 to 2 days after the fever has gone":from(8)?"IgM now, and a second serum after 10 to 14 days":from(6)?"NS1 and IgM together":"NS1, best in the first 3 days, with IgM on the same strip",kid?"dengue-child":"dengue-adult"],
+  [c,on("esc")?"Scrub typhus":scrP?"Scrub typhus, probable":"Scrub typhus",on("esc")?"The scab is where the mite bit. It makes the diagnosis on any day of fever, without a test.":"The germ lives in the lining of small vessels. Platelets stick there, the liver enzymes rise and white cells stay normal at first.",on("esc")?"PCR of the crust. Fever gone within 48 hours of the first dose":"search the whole skin for an eschar; "+(from(7)?"IgM test":"PCR of blood or crust, IgM again after day 7")+"; fever gone within 48 hours of treatment",kid?"scrub-child":"scrub-adult"],
+  [l,"Leptospirosis",yel&&v("bili")>=3?"The germ stops the flow of bile but kills few liver cells, so bilirubin is high with little ALT. It also harms the kidney.":"The germ comes from animal urine in water and mud. It attacks kidney, liver, muscle and small vessels.",(before(7)?"PCR of blood, IgM again after day 7":"IgM test, PCR of urine")+"; red eyes, tender calves, CK; second serum after 2 to 3 weeks","leptospirosis"],
+  [m,malP?(s("mal")==="pv"?"Vivax malaria":"Malaria"):s("mal")==="neg"?"Malaria, not yet excluded":"Malaria until tested",malP?"Parasites are in the blood now. They break red cells and use up platelets.":"The journey makes it possible, and falciparum can kill within hours.",malP?"film with species and count, repeated every day; glucose, haemoglobin, creatinine":"film and rapid test now, film again every "+(ill?"6 to 12":"12 to 24")+" hours until three are negative",preg?"malaria-pregnancy":kid?"malaria-child":"malaria-adult"],
+  [t,typ?"Enteric fever (typhoid or paratyphoid)":"Typhoid",typ?"The germ grows from the blood.":(from(7)?"Fever has lasted a week or more":"Typical is a fever that climbs from day to day")+(has("wbc")&&!highW?", and white cells are not high, because the marrow is held back":"")+(eos0?". No eosinophils at all: seen in 47 % of typhoid and 9 % of other fevers":"")+".",typ?"drug sensitivity; stool culture after recovery for people who prepare food":"blood culture before the antibiotic, with as much blood as age allows"+(from(8)?", and stool culture":""),kid?"enteric-child":"enteric-adult"],
+  [b,germ?"Bacteria in the blood":on("conf")?"Bacterial sepsis or meningitis":on("breath")?"Bacterial sepsis or pneumonia":"Bacterial sepsis or a hidden focus",germ?"The culture grew a germ that is not typhoid.":neut0?"Without neutrophils germs spread within hours.":"Neutrophils leave the marrow when bacteria grow in lung, urine, skin, belly or on a heart valve.","blood culture, urine, chest film, look for pus"+(on("conf")?"; lumbar puncture when it is safe":""),neut0?"febrile-neutropenia":sep],
+  [x,"Influenza or another short virus",from(8)?"Few viruses keep the fever going so long.":"Most fevers of the first days are viruses that end by themselves.","the patient looks well, others at home are ill, fever ends within a few days","influenza"],
+  [hep?(top>=3000?9:6):0,"Viral hepatitis, paracetamol or shock liver","Enzymes above 1000 mean that many liver cells die. Typhoid, scrub typhus and leptospirosis seldom do this.","hepatitis A, B and E tests, paracetamol dose, INR, glucose. Severe dengue can do it too",kid?"hepatitis-child":"hepatitis-adult"],
+  [v("wbc")>=50?8:0,"Leukaemia or a leukaemoid reaction","White cells this high seldom come from an infection alone.","blood smear today, uric acid, potassium","leukocytosis-approach"],
+  [preg&&h.preg>=2&&v("plt")<150&&liver?4.5:0,"HELLP syndrome","Low platelets with raised liver enzymes in the second half of pregnancy can be pre-eclampsia, even with fever from another cause.","blood pressure, urine protein, smear, LDH; call the obstetrician","preeclampsia-preg"],
+  [from(15)?D>21?6:3.6:0,"A slow infection or a disease without infection","Tuberculosis, brucellosis, kala-azar, endocarditis, abscess, lymphoma and joint or vessel disease cause fever for weeks.","chest film, HIV test, three blood cultures, ultrasound, rK39 and brucella tests by exposure","fever-unknown-origin"]
+ ].filter(q=>q[0]>=(malP||typ||germ||ns1P||on("esc")?3:1.75)).sort((p,q)=>q[0]-p[0]);
+ o.dx=cand.slice(0,5).map(q=>q.slice(1));if(!o.dx.length)o.dx=[["No pattern yet","These values do not point to one disease. In the first days this is common.","examine again, repeat the blood count in 24 to 48 hours","fever-approach"]];
+ const first=cand[0]?cand[0][1]:"";
+ /* what must be covered now */
+ const cover=[],C=(n,t)=>cover.push([n,t]),proved=malP||typ,dengueLike=/^Dengue/.test(first)&&!odds.length&&(den||(dw&&!crpHi));
+ const sevM=ill||on("bleed")||v("creat")>3||v("bili")>3||(h.y<12?v("hb")<=5:v("hb")<7);
+ if(malP)C("malaria",sevM?`${art}. Give the first dose before any transfer`:s("mal")==="pv"?"chloroquine by the malaria guideline; primaquine only after a G6PD test"+(preg?", and never in pregnancy":h.y<.5?", and not under 6 months":""):"artemether-lumefantrine by weight, today, in hospital"+(preg?", in every trimester; no primaquine in pregnancy":h.y<.5?"; no primaquine under 6 months":"; if it is falciparum, also one dose of primaquine by the malaria guideline"+(h.sex==="f"&&h.y>=12?", but not while breastfeeding a baby under 6 months":"")));
+ else if(needMal)C("malaria",sevM?`film and rapid test at once. If they are delayed: ${art}`:"film and rapid test within the hour, then treat by species");
+ const cs=on("esc")||(scrP&&!(ns1P&&!odds.length&&D<5)&&!(D>21))||(!proved&&!dengueLike&&((sick&&(!before(5)||crpHi))||(from(5)&&crpHi)||(ill&&!before(5)))&&(!(D>21)||ill)&&!(hep&&!lowP))||(ns1P&&(highW||crpHi)&&sick&&!proved);if(cs)C("scrub typhus",ill?doxS:doxy);
+ const sevL=kidney||v("bili")>=3||ill||on("bleed");
+ const cl=!proved&&!(hep&&!kidney)&&((lepP&&(sick||kidney||yel||highW||crpHi||on("water")))||(on("water")&&(lowP||kidney||yel||highW||crpHi))||(yel&&kidney&&!(ns1P&&odds.length<2)));if(cl)C("leptospirosis",sevL?on("conf")?"the ceftriaxone given for meningitis treats it too":(adult?"ceftriaxone 2 g into the vein once daily for 7 days":"ceftriaxone 100 mg/kg into the vein once daily, not more than the adult dose"):preg?"azithromycin 500 mg once daily for 3 days":cs?"the same doxycycline treats it":adult?"doxycycline 100 mg twice daily for 7 days":"azithromycin 10 mg/kg on day 1, then 5 mg/kg on days 2 and 3");
+ const cb=ill||neut0||germ||(highW&&v("crp")>100);if(cb&&!typ)C("bacterial sepsis",germ?`${cef}, then change by the report of the culture`:`blood culture, then ${cl&&sevL&&!neut0&&!on("conf")?"the same ceftriaxone":cefM}${neut0?" or the broader antibiotic of the neutropenia chapter":""}`);
+ const ct=typ||(!malP&&from(7)&&((eos0&&!highW&&!(den&&!odds.length))||(first==="Typhoid"&&(crpHi||on("travel")))));if(ct)C("typhoid",ill||on("warn")||cb||(preg&&cs)?on("conf")?cefM:cef+" once daily":"after the culture, azithromycin 20 mg/kg once daily, at most 1 g, for 7 days if the patient is alert and drinks");
+ /* most likely disease first */
+ {const at=n=>{const i=cand.findIndex(q=>new RegExp(n==="typhoid"?"yphoid":n==="bacterial sepsis"?"^Bacteri":n,"i").test(q[1]));return n==="malaria"?-1:i<0?99:i};cover.sort((p,q)=>at(p[0])-at(q[0]))}
+ /* act now */
+ if(on("shock"))A("Shock.",rise<0&&den?"In dengue with a falling haematocrit this is bleeding, often hidden in the gut. Blood group, cross-match and fresh blood now. Glucose, blood culture, call the referral hospital.":leak||thick||(den&&!odds.length)?"Treat as dengue shock: salt solution into the vein by the dengue chapter, haematocrit before and after each step. If the haematocrit falls and the pulse gets worse, it is bleeding: give blood. Glucose, blood group, transfer with fluid running.":`Oxygen, glucose, blood culture and ${cef} within 1 hour. Small amounts of fluid, and count the breaths after each. Haematocrit now: if it is rising, follow the dengue plan.`);
+ if(on("conf"))A("Confusion or fits with fever.","Glucose now. Think of meningitis, cerebral malaria after travel, scrub typhus of the brain and dengue shock. "+`Blood culture, then ${cefM}. Lumbar puncture only when it is safe.${adult&&(preg||h.y>50)?" The meningitis chapter says when to add ampicillin.":""}${s("mal")==="neg"&&on("travel")?" One negative malaria film is not enough: repeat it every 6 to 12 hours.":""}`);
+ if(malP&&sevM)A("Severe malaria is likely.",`Give ${art}. Glucose, haemoglobin, creatinine, parasite count and blood group now.`);
+ else if(malP)A("Malaria is treated today.","Admit, count the parasites, treat by species, report the same day. Drowsiness, vomiting of tablets, fast breathing or bleeding means artesunate by injection.");
+ else if(needMal)A("Travel and fever: malaria test now.","Film and rapid test within the hour, whatever the dengue strip says. Falciparum can become severe within hours.");
+ if(leak)A("Plasma is leaking.","Admit. Pulse pressure, hands, urine and haematocrit every few hours, careful fluid into the vein by the dengue chapter. The danger is greatest when the fever goes.");
+ else if(thick)A("Thick blood with low platelets.","Without a first haematocrit take this as a leak. Admit, repeat it within hours, look at pulse pressure and hands.");
+ if(rise<0&&(on("bleed")||(on("shock")&&!den)))A("Haematocrit falls in a bleeding or shocked patient.","This is blood loss until shown otherwise. Blood group, fresh blood early, no more salt water than needed.");
+ if(den&&(on("warn")||on("bleed"))&&!leak&&!thick&&!on("shock"))A("Dengue with a warning sign.","Admit, even if the haematocrit is still normal: the leak may be about to begin. Haematocrit, platelets, pulse pressure and urine now and again within hours. Fluid by the dengue chapter, paracetamol only.");
+ if(on("bleed")&&!den&&!malP)A("Bleeding with fever.",`Undress the patient. Spots that do not fade when pressed mean meningococcal disease until excluded: at once ${cef}. Otherwise think of dengue, leptospirosis and severe scrub typhus. Blood count, PT and blood group now, no injection into muscle.`);
+ if(on("breath"))A("Fast breathing or low oxygen.","Pneumonia, scrub typhus of the lung, bleeding lung in leptospirosis, or acid blood in malaria. Oxygen, chest film, little fluid, refer early.");
+ if(on("esc"))A("Eschar: treat for scrub typhus today.",`${(ill?doxS:doxy).replace(/^./,x=>x.toUpperCase())}. Do not wait for a test, and do not stop for a negative one.`);
+ if(neut0)A("Neutrophils under 0.5 with fever.","Blood culture and a broad antibiotic into the vein now.");
+ if(germ)A("A germ grows in the blood culture.","See the patient now and start treatment before the full name is known.");
+ if(from(14)&&on("warn")&&highW)A("Belly pain with high white cells after two weeks.","In typhoid this can be a hole in the gut. Nothing by mouth, ceftriaxone with metronidazole, surgeon now.");
+ if(preg&&h.preg>=2&&v("plt")<100&&liver)A("Pregnant, low platelets, raised liver enzymes.","Dengue, scrub typhus and HELLP look alike. Blood pressure, urine protein, smear; obstetrician now.");
+ if(hep)A("Liver enzymes above 1000.","INR, glucose and mental state now. Stop paracetamol until you know the dose taken.");
+ [["plt","Platelets","×10⁹/L"],["hb","Haemoglobin","g/dL"],["hct","Haematocrit","%"],["wbc","White cells","×10⁹/L"],["neu","Neutrophils","×10⁹/L"],["eos","Eosinophils","×10⁹/L"],["creat","Creatinine","mg/dL"],["bili","Bilirubin","mg/dL"]].forEach(([k,n,u])=>{if(!has(k))return;const z=h.band(k);if(!z||z[4]!=="d"||(k==="hct"&&(lo("hct")?has("hb"):leak||thick))||(k==="neu"&&(neut0||has("wbc")&&h.band("wbc")&&h.band("wbc")[4]==="d")))return;A(`${n} ${f(v(k))} ${u}: ${z[1].charAt(0).toLowerCase()+z[1].slice(1)}.`,k==="plt"?(den||leak||/^(Dengue|Malaria|Scrub|Leptosp|Typhoid|Enteric)/.test(first)?"Bed rest, no injection into muscle, no aspirin or ibuprofen. Platelets are given for bleeding, not for the number alone.":z[3]):z[3])});
+ if(preg&&h.preg>=2&&!hep&&!(v("plt")<100&&liver)&&["ast","alt"].some(k=>has(k)&&h.band(k)&&h.band(k)[4]==="d"))A("Raised liver enzymes in pregnancy.","Pre-eclampsia, HELLP and fatty liver of pregnancy can hide behind a fever. Blood pressure, urine protein, platelets, glucose and INR now; call the obstetrician.");
+ /* next steps */
+ cover.forEach(q=>o.next.push(`<b>Cover ${q[0]} now:</b> ${q[1]}.`));
+ if(!cover.length)o.next.push(dengueLike?(den?"No antibiotic is needed for dengue. ":"Dengue fits best: test for it today. If it is confirmed and nothing else is found, no antibiotic is needed. ")+(preg||h.y<18||h.y>65||on("warn")||on("bleed")||lowP||leak||thick?"Watch this patient in hospital: the Bhutan guideline allows home care only with normal blood counts and no warning sign, and admits children, pregnant women and people over 65.":"Home care is possible only if the patient drinks, passes urine and has no warning sign."):o.danger.length?"Do first what stands under Act now. Then look for the cause with the tests below.":"If the patient looks well and has no danger sign: no antibiotic yet, clear advice when to return, review within 48 hours.");
+ if(on("warn")&&!den)o.next.push("Belly pain, vomiting or a big liver: examine the belly now and again within hours. Think of dengue before the leak, typhoid, appendicitis and a liver abscess.");
+ if(!on("esc")&&!proved)o.next.push("Undress the patient and search for an eschar: armpits, groin, waist, under the breasts, scrotum, behind the ears.");
+ const tests=[!s("ns1")||s("ns1")==="nd"?(!known||D<8)&&!den?"dengue NS1 with IgM":"":"",(!s("scr")||s("scr")==="nd")&&!before(5)&&!on("esc")?"scrub typhus test":"",(!s("lep")||s("lep")==="nd")&&!before(5)?"leptospira test":"",!s("bcx")||s("bcx")==="nd"?(from(3)||ill)&&!dengueLike?"blood culture":"":"",!has("crp")&&!den?"CRP":"",has("plt")&&has("wbc")?"":"full blood count",!has("creat")&&(lowP||from(5))?"creatinine":"",!has("alt")&&from(5)?"ALT":"","urine"].filter(Boolean);
+ if(!proved)o.next.push("Tests worth taking today: "+tests.join(", ")+".");
+ if(!proved&&((s("scr")==="neg"&&before(8))||(s("lep")==="neg"&&before(8))))o.next.push("Repeat the negative antibody strips in the second week, and write \"not excluded\" in the notes, not \"negative\".");
+ if(s("mal")==="neg"&&on("travel"))o.next.push("Repeat the malaria film every "+(ill?"6 to 12":"12 to 24")+" hours until three are negative.");
+ if(/Dengue/.test(o.dx.slice(0,2).map(q=>q[0]).join())||den)o.next.push("Blood count every day until 1 to 2 days after the fever has gone. Compare each haematocrit with the first one. Paracetamol only.");
+ if(preg&&(den||/Dengue/.test(first)))o.next.push("In pregnancy the blood is thinner, so a normal haematocrit can already be a leak. The guideline admits every pregnant woman with dengue.");
+ if(from(15)&&!proved)o.next.push("Fever for more than two weeks: look for tuberculosis, HIV, endocarditis, an abscess, brucellosis and kala-azar, and refer if the cause stays open.");
+ if(on("abx")&&!proved)o.next.push("Ask which antibiotic was taken. Penicillins and cephalosporins do nothing against scrub typhus, and any antibiotic can make a culture negative.");
+ if(!known)o.next.push("Ask for the first day of fever and enter it. Without it the strips cannot be read.");
+ if(cover.length)o.next.push("Look again at 48 hours. If the fever has not changed, the diagnosis, the drug or the dose is wrong, or there is a second infection.");
+ /* one sentence */
+ const names=cover.map(q=>q[0]),list=names.length>1?names.slice(0,-1).join(", ")+" and "+names[names.length-1]:names[0],abn=lowP||lowW||highW||liver||yel||kidney||crpHi||leak||thick||lo("hb")||on("warn")||hi("eos"),mild=hi("creat")||hi("alt")||hi("ast")||lo("plt");
+ const title=malP?(s("mal")==="pv"?"Vivax malaria":"Malaria")+(den?", with dengue":"")+(on("esc")?", with scrub typhus":""):typ?"Enteric fever, proven by culture":on("esc")?"Scrub typhus: the eschar decides"+(den?", with dengue":""):ns1P?odds.length?"Dengue, but not dengue alone":leak||thick?"Dengue with plasma leak":"Dengue":germ?"Bacteria in the blood":needMal?"Travel: malaria must be tested first":neut0?"Fever with very low neutrophils":cand[0]&&cand[0][0]>=2.5?/probable$/.test(first)?first+(leak||thick?", with plasma leak":""):`${first}: the best fit, not proven`:"No clear pattern yet";
+ o.sum=[o.danger.length?"d":cover.length||den||abn?"b":mild?"w":"n",title,cover.length?`Cover now: ${list}.${!proved&&!ns1P&&before(7)&&(s("scr")==="neg"||s("lep")==="neg"||s("igm")==="neg")?` The negative antibody tests on ${ds} exclude nothing.`:""}`:den?"No other treatable killer is suggested by these values. Follow the haematocrit.":o.danger.length?"No single treatable killer stands out yet, but there is a danger. Act on it first.":"These values do not force treatment today. The look of the patient comes before the numbers."];
+ return o;},
+cs:[
+ {"age":[5,"y"],"s":"f","p":0,"val":{"day":7,"hb":10.6,"plt":76,"igg":"pos","breath":true,"warn":true},"story":"A girl from a farming family in Bhutan, healthy before. One week of high fever that comes and goes, headache with nausea, belly pain, and bouts of pain in the right ear. She now hears badly on that side. She plays in the fields, but nobody noticed a bite. Temperature 39 °C, nodes in the neck, liver and spleen slightly large, no rash. The chest film shows fluid and shadows on both sides. A kala-azar strip is negative.","dx":"Scrub typhus","how":"The scrub typhus rapid test was positive, and on the sixth day in hospital a mite was found in the right ear canal and removed. She received ceftriaxone and doxycycline. The fever was gone in 2 days, and one week later her hearing was normal. The platelets had fallen to 47 before they rose.","lesson":"One week of fever, nodes, low platelets and wet lungs in a child from the fields is scrub typhus until shown otherwise. No eschar was found at the first examination. Look into the ears as well.","ask":"What does this dengue result mean for today's treatment?","o":["No proof of dengue now; start doxycycline today for probable scrub typhus","A second dengue is proven; give fluid by the haematocrit and no antibiotic","A first dengue is proven; the platelets explain it, so daily counts are enough","A false result; treat the ear with amoxicillin and repeat the strip in a week"],"w":"IgG alone shows an earlier contact. Without NS1 or IgM it proves neither a first nor a second dengue. Dengue also seldom causes fever that is still high on day 7 with swollen nodes. Amoxicillin does nothing against a germ that lives inside cells, and a week of waiting is dangerous for lungs that are already wet.","src":["Jatsho. An unusual presentation of scrub typhus in a child: a case report. BMC Pediatr 2022","https://doi.org/10.1186/s12887-022-03139-y"],"conv":"Units converted: platelets 76,000 per mm³ is 76. The day of fever is entered as 7 for \"one week\". The paper prints CRP as 105 mg/dL, probably a misprint for mg/L, so it is left out. The scrub typhus result is given only in the answer","expect":{"first":"Scrub typhus","danger":"Fast breathing","sum":"Cover now: scrub typhus","work":"Alone it means an old infection"}},
+ {"age":[65,"y"],"s":"m","p":0,"val":{"day":4,"hct":53,"wbc":15.3,"plt":44,"alt":78,"ast":94,"bili":0.9,"creat":0.8,"ns1":"pos","mal":"neg"},"story":"A man from West Bengal, healthy before. Four days of high fever, headache, body ache and vomiting. Two weeks before the illness he had travelled in the hills of Bhutan. Temperature 38.8 °C, pulse 104, blood pressure 100/60 mmHg. A rash that fades on pressure covers the trunk and limbs. No bleeding.","dx":"Dengue and scrub typhus together","how":"With fluid the haematocrit fell from 53 to 43 % and the rash went, but the high fever stayed. A second look at the skin found a small eschar on the abdomen. Scrub typhus IgM and dengue IgM were both positive. He was free of fever two days after doxycycline was started.","lesson":"NS1 was right, and still only half of the answer. White cells of 15.3 do not belong to dengue. When one value does not fit, undress the patient again.","ask":"NS1 proves dengue. Which value should make you search for a second infection?","o":["White cells of 15.3","Platelets of 44","Haematocrit of 53 %","AST higher than ALT"],"w":"Low platelets, thick blood and an AST above the ALT all belong to dengue. White cells do not: in dengue they are low, often under 5 by the second day. A high count with fever points to a bacterial infection such as scrub typhus, or to sepsis.","src":["Chandra et al. Dengue and scrub typhus coinfection: a diagnostic dilemma. Oman Med J 2023","https://doi.org/10.5001/omj.2023.28"],"conv":"Units converted: white cells 15,300 and platelets 44,000 per µL, divided by 1,000. The paper also prints haemoglobin 10.2, which does not belong to a haematocrit of 53 %, so it is left out","expect":{"first":"^Dengue","top3":"Scrub","odd":"high white cells","sum":"not dengue alone","danger":"Thick blood"}},
+ {"age":[35,"m"],"s":"m","p":0,"val":{"day":11,"hb":5.3,"plt":67,"crp":133,"travel":true,"abx":true},"story":"A boy who came from Sudan to China two weeks ago. On day 5 of fever he had watery stools, cough and a runny nose, and was treated for a stomach and airway infection with cefuroxime. Fever up to 39.6 °C went on. He then received ceftriaxone into the vein. Now he is worse. He was already known to lack iron, but haemoglobin and platelets have fallen fast since the first visit.","dx":"Falciparum malaria","how":"The laboratory made a blood film because the platelets had dropped and the child had travelled. It showed many small rings, and the rapid test and PCR confirmed falciparum. He recovered with an artemisinin combination and went home after 10 days in hospital.","lesson":"China has no local malaria either. The diagnosis was delayed because diarrhoea and cough seemed to explain the fever. In a malaria-free country the question about travel is the test that saves the child.","ask":"Which test cannot wait until tomorrow?","o":["Malaria film and rapid test","Dengue NS1 with IgM and IgG","Blood culture for typhoid","Stool culture and microscopy"],"w":"NS1 is no use on day 11, and dengue does not lower the haemoglobin like this without a bleed. A blood culture is right as well, but typhoid seldom lowers haemoglobin and platelets so fast, and its result takes days. The stool does not explain the blood. Falciparum after Sudan breaks red cells and can kill within hours.","src":["Feng et al. Alert for imported malaria in non-endemic areas: a case report of atypical falciparum malaria in a young child and diagnostic experience. Trop Med Infect Dis 2026","https://doi.org/10.3390/tropicalmed11010015"],"conv":"Units converted: haemoglobin 53 g/L is 5.3 g/dL. Day 11 is counted from the dates in the paper: day 5 was 10 September, these values are from 16 September","expect":{"first":"^Malaria until tested","danger":"Travel and fever: malaria test now","sum":"malaria must be tested first"}},
+ {"age":[59,"y"],"s":"m","p":0,"val":{"day":6,"hct":39.4,"hb":14.3,"wbc":6.91,"plt":33,"alt":77,"ast":80,"bili":2.69,"creat":1.312,"ns1":"pos","igm":"pos","travel":true,"breath":true,"abx":true},"story":"A man who lives at the edge of a rainforest in Malaysia, where dengue is common. Six days of fever, headache, muscle and joint pain. Amoxicillin did not help. He is tired but awake, slightly yellow, 40 °C, blood pressure 102/78 mmHg, 35 breaths per minute, oxygen saturation 93 %. The lungs are clear. CRP is above 200 mg/L. He is treated as severe dengue.","dx":"Knowlesi malaria together with dengue","how":"On the second day he shivered for nearly an hour and somebody asked for a blood film: 520,000 parasites per µL. By then he needed drugs for blood pressure and dialysis. PCR showed Plasmodium knowlesi. With artesunate and doxycycline the count fell to 320 within two days, and he recovered.","lesson":"The dengue strip was positive and it closed the case for a day. A CRP above 200, jaundice and 40 °C on day 6 did not fit dengue. A film costs a few minutes and belongs to every fever with a stay in a malaria area.","ask":"What is missing from this work-up?","o":["A blood film for malaria","A second NS1 test tomorrow","A platelet transfusion","A Widal test for typhoid"],"w":"NS1 is already positive, so a second one adds nothing. Platelets of 33 without bleeding need no transfusion. A Widal decides nothing on any day. Jaundice, a CRP above 200 and 35 breaths per minute with clear lungs need another cause, and he lives where malaria is caught.","src":["Chong et al. The dangers of accepting a single diagnosis: case report of concurrent Plasmodium knowlesi malaria and dengue infection. Malar J 2017","https://doi.org/10.1186/s12936-016-1666-y"],"conv":"Units converted: bilirubin 46 µmol/L (printed as mmol/L) is 2.69 mg/dL, creatinine 116 µmol/L is 1.31 mg/dL. CRP is printed only as above 200","expect":{"first":"^Dengue","top3":"Malaria until tested","danger":"malaria test now","odd":"Dengue alone does not explain"}},
+ {"age":[77,"y"],"s":"m","p":0,"val":{"day":7,"hct":37,"hb":13,"wbc":4.46,"neu":3.66,"plt":42,"bili":3.68,"creat":4.06,"crp":345,"shock":true},"story":"A man from Sri Lanka who works on a vegetable farm, healthy before. One week of high fever with headache, joint and muscle pain. He is awake but looks very ill, dry and yellow, with cold hands. The eyes are not red. Pulse 112, blood pressure 77/48 mmHg.","dx":"Severe leptospirosis (Weil's disease)","how":"He was treated on suspicion with penicillin, ceftriaxone and doxycycline. He stopped passing urine, needed dialysis, and on the third day the lungs bled and he was ventilated. Leptospira IgM was positive. He improved after two plasma exchanges and went home on day 10.","lesson":"The white cells were normal and the eyes were not red, yet it was leptospirosis. Liver, kidney and platelets failing together, with a very high CRP, are stronger than one missing sign. Treatment began before the test.","ask":"Which reading fits these values best?","o":["Severe leptospirosis: antibiotic within the hour, before the result","Dengue shock: fluid by the haematocrit, no antibiotic needed","Viral hepatitis: rest, no drug that could harm the liver","Kidney failure from dry fever: fluid first, tests tomorrow"],"w":"White cells of 4.5 and platelets of 42 look like dengue, but a CRP of 345 does not, and a haematocrit of 37 % shows no thick blood. Viral hepatitis does not bring shock with a CRP this high. Lack of fluid explains part of the creatinine, but not the platelets, the jaundice or the CRP.","src":["Kularathna et al. Severe leptospirosis complicated with multiorgan dysfunction successfully managed with plasma exchange: a case report. J Med Case Rep 2021","https://doi.org/10.1186/s13256-021-03135-3"],"conv":"Units converted: creatinine 359 µmol/L is 4.06 mg/dL, bilirubin 62.9 µmol/L (printed as mmol/L) is 3.68 mg/dL. Neutrophils are 82 % of 4.46","expect":{"first":"Leptospirosis","danger":"Shock.*Creatinine 4.06","sum":"leptospirosis"}},
+ {"age":[4,"y"],"s":"m","p":0,"val":{"day":10,"hb":10.2,"wbc":4.3,"neu":2.6,"plt":97,"crp":92,"ns1":"neg","igm":"neg","igg":"neg","mal":"neg","travel":true,"abx":true},"story":"A boy who came back to Australia yesterday after 8 weeks in Bangladesh. Five weeks ago he had vomiting and loose stools and took ciprofloxacin for 3 days, then had light fever on and off. For the last 10 days the fever has been constant, up to 40 °C. He eats little and is constipated. The belly is slightly swollen and tender. No rash, liver and spleen not felt, awake.","dx":"Typhoid fever","how":"Stool and blood cultures grew Salmonella Typhi the next day. It was sensitive to ceftriaxone and azithromycin but less to ciprofloxacin. Under ceftriaxone the platelets still fell to 16 on day 5 without any bleeding, and rose again without transfusion. The fever took more than a week to settle.","lesson":"By day 10 the negative dengue tests carry real weight, and two malaria films were negative. White cells that are low for a child of 4 with a high CRP fit typhoid. Fever that falls slowly is usual and is not failure of the drug.","ask":"Which test is most likely to give the answer now?","o":["Blood culture, with a stool culture","Dengue NS1 once more tomorrow","Widal test, repeated in two weeks","Bone marrow for leukaemia first"],"w":"On day 10 the time of NS1 is over, and IgM would be positive in a first dengue. A single Widal misses 37 of 100 cases, and two weeks are too long. Leukaemia can lower several lines, but with this CRP and journey infection comes first, and a smear comes before a marrow.","src":["Al Reesi et al. Severe thrombocytopenia in a child with typhoid fever: a case report. J Med Case Rep 2016","https://doi.org/10.1186/s13256-016-1138-6"],"conv":"Units converted: haemoglobin 102 g/L is 10.2 g/dL","expect":{"first":"^Typhoid","top3":"Scrub","sum":"typhoid","work":"It speaks against a first dengue"}}],
+limit:"The order of the diseases comes from clinical weighing of published patterns. It is not a tested score, and it cannot prove a disease. It was built for the common fevers of Bhutan: pneumonia, meningitis, urine infection, HIV and diseases without infection must be looked for at the bedside. The limit of CRP 50 for dengue against leptospirosis was studied in adults only.",
+src:[["Normal ranges and limits: see the lab test pages linked above",""],
+["Ministry of Health, Bhutan. National Dengue Guideline, 2020: test days, haematocrit by age","https://moh.gov.bt/"],
+["Ministry of Health, Bhutan. National Guideline for Diagnosis and Treatment of Malaria, 6th edition, 2024","https://moh.gov.bt/wp-content/uploads/2025/01/Revised-National-Guideline-on-Diagnosis-and-Treatment-on-Malaria-.pdf"],
+["Ministry of Health, Bhutan. National Guideline for the Management of Zoonotic Diseases, 2025: scrub typhus, leptospirosis","https://moh.gov.bt/"],
+["World Health Organization. WHO guidelines for malaria, 2026","https://www.who.int/publications/i/item/guidelines-for-malaria"],
+["Medical Xpress. UN health agency certifies Bhutan malaria-free, 16 December 2026","https://medicalxpress.com/news/2026-12-bhutan-certified-malaria-free.html"],
+["National Travel Health Network and Centre, UK. Malaria-free certification: Bhutan, December 2026","https://travelhealthpro.org.uk/news/malaria-free-certification-bhutan"],
+["Ministry of Health, Bhutan. Hospital Based IMNCI, 3rd edition, 2024: ceftriaxone in children","https://moh.gov.bt/wp-content/uploads/2025/01/Hospital-Based-IMNCI-3rd-edition-2024.pdf"],
+["Ministry of Health, Bhutan. Standard Treatment Guidelines 2024: meningitis","https://moh.gov.bt/wp-content/uploads/2026/03/Standard-Treatment-Guidelines-2024.pdf"],
+["Imported malaria in Bhutan, 2013 to 2024. Travel Med Infect Dis 2026","https://doi.org/10.1016/j.tmaid.2026.103026"],
+["Rapid NS1 test in Vietnam. PLoS Negl Trop Dis 2009","https://doi.org/10.1371/journal.pntd.0000360"],
+["Accuracy of rapid tests for scrub typhus, review. PLoS Negl Trop Dis 2018","https://doi.org/10.1371/journal.pntd.0006330"],
+["How long antibodies last after scrub typhus. Int J Infect Dis 2018","https://doi.org/10.1016/j.ijid.2018.03.018"],
+["Accuracy of lateral flow tests for leptospirosis. PLoS Negl Trop Dis 2024","https://doi.org/10.1371/journal.pntd.0012174"],
+["Leptospira antibodies in southern Bhutan. PLoS Negl Trop Dis 2026","https://doi.org/10.1371/journal.pntd.0014821"],
+["CRP to separate leptospirosis from dengue. PLoS ONE 2023","https://doi.org/10.1371/journal.pone.0285900"],
+["Antillon et al. Blood volume and sensitivity of blood culture. J Infect Dis 2018","https://doi.org/10.1093/infdis/jiy471"],
+["Widal test, review. J Public Health Afr 2025","https://doi.org/10.4102/jphia.v16i1.700"],
+["Zero eosinophils in enteric fever. Cureus 2025","https://doi.org/10.7759/cureus.88029"]]}),
 ({id:"read-thyroid",t:"Thyroid tests: read the whole report",see:"Is the gland at fault, the pituitary, an illness, a tablet, or the test itself?",
 also:["TFT interpreter","thyroid function calculator","TSH T4 T3 interpreter","subclinical hypothyroidism","subclinical hyperthyroidism","sick euthyroid","biotin interference","thyroid storm","central hypothyroidism"],
 age:[40,"y"],
