@@ -289,9 +289,9 @@
     // "Hb: 5", "SpO₂ is 82%", "BP = 80/50": the figure stays with its name
     [/₂/g, "2"], [/\b(hb|haemoglobin|hemoglobin|spo2|sats?|saturation|bp|rr|pr|hr|pulse|temp|rbs|grbs)\s*(?:[:=]|\b(?:is|of|at|only)\b)\s*(?=\d)/gi, "$1 "],
     // the area of a burn: "TBSA 18%", "16% burn", "scald of both legs, 16%" are all "n tbsa"; a SpO₂ or an HbA1c beside a burn is not
-    [/\b(?:tbsa|bsa)[\s:=~]*(?:(?:is|of|about|around)\s+)?(\d{1,2})\s*(?:%|percent\b|per cent\b)/gi, "$1 tbsa "],
+    [/\b(?:tbsa|bsa)[\s:=~]*(?:(?:is|of|about|around)\s+)?(\d{1,2})\b\s*(?:%|percent\b|per cent\b)?(?!\s*(?:h|hrs?|hours?|d|days?|mins?|minutes?)\b)/gi, "$1 tbsa "],
     [/\b(\d{1,2})\s*(?:%|percent\b|per cent\b)\s*(?=(?:of\s+)?(?:(?:the|his|her)\s+)?(?:total\s+)?(?:body|tbsa|bsa|burns?|scalds?|full thickness|partial thickness|superficial|deep)\b)/gi, "$1 tbsa "],
-    [/\b((?:burn(?:s|t|ed)?|scald(?:s|ed)?)\b(?:(?!\b(?:spo2|sats?|saturation|room air|oxygen|o2|hba1c|ef|pcv|hct)\b)[^%]){0,80}?)\b(\d{1,2})\s*(?:%|percent\b|per cent\b)/gi, "$1$2 tbsa "],
+    [/\b((?:burn(?:s|t|ed)?|scald(?:s|ed)?|hot (?:water|tea|oil|milk|soup|rice|porridge|curry|ghee|metal|bitumen)|boiling [a-z]+|butter tea|flames?|fire)\b(?:(?!\b(?:spo2|sats?|saturation|room air|oxygen|o2|hba1c|ef|pcv|hct)\b)[^%]){0,80}?)\b(\d{1,2})\s*(?:%|percent\b|per cent\b)(?!\s*(?:on\s+|of\s+)?\b(?:spo2|sats?|saturation|room air|oxygen|o2|hba1c|ef|pcv|hct)\b)/gi, "$1$2 tbsa "],
     [/\?\s*(?=(?:snake|cobra|krait|viper|pit viper)\b)/gi, " "],                                             // "bite ?snake" is one thing
     [/\b(?:k\/c\/o|c\/o|h\/o|s\/o|p\/w)\b/gi, " "], [/\bw\/o(?:ut)?\b/gi, " without "], [/\bw\/(?=\s|\p{L})/giu, " with "],
     [/\(\s*[-–]\s*\)|[-–]\s*ve\b/gi, " absent "], [/\(\s*\+\s*\)|\+\s*ve\b/gi, " positive "],
@@ -595,8 +595,8 @@
     const written = new Set(Object.values(presentations || {}).map(p => p.title));
     Object.entries(planned || {}).filter(([t]) => !written.has(t)).forEach(([title, ps]) => ps.forEach(t => push(t, { title, status: "planned" })));
     NOT_COMPLAINTS.forEach(t => push(t, { status: "ignore" }));
-    list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.takes || p.takesFrom || p.aloneUnless || p.behind || p.bare).map(([id, p]) => [id,
-      { bare: p.bare && { said: p.bare.said, unless: new Set(p.bare.unless) }, notBefore: longFirst(p.notBefore), takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), takesFrom: new Set(p.takesFrom || []), aloneUnless: p.aloneUnless && new Set(p.aloneUnless), behind: p.behind && new Set(p.behind) }]));
+    list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.takes || p.takesNew || p.takesFrom || p.aloneUnless || p.behind || p.bare).map(([id, p]) => [id,
+      { bare: p.bare && { said: p.bare.said, unless: new Set(p.bare.unless) }, notBefore: longFirst(p.notBefore), takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), takesNew: new Set((p.takesNew || []).map(t => wordsOf(t).join(" "))), takesFrom: new Set(p.takesFrom || []), aloneUnless: p.aloneUnless && new Set(p.aloneUnless), behind: p.behind && new Set(p.behind) }]));
     list.vocab = new Set(list.flatMap(e => e.words).concat(list.patterns.flatMap(p => [...p.before, ...p.at, ...p.after].flat())));
     return list.sort((a, b) => b.words.length - a.words.length || (b.status === "aged") - (a.status === "aged"));
   }
@@ -648,6 +648,7 @@
      who: "f": not read in a man
      afterAge: words that open it only from an age, or once one of its said words is written, and the site they stand for ("bleeding PV" at 60); before it they are the complaint that has the same words, if any
      takes: words of another complaint that are part of this one when both are written ("white discharge with itching")
+     takesNew: the same, unless they have lasted longer than it has ("hot tea spilled 1 hour, blisters")
      takesFrom: whole complaints that are part of this one when both are written ("snake bite, vomiting"), unless they
        have lasted longer than it has, or longer than 2 weeks where it has no days ("knee pain for years, snake bite today") */
   OPD.parseComplaints = (...a) => { const { found, planned } = readText(...a); return { found, planned }; };
@@ -731,7 +732,7 @@
       named.push(...ev.filter(e => e.t === "c"));
     });
     const ruleOf = (e, k) => (list.rules.get(e.p.id) || {})[k] || new Set(), since = id => named.filter(e => e.p.id === id).reduce((a, e) => (e.days == null ? a : Math.max(a ?? 0, e.days)), null);
-    const takenBy = (p, days) => named.find(e => e.p.id !== p.id && (ruleOf(e, "takes").has(p.words.join(" ")) || (e.p.status === "match" && ruleOf(e, "takesFrom").has(p.id) && (days == null || days <= (since(e.p.id) ?? 14)))));
+    const takenBy = (p, days) => named.find(e => e.p.id !== p.id && (ruleOf(e, "takes").has(p.words.join(" ")) || ((ruleOf(e, "takesNew").has(p.words.join(" ")) || (e.p.status === "match" && ruleOf(e, "takesFrom").has(p.id))) && (days == null || days <= (since(e.p.id) ?? 14)))));
     const ownTime = new Set();     // the complaints whose days are so far those of an ownDays word
     named.forEach(({ p, days }) => {
       if (p.status === "planned") { if (!later.includes(p.title)) later.push(p.title); return; }

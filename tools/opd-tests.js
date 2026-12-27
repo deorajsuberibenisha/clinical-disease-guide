@@ -2022,6 +2022,13 @@ test("injury: lignocaine stays under its maximum, the tetanus text is the one of
 
 test("injury: the area of a burn is read from any figure, and an SpO2 beside it is not an area", () => {
   ["both legs, 16%", "TBSA: 18%", "30% TBSA", "15-20% burn", "17 percent of body"].forEach(h => ijAct("scald 1 hour", h, /over 15%/i)); ["9 %", "5%, SpO2 96%", "SpO2 98%", "12% of body"].forEach(h => ok(!/over 15%/i.test(ijRun("scald 1 hour", h).brief.act.map(x => x.text || x).join()), h)); });
+test("injury: a burn told by what was spilled is read, with its area, and its blisters are no rash", () => {
+  const go = (cc, pt) => { const DD = pt ? OPD.dataFor(OPD_DATA, "child") : OPD_DATA, f = OPD.readComplaints(cc, "", DD, pt).found, A = OPD.assemble(f, DD, cc, pt, {}); return { ids: f.map(x => x.id).join(), act: OPD.buildBrief(A, f, DD, { text: cc, pt, fac: "DH", size: "20" }).act.map(x => x.text || x).join() }; }, kid = OPD.withBand({ ageY: 3, ageM: 36, sex: "m", wt: 13, crcl: null }, "child");
+  ["hot tea spilled on chest 1 hour blisters, 12%", "hot oil on both legs, 20 %", "burn TBSA 18"].forEach(c => { const r = go(c, kid); eq(r.ids, "injury", c); ok(/over 10%/i.test(r.act), c); });
+  ["fell in fire 1 hour, 16%", "hot oil on both legs, 20 %", "burn TBSA 18"].forEach(c => { const r = go(c, null); eq(r.ids, "injury", c); ok(/over 15%/i.test(r.act), c); });
+  ["burn leg 1 hour, 94% SpO2", "burn leg 1 hour, 98% on room air", "burn leg, SpO2: 88 %", "burn leg, TBSA 1 hour"].forEach(c => ok(!/over 15%/i.test(go(c, null).act), c));
+  eq(["burn arm 1 day, bullae", "cut finger 4 days, pus", "fall 1 day, blisters 3 weeks", "fall 1 day, rash all over 4 days", "sunburn, blisters", "blisters 2 days"].map(c => go(c, null).ids), ["injury", "injury", "injury,rash-itch", "injury,rash-itch", "rash-itch", "rash-itch"]);
+});
 test("child, injury: the words that open it, the first cause, and what is urgent", () => {
   const C = OPD.dataFor(D, "child"), B = OPD.dataFor(D, "infant"), at = (x, d, m) => OPD.readComplaints(x, "", d, { ageY: Math.floor(m / 12), ageM: m, sex: "m" }).found.map(f => f.id).join("+");
   ["head injury", "fell on head", "finger crushed in door", "scald with hot tea", "nail prick", "house fire"].forEach(x => { eq([x, at(x, C, 60)], [x, "injury"]); eq([x, at(x, B, 1)], [x, "injury"]); });

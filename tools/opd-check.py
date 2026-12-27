@@ -413,7 +413,7 @@ def check(root):
                     err(f"{w}: patterns need before, at and after words, and nothing else")
             if p.get("alone") is not None and not words(p["alone"]):
                 err(f"{w}: alone must be words")
-            for k in ("notBefore", "takes", "aloneUnless"):
+            for k in ("notBefore", "takes", "takesNew", "aloneUnless"):
                 if p.get(k) is not None and not words(p[k]):
                     err(f"{w}: {k} must be words")
             if p.get("who", "f") != "f":
