@@ -89,7 +89,7 @@ ${tbl(["Test", "Why", "Notes", "Priority"], [
 <h3>B. Phototherapy</h3>
 <ul><li>Start when bilirubin is at or above the threshold for age and gestation.</li>
 <li>Baby naked except for a nappy, eyes covered, maximum skin exposure, light close to the baby; turn regularly; continue breastfeeding with short breaks.</li>
-<li>Recheck bilirubin 4–6 hours after starting, then every 6–12 hours; stop when 50 µmol/L (3 mg/dL) below the threshold; recheck 12–18 hours after stopping (rebound).</li>
+<li>Recheck bilirubin 4–6 hours after starting, then every 6–12 hours; stop when 50 µmol/L (3 mg/dL) below the threshold (AAP 2022: at least 2 mg/dL below the threshold at which it was started; Bhutan IMNCI 2024: when below the intervention line); recheck 12–18 hours after stopping (rebound).</li>
 <li>Intensive (multiple) phototherapy if the level is rising fast or near exchange.</li></ul>
 <h3>C. Near or above the exchange threshold</h3>
 <ul><li>Admit to NICU; intensive phototherapy; IV access; group-specific blood ordered.</li>

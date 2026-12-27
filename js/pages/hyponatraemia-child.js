@@ -51,7 +51,7 @@ ${tbl(["Group", "Examples"], [["Excess ADH", "Pneumonia, meningitis, post-op, pa
 ` },
 
 { id: "manage", title: "Management", html: `
-<ul><li>Isotonic fluids; restrict if ADH (NICE).</li><li>${dr("hypertonic_saline")} 3% 2 mL/kg for seizures ${LB.exp()}.</li><li>Correct ≤ 8–10 mmol/L/24 h in chronic ${LB.exp()}.</li></ul>
+<ul><li>Isotonic fluids; restrict if ADH (NICE).</li><li>${dr("hypertonic_saline")} 3% 2 mL/kg for seizures ${LB.exp()} (some protocols, such as Perth and Evelina, give 3 mL/kg over 10–20 min).</li><li>Correct ≤ 8–10 mmol/L/24 h in chronic ${LB.exp()}.</li></ul>
 ` },
 
 { id: "drugs", title: "Fluids", html: `
@@ -93,7 +93,7 @@ ${tbl(["Mistake","Why harmful","Prevention"], [
 { id: "qbank", title: "Question bank", html: `
 ${qa("Student", "Definition?", "Na < 135 (NICE).")}
 ${qa("Intern/MO", "First step on hypotonic fluids?", "Switch to isotonic (NICE).")}
-${qa("Specialist", "Seizure treatment?", "3% saline 2 mL/kg.")}
+${qa("Specialist", "Seizure treatment?", "3% saline 2 mL/kg (some protocols 3 mL/kg).")}
 ` },
 
 { id: "refs", title: "References", html: `

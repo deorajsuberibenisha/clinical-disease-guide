@@ -18,7 +18,7 @@ sections: [
 <div><h4>High causes</h4><p>CKD, lysis.</p></div>
 <div><h4>High Rx</h4><p>Diet, binders.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Serum phosphate is available at referral hospitals; IV potassium/sodium phosphate may be limited — oral phosphate or milk (rich in phosphate) can help mild cases ${LB.loc()}. Check phosphate daily when re-feeding malnourished patients, alcohol-dependent patients and those with eating disorders ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>The Health Service Standard 2019 lists serum phosphorus from 20-bed hospitals upwards; IV potassium/sodium phosphate may be limited — oral phosphate or milk (rich in phosphate) can help mild cases ${LB.loc()}. Check phosphate daily when re-feeding malnourished patients, alcohol-dependent patients and those with eating disorders ${LB.loc()}.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Overview", html: `
@@ -51,7 +51,7 @@ ${box("bt", "Bhutan note", `<p>Serum phosphate is available at referral hospital
 ` },
 
 { id: "manage", title: "Management", html: `
-<ul><li>Mild (0.6–0.8): diet, oral phosphate if ongoing loss.</li><li>Moderate (0.3–0.6): oral phosphate ~1 mmol/kg/day in divided doses (diarrhoea limits) ${LB.exp()}; IV if unable to take orally.</li><li>Severe (&lt; 0.3) or symptomatic: IV phosphate 0.3–0.5 mmol/kg over 6–12 h, max ~50 mmol per dose; recheck after each dose; halve in eGFR &lt; 30.${r(1,2,3)}</li><li>High phosphate: low-phosphate diet, binders with meals (calcium carbonate, sevelamer), treat cause, dialysis if severe with AKI.</li></ul>
+<ul><li>Cut-offs vary a little: MSD grades mild 0.65–0.81, moderate 0.32–0.65 and severe under 0.32 mmol/L.</li><li>Mild (0.6–0.8): diet, oral phosphate if ongoing loss.</li><li>Moderate (0.3–0.6): oral phosphate ~1 mmol/kg/day in divided doses (diarrhoea limits) ${LB.exp()}; IV if unable to take orally.</li><li>Severe (&lt; 0.3) or symptomatic: IV phosphate 0.3–0.5 mmol/kg over 6–12 h, max ~50 mmol per dose; recheck after each dose; halve in eGFR &lt; 30.${r(1,2,3)}</li><li>High phosphate: low-phosphate diet, binders with meals (calcium carbonate, sevelamer), treat cause, dialysis if severe with AKI.</li></ul>
 ` },
 
 { id: "drugs", title: "Drugs", html: `

@@ -25,7 +25,7 @@
         if (wt !== null && (isNaN(wt) || wt < 30 || wt > 200)) { out.innerHTML = "Enter weight from 30 to 200 kg."; return; }
         if (ba <= 10) L.push("Bile acids ≤ 10 µmol/L — not diagnostic of ICP (Merck); repeat if itch persists.");
         else {
-          const band = ba >= 100 ? "severe (≥ 100)" : ba >= 40 ? "moderate (40–99)" : ba >= 19 ? "mild (19–39)" : "raised (11–18)";
+          const band = ba >= 100 ? "severe (≥ 100)" : ba >= 40 ? "moderate (40–99)" : ba >= 19 ? "mild (19–39)" : "raised (11–18; above Merck's cut-off, below the RCOG cut-off of 19)";
           L.push(`Bile acids ${ba} µmol/L — <b>${band}</b> (RCOG bands).`);
           if (ba > 40) L.push("Above 40: fetal death more likely — intensified monitoring (Merck; Xu 2026).");
           L.push(ba >= 100 ? "<b>Plan delivery at 36 weeks</b> (Merck)." : "Plan delivery at <b>36–39 weeks</b> (Merck).");

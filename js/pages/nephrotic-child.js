@@ -11,7 +11,7 @@ sections: [
 { id: "glance", title: "At a glance", html: `
 <p class="lead">Most children have minimal change disease, which responds to steroids but often relapses. Infection, not the kidney, is the main danger.</p>
 <div class="glance">
-<div><h4>Diagnose</h4><p>Oedema + urine protein 3+ (UPCR over 200 mg/mmol) + albumin under 25 g/L.</p></div>
+<div><h4>Diagnose</h4><p>Oedema + urine protein 3+ (UPCR over 200 mg/mmol) + albumin under 30 g/L (IPNA 2023; some definitions use 25 g/L).</p></div>
 <div><h4>Treat</h4><p>${dr("prednisolone")} 60 mg/m²/day × 4 weeks, then 40 mg/m² alternate days × 4 weeks.</p></div>
 <div><h4>Watch</h4><p>Peritonitis, cellulitis, clots, hypovolaemia.</p></div>
 <div><h4>Refer</h4><p>Under 1 or over 12 years, haematuria, high BP, low C3, AKI, steroid resistance.</p></div>

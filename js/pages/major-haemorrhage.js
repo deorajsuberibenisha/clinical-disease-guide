@@ -9,7 +9,7 @@ related: ["trauma-adult","transfusion-adult","shock-adult","pph-preg","ugib-adul
 updated: "22 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [
 { id: "glance", title: "At a glance", html: `
-<p class="lead">Activate the MHP early, stop the bleeding, TXA within 3 h in trauma, red cells:plasma ~1:1 then lab-guided;${r(1,2)} fibrinogen &gt; 1.5 g/L, platelets &gt; 50, keep warm, correct calcium.</p>
+<p class="lead">Activate the MHP early, stop the bleeding, TXA within 3 h in trauma, red cells:plasma ~1:1 then lab-guided;${r(1,2)} fibrinogen &gt; 1.5 g/L (&gt; 2 g/L in obstetric bleeding), platelets &gt; 50, keep warm, correct calcium.</p>
 <div class="glance">
 <div><h4>Activate</h4><p>MHP.</p></div>
 <div><h4>Control</h4><p>Source.</p></div>
@@ -51,7 +51,7 @@ ${box("bt", "Bhutan note", `<p>Blood banks at JDWNRH and regional hospitals hold
 ` },
 
 { id: "manage", title: "Management", html: `
-<ul><li>Activate MHP; senior help; source control.${r(2)}</li><li>TXA 1 g IV + 1 g over 8 h (trauma &lt; 3 h; obstetrics).</li><li>RBC:FFP 1:1 initially; cryo/fibrinogen if &lt; 1.5 g/L; platelets if &lt; 50.</li><li>Calcium gluconate/chloride; warm fluids and patient.</li><li>Reverse anticoagulants; stand down when controlled.</li></ul>
+<ul><li>Activate MHP; senior help; source control.${r(2)}</li><li>TXA 1 g IV + 1 g over 8 h (trauma &lt; 3 h; obstetrics).</li><li>RBC:FFP 1:1 initially; cryo/fibrinogen if &lt; 1.5 g/L (&lt; 2 g/L in obstetric bleeding); platelets if &lt; 50.</li><li>Calcium gluconate/chloride; warm fluids and patient.</li><li>Reverse anticoagulants; stand down when controlled.</li></ul>
 ` },
 
 { id: "drugs", title: "Medicines", html: `

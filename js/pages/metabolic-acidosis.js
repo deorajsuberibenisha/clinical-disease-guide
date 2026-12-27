@@ -18,7 +18,7 @@ sections: [
 <div><h4>Normal AG</h4><p>Diarrhoea, RTA.</p></div>
 <div><h4>Treat</h4><p>The cause.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Blood gas analysers are available at JDWNRH and regional referral hospitals; calculate the anion gap from routine sodium, chloride and bicarbonate where gases are unavailable ${LB.loc()}. Ask about home-brewed alcohol (methanol risk) and metformin use ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>The Health Service Standard 2019 laboratory list does not name blood gas analysis, so check what your hospital has; calculate the anion gap from routine sodium, chloride and bicarbonate where gases are unavailable ${LB.loc()}. Ask about home-brewed alcohol (methanol risk) and metformin use ${LB.loc()}.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Overview", html: `

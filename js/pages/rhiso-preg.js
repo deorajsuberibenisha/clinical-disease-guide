@@ -15,7 +15,7 @@ sections: [
 <div><h4>Sensitised</h4><p>Titres, MCA Doppler, fetal medicine referral.</p></div>
 <div><h4>Newborn</h4><p>Cord Hb, bilirubin, DAT; phototherapy/exchange.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Rh-negative blood group is uncommon in Bhutan (around 1% or less in South Asian populations), but sensitised pregnancies need referral to JDWNRH. Anti-D is not on NEML 2025 — confirm supply with the blood bank early in pregnancy. Intrauterine transfusion is not available in-country (referral abroad). ${LB.bt()}</p>`)}
+${box("bt", "Bhutan note", `<p>Rh-negative blood group is rare in Bhutan (144 of 40,249 people, about 0.4%, <a href="https://doi.org/10.1155/bmri/3956641" target="_blank" rel="noopener">2026 study</a>), but sensitised pregnancies need referral to JDWNRH. Anti-D is not on NEML 2025 — confirm supply with the blood bank early in pregnancy. Intrauterine transfusion is not available in-country (referral abroad). ${LB.bt()}</p>`)}
 ` },
 { id: "overview", title: "Sensitising events", html: `<p>Delivery, miscarriage (surgical or after 12 weeks), ectopic, termination, APH, abdominal trauma, ECV, amniocentesis/CVS, intrauterine death (BSH 2014).${r(1)} Newer advice: no anti-D for miscarriage, threatened miscarriage or ectopic pregnancy up to 11+6 weeks (NICE, June 2026),${r(2)} or for abortion up to 11+6 weeks (WHO 2022; NICE, May 2025).${r(3,4)}</p>` },
 { id: "patho", title: "Pathophysiology", html: `${F.chart("HDFN", [F.s("Rh+ fetal cells enter Rh− mother"), F.a, F.s("Maternal anti-D IgG (next pregnancies)"), F.e("Fetal haemolysis → anaemia, hydrops, neonatal jaundice/kernicterus")])}` },

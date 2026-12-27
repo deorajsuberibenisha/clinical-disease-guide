@@ -9,11 +9,11 @@ related: ["af-adult","vte-adult","valvular-heart-disease","rhd-adult","bleeding-
 updated: "16 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [
 { id: "glance", title: "At a glance", html: `
-<p class="lead">INR 5–9 without bleeding: <b>hold 1–2 doses</b> ± oral vitamin K 1–2.5 mg; INR &gt; 8–9: oral vitamin K 1–5 mg; <b>major bleeding: 4-factor PCC + IV vitamin K 5–10 mg</b> (ACCP; UK algorithms).${r(1)} Oral vitamin K works; SC is less effective (summary).${r(1)}</p>
+<p class="lead">INR 5–9 without bleeding: <b>hold 1–2 doses</b> ± oral vitamin K 1–2.5 mg; oral vitamin K 1–5 mg for INR &gt; 8 (UK algorithms) or &gt; 10 (ACCP 2012); <b>major bleeding: 4-factor PCC + IV vitamin K 5–10 mg</b> (ACCP; UK algorithms).${r(1)} Oral vitamin K works; SC is less effective (summary).${r(1)}</p>
 <div class="glance">
 <div><h4>Target</h4><p>2–3 (valve higher).</p></div>
 <div><h4>INR 5–8</h4><p>Hold doses.</p></div>
-<div><h4>INR > 8</h4><p>Oral vit K.</p></div>
+<div><h4>INR > 8</h4><p>Oral vit K (UK; ACCP: INR > 10).</p></div>
 <div><h4>Bleeding</h4><p>PCC + IV K.</p></div>
 <div><h4>New drug</h4><p>Check INR.</p></div>
 <div><h4>Diet</h4><p>Steady greens.</p></div>
@@ -51,7 +51,7 @@ ${tbl(["Cause", "Example"], [["Interacting drug", "Metronidazole, cotrimoxazole,
 ` },
 
 { id: "manage", title: "Management", html: `
-<ul><li>Hold doses; ${dr("vitamin_k")} oral 1–5 mg for INR &gt; 8 (summary).</li><li>Major bleed: PCC 25–50 U/kg + vitamin K 5–10 mg IV; FFP 15 mL/kg if no PCC (summary).</li></ul>
+<ul><li>Hold doses; ${dr("vitamin_k")} oral 1–5 mg for INR &gt; 8 (UK algorithms; ACCP 2012 suggests it above 10).</li><li>Major bleed: PCC 25–50 U/kg + vitamin K 5–10 mg IV; FFP 15 mL/kg if no PCC (summary).</li></ul>
 ` },
 
 { id: "drugs", title: "Interacting drugs", html: `

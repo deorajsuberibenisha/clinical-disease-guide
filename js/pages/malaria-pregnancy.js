@@ -25,7 +25,7 @@ sections: [
 <div><h4>Primaquine</h4><p>After.</p></div>
 <div><h4>Glucose</h4><p>Watch.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Bhutan is near elimination; cases occur mainly in southern districts and imported from India ${r(3)}. Notify the VDCP; ${dr("artemether_lumefantrine")}, ${dr("artesunate")}, ${dr("chloroquine")} come from the programme ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>WHO certified Bhutan malaria-free on 16 December 2026 (<a href="https://www.who.int/news/item/16-12-2026-bhutan-certified-malaria-free-by-who" target="_blank" rel="noopener">WHO</a>); cases are now imported, many from India, so ask every febrile woman about travel. Notify the VDCP; ${dr("artemether_lumefantrine")}, ${dr("artesunate")}, ${dr("chloroquine")} come from the programme ${LB.loc()}.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Effects", html: `${tbl(["On mother", "On baby"], [["Severe malaria, anaemia, hypoglycaemia, pulmonary oedema", "Miscarriage, preterm, low birth weight, stillbirth, congenital malaria"]])}<p>${LB.exp()}</p>` },

@@ -18,10 +18,10 @@ updated: "9 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [
 
 { id: "glance", title: "At a glance", html: `
-<p class="lead">Itching without a rash in the second or third trimester = check fasting serum bile acids and liver tests. Bile acids &gt; 10 µmol/L confirm cholestasis; fetal death is more likely above 40, and delivery is planned at 36 weeks when bile acids reach 100 µmol/L or more (Merck).${r(1)}</p>
+<p class="lead">Itching without a rash in the second or third trimester = check fasting serum bile acids and liver tests. RCOG (2022) diagnoses cholestasis with itching and a random (non-fasting) bile acid of 19 µmol/L or more; Merck uses a fasting level above 10. fetal death is more likely above 40, and delivery is planned at 36 weeks when bile acids reach 100 µmol/L or more (Merck).${r(1)}</p>
 <div class="glance">
 <div><h4>Symptom</h4><p>Itch, 2nd/3rd trimester, no rash (Merck).</p></div>
-<div><h4>Test</h4><p>Fasting bile acids &gt; 10 µmol/L (Merck).</p></div>
+<div><h4>Test</h4><p>Bile acids ≥ 19 µmol/L, non-fasting (RCOG).</p></div>
 <div><h4>Severe</h4><p>≥ 40 µmol/L — closer monitoring (Xu 2026).</p></div>
 <div><h4>Itch relief</h4><p>Ursodeoxycholic acid (Merck).</p></div>
 <div><h4>Delivery</h4><p>36–39 weeks; 36 if ≥ 100 (Merck).</p></div>
@@ -65,7 +65,7 @@ ${tbl(["Condition", "Clue"], [
 
 { id: "invest", title: "Investigations", html: `
 ${tbl(["Test", "Note"], [
-["Fasting serum bile acids", "&gt; 10 µmol/L (Merck); repeat to guide delivery"],
+["Fasting serum bile acids", "≥ 19 µmol/L non-fasting (RCOG 2022); &gt; 10 fasting (Merck); repeat to guide delivery"],
 ["Liver enzymes", "Often raised"],
 ["Hepatitis serology, liver ultrasound", "Exclude other causes"],
 ["Fetal monitoring", "Per obstetric unit"]])}
@@ -113,7 +113,7 @@ ${fig({ title: "Cholestasis on liver histology", src: "images/cholestasis-histol
 ` },
 
 { id: "flows", title: "Clinical flowchart", html: `
-${F.chart("Itch in late pregnancy, no rash", [F.e("Fasting bile acids + liver tests"), F.a, F.d("Bile acids > 10?"), F.a, F.b([["≥ 100", F.e("UDCA; deliver at 36 weeks")], ["10–99", F.e("UDCA; deliver 36–39 weeks")]])])}
+${F.chart("Itch in late pregnancy, no rash", [F.e("Fasting bile acids + liver tests"), F.a, F.d("Bile acids ≥ 19?"), F.a, F.b([["≥ 100", F.e("UDCA; deliver at 36 weeks")], ["19–99", F.e("UDCA; deliver 36–39 weeks")]])])}
 ` },
 
 { id: "pearls", title: "Clinical pearls and common mistakes", html: `

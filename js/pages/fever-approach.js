@@ -26,7 +26,7 @@ sections: [
 <div><h4>3. Sort the fever</h4><p>Without localising signs · with localising signs · with a rash · more than 7 days (IMNCI's four groups) ${r(1)}.</p></div>
 <div><h4>4. Bhutan list</h4><p>Malaria (risk districts), dengue, scrub typhus, enteric fever, UTI, pneumonia, meningitis, TB; leptospirosis and brucellosis with animal or water exposure ${r(1)} ${LB.loc()}.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>IMNCI groups children's fever into four categories and lists malaria (only with exposure in a transmission area), septicaemia, typhoid and UTI as the causes of fever without localising signs; fever with rash is <b>notifiable</b> ${r(1)}. Ask about travel to the southern malaria districts in the last 30 days and test (RDT or smear) ${r(1)} ${LB.loc()}. For adults, the undifferentiated acute febrile illness page covers scrub typhus, dengue, leptospirosis and when to start doxycycline — ${P("afi-adult", "Acute fever without a focus")}.</p>`)}
+${box("bt", "Bhutan note", `<p>IMNCI groups children's fever into four categories and lists malaria (only with exposure in a transmission area), septicaemia, typhoid and UTI as the causes of fever without localising signs; fever with rash is <b>notifiable</b> ${r(1)}. WHO certified Bhutan malaria-free on 16 December 2026 (<a href="https://www.who.int/news/item/16-12-2026-bhutan-certified-malaria-free-by-who" target="_blank" rel="noopener">WHO</a>), so malaria now mainly arrives from outside: ask about any stay in a malaria area, also a day across the border, in the last 12 months or more (vivax can relapse months later) and test (RDT or smear) ${LB.loc()}. For adults, the undifferentiated acute febrile illness page covers scrub typhus, dengue, leptospirosis and when to start doxycycline — ${P("afi-adult", "Acute fever without a focus")}.</p>`)}
 ` },
 { id: "overview", title: "Definitions", html: `${tbl(["Term", "Meaning"], [
 ["Fever (adults, oral)", "≥ 37.2 °C in the early morning or ≥ 37.8 °C later in the day, or above the person's known normal; rectal and tympanic read about 0.6 °C higher, skin about 0.6 °C lower " + r(3)],
@@ -50,7 +50,7 @@ ${tbl(["Topic", "Bhutan IMNCI 2024", "NICE NG143", "This guide"], [
 { id: "presentation", title: "History and examination", html: `
 ${tbl(["Ask / look for", "Why"], [
 ["Duration, pattern, rigors", "Duration ≥ 5 days in a child — think Kawasaki; patterns rarely help except tertian/quartan malaria and relapsing fevers " + r(2) + r(3)],
-["Travel (30 days), malaria district, mosquitoes", "Malaria, dengue " + r(1) + r(3)],
+["Travel, mosquitoes (malaria: any stay abroad or across the border in the last 12 months or more)", "Malaria, dengue " + r(1) + r(3)],
 ["Fields, forest, mites; eschar in groin, axilla, waist", "Scrub typhus " + r(1)],
 ["Animals, raw milk, flood water", "Brucellosis, leptospirosis " + r(3) + " " + LB.loc()],
 ["Contacts with TB, cough > 2 weeks, weight loss, night sweats", "TB " + r(1)],
@@ -183,7 +183,7 @@ ${tbl(["Risk", "Non-paediatric practitioner (BHU, PHC, GP)"], [
 ["Antibiotics for fever without a source", "Hides meningitis, breeds resistance", "Investigate and safety-net " + r(2)],
 ["Forgetting the urine", "UTI is a common hidden cause in under 5s", "Test urine " + r(2)],
 ["Not checking for rash all over (and conjunctivae)", "Petechiae hard to see on darker skin", "Undress fully " + r(5)],
-["No travel history", "Malaria missed", "Ask about the last 30 days " + r(1)]
+["No travel history", "Malaria missed", "Ask about the last 30 days; for malaria, the last 12 months or more"]
 ])}` },
 { id: "qbank", title: "Question bank", html: `
 ${qa("Intern/MO", "What are IMNCI's four groups of fever?", "Without localising signs, with localising signs, with rash, and lasting more than 7 days.")}
