@@ -675,10 +675,18 @@ OPD_DATA.add("exam", {
    "placeholder": "e.g. white patches that do not wipe off"
   }
  },
+ "teeth": {
+  "label": "Teeth, gums and jaw",
+  "system": "ent",
+  "order": 133,
+  "normal": "Dentition intact and firm, none tender to percussion, gingivae pink without swelling or pus, no bleeding, mouth opens three fingers, floor of the mouth soft, no submandibular swelling",
+  "placeholder": "e.g. lower left first molar with a deep cavity, tender when tapped, gum beside it swollen, opens 2 fingers",
+  "note": "Teeth and gums"
+ },
  "mouth-genitals": {
   "label": "Lips, mouth, eyes and genitals",
   "system": "ent",
-  "order": 133,
+  "order": 134,
   "normal": "No ulcers or blisters, eyes not red, lips and tongue not swollen",
   "placeholder": "e.g. eroded lips and red eyes, painless ulcer on the penis",
   "note": "Lips, mouth, eyes, genitals"
@@ -686,7 +694,7 @@ OPD_DATA.add("exam", {
  "bleeding-points": {
   "label": "Bleeding points",
   "system": "ent",
-  "order": 134,
+  "order": 135,
   "normal": "No bleeding from the gums or nose, none from the bite or needle sites, urine clear",
   "placeholder": "e.g. gums ooze, venepuncture site bled for 15 minutes"
  },

@@ -51,7 +51,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Partners of the last 6 months are tested and treated the same way. No sex for 7 days. Test again at 3, 6 and 12 months. Allergic and pregnant: refer, to be made ready for the injection. Free at every hospital.",
   "sources": ["stg2024", "neml2025", "cdc-syphilis2021", "guide"],
   "short": "Secondary syphilis",
-  "weights": {"rash-itch": 0.6, "fever": 0.3, "sore-throat": 0.2},
+  "weights": {"rash-itch": 0.6, "fever": 0.3, "sore-throat": 0.2, "mouth": 0.2},
   "signs": [
    "syphilis",
    "vdrl reactive",

@@ -219,7 +219,8 @@ OPD_DATA.add("infantDdx", {
    "heavy-irregular-periods": 0.8,
    "nose": 1.2,
    "eye": 0.6,
-   "injury": 0.4
+   "injury": 0.4,
+   "mouth": 0.8
   }
  },
  "volvulus": {
@@ -1133,7 +1134,8 @@ OPD_DATA.add("infantDdx", {
    "heavy-irregular-periods": 0.4,
    "nose": 0.3,
    "eye": 0.3,
-   "injury": 2.4
+   "injury": 2.4,
+   "mouth": 0.3
   }
  },
  "meningitis-encephalitis": {
@@ -1980,7 +1982,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"sore-throat": 2},
+  "weights": {"sore-throat": 2, "mouth": 2.4},
   "page": "oral-candidiasis"
  },
  "mouth-ulcers": {
@@ -2005,7 +2007,7 @@ OPD_DATA.add("infantDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer today: the treatment is an IV antiviral for 2 to 3 weeks.",
-  "weights": {"sore-throat": 0.5},
+  "weights": {"sore-throat": 0.5, "mouth": 0.8},
   "page": "stomatitis"
  },
  "tetanus": {
@@ -2036,6 +2038,13 @@ OPD_DATA.add("infantDdx", {
    "words": [
     "cannot open mouth",
     "unable to open mouth",
+    "mouth does not open",
+    "mouth not opening",
+    "mouth is not opening",
+    "becomes stiff",
+    "goes stiff",
+    "stiff on touch",
+    "stiff on touching",
     "jaw stiff",
     "locked jaw",
     "lockjaw",
@@ -2067,7 +2076,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"sore-throat": 0.5, "dizziness": 0.3}
+  "weights": {"sore-throat": 0.5, "dizziness": 0.3, "mouth": 0.3}
  },
  "hydrocephalus": {
   "name": "Hydrocephalus",
@@ -3745,7 +3754,8 @@ OPD_DATA.add("infantDdx", {
    "heavy-irregular-periods": 0.8,
    "nose": 0.3,
    "eye": 0.2,
-   "injury": 0.6
+   "injury": 0.6,
+   "mouth": 0.3
   }
  },
  "scabies": {
@@ -13508,5 +13518,70 @@ OPD_DATA.add("infantDdx", {
   ],
   "noFirstLineVerdict": "Keep warm, breastfeed if awake, no sedative, refer for a scan.",
   "weights": {"injury": 1.4}
+ },
+ "natal-tooth": {
+  "page": "natal-teeth",
+  "name": "Natal or neonatal tooth",
+  "short": "Natal or neonatal tooth",
+  "ask": [
+   "There at birth, or within the first month?",
+   "Firm, or so loose that it could fall into the airway?",
+   "Ulcer under the tongue, or the mother's nipple hurt?",
+   "Vitamin K given at birth?"
+  ],
+  "tests": [
+   {"test": "xray-jaw", "supports": "Milk tooth or an extra one, before it is taken out", "against": ""}
+  ],
+  "exam": ["teeth", "mouth-ears", "growth"],
+  "finds": [
+   ["tooth-moved", 1]
+  ],
+  "look": [
+   {"sys": "ent", "text": "Rock it with a gloved finger; look under the tongue"}
+  ],
+  "signs": ["natal tooth", "neonatal tooth"],
+  "avoid": "Pulling it out at home or at the BHU",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PHYTOMENADIONE (Vit K)",
+    "formulation": "Phytomenadione (Vit. K) 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "1 mg once (born early: 0.4 mg/kg, at most 1 mg); slowly IV if already bleeding", "calc": null},
+    "note": "Before an extraction, when the baby is under 10 days old or never had it.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Firm: leave it, smooth a sharp edge. Very loose: dentist today or tomorrow, it can fall into the airway.",
+  "weights": {"mouth": 1.2}
+ },
+ "mouth-cysts": {
+  "page": "oral-lesions",
+  "name": "Epstein pearls or Bohn nodules",
+  "short": "Epstein pearls or Bohn nodules",
+  "ask": [
+   "Small, hard, white grains on the palate or gums?",
+   "Feeds well?",
+   "Under the tongue or on the gum, soft, large? Ranula, epulis: refer."
+  ],
+  "tests": [],
+  "exam": ["mouth-ears"],
+  "finds": [
+   ["white-patches", 1]
+  ],
+  "look": [
+   {"sys": "ent", "text": "White grains in the midline of the palate or on the gum, do not wipe off"}
+  ],
+  "signs": ["epstein pearls", "bohn nodules"],
+  "avoid": "An antifungal for grains",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Harmless: gone within weeks. Do not prick or rub.",
+  "weights": {"mouth": 1.2}
  }
 });

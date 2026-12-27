@@ -15,15 +15,7 @@ OPD_DATA.add("presentations", {
    "painful swallowing",
    "odynophagia"
   ],
-  "alsoCovers": [
-   "scratchy throat",
-   "itchy throat",
-   "throat irritation",
-   "swollen tonsils",
-   "tonsil swelling",
-   "quinsy",
-   "oral thrush"
-  ],
+  "alsoCovers": ["scratchy throat", "itchy throat", "throat irritation", "swollen tonsils", "tonsil swelling", "quinsy"],
   "ages": ["adult"],
   "redFlags": [
    {

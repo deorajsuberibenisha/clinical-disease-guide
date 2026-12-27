@@ -74,7 +74,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer within days; today if the mouth is raw, over a tenth of the skin is raw, or there is a fever. Clean gauze, grease, fluids.",
   "sources": ["guide", "murtagh-ch113"],
   "short": "Pemphigoid or pemphigus",
-  "weights": {"rash-itch": 0.2},
+  "weights": {"rash-itch": 0.2, "mouth": 0.2},
   "signs": [
    "pemphigus",
    "pemphigoid",

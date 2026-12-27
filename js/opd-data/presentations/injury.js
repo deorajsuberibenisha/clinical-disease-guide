@@ -4506,6 +4506,166 @@ OPD_DATA.add("presentations", {
     ]
    },
    {
+    "id": "jaw-fracture",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "jaw injury",
+       "injury to jaw",
+       "injury to the jaw",
+       "injury jaw",
+       "trauma to jaw",
+       "jaw trauma",
+       "jaw fracture",
+       "fracture jaw",
+       "fractured jaw",
+       "broken jaw",
+       "jaw broken",
+       "fracture of jaw",
+       "fracture mandible",
+       "mandible fracture",
+       "fracture of mandible",
+       "mandibular fracture",
+       "punched on jaw",
+       "punched on the jaw",
+       "punched in the jaw",
+       "punched jaw",
+       "hit on jaw",
+       "hit on the jaw",
+       "kicked on jaw",
+       "kicked on the jaw",
+       "teeth do not meet",
+       "teeth not meeting",
+       "bite is off",
+       "bite changed",
+       "malocclusion"
+      ],
+      "add": 4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Teeth do not meet, numb lip",
+      "keywords": [
+       "jaw injury",
+       "injury to jaw",
+       "injury to the jaw",
+       "injury jaw",
+       "trauma to jaw",
+       "jaw trauma",
+       "jaw fracture",
+       "fracture jaw",
+       "fractured jaw",
+       "broken jaw",
+       "jaw broken",
+       "fracture of jaw",
+       "fracture mandible",
+       "mandible fracture",
+       "fracture of mandible",
+       "mandibular fracture",
+       "punched on jaw",
+       "punched on the jaw",
+       "punched in the jaw",
+       "punched jaw",
+       "hit on jaw",
+       "hit on the jaw",
+       "kicked on jaw",
+       "kicked on the jaw",
+       "teeth do not meet",
+       "teeth not meeting",
+       "bite is off",
+       "bite changed",
+       "malocclusion",
+       "numb lip",
+       "numb chin"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tooth-avulsion",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "tooth was knocked out",
+       "teeth were knocked out",
+       "knocked out tooth",
+       "knocked out teeth",
+       "tooth knocked out",
+       "teeth knocked out",
+       "avulsed tooth",
+       "tooth avulsion",
+       "tooth came out",
+       "teeth came out",
+       "tooth has come out",
+       "tooth fell out",
+       "tooth fell off",
+       "tooth fallen out",
+       "lost a tooth",
+       "lost tooth",
+       "lost front tooth",
+       "lost teeth",
+       "lost his tooth",
+       "lost her tooth",
+       "tooth in hand",
+       "tooth in his hand",
+       "tooth in milk",
+       "tooth is out",
+       "tooth out",
+       "brought the tooth",
+       "brought tooth",
+       "tooth pushed in",
+       "tooth displaced",
+       "displaced tooth"
+      ],
+      "add": 4
+     }
+    ],
+    "clues": [
+     {
+      "text": "The tooth is out or pushed in",
+      "keywords": [
+       "knocked out",
+       "knocked out tooth",
+       "knocked out teeth",
+       "tooth knocked out",
+       "teeth knocked out",
+       "knocked off",
+       "avulsed",
+       "avulsed tooth",
+       "tooth avulsion",
+       "avulsion",
+       "tooth came out",
+       "teeth came out",
+       "tooth has come out",
+       "tooth fell out",
+       "tooth fell off",
+       "tooth fallen out",
+       "lost a tooth",
+       "lost tooth",
+       "lost front tooth",
+       "lost teeth",
+       "lost his tooth",
+       "lost her tooth",
+       "tooth in hand",
+       "tooth in his hand",
+       "tooth in milk",
+       "tooth is out",
+       "tooth out",
+       "brought the tooth",
+       "brought tooth",
+       "tooth pushed in",
+       "tooth displaced",
+       "displaced tooth"
+      ]
+     }
+    ]
+   },
+   {
     "id": "bone-infection",
     "tag": "Often missed",
     "onlyHere": true,
@@ -5165,7 +5325,9 @@ OPD_DATA.add("presentations", {
      {"id": "chest-injury", "weight": 1.3},
      {"id": "abdominal-trauma", "weight": 1.2},
      {"id": "deep-injury", "weight": 0.5},
-     {"id": "pneumothorax", "weight": 0.5}
+     {"id": "pneumothorax", "weight": 0.5},
+     {"id": "jaw-fracture", "weight": 0.2},
+     {"id": "tooth-avulsion", "weight": 0.2}
     ]
    },
    {
@@ -5215,7 +5377,9 @@ OPD_DATA.add("presentations", {
      {"id": "head-injury", "weight": 0.9},
      {"id": "abdominal-trauma", "weight": 0.9},
      {"id": "chest-injury", "weight": 0.9},
-     {"id": "abrasion", "weight": 0.6}
+     {"id": "abrasion", "weight": 0.6},
+     {"id": "jaw-fracture", "weight": 0.2},
+     {"id": "tooth-avulsion", "weight": 0.2}
     ]
    },
    {
@@ -5301,7 +5465,9 @@ OPD_DATA.add("presentations", {
      {"id": "limb-fracture", "weight": 1.4},
      {"id": "abdominal-trauma", "weight": 1.2},
      {"id": "chest-injury", "weight": 1.1},
-     {"id": "human-bite", "weight": 0.7}
+     {"id": "human-bite", "weight": 0.7},
+     {"id": "jaw-fracture", "weight": 0.2},
+     {"id": "tooth-avulsion", "weight": 0.2}
     ]
    },
    {
@@ -5864,7 +6030,9 @@ OPD_DATA.add("presentations", {
      {"id": "sprain", "weight": 1.5},
      {"id": "abrasion", "weight": 1.2},
      {"id": "wound-infection", "weight": 0.7},
-     {"id": "small-burn", "weight": 0.4}
+     {"id": "small-burn", "weight": 0.4},
+     {"id": "jaw-fracture", "weight": 0.2},
+     {"id": "tooth-avulsion", "weight": 0.2}
     ]
    }
   ],

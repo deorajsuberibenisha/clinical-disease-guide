@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "anticoagulant-bleeding": {
-  "name": "Epistaxis from an anticoagulant, an antiplatelet or liver coagulopathy",
+  "name": "Coagulopathy from an anticoagulant, an antiplatelet or liver disease",
   "page": "epistaxis-adult",
   "ask": [
    "Warfarin, aspirin, clopidogrel or another one? For what: a valve, AF, a stent, a DVT?",
@@ -81,7 +81,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Stop the bleed first, INR the same day. Do not stop or reverse the medicine on your own unless the bleed threatens life: ring the hospital that started it.",
   "sources": ["guide", "neml2025", "stg2024"],
   "short": "Drug-induced or liver coagulopathy",
-  "weights": {"nose": 0.2},
+  "weights": {"nose": 0.2, "mouth": 0.3},
   "signs": [
    "warfarin",
    "on warfarin",

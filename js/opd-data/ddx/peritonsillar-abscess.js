@@ -98,7 +98,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Peritonsillar abscess needs the pus drained: give the first antibiotic dose you have and refer to a hospital with an ENT surgeon.",
   "sources": ["stg2024", "guide", "murtagh-ch61"],
   "short": "Peritonsillar abscess",
-  "weights": {"sore-throat": 2, "fever": 1},
+  "weights": {"sore-throat": 2, "fever": 1, "mouth": 0.3},
   "signs": ["trismus", "cannot open", "can t open", "unable to open"],
   "look": [
    {"sys": "ent", "text": "Cannot open the mouth fully; bulge beside one tonsil, uvula pushed across"}
@@ -107,7 +107,60 @@ OPD_DATA.add("ddx", {
   "avoid": null,
   "act": {
    "text": "Peritonsillar abscess: first dose of IV antibiotics (see Treatment), and refer for drainage",
-   "words": ["trismus", "cannot open", "can t open", "unable to open"]
+   "words": ["trismus", "cannot open", "can t open", "unable to open"],
+   "more": [
+    {
+     "text": "Peritonsillar abscess: first dose of IV antibiotics (see Treatment), and refer for drainage",
+     "only": {
+      "complaints": ["mouth"]
+     },
+     "all": [
+      [
+       "cannot open mouth",
+       "cannot open the mouth",
+       "can not open mouth",
+       "unable to open mouth",
+       "unable to open the mouth",
+       "not able to open mouth",
+       "difficulty opening mouth",
+       "difficulty in opening mouth",
+       "difficulty opening the mouth",
+       "difficulty in opening the mouth",
+       "trouble opening mouth",
+       "trouble opening the mouth",
+       "reduced mouth opening",
+       "decreased mouth opening",
+       "limited mouth opening",
+       "restricted mouth opening",
+       "mouth opening reduced",
+       "mouth opening limited",
+       "mouth not opening",
+       "mouth does not open",
+       "mouth opens less",
+       "cannot open jaw",
+       "unable to open jaw",
+       "cannot open mouth fully",
+       "unable to open mouth fully",
+       "cannot open his mouth",
+       "cannot open her mouth",
+       "lockjaw",
+       "lock jaw",
+       "trismus",
+       "pain on opening mouth",
+       "pain on opening the mouth",
+       "tight mouth",
+       "osmf",
+       "submucous fibrosis",
+       "oral submucous fibrosis",
+       "one finger opening",
+       "two finger opening",
+       "trismus"
+      ],
+      ["sore throat", "throat pain", "muffled voice", "hot potato voice", "pain on swallowing"]
+     ]
+    }
+   ],
+   "notIn": ["mouth"]
   },
   "finds": [
    ["bulge", 3],

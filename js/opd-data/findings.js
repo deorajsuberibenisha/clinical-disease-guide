@@ -3259,6 +3259,172 @@ OPD_DATA.add("findings", {
   "plain": "decayed tender tooth or swollen gum",
   "off": ["teeth and gums healthy"]
  },
+ "caries": {
+  "line": "teeth",
+  "text": "deep dental caries",
+  "plain": "deep cavity in a tooth",
+  "off": ["dentition intact and firm"]
+ },
+ "tooth-tap": {
+  "line": "teeth",
+  "text": "one tooth tender to percussion",
+  "plain": "one tooth tender when tapped",
+  "off": ["none tender to percussion"]
+ },
+ "gum-abscess": {
+  "line": "teeth",
+  "text": "gingival swelling with pus beside a tooth",
+  "plain": "swollen gum with pus beside a tooth",
+  "off": ["gingivae pink without swelling or pus"]
+ },
+ "cheek-abscess": {
+  "line": "teeth",
+  "text": "warm tender facial swelling over a carious tooth",
+  "plain": "hot sore cheek swelling over a bad tooth",
+  "off": ["gingivae pink without swelling or pus"]
+ },
+ "gum-red": {
+  "line": "teeth",
+  "text": "red swollen gingival margins that bleed on probing",
+  "plain": "red swollen gum edges that bleed when touched",
+  "off": ["gingivae pink without swelling or pus", "no bleeding"]
+ },
+ "tartar": {
+  "line": "teeth",
+  "text": "calculus with periodontal pockets and mobile teeth",
+  "plain": "tartar with pockets and loose teeth",
+  "off": ["dentition intact and firm"]
+ },
+ "gum-flap": {
+  "line": "teeth",
+  "text": "inflamed operculum over the lower third molar",
+  "plain": "red flap of gum over the last lower molar",
+  "off": ["gingivae pink without swelling or pus"]
+ },
+ "gum-grey": {
+  "line": "teeth",
+  "text": "punched-out necrotic interdental papillae",
+  "plain": "grey ulcers cut out between the teeth",
+  "off": ["gingivae pink without swelling or pus"]
+ },
+ "gum-grown": {
+  "line": "teeth",
+  "text": "gingival hyperplasia",
+  "plain": "gums grown over the teeth",
+  "off": ["gingivae pink without swelling or pus"]
+ },
+ "tooth-gone": {
+  "line": "teeth",
+  "text": "avulsed tooth with a fresh socket",
+  "plain": "tooth missing from a fresh socket",
+  "off": ["dentition intact and firm"]
+ },
+ "tooth-moved": {
+  "line": "teeth",
+  "text": "luxated or mobile tooth",
+  "plain": "tooth loose or pushed out of place",
+  "off": ["dentition intact and firm"]
+ },
+ "tooth-broken": {
+  "line": "teeth",
+  "text": "crown fracture",
+  "plain": "broken crown",
+  "off": ["dentition intact and firm"]
+ },
+ "pulp-red": {
+  "line": "teeth",
+  "text": "exposed pulp",
+  "plain": "pink or red spot in the broken tooth",
+  "off": ["dentition intact and firm"]
+ },
+ "bite-off": {"line": "teeth", "text": "malocclusion after trauma", "plain": "teeth do not meet as before"},
+ "socket-bleeds": {
+  "line": "teeth",
+  "text": "active bleeding from the socket",
+  "plain": "blood welling from the socket",
+  "off": ["no bleeding"]
+ },
+ "socket-empty": {"line": "teeth", "text": "empty socket with exposed bone", "plain": "empty socket with bare bone"},
+ "opens-less": {
+  "line": "teeth",
+  "text": "trismus (under three fingers)",
+  "plain": "opens less than three fingers",
+  "off": ["mouth opens three fingers"]
+ },
+ "jaw-out": {
+  "line": "teeth",
+  "text": "mandible protruded and mouth locked open",
+  "plain": "chin forward and mouth stuck open",
+  "off": ["mouth opens three fingers"]
+ },
+ "bands": {
+  "line": "teeth",
+  "text": "blanched stiff buccal mucosa with fibrous bands",
+  "plain": "pale stiff cheeks with bands",
+  "off": ["mouth opens three fingers"]
+ },
+ "floor-hard": {
+  "line": "teeth",
+  "text": "tongue elevated with an indurated floor of the mouth",
+  "plain": "tongue pushed up and floor of the mouth hard",
+  "off": ["floor of the mouth soft"]
+ },
+ "jaw-hard": {
+  "line": "teeth",
+  "text": "indurated tender submandibular swelling",
+  "plain": "hard sore swelling below the jaw",
+  "off": ["no submandibular swelling"]
+ },
+ "ulcer-round": {
+  "line": "teeth",
+  "text": "aphthous ulcer with a yellow base and a red halo",
+  "plain": "small round ulcer with a yellow base and a red edge"
+ },
+ "ulcer-sharp": {
+  "line": "teeth",
+  "text": "traumatic ulcer beside a sharp tooth or denture",
+  "plain": "ulcer beside a sharp tooth or denture"
+ },
+ "patch-stays": {
+  "line": "teeth",
+  "text": "leukoplakia or erythroplakia that does not wipe off",
+  "plain": "white or red patch that does not wipe off"
+ },
+ "lace": {
+  "line": "teeth",
+  "text": "bilateral reticular white striae on the buccal mucosa",
+  "plain": "white lace on both cheeks"
+ },
+ "lump-soft": {"line": "teeth", "text": "soft smooth mucosal lump", "plain": "soft smooth lump"},
+ "duct-pus": {
+  "line": "teeth",
+  "text": "pus from the salivary duct on pressing the gland",
+  "plain": "pus from the salivary duct when the gland is pressed"
+ },
+ "parotid": {
+  "line": "teeth",
+  "text": "parotid swelling that lifts the earlobe",
+  "plain": "swelling below the ear that pushes the earlobe up",
+  "off": ["no submandibular swelling"]
+ },
+ "jaw-bony": {
+  "line": "teeth",
+  "text": "bony hard expansion of the jaw",
+  "plain": "hard bony swelling of the jaw",
+  "off": ["no submandibular swelling"]
+ },
+ "tongue-map": {
+  "line": "teeth",
+  "text": "migratory depapillated patches on the tongue",
+  "plain": "red islands with a white edge on the tongue"
+ },
+ "tongue-fur": {"line": "teeth", "text": "black hairy tongue", "plain": "black fur on the tongue"},
+ "corners": {"line": "teeth", "text": "angular cheilitis", "plain": "cracks at the corners of the mouth"},
+ "cheek-black": {
+  "line": "teeth",
+  "text": "necrosis or perforation of the cheek",
+  "plain": "black skin or a hole in the cheek"
+ },
  "raw": {
   "line": "mouth-genitals",
   "text": "oral and genital mucosal erosions",

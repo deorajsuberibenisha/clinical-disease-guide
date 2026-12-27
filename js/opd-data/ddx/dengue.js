@@ -77,7 +77,8 @@ OPD_DATA.add("ddx", {
    "dizziness": 0.3,
    "rash-itch": 0.6,
    "heavy-irregular-periods": 0.2,
-   "nose": 0.1
+   "nose": 0.1,
+   "mouth": 0.3
   },
   "signs": [],
   "look": [

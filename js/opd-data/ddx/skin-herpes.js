@@ -1,11 +1,12 @@
 OPD_DATA.add("ddx", {
  "skin-herpes": {
-  "name": "Herpes simplex (labialis, eczema herpeticum)",
+  "name": "Herpes simplex (gingivostomatitis, labialis, eczema herpeticum)",
   "page": "viral-skin",
   "ask": [
    "Small blisters in a group, with tingling before, back at the same place?",
    "On eczema: painful punched-out sores that spread, fever?",
    "Near the eye, a red eye? See the eye doctor today.",
+   "Many sore ulcers in the mouth with fever, first time? Gingivostomatitis: can they drink?",
    "Often, large or slow to heal? Test for HIV."
   ],
   "exam": ["general", "rash", "mouth-genitals", "nodes"],
@@ -80,7 +81,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Herpes labialis heals in 7 to 10 days. Wash hands, no kissing babies, do not touch the eyes. Herpes that spreads over eczema, near the eye, or with a weak immune system: refer today.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch113"],
   "short": "Herpes simplex",
-  "weights": {"rash-itch": 0.8, "fever": 0.2},
+  "weights": {"rash-itch": 0.8, "fever": 0.2, "mouth": 1},
   "signs": [
    "cold sore",
    "cold sores",
@@ -113,7 +114,8 @@ OPD_DATA.add("ddx", {
    "sites": ["blisters"]
   },
   "finds": [
-   ["vesicles-group", 3]
+   ["vesicles-group", 3],
+   ["mouth-ulcers", 2]
   ]
  }
 });

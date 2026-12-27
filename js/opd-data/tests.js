@@ -882,5 +882,14 @@ OPD_DATA.add("tests", {
   "sources": ["hss2019", "stg2024", "murtagh-ch122"],
   "who": null,
   "short": "X-ray"
+ },
+ "xray-jaw": {
+  "name": "Dental or jaw X-ray (periapical or panoramic)",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019: X-ray from the 10-bedded hospital and THC up; small dental films at a dental unit",
+  "note": "Root abscess, impacted tooth, fracture, cyst.",
+  "sources": ["hss2019", "stg2024", "guide"],
+  "who": null,
+  "short": "Dental or jaw X-ray"
  }
 });

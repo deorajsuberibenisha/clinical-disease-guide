@@ -58,7 +58,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch61"],
   "short": "Oral candidiasis",
-  "weights": {"sore-throat": 2, "fever": -1},
+  "weights": {"sore-throat": 2, "fever": -1, "mouth": 1.2},
   "signs": ["thrush", "white patches"],
   "look": [
    {"sys": "ent", "text": "White patches that wipe off to a raw surface"}

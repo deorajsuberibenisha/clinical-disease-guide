@@ -119,7 +119,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Most attacks end within days and no cause is found. Stop a new medicine. Go back at once for a swollen tongue or dyspnoea. Wheals that hurt, or stay over a day and leave a bruise: vasculitis, refer.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch113"],
   "short": "Urticaria",
-  "weights": {"rash-itch": 2.1},
+  "weights": {"rash-itch": 2.1, "mouth": 0.1},
   "signs": [
    "hives",
    "urticaria",

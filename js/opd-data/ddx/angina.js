@@ -110,7 +110,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "No heavy work or climbs until seen. Refer this week for an ECG, an echocardiogram and treatment; at once if it comes at rest.",
   "sources": ["guide", "neml2025", "stg2024", "murtagh-ch30"],
   "short": "Angina pectoris",
-  "weights": {"chest-pain": 1.8, "breathlessness": 0.6},
+  "weights": {"chest-pain": 1.8, "breathlessness": 0.6, "mouth": 0.3},
   "signs": ["known angina", "stable angina"],
   "look": [
    {"sys": "cvs", "text": "Murmur of aortic stenosis"},

@@ -67,7 +67,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Platelets under 20, bleeding from the mouth or bowel, or a headache: refer now. Blood or protein in the urine, or abdominal pain: refer this week. No heavy work, no IM injections.",
   "sources": ["guide", "murtagh-ch113"],
   "short": "Purpura (thrombocytopenia or vasculitis)",
-  "weights": {"rash-itch": 0.4, "fever": 0.3, "nose": 0.1},
+  "weights": {"rash-itch": 0.4, "fever": 0.3, "nose": 0.1, "mouth": 0.5},
   "signs": [
    "petechiae",
    "petechial",

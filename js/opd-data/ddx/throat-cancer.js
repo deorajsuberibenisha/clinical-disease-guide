@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "throat-cancer": {
-  "name": "Oropharyngeal, laryngeal or oral cancer",
+  "name": "Oropharyngeal or laryngeal cancer",
   "page": "oropharyngeal-cancer",
   "ask": [
    "Over 45, or a smoker, a doma (areca nut) or tobacco chewer, or a heavy drinker?",
@@ -32,7 +32,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch61"],
-  "short": "Oropharyngeal or oral cancer",
+  "short": "Oropharyngeal cancer",
   "weights": {"sore-throat": 2},
   "signs": [],
   "look": [

@@ -91,7 +91,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch45"],
   "short": "Acute sinusitis",
-  "weights": {"headache": 2, "fever": 1, "cough": 1, "nose": 1.5},
+  "weights": {"headache": 2, "fever": 1, "cough": 1, "nose": 1.5, "mouth": 0.5},
   "signs": [],
   "look": [
    {"sys": "ent", "text": "Tender cheeks or forehead, thick nasal discharge"},

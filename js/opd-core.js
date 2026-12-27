@@ -360,6 +360,7 @@
   OPD.PLANNED = {};     // { "Title": ["words", ...] }; empty since the periods got their own file
 
   // these hold the name of a complaint but are not one
+  const OEDEMA = ["swelling of face", "swelling of the face", "swelling face", "facial swelling", "face swelling", "swollen face"].flatMap(a => ["legs", "both legs", "leg", "feet", "both feet", "limbs", "lower limbs", "hands", "body", "abdomen"].map(b => `${a} and ${b}`));     // water, not a tooth: no mouth complaint
   const NOT_COMPLAINTS = ["snake like", "snake shaped", "like a snake", "snake phobia", "snake gourd",
     ...["fear of", "afraid of", "scared of", "scared by", "frightened of", "frightened by", "chased by", "phobia of", "dreams of", "saw", "killed"].flatMap(a => ["", "a ", "the "].flatMap(b => ["snake", "snakes", "cobra", "krait", "viper"].map(c => `${a} ${b}${c}`))),     // a snake that did not bite
     ...["difficulty breathing", "difficulty in breathing", "breathing difficulty", "unable to breathe", "cannot breathe", "trouble breathing"].flatMap(a => [`${a} through nose`, `${a} through the nose`, `${a} from nose`]),
@@ -370,7 +371,7 @@
     "for long periods", "for longer periods", "for prolonged periods", "long periods of", "prolonged periods of", "for short periods",
     "no period pain", "no period pains", "no period problem", "no period problems", "no menstrual problem", "no menstrual problems", "no menstrual complaint", "no menstrual complaints",
     "nappy rash", "rash driving", "spots before the eyes", "spots in front of eyes", "spots in front of the eyes", "black spots in front of eyes", "dark spots in front of eyes", "black spots before the eyes",
-    ...["dental", "tooth", "gum", "peritonsillar", "tonsillar", "liver", "lung", "brain", "psoas"].map(a => `${a} abscess`), "mouth sore", "mouth sores", "sore in mouth", "sores in mouth", "sore in the mouth", "sores in the mouth",
+    ...["peritonsillar", "tonsillar", "liver", "lung", "brain", "psoas"].map(a => `${a} abscess`),
     ...["penicillin", "amoxicillin", "sulfa", "sulpha", "nsaid", "aspirin", "diclofenac", "ibuprofen", "ceftriaxone"].flatMap(a => [`${a} allergy`, `allergy to ${a}`, `allergic to ${a}`]),     // the allergy box, not a rash
     ...["measles", "chickenpox", "scabies"].flatMap(a => [`${a} contact`, `contact with ${a}`, `${a} vaccine`]),
     ...["pain back of", "pain in back of", "pain in the back of", "pain over back of", "pain over the back of", "pain on the back of", "pain at the back of"]     // "pain in the back of the neck" is not back pain
@@ -594,7 +595,7 @@
     list.patterns = Object.entries(presentations || {}).flatMap(([id, p]) => (p.patterns || []).map(x => ({ id, title: p.title, ...Object.fromEntries(["before", "at", "after"].map(k => [k, longFirst(x[k])])) })));
     const written = new Set(Object.values(presentations || {}).map(p => p.title));
     Object.entries(planned || {}).filter(([t]) => !written.has(t)).forEach(([title, ps]) => ps.forEach(t => push(t, { title, status: "planned" })));
-    NOT_COMPLAINTS.forEach(t => push(t, { status: "ignore" }));
+    NOT_COMPLAINTS.forEach(t => push(t, { status: "ignore" })); OEDEMA.forEach(t => push(t, { status: "ignore" }));
     list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.takes || p.takesNew || p.takesFrom || p.aloneUnless || p.behind || p.bare).map(([id, p]) => [id,
       { bare: p.bare && { said: p.bare.said, unless: new Set(p.bare.unless) }, notBefore: longFirst(p.notBefore), takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), takesNew: new Set((p.takesNew || []).map(t => wordsOf(t).join(" "))), takesFrom: new Set(p.takesFrom || []), aloneUnless: p.aloneUnless && new Set(p.aloneUnless), behind: p.behind && new Set(p.behind) }]));
     list.vocab = new Set(list.flatMap(e => e.words).concat(list.patterns.flatMap(p => [...p.before, ...p.at, ...p.after].flat())));
@@ -911,6 +912,7 @@
     "heavy-irregular-periods": ["heavy periods", "irregular periods", "missed period", "no periods", "bleeding PV", "spotting between periods", "prolonged periods"],
     nose: ["common cold", "runny nose", "blocked nose", "sneezing", "epistaxis", "nose bleed", "foreign body in nose", "injury to nose", "sinusitis"],
     injury: ["cut injury", "burn injury", "fall", "road traffic accident", "nail prick", "head injury", "crush injury", "assault", "electric shock", "infected wound", "wound dressing", "suture removal", "laceration", "abrasion", "fracture"],
+    mouth: ["toothache", "bleeding gums", "mouth ulcers", "swollen cheek", "jaw pain", "white patch in mouth", "tooth knocked out", "bleeding after tooth extraction", "cannot open mouth", "lump in mouth", "sore tongue"],
     eye: ["red eye", "eye pain", "watering of eyes", "itchy eyes", "eye discharge", "foreign body in eye", "eye injury", "swollen eyelid", "blurred vision", "loss of vision", "stye"]
   };
   // short forms, written out
@@ -1326,9 +1328,10 @@
     const lacks = n => !!n && found.every(f => n[f.id]) && !found.some(f => says(n[f.id]));
     // act.fromAge, act.toAge: only in a patient known to be of that age (an infection from sex in a girl of 16); act.toAgeM: the same in months (pus from the eyes of a newborn)
     const ofAge = a => (a.fromAge == null && a.toAge == null && a.toAgeM == null) || (!!pt && pt.ageY != null && (a.toAgeM == null || (pt.ageM != null && pt.ageM <= a.toAgeM)) && (a.fromAge == null || pt.ageY >= a.fromAge) && (a.toAge == null || pt.ageY <= a.toAge));
+    // act.aged: only once this complaint is so many days old (an ulcer in the mouth of 3 weeks), as read from its own time and not from any "8 weeks" in the note
     // act.notIn: another line of the same cause is for these complaints; act.ticked: a woman ticked as pregnant counts as one said to be
     const told = (a, words) => says(words) || (!!a.ticked && !!ctx.pregnant && (words || []).includes("pregnant"));
-    const pressing = a => (!a.only || allowed(a.only)) && !(a.notIn && found.some(f => a.notIn.includes(f.id))) && ofAge(a) && !lacks(a.needs) && !(a.unless && says(a.unless)) && !(a.settled && says(a.settled) && found.every(f => f.days != null && f.days >= 14)) && (told(a, a.words) || (!!a.all && a.all.every(x => told(a, x)) && (!a.sites || a.sites.some(s => sites.includes(s))) && (!a.sex || (!!pt && pt.sex === a.sex))));
+    const pressing = a => (!a.only || allowed(a.only)) && !(a.notIn && found.some(f => a.notIn.includes(f.id))) && ofAge(a) && !lacks(a.needs) && !(a.aged && !found.some(f => a.aged[f.id] != null && f.days >= a.aged[f.id])) && !(a.unless && says(a.unless)) && !(a.settled && says(a.settled) && found.every(f => f.days != null && f.days >= 14)) && (told(a, a.words) || (!!a.all && a.all.every(x => told(a, x)) && (!a.sites || a.sites.some(s => sites.includes(s))) && (!a.sex || (!!pt && pt.sex === a.sex))));
     // act.unless: not once one of these is said (drooling from pesticide is not epiglottitis); act.sameAs: that cause's line already says it
     // act.more: other urgent lines of the same cause, each with its own words; the first that is met is shown
     const lineOf = d => { const a = entry(d).act; return a && [a, ...(a.more || [])].find(pressing); };

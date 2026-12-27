@@ -20,6 +20,7 @@ Completed symptoms
 18. Cold, blocked or runny nose, and nosebleed
 19. Eye problems
 20. Injury, wound or burn
+21. Toothache, mouth or gums
 
 For children and babies under 2 months too:
 - Abdominal pain
@@ -42,3 +43,4 @@ For children and babies under 2 months too:
 - Cold, blocked or runny nose, and nosebleed
 - Eye problems
 - Injury, wound or burn
+- Toothache, mouth or gums

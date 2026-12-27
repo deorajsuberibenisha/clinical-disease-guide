@@ -1407,7 +1407,7 @@ OPD_DATA.add("infantPresentations", {
   "extraExam": ["general", "growth", "resp-look", "chest", "heart", "jvp-legs", "nose-sinuses", "mouth-ears", "abdomen"]
  },
  "sore-throat": {
-  "title": "Sore mouth, or refuses to suck",
+  "title": "Refuses to suck",
   "ages": ["infant"],
   "ddx": [
    {
@@ -1611,16 +1611,7 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "alsoConsider": "Also consider: a cleft palate, tongue-tie, a blocked nose, a baby put to the breast badly, hypoglycaemia, jaundice, and meningitis.",
-  "moreWords": [
-   "white patches in mouth",
-   "white tongue",
-   "oral thrush",
-   "thrush",
-   "refuses to suck",
-   "refusing to suck",
-   "sore mouth",
-   "cannot open mouth"
-  ],
+  "moreWords": ["refuses to suck", "refusing to suck"],
   "extraExam": ["general", "mouth-ears", "growth", "hydration", "skin", "fontanelle", "motor", "abd-look"]
  },
  "headache": {
@@ -18384,6 +18375,584 @@ OPD_DATA.add("infantPresentations", {
     {"id": "head-injury", "weight": 1.0},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
+   ]
+  }
+ },
+ "mouth": {
+  "title": "Mouth or gums, in a young baby",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "oral-candidiasis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "White patches that do not wipe off, on cheeks and tongue",
+      "keywords": ["white patches", "white patch", "thrush", "white tongue", "white coating", "white spots", "candida"]
+     },
+     {
+      "text": "Mother's nipples sore; antibiotics; nappy rash",
+      "keywords": [
+       "sore nipples",
+       "nipple pain",
+       "nipples sore",
+       "cracked nipples",
+       "antibiotic",
+       "antibiotics",
+       "nappy rash",
+       "diaper rash"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["white patches", "white patch", "thrush", "white tongue", "white coating", "candida"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "mouth-ulcers",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Blisters or oral ulcers, eyes or skin",
+      "keywords": ["blisters", "blister", "vesicles", "sores", "ulcer", "ulcers", "mouth ulcer", "mouth ulcers"]
+     },
+     {
+      "text": "Herpes labialis at home, or mother with sores",
+      "keywords": ["herpes", "cold sore", "mother has sores", "genital sores"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["blisters", "blister", "vesicles", "herpes", "cold sore", "genital sores"],
+      "add": 2.6
+     },
+     {
+      "words": ["ulcer", "ulcers", "mouth ulcer", "mouth ulcers", "sores"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, hot or cold, moves little",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "lethargic",
+       "less active",
+       "drowsy"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "lethargic",
+       "drowsy"
+      ],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "tetanus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sucked well, then cannot open the mouth; stiff, spasms",
+      "keywords": [
+       "cannot open mouth",
+       "cannot open the mouth",
+       "can not open mouth",
+       "unable to open mouth",
+       "unable to open the mouth",
+       "not able to open mouth",
+       "difficulty opening mouth",
+       "difficulty in opening mouth",
+       "difficulty opening the mouth",
+       "difficulty in opening the mouth",
+       "trouble opening mouth",
+       "trouble opening the mouth",
+       "mouth opening limited",
+       "mouth not opening",
+       "mouth does not open",
+       "mouth opens less",
+       "cannot open jaw",
+       "unable to open jaw",
+       "cannot open mouth fully",
+       "unable to open mouth fully",
+       "cannot open his mouth",
+       "cannot open her mouth",
+       "lockjaw",
+       "lock jaw",
+       "trismus",
+       "pain on opening mouth",
+       "pain on opening the mouth",
+       "jaw stiff",
+       "stiff jaw",
+       "spasms",
+       "stiff body",
+       "body stiff",
+       "stiffness"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "cannot open mouth",
+       "cannot open the mouth",
+       "can not open mouth",
+       "unable to open mouth",
+       "unable to open the mouth",
+       "not able to open mouth",
+       "difficulty opening mouth",
+       "difficulty in opening mouth",
+       "difficulty opening the mouth",
+       "difficulty in opening the mouth",
+       "trouble opening mouth",
+       "trouble opening the mouth",
+       "mouth opening limited",
+       "mouth not opening",
+       "mouth does not open",
+       "mouth opens less",
+       "cannot open jaw",
+       "unable to open jaw",
+       "cannot open mouth fully",
+       "unable to open mouth fully",
+       "cannot open his mouth",
+       "cannot open her mouth",
+       "lockjaw",
+       "lock jaw",
+       "trismus",
+       "pain on opening mouth",
+       "pain on opening the mouth",
+       "jaw stiff",
+       "stiff jaw",
+       "locked jaw",
+       "spasms",
+       "stiff body",
+       "body stiff",
+       "stiffness"
+      ],
+      "add": 3
+     }
+    ],
+    "people": [
+     {"toM": 1, "add": 0.3}
+    ]
+   },
+   {
+    "id": "natal-tooth",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A tooth at birth or in the first month",
+      "keywords": [
+       "natal tooth",
+       "natal teeth",
+       "tooth at birth",
+       "teeth at birth",
+       "born with tooth",
+       "born with a tooth",
+       "born with teeth",
+       "tooth",
+       "teeth"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "natal tooth",
+       "natal teeth",
+       "tooth at birth",
+       "teeth at birth",
+       "born with tooth",
+       "born with a tooth",
+       "born with teeth",
+       "tooth",
+       "teeth"
+      ],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "mouth-cysts",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Small hard white grains, feeds well",
+      "keywords": ["white spots", "white dots", "white grains", "pearls", "small white", "feeding well"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["white spots", "white dots", "white grains", "pearls", "small white", "epstein pearls", "bohn nodules"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Blood in the mouth, torn skin under the upper lip, a bruise",
+      "keywords": [
+       "torn frenulum",
+       "frenulum torn",
+       "frenum torn",
+       "torn frenum",
+       "tear under upper lip",
+       "torn under the lip",
+       "skin under upper lip torn",
+       "tear inside upper lip",
+       "bruise",
+       "bruises",
+       "fall",
+       "fell",
+       "dropped",
+       "blood in mouth",
+       "bleeding from mouth"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "torn frenulum",
+       "frenulum torn",
+       "frenum torn",
+       "torn frenum",
+       "tear under upper lip",
+       "torn under the lip",
+       "skin under upper lip torn",
+       "tear inside upper lip"
+      ],
+      "add": 2.8
+     },
+     {
+      "words": ["bruise", "bruises", "fell", "dropped", "injury"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "newborn-bleeding",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bleeds elsewhere, or no vitamin K",
+      "keywords": [
+       "bleeding from cord",
+       "cord bleeding",
+       "no vitamin k",
+       "vitamin k not given",
+       "home delivery",
+       "blood in stool",
+       "bruises",
+       "vomiting blood"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "bleeding from cord",
+       "cord bleeding",
+       "no vitamin k",
+       "vitamin k not given",
+       "blood in stool",
+       "vomiting blood",
+       "bruises"
+      ],
+      "add": 1.6
+     }
+    ]
+   }
+  ],
+  "testsFrom": [
+   {"from": 0, "score": 1.5}
+  ],
+  "danger": [
+   {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Neonatal sepsis: feeds less, hot or cold, moves little"},
+   {
+    "id": "tetanus",
+    "ddx": "tetanus",
+    "text": "Tetanus: sucked well, then cannot open the mouth, stiff on touch"
+   },
+   {"id": "herpes", "ddx": "mouth-ulcers", "text": "Newborn herpes: blisters or oral ulcers, eyes or skin"},
+   {
+    "id": "harm",
+    "ddx": "injury-abuse",
+    "sites": ["spits", "gums", "knocked", "jawhit", "ulcer", "swell"],
+    "text": "Non-accidental injury: blood in the mouth, torn skin under the upper lip"
+   },
+   {
+    "id": "bleed",
+    "ddx": "newborn-bleeding",
+    "sites": ["spits", "gums"],
+    "atSite": true,
+    "text": "No vitamin K: bleeding at any place"
+   }
+  ],
+  "course": [
+   {
+    "from": 0,
+    "text": "Candida clears within 7 days of treatment; feeds less or has a fever is sepsis until excluded"
+   }
+  ],
+  "do": [
+   {"text": "Watch a feed: takes the breast, sucks, swallows?", "lead": true},
+   {"text": "Temperature, breaths for a full minute, moves on his own?", "lead": true},
+   {
+    "text": "Look at gums, palate, cheeks, under the tongue and under the upper lip; wipe a white patch",
+    "lead": true
+   },
+   {
+    "text": "Undress: blisters, bruises, cord. Vitamin K given?",
+    "sites": ["spits", "gums", "ulcer", "knocked", "jawhit", "swell"]
+   },
+   {"text": "Look at the mother's nipples; weigh the baby"}
+  ],
+  "avoid": "Honey, butter, gentian violet or any gel in the mouth; pulling a natal tooth",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "White that wipes off is milk; white that stays with a baby who feeds is Candida: treat baby and nipples together.",
+     "Teething does not start at this age: a baby who cries and does not feed is ill.",
+     "Blood in the mouth is swallowed maternal blood, no vitamin K, or an injury: refer."
+    ],
+    "sources": ["imnci2025", "guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: tongue-tie, a cleft palate (feel it with a finger), a lump on the gum present at birth (epulis), a ranula, a pus-filled parotid gland, blood from the mother's cracked nipple, and milk on the tongue.",
+  "moreWords": [
+   "white patches in mouth",
+   "white patch in mouth",
+   "thrush",
+   "oral thrush",
+   "sore mouth",
+   "cannot open mouth",
+   "blisters in mouth",
+   "torn frenulum",
+   "torn frenum",
+   "tooth",
+   "white spots on gums",
+   "white dots on palate",
+   "epstein pearls",
+   "tongue tie"
+  ],
+  "extraExam": ["general", "mouth-ears", "growth", "hydration", "skin", "motor"],
+  "noButton": ["tooth", "knocked", "pulled", "jaw", "lump"],
+  "siteDdx": {
+   "ulcer": [
+    {"id": "oral-candidiasis", "weight": 3.0},
+    {"id": "mouth-ulcers", "weight": 1.1},
+    {"id": "natal-tooth", "weight": 0.9},
+    {"id": "mouth-cysts", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "patch": [
+    {"id": "oral-candidiasis", "weight": 3.0},
+    {"id": "mouth-ulcers", "weight": 1.1},
+    {"id": "natal-tooth", "weight": 0.9},
+    {"id": "mouth-cysts", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "tongue": [
+    {"id": "oral-candidiasis", "weight": 3.0},
+    {"id": "mouth-ulcers", "weight": 1.1},
+    {"id": "natal-tooth", "weight": 0.9},
+    {"id": "mouth-cysts", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "corner": [
+    {"id": "oral-candidiasis", "weight": 3.0},
+    {"id": "mouth-ulcers", "weight": 1.1},
+    {"id": "natal-tooth", "weight": 0.9},
+    {"id": "mouth-cysts", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "breath": [
+    {"id": "oral-candidiasis", "weight": 3.0},
+    {"id": "mouth-ulcers", "weight": 1.1},
+    {"id": "natal-tooth", "weight": 0.9},
+    {"id": "mouth-cysts", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "denture": [
+    {"id": "oral-candidiasis", "weight": 3.0},
+    {"id": "mouth-ulcers", "weight": 1.1},
+    {"id": "natal-tooth", "weight": 0.9},
+    {"id": "mouth-cysts", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "spits": [
+    {"id": "injury-abuse", "weight": 3.4},
+    {"id": "newborn-bleeding", "weight": 2.0},
+    {"id": "natal-tooth", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.6}
+   ],
+   "knocked": [
+    {"id": "injury-abuse", "weight": 3.4},
+    {"id": "newborn-bleeding", "weight": 2.0},
+    {"id": "natal-tooth", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.6}
+   ],
+   "broken": [
+    {"id": "injury-abuse", "weight": 3.4},
+    {"id": "newborn-bleeding", "weight": 2.0},
+    {"id": "natal-tooth", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.6}
+   ],
+   "jawhit": [
+    {"id": "injury-abuse", "weight": 3.4},
+    {"id": "newborn-bleeding", "weight": 2.0},
+    {"id": "natal-tooth", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.6}
+   ],
+   "pulled": [
+    {"id": "injury-abuse", "weight": 3.4},
+    {"id": "newborn-bleeding", "weight": 2.0},
+    {"id": "natal-tooth", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.6}
+   ],
+   "open": [
+    {"id": "injury-abuse", "weight": 3.4},
+    {"id": "newborn-bleeding", "weight": 2.0},
+    {"id": "natal-tooth", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.6}
+   ],
+   "gums": [
+    {"id": "oral-candidiasis", "weight": 3.0},
+    {"id": "mouth-ulcers", "weight": 1.1},
+    {"id": "natal-tooth", "weight": 0.9},
+    {"id": "mouth-cysts", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "tetanus", "weight": 0.5},
+    {"id": "injury-abuse", "weight": 0.8},
+    {"id": "newborn-bleeding", "weight": 0.9}
+   ],
+   "tooth": [
+    {"id": "natal-tooth", "weight": 4.0},
+    {"id": "mouth-cysts", "weight": 1.0},
+    {"id": "oral-candidiasis", "weight": 0.6}
+   ],
+   "loose": [
+    {"id": "natal-tooth", "weight": 4.0}
+   ],
+   "wisdom": [
+    {"id": "natal-tooth", "weight": 3.0},
+    {"id": "mouth-cysts", "weight": 1.0}
+   ],
+   "sensitive": [
+    {"id": "natal-tooth", "weight": 2.0}
+   ],
+   "swell": [
+    {"id": "newborn-sepsis", "weight": 2.4},
+    {"id": "injury-abuse", "weight": 2.0},
+    {"id": "mouth-cysts", "weight": 1.0},
+    {"id": "natal-tooth", "weight": 0.4},
+    {"id": "oral-candidiasis", "weight": 0.4}
+   ],
+   "gland": [
+    {"id": "newborn-sepsis", "weight": 2.4},
+    {"id": "injury-abuse", "weight": 2.0},
+    {"id": "mouth-cysts", "weight": 1.0},
+    {"id": "natal-tooth", "weight": 0.4},
+    {"id": "oral-candidiasis", "weight": 0.4}
+   ],
+   "jaw": [
+    {"id": "newborn-sepsis", "weight": 2.4},
+    {"id": "injury-abuse", "weight": 2.0},
+    {"id": "mouth-cysts", "weight": 1.0},
+    {"id": "natal-tooth", "weight": 0.4},
+    {"id": "oral-candidiasis", "weight": 0.4}
+   ],
+   "lump": [
+    {"id": "mouth-cysts", "weight": 3.0},
+    {"id": "natal-tooth", "weight": 1.2},
+    {"id": "newborn-sepsis", "weight": 0.4}
+   ],
+   "shut": [
+    {"id": "tetanus", "weight": 4.0},
+    {"id": "newborn-sepsis", "weight": 1.6}
    ]
   }
  }

@@ -72,7 +72,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Prednisolone is stocked from DH up. If giant cell arteritis is likely, refer the same day so the steroid starts today; if vision is affected, transfer at once.",
   "sources": ["guide", "murtagh-ch45"],
   "short": "Giant cell arteritis",
-  "weights": {"headache": 2, "eye": 0.2},
+  "weights": {"headache": 2, "eye": 0.2, "mouth": 0.3},
   "signs": ["jaw claudication", "tender temple", "tender scalp"],
   "look": [
    {"sys": "head", "text": "Thick, tender temporal artery with a weak pulse"},
@@ -1149,8 +1149,105 @@ OPD_DATA.add("ddx", {
        "pmr"
       ]
      ]
+    },
+    {
+     "text": "Over 50, jaw pain on chewing with a new headache, tender scalp or lost vision: giant cell arteritis. ESR and CRP now, steroid today before the results (see Treatment), refer within 24 hours",
+     "fromAge": 50,
+     "all": [
+      [
+       "jaw pain",
+       "pain in jaw",
+       "pain in the jaw",
+       "pain of jaw",
+       "pain in lower jaw",
+       "jaw ache",
+       "jaw aching",
+       "pain over jaw",
+       "pain jaw",
+       "clicking jaw",
+       "jaw clicking",
+       "jaw clicks",
+       "clicking of jaw",
+       "clicking in jaw",
+       "jaw popping",
+       "popping jaw",
+       "tmj",
+       "tmj pain",
+       "tmj dysfunction",
+       "tmd",
+       "jaw joint pain",
+       "pain on chewing",
+       "pain while chewing",
+       "jaw pain on chewing",
+       "jaw stiff",
+       "stiff jaw",
+       "jaw stiffness",
+       "grinding teeth",
+       "grinds teeth",
+       "teeth grinding",
+       "bruxism",
+       "jaw locked",
+       "locked jaw",
+       "jaw locking",
+       "jaw stuck",
+       "electric shock like pain in face",
+       "shooting pain in jaw",
+       "shooting pain in face",
+       "facial pain",
+       "pain in face",
+       "face pain",
+       "pain face",
+       "pain over face",
+       "pain on face",
+       "one sided face pain",
+       "toothache",
+       "tooth ache",
+       "teeth ache",
+       "toothaches",
+       "toothpain",
+       "tooth pain",
+       "teeth pain",
+       "dental pain",
+       "jaw",
+       "jaws",
+       "tooth",
+       "teeth"
+      ],
+      [
+       "temple",
+       "temple pain",
+       "temporal headache",
+       "scalp tender",
+       "scalp tenderness",
+       "tender scalp",
+       "pain on combing",
+       "pain combing hair",
+       "lost vision",
+       "loss of vision",
+       "vision loss",
+       "blurred vision",
+       "double vision",
+       "jaw tired on chewing",
+       "jaw gets tired",
+       "jaw tires",
+       "jaw claudication",
+       "blind in one eye"
+      ]
+     ]
+    },
+    {
+     "text": "Over 50, jaw pain on chewing with a new headache, tender scalp or lost vision: giant cell arteritis. ESR and CRP now, steroid today before the results (see Treatment), refer within 24 hours",
+     "only": {
+      "complaints": ["mouth"]
+     },
+     "fromAge": 50,
+     "all": [
+      ["pain on chewing", "jaw pain on chewing", "pain while chewing", "chewing"],
+      ["headache", "polymyalgia"]
+     ]
     }
-   ]
+   ],
+   "notIn": ["mouth"]
   },
   "fromAge": 50,
   "finds": [

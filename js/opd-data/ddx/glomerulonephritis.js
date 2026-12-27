@@ -83,7 +83,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Less salt, fluids of 500 mL plus yesterday's urine, BP and weight every day, and refer.",
   "sources": ["stg2024", "guide", "murtagh-ch64"],
   "short": "Glomerulonephritis",
-  "weights": {"urine-symptoms": 0.9, "fever": 0, "headache": 0.2, "abdominal-pain": 0.2, "eye": 0.1},
+  "weights": {"urine-symptoms": 0.9, "fever": 0, "headache": 0.2, "abdominal-pain": 0.2, "eye": 0.1, "mouth": 0.2},
   "signs": [],
   "look": [
    {"sys": "general", "text": "BP, facial puffiness"},
@@ -137,7 +137,7 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["urine-symptoms"]
+    "complaints": ["urine-symptoms", "mouth"]
    }
   },
   "finds": [

@@ -1263,7 +1263,8 @@ OPD_DATA.add("presentations", {
    "headache",
    "urine-symptoms",
    "heavy-irregular-periods",
-   "injury"
+   "injury",
+   "mouth"
   ],
   "ages": ["adult"],
   "redFlags": [],

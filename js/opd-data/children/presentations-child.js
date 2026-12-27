@@ -2225,6 +2225,40 @@ OPD_DATA.add("childPresentations", {
     ]
    },
    {
+    "id": "mouth-ulcers",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Swollen bleeding gums, many small ulcers",
+      "keywords": [
+       "bleeding gums",
+       "gum bleeding",
+       "bleeding from gums",
+       "swollen gums",
+       "mouth ulcers",
+       "mouth ulcer",
+       "mouth sores",
+       "sore mouth"
+      ]
+     },
+     {
+      "text": "Will not drink",
+      "keywords": ["not drinking", "refuses to drink", "cannot drink", "not eating"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["bleeding gums", "gum bleeding", "bleeding from gums", "swollen gums"],
+      "add": 0.9
+     },
+     {
+      "words": ["mouth ulcers", "mouth sores", "sore mouth"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
     "id": "hfmd",
     "tag": "Common",
     "clues": [
@@ -4691,20 +4725,7 @@ OPD_DATA.add("childPresentations", {
    }
   ],
   "alsoConsider": "Also consider: a tooth abscess, herpangina, leukaemia or low white cells (ulcers, pus and an ill child), a severe drug eruption, a burn from a chemical or hot drink, and reflux.",
-  "moreWords": [
-   "not eating due to throat pain",
-   "crying on swallowing",
-   "mouth ulcer",
-   "mouth ulcers",
-   "sore mouth",
-   "mouth sores",
-   "sores in mouth",
-   "throat pain",
-   "white patches in mouth",
-   "white patch in mouth",
-   "oral thrush",
-   "drooling"
-  ],
+  "moreWords": ["not eating due to throat pain", "crying on swallowing", "throat pain", "drooling"],
   "extraExam": ["general", "mouth-ears", "ears", "nodes", "neck", "resp-look", "skin", "heart", "hydration"]
  },
  "headache": {
@@ -47556,6 +47577,166 @@ OPD_DATA.add("childPresentations", {
     ]
    },
    {
+    "id": "jaw-fracture",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "jaw injury",
+       "injury to jaw",
+       "injury to the jaw",
+       "injury jaw",
+       "trauma to jaw",
+       "jaw trauma",
+       "jaw fracture",
+       "fracture jaw",
+       "fractured jaw",
+       "broken jaw",
+       "jaw broken",
+       "fracture of jaw",
+       "fracture mandible",
+       "mandible fracture",
+       "fracture of mandible",
+       "mandibular fracture",
+       "punched on jaw",
+       "punched on the jaw",
+       "punched in the jaw",
+       "punched jaw",
+       "hit on jaw",
+       "hit on the jaw",
+       "kicked on jaw",
+       "kicked on the jaw",
+       "teeth do not meet",
+       "teeth not meeting",
+       "bite is off",
+       "bite changed",
+       "malocclusion"
+      ],
+      "add": 4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Teeth do not meet, numb lip",
+      "keywords": [
+       "jaw injury",
+       "injury to jaw",
+       "injury to the jaw",
+       "injury jaw",
+       "trauma to jaw",
+       "jaw trauma",
+       "jaw fracture",
+       "fracture jaw",
+       "fractured jaw",
+       "broken jaw",
+       "jaw broken",
+       "fracture of jaw",
+       "fracture mandible",
+       "mandible fracture",
+       "fracture of mandible",
+       "mandibular fracture",
+       "punched on jaw",
+       "punched on the jaw",
+       "punched in the jaw",
+       "punched jaw",
+       "hit on jaw",
+       "hit on the jaw",
+       "kicked on jaw",
+       "kicked on the jaw",
+       "teeth do not meet",
+       "teeth not meeting",
+       "bite is off",
+       "bite changed",
+       "malocclusion",
+       "numb lip",
+       "numb chin"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tooth-avulsion",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "tooth was knocked out",
+       "teeth were knocked out",
+       "knocked out tooth",
+       "knocked out teeth",
+       "tooth knocked out",
+       "teeth knocked out",
+       "avulsed tooth",
+       "tooth avulsion",
+       "tooth came out",
+       "teeth came out",
+       "tooth has come out",
+       "tooth fell out",
+       "tooth fell off",
+       "tooth fallen out",
+       "lost a tooth",
+       "lost tooth",
+       "lost front tooth",
+       "lost teeth",
+       "lost his tooth",
+       "lost her tooth",
+       "tooth in hand",
+       "tooth in his hand",
+       "tooth in milk",
+       "tooth is out",
+       "tooth out",
+       "brought the tooth",
+       "brought tooth",
+       "tooth pushed in",
+       "tooth displaced",
+       "displaced tooth"
+      ],
+      "add": 4
+     }
+    ],
+    "clues": [
+     {
+      "text": "The tooth is out or pushed in",
+      "keywords": [
+       "knocked out",
+       "knocked out tooth",
+       "knocked out teeth",
+       "tooth knocked out",
+       "teeth knocked out",
+       "knocked off",
+       "avulsed",
+       "avulsed tooth",
+       "tooth avulsion",
+       "avulsion",
+       "tooth came out",
+       "teeth came out",
+       "tooth has come out",
+       "tooth fell out",
+       "tooth fell off",
+       "tooth fallen out",
+       "lost a tooth",
+       "lost tooth",
+       "lost front tooth",
+       "lost teeth",
+       "lost his tooth",
+       "lost her tooth",
+       "tooth in hand",
+       "tooth in his hand",
+       "tooth in milk",
+       "tooth is out",
+       "tooth out",
+       "brought the tooth",
+       "brought tooth",
+       "tooth pushed in",
+       "tooth displaced",
+       "displaced tooth"
+      ]
+     }
+    ]
+   },
+   {
     "id": "cellulitis",
     "tag": "Often missed",
     "onlyHere": true,
@@ -48124,7 +48305,9 @@ OPD_DATA.add("childPresentations", {
     {"id": "chest-injury", "weight": 1.3},
     {"id": "abdominal-trauma", "weight": 1.2},
     {"id": "deep-injury", "weight": 0.5},
-    {"id": "pneumothorax", "weight": 0.5}
+    {"id": "pneumothorax", "weight": 0.5},
+    {"id": "jaw-fracture", "weight": 0.2},
+    {"id": "tooth-avulsion", "weight": 0.2}
    ],
    "blow": [
     {"id": "contusion", "weight": 3.5},
@@ -48134,7 +48317,9 @@ OPD_DATA.add("childPresentations", {
     {"id": "head-injury", "weight": 0.9},
     {"id": "abdominal-trauma", "weight": 0.9},
     {"id": "chest-injury", "weight": 0.9},
-    {"id": "abrasion", "weight": 0.6}
+    {"id": "abrasion", "weight": 0.6},
+    {"id": "jaw-fracture", "weight": 0.2},
+    {"id": "tooth-avulsion", "weight": 0.2}
    ],
    "assault": [
     {"id": "physical-assault", "weight": 4.3},
@@ -48144,7 +48329,9 @@ OPD_DATA.add("childPresentations", {
     {"id": "limb-fracture", "weight": 1.4},
     {"id": "abdominal-trauma", "weight": 1.2},
     {"id": "chest-injury", "weight": 1.1},
-    {"id": "human-bite", "weight": 0.7}
+    {"id": "human-bite", "weight": 0.7},
+    {"id": "jaw-fracture", "weight": 0.2},
+    {"id": "tooth-avulsion", "weight": 0.2}
    ],
    "infected": [
     {"id": "wound-infection", "weight": 4.4},
@@ -48243,7 +48430,2915 @@ OPD_DATA.add("childPresentations", {
     {"id": "abrasion", "weight": 1.2},
     {"id": "wound-infection", "weight": 0.7},
     {"id": "small-burn", "weight": 0.4},
+    {"id": "jaw-fracture", "weight": 0.2},
+    {"id": "tooth-avulsion", "weight": 0.2},
     {"id": "septic-arthritis", "weight": 0.5}
+   ]
+  }
+ },
+ "mouth": {
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "toothache",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Cold, sweet, or pain at night; a cavity",
+      "keywords": [
+       "cold water",
+       "hot tea",
+       "with cold",
+       "with hot",
+       "on cold",
+       "sweets",
+       "with sweets",
+       "cold drinks",
+       "cold food",
+       "hot or cold",
+       "hot and cold",
+       "for seconds",
+       "few seconds",
+       "pain on cold water",
+       "pain with cold water",
+       "throbbing",
+       "throbbing pain",
+       "kept awake",
+       "cannot sleep",
+       "sleepless",
+       "wakes at night",
+       "pain at night",
+       "worse at night",
+       "pain on biting",
+       "pain when biting",
+       "painful to bite",
+       "tender to touch",
+       "tooth feels high",
+       "constant pain",
+       "continuous pain",
+       "severe pain",
+       "caries",
+       "cavity",
+       "black tooth",
+       "decayed tooth",
+       "rotten tooth"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "throbbing",
+       "throbbing pain",
+       "kept awake",
+       "cannot sleep",
+       "sleepless",
+       "wakes at night",
+       "pain at night",
+       "worse at night",
+       "pain on biting",
+       "pain when biting",
+       "painful to bite",
+       "tender to touch",
+       "tooth feels high",
+       "constant pain",
+       "continuous pain",
+       "severe pain"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "dental-abscess",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Swollen cheek or gum, pus, fever",
+      "keywords": [
+       "swollen face",
+       "swelling of face",
+       "swelling of the face",
+       "swelling on face",
+       "swelling on the face",
+       "facial swelling",
+       "face swelling",
+       "face swollen",
+       "face is swollen",
+       "swollen cheek",
+       "cheek swelling",
+       "cheek swollen",
+       "swelling of cheek",
+       "swelling of the cheek",
+       "swelling on cheek",
+       "swelling in cheek",
+       "swelling over cheek",
+       "swollen jaw",
+       "jaw swelling",
+       "jaw swollen",
+       "swelling of jaw",
+       "swelling of the jaw",
+       "swelling in jaw",
+       "swelling on jaw",
+       "swelling over jaw",
+       "swelling below jaw",
+       "swelling below the jaw",
+       "swelling under jaw",
+       "swelling under the jaw",
+       "swelling of lower jaw",
+       "swelling under chin",
+       "swelling under the chin",
+       "swelling below chin",
+       "submandibular swelling",
+       "submental swelling",
+       "dental abscess",
+       "tooth abscess",
+       "gum abscess",
+       "jaw abscess",
+       "facial abscess",
+       "abscess",
+       "gum boil",
+       "boil on gum",
+       "boil in gum",
+       "gumboil",
+       "swollen gum",
+       "gum swelling",
+       "swelling of gum",
+       "swelling of the gum",
+       "swelling in gum",
+       "swelling on gum",
+       "gum swollen",
+       "pus from gum",
+       "pus from the gum",
+       "pus from tooth",
+       "pus around tooth",
+       "pus in gum",
+       "swollen right cheek",
+       "swollen right jaw",
+       "swollen right face",
+       "swollen left cheek",
+       "swollen left jaw",
+       "swollen left face",
+       "swelling right cheek",
+       "swelling right jaw",
+       "swelling right face",
+       "swelling left cheek",
+       "swelling left jaw",
+       "swelling left face",
+       "right cheek swollen",
+       "right jaw swollen",
+       "left cheek swollen",
+       "left jaw swollen",
+       "right cheek swelling",
+       "right jaw swelling",
+       "left cheek swelling",
+       "left jaw swelling",
+       "lower face swelling",
+       "swelling of neck",
+       "neck swelling",
+       "swollen neck",
+       "swelling around tooth",
+       "swelling near tooth",
+       "swelling around the tooth",
+       "swelling",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "pus"
+      ],
+      "add": 1.2
+     },
+     {
+      "words": [
+       "puffy eyes",
+       "puffy face",
+       "puffiness",
+       "swelling of eyes",
+       "swollen eyes",
+       "eyes swollen",
+       "in the morning",
+       "less urine",
+       "little urine",
+       "frothy urine",
+       "dark urine",
+       "red urine",
+       "swelling of legs",
+       "leg swelling",
+       "legs swollen",
+       "swollen legs",
+       "both sides of face",
+       "whole body",
+       "hives",
+       "urticaria",
+       "itching",
+       "itchy",
+       "after taking",
+       "after injection",
+       "after eating",
+       "after medicine",
+       "after tablet",
+       "bee sting",
+       "wasp sting",
+       "hornet sting",
+       "stung",
+       "insect sting",
+       "lip swelling",
+       "swollen lips",
+       "lips swollen",
+       "swelling of lips",
+       "allergy",
+       "allergic reaction"
+      ],
+      "unless": [
+       "tooth",
+       "teeth",
+       "molar",
+       "molars",
+       "premolar",
+       "incisor",
+       "incisors",
+       "lower molar",
+       "upper molar",
+       "front tooth",
+       "front teeth",
+       "back tooth",
+       "back teeth",
+       "lower tooth",
+       "upper tooth",
+       "lower teeth",
+       "upper teeth",
+       "wisdom tooth",
+       "wisdom teeth",
+       "milk tooth",
+       "milk teeth",
+       "lower right molar",
+       "lower right tooth",
+       "lower right teeth",
+       "lower left molar",
+       "lower left tooth",
+       "lower left teeth",
+       "upper right molar",
+       "upper right tooth",
+       "upper right teeth",
+       "upper left molar",
+       "upper left tooth",
+       "upper left teeth",
+       "toothache"
+      ],
+      "add": -2.4
+     }
+    ]
+   },
+   {
+    "id": "mouth-ulcers",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Fever, swollen bleeding gums, many small ulcers, 1 to 5 years",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "blisters",
+       "many ulcers",
+       "multiple ulcers",
+       "red gums"
+      ]
+     },
+     {
+      "text": "Not eating or drinking",
+      "keywords": [
+       "cannot eat",
+       "unable to eat",
+       "not eating",
+       "refusing to eat",
+       "refuses to eat",
+       "refuses food",
+       "refusing food",
+       "cannot drink",
+       "unable to drink",
+       "not drinking",
+       "refuses to drink",
+       "refusing to drink",
+       "refusing feeds",
+       "refuses feeds",
+       "not feeding",
+       "less urine",
+       "no urine",
+       "not passed urine",
+       "dry",
+       "sunken eyes",
+       "lethargic",
+       "drowsy"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 1.5
+     },
+     {
+      "words": [
+       "cannot eat",
+       "unable to eat",
+       "not eating",
+       "refusing to eat",
+       "refuses to eat",
+       "refuses food",
+       "refusing food",
+       "cannot drink",
+       "unable to drink",
+       "not drinking",
+       "refuses to drink",
+       "refusing to drink",
+       "refusing feeds",
+       "refuses feeds",
+       "not feeding",
+       "less urine",
+       "no urine",
+       "not passed urine",
+       "dry",
+       "sunken eyes",
+       "lethargic",
+       "drowsy"
+      ],
+      "add": 0.8
+     }
+    ],
+    "people": [
+     {"fromM": 6, "toM": 72, "add": 0.5}
+    ]
+   },
+   {
+    "id": "hfmd",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Spots on the palms, soles or buttocks; others in the class",
+      "keywords": [
+       "blisters on hands",
+       "blisters on hands and feet",
+       "rash on hands and feet",
+       "rash on palms",
+       "rash on palms and soles",
+       "blisters on palms",
+       "blisters on feet",
+       "spots on hands",
+       "spots on hands and feet",
+       "palms and soles",
+       "palms",
+       "soles",
+       "rash on buttocks",
+       "others in class",
+       "others at school",
+       "others in creche",
+       "school contact"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "blisters on hands",
+       "blisters on hands and feet",
+       "rash on hands and feet",
+       "rash on palms",
+       "rash on palms and soles",
+       "blisters on palms",
+       "blisters on feet",
+       "spots on hands",
+       "spots on hands and feet",
+       "palms and soles",
+       "palms",
+       "soles",
+       "rash on buttocks",
+       "others in class",
+       "others at school",
+       "others in creche",
+       "school contact"
+      ],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "aphthous-ulcer",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Small, round, back again and again; no fever",
+      "keywords": [
+       "again and again",
+       "recurrent",
+       "comes back",
+       "keeps coming back",
+       "every month",
+       "every few months",
+       "on and off",
+       "off and on",
+       "repeated",
+       "had before",
+       "since childhood",
+       "small",
+       "tiny",
+       "round",
+       "yellow base",
+       "inside lip",
+       "inside the lip"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "again and again",
+       "recurrent",
+       "comes back",
+       "keeps coming back",
+       "every month",
+       "every few months",
+       "on and off",
+       "off and on",
+       "repeated",
+       "had before"
+      ],
+      "add": 1.2
+     },
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": -1.6
+     }
+    ],
+    "people": [
+     {"toM": 24, "add": -0.8}
+    ]
+   },
+   {
+    "id": "teething",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "5 months to 3 years: chews, dribbles, no fever",
+      "keywords": [
+       "chewing on things",
+       "chews everything",
+       "biting things",
+       "dribbling",
+       "drooling",
+       "irritable",
+       "red gum",
+       "teething",
+       "teething pain",
+       "teething fever",
+       "teeth coming",
+       "teeth coming out",
+       "tooth coming",
+       "teeth erupting",
+       "cutting teeth",
+       "cutting tooth",
+       "milk teeth coming"
+      ]
+     }
+    ],
+    "toM": 156,
+    "said": [
+     {
+      "words": [
+       "teething",
+       "teething pain",
+       "teething fever",
+       "teeth coming",
+       "teeth coming out",
+       "tooth coming",
+       "teeth erupting",
+       "cutting teeth",
+       "cutting tooth",
+       "milk teeth coming"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": -2
+     }
+    ]
+   },
+   {
+    "id": "oral-candidiasis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "White patches that wipe off to a raw surface",
+      "keywords": ["wipes off", "thrush", "white patches", "white patch", "curd like"]
+     },
+     {
+      "text": "Antibiotics, steroid inhaler, HIV, malnutrition",
+      "keywords": [
+       "hiv",
+       "plhiv",
+       "on art",
+       "diabetes",
+       "diabetic",
+       "dm",
+       "steroid",
+       "steroids",
+       "prednisolone",
+       "inhaler",
+       "steroid inhaler",
+       "budesonide",
+       "chemotherapy",
+       "cancer treatment",
+       "transplant",
+       "immunosuppressed",
+       "on antibiotics",
+       "after antibiotics",
+       "antibiotics",
+       "malnourished",
+       "malnutrition",
+       "severe acute malnutrition",
+       "very thin",
+       "wasted",
+       "after measles",
+       "measles last month",
+       "recent measles"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "hiv",
+       "plhiv",
+       "on art",
+       "diabetes",
+       "diabetic",
+       "dm",
+       "steroid",
+       "steroids",
+       "prednisolone",
+       "inhaler",
+       "steroid inhaler",
+       "budesonide",
+       "chemotherapy",
+       "cancer treatment",
+       "transplant",
+       "immunosuppressed",
+       "on antibiotics",
+       "after antibiotics",
+       "antibiotics"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "traumatic-ulcer",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Bit a numb lip, hot food, sharp tooth",
+      "keywords": [
+       "sharp tooth",
+       "broken tooth",
+       "bitten",
+       "bit",
+       "bite",
+       "biting",
+       "denture",
+       "dentures",
+       "hot food",
+       "hot tea",
+       "hot soup",
+       "burnt mouth",
+       "burnt tongue",
+       "burned tongue",
+       "hard food",
+       "toothbrush",
+       "fish bone",
+       "aspirin on gum",
+       "aspirin on tooth",
+       "lime",
+       "seizure",
+       "fit",
+       "braces"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "sharp tooth",
+       "broken tooth",
+       "bitten",
+       "bit",
+       "bite",
+       "biting",
+       "denture",
+       "dentures",
+       "hot food",
+       "hot tea",
+       "hot soup",
+       "burnt mouth",
+       "burnt tongue",
+       "burned tongue",
+       "hard food",
+       "toothbrush",
+       "fish bone",
+       "aspirin on gum",
+       "aspirin on tooth",
+       "lime",
+       "seizure",
+       "fit",
+       "braces"
+      ],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "tooth-avulsion",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Under 6: milk tooth. From 6: adult tooth",
+      "keywords": [
+       "milk tooth",
+       "permanent tooth",
+       "adult tooth",
+       "fall",
+       "fell",
+       "fell down",
+       "fall down",
+       "a fall",
+       "slipped",
+       "slipped and fell",
+       "tripped",
+       "hit",
+       "hit by",
+       "hit on",
+       "punched",
+       "punch",
+       "kicked",
+       "injury",
+       "injured",
+       "trauma",
+       "blow",
+       "ball",
+       "football",
+       "hit by ball",
+       "fight",
+       "accident",
+       "fell from bicycle",
+       "fell from cycle",
+       "fell at school",
+       "stairs",
+       "stone",
+       "elbow",
+       "rta",
+       "assault",
+       "assaulted",
+       "beaten"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "tooth in milk",
+       "kept the tooth",
+       "brought the tooth",
+       "tooth in hand",
+       "minutes ago",
+       "1 hour ago",
+       "half an hour ago"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "tooth-fracture",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Broken by a fall or a blow",
+      "keywords": [
+       "fall",
+       "fell",
+       "fell down",
+       "fall down",
+       "a fall",
+       "slipped",
+       "slipped and fell",
+       "tripped",
+       "hit",
+       "hit by",
+       "hit on",
+       "punched",
+       "punch",
+       "kicked",
+       "injury",
+       "injured",
+       "trauma",
+       "blow",
+       "ball",
+       "football",
+       "hit by ball",
+       "fight",
+       "accident",
+       "fell from bicycle",
+       "fell from cycle",
+       "fell at school",
+       "stairs",
+       "stone",
+       "elbow",
+       "rta",
+       "assault",
+       "assaulted",
+       "beaten"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "gum-disease",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Bleeds on brushing, no pain",
+      "keywords": ["brushing", "on brushing", "while brushing", "tartar", "bad breath"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["brushing", "on brushing", "while brushing"],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "mumps",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Ear lobe pushed up; one side, then the other",
+      "keywords": [
+       "swelling below both ears",
+       "swelling below both the ears",
+       "swelling under both ears",
+       "swelling in front of both ears",
+       "swelling below ears",
+       "swelling below the ears",
+       "both parotids swollen",
+       "swelling below ear",
+       "swelling below the ear",
+       "swelling in front of ear",
+       "swelling in front of the ear",
+       "swelling under ear",
+       "swelling under the ear",
+       "swelling near ear",
+       "parotid swelling",
+       "swelling of parotid",
+       "parotitis",
+       "parotid",
+       "parotid pain",
+       "mumps",
+       "salivary gland swelling",
+       "salivary gland",
+       "salivary stone",
+       "sialadenitis",
+       "swelling while eating",
+       "swells while eating",
+       "swells when eating",
+       "swelling when eating",
+       "swelling on eating",
+       "swelling at meals",
+       "swelling during meals",
+       "swells at meals"
+      ]
+     },
+     {
+      "text": "Fever, contact",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "contact with mumps",
+       "others at school"
+      ]
+     }
+    ],
+    "fromM": 12,
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "contact with mumps",
+       "others at school",
+       "both sides"
+      ],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "sialadenitis",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Again and again on one side, well between",
+      "keywords": [
+       "again and again",
+       "recurrent",
+       "comes back",
+       "keeps coming back",
+       "every month",
+       "every few months",
+       "on and off",
+       "off and on",
+       "repeated",
+       "while eating",
+       "swells when eating",
+       "swelling while eating"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "again and again",
+       "recurrent",
+       "comes back",
+       "keeps coming back",
+       "every month",
+       "every few months",
+       "on and off",
+       "off and on",
+       "repeated",
+       "while eating"
+      ],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "deep-neck-abscess",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Raised tongue, drooling, stiff neck, noisy breathing",
+      "keywords": [
+       "spread to the neck",
+       "spread to neck",
+       "spreads to the neck",
+       "reached the neck",
+       "raised tongue",
+       "tongue raised",
+       "tongue pushed up",
+       "tongue lifted",
+       "tongue elevated",
+       "swelling under tongue",
+       "swelling under the tongue",
+       "swelling below tongue",
+       "swelling below the tongue",
+       "swelling of floor of mouth",
+       "swelling of the floor of the mouth",
+       "floor of mouth swollen",
+       "floor of the mouth swollen",
+       "floor of mouth hard",
+       "ludwig",
+       "ludwigs angina",
+       "ludwig angina",
+       "both sides of jaw swollen",
+       "swelling under both jaws",
+       "board like swelling",
+       "woody swelling",
+       "swelling spreading to neck",
+       "swelling spread to neck",
+       "spreading to the neck",
+       "spreading to neck",
+       "swelling of the neck",
+       "neck swelling",
+       "swollen neck",
+       "neck is swollen",
+       "neck swollen",
+       "swelling of neck",
+       "swelling under chin",
+       "swelling under the chin",
+       "swelling below chin",
+       "drooling",
+       "drools",
+       "drooling saliva",
+       "saliva dribbling",
+       "dribbling saliva",
+       "cannot swallow",
+       "cannot swallow saliva",
+       "unable to swallow",
+       "unable to swallow saliva",
+       "difficulty swallowing",
+       "difficulty in swallowing",
+       "dysphagia",
+       "stridor",
+       "noisy breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "muffled voice",
+       "hot potato voice",
+       "voice changed",
+       "voice has changed",
+       "change of voice",
+       "prefers to sit up",
+       "has to sit up",
+       "hoarse voice",
+       "sits leaning forward",
+       "cannot lie flat",
+       "unable to lie flat",
+       "choking",
+       "stiff neck",
+       "neck stiffness"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "spread to the neck",
+       "spread to neck",
+       "spreads to the neck",
+       "reached the neck",
+       "raised tongue",
+       "tongue raised",
+       "tongue pushed up",
+       "tongue lifted",
+       "tongue elevated",
+       "swelling under tongue",
+       "swelling under the tongue",
+       "swelling below tongue",
+       "swelling below the tongue",
+       "swelling of floor of mouth",
+       "swelling of the floor of the mouth",
+       "floor of mouth swollen",
+       "floor of the mouth swollen",
+       "floor of mouth hard",
+       "ludwig",
+       "ludwigs angina",
+       "ludwig angina",
+       "both sides of jaw swollen",
+       "swelling under both jaws",
+       "board like swelling",
+       "woody swelling",
+       "swelling spreading to neck",
+       "swelling spread to neck",
+       "spreading to the neck",
+       "spreading to neck",
+       "swelling of the neck",
+       "neck swelling",
+       "swollen neck",
+       "neck is swollen",
+       "neck swollen",
+       "swelling of neck",
+       "swelling under chin",
+       "swelling under the chin",
+       "swelling below chin",
+       "drooling",
+       "drools",
+       "drooling saliva",
+       "saliva dribbling",
+       "dribbling saliva",
+       "cannot swallow",
+       "cannot swallow saliva",
+       "unable to swallow",
+       "unable to swallow saliva",
+       "difficulty swallowing",
+       "difficulty in swallowing",
+       "dysphagia",
+       "stridor",
+       "noisy breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "muffled voice",
+       "hot potato voice",
+       "voice changed",
+       "voice has changed",
+       "change of voice",
+       "prefers to sit up",
+       "has to sit up",
+       "hoarse voice",
+       "sits leaning forward",
+       "cannot lie flat",
+       "unable to lie flat",
+       "choking"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "leukaemia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pale, tired, bone pain, fevers",
+      "keywords": [
+       "pale",
+       "pallor",
+       "tired",
+       "tiredness",
+       "weakness",
+       "fatigue",
+       "anaemia",
+       "low hb",
+       "weight loss",
+       "lost weight",
+       "bone pain",
+       "infections again and again",
+       "recurrent infections",
+       "night sweats",
+       "swollen glands",
+       "abnormal blood count",
+       "blasts",
+       "high wbc"
+      ]
+     },
+     {
+      "text": "Bruises, epistaxis, swollen gums",
+      "keywords": [
+       "bruises",
+       "bruise",
+       "bruising",
+       "easy bruising",
+       "petechiae",
+       "purpura",
+       "purple spots",
+       "red spots on skin",
+       "red spots on legs",
+       "low platelets",
+       "platelets low",
+       "thrombocytopenia",
+       "heavy periods",
+       "heavy menses",
+       "epistaxis",
+       "nose bleed",
+       "nosebleed",
+       "nose bleeding",
+       "bleeding from nose",
+       "gums and nose",
+       "blood in urine",
+       "black stool",
+       "black stools",
+       "melaena"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "pale",
+       "pallor",
+       "tired",
+       "tiredness",
+       "weakness",
+       "fatigue",
+       "anaemia",
+       "low hb",
+       "weight loss",
+       "lost weight",
+       "bone pain",
+       "infections again and again",
+       "recurrent infections",
+       "night sweats",
+       "swollen glands",
+       "abnormal blood count",
+       "blasts",
+       "high wbc"
+      ],
+      "add": 1.8
+     },
+     {
+      "words": [
+       "bruises",
+       "bruise",
+       "bruising",
+       "easy bruising",
+       "petechiae",
+       "purpura",
+       "purple spots",
+       "red spots on skin",
+       "red spots on legs",
+       "low platelets",
+       "platelets low",
+       "thrombocytopenia",
+       "heavy periods",
+       "heavy menses",
+       "epistaxis",
+       "nose bleed",
+       "nosebleed",
+       "nose bleeding",
+       "bleeding from nose",
+       "gums and nose",
+       "blood in urine",
+       "black stool",
+       "black stools",
+       "melaena"
+      ],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "bleeding-rash",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Petechiae, bruises, bleeds elsewhere; well child",
+      "keywords": [
+       "bruises",
+       "bruise",
+       "bruising",
+       "easy bruising",
+       "petechiae",
+       "purpura",
+       "purple spots",
+       "red spots on skin",
+       "red spots on legs",
+       "low platelets",
+       "platelets low",
+       "thrombocytopenia",
+       "heavy periods",
+       "heavy menses",
+       "epistaxis",
+       "nose bleed",
+       "nosebleed",
+       "nose bleeding",
+       "bleeding from nose",
+       "gums and nose",
+       "blood in urine",
+       "black stool",
+       "black stools",
+       "melaena"
+      ]
+     },
+     {
+      "text": "A family that bleeds",
+      "keywords": ["haemophilia", "hemophilia", "family bleeds", "brother bleeds", "uncle bleeds", "bleeding disorder"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "bruises",
+       "bruise",
+       "bruising",
+       "easy bruising",
+       "petechiae",
+       "purpura",
+       "purple spots",
+       "red spots on skin",
+       "red spots on legs",
+       "low platelets",
+       "platelets low",
+       "thrombocytopenia",
+       "heavy periods",
+       "heavy menses",
+       "epistaxis",
+       "nose bleed",
+       "nosebleed",
+       "nose bleeding",
+       "bleeding from nose",
+       "gums and nose",
+       "blood in urine",
+       "black stool",
+       "black stools",
+       "melaena",
+       "haemophilia",
+       "hemophilia",
+       "bleeding disorder"
+      ],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "dengue",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever, the south, dengue around",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "dengue",
+       "dengue in the village",
+       "dengue around",
+       "ns1 positive",
+       "phuentsholing",
+       "gelephu",
+       "samtse",
+       "samdrup jongkhar",
+       "sarpang",
+       "nganglam",
+       "body ache",
+       "myalgia",
+       "retro orbital pain",
+       "pain behind the eyes",
+       "mosquito",
+       "mosquitoes"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 1.4
+     },
+     {
+      "words": [
+       "dengue",
+       "dengue in the village",
+       "dengue around",
+       "ns1 positive",
+       "phuentsholing",
+       "gelephu",
+       "samtse",
+       "samdrup jongkhar",
+       "sarpang",
+       "nganglam",
+       "body ache",
+       "myalgia",
+       "retro orbital pain",
+       "pain behind the eyes",
+       "mosquito",
+       "mosquitoes"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "necrotising-gingivitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Thin, or after measles; foul, black",
+      "keywords": [
+       "malnourished",
+       "malnutrition",
+       "severe acute malnutrition",
+       "very thin",
+       "wasted",
+       "after measles",
+       "measles last month",
+       "recent measles",
+       "hiv",
+       "turning black",
+       "turned black",
+       "black gum",
+       "black gums",
+       "gum black",
+       "black palate",
+       "black patch",
+       "black patch on palate",
+       "black cheek",
+       "cheek black",
+       "cheek turning black",
+       "hole in cheek",
+       "hole in the cheek",
+       "dead tissue",
+       "gangrene",
+       "bone seen",
+       "bone exposed",
+       "exposed bone",
+       "foul smell",
+       "foul smelling",
+       "very foul smell",
+       "numb cheek",
+       "foul breath",
+       "bad breath"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "malnourished",
+       "malnutrition",
+       "severe acute malnutrition",
+       "very thin",
+       "wasted",
+       "after measles",
+       "measles last month",
+       "recent measles",
+       "hiv"
+      ],
+      "add": 2
+     },
+     {
+      "words": ["foul breath", "bad breath", "foul gums", "foul smell", "bad smell from the mouth", "bad smell from mouth"],
+      "add": 1.4
+     },
+     {
+      "words": [
+       "turning black",
+       "turned black",
+       "black gum",
+       "black gums",
+       "gum black",
+       "black palate",
+       "black patch",
+       "black patch on palate",
+       "black cheek",
+       "cheek black",
+       "cheek turning black",
+       "hole in cheek",
+       "hole in the cheek",
+       "dead tissue",
+       "gangrene",
+       "bone seen"
+      ],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "severe-medicine-rash",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "New medicine, raw mouth, red eyes, skin",
+      "keywords": [
+       "after medicine",
+       "after a medicine",
+       "after tablet",
+       "after tablets",
+       "after antibiotic",
+       "after cotrimoxazole",
+       "after co trimoxazole",
+       "started allopurinol",
+       "allopurinol",
+       "carbamazepine",
+       "phenytoin",
+       "nevirapine",
+       "cotrimoxazole",
+       "co trimoxazole",
+       "sulfa",
+       "started medicine",
+       "new medicine",
+       "started new medicine",
+       "rash",
+       "skin rash",
+       "skin peeling",
+       "peeling skin",
+       "blisters on skin",
+       "blisters on body",
+       "blisters on the body",
+       "blisters over body",
+       "red eyes",
+       "eyes red",
+       "sore eyes",
+       "genital ulcer",
+       "genital ulcers",
+       "genital sores",
+       "ulcers on genitals",
+       "crusted lips",
+       "lips crusted",
+       "bleeding lips"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "after medicine",
+       "after a medicine",
+       "after tablet",
+       "after tablets",
+       "after antibiotic",
+       "after cotrimoxazole",
+       "after co trimoxazole",
+       "started allopurinol",
+       "allopurinol",
+       "carbamazepine",
+       "phenytoin",
+       "nevirapine",
+       "cotrimoxazole",
+       "co trimoxazole",
+       "sulfa",
+       "started medicine",
+       "new medicine",
+       "started new medicine"
+      ],
+      "add": 1.6
+     },
+     {
+      "words": [
+       "rash",
+       "skin rash",
+       "skin peeling",
+       "peeling skin",
+       "blisters on skin",
+       "blisters on body",
+       "blisters on the body",
+       "blisters over body",
+       "red eyes",
+       "eyes red",
+       "sore eyes",
+       "genital ulcer",
+       "genital ulcers",
+       "genital sores",
+       "ulcers on genitals",
+       "crusted lips",
+       "lips crusted",
+       "bleeding lips"
+      ],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "measles-rubella",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever, cough, red eyes, rash from the face down",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "red eyes",
+       "rash",
+       "koplik",
+       "koplik spots",
+       "not vaccinated"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["red eyes", "koplik", "koplik spots", "rash"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "kawasaki",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever 5 days, red cracked lips, red eyes, rash",
+      "keywords": ["red lips", "cracked lips", "strawberry tongue", "red eyes", "swollen hands", "kawasaki"]
+     }
+    ],
+    "onlySaid": true,
+    "toM": 120,
+    "said": [
+     {
+      "words": ["red lips", "cracked lips", "strawberry tongue", "kawasaki"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "extraction-bleeding",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Soaks the gauze; bruises, a family that bleeds",
+      "keywords": [
+       "bleeding not stopping",
+       "does not stop",
+       "not stopping",
+       "bleeding does not stop",
+       "still bleeding",
+       "continues to bleed",
+       "bleeding since",
+       "bleeding for hours",
+       "heavy bleeding",
+       "profuse bleeding",
+       "bleeding profusely",
+       "soaked",
+       "clots",
+       "mouth full of blood",
+       "bleeding again",
+       "started bleeding again",
+       "active bleeding",
+       "oozing",
+       "bruises",
+       "bruise",
+       "bruising",
+       "easy bruising",
+       "petechiae",
+       "purpura",
+       "purple spots",
+       "red spots on skin",
+       "red spots on legs",
+       "low platelets",
+       "platelets low",
+       "thrombocytopenia",
+       "heavy periods",
+       "heavy menses",
+       "epistaxis",
+       "nose bleed",
+       "nosebleed",
+       "nose bleeding",
+       "bleeding from nose",
+       "gums and nose",
+       "blood in urine",
+       "black stool",
+       "black stools",
+       "melaena"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "bleeding not stopping",
+       "does not stop",
+       "not stopping",
+       "bleeding does not stop",
+       "still bleeding",
+       "continues to bleed",
+       "bleeding since",
+       "bleeding for hours",
+       "heavy bleeding",
+       "profuse bleeding",
+       "bleeding profusely",
+       "soaked",
+       "clots",
+       "mouth full of blood",
+       "bleeding again",
+       "started bleeding again",
+       "active bleeding",
+       "oozing"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "jaw-fracture",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fell on the chin; teeth do not meet",
+      "keywords": [
+       "fall",
+       "fell",
+       "fell down",
+       "fall down",
+       "a fall",
+       "slipped",
+       "slipped and fell",
+       "tripped",
+       "hit",
+       "hit by",
+       "hit on",
+       "punched",
+       "punch",
+       "kicked",
+       "injury",
+       "injured",
+       "trauma",
+       "blow",
+       "ball",
+       "football",
+       "hit by ball",
+       "fight",
+       "accident",
+       "fell from bicycle",
+       "fell from cycle",
+       "fell at school",
+       "stairs",
+       "stone",
+       "elbow",
+       "rta",
+       "assault",
+       "assaulted",
+       "beaten",
+       "jaw injury",
+       "injury to jaw",
+       "injury to the jaw",
+       "injury jaw",
+       "trauma to jaw",
+       "jaw trauma",
+       "jaw fracture",
+       "fracture jaw",
+       "fractured jaw",
+       "broken jaw",
+       "jaw broken",
+       "fracture of jaw",
+       "fracture mandible",
+       "mandible fracture",
+       "fracture of mandible",
+       "mandibular fracture",
+       "punched on jaw",
+       "punched on the jaw",
+       "punched in the jaw",
+       "punched jaw",
+       "hit on jaw",
+       "hit on the jaw",
+       "kicked on jaw",
+       "kicked on the jaw",
+       "teeth do not meet",
+       "teeth not meeting",
+       "bite is off",
+       "bite changed",
+       "malocclusion"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "jaw injury",
+       "injury to jaw",
+       "injury to the jaw",
+       "injury jaw",
+       "trauma to jaw",
+       "jaw trauma",
+       "jaw fracture",
+       "fracture jaw",
+       "fractured jaw",
+       "broken jaw",
+       "jaw broken",
+       "fracture of jaw",
+       "fracture mandible",
+       "mandible fracture",
+       "fracture of mandible",
+       "mandibular fracture",
+       "punched on jaw",
+       "punched on the jaw",
+       "punched in the jaw",
+       "punched jaw",
+       "hit on jaw",
+       "hit on the jaw",
+       "kicked on jaw",
+       "kicked on the jaw",
+       "teeth do not meet",
+       "teeth not meeting",
+       "bite is off",
+       "bite changed",
+       "malocclusion"
+      ],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "head-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Knocked out, vomiting, drowsy",
+      "keywords": [
+       "loss of consciousness",
+       "lost consciousness",
+       "unconscious",
+       "loc",
+       "vomiting",
+       "vomited",
+       "drowsy",
+       "confused",
+       "headache",
+       "head injury",
+       "amnesia",
+       "seizure",
+       "bleeding from ear",
+       "clear fluid from nose"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "loss of consciousness",
+       "lost consciousness",
+       "unconscious",
+       "loc",
+       "vomiting",
+       "vomited",
+       "drowsy",
+       "confused",
+       "headache",
+       "head injury",
+       "amnesia",
+       "seizure",
+       "bleeding from ear",
+       "clear fluid from nose"
+      ],
+      "add": 2
+     }
+    ],
+    "onlySaid": true
+   },
+   {
+    "id": "physical-assault",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Torn skin under the upper lip, old bruises, a story that does not fit",
+      "keywords": [
+       "torn frenulum",
+       "frenulum torn",
+       "frenum torn",
+       "torn frenum",
+       "tear under upper lip",
+       "torn under the lip",
+       "skin under upper lip torn",
+       "tear inside upper lip",
+       "does not fit",
+       "old bruises",
+       "many bruises",
+       "slapped",
+       "beaten",
+       "story changes",
+       "slap mark"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "torn frenulum",
+       "frenulum torn",
+       "frenum torn",
+       "torn frenum",
+       "tear under upper lip",
+       "torn under the lip",
+       "skin under upper lip torn",
+       "tear inside upper lip",
+       "does not fit",
+       "old bruises",
+       "many bruises",
+       "slapped",
+       "beaten",
+       "story changes",
+       "slap mark"
+      ],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "laceration",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Cut lip or tongue after a fall",
+      "keywords": [
+       "fall",
+       "fell",
+       "fell down",
+       "fall down",
+       "a fall",
+       "slipped",
+       "slipped and fell",
+       "tripped",
+       "hit",
+       "hit by",
+       "hit on",
+       "punched",
+       "punch",
+       "kicked",
+       "injury",
+       "injured",
+       "trauma",
+       "blow",
+       "ball",
+       "football",
+       "hit by ball",
+       "fight",
+       "accident",
+       "fell from bicycle",
+       "fell from cycle",
+       "fell at school",
+       "stairs",
+       "stone",
+       "elbow",
+       "rta",
+       "assault",
+       "assaulted",
+       "beaten"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tetanus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Stiff neck or body, spasms, a wound, vaccines missed",
+      "keywords": [
+       "wound",
+       "nail prick",
+       "nail injury",
+       "thorn",
+       "cut on foot",
+       "injury last week",
+       "not vaccinated",
+       "no tetanus vaccine",
+       "spasm",
+       "spasms",
+       "stiff neck",
+       "neck stiff",
+       "body stiff",
+       "stiff body",
+       "stiffness",
+       "difficulty swallowing",
+       "rigid",
+       "arching",
+       "after delivery",
+       "after abortion",
+       "unvaccinated"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "spasm",
+       "spasms",
+       "stiff neck",
+       "neck stiff",
+       "stiff body",
+       "body stiff",
+       "nail prick",
+       "wound",
+       "not vaccinated",
+       "unvaccinated"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "peritonsillar-abscess",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sore throat on one side, muffled voice",
+      "keywords": ["sore throat", "throat pain", "one side", "muffled voice", "hot potato voice"]
+     }
+    ],
+    "fromM": 60,
+    "said": [
+     {
+      "words": ["sore throat", "throat pain", "muffled voice", "hot potato voice"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "skin-herpes",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Blisters in a group on the lip, back at the same place",
+      "keywords": ["blisters", "cold sore", "lip", "same place", "tingling"]
+     }
+    ]
+   },
+   {
+    "id": "nutritional-glossitis",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Pale, poor diet, cracks at the corners",
+      "keywords": [
+       "poor diet",
+       "eats only rice",
+       "vegetarian",
+       "alcohol",
+       "monastery",
+       "boarding school",
+       "pale",
+       "anaemia",
+       "iron deficiency",
+       "vitamin deficiency",
+       "b12",
+       "pins and needles",
+       "tingling",
+       "numb feet",
+       "diarrhoea",
+       "weakness",
+       "corner of mouth",
+       "corner of the mouth",
+       "corners of mouth",
+       "corners of the mouth",
+       "angle of mouth",
+       "angles of mouth",
+       "angle of the mouth",
+       "angular cheilitis",
+       "angular stomatitis",
+       "cracks at mouth",
+       "cracks at the corners"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "poor diet",
+       "eats only rice",
+       "vegetarian",
+       "alcohol",
+       "monastery",
+       "boarding school",
+       "pale",
+       "anaemia",
+       "iron deficiency",
+       "vitamin deficiency",
+       "b12",
+       "pins and needles",
+       "tingling",
+       "numb feet",
+       "diarrhoea",
+       "weakness"
+      ],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "tongue-variant",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Red islands that move, no pain",
+      "keywords": ["geographic", "map like", "moves", "patches on tongue", "no pain"]
+     }
+    ]
+   },
+   {
+    "id": "benign-mouth-lump",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Soft, bluish, inside the lip or over a tooth",
+      "keywords": ["soft", "blue", "bluish", "painless", "inside lip", "inside lower lip", "no pain"]
+     }
+    ]
+   },
+   {
+    "id": "jaw-tumour",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Jaw grows over weeks, loose teeth, no caries",
+      "keywords": [
+       "loose teeth",
+       "teeth loose",
+       "slowly growing",
+       "growing slowly",
+       "slow growing",
+       "for months",
+       "for years",
+       "hard swelling",
+       "bony hard",
+       "bony swelling",
+       "painless swelling",
+       "painless",
+       "eggshell",
+       "growing",
+       "weight loss"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "loose teeth",
+       "teeth loose",
+       "slowly growing",
+       "growing slowly",
+       "slow growing",
+       "for months",
+       "for years",
+       "hard swelling",
+       "bony hard",
+       "bony swelling",
+       "painless swelling",
+       "painless",
+       "eggshell",
+       "growing",
+       "weight loss"
+      ],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "acute-sinusitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Cold for over 10 days, blocked nose",
+      "keywords": ["blocked nose", "nasal discharge", "runny nose", "cold"]
+     }
+    ],
+    "fromM": 72,
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["blocked nose", "nasal discharge", "runny nose"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "ear-infection",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pulls the ear, fever, a viral URTI",
+      "keywords": [
+       "ear pain",
+       "pulls ear",
+       "pulling ear",
+       "ear discharge",
+       "runny nose",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nephrotic",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Puffy eyes in the morning, pedal oedema or abdomen",
+      "keywords": [
+       "puffy eyes",
+       "puffy face",
+       "puffiness",
+       "swelling of eyes",
+       "swollen eyes",
+       "eyes swollen",
+       "in the morning",
+       "less urine",
+       "little urine",
+       "frothy urine",
+       "swelling of legs",
+       "leg swelling",
+       "swollen legs",
+       "abdominal swelling",
+       "swollen abdomen",
+       "whole body",
+       "both sides of face"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "puffy eyes",
+       "puffy face",
+       "puffiness",
+       "swelling of eyes",
+       "swollen eyes",
+       "eyes swollen",
+       "in the morning",
+       "less urine",
+       "little urine",
+       "frothy urine",
+       "swelling of legs",
+       "leg swelling",
+       "swollen legs",
+       "abdominal swelling",
+       "swollen abdomen",
+       "whole body",
+       "both sides of face"
+      ],
+      "add": 2.8
+     }
+    ]
+   },
+   {
+    "id": "glomerulonephritis",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Puffy, dark urine or oliguria, skin sores before",
+      "keywords": [
+       "puffy eyes",
+       "puffy face",
+       "puffiness",
+       "swelling of eyes",
+       "swollen eyes",
+       "eyes swollen",
+       "in the morning",
+       "less urine",
+       "little urine",
+       "frothy urine",
+       "swelling of legs",
+       "leg swelling",
+       "swollen legs",
+       "abdominal swelling",
+       "swollen abdomen",
+       "whole body",
+       "both sides of face"
+      ]
+     },
+     {
+      "text": "Dark urine",
+      "keywords": ["dark urine", "cola", "tea coloured urine", "red urine", "blood in urine", "skin sores"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "puffy eyes",
+       "puffy face",
+       "puffiness",
+       "swelling of eyes",
+       "swollen eyes",
+       "eyes swollen",
+       "in the morning",
+       "less urine",
+       "little urine",
+       "frothy urine",
+       "swelling of legs",
+       "leg swelling",
+       "swollen legs",
+       "abdominal swelling",
+       "swollen abdomen",
+       "whole body",
+       "both sides of face"
+      ],
+      "add": 1.4
+     },
+     {
+      "words": ["dark urine", "cola", "tea coloured urine", "red urine", "blood in urine"],
+      "add": 3.4
+     }
+    ]
+   },
+   {
+    "id": "urticaria",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Soft, itchy, comes in an hour; lips, eyelids, urticaria",
+      "keywords": [
+       "hives",
+       "urticaria",
+       "itching",
+       "itchy",
+       "after taking",
+       "after injection",
+       "after eating",
+       "after medicine",
+       "after tablet",
+       "bee sting",
+       "wasp sting",
+       "hornet sting",
+       "stung",
+       "insect sting",
+       "lip swelling",
+       "swollen lips",
+       "lips swollen",
+       "swelling of lips",
+       "allergy",
+       "allergic reaction"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "hives",
+       "urticaria",
+       "itching",
+       "itchy",
+       "after taking",
+       "after injection",
+       "after eating",
+       "after medicine",
+       "after tablet",
+       "bee sting",
+       "wasp sting",
+       "hornet sting",
+       "stung",
+       "insect sting",
+       "lip swelling",
+       "swollen lips",
+       "lips swollen",
+       "swelling of lips",
+       "allergy",
+       "allergic reaction"
+      ],
+      "add": 3.6
+     }
+    ]
+   },
+   {
+    "id": "anaphylaxis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Minutes after a medicine, food or a sting; wheeze, faint",
+      "keywords": [
+       "hives",
+       "urticaria",
+       "itching",
+       "itchy",
+       "after taking",
+       "after injection",
+       "after eating",
+       "after medicine",
+       "after tablet",
+       "bee sting",
+       "wasp sting",
+       "hornet sting",
+       "stung",
+       "insect sting",
+       "lip swelling",
+       "swollen lips",
+       "lips swollen",
+       "swelling of lips",
+       "allergy",
+       "allergic reaction",
+       "wheeze",
+       "fainted"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "hives",
+       "urticaria",
+       "itching",
+       "itchy",
+       "after taking",
+       "after injection",
+       "after eating",
+       "after medicine",
+       "after tablet",
+       "bee sting",
+       "wasp sting",
+       "hornet sting",
+       "stung",
+       "insect sting",
+       "lip swelling",
+       "swollen lips",
+       "lips swollen",
+       "swelling of lips",
+       "allergy",
+       "allergic reaction"
+      ],
+      "add": 2
+     },
+     {
+      "words": ["wheeze", "difficulty breathing", "breathless", "fainted", "swollen tongue", "voice changed"],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "cellulitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Hot, red, spreading skin; no bad tooth",
+      "keywords": ["red", "hot", "insect bite", "wound", "spreading redness"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["red", "hot", "spreading redness"],
+      "add": 1
+     }
+    ]
+   }
+  ],
+  "testsFrom": [
+   {"from": 0, "score": 2.2}
+  ],
+  "danger": [
+   {
+    "id": "drink",
+    "ddx": "mouth-ulcers",
+    "sites": ["ulcer", "gums", "patch", "tongue", "tooth"],
+    "text": "Oral ulcers and cannot drink: dry, no urine, drowsy"
+   },
+   {
+    "id": "ludwig",
+    "ddx": "deep-neck-abscess",
+    "sites": ["tooth", "swell", "wisdom", "shut", "lump", "pulled", "jaw", "gland"],
+    "text": "Ludwig angina: tongue raised, drooling, hard swelling below the jaw"
+   },
+   {
+    "id": "noma",
+    "ddx": "necrotising-gingivitis",
+    "sites": ["gums", "ulcer", "breath", "swell"],
+    "text": "Noma: thin child or after measles, foul gums, swollen or black cheek"
+   },
+   {
+    "id": "blood",
+    "ddx": "leukaemia",
+    "sites": ["gums", "spits", "loose", "pulled"],
+    "text": "Leukaemia: pale, bruises, bone pain, swollen gums"
+   },
+   {
+    "id": "platelets",
+    "ddx": "bleeding-rash",
+    "sites": ["gums", "spits", "pulled"],
+    "text": "ITP, haemophilia: petechiae, bruises, family"
+   },
+   {
+    "id": "dengue",
+    "ddx": "dengue",
+    "sites": ["gums", "spits"],
+    "atSite": true,
+    "text": "Dengue: fever with bleeding gums"
+   },
+   {
+    "id": "saved",
+    "ddx": "tooth-avulsion",
+    "sites": ["knocked", "loose"],
+    "atSite": true,
+    "minAgeY": 6,
+    "text": "Adult tooth that can still be saved: back in the socket within the hour"
+   },
+   {
+    "id": "lung",
+    "ddx": "tooth-avulsion",
+    "sites": ["knocked", "broken"],
+    "atSite": true,
+    "text": "Tooth or piece not found, cough or wheeze: in the lung"
+   },
+   {
+    "id": "abuse",
+    "ddx": "physical-assault",
+    "sites": ["knocked", "broken", "loose", "jawhit", "spits", "ulcer"],
+    "atSite": true,
+    "text": "Non-accidental injury: torn skin under the upper lip, a story that does not fit"
+   },
+   {
+    "id": "head",
+    "ddx": "head-injury",
+    "sites": ["knocked", "broken", "jawhit"],
+    "atSite": true,
+    "text": "Head injury: knocked out, vomiting, drowsy"
+   },
+   {
+    "id": "jawbone",
+    "ddx": "jaw-fracture",
+    "sites": ["knocked", "broken", "jawhit", "open"],
+    "atSite": true,
+    "text": "Jaw fracture: fell on the chin, teeth do not meet"
+   },
+   {
+    "id": "tetanus",
+    "ddx": "tetanus",
+    "sites": ["shut", "jaw"],
+    "text": "Tetanus: stiff neck or body, spasms, vaccines missed"
+   },
+   {
+    "id": "medicine",
+    "ddx": "severe-medicine-rash",
+    "sites": ["ulcer"],
+    "atSite": true,
+    "text": "SJS: a new medicine, raw mouth, red eyes, rash"
+   },
+   {
+    "id": "lymphoma",
+    "ddx": "jaw-tumour",
+    "sites": ["swell", "loose", "lump"],
+    "text": "Lymphoma or sarcoma: jaw grows over weeks, loose teeth"
+   }
+  ],
+  "course": [
+   {
+    "from": 0,
+    "to": 14,
+    "sites": ["ulcer"],
+    "text": "herpes: worst on day 4 or 5, gone in 10 to 14; aphthous ulcers 10 to 14 days"
+   },
+   {
+    "from": 14.01,
+    "sites": ["ulcer", "patch", "lump", "loose"],
+    "text": "over 2 weeks: CBC, HIV test, dentist; over 3 weeks refer"
+   },
+   {
+    "from": 0,
+    "to": 1.01,
+    "sites": ["knocked"],
+    "text": "an adult tooth back within 30 minutes mostly lives; after 60 minutes seldom"
+   },
+   {
+    "from": 0,
+    "sites": ["tooth", "swell"],
+    "text": "see again after 2 days; sooner with swelling, fever or dysphagia"
+   },
+   {
+    "from": 0,
+    "to": 14,
+    "sites": ["gland"],
+    "text": "mumps: worst in 3 days, gone in 10; home for 5 days from the swelling"
+   },
+   {
+    "from": 0,
+    "sites": ["shut"],
+    "text": "days: infection or tetanus"
+   }
+  ],
+  "do": [
+   {
+    "text": "Drinks? Urine in the last 8 hours? Plays, or drowsy? Weigh",
+    "lead": true,
+    "notSites": ["knocked", "broken", "jawhit"]
+   },
+   {
+    "text": "Milk or adult tooth? Adult: put it back now, bite on gauze, or in cold milk",
+    "sites": ["knocked"],
+    "named": true,
+    "lead": true,
+    "minAgeY": 6
+   },
+   {
+    "text": "Milk tooth: not put back. Bite on gauze, find the tooth",
+    "sites": ["knocked"],
+    "named": true,
+    "lead": true,
+    "maxAgeY": 5.99
+   },
+   {
+    "text": "On the parent's lap, good light: gums, tongue, palate, inside the lips, each tooth. Drooling and leaning forward: do not",
+    "lead": true
+   },
+   {
+    "text": "Palms, soles, buttocks, skin, eyes, ears",
+    "sites": ["ulcer", "gums", "patch"],
+    "named": true
+   },
+   {
+    "text": "Small cool sips by cup, straw or syringe after the pain relief; still nothing: admit, NG tube",
+    "sites": ["ulcer"],
+    "named": true
+   },
+   {
+    "text": "Bruises, petechiae, pallor, nodes, spleen; CBC unless it is plain plaque",
+    "sites": ["gums", "spits"],
+    "named": true
+   },
+   {
+    "text": "Dentist this week for a cavity, the same day for an abscess (every hospital with a dentist, 10 beds up)",
+    "sites": ["tooth", "swell"],
+    "named": true
+   },
+   {
+    "text": "Fever of 38 °C or more is not from a tooth coming: look for the cause",
+    "sites": ["tooth", "gums"],
+    "named": true,
+    "words": [
+     "teething",
+     "teething pain",
+     "teething fever",
+     "teeth coming",
+     "teeth coming out",
+     "tooth coming",
+     "teeth erupting",
+     "cutting teeth",
+     "cutting tooth",
+     "milk teeth coming"
+    ],
+    "maxAgeY": 3
+   },
+   {
+    "text": "Head, neck, chin, bite. Lift the upper lip. Does the story fit?",
+    "sites": ["knocked", "broken", "jawhit", "spits"],
+    "named": true
+   },
+   {
+    "text": "Fold gauze over the socket, bite 30 minutes by the clock, sitting",
+    "sites": ["pulled"],
+    "named": true,
+    "lead": true
+   },
+   {
+    "text": "Wipe it with gauze: stays or raw, Candida. Then HIV test over 1 year without a reason",
+    "sites": ["patch"],
+    "named": true
+   },
+   {
+    "text": "Vaccine card; a wound in the last weeks? Count the fingers between the teeth",
+    "sites": ["shut"],
+    "named": true
+   }
+  ],
+  "avoid": [
+   {
+    "text": "Lignocaine or benzocaine gel, for teething or a toothache",
+    "sites": ["tooth", "gums", "tongue"],
+    "named": true
+   },
+   {
+    "text": "An antibiotic for a toothache without swelling, or for a viral stomatitis",
+    "sites": ["tooth", "ulcer", "gums"],
+    "named": true
+   },
+   {
+    "text": "Putting a milk tooth back",
+    "sites": ["knocked"],
+    "named": true
+   },
+   {
+    "text": "Ibuprofen and aspirin while it bleeds or with possible dengue",
+    "sites": ["gums", "pulled", "spits"],
+    "named": true
+   },
+   {
+    "text": "Steroid paste on blisters",
+    "sites": ["ulcer"],
+    "named": true
+   },
+   {
+    "text": "Gentian violet and honey in the mouth",
+    "sites": ["patch"],
+    "named": true
+   }
+  ],
+  "approach": [
+   {
+    "title": "Which ulcers?",
+    "points": [
+     "Fever, red swollen gums that bleed, ulcers in front, 6 months to 5 years: first herpes.",
+     "Ulcers with spots on palms and soles, others in the class: HFMD.",
+     "At the back only, fever: herpangina, the same care.",
+     "One or two, no fever, coming back: aphthous."
+    ],
+    "sources": ["msf-stomatitis", "guide"]
+   },
+   {
+    "title": "Teething is not an illness",
+    "points": [
+     "It gives dribbling, chewing, red gums, bad sleep.",
+     "It does not give 38 °C, diarrhoea or a baby who stops feeding: look for the ear, urine, chest, malaria or dengue.",
+     "Paracetamol for pain; no gel with benzocaine or lignocaine."
+    ],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "title": "Milk tooth or adult tooth?",
+    "points": [
+     "Adult front teeth come from about 6 years (5 to 11), the first big molars at 5 to 7.",
+     "A milk tooth is small and white; an adult one is larger with a wavy edge.",
+     "In doubt: keep it in cold milk and ask the dentist now."
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: herpangina, scurvy (no fruit or vegetables, sore legs, purple gums), low neutrophils (ulcers and fever every 3 weeks), Langerhans cell disease (loose teeth, rash, ear discharge), a burn from a hot drink or a battery, an object behind the palate, joint pain of the jaw in juvenile arthritis, doma or gutkha in an older child.",
+  "moreWords": [
+   "drooling and not eating",
+   "sore gums",
+   "will not open mouth",
+   "torn frenulum",
+   "torn frenum",
+   "blisters in mouth",
+   "blisters in the mouth",
+   "tongue tie"
+  ],
+  "extraExam": ["general", "teeth", "mouth-ears", "nodes", "skin", "hydration", "ears", "growth"],
+  "noButton": ["jaw", "patch"],
+  "siteDdx": {
+   "tooth": [
+    {"id": "toothache", "weight": 4.0},
+    {"id": "dental-abscess", "weight": 2.4},
+    {"id": "teething", "weight": 1.4},
+    {"id": "tooth-fracture", "weight": 0.7},
+    {"id": "ear-infection", "weight": 0.7},
+    {"id": "mouth-ulcers", "weight": 0.5},
+    {"id": "gum-disease", "weight": 0.5},
+    {"id": "deep-neck-abscess", "weight": 0.6}
+   ],
+   "swell": [
+    {"id": "dental-abscess", "weight": 4.0},
+    {"id": "mumps", "weight": 2.0},
+    {"id": "sialadenitis", "weight": 1.1},
+    {"id": "deep-neck-abscess", "weight": 1.4},
+    {"id": "cellulitis", "weight": 0.8},
+    {"id": "jaw-tumour", "weight": 0.8},
+    {"id": "necrotising-gingivitis", "weight": 0.5},
+    {"id": "physical-assault", "weight": 0.4},
+    {"id": "nephrotic", "weight": 0.4},
+    {"id": "glomerulonephritis", "weight": 0.3},
+    {"id": "urticaria", "weight": 0.3},
+    {"id": "anaphylaxis", "weight": 0.2}
+   ],
+   "gums": [
+    {"id": "mouth-ulcers", "weight": 2.6},
+    {"id": "gum-disease", "weight": 2.6},
+    {"id": "teething", "weight": 1.2},
+    {"id": "leukaemia", "weight": 1.3},
+    {"id": "bleeding-rash", "weight": 1.4},
+    {"id": "dengue", "weight": 1.1},
+    {"id": "necrotising-gingivitis", "weight": 0.9},
+    {"id": "dental-abscess", "weight": 0.8}
+   ],
+   "knocked": [
+    {"id": "tooth-avulsion", "weight": 4.6},
+    {"id": "tooth-fracture", "weight": 2.0},
+    {"id": "laceration", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "jaw-fracture", "weight": 1.0},
+    {"id": "physical-assault", "weight": 1.0}
+   ],
+   "broken": [
+    {"id": "tooth-fracture", "weight": 4.2},
+    {"id": "toothache", "weight": 1.6},
+    {"id": "tooth-avulsion", "weight": 1.6},
+    {"id": "laceration", "weight": 1.0},
+    {"id": "jaw-fracture", "weight": 0.8},
+    {"id": "physical-assault", "weight": 0.8}
+   ],
+   "loose": [
+    {"id": "tooth-avulsion", "weight": 2.4},
+    {"id": "tooth-fracture", "weight": 1.4},
+    {"id": "teething", "weight": 1.6},
+    {"id": "gum-disease", "weight": 1.0},
+    {"id": "jaw-tumour", "weight": 1.1},
+    {"id": "leukaemia", "weight": 0.5},
+    {"id": "physical-assault", "weight": 0.5}
+   ],
+   "pulled": [
+    {"id": "extraction-bleeding", "weight": 3.6},
+    {"id": "dental-abscess", "weight": 1.6},
+    {"id": "bleeding-rash", "weight": 1.4},
+    {"id": "leukaemia", "weight": 0.5},
+    {"id": "deep-neck-abscess", "weight": 0.5},
+    {"id": "traumatic-ulcer", "weight": 0.8}
+   ],
+   "ulcer": [
+    {"id": "mouth-ulcers", "weight": 3.4},
+    {"id": "hfmd", "weight": 2.6},
+    {"id": "aphthous-ulcer", "weight": 2.4},
+    {"id": "traumatic-ulcer", "weight": 1.4},
+    {"id": "oral-candidiasis", "weight": 1.2},
+    {"id": "severe-medicine-rash", "weight": 0.5},
+    {"id": "necrotising-gingivitis", "weight": 0.5},
+    {"id": "kawasaki", "weight": 0.2},
+    {"id": "measles-rubella", "weight": 0.3},
+    {"id": "physical-assault", "weight": 0.1}
+   ],
+   "patch": [
+    {"id": "oral-candidiasis", "weight": 4.0},
+    {"id": "tongue-variant", "weight": 1.4},
+    {"id": "mouth-ulcers", "weight": 1.2},
+    {"id": "aphthous-ulcer", "weight": 0.8},
+    {"id": "traumatic-ulcer", "weight": 0.6}
+   ],
+   "lump": [
+    {"id": "benign-mouth-lump", "weight": 3.8},
+    {"id": "dental-abscess", "weight": 1.8},
+    {"id": "jaw-tumour", "weight": 0.9},
+    {"id": "teething", "weight": 0.8},
+    {"id": "sialadenitis", "weight": 0.5}
+   ],
+   "jaw": [
+    {"id": "toothache", "weight": 2.0},
+    {"id": "dental-abscess", "weight": 1.6},
+    {"id": "mumps", "weight": 1.2},
+    {"id": "jaw-fracture", "weight": 0.8},
+    {"id": "ear-infection", "weight": 1.0},
+    {"id": "tetanus", "weight": 0.7},
+    {"id": "jaw-tumour", "weight": 0.4},
+    {"id": "deep-neck-abscess", "weight": 0.5}
+   ],
+   "shut": [
+    {"id": "dental-abscess", "weight": 2.2},
+    {"id": "tetanus", "weight": 2.3},
+    {"id": "peritonsillar-abscess", "weight": 1.6},
+    {"id": "deep-neck-abscess", "weight": 1.7},
+    {"id": "jaw-fracture", "weight": 1.0},
+    {"id": "mumps", "weight": 0.8}
+   ],
+   "open": [
+    {"id": "jaw-fracture", "weight": 2.4},
+    {"id": "deep-neck-abscess", "weight": 1.0}
+   ],
+   "jawhit": [
+    {"id": "jaw-fracture", "weight": 3.4},
+    {"id": "laceration", "weight": 1.8},
+    {"id": "tooth-fracture", "weight": 1.4},
+    {"id": "head-injury", "weight": 1.4},
+    {"id": "physical-assault", "weight": 1.2}
+   ],
+   "wisdom": [
+    {"id": "teething", "weight": 3.2},
+    {"id": "dental-abscess", "weight": 1.6},
+    {"id": "toothache", "weight": 1.4}
+   ],
+   "sensitive": [
+    {"id": "toothache", "weight": 4.0},
+    {"id": "tooth-fracture", "weight": 1.0},
+    {"id": "gum-disease", "weight": 0.6}
+   ],
+   "tongue": [
+    {"id": "mouth-ulcers", "weight": 1.8},
+    {"id": "tongue-variant", "weight": 1.8},
+    {"id": "traumatic-ulcer", "weight": 1.6},
+    {"id": "aphthous-ulcer", "weight": 1.6},
+    {"id": "nutritional-glossitis", "weight": 1.6},
+    {"id": "oral-candidiasis", "weight": 1.4},
+    {"id": "kawasaki", "weight": 0.4}
+   ],
+   "corner": [
+    {"id": "nutritional-glossitis", "weight": 2.6},
+    {"id": "oral-candidiasis", "weight": 2.0},
+    {"id": "skin-herpes", "weight": 1.8},
+    {"id": "mouth-ulcers", "weight": 0.8}
+   ],
+   "denture": [
+    {"id": "traumatic-ulcer", "weight": 3.0},
+    {"id": "oral-candidiasis", "weight": 1.6}
+   ],
+   "breath": [
+    {"id": "gum-disease", "weight": 2.6},
+    {"id": "toothache", "weight": 2.0},
+    {"id": "dental-abscess", "weight": 1.4},
+    {"id": "mouth-ulcers", "weight": 1.0},
+    {"id": "necrotising-gingivitis", "weight": 1.0},
+    {"id": "acute-sinusitis", "weight": 0.8}
+   ],
+   "gland": [
+    {"id": "mumps", "weight": 3.6},
+    {"id": "sialadenitis", "weight": 2.0},
+    {"id": "dental-abscess", "weight": 1.2},
+    {"id": "ear-infection", "weight": 0.8},
+    {"id": "deep-neck-abscess", "weight": 0.5},
+    {"id": "jaw-tumour", "weight": 0.3}
+   ],
+   "spits": [
+    {"id": "traumatic-ulcer", "weight": 2.0},
+    {"id": "laceration", "weight": 1.8},
+    {"id": "bleeding-rash", "weight": 1.5},
+    {"id": "mouth-ulcers", "weight": 1.2},
+    {"id": "tooth-avulsion", "weight": 1.0},
+    {"id": "leukaemia", "weight": 0.8},
+    {"id": "extraction-bleeding", "weight": 0.8},
+    {"id": "dengue", "weight": 0.8},
+    {"id": "physical-assault", "weight": 0.7}
+   ]
+  },
+  "days": {
+   "mouth-ulcers": [
+    {"to": 10, "add": 0.3},
+    {"from": 21, "add": -1.6}
+   ],
+   "hfmd": [
+    {"to": 10, "add": 0.2},
+    {"from": 15, "add": -1.6}
+   ],
+   "leukaemia": [
+    {"from": 14, "add": 0.5}
+   ],
+   "tooth-avulsion": [
+    {"from": 3, "add": -1.2}
+   ],
+   "jaw-tumour": [
+    {"to": 7, "add": -0.6},
+    {"from": 21, "add": 0.9}
+   ],
+   "dengue": [
+    {"from": 14, "add": -1.4}
+   ],
+   "dental-abscess": [
+    {"from": 21, "add": -1.6}
+   ],
+   "mumps": [
+    {"from": 15, "add": -2}
    ]
   }
  }

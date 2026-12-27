@@ -266,5 +266,19 @@ OPD_DATA.add("sources", {
  "aware-summary": {
   "cite": "Moja L, et al. The WHO AWaRe (Access, Watch, Reserve) antibiotic book and prevention of antimicrobial resistance. Bulletin of the World Health Organization 2023.",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10042089/"
+ },
+ "murtagh-ch41": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 41: Pain in the face."},
+ "murtagh-ch60": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 60: Sore mouth and tongue."},
+ "msf-dental": {
+  "cite": "Médecins Sans Frontières. Clinical guidelines: diagnosis and treatment manual. Dental infections.",
+  "url": "https://medicalguidelines.msf.org/en/viewport/CG/english/dental-infections-18482435.html"
+ },
+ "msf-stomatitis": {
+  "cite": "Médecins Sans Frontières. Clinical guidelines: diagnosis and treatment manual. Stomatitis.",
+  "url": "https://medicalguidelines.msf.org/en/viewport/CG/english/stomatitis-16689618.html"
+ },
+ "who-noma": {
+  "cite": "World Health Organization. Noma: fact sheet.",
+  "url": "https://www.who.int/news-room/fact-sheets/detail/noma"
  }
 });

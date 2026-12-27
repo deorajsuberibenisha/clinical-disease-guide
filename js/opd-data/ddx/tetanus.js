@@ -74,7 +74,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Dark, quiet room, touch as little as you can, airway ready, and refer now to a hospital with an ICU.",
   "sources": ["stg2024", "guide", "neml2025"],
   "short": "Tetanus",
-  "weights": {"animal-bite": 0.5, "injury": 0.1},
+  "weights": {"animal-bite": 0.5, "injury": 0.1, "mouth": 0.3},
   "signs": [
    "stiff jaw",
    "jaw stiff",
@@ -154,7 +154,81 @@ OPD_DATA.add("ddx", {
     "whole body spasms",
     "generalised spasms",
     "generalized spasms"
-   ]
+   ],
+   "more": [
+    {
+     "text": "Trismus with a stiff neck or body, spasms, or a wound in the last weeks: tetanus. Dark quiet room, airway ready, refer now to a hospital with an ICU",
+     "only": {
+      "complaints": ["mouth"]
+     },
+     "all": [
+      [
+       "cannot open mouth",
+       "cannot open the mouth",
+       "can not open mouth",
+       "unable to open mouth",
+       "unable to open the mouth",
+       "not able to open mouth",
+       "difficulty opening mouth",
+       "difficulty in opening mouth",
+       "difficulty opening the mouth",
+       "difficulty in opening the mouth",
+       "trouble opening mouth",
+       "trouble opening the mouth",
+       "reduced mouth opening",
+       "decreased mouth opening",
+       "limited mouth opening",
+       "restricted mouth opening",
+       "mouth opening reduced",
+       "mouth opening limited",
+       "mouth not opening",
+       "mouth does not open",
+       "mouth opens less",
+       "cannot open jaw",
+       "unable to open jaw",
+       "cannot open mouth fully",
+       "unable to open mouth fully",
+       "cannot open his mouth",
+       "cannot open her mouth",
+       "lockjaw",
+       "lock jaw",
+       "trismus",
+       "pain on opening mouth",
+       "pain on opening the mouth",
+       "tight mouth",
+       "osmf",
+       "submucous fibrosis",
+       "oral submucous fibrosis",
+       "one finger opening",
+       "two finger opening",
+       "stiff jaw",
+       "jaw stiff",
+       "jaw stiffness",
+       "locked jaw",
+       "jaw locked"
+      ],
+      [
+       "wound",
+       "nail prick",
+       "nail injury",
+       "thorn",
+       "cut on foot",
+       "injury last week",
+       "not vaccinated",
+       "no tetanus vaccine",
+       "spasm",
+       "spasms",
+       "stiff neck",
+       "neck stiff",
+       "body stiff",
+       "stiff body",
+       "rigid",
+       "arching"
+      ]
+     ]
+    }
+   ],
+   "notIn": ["mouth"]
   },
   "finds": [
    ["trismus", 3],

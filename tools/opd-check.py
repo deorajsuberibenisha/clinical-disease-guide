@@ -273,6 +273,8 @@ def check(root):
                 for k in ("settled", "unless"):
                     if act.get(k) is not None and not words(act[k]):
                         err(f"{w}: act.{k} must be a list of words")
+                if act.get("aged") is not None and not (act["aged"] and set(act["aged"]) <= set(data["presentations"]) and all(number(x) for x in act["aged"].values())):
+                    err(f"{w}: act.aged is days for each complaint")
                 if act.get("notIn") is not None and not (act["notIn"] and set(act["notIn"]) <= set(data["presentations"])):
                     err(f"{w}: act.notIn names complaints")
                 if act.get("ticked", True) is not True:

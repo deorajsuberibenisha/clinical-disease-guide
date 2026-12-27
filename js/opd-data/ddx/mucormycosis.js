@@ -17,7 +17,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer now to JDWNRH: ENT surgery and IV amphotericin B within hours. Treat ketoacidosis on the way.",
   "sources": ["guide"],
   "short": "Mucormycosis",
-  "weights": {"nose": 0.2, "eye": 0.1},
+  "weights": {"nose": 0.2, "eye": 0.1, "mouth": 0.2},
   "signs": [
    "mucormycosis",
    "mucor",
@@ -137,7 +137,43 @@ OPD_DATA.add("ddx", {
    ],
    "only": {
     "complaints": ["nose", "eye"]
-   }
+   },
+   "more": [
+    {
+     "text": "Diabetes or low immunity with a black palate, numb cheek or swollen eye: mucormycosis. RBS and ketones now, refer to JDWNRH now for surgery",
+     "only": {
+      "complaints": ["mouth"]
+     },
+     "all": [
+      [
+       "hiv",
+       "plhiv",
+       "on art",
+       "diabetes",
+       "diabetic",
+       "dm",
+       "steroid",
+       "steroids",
+       "prednisolone",
+       "inhaler",
+       "steroid inhaler",
+       "budesonide",
+       "chemotherapy"
+      ],
+      [
+       "black palate",
+       "black patch",
+       "black patch on palate",
+       "numb cheek",
+       "black cheek",
+       "black nose",
+       "black discharge",
+       "bulging eye",
+       "double vision"
+      ]
+     ]
+    }
+   ]
   },
   "finds": [
    ["black-crust", 3],
