@@ -8,7 +8,7 @@ WHAT IS INSIDE
 • 2,075 chapter pages, with separate adult, child and pregnancy pages where care differs.
 • Working calculators and scores (also gathered on one Calculators page).
 • Drug cards and a drug library with Bhutan formulary and NEML 2025 levels.
-• Interactive learning: 114 lab test pages, 10 readers that interpret a whole lab report
+• Interactive learning: 114 lab test pages, 13 readers that interpret a whole lab report
   (blood count, anaemia, liver, kidney and salts, thyroid, clotting, spinal fluid, chest fluid, belly fluid,
   urine), and pages for ECG, blood gas, echo, ultrasound, X-ray, CT and MRI.
 • Every chapter reads Bhutan's Standard Treatment Guidelines and essential medicines list side by side with

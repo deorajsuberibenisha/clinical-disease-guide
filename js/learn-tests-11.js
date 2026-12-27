@@ -698,6 +698,9 @@ run(h){
 
  /* candidates */
  const dka=v("glu")>200&&(on("ket")||h.sel("ket")==="pos")&&(acid||!has("bic")),hhs=!kid&&v("glu")>=600&&h.sel("ket")!=="pos"&&(!acid||HC>=15);
+ if(dka)X("High sugar with ketones"+(acid?" and acid blood: diabetic ketoacidosis.":": ketoacidosis until the gas is back."),"Blood gas and blood ketones now. Saline first. Insulin only when potassium is known and not under 3.5.");
+ else if(hhs)X("Glucose "+f(v("glu"))+" mg/dL.","Hyperosmolar state: saline first and slowly, insulin at a low dose later. Look for infection and heart attack.");
+ else if(v("glu")>=300&&!h.sel("ket"))X("Glucose "+f(v("glu"))+" mg/dL.","Ketones now, in blood or urine. Then the sugar and ketones reader.");
  if(dka)D(130,"Diabetic ketoacidosis","Without insulin the body burns fat, and the ketones use up bicarbonate.","ketones in blood, blood gas, potassium before insulin",kid?"dka-child":"dka-adult");
  if(hhs)D(118,"Hyperosmolar high-glucose state","Sugar drags water into the urine for days.","effective osmolality: 2 × sodium + glucose ÷ 18, over 300 to 320","hyperosmolar-hyperglycaemic-state");
  if(v("ck")>4000&&renal)D(122,"Rhabdomyolysis","Muscle pigment blocks the tubules, and dead muscle gives out potassium, phosphate and acid.","urine positive for blood without red cells. Ask about statins, a fall, a fit, heat, snakebite","rhabdomyolysis");
@@ -1060,6 +1063,7 @@ run(h){
  if(aL&&!pL&&!mx&&!on("hep"))N("1:1 mixing test, at once and after incubation at 37 °C.");
  if(aL&&!pL&&!on("bleed")&&!on("fam"))N("Do not give plasma for this number. Ask about bleeding after teeth, operations, births and circumcision.");
  if(pL&&!on("war")&&!on("snake")&&!on("doac")&&!on("ob"))N("Give vitamin K once and repeat the PT after 6 to 12 hours. A fall proves the lack. No change points to the liver.");
+ if(on("snake")&&!liq)N("One normal test does not clear a snakebite. Repeat the 20-minute test every hour for 3 hours, then every 6 hours up to 24 hours, and watch for weakness.");
  if(on("snake")&&!h.sel("wbct"))N("20-minute whole blood test in a clean, dry glass tube.");
  if(on("liv")&&pL)N("In cirrhosis the INR measures the liver, not the risk of bleeding. Do not give plasma before a tap for the number alone.");
  if(on("doac")&&!pL&&!aL)N("Normal times do not exclude a full effect of the blood thinner.");
@@ -1327,26 +1331,27 @@ run(h){
  const o={danger:[],dx:[],work:[],next:[],odd:[]},C=[],v=h.v,f=h.f,has=h.has,on=h.on,y=h.y,kid=y<18;
  const D=(s,...a)=>{const i=C.findIndex(x=>x[1]===a[0]);if(i<0)C.push([s,...a]);else if(C[i][0]<s)C[i]=[s,...a]},X=(a,b)=>o.danger.push([a,b]),N=x=>{if(!o.next.includes(x))o.next.push(x)},F=isFinite;
  const calc=has("salb","alb"),S=calc?v("salb")-v("alb"):has("saag")?v("saag"):NaN,hi=S>=1.095,lo=S<1.095,P=v("prot"),hp=P>=2.5,ns=v("neu");
- const raw=has("pmn")?v("pmn"):has("wbc","neu")&&ns<=100?v("wbc")*ns/100:NaN,R=v("rbc"),bl=R>=10000,pm=F(raw)?Math.max(0,raw-(bl?R/250:0)):NaN,inf=pm>=250,cu=h.sel("cult"),xp=h.sel("xp"),cy=h.sel("cyt");
+ const raw=has("pmn")?v("pmn"):has("wbc","neu")&&ns<=100?v("wbc")*ns/100:NaN,R=v("rbc"),bl=R>=10000,pm=F(raw)?Math.max(0,raw-(bl?R/250:0)):NaN,inf=pm>=250,pd=on("dial")&&(inf||v("wbc")>=100&&ns>=50&&!(bl&&pm<50)),cu=h.sel("cult"),xp=h.sel("xp"),cy=h.sel("cyt");
  const lym=has("wbc")&&F(raw)&&v("wbc")>=250&&raw/v("wbc")<.5,lymU=has("neu")&&ns<50&&(v("wbc")>=250||!has("wbc")),ly=lym||lymU,ada=v("ada");
  const run3=[P>1&&"protein over 1 g/dL",v("glu")<50&&has("glu")&&"glucose under 50 mg/dL",v("sldh")>0&&v("ldh")>v("sldh")&&"LDH over the serum limit"].filter(Boolean);
  if(F(S)){o.work.push(["SAAG",f(+S.toFixed(2))+" g/dL",hi?"1.1 or more: high pressure in the portal vein.":"Under 1.1: the peritoneum itself, or low albumin."]);if(S<-.2)o.odd.push("Fluid albumin is higher than serum albumin. Check that the values are not swapped.");if(calc&&v("salb")<1.1&&v("salb")>=0)o.odd.push("With serum albumin under 1.1 g/dL the SAAG is always low and cannot be used.")}
  if(calc&&has("saag")&&Math.abs(S-v("saag"))>.3)o.odd.push("The printed SAAG does not fit the two albumin values. Serum and fluid must be from the same day.");
  if(v("salb")>8||v("alb")>8||P>12||v("saag")>6)o.odd.push("The protein or albumin is not possible in g/dL. It looks like g/L: change the unit.");
- if(F(pm)){o.work.push(["Neutrophils"+(bl?" without the blood":""),f(Math.round(pm))+" per µL",(bl?"1 taken away for each 250 red cells. ":"")+(inf?"250 or more: treat as infected.":"Under 250: not infected by the count.")])}
+ if(F(pm)){o.work.push(["Neutrophils"+(bl?" without the blood":""),f(Math.round(pm))+" per µL",(bl?"1 taken away for each 250 red cells. ":"")+(inf?"250 or more: treat as infected.":pd?"Under 250, but with a dialysis catheter the limit is lower: infected.":"Under 250: not infected by the count.")])}
  if(ns>100)o.odd.push("Neutrophils over 100 % are not possible. Enter the percent.");
  if(inf&&run3.length)o.work.push(["Signs of a hole in the gut",run3.length+" of 3",run3.length>=2?"Two or more suggest a leak or abscess, not a simple infection: "+run3.join(", ")+".":"Only "+run3[0]+"."]);
  const sec=inf&&(run3.length>=2||cu==="many");
  if(inf&&on("dial"))X("Infected dialysis fluid.","Antibiotics into the belly by the dialysis plan. Culture first. For this patient the limit is 100 white cells with half neutrophils.");
  else if(sec)X("Infection that may come from a hole in the gut.","Broad antibiotics that cover germs without oxygen, CT of the belly and surgeon now. Tuberculosis, cancer and a pancreas leak can also give high protein, so look at the whole pattern.");
  else if(inf)X("Infected ascites.",(on("pan")||v("amy")>1000?"With a pancreas leak the enzymes alone bring neutrophils, but treat as infected until cultures are back. ":"")+"Ceftriaxone or cefotaxime by vein now, without waiting for the culture. In cirrhosis add albumin 1.5 g/kg today and 1 g/kg on day 3. Stop drugs that harm the kidney. Tap again after 48 hours: neutrophils should fall by a quarter or more.");
- else if(has("dial")&&on("dial")&&v("wbc")>=100&&ns>=50)X("Infected dialysis fluid.","100 white cells with half neutrophils is enough. Culture, then antibiotics into the belly.");
+ else if(pd)X("Infected dialysis fluid.","100 white cells with half neutrophils is enough. Culture, then antibiotics into the belly.");
  if(!inf&&F(pm)&&cu==="one"&&on("pain"))X("Bacteria grow and the patient is ill.","Treat now even with few neutrophils. Without symptoms tap again first.");
  if(cu==="many"&&!inf)X("Several kinds of bacteria.","The needle may have entered the gut. If the patient has pain or fever, or neutrophils rise: scan and surgeon.");
  if(R>=50000&&(on("pain")||R>=200000))X("Bloody belly fluid.","Haemoglobin now and again after some hours, blood ready, scan. Torn liver tumour, injury, ectopic pregnancy or a hit vessel. Pregnancy test in any woman who could be pregnant.");
  if(on("sud")&&!(lo))X("Blocked liver veins until excluded.","Doppler ultrasound today. Blood thinner early, and call the referral hospital.");
  if(on("pain")&&on("liv")&&!F(raw))X("Ill patient with cirrhosis and no neutrophil count.","Get the count within the hour. If it is delayed, treat as infected.");
 
+ if(pd)D(150,"Peritonitis from the dialysis catheter","Germs enter through the catheter or its opening.","culture of the fluid, look at the catheter opening. Several kinds of germs: think of the gut","");
  if(inf&&!sec&&!on("dial"))D(on("liv")||hi?146:118,"Spontaneous bacterial peritonitis","Bacteria cross the gut wall into fluid that has little defence.","culture in blood culture bottles, repeat tap after 48 hours","sbp-adult");
  if(sec)D(140,"Perforated gut or abscess","Many germs, high protein and used up sugar.","CT, surgeon","");
  if(xp==="pos")D(150,"Tuberculous peritonitis","The bacilli are found.","resistance result, HIV test","abdominal-tuberculosis");
@@ -1381,7 +1386,7 @@ run(h){
  if(on("abx")&&F(pm)&&!inf)N("An antibiotic before the tap can hide an infection. Judge the patient.");
  C.sort((a,b)=>b[0]-a[0]);const top=C[0]?C[0][0]:0;o.dx=C.filter(x=>x[0]>Math.max(30,top-70)).slice(0,6).map(x=>x.slice(1));
  const base=hi?(hp?"High SAAG, high protein: heart or liver veins":has("prot")?"High SAAG, low protein: cirrhosis or other portal disease":"High SAAG: portal pressure"):lo?(ly?"Low SAAG with lymphocytes: tuberculosis or cancer":hp?"Low SAAG, high protein: the peritoneum is diseased":has("prot")?"Low SAAG, low protein: albumin is lost":"Low SAAG: not the portal vein"):"SAAG is missing";
- const S2=(a,b,c)=>o.sum=[a,b,c];
+ const S2=(a,b,c)=>o.sum=pd?["d","Infected dialysis fluid","With a dialysis catheter 100 white cells with half neutrophils is enough."]:[a,b,c];
  if(inf)S2("d",sec?"Infected, and it may be a hole in the gut":"Infected belly fluid",base+". Treat the infection first.");
  else if(xp==="pos"||cy==="pos")S2("b",xp==="pos"?"Tuberculosis found":"Cancer cells found","This outweighs the other values.");
  else S2(o.danger.length?"d":dk&&!F(raw)?"w":"b",base,F(pm)?"Not infected by the count.":"The neutrophil count is missing: infection is not excluded.");
@@ -1500,6 +1505,7 @@ run(h){
  if((pr>=1||sl("pro")==="tr")&&!qn&&!has("acr"))N("Measure a protein or albumin to creatinine ratio. The strip changes with how dilute the urine is.");
  if((hem||some)&&!has("cr"))N("Creatinine and blood pressure today.");
  if(glom&&!has("c3"))N("C3 and C4. They split the causes into two groups.");
+ if(p&&!sym&&(cu==="pos"||nit))N(cu==="pos"?"Pregnancy: treat for 4 to 7 days even without symptoms, with an antibiotic that is safe at this stage and by the culture. Repeat the culture a week later.":"Pregnancy: send a culture. If it grows, treat even without symptoms.");
  if((nit||pyu)&&!sym&&!p)N("No symptoms: do not treat the strip. In a confused old person look for another cause as well.");
  if(uti&&nit&&!cu&&(kid||p||on("loin")||h.sex==="m"||on("cath")))N("Culture before the first antibiotic dose.");
  if(sl("nit")==="neg"&&sl("le")==="neg"&&sym)N("Both strip tests negative make infection unlikely, but with clear symptoms send a culture.");
@@ -1512,7 +1518,7 @@ run(h){
  else if(neph)S("b","Heavy protein loss: nephrotic range","The filter leaks albumin. The cause needs a name.");
  else if(free)S("d","Blood on the strip, but no red cells","Muscle protein or free haemoglobin colours the strip.");
  else if((nit||pyu||cu==="pos")&&sym)S(dg?"d":"w",cu==="neg"?"White cells but no germ":"Fits a urinary infection",cu==="neg"?"Tuberculosis, chlamydia, stone, or an antibiotic already taken.":on("loin")?"The kidney is involved.":"The bladder. The strip supports what the patient tells you.");
- else if(nit||cu==="pos")S("w","Bacteria, but no illness","Mostly harmless. Pregnancy is the exception.");
+ else if(nit||cu==="pos")S(p?"b":"w",p?"Bacteria in pregnancy":"Bacteria, but no illness",p?"This is treated even without symptoms, because the kidney is easily infected.":"Mostly harmless. Pregnancy is the exception.");
  else if(pyu)S("w","White cells in the urine",cu==="neg"?"No ordinary germ. Think of tuberculosis and chlamydia.":"Inflammation or a sample that touched the skin.");
  else if(hem)S(on("smk")||y>=45&&!on("mens")?"b":"w","Blood in the urine without other signs",on("smk")||y>=45?"At this age cancer is excluded first.":"Repeat, then look for a stone or a kidney disease.");
  else if(some)S(much?"b":"w",much?"Clear protein loss":"Some protein","Repeat with the first morning urine to see whether it stays.");
@@ -1534,5 +1540,322 @@ cs:[
 ],
 src:[["The bands and their sources are on the urine and urine protein test pages linked above",""],
 ["CKD-EPI 2021 equation for eGFR without race","https://doi.org/10.1056/NEJMoa2102953"],
+["The order of the causes and the treatment steps follow the chapters of this guide and general medical teaching",""]]}),
+({id:"read-hbv",t:"Hepatitis B: read the whole panel",see:"Infected, immune, or open to infection? And does this person need treatment?",
+also:["hepatitis B panel interpreter","HBsAg anti-HBc anti-HBs","isolated anti-HBc","window period","hepatitis B reactivation","HBV treatment criteria WHO 2024","APRI calculator","hepatitis B in pregnancy"],
+age:[30,"y"],
+f:[
+ {k:"sag",g:"Markers",n:"HBsAg",sel:[["pos","Positive"],["neg","Negative"]]},
+ {k:"ab",g:"Markers",n:"Anti-HBs (surface antibody)",u:"mIU/mL",q:["lab-hbv","Anti-HBs (surface antibody)"]},
+ {k:"abq",g:"Markers",n:"Anti-HBs, if only printed as a word",sel:[["pos","Positive"],["neg","Negative"]]},
+ {k:"core",g:"Markers",n:"Total anti-HBc",sel:[["pos","Positive"],["neg","Negative"]]},
+ {k:"igm",g:"Markers",n:"IgM anti-HBc",sel:[["pos","Positive"],["neg","Negative"]]},
+ {k:"eag",g:"Markers",n:"HBeAg",sel:[["pos","Positive"],["neg","Negative"]]},
+ {k:"dna",g:"Virus and liver",n:"HBV DNA",u:"IU/mL",q:["lab-hbv","HBV DNA (hepatitis B viral load)"]},
+ {k:"alt",g:"Virus and liver",n:"ALT (SGPT)",u:"U/L",q:["lab-alt","ALT (SGPT)"]},
+ {k:"ast",g:"Virus and liver",n:"AST (SGOT)",u:"U/L",q:["lab-alt","AST (SGOT)"]},
+ {k:"plt",g:"Virus and liver",n:"Platelets",u:"×10⁹/L",alt:[["per µL",1000],["lakh/µL",0.01]],q:["lab-plt","Platelet count"]},
+ {k:"inr",g:"Virus and liver",n:"INR",u:"ratio",q:["lab-pt","INR"]},
+ {k:"jau",g:"What you know",n:"New jaundice or new illness",yn:1},{k:"conf",g:"What you know",n:"Confused, very drowsy or bleeding",yn:1},{k:"long",g:"What you know",n:"HBsAg known for more than 6 months",yn:1},{k:"cir",g:"What you know",n:"Cirrhosis or ascites",yn:1},{k:"co",g:"What you know",n:"HIV, hepatitis C or hepatitis D as well",yn:1},{k:"fam",g:"What you know",n:"Liver cancer or cirrhosis in the family",yn:1},{k:"imm",g:"What you know",n:"Chemotherapy, rituximab, steroids or other immune treatment, now or planned",yn:1},{k:"tdf",g:"What you know",n:"Takes tenofovir or entecavir",yn:1},{k:"vac",g:"What you know",n:"Vaccine dose in the last month",yn:1},{k:"full",g:"What you know",n:"Full vaccine course earlier",yn:1},{k:"hbig",g:"What you know",n:"Immunoglobulin or blood products in the last 6 months",yn:1},{k:"exp",g:"What you know",n:"Needle injury or exposure now",yn:1},{k:"mum",g:"What you know",n:"Baby of a mother with hepatitis B",yn:1}],
+run(h){
+ const o={danger:[],dx:[],work:[],next:[],odd:[]},C=[],v=h.v,f=h.f,has=h.has,on=h.on,y=h.y,kid=y<18,p=h.preg,s=h.sel;
+ const D=(q,...a)=>{const i=C.findIndex(x=>x[1]===a[0]);if(i<0)C.push([q,...a]);else if(C[i][0]<q)C[i]=[q,...a]},X=(a,b)=>o.danger.push([a,b]),N=x=>{if(!o.next.includes(x))o.next.push(x)};
+ const P=s("sag")==="pos",G=s("sag")==="neg",ab=has("ab")?(v("ab")>=10?"pos":"neg"):s("abq"),A=ab==="pos",a0=ab==="neg",cp=s("core")==="pos"||s("igm")==="pos",c0=s("core")==="neg"&&s("igm")!=="pos",M=s("igm")==="pos",E=s("eag")==="pos",d=v("dna"),dna=has("dna"),ch=p?"hepatitis-b-pregnancy":kid?"hepatitis-child":"hepatitis-adult",ser="hepatitis-b-serology";
+ const lim=h.sex==="f"?19:30,altH=v("alt")>lim,altV=v("alt")>=10*lim,ap=has("ast","plt")&&v("plt")>0?v("ast")/40*100/v("plt"):NaN,bad=v("inr")>=1.5;
+ if(s("core")==="neg"&&M)o.odd.push("IgM anti-HBc is part of the total anti-HBc. Total negative with IgM positive is not possible: repeat.");
+ if(has("ab")&&s("abq")&&(s("abq")==="pos")!==(v("ab")>=10))o.odd.push("The number and the word for anti-HBs do not agree. 10 or more is positive.");
+ if(P&&A)o.odd.push("HBsAg and anti-HBs both positive: the person is just clearing the virus, or has a chronic infection with a changed coat (a few of 100 carriers), or the low HBsAg signal is false. HBV DNA decides. The antibody does not protect here.");
+ if(P&&s("core")==="neg")o.odd.push(on("vac")?"HBsAg positive with anti-HBc negative after a recent dose: this may be the vaccine itself. Repeat 4 weeks after the dose.":"HBsAg positive with anti-HBc negative is rare: very early infection, a false signal, or very weak immunity. Repeat, with HBV DNA.");
+ if(E&&G)o.odd.push("HBeAg without HBsAg hardly exists. Repeat both.");
+ if(G&&dna&&d>0)o.odd.push("Virus in the blood while HBsAg is negative: hidden (occult) infection, or a coat the test does not catch.");
+ if(isFinite(ap))o.work.push(["APRI",f(+ap.toFixed(2)),altV||on("jau")?"Not usable during acute hepatitis.":ap>1?"Over 1: cirrhosis is likely enough to treat and to scan.":ap>.5?"Over 0.5: enough scarring to treat (WHO 2024).":"0.5 or less: much scarring is unlikely."]);
+
+ const why=[on("cir")&&"cirrhosis",isFinite(ap)&&ap>.5&&!altV&&!on("jau")&&"APRI over 0.5",dna&&d>2000&&altH&&"HBV DNA over 2,000 with raised ALT",on("co")&&"a second virus",on("fam")&&"liver cancer or cirrhosis in the family",on("imm")&&"immune treatment",!dna&&altH&&on("long")&&"raised ALT where no DNA test is available"].filter(Boolean);
+ const chron=P&&(on("long")||(!M&&s("igm")==="neg")||(!altV&&!on("jau")&&!M));
+ if(P&&chron)o.work.push(["Reasons to treat (WHO 2024, from 12 years)",why.length?String(why.length):"none yet",why.length?why.join(", ").replace(/^./,x=>x.toUpperCase())+". One is enough.":"Missing pieces can change this: DNA, ALT, AST and platelets."]);
+ if((P||cp||M)&&(bad||on("conf")))X(on("conf")?"Hepatitis with confusion or bleeding: acute liver failure.":"INR "+f(v("inr"))+": the liver is failing.","Glucose now and every hour, vitamin K once, and call the referral hospital today. Start tenofovir or entecavir without waiting for the DNA. No sedatives, no paracetamol in high doses.");
+ if(on("imm")&&(P||dna&&d>0&&cp))X("Hepatitis B and immune treatment.",(on("tdf")?"Keep tenofovir or entecavir without a gap. ":"Start tenofovir or entecavir before, or at the latest with, the immune treatment. ")+"Continue at least 6 to 12 months after it, longer after rituximab. A flare can kill.");
+ else if(on("imm")&&cp&&!P)X("Old hepatitis B before immune treatment.","The virus sleeps in the liver. With rituximab, stem cell transplant or strong chemotherapy: tenofovir or entecavir from the start. With milder drugs: ALT, HBsAg and DNA every 1 to 3 months.");
+ if(p&&P&&(d>=200000||E))X("High virus level in pregnancy.",(h.preg===1?"Plan tenofovir 300 mg a day from week 28":"Tenofovir 300 mg a day from week 28, or today if that week has passed")+". Baby: vaccine and immunoglobulin within 24 hours of birth. Breastfeeding is allowed.");
+ if(on("mum")&&h.days<8)X("Newborn of a mother with hepatitis B.","Vaccine now, within 24 hours of birth, and immunoglobulin at another place on the body if there is some. Finish all doses. HBsAg and anti-HBs at 9 to 12 months.");
+ else if(on("exp")&&!A&&!P&&!cp)X("Exposure without proven protection.","Vaccine dose today, and immunoglobulin within 24 hours if the source has hepatitis B (up to 7 days after a needle). Test for HIV and hepatitis C as well.");
+
+ if(M&&P)D(on("long")?84:134,"Acute hepatitis B","A new virus and a strong attack by the immune system. 95 of 100 adults clear it alone.","HBsAg again after 6 months, INR twice a week at first",ch);
+ if(M&&P)D(on("long")||on("imm")?132:84,"Flare of a chronic infection","IgM can come back in a flare.","an older HBsAg result, ultrasound, HBV DNA",ser);
+ if(M&&!P)D(130,"Acute hepatitis B in the window","HBsAg is gone and the antibody has not come yet.","anti-HBs after some weeks",ch);
+ if(P&&!M){
+  if(on("imm")&&(altH||d>2000))D(142,"Reactivation under immune treatment","The brake is off, the virus multiplies, and the liver is hurt when defence returns.","HBV DNA. Antiviral today, and talk to the treating team",ser);
+  if(altV||on("jau")&&!on("long"))D(s("igm")==="neg"?70:112,"Acute hepatitis B, or a flare","HBsAg does not tell old from new.","IgM anti-HBc, older results",ch);
+  if(on("long")||!altV)D(on("vac")&&c0?70:126,E||d>=20000?(altH?"Chronic hepatitis B, active":"Chronic infection with much virus and a quiet liver"):altH?"Chronic hepatitis B, liver enzymes raised":"Chronic infection, quiet",E||d>=20000?(altH?"The virus multiplies and the immune system attacks.":"Typical in the young. The virus is not yet attacked."):altH?"Virus, or fat, alcohol, a drug or another virus.":"Little virus, little harm. It can wake up.","HBV DNA, ALT, AST, platelets, ultrasound. HIV, hepatitis C and D once",ch);
+  if(on("vac"))D(c0?120:50,"Vaccine antigen in the blood","The injected coat protein circulates for days.","repeat 4 weeks after the dose",ser);
+  if(on("jau")||altV&&!M)D(78,"A second cause of hepatitis in a carrier","Hepatitis D, A, E, leptospirosis, scrub typhus, or a drug.","IgM for A and E, anti-HDV, fever tests, drug and herb list","hepatitis-adult");
+ }
+ if(G||!s("sag")){
+  if(A&&cp&&!P)D(130,"Recovered from hepatitis B","The antibodies against core and coat stay for life.","nothing now. Tell every doctor before immune treatment",ser);
+  else if(A&&c0)D(130,on("hbig")?"Borrowed antibody":"Immune from vaccine",on("hbig")?"It came with immunoglobulin or blood products.":"Only the coat was seen, never the virus.",on("hbig")?"repeat after 6 months":"nothing. No booster for healthy people",ser);
+  else if(A)D(110,"Immune, from vaccine or old infection","Total anti-HBc tells which.","total anti-HBc",ser);
+  if(cp&&!M&&!A&&G){
+   if(h.y<2)D(140,"Antibody from the mother","It crosses the placenta and stays up to 2 years.","HBsAg and anti-HBs at 9 to 12 months",ser);
+   D(dna&&d>0?142:92,"Hidden (occult) hepatitis B","A little virus without its coat in the blood.","HBV DNA",ser);
+   D(on("hbig")?90:112,"Old infection with faded antibody","The most common reason in countries with much hepatitis B.","anti-HBs after one vaccine dose: a jump proves memory",ser);
+   D(on("jau")?116:60,"Window of an acute infection","Between HBsAg and its antibody.","IgM anti-HBc",ser);
+   D(on("hbig")?120:56,on("hbig")?"Borrowed antibody":"False positive anti-HBc",on("hbig")?"It came with immunoglobulin or blood products.":"More likely where hepatitis B is rare.","repeat",ser);
+  }
+  if(G&&a0&&(c0||!s("core")))D(on("full")?124:120,on("full")?"Vaccinated, antibody has faded, or never answered":"Not immune, open to infection",on("full")?"Memory protects most people even under 10.":"Neither virus nor vaccine was seen.",on("full")?"health workers: one more dose and a test after 1 to 2 months":"three vaccine doses","adult-immunisation");
+ }
+ if(on("mum")&&h.y<.75&&s("sag"))N("Too early to judge this child: HBsAg and anti-HBs count from 9 months on.");
+ if(!s("sag"))N("HBsAg: it decides whether the virus is there.");
+ if(G&&!A&&!s("core")&&h.y>=.75)N("Total anti-HBc, above all before immune treatment.");
+ if(P&&!dna)N("HBV DNA. Where it is not available ALT, APRI and HBeAg must do.");
+ if(P&&(altV||on("jau"))&&!s("igm"))N("IgM anti-HBc.");
+ if(P&&(altV||on("jau"))&&!has("inr"))N("INR and glucose today. They show failure before ALT does.");
+ if(P&&!has("ast","plt"))N("AST and platelets for the APRI.");
+ if(P&&chron&&why.length&&!on("tdf")&&!kid)N("Treatment: tenofovir 300 mg once a day, usually for life. Creatinine and HIV test first. Never stop it alone.");
+ if(P&&kid)N("Under 18 years let a specialist decide about treatment. High virus with normal ALT is usual in children.");
+ if(P&&chron&&!why.length&&dna&&has("alt"))N("No treatment today. ALT and DNA every 6 to 12 months.");
+ if(P&&on("tdf")&&d>2000)N("Virus over 2,000 on treatment: ask about missed tablets first. Resistance to tenofovir is very rare.");
+ if(P&&(on("cir")||on("fam")||y>=40&&!kid))N("Ultrasound every 6 months for liver cancer.");
+ if(P)N("Test and vaccinate partner, children, parents and the household.");
+ if(on("imm")&&!cp&&!P)N("Before rituximab or strong chemotherapy also ask for HBV DNA, and repeat HBsAg, DNA and ALT during and for a year after it. A few people have the virus without anti-HBc.");
+ C.sort((a,b)=>b[0]-a[0]);const top=C[0]?C[0][0]:0;o.dx=C.filter(x=>x[0]>top-60).slice(0,5).map(x=>x.slice(1));
+ const S=(a,b,c)=>o.sum=[a,b,c],dg=o.danger.length;
+ if(P&&M)S(dg?"d":"b",on("long")||on("imm")?"Hepatitis B flare":"Acute hepatitis B",bad||on("conf")?"The liver is failing.":"Mostly it heals alone. INR and alertness show danger.");
+ else if(P&&on("imm")&&(altH||d>2000))S("d","Hepatitis B wakes up under immune treatment","Antiviral today.");
+ else if(P&&on("vac")&&c0)S("w","HBsAg may be from the vaccine","Repeat 4 weeks after the dose.");
+ else if(P)S(dg?"d":why.length?"b":"w","The virus is present"+(on("long")?": chronic hepatitis B":""),why.length?"There is a reason to treat: "+why[0]+".":altV||on("jau")?"New or old infection? IgM and older results tell.":(dna&&has("alt")?"No reason to treat in the values entered. Follow for life.":"HBV DNA and ALT decide about treatment."));
+ else if(M)S(dg?"d":"b","Fresh hepatitis B in the window","HBsAg has gone, the antibody comes later.");
+ else if(G&&dna&&d>0)S(dg?"d":"b","Hidden hepatitis B","Virus without HBsAg.");
+ else if(A&&!P&&(G||!s("sag")))S(dg?"d":on("imm")?"w":"n",cp?"Recovered and immune":on("hbig")?"Antibody may be borrowed":c0?"Immune from vaccine":"Protected",cp?"The virus sleeps. It matters only under immune treatment.":on("hbig")?"Test again after 6 months.":on("imm")?"No infection by these markers, but keep testing during and after the immune treatment.":"No infection by these markers.");
+ else if(cp)S(dg?"d":"w","Only anti-HBc is positive","Mostly an old, healed infection. Four causes are possible.");
+ else if(G&&on("mum")&&h.y<.75)S(dg?"d":"w","Not yet infected, as far as a test can show now","The vaccine decides. Test again at 9 to 12 months.");
+ else if(G)S(dg?"d":"w",a0?"No infection and no proven protection":"No sign of present infection",a0?(on("full")?"After a full course most people are still protected.":"Vaccinate."):"Anti-HBs and anti-HBc tell whether this person is immune.");
+ else S(dg?"d":"w","HBsAg is missing","Enter it first.");
+ return o},
+how:[["HBsAg","Positive means the virus is there now."],["Total anti-HBc","Footprint of real infection. A vaccine never makes it."],["Anti-HBs","10 or more: immune, if HBsAg is negative."],["IgM anti-HBc","Positive with a new illness: acute. It can also return in a flare."],["If HBsAg is positive: who needs treatment?","Cirrhosis, APRI over 0.5, DNA over 2,000 with raised ALT, a second virus, liver cancer in the family, immune treatment, or late pregnancy with much virus."],["Always","INR if the person is yellow or ill. Household tests and vaccine."]],
+limit:"The treatment rules are those of WHO 2024 as used on the test page. Under 12 years ask a specialist. Laboratories use different signal numbers near the limit: repeat a weak positive.",
+rel:["lab-hbv","lab-alt","lab-plt","lab-pt","lab-hcv","lab-hiv","lab-havhev","lab-afp"],
+ch:[["hepatitis-b-serology","Hepatitis B serology"],["hepatitis-adult","Viral hepatitis in adults"],["hepatitis-b-pregnancy","Hepatitis B in pregnancy"],["acute-liver-failure-adult","Acute liver failure"],["cirrhosis-adult","Cirrhosis"]],
+cs:[
+ {age:[30,"y"],s:"f",val:{sag:"pos",ab:82.87,igm:"pos",alt:2103,ast:1601,inr:1.73,jau:true},story:"Vietnam. Ten days of strong muscle pain in back and legs, then chills and jaundice. She was never vaccinated and keeps dogs. She took an antiviral for 5 days without getting better. HBsAg and its antibody are both positive. INR is from admission, the other values from the first hospital a few days before.",dx:"Acute hepatitis B that was already healing, with leptospirosis",how:"On admission HBsAg was negative, yet she was still ill. Leptospira IgM was positive. At day 28 all liver tests were normal.",lesson:"HBsAg gone and antibody rising means healing. If the patient stays ill, look for a second disease. Muscle pain was the clue.",ask:"What does HBsAg together with anti-HBs mean in this new illness?",o:["She is just clearing the virus","She is protected by a vaccine","She will be a carrier for life","The laboratory must be wrong"],w:"She was never vaccinated, and IgM is strongly positive. A few days later HBsAg was gone.",src:["Dao DT, Nguyen XYT, Truong APT. Co-infection with leptospirosis during acute hepatitis B serologic recovery: a case report. Cureus 2026","https://doi.org/10.7759/cureus.114805"],expect:{first:"Acute hepatitis B",danger:"INR 1.73",odd:"both positive"}},
+ {age:[57,"y"],s:"f",val:{sag:"pos",core:"pos",dna:6894517,alt:480,ast:596,plt:106,imm:true,long:true},story:"She had hepatitis B treated in Vietnam years ago. Now she gets an immune drug, nivolumab, for stomach cancer. Before it started, HBV DNA was 968 and the liver tests were normal. No antiviral was given. These are the values during treatment.",dx:"Hepatitis B reactivation under immune treatment",how:"Doctors first thought the immune drug itself hurt the liver and gave a steroid. When the DNA came back they stopped the steroid and gave entecavir. DNA fell, the liver healed, and she could have nivolumab again.",lesson:"HBsAg positive before any immune treatment means antiviral first. In a flare the DNA must be sent before a steroid is given.",ask:"What should have been done before the first dose of nivolumab?",o:["Start entecavir or tenofovir","Give a dose of hepatitis B vaccine","Nothing, because DNA was only 968","Give a steroid to protect the liver"],w:"A low DNA does not protect. Vaccine does not help a person who has the virus. A steroid makes the virus grow.",src:["Kaur JN, Padhi P, Dodeja A. Nivolumab induced reactivation of hepatitis B in a patient with metastatic gastric adenocarcinoma: a case report. Reports 2026","https://doi.org/10.3390/reports9030256"],expect:{first:"Reactivation",danger:"immune treatment",sum:"wakes up"}},
+ {age:[58,"y"],s:"m",val:{sag:"neg",ab:102,core:"neg",dna:0,imm:true},story:"China. A man with lymphoma is tested before chemotherapy with rituximab. The HBsAg signal was 0.35, just under the limit, and was reported as negative.",dx:"The panel looked like a vaccine, but the virus was hidden",how:"About 4 months after the end of treatment he became yellow. The antibody was gone, HBsAg and HBeAg were positive, and DNA was 1.9 billion. In spite of an antiviral and plasma exchange he died of liver failure.",lesson:"This is rare, but it happens. A signal near the limit, in a country with much hepatitis B, needs a second look before rituximab, and tests go on for a year after it.",ask:"The panel says immune from vaccine. What is still needed with rituximab?",o:["HBsAg, DNA and ALT again during and after treatment","Nothing more for life","A booster every month","Stop the chemotherapy"],w:"Rituximab removes the cells that make the antibody. A booster does not work under it. The lymphoma must be treated.",src:["Liu F, Fu X, Yu H, et al. Fatal hepatitis B virus reactivation following immunosuppressive therapy in a patient with an atypical hepatitis B serological profile. J Clin Transl Hepatol 2026","https://doi.org/10.14218/jcth.2026.00167"],expect:{first:"Immune from vaccine",sum:"Immune from vaccine"}}
+],
+src:[["The bands, the WHO 2024 treatment rules and their sources are on the hepatitis B test page linked above",""],
+["The order of the causes and the other steps follow the chapters of this guide and general medical teaching",""]]}),
+({id:"read-sugar",t:"Sugar and ketones: read the whole report",see:"Diabetes or not? Is it ketoacidosis? Why is the sugar low?",
+also:["diabetes interpreter","DKA criteria","HHS criteria","euglycaemic ketoacidosis","hypoglycaemia C-peptide insulin","insulinoma","HbA1c average glucose calculator","HbA1c does not match glucose"],
+age:[45,"y"],
+f:[
+ {k:"glu",g:"Sugar",n:"Glucose",u:"mg/dL",alt:[["mmol/L",0.0555]],q:["lab-glucose","Glucose, random"]},
+ {k:"when",g:"Sugar",n:"When was it taken?",sel:[["fast","Fasting 8 hours"],["two","2 hours after 75 g glucose"],["any","Any time"]]},
+ {k:"a1c",g:"Sugar",n:"HbA1c",u:"%",q:["lab-a1c","HbA1c"]},
+ {k:"ket",g:"Ketones and acid",n:"Blood ketones",u:"mmol/L",q:["lab-ketone","Blood ketones (β-hydroxybutyrate)"]},
+ {k:"uk",g:"Ketones and acid",n:"Urine ketones",sel:[["neg","Negative or trace"],["one","1+"],["two","2+ or more"]]},
+ {k:"ph",g:"Ketones and acid",n:"pH",u:""},
+ {k:"hco",g:"Ketones and acid",n:"Bicarbonate",u:"mmol/L",q:["lab-cl","Bicarbonate (venous blood or total CO2)"]},
+ {k:"na",g:"Salts",n:"Sodium",u:"mmol/L",q:["lab-na","Sodium"]},
+ {k:"cl",g:"Salts",n:"Chloride",u:"mmol/L",q:["lab-cl","Chloride"]},
+ {k:"k",g:"Salts",n:"Potassium",u:"mmol/L",q:["lab-k","Potassium"]},
+ {k:"cp",g:"When the sugar is low, or the type is not clear",n:"C-peptide",u:"ng/mL",alt:[["nmol/L",0.331]],q:["lab-insulin","C-peptide"]},
+ {k:"ins",g:"When the sugar is low, or the type is not clear",n:"Insulin",u:"µU/mL",q:["lab-insulin","Insulin"]},
+ {k:"su",g:"When the sugar is low, or the type is not clear",n:"Test for sugar tablets (sulfonylurea)",sel:[["pos","Positive"],["neg","Negative"]]},
+ {k:"dm",g:"What you know",n:"Known diabetes",yn:1},{k:"in",g:"What you know",n:"Uses insulin",yn:1},{k:"tab",g:"What you know",n:"Takes glibenclamide, gliclazide or glimepiride",yn:1},{k:"sg2",g:"What you know",n:"Takes an SGLT2 inhibitor (name ends in gliflozin)",yn:1},{k:"sick",g:"What you know",n:"Vomiting, infection, not eating or very ill",yn:1},{k:"dro",g:"What you know",n:"Drowsy, confused or fits",yn:1},{k:"thirst",g:"What you know",n:"Thirst, much urine or weight loss",yn:1},{k:"alc",g:"What you know",n:"Heavy alcohol in the last days",yn:1},{k:"slim",g:"What you know",n:"Slim, or under 35 years with fast onset",yn:1},{k:"hb",g:"What you know",n:"Anaemia, HbE, sickle cell, G6PD, bleeding or transfusion",yn:1},{k:"ster",g:"What you know",n:"Steroid or other drug that raises sugar",yn:1},{k:"liv",g:"What you know",n:"Liver failure, kidney failure or sepsis",yn:1},{k:"tb",g:"What you know",n:"Cough for more than 2 weeks",yn:1}],
+run(h){
+ const o={danger:[],dx:[],work:[],next:[],odd:[]},C=[],v=h.v,f=h.f,has=h.has,on=h.on,y=h.y,kid=y<18,nb=h.days<28,p=h.preg;
+ const D=(q,...a)=>{const i=C.findIndex(x=>x[1]===a[0]);if(i<0)C.push([q,...a]);else if(C[i][0]<q)C[i]=[q,...a]},X=(a,b)=>o.danger.push([a,b]),N=x=>{if(!o.next.includes(x))o.next.push(x)};
+ const G=v("glu"),w=h.sel("when"),A=v("a1c"),K=v("ket"),uk=h.sel("uk"),lowLim=nb?45:on("dm")?70:55,low=has("glu")&&G<lowLim,dmc=p?"dm-pregnancy":kid?"dm-child":"dm-adult",dka=kid?"dka-child":"dka-adult";
+ const ketH=K>=3||!has("ket")&&uk==="two",ketS=K>=.6||uk==="one"||uk==="two",acid=has("ph")&&v("ph")<7.3||has("hco")&&v("hco")<18,ag=has("na","cl","hco")?v("na")-v("cl")-v("hco"):NaN;
+ const diab=on("dm")||on("in")||on("sg2")||!(G<200),ketA=ketH&&acid&&!low&&!diab,DKA=ketH&&acid&&!low&&diab,maybe=ketH&&!low&&diab&&!acid&&!has("ph")&&!has("hco"),osm=has("na","glu")?2*v("na")+G/18:NaN,HHS=G>=540&&!DKA&&(isFinite(osm)?osm>=(kid?320:300):on("dro"))&&!(K>=3);
+ if(G>0&&G<30&&!low===false&&G<=33&&!nb&&!on("dro")&&!on("in")&&!on("tab"))o.odd.push("Glucose of "+f(G)+" mg/dL in a person who feels well: if the report says mmol/L, change the unit. An old tube without fluoride also gives false low values.");
+ if(A>20)o.odd.push("HbA1c of "+f(A)+" is not possible in %. It looks like mmol/mol: divide by 10.93 and add 2.15.");
+ if(has("a1c")&&A>=3&&A<=20){const eg=28.7*A-46.7;o.work.push(["Average glucose from HbA1c",f(Math.round(eg))+" mg/dL","The mean of about 3 months, if red cells live as long as usual."]);
+  if(has("glu")&&!low&&(G>eg+100&&A<6.5||A<4&&G>126))o.odd.push("HbA1c is much lower than the glucose suggests. Red cells that live short (haemolysis, G6PD, HbE, bleeding, transfusion) give a false low HbA1c. Or the high sugar is new. Use glucose, a sensor or fructosamine.");
+  if(has("glu")&&w==="fast"&&A>=7.5&&G<100)o.odd.push("HbA1c is higher than the fasting glucose suggests. Lack of iron or B12 raises it, and so do high values after meals.");}
+ if(on("hb")&&has("a1c"))o.odd.push("With anaemia or a changed haemoglobin HbA1c cannot be trusted. Diagnose with glucose.");
+ if(isFinite(osm)&&G>=250)o.work.push(["Effective osmolality",f(Math.round(osm))+" mOsm/kg",osm>=320?"320 or more: severe loss of water.":osm>=300?"300 or more fits the start of a hyperosmolar state in adults.":"Not in the hyperosmolar range."]);
+ if(has("na")&&G>=200)o.work.push(["Sodium corrected for glucose",f(Math.round(v("na")+1.6*(G-100)/100))+" mmol/L","The sodium it would be with normal sugar. Over 145: much water is missing."]);
+ if(isFinite(ag))o.work.push(["Anion gap",f(Math.round(ag))+" mmol/L",ag>16?"High: ketones, lactate, kidney failure or a poison.":ag<4?"Very low: check the values.":"Not high."]);
+
+ if(low){X("Glucose "+f(G)+" mg/dL: treat before any other thought.",nb?"Feed, or 2 mL/kg of 10 % glucose by vein if ill or fitting, then a drip. Repeat after 30 minutes.":on("dro")?(kid?"2 mL/kg of 10 % glucose by vein":"150 to 200 mL of 10 % glucose by vein")+", or glucagon into muscle. Give thiamine as well if alcohol or hunger is possible. Repeat after 10 to 15 minutes.":"15 to 20 g of sugar by mouth if awake, less in a child. Repeat after 15 minutes, then a meal."+(on("dm")||has("cp")?"":" If it can be done without delay, take blood for insulin, C-peptide and ketones first."));
+  if(on("tab")||h.sel("su")==="pos")X("Low sugar from a tablet comes back.","Keep in hospital at least 24 hours with a glucose drip and hourly tests. Octreotide if it falls again.")}
+ if(maybe)X("Many ketones: ketoacidosis until the gas is back.",(has("glu")?"":"Glucose now. ")+"pH or bicarbonate, and potassium, within the hour. Start saline. Insulin only when acid is proven and potassium is known."+(on("sg2")?" Stop the SGLT2 inhibitor today.":""));
+ else if(DKA)X((G<200?"Ketoacidosis with nearly normal sugar.":"Diabetic ketoacidosis."),(kid?"Fluids slowly by the child chapter, then insulin 0.05 to 0.1 unit/kg each hour after the first hour. Watch for a swollen brain.":"Saline first. Potassium must be known before insulin: under 3.5 give potassium and wait. Then insulin 0.1 unit/kg each hour.")+(G<250?" Glucose drip from the start together with insulin.":" Add glucose when it falls under 250 mg/dL.")+(on("sg2")?" Stop the SGLT2 inhibitor for good unless a specialist decides otherwise.":""));
+ else if(ketA)X("Many ketones and acid, but sugar under 200 and no known diabetes.","No insulin yet. "+(on("alc")?"Thiamine first, then glucose and saline by vein.":"Glucose and saline by vein, or feed if awake.")+" Lactate, creatinine and drug list. Ketones should fall within hours. If they do not, or an SGLT2 inhibitor turns up, treat as diabetic ketoacidosis.");
+ else if(HHS)X("Hyperosmolar state: sugar "+f(G)+" mg/dL.","Water and salt first: saline, slowly enough that osmolality falls 3 to 8 per hour. Insulin 0.05 unit/kg each hour only when fluids no longer lower the sugar"+(K>1||uk==="two"?", or now because ketones are present":"")+". Heparin against clots unless it bleeds. Look for infection and heart attack.");
+ else if(G>=300&&(on("sick")||on("dro")||kid))X("Sugar "+f(G)+" mg/dL in an ill person.","Ketones and a gas or bicarbonate within the hour.");
+ if((DKA||HHS||maybe)&&v("k")<3.5&&has("k"))X("Potassium "+f(v("k"))+" before insulin.","Do not start insulin yet. Insulin pushes potassium into cells and can stop the heart. Potassium by drip with ECG first.");
+ if(has("k")&&v("k")>=6)X("Potassium "+f(v("k"))+".","ECG now. Calcium by vein if it is changed. Insulin and fluids bring it down.");
+ if(kid&&!low&&G>=200&&(on("thirst")||ketS)&&!DKA&&!maybe)X("Child with new diabetes.","Ketones now, and insulin today. A child must not wait for a second test or an HbA1c.");
+ if(p&&K>=1.5&&!DKA)X("Ketones in pregnancy.","Gas and glucose now. Ketoacidosis comes at lower sugar in pregnancy and can kill the baby.");
+
+ if(low){
+  const cp=has("cp")&&v("cp")>=.6,c0=has("cp")&&v("cp")<.6,ih=v("ins")>=3,i0=has("ins")&&v("ins")<3,kl=has("ket")&&K<=2.7;
+  if(nb)D(130,"Newborn at risk","Mother with diabetes, small or large baby, cold, late feed, infection.","feeds, repeat. Over 48 hours: insulin, cortisol, ketones","neonatal-hypoglycaemia");
+  if(h.sel("su")==="pos")D(150,"Sugar tablet (sulfonylurea)","It forces the pancreas to give insulin, for a day or longer.","who took what? Also a mix-up at the pharmacy or a false street drug","hypoglycaemic-agent-overdose");
+  else if(on("tab"))D(cp?144:c0?60:138,"Sugar tablet (sulfonylurea)","It forces the pancreas to give insulin. Old age and weak kidneys make it worse.","creatinine, food, dose","hypoglycaemic-agent-overdose");
+  if(on("in")||c0&&ih)D(c0&&ih?146:cp?70:134,"Injected insulin",c0&&ih?"Insulin is there, but C-peptide is not: it did not come from the pancreas.":"Too much insulin, a missed meal, exercise or weak kidneys.","dose, site, kidney function. Think of harm by self or others","hypoglycaemia-adult");
+  if(cp&&(ih||!has("ins"))&&h.sel("su")!=="pos")D(h.sel("su")==="neg"?140:on("tab")?96:118,"Insulinoma","A small tumour gives insulin without asking."+(kl?" Few ketones fit.":""),"supervised fast with insulin, C-peptide, proinsulin and tablet test, then a scan","insulinoma");
+  if(on("liv")||on("sick")||c0&&i0)D(on("liv")?132:92,"Liver failure, sepsis or kidney failure","The store is empty and no new sugar is made.","INR, creatinine, cultures, malaria test","hypoglycaemia-adult");
+  if(on("alc"))D(130,"Alcohol without food","Alcohol stops the liver from making sugar.","thiamine first or with it","alcoholic-ketoacidosis");
+  if(!nb)D(on("dm")?40:76,"Lack of cortisol","Low sugar with low blood pressure, low sodium, dark skin.","morning cortisol, or give hydrocortisone if in shock","adrenal-insufficiency");
+  if(kid&&!nb)D(K>=1.5?120:88,K>=1.5?"Hunger ketosis of small children":"Child whose body cannot make ketones or has too much insulin",K>=1.5?"Slim child, a night without food.":"Sugar is low and no ketones come.","sample at the low point: insulin, ketones, cortisol, growth hormone, lactate","hypoglycaemia-adult");
+  if(p)D(110,"Acute fatty liver or severe vomiting","In late pregnancy low sugar can be a failing liver.","liver tests, INR, platelets","acute-fatty-liver-pregnancy");
+ }else{
+  if(DKA||maybe){
+   if(on("sg2"))D(148,"Ketoacidosis from an SGLT2 inhibitor","It loses sugar in the urine, insulin is low, and fat is burnt. Glucose can look harmless.","stop the drug. Glucose drip with insulin",dka);
+   D(G<200&&!on("dm")&&!on("sg2")?84:138,on("dm")?"Diabetic ketoacidosis":"Diabetic ketoacidosis, first sign of diabetes","Without insulin the body burns fat to acid.","find the trigger: missed insulin, infection, heart attack, pregnancy",dka);
+   }
+  if(ketA||ketH&&!diab){
+   if(on("alc"))D(144,"Alcoholic ketoacidosis","Days of drinking, then vomiting without food.","glucose low or normal, thiamine, lactate","alcoholic-ketoacidosis");
+   D(p?138:128,"Hunger ketosis","Vomiting or long fasting. Small children, pregnant women and nursing mothers get it within a day.","food or glucose by vein, ketones again after 4 hours",dka);
+   if(ketA)D(90,"Ketoacidosis from a tablet nobody mentioned","SGLT2 inhibitors give it at nearly normal sugar.","ask to see all tablets",dka);
+   if(ketA&&kid)D(96,"A disorder of metabolism, or aspirin poisoning","Acid blood in a small child with ketones.","lactate, ammonia, salicylate",dka);
+  }
+  if(HHS)D(146,"Hyperosmolar hyperglycaemic state","A little insulin stops ketones, but water is lost for days.","trigger: infection, stroke, heart attack, steroid","hyperosmolar-hyperglycaemic-state");
+  const dg=[w==="fast"&&G>=126,w==="two"&&G>=200,A>=6.5&&!on("hb"),(w==="any"||!w)&&G>=200].filter(Boolean).length,pre=!dg&&(w==="fast"&&G>=100||w==="two"&&G>=140||A>=5.7),sure=dg>=2||(G>=200&&(on("thirst")||DKA||HHS))||on("dm")||G>=200&&A>=6.5;
+  if(p&&!on("dm")&&w&&(w==="fast"&&G>=92&&G<126||w==="two"&&G>=153&&G<200))D(134,"Gestational diabetes","The placenta blocks insulin.","diet, glucose diary, test again 6 to 12 weeks after birth","dm-pregnancy");
+  if(dg||on("dm")&&G>=126||DKA||HHS){
+   const t1=(kid?40:0)+(on("slim")?30:0)+(DKA&&!on("sg2")?22:0)+(has("cp")&&G>=144&&v("cp")<.6?50:has("cp")&&v("cp")>1.8?-30:0);
+   D(70+t1,"Type 1 diabetes","The immune system destroyed the insulin cells.","GAD antibodies, C-peptide with a glucose over 144 mg/dL. Do not wait with insulin",kid?"dm-child":"type-1-diabetes-adult");
+   D(kid?80:112-(on("slim")?22:0),"Type 2 diabetes","Insulin works badly and slowly runs out. In South Asians it starts young and at normal weight.","eyes, feet, kidneys, blood pressure, fats"+(on("tb")?". Xpert: tuberculosis is more common":""),dmc);
+   if(on("ster"))D(118,"Diabetes from a drug","Steroids raise sugar mostly in the afternoon.","glucose after lunch, not fasting",dmc);
+   if(on("sick")&&!on("dm")&&!(A>=6.5)&&!DKA&&!HHS)D(114,"Stress sugar in severe illness","It goes away in part of the people.","HbA1c now, glucose again after 6 weeks",dmc);
+   if(y>50&&on("thirst")&&on("slim"))D(86,"Diabetes from the pancreas","Cancer or chronic pancreatitis.","new diabetes with weight loss over 50 years: scan of the pancreas","pancreatic-cancer");
+   if(y>=.5&&y<30&&!DKA)D(58,"One gene diabetes (MODY)","Diabetes before 25 years in three generations.","C-peptide present, antibodies negative","monogenic-diabetes-mody");
+  }else if(pre&&!p)D(116,"Prediabetes","Sugar is above normal but below diabetes.","walking, weight, food. Test once a year","prediabetes");
+  if(ketS&&!ketH&&!DKA)D(60,"Hunger, or the start of trouble","Few ketones come with fasting, fever and vomiting.","repeat after 2 hours if diabetic",dka);
+  if(dg&&!sure&&!p)N("Confirm on another day with fasting glucose or HbA1c. One value without symptoms is not enough.");
+  if(p&&dg&&!on("dm"))N("Diabetes range in pregnancy: insulin or metformin is planned now, not after a second test in some weeks.");
+  if(on("dm")&&has("a1c")&&!DKA&&!HHS&&!on("hb")&&!o.odd.some(x=>/much lower/.test(x)))N(A<7?"HbA1c under 7 %: goal reached for most adults. In old or frail people check that the sugar is never low.":A<9?"HbA1c "+f(A)+" %: above the usual goal of 7 %. Ask about tablets missed, food and cost, then add a drug.":"HbA1c "+f(A)+" %: insulin may be needed for a time, above all with weight loss or thirst.");
+  if((G>=300||on("sg2")&&on("sick"))&&!has("ket")&&!uk)N("Blood or urine ketones now.");
+  if((DKA||maybe)&&!has("k"))N("Potassium before insulin.");
+  if((DKA||HHS)&&!kid)N("ECG, troponin if older, cultures, chest X-ray, pregnancy test.");
+ }
+ if(low&&on("dm")&&ketH&&acid)X("Ketoacidosis with low sugar in diabetes.","Raise the sugar first. Then insulin together with a glucose drip, never insulin alone.");
+ if(low&&!on("dm")&&!has("cp")&&!nb)N("At the next low value, before sugar is given: insulin, C-peptide, ketones, cortisol, tablet test.");
+ C.sort((a,b)=>b[0]-a[0]);const top=C[0]?C[0][0]:0;o.dx=C.filter(x=>x[0]>top-66).slice(0,6).map(x=>x.slice(1));
+ const S=(a,b,c)=>o.sum=[a,b,c],dg=o.danger.length;
+ if(low){const e=has("cp","ins")?(v("cp")>=.6&&v("ins")>=3?"The body itself gives too much insulin: a tablet or an insulinoma.":v("cp")<.6&&v("ins")>=3?"Insulin came from outside.":v("ins")<3?"Insulin is off, as it should be. Liver, cortisol, sepsis or hunger.":"Insulin and C-peptide do not agree: repeat."):"Give sugar, then find the reason.";S("d","Low blood sugar",e)}
+ else if(DKA||maybe)S("d",DKA?(G<200?"Ketoacidosis although the sugar is not high":"Diabetic ketoacidosis"):"Many ketones, acid not yet measured",DKA?"Ketones and acid make the diagnosis, not the height of the sugar.":"Get pH or bicarbonate now.");
+ else if(ketA)S("d","Ketoacidosis without high sugar","Hunger or alcohol is more likely than diabetes. Glucose helps, insulin can harm.");
+ else if(HHS)S("d","Very high sugar with loss of water","The hyperosmolar state. Fluids matter more than insulin.");
+ else if(o.odd.some(x=>/much lower/.test(x)))S(dg?"d":"b","HbA1c and glucose do not agree","Trust the glucose until the red cells are explained.");
+ else if(p&&C[0]&&C[0][1]==="Gestational diabetes")S("b","Diabetes of pregnancy","The limits are lower in pregnancy.");
+ else if(G>=200||w==="fast"&&G>=126||A>=6.5)S(dg?"d":"b",on("dm")?"Sugar above the goal":p?"Diabetes range in pregnancy":G>=200&&(on("thirst")||A>=6.5)||w==="fast"&&G>=126&&A>=6.5?"Diabetes":"In the diabetes range",on("dm")?"No sign of ketoacidosis in the values entered.":p?"More than gestational diabetes. Treat now.":G>=200&&(on("thirst")||A>=6.5)||w==="fast"&&G>=126&&A>=6.5?"No second test is needed.":"A second test on another day confirms it.");
+ else if(ketS)S(dg?"d":"w","Ketones in the blood","Hunger is most common. In diabetes repeat after 2 hours.");
+ else if(A>=5.7||w==="fast"&&G>=100||w==="two"&&G>=140)S(dg?"d":"w",on("dm")?"Diabetes in good control":"Between normal and diabetes",on("dm")?"Go on as now.":"The best time to prevent it.");
+ else if(acid)S("b","Acid without many ketones","Think of lactate, kidney failure, diarrhoea or a poison.");
+ else S(dg?"d":"n","Sugar not raised in the values entered",w?"":"Say when the sample was taken: fasting, after glucose, or any time.");
+ return o},
+how:[["Low? Treat, then think","Take the blood for insulin and C-peptide only if it costs no time."],["Ill? Ask for ketones and acid","Ketones 3 or more with pH under 7.3 or bicarbonate under 18 is ketoacidosis at any sugar."],["Very high sugar without ketones?","Calculate osmolality: 2 × sodium + glucose ÷ 18."],["Well? Compare with the limits","Fasting 126, after glucose 200, HbA1c 6.5 %. Two results, or one with thirst and weight loss."],["Do HbA1c and glucose agree?","If not, look at the red cells."],["Which type?","Slim, young, fast, ketones: insulin first, and names later."]],
+limit:"Limits for diagnosis are for adults who are not pregnant, unless pregnancy is chosen. Finger-stick meters are not exact enough to diagnose, or to judge low values in newborns.",
+rel:["lab-glucose","lab-a1c","lab-ketone","lab-insulin","lab-k","lab-na","lab-osm","lab-urine"],
+ch:[["dm-adult","Diabetes in adults"],["dka-adult","Ketoacidosis, adults"],["dka-child","Ketoacidosis, children"],["hyperosmolar-hyperglycaemic-state","Hyperosmolar state"],["hypoglycaemia-adult","Low blood sugar"],["insulinoma","Insulinoma"]],
+cs:[
+ {age:[52,"y"],s:"f",val:{glu:238,a1c:10.6,ket:7,ph:7.03,hco:5,cp:1.7,dm:true,sg2:true,sick:true},story:"Three days ago she began empagliflozin and a diet without carbohydrates. Then came influenza with vomiting. The anion gap is 29.",dx:"Ketoacidosis from an SGLT2 inhibitor",how:"She needed intensive care, fluids, and only about 13 units of insulin. The drug was stopped for good.",lesson:"Sugar of 238 looks harmless and pH of 7.03 does not. Drug, hunger and infection together are the trap. Stop the drug on sick days.",ask:"Her sugar is only 238 mg/dL. Why does she need glucose and insulin together?",o:["Insulin stops the ketones, glucose prevents a low sugar","Glucose lowers the ketones without insulin","To raise the sugar to 400 first","She does not need insulin at this sugar"],w:"Ketones fall only with insulin. At this sugar insulin alone would soon make it too low.",src:["Meyer MS, Ramesh S, Rammouni Y, et al. Early-onset euglycemic diabetic ketoacidosis following empagliflozin initiation triggered by acute influenza and a ketogenic diet. Cureus 2026","https://doi.org/10.7759/cureus.114227"],expect:{first:"Ketoacidosis from an SGLT2",danger:"etoacidosis"}},
+ {age:[13,"y"],s:"m",val:{glu:1080,a1c:13.8,ket:.7,uk:"neg",ph:7.29,hco:23.1,na:132,cl:94,k:4.8,thirst:true,slim:true},story:"A slim boy with thirst, much urine and weight loss for 3 weeks. Measured osmolality is 331.",dx:"Hyperosmolar state as the first sign of type 1 diabetes",how:"Fluids came first. Insulin at a low dose followed after 4 hours, when fluids alone no longer lowered the sugar. GAD antibodies were strongly positive. After 3 months HbA1c was 7.0 %.",lesson:"Slightly low pH with normal bicarbonate and few ketones is not ketoacidosis. The danger was the lost water and a fall that is too fast.",ask:"Why was insulin delayed?",o:["A fast fall of sugar and osmolality can harm the brain","Insulin does not work in children","The sugar would fall to normal by itself","Potassium was too high"],w:"With few ketones there is no hurry for insulin. Fluids already lower the sugar. Potassium was 4.8.",src:["Alamer AT, AlKadhem SM, Kattih O, et al. Hyperosmolar hyperglycemic state as the initial presentation of type 1 diabetes mellitus in an adolescent: a case report. Cureus 2026","https://doi.org/10.7759/cureus.116797"],expect:{first:"Hyperosmolar",danger:"Hyperosmolar state",work:"324"}},
+ {age:[61,"y"],s:"m",val:{glu:33,a1c:5.2,cp:4.1,ins:7.5,ket:.1,su:"neg",dro:true},story:"For a year he has had attacks of low sugar, with weakness and blurred sight, and now a fall. When the glucose drip stops, the sugar falls again within hours. The blood for hormones was taken in the next low spell under observation; 33 mg/dL is the value on admission.",dx:"Insulinoma",how:"The scan showed a small lesion in the head of the pancreas. Diazoxide held the sugar until the operation.",lesson:"Insulin of 7.5 would be normal after a meal. At a sugar this low it should be nearly zero.",ask:"What excludes injected insulin?",o:["C-peptide of 4.1 ng/mL","Insulin of 7.5 µU/mL","HbA1c of 5.2 %","Ketones of 0.1 mmol/L"],w:"The pancreas makes C-peptide together with insulin, and a syringe holds only insulin. The low ketones show that insulin works, but not where it comes from.",src:["Keirn G, Wu C, Cain S, et al. Recurrent hypoglycemia secondary to pancreatic insulinoma. Kans J Med 2026","https://doi.org/10.17161/kjm.vol19.25440"],expect:{first:"Insulinoma",danger:"treat before",sum:"Low blood sugar"}},
+ {age:[61,"y"],s:"f",val:{glu:31,cp:1.23,ins:22.1,ket:.1,su:"pos",dro:true},story:"She has no diabetes and takes no tablets for it. She was found hardly awake at home, 1 to 2 days after she had sniffed heroin and cocaine at a party. It happened twice before after heroin.",dx:"Hidden sugar tablet in street heroin",how:"The test for sulfonylurea was positive. In a second person ten years later the same happened, and octreotide helped to hold the sugar.",lesson:"Without the tablet test this looks exactly like insulinoma, and she could have lost part of her pancreas for nothing.",ask:"Insulin and C-peptide are both high. Which test must come before a scan?",o:["Test for sulfonylurea in the same sample","HbA1c","GAD antibodies","A glucose drink test"],w:"A tablet and a tumour give the same insulin and C-peptide. Only the drug test separates them.",src:["Weisbrot B, Kim KY, Zacharia C, et al. Two cases (a decade apart) of severe sulfonylurea-positive hypoglycemia associated with inhaled heroin use. JCEM Case Rep 2026","https://doi.org/10.1210/jcemcr/luag023"],expect:{first:"Sugar tablet",danger:"comes back"}}
+],
+src:[["The normal ranges, limits and their sources are on the glucose, HbA1c, ketone and insulin test pages linked above",""],
+["The steps for ketoacidosis, hyperosmolar state and low sugar follow the chapters of this guide",""],
+["The order of the causes follows general medical teaching",""]]}),
+({id:"read-heart",t:"Heart markers: read the whole report",see:"Heart attack, strain, inflammation, or not the heart at all?",
+also:["troponin interpreter","0/1 hour algorithm","NT-proBNP age limits","BNP interpreter","chest pain blood tests","myocardial injury","type 2 heart attack","troponin T high in muscle disease"],
+age:[58,"y"],
+f:[
+ {k:"t1",g:"Troponin",n:"Troponin T, first sample",u:"ng/L",alt:[["ng/mL",0.001]],q:["lab-trop","Troponin T, high sensitivity (Roche)"]},
+ {k:"t2",g:"Troponin",n:"Troponin T, second sample",u:"ng/L",alt:[["ng/mL",0.001]],q:["lab-trop","Troponin T, high sensitivity (Roche)"]},
+ {k:"i1",g:"Troponin",n:"Troponin I, first sample",u:"ng/L",alt:[["ng/mL",0.001]],q:["lab-trop","Troponin I, high sensitivity (Abbott)"]},
+ {k:"i2",g:"Troponin",n:"Troponin I, second sample",u:"ng/L",alt:[["ng/mL",0.001]],q:["lab-trop","Troponin I, high sensitivity (Abbott)"]},
+ {k:"nt",g:"Strain and muscle",n:"NT-proBNP",u:"pg/mL",alt:[["pmol/L",0.118]],q:["lab-bnp","NT-proBNP"]},
+ {k:"bnp",g:"Strain and muscle",n:"BNP",u:"pg/mL",q:["lab-bnp","BNP"]},
+ {k:"ck",g:"Strain and muscle",n:"CK",u:"U/L",q:["lab-ck","Creatine kinase (CK)"]},
+ {k:"cr",g:"Strain and muscle",n:"Creatinine",u:"mg/dL",alt:[["µmol/L",88.4]],q:["lab-creat","Creatinine"]},
+ {k:"ecg",g:"ECG",n:"ECG",sel:[["st","ST raised, or an equal sign"],["isch","ST down or T waves deep or changing"],["norm","No sign of poor blood flow"]]},
+ {k:"pain",g:"What you know",n:"Chest pain, pressure, or pain in jaw or arm",yn:1},{k:"early",g:"What you know",n:"Began less than 3 hours before the first sample",yn:1},{k:"br",g:"What you know",n:"Breathless",yn:1},{k:"cong",g:"What you know",n:"Swollen legs, crackles or raised neck veins",yn:1},{k:"clot",g:"What you know",n:"Swollen leg, recent operation, or low oxygen with clear lungs",yn:1},{k:"sep",g:"What you know",n:"Sepsis, shock, very low blood count or very fast pulse",yn:1},{k:"vir",g:"What you know",n:"Fever or a virus in the last 2 weeks",yn:1},{k:"str",g:"What you know",n:"Great fright, grief, or severe allergic reaction just before",yn:1},{k:"mus",g:"What you know",n:"Weak or painful muscles",yn:1},{k:"tear",g:"What you know",n:"Tearing pain to the back, or unequal pulses",yn:1},{k:"af",g:"What you know",n:"Atrial fibrillation",yn:1},{k:"fat",g:"What you know",n:"Very overweight",yn:1}],
+run(h){
+ const o={danger:[],dx:[],work:[],next:[],odd:[]},C=[],v=h.v,f=h.f,has=h.has,on=h.on,y=h.y,p=h.preg,kid=y<18,e=h.sel("ecg");
+ const D=(q,...a)=>{const i=C.findIndex(x=>x[1]===a[0]);if(i<0)C.push([q,...a]);else if(C[i][0]<q)C[i]=[q,...a]},X=(a,b)=>o.danger.push([a,b]),N=x=>{if(!o.next.includes(x))o.next.push(x)};
+ const T=has("t1","t2")||has("t1")||has("t2"),I=has("i1")||has("i2"),mx=(a,b)=>Math.max(has(a)?v(a):-1,has(b)?v(b):-1),tm=mx("t1","t2"),im=mx("i1","i2"),TU=14,IU=h.sex==="f"?16:34,tH=tm>TU,iH=im>IU,H=tH||iH,any=T||I;
+ const dT=has("t1","t2")?Math.abs(v("t2")-v("t1")):NaN,dI=has("i1","i2")?Math.abs(v("i2")-v("i1")):NaN,rel=(a,b)=>v(a)>0?Math.abs(v(b)-v(a))/v(a):1,F=isFinite;
+ const move=F(dT)&&dT>=5&&(rel("t1","t2")>=.2||v("t1")<=14)||F(dI)&&dI>=6&&(rel("i1","i2")>=.2||v("i1")<=IU),flat=(F(dT)||F(dI))&&!move,big=tm>=52||im>=64,sisch=on("pain")||e==="isch",split=tH&&I&&!iH;
+ const out=any&&!H&&!on("early")&&e==="norm"&&((has("t1")&&v("t1")<5||has("i1")&&v("i1")<4)||F(dT)&&Math.max(v("t1"),v("t2"))<12&&dT<3||F(dI)&&Math.max(v("i1"),v("i2"))<5&&dI<2);
+ const ck=v("ck")>=1000,weak=v("cr")>=1.5;
+ if(tm>0&&tm<1&&tH===false&&T)o.odd.push("Troponin T of "+f(tm)+" ng/L is unusually low. If the report says ng/mL, change the unit: 0.05 ng/mL is 50 ng/L.");
+ if(im>0&&im<1&&I)o.odd.push("Troponin I of "+f(im)+" ng/L is unusually low. If the report says ng/mL, change the unit.");
+ if(split)o.odd.push("Troponin T is high and troponin I is normal. "+(ck||on("mus")?"Healing skeletal muscle makes troponin T: this fits a muscle disease.":"Think of skeletal muscle disease, weak kidneys, or an antibody that disturbs the test. Ask the laboratory."));
+ if(iH&&T&&!tH)o.odd.push("Troponin I is high and troponin T is normal: early attack, or an antibody that disturbs the test. Repeat, and use the other method.");
+ if(F(dT))o.work.push(["Change of troponin T",(v("t2")>=v("t1")?"+":"−")+f(+dT.toFixed(1))+" ng/L",dT>=5?(rel("t1","t2")<.2&&v("t1")>14?"5 or more, but under 20 % of the first value: small for a level this high.":"5 or more within an hour: fresh injury."):"Less than 5: no fresh injury shown."]);
+ if(F(dI))o.work.push(["Change of troponin I",(v("i2")>=v("i1")?"+":"−")+f(+dI.toFixed(1))+" ng/L",dI>=6?(rel("i1","i2")<.2&&v("i1")>IU?"6 or more, but under 20 % of the first value: small for a level this high.":"6 or more within an hour: fresh injury."):"Less than 6: no fresh injury shown."]);
+ const rin=y<50?450:y<=75?900:1800,nt=v("nt"),ntH=has("nt")&&nt>=rin||v("bnp")>=400,nt0=has("nt")&&nt<300||!has("nt")&&has("bnp")&&v("bnp")<100;
+ if(has("nt")&&!kid)o.work.push(["NT-proBNP against age",f(nt)+" / "+rin,nt<300?"Under 300: acute heart failure is unlikely at any age.":nt>=rin?"At or over the limit for this age: acute heart failure is likely in a breathless person.":"Grey zone between 300 and "+rin+"."]);
+
+ if(e==="st")X("ST raised: treat as a blocked artery now.","Do not wait for troponin. Aspirin 300 mg, open the artery: angiography within 2 hours, or clot-dissolving drug within 10 minutes of the decision if that is not possible. First exclude tearing pain. Then transfer.");
+ else if(big&&(sisch||move)&&!split&&!on("sep"))X("Heart muscle is being injured, and it fits a heart attack.","ECG every 15 to 30 minutes while there is pain. Aspirin and the heart attack chapter now. Angiography within 24 hours, or at once with shock, bad rhythm or pain that does not stop.");
+ else if(H&&move&&sisch&&!split)X("Troponin is changing in a patient with signs of poor blood flow.","Treat as a heart attack until another cause is proven. ECG again now.");
+ if(on("tear"))X("Tearing pain: torn aorta until excluded.","CT with contrast now. No clot-dissolving drug and no heparin before it. Pulse and pressure down.");
+ if(on("clot")&&(H||on("br")||ntH))X("Clot in the lung until excluded.",H&&ntH?"Troponin and BNP both high mean that the right heart is strained: high risk. Heparin now, CT, and be ready for clot-dissolving treatment if pressure falls.":"Risk score, D-dimer or CT, and heparin first if the risk is high.");
+ if(H&&(on("vir")||y<40)&&!on("sep")&&e!=="st")X("High troponin in a young person or after a virus.","Myocarditis can stop the heart without warning. Monitor in hospital, echocardiogram, no sport for 3 to 6 months.");
+ if(on("sep")&&H)X("Heart injury in shock or severe illness.","Treat the cause first: antibiotics, blood, oxygen, rhythm. Aspirin and heparin only if the ECG or pain points to an artery.");
+ if(p>=2&&(ntH||H)||p&&H)X("Heart markers high in pregnancy.","Echocardiogram today: weak heart of pregnancy, torn artery, narrow valve, pre-eclampsia or lung clot.");
+ if(v("ck")>=5000)X("CK "+f(v("ck"))+": muscle breakdown.","Potassium, creatinine and calcium now, fluids, urine volume.");
+
+ if(e==="st"&&!on("str"))D(150,"Heart attack with a closed artery","A clot fills the vessel.","angiography","acs-adult");
+ if(e==="st"&&on("str")){D(140,"Heart attack with a closed artery","It must be excluded first, also after a fright.","angiography","acs-adult");D(136,"Takotsubo (stress heart)","Stress hormones stun the tip of the heart. Mostly women after the menopause.","open arteries and a balloon shape on echo. It heals in weeks","takotsubo-cardiomyopathy")}
+ if(H&&e!=="st"){
+  if(!split)D((sisch?118:62)+(move?20:flat?-24:0)+(big?10:0)+(on("sep")?-24:0)+(y<35?-30:0),"Heart attack without raised ST","A clot narrows the vessel.","rise or fall over 1 to 3 hours, ECG again","acs-adult");
+  if(on("sep"))D(128,"Heart starved or stunned by severe illness","Low pressure, fast pulse, infection or little blood.","echocardiogram. The heart often recovers within a week","troponin-interpretation");
+  if(on("vir")||y<45)D((on("vir")?112:74)+(y<45?12:0),"Myocarditis","A virus or the immune system attacks the muscle.","echocardiogram, MRI of the heart. Dengue, scrub typhus and diphtheria do it too","myocarditis");
+  if(on("str"))D(126,"Takotsubo (stress heart)","Stress hormones stun the tip of the heart.","open arteries and a balloon shape on echo","takotsubo-cardiomyopathy");
+  if(on("clot"))D(130,"Clot in the lung","The right heart pumps against a block.","CT of the lung vessels, echo","vte-adult");
+  if(ntH&&(on("cong")||on("br")))D(114,"Heart failure","Stretched muscle leaks troponin.","echocardiogram","hf-adult");
+  if(weak||flat)D((weak?92:70)+(flat?24:0),"Lasting injury from weak kidneys or an old heart disease","High, but the same in each sample.","older values, creatinine, echo","troponin-interpretation");
+  if(split||ck||on("mus"))D((split?120:60)+(ck?22:0)+(on("mus")?10:0),"Muscle disease that makes troponin T","Growing muscle fibres carry the heart type of troponin T.","troponin I, CK, thyroid test, nerve and muscle study","myositis-adult");
+  if(split)D(72,"An antibody that disturbs the test","It holds troponin in the blood or binds to the kit.","dilute the sample, or use another method","troponin-interpretation");
+ }
+ if(on("tear"))D(138,"Torn aorta","It can tear an artery of the heart as well.","CT with contrast","aortic-aneurysm-dissection");
+ if((ntH||nt>=300)&&!H||ntH&&!C.some(x=>x[1]==="Heart failure")){
+  D(on("br")||on("cong")?126:88,"Heart failure","The wall is stretched.","echocardiogram, chest X-ray","hf-adult");
+  if(on("af"))D(96,"Atrial fibrillation","It raises NT-proBNP by itself.","rate, echo","hf-adult");
+  if(weak)D(90,"Weak kidneys","They clear the peptide slowly.","creatinine, fluid state","ckd-adult");
+  if(on("clot")&&!H)D(124,"Clot in the lung","The right heart is stretched.","CT","vte-adult");
+ }
+ if(ck&&!H)D(110,"Skeletal muscle injury","CK is mostly from arm and leg muscle, not from the heart.","exercise, injection, statin, fit, thyroid. Urine colour","rhabdomyolysis");
+ if(any&&!H&&!out&&(on("pain")||on("early")))D(84,"Too early to exclude a heart attack","Troponin needs up to 3 hours to rise.","second sample after 1 to 3 hours, ECG again","acs-adult");
+ if(any&&!H&&on("pain")&&!out)D(70,"Unstable angina","The vessel is narrow but no muscle has died yet.","ECG during pain, risk score","acs-adult");
+ if(any&&!H&&on("br")&&nt0)D(90,"Breathless from the lungs","Neither injury nor strain of the heart.","saturation, chest X-ray, D-dimer by a score","chest-pain-adult-approach");
+ if(H&&!F(dT)&&!F(dI))N("Second troponin after 1 to 3 hours, with the same method. The change tells fresh from old.");
+ if(!e)N("ECG within 10 minutes. It comes before every blood test.");
+ if(H&&!has("cr"))N("Creatinine.");
+ if(any&&!H&&!out)N("One normal troponin does not end the search if pain began less than 3 hours ago or comes back.");
+ if(out)N("Low risk by these values. Look for lung, gullet, chest wall and aorta before the patient goes home.");
+ if(on("fat")&&(nt0||has("nt")&&nt<rin))N("In very overweight people BNP is falsely low. Do the echocardiogram if the signs fit.");
+ if(ntH&&!H)N("Echocardiogram. BNP shows strain, not its cause.");
+ if(kid)N("In a child the adult limits do not hold. Myocarditis, a wrong heart vessel and Kawasaki disease are the causes to look for.");
+ C.sort((a,b)=>b[0]-a[0]);const top=C[0]?C[0][0]:0;o.dx=C.filter(x=>x[0]>top-62).slice(0,6).map(x=>x.slice(1));
+ const S=(a,b,c)=>o.sum=[a,b,c],dg=o.danger.length;
+ if(e==="st")S("d","ST raised: act on the ECG","The blood tests only confirm later.");
+ else if(split)S(dg?"d":"b","Troponin T high, troponin I normal","The heart may be healthy. Look at the muscles.");
+ else if(H)S(dg?"d":"b",move?"Fresh injury of the heart muscle":flat?"Heart muscle injury that does not change":"Heart muscle injury",sisch?"With pain or ECG changes this is a heart attack until excluded.":flat?"A lasting cause is more likely than a fresh attack.":"The marker says injury and not why.");
+ else if(ntH)S(dg?"d":"b","The heart is under strain","Heart failure is likely if the person is breathless.");
+ else if(out)S(dg?"d":"n","A heart attack is very unlikely","Low values, a calm ECG and enough time since the pain.");
+ else if(ck)S(dg?"d":"w","Muscle injury, not the heart","Troponin decides about the heart.");
+ else if(any)S(dg?"d":"w","No injury shown yet","Repeat if the pain is new or the story worries you.");
+ else if(nt0)S(dg?"d":"n","Heart failure is unlikely","Look at the lungs, blood count and thyroid.");
+ else if(has("nt")||has("bnp"))S(dg?"d":"w","Grey zone","Age, kidneys and rhythm add to it. Echocardiogram if signs fit.");
+ else S(dg?"d":"n","No heart marker entered","Troponin and ECG answer most.");
+ return o},
+how:[["ECG first","Raised ST needs no troponin."],["Is troponin above the limit?","Troponin T 14 ng/L. Troponin I (Abbott) 16 in women and 34 in men."],["Does it change?","A rise or fall within 1 to 3 hours is fresh. The same value again is old."],["Is there pain or an ECG change?","With it: heart attack. Without it: look for shock, lung clot, myocarditis, weak kidneys."],["BNP by age","NT-proBNP under 300 excludes acute heart failure. Limits rise with age: 450, 900, 1,800."],["Story and marker do not fit?","Measure the other troponin and CK."]],
+limit:"The limits are for the Roche T and Abbott I methods. Other machines have other limits: use the ones on the report. Old strip tests are positive only at much higher levels.",
+rel:["lab-trop","lab-bnp","lab-ck","lab-creat","lab-ddimer","lab-k","lab-lipids"],
+ch:[["acs-adult","Heart attack"],["troponin-interpretation","Reading troponin"],["hf-adult","Heart failure"],["myocarditis","Myocarditis"],["takotsubo-cardiomyopathy","Takotsubo"],["vte-adult","Clot in leg or lung"]],
+cs:[
+ {age:[79,"y"],s:"f",val:{t1:521,i1:8,ck:6906,ecg:"norm",mus:true},story:"China. She has been getting more tired. The ECG shows only unclear changes. Because of the troponin T she had an emergency angiography: the arteries are open. Troponin I was normal on two machines; no number was printed, so 8 is entered here as an example.",dx:"Polymyositis",how:"The laboratory excluded a disturbing antibody. Nerve and muscle tests and the MRI showed inflamed muscle, and the heart scan was normal.",lesson:"Troponin T can come from healing muscle. A second test with troponin I costs little and can save an angiography.",ask:"Troponin T is 37 times the limit without chest pain. Which test comes next?",o:["Troponin I and CK","A second angiography","D-dimer","Clot-dissolving drug"],w:"No ECG sign and no pain support a closed artery. CK of 6,906 points to the muscles, and troponin I is made only in the heart.",src:["Zheng S, Xie H. Discordant high-sensitivity cardiac troponin T elevation in polymyositis: a diagnostic pitfall. Front Cardiovasc Med 2026","https://doi.org/10.3389/fcvm.2026.1854699"],expect:{first:"Muscle disease",odd:"Troponin T is high",sum:"troponin I normal"}},
+ {age:[68,"y"],s:"f",val:{t1:12.8,t2:1293,nt:3530,ecg:"st",br:true,str:true},story:"Vietnam. During a drip of moxifloxacin she suddenly becomes restless and breathless, then the pressure falls: a severe allergic reaction. After it the ECG shows raised ST in front and at the side.",dx:"Takotsubo after a severe allergic reaction",how:"The arteries were open, and the tip of the heart did not move. Troponin was 21 on day 15, and she went home on day 22.",lesson:"Nobody can tell this from a heart attack without the angiography. So it is treated as one until the arteries are seen.",ask:"She had a fright and an allergy. May you skip the heart attack pathway?",o:["No: a closed artery must be excluded first","Yes: stress explains it","Yes: women rarely have heart attacks","Only if troponin falls the next day"],w:"Allergy can also close an artery by spasm or a clot. Waiting a day costs heart muscle if the artery is closed.",src:["Tran Ngoc T, Luu HTK, Duong BT, et al. Takotsubo syndrome following moxifloxacin-associated anaphylaxis: a case report. Medicine (Baltimore) 2026","https://doi.org/10.1097/md.0000000000052075"],expect:{danger:"ST raised",first:"Heart attack with a closed"}},
+ {age:[29,"y"],s:"f",val:{i1:704,nt:19075,cr:.72,ecg:"norm",sep:true},story:"Morocco. Two days of loin pain, fever and chills, then shock from a urinary infection. The ECG shows only a fast pulse. The heart pumps 40 %. The report does not name the troponin method; it is entered here as troponin I.",dx:"Heart stunned by sepsis",how:"With antibiotics and support the heart was normal again after about 10 days. The MRI showed no scar. A mild myocarditis could not be fully excluded.",lesson:"Very high markers with a calm ECG in shock mean a stunned heart. The infection is treated, not the arteries.",ask:"What helps her heart most today?",o:["Antibiotics, fluids and support of the pressure","Angiography within 2 hours","Aspirin, clopidogrel and heparin","A steroid for myocarditis"],w:"She is 29, has no chest pain, and the ECG is calm. Blood thinners add risk and no gain.",src:["Ejjebli HE, Hmidouch M, Boulouiz S, et al. Reversible sepsis-induced cardiomyopathy mimicking acute myocarditis: a multimodality imaging case report. Radiol Case Rep 2027","https://doi.org/10.1016/j.radcr.2026.11.056"],expect:{first:"Heart starved",danger:"shock"}}
+],
+src:[["The limits, the 1 hour rules and their sources are on the troponin and BNP test pages linked above",""],
+["NT-proBNP limits by age for acute heart failure (450, 900, 1,800; under 300 excludes) as used in European heart failure guidance",""],
 ["The order of the causes and the treatment steps follow the chapters of this guide and general medical teaching",""]]})
 ]);

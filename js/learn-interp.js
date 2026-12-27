@@ -25,7 +25,7 @@
   }
   const blank = m => ({ age: m.age ? m.age[0] : 35, u: m.age ? m.age[1] : "y", s: "f", p: 0, val: {} });
   function read(m, S) {
-    const h = ctx(m, S), given = m.f.filter(q => !q.yn && !q.sel && h.has(q.k)); if (!given.length) return null;
+    const h = ctx(m, S), given = m.f.filter(q => !q.yn && !q.sel && h.has(q.k)); if (!given.length && !m.f.some(q => q.sel && h.sel(q.k))) return null;
     const o = m.run(h) || {}; ["danger", "dx", "work", "next", "odd"].forEach(k => { o[k] = (o[k] || []).filter(Boolean); });
     o.vals = given.map(q => { const r = h.r(q.k), b = h.band(q.k), st = h.st(q.k); return { q, x: h.v(q.k), r, b, st, tone: b ? b[4] : st === "low" || st === "high" ? "w" : "n" }; }); return o;
   }
@@ -36,11 +36,11 @@
     const s = o.sum || ["n", "Nothing abnormal in these values", ""], ch = c => c ? ` <a href="#/d/${c}">Open the chapter</a>` : "";
     return `<div class="lt-say ${s[0]}"><b class="lt-tag">${s[1]}</b>${s[2] ? `<p>${s[2]}</p>` : ""}</div>
       ${o.danger.length ? `<div class="li-dan"><h3>Act now</h3>${o.danger.map(d => `<p><b>${d[0]}</b> ${d[1]}</p>`).join("")}</div>` : ""}
-      ${o.dx.length ? `<h3>What fits, most likely first</h3><ol class="lr-steps li-dx">${o.dx.map(d => `<li><b>${d[0]}</b><span>${d[1]}</span>${d[2] ? `<span><b>Confirm:</b> ${d[2]}${ch(d[3])}</span>` : ch(d[3]) ? `<span>${ch(d[3])}</span>` : ""}</li>`).join("")}</ol>` : ""}
+      ${o.dx.length ? `<h3>What fits, most likely first</h3><ol class="lr-steps li-dx">${o.dx.map(d => `<li><b>${d[0]}</b><span>${d[1]}</span> ${d[2] ? `<span><b>Confirm:</b> ${d[2]}${ch(d[3])}</span>` : ch(d[3]) ? `<span>${ch(d[3])}</span>` : ""}</li>`).join("")}</ol>` : ""}
       ${o.odd.length ? `<h3>Look again at this</h3>${li(o.odd)}` : ""}
       ${o.next.length ? `<h3>Next steps</h3>${li(o.next)}` : ""}
       ${o.work.length ? `<h3>Calculated from your values</h3><div class="lr-tab lt-stack2"><table><thead><tr><th scope="col">Index</th><th scope="col">Result</th><th scope="col">What it says</th></tr></thead><tbody>${o.work.map(w => `<tr><th scope="row">${w[0]}</th><td data-h="Result"><b>${w[1]}</b></td><td data-h="What it says">${w[2]}</td></tr>`).join("")}</tbody></table></div>` : ""}
-      <details class="li-each"${o.dx.length ? "" : " open"}><summary>Each value on its own</summary>${o.vals.map(v => `<div class="li-v ${v.tone}"><b>${v.q.n} ${num(v.x)} ${v.q.u}${v.b ? ": " + v.b[1] : v.st === "low" ? ": Low" : v.st === "high" ? ": High" : v.st === "ok" ? ": Normal" : ""}</b><small>${v.r ? "Normal " + T.span(v.r) + " " + v.q.u + ", " + v.r.src : "No reliable range found for this person"}</small>${v.b && v.b[2] && v.b[4] !== "n" ? `<p>${v.b[2]}</p>` : ""}${v.q.q && BY[v.q.q[0]] ? `<a href="${link(BY[v.q.q[0]])}">${esc(BY[v.q.q[0]].t)}</a>` : ""}</div>`).join("")}</details>`;
+      ${o.vals.length ? `<details class="li-each"${o.dx.length ? "" : " open"}><summary>Each value on its own</summary>${o.vals.map(v => `<div class="li-v ${v.tone}"><b>${v.q.n} ${num(v.x)} ${v.q.u}${v.b ? ": " + v.b[1] : v.st === "low" ? ": Low" : v.st === "high" ? ": High" : v.st === "ok" ? ": Normal" : ""}</b><small>${v.r ? "Normal " + T.span(v.r) + " " + v.q.u + ", " + v.r.src : "No reliable range found for this person"}</small>${v.b && v.b[2] && v.b[4] !== "n" ? `<p>${v.b[2]}</p>` : ""}${v.q.q && BY[v.q.q[0]] ? `<a href="${link(BY[v.q.q[0]])}">${esc(BY[v.q.q[0]].t)}</a>` : ""}</div>`).join("")}</details>` : ""}`;
   }
 
   function form(m, S) {
