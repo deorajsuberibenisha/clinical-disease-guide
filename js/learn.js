@@ -14,18 +14,90 @@
   const link = l => `#/learn/${l.sec}/${l.id}`;
   const nameOf = s => SEC.find(x => x[0] === s)[1];
 
-  /* ---------- hub ---------- */
+  /* ---------- hub: grouped icon tiles, movable and customisable (27 Dec 2026) ---------- */
+  const SVG = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICON = {
+    trace: '<path d="M2.5 12.5h4l2-6 3.6 12 2.6-9 1.5 3h5.3"/>',
+    heart: '<path d="M12 20S3.5 15 3.5 9.2A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.5 2.2C20.500 15 12 20 12 20z"/><path d="M7.5 12h2.2l1.3-2.4 2 4.4 1.2-2h2.3"/>',
+    probe: '<path d="M10 3h4v5l-2 2-2-2z"/><path d="M8.2 13.2a5.5 5.5 0 0 1 7.6 0M5.6 16a9.3 9.3 0 0 1 12.800 0M3.2 19a13 13 0 0 1 17.600 0"/>',
+    chest: '<path d="M12 3.5v17M12 7C9 6 5 8 5 12M12 11c-3-1-6 .5-6.500 4M12 15c-2.500-.8-4.500 0-5.500 2.500M12 7c3-1 7 1 7 5M12 11c3-1 6 .5 6.500 4M12 15c2.500-.8 4.500 0 5.500 2.500"/>',
+    ring: '<circle cx="12" cy="11" r="8"/><circle cx="12" cy="11" r="3.200"/><path d="M5 21h14"/>',
+    brain: '<path d="M12 5.5C11 3.600 7.500 3.800 7.200 6.400 4.800 6.800 4 9.500 5.300 11.200 3.800 13 4.600 16 7.200 16.400c.3 2.800 3.800 3.600 4.800 1.600 1 2 4.500 1.200 4.800-1.600 2.600-.4 3.400-3.400 1.900-5.200 1.300-1.700.5-4.400-1.900-4.800C16.500 3.800 13 3.600 12 5.500zM12 5.500V18"/>',
+    bubbles: '<circle cx="8.500" cy="14.500" r="5"/><circle cx="16.500" cy="8" r="3.500"/><circle cx="17" cy="17.500" r="2"/>',
+    drop: '<path d="M12 3.500s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10.500 12 3.500 12 3.500z"/><path d="M9 15.500a3 3 0 0 0 3 3"/>',
+    tube: '<path d="M8 3h8M9.500 3v14.500a2.500 2.500 0 0 0 5 0V3M9.500 11h5"/>',
+    scope: '<path d="M9 3.500l4 2-3.500 7-4-2zM8 12.500a6.500 6.500 0 0 0 8 6M5 21h14M17 9a6 6 0 0 1-1 9.500"/>',
+    target: '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".8"/>',
+    steth: '<path d="M6 3.500v6a4.500 4.500 0 0 0 9 0v-6M10.500 14v1.500a4.800 4.800 0 0 0 9.500 0V13"/><circle cx="20" cy="11" r="2"/>',
+    star: '<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.800-5.200-2.800-5.200 2.800 1-5.800-4.300-4.100 5.900-.8z"/>'
+  };
+  const COL = ["#c0392b", "#d35400", "#b7791f", "#2f7d57", "#0f766e", "#1d6fa5", "#3b5bdb", "#6d4bc3", "#a03d7c", "#47566b"];
+  const GRP = [["heart", "Heart"], ["img", "Imaging"], ["lab", "Bloods and lab"], ["prac", "Practice"]];
+  const TILE = { ecg: ["heart", "trace", 0], echo: ["heart", "heart", 8], xray: ["img", "chest", 9], usg: ["img", "probe", 4], ct: ["img", "ring", 5], mri: ["img", "brain", 7], lab: ["lab", "drop", 0, "Bloods and lab"], gas: ["lab", "bubbles", 6], practice: ["prac", "target", 3, "Practise"] };
+  const HKEY = "cdg-learn-home-v1";
+  const loadHome = () => { let h; try { h = JSON.parse(localStorage.getItem(HKEY)); } catch (e) {} h = h && h.g && h.t ? h : { g: {}, t: {} }; const seen = new Set(); GRP.forEach(g => { h.g[g[0]] = (h.g[g[0]] || []).filter(id => TILE[id] && !seen.has(id) && seen.add(id)); }); Object.keys(TILE).forEach(id => { if (!seen.has(id)) h.g[TILE[id][0]].push(id); }); return h; };
+  const saveHome = h => { try { localStorage.setItem(HKEY, JSON.stringify(h)); } catch (e) {} };
+
   function hub(v) {
     document.title = "Interactive learning · Clinical Disease Guide";
     const all = Object.values(BY), done = all.filter(l => P[l.id] && P[l.id].q).length, last = P._last && BY[P._last];
-    v.innerHTML = `<div class="lr lr-hub"><header class="lr-top"><h1>Interactive learning</h1><p>See it live, read it step by step, then treat it.</p></header>
-      <div class="lr-hero" data-hero></div>
-      <div class="lr-herocap"><span>Normal sinus rhythm, running now</span><a class="lr-btn pri" href="#/learn/practice">Practise</a></div>
-      <nav class="lr-doors" aria-label="Sections">${SEC.filter(s => L[s[0]].length).map(s => { const n = L[s[0]].length, d = L[s[0]].filter(l => P[l.id] && P[l.id].q).length; return `<a href="#/learn/${s[0]}"${s[0] === "lab" ? ' class="wide"' : ""}><span class="lr-pic" data-pic="${s[0]}"></span><b>${s[1]}</b><small>${s[2]}</small><em>${n} ${s[0] === "lab" ? "test page" : "lesson"}${n > 1 ? "s" : ""}${d ? `, ${d} done` : ""}</em></a>`; }).join("")}</nav>
+    let H = loadHome(), edit = false, sel = null;
+    v.innerHTML = `<div class="lr lr-hub"><header class="lr-top lr-hhead"><div><h1>Interactive learning</h1><p>See it live, read it step by step, then treat it.</p></div><button type="button" class="lr-btn" data-edit aria-pressed="false">Customise</button></header>
+      <p class="lr-hint" hidden>Drag a tile to move it, also into another group. Tap a tile to change its colour, icon, size or name.</p>
+      <div class="lr-home"></div><div class="lr-panel" hidden></div>
       ${last ? `<a class="lr-cont" href="${link(last)}"><small>Continue</small><b>${esc(last.t)}</b><span>${nameOf(last.sec)}</span></a>` : ""}
+      <div class="lr-hero" data-hero></div><div class="lr-herocap"><span>Normal sinus rhythm, running now</span></div>
       ${done ? `<p class="lr-prog">${done} of ${all.length} lessons finished on this device.</p>` : ""}</div>`;
+    const root = v.querySelector(".lr-hub"), home = v.querySelector(".lr-home"), panel = v.querySelector(".lr-panel"), eb = v.querySelector("[data-edit]");
+    const has = id => id === "practice" || (L[id] && L[id].length);
+    const cfg = id => Object.assign({ c: COL[TILE[id][2]], i: TILE[id][1], name: TILE[id][3] || nameOf(id) }, H.t[id]);
+    const sub = id => { if (id === "practice") return "Cases and questions"; const n = L[id].length, d = L[id].filter(l => P[l.id] && P[l.id].q).length; return `${n} ${id === "lab" ? "page" : "lesson"}${n > 1 ? "s" : ""}${d ? ` · ${d} done` : ""}`; };
+    function tile(id) {
+      const c = cfg(id), photo = c.i === "photo" && id !== "practice", ico = photo ? `<span class="lr-ico photo" data-pic="${id}"></span>` : `<span class="lr-ico">${SVG(ICON[c.i] || ICON[TILE[id][1]])}</span>`;
+      const inner = `${ico}<span class="lr-tt"><b>${esc(c.name)}</b><small>${sub(id)}</small></span>`, cls = `lr-tile${c.big ? " big" : ""}${c.hide ? " off" : ""}${sel === id ? " sel" : ""}`;
+      return edit ? `<button type="button" class="${cls}" data-id="${id}" style="--tc:${c.c}" aria-pressed="${sel === id}">${inner}</button>` : `<a class="${cls}" data-id="${id}" style="--tc:${c.c}" href="#/learn/${id}">${inner}</a>`;
+    }
+    function draw() {
+      home.innerHTML = GRP.map(g => { const ids = H.g[g[0]].filter(id => has(id) && (edit || !cfg(id).hide)); return ids.length || edit ? `<section class="lr-set"><h2>${g[1]}</h2><div class="lr-tiles" data-g="${g[0]}">${ids.map(tile).join("")}</div></section>` : ""; }).join("");
+      home.querySelectorAll("[data-pic]").forEach(el => pic(el, el.dataset.pic));
+      drawPanel();
+    }
+    function drawPanel() {
+      panel.hidden = !edit; if (!edit) return;
+      if (!sel) { panel.innerHTML = '<button type="button" class="lr-btn" data-reset>Reset to the original layout</button>'; return; }
+      const c = cfg(sel), name = esc(c.name);
+      panel.innerHTML = `<label class="lr-f">Name <input type="text" maxlength="24" value="${name}" data-name></label>
+        <div class="lr-f">Colour <div class="lr-sw">${COL.map(x => `<button type="button" data-col="${x}" style="--tc:${x}" aria-label="Colour ${x}" aria-pressed="${x === c.c}"></button>`).join("")}<input type="color" value="${c.c}" data-any aria-label="Any colour"></div></div>
+        <div class="lr-f">Icon <div class="lr-ics">${Object.keys(ICON).map(k => `<button type="button" data-ic="${k}" aria-label="${k}" aria-pressed="${k === c.i}">${SVG(ICON[k])}</button>`).join("")}${sel === "practice" ? "" : `<button type="button" data-ic="photo" aria-pressed="${c.i === "photo"}">Picture</button>`}</div></div>
+        <div class="lr-f lr-act"><button type="button" class="lr-btn" data-mv="-1">Move earlier</button><button type="button" class="lr-btn" data-mv="1">Move later</button><button type="button" class="lr-btn" data-big>${c.big ? "Small tile" : "Large tile"}</button><button type="button" class="lr-btn" data-hide>${c.hide ? "Show" : "Hide"}</button><button type="button" class="lr-btn" data-reset>Reset all</button></div>`;
+    }
+    const set = o => { H.t[sel] = Object.assign({}, H.t[sel], o); saveHome(H); draw(); };
+    const sync = () => { home.querySelectorAll(".lr-tiles").forEach(z => { const shown = [...z.querySelectorAll("[data-id]")].map(x => x.dataset.id), moved = new Set([...home.querySelectorAll("[data-id]")].map(x => x.dataset.id)); H.g[z.dataset.g] = shown.concat(H.g[z.dataset.g].filter(id => !moved.has(id))); }); saveHome(H); };
+    function move(d) {   // one step, crossing into the next group at the ends
+      const k = GRP.map(g => g[0]); let gi = k.findIndex(g => H.g[g].includes(sel)), a = H.g[k[gi]], i = a.indexOf(sel), j = i + d; a.splice(i, 1);
+      if (j >= 0 && j <= a.length) a.splice(j, 0, sel); else if (k[gi + d]) { const b = H.g[k[gi + d]]; b.splice(d < 0 ? b.length : 0, 0, sel); } else a.splice(i, 0, sel);
+      saveHome(H); draw();
+    }
+    eb.onclick = () => { edit = !edit; sel = null; eb.textContent = edit ? "Done" : "Customise"; eb.setAttribute("aria-pressed", edit); root.classList.toggle("editing", edit); v.querySelector(".lr-hint").hidden = !edit; draw(); };
+    panel.onclick = e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+      if (d.col) set({ c: d.col }); else if (d.ic) set({ i: d.ic }); else if (d.mv) move(+d.mv); else if ("big" in d) set({ big: !cfg(sel).big }); else if ("hide" in d) set({ hide: !cfg(sel).hide });
+      else if ("reset" in d) { try { localStorage.removeItem(HKEY); } catch (x) {} H = loadHome(); sel = null; draw(); } };
+    panel.onchange = e => { if (e.target.matches("[data-name]")) set({ name: e.target.value.trim() || undefined }); else if (e.target.matches("[data-any]")) set({ c: e.target.value }); };
+    home.onclick = e => { const t = e.target.closest("button[data-id]"); if (t && e.detail === 0) { sel = t.dataset.id; draw(); } };   // keyboard; pointers are handled below
+    home.onpointerdown = e => {
+      const t = edit && e.button === 0 && e.target.closest("[data-id]"); if (!t) return; e.preventDefault();
+      const x0 = e.clientX, y0 = e.clientY; let moved = false;
+      const mv = ev => {
+        if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return; moved = true; t.classList.add("drag"); ev.preventDefault();
+        const at = document.elementFromPoint(ev.clientX, ev.clientY), over = at && at.closest("[data-id]"), zone = at && at.closest(".lr-tiles");
+        if (over && over !== t && home.contains(over)) { const r = over.getBoundingClientRect(); over.parentNode.insertBefore(t, ev.clientX > r.left + r.width / 2 ? over.nextSibling : over); }
+        else if (zone && !over && zone !== t.parentNode) zone.appendChild(t);
+      };
+      const up = ev => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); if (moved) sync(); if (ev.type === "pointerup") { sel = t.dataset.id; draw(); } else draw(); };
+      addEventListener("pointermove", mv, { passive: false }); addEventListener("pointerup", up); addEventListener("pointercancel", up);
+    };
+    draw();
     keep(CDG_LIVE.live(v.querySelector("[data-hero]"), { spec: { k: "sinus", x: [] }, hr: 72, age: 40, mode: "monitor", v: "V5", sp: 98, bp: "118/74", rr: 14, label: "Live monitor, normal sinus rhythm" }));
-    v.querySelectorAll("[data-pic]").forEach(el => pic(el, el.dataset.pic));
   }
   function pic(el, s) {
     const l = L[s].find(x => x.cover) || L[s].find(x => !x.th) || L[s][0]; if (!l) return;
