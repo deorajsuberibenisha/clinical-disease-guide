@@ -3747,7 +3747,7 @@ OPD_DATA.add("presentations", {
     "text": "Stroke: sudden; face, arm, speech, diplopia, or cannot stand without help"
    },
    {
-    "id": "head-injury",
+    "id": "head",
     "ddx": "head-injury",
     "sites": ["injury"],
     "lit": [
@@ -4152,6 +4152,13 @@ OPD_DATA.add("presentations", {
     "sites": ["injury"],
     "named": true,
     "to": 6
+   },
+   {
+    "text": "The fall: was the head hit? Scalp, GCS, neck. Vomiting, drowsy or amnesia since then: a head injury",
+    "sites": ["faint"],
+    "named": true,
+    "words": ["fall", "falls", "fell", "fallen"],
+    "notBeside": ["injury"]
    },
    {
     "text": "Talk to someone who saw it, by phone if need be: colour, jerking, how long, confused after?",

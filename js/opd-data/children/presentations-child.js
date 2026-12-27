@@ -5488,7 +5488,7 @@ OPD_DATA.add("childPresentations", {
     "ddx": "space-occupying-lesion",
     "text": "Brain tumour: on waking with vomiting, new squint, unsteady, getting worse"
    },
-   {"id": "injury", "ddx": "head-injury", "text": "Head injury: ask in every child, and think of harm"},
+   {"id": "head", "ddx": "head-injury", "text": "Head injury: ask in every child, and think of harm"},
    {"id": "bp", "ddx": "glomerulonephritis", "text": "Hypertension: facial puffiness, dark urine; measure it"},
    {"id": "shunt", "ddx": "hydrocephalus", "text": "Blocked shunt: headache, vomiting or sleepy"},
    {
@@ -13579,6 +13579,11 @@ OPD_DATA.add("childPresentations", {
   ],
   "do": [
    {"text": "Ask someone who saw it, or see a video: before, during, after", "lead": true},
+   {
+    "text": "The fall: was the head hit? Scalp, GCS, neck. Vomiting or drowsy since then: a head injury",
+    "words": ["fall", "falls", "fell", "fallen"],
+    "notBeside": ["injury"]
+   },
    {"text": "RBS now if drowsy, fitting, unsteady or not eating", "lead": true},
    {
     "text": "Pulse, murmur, BP lying and after 3 minutes standing; ECG once after any syncopal episode",
@@ -47780,14 +47785,14 @@ OPD_DATA.add("childPresentations", {
     "noSigns": true,
     "said": [
      {
-      "words": ["headache", "drowsy", "vomiting"],
+      "words": ["closed room", "smoke", "house fire", "charcoal", "others in the house sick"],
       "add": 1
      }
     ],
     "clues": [
      {
       "text": "Headache, vomiting, drowsy after smoke or a closed room",
-      "keywords": ["headache", "vomiting", "drowsy", "closed room", "bukhari", "smoke", "others in the house sick"]
+      "keywords": ["closed room", "bukhari", "smoke", "house fire", "charcoal", "others in the house sick"]
      }
     ],
     "days": [

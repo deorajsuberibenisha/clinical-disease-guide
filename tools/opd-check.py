@@ -255,7 +255,7 @@ def check(root):
             if d.get("act") is not None and not isinstance(d["act"].get("more") or [], list):
                 err(f"{w}: act.more must be a list of urgent lines")
             for act in [x for x in [d.get("act"), *((d.get("act") or {}).get("more") or [])] if x is not None]:
-                if not (act.get("text") and (act.get("words") or act.get("all"))):
+                if not (act.get("text") and (act.get("words") or act.get("all") or act.get("accident"))):
                     err(f"{w}: act needs text, and words or all")
                 if act.get("all") is not None and not (isinstance(act["all"], list) and len(act["all"]) > 1 and all(words(x) for x in act["all"])):
                     err(f"{w}: act.all needs two or more lists of words")
@@ -279,6 +279,8 @@ def check(root):
                     err(f"{w}: act.notIn names complaints")
                 if act.get("ticked", True) is not True:
                     err(f"{w}: act.ticked is true or left out")
+                if act.get("accident", True) not in (True, "any"):
+                    err(f"{w}: act.accident is true, any or left out")
                 if act.get("sameAs") is not None and act["sameAs"] not in D:
                     err(f"{w}: act.sameAs: unknown ddx {act['sameAs']}")
             who(w, d)
@@ -418,6 +420,9 @@ def check(root):
             for k in ("notBefore", "takes", "takesNew", "aloneUnless"):
                 if p.get(k) is not None and not words(p[k]):
                     err(f"{w}: {k} must be words")
+            ac = p.get("accident")
+            if ac is not None and not (set(ac) == {"site", "own", "strong", "falls", "weak", "faint", "after", "sick", "soft", "giddy", "body", "high", "notAfter"} and ac["site"] in [s["id"] for s in p.get("sites") or []] and set(ac["own"]) <= {*data["ddx"], *(data.get("childDdx") or {})} and all(words(x) for k, x in ac.items() if k != "site")):
+                err(f"{w}: accident needs its eleven word lists and a site")
             if p.get("who", "f") != "f":
                 err(f"{w}: who is f or left out")
             b = p.get("bare")
