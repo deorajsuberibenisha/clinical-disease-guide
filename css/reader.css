@@ -214,6 +214,7 @@
 .rd-bar button:hover{border-color:var(--accent);color:var(--head)}
 .rd-bar button.on{background:var(--head);border-color:var(--head);color:var(--panel)}
 .rd-bar button.on i{background:var(--rd-hot,var(--accent));color:#fff}
+:root[data-tint="sepia"] .rd-bar button.on i{color:var(--bg)}
 /* on wide screens with the contents panel open the bar is not needed */
 @media (min-width:1101px){:root[data-rb="1"]:not([data-rl="full"]):not([data-toc="closed"]):not([data-style="focus"]) .rd-bar.on{display:none}}
 }
