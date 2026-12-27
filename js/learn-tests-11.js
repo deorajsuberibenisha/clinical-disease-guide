@@ -3000,6 +3000,7 @@ src:[["The bands and their sources are on the pleural fluid test page linked abo
 ["MSD Manual. Hemothorax: when to operate","https://www.msdmanuals.com/professional/injuries-poisoning/thoracic-trauma/hemothorax"],
 ["ADA in pleural fluid: meta-analysis","https://pmc.ncbi.nlm.nih.gov/articles/PMC8224977/"],
 ["ADA in pleural fluid of children: meta-analysis","https://pmc.ncbi.nlm.nih.gov/articles/PMC9648374/"],
+["Milky pleural fluid in a newborn: low triglycerides do not exclude chyle. BMJ Case Rep 2021","https://pmc.ncbi.nlm.nih.gov/articles/PMC8483043/"],
 ["Cytology of pleural fluid: meta-analysis, 58 of 100 cancers found. Thorax","https://doi.org/10.1136/thoraxjnl-2021-217959"],
 ["British Thoracic Society guideline for pleural disease 2023: pH 7.2 or less drain, 7.2 to 7.4 with LDH over 900 consider","https://brit-thoracic.org.uk/document-library/guidelines/pleural-disease/bts-guideline-for-pleural-disease"],
 ["The order of the causes is this guide's own weighting, made from its chapters and the sources above. It is a help for reading, not a rule from a guideline",""]]}),
@@ -3056,7 +3057,7 @@ run(h){
  if(cy==="pos")D(149,"Cancer of the peritoneum","Tumour cells in the fluid.","CT, CA-125, scope of the stomach","malignant-ascites");
  if(v("amy")>1000||v("amy")>=100&&on("pan"))D(v("amy")>1000?147:112,"Leak from the pancreas","A torn duct or cyst empties into the belly.","CT or MRI of the duct","pancreatic-fluid-collections");
  if(v("tg")>=200)D(144,"Milky ascites","Lymph vessels are blocked or torn.","CT for lymphoma. Also cirrhosis and tuberculosis","chylous-ascites");
- if(R>=50000)D(h.preg?150:dk0?124:60,"Bleeding into the belly",h.preg?"In pregnancy: a burst ectopic pregnancy or a torn womb until excluded.":"A torn liver tumour, an injury, or a vessel hit by the needle.",h.preg?"ultrasound and the obstetric surgeon now, blood group and crossmatch":"scan, haemoglobin again after some hours","");
+ if(R>=50000)D(h.preg?150:dk0?124:60,"Bleeding into the belly",h.preg?"In pregnancy: a burst ectopic pregnancy until excluded. Late in pregnancy a torn blood vessel is possible too.":"A torn liver tumour, an injury, or a vessel hit by the needle.",h.preg?"ultrasound and the obstetric surgeon now, blood group and crossmatch":"scan, haemoglobin again after some hours","");
  const dk=dk0;
  if(hi||dk){
   D((hi?110:70)+(on("liv")?22:0)+(hp?-38:has("prot")?10:0)+(on("neck")?-20:0),"Cirrhosis","A scarred liver blocks the portal flow.","platelets, liver tests, ultrasound, hepatitis B and C","cirrhosis-adult");
@@ -3107,6 +3108,8 @@ src:[["The bands and their sources are on the ascitic fluid test page linked abo
 ["Runyon et al. SAAG in 901 samples. Ann Intern Med 1992","https://doi.org/10.7326/0003-4819-117-3-215"],
 ["SAAG: meta-analysis. Gut Liver","https://doi.org/10.5009/gnl260180"],
 ["ADA in ascites: meta-analysis","https://pmc.ncbi.nlm.nih.gov/articles/PMC10323525/"],
+["Blood in the belly in women: ectopic pregnancy first. Cureus 2025","https://doi.org/10.7759/cureus.97333"],
+["Torn splenic artery in late pregnancy. Clin Case Rep 2026","https://doi.org/10.1002/ccr3.73168"],
 ["White cells in dialysis fluid for the diagnosis of peritonitis. Kidney Res Clin Pract 2023","https://pmc.ncbi.nlm.nih.gov/articles/PMC9902732/"],
 ["The order of the causes is this guide's own weighting, made from its chapters and the sources above. It is a help for reading, not a rule from a guideline",""]]}),
 ({id:"read-hbv",t:"Hepatitis B: read the whole panel",see:"Infected, immune, or open to infection? And does this person need treatment?",
