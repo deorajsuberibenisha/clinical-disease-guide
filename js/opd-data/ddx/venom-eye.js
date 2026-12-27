@@ -73,7 +73,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Wash, cover the eye, and refer for a slit lamp.",
   "sources": ["who-snake2016", "guide"],
   "short": "Venom ophthalmia",
-  "weights": {"snake-bite": 0.1},
+  "weights": {"snake-bite": 0.1, "eye": 0.1},
   "signs": [
    "spat by snake",
    "spat by cobra",

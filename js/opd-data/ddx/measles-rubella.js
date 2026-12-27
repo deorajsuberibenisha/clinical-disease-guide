@@ -51,7 +51,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Mask, separate room, notify the DHO the same day, before the result. Home until 4 days after the rash began (rubella: 7 days). Contacts without two doses: vaccine within 3 days, not in pregnancy. A pregnant woman with it, or in contact: obstetrician today. Breathless, drowsy or cannot drink: refer.",
   "sources": ["stg2024", "guide", "murtagh-ch113"],
   "short": "Measles or rubella",
-  "weights": {"rash-itch": 0.7, "fever": 1.7, "cough": 1.0, "sore-throat": 0.6, "nose": 0.2},
+  "weights": {"rash-itch": 0.7, "fever": 1.7, "cough": 1.0, "sore-throat": 0.6, "nose": 0.2, "eye": 0.1},
   "signs": ["measles", "measels", "rubella", "german measles", "koplik"],
   "look": [
    {"sys": "ent", "text": "White grains inside the cheeks"},

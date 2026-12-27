@@ -3249,6 +3249,191 @@ OPD_DATA.add("findings", {
   "text": "red eye with a small irregular pupil",
   "off": ["not red", "pupils equal and reacting"]
  },
+ "white-reflex": {
+  "line": "eyes",
+  "text": "leukocoria or absent red reflex",
+  "plain": "white pupil or no red reflex",
+  "off": ["cornea clear", "red reflex seen in both eyes"]
+ },
+ "big-cornea": {
+  "line": "eyes",
+  "text": "enlarged hazy cornea with epiphora",
+  "plain": "large hazy cornea with watering",
+  "off": ["cornea clear", "red reflex seen in both eyes"]
+ },
+ "eye-turned": {
+  "line": "eyes",
+  "text": "asymmetric corneal light reflex (Hirschberg)",
+  "plain": "one eye turned when a light shines on both"
+ },
+ "pus-lid": {
+  "line": "eyes",
+  "text": "purulent discharge with a clear cornea",
+  "plain": "pus in the lower lid with a clear cornea",
+  "off": ["not red"]
+ },
+ "papillae": {
+  "line": "eyes",
+  "text": "tarsal papillae with stringy mucus",
+  "plain": "bumps under the upper lid with strings of mucus",
+  "off": ["not red"]
+ },
+ "blood-patch": {
+  "line": "eyes",
+  "text": "flat well-demarcated subconjunctival haemorrhage",
+  "plain": "flat bright red patch with a sharp edge on the white of the eye",
+  "off": ["not red"]
+ },
+ "violet": {
+  "line": "eyes",
+  "text": "deep scleral injection tender through the lid",
+  "plain": "deep red patch tender through the lid",
+  "off": ["not red"]
+ },
+ "white-spot": {
+  "line": "eyes",
+  "text": "corneal infiltrate that stains with fluorescein",
+  "plain": "white spot on the cornea that stains",
+  "off": ["not red", "cornea clear", "red reflex seen in both eyes"]
+ },
+ "pus-level": {
+  "line": "eyes",
+  "text": "hypopyon",
+  "plain": "white level in front of the iris",
+  "off": ["not red", "cornea clear", "pupils equal and reacting", "red reflex seen in both eyes"]
+ },
+ "branching": {
+  "line": "eyes",
+  "text": "dendritic corneal staining",
+  "plain": "branching stain on the cornea",
+  "off": ["cornea clear", "red reflex seen in both eyes"]
+ },
+ "scratch-stain": {
+  "line": "eyes",
+  "text": "epithelial defect on fluorescein",
+  "plain": "green patch on the cornea with fluorescein",
+  "off": ["cornea clear", "red reflex seen in both eyes"]
+ },
+ "fine-dots": {
+  "line": "eyes",
+  "text": "punctate epithelial staining",
+  "plain": "fine green dots on the cornea with fluorescein",
+  "off": ["cornea clear", "red reflex seen in both eyes"]
+ },
+ "speck": {
+  "line": "eyes",
+  "text": "corneal or subtarsal foreign body",
+  "plain": "speck on the cornea or under the upper lid",
+  "off": ["cornea clear", "red reflex seen in both eyes"]
+ },
+ "white-edge": {
+  "line": "eyes",
+  "text": "limbal ischaemia (white limbus)",
+  "plain": "white edge of the cornea after a burn",
+  "off": ["cornea clear", "red reflex seen in both eyes"]
+ },
+ "blood-level": {
+  "line": "eyes",
+  "text": "hyphaema",
+  "plain": "blood level in front of the iris",
+  "off": ["cornea clear", "pupils equal and reacting", "red reflex seen in both eyes"]
+ },
+ "pupil-odd": {
+  "line": "eyes",
+  "text": "peaked pupil or uveal prolapse",
+  "plain": "pupil not round or dark tissue in the wound",
+  "off": ["pupils equal and reacting"]
+ },
+ "hard-eye": {
+  "line": "eyes",
+  "text": "globe hard on digital palpation",
+  "plain": "eye hard to the finger through the closed lid"
+ },
+ "swinging": {
+  "line": "eyes",
+  "text": "relative afferent pupillary defect (RAPD)",
+  "plain": "pupil widens when the torch swings to it",
+  "off": ["pupils equal and reacting"]
+ },
+ "lens-grey": {"line": "eyes", "text": "lens opacity or dull red reflex", "plain": "grey lens or a dark red reflex"},
+ "wing": {
+  "line": "eyes",
+  "text": "fibrovascular wing from the nasal conjunctiva onto the cornea",
+  "plain": "wing of tissue from the nose side onto the cornea",
+  "off": ["cornea clear", "red reflex seen in both eyes"]
+ },
+ "scales": {
+  "line": "eyes",
+  "text": "erythematous lid margins with scales on the lashes",
+  "plain": "red lid margins with scales on the lashes"
+ },
+ "lid-lump": {
+  "line": "eyes",
+  "text": "hordeolum or firm lid nodule",
+  "plain": "tender point at the lash line or a firm lump in the lid",
+  "off": ["no eyelid oedema"]
+ },
+ "white-under": {
+  "line": "eyes",
+  "text": "eyelid oedema and erythema with a white eye and full movements",
+  "plain": "red swollen lid over a white eye that moves fully",
+  "off": ["no eyelid oedema"]
+ },
+ "sac": {
+  "line": "eyes",
+  "text": "swelling over the lacrimal sac or pus from the punctum",
+  "plain": "swelling below the inner corner or pus from the punctum"
+ },
+ "lashes-in": {"line": "eyes", "text": "lashes touching the cornea", "plain": "lashes that touch the cornea"},
+ "lid-cut": {"line": "eyes", "text": "full-thickness lid margin laceration", "plain": "cut through the lid margin"},
+ "zoster-lid": {
+  "line": "eyes",
+  "text": "unilateral V1 vesicles or Hutchinson sign",
+  "plain": "vesicles on one side of the forehead or on the tip of the nose"
+ },
+ "foamy": {
+  "line": "eyes",
+  "text": "conjunctival xerosis with a Bitot spot",
+  "plain": "dry wrinkled white of the eye with a foamy patch"
+ },
+ "sunken-eye": {"line": "eyes", "text": "enophthalmos with limited upgaze", "plain": "sunken eye that does not look up"},
+ "pinhole": {
+  "line": "fundi",
+  "text": "acuity improves through a pinhole",
+  "plain": "sight better through a pinhole",
+  "off": ["visual acuity normal"]
+ },
+ "centre-lost": {
+  "line": "fundi",
+  "text": "central scotoma or metamorphopsia",
+  "plain": "centre of the sight lost or straight lines bent",
+  "off": ["visual acuity normal"]
+ },
+ "colour-lost": {
+  "line": "fundi",
+  "text": "red desaturation",
+  "plain": "red looks pale",
+  "off": ["visual acuity normal"]
+ },
+ "curtain": {
+  "line": "fundi",
+  "text": "peripheral field loss or a grey folded retina",
+  "plain": "side of the sight lost or a grey folded retina",
+  "off": ["fields full"]
+ },
+ "half-lost": {
+  "line": "fundi",
+  "text": "homonymous hemianopia",
+  "plain": "the same half of the sight lost in both eyes",
+  "off": ["fields full"]
+ },
+ "cup": {"line": "fundi", "text": "enlarged cup-to-disc ratio", "plain": "large cup in the disc"},
+ "pale-retina": {
+  "line": "fundi",
+  "text": "pale retina with a cherry-red spot",
+  "plain": "pale retina with a red spot at the centre"
+ },
+ "no-reflex": {"line": "fundi", "text": "absent red reflex", "plain": "red reflex lost"},
  "papilloedema": {
   "line": "fundi",
   "text": "bilateral papilloedema",

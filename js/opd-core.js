@@ -904,7 +904,8 @@
     "snake-bite": ["snake bite"],
     "animal-bite": ["dog bite", "cat bite", "monkey bite", "animal bite", "animal scratch"],
     "heavy-irregular-periods": ["heavy periods", "irregular periods", "missed period", "no periods", "bleeding PV", "spotting between periods", "prolonged periods"],
-    nose: ["common cold", "runny nose", "blocked nose", "sneezing", "epistaxis", "nose bleed", "foreign body in nose", "injury to nose", "sinusitis"]
+    nose: ["common cold", "runny nose", "blocked nose", "sneezing", "epistaxis", "nose bleed", "foreign body in nose", "injury to nose", "sinusitis"],
+    eye: ["red eye", "eye pain", "watering of eyes", "itchy eyes", "eye discharge", "foreign body in eye", "eye injury", "swollen eyelid", "blurred vision", "loss of vision", "stye"]
   };
   // short forms, written out
   const SHORT_FOR = { fvr: "fever", cgh: "cough", st: "sore throat", ha: "headache", sob: "shortness of breath", "s o b": "shortness of breath", doe: "breathlessness on exertion", soboe: "breathlessness on exertion", cp: "chest pain", "ch pain": "chest pain", "c pain": "chest pain",
@@ -1317,8 +1318,8 @@
     const allowed = o => (o.complaints || []).some(id => found.some(f => f.id === id)) || (!!o.words && says(o.words)) || (!!o.pregnant && !!ctx.pregnant);
     // act.needs: when nothing but these complaints is open, one of that complaint's words too (a fit after a headache is meningitis only with a fever or a stiff neck)
     const lacks = n => !!n && found.every(f => n[f.id]) && !found.some(f => says(n[f.id]));
-    // act.fromAge, act.toAge: only in a patient known to be of that age (an infection from sex in a girl of 16)
-    const ofAge = a => (a.fromAge == null && a.toAge == null) || (!!pt && pt.ageY != null && (a.fromAge == null || pt.ageY >= a.fromAge) && (a.toAge == null || pt.ageY <= a.toAge));
+    // act.fromAge, act.toAge: only in a patient known to be of that age (an infection from sex in a girl of 16); act.toAgeM: the same in months (pus from the eyes of a newborn)
+    const ofAge = a => (a.fromAge == null && a.toAge == null && a.toAgeM == null) || (!!pt && pt.ageY != null && (a.toAgeM == null || (pt.ageM != null && pt.ageM <= a.toAgeM)) && (a.fromAge == null || pt.ageY >= a.fromAge) && (a.toAge == null || pt.ageY <= a.toAge));
     // act.notIn: another line of the same cause is for these complaints; act.ticked: a woman ticked as pregnant counts as one said to be
     const told = (a, words) => says(words) || (!!a.ticked && !!ctx.pregnant && (words || []).includes("pregnant"));
     const pressing = a => (!a.only || allowed(a.only)) && !(a.notIn && found.some(f => a.notIn.includes(f.id))) && ofAge(a) && !lacks(a.needs) && !(a.unless && says(a.unless)) && !(a.settled && says(a.settled) && found.every(f => f.days != null && f.days >= 14)) && (told(a, a.words) || (!!a.all && a.all.every(x => told(a, x)) && (!a.sites || a.sites.some(s => sites.includes(s))) && (!a.sex || (!!pt && pt.sex === a.sex))));

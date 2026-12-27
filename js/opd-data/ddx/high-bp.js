@@ -135,7 +135,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "stg2024", "neml2025"],
   "short": "Hypertension",
-  "weights": {"dizziness": 1.6, "nose": 0.1},
+  "weights": {"dizziness": 1.6, "nose": 0.1, "eye": 0.1},
   "signs": [
    "bp 160",
    "bp 161",

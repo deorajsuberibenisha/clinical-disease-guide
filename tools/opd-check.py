@@ -267,7 +267,7 @@ def check(root):
                     err(f"{w}: act.only needs known complaints or words")
                 if act.get("sex") not in (None, "f", "m"):
                     err(f"{w}: act.sex must be f or m")
-                for k in ("fromAge", "toAge"):
+                for k in ("fromAge", "toAge", "toAgeM"):
                     if act.get(k) is not None and not number(act[k]):
                         err(f"{w}: act.{k} is not a number")
                 for k in ("settled", "unless"):

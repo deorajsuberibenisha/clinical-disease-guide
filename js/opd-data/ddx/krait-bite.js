@@ -105,7 +105,14 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Without antivenom here: support the breathing and transfer now to a hospital that has it.",
   "sources": ["snakebite-bt2024", "stg2024", "who-snake2016", "guide"],
   "short": "Krait envenomation",
-  "weights": {"abdominal-pain": 0.5, "diarrhoea-vomiting": 0.6, "breathlessness": 0.2, "dizziness": 0.1, "snake-bite": 2.2},
+  "weights": {
+   "abdominal-pain": 0.5,
+   "diarrhoea-vomiting": 0.6,
+   "breathlessness": 0.2,
+   "dizziness": 0.1,
+   "snake-bite": 2.2,
+   "eye": 0.1
+  },
   "signs": [
    "ptosis",
    "drooping eyelid",
@@ -529,6 +536,56 @@ OPD_DATA.add("ddx", {
       "eyelids feel heavy",
       "heaviness of eyelids",
       "heaviness of the eyelids"
+     ],
+     "notIn": ["eye"]
+    },
+    {
+     "text": "Ptosis after a night on the floor, or with dysphagia or breathing: krait bite until shown otherwise, even without a mark. Refer now, with a bag and a mask",
+     "only": {
+      "complaints": ["eye"]
+     },
+     "all": [
+      [
+       "double vision",
+       "diplopia",
+       "drooping eyelid",
+       "drooping eyelids",
+       "drooping of eyelid",
+       "drooping of eyelids",
+       "drooping of the eyelid",
+       "drooping of upper eyelid",
+       "drooping of right eyelid",
+       "drooping of left eyelid",
+       "drooping lid",
+       "droopy eyelid",
+       "droopy eyelids",
+       "droopy eye",
+       "drooping eye",
+       "drooping of eye",
+       "eyelid drooping",
+       "eyelids drooping",
+       "eyelid droop",
+       "right eyelid drooping",
+       "left eyelid drooping",
+       "ptosis",
+       "ptosis of right eye",
+       "ptosis of left eye",
+       "ptosis right eye",
+       "ptosis left eye",
+       "cannot lift eyelid"
+      ],
+      [
+       "slept on the floor",
+       "slept on floor",
+       "sleeping on floor",
+       "sleeps on the floor",
+       "difficulty swallowing",
+       "cannot swallow",
+       "difficulty breathing",
+       "breathless",
+       "woke with drooping eyelids",
+       "weak neck"
+      ]
      ]
     }
    ]
