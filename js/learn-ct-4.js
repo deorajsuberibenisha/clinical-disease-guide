@@ -40,7 +40,7 @@
     mx: { first: [["Fit: levetiracetam"], ["Blood: pressure, brain surgeon"], ["CT or catheter pictures of the vessels"], ["Cut out, radiation beams, or watch", "Risk of bleeding about 2 to 4 of 100 a year."]] },
     g: { bt: "CT of the vessels at the national referral hospital, treatment in India." },
     trap: [["Bleeding at 25 called \"high blood pressure\"", "Deep and over 50: perhaps. Young: look for a cause."]],
-    q: [{ q: "Brain bleeding at 25 years, pressure normal. What do you look for?", o: ["Knot of vessels or aneurysm", "Cholesterol", "Gout", "Nothing"], w: "It can bleed again." }],
+    q: [{ q: "Brain bleeding at 25 years, pressure normal. What do you look for?", o: ["Knot of vessels or aneurysm", "High cholesterol in blood", "Gout and uric acid", "Nothing: bleeds are chance"], w: "It can bleed again." }],
     ch: [["cerebral-avm", "Vessel knot in the brain"]], src: [CO("brain arteriovenous malformation", "Tumor_AVM.JPG"), M("AHA: brain AVM, 2017", "28642352")] },
 
   { id: "ct-nph", grp: H, t: "Water on the brain with normal pressure", see: "The inner chambers are far too wide, but the grooves at the top are not.", tease: "A 74-year-old walks as if his feet were glued to the floor. He forgets, and he does not reach the toilet in time.", dis: ["ct-chronic-subdural", "ct-early-stroke", "ct-neurocysticercosis"],
@@ -73,7 +73,7 @@
     mx: { first: [["Clean the ear, drops, keep it dry"], ["Hearing test"], ["Surgery is the only cure"]], a: [["Dizzy, crooked face, fever, headache", [["Hospital today"]]]], after: ["Comes back in 1 to 4 of 10: check for years."] },
     g: { bt: "Every ear that smells and does not dry up: ear specialist." },
     trap: [["The tenth bottle of drops", "Look at the upper part of the ear drum."]],
-    q: [{ q: "Smelly ear for years, now the face hangs. What is it?", o: ["Skin growth that reached the nerve", "Stroke", "Wax", "Tooth"], w: "The nerve runs through the ear bone." }],
+    q: [{ q: "Smelly ear for years, now the face hangs. What is it?", o: ["Skin growth that reached the nerve", "A stroke of the brain stem", "Hard wax that presses", "A rotten tooth on that side"], w: "The nerve runs through the ear bone." }],
     ch: [["cholesteatoma", "Cholesteatoma"]], src: [CO("cholesteatoma of the ear canal", "Cholesteatom_CT_Axial_KF.jpg"), M("Review: cholesteatoma, 2015", "25227761")] },
 
   { id: "ct-mucocele", grp: H, t: "Blown-up sinus full of slime", see: "One cheek hollow is grey and swollen like a balloon, and its walls are bent outwards.", tease: "A 45-year-old: one eye has moved upwards and forwards over a year. No pain.", dis: ["ct-skull-base", "ct-orbit-blowout", "ct-cholesteatoma"],
@@ -96,7 +96,7 @@
     dose: [{ d: "Ceftriaxone, infection behind the eye", a: "2 g IV every 12 hours.", c: "100 mg/kg a day IV, at most 4 g a day.", how: "Metronidazole as well if it comes from a tooth. Vancomycin for a wound or resistant staphylococcus.", no: "after a severe reaction to a cephalosporin.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "Give the first dose before the transfer." },
     trap: [["Lid only swollen, eye normal", "Tablets and a look the next day are enough."]],
-    q: [{ q: "Swollen lid, moving the eye hurts, sees double. What is it?", o: ["Infection behind the eye", "Sty", "Allergy", "Pink eye"], w: "Pain on moving means the socket is ill." }],
+    q: [{ q: "Swollen lid, moving the eye hurts, sees double. What is it?", o: ["Infection behind the eye", "A sty of the upper lid", "An allergy to pollen", "Pink eye from a virus"], w: "Pain on moving means the socket is ill." }],
     ch: [["orbital-cellulitis", "Infection around the eye"]], src: [CO("orbital cellulitis from sinusitis", "RtmaxobitinfectteethCT.png"), M("Management of orbital cellulitis, 2011", "23960899")] },
 
   { id: "ct-chalk-brain", grp: H, t: "Chalk in the deep brain", see: "Both deep brain cores shine white like bone, the same on both sides.", tease: "A 39-year-old with fits and cramps of the hands. Years ago the thyroid was removed.", dis: ["ct-basal-ganglia-bleed", "ct-sah", "ct-contusions"],
@@ -119,7 +119,7 @@
     mx: { first: [["Within 4.5 hours: as every stroke"], ["Watch closely for 4 days"], ["Aspirin, after blood is excluded"]], a: [["Gets sleepy", [["Surgeon opens the back of the skull and drains water: many recover well"]]]] },
     g: { bt: "Send such patients to a hospital with a brain surgeon on day 1, not when they are asleep." },
     trap: [["\"Dizziness from the ear\"", "He who cannot stand or sit alone has a brain problem."]],
-    q: [{ q: "Stroke of the cerebellum, day 2, becomes sleepy. What helps?", o: ["Opening the skull at the back", "More aspirin", "Vertigo tablets", "Waiting"], w: "Without it he dies, with it he may walk home." }],
+    q: [{ q: "Stroke of the cerebellum, day 2, becomes sleepy. What helps?", o: ["Opening the skull at the back", "A second dose of aspirin", "Tablets against vertigo", "Waiting for two more days"], w: "Without it he dies, with it he may walk home." }],
     ch: [["stroke-adult", "Stroke"]], src: [CO("cerebellar infarction", "Leftsidedcerebellarstroke.PNG"), M("AHA: infarction with swelling, 2014", "24481970")] },
 
   { id: "ct-brain-no-oxygen", grp: H, t: "Brain after lack of oxygen", see: "Everything has the same grey. The border between bark and white matter is gone, and the grooves are closed.", tease: "A 22-year-old, heart beat back after 25 minutes. On the third day he does not react.", dis: ["ct-chronic-subdural", "ct-old-stroke", "ct-hydrocephalus"],
@@ -130,7 +130,7 @@
     mx: { first: [["Oxygen 94 to 98%, pressure, sugar"], ["No fever for 3 days: 37.5 °C or less"], ["Treat fits"], ["No judgement before 72 hours without sedation", "Several signs together, never the CT alone."]], after: ["Speak with the family every day, honestly."] },
     g: { bt: "Do not stop treatment on the first day. Fever and low sugar make it worse, and you can prevent both." },
     trap: [["Judged on day 1 while sedatives still work", "Wait."]],
-    q: [{ q: "When may you judge the chances after a cardiac arrest?", o: ["After at least 72 hours, with several tests", "At once", "By CT alone", "By age alone"], w: "Early judgements were wrong too often." }],
+    q: [{ q: "When may you judge the chances after a cardiac arrest?", o: ["After at least 72 hours, with several tests", "At once, if the pupils are wide", "On day 1, from the CT alone", "At any time, from the age alone"], w: "Early judgements were wrong too often." }],
     ch: [["post-cardiac-arrest-care", "Care after cardiac arrest"]], src: [CO("anoxic brain injury", "Anoxicbraininjury.png"), M("ERC and ESICM: care after resuscitation, 2021", "33765189")] },
 
   { id: "ct-goitre", grp: H, t: "Goitre that squeezes the windpipe", see: "A large uneven thyroid dives behind the breastbone and presses the black windpipe into a slit.", tease: "A 69-year-old from a high valley: when she lifts her arms, the face turns red and she whistles.", dis: ["ct-retropharyngeal", "ct-quinsy", "ct-cervical-fracture"],
@@ -208,7 +208,7 @@
     mx: { first: [["Blood thinner"], ["At least 3 months"], ["Blood in the sputum is NOT a reason to stop"]], after: ["It shrinks from outside like melting ice, over weeks."] },
     dose: [ENO], g: { bt: "Pneumonia that does not react to antibiotics: think of a clot, or tuberculosis." },
     trap: [["\"Pneumonia\" with a normal white count and a broken leg", "Clot."]],
-    q: [{ q: "Wedge at the edge, stabbing pain, bloody sputum, leg in plaster. What is it?", o: ["Clot with dead lung", "Asthma", "Reflux", "Cold"], w: "Look at the artery that leads there." }],
+    q: [{ q: "Wedge at the edge, stabbing pain, bloody sputum, leg in plaster. What is it?", o: ["Clot with dead lung", "Asthma attack", "Acid reflux", "A common cold"], w: "Look at the artery that leads there." }],
     ch: [["haemoptysis-adult", "Coughing blood"]], src: [CO("pulmonary infarction", "InfarctPandLbasilarsegmentsPE.PNG"), M("ESC: pulmonary embolism, 2019", "31504429")] },
 
   { id: "ct-vena-cava-block", grp: C, t: "Blocked vein above the heart", see: "A lump on the right squeezes the large upper vein to a slit.", tease: "A 61-year-old smoker: face thick and blue every morning, the collar too tight, thick veins on the chest.", dis: ["ct-lung-fibrosis", "ct-pneumothorax", "ct-pcp"],
@@ -241,7 +241,7 @@
     mx: { first: [["Burst: two large needles, blood, just enough pressure to stay awake, surgeon"], ["Not burst: pressure below 130/80, stop smoking"], ["First part from 5.5 cm, lower part from 5.5 cm: repair", "Earlier in Marfan."]], after: ["CT every 6 to 12 months.", "Look at the belly aorta as well."] },
     g: { bt: "Repair only abroad: refer before 5.5 cm is reached." },
     trap: [["Hoarse voice, only the throat was looked at", "The nerve of the voice runs around the aorta."]],
-    q: [{ q: "Burst aneurysm, pressure 85, awake. Much fluid?", o: ["No, only enough to stay awake", "Yes, 4 litres", "Yes, until 140", "Water tablet"], w: "High pressure pushes off the clot." }],
+    q: [{ q: "Burst aneurysm, pressure 85, awake. Much fluid?", o: ["No, only enough to stay awake", "Yes, 4 litres in an hour", "Yes, until it reaches 140", "No, give a water tablet"], w: "High pressure pushes off the clot." }],
     ch: [["aortic-aneurysm-dissection", "Aneurysm and tear of the aorta"]], src: [CO("thoracic aneurysm", "CTAnurysmT.PNG"), M("ACC/AHA: diseases of the aorta, 2022", "36322642")] },
 
   { id: "ct-flail", grp: C, t: "Loose chest wall", see: "Many ribs in a row are broken, each in two places.", tease: "A 47-year-old was pressed against a wall by a truck. One part of the chest sinks IN when he breathes in.", dis: ["ct-burst-fracture", "ct-haemothorax", "ct-cervical-fracture"],
@@ -264,7 +264,7 @@
     dose: [{ d: "Vitamin K, life-threatening bleeding on warfarin", a: "5 to 10 mg IV slowly.", how: "Together with clotting factors or fresh plasma, because it needs hours." }],
     g: { bt: "After any new antibiotic: INR after 3 to 5 days." },
     trap: [["\"Pneumonia\", because of clouds and cough", "Look at the haemoglobin."]],
-    q: [{ q: "Clouds in both lungs, haemoglobin falls, blood in the urine. What is it?", o: ["Inflamed vessels of lung and kidney", "Asthma", "Reflux", "Common cold"], w: "Every day without treatment costs kidney." }],
+    q: [{ q: "Clouds in both lungs, haemoglobin falls, blood in the urine. What is it?", o: ["Inflamed vessels of lung and kidney", "Asthma with a kidney stone", "Reflux with a bladder infection", "A common cold with nosebleeds"], w: "Every day without treatment costs kidney." }],
     ch: [["anca-associated-vasculitis", "Inflamed small vessels"], ["haemoptysis-adult", "Coughing blood"]], src: [CO("diffuse alveolar haemorrhage", "Diffuse_alveolaere_Haemorrhagie_unter_INR_Entgleisung_78W_-_CT_-_001.jpg"), M("Review: bleeding into the air sacs, 2013", "23678356")] },
 
   { id: "ct-budd-chiari", grp: B, t: "Liver that cannot empty", see: "The large vein behind the liver contains a grey clot, and the liver lights up in patches.", tease: "A 29-year-old on the pill: within two weeks the belly fills with water, and the liver hurts.", dis: ["ct-spleen-injury", "ct-cholecystitis", "ct-liver-abscess"],
@@ -275,7 +275,7 @@
     mx: { first: [["Blood thinner now"], ["Stop the pill, no oestrogen for ever"], ["Search: blood count (too many cells), clotting disease, cancer"], ["Open the vein by balloon, or a side road through the liver"], ["Liver fails: transplant"]] },
     dose: [ENO], g: { bt: "In Asia often a thin skin in the vena cava: a balloon cures it. Referral abroad." },
     trap: [["Water in the belly called cirrhosis at 29", "Look at the liver veins with colour."]],
-    q: [{ q: "Young woman, painful large liver, fast water in the belly. Which test today?", o: ["Ultrasound of the liver veins with colour", "Stomach camera", "Bone film", "PET"], w: "It takes ten minutes." }],
+    q: [{ q: "Young woman, painful large liver, fast water in the belly. Which test today?", o: ["Ultrasound of the liver veins with colour", "Camera of the stomach and gullet", "X-ray of the lower back bones", "PET scan of the whole body"], w: "It takes ten minutes." }],
     ch: [["budd-chiari-syndrome", "Blocked liver veins"]], src: [CO("Budd-Chiari syndrome", "Buddchiari.PNG"), M("EASL: vessel diseases of the liver, 2016", "26516032")] },
 
   { id: "ct-fat-tag", grp: B, t: "Twisted fat tag on the colon", see: "A small oval of fat with a white ring lies on the colon. The colon itself is normal.", tease: "A 40-year-old points with ONE finger at the left lower belly. He eats, has no fever, CRP is 12.", dis: ["ct-volvulus", "ct-free-air", "ct-psoas-abscess"],
@@ -400,7 +400,7 @@
     mx: { first: [["No signs: leave it, whatever its size", "Many dry up."], ["Presses, hurts, infected: drain through the stomach with a camera"], ["Wait 4 weeks until the wall is firm"]], after: ["No alcohol. Gallstones out."] },
     g: { bt: "Draining through the stomach needs referral. Eat small meals until then." },
     trap: [["Needle through the skin", "Leaves a hole that leaks juice for months."]],
-    q: [{ q: "Lake of 8 cm after pancreatitis, no complaints. What now?", o: ["Leave it and look again", "Drain today", "Operate", "Antibiotic"], w: "Not the size but the trouble counts." }],
+    q: [{ q: "Lake of 8 cm after pancreatitis, no complaints. What now?", o: ["Leave it and look again", "Drain it today", "Operate this week", "Give antibiotics"], w: "Not the size but the trouble counts." }],
     ch: [["pancreatitis-adult", "Inflamed pancreas"], ["pancreatic-cystic-lesions", "Cysts of the pancreas"]], src: [CO("pancreatic pseudocyst", "Pankreaspseudocyste_01_THWZ.jpg"), N("ng104", "Pancreatitis")] },
 
   { id: "ct-bile-cancer", grp: B, t: "Cancer of the bile ducts in the liver", see: "A dark lump that lights up slowly from the edge, later more than the liver.", tease: "A 60-year-old, itching and tired. No hepatitis, never drank, AFP normal.", dis: ["ct-hydatid", "ct-liver-injury", "ct-portal-clot"],

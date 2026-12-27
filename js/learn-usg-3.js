@@ -30,7 +30,7 @@
     dose: [{ d: "Ampicillin, or ceftriaxone", a: "Ampicillin 1 g IV every 6 hours (Bhutan's guideline). Or ceftriaxone 2 g IV once a day.", no: "ampicillin in penicillin allergy.", bt: "Both are on the Essential Medicines List 2025." }],
     g: { bt: "Standard Treatment Guideline 2024: nothing by mouth, IV fluid, ampicillin, pain relief, ultrasound, refer." },
     trap: [["Thick wall without pain", "Ascites, heart failure, hepatitis, low albumin, or just after a meal."], ["Very ill in intensive care, no stones", "The gallbladder can be inflamed without stones."]],
-    q: [{ q: "Which sign on ultrasound fits best with an inflamed gallbladder?", o: ["Pain when the probe presses on it", "Single small stone", "Black bile", "Bright liver"], w: "Many people have stones. The pain at the exact place makes the difference." }],
+    q: [{ q: "Which sign on ultrasound fits best with an inflamed gallbladder?", o: ["Pain when the probe presses on it", "One small stone that moves", "Bile that looks quite black", "A liver brighter than usual"], w: "Many people have stones. The pain at the exact place makes the difference." }],
     ch: [["gallstones-adult", "Gallstones"], ["acalculous-cholecystitis", "Inflamed gallbladder without stones"]], src: [CO("cholecystitis", "Ultrasonography_of_cholecystitis.jpg"), PM("World Society of Emergency Surgery: cholecystitis (2020)", 7643471), STG] },
 
   { id: "usg-duct-stone", grp: G3, t: "Stone in the bile duct", see: "The bile duct is wide, and a bright spot sits at its lower end.", tease: "A 55-year-old has colicky pain, dark urine and yellow eyes.", dis: ["usg-cholecystitis", "usg-gallstones", "usg-polyp"],
@@ -41,7 +41,7 @@
     mx: { first: [["Fever, yellow eyes, pain together", "Infected ducts: antibiotics, fluid, drain urgently."], ["Liver tests, clotting, lipase"], ["ERCP", "The stone is taken out through the mouth."], ["Then remove the gallbladder"]], a: [["Wide duct but no stone seen", [["MRCP first"]]]] },
     g: { bt: "ERCP is at the national referral hospital. Elsewhere: fluid, antibiotics and early referral." },
     trap: [["Yellow, no pain, large gallbladder", "Tumour of the pancreas until proven otherwise."], ["Worm in the duct", "Two bright parallel lines."]],
-    q: [{ q: "Yellow eyes, 39 °C, pressure 85/50, wide bile duct. What saves the patient?", o: ["Antibiotics and draining the duct today", "Low-fat diet", "MRCP next week", "Vitamin K only"], w: "Pus under pressure goes into the blood." }],
+    q: [{ q: "Yellow eyes, 39 °C, pressure 85/50, wide bile duct. What saves the patient?", o: ["Antibiotics and draining the duct today", "A diet without any fat at all", "A picture of the ducts next week", "Vitamin K and a scan tomorrow"], w: "Pus under pressure goes into the blood." }],
     ch: [["choledocholithiasis", "Stones in the bile duct"], ["acute-cholangitis", "Infected bile ducts"]], src: [CO("stone in the lower bile duct", "Ultrasound_of_stone_within_the_distal_common_bile_duct.jpg"), PM("Polish Ultrasound Society: liver, gallbladder and bile ducts (2012)", 4603239)] },
 
   { id: "usg-polyp", grp: G3, t: "Polyp in the gallbladder", see: "A small grey bump sticks to the wall. No shadow behind it.", tease: "A 47-year-old had a scan for another reason. Something small was found in the gallbladder.", dis: ["usg-gallstones", "usg-cholecystitis", "usg-duct-stone"],
@@ -136,7 +136,7 @@
     dose: [{ d: "Misoprostol, after mifepristone", a: "800 micrograms once, in the vagina, under the tongue or in the cheek.", how: "Bhutan stocks 100 microgram tablets: 8 tablets.", no: "if ectopic pregnancy is not ruled out.", bt: "Misoprostol is on the Essential Medicines List 2025, mifepristone was not found on it." }],
     g: { bt: "Standard Treatment Guideline 2024: health centres stabilise and refer.", int: "NICE NG126." },
     trap: [["Dates are wrong", "A sac of 15 mm without an embryo can be healthy."], ["Fluid in the womb with an ectopic", "No yolk sac, no bright double ring.", "usg-ectopic"]],
-    q: [{ q: "Sac of 18 mm, yolk sac, no embryo. What do you tell her?", o: ["Too early to know: scan again after 7 days", "The pregnancy has ended", "Everything is fine", "Take misoprostol today"], w: "Only from 25 mm on is it certain." }],
+    q: [{ q: "Sac of 18 mm, yolk sac, no embryo. What do you tell her?", o: ["Too early to know: scan again after 7 days", "The pregnancy has ended: I am sorry", "Everything is fine: no more scans", "Take misoprostol today to empty it"], w: "Only from 25 mm on is it certain." }],
     ch: [["miscarriage-preg", "Miscarriage"]], src: [CO("sac without embryo", "Anembryonic_gestation.jpg"), N("ng126", "Ectopic pregnancy and miscarriage"), STG] },
 
   { id: "usg-epididymitis", grp: G5, t: "Inflamed epididymis: too much blood flow", see: "The part beside the testis is thick and full of colour.", tease: "A 29-year-old has had growing pain in the scrotum for three days, burning on passing urine, and fever.", dis: ["usg-scrotal-hernia", "usg-vein-clot", "usg-skin"],
@@ -160,7 +160,7 @@
     mx: { first: [["Squeeze test", "Patient on the belly, squeeze the calf. The foot does not move: torn. No scan needed."], ["Splint with the toes pointing down, crutches, no weight"], ["Orthopaedic surgeon"]], a: [["Then", [["Boot with heel wedges, or surgery", "Both give similar results after years."]]]], after: ["Prevent clots if there is a risk.", "No ciprofloxacin in future."] },
     g: { bt: "Archery, khuru, football and basketball are common causes. If there is no boot, change casts step by step." },
     trap: [["He can still push the foot down a little", "Other muscles help. That is why it is often missed."], ["Clot in the calf", "Slower, no kick.", "usg-dvt"]],
-    q: [{ q: "You squeeze the calf, and the foot does not move. What does it mean?", o: ["The Achilles tendon is torn", "Normal", "Broken ankle", "Clot"], w: "The pull no longer reaches the heel." }],
+    q: [{ q: "You squeeze the calf, and the foot does not move. What does it mean?", o: ["The Achilles tendon is torn", "The test is normal", "The ankle bone is broken", "A clot blocks the calf vein"], w: "The pull no longer reaches the heel." }],
     ch: [["achilles-tendon-rupture", "Torn Achilles tendon"]], src: [CO("torn Achilles tendon", "Achillessehnenruptur_Sono.jpg")] },
 
   { id: "usg-hip-baby", grp: G6, t: "The baby's hip: is the roof deep enough?", see: "The round hip ball sits under a roof of bone. Two lines measure the roof.", tease: "A girl of six weeks, born feet first. One hip opens less than the other.", dis: ["usg-pyloric", "usg-achilles", "usg-dvt"],

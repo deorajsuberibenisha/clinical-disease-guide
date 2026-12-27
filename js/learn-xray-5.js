@@ -19,7 +19,7 @@
     dose: [{ d: "Furosemide", a: "40 mg IV at once, then 40 mg a day (Bhutan guideline). More if already taken by mouth." }],
     g: { bt: "Alcohol is a leading cause in Bhutan, and the heart can recover when drinking stops." },
     trap: [["Baby", "Up to 0.6 is normal, and the thymus adds a shadow."]],
-    q: [{ q: "Film taken lying in bed: heart 0.56. What do you say?", o: ["This film cannot prove a large heart", "Heart failure proven", "Fluid around the heart", "Normal for sure"], w: "Repeat standing, or do an echo." }],
+    q: [{ q: "Film taken lying in bed: heart 0.56. What do you say?", o: ["This film cannot prove a large heart", "Heart failure is proven by this film", "There is fluid around the heart", "The heart is normal for sure"], w: "Repeat standing, or do an echo." }],
     ch: [["dilated-cardiomyopathy", "Large weak heart"], ["acute-heart-failure", "Acute heart failure"]], src: [CO("dilated cardiomyopathy", "Dilatative_Kardiomyopathie_(DCM).JPG")] },
 
   { id: "xr-mitral-heart", grp: G1, t: "The heart of an ill mitral valve", see: "Wide heart whose left edge is filled out and straight instead of hollow.", tease: "A 39-year-old, breathless and with an uneven pulse. As a child she had swollen joints.", dis: ["xr-pericardial", "xr-fallot", "xr-sarcoid"],
@@ -74,7 +74,7 @@
     rd: [["Both lower lungs", "Veil", 1], ["Heart", "Normal"], ["HIV test", "Now", 1]],
     why: "The fungus fills the air sacs with foam.",
     mx: { first: [["Treat today, HIV test today"], ["Co-trimoxazole for 21 days"], ["Saturation below 92%: prednisolone from the first day"]], after: ["Then a preventive dose. HIV treatment within about 2 weeks."] },
-    dose: [{ d: "Co-trimoxazole, high dose", a: "15 to 20 mg/kg of the trimethoprim part a day, in 3 or 4 doses, for 21 days.", how: "Example: 50 kg = about 2 tablets of 960 mg 3 times a day.", no: "in sulfa allergy. Less in kidney disease, watch potassium.", bt: "On the Essential Medicines List 2025." }],
+    dose: [{ d: "Co-trimoxazole, high dose", a: "15 to 20 mg/kg of the trimethoprim part a day, in 3 or 4 doses, for 21 days.", how: "Example: 50 kg = about 2 tablets of 960 mg 3 times a day.", no: "in sulfa allergy. Less in kidney disease, watch potassium.", bt: "On the Essential Medicines List 2025." }, { d: "Prednisolone, if oxygen is low", a: "40 mg by mouth twice a day for 5 days, then 40 mg once a day for 5 days, then 20 mg once a day for 11 days.", how: "Start with the first dose of co-trimoxazole, at the latest within 72 hours.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "No section in the Standard Treatment Guideline 2024. Search for tuberculosis at the same time." },
     trap: [["White mouth in an adult without a reason", "HIV test."]],
     q: [{ q: "Dry cough, thrush, saturation falls on walking, normal film. Can it be Pneumocystis?", o: ["Yes", "No, film is normal", "Only with fever", "Only in children"], w: "The walk test is more sensitive than the film." }],
@@ -136,7 +136,7 @@
     mx: { first: [["Drooling or breathless: take it out today"], ["Well, coin for less than 24 hours", "Film again after 12 to 24 hours: a third slip through."], ["In the stomach", "Goes by itself. Film again if not seen after 2 to 4 weeks."]], after: ["Two magnets, or sharp things: endoscopy at once."] },
     g: { bt: "Endoscopy for children at the national referral hospital. Do not try to pull it blindly with a tube." },
     trap: [["\"Asthma\" or \"cold\" in a drooling child", "Film of neck and chest."]],
-    q: [{ q: "Round disc with a double ring at its edge. What is it, and how fast?", o: ["Battery, out within 2 hours", "Coin, tomorrow", "Button, wait", "Artefact"], w: "It burns through the food pipe." }],
+    q: [{ q: "Round disc with a double ring at its edge. What is it, and how fast?", o: ["Battery, out within 2 hours", "Coin, out by tomorrow", "Button, wait and see", "A fault on the film"], w: "It burns through the food pipe." }],
     ch: [["swallowed-foreign-body", "Swallowed objects"]], src: [CO("swallowed coin", "Verschluckte_Muenze_im_oberen_Oesophagus_-_2_jaehrig.jpg"), M("NASPGHAN: swallowed objects in children, 2015", "25611037")] },
 
   { id: "xr-rds", grp: G4, t: "Lungs of a baby born too early", see: "Both lungs are grey like ground glass, with black airway branches in them.", tease: "Born at 29 weeks. He grunts from the first minutes and draws the chest in.", dis: ["xr-cdh", "xr-pneumothorax-newborn", "xr-fallot"],
@@ -171,7 +171,7 @@
     mx: { first: [["Every newborn: Barlow and Ortolani test"], ["Under 6 months: harness", "Mostly heals."], ["6 to 18 months: set under anaesthesia, plaster"], ["Older: operation"]], after: ["Follow until growth is over."] },
     g: { bt: "Newborn guideline 2024: test every baby, ultrasound for babies at risk. Carrying on the back with open legs is good. Wrapping with straight legs is bad." },
     trap: [["Both sides out", "No difference between left and right: easily missed."]],
-    q: [{ q: "Which way of carrying protects the hips?", o: ["On the back or belly with open bent legs", "Wrapped with straight legs", "In a stiff board", "It makes no difference"], w: "It presses the ball into the socket." }],
+    q: [{ q: "Which way of carrying protects the hips?", o: ["On the back or belly with open bent legs", "Wrapped tightly with both legs straight", "Strapped to a stiff board on the back", "It makes no difference to the hips"], w: "It presses the ball into the socket." }],
     ch: [["hip-child", "Hip problems in children"]], src: [CO("dislocated hip of a child", "Dislocated_hip.jpg")] },
 
   { id: "xr-slipped-hip", grp: G4, t: "Slipped head of the thigh bone", see: "The cap of the thigh bone has slid off its neck like ice cream from a cone.", tease: "A heavy 13-year-old boy has had knee pain for six weeks. He limps, the foot turns out. The knee is normal.", dis: ["xr-perthes", "xr-hip-child", "xr-hip"],
@@ -193,7 +193,7 @@
     mx: { first: [["Pain relief, splint"], ["Little bent: plaster for 4 to 6 weeks", "Children straighten a bend near the wrist by growing."], ["Much bent: straighten under anaesthesia"]], after: ["Film after one week: it can bend again in the plaster."] },
     g: { bt: "Falls from trees, walls and terraces are the usual cause. Straightening at hospitals with anaesthesia." },
     trap: [["Story does not fit, or a baby that does not walk", "Think of violence."]],
-    q: [{ q: "Why a second film after a week?", o: ["It can bend again in the plaster", "Rule", "To see cancer", "To count bones"], w: "Then it can still be corrected." }],
+    q: [{ q: "Why a second film after a week?", o: ["It can bend again in the plaster", "It is only a hospital rule", "To look for bone cancer", "To count the small bones"], w: "Then it can still be corrected." }],
     ch: [["fractures-child", "Broken bones in children"]], src: [CO("greenstick fracture of the radius", "Radiology_ND_0125_ABF.jpg")] },
 
   { id: "xr-galeazzi", grp: G3, t: "Broken radius, and the wrist is out", see: "The radius is broken in its lower half, and at the wrist the ulna sticks out.", tease: "A 28-year-old fell from a motorbike on the outstretched hand. The night doctor saw only one break.", dis: ["xr-monteggia", "xr-colles", "xr-elbow"],
@@ -204,7 +204,7 @@
     mx: { first: [["Pulse, feeling, fingers"], ["Splint from above the elbow to the hand"], ["Adult: always plate the radius", "Plaster alone fails."]], after: ["More and more pain, pain on stretching the fingers", "Pressure in the muscles: open now."] },
     dose: [CEFA], g: { bt: "Refer for the plate. Splint and pain relief before the journey." },
     trap: [["Film of the forearm only", "Joint above and joint below, always."]],
-    q: [{ q: "Broken radius, shortened by 1 cm, ulna whole. What do you look at?", o: ["Lower joint between radius and ulna", "The shoulder", "The thumb", "Nothing more"], w: "One bone cannot shorten alone." }],
+    q: [{ q: "Broken radius, shortened by 1 cm, ulna whole. What do you look at?", o: ["Lower joint between radius and ulna", "Upper joint at the shoulder", "The first joint of the thumb", "Nothing more: one bone broke"], w: "One bone cannot shorten alone." }],
     ch: [["forearm-fractures-adult", "Broken forearm"]], src: [CO("Galeazzi fracture", "Galeazzi-Fraktur_Roentgen_ap_und_seitlich.jpg")] },
 
   { id: "xr-humerus-neck", grp: G3, t: "Broken upper arm close to the shoulder", see: "A break right below the ball. The shaft is pushed against the ball.", tease: "A 73-year-old slipped on ice. Two days later the whole upper arm is blue.", dis: ["xr-shoulder", "xr-collarbone", "xr-ac-joint"],
@@ -248,7 +248,7 @@
     mx: { first: [["Straighten, splint above the knee, raise to heart level"], ["Pulse, feeling, toes"], ["Wound: photo, wet clean dressing, antibiotic within the hour, tetanus"]], a: [["Pain out of proportion, worse on stretching the toes", [["Pressure in the muscles", "Open plaster and all bandages. Surgeon within the hour: cut the fascia."]]], ["Closed, in line", [["Plaster above the knee, film every week"]]], ["Displaced or open", [["Nail, clean the wound in theatre"]]]] },
     dose: [CEFA], g: { bt: "The first dose of cefazolin belongs in the first hospital, not in the last." },
     trap: [["Pulse at the foot is there, so no pressure", "The pulse goes last. The pain comes first."]],
-    q: [{ q: "Plaster since yesterday, pain needs more and more morphine, toes hurt on stretching. What do you do?", o: ["Open the plaster fully, call the surgeon", "More morphine", "Raise the leg high", "Wait until morning"], w: "After six hours the muscle dies." }],
+    q: [{ q: "Plaster since yesterday, pain needs more and more morphine, toes hurt on stretching. What do you do?", o: ["Open the plaster fully, call the surgeon", "Give more morphine and a sleeping pill", "Raise the leg high on two pillows", "Wait until the morning round"], w: "After six hours the muscle dies." }],
     ch: [["tibial-shaft-fracture", "Broken shin bone"]], src: [CO("spiral fracture of the tibia", "Spiral_fracture_of_the_tibia.PNG"), N("ng37", "Complex fractures")] },
 
   { id: "xr-patella", grp: G3, t: "Broken kneecap", see: "A break runs across the lower part of the kneecap.", tease: "A 48-year-old fell on the bent knee. He cannot lift the straight leg from the bed.", dis: ["xr-knee-plateau", "xr-knee-oa", "xr-tibia"],
@@ -259,7 +259,7 @@
     mx: { a: [["Small gap, leg can be lifted", [["Straight splint 4 to 6 weeks, walk with weight"]]], ["Leg cannot be lifted, or gap", [["Operation with wire"]]]], first: [["Draw off a very tense knee", "Eases the pain."], ["Wound over it: open joint, antibiotic, theatre"]], after: ["Film after a week."] },
     g: { bt: "Refer everybody who cannot lift the leg." },
     trap: [["Film normal but the leg cannot be lifted", "Torn tendon above or below the kneecap: ultrasound."]],
-    q: [{ q: "Fall on the knee, film without a break, straight leg cannot be lifted. What is it?", o: ["Torn tendon of the kneecap or thigh muscle", "Bruise", "Gout", "Meniscus"], w: "Repair in the first weeks." }],
+    q: [{ q: "Fall on the knee, film without a break, straight leg cannot be lifted. What is it?", o: ["Torn tendon above or below the kneecap", "Bruise of the skin over the kneecap", "Attack of gout inside the knee", "Small tear of the inner meniscus"], w: "Repair in the first weeks." }],
     ch: [["knee-extensor-mechanism-injuries", "Injuries of kneecap and its tendons"]], src: [CO("transverse patella fracture", "Patella-Querfraktur_kaum_disloziert.png")] },
 
   { id: "xr-charcot", grp: G3, t: "Foot of diabetes that breaks without pain", see: "The bones of the middle foot have drifted apart, with small breaks beside them.", tease: "A 45-year-old with diabetes has a hot, thick, red foot for three weeks. It hardly hurts.", dis: ["xr-lisfranc", "xr-osteomyelitis", "xr-gout"],

@@ -40,7 +40,7 @@
     mx: { first: [["Treat him as badly hurt anyway", "Pulse 135 is not explained by a full stomach."], ["Scan again after minutes"], ["Stable: CT"], ["Full stomach", "Risk of vomiting into the lungs. Tell the anaesthetist."]] },
     g: { bt: "Without CT: repeated examination and ultrasound, and early transfer." },
     trap: [["Fat around the kidney", "Grey layer, the same on both sides, moves with the kidney."], ["A scan without fluid", "Does not rule out a torn bowel or bleeding behind the belly."]],
-    q: [{ q: "Where does free blood gather first in the left upper belly?", o: ["Above the spleen, under the diaphragm", "Inside the stomach", "Behind the bladder", "In front of the liver"], w: "Many look only between spleen and kidney and miss it." }],
+    q: [{ q: "Where does free blood gather first in the left upper belly?", o: ["Above the spleen, under the diaphragm", "Inside the stomach, near its exit", "Behind the bladder, in the pelvis", "In front of the liver, at the edge"], w: "Many look only between spleen and kidney and miss it." }],
     ch: [["abdominal-trauma", "Injury of the belly"]], src: [UW(18), STG] },
 
   { id: "usg-free-air", grp: G3, t: "Free air in the belly", see: "Below the belly wall there are only repeated bright lines, and no organs.", tease: "A 56-year-old had bowel surgery a week ago. Now the belly is swollen, 38.5 °C, pulse 115, pressure 95/65.", dis: ["usg-bowel-obstruction", "usg-appendicitis", "usg-gallstones"],
@@ -53,7 +53,7 @@
     dose: [{ d: "Ceftriaxone with metronidazole", a: "Ceftriaxone 2 g IV once a day, metronidazole 500 mg every 8 hours, for at least 4 days.", no: "ceftriaxone after a severe reaction to a cephalosporin.", bt: "Both are on the Essential Medicines List 2025." }],
     g: { bt: "Standard Treatment Guideline 2024: erect chest X-ray if a hole is suspected. Do not delay the transfer for a CT." },
     trap: [["First days after belly surgery", "Some air is normal then. Pain, fever and cloudy fluid are not."], ["Bowel between liver and diaphragm", "Copies free air. It has folds and does not move."]],
-    q: [{ q: "How do you tell free air from air in the bowel?", o: ["It moves when the patient turns", "It is black", "It pulsates", "It hurts less"], w: "Turn to the left side: free air goes over the liver." }],
+    q: [{ q: "How do you tell free air from air in the bowel?", o: ["It moves when the patient turns", "It is black and has no edge", "It pulsates with the heart", "It hurts less under the probe"], w: "Turn to the left side: free air goes over the liver." }],
     ch: [["perforated-peptic-ulcer", "Burst ulcer"]], src: [UW(68), STG] },
 
   { id: "usg-both-kidneys", grp: G3, t: "Both kidneys blocked, bladder empty", see: "Black branching water in both kidneys, but nothing in the bladder.", tease: "A 52-year-old treated for cancer of the cervix has not passed urine for two days. Creatinine 7.5 mg/dL.", dis: ["usg-hydronephrosis", "usg-perinephric", "usg-bladder-pouch"],
@@ -138,7 +138,7 @@
     dose: [{ d: "Anti-D, if the mother is Rhesus negative", a: "Up to 11 weeks and 6 days: none. At 12 weeks to 12 weeks and 6 days: consider at least 250 IU if the bleeding is heavy or comes back (NICE 2026)." }],
     g: { bt: "Scan at the district or referral hospital to prove a living baby in the womb. Then care from home.", int: "NICE NG126." },
     trap: [["Second sac of a twin that did not grow", "Round, with its own ring."], ["Empty womb", "Ectopic until proven otherwise.", "usg-ectopic"]],
-    q: [{ q: "Living baby at 8 weeks, small crescent of blood, light spotting, first pregnancy. What do you advise?", o: ["Normal life, return if it gets worse", "Two weeks in bed", "Empty the womb", "Antibiotics"], w: "Bed rest has no benefit and raises the risk of clots." }],
+    q: [{ q: "Living baby at 8 weeks, small crescent of blood, light spotting, first pregnancy. What do you advise?", o: ["Normal life, return if it gets worse", "Two weeks in bed, then a new scan", "Empty the womb within a few days", "Antibiotics and no walking"], w: "Bed rest has no benefit and raises the risk of clots." }],
     ch: [["subchorionic-haematoma", "Blood beside the sac"], ["antenatal-care", "Care in pregnancy"]], src: [UW(3), ["NICE NG126: ectopic pregnancy and miscarriage", "https://www.nice.org.uk/guidance/ng126"]] },
 
   { id: "usg-vein-clot", grp: G4, t: "Not cellulitis: clot in a vein under the skin", see: "Dark tubes close under the skin that do not flatten when you press.", tease: "A 52-year-old has a red, hard, warm patch of 5 cm on the thigh. No fever.", dis: ["usg-skin", "usg-ectopic", "usg-retina"],
@@ -151,7 +151,7 @@
     dose: [{ d: "Enoxaparin, low dose", a: "40 mg under the skin once a day for 45 days.", how: "The best studied medicine is fondaparinux 2.5 mg a day, which is rarely available here.", no: "with active bleeding or severe kidney failure without a changed dose.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "Clot above the knee: refer for a scan of the deep veins.", int: "The CALISTO trial: fondaparinux cut serious clots from 5.9 to 0.9%." },
     trap: [["Cellulitis", "Spreads flat, with a cobblestone look under the skin.", "usg-skin"], ["\"It is only a surface vein\"", "The risk of a deep clot at the same time is about three times higher."]],
-    q: [{ q: "A clot of 8 cm in the vein on the inner thigh, 10 cm below the groin. What helps most?", o: ["Low dose blood thinner for 45 days", "Antibiotics", "Bed rest", "Cutting the vein open"], w: "Longer than 5 cm and away from the junction." }],
+    q: [{ q: "A clot of 8 cm in the vein on the inner thigh, 10 cm below the groin. What helps most?", o: ["Low dose blood thinner for 45 days", "Antibiotics for two weeks", "Bed rest with the leg raised", "Cutting the vein open today"], w: "Longer than 5 cm and away from the junction." }],
     ch: [["superficial-thrombophlebitis", "Clot in a surface vein"], ["vte-adult", "Deep clots and lung clots"]], src: [UW(42)] }
 
   ]);

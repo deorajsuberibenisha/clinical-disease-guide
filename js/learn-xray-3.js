@@ -16,7 +16,7 @@
     mx: { first: [["Splint that includes the thumb"], ["Normal film but pain in the hollow", "MRI if you can get it. If not: splint, and film again after 10 to 14 days."], ["Break seen, not moved", "Cast for 6 to 8 weeks, longer if the near end is broken."], ["Moved, or the near end", "Surgeon: screw."]], after: ["Smoking slows the healing."] },
     g: { bt: "MRI is only at the national referral hospital. Thumb splint and a second film are the usual way.", int: "NICE NG38: think of MRI first if the signs fit." },
     trap: [["\"Only a sprain\"", "The commonest mistake. It ends in a stiff, painful wrist years later."], ["Lunate out of place", "Side film.", "xr-lunate"]],
-    q: [{ q: "Fall on the hand, pain in the hollow by the thumb, normal film. What do you do?", o: ["Thumb splint, film again in 10 to 14 days", "Home without treatment", "Steroid injection", "Massage"], w: "Three in ten of these fractures are not seen on the first day." }],
+    q: [{ q: "Fall on the hand, pain in the hollow by the thumb, normal film. What do you do?", o: ["Thumb splint, film again in 10 to 14 days", "Home: a normal film rules it out", "Steroid injection into the wrist", "Massage and exercises from today"], w: "Three in ten of these fractures are not seen on the first day." }],
     ch: [["wrist-fractures", "Wrist fractures"]], src: [CO("fracture of the scaphoid waist", "Scaphoid_waist_fracture.gif"), N("ng38", "Fractures")] },
 
   { id: "xr-lunate", grp: G3, t: "Wrist bone out of place: lunate", see: "From the side, one half-moon bone has tipped over like a spilt cup.", tease: "A 30-year-old fell from a roof on his hands. The wrist is thick, and thumb and two fingers tingle.", dis: ["xr-scaphoid", "xr-colles", "xr-ankle"],

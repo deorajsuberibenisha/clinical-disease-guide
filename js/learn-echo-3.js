@@ -76,7 +76,7 @@
     mx: { first: [["Treat the heart, not the valve", "Often the leak gets smaller by itself."], ["Four medicines", "ACE inhibitor or sacubitril with valsartan, beta blocker, spironolactone, dapagliflozin."], ["Stop alcohol, give thiamine"]], a: [["Still severe with symptoms after 3 months", [["Special pacemaker if the QRS is wide", "150 ms or more with left bundle branch block."], ["Clip or surgery in a centre"]]]] },
     g: { bt: "Alcohol is a leading cause that can heal: with no alcohol at all the pumping can come back." },
     trap: [["Repairing the valve first", "A weak ventricle stays weak."]],
-    q: [{ q: "Weak heart, pumping 25%, severe leak in the middle, healthy leaflets. What comes first?", o: ["Full heart failure treatment", "New mitral valve", "Antibiotics", "Only furosemide"], w: "The leak is the result, not the cause." }],
+    q: [{ q: "Weak heart, pumping 25%, severe leak in the middle, healthy leaflets. What comes first?", o: ["Full heart failure treatment", "A new mitral valve at once", "Antibiotics for six weeks", "Furosemide and nothing else"], w: "The leak is the result, not the cause." }],
     ch: [["mitral-regurgitation", "Mitral regurgitation"], ["dilated-cardiomyopathy", "Large weak heart"]], src: [EP("tenting of the mitral valve", "Tenting_of_mitral_valve_E00744"), MV] },
 
   { id: "echo-root-abscess", grp: G1, t: "Pus beside the aortic valve", see: "The wall beside the aortic valve is thick, with a hollow in it.", tease: "A 44-year-old is treated for an infected valve. On day 6 the fever returns, and the PR interval gets longer.", dis: ["echo-endocarditis", "echo-aortic-leak", "echo-dissection"],
@@ -121,9 +121,9 @@
     why: "Dead muscle is soft after 3 to 5 days, before a scar has formed. The pressure tears it.",
     cause: ["Artery opened late or not at all", "First heart attack, older age"],
     mx: { first: [["Call the heart surgeon and the referral board now"], ["Lower the load, if the pressure allows", "Less blood then goes through the hole or backwards."], ["Shock", "Noradrenaline, dobutamine, balloon pump if there is one."], ["Fluid in the sac with shock", "Needle, only enough to reach a pulse, and surgery."]], after: ["About half die even with surgery. Without it nearly all."] },
-    g: { bt: "There is no heart surgery in Bhutan. The best treatment is to prevent it: open the artery in the first hours, with tenecteplase where a catheter is too far." },
+    g: { bt: "Heart surgery means referral abroad. The best treatment is to prevent it: open the artery in the first hours, with tenecteplase where a catheter is too far." },
     trap: [["\"Heart failure after the attack\"", "Sudden is not failure. Sudden is a tear."]],
-    q: [{ q: "Day 3 after a heart attack: sudden shock with a new harsh murmur at the breastbone. What is likely?", o: ["Hole between the ventricles", "Pneumonia", "Panic", "Gout"], w: "Echo with colour shows it in a minute." }],
+    q: [{ q: "Day 3 after a heart attack: sudden shock with a new harsh murmur at the breastbone. What is likely?", o: ["Hole between the ventricles", "Pneumonia of the lower lobe", "A panic attack at night", "Gout in the breastbone"], w: "Echo with colour shows it in a minute." }],
     ch: [["post-mi-complications", "Problems after a heart attack"]], src: [EP("rupture after infarction", "Free_wall_rupture_of_left_ventricle_E00831"), EP("papillary muscle rupture", "Papillary_muscle_rupture_E00649")] },
 
   { id: "echo-apical-hcm", grp: G2, t: "Thick only at the tip", see: "The tip is so thick that the hollow of the ventricle looks like a spade.", tease: "A 51-year-old has giant upside-down T waves in V3 to V6 at a check-up. The arteries are open.", dis: ["echo-hocm", "echo-noncompaction", "echo-takotsubo"],
@@ -134,7 +134,7 @@
     mx: { first: [["Do not treat as a heart attack again and again", "Compare old ECGs."], ["Symptoms", "Beta blocker."], ["Atrial fibrillation: blood thinner whatever the score"], ["Risk of sudden death", "Collapse, fast rhythms, sudden death in the family: heart specialist."]], after: ["ECG and echo for parents, brothers, sisters and children."] },
     g: { bt: "Echo at the national referral hospital. Defibrillator and gene test need referral." },
     trap: [["High blood pressure", "Thickens all walls alike."], ["Tip not well seen", "Contrast echo or MRI."]],
-    q: [{ q: "Giant upside-down T waves for years, open arteries, normal standard echo. What next?", o: ["Look at the tip again, or MRI", "Third catheter", "Nothing", "Tenecteplase"], w: "The thick tip hides from a slanting cut." }],
+    q: [{ q: "Giant upside-down T waves for years, open arteries, normal standard echo. What next?", o: ["Look at the tip again, or MRI", "A third heart catheter", "Nothing: the echo was normal", "Tenecteplase by weight"], w: "The thick tip hides from a slanting cut." }],
     ch: [["hypertrophic-cardiomyopathy", "Hypertrophic cardiomyopathy"]], src: [EP("apical HCM", "Apical_HCM_E00291")] },
 
   { id: "echo-noncompaction", grp: G2, t: "Heart muscle like a sponge", see: "The inside of the tip is not smooth. It is full of beams with deep gaps.", tease: "A 37-year-old gets breathless on stairs. His brother has a weak heart.", dis: ["echo-apical-hcm", "echo-weak-heart", "echo-lv-thrombus"],
@@ -168,7 +168,7 @@
     dose: [{ d: "Furosemide, heart failure in a baby", c: "1 mg/kg every 12 hours.", how: "Watch weight and potassium.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "Echo at the national referral hospital, surgery through referral to India." },
     trap: [["The murmur gets quieter and the child looks better", "The hole closes, OR the lung pressure has risen. Echo decides.", "echo-eisenmenger"], ["Loud murmur", "Small holes are the loudest."]],
-    q: [{ q: "Why does a large hole make a baby ill only after some weeks?", o: ["The lung vessels open and more blood flows through", "The hole grows", "The milk changes", "An infection starts"], w: "At birth the high resistance of the lungs protects the baby." }],
+    q: [{ q: "Why does a large hole make a baby ill only after some weeks?", o: ["The lung vessels open, more blood flows through", "The hole grows wider in the first weeks of life", "The milk changes and the baby gets less iron", "An infection starts at the edge of the hole"], w: "At birth the high resistance of the lungs protects the baby." }],
     ch: [["chd-child", "Heart defects in children"]], src: [EP("VSD", "Perimembraneous_VSD_E00683"), EP("muscular VSD", "Muscular_VSD_E00302")] },
 
   { id: "echo-eisenmenger", grp: G4, t: "Too late to close: Eisenmenger", see: "The hole is large, but now blue blood goes from right to left.", tease: "A 27-year-old with blue lips and drumstick fingers was told as a child that he had a hole in the heart.", dis: ["echo-vsd", "echo-asd", "echo-right-overload"],

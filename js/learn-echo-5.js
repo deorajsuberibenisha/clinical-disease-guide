@@ -130,7 +130,7 @@
     mx: { first: [["Wide hole, no signs: watch"], ["Narrow: surgery cuts the skin out and cures"]], after: ["Look for other defects, mostly a hole between the atria."] },
     g: { bt: "Surgery through the referral scheme in India." },
     trap: [["\"Asthma\" that inhalers do not help", "Echo once."]],
-    q: [{ q: "Signs like a narrow mitral valve, but the valve opens well. Where do you look?", o: ["In the left atrium, above the valve", "In the aorta", "In the right ventricle", "In the leg veins"], w: "A skin can block the way before the valve." }],
+    q: [{ q: "Signs like a narrow mitral valve, but the valve opens well. Where do you look?", o: ["In the left atrium, above the valve", "In the aorta, above the valve", "In the right ventricle, at the tip", "In the leg veins, at the groin"], w: "A skin can block the way before the valve." }],
     ch: [["achd-adult", "Adults born with a heart defect"]], src: [EP("cor triatriatum", "Cor_triatriatum_E00368"), ACHD] },
 
   { id: "echo-tricuspid-atresia", grp: G4, t: "No tricuspid valve at all", see: "Where the tricuspid valve should open there is a thick bright bar, and the right ventricle is tiny.", tease: "A blue child from a far valley, 6 years old, squats after a few steps. Fingers like drumsticks.", dis: ["echo-ebstein", "echo-avsd", "echo-vsd"],
@@ -298,7 +298,7 @@
     mx: { first: [["No hum: cable and batteries at once"], ["Call the number on the device card"], ["Hum but unconscious", "Sugar, stroke, bleeding, dry, bad rhythm."], ["Not breathing and no hum: chest compressions"]], after: ["Takes warfarin: bleeding and stroke are frequent.", "Drying out makes the pump suck itself shut: give fluid."] },
     g: { bt: "A visitor or a patient treated abroad can carry one." },
     trap: [["\"No pulse, so dead\"", "Look for the cable first."]],
-    q: [{ q: "Awake man without a pulse, cable from the belly. What do you do first?", o: ["Listen for the hum, look at the controller", "Chest compressions", "Shock", "Declare dead"], w: "His pump does not make beats." }],
+    q: [{ q: "Awake man without a pulse, cable from the belly. What do you do first?", o: ["Listen for the hum, look at the controller", "Start chest compressions straight away", "Give a shock with the defibrillator", "Declare him dead and note the time"], w: "His pump does not make beats." }],
     ch: [["dilated-cardiomyopathy", "Large weak heart"]], src: [EP("heart device in the left ventricle", "Heart_device_in_left_ventricle_E00890"), M("AHA: emergency care of people with a heart pump, 2017", "28533303")] },
 
   { id: "echo-squeezed-atrium", grp: G1, t: "Aorta that crushes the right atrium", see: "Something large from outside presses the right atrium flat.", tease: "A 58-year-old with an old operation at the aorta is breathless. Neck veins full, lungs dry.", dis: ["echo-right-myxoma", "echo-constriction", "echo-tricuspid-stenosis"],
@@ -307,10 +307,10 @@
     rd: [["Right atrium", "Flat", 1], ["Aorta", "Huge", 1], ["Pain", "Ask", 1]],
     why: "The low pressure of the right atrium gives way to everything that presses from outside.",
     mx: { first: [["Do NOT put a needle into it"], ["CT with contrast now"], ["Pressure low, beta blocker by vein if pain"], ["Heart surgeon"]] },
-    dose: [{ d: "Labetalol", a: "20 mg IV slowly, then 20 to 80 mg every 10 minutes. Not more than 300 mg in total.", how: "Aim: pulse about 60, systolic 100 to 120.", no: "in asthma, slow pulse or shock.", bt: "On the Essential Medicines List 2025." }],
+    dose: [{ d: "Labetalol", a: "20 mg IV slowly, then 20 to 80 mg every 10 minutes. Not more than 300 mg in total.", how: "Aim: pulse 60 to 80, systolic 100 to 120.", no: "in asthma, slow pulse or shock.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "CT at the national and regional referral hospitals, surgery abroad." },
     trap: [["Taken for fluid in the sac and tapped", "The needle in the aorta kills."]],
-    q: [{ q: "Black space beside the right atrium in a patient with an old aortic operation. What before any needle?", o: ["Colour and CT: is it the aorta?", "Nothing, tap it", "Antibiotic", "Water tablet"], w: "Blood in the space may be the aorta itself." }],
+    q: [{ q: "Black space beside the right atrium in a patient with an old aortic operation. What before any needle?", o: ["Colour and CT: is it the aorta?", "Nothing: tap it straight away", "Antibiotics for two weeks", "A water tablet and a new echo"], w: "Blood in the space may be the aorta itself." }],
     ch: [["aortic-aneurysm-dissection", "Aneurysm and tear of the aorta"]], src: [EP("compression of the right atrium", "Compression_of_right_atrium_E00364"), M("ACC/AHA: diseases of the aorta, 2022", "36322642")] }
 
   ]);

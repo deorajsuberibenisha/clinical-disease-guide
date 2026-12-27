@@ -153,7 +153,7 @@
     mx: { first: [["Exercise every day", "As important as the tablets."], ["Full-dose anti-inflammatory tablet", "If the first fails, try a second one."], ["No long steroid treatment"]], a: [["Two failed", [["Rheumatologist: injections that block TNF or IL-17", "Test for tuberculosis first."]]]], after: ["Red painful eye: eye doctor the same day."] },
     g: { bt: "Indomethacin, diclofenac and ibuprofen are on the Essential Medicines List 2025, the injections are not. Rule out tuberculosis first." },
     trap: [["HLA-B27 positive", "Many healthy people have it. It does not prove anything alone."]],
-    q: [{ q: "Which back pain speaks for inflammation?", o: ["Starts young, wakes at night, better with moving", "After lifting a sack", "Better with rest", "Only on walking at 75"], w: "Then ask for the MRI of these joints if the X-ray is normal." }],
+    q: [{ q: "Which back pain speaks for inflammation?", o: ["Starts young, wakes at night, better with moving", "Starts after lifting a heavy sack", "Gets better when lying still", "Starts at 75, only on long walks"], w: "Then ask for the MRI of these joints if the X-ray is normal." }],
     ch: [["spondyloarthritis-adult", "Inflammation of the spine"]], src: [CO("inflamed left sacroiliac joint", "M_Bechterew2_Spond_li_ISG_MR_pcor_T1_FatSAT_mit_GD.jpg")] },
 
   { id: "mri-rotator-cuff", grp: J, t: "Torn tendon in the shoulder", see: "The dark band above the head of the arm bone is thin and has a bright gap.", tease: "A 58-year-old farmer cannot sleep on the shoulder. Lifting the arm to the side hurts between 60 and 120 degrees.", dis: ["mri-avascular-necrosis", "mri-osteomyelitis", "mri-meniscus"],
@@ -164,7 +164,7 @@
     mx: { first: [["Exercise with a physiotherapist for 12 weeks"], ["Paracetamol, short course of ibuprofen"], ["One steroid injection", "Eases for weeks. Not again and again."]], a: [["Fall, and the arm cannot be lifted since", [["Scan and surgeon within weeks", "This one should be sewn."]]], ["No full tear", [["Surgery has no proven benefit"]]]] },
     g: { bt: "Ultrasound shows most full tears. Farmers and weavers: teach home exercises first." },
     trap: [["Tear on the scan of a 70-year-old", "Common without pain."], ["Cannot move, also not with help", "Frozen shoulder."]],
-    q: [{ q: "A 45-year-old fell on the shoulder yesterday and cannot lift the arm. X-ray normal. What next?", o: ["Ultrasound or MRI soon, and surgeon", "Exercises for 6 months", "Injection every week", "Sling for 3 months"], w: "A fresh tear is best sewn within weeks." }],
+    q: [{ q: "A 45-year-old fell on the shoulder yesterday and cannot lift the arm. X-ray normal. What next?", o: ["Ultrasound or MRI soon, and surgeon", "Exercises at home for 6 months", "A steroid injection every week", "A sling day and night for 3 months"], w: "A fresh tear is best sewn within weeks." }],
     ch: [["rotator-cuff-disorders", "Tendons of the shoulder"]], src: [CO("partial rupture of the supraspinatus tendon", "Subacromial_Impingement_with_Supraspinatus_Rupture.jpg")] },
 
   { id: "mri-pyomyositis", grp: J, t: "Pus in the buttock muscle", see: "Pockets with a bright rim inside the muscle beside the hip.", tease: "A healthy 17-year-old has had fever and deep pain in the buttock for a week. The skin looks normal.", dis: ["mri-osteomyelitis", "mri-avascular-necrosis", "mri-sacroiliitis"],

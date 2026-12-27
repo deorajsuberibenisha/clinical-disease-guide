@@ -25,7 +25,7 @@
     rd: [["Right lobe", "Huge lump", 1], ["Portal vein", "Free?", 1], ["Rest of the liver", "Hills?", 1]],
     why: "Hepatitis B, alcohol and mould poison (aflatoxin) damage the cells for years, until one of them no longer obeys.",
     mx: { first: [["CT in several phases, AFP"], ["Typical CT in cirrhosis: no needle needed"], ["Hepatitis B: tenofovir"], ["Small: cut out or burn. Large: treatment through the artery, tablets, comfort"]], after: ["Sudden pain and shock: the lump has burst."] },
-    dose: [{ d: "Paracetamol with cirrhosis", a: "Not more than 2 to 3 g a day.", no: "together with alcohol in large amounts." }],
+    dose: [{ d: "Paracetamol with cirrhosis", a: "Not more than 2 g a day.", no: "together with alcohol in large amounts." }],
     g: { bt: "One of the most frequent cancers in Bhutan. With cirrhosis: ultrasound every 6 months, with or without AFP. Hepatitis B vaccine at birth prevents it." },
     trap: [["Fever and a lump", "Pus looks alike.", "usg-liver-abscess"], ["Pain treated with ibuprofen", "Bleeding and kidney failure in cirrhosis."]],
     q: [{ q: "Cirrhosis, feels well. How do you find liver cancer in time?", o: ["Ultrasound every 6 months", "Only when it hurts", "CT every week", "Chest X-ray"], w: "Small ones can be cured, painful ones rarely." }],
@@ -51,7 +51,7 @@
     dose: [{ d: "Morphine by mouth, new to it", a: "2.5 to 5 mg every 4 hours, plus a dose when needed.", how: "Always with a laxative.", no: "in severe kidney failure without a lower dose." }],
     g: { bt: "CT at referral hospitals. Tube and Whipple operation may need referral abroad. Palliative care is available: start it early." },
     trap: [["Normal scan, but jaundice and weight loss", "Gas hides the pancreas. CT."]],
-    q: [{ q: "Painless jaundice at 70, gallbladder can be felt. What is most likely?", o: ["Cancer at the bile outlet", "Gallstones", "Hepatitis A", "Malaria"], w: "Stones make the gallbladder shrunken and painful." }],
+    q: [{ q: "Painless jaundice at 70, gallbladder can be felt. What is most likely?", o: ["Cancer at the bile outlet", "Gallstones in the duct", "Hepatitis A from food", "Malaria with jaundice"], w: "Stones make the gallbladder shrunken and painful." }],
     ch: [["pancreatic-cancer", "Cancer of the pancreas"]], src: [CO("pancreatic cancer", "Ultrasonography_of_pancreatic_cancer.jpg"), N("ng85", "Pancreatic cancer")] },
 
   { id: "usg-gas-gallbladder", grp: G3, t: "Gas in the gallbladder", see: "The wall of the gallbladder is bright with a dirty shadow. CT shows black gas in it.", tease: "A 72-year-old with diabetes, fever and pain on the right side. Within hours she is confused.", dis: ["usg-polyp", "usg-duct-stone", "usg-fatty-liver"],
@@ -96,7 +96,7 @@
     mx: { first: [["Find the cause"], ["Kidney that cannot make acid (distal RTA): citrate or bicarbonate"], ["Calcium high: parathyroid, vitamin D, cancer"], ["Drink much"]], after: ["Children grow again when the acid is treated."] },
     g: { bt: "Ask about vitamin D injections and calcium powders." },
     trap: [["White pyramids in a newborn in the first days", "Can be normal protein. Look again after two weeks."]],
-    q: [{ q: "White pyramids on both sides, bicarbonate 14, urine pH 7. What is it?", o: ["Distal renal tubular acidosis", "Gallstones", "Bladder infection", "Normal"], w: "The kidney cannot get rid of acid, though the blood is sour." }],
+    q: [{ q: "White pyramids on both sides, bicarbonate 14, urine pH 7. What is it?", o: ["Distal renal tubular acidosis", "Stones of the gallbladder", "A simple bladder infection", "A normal finding in youth"], w: "The kidney cannot get rid of acid, though the blood is sour." }],
     ch: [["hypercalcaemia", "Too much calcium"], ["stones-adult", "Kidney stones"]], src: [CO("medullary nephrocalcinosis", "Medullary_nephrocalcinoses.jpg"), N("ng118", "Renal and ureteric stones")] },
 
   { id: "usg-pyelonephritis", grp: G3, t: "Inflamed kidney", see: "The upper pole is paler than the rest and its border is washed out.", tease: "A 26-year-old with fever of 39.5, shivering, and pain in one flank.", dis: ["usg-kidney-cyst", "usg-angiomyolipoma", "usg-horseshoe"],
@@ -119,7 +119,7 @@
     mx: { first: [["Clean tube by himself, 4 to 6 times a day", "Better than a tube that stays."], ["Oxybutynin if the pressure is high"], ["Old man with this picture: prostate"]], after: ["Kidney scan and creatinine every year.", "Germs without fever: no antibiotic."] },
     g: { bt: "Teach patient AND family to use the tube. Children with an open spine need this from birth." },
     trap: [["\"He passes urine, so the bladder is fine\"", "It only runs over."]],
-    q: [{ q: "Broken spine, drips urine. What protects his life?", o: ["Emptying with a tube several times a day", "Nappies", "Less drinking", "Antibiotic for life"], w: "High pressure destroys the kidneys." }],
+    q: [{ q: "Broken spine, drips urine. What protects his life?", o: ["Emptying with a tube several times a day", "Nappies, changed several times a day", "Drinking less than a litre a day", "One antibiotic tablet daily for life"], w: "High pressure destroys the kidneys." }],
     ch: [["neurogenic-bladder", "Bladder in nerve disease"]], src: [CO("trabeculated bladder in nerve disease", "Hbltrab3.jpg"), N("cg148", "Bladder problems in nerve disease")] },
 
   { id: "usg-groin-hernia", grp: G3, t: "Hernia in the groin", see: "With every breath something slides through the canal towards the testis.", tease: "An 8-month-old boy has a lump in the groin when he cries. It is gone when he sleeps.", dis: ["usg-varicocele", "usg-epididymitis", "usg-lipoma"],
@@ -141,7 +141,7 @@
     mx: { first: [["Urologist within days"], ["Take it out through the GROIN", "Never a needle or a cut through the scrotum."], ["Offer to freeze sperm"]], after: ["Most are cured, even with spread."] },
     g: { bt: "National referral hospital. Chemotherapy may need referral abroad." },
     trap: [["\"Injury at football\"", "The blow only made him notice it."]],
-    q: [{ q: "Painless dark lump in the testis. What must you never do?", o: ["Needle through the scrotum", "Blood markers", "Scan the belly", "Refer"], w: "It spreads the cells to other nodes." }],
+    q: [{ q: "Painless dark lump in the testis. What must you never do?", o: ["Needle through the scrotum", "Take blood for markers", "Scan the belly nodes", "Refer him this week"], w: "It spreads the cells to other nodes." }],
     ch: [["testicular-cancer", "Cancer of the testis"]], src: [CO("probable seminoma", "Seminoma_in_ultrasound.jpg"), N("ng12", "Suspected cancer")] },
 
   { id: "usg-child-hydrocele", grp: G5, t: "Water in the scrotum of a child", see: "Only black, clear water under the thin skin.", tease: "A 10-month-old with one large side since birth. It shines red over a torch.", dis: ["usg-scrotal-hernia", "usg-haematocele", "usg-torsion"],
@@ -210,7 +210,7 @@
     mx: { first: [["Refer today to a centre for unborn babies"], ["Lack of blood: transfusion through the cord"], ["Fast heart: medicine through the mother"], ["Watch the MOTHER", "Swelling and high pressure like pre-eclampsia (mirror syndrome)."]] },
     g: { bt: "Blood group at the first visit. Rhesus negative: anti-D, which has to be organised in time." },
     trap: [["Mother swells, \"normal in pregnancy\"", "Mirror syndrome."]],
-    q: [{ q: "Baby with water in belly and chest. Which test of the mother comes first?", o: ["Blood group and antibodies", "Cholesterol", "Chest X-ray", "Sugar only"], w: "Antibodies are one of the few causes that can be treated." }],
+    q: [{ q: "Baby with water in belly and chest. Which test of the mother comes first?", o: ["Blood group and antibodies", "Cholesterol and fats", "X-ray of the chest", "Blood sugar and HbA1c"], w: "Antibodies are one of the few causes that can be treated." }],
     ch: [["non-immune-hydrops", "Water in the unborn baby"]], src: [CO("hydrops fetalis", "Ultrasound_Scan_ND_373.jpg"), M("SMFM: non-immune hydrops, 2015", "25557883")] },
 
   { id: "usg-breast-cyst", grp: GB, t: "Cyst in the breast", see: "A black drop with a smooth edge, and the tissue behind it shines.", tease: "A 44-year-old: a round lump appeared overnight and hurts before the period.", dis: ["usg-breast-cancer", "usg-breast-abscess", "usg-fibroadenoma"],

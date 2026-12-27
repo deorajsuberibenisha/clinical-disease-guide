@@ -39,7 +39,7 @@
     dose: [{ d: "Cloxacillin", a: "500 mg by mouth 4 times a day for 10 to 14 days.", how: "Safe while breastfeeding.", no: "in penicillin allergy.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "Needle before knife: ultrasound is in most district hospitals. An abscess that does not heal in a woman who is not breastfeeding: think of tuberculosis." },
     trap: [["\"Stop breastfeeding\"", "This makes it worse."], ["Red breast, no fever, not breastfeeding", "Inflammatory cancer."]],
-    q: [{ q: "Abscess while breastfeeding, healthy skin. What is best?", o: ["Needle under ultrasound, antibiotic, go on feeding", "Large cut and stop feeding", "Only antibiotics", "Wait"], w: "Heals faster and leaves no scar." }],
+    q: [{ q: "Abscess while breastfeeding, healthy skin. What is best?", o: ["Needle under ultrasound, antibiotic, go on feeding", "Large cut, drain, and stop breastfeeding", "Only antibiotics, and scan again in a month", "Wait for it to open, and bind the breast"], w: "Heals faster and leaves no scar." }],
     ch: [["breast-abscess", "Breast abscess"], ["mastitis-preg", "Mastitis"]], src: [CO("breast abscess", "Ultrasound_image_of_breast_110321112305_1125390.jpg"), NEML] },
 
   { id: "usg-carotid", grp: GN, t: "Narrow neck artery", see: "Chalk and plaque in the wall, and fast blood where the vessel is narrow.", tease: "A 67-year-old could not see with the right eye for five minutes, as if a curtain fell.", dis: ["usg-temporal-arteritis", "usg-dvt", "usg-graves"],
@@ -75,7 +75,7 @@
     dose: [{ d: "Carbimazole", a: "20 to 40 mg a day, later 5 to 15 mg a day.", no: "in the first three months of pregnancy (propylthiouracil then).", bt: "5 mg tablets are on the Essential Medicines List 2025." }, { d: "Propranolol", a: "40 mg by mouth 3 times a day, adjust to the pulse.", no: "in asthma.", bt: "40 mg tablets are on the list." }],
     g: { bt: "Standard Treatment Guideline 2024: carbimazole 15 to 60 mg a day with propranolol." },
     trap: [["Fever, confusion, pulse 160", "Thyroid storm: intensive care."]],
-    q: [{ q: "On carbimazole for 4 weeks, now sore throat and 39 °C. What first?", o: ["Stop carbimazole and blood count today", "Amoxicillin and go on", "Double the dose", "Wait 3 days"], w: "White blood cells may be missing." }],
+    q: [{ q: "On carbimazole for 4 weeks, now sore throat and 39 °C. What first?", o: ["Stop carbimazole and blood count today", "Amoxicillin and go on as before", "Double the dose of carbimazole", "Wait 3 days and drink much"], w: "White blood cells may be missing." }],
     ch: [["thyroid-adult", "Thyroid disease"], ["thyroid-storm", "Thyroid storm"]], src: [CO("Graves' disease", "Morbus_Basedow_Sonographie_22W_-_US_-_001.jpg"), STG] },
 
   { id: "usg-hashimoto", grp: GN, t: "Hashimoto's thyroid: moth-eaten", see: "The gland is dark and uneven, crossed by fine white lines.", tease: "A 41-year-old is tired, cold and constipated. The neck looks full.", dis: ["usg-graves", "usg-thyroid-cancer", "usg-lipoma"],
@@ -131,7 +131,7 @@
     why: "Too little water makes the salts in urine fall out.",
     mx: { first: [["Colic: diclofenac"], ["Fever with a block", "Emergency: antibiotic and drain today."], ["One kidney or pregnancy", "Hospital."]], a: [["Under 5 mm", [["Passes in most people"]]], ["5 to 10 mm, low in the ureter", [["Tamsulosin can help"]]], ["Over 10 mm", [["Urologist"]]]], after: ["Drink until the urine is pale: 2.5 to 3 litres a day.", "Less salt. Normal amount of milk.", "Calcium in blood once: high means parathyroid."] },
     dose: [{ d: "Diclofenac", a: "75 mg into the muscle once, then tablets if needed.", no: "in kidney failure, pregnancy or stomach ulcer." }, { d: "Tamsulosin", a: "0.4 mg by mouth once a day.", how: "Can lower the blood pressure on standing up." }],
-    g: { bt: "Standard Treatment Guideline 2024: pain relief first, 90% of stones under 4 mm pass, refer above 5 to 10 mm." },
+    g: { bt: "Standard Treatment Guideline 2024: pain relief first, 90% of stones under 4 mm pass, stones over 5 mm pass less often: ask the surgeon, who may give tamsulosin. Refer from 10 mm." },
     trap: [["\"Less milk against stones\"", "Wrong: more stones."]],
     q: [{ q: "Stone blocks the ureter, 39 °C, shivering. What saves life?", o: ["Drainage today", "Drink much", "Tamsulosin", "CT next week"], w: "Pus under pressure goes into the blood." }],
     ch: [["stones-adult", "Kidney stones"]], src: [CO("kidney stone", "Ultrasound_image_of_kidney_110315111908_1120060.jpg"), N("ng118", "Kidney stones"), STG] },
@@ -166,7 +166,7 @@
     mx: { first: [["Urine culture, creatinine"], ["Take the stone out through the urethra"], ["Treat the reason at the same time", "Otherwise it comes back."]], after: ["Child: more water, milk and egg, treat diarrhoea."] },
     g: { bt: "In children of poor Himalayan regions these stones come from diet and thirst. Surgery at the national and regional referral hospitals." },
     trap: [["Blood in the urine blamed on the stone", "Look into the bladder: a tumour can hide behind it."]],
-    q: [{ q: "Bright spot in the bladder. How do you tell a stone from a tumour?", o: ["Turn the patient: a stone rolls", "By the colour", "By age", "Blood test"], w: "A tumour is fixed to the wall." }],
+    q: [{ q: "Bright spot in the bladder. How do you tell a stone from a tumour?", o: ["Turn the patient: a stone rolls", "By colour: a stone is grey", "By age: the old get tumours", "By blood: a stone raises CRP"], w: "A tumour is fixed to the wall." }],
     ch: [["bladder-stones", "Bladder stones"]], src: [CO("bladder stone", "Ultrasound_Scan_ND_288.jpg")] },
 
   { id: "usg-full-bladder", grp: G3, t: "Bladder that never empties", see: "A huge black bladder with a wall like the inside of a basket.", tease: "An 85-year-old wets the bed at night. By day he passes only drops.", dis: ["usg-bladder-pouch", "usg-bladder-stone", "usg-ascites"],
@@ -247,7 +247,7 @@
     mx: { first: [["No trouble, normal sperm: nothing"]], a: [["Boy with a testis that stays small, or no child and poor sperm", [["Close the veins"]]]], after: ["New at over 40: rule out a kidney tumour."] },
     g: { bt: "General surgeons do this operation at referral hospitals." },
     trap: [["\"He is infertile because of it\"", "Up to 1 in 5 men has it, and most become fathers. Examine the woman as well."]],
-    q: [{ q: "New varicocele on the RIGHT that does not empty lying down. What do you look for?", o: ["Tumour of kidney or behind the belly", "Hernia only", "Infection", "Nothing"], w: "Something blocks the vein higher up." }],
+    q: [{ q: "New varicocele on the RIGHT that does not empty lying down. What do you look for?", o: ["Tumour of kidney or behind the belly", "Hernia that reaches the scrotum", "Infection of the testis or tube", "Nothing: the side does not matter"], w: "Something blocks the vein higher up." }],
     ch: [["hydrocele-varicocele", "Hydrocele and varicocele"]], src: [CO("varicocele", "Scrotal_ultrasonography_of_varicocele.jpg")] },
 
   { id: "usg-haematocele", grp: G5, t: "Old blood around the testis", see: "The black fluid is crossed by many white threads like a honeycomb.", tease: "A 58-year-old has had a swollen left scrotum for a few weeks. He remembers no blow.", dis: ["usg-varicocele", "usg-scrotal-hernia", "usg-torsion"],
@@ -281,7 +281,7 @@
     mx: { first: [["Hot joint: needle BEFORE the antibiotic", "Cells, Gram stain, culture, crystals. In sepsis do not lose time."], ["Pus: wash out today, antibiotic by vein"], ["Blood after a twist", "Torn ligament or broken bone."], ["Gout crystals", "Colchicine or ibuprofen. But both can be there."]] },
     g: { bt: "Every doctor in a district can empty a knee. In long quiet swelling think of tuberculosis." },
     trap: [["High uric acid, so gout", "Pus can be there in spite of it. Needle."]],
-    q: [{ q: "Hot swollen knee, 38.9 °C. What first?", o: ["Needle and look at the fluid", "Colchicine", "Plaster", "MRI"], w: "Pus destroys the joint within days." }],
+    q: [{ q: "Hot swollen knee, 38.9 °C. What first?", o: ["Needle and look at the fluid", "Colchicine for gout", "Plaster for two weeks", "MRI in the next days"], w: "Pus destroys the joint within days." }],
     ch: [["septic-arthritis-adult", "Pus in a joint"], ["knee-pain-adult", "Knee pain"]], src: [CO("knee joint effusion", "Knee_ultrasound_110331101733_1019530.jpg")] },
 
   { id: "usg-horseshoe", grp: G3, t: "Two kidneys joined in front of the spine", see: "A bridge of kidney tissue runs across the middle, in front of the aorta.", tease: "A 30-year-old with stones again and again. The lower ends of the kidneys cannot be found at their usual place.", dis: ["usg-aaa", "usg-chronic-kidney", "usg-bowel-obstruction"],

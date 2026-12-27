@@ -19,7 +19,7 @@
     dose: [{ d: "Ceftriaxone, bleeding with cirrhosis", a: "1 g IV once a day, up to 7 days.", no: "after a severe reaction to a cephalosporin.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "Alcohol disease of the liver is a leading cause of death. Endoscopy is at the national and regional referral hospitals: give the medicines before the journey." },
     trap: [["Bright worms taken for lymph nodes", "Vessels go on from slice to slice."]],
-    q: [{ q: "Cirrhosis, vomiting blood, haemoglobin 8.2. How much blood?", o: ["None for now, keep it at 7 to 8", "4 units at once", "Up to 12", "Plasma only"], w: "Too much blood starts the bleeding again. Give it at once if the pressure is falling." }],
+    q: [{ q: "Cirrhosis, vomiting blood, haemoglobin 8.2. How much blood?", o: ["None for now, keep it at 7 to 8", "4 units at once, before the camera", "Enough to reach 12 g/dL", "Plasma only, no red cells"], w: "Too much blood starts the bleeding again. Give it at once if the pressure is falling." }],
     ch: [["cirrhosis-adult", "Cirrhosis"], ["ugib-adult", "Vomiting blood"]], src: [CO("fundal varices in cirrhosis", "Fundusvarizen.jpg"), NEML] },
 
   { id: "ct-portal-clot", grp: B, t: "Clot in the portal vein", see: "The large vein of the liver is grey instead of bright.", tease: "A 38-year-old has had dull belly pain and fever for ten days, after appendicitis.", dis: ["ct-portal-hypertension", "ct-mesenteric-ischaemia", "ct-liver-abscess"],
@@ -115,7 +115,7 @@
     mx: { first: [["Blood pressure low and early", "ACE inhibitor or losartan."], ["Drink enough, little salt"], ["No ibuprofen, no diclofenac"], ["Creatinine every year"]], a: [["Problems", [["Fever and pain", "Infected cyst: an antibiotic that enters cysts, for weeks."], ["Blood in the urine", "Burst cyst: rest and fluid."], ["Sudden worst headache", "Burst vessel in the brain: CT now."]]]], after: ["Children have a risk of 1 in 2. Blood pressure from childhood, scan as adults after a talk."] },
     g: { bt: "Ultrasound in the district makes the diagnosis. Dialysis and transplant care through the national referral hospital." },
     trap: [["Headache ignored", "Burst brain vessels are more frequent in these families."]],
-    q: [{ q: "What slows the loss of kidney function best in this disease?", o: ["Good blood pressure with an ACE inhibitor or losartan", "Draining all cysts", "Water tablets", "High protein food"], w: "Pressure is the enemy that you can treat." }],
+    q: [{ q: "What slows the loss of kidney function best in this disease?", o: ["Good blood pressure, with losartan for example", "Draining all the cysts through a needle", "Water tablets to flush the cysts", "A diet with much protein"], w: "Pressure is the enemy that you can treat." }],
     ch: [["ckd-adult", "Chronic kidney disease"], ["polycystic-liver-disease", "Cysts in the liver"]], src: [CO("polycystic kidney disease", "CT_scan_autosomal_dominant_polycystic_kidney_disease.jpg")] },
 
   { id: "ct-kidney-tumour", grp: B, t: "Tumour of the kidney that bleeds", see: "The kidney has lost its shape. A lump and grey blood lie beside it.", tease: "A 58-year-old smoker has flank pain and red urine without burning.", dis: ["ct-cystic-kidneys", "ct-kidney-infection", "ct-kidney-infarct"],
@@ -127,7 +127,7 @@
     mx: { first: [["Bleeds and pressure falls", "Blood, and close the artery by catheter."], ["Red urine without pain", "Ultrasound, and look into the bladder."], ["CT of the chest"]], a: [["Only in the kidney", [["Surgery cures many", "Small ones: only the lump is cut out."]]]] },
     g: { bt: "Do not treat red urine as an infection again and again without a culture. Surgery at the national referral hospital or abroad." },
     trap: [["\"Red urine because of warfarin\"", "The medicine only shows a disease that is there. Examine."]],
-    q: [{ q: "A 58-year-old has red urine once, no pain, culture negative. What do you do?", o: ["Scan the kidneys and look into the bladder", "Antibiotic", "Nothing, it has stopped", "Iron"], w: "Painless blood is cancer until proven otherwise." }],
+    q: [{ q: "A 58-year-old has red urine once, no pain, culture negative. What do you do?", o: ["Scan the kidneys and look into the bladder", "Give an antibiotic for a week", "Nothing: the bleeding has stopped", "Give iron tablets and wait"], w: "Painless blood is cancer until proven otherwise." }],
     ch: [["bladder-kidney-cancer", "Cancer of bladder and kidney"], ["haematuria-adult", "Blood in the urine"]], src: [CO("bleeding kidney tumour", "Kidneytumorandblood.png"), CO("cystic renal cell carcinoma", "Zystoides_Nierenzellkarzinom_73W_-_CT_axial_und_coronar_KM_pv_-_001.jpg")] },
 
   { id: "ct-phaeo", grp: B, t: "Adrenal tumour that makes adrenaline", see: "A round lump sits above the left kidney.", tease: "A 36-year-old has attacks of headache, sweating and racing heart. The pressure jumps to 230/130.", dis: ["ct-kidney-tumour", "ct-cystic-kidneys", "ct-pancreas-cancer"],
@@ -162,7 +162,7 @@
     dose: [{ d: "Cloxacillin", a: "2 g IV every 6 hours.", how: "Change by culture. If there is no improvement think of resistant staphylococcus.", no: "in penicillin allergy.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "Always think of tuberculosis of the spine. Cold abscess: little fever, slow." },
     trap: [["Treated as a hip problem", "The hip joint moves freely when bent."], ["Appendicitis behind the caecum", "Also hurts when the hip is stretched."]],
-    q: [{ q: "Pus from the psoas muscle. Which test must not be forgotten?", o: ["Xpert for tuberculosis", "Uric acid", "CA-125", "Thyroid"], w: "It changes the treatment completely." }],
+    q: [{ q: "Pus from the psoas muscle. Which test must not be forgotten?", o: ["Xpert for tuberculosis", "Uric acid in blood", "CA-125 in blood", "Thyroid function"], w: "It changes the treatment completely." }],
     ch: [["pyomyositis", "Pus in the muscle"], ["potts-adult", "Tuberculosis of the spine"]], src: [CO("abscess in the psoas muscle", "Paraspinalabscess.png"), NEML] },
 
   { id: "ct-wall-bleed", grp: B, t: "Bleeding into the belly wall", see: "The straight belly muscle is swollen like a spindle.", tease: "An 81-year-old on a blood thinner coughed all week. Now a painful lump in the lower belly, haemoglobin 7.", dis: ["ct-psoas-abscess", "ct-spleen-injury", "ct-intussusception"],
@@ -173,7 +173,7 @@
     mx: { first: [["Stop the blood thinner, INR"], ["Reverse it", "Warfarin: vitamin K by vein, with clotting factors or plasma. Apixaban: clotting factors."], ["Blood, if needed"], ["Goes on bleeding", "Close the artery by catheter."]], after: ["Start the blood thinner again after a careful decision, mostly after several days to weeks."] },
     g: { bt: "Vitamin K and plasma are available, concentrated clotting factors may not be. Catheter treatment needs a referral centre." },
     trap: [["Opened as an acute belly", "The pain gets worse when the patient lifts the head: it is the wall."]],
-    q: [{ q: "On warfarin, INR 6, growing lump in the belly wall, pressure falling. What besides blood?", o: ["Vitamin K by vein and plasma or clotting factors", "Only pressure bandage", "Aspirin", "Nothing, it stops alone"], w: "The clotting must work again first." }],
+    q: [{ q: "On warfarin, INR 6, growing lump in the belly wall, pressure falling. What besides blood?", o: ["Vitamin K by vein and clotting factors", "Only a tight bandage around the belly", "Aspirin and a new CT tomorrow", "Nothing: it always stops by itself"], w: "The clotting must work again first." }],
     ch: [["rectus-sheath-haematoma", "Bleeding in the belly wall"]], src: [CO("rectus sheath haematoma with active bleeding", "Rektusscheidenhaematom_-_CT_axial_-_mit_aktiver_Blutung.jpg")] },
 
   { id: "ct-intussusception", grp: B, t: "Bowel inside bowel in an adult", see: "A target: a ring in a ring, with a little fat inside.", tease: "A 47-year-old has had cramps for weeks that come and go. Today he vomits.", dis: ["ct-small-bowel-obstruction", "ct-volvulus", "ct-wall-bleed"],
@@ -185,7 +185,7 @@
     mx: { first: [["Blocked, pain, or colon", "Surgeon: cut it out. In adults no air enema."], ["Found by chance, short, well", "Scan again."]], after: ["Tissue to the laboratory."] },
     g: { bt: "Children: ultrasound and air or water enema where a surgeon is ready. Adults: surgery." },
     trap: [["Child's rule used in an adult", "In adults the cause is a tumour in most cases."]],
-    q: [{ q: "What is different in adults?", o: ["Mostly there is a tumour or another cause", "It always heals alone", "It is never painful", "Enema cures most"], w: "That is why it is cut out." }],
+    q: [{ q: "What is different in adults?", o: ["Mostly there is a tumour or another cause", "It always slides back by itself", "It never causes any pain", "An enema cures most of them"], w: "That is why it is cut out." }],
     ch: [["bowel-obstruction-adult", "Blocked bowel"]], src: [CO("small bowel intussusception", "Invagination_003_CT_ax.png")] },
 
   { id: "ct-lung-abscess", grp: C, t: "Lung abscess on CT", see: "A white patch in the lung with air holes and a level inside.", tease: "A 41-year-old had a fit two weeks ago. Since then fever and foul sputum.", dis: ["ct-pulmonary-tb", "ct-lung-cancer", "ct-empyema"],
@@ -197,7 +197,7 @@
     dose: [CEF],
     g: { bt: "Standard Treatment Guideline 2024 gives 7 days for pneumonia. This disease needs weeks." },
     trap: [["Needle through the healthy lung", "Pus can run into the other lung."]],
-    q: [{ q: "How do you tell pus in the lung sac from an abscess in the lung?", o: ["Lens shape that pushes the lung away", "Fever", "Colour of the sputum", "Age"], w: "The lung sac needs a tube, the abscess mostly does not." }],
+    q: [{ q: "How do you tell pus in the lung sac from an abscess in the lung?", o: ["Lens shape that pushes the lung away", "Fever that lasts longer than a week", "Colour and smell of the sputum", "Age of the patient above 50"], w: "The lung sac needs a tube, the abscess mostly does not." }],
     ch: [["lung-abscess-adult", "Lung abscess"]], src: [CO("lung abscess", "PulmonaryabsNo.png"), NEML] },
 
   { id: "ct-pcp", grp: C, t: "Pneumocystis: map of milk glass", see: "Grey milk-glass patches beside clear lung, like a map. The vessels can still be seen.", tease: "A 34-year-old has lost weight, coughs without sputum, and the saturation falls from 94 to 82% on walking. The chest sounds clear.", dis: ["ct-ground-glass", "ct-miliary-tb", "ct-lung-fibrosis"],
@@ -207,7 +207,7 @@
     why: "A fungus fills the air sacs with foam. It harms only people whose defence is weak.",
     cause: ["HIV with CD4 below 200", "Steroid for weeks, chemotherapy, transplant"],
     mx: { first: [["HIV test, and treat at once", "Do not wait for proof."], ["Co-trimoxazole for 21 days"], ["Low oxygen", "Prednisolone from the first day, if PaO₂ is below 70 mmHg or saturation below 92%."]], after: ["Then a preventive dose.", "Start HIV treatment within about 2 weeks."] },
-    dose: [{ d: "Co-trimoxazole, high dose", a: "15 to 20 mg/kg of the trimethoprim part a day, in 3 or 4 doses, for 21 days.", how: "Example: 50 kg = 750 to 1000 mg of trimethoprim a day. A 960 mg tablet holds 160 mg: about 2 tablets 3 times a day.", no: "in sulfa allergy. Reduce it in kidney disease and watch potassium.", bt: "Co-trimoxazole is on the Essential Medicines List 2025." }],
+    dose: [{ d: "Co-trimoxazole, high dose", a: "15 to 20 mg/kg of the trimethoprim part a day, in 3 or 4 doses, for 21 days.", how: "Example: 50 kg = 750 to 1000 mg of trimethoprim a day. A 960 mg tablet holds 160 mg: about 2 tablets 3 times a day.", no: "in sulfa allergy. Reduce it in kidney disease and watch potassium.", bt: "Co-trimoxazole is on the Essential Medicines List 2025." }, { d: "Prednisolone, if oxygen is low", a: "40 mg by mouth twice a day for 5 days, then 40 mg once a day for 5 days, then 20 mg once a day for 11 days.", how: "Start with the first dose of co-trimoxazole, at the latest within 72 hours.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "No section in the Standard Treatment Guideline 2024. The national HIV programme gives the preventive dose." },
     trap: [["\"The chest is clear\"", "Let the patient walk with the oximeter."], ["Steroid stopped after long use", "Fever and breathlessness then can be this."]],
     q: [{ q: "HIV, dry cough, saturation falls on walking, film normal. What do you do?", o: ["Treat for Pneumocystis now", "Wait for a CT next week", "Cough syrup", "Stop HIV tests"], w: "Every day of waiting lowers the chance." }],
