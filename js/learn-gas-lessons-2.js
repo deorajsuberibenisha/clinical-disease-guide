@@ -65,7 +65,7 @@
     key: [["Lactate 8 to 10 or more after a fire", "Think of cyanide. Carbon monoxide alone rarely does this."], ["COHb 28%", "Carbon monoxide is there too."], ["Pulse oximeter 99%", "It lies."], ["Venous blood as red as arterial"]],
     why: "Burning foam, wool and plastic make cyanide. It stops the last step of oxygen use in every cell.",
     mx: { first: [["100% oxygen, and a tube early", "Soot, hoarse voice or burnt lips: the throat swells."], ["Hydroxocobalamin"], ["Not to be had: sodium thiosulfate"], ["No nitrites after a fire", "They take away more oxygen carriers."]] },
-    dose: [{ d: "Hydroxocobalamin", a: "5 g IV over 15 minutes. Again 5 g if severe.", c: "70 mg/kg.", how: "Take blood first: it colours the blood red and disturbs tests." }, { d: "Sodium thiosulfate", a: "12.5 g IV.", c: "400 mg/kg.", how: "Slower. When hydroxocobalamin is not available." }],
+    dose: [{ d: "Hydroxocobalamin", a: "5 g IV over 15 minutes. Again 5 g if severe.", c: "70 mg/kg.", how: "Take blood first: it colours the blood red and disturbs tests." }, { d: "Sodium thiosulfate", a: "12.5 g IV.", c: "250 mg/kg, at most 12.5 g.", how: "Slower. When hydroxocobalamin is not available." }],
     g: { bt: "Ask the pharmacy today which antidote is stocked. The 1 mg vitamin B12 ampoules cannot replace it." },
     trap: [["Only treated for burns", "The gas kills before the burn."]],
     q: [{ q: "After a house fire: unconscious, lactate 14. Which antidote?", o: ["Hydroxocobalamin", "Methylene blue", "Naloxone", "Atropine"], w: "It binds cyanide and is safe with carbon monoxide." }], ch: [["cyanide-poisoning", "Cyanide poisoning"], ACID], src: [["Lactate as a marker of cyanide in smoke: Baud, N Engl J Med 1991", "https://europepmc.org/article/MED/1944484"]] },
