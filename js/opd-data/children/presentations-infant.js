@@ -1403,7 +1403,7 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "alsoConsider": "Also consider: milk going the wrong way (cough and cyanotic spells with every feed: a hole between trachea and oesophagus, or a cleft palate), chlamydia pneumonia (3 to 12 weeks, sticky eyes, no fever), a hernia of the diaphragm, and TB in the mother.",
-  "moreWords": ["noisy breathing", "noisy breath", "stridor", "chesty", "blocked nose"],
+  "moreWords": ["noisy breathing", "noisy breath", "stridor", "chesty"],
   "extraExam": ["general", "growth", "resp-look", "chest", "heart", "jvp-legs", "nose-sinuses", "mouth-ears", "abdomen"]
  },
  "sore-throat": {
@@ -14668,6 +14668,803 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 0.8},
     {"id": "injury-abuse", "weight": 0.4},
     {"id": "uti", "weight": 0.4}
+   ]
+  }
+ },
+ "nose": {
+  "title": "Blocked or runny nose, or a nosebleed, in a young baby",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "viral-uri-bronchitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Feeds well, no fever, breathes quietly",
+      "keywords": ["feeding well", "sucking well", "active", "no fever", "sleeps well"]
+     },
+     {
+      "text": "Others at home with a viral URTI",
+      "keywords": [
+       "others at home",
+       "mother has cold",
+       "sibling has cold",
+       "brother has cold",
+       "sister has cold",
+       "family has cold"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "stops breathing",
+       "stopped breathing",
+       "apnoea",
+       "apnea",
+       "turned blue",
+       "turns blue",
+       "blue lips",
+       "blue spell",
+       "blue spells",
+       "cyanosis",
+       "cyanosed",
+       "bluish lips"
+      ],
+      "add": -2
+     }
+    ]
+   },
+   {
+    "id": "choanal-atresia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Blue at rest or feeding, pink on crying",
+      "keywords": [
+       "pink on crying",
+       "pink when crying",
+       "better on crying",
+       "better when crying",
+       "improves on crying",
+       "relieved by crying",
+       "blue at rest",
+       "blue when quiet",
+       "blue when feeding",
+       "blue during feeds",
+       "blue while feeding",
+       "turns blue while feeding",
+       "turns blue during feeding",
+       "cyanosis relieved by crying",
+       "cyanosis at rest",
+       "stops breathing",
+       "stopped breathing",
+       "apnoea",
+       "apnea",
+       "turned blue",
+       "turns blue",
+       "blue lips",
+       "blue spell",
+       "blue spells",
+       "cyanosis",
+       "cyanosed",
+       "bluish lips"
+      ]
+     },
+     {
+      "text": "Since birth",
+      "keywords": ["since birth", "from birth", "first day", "newborn"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "pink on crying",
+       "pink when crying",
+       "better on crying",
+       "better when crying",
+       "improves on crying",
+       "relieved by crying",
+       "blue at rest",
+       "blue when quiet",
+       "blue when feeding",
+       "blue during feeds",
+       "blue while feeding",
+       "turns blue while feeding",
+       "turns blue during feeding",
+       "cyanosis relieved by crying",
+       "cyanosis at rest"
+      ],
+      "add": 3
+     },
+     {
+      "words": [
+       "stops breathing",
+       "stopped breathing",
+       "apnoea",
+       "apnea",
+       "turned blue",
+       "turns blue",
+       "blue lips",
+       "blue spell",
+       "blue spells",
+       "cyanosis",
+       "cyanosed",
+       "bluish lips"
+      ],
+      "add": 1.2
+     },
+     {
+      "words": ["since birth", "from birth"],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, hot or cold, moves little",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "lethargic",
+       "less active"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "lethargic"
+      ],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "pneumonia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "60 breaths or more, grunting, indrawing",
+      "keywords": [
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath"
+      ]
+     },
+     {
+      "text": "Fever, feeds less",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     }
+    ],
+    "onlyHere": true,
+    "said": [
+     {
+      "words": [
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath"
+      ],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "bronchiolitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A viral URTI, then cough, tachypnoea or pauses",
+      "keywords": [
+       "cough",
+       "wheeze",
+       "wheezing",
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "stops breathing",
+       "stopped breathing",
+       "apnoea",
+       "apnea",
+       "turned blue",
+       "turns blue",
+       "blue lips",
+       "blue spell",
+       "blue spells",
+       "cyanosis",
+       "cyanosed",
+       "bluish lips"
+      ]
+     }
+    ],
+    "onlyHere": true,
+    "said": [
+     {
+      "words": [
+       "fast breathing",
+       "rapid breathing",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "grunting",
+       "indrawing",
+       "chest indrawing",
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "wheeze",
+       "wheezing"
+      ],
+      "add": 1.8
+     },
+     {
+      "words": ["cough", "stops breathing", "apnoea", "apnea"],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "congenital-syphilis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Snuffles, blood-stained, rash on palms and soles",
+      "keywords": ["snuffles", "blood stained", "blood stained discharge", "rash", "peeling", "rash on palms", "rash on soles"]
+     },
+     {
+      "text": "Mother not tested or not treated",
+      "keywords": [
+       "mother syphilis",
+       "mother vdrl positive",
+       "mother rpr positive",
+       "mother not tested",
+       "no antenatal care",
+       "home delivery"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "snuffles",
+       "blood stained",
+       "blood stained discharge",
+       "rash on palms",
+       "rash on soles",
+       "mother syphilis",
+       "mother vdrl positive"
+      ],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "infant-reflux",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Milk through the nose after feeds, gains weight",
+      "keywords": [
+       "milk from nose",
+       "milk coming from nose",
+       "milk through nose",
+       "vomits milk",
+       "spits up",
+       "after feeds",
+       "regurgitation"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["milk from nose", "milk coming from nose", "milk through nose", "regurgitation", "spits up"],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "newborn-bleeding",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bleeds elsewhere, or no vitamin K",
+      "keywords": [
+       "bruises",
+       "bruising",
+       "easy bruising",
+       "bruises easily",
+       "bruise easily",
+       "bleeding gums",
+       "gum bleeding",
+       "gum bleed",
+       "bleeding from gums",
+       "bleeding from the gums",
+       "bleeding from gum",
+       "bleeding gum",
+       "bleeding from nose and gums",
+       "bleeding from gums and nose",
+       "petechiae",
+       "petechial rash",
+       "petechia",
+       "purpura",
+       "purpuric rash",
+       "purple spots",
+       "red spots on legs",
+       "red spots on skin",
+       "ecchymosis",
+       "ecchymoses",
+       "low platelets",
+       "platelets low",
+       "platelet low",
+       "low platelet",
+       "low platelet count",
+       "thrombocytopenia",
+       "itp",
+       "leukaemia",
+       "leukemia",
+       "purple spots",
+       "purple rash",
+       "purpura",
+       "bruises",
+       "bruise",
+       "bruising",
+       "petechiae",
+       "do not fade",
+       "does not fade",
+       "not fading",
+       "non blanching",
+       "do not blanch",
+       "does not blanch",
+       "cord bleeding",
+       "bleeding from cord",
+       "no vitamin k",
+       "vitamin k not given",
+       "home delivery",
+       "blood in stool"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "bruises",
+       "bruising",
+       "easy bruising",
+       "bruises easily",
+       "bruise easily",
+       "bleeding gums",
+       "gum bleeding",
+       "gum bleed",
+       "bleeding from gums",
+       "bleeding from the gums",
+       "bleeding from gum",
+       "bleeding gum",
+       "bleeding from nose and gums",
+       "bleeding from gums and nose",
+       "petechiae",
+       "petechial rash",
+       "petechia",
+       "purpura",
+       "purpuric rash",
+       "purple spots",
+       "red spots on legs",
+       "red spots on skin",
+       "ecchymosis",
+       "ecchymoses",
+       "low platelets",
+       "platelets low",
+       "platelet low",
+       "low platelet",
+       "low platelet count",
+       "thrombocytopenia",
+       "itp",
+       "leukaemia",
+       "leukemia",
+       "purple spots",
+       "purple rash",
+       "purpura",
+       "bruises",
+       "bruise",
+       "bruising",
+       "petechiae",
+       "do not fade",
+       "does not fade",
+       "not fading",
+       "non blanching",
+       "do not blanch",
+       "does not blanch",
+       "cord bleeding",
+       "bleeding from cord",
+       "no vitamin k",
+       "vitamin k not given"
+      ],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A bruise, a fall, or a story that does not fit",
+      "keywords": ["bruise", "bruises", "fall", "fell", "injury", "dropped", "hit"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["bruise", "bruises", "fell", "dropped", "injury"],
+      "add": 1.6
+     }
+    ]
+   }
+  ],
+  "testsFrom": [
+   {"from": 0, "score": 1.5}
+  ],
+  "danger": [
+   {"id": "airway", "ddx": "choanal-atresia", "text": "Choanal atresia: blue at rest or feeding, pink on crying"},
+   {
+    "id": "sepsis",
+    "ddx": "newborn-sepsis",
+    "text": "Neonatal sepsis: feeds less, hot or cold, 60 breaths or more, moves little"
+   },
+   {
+    "id": "syphilis",
+    "ddx": "congenital-syphilis",
+    "sites": ["cold", "water", "blocked", "thick", "oneside", "bleed"],
+    "text": "Congenital syphilis: blood-stained snuffles, rash on palms and soles, mother not tested"
+   },
+   {
+    "id": "bleeding",
+    "ddx": "newborn-bleeding",
+    "sites": ["bleed", "bleed-fever", "injury-bleed"],
+    "atSite": true,
+    "text": "No vitamin K, thrombocytopenia, or an injury: never normal at this age"
+   }
+  ],
+  "course": [
+   {
+    "from": 0,
+    "sites": ["bleed", "bleed-fever", "injury-bleed"],
+    "text": "epistaxis under 2 months is never normal: refer today"
+   },
+   {
+    "from": 0,
+    "to": 14,
+    "text": "a viral URTI is gone in 1 to 2 weeks; feeds less, fever or tachypnoea is sepsis until excluded"
+   },
+   {"from": 14.01, "text": "over 2 weeks: one side, blood-stained, or poor weight gain needs a cause"}
+  ],
+  "do": [
+   {
+    "text": "Vitamin K given at birth? Undress the baby: bruises, petechiae, cord, gums, stool, fontanelle",
+    "sites": ["bleed", "bleed-fever", "injury-bleed", "leech"],
+    "named": true,
+    "lead": true
+   },
+   {
+    "text": "Watch one feed: a baby who cannot breathe through the nose cannot suck",
+    "notSites": ["bleed", "bleed-fever", "injury-bleed", "leech"],
+    "lead": true
+   },
+   {"text": "Breaths for a full minute, twice if 60 or more; indrawing, SpO₂, temperature", "lead": true},
+   {
+    "text": "Colour at rest, on feeding and on crying",
+    "notSites": ["bleed", "bleed-fever", "injury-bleed", "leech"],
+    "lead": true
+   },
+   {
+    "text": "A mirror under each nostril: mist on both sides? Weight on the growth card",
+    "notSites": ["bleed", "bleed-fever", "injury-bleed", "leech"]
+   },
+   {
+    "text": "A few drops of saline, then a moist wick, before each feed; short feeds, more often",
+    "notSites": ["bleed", "bleed-fever", "injury-bleed", "leech"]
+   },
+   {
+    "text": "Mother's syphilis serology: see the MCH book",
+    "notSites": ["bleed", "bleed-fever", "injury-bleed", "leech"]
+   }
+  ],
+  "avoid": "Decongestant drops, cold or cough syrup, vapour rub, antihistamines, oil or breast milk in the nose; antibiotics for a cold in a baby who is well",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "A young baby breathes through the nose: a viral URTI can stop the feeding.",
+     "Noisy, blocked nose, but feeds well, no fever, fewer than 60 breaths: saline and a wick, and see again in 2 days.",
+     "Any danger sign (feeds poorly, 37.5 °C or more, under 35.5 °C, 60 breaths or more, indrawing, moves little): first injections, keep warm, refer.",
+     "Blue when quiet and pink when crying: oral airway, then refer."
+    ],
+    "sources": ["imnci2025", "who-pocket2013", "guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: withdrawal when the mother took opioids or alcohol (sneezes, trembles, cries), a cleft palate (milk through the nose), a blocked tear duct (watery eye, not nose), a lump at the root of the nose that swells on crying (encephalocele: never put a needle in it), and hypothyroidism (blocked nose, big tongue, long jaundice).",
+  "moreWords": ["snuffles", "noisy nose", "milk from nose", "milk coming from nose", "milk through nose"],
+  "extraExam": ["general", "resp-look", "chest", "nose-sinuses", "mouth-ears", "fontanelle", "skin", "heart", "growth"],
+  "noButton": ["itch", "sore", "injury", "oneside"],
+  "siteDdx": {
+   "cold": [
+    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "choanal-atresia", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "bronchiolitis", "weight": 1.1},
+    {"id": "pneumonia", "weight": 1.0},
+    {"id": "infant-reflux", "weight": 0.9},
+    {"id": "congenital-syphilis", "weight": 0.8}
+   ],
+   "water": [
+    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "choanal-atresia", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "bronchiolitis", "weight": 1.1},
+    {"id": "pneumonia", "weight": 1.0},
+    {"id": "infant-reflux", "weight": 0.9},
+    {"id": "congenital-syphilis", "weight": 0.8}
+   ],
+   "itch": [
+    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "choanal-atresia", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "bronchiolitis", "weight": 1.1},
+    {"id": "pneumonia", "weight": 1.0},
+    {"id": "infant-reflux", "weight": 0.9},
+    {"id": "congenital-syphilis", "weight": 0.8}
+   ],
+   "blocked": [
+    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "choanal-atresia", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "bronchiolitis", "weight": 1.1},
+    {"id": "pneumonia", "weight": 1.0},
+    {"id": "infant-reflux", "weight": 0.9},
+    {"id": "congenital-syphilis", "weight": 0.8}
+   ],
+   "thick": [
+    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "choanal-atresia", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "bronchiolitis", "weight": 1.1},
+    {"id": "pneumonia", "weight": 1.0},
+    {"id": "infant-reflux", "weight": 0.9},
+    {"id": "congenital-syphilis", "weight": 0.8}
+   ],
+   "oneside": [
+    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "choanal-atresia", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "bronchiolitis", "weight": 1.1},
+    {"id": "pneumonia", "weight": 1.0},
+    {"id": "infant-reflux", "weight": 0.9},
+    {"id": "congenital-syphilis", "weight": 0.8}
+   ],
+   "sore": [
+    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "choanal-atresia", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "bronchiolitis", "weight": 1.1},
+    {"id": "pneumonia", "weight": 1.0},
+    {"id": "infant-reflux", "weight": 0.9},
+    {"id": "congenital-syphilis", "weight": 0.8}
+   ],
+   "smell": [
+    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "choanal-atresia", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "bronchiolitis", "weight": 1.1},
+    {"id": "pneumonia", "weight": 1.0},
+    {"id": "infant-reflux", "weight": 0.9},
+    {"id": "congenital-syphilis", "weight": 0.8}
+   ],
+   "bleed": [
+    {"id": "newborn-bleeding", "weight": 3.0},
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "newborn-sepsis", "weight": 1.8},
+    {"id": "viral-uri-bronchitis", "weight": 1.2},
+    {"id": "congenital-syphilis", "weight": 0.8}
+   ],
+   "bleed-fever": [
+    {"id": "newborn-bleeding", "weight": 3.0},
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "newborn-sepsis", "weight": 1.8},
+    {"id": "viral-uri-bronchitis", "weight": 1.2},
+    {"id": "congenital-syphilis", "weight": 0.8}
+   ],
+   "injury": [
+    {"id": "injury-abuse", "weight": 4.0},
+    {"id": "newborn-bleeding", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 0.8}
+   ],
+   "injury-bleed": [
+    {"id": "injury-abuse", "weight": 4.0},
+    {"id": "newborn-bleeding", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 0.8}
+   ],
+   "injury-sore": [
+    {"id": "injury-abuse", "weight": 4.0},
+    {"id": "newborn-bleeding", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 0.8}
+   ],
+   "injury-blocked": [
+    {"id": "injury-abuse", "weight": 4.0},
+    {"id": "newborn-bleeding", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 0.8}
+   ],
+   "injury-drip": [
+    {"id": "injury-abuse", "weight": 4.0},
+    {"id": "newborn-bleeding", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 0.8}
+   ],
+   "drip": [
+    {"id": "injury-abuse", "weight": 4.0},
+    {"id": "newborn-bleeding", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 0.8}
+   ],
+   "object": [
+    {"id": "injury-abuse", "weight": 2.0},
+    {"id": "viral-uri-bronchitis", "weight": 1.6},
+    {"id": "choanal-atresia", "weight": 0.8}
+   ],
+   "leech": [
+    {"id": "newborn-bleeding", "weight": 3.0},
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "newborn-sepsis", "weight": 1.8},
+    {"id": "viral-uri-bronchitis", "weight": 1.2},
+    {"id": "congenital-syphilis", "weight": 0.8}
+   ],
+   "hit": [
+    {"id": "injury-abuse", "weight": 1.0}
+   ],
+   "headhit": [
+    {"id": "injury-abuse", "weight": 1.0}
+   ],
+   "fever": [
+    {"id": "newborn-sepsis", "weight": 1.0}
    ]
   }
  }

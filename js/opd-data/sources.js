@@ -238,5 +238,15 @@ OPD_DATA.add("sources", {
  "imnci-hosp2024": {
   "cite": "Ministry of Health, Bhutan. Hospital Based Integrated Management of Neonatal and Childhood Illness (IMNCI), 3rd edition, October 2024.",
   "url": "https://moh.gov.bt/wp-content/uploads/2025/01/Hospital-Based-IMNCI-3rd-edition-2024.pdf"
- }
+ },
+ "murtagh-ch48": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 48: Nasal disorders."},
+ "mhra-cold2009": {
+  "cite": "MHRA and Commission on Human Medicines. Over-the-counter cough and cold medicines for children. Drug Safety Update, April 2009 (page of December 2014).",
+  "url": "https://www.gov.uk/drug-safety-update/over-the-counter-cough-and-cold-medicines-for-children"
+ },
+ "fda-cold": {
+  "cite": "U.S. Food and Drug Administration. Use caution when giving cough and cold products to kids.",
+  "url": "https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids"
+ },
+ "ahb2025": {"cite": "Ministry of Health, Bhutan. Annual Health Bulletin 2025, Table 2.3 (cases of 2024)."}
 });

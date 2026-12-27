@@ -642,10 +642,10 @@ OPD_DATA.add("exam", {
   "label": "Nose and sinuses",
   "system": "ent",
   "order": 131,
-  "normal": "Mucosa normal, no discharge or polyps, no sinus tenderness",
-  "placeholder": "e.g. pale swollen turbinates, right cheek tender",
+  "normal": "Mucosa normal, no discharge or polyps, no sinus tenderness, septum midline with no haematoma",
+  "placeholder": "e.g. pale swollen turbinates, crusts on the left side of the septum",
   "note": "Nose",
-  "infant": {"label": "Nose", "note": "Nose", "normal": "Both nostrils open, no discharge or polyps"}
+  "infant": {"label": "Nose", "note": "Nose", "normal": "Both nostrils open, no discharge or polyps, septum not swollen"}
  },
  "mouth-ears": {
   "label": "Mouth and throat",

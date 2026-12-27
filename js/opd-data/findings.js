@@ -2952,6 +2952,93 @@ OPD_DATA.add("findings", {
   "plain": "nose bleeding",
   "off": ["no discharge or polyps"]
  },
+ "little": {
+  "line": "nose-sinuses",
+  "text": "crusts or a visible vessel at the front of the septum",
+  "off": ["mucosa normal", "both nostrils open"]
+ },
+ "pharynx-blood": {
+  "line": "nose-sinuses",
+  "text": "blood running down the pharynx",
+  "off": ["no discharge or polyps"]
+ },
+ "nose-polyp": {
+  "line": "nose-sinuses",
+  "text": "pale smooth polyps on both sides",
+  "off": ["no discharge or polyps"]
+ },
+ "nose-mass": {
+  "line": "nose-sinuses",
+  "text": "mass that bleeds in one nostril",
+  "off": ["no discharge or polyps"]
+ },
+ "red-mass": {
+  "line": "nose-sinuses",
+  "text": "red granular mass with pale dots in one nostril",
+  "off": ["no discharge or polyps"]
+ },
+ "septum-bent": {
+  "line": "nose-sinuses",
+  "text": "septum deviated to one side",
+  "off": ["septum midline with no haematoma", "septum not swollen"]
+ },
+ "septum-boggy": {
+  "line": "nose-sinuses",
+  "text": "soft dark red swelling of the septum",
+  "off": ["septum midline with no haematoma", "septum not swollen"]
+ },
+ "one-blocked": {
+  "line": "nose-sinuses",
+  "text": "no airflow through one nostril",
+  "off": ["mucosa normal", "both nostrils open"]
+ },
+ "both-blocked": {
+  "line": "nose-sinuses",
+  "text": "no airflow through either nostril",
+  "off": ["mucosa normal", "both nostrils open"]
+ },
+ "nose-object": {
+  "line": "nose-sinuses",
+  "text": "object seen in one nostril",
+  "off": ["no discharge or polyps"]
+ },
+ "nose-leech": {
+  "line": "nose-sinuses",
+  "text": "leech seen in one nostril",
+  "off": ["no discharge or polyps"]
+ },
+ "nostril-crust": {
+  "line": "nose-sinuses",
+  "text": "crusts and redness inside the nostril",
+  "off": ["mucosa normal", "both nostrils open"]
+ },
+ "nose-furuncle": {
+  "line": "nose-sinuses",
+  "text": "tender red lump at the nostril or tip of the nose",
+  "off": ["mucosa normal", "both nostrils open"]
+ },
+ "bridge-bent": {"line": "nose-sinuses", "text": "nasal bridge deformed or tender with crepitus"},
+ "clear-drip": {
+  "line": "nose-sinuses",
+  "text": "clear fluid from one nostril on leaning forward",
+  "off": ["no discharge or polyps"]
+ },
+ "black-crust": {
+  "line": "nose-sinuses",
+  "text": "black crust in the nose or on the palate",
+  "off": ["mucosa normal", "both nostrils open"]
+ },
+ "red-lining": {
+  "line": "nose-sinuses",
+  "text": "red swollen lining",
+  "off": ["mucosa normal", "both nostrils open"]
+ },
+ "nose-saddle": {"line": "nose-sinuses", "text": "sunken nasal bridge"},
+ "cheek-swollen": {
+  "line": "nose-sinuses",
+  "text": "swollen cheek on one side",
+  "off": ["no sinus tenderness"]
+ },
  "throat-red": {
   "line": "mouth-ears",
   "text": "pharyngeal erythema without exudate",

@@ -24,7 +24,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer to the leprosy programme, which starts MDT (6 months for up to 5 patches, 12 months for more). It is free. It can be cured, and it does not spread once treatment has begun. Look at everyone in the household. Protect numb hands and feet; no touching hot pots without a cloth.",
   "sources": ["stg2024", "guide"],
   "short": "Leprosy",
-  "weights": {"rash-itch": 0.4},
+  "weights": {"rash-itch": 0.4, "nose": 0.1},
   "signs": [
    "leprosy",
    "hansens disease",
