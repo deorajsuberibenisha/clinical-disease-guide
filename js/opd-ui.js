@@ -321,7 +321,7 @@
   function examHtml(S, V) {
     if (!V.exam.length) return "";
     const row = (id, label, hint, body) => `<details class="opd-row" data-opd-sys="${id}" data-opd-fold="ex-${id}"><summary><b>${esc(label)}</b> <span class="opd-sum" data-opd-sum="${id}"></span><span class="opd-hint" data-opd-hint="${id}">${esc(hint)}</span></summary><div class="opd-rowbody">${body}</div></details>`;
-    const vitals = `<div class="opd-vitals">${OPD.VITALS.map(([k]) => `<label class="opd-vital"><span>${OPD.vitalLabel(k)}</span><input class="opd-in" data-opd-vital="${k}" autocomplete="off" inputmode="none" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="opd-diallist" placeholder="${esc(VITAL_PH[k] || "")}"></label>`).join("")}<div class="opd-float opd-dial" data-opd-dial hidden></div></div>`;
+    const vitals = `<div class="opd-vitals">${OPD.VITALS.map(([k]) => `<label class="opd-vital"><span>${OPD.vitalLabel(k)}</span><input class="opd-in" data-opd-vital="${k}" autocomplete="off" inputmode="none" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="opd-col-0" placeholder="${esc(VITAL_PH[k] || "")}"></label>`).join("")}<div class="opd-float opd-dial" data-opd-dial hidden></div></div>`;
     // the button fills in the normal finding and opens the list of what may be found instead, for the causes on the list
     const item = (l, f) => `<li><button type="button" role="menuitemcheckbox" aria-checked="false" data-opd-find="${esc(f.id)}"><span>${esc(f.text)}</span><small${f.miss ? ` class="opd-dm"` : ""}>${esc(f.names.slice(0, 3).join(", "))}${f.names.length > 3 ? ` +${f.names.length - 3}` : ""}</small></button></li>`;
     // while a list is open its order stays, so nothing moves under the finger when a pick changes the likely causes
@@ -460,83 +460,158 @@
   }
   const place = (u, p) => { u.classList.toggle("opd-up", p.up); u.style.maxHeight = p.h + "px"; };
 
-  /* ---------- the values of a vital sign: a panel under its box, the normal one first ----------
-     A press fills the box and goes on to the next empty one. Typing closes the panel. The box asks for no keyboard on a phone
-     (inputmode none); "Type it" brings the keyboard. */
+  /* ---------- a vital sign: one value to scroll up and down, or to type ----------
+     The box itself becomes a wheel standing at the normal value. Turning it (finger, mouse wheel, drag, arrows) puts the figure
+     in the box at once. A press on the figure, or Enter, takes it as it stands and goes on to the next empty box. The normal is
+     grey until then and is not in the note. Typing replaces the wheel. A phone shows its keyboard only after "Type". */
   const VITAL_NAME = { T: "Temperature", P: "Pulse", BP: "Blood pressure", RR: "Respiratory rate", SpO2: "Oxygen saturation", CRT: "Capillary refill time" };
-  const perRow = k => (k === "CRT" ? 3 : 5);      // five in a row: half a degree, ten beats, ten mmHg, five breaths
-  const vitalBox = (S, k) => S.root.querySelector(`[data-opd-vital="${k}"]`);
-  function openDial(S, k, part = 0) {
-    const box = vitalBox(S, k);
+  const vitalBox = (S, k) => S.root.querySelector(`[data-opd-vital="${k}"]`), dialOf = S => S.root.querySelector("[data-opd-dial]");
+  const colOf = (S, c) => dialOf(S).querySelector(`[data-opd-col="${c}"]`), clamp = (i, n) => Math.max(0, Math.min(n - 1, i));
+  function openDial(S, k) {
+    const box = vitalBox(S, k), parts = box && OPD.vitalParts(k, box.value, S.band);
     if (!box) return;
+    if (S.dial) closeDial(S);
+    if (!parts) { typeVital(S, k); return; }      // "88 regular": the words stay, to be changed by typing
+    const at = OPD.vitalAnchor(k, S.pt, S.band).split("/");
     box.inputMode = "none";
-    S.dial = { k, part, at: -1, had: !!box.value.trim(), place: null };
-    drawDial(S);
+    S.dial = { k, had: !!box.value.trim(), at: 0, turn: 0, cols: parts.map((v, i) => { const rows = OPD.vitalRows(k, i, S.band, v); return { rows, i: rows.indexOf(v || at[i]), taken: !!v }; }) };
+    buildDial(S);
   }
-  function closeDial(S) { S.dial = null; drawDial(S); }
-  function drawDial(S) {
-    const u = S.root.querySelector("[data-opd-dial]"), d = S.dial;
-    S.root.querySelectorAll("[data-opd-vital]").forEach(x => { x.setAttribute("aria-expanded", String(!!d && d.k === x.dataset.opdVital)); x.removeAttribute("aria-activedescendant"); });
-    if (!u) return;
-    if (!d) { u.hidden = true; u.dataset.key = ""; return; }
-    const box = vitalBox(S, d.k), cell = box.closest(".opd-vital"), all = cell.parentElement, bp = d.k === "BP";
-    const whole = OPD.vitalNormal(d.k, S.pt, S.band), at = OPD.vitalAnchor(d.k, S.pt, S.band), figure = t => (bp ? t.split("/")[d.part] || "" : t);
-    const vals = OPD.vitalValues(d.k, d.part, box.value, S.band), now = OPD.vitalNow(d.k, d.part, box.value), normal = figure(whole), first = d.part ? normal : whole;
-    const key = [d.k, d.part, whole, vals.length].join();
-    if (u.hidden || u.dataset.key !== key) {
-      u.dataset.key = key;
-      u.hidden = false;
-      u.innerHTML = `${bp ? `<div class="opd-dialparts">${["Systolic", "Diastolic"].map((t, i) => `<button type="button" data-opd-part="${i}" aria-pressed="${d.part === i}">${t}</button>`).join("")}</div>` : ""}
-        <div class="opd-diallist" id="opd-diallist" role="listbox" aria-label="${VITAL_NAME[d.k]}${bp ? (d.part ? ", diastolic" : ", systolic") : ""}" style="--per:${perRow(d.k)}">${
-          first && (!d.part || vals.includes(first)) ? `<button type="button" role="option" tabindex="-1" aria-selected="false" class="opd-dialfirst" data-opd-val="${esc(first)}"><b>${esc(first)}</b><span>Normal${S.band === "adult" ? "" : " for the age"}</span></button>` : !first ? `<p class="opd-dialfirst">Put in the age to see the normal value</p>` : ""}${
-          vals.map((v, i) => `<button type="button" role="option" tabindex="-1" aria-selected="false" id="opd-val-${i}" data-opd-val="${esc(v)}"${v === normal ? " data-normal" : ""}>${esc(v)}</button>`).join("")}</div>
-        <button type="button" class="opd-dialtype" data-opd-typeit>Type it</button>`;
-      if (!d.place) d.place = room(S, cell, 336);
-      place(u, d.place);
-      u.style.left = Math.max(0, Math.min(cell.offsetLeft, all.clientWidth - u.offsetWidth)) + "px";
-      u.style.top = d.place.up ? "auto" : cell.offsetTop + cell.offsetHeight + 5 + "px";
-      u.style.bottom = d.place.up ? all.offsetHeight - cell.offsetTop + 5 + "px" : "auto";
-      // open at the figure in the box, or at the normal one, with a little of what comes before it
-      const list = u.querySelector(".opd-diallist"), top = list.querySelector(".opd-dialfirst"), to = [...list.querySelectorAll("[id]")].find(b => b.dataset.opdVal === (vals.includes(now) ? now : figure(at)));
-      if (to) list.scrollTop = to.offsetTop - (top ? top.offsetHeight : 0) - (d.k === "T" ? 1 : 2) * (to.offsetHeight + 2) - 4;
-    }
-    u.querySelectorAll("[data-opd-val]").forEach(b => {
-      const i = b.id ? +b.id.slice(8) : -2;
-      b.setAttribute("aria-selected", String(b.id ? b.dataset.opdVal === now : bp && !d.part ? box.value.trim() === whole : b.dataset.opdVal === now));
-      b.toggleAttribute("data-at", i === d.at);
-      if (i === d.at) { box.setAttribute("aria-activedescendant", b.id); b.scrollIntoView({ block: "nearest" }); }
+  function closeDial(S) {
+    if (!S.dial) return;
+    settle(S);
+    S.dial = null;
+    const u = dialOf(S);
+    if (u) { u.hidden = true; u.innerHTML = ""; }
+    S.root.querySelectorAll("[data-opd-vital]").forEach(x => { x.setAttribute("aria-expanded", "false"); x.removeAttribute("aria-activedescendant"); });
+  }
+  function buildDial(S) {
+    const u = dialOf(S), d = S.dial, box = vitalBox(S, d.k), cell = box.closest(".opd-vital"), unit = OPD.VITALS.find(x => x[0] === d.k)[1];
+    u.innerHTML = `<div class="opd-dialname">${OPD.vitalLabel(d.k)}${unit ? ` <small>${unit}</small>` : ""}</div>
+      <div class="opd-wheel">${d.cols.map((c, n) => `${n ? `<i aria-hidden="true">/</i>` : ""}<div class="opd-col" id="opd-col-${n}" data-opd-col="${n}" role="listbox" aria-label="${VITAL_NAME[d.k]}${d.cols[1] ? (n ? ", diastolic" : ", systolic") : ""}">${c.rows.map((v, i) => `<div role="option" id="opd-val-${n}-${i}" data-opd-at="${n}:${i}">${esc(v)}</div>`).join("")}</div>`).join("")}<span class="opd-dialmark"></span></div>
+      <div class="opd-dialfoot"><button type="button" data-opd-typeit>Type</button><button type="button" data-opd-dialclear>Clear</button></div>`;
+    u.hidden = false;
+    u.style.setProperty("--row", box.offsetHeight + "px");
+    u.style.left = cell.offsetLeft + "px";
+    u.style.width = cell.offsetWidth + "px";
+    const foot = u.querySelector(".opd-dialfoot"), vv = window.visualViewport, end = vv ? vv.offsetTop + vv.height : window.innerHeight;
+    u.classList.toggle("opd-footup", box.getBoundingClientRect().bottom + box.offsetHeight + foot.offsetHeight > end);
+    u.style.top = cell.offsetTop + box.offsetTop - (u.querySelector(".opd-wheel").offsetTop + box.offsetHeight) - 1 + "px";      // its middle row lies on the box
+    d.cols.forEach((c, n) => { colOf(S, n).scrollTop = c.i * box.offsetHeight; });
+    u.onwheel = e => {
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      const col = e.target.closest("[data-opd-col]"), n = col ? +col.dataset.opdCol : d.at, px = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 200 : 1), now = Date.now();
+      let by = 0;
+      if (Math.abs(px) >= 60) { by = Math.sign(px) * (now - (d.last || 0) < 70 ? 3 : 1); d.last = now; }      // one notch, one value; spun quickly, three
+      else { d.turn += px; by = Math.trunc(d.turn / 30); d.turn -= by * 30; }
+      if (by) turnTo(S, n, d.cols[n].i + by);
+    };
+    markDial(S);
+  }
+  function markDial(S) {
+    const d = S.dial, box = vitalBox(S, d.k), whole = OPD.vitalNormal(d.k, S.pt, S.band), shown = d.cols.map(c => c.rows[c.i]).join("/");
+    d.cols.forEach((c, n) => {
+      const col = colOf(S, n), was = col.querySelector("[aria-selected]"), now = col.children[c.i];
+      if (was && was !== now) was.removeAttribute("aria-selected");
+      now.setAttribute("aria-selected", "true");
+      col.toggleAttribute("data-taken", c.taken);
     });
+    box.setAttribute("aria-expanded", "true");
+    box.setAttribute("aria-activedescendant", `opd-val-${d.at}-${d.cols[d.at].i}`);
+    dialOf(S).querySelector(".opd-dialmark").textContent = !whole ? "age?" : shown === whole ? "normal" : "";
+    dialOf(S).querySelector("[data-opd-dialclear]").disabled = !box.value;
   }
-  function pickVital(S, v) {
-    const { k, part, had } = S.dial, box = vitalBox(S, k), c = S.consult, order = OPD.VITALS.map(x => x[0]);
-    c.vitals[k] = box.value = OPD.putVital(k, part, box.value, v);
+  // the figure goes in the box at once; the note and the rest follow when the wheel stands still
+  function putDial(S) {
+    const d = S.dial, [a, b] = d.cols;
+    if (b && a.taken && +b.rows[b.i] >= +a.rows[a.i] && d.hand !== 1) {      // the lower pressure came above the upper one: back under it, to be set
+      const under = b.rows.findIndex(r => +r <= +a.rows[a.i] - 10);
+      b.i = under < 0 ? b.rows.length - 1 : under; b.taken = false;
+      colOf(S, 1).scrollTop = b.i * vitalBox(S, d.k).offsetHeight;
+    }
+    S.consult.vitals[d.k] = vitalBox(S, d.k).value = OPD.vitalText(d.k, d.cols.map(c => (c.taken ? c.rows[c.i] : "")));
+    markDial(S);
+    clearTimeout(d.wait);
+    d.wait = setTimeout(() => settle(S), 160);
+  }
+  function settle(S) {
+    const d = S.dial;
+    if (!d || !d.wait) return;
+    clearTimeout(d.wait);
+    d.wait = 0;
     save(S);
-    const half = k !== "BP" || v.includes("/") ? -1 : !part ? 1 : /^\d/.test(box.value) ? -1 : 0;      // the other figure of the blood pressure
-    const next = half < 0 && !had && order.slice(order.indexOf(k) + 1).find(x => !String(c.vitals[x] || "").trim());
-    if (half >= 0) S.dial = { ...S.dial, part: half, at: -1 };
-    else if (next) { vitalBox(S, next).focus({ preventScroll: true }); openDial(S, next); }
-    else S.dial = null;
     paint(S);
   }
-  function typeVital(S) {
-    const k = S.dial.k, box = vitalBox(S, k);
+  // still: the finger has moved the wheel already
+  function turnTo(S, n, i, still) {
+    const d = S.dial, c = d.cols[n];
+    i = clamp(i, c.rows.length);
+    d.at = n;
+    if (!still) { d.hand = -1; colOf(S, n).scrollTo({ top: i * vitalBox(S, d.k).offsetHeight, behavior: still === false || matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth" }); }
+    if (i === c.i && c.taken) return;
+    c.i = i; c.taken = true;
+    putDial(S);
+  }
+  const nextVital = (S, k) => { const order = OPD.VITALS.map(x => x[0]); return order.slice(order.indexOf(k) + 1).find(x => !String(S.consult.vitals[x] || "").trim()); };
+  function goOn(S, k, next) {
+    closeDial(S);
+    if (next) { S.typing = null; vitalBox(S, next).focus({ preventScroll: true }); openDial(S, next); }
+  }
+  // the value as it stands is right
+  function takeVital(S) {
+    const { k, had, cols } = S.dial;
+    cols.forEach(c => { c.taken = true; });
+    S.dial.hand = -1;
+    putDial(S);
+    if (cols.every(c => c.taken)) goOn(S, k, !had && nextVital(S, k));
+  }
+  function typeVital(S, k) {
+    const box = vitalBox(S, k);
     closeDial(S);
     box.blur();
     box.inputMode = k === "BP" || k === "CRT" ? "text" : "decimal";
     S.typing = k;
     box.focus({ preventScroll: true });
   }
-  // the arrows go through the figures, Enter takes one
+  function clearVital(S) {
+    const k = S.dial.k;
+    S.dial.cols.forEach(c => { c.taken = false; });
+    S.dial.hand = -1;
+    putDial(S);
+    closeDial(S);
+    openDial(S, k);
+  }
   function dialKey(S, e) {
-    const k = e.target.dataset.opdVital, step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: perRow(k), ArrowUp: -perRow(k) }[e.key];
-    if (!S.dial) { if (e.key !== "ArrowDown") return false; openDial(S, k); return true; }
-    const all = [...S.root.querySelectorAll("[data-opd-dial] [data-opd-val][id]")].map(b => b.dataset.opdVal), d = S.dial;
-    if (e.key === "Enter" && d.at >= 0) { pickVital(S, all[d.at]); return true; }
-    if (!step || (d.at < 0 && Math.abs(step) === 1)) return false;
-    const now = all.indexOf(OPD.vitalNow(k, d.part, e.target.value)), at = OPD.vitalAnchor(k, S.pt, S.band), start = all.indexOf(k === "BP" ? at.split("/")[d.part] : at);
-    d.at = d.at < 0 ? (now >= 0 ? now : Math.max(0, start)) : all[d.at + step] != null ? d.at + step : d.at;
-    drawDial(S);
-    return true;
+    const k = e.target.dataset.opdVital, d = S.dial, by = { ArrowUp: -1, ArrowDown: 1, PageUp: -10, PageDown: 10 }[e.key];
+    if (!d) {
+      if (e.key === "Enter") { const next = e.target.value.trim() && nextVital(S, k); if (next) goOn(S, k, next); else e.target.blur(); return true; }
+      if (!by || !OPD.vitalParts(k, e.target.value, S.band)) return false;
+      openDial(S, k);
+      return true;
+    }
+    if (e.key === "Enter") { takeVital(S); return true; }
+    if (by) { turnTo(S, d.at, d.cols[d.at].i + by); return true; }
+    if (d.cols[1] && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { d.at = e.key === "ArrowRight" ? 1 : 0; markDial(S); return true; }
+    if (e.key === "Backspace" || e.key === "Delete") { clearVital(S); return true; }
+    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { closeDial(S); e.target.value = ""; }      // typing starts afresh
+    return false;
+  }
+  // a finger turns the wheel by itself; the mouse may drag it
+  function dialHand(S, e) {
+    const d = S.dial, col = d && e.target.closest && e.target.closest("[data-opd-col]");
+    if (!d) return;
+    if (e.type === "pointerdown") {
+      d.drag = null; d.moved = false;
+      if (!col) return;
+      const n = +col.dataset.opdCol;
+      if (e.pointerType === "mouse") { if (e.button === 0) d.drag = { n, y: e.clientY, i: d.cols[n].i }; } else d.hand = n;
+    } else if (e.type === "pointermove" && d.drag) {
+      const by = e.clientY - d.drag.y;
+      if (!d.moved && Math.abs(by) > 5) { d.moved = true; colOf(S, d.drag.n).setPointerCapture(e.pointerId); }
+      if (d.moved) turnTo(S, d.drag.n, d.drag.i - Math.round(by / (vitalBox(S, d.k).offsetHeight / 2)), false);
+    } else if (e.type === "pointerup") d.drag = null;
+    else if (e.type === "scroll" && col && d.hand === +col.dataset.opdCol) turnTo(S, d.hand, Math.round(col.scrollTop / vitalBox(S, d.k).offsetHeight), true);
   }
 
   // the names and times offered while a complaint is typed
@@ -650,7 +725,6 @@
     });
     const sum = (id, t) => { text(`[data-opd-sum="${id}"]`, t); const h = R.querySelector(`[data-opd-hint="${id}"]`); if (h) h.hidden = !!t; };
     sum("vitals", V.vitals);
-    drawDial(S);
     V.exam.forEach(x => sum(x.id, x.lines.map(l => String(c.exam[l.id] || "").trim()).filter(Boolean).join("; ")));
     T.groups.forEach(g => { const n = g.options.filter(o => c.rx[o.key] && o.safety.status !== "hide").length; text(`[data-opd-chosen="${CSS.escape(g.ddx)}"]`, n ? `✓ ${n} in the note` : ""); });
   }
@@ -768,7 +842,7 @@
     }
     if (t.matches("[data-opd-cc]")) { c.cc = t.value; S.picked = null; }
     else if (t.matches("[data-opd-field]")) c[t.dataset.opdField] = t.value;
-    else if (t.matches("[data-opd-vital]")) { c.vitals[t.dataset.opdVital] = t.value; S.dial = null; }
+    else if (t.matches("[data-opd-vital]")) { closeDial(S); c.vitals[t.dataset.opdVital] = t.value; }
     else if (t.matches("[data-opd-exam]")) c.exam[t.dataset.opdExam] = t.value;
     else if (t.matches("[data-opd-pt]")) {
       const k = t.dataset.opdPt, v = parseFloat(t.value), n = isFinite(v) && v >= 0 ? v : null;
@@ -800,7 +874,7 @@
       const mode = S.band === "adult" ? "adult" : "child";      // a children's clinic stays one
       S.consult = OPD.emptyConsult();
       S.consult.mode = mode;
-      S.list = null; S.swap = null; S.held = null; S.picked = null; S.dial = null;
+      S.list = null; S.swap = null; S.held = null; S.picked = null; closeDial(S);
       S.root.querySelectorAll("details[data-opd-fold]").forEach(d => { d.open = false; });
       S.open = {}; S.fold = {};
       setNoteOpen(S, false);
@@ -832,9 +906,8 @@
       const any = S.root.querySelector(`[data-opd-finds="${CSS.escape(id)}"] [data-opd-find]`);
       S.list = any && (fill || S.list !== id) ? id : null;
       S.held = S.list ? { id, h: S.root.querySelector(`[data-opd-exam="${CSS.escape(id)}"]`).offsetHeight } : null;
-    } else if (d.opdVal) { pickVital(S, d.opdVal); return;
-    } else if (d.opdPart) { S.dial = { ...S.dial, part: +d.opdPart, at: -1 }; drawDial(S); return;
-    } else if ("opdTypeit" in d) { typeVital(S); return;
+    } else if ("opdTypeit" in d) { typeVital(S, S.dial.k); return;
+    } else if ("opdDialclear" in d) { clearVital(S); return;
     } else if (d.opdSetnormal) {
       c.exam[d.opdSetnormal] = S.data.exam[d.opdSetnormal].normal;
       save(S);
@@ -936,11 +1009,19 @@
     offers.addEventListener("mousedown", e => e.preventDefault());
     offers.addEventListener("click", e => { const x = e.target.closest("[data-opd-offer]"); if (x) takeOffer(S, +x.dataset.opdOffer); });
     cc.addEventListener("blur", () => offer(S, true));
-    // the vital signs: a press on a box, or Tab into it, opens its values; the cursor stays in the box while one is pressed
+    // the vital signs: a press on a box, or Tab into it, makes it a wheel; the cursor stays in the box all the time
     const vital = e => (e.target.matches("[data-opd-vital]") ? e.target.dataset.opdVital : "");
-    S.root.addEventListener("click", e => { const k = vital(e); if (k && S.typing !== k && !(S.dial && S.dial.k === k)) openDial(S, k); });
+    S.root.addEventListener("click", e => {
+      const k = vital(e), at = S.dial && e.target.closest("[data-opd-at]");
+      if (k && S.typing !== k && !(S.dial && S.dial.k === k)) openDial(S, k);
+      if (!at || S.dial.moved) return;
+      const [n, i] = at.dataset.opdAt.split(":").map(Number);
+      if (i === S.dial.cols[n].i) takeVital(S); else turnTo(S, n, i);
+    });
     S.root.addEventListener("keyup", e => { const k = e.key === "Tab" && vital(e); if (k && !(S.dial && S.dial.k === k)) openDial(S, k); });
-    ["pointerdown", "mousedown"].forEach(t => S.root.addEventListener(t, e => { if (e.target.closest("[data-opd-dial] button")) e.preventDefault(); }));
+    ["pointerdown", "mousedown"].forEach(t => S.root.addEventListener(t, e => { if (e.target.closest("[data-opd-dial]")) e.preventDefault(); }));
+    ["pointerdown", "pointermove", "pointerup"].forEach(t => S.root.addEventListener(t, e => dialHand(S, e)));
+    S.root.addEventListener("scroll", e => dialHand(S, e), true);
     S.root.addEventListener("focusout", e => {
       if (!vital(e)) return;
       S.typing = null; e.target.inputMode = "none";

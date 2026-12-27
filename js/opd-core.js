@@ -1459,7 +1459,7 @@
   OPD.VITALS = [["T", "°C"], ["P", "/min"], ["BP", "mmHg"], ["RR", "/min"], ["SpO2", "%"], ["CRT", ""]];
   OPD.vitalLabel = k => (k === "SpO2" ? "SpO₂" : k);
 
-  /* The values offered under a vital sign: the normal one first, then all the others in order. For a child the normal value is
+  /* The wheel of a vital sign stands at the normal value and turns through the others, the highest on top. For a child the normal value is
      the middle of the range for the age in AHA PALS 2020 (awake); capillary refill is under 2 s, under 3 s in the first two months.
      Nothing is filled in by itself: a vital sign is a measurement. */
   const KID_NORMAL = [[1, "140", "74/44", "40"], [12, "130", "90/50", "36"], [36, "120", "96/54", "28"], [72, "100", "100/60", "24"], [120, "90", "106/66", "20"], [156, "90", "110/70", "20"]];   // under so many months: P, BP, RR
@@ -1472,29 +1472,28 @@
     const row = pt && pt.ageM != null && KID_NORMAL.find(r => pt.ageM < r[0]);
     return row ? row[AT[k]] : "";      // a child of unknown age has no one normal value
   };
-  // where the list opens
+  // where the wheel stands at first
   OPD.vitalAnchor = (k, pt, band) => OPD.vitalNormal(k, pt, band) || ["", "100", "100/60", "24"][AT[k]];
   const steps = (from, to, step, dp = 0) => Array.from({ length: Math.round((to - from) / step) + 1 }, (_, i) => (from + i * step).toFixed(dp));
-  const VITAL_VALUES = { T: steps(32, 42.9, 0.1, 1), P: steps(30, 238, 2), RR: steps(5, 99, 1), SpO2: steps(51, 100, 1).reverse() }, SYS = steps(50, 248, 2), DIA = steps(20, 148, 2);
-  const bpOf = t => { const m = /^\s*(\d{2,3})?\s*(?:\/\s*(\d{2,3})?)?/.exec(t || ""); return [m[1] || "", m[2] || ""]; };
-  // part: 0, or 1 for the lower figure of the blood pressure, which is always under the upper one
-  OPD.vitalValues = (k, part, typed, band) => {
-    if (k === "CRT") return [band === "infant" ? "<3 s" : "<2 s", "2 s", "3 s", "4 s", "5 s", ">5 s"];
-    if (k !== "BP") return VITAL_VALUES[k];
-    const s = bpOf(typed)[0];
-    return part ? DIA.filter(d => !s || +d < +s) : SYS;
+  const RANGE = { T: [32, 42.9, 0.1, 1], P: [30, 238, 2], RR: [5, 99, 1], SpO2: [51, 100, 1] }, BP_RANGE = [[50, 248, 2], [20, 148, 2]], rowsMade = {};
+  // part: 0, or 1 for the lower figure of the blood pressure; own: a figure typed between two steps (a pulse of 87) gets its own place
+  OPD.vitalRows = (k, part, band, own) => {
+    if (k === "CRT") return [">5 s", "5 s", "4 s", "3 s", ...(band === "infant" ? ["<3 s"] : ["2 s", "<2 s"])];
+    const id = k + part, rows = rowsMade[id] || (rowsMade[id] = steps(...(k === "BP" ? BP_RANGE[part] : RANGE[k])).reverse());
+    if (!own || rows.includes(own)) return rows;
+    const at = rows.findIndex(r => +r < +own);
+    return [...rows.slice(0, at), own, ...rows.slice(at)];
   };
-  // the figure of the list that stands in the box now
-  OPD.vitalNow = (k, part, typed) => {
-    const t = String(typed || "").trim();
-    return k === "BP" ? bpOf(t)[part] : k === "T" ? (/^\d+(\.\d)?$/.test(t) ? (+t).toFixed(1) : "") : k === "CRT" ? t : (/^\d+/.exec(t) || [""])[0];
+  // the figures in the box, "" where there is none; null when what was typed is not a figure of the wheel ("88 regular")
+  OPD.vitalParts = (k, text, band) => {
+    const t = String(text || "").trim(), inside = (v, r) => +v >= r[0] && +v <= r[1];
+    if (k === "BP") { const m = /^(\d{2,3})?\s*(?:\/\s*(\d{2,3})?)?$/.exec(t); return m && [m[1], m[2]].every((v, i) => !v || inside(v, BP_RANGE[i])) ? [m[1] || "", m[2] || ""] : null; }
+    if (!t) return [""];
+    if (k === "CRT") return OPD.vitalRows(k, 0, band).includes(t) ? [t] : null;
+    return (k === "T" ? /^\d\d(\.\d)?$/ : /^\d{1,3}$/).test(t) && inside(t, RANGE[k]) ? [k === "T" ? (+t).toFixed(1) : String(+t)] : null;
   };
-  // what stands in the box after one is pressed
-  OPD.putVital = (k, part, old, v) => {
-    if (k !== "BP" || v.includes("/")) return v;
-    const [s, d] = bpOf(old);
-    return part ? s + "/" + v : v + "/" + (d && +d < +v ? d : "");
-  };
+  // what stands in the box: the lower pressure is always under the upper one
+  OPD.vitalText = (k, [a, b]) => (k !== "BP" ? a : a ? a + "/" + (b && +b < +a ? b : "") : b ? "/" + b : "");
   // only one figure of the blood pressure is in: say which
   const halfBp = v => { const m = /^(\d+)\/$|^\/(\d+)$/.exec(v); return m && (m[1] ? m[1] + " mmHg systolic" : m[2] + " mmHg diastolic"); };
   const withUnit = (v, u) => (!u ? v : /^[a-z°]/i.test(u) ? v + " " + u : v + u);
