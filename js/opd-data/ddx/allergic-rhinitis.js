@@ -78,7 +78,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025", "murtagh-ch48"],
   "short": "Allergic rhinitis",
-  "weights": {"nose": 2.6},
+  "weights": {"nose": 2.6, "eye": 0.3},
   "signs": ["allergic rhinitis", "hay fever", "hayfever", "nasal allergy", "allergic nose"],
   "look": [
    {"sys": "ent", "text": "Pale, swollen turbinates; crease across the nose"},

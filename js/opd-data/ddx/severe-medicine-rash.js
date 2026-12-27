@@ -95,7 +95,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Stop every suspect medicine now: each day counts. Keep warm, IV fluids, clean gauze, salt water to the eyes every 2 hours, and refer today to a burns or intensive care unit; the eye doctor sees them there. Never that medicine again, nor its relatives; tell the family.",
   "sources": ["stg2024", "guide", "murtagh-ch113"],
   "short": "SJS, TEN or DRESS",
-  "weights": {"rash-itch": 0.6, "fever": 0.8, "sore-throat": 0.2},
+  "weights": {"rash-itch": 0.6, "fever": 0.8, "sore-throat": 0.2, "eye": 0.1},
   "signs": [
    "stevens johnson",
    "sjs",

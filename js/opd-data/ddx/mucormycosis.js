@@ -17,7 +17,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer now to JDWNRH: ENT surgery and IV amphotericin B within hours. Treat ketoacidosis on the way.",
   "sources": ["guide"],
   "short": "Mucormycosis",
-  "weights": {"nose": 0.2},
+  "weights": {"nose": 0.2, "eye": 0.1},
   "signs": [
    "mucormycosis",
    "mucor",
@@ -136,7 +136,7 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["nose"]
+    "complaints": ["nose", "eye"]
    }
   },
   "finds": [

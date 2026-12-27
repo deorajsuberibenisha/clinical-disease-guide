@@ -248,5 +248,11 @@ OPD_DATA.add("sources", {
   "cite": "U.S. Food and Drug Administration. Use caution when giving cough and cold products to kids.",
   "url": "https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids"
  },
- "ahb2025": {"cite": "Ministry of Health, Bhutan. Annual Health Bulletin 2025, Table 2.3 (cases of 2024)."}
+ "ahb2025": {"cite": "Ministry of Health, Bhutan. Annual Health Bulletin 2025, Table 2.3 (cases of 2024)."},
+ "murtagh-ch40": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 40: The red and tender eye."},
+ "murtagh-ch65": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 65: Visual failure."},
+ "smpc-aciclovir-eye": {
+  "cite": "Aciclovir Agepha 30 mg/g eye ointment. Summary of product characteristics. Electronic Medicines Compendium, UK.",
+  "url": "https://www.medicines.org.uk/emc/product/12988"
+ }
 });

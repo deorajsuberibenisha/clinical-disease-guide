@@ -819,5 +819,59 @@ OPD_DATA.add("tests", {
   "sources": ["hss2019", "guide"],
   "who": null,
   "short": "CT sinuses and orbits"
+ },
+ "slit-lamp": {
+  "name": "Slit-lamp examination",
+  "levels": {"PHC": false, "THC": false, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 12.2 (general ophthalmology services), p. 6",
+  "note": "By the eye team. Until then: a bright torch from the side, magnification and fluorescein.",
+  "sources": ["hss2019", "guide"],
+  "who": null,
+  "short": "Slit lamp"
+ },
+ "fluorescein": {
+  "name": "Fluorescein staining of the cornea",
+  "levels": null,
+  "where": "Not named in HSS 2019 or the NEML 2025",
+  "note": "A wet strip inside the lower lid, one blink, then blue light: a defect shines green. Contact lens out first.",
+  "sources": ["guide", "murtagh-ch40"],
+  "who": null,
+  "short": "Fluorescein stain"
+ },
+ "refraction": {
+  "name": "Refraction",
+  "levels": {"PHC": false, "THC": false, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 12.2 (general ophthalmology services), p. 6",
+  "note": "Better through a pinhole: refractive error, so glasses. No better: a disease of the eye.",
+  "sources": ["hss2019", "guide"],
+  "who": null,
+  "short": "Refraction"
+ },
+ "corneal-scraping": {
+  "name": "Corneal scraping (Gram stain, KOH, culture)",
+  "levels": {"PHC": false, "THC": false, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 12.2 (general ophthalmology services), p. 6",
+  "note": "By the eye team, before the drops if that costs no time.",
+  "sources": ["hss2019", "guide"],
+  "who": null,
+  "short": "Corneal scraping"
+ },
+ "eye-ultrasound": {
+  "name": "Ocular ultrasound (B-scan)",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "By the eye team, when blood or a cataract hides the retina. Never on an open globe.",
+  "sources": ["guide"],
+  "who": null,
+  "short": "Ocular ultrasound"
+ },
+ "xray-orbit": {
+  "name": "X-ray of the orbits",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.1 (X-ray services), p. 8",
+  "note": "Shows metal in the eye. A normal film does not exclude glass or wood.",
+  "sources": ["stg2024", "hss2019"],
+  "who": null,
+  "short": "X-ray orbits"
  }
 });
