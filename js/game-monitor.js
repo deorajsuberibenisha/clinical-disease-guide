@@ -106,6 +106,25 @@
     amyl(L) { MOD.low(L); L.II.q = -.12; L.II.qw = 1; L.V1.x = [[.45, .42, -.5]]; L.V2.x = [[.45, .42, -.7]]; L.V3.x = [[.12, .12, .05], [.52, .42, -.65]]; L.V4.r = .3; L.V4.s = -.4; L.V5.r = .45; L.V6.r = .4; for (const n of ["V4", "V5", "V6", "I", "II"]) L[n].t = .05; },
     crvh(L) { L.I.r = .2; L.I.s = -.75; L.I.q = 0; L.II.r = .9; L.II.s = -.35; L.II.p = .26; L.V1.r = 1.7; L.V1.s = -.2; L.V1.t = .28; L.V4R.r = 1.4; L.V4R.t = .2; L.V2.r = 1.6; L.V2.s = -.8; L.V2.t = .15; L.V3.r = 1.2; L.V3.s = -1.1; L.V5.r = .8; L.V5.s = -.9; L.V6.r = .5; L.V6.s = -.85; L.V6.q = 0; },
     notch(L) { const a = { I: .12, II: .24, V2: .32, V3: .36, V4: .34, V5: .28, V6: .2 }; for (const n in a) { L[n].t = a[n]; L[n].nt = a[n] * .95; } },
+    // fourth set for the learning section (27 Dec 2026)
+    preg(L) { L.I.r = .75; L.I.q = 0; L.I.t = .3; L.II.r = 1.0; L.II.q = -.12; L.II.t = .19; L.II.st = 0; },
+    nb(L) { L.V1.r = 1.35; L.V1.s = -.5; L.V1.t = .14; L.V2.t = .1; L.V4R.r = 1.1; L.V4R.t = .1; L.V6.r = .6; },
+    v1hi(L) { L.V1.x = [[.2, .2, .2], [.52, .26, -.75], [.86, .14, .2]]; L.V2.x = [[.2, .2, .3], [.54, .28, -1.0], [.88, .12, .16]]; L.V1.p = -.05; L.V2.p = -.06; L.V1.st = L.V2.st = 0; L.V1.t = -.1; L.V2.t = .2; },
+    aslang(L) { L.I.st = -.09; L.I.t = .1; L.II.st = .02; L.II.t = .3; L.II.q = -.1; L.V1.st = .1; L.V1.t = .1; L.V2.st = .01; L.V2.t = .3; L.V3.st = -.03; const a = { V4: -.11, V5: -.15, V6: -.13 }; for (const n in a) { L[n].st = a[n]; L[n].t = .2; L[n].flat = 1; } },
+    pacmi(L) { const a = { V1: [.2, .4], V2: [.62, .95], V3: [.72, 1.1], V4: [.5, .85], V5: [.2, .4] }; for (const n in a) { L[n].st = a[n][0]; L[n].t = a[n][1]; } },
+    wella(L) { const a = { V2: [.4, -.3], V3: [.45, -.4], V4: [.32, -.32], V5: [.2, -.12] }; for (const n in a) { L[n].t = a[n][0]; L[n].bi = a[n][1]; L[n].st = .03; } L.V1.t = -.05; },
+    aphcm(L) { L.V2.s = -1.7; L.V3.r = 1.4; L.V4.r = 2.7; L.V5.r = 2.6; L.V6.r = 1.8; const a = { V2: .1, V3: -.7, V4: -1.3, V5: -1.1, V6: -.65, I: -.3, II: -.3 }; for (const n in a) { L[n].t = a[n]; L[n].st = -.06; } },
+    ppc(L) { L.I.r = 1.0; L.V1.s = -1.6; L.V2.s = -2.1; L.V4.r = 1.8; L.V5.r = 2.4; L.V6.r = 1.9; const a = { I: -.1, II: .05, V4: .12, V5: -.18, V6: -.22 }; for (const n in a) { L[n].t = a[n]; L[n].st = -.04; } },
+    ebst(L) { L.V1.x = [[.1, .1, .08], [.3, .12, -.2], [.54, .14, .26], [.82, .18, .36]]; L.V2.x = [[.12, .12, .15], [.34, .16, -.45], [.62, .14, .15], [.85, .15, .25]]; L.V3.x = [[.2, .2, .3], [.6, .3, -.5]]; L.V4R.x = L.V1.x; L.I.x = [[.24, .22, .45], [.74, .26, -.28]]; L.II.x = [[.24, .2, .5], [.52, .12, .22], [.8, .2, -.22]]; L.V5.x = [[.24, .22, .8], [.74, .26, -.35]]; L.V6.x = [[.24, .22, .7], [.74, .26, -.3]]; L.II.p = .42; L.I.p = .13; L.V1.p = .24; L.V2.p = .18; L.V1.t = -.15; L.V2.t = -.12; },
+    tricat(L) { L.I.q = -.08; L.I.r = .95; L.I.s = -.08; L.I.t = .12; L.II.q = 0; L.II.r = .22; L.II.s = -.65; L.II.p = .34; L.II.t = .15; L.V1.r = .3; L.V1.s = -1.3; L.V1.t = .1; L.V2.r = .6; L.V2.s = -1.7; L.V4R.r = .2; L.V5.r = 1.9; L.V5.s = -.3; L.V6.r = 1.8; L.V6.s = -.1; L.V6.t = .1; },
+    avcan(L) { L.I.q = -.08; L.I.r = .7; L.I.s = -.2; L.II.q = 0; L.II.r = .28; L.II.s = -.95; L.II.p = .18; L.V1.x = [[.16, .16, .3], [.42, .18, -.5], [.76, .24, 1.0]]; L.V4R.x = L.V1.x; L.V2.r = 1.7; L.V2.s = -1.7; L.V5.r = 1.6; L.V5.s = -.8; L.V6.r = 1.4; L.V6.s = -.6; },
+    alcap(L) { L.I.x = [[.22, .22, -.42], [.62, .32, .42]]; L.II.x = [[.42, .3, .55], [.84, .16, -.15]]; L.I.t = -.2; L.II.t = .08; L.V4.x = [[.2, .2, -.25], [.6, .3, .9]]; L.V5.x = [[.2, .2, -.5], [.6, .32, .8]]; L.V6.x = [[.2, .2, -.55], [.6, .32, .7]]; const a = { V4: -.15, V5: -.22, V6: -.22 }; for (const n in a) L[n].t = a[n]; L.I.st = L.V5.st = L.V6.st = .04; },
+    tflat(L) { for (const n of BASE) { L[n].t *= .2; L[n].st = 0; } L.V4.t = -.04; L.V5.t = -.08; L.V6.t = -.07; L.I.t = -.04; },
+    pinv(L) { L.I.p = .03; L.II.p = -.16; L.V4.p = L.V5.p = -.07; L.V6.p = -.09; L.V1.p = .08; },
+    pseudor(L) { L.V1.x = [[.2, .2, .2], [.5, .3, -.9], [.9, .12, .24]]; L.II.x = [[.12, .1, -.04], [.4, .24, 1.0], [.88, .13, -.3]]; L.V4R.x = [[.2, .2, .15], [.5, .3, -.45], [.9, .12, .2]]; },
+    ckdk(L) { const t = { I: .25, II: .5, V1: .12, V2: .85, V3: 1.05, V4: .95, V5: .7, V6: .45, V4R: .15 }; for (const n of BASE) { L[n].t = t[n]; L[n].tent = 1; L[n].lst = 1; L[n].st = 0; } L.V1.s = -1.6; L.V2.s = -2.1; L.V5.r = 2.3; L.V6.r = 1.8; },
+    constr(L) { MOD.low(L); L.II.pn = L.I.pn = 1; L.II.p = .11; L.I.p = .06; const a = { I: -.07, II: -.09, V2: .06, V3: -.06, V4: -.11, V5: -.12, V6: -.1 }; for (const n in a) { L[n].t = a[n]; L[n].st = 0; } },
+    retrop(L) { L.II.rp = -.2; L.I.rp = .03; L.V1.rp = .12; },
     // complexes that start in a ventricle: one broad deflection, with ST and T pointing the other way
     vent(L) { const a = { I: -.6, II: -.75, V1: 1.2, V2: 1.1, V3: .8, V4: -.6, V5: -.9, V6: -1.0, V4R: .9 }; wide(L, a, .32); },
     ventB(L) { const a = { I: .5, II: 1.1, V1: -1.0, V2: -1.4, V3: -1.0, V4: .9, V5: 1.2, V6: 1.0, V4R: -.8 }; wide(L, a, .32); },
@@ -120,7 +139,7 @@
     const wrMax = o.catq ? 80 : 110, avail = QT - D, len = Math.ceil((QT + 420 + PRE) / DT), out = {};
     for (const n of BASE) {
       const l = L[n], a = new Float32Array(len), q = qrsOf(l, n);
-      let wr = Math.min(wrMax - 6, avail * .42), wl = Math.min(wr * 1.35, Math.max(avail * .45, avail - wr - 55)); if (l.tent) { wr = Math.min(62, avail * .3); wl = wr * 1.05; } if (l.ta) { wl = Math.min(avail - wr * .7, wr * 2); wr *= .7; } if (l.sw) { wr = avail * .5; wl = avail * .5; } if (l.lst) { wr = 82; wl = 105; } if (l.wt) { wr = avail * .4; wl = avail * .45; }
+      let wr = Math.min(wrMax - 6, avail * .42), wl = Math.min(wr * 1.35, Math.max(avail * .45, avail - wr - 55)); if (l.tent) { wr = Math.min(62, avail * .3); wl = wr * 1.05; } if (l.ta) { wl = Math.min(avail - wr * .7, wr * 2); wr *= .7; } if (l.sw) { wr = avail * .5; wl = avail * .5; } if (l.lst) { wr = l.tent ? 50 : 82; wl = l.tent ? 58 : 105; } if (l.wt) { wr = avail * .4; wl = avail * .45; }
       if (l.nt) { wl = 62; wr = 78; }
       const tp = QT - wr;
       for (let i = 0; i < len; i++) {
@@ -134,6 +153,8 @@
         if (l.cvs) { if (t > D * .3) v += l.cv * smooth(t, D * .3, D * .6) * Math.max(0, 1 - Math.max(0, t - D * .6) / (QT - 40 - D * .6)); }
         else if (l.cv && t > D * .62) v += l.cv * smooth(t, D * .62, D) * (1 - smooth(t, D, tp));
         if (l.nt) v += l.nt * bump(t - tp + 118, t < tp - 118 ? 105 : 62);
+        if (l.bi) v += l.bi * bump(t - QT + 14, 60);
+        if (l.rp) v += l.rp * bump(t - D - 60, 38);
         if (l.spike && t >= -8 && t <= -4) v += l.spike;
         a[i] = v;
       }
@@ -219,7 +240,9 @@
       avb2() { step = () => { t += rr; A.push(t - pr, t - pr + rr / 2); beat(t, N); }; },
       wenck() { const pp = 60000 / (s.pa || 80), PRs = s.prs || [190, 280, 330]; let c = 120, i = 0; step = () => { A.push(c); if (i < PRs.length) { t = c + PRs[i]; beat(t, N); i++; c += pp; } else { c += pp; i = 0; } }; },
       nocap() { fib = FIB; W = wideT("ventB", 150); let z = 300; const zr = 60000 / (s.pr0 || 70); step = () => { t += rr; beat(t, W); while (z < t + rr) { Z.push(z); z += zr; } }; },
-      paced() { W = extra(["paced"], 160, clamp(qtAt(rr) + 40, 300, 560)); step = () => { t += rr; beat(t, W); }; },
+      paced() { W = extra(["paced"].concat(s.add || []), 160, clamp(qtAt(rr) + 40, 300, 560)); step = () => { t += rr; beat(t, W); }; },
+      // right and left bundle branch block in turn, both after a P wave
+      altbbb() { const q = clamp(qtAt(rr) + 40, 300, 560); W = extra(["rbbb"], 140, q); W2 = extra(["lbbb"], 146, q); step = () => { t += rr; A.push(t - pr); beat(t, n % 4 < 2 ? W : W2); }; },
       sine() { step = () => { t += rr; beat(t, N); }; },
       torsades() { step = () => { t += 1e9; }; }, vf() { step = () => { t += 1e9; }; }, asystole() { step = () => { t += 1e9; }; }
     };
