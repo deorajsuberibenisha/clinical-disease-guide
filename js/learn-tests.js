@@ -119,19 +119,63 @@
     Promise.all(N.map(file)).then(() => { if (location.hash === at) then(); }, () => { if (location.hash === at) { v.innerHTML = '<div class="lr"><p>This part could not be loaded. Check the connection.</p><p><button type="button" class="lr-btn pri">Try again</button></p></div>'; v.querySelector("button").onclick = () => need(v, ns, then); } });
   }
 
-  /* ---------- the list: find a test by any of its names ---------- */
-  function list(v) {
-    document.title = "Lab tests · Interactive learning"; const G = []; L.lab.forEach(l => { let g = G.find(x => x[0] === l.grp); if (!g) G.push(g = [l.grp, []]); g[1].push(l); });
-    G.sort((a, b) => ORD(a[0]) - ORD(b[0]));
-    v.innerHTML = `<div class="lr"><nav class="lr-back"><a href="#/learn">Interactive learning</a></nav><header class="lr-top"><h1>Lab tests</h1><p>Enter a result, see what it means, and why it happens. Adults and children.</p></header>
-      <div class="lt-find"><input type="search" placeholder="Find a test: ferritin, TSH, dengue" aria-label="Find a test" data-f><a class="lr-btn pri" href="#/learn/practice/lab">Practise reports</a></div>
-      ${window.CDG_INTERP ? CDG_INTERP.cards() : ""}
-      ${G.map(g => `<section class="lr-grp"><h2>${esc(g[0])}</h2><div class="lt-list">${g[1].map(l => `<a href="${link(l)}" data-s="${esc([l.t, l.see, l.grp].concat(l.also || []).join(" ").toLowerCase())}"><b>${esc(l.t)}</b><small>${esc(l.see)}</small>${P[l.id] && P[l.id].q ? `<span class="lr-ok">${P[l.id].q[0]}/${P[l.id].q[1]}</span>` : ""}</a>`).join("")}</div></section>`).join("")}<p class="lr-hint" data-none hidden>No test with this name. Try a shorter word.</p></div>`;
-    v.querySelector("[data-f]").oninput = e => { const t = e.target.value.toLowerCase().trim().split(/\s+/); let n = 0; v.querySelectorAll(".lt-list a").forEach(a => { const ok = t.every(w => a.dataset.s.includes(w)); a.hidden = !ok; if (ok) n++; }); v.querySelectorAll(".lr-grp").forEach(s => { s.hidden = !s.querySelector(".lt-list a:not([hidden])"); }); v.querySelector("[data-none]").hidden = n > 0; };
-  }
   const GR = ["Start here", "Blood count", "Anaemia and iron", "Clotting and blood bank", "Liver and proteins", "Kidney and salts", "Sugar and fats", "Heart and muscle", "Inflammation and infection", "Thyroid and hormones", "Tropical infections", "Viruses, syphilis and tuberculosis", "Urine, stool and body fluids", "Immune tests", "Tumour markers", "Pancreas, vitamins and drugs"];
   const ORD = g => { const i = GR.indexOf(g); return i < 0 ? 99 : i; };
 
+  /* ---------- the list: by body system, by bedside problem, as a study path, A to Z (27 Dec 2026) ---------- */
+  const PROB = [["Fever", "lab-fever lab-cbc lab-malaria lab-dengue lab-scrub lab-lepto lab-typhoid lab-bcx lab-crp lab-pct lab-urine lab-brucella lab-kala lab-je lab-chik"],
+    ["Pale or tired", "lab-hb lab-indices lab-retic lab-ferritin lab-iron lab-b12 lab-hbel lab-haemolysis lab-smear lab-tsh lab-marrow"],
+    ["Bleeding or bruising", "lab-plt lab-smear lab-pt lab-aptt lab-fibrinogen lab-ddimer lab-crossmatch lab-lft"],
+    ["Jaundice", "lab-lft lab-bili lab-bili-nb lab-alt lab-alp lab-albumin lab-pt lab-havhev lab-hbv lab-hcv lab-haemolysis lab-lepto lab-ammonia"],
+    ["Swelling or kidney trouble", "lab-rft lab-creat lab-urea lab-urine lab-uprot lab-albumin lab-k lab-phos lab-bnp lab-comp"],
+    ["Vomiting, diarrhoea, weakness", "lab-na lab-k lab-cl lab-mg lab-ca lab-glucose lab-urea lab-stool lab-osm lab-cortisol"],
+    ["Chest pain or breathlessness", "lab-trop lab-bnp lab-ddimer lab-ck lab-ldh lab-lactate lab-resp lab-pleural"],
+    ["Confused or fitting", "lab-glucose lab-na lab-ca lab-mg lab-ammonia lab-csf lab-ketone lab-poison lab-drugs lab-je"],
+    ["Diabetes and weight", "lab-glucose lab-a1c lab-ketone lab-insulin lab-lipids lab-uprot lab-creat lab-tsh"],
+    ["Long cough or weight loss", "lab-tb lab-mantoux lab-resp lab-hiv lab-esr lab-ada lab-pleural"],
+    ["Joint pain or rash", "lab-uric lab-rf lab-ana lab-comp lab-aso lab-esr lab-crp lab-synovial lab-anca"],
+    ["Pregnancy and newborn", "lab-hcg lab-crossmatch lab-hb lab-glucose lab-torch lab-syph lab-hiv lab-hbv lab-bili-nb lab-nbs lab-aps"],
+    ["Tummy pain", "lab-amylase lab-lft lab-urine lab-hcg lab-hpylori lab-ascites lab-fob lab-coeliac lab-worms"]];
+  const STAGE = [["1. Basics", "Read any report and the blood count", ["Start here", "Blood count", "Anaemia and iron"]], ["2. Everyday ward tests", "Kidney, salts, liver, sugar, clotting, infection", ["Kidney and salts", "Liver and proteins", "Sugar and fats", "Clotting and blood bank", "Inflammation and infection"]], ["3. Infections of Bhutan", "Fever, viruses, TB, body fluids", ["Tropical infections", "Viruses, syphilis and tuberculosis", "Urine, stool and body fluids"]], ["4. Special tests", "Heart, hormones, immune, tumour and others", ["Heart and muscle", "Thyroid and hormones", "Immune tests", "Tumour markers", "Pancreas, vitamins and drugs"]]];
+  const HUE = ["#47566b", "#c0392b", "#d35400", "#a03d7c", "#2f7d57", "#1d6fa5", "#b7791f", "#c0392b", "#d35400", "#6d4bc3", "#0f766e", "#3b5bdb", "#b7791f", "#6d4bc3", "#a03d7c", "#47566b"];
+  const hue = g => HUE[GR.indexOf(g)] || HUE[0];
+  const VIEWS = [["sys", "By system"], ["prob", "By problem"], ["path", "Study path"], ["az", "A to Z"], ["star", "Saved"]];
+  let view = "sys"; try { view = localStorage.getItem("cdg-lab-view") || "sys"; } catch (e) {}
+  const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const DROP = '<path d="M12 3.5s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10.500 12 3.500 12 3.500z"/>', TUBE = '<path d="M8 3h8M9.500 3v14.500a2.500 2.500 0 0 0 5 0V3M9.500 11h5"/>', PULSE = '<path d="M2.500 12.500h4l2-6 3.600 12 2.600-9 1.500 3h5.300"/>', BUG = '<circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.600 5.600l2.900 2.900M15.500 15.500l2.900 2.900M18.400 5.600l-2.900 2.900M8.500 15.500l-2.900 2.900"/>';
+  const GI = { "Start here": '<path d="M5 4h11l3 3v13H5zM8.500 10h7M8.500 14h7"/>', "Blood count": '<circle cx="9" cy="9" r="5.500"/><circle cx="15.500" cy="15.500" r="5"/>', "Anaemia and iron": DROP, "Clotting and blood bank": '<path d="M12 3l8 3v6c0 4.500-3.400 7.600-8 9-4.600-1.400-8-4.500-8-9V6z"/>', "Liver and proteins": '<path d="M3 9c3-4 13-4.500 18-2 0 5-4 7-8 7-1 3-3 5-6 5-3-1-4-6-4-10z"/>', "Kidney and salts": '<path d="M14.500 4c4 0 5.500 3.500 5.500 8s-2 8-5.500 8c-3 0-3.500-2.500-2.500-4.500s1-5 0-7S11 4 14.500 4zM12 12H8c-2 0-3 1.500-3 3.500V21"/>', "Sugar and fats": '<path d="M12 3l7.800 4.500v9L12 21l-7.800-4.500v-9z"/>', "Heart and muscle": '<path d="M12 20S3.500 15 3.500 9.200A4.400 4.400 0 0 1 12 7a4.400 4.400 0 0 1 8.500 2.200C20.500 15 12 20 12 20z"/>', "Inflammation and infection": '<path d="M10 13.500V5a2 2 0 0 1 4 0v8.500a4 4 0 1 1-4 0z"/>', "Thyroid and hormones": '<path d="M12 9c-1-4-7-5-7.500 1S8 20 10.500 17c.600-.800.600-2 1.500-2s.900 1.200 1.500 2c2.500 3 6.500-1 6-7S13 5 12 9z"/>', "Tropical infections": BUG, "Viruses, syphilis and tuberculosis": BUG, "Urine, stool and body fluids": TUBE, "Immune tests": '<path d="M12 12v9M12 12L6 5M12 12l6-7M8.500 4L4 9M15.500 4L20 9"/>', "Tumour markers": '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.500"/>', "Pancreas, vitamins and drugs": '<path d="M10.500 20.500a4.900 4.900 0 0 1-7-7l10-10a4.900 4.900 0 0 1 7 7zM8.500 8.500l7 7"/>', "1. Basics": DROP, "2. Everyday ward tests": TUBE, "3. Infections of Bhutan": BUG, "4. Special tests": PULSE };
+  const short = t => t.split(/[:,(]/)[0].trim();
+  const doneQ = l => !!(P[l.id] && P[l.id].q);
+  const row = l => { const s = (P._star || []).includes(l.id); return `<div class="lt-item${doneQ(l) ? " done" : ""}" data-s="${esc([l.t, l.see, l.grp].concat(l.also || []).join(" ").toLowerCase())}" style="--tc:${hue(l.grp)}"><a href="${link(l)}"><b>${esc(l.t)}</b><small>${esc(l.see)}</small>${doneQ(l) ? `<span class="lr-ok">${P[l.id].q[0]}/${P[l.id].q[1]}</span>` : ""}</a><button type="button" data-star="${l.id}" aria-pressed="${s}" aria-label="Save ${esc(l.t)}">${s ? "★" : "☆"}</button></div>`; };
+  const prog = ls => { const d = ls.filter(doneQ).length; return `<span class="lt-n">${d ? `${d} of ` : ""}${ls.length}</span><i class="lt-pg"><i style="width:${ls.length ? 100 * d / ls.length : 0}%"></i></i>`; };
+  const box = (title, sub, ls, col, open) => ls.length ? `<details class="lt-box" style="--tc:${col}"${open ? " open" : ""}><summary><span class="lt-ic">${svg(GI[title] || PULSE)}</span><span class="lt-h"><b>${esc(title)}</b><small>${esc(sub || ls.map(l => short(l.t)).join(" · "))}</small></span>${prog(ls)}</summary><div class="lt-rows">${ls.map(row).join("")}</div></details>` : "";
+  function list(v) {
+    document.title = "Lab tests · Interactive learning";
+    const all = L.lab.slice(), inG = g => all.filter(l => l.grp === g), groups = [...new Set(all.map(l => l.grp))].sort((a, b) => ORD(a) - ORD(b));
+    const next = STAGE.flatMap(s => s[2].flatMap(inG)).find(l => !doneQ(l));
+    v.innerHTML = `<div class="lr lt-hub lt-pro"><nav class="lr-back"><a href="#/learn">Interactive learning</a></nav><header class="lr-top"><h1>Bloods and lab</h1><p>Enter a result, see what it means, and why it happens. Adults and children.</p><p class="lt-stats"><span><b>${all.length}</b> test pages</span><span><b>${all.filter(doneQ).length}</b> studied</span></p></header>
+      <div class="lt-find"><input type="search" placeholder="Find a test: ferritin, TSH, dengue" aria-label="Find a test" data-f><a class="lr-btn pri" href="#/learn/practice/lab">Practise reports</a></div>
+      <div class="lt-tabs" role="group" aria-label="Arrange tests">${VIEWS.map(x => `<button type="button" data-view="${x[0]}">${x[1]}</button>`).join("")}</div>
+      <div data-body></div><p class="lr-hint" data-none hidden>No test by that name. Try a shorter word.</p>
+      ${window.CDG_INTERP ? `<div data-readers>${CDG_INTERP.cards()}</div>` : ""}</div>`;
+    const body = v.querySelector("[data-body]"), find = v.querySelector("[data-f]"), readers = v.querySelector("[data-readers]");
+    function draw() {
+      const words = find.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      v.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", !words.length && b.dataset.view === view));
+      let h = "", n = 1;
+      if (words.length) { const hit = all.filter(l => { const s = [l.t, l.see, l.grp].concat(l.also || []).join(" ").toLowerCase(); return words.every(w => s.includes(w)); }); n = hit.length; h = `<div class="lt-rows">${hit.map(row).join("")}</div>`; }
+      else if (view === "prob") h = PROB.map((p, i) => box(p[0], "", p[1].split(" ").map(id => BY[id]).filter(Boolean), HUE[(i + 1) % HUE.length])).join("");
+      else if (view === "path") h = (next ? `<a class="lr-cont" href="${link(next)}"><small>Study next</small><b>${esc(next.t)}</b><span>${esc(next.grp)}</span></a>` : "") + STAGE.map(s => { const ls = s[2].flatMap(inG); return box(s[0], s[1], ls, hue(s[2][0]), ls.includes(next)); }).join("") + '<p class="lr-hint">A test counts as studied when you finish its questions.</p>';
+      else if (view === "az") h = `<div class="lt-rows">${all.slice().sort((a, b) => a.t.localeCompare(b.t)).map(row).join("")}</div>`;
+      else if (view === "star") { const ls = (P._star || []).map(id => BY[id]).filter(Boolean); h = ls.length ? `<div class="lt-rows">${ls.map(row).join("")}</div>` : '<p class="lr-hint">Tap ☆ beside a test to keep it here.</p>'; }
+      else h = groups.map(g => box(g, "", inG(g), hue(g))).join("");
+      body.innerHTML = h; v.querySelector("[data-none]").hidden = n > 0; if (readers) readers.hidden = !!words.length;
+    }
+    find.oninput = draw;
+    v.querySelector(".lt-tabs").onclick = e => { const b = e.target.closest("[data-view]"); if (!b) return; view = b.dataset.view; find.value = ""; try { localStorage.setItem("cdg-lab-view", view); } catch (x) {} draw(); };
+    body.onclick = e => { const b = e.target.closest("[data-star]"); if (!b) return; const id = b.dataset.star, s = P._star || (P._star = []), i = s.indexOf(id); if (i < 0) s.push(id); else s.splice(i, 1); save(); if (view === "star") draw(); else body.querySelectorAll(`[data-star="${id}"]`).forEach(x => { x.textContent = i < 0 ? "★" : "☆"; x.setAttribute("aria-pressed", i < 0); }); };
+    draw();
+  }
   /* ---------- practice: reports, and results without end ---------- */
   const reports = () => L.lab.flatMap(l => (l.cs || []).map((c, i) => ({ id: `c:${l.id}:${i}`, l, c })));
   // a random person and a random result, answered from the ranges on the page
