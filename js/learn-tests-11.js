@@ -1953,6 +1953,7 @@ run(h){
   if(!h.sel("trab"))N("TSH receptor antibody, once.");
   if(!on("bio"))N("Ask about biotin, thyroid and slimming tablets.");
   N("Pulse, ECG, weight, eyes. White cell count and liver tests before an antithyroid drug.");
+  if(p)N("If Graves disease is proved in pregnancy: propylthiouracil in the lowest dose that works, with the specialist. No radioiodine.");
  }else if(lowT&&lo4){
   S("b","TSH and T4 are both low","The gland is not the first suspect: the pituitary, a severe illness, or recent treatment.");
   D(on("pit")?125:on("ill")?88:104,"Failing pituitary","No order reaches the gland.","morning cortisol first, then sodium, prolactin, sex hormones, scan of the pituitary","hypopituitarism");
@@ -1984,7 +1985,7 @@ run(h){
    if(on("atd"))D(118,"Too much antithyroid drug","The dose blocks the gland completely.","lower or stop it, repeat in 4 weeks",ch);
    if(on("lt4"))D(117,"Levothyroxine: too little, not taken or not absorbed","Iron, calcium, antacids and food hold it back.","how and when is it taken? Alone, with water, before breakfast",ch);
    D(55,"Too little iodine, or an operation or radioiodine","The gland has no material, or is not there.","salt used at home, neck scar","iodine-deficiency-disorders")}
-  if(!kid&&(y>=60||on("af")))N("Start levothyroxine low and go up slowly: a full dose can start angina or a rhythm disturbance.");
+  if(!kid&&(y>=60||on("af")))N("Start levothyroxine low, about 25 µg a day, and go up every 6 weeks by TSH: a full dose can start angina or a rhythm disturbance.");
   if(on("pit")||on("cold"))N("Cortisol before the first thyroid tablet: thyroid hormone alone can start an adrenal crisis.");
  }else if(hiT&&much){
   S("b","TSH and hormone are both high","The two should move in opposite directions. Doubt the test before you doubt the patient.");
@@ -2025,6 +2026,8 @@ run(h){
   if(on("lt4"))N(p?"In pregnancy aim for a TSH under 2.5.":"The dose fits. Repeat once a year.");
  }else if(much||lo4){S("b",much?"High hormone, TSH unknown":"Low hormone, TSH unknown","TSH is needed to find who is at fault.");
   if(on("hot")&&much)X("High hormone with fever, confusion, a fit or heart failure.","Treat as thyroid storm until TSH is back.");if(on("cold")&&lo4)X("Low hormone in a drowsy, cold patient.","Treat as myxoedema coma: hydrocortisone first, then thyroid hormone.")}
+ if((okT||lowT)&&lo4&&h.days<1096&&!surge&&!on("ill"))X("Low thyroid hormone in a small child, and the pituitary does not answer.","Glucose now. Take blood for cortisol, give hydrocortisone first, then levothyroxine. Refer today.");
+ if(nb&&lowT&&much)X("Too much thyroid hormone in a newborn.","The heart can fail within days. Admit today: pulse, weight, feeding, heart. Call the specialist. Ask the mother about Graves disease, also if her thyroid was removed.");
  if(!lowT&&!hiT&&lo4&&on("cold")&&okT||lowT&&lo4&&on("cold"))X("Low hormone in a drowsy, cold patient with a pituitary pattern.","Glucose and sodium now. Take blood for cortisol and give hydrocortisone at once, before any thyroid hormone. Then thyroid hormone in small doses.");
  else if((okT||lowT)&&lo4&&on("pit"))X("Pituitary pattern.","Cortisol today. Never start levothyroxine alone: without cortisol it can start an adrenal crisis. If the patient is ill, take blood and give hydrocortisone at once.");
  if((okT||lowT)&&lo4&&(on("pit")||!on("ill")))N("Later follow treatment by free T4. TSH stays misleading in pituitary disease.");
@@ -2046,7 +2049,7 @@ cs:[
 ],
 src:[["The normal ranges, bands and their sources are on the lab test pages linked above",""],
 ["Pattern groups of thyroid function tests, review (by search summary, as in the chapter)","https://pmc.ncbi.nlm.nih.gov/articles/PMC5922674"],
-["The order of the causes and the treatment steps follow the thyroid chapters of this guide and general medical teaching",""]]}),
+["MSD Manual. Hyperthyroidism","https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/thyroid-disorders/hyperthyroidism"],["MSD Manual. Hypothyroidism","https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/thyroid-disorders/hypothyroidism"],["MSD Manual. Euthyroid sick syndrome","https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/thyroid-disorders/euthyroid-sick-syndrome"],["MSD Manual. Subacute thyroiditis","https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/thyroid-disorders/subacute-thyroiditis"],["MSD Manual. Thyroid disorders in pregnancy","https://www.msdmanuals.com/professional/gynecology-and-obstetrics/pregnancy-complicated-by-disease/thyroid-disorders-in-pregnancy"],["MSD Manual. Hypopituitarism","https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/pituitary-disorders/generalized-hypopituitarism"],["MSD Manual. Hypothyroidism in infants and children","https://www.msdmanuals.com/professional/pediatrics/endocrine-disorders-in-children/hypothyroidism-in-infants-and-children"],["American Thyroid Association 2026 guideline on pregnancy (only its summary was read)","https://pubmed.ncbi.nlm.nih.gov/?term=American+Thyroid+Association+2026+Guidelines+for+Thyroid+Disease+in+Preconception"],["The order of the causes follows the thyroid chapters of this guide",""]]}),
 ({id:"read-sugar",t:"Sugar and ketones: read the whole report",see:"Diabetes or not? Is it ketoacidosis? Why is the sugar low?",
 also:["diabetes interpreter","DKA criteria","HHS criteria","euglycaemic ketoacidosis","hypoglycaemia C-peptide insulin","insulinoma","HbA1c average glucose calculator","HbA1c does not match glucose"],
 age:[45,"y"],
