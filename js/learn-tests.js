@@ -5,7 +5,7 @@
   "use strict";
   const LN = window.CDG_LEARN, { by: BY, lists: L, P, save, esc, link, nameOf } = LN;
   const Y = 365.25, M = Y / 12, UNIT = { d: 1, w: 7, m: M, y: Y };
-  const who = { age: 35, u: "y", s: "f", p: 0 };   // the person chosen last, kept while the reader moves between tests
+  const who = { age: 35, u: "y", s: "f", p: 0 }, kept = { ...who };   // the person chosen last, kept while the reader moves between tests
   const days = w => w.age * UNIT[w.u];
   const fits = (r, w) => { const d = days(w), a = r.a || [0, null]; return d >= (a[0] || 0) && (a[1] == null || d < a[1]) && (!r.s || r.s === w.s) && (r.p ? !!w.p && (r.p === 1 || r.p === w.p) : true); };
   // pregnancy rows come first when they fit; a row without `p` serves everyone
@@ -37,7 +37,14 @@
     const units = q => [[q.u, 1]].concat(q.alt || []), U = () => units(T[k])[un[k]], has = () => val[k] !== "" && isFinite(val[k]) && val[k] >= 0;
     const now = () => ({ q: T[k], r: best(T[k].r, who), z: best(T[k].z, who) }), put = () => { vi.value = val[k] === "" ? "" : +(val[k] * U()[1]).toPrecision(4); };
     const bands = (r, z) => z ? z.b : r ? [r.lo != null && [r.lo, "Low", "", "", "w"], r.hi != null && [r.hi * 1.000001, "Normal", "", "", "n"], [null, r.hi == null ? "Normal" : "High", "", "", r.hi == null ? "n" : "w"]].filter(Boolean) : [];
-    function pickQ(i) { k = i; const q = T[i]; el.querySelectorAll("[data-q]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.q === i)); $("[data-n]").innerHTML = "Result: " + q.n; us.innerHTML = units(q).map((u, j) => `<option value="${j}">${u[0]}</option>`).join(""); us.value = un[i]; put(); draw(); }
+    // a test made for one sex sets that sex, and an age outside every range moves to the first one
+    const rows = q => (q.r || []).concat(q.z || []), only = q => { const a = rows(q); return a.length && a.every(x => x.s && x.s === a[0].s) ? a[0].s : ""; };
+    function pickQ(i) {
+      k = i; Object.assign(who, kept); const q = T[i], a = rows(q), one = only(q); if (one) who.s = one; const sx = $(".lt-f"); if (sx) sx.hidden = !!one;
+      const fits = x => !x.a || days(who) >= x.a[0] && (x.a[1] == null || days(who) < x.a[1]);
+      if (a.length && !a.some(fits)) { const d = Math.min(...a.map(x => x.a[0])); who.u = d >= Y ? "y" : "d"; who.age = d >= Y ? Math.ceil(d / Y) : d; }
+      age.value = who.age; au.value = who.u;
+      el.querySelectorAll("[data-q]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.q === i)); $("[data-n]").innerHTML = "Result: " + q.n; us.innerHTML = units(q).map((u, j) => `<option value="${j}">${u[0]}</option>`).join(""); us.value = un[i]; put(); draw(); }
     // the scale depends on the person and the test, not on the result, so the marker moves and the colours stay
     function scale(r, z) {
       const pts = bands(r, z).map(b => b[0]).filter(v => v != null).concat(r ? [r.lo, r.hi].filter(v => v != null) : []); if (!pts.length) return null;
@@ -71,10 +78,10 @@
     }
     el.addEventListener("click", e => {
       const b = e.target.closest("[data-q],[data-s],[data-b]"); if (!b) return;
-      if (b.dataset.q) pickQ(+b.dataset.q); else if (b.dataset.s) { who.s = b.dataset.s; draw(); }
+      if (b.dataset.q) pickQ(+b.dataset.q); else if (b.dataset.s) { kept.s = who.s = b.dataset.s; draw(); }
       else { const { r, z } = now(), B = bands(r, z), i = +b.dataset.b, a = i ? B[i - 1][0] : null, z2 = B[i][0]; val[k] = +(a == null ? z2 * .7 : z2 == null ? a * 1.25 : a > 0 && z2 / a > 5 ? Math.sqrt(a * z2) : (a + z2) / 2).toPrecision(3); put(); say(); }
     });
-    age.oninput = () => { const a = parseFloat(age.value); who.age = a >= 0 ? Math.min(a, 120 * Y) : 0; draw(); }; au.onchange = () => { who.u = au.value; draw(); }; if (ps) ps.onchange = () => { who.p = +ps.value; draw(); };
+    age.oninput = () => { const a = parseFloat(age.value); kept.age = who.age = a >= 0 ? Math.min(a, 120 * Y) : 0; kept.u = who.u; draw(); }; au.onchange = () => { kept.u = who.u = au.value; kept.age = who.age; draw(); }; if (ps) ps.onchange = () => { kept.p = who.p = +ps.value; draw(); };
     vi.oninput = () => { const x = parseFloat(vi.value); val[k] = isFinite(x) ? x / U()[1] : ""; say(); };
     us.onchange = () => { un[k] = +us.value; put(); draw(); };
     pickQ(0);
@@ -83,7 +90,7 @@
   /* ---------- the printed report ---------- */
   const flag = r => r[4] || "";   // rows: [test, result, unit, normal, "H" | "L" | "HH" | "LL" | "A"]
   function slip(c) {
-    return `<div class="gs-slip lt-slip"><header><b>LABORATORY REPORT</b><br>${c.who}</header><table><thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Unit</th><th scope="col">Normal</th></tr></thead><tbody>${c.rows.map(r => r.length === 1 ? `<tr class="hd"><td colspan="4">${r[0]}</td></tr>` : `<tr${flag(r) ? ' class="ab"' : ""}><td>${r[0]}</td><td>${r[1]}${flag(r) ? ` <b>${flag(r)}</b>` : ""}</td><td>${r[2] || ""}</td><td>${r[3] || ""}</td></tr>`).join("")}</tbody></table></div>`;
+    return `<div class="gs-slip lt-slip"><header><b>LABORATORY REPORT</b><br>${c.who}</header><table><thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Unit</th><th scope="col">Normal</th></tr></thead><tbody>${c.rows.map(r => r.length === 1 ? `<tr class="hd"><td colspan="4">${r[0]}</td></tr>` : `<tr${flag(r) ? ' class="ab"' : ""}><td>${r[0]}</td><td${String(r[1]).length > 14 ? ' class="tx"' : ""}>${r[1]}${flag(r) ? flag(r) === "A" ? ' <b role="img" aria-label="abnormal">!</b>' : ` <b>${flag(r)}</b>` : ""}</td><td>${r[2] || ""}</td><td>${r[3] || ""}</td></tr>`).join("")}</tbody></table></div>`;
   }
   function cases(el, l) {
     const N = l.cs.length, done = l.cs.map(() => ""); let at = 0;
@@ -176,31 +183,33 @@
     Promise.all(N.map(file)).then(() => { if (location.hash === at) then(); }, () => { if (location.hash === at) { v.innerHTML = '<div class="lr"><p>This part could not be loaded. Check the connection.</p><p><button type="button" class="lr-btn pri">Try again</button></p></div>'; v.querySelector("button").onclick = () => need(v, ns, then); } });
   }
 
-  const GR = ["Start here", "Blood count", "Anaemia and iron", "Clotting and blood bank", "Liver and proteins", "Kidney and salts", "Sugar and fats", "Heart and muscle", "Inflammation and infection", "Thyroid and hormones", "Tropical infections", "Viruses, syphilis and tuberculosis", "Urine, stool and body fluids", "Immune tests", "Tumour markers", "Pancreas, vitamins and drugs"];
+  const GR = ["Start here", "Blood count", "Anaemia and iron", "Clotting and blood bank", "Liver and proteins", "Kidney and salts", "Sugar and fats", "Heart and muscle", "Inflammation and infection", "Thyroid and hormones", "Tropical infections", "Viruses, syphilis and tuberculosis", "Urine, stool and body fluids", "Immune tests", "Tumour markers", "Pancreas, vitamins and drugs", "Fertility, women and genes"];
   const ORD = g => { const i = GR.indexOf(g); return i < 0 ? 99 : i; };
 
   /* ---------- the list: by body system, by bedside problem, as a study path, A to Z (27 Dec 2026) ---------- */
   const PROB = [["Fever", "lab-fever lab-cbc lab-malaria lab-dengue lab-scrub lab-lepto lab-typhoid lab-bcx lab-crp lab-pct lab-urine lab-brucella lab-kala lab-je lab-chik"],
-    ["Pale or tired", "lab-hb lab-indices lab-retic lab-ferritin lab-iron lab-b12 lab-hbel lab-haemolysis lab-smear lab-tsh lab-marrow"],
-    ["Bleeding or bruising", "lab-plt lab-smear lab-pt lab-aptt lab-fibrinogen lab-ddimer lab-crossmatch lab-lft"],
-    ["Jaundice", "lab-lft lab-bili lab-bili-nb lab-alt lab-alp lab-albumin lab-pt lab-havhev lab-hbv lab-hcv lab-haemolysis lab-lepto lab-ammonia"],
-    ["Swelling or kidney trouble", "lab-rft lab-creat lab-urea lab-urine lab-uprot lab-albumin lab-k lab-phos lab-bnp lab-comp"],
+    ["Pale or tired", "lab-hb lab-indices lab-retic lab-ferritin lab-iron lab-b12 lab-hbel lab-haemolysis lab-smear lab-tsh lab-marrow lab-flow lab-lead"],
+    ["Bleeding or bruising", "lab-plt lab-smear lab-pt lab-aptt lab-fibrinogen lab-ddimer lab-crossmatch lab-lft lab-factors"],
+    ["Jaundice", "lab-lft lab-bili lab-bili-nb lab-alt lab-alp lab-albumin lab-pt lab-havhev lab-hbv lab-hcv lab-haemolysis lab-lepto lab-ammonia lab-copper"],
+    ["Swelling or kidney trouble", "lab-rft lab-creat lab-urea lab-urine lab-uprot lab-albumin lab-k lab-phos lab-bnp lab-comp lab-spep lab-stone lab-filaria"],
     ["Vomiting, diarrhoea, weakness", "lab-na lab-k lab-cl lab-mg lab-ca lab-glucose lab-urea lab-stool lab-osm lab-cortisol"],
     ["Chest pain or breathlessness", "lab-trop lab-bnp lab-ddimer lab-ck lab-ldh lab-lactate lab-resp lab-pleural"],
-    ["Confused or fitting", "lab-glucose lab-na lab-ca lab-mg lab-ammonia lab-csf lab-ketone lab-poison lab-drugs lab-je"],
+    ["Confused or fitting", "lab-glucose lab-na lab-ca lab-mg lab-ammonia lab-csf lab-ketone lab-poison lab-drugs lab-je lab-cohb lab-rabies"],
     ["Diabetes and weight", "lab-glucose lab-a1c lab-ketone lab-insulin lab-lipids lab-uprot lab-creat lab-tsh"],
     ["Long cough or weight loss", "lab-tb lab-mantoux lab-resp lab-hiv lab-esr lab-ada lab-pleural"],
-    ["Joint pain or rash", "lab-uric lab-rf lab-ana lab-comp lab-aso lab-esr lab-crp lab-synovial lab-anca"],
-    ["Pregnancy and newborn", "lab-hcg lab-crossmatch lab-hb lab-glucose lab-torch lab-syph lab-hiv lab-hbv lab-bili-nb lab-nbs lab-aps"],
-    ["Tummy pain", "lab-amylase lab-lft lab-urine lab-hcg lab-hpylori lab-ascites lab-fob lab-coeliac lab-worms"]];
-  const STAGE = [["Basics", "Read any report and the blood count", ["Start here", "Blood count", "Anaemia and iron"]], ["Everyday ward tests", "Kidney, salts, liver, sugar, clotting, infection", ["Kidney and salts", "Liver and proteins", "Sugar and fats", "Clotting and blood bank", "Inflammation and infection"]], ["Infections of Bhutan", "Fever, viruses, TB, body fluids", ["Tropical infections", "Viruses, syphilis and tuberculosis", "Urine, stool and body fluids"]], ["Special tests", "Heart, hormones, immune, tumour and others", ["Heart and muscle", "Thyroid and hormones", "Immune tests", "Tumour markers", "Pancreas, vitamins and drugs"]]];
-  const HUE = ["#47566b", "#c0392b", "#d35400", "#a03d7c", "#2f7d57", "#1d6fa5", "#b7791f", "#c0392b", "#d35400", "#6d4bc3", "#0f766e", "#3b5bdb", "#b7791f", "#6d4bc3", "#a03d7c", "#47566b"];
+    ["Joint pain or rash", "lab-uric lab-rf lab-ana lab-comp lab-aso lab-esr lab-crp lab-synovial lab-anca lab-ebv lab-leprosy lab-anthrax lab-fungal"],
+    ["Pregnancy and newborn", "lab-hcg lab-crossmatch lab-hb lab-glucose lab-torch lab-syph lab-hiv lab-hbv lab-bili-nb lab-nbs lab-aps lab-down lab-pap"],
+    ["Wants a child, periods, puberty", "lab-semen lab-fsh lab-testo lab-prolactin lab-tsh lab-hcg lab-karyo"],
+    ["High blood pressure", "lab-k lab-creat lab-uprot lab-aldo lab-metan lab-cortisol"],
+    ["Tummy pain", "lab-amylase lab-lft lab-urine lab-hcg lab-hpylori lab-ascites lab-fob lab-coeliac lab-worms lab-stone lab-lead"]];
+  const STAGE = [["Basics", "Read any report and the blood count", ["Start here", "Blood count", "Anaemia and iron"]], ["Everyday ward tests", "Kidney, salts, liver, sugar, clotting, infection", ["Kidney and salts", "Liver and proteins", "Sugar and fats", "Clotting and blood bank", "Inflammation and infection"]], ["Infections of Bhutan", "Fever, viruses, TB, body fluids", ["Tropical infections", "Viruses, syphilis and tuberculosis", "Urine, stool and body fluids"]], ["Special tests", "Heart, hormones, immune, tumour and others", ["Heart and muscle", "Thyroid and hormones", "Immune tests", "Tumour markers", "Pancreas, vitamins and drugs", "Fertility, women and genes"]]];
+  const HUE = ["#47566b", "#c0392b", "#d35400", "#a03d7c", "#2f7d57", "#1d6fa5", "#b7791f", "#c0392b", "#d35400", "#6d4bc3", "#0f766e", "#3b5bdb", "#b7791f", "#6d4bc3", "#a03d7c", "#47566b", "#c2417a"];
   const hue = g => HUE[GR.indexOf(g)] || HUE[0];
   const VIEWS = [["learn", "Learn"], ["prob", "By problem"], ["rep", "Read a report"], ["az", "A to Z"], ["star", "Saved"]];
   let view = "learn"; try { view = localStorage.getItem("cdg-lab-view") || view; } catch (e) {} if (!VIEWS.some(x => x[0] === view)) view = "learn";
   const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const DROP = '<path d="M12 3.5s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10.500 12 3.500 12 3.500z"/>', TUBE = '<path d="M8 3h8M9.500 3v14.500a2.500 2.500 0 0 0 5 0V3M9.500 11h5"/>', PULSE = '<path d="M2.500 12.500h4l2-6 3.600 12 2.600-9 1.500 3h5.300"/>', BUG = '<circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.600 5.600l2.900 2.900M15.500 15.500l2.900 2.900M18.400 5.600l-2.900 2.900M8.500 15.500l-2.900 2.900"/>';
-  const GI = { "Start here": '<path d="M5 4h11l3 3v13H5zM8.500 10h7M8.500 14h7"/>', "Blood count": '<circle cx="9" cy="9" r="5.500"/><circle cx="15.500" cy="15.500" r="5"/>', "Anaemia and iron": DROP, "Clotting and blood bank": '<path d="M12 3l8 3v6c0 4.500-3.400 7.600-8 9-4.600-1.400-8-4.500-8-9V6z"/>', "Liver and proteins": '<path d="M3 9c3-4 13-4.500 18-2 0 5-4 7-8 7-1 3-3 5-6 5-3-1-4-6-4-10z"/>', "Kidney and salts": '<path d="M14.500 4c4 0 5.500 3.500 5.500 8s-2 8-5.500 8c-3 0-3.500-2.500-2.500-4.500s1-5 0-7S11 4 14.500 4zM12 12H8c-2 0-3 1.500-3 3.500V21"/>', "Sugar and fats": '<path d="M12 3l7.800 4.500v9L12 21l-7.800-4.500v-9z"/>', "Heart and muscle": '<path d="M12 20S3.500 15 3.500 9.200A4.400 4.400 0 0 1 12 7a4.400 4.400 0 0 1 8.500 2.200C20.500 15 12 20 12 20z"/>', "Inflammation and infection": '<path d="M10 13.500V5a2 2 0 0 1 4 0v8.500a4 4 0 1 1-4 0z"/>', "Thyroid and hormones": '<path d="M12 9c-1-4-7-5-7.500 1S8 20 10.500 17c.600-.800.600-2 1.500-2s.900 1.200 1.500 2c2.500 3 6.500-1 6-7S13 5 12 9z"/>', "Tropical infections": BUG, "Viruses, syphilis and tuberculosis": BUG, "Urine, stool and body fluids": TUBE, "Immune tests": '<path d="M12 12v9M12 12L6 5M12 12l6-7M8.500 4L4 9M15.500 4L20 9"/>', "Tumour markers": '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.500"/>', "Pancreas, vitamins and drugs": '<path d="M10.500 20.500a4.900 4.900 0 0 1-7-7l10-10a4.900 4.900 0 0 1 7 7zM8.500 8.500l7 7"/>', "1. Basics": DROP, "2. Everyday ward tests": TUBE, "3. Infections of Bhutan": BUG, "4. Special tests": PULSE };
+  const GI = { "Start here": '<path d="M5 4h11l3 3v13H5zM8.500 10h7M8.500 14h7"/>', "Blood count": '<circle cx="9" cy="9" r="5.500"/><circle cx="15.500" cy="15.500" r="5"/>', "Anaemia and iron": DROP, "Clotting and blood bank": '<path d="M12 3l8 3v6c0 4.500-3.400 7.600-8 9-4.600-1.400-8-4.500-8-9V6z"/>', "Liver and proteins": '<path d="M3 9c3-4 13-4.500 18-2 0 5-4 7-8 7-1 3-3 5-6 5-3-1-4-6-4-10z"/>', "Kidney and salts": '<path d="M14.500 4c4 0 5.500 3.500 5.500 8s-2 8-5.500 8c-3 0-3.500-2.500-2.500-4.500s1-5 0-7S11 4 14.500 4zM12 12H8c-2 0-3 1.500-3 3.500V21"/>', "Sugar and fats": '<path d="M12 3l7.800 4.500v9L12 21l-7.800-4.500v-9z"/>', "Heart and muscle": '<path d="M12 20S3.500 15 3.500 9.200A4.400 4.400 0 0 1 12 7a4.400 4.400 0 0 1 8.500 2.200C20.500 15 12 20 12 20z"/>', "Inflammation and infection": '<path d="M10 13.500V5a2 2 0 0 1 4 0v8.500a4 4 0 1 1-4 0z"/>', "Thyroid and hormones": '<path d="M12 9c-1-4-7-5-7.500 1S8 20 10.500 17c.600-.800.600-2 1.500-2s.900 1.200 1.500 2c2.500 3 6.500-1 6-7S13 5 12 9z"/>', "Tropical infections": BUG, "Viruses, syphilis and tuberculosis": BUG, "Urine, stool and body fluids": TUBE, "Immune tests": '<path d="M12 12v9M12 12L6 5M12 12l6-7M8.500 4L4 9M15.500 4L20 9"/>', "Tumour markers": '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.500"/>', "Pancreas, vitamins and drugs": '<path d="M10.500 20.500a4.900 4.900 0 0 1-7-7l10-10a4.900 4.900 0 0 1 7 7zM8.500 8.500l7 7"/>', "Fertility, women and genes": '<circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/>', "1. Basics": DROP, "2. Everyday ward tests": TUBE, "3. Infections of Bhutan": BUG, "4. Special tests": PULSE };
   const short = t => t.split(/[:,(]/)[0].trim();
   const doneQ = l => !!(P[l.id] && P[l.id].q);
   const steps = l => (P[l.id] && P[l.id].v || []).length;
