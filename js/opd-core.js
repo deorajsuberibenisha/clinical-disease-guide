@@ -1458,6 +1458,45 @@
      medicine that is not suitable, the menstrual history of a man) is there but off: it is not written. */
   OPD.VITALS = [["T", "°C"], ["P", "/min"], ["BP", "mmHg"], ["RR", "/min"], ["SpO2", "%"], ["CRT", ""]];
   OPD.vitalLabel = k => (k === "SpO2" ? "SpO₂" : k);
+
+  /* The values offered under a vital sign: the normal one first, then all the others in order. For a child the normal value is
+     the middle of the range for the age in AHA PALS 2020 (awake); capillary refill is under 2 s, under 3 s in the first two months.
+     Nothing is filled in by itself: a vital sign is a measurement. */
+  const KID_NORMAL = [[1, "140", "74/44", "40"], [12, "130", "90/50", "36"], [36, "120", "96/54", "28"], [72, "100", "100/60", "24"], [120, "90", "106/66", "20"], [156, "90", "110/70", "20"]];   // under so many months: P, BP, RR
+  const AT = { P: 1, BP: 2, RR: 3 };
+  OPD.vitalNormal = (k, pt, band) => {
+    if (k === "T") return "37.0";
+    if (k === "SpO2") return "98";
+    if (k === "CRT") return band === "infant" ? "<3 s" : "<2 s";
+    if (!band || band === "adult") return ["", "80", "120/80", "16"][AT[k]];
+    const row = pt && pt.ageM != null && KID_NORMAL.find(r => pt.ageM < r[0]);
+    return row ? row[AT[k]] : "";      // a child of unknown age has no one normal value
+  };
+  // where the list opens
+  OPD.vitalAnchor = (k, pt, band) => OPD.vitalNormal(k, pt, band) || ["", "100", "100/60", "24"][AT[k]];
+  const steps = (from, to, step, dp = 0) => Array.from({ length: Math.round((to - from) / step) + 1 }, (_, i) => (from + i * step).toFixed(dp));
+  const VITAL_VALUES = { T: steps(32, 42.9, 0.1, 1), P: steps(30, 238, 2), RR: steps(5, 99, 1), SpO2: steps(51, 100, 1).reverse() }, SYS = steps(50, 248, 2), DIA = steps(20, 148, 2);
+  const bpOf = t => { const m = /^\s*(\d{2,3})?\s*(?:\/\s*(\d{2,3})?)?/.exec(t || ""); return [m[1] || "", m[2] || ""]; };
+  // part: 0, or 1 for the lower figure of the blood pressure, which is always under the upper one
+  OPD.vitalValues = (k, part, typed, band) => {
+    if (k === "CRT") return [band === "infant" ? "<3 s" : "<2 s", "2 s", "3 s", "4 s", "5 s", ">5 s"];
+    if (k !== "BP") return VITAL_VALUES[k];
+    const s = bpOf(typed)[0];
+    return part ? DIA.filter(d => !s || +d < +s) : SYS;
+  };
+  // the figure of the list that stands in the box now
+  OPD.vitalNow = (k, part, typed) => {
+    const t = String(typed || "").trim();
+    return k === "BP" ? bpOf(t)[part] : k === "T" ? (/^\d+(\.\d)?$/.test(t) ? (+t).toFixed(1) : "") : k === "CRT" ? t : (/^\d+/.exec(t) || [""])[0];
+  };
+  // what stands in the box after one is pressed
+  OPD.putVital = (k, part, old, v) => {
+    if (k !== "BP" || v.includes("/")) return v;
+    const [s, d] = bpOf(old);
+    return part ? s + "/" + v : v + "/" + (d && +d < +v ? d : "");
+  };
+  // only one figure of the blood pressure is in: say which
+  const halfBp = v => { const m = /^(\d+)\/$|^\/(\d+)$/.exec(v); return m && (m[1] ? m[1] + " mmHg systolic" : m[2] + " mmHg diastolic"); };
   const withUnit = (v, u) => (!u ? v : /^[a-z°]/i.test(u) ? v + " " + u : v + u);
   const clean = v => String(v || "").replace(/[ \t]+$/gm, "").replace(/\n{2,}/g, "\n").trim();
   // "Oral rehydration salts powder ... 1L: containing (Glucose: 75 mEq; ...) sachet": the note needs the name only
@@ -1475,7 +1514,7 @@
       if (v) put(k, "hx", "hx", label, label + ": " + v, k === "obs" && !OPD.showPregnancyToggles(pt) ? { off: true } : {});
     });
     const vit = {}, dx = {}, ix = {};
-    OPD.VITALS.forEach(([k, u]) => { const v = clean((consult.vitals || {})[k]); if (v) vit[k] = OPD.vitalLabel(k) + " " + withUnit(v, u); });
+    OPD.VITALS.forEach(([k, u]) => { const v = clean((consult.vitals || {})[k]); if (v) vit[k] = OPD.vitalLabel(k) + " " + (k === "BP" && halfBp(v) || withUnit(v, u)); });
     list("vitals", "oe", "vitals", "Vitals:", vit);
     (view.exam || []).forEach(l => { const v = clean((consult.exam || {})[l.id]); if (v) put("exam:" + l.id, "oe", "oe", l.note || l.label, (l.note || l.label) + ": " + v, { head: "O/E:" }); });
     Object.keys(consult.dx || {}).forEach(id => { const d = (view.ddx || []).find(x => x.id === id); if (d && consult.dx[id]) dx[id] = d.short; });
