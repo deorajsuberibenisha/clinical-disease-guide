@@ -199,6 +199,6 @@
   }
   const order = (n, s) => { const a = [...Array(n).keys()]; let x = s * 7919 + 13; for (let i = n - 1; i > 0; i--) { x = (x * 1103515245 + 12345) % 2147483648; const j = x % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };   // the first option in the data is the right one
 
-  function render(v, a, b) { clean(); if ((a === "practice" || a === "test") && /^lab/.test(b || "")) CDG_TESTS.need(v, null, () => CDG_PRACTICE.render(v, b)); else if (a === "practice" || a === "test") CDG_PRACTICE.render(v, b); else if (a === "lab" && window.CDG_INTERP && CDG_INTERP.is(b)) CDG_INTERP.open(v, b); else if (a && b) lesson(v, decodeURIComponent(b)); else if (a && L[a] && L[a].length) list(v, a); else hub(v); }
+  function render(v, a, b) { clean(); if ((a === "practice" || a === "test") && /^lab/.test(b || "")) CDG_TESTS.need(v, null, () => CDG_PRACTICE.render(v, b)); else if (a === "practice" || a === "test") CDG_PRACTICE.render(v, b); else if (a === "lab" && window.CDG_INTERP && CDG_INTERP.is(b)) CDG_INTERP.open(v, b); else if (a === "lab" && /^g-/.test(b || "")) CDG_TESTS.list(v, b); else if (a && b) lesson(v, decodeURIComponent(b)); else if (a && L[a] && L[a].length) list(v, a); else hub(v); }
   window.CDG_LEARN = { add, render, by: BY, lists: L, clean, keep, link, nameOf, order, quiz, secs: SEC, P, save, esc };
 })();

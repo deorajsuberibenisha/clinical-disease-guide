@@ -15,19 +15,19 @@
   const spotable = s => Object.values(BY).filter(l => !l.th && l.dis && l.dis.length >= 3 && inS(l, s) && (l.ecg || l.gas || plain(l).length));
   let CUR = "";   // section whose practice is open
   const crumbs = (t, r) => `<nav class="lr-back"><a href="#/learn">Interactive learning</a><a href="#/learn/practice">Practice</a>${CUR ? `<a href="#/learn/practice/${CUR}">${nameOf(CUR)}</a>` : ""}${r ? `<span data-r>${r}</span>` : ""}</nav>${t ? `<header class="lr-top"><h1>${t[0]}</h1>${t[1] ? `<p>${t[1]}</p>` : ""}</header>` : ""}`;
-  const opts = (a, cls) => `<div class="lr-q big ${cls || ""}"><div>${a.map(x => `<button type="button" data-o="${x[1] ? 0 : 1}">${x[0]}</button>`).join("")}</div><div class="lr-ans" hidden></div></div>`;
+  const opts = (a, cls) => `<div class="lr-q big ${cls || ""}"><div>${a.map((x, i) => `<button type="button" data-i="${i}" data-o="${x[1] ? 0 : 1}">${x[0]}</button>`).join("")}</div><div class="lr-ans" hidden></div></div>`;
   const show = (box, l) => { if (l.ecg) return keep(CDG_LIVE.live(box, Object.assign({}, l.ecg, { mode: "paper", label: "Live ECG to read" }))); if (l.gas) return keep(CDG_GAS.slip(box, l, true)); const m = pick(plain(l)); return keep((m.vid ? CDG_SCAN.clip : CDG_SCAN.film)(box, Object.assign({}, m, { cap: "", pts: null, alt: "Scan to read", note: "", mm: 0 }))); };
   // one question on the screen; done(ok) runs when the reader moves on
   function ask(v, o, done) {
-    clean(); v.innerHTML = `<div class="lr lr-pr">${crumbs([o.h, o.sub], o.prog)}${o.pic ? '<div class="lr-live" data-box></div>' : ""}${o.q ? `<p class="lr-qq">${o.q}</p>` : ""}${opts(o.a)}</div>`; if (o.pic) o.pic(v.querySelector("[data-box]")); if (o.tick) o.tick(v.querySelector("[data-r]"));
-    v.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { const ok = b.dataset.o === "0"; v.querySelectorAll("[data-o]").forEach(k => { k.disabled = true; if (o.hide) k.classList.toggle("sel", k === b); else if (k.dataset.o === "0") k.classList.add("ok"); else if (k === b) k.classList.add("no"); }); if (o.hide) return done(ok); const a = v.querySelector(".lr-ans"); a.hidden = false; a.innerHTML = `<p><b>${ok ? "Correct." : "Not this one."}</b> ${o.w || ""}</p><p><button type="button" class="lr-btn pri" data-nx>${o.last ? "See the result" : "Next"}</button>${o.l ? ` <a class="lr-btn" href="${link(o.l)}">Open the lesson</a>` : ""}</p>`; const n = a.querySelector("[data-nx]"); n.onclick = () => done(ok); n.focus({ preventScroll: true }); a.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" }); });
+    clean(); v.innerHTML = `<div class="lr lr-pr${o.lad ? " lp" : ""}">${crumbs([o.h, o.sub], o.prog)}${o.lad || ""}${o.pic ? '<div class="lr-live" data-box></div>' : ""}${o.q ? `<p class="lr-qq">${o.q}</p>` : ""}${opts(o.a)}</div>`; if (o.pic) o.pic(v.querySelector("[data-box]")); if (o.tick) o.tick(v.querySelector("[data-r]"));
+    v.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { const ok = b.dataset.o === "0"; v.querySelectorAll("[data-o]").forEach(k => { k.disabled = true; if (o.hide) k.classList.toggle("sel", k === b); else if (k.dataset.o === "0") k.classList.add("ok"); else if (k === b) k.classList.add("no"); }); if (o.hide) return done(ok); const a = v.querySelector(".lr-ans"); a.hidden = false; a.innerHTML = `<p><b>${ok ? "Correct." : "Not this one."}</b> ${o.w || ""}</p>${!ok && o.a[+b.dataset.i][2] ? `<p class="lp-why">${o.a[+b.dataset.i][2]}</p>` : ""}<p><button type="button" class="lr-btn pri" data-nx>${o.last ? "See the result" : "Next"}</button>${o.l ? ` <a class="lr-btn" href="${link(o.l)}">Open the lesson</a>` : ""}</p>`; const n = a.querySelector("[data-nx]"); n.onclick = () => done(ok); n.focus({ preventScroll: true }); a.scrollIntoView({ block: "nearest", behavior: still() ? "auto" : "smooth" }); });
     scrollTo(0, 0);
   }
   function result(v, R, again, extra) {
     clean(); const r = R.filter(x => x.ok).length, S = {}; R.forEach(x => { const s = S[x.sec] = S[x.sec] || [0, 0]; s[1]++; if (x.ok) s[0]++; });
     v.innerHTML = `<div class="lr lr-pr">${crumbs([`${r} of ${R.length} correct`, extra || (r === R.length ? "Every one right." : "What you missed will come back tomorrow.")])}${Object.keys(S).length > 1 ? `<div class="lr-bars">${Object.keys(S).map(k => bar(k, S[k])).join("")}</div>` : ""}<div class="lr-rows">${R.map(x => `<${x.l ? `a href="${link(x.l)}"` : "div"} class="lr-row np"><span class="lr-tx"><b>${x.t}</b><small>${x.n || ""}</small></span><span class="lr-ok${x.ok ? "" : " x"}">${x.ok ? "Correct" : "Missed"}</span></${x.l ? "a" : "div"}>`).join("")}</div><p><button type="button" class="lr-btn pri" data-again>Go again</button> <a class="lr-btn" href="#/learn/practice${CUR ? "/" + CUR : ""}">${CUR ? nameOf(CUR) + " practice" : "All practice"}</a></p></div>`; v.querySelector("[data-again]").onclick = again; scrollTo(0, 0);
   }
-  const SK = { see: "Saying what you see", pic: "Finding the right picture", ms: "Measuring", tap: "Finding it on the picture", mon: "Watching the monitor", norm: "Normal or not", next: "Treatment", axis: "Axis" }, secName = k => SK[k] || nameOf(k);
+  const SK = { see: "Saying what you see", pic: "Finding the right picture", ms: "Measuring", tap: "Finding it on the picture", mon: "Watching the monitor", norm: "Normal or not", lrange: "Lab ranges", lcause: "Lab causes", ldecide: "Lab decisions", ldanger: "Dangerous lab results", next: "Treatment", axis: "Axis" }, secName = k => SK[k] || nameOf(k);
   const bar = (k, s) => `<div><span>${secName(k)}</span><i><b style="width:${Math.round(s[0] / s[1] * 100)}%"></b></i><em>${s[0]}/${s[1]}</em></div>`;
 
   /* ---------- questions made from the lessons ---------- */
@@ -169,6 +169,75 @@
   ];
   const reportQs = () => CDG_TESTS.reports().map(r => ({ id: r.id, sec: "lab", l: r.l, t: `${r.l.t}: ${r.c.who}`, h: "Read the report", sub: r.c.story, q: `<b>${r.c.q}</b>`, pic: el => { el.innerHTML = CDG_TESTS.slip(r.c); }, a: LN.order(4, r.id.length).map(k => [r.c.o[k], k === 0]), w: r.c.w + (r.c.st ? `<ol class="lr-steps">${r.c.st.map(x => Array.isArray(x) ? `<li><b>${x[0]}</b><span>${x[1]}</span></li>` : `<li><span>${x}</span></li>`).join("")}</ol>` : "") }));
   const realQs = () => window.CDG_INTERP ? CDG_INTERP.real().map(x => ({ id: x.id, sec: "lab", l: { id: x.m.id, sec: "lab", t: x.m.t }, t: esc(x.c.dx), h: "A real patient", sub: x.c.story, q: `<b>${x.c.ask}</b>`, pic: el => { el.innerHTML = CDG_INTERP.report(x.m, x.c); }, a: LN.order(4, x.id.length + x.c.ask.length).map(k => [x.c.o[k], k === 0]), w: CDG_INTERP.said(x.c) })) : [];
+  /* ---------- lab practice: a ladder of five skills, topic by topic, easy before hard (27 Dec 2026) ---------- */
+  const inT = l => !GF.lab || l.grp === GF.lab, bare = t => t.replace(/<[^>]+>/g, "").toLowerCase(), words = t => new Set(bare(t).split(/[^a-z0-9]+/).filter(w => w.length > 3));
+  const alike = (a, b) => { const A = words(a), B = words(b); let n = 0; A.forEach(w => { if (B.has(w)) n++; }); return n / (Math.min(A.size, B.size) || 1) > .34; };
+  // the other causes come from the same table; one that has nearly the same clue or name is never offered
+  // a clue that names its own cause is no question
+  const tells = c => { const W = words(c[2]); return [...words(c[0])].some(w => w.length > 4 && !/^(chronic|acute|severe|blood|disease|early|after|other|recent|normal|raised|kidney|liver|child|children|pregnancy|failure|infection|syndrome)$/.test(w) && W.has(w)); };
+  const VAGUE = /^(viral infections?|bacterial infections?|infections?|drugs?|medicines?|other.*|another .*|chance|false (high|low)|many others?|virus(es)?|(some )?normal.*)$/;
+  function causeQ(x) {
+    if (tells(x.c) || VAGUE.test(bare(x.c[0]).trim())) return null;
+    const near = CDG_TESTS.clues(x.l).filter(y => y.up === x.up && y.id !== x.id && !VAGUE.test(bare(y.c[0]).trim()) && !alike(y.c[2], x.c[2]) && !alike(y.c[0], x.c[0]) && !(y.c[3] && y.c[3] === x.c[3])); if (near.length < 3) return null;
+    return { id: x.id, sec: "lcause", l: x.l, t: `${esc(x.l.t)}: ${x.c[0]}`, h: esc(x.l.t), sub: `${x.k}. Which cause fits this clue best?`, q: x.c[2], a: mix([[x.c[0], 1]].concat(mix(near).slice(0, 3).map(y => [y.c[0], 0, `<b>${y.c[0]}</b> would show itself by this: ${y.c[2]}`]))), w: `<b>${x.c[0]}.</b> ${x.c[1] || ""}` };
+  }
+  const labL = () => L.lab.slice().sort((a, b) => CDG_TESTS.order.indexOf(a.grp) - CDG_TESTS.order.indexOf(b.grp)).filter(inT);
+  const RUNG = [
+    ["value", "Know the range", "Is this number low, normal or high for this person?"],
+    ["cause", "Find the cause", "One clue. Which cause fits best?"],
+    ["next", "Decide", "Short questions on meaning and next steps"],
+    ["report", "Read the report", "A patient and a printed report"],
+    ["real", "Real patients", "Published cases with their true outcome"]];
+  const pool = k => k === "cause" ? labL().flatMap(CDG_TESTS.clues).map(causeQ).filter(Boolean) : k === "next" ? labL().flatMap(l => (l.q || []).map((q, i) => Object.assign(careQ(l, i), { sec: "ldecide" }))) : k === "report" ? labL().flatMap(l => reportQs().filter(q => q.l === l)) : k === "real" ? realQs() : [];
+  const got = q => { const s = P._sr[q.id]; return !!s && s[0] >= 1; };
+  // repeat what is due, then go on in the order of the lessons, then refresh the oldest
+  function line(Q, n) {
+    const d = now(), due = [], fresh = [], old = [], per = {}; Q.forEach(q => { const s = P._sr[q.id]; (!s ? fresh : s[1] <= d ? due : old).push(q); });
+    const f = fresh.filter(q => { const k = q.l && q.l.id; per[k] = (per[k] || 0) + 1; return per[k] <= 2; }); old.sort((a, b) => P._sr[a.id][1] - P._sr[b.id][1]); return mix(due).concat(f, fresh.filter(q => !f.includes(q)), old).slice(0, n);
+  }
+  const nums = n => { const o = []; for (let i = 0; i < n * 4 && o.length < n; i++) { const q = CDG_TESTS.numQ(GF.lab || ""); if (!q) break; if (!o.some(x => x.t === q.t)) o.push(Object.assign(q, { grp: q.l.grp })); } return o; };
+  const lv = (k, Q) => Q.map(q => Object.assign(q, { lv: k }));
+  function climb() {   // ten questions that become harder: 2 ranges, 3 causes, 2 decisions, 3 reports
+    const a = lv("value", nums(2)), b = lv("cause", line(pool("cause"), 3)), c = lv("next", line(pool("next"), 10)), r = lv("report", line(pool("report"), 6)), R3 = r.slice(0, 3), need = 10 - a.length - b.length - R3.length; return a.concat(b, c.slice(0, need), R3);
+  }
+  const ladder = (at, n, N, txt) => `<div class="lp-lad"><ol aria-hidden="true">${RUNG.slice(0, 5).map((r, i) => `<li class="${i < at ? "past" : i === at ? "on" : ""}"></li>`).join("")}</ol><span>${RUNG[at][1]}</span><small>${txt}</small></div><div class="lp-bar"><i style="width:${100 * n / N}%"></i></div>`;
+  function labRun(v, make) {
+    const Q = make(), T = GF.lab || "", N = Q.length, R = []; let k = 0; if (!N) { v.innerHTML = `<div class="lr lr-pr">${crumbs(["No questions of this kind here", "Choose another topic."])}<p><a class="lr-btn pri" href="#/learn/practice/lab">Lab practice</a></p></div>`; return; }
+    const step = () => {
+      if (k >= Q.length) return labEnd(v, R, T, () => labRun(v, make)); const q = Q[k], at = Math.max(0, RUNG.findIndex(r => r[0] === q.lv));
+      ask(v, Object.assign({}, q, { last: k + 1 === Q.length, lad: ladder(at, Math.min(k, N), N, q.again ? "Once more" : `${k + 1} of ${N}`) }), ok => {
+        if (!q.again) { mark(q.id, q.sec === "norm" ? "lrange" : q.sec, ok); if (q.lv === "value") { const w = P._num = P._num || {}, g = q.grp, x = w[g] = w[g] || []; x.push(ok ? 1 : 0); if (x.length > 10) x.shift(); save(); } R.push({ ok, lv: q.lv, t: q.t, l: q.l }); if (!ok) Q.push(Object.assign({}, q, { again: 1, a: mix(q.a) })); }
+        else if (ok) { if (q.id) { P._sr[q.id] = [0, now() + 1]; save(); } } k++; step();
+      });
+    }; step();
+  }
+  const share = g => { const keepG = GF.lab; GF.lab = g; const o = RUNG.slice(0, 4).map(r => { if (r[0] === "value") { const has = !!CDG_TESTS.numQ(g), x = (P._num || {})[g] || []; return has ? [x.filter(Boolean).length, 10] : [0, 0]; } const Q = pool(r[0]); return [Q.filter(got).length, Q.length]; }); GF.lab = keepG; return o; };
+  function labEnd(v, R, T, again) {
+    clean(); const r = R.filter(x => x.ok).length, good = r / R.length, miss = R.filter(x => !x.ok), weak = RUNG.map(x => [x, R.filter(y => y.lv === x[0])]).filter(x => x[1].length).map(([x, a]) => [x, a.filter(y => y.ok).length, a.length]), w = weak.slice().sort((a, b) => a[1] / a[2] - b[1] / b[2])[0], pages = [...new Set(miss.map(x => x.l).filter(Boolean))].slice(0, 4), nt = CDG_TESTS.order[CDG_TESTS.order.indexOf(T) + 1];
+    const say = good >= .8 ? (T && nt ? `Strong. Do one more set, or go on to ${nt}.` : "Strong. Keep going.") : w && w[1] < w[2] ? `Work on this next: ${w[0][1].charAt(0).toLowerCase() + w[0][1].slice(1)}.` : "Read the pages below, then try again.";
+    v.innerHTML = `<div class="lr lr-pr lp">${crumbs([`${r} of ${R.length} right`, say])}<div class="lr-bars">${weak.map(([x, a, b]) => `<div><span>${x[1]}</span><i><b style="width:${Math.round(a / b * 100)}%"></b></i><em>${a}/${b}</em></div>`).join("")}</div>
+      ${miss.length ? `<section class="lr-sec"><h2>What you missed</h2><p>These come back tomorrow.</p><ul class="lp-miss">${miss.map(x => `<li>${x.t}</li>`).join("")}</ul>${pages.length ? `<p class="lr-ch">${pages.map(l => `<a class="lr-btn" href="${link(l)}">Read: ${esc(l.t.split(/[:,(]/)[0])}</a>`).join("")}</p>` : ""}</section>` : ""}
+      <p class="lp-end"><button type="button" class="lr-btn pri" data-again>Next set</button><a class="lr-btn" href="#/learn/practice/lab">Lab practice</a></p></div>`;
+    v.querySelector("[data-again]").onclick = again; scrollTo(0, 0);
+  }
+  function danger(v) {
+    const D = labL().flatMap(l => (l.crit || []).filter(c => !/^(then|next|after)\b/i.test(c[0]) && c[2].replace(/<[^>]+>/g, "").split(/\s+/).length > 2).map((c, i) => ({ id: `d:${l.id}:${i}`, k: esc(l.t), front: c[0], back: c[2], more: c[1], l }))), Q = line(D, 10);
+    v.innerHTML = `<div class="lr lr-pr lt5 lp">${crumbs(["Danger drill", "Read the result. Say aloud what you would do in the first minutes. Then look."])}<div data-dk></div><p class="lp-end"><a class="lr-btn" href="#/learn/practice/lab">Lab practice</a></p></div>`; CDG_TESTS.deck(v.querySelector("[data-dk]"), Q, { ask: "Show what to do", keep: 1, mark: (d, ok) => mark(d.id, "ldanger", ok) });
+  }
+  function labHome(v) {
+    CUR = "lab"; document.title = "Lab practice · Interactive learning"; clean(); const O = CDG_TESTS.order.filter(g => L.lab.some(l => l.grp === g)), S = {}; O.forEach(g => { S[g] = share(g); });
+    const pct = g => { const a = S[g].filter(x => x[1]); return a.length ? Math.round(100 * a.reduce((s, x) => s + x[0] / x[1], 0) / a.length) : 0; }, cur = GF.lab || O.find(g => g !== "Start here" && pct(g) < 70) || O[1], best = (P._exs || {}).lab, d = now(), due = Object.keys(P._sr).filter(k => /^(u|q|c|d):lab-/.test(k) && P._sr[k][1] <= d).length;
+    if (!GF.lab) GF.lab = cur; const rl = realQs(), row = S[cur], next = row.findIndex(x => x[1] && x[0] / x[1] < .7);
+    v.innerHTML = `<div class="lr lr-pr lt5 lp" style="--tc:${CDG_TESTS.hue(cur)}"><nav class="lr-back"><a href="#/learn">Interactive learning</a><a href="#/learn/lab">Lab tests</a></nav><header class="lr-top"><h1>Lab practice</h1><p>One topic at a time, from a single number to a real patient.</p></header>
+      <label class="lp-top">Topic<select data-tp>${O.map(g => `<option${g === cur ? " selected" : ""} value="${esc(g)}">${esc(g)} (${pct(g)}%)</option>`).join("")}</select></label>
+      <a class="lt5-cur" href="#/learn/practice/lab.round">${CDG_TESTS.icon(cur)}<span><small>Ten questions, easy first</small><b>${esc(cur)}</b></span><em>Start</em></a>
+      ${due ? `<p class="lp-due"><a href="#/learn/practice/lab.due">${due} missed or older ${due === 1 ? "question is" : "questions are"} due today. Repeat them first</a></p>` : ""}
+      <section class="lr-sec"><h2>The five skills</h2><ol class="lp-rungs">${RUNG.map((x, i) => { const a = x[0] === "real" ? [rl.filter(got).length, rl.length] : row[i], full = a[1] && a[0] / a[1] >= .7; return `<li class="${full ? "full" : i === next ? "nx" : ""}${a[1] ? "" : " none"}">${a[1] ? `<a href="#/learn/practice/lab.${x[0]}">` : "<div>"}<i>${full ? "✓" : i + 1}</i><span><b>${x[1]}</b><small>${a[1] ? x[2] : "Not used for this topic"}</small>${a[1] ? `<span class="lt5-pr"><i style="width:${100 * a[0] / a[1]}%"></i></span>` : ""}</span><em>${a[1] ? (x[0] === "value" ? `${a[0]} of last 10` : `${a[0]} of ${a[1]}`) : ""}${i === next ? "<strong>Do this next</strong>" : ""}</em>${a[1] ? "</a>" : "</div>"}</li>`; }).join("")}</ol></section>
+      <section class="lr-sec"><h2>Test yourself</h2><div class="lt5-do"><a href="#/learn/practice/lab.danger"><b>Danger drill</b><small>Results that need action now</small></a><a href="#/learn/practice/lab.exam"><b>Examination</b><small>15 questions, 12 minutes, all topics${best ? `. Best: ${best}` : ""}</small></a></div></section></div>`;
+    v.querySelector("[data-tp]").onchange = e => { GF.lab = e.target.value; labHome(v); v.querySelector("[data-tp]").focus({ preventScroll: true }); };
+  }
+  const allT = f => { const g = GF.lab; GF.lab = ""; try { return f(); } finally { GF.lab = g; } };
+  const LAB = { round: v => labRun(v, climb), value: v => labRun(v, () => lv("value", nums(10))), cause: v => labRun(v, () => lv("cause", line(pool("cause"), 10))), next: v => labRun(v, () => lv("next", line(pool("next"), 10))), report: v => labRun(v, () => lv("report", line(pool("report"), 8))), real: v => labRun(v, () => lv("real", line(realQs(), 6))), danger, due: v => labRun(v, () => allT(() => ["cause", "next", "report"].flatMap(k => lv(k, pool(k).filter(q => P._sr[q.id] && P._sr[q.id][1] <= now()))).slice(0, 15))), exam: v => allT(() => exam(v, "lab")) };
   const known = s => {
     if (s === "lab") { const r = CDG_TESTS.reports().concat(realQs()); return [r.filter(q => P._sr[q.id] && P._sr[q.id][0] >= 2).length, r.length]; } const a = Object.values(BY).filter(l => l.sec === s && !l.th && l.dis); return [a.filter(l => ["n:", "s:", "p:"].some(k => P._sr[k + l.id] && P._sr[k + l.id][0] >= 2)).length, a.length]; };
   function secHome(v, s) {
@@ -186,8 +255,8 @@
   }
   function render(v, m) {
     clean(); CUR = ""; const p = String(m || "").split("."); if (m === "daily") { document.title = "Today's ten · Practice"; return run(v, daily); }
-    if (L[p[0]] && L[p[0]].length) { const s = p[0], x = SM.find(q => q[0] === p[1]); if (!x || !x[4](s)) return secHome(v, s); CUR = s; document.title = `${x[1]} · ${nameOf(s)} practice`; return x[3](v, s); }
+    if (L[p[0]] && L[p[0]].length) { const s = p[0]; if (s === "lab") { CUR = s; if (!LAB[p[1]]) return labHome(v); document.title = "Lab practice"; return LAB[p[1]](v); } const x = SM.find(q => q[0] === p[1]); if (!x || !x[4](s)) return secHome(v, s); CUR = s; document.title = `${x[1]} · ${nameOf(s)} practice`; return x[3](v, s); }
     const x = MODES.find(q => q[0] === m); if (!x) return home(v); document.title = x[1] + " · Practice"; x[3](v);
   }
-  window.CDG_PRACTICE = { render, makeGas, measureQ, ST, EV, spotable, tapPool, allCare, normQ, axisQ, SM, normPool, seeQ };
+  window.CDG_PRACTICE = { labPool: pool, render, makeGas, measureQ, ST, EV, spotable, tapPool, allCare, normQ, axisQ, SM, normPool, seeQ };
 })();
