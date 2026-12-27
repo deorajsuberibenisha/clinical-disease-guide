@@ -2835,18 +2835,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -5370,18 +5359,7 @@ OPD_DATA.add("childDdx", {
     "note": "They make bleeding worse and harm the kidneys.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["snakebite-bt2024", "who-snake2016"]
    }
   ],
@@ -8133,7 +8111,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 1, "joint-pain": 2.0}
+  "weights": {"fever": 1, "joint-pain": 2.0, "injury": 0.1}
  },
  "rheumatic-fever": {
   "page": "rhd-child",
@@ -8338,18 +8316,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -8494,7 +8461,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 0.8, "joint-pain": 0.5, "rash-itch": 1.1, "snake-bite": 0.45, "animal-bite": 0.3}
+  "weights": {"fever": 0.8, "joint-pain": 0.5, "rash-itch": 1.1, "snake-bite": 0.45, "animal-bite": 0.3, "injury": 0.4}
  },
  "mumps": {
   "page": "mumps",
@@ -8557,18 +8524,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -9783,18 +9739,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -9924,18 +9869,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -10438,18 +10372,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -10486,18 +10409,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    },
    {
@@ -10852,7 +10764,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"headache": 0.8, "diarrhoea-vomiting": 0.5, "dizziness": 0.6, "nose": 0.1, "eye": 0.1}
+  "weights": {"headache": 0.8, "diarrhoea-vomiting": 0.5, "dizziness": 0.6, "nose": 0.1, "eye": 0.1, "injury": 1.1}
  },
  "glomerulonephritis": {
   "page": "agn-child",
@@ -11020,13 +10932,34 @@ OPD_DATA.add("childDdx", {
      "confused",
      "vomiting"
     ]
-   ]
+   ],
+   "more": [
+    {
+     "text": "Headache, vomiting or drowsiness after smoke or a closed room: carbon monoxide. 100% oxygen now, whatever the SpO₂; ask who else was inside",
+     "only": {
+      "complaints": ["injury"]
+     },
+     "all": [
+      [
+       "closed room",
+       "smoke",
+       "smoke inhalation",
+       "inhaled smoke",
+       "house fire",
+       "trapped in fire",
+       "trapped in a fire"
+      ],
+      ["headache", "vomiting", "vomited", "drowsy", "confused", "dizzy"]
+     ]
+    }
+   ],
+   "notIn": ["injury"]
   },
   "first": [],
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Out of the room, high-flow oxygen by mask, and talk to the hospital. A normal SpO₂ does not exclude it.",
-  "weights": {"headache": 0.5, "breathlessness": 0.3, "dizziness": 0.4}
+  "weights": {"headache": 0.5, "breathlessness": 0.3, "dizziness": 0.4, "injury": 0.1}
  },
  "acute-mountain-sickness": {
   "page": "altitude-adult",
@@ -11183,18 +11116,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -12093,18 +12015,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -12137,18 +12048,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -12425,7 +12325,291 @@ OPD_DATA.add("childDdx", {
    ],
    "only": {
     "complaints": ["back-pain"]
-   }
+   },
+   "more": [
+    {
+     "text": "Neck or back pain, or weak or numb limbs, after an injury: possible spine injury. Keep the spine still (collar, log roll), X-ray, power, feeling and anal tone, refer",
+     "only": {
+      "complaints": ["injury"]
+     },
+     "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"],
+     "words": ["spinal injury", "spine injury", "cervical spine injury", "broken neck", "broken back"],
+     "all": [
+      [
+       "fall",
+       "falls",
+       "fell",
+       "a fall",
+       "fallen",
+       "fell down",
+       "fall down",
+       "fell down from stairs",
+       "fell from stairs",
+       "fall from stairs",
+       "from stairs",
+       "down the stairs",
+       "fell in bathroom",
+       "slipped",
+       "slipped and fell",
+       "slip and fall",
+       "tripped",
+       "tripped and fell",
+       "tumbled",
+       "fall injury",
+       "injury after fall",
+       "injury from fall",
+       "fell on outstretched hand",
+       "foosh",
+       "fell on ice",
+       "fell in snow",
+       "fell in the field",
+       "accident",
+       "accidental injury",
+       "accidental fall",
+       "fall from height",
+       "fell from height",
+       "fall from a height",
+       "fell from a height",
+       "from height",
+       "fall from tree",
+       "fell from tree",
+       "fell from a tree",
+       "fall off tree",
+       "fell off a tree",
+       "from a tree",
+       "from tree",
+       "fall from roof",
+       "fell from roof",
+       "fell from a roof",
+       "from the roof",
+       "from a roof",
+       "fell off roof",
+       "fell from ladder",
+       "fall from ladder",
+       "from a ladder",
+       "from ladder",
+       "fell from scaffolding",
+       "from scaffolding",
+       "from scaffold",
+       "fell from a cliff",
+       "fell off a cliff",
+       "from a cliff",
+       "from cliff",
+       "fell down a slope",
+       "down a slope",
+       "from a bridge",
+       "from second floor",
+       "from first floor",
+       "from balcony",
+       "from window",
+       "fell from horse",
+       "fall from horse",
+       "fell off a horse",
+       "thrown off",
+       "car rolled",
+       "vehicle rolled",
+       "car rolled down",
+       "vehicle rolled down",
+       "car overturned",
+       "vehicle overturned",
+       "bolero rolled",
+       "rta",
+       "rtc",
+       "rti",
+       "road traffic accident",
+       "road traffic injury",
+       "road accident",
+       "road crash",
+       "vehicle accident",
+       "vehicular accident",
+       "car accident",
+       "motor vehicle accident",
+       "mva",
+       "bike accident",
+       "motorbike accident",
+       "motorcycle accident",
+       "scooter accident",
+       "truck accident",
+       "bus accident",
+       "taxi accident",
+       "car crash",
+       "crash",
+       "bike fall",
+       "fall from bike",
+       "fell from bike",
+       "fell off bike",
+       "fall from motorbike",
+       "fell from vehicle",
+       "vehicle fell off the road",
+       "vehicle rolled",
+       "vehicle overturned",
+       "hit by a car",
+       "hit by car",
+       "hit by vehicle",
+       "hit by a vehicle",
+       "hit by bike",
+       "hit by a bike",
+       "hit by a truck",
+       "hit by truck",
+       "knocked down by",
+       "knocked down by a car",
+       "steering wheel",
+       "handlebar",
+       "power tiller",
+       "power tiller injury",
+       "power tiller accident",
+       "tractor",
+       "thresher",
+       "machine injury",
+       "machine accident",
+       "machinery",
+       "work injury",
+       "work accident",
+       "work place injury",
+       "workplace injury",
+       "industrial accident",
+       "occupational injury",
+       "construction site",
+       "at the mine",
+       "mining accident",
+       "blast",
+       "blast injury",
+       "explosion",
+       "dynamite",
+       "excavator",
+       "falling rock",
+       "hit by falling rock",
+       "rock fall",
+       "rockfall",
+       "hit by a rock",
+       "hit by rock",
+       "hit by stone",
+       "hit by a stone",
+       "hit by a log",
+       "hit by a tree",
+       "hit by a falling tree",
+       "assault",
+       "assaulted",
+       "alleged assault",
+       "alleged physical assault",
+       "physical assault",
+       "h o assault",
+       "beaten",
+       "beaten up",
+       "beating",
+       "was beaten",
+       "punched",
+       "slapped",
+       "fight",
+       "fist fight",
+       "fighting",
+       "fought",
+       "attacked by a person",
+       "attacked by man",
+       "hit by another person",
+       "hit by friend",
+       "medico legal",
+       "medicolegal",
+       "mlc",
+       "police case",
+       "injury report",
+       "buried",
+       "buried under",
+       "trapped",
+       "trapped under",
+       "pinned under",
+       "pinned",
+       "stuck under",
+       "under rubble",
+       "under the rubble",
+       "under debris",
+       "under a rock",
+       "under rocks",
+       "under the vehicle",
+       "under vehicle",
+       "under a tree",
+       "under a log",
+       "under mud",
+       "landslide",
+       "avalanche",
+       "mine collapse",
+       "building collapse",
+       "house collapse",
+       "wall collapse",
+       "wall fell on",
+       "landslide injury",
+       "blow",
+       "blows",
+       "bruise",
+       "bruises",
+       "bruised",
+       "bruising",
+       "contusion",
+       "contusions",
+       "haematoma",
+       "hematoma",
+       "blunt injury",
+       "blunt trauma",
+       "hit by",
+       "hit with",
+       "hit against",
+       "hit on",
+       "struck by",
+       "knocked against",
+       "bumped",
+       "kicked by",
+       "kicked",
+       "swelling after injury",
+       "swollen after injury",
+       "swelling after a blow",
+       "swelling after hit",
+       "black and blue",
+       "blow or bruise",
+       "sports injury",
+       "football injury",
+       "hit by ball",
+       "archery injury",
+       "trauma",
+       "injury",
+       "injured",
+       "injuries",
+       "spinal injury",
+       "spine injury",
+       "neck injury",
+       "injury to neck",
+       "injury neck",
+       "back injury",
+       "injury to back",
+       "fell on back",
+       "fell on his back",
+       "fell on her back",
+       "cervical spine injury",
+       "broken neck",
+       "broken back"
+      ],
+      [
+       "neck pain",
+       "pain in neck",
+       "neck injury",
+       "weak legs",
+       "weakness of legs",
+       "numb legs",
+       "legs numb",
+       "cannot move legs",
+       "cannot move the legs",
+       "unable to move legs",
+       "legs weak",
+       "tingling legs",
+       "weak arms",
+       "numb arms",
+       "cannot pass urine",
+       "paralysed",
+       "paraplegia",
+       "quadriplegia"
+      ]
+     ]
+    }
+   ]
   },
   "sources": ["guide"],
   "treatment": [
@@ -12462,7 +12646,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025", "guide"]
    }
   ],
-  "weights": {"back-pain": 0.5}
+  "weights": {"back-pain": 0.5, "injury": 0.5}
  },
  "axial-spondyloarthritis": {
   "page": "jia-child",
@@ -12493,18 +12677,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -12560,18 +12733,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    },
    {
@@ -12773,18 +12935,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    },
    {
@@ -12805,7 +12956,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Splint, raise, X-ray; plaster for 3 to 6 weeks by the bone.",
-  "weights": {"joint-pain": 1.4}
+  "weights": {"joint-pain": 1.4, "injury": 1.9}
  },
  "sprain": {
   "page": "fractures-child",
@@ -12847,22 +12998,11 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
-  "weights": {"joint-pain": 0.7}
+  "weights": {"joint-pain": 0.7, "injury": 1.3}
  },
  "growing-pains": {
   "page": "leg-pain-child",
@@ -12952,18 +13092,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -13167,18 +13296,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -13260,18 +13378,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -13473,7 +13580,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Small, breathes easily: oxygen, watch, X-ray again after 6 hours. Larger or breathless: drain; refer.",
-  "weights": {"chest-pain": 0.5, "breathlessness": 0.4}
+  "weights": {"chest-pain": 0.5, "breathlessness": 0.4, "injury": 0.1}
  },
  "pericarditis": {
   "page": "myocarditis",
@@ -13772,7 +13879,242 @@ OPD_DATA.add("childDdx", {
    "sites": ["injury"],
    "only": {
     "complaints": ["chest-pain", "breathlessness"]
-   }
+   },
+   "more": [
+    {
+     "text": "Chest injury with breathlessness, a stab or several ribs: oxygen, look for pneumothorax and haemothorax (needle first if the BP falls), three-sided dressing on a sucking wound, refer now",
+     "only": {
+      "complaints": ["injury"]
+     },
+     "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"],
+     "words": [
+      "flail",
+      "flail chest",
+      "stab wound chest",
+      "stab injury chest",
+      "stabbed in chest",
+      "stabbed in the chest",
+      "gunshot chest",
+      "sucking wound",
+      "crackling under the skin"
+     ],
+     "all": [
+      [
+       "chest injury",
+       "chest trauma",
+       "blunt trauma chest",
+       "injury to chest",
+       "injury chest",
+       "stab wound chest",
+       "stab injury chest",
+       "stabbed in chest",
+       "stabbed in the chest",
+       "hit on chest",
+       "punched in chest",
+       "kicked in chest",
+       "rib fracture",
+       "broken ribs",
+       "stab",
+       "stabbed",
+       "stab wound",
+       "stab wounds",
+       "stab injury",
+       "stabbed with knife",
+       "gunshot",
+       "gun shot",
+       "gunshot wound",
+       "gun shot injury",
+       "bullet injury",
+       "shot",
+       "shot with",
+       "arrow",
+       "arrow injury",
+       "arrow in",
+       "hit by arrow",
+       "dart injury",
+       "dart",
+       "spear",
+       "impaled on",
+       "impalement",
+       "fall",
+       "falls",
+       "fell",
+       "a fall",
+       "fallen",
+       "fell down",
+       "fall down",
+       "fell down from stairs",
+       "fell from stairs",
+       "fall from stairs",
+       "from stairs",
+       "down the stairs",
+       "fell in bathroom",
+       "slipped",
+       "slipped and fell",
+       "slip and fall",
+       "tripped",
+       "tripped and fell",
+       "tumbled",
+       "fall injury",
+       "injury after fall",
+       "injury from fall",
+       "fell on outstretched hand",
+       "foosh",
+       "fell on ice",
+       "fell in snow",
+       "fell in the field",
+       "accident",
+       "accidental injury",
+       "accidental fall",
+       "car rolled",
+       "vehicle rolled",
+       "car rolled down",
+       "vehicle rolled down",
+       "car overturned",
+       "vehicle overturned",
+       "bolero rolled",
+       "rta",
+       "rtc",
+       "rti",
+       "road traffic accident",
+       "road traffic injury",
+       "road accident",
+       "road crash",
+       "vehicle accident",
+       "vehicular accident",
+       "car accident",
+       "motor vehicle accident",
+       "mva",
+       "bike accident",
+       "motorbike accident",
+       "motorcycle accident",
+       "scooter accident",
+       "truck accident",
+       "bus accident",
+       "taxi accident",
+       "car crash",
+       "crash",
+       "bike fall",
+       "fall from bike",
+       "fell from bike",
+       "fell off bike",
+       "fall from motorbike",
+       "fell from vehicle",
+       "vehicle fell off the road",
+       "vehicle rolled",
+       "vehicle overturned",
+       "hit by a car",
+       "hit by car",
+       "hit by vehicle",
+       "hit by a vehicle",
+       "hit by bike",
+       "hit by a bike",
+       "hit by a truck",
+       "hit by truck",
+       "knocked down by",
+       "knocked down by a car",
+       "steering wheel",
+       "handlebar",
+       "blow",
+       "blows",
+       "bruise",
+       "bruises",
+       "bruised",
+       "bruising",
+       "contusion",
+       "contusions",
+       "haematoma",
+       "hematoma",
+       "blunt injury",
+       "blunt trauma",
+       "hit by",
+       "hit with",
+       "hit against",
+       "hit on",
+       "struck by",
+       "knocked against",
+       "bumped",
+       "kicked by",
+       "kicked",
+       "swelling after injury",
+       "swollen after injury",
+       "swelling after a blow",
+       "swelling after hit",
+       "black and blue",
+       "blow or bruise",
+       "sports injury",
+       "football injury",
+       "hit by ball",
+       "archery injury",
+       "trauma",
+       "injury",
+       "injured",
+       "injuries",
+       "buried",
+       "buried under",
+       "trapped",
+       "trapped under",
+       "pinned under",
+       "pinned",
+       "stuck under",
+       "under rubble",
+       "under the rubble",
+       "under debris",
+       "under a rock",
+       "under rocks",
+       "under the vehicle",
+       "under vehicle",
+       "under a tree",
+       "under a log",
+       "under mud",
+       "landslide",
+       "avalanche",
+       "mine collapse",
+       "building collapse",
+       "house collapse",
+       "wall collapse",
+       "wall fell on",
+       "landslide injury",
+       "assault",
+       "assaulted",
+       "alleged assault",
+       "alleged physical assault",
+       "physical assault",
+       "h o assault",
+       "beaten",
+       "beaten up",
+       "beating",
+       "was beaten",
+       "punched",
+       "slapped",
+       "fight",
+       "fist fight",
+       "fighting",
+       "fought",
+       "attacked by a person",
+       "attacked by man",
+       "hit by another person",
+       "hit by friend",
+       "medico legal",
+       "medicolegal",
+       "mlc",
+       "police case",
+       "injury report"
+      ],
+      [
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "short of breath",
+       "sob",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "dyspnoea",
+       "dyspnea"
+      ]
+     ]
+    }
+   ]
   },
   "avoid": "Strapping the chest",
   "sources": ["guide"],
@@ -13811,7 +14153,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Watch for 6 hours with SpO₂; X-ray. Any trouble breathing, or 2 ribs or more: refer.",
-  "weights": {"chest-pain": 0.6, "breathlessness": 0.5}
+  "weights": {"chest-pain": 0.6, "breathlessness": 0.5, "injury": 0.6}
  },
  "shingles": {
   "page": "chickenpox-child",
@@ -16985,7 +17327,30 @@ OPD_DATA.add("childDdx", {
    "only": {
     "complaints": ["rash-itch", "vaginal-discharge"]
    },
-   "sameAs": "cellulitis"
+   "sameAs": "cellulitis",
+   "more": [
+    {
+     "text": "Pain far beyond the wound, black or crackling skin, foul fluid: necrotising fasciitis or gas gangrene. Surgeon now, antibiotic at once (see Treatment)",
+     "only": {
+      "complaints": ["injury"]
+     },
+     "words": [
+      "crackling",
+      "crackling skin",
+      "gas in wound",
+      "black skin",
+      "skin black",
+      "blackish skin",
+      "skin turning black",
+      "purple skin",
+      "dusky skin",
+      "foul smelling discharge",
+      "necrotising fasciitis",
+      "necrotizing fasciitis",
+      "gas gangrene"
+     ]
+    }
+   ]
   },
   "ask": ["Pain far worse than it looks, very ill?", "In the days after varicella?"],
   "sources": ["guide"],
@@ -17063,7 +17428,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025", "guide"]
    }
   ],
-  "weights": {"rash-itch": 0.15, "snake-bite": 0.2, "animal-bite": 0.2}
+  "weights": {"rash-itch": 0.15, "snake-bite": 0.2, "animal-bite": 0.2, "injury": 0.1}
  },
  "inside-itch": {
   "page": "generalised-pruritus",
@@ -17346,18 +17711,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -17612,18 +17966,7 @@ OPD_DATA.add("childDdx", {
     "note": "They make bleeding worse and harm the kidneys.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["snakebite-bt2024", "who-snake2016"]
    }
   ],
@@ -18231,18 +18574,7 @@ OPD_DATA.add("childDdx", {
     "note": "They make bleeding worse and harm the kidneys.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["snakebite-bt2024", "who-snake2016"]
    }
   ],
@@ -18441,18 +18773,7 @@ OPD_DATA.add("childDdx", {
     "note": "They make bleeding worse and harm the kidneys.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["snakebite-bt2024", "who-snake2016"]
    }
   ],
@@ -19092,18 +19413,7 @@ OPD_DATA.add("childDdx", {
     "note": "They make bleeding worse and harm the kidneys.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["snakebite-bt2024", "who-snake2016"]
    }
   ],
@@ -19301,18 +19611,7 @@ OPD_DATA.add("childDdx", {
     "note": "They make bleeding worse and harm the kidneys.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["snakebite-bt2024", "who-snake2016"]
    }
   ],
@@ -20128,18 +20427,7 @@ OPD_DATA.add("childDdx", {
     "note": "They make bleeding worse and harm the kidneys.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["snakebite-bt2024", "who-snake2016"]
    }
   ],
@@ -20304,18 +20592,7 @@ OPD_DATA.add("childDdx", {
     "note": "They make bleeding worse and harm the kidneys.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["snakebite-bt2024", "who-snake2016"]
    }
   ],
@@ -20418,18 +20695,7 @@ OPD_DATA.add("childDdx", {
     "note": "They make bleeding worse and harm the kidneys.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["snakebite-bt2024", "who-snake2016"]
    }
   ],
@@ -25348,7 +25614,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Wash, leave it open, and look again in 1 to 2 days.",
-  "weights": {"animal-bite": 0.1}
+  "weights": {"animal-bite": 0.1, "injury": 0.2}
  },
  "monkey-bite": {
   "page": "animal-bite-wounds",
@@ -26061,7 +26327,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Dark, quiet room, touch as little as you can, airway ready, and refer now to a hospital with an ICU.",
-  "weights": {"animal-bite": 0.5}
+  "weights": {"animal-bite": 0.5, "injury": 0.1}
  },
  "first-years-cycles": {
   "page": "heavy-menstrual-bleeding-adolescent",
@@ -26448,18 +26714,7 @@ OPD_DATA.add("childDdx", {
     "note": "Less pain and less blood. Not with a bleeding disorder, dengue or kidney trouble.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    },
    {
@@ -26499,9 +26754,9 @@ OPD_DATA.add("childDdx", {
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 8},
     "renal": [
      {
-      "belowCrcl": 60,
+      "belowCrcl": 50,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
+      "text": "Tranexamic acid builds up in renal impairment: less for the second dose (this guide's card)."
      }
     ],
     "sources": ["neml2025", "guide"]
@@ -26639,9 +26894,9 @@ OPD_DATA.add("childDdx", {
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 8},
     "renal": [
      {
-      "belowCrcl": 60,
+      "belowCrcl": 50,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
+      "text": "Tranexamic acid builds up in renal impairment: less for the second dose (this guide's card)."
      }
     ],
     "sources": ["neml2025", "guide"]
@@ -26656,18 +26911,7 @@ OPD_DATA.add("childDdx", {
     "note": "They make the bleeding worse.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["guide"]
    }
   ],
@@ -27279,18 +27523,7 @@ OPD_DATA.add("childDdx", {
     "note": "Aspirin: Reye syndrome.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["guide"]
    }
   ],
@@ -27744,18 +27977,7 @@ OPD_DATA.add("childDdx", {
     "note": "They impair the platelets. Paracetamol instead.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["guide", "stg2024"]
    }
   ],
@@ -28298,18 +28520,7 @@ OPD_DATA.add("childDdx", {
     "note": "They impair the platelets. Paracetamol instead.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["guide", "stg2024"]
    }
   ],
@@ -28626,18 +28837,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only once the bleeding has stopped, and with no head injury. Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    }
   ],
@@ -31060,18 +31260,7 @@ OPD_DATA.add("childDdx", {
     "note": "They impair the platelets. Paracetamol instead.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["guide", "stg2024"]
    }
   ],
@@ -40367,18 +40556,7 @@ OPD_DATA.add("childDdx", {
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["imnci2025", "neml2025"]
    },
    {
@@ -41804,18 +41982,7 @@ OPD_DATA.add("childDdx", {
     "note": "They make it bleed again.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
-    "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
-     },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "Ibuprofen: contraindicated if eGFR is under 30 (this guide's ibuprofen card)."
-     }
-    ],
+    "renal": [],
     "sources": ["stg2024", "guide"]
    }
   ],
@@ -46375,5 +46542,3502 @@ OPD_DATA.add("childDdx", {
   "treatment": [],
   "noFirstLineVerdict": "Refer the same day. In a child it is often both eyes, and is easily taken for pretending.",
   "weights": {"eye": 0.1}
+ },
+ "laceration": {
+  "page": "wounds",
+  "sources": ["stg2024", "guide", "msf-wound", "murtagh-ch122", "neml2025"],
+  "ask": [
+   "What cut the child, when, how clean?",
+   "Bends and straightens each finger, feels a light touch beyond it? Make a game of it.",
+   "Glass, wood or metal left inside?",
+   "Tetanus on the MCH card?",
+   "Who saw it? Does the story fit?"
+  ],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "LIGNOCAINE",
+    "formulation": "Lignocaine 2% injection (plain) with preservative (30mL) vial",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "Up to 3 mg/kg into the edges of the wound, never over 200 mg: 0.15 mL/kg of the 2%",
+     "calc": {"mgPerKg": 3, "maxMg": 200, "per": "dose", "roundTo": 1, "perMl": 20}
+    },
+    "note": "Thin it with the same volume of saline, draw back first, wait 2 minutes. Not again within 4 hours (NEMF). Without adrenaline. Test feeling and movement before it.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg capsule",
+    "classes": ["penicillin"],
+    "role": "alternative",
+    "dose": {
+     "text": "25 mg/kg orally 6-hourly for 5 days, on an empty stomach",
+     "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
+    },
+    "note": "Only with a reason: dirty, crushed, deep, into a joint, tendon or bone. A clean cut needs none. Capsules: open one into food.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DPT VACCINE",
+    "formulation": "Diphtheria pertussis tetanus (DPT) vaccine suspension for injection (0.5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 6 years, a dose on the card missed or due: give it now, 0.5 mL IM into the thigh",
+     "calc": null
+    },
+    "note": "Pentavalent for the first three doses (6, 10 and 14 weeks), DPT at 24 months. Card complete: nothing more is needed. From 6 years: Td.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ANTI-TETANUS IMMUNOGLOBULIN (HUMAN)",
+    "formulation": "Anti-tetanus immunoglobulin (Human) 500 IU injection vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "250 IU IM once, the same at every age, in another limb than the vaccine", "calc": null},
+    "note": "Deep or dirty wound and under 3 tetanus doses ever, or not known. 500 IU when over 24 hours old or full of dirt. Stocked from the district hospital up.",
+    "link": "#/drug/tetanus_ig",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "weights": {"injury": 2.4}
+ },
+ "deep-injury": {
+  "page": "hand-injuries",
+  "sources": ["stg2024", "guide", "murtagh-ch122"],
+  "act": {
+   "text": "Cannot bend or straighten a finger or toe, or numb beyond the cut: tendon or nerve injury. Wet gauze, splint, hand surgeon today; do not close the skin over it",
+   "words": ["tendon cut", "cut tendon", "tendon injury", "nerve injury", "nerve cut"],
+   "all": [
+    [
+     "cut",
+     "cuts",
+     "axe injury",
+     "knife injury",
+     "sickle injury",
+     "patang injury",
+     "glass injury",
+     "blade injury",
+     "chainsaw injury",
+     "chain saw injury",
+     "saw injury",
+     "grinder injury",
+     "sword injury",
+     "got cut",
+     "a cut",
+     "deep cut",
+     "small cut",
+     "cut injury",
+     "cut wound",
+     "laceration",
+     "lacerations",
+     "lacerated",
+     "lacerated wound",
+     "incised wound",
+     "open wound",
+     "fresh wound",
+     "gash",
+     "sliced",
+     "slashed",
+     "cut by",
+     "cut with",
+     "skin torn",
+     "torn skin",
+     "flap",
+     "skin flap",
+     "degloving",
+     "degloved",
+     "wound",
+     "wounds",
+     "bleeding wound",
+     "bleeding from cut",
+     "bleeding from wound",
+     "injury with bleeding",
+     "for stitches",
+     "needs stitches",
+     "need stitches",
+     "for suturing",
+     "for suture",
+     "scalp wound",
+     "scalp laceration",
+     "lip laceration",
+     "knife",
+     "sickle",
+     "patang",
+     "axe",
+     "khukuri",
+     "machete",
+     "dao",
+     "sword",
+     "blade",
+     "razor",
+     "chainsaw",
+     "chain saw",
+     "saw",
+     "grinder",
+     "glass",
+     "broken glass",
+     "tin",
+     "tin sheet",
+     "cgi sheet",
+     "wire",
+     "barbed wire",
+     "spade",
+     "hoe",
+     "chisel",
+     "stab",
+     "stabbed",
+     "stab wound",
+     "stab wounds",
+     "stab injury",
+     "stabbed with knife",
+     "gunshot",
+     "gun shot",
+     "gunshot wound",
+     "gun shot injury",
+     "bullet injury",
+     "shot",
+     "shot with",
+     "arrow",
+     "arrow injury",
+     "arrow in",
+     "hit by arrow",
+     "dart injury",
+     "dart",
+     "spear",
+     "impaled on",
+     "impalement",
+     "crush",
+     "crushed",
+     "crush injury",
+     "crushing injury",
+     "crushed in door",
+     "caught in door",
+     "door slammed",
+     "slammed in door",
+     "jammed in door",
+     "jammed finger",
+     "finger jammed",
+     "caught in machine",
+     "stuck in machine",
+     "caught in thresher",
+     "caught in power tiller",
+     "caught in belt",
+     "caught in chain",
+     "caught in grinder",
+     "run over",
+     "ran over",
+     "amputation",
+     "traumatic amputation",
+     "amputated",
+     "amputated finger",
+     "amputated fingers",
+     "amputated toe",
+     "cut off",
+     "finger cut off"
+    ],
+    [
+     "cannot bend",
+     "cannot straighten",
+     "cannot flex",
+     "cannot extend",
+     "unable to bend",
+     "unable to straighten",
+     "unable to flex",
+     "unable to extend",
+     "not able to bend",
+     "not able to straighten",
+     "not able to flex",
+     "not able to extend",
+     "can not bend",
+     "can not straighten",
+     "can not flex",
+     "can not extend",
+     "cannot extend finger",
+     "cannot extend fingers",
+     "cannot flex finger",
+     "cannot flex fingers",
+     "loss of sensation",
+     "no sensation",
+     "reduced sensation",
+     "cannot bend finger",
+     "cannot bend the finger",
+     "cannot bend fingers",
+     "cannot straighten finger",
+     "cannot straighten the finger",
+     "unable to bend finger",
+     "unable to bend the finger",
+     "unable to move finger",
+     "unable to move fingers",
+     "cannot move finger",
+     "cannot move fingers",
+     "cannot move toes",
+     "unable to move toes",
+     "unable to extend finger",
+     "unable to flex finger",
+     "unable to extend",
+     "unable to flex",
+     "not able to bend finger",
+     "finger does not bend",
+     "finger droops",
+     "foot drop",
+     "wrist drop",
+     "tendon cut",
+     "cut tendon",
+     "tendon injury",
+     "tendon seen",
+     "tendon exposed",
+     "tendon visible",
+     "nerve injury",
+     "nerve cut",
+     "numb finger",
+     "numb fingers",
+     "finger numb",
+     "fingers numb",
+     "numbness of finger",
+     "numbness of fingers",
+     "numbness beyond",
+     "numb beyond",
+     "numb below the cut",
+     "numb hand",
+     "hand numb",
+     "numb foot",
+     "tingling of fingers",
+     "tingling fingers",
+     "numb",
+     "numbness",
+     "tingling",
+     "no feeling"
+    ]
+   ],
+   "only": {
+    "complaints": ["injury"]
+   },
+   "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"],
+   "more": [
+    {
+     "text": "Grease, paint or oil gun: a pinhole outside, dead tissue inside. Hand surgeon today, X-ray, nil by mouth",
+     "only": {
+      "complaints": ["injury"]
+     },
+     "words": ["grease gun", "paint gun", "high pressure injection", "pressure gun", "injection injury", "hydraulic oil"]
+    }
+   ]
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "severe",
+    "dose": {
+     "text": "50 mg/kg IV 6-hourly",
+     "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "dose", "roundTo": 25}
+    },
+    "note": "First dose, then the surgeon.",
+    "link": "#/drug/cloxacillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
+     }
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DPT VACCINE",
+    "formulation": "Diphtheria pertussis tetanus (DPT) vaccine suspension for injection (0.5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 6 years, a dose on the card missed or due: give it now, 0.5 mL IM into the thigh",
+     "calc": null
+    },
+    "note": "Pentavalent for the first three doses (6, 10 and 14 weeks), DPT at 24 months. Card complete: nothing more is needed. From 6 years: Td.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ANTI-TETANUS IMMUNOGLOBULIN (HUMAN)",
+    "formulation": "Anti-tetanus immunoglobulin (Human) 500 IU injection vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "250 IU IM once, the same at every age, in another limb than the vaccine", "calc": null},
+    "note": "Deep or dirty wound and under 3 tetanus doses ever, or not known. 500 IU when over 24 hours old or full of dirt. Stocked from the district hospital up.",
+    "link": "#/drug/tetanus_ig",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Press on the bleeding, irrigate, wet gauze, splint, refer today. Do not close the skin over it, and do not clamp blindly.",
+  "weights": {"injury": 0.6}
+ },
+ "puncture-wound": {
+  "page": "wounds",
+  "sources": ["guide", "murtagh-ch122", "stg2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "LIGNOCAINE",
+    "formulation": "Lignocaine 2% injection (plain) with preservative (30mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 3 mg/kg into the edges of the wound, never over 200 mg: 0.15 mL/kg of the 2%",
+     "calc": {"mgPerKg": 3, "maxMg": 200, "per": "dose", "roundTo": 1, "perMl": 20}
+    },
+    "note": "To look and to take it out. A frightened child: refer rather than hold down.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg capsule",
+    "classes": ["penicillin"],
+    "role": "alternative",
+    "dose": {
+     "text": "25 mg/kg orally 6-hourly for 5 days, on an empty stomach",
+     "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
+    },
+    "note": "Only with a reason: dirty, crushed, deep, into a joint, tendon or bone. A clean cut needs none. Capsules: open one into food.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DPT VACCINE",
+    "formulation": "Diphtheria pertussis tetanus (DPT) vaccine suspension for injection (0.5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 6 years, a dose on the card missed or due: give it now, 0.5 mL IM into the thigh",
+     "calc": null
+    },
+    "note": "Pentavalent for the first three doses (6, 10 and 14 weeks), DPT at 24 months. Card complete: nothing more is needed. From 6 years: Td.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ANTI-TETANUS IMMUNOGLOBULIN (HUMAN)",
+    "formulation": "Anti-tetanus immunoglobulin (Human) 500 IU injection vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "250 IU IM once, the same at every age, in another limb than the vaccine", "calc": null},
+    "note": "Deep or dirty wound and under 3 tetanus doses ever, or not known. 500 IU when over 24 hours old or full of dirt. Stocked from the district hospital up.",
+    "link": "#/drug/tetanus_ig",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Wash, take out what you can see, leave it open. No blind digging. See again after 2 days.",
+  "weights": {"injury": 1.6}
+ },
+ "abrasion": {
+  "page": "wounds",
+  "sources": ["murtagh-ch122", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DPT VACCINE",
+    "formulation": "Diphtheria pertussis tetanus (DPT) vaccine suspension for injection (0.5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 6 years, a dose on the card missed or due: give it now, 0.5 mL IM into the thigh",
+     "calc": null
+    },
+    "note": "Pentavalent for the first three doses (6, 10 and 14 weeks), DPT at 24 months. Card complete: nothing more is needed. From 6 years: Td.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Scrub out every grain with saline and gauze, under lignocaine if needed. Paraffin gauze and a dry dressing; keep the joint moving.",
+  "weights": {"injury": 1.2}
+ },
+ "fingertip-injury": {
+  "page": "hand-injuries",
+  "sources": ["guide", "murtagh-ch122", "stg2024"],
+  "ask": [
+   "A door, a cycle chain, a machine?",
+   "Blood under the nail: how painful?",
+   "Does the tip droop, or bend to one side?",
+   "A part cut off: where is it now?"
+  ],
+  "act": {
+   "text": "Cut-off part: press on the stump, raise it. The part dry in a clean sealed bag, the bag in iced water, never on the ice or in saline; ring the surgeon and refer now",
+   "words": [
+    "traumatic amputation",
+    "amputated finger",
+    "amputated fingers",
+    "amputated toe",
+    "finger cut off",
+    "fingers cut off",
+    "toe cut off",
+    "hand cut off",
+    "chopped off",
+    "amputation",
+    "severed finger"
+   ],
+   "only": {
+    "complaints": ["injury"]
+   },
+   "unless": [
+    "years ago",
+    "last year",
+    "months ago",
+    "old scar",
+    "scar",
+    "old burn",
+    "old fracture",
+    "healed",
+    "old amputation",
+    "stump"
+   ]
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "LIGNOCAINE",
+    "formulation": "Lignocaine 2% injection (plain) with preservative (30mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Ring block at the base of the finger, up to 3 mg/kg in all: 0.15 mL/kg of the 2%",
+     "calc": {"mgPerKg": 3, "maxMg": 200, "per": "dose", "roundTo": 1, "perMl": 20}
+    },
+    "note": "Thin it with the same volume of saline. Never with adrenaline.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [],
+    "sources": ["imnci2025", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg capsule",
+    "classes": ["penicillin"],
+    "role": "alternative",
+    "dose": {
+     "text": "25 mg/kg orally 6-hourly for 5 days, on an empty stomach",
+     "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
+    },
+    "note": "Only with a reason: dirty, crushed, deep, into a joint, tendon or bone. A clean cut needs none. Capsules: open one into food.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DPT VACCINE",
+    "formulation": "Diphtheria pertussis tetanus (DPT) vaccine suspension for injection (0.5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 6 years, a dose on the card missed or due: give it now, 0.5 mL IM into the thigh",
+     "calc": null
+    },
+    "note": "Pentavalent for the first three doses (6, 10 and 14 weeks), DPT at 24 months. Card complete: nothing more is needed. From 6 years: Td.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ANTI-TETANUS IMMUNOGLOBULIN (HUMAN)",
+    "formulation": "Anti-tetanus immunoglobulin (Human) 500 IU injection vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "250 IU IM once, the same at every age, in another limb than the vaccine", "calc": null},
+    "note": "Deep or dirty wound and under 3 tetanus doses ever, or not known. 500 IU when over 24 hours old or full of dirt. Stocked from the district hospital up.",
+    "link": "#/drug/tetanus_ig",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Painful blood under the nail: a hole through the nail. Mallet finger: splint straight for 6 to 8 weeks. Cut-off part: dry in a clean sealed bag, the bag in iced water, refer now.",
+  "weights": {"injury": 0.9}
+ },
+ "wound-infection": {
+  "page": "wounds",
+  "sources": ["aware-summary", "guide", "stg2024", "murtagh-ch122"],
+  "act": {
+   "text": "Infected wound with hypotension, drowsiness or tachypnoea: sepsis. IV antibiotic within the hour (see Treatment), IV fluid, open the wound, refer now",
+   "words": [],
+   "all": [
+    [
+     "discharge from the wound",
+     "discharge from wound",
+     "discharging wound",
+     "wound discharge",
+     "wound discharging",
+     "infected wound",
+     "wound infection",
+     "infected cut",
+     "infected burn",
+     "infected laceration",
+     "infected stitches",
+     "infected sutures",
+     "infected suture site",
+     "infected injury",
+     "septic wound",
+     "surgical site infection",
+     "infected surgical wound",
+     "pus from wound",
+     "pus from the wound",
+     "pus in wound",
+     "pus discharge from wound",
+     "discharge from wound",
+     "wound discharge",
+     "wound discharging",
+     "wound discharging pus",
+     "wound with pus",
+     "pus from cut",
+     "pus from burn",
+     "pus from stitches",
+     "pus from suture site",
+     "smelly wound",
+     "foul smelling wound",
+     "bad smell from wound",
+     "wound red and swollen",
+     "wound swollen",
+     "wound painful",
+     "painful wound",
+     "redness around wound",
+     "redness round the wound",
+     "swelling around wound",
+     "wound with fever",
+     "maggots",
+     "maggots in wound",
+     "wound gaping",
+     "wound opened up",
+     "wound dehiscence",
+     "stitches opened",
+     "wound",
+     "burn"
+    ],
+    [
+     "drowsy",
+     "confused",
+     "fast breathing",
+     "sepsis",
+     "septic",
+     "very toxic",
+     "toxic",
+     "in shock",
+     "hypovolaemic shock",
+     "hypotension",
+     "hypotensive",
+     "low bp",
+     "bp low",
+     "bp falling",
+     "bp not recordable",
+     "clammy",
+     "cold and clammy",
+     "cold sweat",
+     "cold sweats",
+     "very pale",
+     "looks pale",
+     "thready pulse",
+     "weak pulse",
+     "feeble pulse",
+     "gasping",
+     "bp 50",
+     "bp 51",
+     "bp 52",
+     "bp 53",
+     "bp 54",
+     "bp 55",
+     "bp 56",
+     "bp 57",
+     "bp 58",
+     "bp 59",
+     "bp 60",
+     "bp 61",
+     "bp 62",
+     "bp 63",
+     "bp 64",
+     "bp 65",
+     "bp 66",
+     "bp 67",
+     "bp 68",
+     "bp 69",
+     "bp 70",
+     "bp 71",
+     "bp 72",
+     "bp 73",
+     "bp 74",
+     "bp 75",
+     "bp 76",
+     "bp 77",
+     "bp 78",
+     "bp 79",
+     "bp 80",
+     "bp 81",
+     "bp 82",
+     "bp 83",
+     "bp 84",
+     "bp 85",
+     "bp 86",
+     "bp 87",
+     "bp 88",
+     "bp 89"
+    ]
+   ],
+   "only": {
+    "complaints": ["injury"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg capsule",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "25 mg/kg orally 6-hourly for 5 to 7 days, on an empty stomach",
+     "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
+    },
+    "note": "Let the pus out first: that is the treatment. Capsules: open one into food.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "CEPHALEXIN",
+    "formulation": "Cefalexin 250mg capsule",
+    "classes": ["cephalosporin"],
+    "role": "alternative",
+    "dose": {
+     "text": "25 mg/kg orally 12-hourly for 5 days",
+     "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
+    },
+    "note": "Capsules only: open one into food for a small child.",
+    "link": "#/drug/cefalexin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "METRONIDAZOLE",
+    "formulation": "Metronidazole 400mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "7.5 mg/kg orally 3 times a day for 5 to 7 days",
+     "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "dose", "roundTo": 25}
+    },
+    "note": "With cloxacillin, when it smells or was full of soil or dung. Bitter: crush it into something sweet.",
+    "link": "#/drug/metronidazole",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 10, "action": "warn", "text": "NEMF: CrCl under 10, half the dose or every 12 hours."}
+    ],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "CLOXACILLIN",
+    "formulation": "Cloxacillin 250mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "severe",
+    "dose": {
+     "text": "50 mg/kg IV 6-hourly",
+     "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "dose", "roundTo": 25}
+    },
+    "note": "First dose, then refer.",
+    "link": "#/drug/cloxacillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
+     }
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DPT VACCINE",
+    "formulation": "Diphtheria pertussis tetanus (DPT) vaccine suspension for injection (0.5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 6 years, a dose on the card missed or due: give it now, 0.5 mL IM into the thigh",
+     "calc": null
+    },
+    "note": "Pentavalent for the first three doses (6, 10 and 14 weeks), DPT at 24 months. Card complete: nothing more is needed. From 6 years: Td.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ANTI-TETANUS IMMUNOGLOBULIN (HUMAN)",
+    "formulation": "Anti-tetanus immunoglobulin (Human) 500 IU injection vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "250 IU IM once, the same at every age, in another limb than the vaccine", "calc": null},
+    "note": "Deep or dirty wound and under 3 tetanus doses ever, or not known. 500 IU when over 24 hours old or full of dirt. Stocked from the district hospital up.",
+    "link": "#/drug/tetanus_ig",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "weights": {"injury": 1.1}
+ },
+ "healing-wound": {
+  "page": "wounds",
+  "sources": ["murtagh-ch122", "guide"],
+  "ask": [
+   "What day is it, and which place? A child's sutures come out 1 to 2 days earlier than an adult's.",
+   "More pain, pus, or a fever?",
+   "Tetanus on the MCH card complete?"
+  ],
+  "treatment": [],
+  "noFirstLineVerdict": "Sutures out 1 to 2 days earlier than in an adult: face day 3, scalp 5, arm and hand 7 to 8, leg 8 to 9. Gape: tape it and wait.",
+  "weights": {"injury": 0.8}
+ },
+ "contusion": {
+  "page": "trauma-adult",
+  "sources": ["murtagh-ch122", "guide"],
+  "ask": [
+   "Where? Shins and knees of a child who runs: usual. Ears, cheeks, back, buttocks, abdomen: ask why.",
+   "Large bruises after small knocks, or gums that bleed? A bleeding disorder.",
+   "Does the child use the limb?"
+  ],
+  "tests": [
+   {"test": "xray-limb", "supports": "The bone is tender, or the limb is not used", "against": ""},
+   {"test": "cbc", "supports": "Many or large bruises, or pallor", "against": ""}
+  ],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [],
+    "sources": ["imnci2025", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Rest, ice for 20 minutes at a time, a firm bandage, keep it raised, for 2 days. No massage. Then move it.",
+  "weights": {"injury": 2.1}
+ },
+ "crush-injury": {
+  "page": "crush-syndrome",
+  "sources": ["guide", "stg2024"],
+  "act": {
+   "text": "Limb trapped or pressed for an hour or more: saline running before it is freed, ECG for high potassium, urine colour (see Treatment), refer now",
+   "words": [
+    "buried under",
+    "trapped",
+    "trapped under",
+    "pinned under",
+    "pinned",
+    "stuck under",
+    "under rubble",
+    "under the rubble",
+    "under debris",
+    "under a rock",
+    "under rocks",
+    "under the vehicle",
+    "under vehicle",
+    "under a tree",
+    "under a log",
+    "crush syndrome",
+    "rhabdomyolysis"
+   ],
+   "all": [
+    [
+     "crush",
+     "crushed",
+     "crush injury",
+     "crushing injury",
+     "crushed in door",
+     "caught in door",
+     "door slammed",
+     "slammed in door",
+     "jammed in door",
+     "jammed finger",
+     "finger jammed",
+     "caught in machine",
+     "stuck in machine",
+     "caught in thresher",
+     "caught in power tiller",
+     "caught in belt",
+     "caught in chain",
+     "caught in grinder",
+     "run over",
+     "ran over",
+     "wheel over",
+     "hammer",
+     "hit by hammer",
+     "hammer injury",
+     "hit with hammer",
+     "heavy object fell",
+     "stone fell on",
+     "log fell on",
+     "tree fell on",
+     "fell on foot",
+     "fell on hand",
+     "crushed or torn off",
+     "buried",
+     "buried under",
+     "trapped",
+     "trapped under",
+     "pinned under",
+     "pinned",
+     "stuck under",
+     "under rubble",
+     "under the rubble",
+     "under debris",
+     "under a rock",
+     "under rocks",
+     "under the vehicle",
+     "under vehicle",
+     "under a tree",
+     "under a log",
+     "under mud",
+     "landslide",
+     "avalanche",
+     "mine collapse",
+     "building collapse",
+     "house collapse",
+     "wall collapse",
+     "wall fell on",
+     "landslide injury"
+    ],
+    [
+     "dark urine",
+     "urine dark",
+     "cola coloured urine",
+     "tea coloured urine",
+     "red urine",
+     "brown urine",
+     "no urine",
+     "less urine",
+     "not passed urine",
+     "passing less urine"
+    ]
+   ],
+   "only": {
+    "complaints": ["injury"]
+   },
+   "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"]
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "SODIUM CHLORIDE",
+    "formulation": "Sodium chloride 0.9% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "10 to 15 mL/kg an hour IV, started before the limb is freed; the sum is for 10",
+     "calc": {"mgPerKg": 10, "maxMg": 1000, "per": "hour", "roundTo": 10, "unit": "mL"}
+    },
+    "note": "No Ringer's: it holds potassium. ECG, urine colour, and refer now.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DPT VACCINE",
+    "formulation": "Diphtheria pertussis tetanus (DPT) vaccine suspension for injection (0.5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 6 years, a dose on the card missed or due: give it now, 0.5 mL IM into the thigh",
+     "calc": null
+    },
+    "note": "Pentavalent for the first three doses (6, 10 and 14 weeks), DPT at 24 months. Card complete: nothing more is needed. From 6 years: Td.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ANTI-TETANUS IMMUNOGLOBULIN (HUMAN)",
+    "formulation": "Anti-tetanus immunoglobulin (Human) 500 IU injection vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "250 IU IM once, the same at every age, in another limb than the vaccine", "calc": null},
+    "note": "Deep or dirty wound and under 3 tetanus doses ever, or not known. 500 IU when over 24 hours old or full of dirt. Stocked from the district hospital up.",
+    "link": "#/drug/tetanus_ig",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Saline, ECG, pain relief, limb level with the heart, refer today.",
+  "weights": {"injury": 0.7}
+ },
+ "compartment-syndrome": {
+  "page": "compartment-adult",
+  "sources": ["guide", "murtagh-ch122"],
+  "ask": [
+   "Pain that rises, needs more and more medicine, a child who cannot be calmed?",
+   "Worse when the fingers or toes are stretched?",
+   "Cast, splint or bandage: open it now, down to the skin.",
+   "Numb, pale or cold? Late signs."
+  ],
+  "act": {
+   "text": "Pain far worse than the injury, or worse on stretching the fingers or toes: compartment syndrome. Open the cast and every layer to the skin, limb level with the heart, surgeon now; a pulse does not exclude it",
+   "words": [
+    "compartment syndrome",
+    "pain on passive stretch",
+    "pain out of proportion",
+    "pain on stretching",
+    "pain on stretch",
+    "pain on passive stretch",
+    "tense swelling",
+    "very tense",
+    "compartment syndrome",
+    "tight cast",
+    "cast tight",
+    "plaster tight",
+    "tight plaster"
+   ],
+   "all": [
+    ["cast", "plaster", "pop", "tight bandage"],
+    [
+     "severe pain",
+     "pain increasing",
+     "increasing pain",
+     "numb",
+     "swollen fingers",
+     "swollen toes",
+     "blue fingers",
+     "blue toes",
+     "cannot move fingers",
+     "cannot move toes"
+    ]
+   ],
+   "only": {
+    "complaints": ["injury"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Open the cast and every layer to the skin, limb level with the heart, nil by mouth, surgeon now: fasciotomy within 6 hours. A pulse does not exclude it.",
+  "weights": {"injury": 0.4}
+ },
+ "major-trauma": {
+  "page": "trauma-adult",
+  "sources": ["stg2024", "guide"],
+  "ask": [
+   "How high, how fast, at what hour?",
+   "Pulse and refill: a child holds the BP until late.",
+   "Sleepy, pale, cold hands?",
+   "Weight, for every dose?"
+  ],
+  "act": {
+   "text": "Heavy bleeding or shock: press hard (limb: tourniquet, write the hour), two large cannulas, fluid, blood and the bleeding medicine within 3 hours (see Treatment), keep warm, refer now",
+   "words": [
+    "polytrauma",
+    "major trauma",
+    "haemorrhagic shock",
+    "hypovolaemic shock",
+    "spurting",
+    "spurting blood",
+    "blood spurting",
+    "pulsatile bleeding",
+    "pumping blood",
+    "arterial bleeding",
+    "artery cut",
+    "bleeding not stopping",
+    "bleeding does not stop",
+    "bleeding not controlled",
+    "uncontrolled bleeding",
+    "bleeding profusely",
+    "profuse bleeding",
+    "heavy bleeding",
+    "massive bleeding",
+    "severe bleeding",
+    "soaked with blood",
+    "active bleeding",
+    "torrential bleeding",
+    "in shock",
+    "hypovolaemic shock",
+    "hypotension",
+    "hypotensive",
+    "low bp",
+    "bp low",
+    "bp falling",
+    "bp not recordable",
+    "clammy",
+    "cold and clammy",
+    "cold sweat",
+    "cold sweats",
+    "very pale",
+    "looks pale",
+    "thready pulse",
+    "weak pulse",
+    "feeble pulse",
+    "gasping",
+    "bp 50",
+    "bp 51",
+    "bp 52",
+    "bp 53",
+    "bp 54",
+    "bp 55",
+    "bp 56",
+    "bp 57",
+    "bp 58",
+    "bp 59",
+    "bp 60",
+    "bp 61",
+    "bp 62",
+    "bp 63",
+    "bp 64",
+    "bp 65",
+    "bp 66",
+    "bp 67",
+    "bp 68",
+    "bp 69",
+    "bp 70",
+    "bp 71",
+    "bp 72",
+    "bp 73",
+    "bp 74",
+    "bp 75",
+    "bp 76",
+    "bp 77",
+    "bp 78",
+    "bp 79",
+    "bp 80",
+    "bp 81",
+    "bp 82",
+    "bp 83",
+    "bp 84",
+    "bp 85",
+    "bp 86",
+    "bp 87",
+    "bp 88",
+    "bp 89",
+    "polytrauma"
+   ],
+   "only": {
+    "complaints": ["injury"]
+   },
+   "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"],
+   "more": [
+    {
+     "text": "Fall from a height, a vehicle that rolled, or buried: major trauma until examined. Neck still, ABCDE, whole body with the back, spine, chest, abdomen, pelvis; do not trust a patient who looks well",
+     "only": {
+      "complaints": ["injury"]
+     },
+     "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"],
+     "words": [
+      "fall from height",
+      "fell from height",
+      "fall from a height",
+      "fell from a height",
+      "from height",
+      "fall from tree",
+      "fell from tree",
+      "fell from a tree",
+      "fall off tree",
+      "fell off a tree",
+      "from a tree",
+      "from tree",
+      "fall from roof",
+      "fell from roof",
+      "fell from a roof",
+      "from the roof",
+      "from a roof",
+      "fell off roof",
+      "fell from ladder",
+      "fall from ladder",
+      "from a ladder",
+      "from ladder",
+      "fell from scaffolding",
+      "from scaffolding",
+      "from scaffold",
+      "fell from a cliff",
+      "fell off a cliff",
+      "from a cliff",
+      "from cliff",
+      "fell down a slope",
+      "down a slope",
+      "from a bridge",
+      "from second floor",
+      "from first floor",
+      "from balcony",
+      "from window",
+      "fell from horse",
+      "fall from horse",
+      "fell off a horse",
+      "thrown off",
+      "vehicle fell off the road",
+      "vehicle rolled",
+      "vehicle overturned",
+      "car rolled",
+      "car rolled down",
+      "car overturned",
+      "hit by a truck",
+      "hit by truck",
+      "buried",
+      "buried under",
+      "trapped",
+      "trapped under",
+      "pinned under",
+      "pinned",
+      "stuck under",
+      "under rubble",
+      "under the rubble",
+      "under debris",
+      "under a rock",
+      "under rocks",
+      "avalanche",
+      "mine collapse",
+      "building collapse",
+      "house collapse",
+      "blast",
+      "blast injury"
+     ]
+    }
+   ]
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "No blood at hand: 10 mL/kg IV, look again, repeat once",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Blood as soon as it can be had: 10 mL/kg. Not litres of clear fluid.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "TRANEXAMIC ACID",
+    "formulation": "Tranexamic acid 100mg/mL injection (5mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "15 mg/kg IV over 10 minutes, at most 1 g, then 2 mg/kg an hour for 8 hours",
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 5, "perMl": 100}
+    },
+    "note": "Heavy bleeding, within 3 hours of the injury, not later. The sum is for the first dose.",
+    "link": "#/drug/tranexamic_acid",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "Tranexamic acid builds up in renal impairment: less for the second dose (this guide's card)."
+     }
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "By mask, to keep the SpO₂ at 94% or more", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Press on the bleeding, neck still, oxygen, two lines or a needle into the bone, keep warm, check the sugar, refer now.",
+  "weights": {"injury": 0.6}
+ },
+ "abdominal-trauma": {
+  "page": "abdominal-trauma",
+  "sources": ["stg2024", "guide"],
+  "ask": [
+   "Handlebar, kick, seat belt, a fall on an edge? Even days ago?",
+   "Pain at the shoulder tip, vomiting, haematuria?",
+   "Abdominal trauma with no good story? Think of abuse."
+  ],
+  "act": {
+   "text": "Abdominal injury with pain, pallor or haematuria: bleeding inside until shown otherwise. Nil by mouth, IV line, ultrasound, surgeon now; a clear first scan does not exclude it",
+   "words": ["pelvic fracture", "fracture pelvis", "fractured pelvis", "splenic injury", "spleen injury", "liver injury"],
+   "all": [
+    [
+     "abdominal injury",
+     "abdominal trauma",
+     "blunt trauma abdomen",
+     "blunt abdominal trauma",
+     "blunt abdominal injury",
+     "blunt trauma to abdomen",
+     "blunt injury abdomen",
+     "injury to abdomen",
+     "injury abdomen",
+     "trauma abdomen",
+     "belly injury",
+     "kicked in abdomen",
+     "kicked in the abdomen",
+     "kicked in stomach",
+     "kicked in the stomach",
+     "kicked in the belly",
+     "hit in abdomen",
+     "hit in the abdomen",
+     "hit on abdomen",
+     "hit in stomach",
+     "punched in stomach",
+     "punched in abdomen",
+     "blow to abdomen",
+     "blow to the abdomen",
+     "stab injury abdomen",
+     "stab wound abdomen",
+     "stabbed in abdomen",
+     "handlebar",
+     "seat belt mark",
+     "seatbelt mark",
+     "pelvic injury",
+     "injury to pelvis",
+     "pelvic fracture",
+     "fracture pelvis",
+     "fractured pelvis",
+     "straddle injury",
+     "flank injury",
+     "bowel out",
+     "intestine out",
+     "intestines out",
+     "fall",
+     "falls",
+     "fell",
+     "a fall",
+     "fallen",
+     "fell down",
+     "fall down",
+     "fell down from stairs",
+     "fell from stairs",
+     "fall from stairs",
+     "from stairs",
+     "down the stairs",
+     "fell in bathroom",
+     "slipped",
+     "slipped and fell",
+     "slip and fall",
+     "tripped",
+     "tripped and fell",
+     "tumbled",
+     "fall injury",
+     "injury after fall",
+     "injury from fall",
+     "fell on outstretched hand",
+     "foosh",
+     "fell on ice",
+     "fell in snow",
+     "fell in the field",
+     "accident",
+     "accidental injury",
+     "accidental fall",
+     "fall from height",
+     "fell from height",
+     "fall from a height",
+     "fell from a height",
+     "from height",
+     "fall from tree",
+     "fell from tree",
+     "fell from a tree",
+     "fall off tree",
+     "fell off a tree",
+     "from a tree",
+     "from tree",
+     "fall from roof",
+     "fell from roof",
+     "fell from a roof",
+     "from the roof",
+     "from a roof",
+     "fell off roof",
+     "fell from ladder",
+     "fall from ladder",
+     "from a ladder",
+     "from ladder",
+     "fell from scaffolding",
+     "from scaffolding",
+     "from scaffold",
+     "fell from a cliff",
+     "fell off a cliff",
+     "from a cliff",
+     "from cliff",
+     "fell down a slope",
+     "down a slope",
+     "from a bridge",
+     "from second floor",
+     "from first floor",
+     "from balcony",
+     "from window",
+     "fell from horse",
+     "fall from horse",
+     "fell off a horse",
+     "thrown off",
+     "car rolled",
+     "vehicle rolled",
+     "car rolled down",
+     "vehicle rolled down",
+     "car overturned",
+     "vehicle overturned",
+     "bolero rolled",
+     "rta",
+     "rtc",
+     "rti",
+     "road traffic accident",
+     "road traffic injury",
+     "road accident",
+     "road crash",
+     "vehicle accident",
+     "vehicular accident",
+     "car accident",
+     "motor vehicle accident",
+     "mva",
+     "bike accident",
+     "motorbike accident",
+     "motorcycle accident",
+     "scooter accident",
+     "truck accident",
+     "bus accident",
+     "taxi accident",
+     "car crash",
+     "crash",
+     "bike fall",
+     "fall from bike",
+     "fell from bike",
+     "fell off bike",
+     "fall from motorbike",
+     "fell from vehicle",
+     "vehicle fell off the road",
+     "vehicle rolled",
+     "vehicle overturned",
+     "hit by a car",
+     "hit by car",
+     "hit by vehicle",
+     "hit by a vehicle",
+     "hit by bike",
+     "hit by a bike",
+     "hit by a truck",
+     "hit by truck",
+     "knocked down by",
+     "knocked down by a car",
+     "steering wheel",
+     "handlebar",
+     "power tiller",
+     "power tiller injury",
+     "power tiller accident",
+     "tractor",
+     "thresher",
+     "machine injury",
+     "machine accident",
+     "machinery",
+     "work injury",
+     "work accident",
+     "work place injury",
+     "workplace injury",
+     "industrial accident",
+     "occupational injury",
+     "construction site",
+     "at the mine",
+     "mining accident",
+     "blast",
+     "blast injury",
+     "explosion",
+     "dynamite",
+     "excavator",
+     "falling rock",
+     "hit by falling rock",
+     "rock fall",
+     "rockfall",
+     "hit by a rock",
+     "hit by rock",
+     "hit by stone",
+     "hit by a stone",
+     "hit by a log",
+     "hit by a tree",
+     "hit by a falling tree",
+     "assault",
+     "assaulted",
+     "alleged assault",
+     "alleged physical assault",
+     "physical assault",
+     "h o assault",
+     "beaten",
+     "beaten up",
+     "beating",
+     "was beaten",
+     "punched",
+     "slapped",
+     "fight",
+     "fist fight",
+     "fighting",
+     "fought",
+     "attacked by a person",
+     "attacked by man",
+     "hit by another person",
+     "hit by friend",
+     "medico legal",
+     "medicolegal",
+     "mlc",
+     "police case",
+     "injury report",
+     "buried",
+     "buried under",
+     "trapped",
+     "trapped under",
+     "pinned under",
+     "pinned",
+     "stuck under",
+     "under rubble",
+     "under the rubble",
+     "under debris",
+     "under a rock",
+     "under rocks",
+     "under the vehicle",
+     "under vehicle",
+     "under a tree",
+     "under a log",
+     "under mud",
+     "landslide",
+     "avalanche",
+     "mine collapse",
+     "building collapse",
+     "house collapse",
+     "wall collapse",
+     "wall fell on",
+     "landslide injury",
+     "kicked",
+     "seat belt"
+    ],
+    [
+     "abdominal pain",
+     "pain abdomen",
+     "pain in abdomen",
+     "stomach pain",
+     "belly pain",
+     "tender abdomen",
+     "abdomen tender",
+     "rigid abdomen",
+     "abdomen rigid",
+     "guarding",
+     "distended abdomen",
+     "abdominal distension",
+     "shoulder tip pain",
+     "blood in urine",
+     "blood in the urine",
+     "haematuria",
+     "hematuria",
+     "red urine"
+    ]
+   ],
+   "only": {
+    "complaints": ["injury"]
+   },
+   "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"],
+   "more": [
+    {
+     "text": "Abdominal injury with pain, pallor or haematuria: bleeding inside until shown otherwise. Nil by mouth, IV line, ultrasound, surgeon now; a clear first scan does not exclude it",
+     "only": {
+      "complaints": ["injury"]
+     },
+     "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"],
+     "all": [
+      [
+       "abdominal injury",
+       "abdominal trauma",
+       "blunt trauma abdomen",
+       "blunt abdominal trauma",
+       "blunt abdominal injury",
+       "blunt trauma to abdomen",
+       "blunt injury abdomen",
+       "injury to abdomen",
+       "injury abdomen",
+       "trauma abdomen",
+       "belly injury",
+       "kicked in abdomen",
+       "kicked in the abdomen",
+       "kicked in stomach",
+       "kicked in the stomach",
+       "kicked in the belly",
+       "hit in abdomen",
+       "hit in the abdomen",
+       "hit on abdomen",
+       "hit in stomach",
+       "punched in stomach",
+       "punched in abdomen",
+       "blow to abdomen",
+       "blow to the abdomen",
+       "stab injury abdomen",
+       "stab wound abdomen",
+       "stabbed in abdomen",
+       "handlebar",
+       "seat belt mark",
+       "seatbelt mark",
+       "pelvic injury",
+       "injury to pelvis",
+       "pelvic fracture",
+       "fracture pelvis",
+       "fractured pelvis",
+       "straddle injury",
+       "flank injury",
+       "bowel out",
+       "intestine out",
+       "intestines out"
+      ],
+      [
+       "abdominal pain",
+       "pain abdomen",
+       "pain in abdomen",
+       "stomach pain",
+       "belly pain",
+       "tender abdomen",
+       "abdomen tender",
+       "rigid abdomen",
+       "abdomen rigid",
+       "guarding",
+       "distended abdomen",
+       "abdominal distension",
+       "shoulder tip pain",
+       "blood in urine",
+       "blood in the urine",
+       "haematuria",
+       "hematuria",
+       "red urine",
+       "in shock",
+       "hypovolaemic shock",
+       "hypotension",
+       "hypotensive",
+       "low bp",
+       "bp low",
+       "bp falling",
+       "bp not recordable",
+       "clammy",
+       "cold and clammy",
+       "cold sweat",
+       "cold sweats",
+       "very pale",
+       "looks pale",
+       "thready pulse",
+       "weak pulse",
+       "feeble pulse",
+       "gasping",
+       "bp 50",
+       "bp 51",
+       "bp 52",
+       "bp 53",
+       "bp 54",
+       "bp 55",
+       "bp 56",
+       "bp 57",
+       "bp 58",
+       "bp 59",
+       "bp 60",
+       "bp 61",
+       "bp 62",
+       "bp 63",
+       "bp 64",
+       "bp 65",
+       "bp 66",
+       "bp 67",
+       "bp 68",
+       "bp 69",
+       "bp 70",
+       "bp 71",
+       "bp 72",
+       "bp 73",
+       "bp 74",
+       "bp 75",
+       "bp 76",
+       "bp 77",
+       "bp 78",
+       "bp 79",
+       "bp 80",
+       "bp 81",
+       "bp 82",
+       "bp 83",
+       "bp 84",
+       "bp 85",
+       "bp 86",
+       "bp 87",
+       "bp 88",
+       "bp 89",
+       "pale",
+       "drowsy",
+       "fainted",
+       "vomiting",
+       "vomited"
+      ]
+     ]
+    },
+    {
+     "text": "Open wound of the abdomen: nil by mouth, wet saline gauze over any bowel, leave in what sticks out, first antibiotic doses (see Treatment), surgeon now",
+     "only": {
+      "complaints": ["injury"]
+     },
+     "words": [
+      "bowel out",
+      "intestine out",
+      "intestines out",
+      "stab injury abdomen",
+      "stab wound abdomen",
+      "stabbed in abdomen",
+      "stab wound of abdomen",
+      "stab injury to abdomen",
+      "gunshot abdomen",
+      "gored in abdomen"
+     ]
+    }
+   ]
+  },
+  "tests": [
+   {
+    "test": "ultrasound-abdomen",
+    "supports": "Free fluid",
+    "against": "Clear does not exclude it: examine again and again"
+   },
+   {"test": "hb", "supports": "Again later: the first can be normal", "against": ""},
+   {"test": "urine-re", "supports": "Blood: kidney or bladder", "against": ""},
+   {"test": "xray-pelvis", "supports": "Pelvis painful, or a fall from height", "against": ""}
+  ],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Pale or tachycardic: 10 mL/kg IV, look again, repeat once",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Blood early: 10 mL/kg.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CEFTRIAXONE",
+    "formulation": "Ceftriaxone 250mg powder for injection vial",
+    "classes": ["cephalosporin"],
+    "role": "severe",
+    "dose": {
+     "text": "50 to 80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found. The sum is for 50",
+     "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "day", "roundTo": 50}
+    },
+    "note": "Open wound or a burst bowel, with metronidazole. First dose, then refer.",
+    "link": "#/drug/ceftriaxone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "METRONIDAZOLE",
+    "formulation": "Metronidazole 5mg/mL solution (100mL) single-dose plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "7.5 mg/kg IV over 20 minutes, 8-hourly",
+     "calc": {"mgPerKg": 7.5, "maxMg": 500, "per": "dose", "roundTo": 5, "perMl": 5}
+    },
+    "note": "Add it when the bowel may have burst.",
+    "link": "#/drug/metronidazole",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 10, "action": "warn", "text": "NEMF: CrCl under 10, half the dose or every 12 hours."}
+    ],
+    "sources": ["guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DPT VACCINE",
+    "formulation": "Diphtheria pertussis tetanus (DPT) vaccine suspension for injection (0.5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 6 years, a dose on the card missed or due: give it now, 0.5 mL IM into the thigh",
+     "calc": null
+    },
+    "note": "Pentavalent for the first three doses (6, 10 and 14 weeks), DPT at 24 months. Card complete: nothing more is needed. From 6 years: Td.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ANTI-TETANUS IMMUNOGLOBULIN (HUMAN)",
+    "formulation": "Anti-tetanus immunoglobulin (Human) 500 IU injection vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "250 IU IM once, the same at every age, in another limb than the vaccine", "calc": null},
+    "note": "Deep or dirty wound and under 3 tetanus doses ever, or not known. 500 IU when over 24 hours old or full of dirt. Stocked from the district hospital up.",
+    "link": "#/drug/tetanus_ig",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Nil by mouth, IV line, surgeon now. Leave in what sticks out. Bowel outside: wet saline gauze. Pelvis: binder over the greater trochanters.",
+  "weights": {"injury": 0.5}
+ },
+ "physical-assault": {
+  "page": "child-abuse",
+  "name": "Non-accidental injury (child abuse)",
+  "short": "Non-accidental injury",
+  "ask": [
+   "What happened, in the child's own words, without leading? Then each adult, alone.",
+   "Does the story fit the injury and what the child can do at this age? Does it change?",
+   "Came late? Injured before? Who was at home?",
+   "Are the brothers and sisters safe? Is the mother safe?"
+  ],
+  "tests": [
+   {"test": "cbc", "supports": "Many bruises: platelets", "against": ""},
+   {
+    "test": "xray-limb",
+    "supports": "A limb is tender or not used; a skeletal survey is for the hospital",
+    "against": ""
+   },
+   {"test": "ct-head", "supports": "Drowsy, vomiting, or a swelling on the head", "against": ""}
+  ],
+  "exam": ["general", "skin", "burn", "head-scalp", "limb", "abdomen", "growth"],
+  "look": [
+   {
+    "sys": "skin",
+    "text": "Undress. Ears, neck, cheeks, back, buttocks, soles; marks of a hand, belt or cord; draw and measure each one"
+   }
+  ],
+  "finds": [
+   ["injuries-odd", 3],
+   ["bruise-ages", 3],
+   ["burn-cig", 3],
+   ["marks-hand", 3],
+   ["marks-neck", 3],
+   ["bruises", 1],
+   ["belt-bruise", 2]
+  ],
+  "signs": ["child abuse", "non accidental injury", "nai", "physical abuse"],
+  "act": {
+   "text": "An injury that does not fit the story or the age: think of abuse. Treat it, write down their words, draw each mark, keep the child here. Tell the senior doctor and the police or a child welfare officer today (law of 2011, s.60); helpline 1098",
+   "words": [
+    "does not fit",
+    "story does not fit",
+    "story changes",
+    "changing story",
+    "different stories",
+    "bruises of different ages",
+    "old bruises",
+    "many bruises",
+    "bruise on ear",
+    "bruises on ear",
+    "bruise on cheek",
+    "bruise on back",
+    "bruise on buttocks",
+    "belt marks",
+    "marks of stick",
+    "stick marks",
+    "hand mark",
+    "slap mark",
+    "cigarette burn",
+    "cigarette burns",
+    "burn on buttocks",
+    "burns on buttocks",
+    "both feet burnt",
+    "both hands burnt",
+    "glove",
+    "stocking",
+    "clear edges",
+    "came late",
+    "brought late",
+    "not brought",
+    "alone at home",
+    "beaten",
+    "beaten by",
+    "hit by father",
+    "hit by mother",
+    "hit by parent",
+    "hit by teacher",
+    "slapped",
+    "shaken",
+    "cannot walk yet",
+    "not yet walking",
+    "not crawling"
+   ],
+   "only": {
+    "complaints": ["injury"]
+   },
+   "more": [
+    {
+     "text": "Hands or a cord round the neck: voice, swallowing, breathing, neck and eyes; watch in hospital. High risk of death from that person: not back to the same house, safety plan now",
+     "words": [
+      "hands round neck",
+      "hands around neck",
+      "hand round neck",
+      "hands on neck",
+      "held by the neck",
+      "held by neck",
+      "neck squeezed",
+      "strangled",
+      "strangulation",
+      "attempted strangulation",
+      "choked by",
+      "throttled",
+      "hands round the neck",
+      "hands around neck",
+      "held by the neck",
+      "squeezed neck",
+      "ligature mark",
+      "hanging attempt",
+      "attempted hanging"
+     ],
+     "all": [
+      [
+       "assault",
+       "assaulted",
+       "alleged assault",
+       "alleged physical assault",
+       "physical assault",
+       "h o assault",
+       "beaten",
+       "beaten up",
+       "beating",
+       "was beaten",
+       "punched",
+       "slapped",
+       "fight",
+       "fist fight",
+       "fighting",
+       "fought",
+       "attacked by a person",
+       "attacked by man",
+       "hit by another person",
+       "hit by friend",
+       "medico legal",
+       "medicolegal",
+       "mlc",
+       "police case",
+       "injury report",
+       "beaten by husband",
+       "beaten by partner",
+       "beaten by boyfriend",
+       "beaten by wife",
+       "beaten by father",
+       "beaten by son",
+       "beaten by in laws",
+       "hit by husband",
+       "hit by partner",
+       "hit by wife",
+       "assaulted by husband",
+       "assault by husband",
+       "assaulted by partner",
+       "assault by partner",
+       "kicked by husband",
+       "slapped by husband",
+       "domestic violence",
+       "intimate partner violence",
+       "ipv",
+       "gbv",
+       "gender based violence",
+       "violence at home",
+       "husband drunk",
+       "husband",
+       "partner"
+      ],
+      ["choked", "choking", "strangling", "throttled"]
+     ],
+     "only": {
+      "complaints": ["injury"]
+     }
+    }
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Treat the injury, admit, and do not question like the police: note, protect, report.",
+  "weights": {"injury": 0.9}
+ },
+ "small-burn": {
+  "page": "burns-child",
+  "sources": ["stg2024", "guide", "msf-burns", "neml2025"],
+  "ask": [
+   "With what, how long, at what hour? Was water put on it?",
+   "How large? The child's own palm with the fingers is 1%.",
+   "Red, wet, painful: shallow. White, brown or numb: deep.",
+   "Splash marks, or a clear edge like a glove or a stocking?"
+  ],
+  "avoid": "Antibiotics for a clean burn, ice, butter, toothpaste",
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "first-line",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [],
+    "sources": ["imnci2025", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DPT VACCINE",
+    "formulation": "Diphtheria pertussis tetanus (DPT) vaccine suspension for injection (0.5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 6 years, a dose on the card missed or due: give it now, 0.5 mL IM into the thigh",
+     "calc": null
+    },
+    "note": "Pentavalent for the first three doses (6, 10 and 14 weeks), DPT at 24 months. Card complete: nothing more is needed. From 6 years: Td.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ANTI-TETANUS IMMUNOGLOBULIN (HUMAN)",
+    "formulation": "Anti-tetanus immunoglobulin (Human) 500 IU injection vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "500 IU IM once, in another limb than the vaccine", "calc": null},
+    "note": "Under 3 tetanus doses ever, or not known. The NEMF gives 500 IU after a burn.",
+    "link": "#/drug/tetanus_ig",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "weights": {"injury": 1.5}
+ },
+ "deep-burn": {
+  "page": "burns-child",
+  "sources": ["stg2024", "guide", "msf-burns", "neml2025"],
+  "ask": [
+   "How many %? Under 1 year the head is 19% and each leg 13.5%; 1 to 4 years 17 and 14.5. Red skin alone does not count.",
+   "The hour of the burn: the fluid is counted from it.",
+   "Face, hands, feet, genitals, a joint? All round?",
+   "Closed room, hoarse, soot?",
+   "Does the story fit the marks?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Every one, again every few hours", "against": ""},
+   {"test": "hb", "supports": "", "against": ""},
+   {"test": "rft", "supports": "", "against": ""}
+  ],
+  "act": {
+   "text": "Burn over 10%, deep, or all round a limb or the chest: cool for 20 minutes, then keep warm; fluid counted from the hour of the burn, with the maintenance IV fluids (see Treatment), sugar, urine every hour, refer now",
+   "words": [
+    "extensive burn",
+    "extensive burns",
+    "large burn",
+    "large burns",
+    "major burn",
+    "major burns",
+    "severe burn",
+    "severe burns",
+    "deep burn",
+    "deep burns",
+    "full thickness",
+    "full thickness burn",
+    "third degree",
+    "third degree burn",
+    "3rd degree",
+    "3 rd degree",
+    "whole body burn",
+    "burns all over",
+    "burn all over body",
+    "whole leg burnt",
+    "whole arm burnt",
+    "charred",
+    "leathery",
+    "painless burn",
+    "white burn",
+    "both legs burnt",
+    "both arms burnt",
+    "circumferential",
+    "circumferential burn",
+    "all round the limb",
+    "10 tbsa",
+    "11 tbsa",
+    "12 tbsa",
+    "13 tbsa",
+    "14 tbsa",
+    "15 tbsa",
+    "16 tbsa",
+    "17 tbsa",
+    "18 tbsa",
+    "19 tbsa",
+    "20 tbsa",
+    "21 tbsa",
+    "22 tbsa",
+    "23 tbsa",
+    "24 tbsa",
+    "25 tbsa",
+    "26 tbsa",
+    "27 tbsa",
+    "28 tbsa",
+    "29 tbsa",
+    "30 tbsa",
+    "31 tbsa",
+    "32 tbsa",
+    "33 tbsa",
+    "34 tbsa",
+    "35 tbsa",
+    "36 tbsa",
+    "37 tbsa",
+    "38 tbsa",
+    "39 tbsa",
+    "40 tbsa",
+    "41 tbsa",
+    "42 tbsa",
+    "43 tbsa",
+    "44 tbsa",
+    "45 tbsa",
+    "46 tbsa",
+    "47 tbsa",
+    "48 tbsa",
+    "49 tbsa",
+    "50 tbsa",
+    "51 tbsa",
+    "52 tbsa",
+    "53 tbsa",
+    "54 tbsa",
+    "55 tbsa",
+    "56 tbsa",
+    "57 tbsa",
+    "58 tbsa",
+    "59 tbsa",
+    "60 tbsa",
+    "61 tbsa",
+    "62 tbsa",
+    "63 tbsa",
+    "64 tbsa",
+    "65 tbsa",
+    "66 tbsa",
+    "67 tbsa",
+    "68 tbsa",
+    "69 tbsa",
+    "70 tbsa",
+    "71 tbsa",
+    "72 tbsa",
+    "73 tbsa",
+    "74 tbsa",
+    "75 tbsa",
+    "76 tbsa",
+    "77 tbsa",
+    "78 tbsa",
+    "79 tbsa",
+    "80 tbsa",
+    "81 tbsa",
+    "82 tbsa",
+    "83 tbsa",
+    "84 tbsa",
+    "85 tbsa",
+    "86 tbsa",
+    "87 tbsa",
+    "88 tbsa",
+    "89 tbsa",
+    "90 tbsa",
+    "91 tbsa",
+    "92 tbsa",
+    "93 tbsa",
+    "94 tbsa",
+    "95 tbsa",
+    "96 tbsa",
+    "97 tbsa",
+    "98 tbsa",
+    "99 tbsa"
+   ],
+   "only": {
+    "complaints": ["injury"]
+   },
+   "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"],
+   "more": [
+    {
+     "text": "Burn of the face, hands, feet, genitals, perineum or a major joint: refer today, even when it is small (STG)",
+     "only": {
+      "complaints": ["injury"]
+     },
+     "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed", "sunburn"],
+     "all": [
+      [
+       "burn",
+       "burns",
+       "a burn",
+       "burnt",
+       "burned",
+       "burn injury",
+       "burn wound",
+       "burn wounds",
+       "burnt by",
+       "burned by",
+       "burnt with",
+       "scald",
+       "scalds",
+       "scalded",
+       "hot water",
+       "hot water burn",
+       "boiling water",
+       "hot tea",
+       "butter tea",
+       "suja",
+       "hot soup",
+       "hot oil",
+       "hot milk",
+       "hot porridge",
+       "hot rice",
+       "steam",
+       "bukhari",
+       "stove",
+       "hot metal",
+       "hot iron",
+       "exhaust pipe",
+       "silencer",
+       "silencer burn",
+       "flame",
+       "flame burn",
+       "flames",
+       "fire",
+       "house fire",
+       "clothes caught fire",
+       "caught fire",
+       "gas explosion",
+       "lpg",
+       "kerosene",
+       "petrol",
+       "contact burn",
+       "thermal burn",
+       "thermal burns",
+       "superficial burn",
+       "blister after burn",
+       "burn or scald",
+       "hot bitumen",
+       "bitumen",
+       "tar",
+       "spilled on",
+       "spilt on",
+       "spilled over"
+      ],
+      [
+       "face",
+       "hand",
+       "hands",
+       "foot",
+       "feet",
+       "genitals",
+       "genital",
+       "perineum",
+       "groin",
+       "scrotum",
+       "penis",
+       "neck",
+       "over knee",
+       "over elbow",
+       "on the hands",
+       "palm",
+       "palms",
+       "sole",
+       "soles",
+       "eyelid",
+       "eyelids",
+       "ear",
+       "finger",
+       "fingers",
+       "over joint",
+       "knee",
+       "elbow",
+       "wrist",
+       "ankle",
+       "shoulder"
+      ]
+     ]
+    },
+    {
+     "text": "Burn with fever, pus or a bad smell: infected burn. Antibiotic (see Treatment of the wound infection), refer (STG)",
+     "only": {
+      "complaints": ["injury"]
+     },
+     "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"],
+     "all": [
+      [
+       "burn",
+       "burns",
+       "a burn",
+       "burnt",
+       "burned",
+       "burn injury",
+       "burn wound",
+       "burn wounds",
+       "burnt by",
+       "burned by",
+       "burnt with",
+       "scald"
+      ],
+      ["fever", "febrile", "pus", "smelly", "foul smell", "chills"]
+     ]
+    }
+   ]
+  },
+  "avoid": "Ibuprofen with a large burn, antibiotics without infection",
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "From 10% of the body: 4 mL/kg for each 1% burned, over 24 hours; half within 8 hours of the burn, half in the next 16 hours",
+     "calc": {"mgPerKg": 40, "maxMg": 2400, "per": "each 10% burned", "roundTo": 10, "unit": "mL"}
+    },
+    "note": "A guide only: the urine decides, 1 to 1.5 mL/kg an hour, up to 2 under 1 year. Over 50%: count 50%.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "msf-burns"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE + SODIUM CHLORIDE",
+    "formulation": "Dextrose 5% sodium chloride 0.9% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Together with the burn fluid: 4 mL/kg an hour for the first 10 kg, 2 for the next 10, 1 for the rest",
+     "calc": {"hourly": true}
+    },
+    "note": "Children run out of sugar: check the RBS.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "SILVER SULFADIAZINE",
+    "formulation": "Silver sulphadiazine 1% cream (200g) jar",
+    "classes": ["sulfonamide"],
+    "role": "alternative",
+    "dose": {"text": "A thin layer every 12 hours", "calc": null},
+    "note": "Deep or dirty burn only. Not under 2 months, with a sulfa allergy or G6PD deficiency.",
+    "link": "#/drug/silver_sulfadiazine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DPT VACCINE",
+    "formulation": "Diphtheria pertussis tetanus (DPT) vaccine suspension for injection (0.5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 6 years, a dose on the card missed or due: give it now, 0.5 mL IM into the thigh",
+     "calc": null
+    },
+    "note": "Pentavalent for the first three doses (6, 10 and 14 weeks), DPT at 24 months. Card complete: nothing more is needed. From 6 years: Td.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ANTI-TETANUS IMMUNOGLOBULIN (HUMAN)",
+    "formulation": "Anti-tetanus immunoglobulin (Human) 500 IU injection vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "500 IU IM once, in another limb than the vaccine", "calc": null},
+    "note": "Under 3 tetanus doses ever, or not known. The NEMF gives 500 IU after a burn.",
+    "link": "#/drug/tetanus_ig",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Cool for 20 minutes, then keep warm. Clean dry sheet or cling film, IV fluid, catheter, strong pain relief, refer now.",
+  "weights": {"injury": 0.5}
+ },
+ "smoke-inhalation": {
+  "page": "smoke-inhalation",
+  "sources": ["guide", "stg2024", "msf-burns"],
+  "act": {
+   "text": "Fire in a closed room, a hoarse voice, soot or stridor: the airway will swell. 100% oxygen, sit up, someone who can intubate, refer now; the SpO₂ can look normal",
+   "words": [
+    "smoke inhalation",
+    "inhalation injury",
+    "soot in nose",
+    "soot in mouth",
+    "singed nose hairs",
+    "smoke inhalation",
+    "inhaled smoke",
+    "smoke injury",
+    "inhalation injury",
+    "burnt in closed room",
+    "fire in closed room",
+    "trapped in fire",
+    "trapped in a fire",
+    "trapped in smoke",
+    "soot",
+    "soot in nose",
+    "soot in mouth"
+   ],
+   "all": [
+    [
+     "burn",
+     "burns",
+     "a burn",
+     "burnt",
+     "burned",
+     "burn injury",
+     "burn wound",
+     "burn wounds",
+     "burnt by",
+     "burned by",
+     "burnt with",
+     "scald",
+     "scalds",
+     "scalded",
+     "hot water",
+     "hot water burn",
+     "boiling water",
+     "hot tea",
+     "butter tea",
+     "suja",
+     "hot soup",
+     "hot oil",
+     "hot milk",
+     "hot porridge",
+     "hot rice",
+     "steam",
+     "bukhari",
+     "stove",
+     "hot metal",
+     "hot iron",
+     "exhaust pipe",
+     "silencer",
+     "silencer burn",
+     "flame",
+     "flame burn",
+     "flames",
+     "fire",
+     "house fire",
+     "clothes caught fire",
+     "caught fire",
+     "gas explosion",
+     "lpg",
+     "kerosene",
+     "petrol",
+     "contact burn",
+     "thermal burn",
+     "thermal burns",
+     "superficial burn",
+     "blister after burn",
+     "burn or scald",
+     "hot bitumen",
+     "bitumen",
+     "tar",
+     "spilled on",
+     "spilt on",
+     "spilled over",
+     "smoke"
+    ],
+    [
+     "hoarse",
+     "hoarseness",
+     "hoarse voice",
+     "stridor",
+     "soot",
+     "breathless",
+     "breathlessness",
+     "difficulty breathing",
+     "black sputum"
+    ]
+   ],
+   "only": {
+    "complaints": ["injury"]
+   },
+   "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"]
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "100% by a mask with a bag, at least 6 hours", "calc": null},
+    "note": "Whatever the SpO₂ shows.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Sit up, 100% oxygen, and someone who can intubate now: the airway swells over hours.",
+  "weights": {"injury": 0.2}
+ },
+ "chemical-burn": {
+  "page": "burns-adult",
+  "sources": ["guide", "msf-burns", "stg2024"],
+  "act": {
+   "text": "Chemical on the skin: wash it now. Gloves, brush off powder, clothes off, running water for at least 30 minutes, no neutralising; eyes too; then refer",
+   "words": [
+    "battery acid",
+    "acid splash on",
+    "acid splashed on",
+    "chemical burn",
+    "chemical burns",
+    "acid burn",
+    "acid burns",
+    "acid attack",
+    "battery acid",
+    "sulphuric acid",
+    "alkali burn",
+    "caustic soda",
+    "cement burn",
+    "toilet cleaner",
+    "harpic",
+    "chemical splash",
+    "chemical injury",
+    "hydrofluoric acid",
+    "paraquat",
+    "battery acid",
+    "acid splash on",
+    "acid splashed on",
+    "chemical burn",
+    "chemical burns",
+    "acid burn",
+    "acid burns",
+    "acid attack",
+    "battery acid",
+    "sulphuric acid",
+    "alkali burn",
+    "caustic soda",
+    "cement burn",
+    "toilet cleaner",
+    "harpic",
+    "chemical splash",
+    "chemical injury",
+    "hydrofluoric acid",
+    "paraquat"
+   ],
+   "all": [
+    [
+     "burn",
+     "burns",
+     "a burn",
+     "burnt",
+     "burned",
+     "burn injury",
+     "burn wound",
+     "burn wounds",
+     "burnt by",
+     "burned by",
+     "burnt with",
+     "scald",
+     "splash",
+     "spilled",
+     "fell on",
+     "poured"
+    ],
+    ["acid", "alkali", "lime", "cement", "wet cement", "bleach", "chemical"]
+   ],
+   "only": {
+    "complaints": ["injury"]
+   },
+   "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"]
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DPT VACCINE",
+    "formulation": "Diphtheria pertussis tetanus (DPT) vaccine suspension for injection (0.5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 6 years, a dose on the card missed or due: give it now, 0.5 mL IM into the thigh",
+     "calc": null
+    },
+    "note": "Pentavalent for the first three doses (6, 10 and 14 weeks), DPT at 24 months. Card complete: nothing more is needed. From 6 years: Td.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ANTI-TETANUS IMMUNOGLOBULIN (HUMAN)",
+    "formulation": "Anti-tetanus immunoglobulin (Human) 500 IU injection vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "500 IU IM once, in another limb than the vaccine", "calc": null},
+    "note": "Under 3 tetanus doses ever, or not known. The NEMF gives 500 IU after a burn.",
+    "link": "#/drug/tetanus_ig",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Gloves on. Brush off dry powder, clothes off, running water for at least 30 minutes, longer for cement and lime. No neutralising. Then refer.",
+  "weights": {"injury": 0.2}
+ },
+ "electrical-injury": {
+  "page": "electrical-injury",
+  "sources": ["guide", "stg2024"],
+  "ask": [
+   "House current or a high wire? How long?",
+   "Fainted, a seizure, or thrown?",
+   "Bit into a cord? Look at the corner of the mouth.",
+   "Dark urine, compartment syndrome?"
+  ],
+  "act": {
+   "text": "High tension or lightning, or a shock with syncope, chest pain, a burn or dark urine: ECG, monitor, saline by the urine (see Treatment), look for compartment syndrome, refer now",
+   "words": [
+    "high tension",
+    "high tension wire",
+    "high voltage",
+    "transformer",
+    "electric pole",
+    "lightning",
+    "lightning strike",
+    "struck by lightning",
+    "lightning injury",
+    "electric burn",
+    "electrical burn",
+    "electrical burns"
+   ],
+   "all": [
+    [
+     "electric shock",
+     "electrical shock",
+     "electric burn",
+     "electrical burn",
+     "electrical burns",
+     "electric injury",
+     "electrical injury",
+     "electrocution",
+     "electrocuted",
+     "shock from wire",
+     "current shock",
+     "got current",
+     "electric current",
+     "live wire",
+     "high tension",
+     "high tension wire",
+     "high voltage",
+     "electric fence",
+     "transformer",
+     "electric pole",
+     "lightning",
+     "lightning strike",
+     "struck by lightning",
+     "lightning injury"
+    ],
+    [
+     "loss of consciousness",
+     "lost consciousness",
+     "loc",
+     "unconscious",
+     "became unconscious",
+     "knocked out",
+     "passed out",
+     "blacked out",
+     "fainted",
+     "chest pain",
+     "palpitation",
+     "palpitations",
+     "thrown",
+     "pregnant",
+     "seizure",
+     "dark urine",
+     "urine dark",
+     "cola coloured urine",
+     "tea coloured urine",
+     "red urine",
+     "brown urine",
+     "no urine",
+     "less urine",
+     "not passed urine",
+     "passing less urine",
+     "burn",
+     "burns",
+     "tight"
+    ]
+   ],
+   "only": {
+    "complaints": ["injury"]
+   },
+   "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"]
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DPT VACCINE",
+    "formulation": "Diphtheria pertussis tetanus (DPT) vaccine suspension for injection (0.5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 6 years, a dose on the card missed or due: give it now, 0.5 mL IM into the thigh",
+     "calc": null
+    },
+    "note": "Pentavalent for the first three doses (6, 10 and 14 weeks), DPT at 24 months. Card complete: nothing more is needed. From 6 years: Td.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ANTI-TETANUS IMMUNOGLOBULIN (HUMAN)",
+    "formulation": "Anti-tetanus immunoglobulin (Human) 500 IU injection vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "500 IU IM once, in another limb than the vaccine", "calc": null},
+    "note": "Under 3 tetanus doses ever, or not known. The NEMF gives 500 IU after a burn.",
+    "link": "#/drug/tetanus_ig",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "House current, well, normal ECG and skin: home. Burn at the lip from a cord: mouth surgeon; it can bleed after 5 to 10 days: pinch the lip and come. High tension: refer, fluid by the urine.",
+  "weights": {"injury": 0.3}
+ },
+ "needlestick": {
+  "page": "occupational-blood-exposure",
+  "sources": ["guide", "murtagh-ch122", "neml2025"],
+  "ask": [
+   "A needle found on the ground, or a used one at a clinic? How deep?",
+   "Whose blood, and is it known?",
+   "Three pentavalent doses on the card? Then hepatitis B is covered."
+  ],
+  "act": {
+   "text": "Needlestick or blood splash: wash, no squeezing. Test the source today; the HIV medicine works only within 72 hours, best within hours (see Treatment)",
+   "words": [
+    "needle stick",
+    "needlestick",
+    "needle stick injury",
+    "needlestick injury",
+    "needle prick injury",
+    "nsi",
+    "pricked by needle",
+    "pricked with needle",
+    "used needle",
+    "sharps injury",
+    "blood splash",
+    "splash of blood",
+    "blood exposure",
+    "occupational exposure",
+    "exposure to blood",
+    "body fluid exposure",
+    "needle stick",
+    "needlestick",
+    "needle stick injury",
+    "needlestick injury",
+    "needle prick",
+    "needle prick injury",
+    "nsi",
+    "pricked by needle",
+    "pricked with needle",
+    "used needle",
+    "sharps injury",
+    "blood splash",
+    "splash of blood",
+    "blood exposure",
+    "occupational exposure",
+    "exposure to blood",
+    "body fluid exposure"
+   ],
+   "only": {
+    "complaints": ["injury"]
+   },
+   "unless": ["months ago", "last month", "weeks ago"]
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ABACAVIR + LAMIVUDINE + DOLUTEGRAVIR (paediatric)",
+    "formulation": "Abacavir 60mg + Lamivudine 30mg + Dolutegravir 5mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "By weight, once a day for 28 days, the first dose now, within 72 hours",
+     "calc": {
+      "bands": [
+       {"from": 6, "to": 10, "text": "3 tablets"},
+       {"from": 10, "to": 14, "text": "4 tablets"},
+       {"from": 14, "to": 20, "text": "5 tablets"},
+       {"from": 20, "to": 25, "text": "6 tablets"},
+       {"from": 25, "text": "ask the regional hospital"}
+      ]
+     }
+    },
+    "note": "Only when blood was passed and HIV is known or likely. Ring the regional hospital first. Disperse in water. From 25 kg: ask for the adult tablet.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "HEPATITIS B VACCINE",
+    "formulation": "Hepatitis B vaccine injection with vaccine vial monitor (10mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "0.5 mL IM now, after 1 month and after 6 months", "calc": null},
+    "note": "Only if the three pentavalent doses are not on the card.",
+    "link": "#/drug/hepb_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DPT VACCINE",
+    "formulation": "Diphtheria pertussis tetanus (DPT) vaccine suspension for injection (0.5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 6 years, a dose on the card missed or due: give it now, 0.5 mL IM into the thigh",
+     "calc": null
+    },
+    "note": "Pentavalent for the first three doses (6, 10 and 14 weeks), DPT at 24 months. Card complete: nothing more is needed. From 6 years: Td.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Wash with soap and water, no squeezing. Report it today.",
+  "weights": {"injury": 0.2}
+ },
+ "frostbite": {
+  "page": "hypothermia-frostbite",
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "IBUPROFEN",
+    "formulation": "Ibuprofen 400mg tablet",
+    "classes": ["nsaid"],
+    "role": "alternative",
+    "dose": {
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
+     "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
+    },
+    "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
+    "link": "#/drug/ibuprofen",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
+    "renal": [],
+    "sources": ["imnci2025", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DPT VACCINE",
+    "formulation": "Diphtheria pertussis tetanus (DPT) vaccine suspension for injection (0.5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Under 6 years, a dose on the card missed or due: give it now, 0.5 mL IM into the thigh",
+     "calc": null
+    },
+    "note": "Pentavalent for the first three doses (6, 10 and 14 weeks), DPT at 24 months. Card complete: nothing more is needed. From 6 years: Td.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Warm water, 37 to 39 °C, for 15 to 30 minutes, with pain relief. No rubbing, no fire. Dry, loose dressings between the toes, raised, refer.",
+  "weights": {"injury": 0.1}
  }
 });

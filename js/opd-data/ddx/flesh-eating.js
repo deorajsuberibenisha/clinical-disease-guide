@@ -116,7 +116,14 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "The knife saves them: a surgeon today, within hours. Until then IV fluids, oxygen, the first antibiotics, the edge marked with a pen, and the time written down.",
   "sources": ["guide", "stg2024"],
   "short": "Necrotising fasciitis",
-  "weights": {"rash-itch": 0.2, "fever": 0.6, "vaginal-discharge": 0.1, "snake-bite": 0.2, "animal-bite": 0.2},
+  "weights": {
+   "rash-itch": 0.2,
+   "fever": 0.6,
+   "vaginal-discharge": 0.1,
+   "snake-bite": 0.2,
+   "animal-bite": 0.2,
+   "injury": 0.1
+  },
   "signs": [
    "necrotising",
    "necrotizing",
@@ -212,9 +219,33 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["rash-itch", "vaginal-discharge"]
    },
-   "sameAs": "cellulitis"
+   "sameAs": "cellulitis",
+   "more": [
+    {
+     "text": "Pain far beyond the wound, black or crackling skin, foul fluid: necrotising fasciitis or gas gangrene. Surgeon now, antibiotic at once (see Treatment)",
+     "only": {
+      "complaints": ["injury"]
+     },
+     "words": [
+      "crackling",
+      "crackling skin",
+      "gas in wound",
+      "black skin",
+      "skin black",
+      "blackish skin",
+      "skin turning black",
+      "purple skin",
+      "dusky skin",
+      "foul smelling discharge",
+      "necrotising fasciitis",
+      "necrotizing fasciitis",
+      "gas gangrene"
+     ]
+    }
+   ]
   },
   "finds": [
+   ["wound-black", 3],
    ["flesh-pain", 3],
    ["crepitus-skin", 3],
    ["numb-skin", 3],

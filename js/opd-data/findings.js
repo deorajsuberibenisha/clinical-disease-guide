@@ -2758,6 +2758,140 @@ OPD_DATA.add("findings", {
   "off": ["small clean wound not over a joint"]
  },
  "vesicle-bite": {"line": "bite-wound", "text": "blisters at the bite"},
+ "wound-clean": {"line": "wound", "text": "clean incised wound", "plain": "clean cut with straight edges"},
+ "wound-dirty": {
+  "line": "wound",
+  "text": "contaminated or devitalised tissue",
+  "plain": "dirt or dead tissue in it",
+  "off": ["clean edges"]
+ },
+ "wound-hole": {"line": "wound", "text": "puncture wound", "plain": "small deep hole"},
+ "wound-object": {
+  "line": "wound",
+  "text": "retained foreign body",
+  "plain": "foreign body seen or felt",
+  "off": ["no exposed tendon or bone or foreign body"]
+ },
+ "wound-graze": {
+  "line": "wound",
+  "text": "abrasion with embedded grit",
+  "plain": "skin scraped off with grit in it",
+  "off": ["clean edges"]
+ },
+ "wound-bleeds": {
+  "line": "wound",
+  "text": "active or arterial bleeding",
+  "plain": "still bleeding or spurting",
+  "off": ["haemostasis secured"]
+ },
+ "wound-tendon": {
+  "line": "wound",
+  "text": "weak or incomplete movement against resistance distal to the wound",
+  "plain": "a joint does not move fully against a push",
+  "off": ["full power distal to the wound"]
+ },
+ "wound-numb": {
+  "line": "wound",
+  "text": "sensory loss distal to the wound",
+  "plain": "numb beyond it",
+  "off": ["distal sensation and pulses normal"]
+ },
+ "wound-bone": {
+  "line": "wound",
+  "text": "bone exposed",
+  "plain": "bone seen in it",
+  "off": ["no exposed tendon or bone or foreign body"]
+ },
+ "wound-pus": {
+  "line": "wound",
+  "text": "purulent or foul-smelling discharge",
+  "plain": "pus or a bad smell",
+  "off": ["no purulent discharge or spreading erythema"]
+ },
+ "wound-red": {
+  "line": "wound",
+  "text": "spreading erythema",
+  "plain": "redness that spreads from it",
+  "off": ["no purulent discharge or spreading erythema"]
+ },
+ "wound-black": {
+  "line": "wound",
+  "text": "skin necrosis or crepitus",
+  "plain": "black or crackling skin",
+  "off": ["no purulent discharge or spreading erythema"]
+ },
+ "wound-healing": {"line": "wound", "text": "wound edges apposed and dry", "plain": "edges joined and dry"},
+ "nail-blood": {"line": "wound", "text": "subungual haematoma", "plain": "blood under the nail"},
+ "nail-torn": {
+  "line": "wound",
+  "text": "nail avulsion or crushed fingertip",
+  "plain": "nail torn off or fingertip crushed",
+  "off": ["clean edges"]
+ },
+ "finger-droop": {
+  "line": "wound",
+  "text": "mallet deformity",
+  "plain": "tip of the finger droops",
+  "off": ["full power distal to the wound"]
+ },
+ "part-lost": {
+  "line": "wound",
+  "text": "partial amputation of a digit",
+  "plain": "part of a finger or toe missing",
+  "off": ["clean edges"]
+ },
+ "bruise-big": {
+  "line": "wound",
+  "text": "contusion or haematoma with intact skin",
+  "plain": "bruise or haematoma without a wound"
+ },
+ "marks-hand": {
+  "line": "wound",
+  "text": "fingertip bruises or bruises of different ages",
+  "plain": "finger marks or bruises of different ages"
+ },
+ "marks-neck": {"line": "wound", "text": "ligature or finger marks on the neck", "plain": "marks round the neck"},
+ "burn-shallow": {
+  "line": "burn",
+  "text": "superficial partial-thickness burn (blisters with a moist pink painful base)",
+  "plain": "blisters that are pink and wet and painful"
+ },
+ "burn-deep": {
+  "line": "burn",
+  "text": "full-thickness burn (white or brown and dry and insensate)",
+  "plain": "white or brown and dry and numb",
+  "off": ["moist pink and painful (partial thickness)"]
+ },
+ "burn-place": {
+  "line": "burn",
+  "text": "burn of the face or hands or feet or genitals or a major joint",
+  "plain": "on the face or hands or feet or genitals or a joint",
+  "off": ["face and hands and feet and genitals and major joints spared"]
+ },
+ "burn-round": {
+  "line": "burn",
+  "text": "circumferential burn",
+  "plain": "all round a limb or the chest",
+  "off": ["not circumferential"]
+ },
+ "burn-15": {
+  "line": "burn",
+  "text": "burn over 15% TBSA",
+  "plain": "over 15% of the body",
+  "off": ["TBSA estimated without simple erythema"]
+ },
+ "burn-soot": {
+  "line": "burn",
+  "text": "soot in the airway or hoarseness",
+  "plain": "soot in the nose or mouth or a hoarse voice"
+ },
+ "burn-chemical": {"line": "burn", "text": "residual chemical on the skin", "plain": "powder or fluid still on the skin"},
+ "burn-entry": {"line": "burn", "text": "electrical entry and exit wounds", "plain": "entry and exit marks"},
+ "burn-frost": {
+  "line": "burn",
+  "text": "frostbite (white and hard and insensate)",
+  "plain": "white and hard and numb after cold"
+ },
  "virchow": {
   "line": "nodes",
   "text": "hard left supraclavicular node",

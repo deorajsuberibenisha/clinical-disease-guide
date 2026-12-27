@@ -1,0 +1,173 @@
+OPD_DATA.add("ddx", {
+ "physical-assault": {
+  "name": "Physical assault",
+  "page": "assault-medicolegal",
+  "ask": [
+   "Alone, gently: \"Who did this? Are you safe to go home?\"",
+   "Hands round the neck, even once? High risk of death.",
+   "Weapon, threats, violence that grows, children at home?",
+   "Pregnant? Forced sex? Thoughts of ending their life?",
+   "What do they want: treatment, a certificate, the police?"
+  ],
+  "exam": ["general", "skin", "head-scalp", "neck", "abdomen", "wound"],
+  "tests": [
+   {"test": "pregnancy-test", "supports": "Every woman of childbearing age", "against": ""},
+   {"test": "xray-limb", "supports": "Bone tender", "against": ""}
+  ],
+  "treatment": [
+   {
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 500mg tablet",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
+    },
+    "note": "",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "0.5 mL IM once", "calc": null},
+    "note": "If the last one was over 5 years ago, or it is not known. Under 3 doses ever: finish the course.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Treat the injuries. Listen, believe, plan for safety. Write their words, draw each injury with its size. Help: RENEW, NCWC, the police unit for women and children, the One-Stop Crisis Centre. Not home to danger.",
+  "sources": ["guide", "stg2024"],
+  "short": "Physical assault",
+  "weights": {"injury": 0.5},
+  "signs": [
+   "beaten by husband",
+   "beaten by partner",
+   "beaten by boyfriend",
+   "beaten by wife",
+   "beaten by father",
+   "beaten by son",
+   "beaten by in laws",
+   "hit by husband",
+   "hit by partner",
+   "hit by wife",
+   "assaulted by husband",
+   "assault by husband",
+   "assaulted by partner",
+   "assault by partner",
+   "kicked by husband",
+   "slapped by husband",
+   "domestic violence",
+   "intimate partner violence",
+   "ipv",
+   "gbv",
+   "hands round neck",
+   "hands around neck",
+   "hand round neck",
+   "hands on neck",
+   "held by the neck",
+   "held by neck",
+   "alleged assault",
+   "physical assault"
+  ],
+  "look": [
+   {"sys": "skin", "text": "Bruises of different ages; neck, arms, behind the ears"}
+  ],
+  "first": [],
+  "avoid": null,
+  "act": {
+   "text": "Hands or a cord round the neck: voice, swallowing, breathing, neck and eyes; watch in hospital. High risk of death from that person: not back to the same house, safety plan now",
+   "words": [
+    "hands round neck",
+    "hands around neck",
+    "hand round neck",
+    "hands on neck",
+    "held by the neck",
+    "held by neck",
+    "neck squeezed",
+    "strangled",
+    "strangulation",
+    "attempted strangulation",
+    "choked by",
+    "throttled",
+    "hands round the neck",
+    "hands around neck",
+    "held by the neck",
+    "squeezed neck",
+    "ligature mark",
+    "hanging attempt",
+    "attempted hanging"
+   ],
+   "all": [
+    [
+     "assault",
+     "assaulted",
+     "alleged assault",
+     "alleged physical assault",
+     "physical assault",
+     "h o assault",
+     "beaten",
+     "beaten up",
+     "beating",
+     "was beaten",
+     "punched",
+     "slapped",
+     "fight",
+     "fist fight",
+     "fighting",
+     "fought",
+     "attacked by a person",
+     "attacked by man",
+     "hit by another person",
+     "hit by friend",
+     "medico legal",
+     "medicolegal",
+     "mlc",
+     "police case",
+     "injury report",
+     "beaten by husband",
+     "beaten by partner",
+     "beaten by boyfriend",
+     "beaten by wife",
+     "beaten by father",
+     "beaten by son",
+     "beaten by in laws",
+     "hit by husband",
+     "hit by partner",
+     "hit by wife",
+     "assaulted by husband",
+     "assault by husband",
+     "assaulted by partner",
+     "assault by partner",
+     "kicked by husband",
+     "slapped by husband",
+     "domestic violence",
+     "intimate partner violence",
+     "ipv",
+     "gbv",
+     "gender based violence",
+     "violence at home",
+     "husband drunk",
+     "husband",
+     "partner"
+    ],
+    ["choked", "choking", "strangling", "throttled"]
+   ],
+   "only": {
+    "complaints": ["injury"]
+   }
+  },
+  "finds": [
+   ["marks-hand", 3],
+   ["marks-neck", 3],
+   ["bruise-big", 1]
+  ]
+ }
+});

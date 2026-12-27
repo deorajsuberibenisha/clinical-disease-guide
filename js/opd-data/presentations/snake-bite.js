@@ -1262,7 +1262,8 @@ OPD_DATA.add("presentations", {
    "breathlessness",
    "headache",
    "urine-symptoms",
-   "heavy-irregular-periods"
+   "heavy-irregular-periods",
+   "injury"
   ],
   "ages": ["adult"],
   "redFlags": [],

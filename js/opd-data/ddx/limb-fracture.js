@@ -130,7 +130,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Splint it as it lies, check the pulse and feeling before and after, raise it, take off rings, X-ray. Cover a wound with a wet clean dressing. A cold limb: straighten it gently and refer at once.",
   "sources": ["stg2024", "guide"],
   "short": "Fracture or dislocation",
-  "weights": {"joint-pain": 0.8, "fever": -2},
+  "weights": {"joint-pain": 0.8, "fever": -2, "injury": 1.9},
   "signs": ["fractured", "open fracture", "compound fracture", "dislocated"],
   "look": [
    {"sys": "msk", "text": "Bent, short, tender bone; pulse, feeling and power beyond it"},
@@ -188,9 +188,51 @@ OPD_DATA.add("ddx", {
    ],
    "only": {
     "complaints": ["joint-pain"]
-   }
+   },
+   "more": [
+    {
+     "text": "Open fracture, a bent limb, or a cold limb without a pulse: pain relief, straighten a cold limb gently, wet clean dressing, first antibiotic dose for an open fracture (see Treatment), splint, refer now",
+     "only": {
+      "complaints": ["injury"]
+     },
+     "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"],
+     "words": [
+      "open fracture",
+      "compound fracture",
+      "bone seen",
+      "bone exposed",
+      "bone visible",
+      "bone coming out",
+      "dislocated",
+      "dislocation",
+      "deformity",
+      "deformed",
+      "shortened",
+      "externally rotated",
+      "no pulse",
+      "absent pulse",
+      "pulse absent",
+      "pulse not felt",
+      "pulseless",
+      "pulses not felt",
+      "cold hand",
+      "cold foot",
+      "cold limb",
+      "hand cold",
+      "foot cold",
+      "limb cold",
+      "pale hand",
+      "pale foot",
+      "pale and cold",
+      "blue fingers",
+      "blue toes",
+      "pale and cold"
+     ]
+    }
+   ]
   },
   "finds": [
+   ["wound-bone", 3],
    ["deformity", 3],
    ["bone-tender", 3],
    ["no-pulse", 2],

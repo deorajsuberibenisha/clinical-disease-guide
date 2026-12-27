@@ -91,7 +91,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Clean with salt water, cover, and take or send a sample. Vein ulcer: raise the leg and bandage it firmly, once the foot pulses are felt. TB of the skin: the TB programme. A mole that grows, bleeds or has several colours: refer this week.",
   "sources": ["stg2024", "guide", "murtagh-ch114", "murtagh-ch116"],
   "short": "Chronic ulcer (TB, malignancy)",
-  "weights": {"rash-itch": 0.1},
+  "weights": {"rash-itch": 0.1, "injury": 0.2},
   "signs": [
    "skin tb",
    "tb of the skin",

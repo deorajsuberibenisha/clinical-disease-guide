@@ -254,5 +254,17 @@ OPD_DATA.add("sources", {
  "smpc-aciclovir-eye": {
   "cite": "Aciclovir Agepha 30 mg/g eye ointment. Summary of product characteristics. Electronic Medicines Compendium, UK.",
   "url": "https://www.medicines.org.uk/emc/product/12988"
+ },
+ "msf-burns": {
+  "cite": "Médecins Sans Frontières. Clinical guidelines: diagnosis and treatment manual. Burns. Updated August 2022.",
+  "url": "https://medicalguidelines.msf.org/en/viewport/CG/english/burns-18482397.html"
+ },
+ "msf-wound": {
+  "cite": "Médecins Sans Frontières. Clinical guidelines: diagnosis and treatment manual. Treatment of a simple wound.",
+  "url": "https://medicalguidelines.msf.org/en/viewport/CG/english/treatment-of-a-simple-wound-18482379.html"
+ },
+ "aware-summary": {
+  "cite": "Moja L, et al. The WHO AWaRe (Access, Watch, Reserve) antibiotic book and prevention of antimicrobial resistance. Bulletin of the World Health Organization 2023.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10042089/"
  }
 });

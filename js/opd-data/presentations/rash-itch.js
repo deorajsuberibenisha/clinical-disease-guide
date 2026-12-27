@@ -1979,8 +1979,6 @@ OPD_DATA.add("presentations", {
    "abscess",
    "abscesses",
    "abcess",
-   "infected wound",
-   "wound infection",
    "pus on leg",
    "pus on legs",
    "pus on foot",

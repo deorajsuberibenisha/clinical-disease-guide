@@ -47,7 +47,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide"],
   "short": "Carbon monoxide poisoning",
-  "weights": {"headache": 2, "breathlessness": 0.1, "dizziness": 1.1},
+  "weights": {"headache": 2, "breathlessness": 0.1, "dizziness": 1.1, "injury": 0.1},
   "signs": [],
   "look": [
    {"sys": "cns", "text": "Drowsy or confused"},
@@ -74,7 +74,28 @@ OPD_DATA.add("ddx", {
      "confused",
      "vomiting"
     ]
-   ]
+   ],
+   "more": [
+    {
+     "text": "Headache, vomiting or drowsiness after smoke or a closed room: carbon monoxide. 100% oxygen now, whatever the SpO₂; ask who else was inside",
+     "only": {
+      "complaints": ["injury"]
+     },
+     "all": [
+      [
+       "closed room",
+       "smoke",
+       "smoke inhalation",
+       "inhaled smoke",
+       "house fire",
+       "trapped in fire",
+       "trapped in a fire"
+      ],
+      ["headache", "vomiting", "vomited", "drowsy", "confused", "dizzy"]
+     ]
+    }
+   ],
+   "notIn": ["injury"]
   },
   "finds": [
    ["confused", 2],

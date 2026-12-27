@@ -68,7 +68,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Rest it for 2 days, ice 15 minutes at a time, a firm bandage, keep it raised. Then move and load it early, with balance exercises. See it again after a week.",
   "sources": ["stg2024", "guide", "murtagh-ch55", "murtagh-ch56"],
   "short": "Ligament sprain or tear",
-  "weights": {"joint-pain": 1.4, "fever": -2},
+  "weights": {"joint-pain": 1.4, "fever": -2, "injury": 1.3},
   "signs": [],
   "look": [
    {"sys": "msk", "text": "Where exactly it is sore: ligament or bone; is it loose?"}

@@ -288,6 +288,10 @@
   const TIDY = [
     // "Hb: 5", "SpO₂ is 82%", "BP = 80/50": the figure stays with its name
     [/₂/g, "2"], [/\b(hb|haemoglobin|hemoglobin|spo2|sats?|saturation|bp|rr|pr|hr|pulse|temp|rbs|grbs)\s*(?:[:=]|\b(?:is|of|at|only)\b)\s*(?=\d)/gi, "$1 "],
+    // the area of a burn: "TBSA 18%", "16% burn", "scald of both legs, 16%" are all "n tbsa"; a SpO₂ or an HbA1c beside a burn is not
+    [/\b(?:tbsa|bsa)[\s:=~]*(?:(?:is|of|about|around)\s+)?(\d{1,2})\s*(?:%|percent\b|per cent\b)/gi, "$1 tbsa "],
+    [/\b(\d{1,2})\s*(?:%|percent\b|per cent\b)\s*(?=(?:of\s+)?(?:(?:the|his|her)\s+)?(?:total\s+)?(?:body|tbsa|bsa|burns?|scalds?|full thickness|partial thickness|superficial|deep)\b)/gi, "$1 tbsa "],
+    [/\b((?:burn(?:s|t|ed)?|scald(?:s|ed)?)\b(?:(?!\b(?:spo2|sats?|saturation|room air|oxygen|o2|hba1c|ef|pcv|hct)\b)[^%]){0,80}?)\b(\d{1,2})\s*(?:%|percent\b|per cent\b)/gi, "$1$2 tbsa "],
     [/\?\s*(?=(?:snake|cobra|krait|viper|pit viper)\b)/gi, " "],                                             // "bite ?snake" is one thing
     [/\b(?:k\/c\/o|c\/o|h\/o|s\/o|p\/w)\b/gi, " "], [/\bw\/o(?:ut)?\b/gi, " without "], [/\bw\/(?=\s|\p{L})/giu, " with "],
     [/\(\s*[-–]\s*\)|[-–]\s*ve\b/gi, " absent "], [/\(\s*\+\s*\)|\+\s*ve\b/gi, " positive "],
@@ -361,7 +365,7 @@
     ...["difficulty breathing", "difficulty in breathing", "breathing difficulty", "unable to breathe", "cannot breathe", "trouble breathing"].flatMap(a => [`${a} through nose`, `${a} through the nose`, `${a} from nose`]),
     ...["cold"].flatMap(c => [...["hand", "hands", "foot", "feet", "finger", "fingers", "toe", "toes", "leg", "legs", "arm", "arms", "limb", "limbs", "extremity", "extremities", "periphery", "peripheries", "skin", "body", "sweat", "sweats", "sweating", "clammy", "and clammy", "and sweaty", "and pale", "and blue", "and numb", "to touch", "on touch", "to the touch", "intolerance", "sensation", "sensitivity", "exposure", "weather", "season", "climate", "place", "places", "wind", "air", "water", "bath", "drink", "drinks", "food", "foods", "milk", "ice", "compress", "sponging", "store", "chain", "nodule", "nodules", "abscess", "abscesses", "sore", "sores", "urticaria", "induced", "morning", "mornings", "night", "nights", "winter", "winters", "stone", "floor", "shivers", "war"].map(x => `${c} ${x}`),
       ...["feels", "feel", "feeling", "felt", "is", "very", "ice", "goes", "turns", "went", "turned", "becomes", "became", "gets", "in the", "in", "to the", "to", "on exposure to", "exposure to", "exposed to", "by", "from the", "hot and", "hot or", "hot", "body", "hands", "feet", "legs", "extremities", "peripheries", "skin", "hands are", "feet are", "limb", "leg", "foot", "hand"].map(x => `${x} ${c}`)]),     // cold, and not a cold
-    "fit for", "fit to", "fit and well", "medically fit", "physically fit", "not fit", "keep fit", "keeps fit", "rheumatic fever", "hay fever", "yellow fever", "cut injury", "burn injury", "rectal prolapse", "rectum prolapse", "prolapse rectum", "prolapse of rectum", "prolapse of the rectum", "prolapsed rectum", "prolapsed piles", "prolapse piles", "mitral valve prolapse", "collapsed lung", "collapse of lung", "lung collapse", "electrolyte imbalance", "hormonal imbalance",
+    "fit for", "fit to", "fit and well", "medically fit", "physically fit", "not fit", "keep fit", "keeps fit", "rheumatic fever", "hay fever", "yellow fever", "burn scar", "old burn", "old burns", "old burn scar", "hair fall", "hair falling", "falling hair", "falling of hair", "rain fall", "rectal prolapse", "rectum prolapse", "prolapse rectum", "prolapse of rectum", "prolapse of the rectum", "prolapsed rectum", "prolapsed piles", "prolapse piles", "mitral valve prolapse", "collapsed lung", "collapse of lung", "lung collapse", "electrolyte imbalance", "hormonal imbalance",
     ...["throat", "eye", "eyes", "nose", "ear", "ears"].flatMap(a => [`itchy ${a}`, `itching ${a}`, `itch in the ${a}`, `itching in ${a}`, `itching in the ${a}`, `itching of ${a}`, `itching of the ${a}`, `${a} itching`, `${a} itchy`, `${a} itch`]),     // not of the skin
     "for long periods", "for longer periods", "for prolonged periods", "long periods of", "prolonged periods of", "for short periods",
     "no period pain", "no period pains", "no period problem", "no period problems", "no menstrual problem", "no menstrual problems", "no menstrual complaint", "no menstrual complaints",
@@ -905,6 +909,7 @@
     "animal-bite": ["dog bite", "cat bite", "monkey bite", "animal bite", "animal scratch"],
     "heavy-irregular-periods": ["heavy periods", "irregular periods", "missed period", "no periods", "bleeding PV", "spotting between periods", "prolonged periods"],
     nose: ["common cold", "runny nose", "blocked nose", "sneezing", "epistaxis", "nose bleed", "foreign body in nose", "injury to nose", "sinusitis"],
+    injury: ["cut injury", "burn injury", "fall", "road traffic accident", "nail prick", "head injury", "crush injury", "assault", "electric shock", "infected wound", "wound dressing", "suture removal", "laceration", "abrasion", "fracture"],
     eye: ["red eye", "eye pain", "watering of eyes", "itchy eyes", "eye discharge", "foreign body in eye", "eye injury", "swollen eyelid", "blurred vision", "loss of vision", "stye"]
   };
   // short forms, written out

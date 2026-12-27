@@ -1865,9 +1865,7 @@ OPD_DATA.add("infantPresentations", {
    "swelling on head",
    "scalp swelling",
    "high pitched cry",
-   "shrill cry",
-   "fell on head",
-   "head injury"
+   "shrill cry"
   ],
   "extraExam": ["general", "growth", "fontanelle", "head-scalp", "cns", "motor", "neck-stiff", "eyes", "skin", "resp-look"]
  },
@@ -17850,6 +17848,542 @@ OPD_DATA.add("infantPresentations", {
    ],
    "fever": [
     {"id": "newborn-sepsis", "weight": 1.0}
+   ]
+  }
+ },
+ "injury": {
+  "title": "Injury, wound or burn in a baby",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Any bruise, burn, swelling or limb not moved: a baby this young does not hurt itself",
+      "keywords": [
+       "bruise",
+       "bruises",
+       "swollen arm",
+       "swollen leg",
+       "not moving arm",
+       "not moving leg",
+       "dropped",
+       "fell",
+       "shaken",
+       "does not fit",
+       "story does not fit",
+       "story changes",
+       "changing story",
+       "different stories",
+       "bruises of different ages",
+       "old bruises",
+       "many bruises",
+       "bruise on ear",
+       "bruises on ear",
+       "bruise on cheek",
+       "bruise on back",
+       "bruise on buttocks",
+       "belt marks",
+       "marks of stick",
+       "stick marks",
+       "hand mark",
+       "slap mark",
+       "cigarette burn",
+       "cigarette burns",
+       "burn on buttocks",
+       "burns on buttocks",
+       "both feet burnt",
+       "both hands burnt",
+       "glove",
+       "stocking",
+       "clear edges",
+       "came late",
+       "brought late",
+       "not brought",
+       "alone at home",
+       "beaten",
+       "beaten by",
+       "hit by father",
+       "hit by mother",
+       "hit by parent",
+       "hit by teacher",
+       "slapped",
+       "shaken",
+       "cannot walk yet",
+       "not yet walking",
+       "not crawling"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "does not fit",
+       "story does not fit",
+       "story changes",
+       "changing story",
+       "different stories",
+       "bruises of different ages",
+       "old bruises",
+       "many bruises",
+       "bruise on ear",
+       "bruises on ear",
+       "bruise on cheek",
+       "bruise on back",
+       "bruise on buttocks",
+       "belt marks",
+       "marks of stick",
+       "stick marks",
+       "hand mark",
+       "slap mark",
+       "cigarette burn",
+       "cigarette burns",
+       "burn on buttocks",
+       "burns on buttocks",
+       "both feet burnt",
+       "both hands burnt",
+       "glove",
+       "stocking",
+       "clear edges",
+       "came late",
+       "brought late",
+       "not brought",
+       "alone at home",
+       "beaten",
+       "beaten by",
+       "hit by father",
+       "hit by mother",
+       "hit by parent",
+       "hit by teacher",
+       "slapped",
+       "shaken",
+       "cannot walk yet",
+       "not yet walking",
+       "not crawling",
+       "bruise",
+       "bruises",
+       "shaken"
+      ],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "head-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fell from a bed or arms, or a swelling on the head",
+      "keywords": ["fell", "dropped", "fall", "head injury", "swelling on head", "swelling of head"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "head injury",
+       "minor head injury",
+       "head trauma",
+       "injury to head",
+       "injury to the head",
+       "injury head",
+       "injury on head",
+       "injury on the head",
+       "injury over head",
+       "trauma to head",
+       "trauma to the head",
+       "scalp injury",
+       "scalp haematoma",
+       "scalp hematoma",
+       "scalp swelling after injury",
+       "wound on the head",
+       "wound on head",
+       "hit head",
+       "hits head",
+       "hit my head",
+       "head hit",
+       "hurt his head",
+       "hurt her head",
+       "hurt the head",
+       "hit on the head",
+       "hit on head",
+       "hit the head",
+       "hit his head",
+       "hit her head",
+       "hitting the head",
+       "hitting head",
+       "hit in the head",
+       "blow to the head",
+       "blow to head",
+       "knock on the head",
+       "knocked his head",
+       "knocked her head",
+       "struck on the head",
+       "struck his head",
+       "struck her head",
+       "bumped his head",
+       "bumped her head",
+       "bump on head",
+       "bump on the head",
+       "fell on the head",
+       "fell on head",
+       "fell on his head",
+       "fell on her head",
+       "banged his head",
+       "banged her head",
+       "concussion",
+       "fell from bed",
+       "dropped"
+      ],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "small-burn",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Hot water, a hot bottle, a bukhari",
+      "keywords": ["hot water", "hot bottle", "bukhari", "heater", "bath"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["burn", "burns", "a burn", "burnt", "burned", "burn injury", "burn wound", "burn wounds"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "limb-fracture",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A limb not moved, since the birth or after it",
+      "keywords": ["not moving arm", "not moving leg", "swollen arm", "swollen leg", "breech", "difficult birth"]
+     }
+    ]
+   },
+   {
+    "id": "laceration",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A cut, from the birth or later",
+      "keywords": ["cut", "bleeding", "caesarean"]
+     }
+    ]
+   },
+   {
+    "id": "newborn-bleeding",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Bruises or bleeding without an injury; no vitamin K",
+      "keywords": ["no vitamin k", "born at home", "bleeding from cord", "bruises", "bleeding"]
+     }
+    ]
+   },
+   {
+    "id": "newborn-local-infection",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pus or a red skin",
+      "keywords": ["pus", "red", "infected"]
+     }
+    ]
+   },
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, hot or cold",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ],
+      "add": 1.6
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {
+    "id": "harm",
+    "ddx": "injury-abuse",
+    "text": "Abuse: any bruise, burn or fracture in a baby who cannot move about"
+   },
+   {"id": "head", "ddx": "head-injury", "text": "Head injury: sleepy, vomiting, full fontanelle, seizure"},
+   {
+    "id": "burn",
+    "ddx": "small-burn",
+    "sites": ["burn"],
+    "atSite": true,
+    "text": "Any burn: refer now"
+   },
+   {
+    "id": "bleed",
+    "ddx": "newborn-bleeding",
+    "text": "Bleeding of the newborn: bruises without an injury, no vitamin K"
+   }
+  ],
+  "course": [
+   {"from": 0, "text": "every injury at this age goes to a hospital the same day"}
+  ],
+  "do": [
+   {
+    "text": "Airway, breathing, warmth, sugar. Undress the baby in a warm room: skin, mouth, ears, fontanelle, every limb",
+    "lead": true
+   },
+   {
+    "text": "Ask who saw it and when, without blame. What can the baby do at this age? Not roll, not crawl",
+    "lead": true
+   },
+   {
+    "text": "Any bruise, burn or fracture that the birth does not explain: admit, keep safe. Tell the senior doctor and the police or a child welfare officer today (law of 2011, s.60); helpline 1098",
+    "lead": true
+   },
+   {
+    "text": "Cool the burn, not the baby: keep the rest warm and dry",
+    "sites": ["burn"],
+    "named": true
+   },
+   {"text": "Mother's Td doses, and vitamin K at birth?"},
+   {"text": "How is the mother? Tired, sad, or hurt herself?"}
+  ],
+  "avoid": "Ibuprofen; lignocaine or a repair outside a hospital; silver sulfadiazine; sending the baby home because it looks well",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "A baby under 2 months does not roll, crawl or reach: an injury has another person in the story. Mostly an accident; the marks and the story must fit.",
+     "One small bruise or a torn lip can come before a grave injury.",
+     "From the birth: swelling of the scalp, a broken clavicle, a weak arm, small cuts. They were there on the first day.",
+     "Many bruises without an injury: vitamin K, platelets, infection."
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: a blue-grey birthmark over the back or buttocks (not a bruise: flat, same colour for weeks), a swelling of the scalp from the birth, a hair wound round a toe or the penis, brittle bones, congenital syphilis (a limb not moved), an infected bone or joint (a limb not moved, with fever), and scalded skin syndrome (looks like a burn, with fever).",
+  "extraExam": ["general", "skin", "fontanelle", "head-scalp", "limb", "wound", "burn"],
+  "siteDdx": {
+   "cut": [
+    {"id": "laceration", "weight": 3.0},
+    {"id": "injury-abuse", "weight": 2.0},
+    {"id": "newborn-bleeding", "weight": 0.8}
+   ],
+   "nail": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "crush": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "burn": [
+    {"id": "small-burn", "weight": 4.0},
+    {"id": "injury-abuse", "weight": 2.4},
+    {"id": "newborn-sepsis", "weight": 0.4}
+   ],
+   "shock": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "fall": [
+    {"id": "head-injury", "weight": 3.0},
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.8}
+   ],
+   "blow": [
+    {"id": "injury-abuse", "weight": 3.4},
+    {"id": "newborn-bleeding", "weight": 1.6},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "limb-fracture", "weight": 0.8}
+   ],
+   "assault": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "infected": [
+    {"id": "newborn-local-infection", "weight": 3.0},
+    {"id": "newborn-sepsis", "weight": 1.4},
+    {"id": "injury-abuse", "weight": 0.6}
+   ],
+   "dressing": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "graze": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "head": [
+    {"id": "head-injury", "weight": 3.6},
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "newborn-bleeding", "weight": 1.0}
+   ],
+   "belly": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "chest": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "spine": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "stab": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "broken": [
+    {"id": "limb-fracture", "weight": 3.0},
+    {"id": "injury-abuse", "weight": 2.6}
+   ],
+   "sprain": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "chemical": [
+    {"id": "small-burn", "weight": 3.0},
+    {"id": "injury-abuse", "weight": 2.4}
+   ],
+   "smoke": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "buried": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "needle": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "frost": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
+   ],
+   "any": [
+    {"id": "injury-abuse", "weight": 2.6},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "newborn-bleeding", "weight": 0.8},
+    {"id": "newborn-sepsis", "weight": 0.5}
    ]
   }
  }

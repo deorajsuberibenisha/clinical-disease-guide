@@ -873,5 +873,14 @@ OPD_DATA.add("tests", {
   "sources": ["stg2024", "hss2019"],
   "who": null,
   "short": "X-ray orbits"
+ },
+ "xray-limb": {
+  "name": "X-ray of the injured part, two views",
+  "levels": {"PHC": false, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.1 (X-ray services)",
+  "note": "Shows bone, metal, stone and most glass. Thorn, wood and plastic do not show.",
+  "sources": ["hss2019", "stg2024", "murtagh-ch122"],
+  "who": null,
+  "short": "X-ray"
  }
 });

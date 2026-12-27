@@ -74,7 +74,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Dark, quiet room, touch as little as you can, airway ready, and refer now to a hospital with an ICU.",
   "sources": ["stg2024", "guide", "neml2025"],
   "short": "Tetanus",
-  "weights": {"animal-bite": 0.5},
+  "weights": {"animal-bite": 0.5, "injury": 0.1},
   "signs": [
    "stiff jaw",
    "jaw stiff",

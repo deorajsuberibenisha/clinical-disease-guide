@@ -137,7 +137,7 @@ OPD_DATA.add("ddx", {
   "unsuitedVerdict": "The tablets do not suit: wash well, look again tomorrow, and ask the district hospital about the vein.",
   "sources": ["nice-ng184", "guide", "neml2025", "murtagh-ch122"],
   "short": "Human or clenched-fist bite",
-  "weights": {"animal-bite": 0.1},
+  "weights": {"animal-bite": 0.1, "injury": 0.2},
   "signs": [],
   "look": [
    {"sys": "skin", "text": "Blood drawn or not"},

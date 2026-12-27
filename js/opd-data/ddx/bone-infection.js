@@ -85,7 +85,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer urgently for drainage (STG 2024): pus does not go away with medicine alone. Then weeks of treatment.",
   "sources": ["stg2024", "guide"],
   "short": "Osteomyelitis or pyomyositis",
-  "weights": {"joint-pain": 0.4, "fever": 1.3},
+  "weights": {"joint-pain": 0.4, "fever": 1.3, "injury": 0.1},
   "signs": ["osteomyelitis", "pyomyositis"],
   "look": [
    {"sys": "msk", "text": "One bone very tender, or a hard, sore muscle; the joint moves"},

@@ -218,7 +218,8 @@ OPD_DATA.add("infantDdx", {
    "animal-bite": 0.6,
    "heavy-irregular-periods": 0.8,
    "nose": 1.2,
-   "eye": 0.6
+   "eye": 0.6,
+   "injury": 0.4
   }
  },
  "volvulus": {
@@ -1131,7 +1132,8 @@ OPD_DATA.add("infantDdx", {
    "animal-bite": 0.4,
    "heavy-irregular-periods": 0.4,
    "nose": 0.3,
-   "eye": 0.3
+   "eye": 0.3,
+   "injury": 2.4
   }
  },
  "meningitis-encephalitis": {
@@ -1322,7 +1324,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["imnci2025", "guide"]
    }
   ],
-  "weights": {"fever": 1.4, "back-pain": 0.8, "rash-itch": 1.6, "eye": 0.8}
+  "weights": {"fever": 1.4, "back-pain": 0.8, "rash-itch": 1.6, "eye": 0.8, "injury": 0.4}
  },
  "viral-uri-bronchitis": {
   "name": "Viral upper respiratory tract infection (nasal obstruction)",
@@ -2420,7 +2422,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "Clavicle: pin the sleeve to the vest for 2 weeks. Arm or thigh: splint, and the bone surgeon.",
-  "weights": {"joint-pain": 1.2}
+  "weights": {"joint-pain": 1.2, "injury": 1.0}
  },
  "birth-nerve": {
   "page": "neonatal-brachial-plexus-palsy",
@@ -3737,7 +3739,14 @@ OPD_DATA.add("infantDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"rash-itch": 0.6, "vaginal-discharge": 0.5, "heavy-irregular-periods": 0.8, "nose": 0.3, "eye": 0.2}
+  "weights": {
+   "rash-itch": 0.6,
+   "vaginal-discharge": 0.5,
+   "heavy-irregular-periods": 0.8,
+   "nose": 0.3,
+   "eye": 0.2,
+   "injury": 0.6
+  }
  },
  "scabies": {
   "ask": ["Others at home itch at night?", "Bumps on palms, soles, face, abdomen; cries, feeds badly?"],
@@ -13277,5 +13286,227 @@ OPD_DATA.add("infantDdx", {
   "noFirstLineVerdict": "Wipe with boiled, cooled water. See again in 2 days, or the same day with pus.",
   "weights": {"eye": 0.8},
   "page": "redeye-child"
+ },
+ "laceration": {
+  "sources": ["stg2024", "guide", "msf-wound", "murtagh-ch122", "neml2025"],
+  "ask": [
+   "Who saw it, and with what? A baby does not reach for a blade.",
+   "From the birth (a cut at the caesarean)?",
+   "The mother's Td doses?"
+  ],
+  "tests": [],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "10 mg/kg orally every 6 to 8 hours, for pain",
+     "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5, "perMl": 50}
+    },
+    "note": "Never for a fever alone at this age: a fever here is an infection until shown otherwise. The syrup holds 250 mg in 5 mL.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "ANTI-TETANUS IMMUNOGLOBULIN (HUMAN)",
+    "formulation": "Anti-tetanus immunoglobulin (Human) 500 IU injection vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "250 IU IM once, the same at every age, in another limb than the vaccine", "calc": null},
+    "note": "When the mother's Td is missing or not known: the baby has no protection of its own.",
+    "link": "#/drug/tetanus_ig",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Press, clean dressing, keep warm, and refer today: at this age a repair needs a hospital.",
+  "weights": {"injury": 2.4},
+  "page": "wounds"
+ },
+ "small-burn": {
+  "page": "burns-child",
+  "name": "Burn or scald",
+  "short": "Burn or scald",
+  "ask": [
+   "With what, at what hour, who was there?",
+   "Bath water, a hot bottle, a heater, a spark?",
+   "How large? The baby's own palm is 1%; the head is 19%.",
+   "Does the story fit the marks?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Every one", "against": ""}
+  ],
+  "exam": ["general", "burn", "skin", "fontanelle"],
+  "look": [
+   {"sys": "skin", "text": "Area, depth, edge; undress and look everywhere"}
+  ],
+  "act": {
+   "text": "Any burn in a baby under 2 months: cool the burn, keep the rest of the baby warm and dry, sugar, refer now. Ask how it happened",
+   "words": ["burn", "burns", "burnt", "burned", "scald", "scalded", "hot water"],
+   "only": {
+    "complaints": ["injury"]
+   }
+  },
+  "avoid": "Silver sulfadiazine under 2 months, ice",
+  "sources": ["guide", "stg2024", "msf-burns"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "SODIUM CHLORIDE",
+    "formulation": "Sodium chloride 0.9% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 mL/kg IV over 10 to 20 minutes, and look again",
+     "calc": {"mgPerKg": 10, "maxMg": 60, "per": "bolus", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "10 mg/kg orally every 6 to 8 hours, for pain",
+     "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5, "perMl": 50}
+    },
+    "note": "Never for a fever alone at this age: a fever here is an infection until shown otherwise. The syrup holds 250 mg in 5 mL.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "ANTI-TETANUS IMMUNOGLOBULIN (HUMAN)",
+    "formulation": "Anti-tetanus immunoglobulin (Human) 500 IU injection vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "500 IU IM once, into the thigh", "calc": null},
+    "note": "When the mother's Td is missing or not known. The NEMF gives 500 IU after a burn.",
+    "link": "#/drug/tetanus_ig",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Clean dry sheet, warm, breast milk or sugar, and refer now with the hour of the burn. The hospital counts the fluid.",
+  "weights": {"injury": 2.6}
+ },
+ "head-injury": {
+  "page": "headinjury-child",
+  "name": "Head injury",
+  "short": "Head injury",
+  "ask": [
+   "Fell from where, onto what? Dropped, or found on the floor?",
+   "Cried at once? Feeds as before?",
+   "Vomiting, sleepy, a seizure, jerky eyes?",
+   "A swelling at the side of the head, soft and large?"
+  ],
+  "tests": [
+   {"test": "ct-head", "supports": "Every danger sign, or a large soft swelling", "against": ""}
+  ],
+  "exam": ["general", "fontanelle", "head-scalp", "skin", "limb"],
+  "look": [
+   {"sys": "head", "text": "Fontanelle; soft swelling, a dent; bruises elsewhere"}
+  ],
+  "act": {
+   "text": "Head injury under 2 months: refer today even when the baby looks well; now with vomiting, poor feeding, a full fontanelle or a seizure. Airway, warmth, sugar",
+   "words": [
+    "head injury",
+    "minor head injury",
+    "head trauma",
+    "injury to head",
+    "injury to the head",
+    "injury head",
+    "injury on head",
+    "injury on the head",
+    "injury over head",
+    "trauma to head",
+    "trauma to the head",
+    "scalp injury",
+    "scalp haematoma",
+    "scalp hematoma",
+    "scalp swelling after injury",
+    "wound on the head",
+    "wound on head",
+    "hit head",
+    "hits head",
+    "hit my head",
+    "head hit",
+    "hurt his head",
+    "hurt her head",
+    "hurt the head",
+    "hit on the head",
+    "hit on head",
+    "hit the head",
+    "hit his head",
+    "hit her head",
+    "hitting the head",
+    "hitting head",
+    "hit in the head",
+    "blow to the head",
+    "blow to head",
+    "knock on the head",
+    "knocked his head",
+    "knocked her head",
+    "struck on the head",
+    "struck his head",
+    "struck her head",
+    "bumped his head",
+    "bumped her head",
+    "bump on head",
+    "bump on the head",
+    "fell on the head",
+    "fell on head",
+    "fell on his head",
+    "fell on her head",
+    "banged his head",
+    "banged her head",
+    "concussion",
+    "fell from bed",
+    "fell off bed",
+    "dropped",
+    "fall",
+    "fell"
+   ],
+   "only": {
+    "complaints": ["injury"]
+   }
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "10 mg/kg orally every 6 to 8 hours, for pain",
+     "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5, "perMl": 50}
+    },
+    "note": "Never for a fever alone at this age: a fever here is an infection until shown otherwise. The syrup holds 250 mg in 5 mL.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Keep warm, breastfeed if awake, no sedative, refer for a scan.",
+  "weights": {"injury": 1.4}
  }
 });

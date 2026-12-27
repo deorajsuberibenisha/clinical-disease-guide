@@ -603,6 +603,21 @@ OPD_DATA.add("exam", {
   "normal": "Small clean wound not over a joint, no pus, no spreading erythema, tendon function intact in every finger and toe, distal sensation and pulses normal",
   "placeholder": "e.g. three punctures over the right knuckle, 1 cm deep"
  },
+ "wound": {
+  "label": "Wound",
+  "system": "skin",
+  "order": 118,
+  "normal": "Clean edges, haemostasis secured, no exposed tendon or bone or foreign body, full power distal to the wound, distal sensation and pulses normal, no purulent discharge or spreading erythema",
+  "placeholder": "e.g. 3 cm cut over the left index knuckle, clean, tendon seen and whole"
+ },
+ "burn": {
+  "label": "Burn: TBSA, depth and site",
+  "system": "skin",
+  "order": 119,
+  "normal": "TBSA estimated without simple erythema, moist pink and painful (partial thickness), face and hands and feet and genitals and major joints spared, not circumferential, pulses normal",
+  "placeholder": "e.g. 6% scald of the right forearm, blisters, pink and wet",
+  "note": "Burn"
+ },
  "nodes": {
   "label": "Lymph nodes",
   "system": "nodes",
