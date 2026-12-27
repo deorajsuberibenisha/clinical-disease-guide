@@ -307,7 +307,7 @@
     rd: [["Right atrium", "Flat", 1], ["Aorta", "Huge", 1], ["Pain", "Ask", 1]],
     why: "The low pressure of the right atrium gives way to everything that presses from outside.",
     mx: { first: [["Do NOT put a needle into it"], ["CT with contrast now"], ["Pressure low, beta blocker by vein if pain"], ["Heart surgeon"]] },
-    dose: [{ d: "Labetalol", a: "20 mg IV slowly, then 20 to 80 mg every 10 minutes. Not more than 300 mg in total.", how: "Aim: pulse about 60, systolic 100 to 120.", no: "in asthma, slow pulse or shock.", bt: "On the Essential Medicines List 2025." }],
+    dose: [{ d: "Labetalol", a: "20 mg IV slowly, then 20 to 80 mg every 10 minutes. Not more than 300 mg in total.", how: "Aim: pulse 60 to 80, systolic 100 to 120.", no: "in asthma, slow pulse or shock.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "CT at the national and regional referral hospitals, surgery abroad." },
     trap: [["Taken for fluid in the sac and tapped", "The needle in the aorta kills."]],
     q: [{ q: "Black space beside the right atrium in a patient with an old aortic operation. What before any needle?", o: ["Colour and CT: is it the aorta?", "Nothing: tap it straight away", "Antibiotics for two weeks", "A water tablet and a new echo"], w: "Blood in the space may be the aorta itself." }],

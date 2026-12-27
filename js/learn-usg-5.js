@@ -25,7 +25,7 @@
     rd: [["Right lobe", "Huge lump", 1], ["Portal vein", "Free?", 1], ["Rest of the liver", "Hills?", 1]],
     why: "Hepatitis B, alcohol and mould poison (aflatoxin) damage the cells for years, until one of them no longer obeys.",
     mx: { first: [["CT in several phases, AFP"], ["Typical CT in cirrhosis: no needle needed"], ["Hepatitis B: tenofovir"], ["Small: cut out or burn. Large: treatment through the artery, tablets, comfort"]], after: ["Sudden pain and shock: the lump has burst."] },
-    dose: [{ d: "Paracetamol with cirrhosis", a: "Not more than 2 to 3 g a day.", no: "together with alcohol in large amounts." }],
+    dose: [{ d: "Paracetamol with cirrhosis", a: "Not more than 2 g a day.", no: "together with alcohol in large amounts." }],
     g: { bt: "One of the most frequent cancers in Bhutan. With cirrhosis: ultrasound every 6 months, with or without AFP. Hepatitis B vaccine at birth prevents it." },
     trap: [["Fever and a lump", "Pus looks alike.", "usg-liver-abscess"], ["Pain treated with ibuprofen", "Bleeding and kidney failure in cirrhosis."]],
     q: [{ q: "Cirrhosis, feels well. How do you find liver cancer in time?", o: ["Ultrasound every 6 months", "Only when it hurts", "CT every week", "Chest X-ray"], w: "Small ones can be cured, painful ones rarely." }],

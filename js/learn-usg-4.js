@@ -131,7 +131,7 @@
     why: "Too little water makes the salts in urine fall out.",
     mx: { first: [["Colic: diclofenac"], ["Fever with a block", "Emergency: antibiotic and drain today."], ["One kidney or pregnancy", "Hospital."]], a: [["Under 5 mm", [["Passes in most people"]]], ["5 to 10 mm, low in the ureter", [["Tamsulosin can help"]]], ["Over 10 mm", [["Urologist"]]]], after: ["Drink until the urine is pale: 2.5 to 3 litres a day.", "Less salt. Normal amount of milk.", "Calcium in blood once: high means parathyroid."] },
     dose: [{ d: "Diclofenac", a: "75 mg into the muscle once, then tablets if needed.", no: "in kidney failure, pregnancy or stomach ulcer." }, { d: "Tamsulosin", a: "0.4 mg by mouth once a day.", how: "Can lower the blood pressure on standing up." }],
-    g: { bt: "Standard Treatment Guideline 2024: pain relief first, 90% of stones under 4 mm pass, refer above 5 to 10 mm." },
+    g: { bt: "Standard Treatment Guideline 2024: pain relief first, 90% of stones under 4 mm pass, stones over 5 mm pass less often: ask the surgeon, who may give tamsulosin. Refer from 10 mm." },
     trap: [["\"Less milk against stones\"", "Wrong: more stones."]],
     q: [{ q: "Stone blocks the ureter, 39 °C, shivering. What saves life?", o: ["Drainage today", "Drink much", "Tamsulosin", "CT next week"], w: "Pus under pressure goes into the blood." }],
     ch: [["stones-adult", "Kidney stones"]], src: [CO("kidney stone", "Ultrasound_image_of_kidney_110315111908_1120060.jpg"), N("ng118", "Kidney stones"), STG] },

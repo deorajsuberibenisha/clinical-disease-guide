@@ -204,7 +204,7 @@
     key: [["Dots in the grey matter in front", "The nerve cells for the arms."], ["Arms much weaker than legs", "Central cord."], ["Old narrow canal", "A fall on the face is enough, without any broken bone."], ["Same picture without injury", "Blocked artery of the cord, or polio-like virus."]],
     rd: [["Cord", "Two bright dots", 1], ["Canal", "Narrow?", 1], ["Hands", "Weak", 1]],
     why: "The cord is pinched for a moment between disc and ligament. Its middle suffers most, and there run the paths to the hands.",
-    mx: { first: [["Hold the neck still, full CT"], ["Mean pressure 85 to 90 in the first days", "The cord needs blood."], ["Speak with the spine surgeon early"], ["No routine steroid"]], after: ["Legs come back first, then bladder, fingers last."] },
+    mx: { first: [["Hold the neck still, full CT"], ["Mean pressure at least 75 to 80, not above 90 to 95, for 3 to 7 days", "The cord needs blood. This is the 2024 advice, on weak evidence. Older plans say 85 to 90."], ["Speak with the spine surgeon early"], ["No routine steroid"]], after: ["Legs come back first, then bladder, fingers last."] },
     g: { bt: "A fall on the face in an old person with weak hands: collar and transfer, even if the X-ray is normal." },
     trap: [["\"He can walk, so the neck is fine\"", "Test the hands."]],
     q: [{ q: "Fall on the face, X-ray normal, burning weak hands, legs fairly good. What is it?", o: ["Injury of the centre of the cord", "Pressed nerve at both wrists", "Panic after the accident", "Stroke on both sides"], w: "Typical in old narrow necks." }],

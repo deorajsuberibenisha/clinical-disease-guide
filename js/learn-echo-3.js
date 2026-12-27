@@ -121,7 +121,7 @@
     why: "Dead muscle is soft after 3 to 5 days, before a scar has formed. The pressure tears it.",
     cause: ["Artery opened late or not at all", "First heart attack, older age"],
     mx: { first: [["Call the heart surgeon and the referral board now"], ["Lower the load, if the pressure allows", "Less blood then goes through the hole or backwards."], ["Shock", "Noradrenaline, dobutamine, balloon pump if there is one."], ["Fluid in the sac with shock", "Needle, only enough to reach a pulse, and surgery."]], after: ["About half die even with surgery. Without it nearly all."] },
-    g: { bt: "There is no heart surgery in Bhutan. The best treatment is to prevent it: open the artery in the first hours, with tenecteplase where a catheter is too far." },
+    g: { bt: "Heart surgery means referral abroad. The best treatment is to prevent it: open the artery in the first hours, with tenecteplase where a catheter is too far." },
     trap: [["\"Heart failure after the attack\"", "Sudden is not failure. Sudden is a tear."]],
     q: [{ q: "Day 3 after a heart attack: sudden shock with a new harsh murmur at the breastbone. What is likely?", o: ["Hole between the ventricles", "Pneumonia of the lower lobe", "A panic attack at night", "Gout in the breastbone"], w: "Echo with colour shows it in a minute." }],
     ch: [["post-mi-complications", "Problems after a heart attack"]], src: [EP("rupture after infarction", "Free_wall_rupture_of_left_ventricle_E00831"), EP("papillary muscle rupture", "Papillary_muscle_rupture_E00649")] },

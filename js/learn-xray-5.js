@@ -74,7 +74,7 @@
     rd: [["Both lower lungs", "Veil", 1], ["Heart", "Normal"], ["HIV test", "Now", 1]],
     why: "The fungus fills the air sacs with foam.",
     mx: { first: [["Treat today, HIV test today"], ["Co-trimoxazole for 21 days"], ["Saturation below 92%: prednisolone from the first day"]], after: ["Then a preventive dose. HIV treatment within about 2 weeks."] },
-    dose: [{ d: "Co-trimoxazole, high dose", a: "15 to 20 mg/kg of the trimethoprim part a day, in 3 or 4 doses, for 21 days.", how: "Example: 50 kg = about 2 tablets of 960 mg 3 times a day.", no: "in sulfa allergy. Less in kidney disease, watch potassium.", bt: "On the Essential Medicines List 2025." }],
+    dose: [{ d: "Co-trimoxazole, high dose", a: "15 to 20 mg/kg of the trimethoprim part a day, in 3 or 4 doses, for 21 days.", how: "Example: 50 kg = about 2 tablets of 960 mg 3 times a day.", no: "in sulfa allergy. Less in kidney disease, watch potassium.", bt: "On the Essential Medicines List 2025." }, { d: "Prednisolone, if oxygen is low", a: "40 mg by mouth twice a day for 5 days, then 40 mg once a day for 5 days, then 20 mg once a day for 11 days.", how: "Start with the first dose of co-trimoxazole, at the latest within 72 hours.", bt: "On the Essential Medicines List 2025." }],
     g: { bt: "No section in the Standard Treatment Guideline 2024. Search for tuberculosis at the same time." },
     trap: [["White mouth in an adult without a reason", "HIV test."]],
     q: [{ q: "Dry cough, thrush, saturation falls on walking, normal film. Can it be Pneumocystis?", o: ["Yes", "No, film is normal", "Only with fever", "Only in children"], w: "The walk test is more sensitive than the film." }],
