@@ -254,15 +254,46 @@
   // words that say a part of a list is there, whatever stood before it
   const PRESENT = new Set(["present", "positive", "severe", "marked", "worse", "since", "now", "started", "developed", "also", "complains", "feels", "once", "twice", "after", "for", "on"]);
 
+  /* ---------- text that remembers where it came from ----------
+     What was typed is rewritten many times before it is read ("5/7" is "5 days"). Each character keeps the stretch of
+     the original it stands for, so the note can use the doctor's own words around what was understood. */
+  const tracked = s => { const at = []; for (let i = 0; i < s.length; i++) at.push([i, i + 1]); return { s, at }; };
+  const swap = (t, re, to) => {
+    let s = "", at = [], last = 0;
+    t.s.replace(re, (...m) => {
+      const whole = m[0], i = m[m.length - 2], now = typeof to === "function" ? to(...m) : to.replace(/\$(\d)/g, (_, n) => m[n] ?? "");
+      if (now === whole) return whole;
+      const src = whole.length ? [t.at[i][0], t.at[i + whole.length - 1][1]] : [0, 0];
+      s += t.s.slice(last, i) + now;
+      for (let k = last; k < i; k++) at.push(t.at[k]);
+      for (let k = 0; k < now.length; k++) at.push(src);
+      last = i + whole.length;
+      return whole;
+    });
+    if (!last && !s) return t;
+    for (let k = last; k < t.s.length; k++) at.push(t.at[k]);
+    return { s: s + t.s.slice(last), at };
+  };
+  // a space put into words that were run together; where() gives the places inside the word
+  const cutWords = (t, re, where) => {
+    const cuts = [...t.s.matchAll(re)].flatMap(m => (where(m[0], t.s.slice(0, m.index)) || []).map(k => m.index + k));
+    if (!cuts.length) return t;
+    let s = "", at = [], last = 0;
+    cuts.forEach(k => { s += t.s.slice(last, k) + " "; for (let i = last; i < k; i++) at.push(t.at[i]); at.push([t.at[k][0], t.at[k][0]]); last = k; });
+    for (let i = last; i < t.s.length; i++) at.push(t.at[i]);
+    return { s: s + t.s.slice(last), at };
+  };
+
   // the ways of writing no, with and history that the splitting into words would lose
-  const tidy = s => String(s ?? "")
+  const TIDY = [
     // "Hb: 5", "SpO₂ is 82%", "BP = 80/50": the figure stays with its name
-    .replace(/₂/g, "2").replace(/\b(hb|haemoglobin|hemoglobin|spo2|sats?|saturation|bp|rr|pr|hr|pulse|temp|rbs|grbs)\s*(?:[:=]|\b(?:is|of|at|only)\b)\s*(?=\d)/gi, "$1 ")
-    .replace(/\?\s*(?=(?:snake|cobra|krait|viper|pit viper)\b)/gi, " ")                                             // "bite ?snake" is one thing
-    .replace(/\b(?:k\/c\/o|c\/o|h\/o|s\/o|p\/w)\b/gi, " ").replace(/\bw\/o(?:ut)?\b/gi, " without ").replace(/\bw\/(?=\s|\p{L})/giu, " with ")
-    .replace(/\(\s*[-–]\s*\)|[-–]\s*ve\b/gi, " absent ").replace(/\(\s*\+\s*\)|\+\s*ve\b/gi, " positive ")
-    .replace(/\s[-–]\s*(?=[,;.\n]|$)/g, " absent ")                                                     // "cough -"
-    .replace(/[:=]\s*(?=(?:absent|nil|no|none|negative|not\s+\p{L}+)\s*(?:[,;.\n]|$))/giu, " ");      // "Eschar: absent"
+    [/₂/g, "2"], [/\b(hb|haemoglobin|hemoglobin|spo2|sats?|saturation|bp|rr|pr|hr|pulse|temp|rbs|grbs)\s*(?:[:=]|\b(?:is|of|at|only)\b)\s*(?=\d)/gi, "$1 "],
+    [/\?\s*(?=(?:snake|cobra|krait|viper|pit viper)\b)/gi, " "],                                             // "bite ?snake" is one thing
+    [/\b(?:k\/c\/o|c\/o|h\/o|s\/o|p\/w)\b/gi, " "], [/\bw\/o(?:ut)?\b/gi, " without "], [/\bw\/(?=\s|\p{L})/giu, " with "],
+    [/\(\s*[-–]\s*\)|[-–]\s*ve\b/gi, " absent "], [/\(\s*\+\s*\)|\+\s*ve\b/gi, " positive "],
+    [/\s[-–]\s*(?=[,;.\n]|$)/g, " absent "],                                                     // "cough -"
+    [/[:=]\s*(?=(?:absent|nil|no|none|negative|not\s+\p{L}+)\s*(?:[,;.\n]|$))/giu, " "]];      // "Eschar: absent"
+  const tidy = s => TIDY.reduce((t, [re, to]) => t.replace(re, to), String(s ?? ""));
   const deniedAfter = (w, i) => {
     while (["is", "was", "are", "were"].includes(w[i])) i++;
     return w[i] === "absent" || w[i] === "negative" || (["nil", "no", "none"].includes(w[i]) && i === w.length - 1) || (w[i] === "not" && SEEN.has(w[i + 1]));
@@ -317,6 +348,9 @@
   const REAL_WORDS = new Set(["fewer", "fiver", "couch", "conch", "chilli", "chilly", "waist", "waists", "wrist", "wrists", "saying", "wheel", "wheels", "wheat", "wells", "wets", "scald", "scalds", "scalp", "scale", "loose", "lose", "louise", "hides", "bull", "bully", "vehicle", "tinel"]);
   const slip = (w, target) => target.length >= 5 && w.length >= 4 && !REAL_WORDS.has(w) && w[0] === target[0] && oneEdit(w, target);
 
+  // the answer for each word is worked out once
+  const once1 = make => { const seen = new Map(); return x => { if (!seen.has(x)) { if (seen.size > 3000) seen.clear(); seen.set(x, make(x)); } return seen.get(x); }; };
+
   /* ---------- complaints: free text in, complaints with their duration out ---------- */
   // named as "not written yet" instead of being ignored, until each gets its own presentation file
   OPD.PLANNED = {};     // { "Title": ["words", ...] }; empty since the periods got their own file
@@ -336,30 +370,69 @@
     ...["pain back of", "pain in back of", "pain in the back of", "pain over back of", "pain over the back of", "pain on the back of", "pain at the back of"]     // "pain in the back of the neck" is not back pain
       .flatMap(a => ["neck", "head", "throat", "knee", "thigh", "leg", "calf", "hand", "arm", "ear"].flatMap(b => [`${a} ${b}`, `${a} the ${b}`]))];
 
-  const NUMBER = { half: 0.5, a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, couple: 2, few: 3 };
-  const UNIT = {};
-  [[1 / 24, "h hr hrs hour hours"], [1, "d day days dayz dy dys night nights"], [7, "w wk wks week weeks"], [14, "fortnight fortnights"],
-    [30, "m mo mth mths mnth mnths month months"], [365, "y yr yrs year years"]].forEach(([n, ws]) => ws.split(" ").forEach(w => { UNIT[w] = n; }));
+  const NUMBER = { half: 0.5, a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, couple: 2, few: 3, several: 5, many: 7 };
+  const UNIT = {}, HOUR = 1 / 24, MINUTE = 1 / 1440;
+  // "x5t" is how a dictated "x5d" arrives
+  [[MINUTE, "min mins mints minute minutes"], [HOUR, "h hr hrs hour hours"], [1, "d t day days dayz dy dys night nights"], [7, "w wk wks wek weks week weeks"], [14, "fortnight fortnights"],
+    [30, "m mo mos mon mons mth mths mnt mnts mnth mnths month months"], [365, "y yr yrs year years"]].forEach(([n, ws]) => ws.split(" ").forEach(w => { UNIT[w] = n; }));
+  const UNIT_WORDS = ["days", "week", "weeks", "month", "months", "year", "years", "hour", "hours", "minute", "minutes"], NOT_UNITS = new Set(["weak", "mouth", "mouths", "hourly"]);
+  // a unit misspelt right after its number: "5 dasy", "2 weaks", "3 monhts"
+  const unitOf = w => UNIT[w] ?? (w && w.length >= 4 && !NOT_UNITS.has(w) ? UNIT[UNIT_WORDS.find(u => u[0] === w[0] && oneEdit(w, u))] : undefined);
+  const unitName = d => (d === MINUTE ? "minute" : d === HOUR ? "hour" : { 1: "day", 7: "week", 30: "month", 365: "year" }[d]);
+  const VAGUE = { few: "a few", couple: "a couple of", several: "several", many: "many" };
   const OVER = new Set(["settled", "resolved", "subsided", "gone", "stopped"]);
   const RATE = new Set(["times", "twice", "once", "thrice", "per", "every", "each", "episodes"]);   // "3 times a day" is not a duration
+  const EACH_TIME = new Set(["after", "every", "each", "within", "lasting", "lasts", "lasted"]);       // "chest pain lasting 10 minutes", "after 2 hours"
+  const LASTING = new Set(["for", "since", "from", "of", "x"]);
   const numberOf = w => (/^\d/.test(w || "") ? parseFloat(w) : NUMBER[w] ?? null);
+  const plural = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"}`;
+  const sayUnit = (x, n, u, word) => { if (u === 14) { n *= 2; u = 7; }
+    const name = /^night/.test(word) ? "night" : unitName(u);
+    return VAGUE[x] ? `${VAGUE[x]} ${name}s` : n === 0.5 ? `half ${name === "hour" ? "an" : "a"} ${name}` : plural(n, name); };
 
-  // {days, len} when a duration starts at word i
+  // {days, len, say} when a duration starts at word i; raw: said in words that are kept as they are ("since morning")
   function durationAt(w, i) {
     const x = w[i], prev = w[i - 1], n = numberOf(x);
+    if (x === "sincedays") return { days: +w[i + 1], len: 2, raw: true };
     if (n != null && !(NUMBER[x] && RATE.has(prev))) {
       let j = i + 1;
-      if ((w[j] === "of" && x === "couple") || (w[j] === "a" && x === "half")) j++;
-      if (UNIT[w[j]] === 365 && n > 30) return null;                   // "cough, 65 y": an age
-      if (UNIT[w[j]]) return { days: n * UNIT[w[j]], len: j - i + 1 };
+      if ((w[j] === "of" && x === "couple") || ((w[j] === "a" || w[j] === "an") && x === "half")) j++;
+      const u = unitOf(w[j]);
+      if (u === 365 && n > 30) return null;                   // "cough, 65 y": an age
+      if (u < 1 && EACH_TIME.has(prev)) return null;
+      if (u) return { days: n * u, len: j - i + 1, unit: u, say: sayUnit(x, n, u, w[j]) };
     }
-    if ((x === "day" || x === "d") && /^\d/.test(w[i + 1] || "") && !UNIT[w[i + 2]]) return { days: parseFloat(w[i + 1]), len: 2 };
-    if (x === "yesterday") return { days: 1, len: 1 };
-    if (["today", "morning", "afternoon", "evening", "night"].includes(x) && ["since", "this", "last", "from"].includes(prev)) return { days: 1, len: 1 };
-    if ((prev === "last" || prev === "past") && UNIT[x] && x.length > 3) return { days: UNIT[x], len: 1 };
-    if (x === "fortnight") return { days: 14, len: 1 };
+    if ((x === "day" || x === "d") && /^\d/.test(w[i + 1] || "") && !unitOf(w[i + 2])) return { days: parseFloat(w[i + 1]), len: 2, say: plural(parseFloat(w[i + 1]), "day") };
+    if (x === "yesterday" || x === "yest" || x === "yday" || (x.length > 6 && x[0] === "y" && oneEdit(x, "yesterday"))) return { days: 1, len: 1, raw: true };
+    if (["today", "morning", "afternoon", "evening", "night"].includes(x) && ["since", "this", "last", "from"].includes(prev)) return { days: 1, len: 1, raw: true };
+    if ((prev === "last" || prev === "past") && UNIT[x] && x.length > 3) return { days: UNIT[x], len: 1, raw: true };
+    if (LASTING.has(prev) && ["hours", "days", "weeks", "months", "years"].includes(x)) return { days: UNIT[x] * (x === "days" ? 3 : 2), len: 1, raw: true };     // "knee pain for years"
+    if (x === "fortnight") return { days: 14, len: 1, say: "2 weeks" };
     return null;
   }
+
+  // since a day, a date, a month or a year: counted from today
+  OPD.today = () => new Date();
+  const MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" "), MON = "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
+  const WEEKDAY = "(sun|mon|tue|wed|thu|fri|sat)", DATE_YEAR = "((?:19|20)\\d\\d)", FROM = "\\b(?:since|from|on)\\s+(?:the\\s+)?";
+  const since = (whole, y, m, d) => {
+    const now = OPD.today(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), year = y == null ? now.getFullYear() : +y < 100 ? 2000 + +y : +y;
+    let at = new Date(year, m, d);
+    if (m > 11 || d > 31 || d < 1) return whole;
+    if (y == null && at > day0) at = new Date(year - 1, m, d);
+    const n = Math.round((day0 - at) / 864e5);
+    return n < 0 || n > 36500 ? whole : ` sincedays ${Math.max(1, n)} `;
+  };
+  const weekday = (whole, name) => { const n = (OPD.today().getDay() - ["sun", "mon", "tue", "wed", "thu", "fri", "sat"].indexOf(name.slice(0, 3)) + 7) % 7 || 7; return ` sincedays ${n} `; };
+  const SINCE = [
+    [new RegExp(`\\b(?:since|from)\\s+(?:last\\s+|this\\s+)?${WEEKDAY}(?:day|s|sday|nesday|nes|r|rs|rsday|urday)?\\b`, "g"), weekday],
+    [new RegExp(`\\b(?:on|last)\\s+(?:last\\s+)?${WEEKDAY}(?:day|sday|nesday|rsday|urday)\\b`, "g"), weekday],
+    [new RegExp(`${FROM}(\\d{1,2})[/.-](\\d{1,2})[/.-](\\d{4}|\\d{2})\\b`, "g"), (m, d, mo, y) => since(m, y, mo - 1, +d)],
+    [new RegExp(`${FROM}(\\d{1,2})/(\\d{1,2})\\b(?!\\s*/)`, "g"), (m, d, mo) => (+mo === 7 || +mo === 12 || +mo > 12 ? m : since(m, null, mo - 1, +d))],     // "since 5/7" is 5 days
+    [new RegExp(`${FROM}(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:of\\s+)?${MON}\\b(?:\\s*,?\\s*${DATE_YEAR})?`, "g"), (m, d, mo, y) => since(m, y, MONTHS.indexOf(mo.slice(0, 3)), +d)],
+    [new RegExp(`${FROM}${MON}\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?:\\s*,?\\s*${DATE_YEAR})?`, "g"), (m, mo, d, y) => since(m, y, MONTHS.indexOf(mo.slice(0, 3)), +d)],
+    [new RegExp(`\\b(?:since|from)\\s+(?:last\\s+)?${MON}\\b(?:\\s+${DATE_YEAR})?`, "g"), (m, mo, y) => since(m, y, MONTHS.indexOf(mo.slice(0, 3)), 1)],
+    [new RegExp(`\\b(?:since|from)\\s+${DATE_YEAR}\\b(?!\\s*[/-])`, "g"), (m, y) => since(m, y, 0, 1)]];
 
   // ages, weeks of pregnancy, dates and "3 days a week" are numbers with a unit too, but not how long it has lasted
   const WEEKS = "(?:w|wks?|weeks?|m|months?)", PREGNANT = "(?:pregnan\\w*|preg|gestation\\w*|gravid|pog|ga|lmp|post\\s*partum|post\\s*natal|post\\s*delivery)";
@@ -371,6 +444,7 @@
     new RegExp(`\\b\\d{1,2}(?:\\s*\\+\\s*\\d)?\\s*${WEEKS}\\s*(?:of\\s+)?${PREGNANT}\\b`, "gi"),
     new RegExp(`\\b(?:${PREGNANT}|g\\d\\s*p\\d\\w*)[\\s,:=-]*(?:at|of|for|x)?\\s*\\d{1,2}(?:\\s*\\+\\s*\\d)?\\s*${WEEKS}\\b`, "gi"),
     /\blmp\b[^,;.\n\d]{0,12}\d{1,3}\s*(?:d|days?|w|wks?|weeks?|m|months?)(?:\s+(?:ago|back|before))?\b/gi, /\bat\s+\d{1,2}(?:\s*\+\s*\d)?\s*(?:w|wks?|weeks?)\b/gi, /\b\d{1,2}\s*(?:d|days?|w|wks?|weeks?)\s+(?:after|before)\s+(?:her\s+|the\s+|my\s+|last\s+)*(?:periods?|menses)\b/gi,     // the last period; "bleeding at 30 weeks"
+    /\b(?:va|vision|visual\s+acuity|acuity)\b[^,;.\n]{0,20}?\d+\s*\/\s*\d+/gi,     // 6/24
     /\b\d+\s*(?:d|days?|nights?|times)\s+(?:a|per|every|each|in\s+a)\s+(?:d|day|wk|week|month|year)\b/gi,
     /(?<=\b(?:stools?|motions?|episodes?|bouts?|vomits?|vomiting|diarrh?oea)\s+)(?:a|per|every|each|in\s+a)\s+(?:d|day|wk|week|month)\b/gi     // 5 loose stools a day
   ];
@@ -380,21 +454,94 @@
   const NO_PERIODS = [[new RegExp(`\\b${SPAN}\\s*(?:of\\s+)?${AMEN}\\b`, "gi"), (m, n, u, a) => ` ${a} owndays ${n * UNIT[u.toLowerCase()]} `],
     [new RegExp(`\\b${AMEN}[\\s,:=-]*(?:of|for|x|since)?\\s*${SPAN}\\b`, "gi"), (m, a, n, u) => ` ${a} owndays ${n * UNIT[u.toLowerCase()]} `]];
 
-  function sentencesOf(text) {
-    return NOT_DURATIONS.reduce((t, re) => t.replace(re, " "), NO_PERIODS.reduce((t, [re, to]) => t.replace(re, to), tidy(text)))
-      .replace(/\b(\d{1,3})[\s\/-]*([mf])\b/gi, (m, n, x) => ((/[MF]/.test(x) ? n >= 13 : n > 24) ? " " : m))                    // 45M, 30/F
-      .toLowerCase()
-      .replace(/\b(since|from|on)\s+\d{1,2}\s*\/\s*12\b(?!\s*\/)/g, "$1 ")                                             // since 18/12: a date
-      .replace(/\b(\d+)(?:st|nd|rd|th)\s+day\b/g, "$1 days").replace(/\b\d+(?:st|nd|rd|th)\b/g, " ")                     // 5th day; 1st episode
-      .replace(/\b1\s*\/\s*2\b(?!\s*\/)/g, " half ")
-      .replace(/\b(\d+|one|two|three|four)\s+(?:and\s+)?(?:a\s+)?half\s+(?=(?:d|days?|w|wks?|weeks?|m|months?|y|years?)\b)/g, (m, n) => ` ${(WORD_N[n] || +n) + 0.5} `)
-      .replace(/\bh\/a\b/g, " ha ").replace(/\bs\/t\b/g, " st ")
-      .replace(/\d+(?:\.\d+)?\s*(?:-|–|\bto\b|\bor\b)\s*(?=\d)/g, "")                                  // 3-4 days: 4
-      .replace(/(\d+)\s*\/\s*(7|52|12)(?![\d/])/g, (m, n, u) => ` ${n} ${{ 7: "days", 52: "weeks", 12: "months" }[u]} `)   // 5/7, 2/52, 3/12
-      .replace(/(?<!\bse)[x×*]\s*(?=\d)/g, " ").replace(/(\d)(?=\p{L})/gu, "$1 ").replace(/(\p{L})(?=\d)/gu, "$1 ")                 // x5d
-      .replace(/[+&]/g, " and ").replace(/\//g, " or ").replace(/:/g, " ")
-      .split(/[;!?\n\r]+|\.(?!\d)|\bbut\b/)
-      .map(s => s.split(",").map(p => p.match(/\d+(?:\.\d+)?|\p{L}+/gu) || []).filter(w => w.length)).filter(s => s.length);
+  /* ---------- words run together or badly spelt ---------- */
+  const JOINING = new Set(["since", "for", "from", "and", "with", "x"]), SHORT_NAMES = new Set(["sob", "lbp"]);
+  const UNITS_LONG = Object.keys(UNIT).filter(u => u !== "t").sort((a, b) => b.length - a.length);
+  // where to cut "fevercough", "coughsince": only into words that are known, the fewest that fill it
+  const apart = (w, vocab) => {
+    if (w.length < 6 || vocab.has(w) || w === "sincedays" || w === "owndays") return null;
+    const best = [[]];
+    for (let i = 3; i <= w.length; i++) for (let j = 0; j < i; j++) {
+      const x = w.slice(j, i);
+      if (best[j] && (JOINING.has(x) || (x.length >= 4 && vocab.has(x))) && (!best[i] || best[j].length + 1 < best[i].length)) best[i] = [...best[j], j];
+    }
+    const at = best[w.length];
+    return at && at.length > 1 && at.some((j, k) => !JOINING.has(w.slice(j, at[k + 1]))) ? at.slice(1) : null;
+  };
+  // "5 dcough": the unit belongs to the number, the rest is the next complaint
+  const afterNumber = (w, vocab) => {
+    if (vocab.has(w) || unitOf(w) || REAL_WORDS.has(w)) return null;
+    for (const near of [false, true]) for (const u of UNITS_LONG) {
+      const rest = w.slice(u.length);
+      if (!w.startsWith(u) || (rest.length < 4 && !SHORT_NAMES.has(rest))) continue;
+      if (vocab.has(rest) || heard(rest) !== rest) return [u.length];
+      const more = apart(rest, vocab);
+      if (more) return [u.length, ...more.map(k => u.length + k)];
+      if (near && rest.length >= 5 && [...vocab].some(v => slip(rest, v))) return [u.length];
+    }
+    return null;
+  };
+  // two letters may be wrong in these long names; the rest are the usual wrong spellings
+  const LONG_NAMES = ["diarrhoea", "diarrhea", "headache", "vomiting", "breathlessness", "shortness", "dizziness", "giddiness", "abdominal", "menstruation", "micturition", "urination", "discharge"];
+  const SLIPS = new Set(["pian"]);      // known in some names only: "back pian"
+  const SOUNDS = [[/^d[iya]+h?[aeou]*r+h?[oeiu]*[ae]+h?$/, "diarrhoea"], [/^(?:cof+|couf+|kof+|kough|caf+)$/, "cough"], [/^(?:pian|paim|paon|paain|pein)$/, "pain"], [/^(?:thort|throt|thorat|throte|thoat|troat)$/, "throat"]];
+  function edits(a, b, most) {
+    if (Math.abs(a.length - b.length) > most) return most + 1;
+    let row = Array.from({ length: b.length + 1 }, (_, j) => j), old = row;
+    for (let i = 1; i <= a.length; i++) {
+      const now = [i];
+      for (let j = 1; j <= b.length; j++) {
+        now[j] = Math.min(row[j] + 1, now[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) now[j] = Math.min(now[j], old[j - 2] + 1);
+      }
+      old = row; row = now;
+    }
+    return row[b.length];
+  }
+  const heard = once1(w => {
+    const s = SOUNDS.find(([re]) => re.test(w));
+    return s ? s[1] : w.length >= 6 && !/ed$/.test(w) && LONG_NAMES.find(x => x[0] === w[0] && edits(w, x, 2) <= 2) || w;
+  });
+
+  /* the words of each sentence, in parts between commas; at: the stretch of the text each word came from.
+     vocab: every word the complaints are known by */
+  function sentencesOf(text, vocab = new Set(), pt = null) {
+    let t = tracked(String(text ?? ""));
+    const on = (re, to) => { t = swap(t, re, to); };
+    TIDY.forEach(r => on(...r));
+    NO_PERIODS.forEach(r => on(...r));
+    NOT_DURATIONS.forEach(re => on(re, " "));
+    on(/\b(\d{1,3})[\s\/-]*([mf])(?!\p{L})/giu, (m, n, x) => ((/[MF]/.test(x) ? n >= 13 : n > 24) ? " " : m));                    // 45M, 30/F
+    const low = t.s.toLowerCase();
+    t = { s: low.length === t.s.length ? low : [...Array(t.s.length).keys()].map(i => { const c = t.s[i].toLowerCase(); return c.length === 1 ? c : t.s[i]; }).join(""), at: t.at };
+    SINCE.forEach(r => on(...r));
+    on(/\bsince\s+(?:(?:his|her|my|early|very)\s+)*(?:childhood|birth|infancy|young)\b/g, () => ` sincedays ${pt && pt.ageM ? Math.round(pt.ageM * 30.4) : 3650} `);
+    on(/\b(since|from|on)\s+\d{1,2}\s*\/\s*12\b(?!\s*\/)/g, "$1 ");                                             // since 18/12: a date
+    on(/\b(\d+)(?:st|nd|rd|th)\s+day\b/g, "$1 days"); on(/\b\d+(?:st|nd|rd|th)\b/g, " ");                     // 5th day; 1st episode
+    on(/\b1\s*\/\s*2\b(?!\s*\/)/g, " half ");
+    on(/\b(\d+|one|two|three|four)\s+(?:and\s+)?(?:a\s+)?half\s+(?=(?:d|days?|w|wks?|weeks?|m|months?|y|years?|h|hrs?|hours?)\b)/g, (m, n) => ` ${(WORD_N[n] || +n) + 0.5} `);
+    on(/\bh\/a\b/g, " ha "); on(/\bs\/t\b/g, " st "); on(/\blose\s+(?=(?:motions?|stools?|motoins?)\b)/g, "loose ");
+    on(/\d+(?:\.\d+)?\s*(?:-|–|\bto\b|\bor\b)\s*(?=\d)/g, "");                                  // 3-4 days: 4
+    on(/(\d+)\s*\/\s*(7|52|12|24)(?![\d/])/g, (m, n, u) => ` ${n} ${{ 7: "days", 52: "weeks", 12: "months", 24: "hours" }[u]} `);   // 5/7, 2/52, 3/12, 6/24
+    on(/[?.;!]+(?=\s*(?:[x×*]|for\b|since\b)\s*\d)|\?+(?=\s*\d)/g, " ");                                     // "cough? x2d"
+    on(/(?<!\bse)[x×*]\s*(?=\d)/g, " "); on(/(\d)(?=\p{L})/gu, "$1 "); on(/(\p{L})(?=\d)/gu, "$1 ");                 // x5d
+    if (vocab.size) {
+      t = cutWords(t, /\p{L}+/gu, (w, before) => (/\d\s*$/.test(before) && afterNumber(w, vocab)) || apart(w, vocab));
+      on(/\p{L}{3,}/gu, w => (UNIT[w] || (vocab.has(w) && !SLIPS.has(w)) ? w : heard(w)));
+    }
+    on(/[+&]/g, " and "); on(/\//g, " or "); on(/:/g, " ");
+    const out = [];
+    let parts = [], w = [];
+    w.at = [];
+    const part = () => { if (w.length) parts.push(w); w = []; w.at = []; }, sentence = () => { part(); if (parts.length) out.push(parts); parts = []; };
+    for (const m of t.s.matchAll(/\d+(?:\.\d+)?|\p{L}+|[,;!?\n\r.]/gu)) {
+      const x = m[0], i = m.index;
+      if (x === ",") part();
+      else if (x === "but" || (/^[;!?\n\r.]$/.test(x) && !(x === "." && /\d/.test(t.s[i + 1] || "")))) sentence();
+      else if (x !== ".") { w.push(x); w.at.push([t.at[i][0], t.at[i + x.length - 1][1]]); }
+    }
+    sentence();
+    return out;
   }
 
   /* names put together from short lists, for a complaint that can be in many places: "pain in" + "the left" + "knee",
@@ -444,6 +591,7 @@
     NOT_COMPLAINTS.forEach(t => push(t, { status: "ignore" }));
     list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.takes || p.takesFrom || p.aloneUnless || p.bare).map(([id, p]) => [id,
       { bare: p.bare && { said: p.bare.said, unless: new Set(p.bare.unless) }, notBefore: longFirst(p.notBefore), takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), takesFrom: new Set(p.takesFrom || []), aloneUnless: p.aloneUnless && new Set(p.aloneUnless) }]));
+    list.vocab = new Set(list.flatMap(e => e.words).concat(list.patterns.flatMap(p => [...p.before, ...p.at, ...p.after].flat())));
     return list.sort((a, b) => b.words.length - a.words.length || (b.status === "aged") - (a.status === "aged"));
   }
 
@@ -495,7 +643,9 @@
      takes: words of another complaint that are part of this one when both are written ("white discharge with itching")
      takesFrom: whole complaints that are part of this one when both are written ("snake bite, vomiting"), unless they
        have lasted longer than it has, or longer than 2 weeks where it has no days ("knee pain for years, snake bite today") */
-  OPD.parseComplaints = (text, presentations, planned = OPD.PLANNED, pt = null, more = "") => {
+  OPD.parseComplaints = (...a) => { const { found, planned } = readText(...a); return { found, planned }; };
+  // named: every complaint written, with the time it was given (by); times: every time written
+  function readText(text, presentations, planned = OPD.PLANNED, pt = null, more = "") {
     const list = phrasesOnce(presentations, planned, !!pt && pt.sex === "m"), found = [], later = [], named = [], all = new Set(wordsOf(text));
     const follows = (p, w, i) => ((list.rules.get(p.id) || {}).notBefore || []).some(x => x.every((y, j) => w[i + j] === y));
     const aged = once(p => { const a = presentations[p.id].afterAge; return (!!pt && pt.ageY != null && pt.ageY >= a.from) || OPD.clueState(text + "\n" + more, a.said) === "yes" ? { ...p, status: "match", site: a.site } : null; });
@@ -507,7 +657,9 @@
       return late ? { ...late, status: now && now.status === "alone" ? "alone" : "match" } : now;
     };
     const settled = p => { if (p.status === "bare") return bare(p); const r = p.status === "alone" && (list.rules.get(p.id) || {}).aloneUnless; return r ? { ...p, status: [...r].some(x => all.has(x)) ? "ignore" : "match" } : p; };
-    sentencesOf(text).forEach(parts => {
+    const times = [], give = (c, d) => { c.days = d.days; c.by = d; };
+    let carry = [];                                              // named in the sentence before, still without a time
+    sentencesOf(text, list.vocab, pt).forEach(parts => {
       const mask = deniedMask(parts), ev = [];
       parts.forEach((w, pi) => {
         if (pi) ev.push({ t: "," });
@@ -517,33 +669,58 @@
             const n = p.words.length;
             const over = OVER.has(w[["is", "was", "has", "now"].includes(w[i + n]) ? i + n + 1 : i + n]);
             const other = follows(p, w, i + n);     // then the last word is read again, for the complaint it does belong to: "bitten on [leg by a dog]"
-            if (q.status !== "ignore" && !mask[pi][i] && !deniedAfter(w, i + n) && !other) ev.push({ t: "c", p: q, days: null, over });
+            if (q.status !== "ignore" && !mask[pi][i] && !deniedAfter(w, i + n) && !other) ev.push({ t: "c", p: q, days: null, over, tied: w[i - 1] === "with", a: w.at[i][0], b: w.at[i + n - 1][1] });
             i += other && n > 1 ? n - 1 : n;
             continue;
           }
-          if (w[i] === "owndays") { const e = ev[ev.length - 1]; if (e && e.t === "c" && e.p.own) { e.days = +w[i + 1]; e.fixed = true; } i += 2; continue; }
+          if (w[i] === "owndays") { const e = ev[ev.length - 1]; if (e && e.t === "c" && e.p.own) { e.days = +w[i + 1]; e.fixed = true; e.b = Math.max(e.b, w.at[i + 1][1]); } i += 2; continue; }
           const d = durationAt(w, i);
-          if (d) { ev.push({ t: "d", days: d.days }); i += d.len; } else i++;
+          if (d) { const e = { t: "d", ...d, part: pi, i, a: w.at[i][0], b: w.at[i + d.len - 1][1] }; ev.push(e); times.push(e); i += d.len; } else i++;
         }
       });
+      const next = k => { while (ev[k] && ev[k].t === ",") k++; return k; };
+      const run = (k, t) => { const r = []; for (k = next(k); ev[k] && ev[k].t === t; k = next(k + 1)) r.push(k); return r; };
+      // "fever cough headache 5d 2w 3d", "5d 2w fever cough": as many times as complaints, in the same order
+      for (let k = 0; k < ev.length; k++) {
+        if (ev[k].t === ",") continue;
+        const A = run(k, ev[k].t), Z = run(A[A.length - 1] + 1, ev[k].t === "c" ? "d" : "c"), after = next((Z.length ? Z[Z.length - 1] : A[A.length - 1]) + 1);
+        const own = ev[after] && ev[after].t === ev[k].t && (ev[next(after + 1)] || {}).t !== (ev[k].t === "c" ? "d" : "c");     // "fever, cough 3 days, 2 days headache"
+        if (A.length > 1 && A.length === Z.length && !own && ![...A, ...Z].some(j => ev[j].over || ev[j].fixed || (ev[j].p && ev[j].p.own))) {
+          A.forEach((j, n) => { const [c, d] = ev[k].t === "c" ? [ev[j], ev[Z[n]]] : [ev[Z[n]], ev[j]]; give(c, d); c.paired = d.paired = true; });
+          k = Z[Z.length - 1];
+        } else k = A[A.length - 1];
+      }
+      // "1 year 2 months" is one time, unless a complaint follows it: "fever 2 weeks 5 days cough"
+      for (let k = ev.length - 2; k >= 0; k--) {
+        const x = ev[k], y = ev[k + 1];
+        if (x.t !== "d" || y.t !== "d" || x.paired || y.paired || !(x.unit > y.unit) || x.part !== y.part || (ev[k + 2] || {}).t === "c") continue;
+        if (y.i - x.i - x.len > (y.i > x.i + x.len && parts[x.part][x.i + x.len] === "and" ? 1 : 0)) continue;
+        Object.assign(x, { days: x.days + y.days, say: `${x.say} ${y.say}`, b: y.b, len: y.i + y.len - x.i });
+        ev.splice(k + 1, 1);
+        times.splice(times.indexOf(y), 1);
+      }
+      if (carry.length && ev[0] && ev[0].t === "d" && ev[0].days < 365 && !ev.some(e => e.t === "c")) carry.forEach(c => give(c, ev[0]));     // "fever. 5 days."
       let open = [], ahead = null, last = null;
       ev.forEach((e, k) => {
+        if (e.paired) { if (e.t === "c") last = e; return; }
         if (e.t === "c") {
           if (e.over || e.fixed) return;                          // "fever settled, cough persisting 2 weeks"
-          if (ahead != null) { e.days = ahead; e.fromAhead = true; if (e.p.own) ahead = null; } else open.push(e);
+          if (ahead) { give(e, ahead); e.fromAhead = true; if (e.p.own) ahead = null; } else open.push(e);
           last = e;
         } else if (e.t === ",") {
           if (ev.slice(k).some(x => x.t === "d")) ahead = null;   // "5 days fever, 2 days cough"
+          open = open.filter(c => !(c.tied && (ev[ev.indexOf(c) - 1] || {}).t === "d"));     // "headache 2 hours with vomiting, cough 5 weeks"
         } else if (last && last.p.own && ev[k - 1] === last && open.includes(last)) {
-          last.days = e.days; open = open.filter(x => x !== last); ahead = null;     // "vomiting, no periods for 2 months"
+          give(last, e); open = open.filter(x => x !== last); ahead = null;     // "vomiting, no periods for 2 months"
         } else if (open.length) {
           const once = c => e.days > 14 && !!((list.rules.get(c.p.id) || {}).takesFrom || new Set()).size && open.some(o => o.p.id !== c.p.id);     // "snake bite, knee pain 2 years": not a bite of 2 years ago
-          open.forEach(c => { if (!once(c)) c.days = e.days; });
+          open.forEach(c => { if (!once(c)) give(c, e); });
           open = []; ahead = null;
         } else if (ev[k + 1] && ev[k + 1].t === "c") {
-          if (e.days < 365) ahead = e.days;                       // "45 y male with fever": an age, not a duration
-        } else if (last && last.fromAhead) last.days = e.days;
+          if (e.days < 365) ahead = e;                       // "45 y male with fever": an age, not a duration
+        } else if (last && (last.fromAhead || (last.by && last.by.unit === MINUTE && e.days >= 1 && last.by.part === e.part))) give(last, e);     // "chest pain 10 minutes on and off 2 days"
       });
+      carry = open;
       named.push(...ev.filter(e => e.t === "c"));
     });
     const ruleOf = (e, k) => (list.rules.get(e.p.id) || {})[k] || new Set(), since = id => named.filter(e => e.p.id === id).reduce((a, e) => (e.days == null ? a : Math.max(a ?? 0, e.days)), null);
@@ -558,13 +735,14 @@
       else { if (p.site) had.site = p.site; if (ownTime.has(p.id) && !p.own) { had.days = days; ownTime.delete(p.id); } else if (had.days == null && (!p.own || ownTime.has(p.id))) had.days = days; if (p.status === "match" || had.status === "alone") had.status = p.status; }
     });
     const sure = found.filter(f => f.status !== "alone");
-    return { found: sure.length ? sure : found.map(f => ({ ...f, status: "match" })), planned: later };
-  };
+    return { found: sure.length ? sure : found.map(f => ({ ...f, status: "match" })), planned: later, named, times };
+  }
 
   OPD.daysLabel = d => {
     if (d == null) return "";
     const say = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"}`;
-    if (d < 1) return "under a day";
+    if (d < HOUR) return say(Math.max(1, Math.round(d / MINUTE)), "minute");
+    if (d < 1) return say(Math.round(d / HOUR), "hour");
     if (d >= 365) return say(Math.round(d / 365), "year");
     if (d % 30 === 0) return say(d / 30, "month");
     return d >= 14 && (d > 30 || d % 7 === 0) ? say(Math.round(d / 7), "week") : say(Math.round(d), "day");
@@ -700,6 +878,206 @@
     }
     return `${cur}, ${siteText}`;
   };
+
+  /* ---------- the names of the complaints, as they are offered while typing and written in the note ----------
+     The first ones are the usual ones. A complaint typed in other words keeps them; a misspelt one gets the name here. */
+  OPD.NAMES = {
+    fever: ["fever", "high grade fever", "low grade fever", "fever with chills", "chills and rigors"],
+    cough: ["cough", "dry cough", "productive cough", "cough with sputum", "coughing blood"],
+    "sore-throat": ["sore throat", "throat pain", "pain on swallowing"],
+    headache: ["headache", "migraine"],
+    "abdominal-pain": ["abdominal pain", "pain abdomen", "epigastric pain", "lower abdominal pain", "stomach pain", "stomach ache", "abdominal cramps", "loin pain", "heartburn", "bloating", "period pain"],
+    "diarrhoea-vomiting": ["diarrhoea", "loose motions", "loose stools", "watery stools", "vomiting", "nausea", "nausea and vomiting", "diarrhoea and vomiting", "blood in stool", "black stools"],
+    "urine-symptoms": ["burning urination", "burning micturition", "urinary symptoms", "painful urination", "frequent urination", "blood in urine", "difficulty passing urine", "dysuria", "urinary incontinence"],
+    "back-pain": ["back pain", "low back pain", "upper back pain", "backache", "sciatica"],
+    "joint-pain": ["joint pain", "knee pain", "shoulder pain", "hip pain", "ankle pain", "elbow pain", "wrist pain", "joint swelling", "pain in multiple joints"],
+    "chest-pain": ["chest pain", "chest tightness", "chest discomfort", "chest heaviness"],
+    breathlessness: ["breathlessness", "shortness of breath", "difficulty breathing", "wheezing", "breathlessness on exertion"],
+    dizziness: ["dizziness", "giddiness", "vertigo", "fainting", "syncope", "loss of consciousness"],
+    "rash-itch": ["rash", "itching", "skin rash", "rash and itching", "itching all over"],
+    "vaginal-discharge": ["vaginal discharge", "white discharge", "white discharge PV", "foul smelling vaginal discharge"],
+    "snake-bite": ["snake bite"],
+    "animal-bite": ["dog bite", "cat bite", "monkey bite", "animal bite", "animal scratch"],
+    "heavy-irregular-periods": ["heavy periods", "irregular periods", "missed period", "no periods", "bleeding PV", "spotting between periods", "prolonged periods"]
+  };
+  // short forms, written out
+  const SHORT_FOR = { fvr: "fever", cgh: "cough", st: "sore throat", ha: "headache", sob: "shortness of breath", "s o b": "shortness of breath", doe: "breathlessness on exertion", soboe: "breathlessness on exertion", cp: "chest pain", "ch pain": "chest pain", "c pain": "chest pain",
+    "abd pain": "abdominal pain", "abdo pain": "abdominal pain", "abdom pain": "abdominal pain", "pain abd": "pain abdomen", "pain abdo": "pain abdomen", "epig pain": "epigastric pain", lbp: "low back pain", lm: "loose motions", nv: "nausea and vomiting", dv: "diarrhoea and vomiting",
+    "jt pain": "joint pain", "jt pains": "joint pain", "burning mict": "burning micturition", "freq mict": "frequent urination", wdpv: "white discharge PV", "wd pv": "white discharge PV" };
+  const nameWords = once1(t => wordsOf(t)), sameWord = (x, y) => x === y || (x.length >= 4 && y.length >= 5 && !REAL_WORDS.has(x) && x[0] === y[0] && edits(x, y, 2) <= (y.length >= 7 ? 2 : 1));
+  // how a complaint is written in the note
+  function sayName(typed, id) {
+    const own = typed.replace(/\s+/g, " ").trim(), typedKey = wordsOf(own).join(" "), w = wordsOf(own).map(x => (SLIPS.has(x) || !(OPD.NAMES[id] || []).some(n => nameWords(n).includes(x)) ? heard(x) : x)), key = w.join(" "), names = OPD.NAMES[id] || [];
+    if (SHORT_FOR[typedKey]) return SHORT_FOR[typedKey];
+    const same = names.find(n => nameWords(n).join(" ") === key) || names.find(n => { const x = nameWords(n); return x.length === w.length && x.every((y, i) => sameWord(w[i], y)); }) || names.find(n => n.includes(" ") && nameWords(n).join("") === w.join(""));     // "sorethroat"
+    const known = names.flatMap(nameWords);          // a slip in one word of a name that is not on the list: "burning urin"
+    return same || own.replace(/\p{L}{4,}/gu, x => { const low = x.toLowerCase(), y = known.includes(low) ? null : known.find(k => slip(low, k)); return y || (x === x.toUpperCase() ? low : x); });
+  }
+
+  /* ---------- the complaints as lines of the note, the most recent first ----------
+     The text is cut into one piece for each time given. In its piece a complaint gets its proper name and its time is
+     written out; every other word stays, in the doctor's own order. Complaints without a time come last.
+     Returns { lines, says: { id: how long it was said to last } }. */
+  const JOINER = "(?:and|with|also|plus|along\\s+with|associated\\s+with|a\\/w)";
+  const QUALITY = new Set("severe mild moderate sudden acute chronic intermittent continuous constant high low grade dry wet productive bloody blood stained watery painful painless burning left right lt rt bilateral both sided side upper lower persistent recurrent repeated worsening new onset throbbing sharp dull crampy colicky pulsating frequent generalised generalized diffuse nocturnal night evening associated some slight occasional on the a his her same old".split(" "));
+  const NOT_A_NAME = new Set("patient male female known case with since from about history aged years months have having came come seen here this that been also then after before when while took taken taking treated used using admitted applied given gave tablet tablets injection review follow without denies more most none nothing".split(" "));
+  // a time after these is not that of a new complaint: "worse since 3 days", "took PCM 2 days"
+  const NOT_ALONE = new Set("took taken taking treated used using admitted applied given gave without worse worsened worsening increased increasing aggravated progressive more improved improving better relieved relief episodes episode times time ago".split(" "));
+  const HEDGE = /(?:\b(about|around|approximately|approx|nearly|almost|roughly|over|more than|less than|at least)\.?\s*|([~<>≥≤])\s*)$/i;
+  const neat = t => t.replace(/\s*\n\s*/g, ", ").replace(/(?<=\p{L}{3}) n (?=\p{L}{3})/giu, " and ").replace(/[ \t]+/g, " ").replace(/\(\s+/g, "(").replace(/\(\s*\)/g, "").replace(/\s+([,.;:)])/g, "$1").replace(/([,;:.])(?:\s*[,;:.])+/g, "$1")
+    .replace(new RegExp(`^(?:[\\s,;:.&+)!–-]+|\\?(?=\\s|$)|${JOINER}(?=\\s|$))+`, "i"), "").replace(new RegExp(`(?:[\\s,;:.&(!?–-]+|(?<!\\+)\\+(?!\\+)|(?<=^|[\\s,;:.&+(!?–-])(?:${JOINER}|x|for|since)(?=$|[\\s,;:.&+(!?–-]))+$`, "i"), "").trim();
+  // "since yest", "since sunday", "since jan"
+  const sayWhen = t => t.replace(/\b(?:yest|yday|yest?erday|yesterdy|ystrday)\b\.?/gi, "yesterday").replace(/\b(?:(?:sun|mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?)(?:day)?|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b/g, x => x[0].toUpperCase() + x.slice(1));
+  OPD.complaintLines = (cc, more, data, pt = null) => {
+    const S = String(cc || ""), plain = S.split("\n").map(x => x.trim()).filter(Boolean), says = {};
+    if (!plain.length) return { lines: [], says };
+    const r = readText(S, data.presentations, OPD.PLANNED, pt, more), used = new Set(r.named.map(e => e.by).filter(Boolean));
+    const things = r.named.filter(e => e.p.id).sort((a, b) => a.a - b.a).filter((e, i, l) => !i || e.a >= l[i - 1].b), marks = [...things, ...r.times].sort((a, b) => a.a - b.a);
+    const floorOf = d => marks.reduce((m, x) => (x !== d && x.b <= d.a ? Math.max(m, x.b) : m), 0), ceilOf = d => marks.reduce((m, x) => (x !== d && x.a >= d.b ? Math.min(m, x.a) : m), S.length);
+
+    /* ---- a time, with the words that only introduce it ---- */
+    r.times.forEach(d => {
+      let pre = S.slice(floorOf(d), d.a), say = d.say, m;
+      const rest = S.slice(d.b, ceilOf(d));
+      if (d.raw) {
+        m = /(?:\b(?:since|from|for|this|last|past|the|on)\s+)*$/i.exec(pre);
+        const t = (m[0] + S.slice(d.a, d.b)).replace(/\s+/g, " ").trim();
+        const said = sayWhen(t === t.toUpperCase() ? t.toLowerCase() : t);
+        return Object.assign(d, { from: d.a - m[0].length, to: d.b, short: said, text: said });
+      }
+      if ((m = /(\d+(?:\.\d+)?)\s*(?:-|–|to|or)\s*$/i.exec(pre))) { say = `${m[1]}-${say.replace(/^1 (\w+)$/, "1 $1s")}`; pre = pre.slice(0, m.index); }
+      if ((m = HEDGE.exec(pre))) { say = m[1] ? `${m[1].toLowerCase()} ${say}` : m[2] + say; pre = pre.slice(0, m.index); }
+      m = /(?:[\s:=([–-]|[×*]|\bx|\b(?:since|for|from|of|the|past|last|during|duration)\b|[,?.;!](?=\s*$))*$/i.exec(pre);
+      const words = /\b(?:since|from|for|x)\b|[×*]/i.test(m[0]), ago = /^\s*(?:ago|back)\b/i.exec(rest);
+      let to = d.b, tail = /^\s*(?:['’]?s?\s*(?:history|hx|h\/o|duration)\b)?(?:\s*\bof\b)?/i.exec(rest)[0];
+      if (ago) tail = ago[0];
+      else if (m[0].includes("(") && /^\s*\)/.test(rest)) tail = /^\s*\)/.exec(rest)[0];
+      to += tail.trim() ? tail.length : 0;
+      Object.assign(d, { from: floorOf(d) + m.index, to, short: say, text: ago && !words ? `${say} ago` : `x ${say}` });
+    });
+    r.found.forEach(f => { const e = r.named.find(x => x.p.id === f.id && x.by && x.days === f.days) || r.named.find(x => x.by && x.days === f.days); if (e && f.days != null) says[f.id] = e.by.short; });
+
+    /* ---- what is not one of the written complaints but has a time of its own: "jaundice x3d", "known HTN 10 years" ---- */
+    r.times.filter(d => !used.has(d)).forEach(d => {
+      const start = Math.max(floorOf(d), marks.reduce((m, x) => (x.to && x.to <= d.from ? Math.max(m, x.to) : m), 0)), text = S.slice(start, d.from), cut = /^[\s\S]*(?:[,;.\n?!+&]|\band\b|\bwith\b)/i.exec(text), own = cut ? text.slice(cut[0].length) : text;
+      const words = own.match(/\p{L}+/gu) || [];
+      if (!words.some(w => (w.length >= 4 && !NOT_A_NAME.has(w.toLowerCase()) && !QUALITY.has(w.toLowerCase())) || /^[A-Z]{2,}$/.test(w)) || words.some(w => NEG.has(w.toLowerCase()) || NOT_ALONE.has(w.toLowerCase()))) return;
+      const a = start + (cut ? cut[0].length : 0) + /^\s*/.exec(own)[0].length;
+      things.push({ a, b: d.from - /\s*$/.exec(own)[0].length, p: {}, days: d.days, by: d });
+      used.add(d);
+    });
+    things.sort((a, b) => a.a - b.a);
+    if (!things.length) return { lines: plain, says };
+
+    /* ---- complaints with the same time, or both without, stay on one line; so does "headache x2h with vomiting" ---- */
+    const groups = [];
+    things.forEach(e => {
+      const g = groups[groups.length - 1], gap = g ? S.slice(g.all[g.all.length - 1].b, e.a) : "";
+      if (g && ((e.by && e.by === g.by) || (!e.by && !g.by && e.days == null && g.days == null) || (!e.by && e.days == null && g.by && !/[;.\n]/.test(gap) && (/\b(?:with|a\/w)\s+(?:\p{L}+\s+){0,2}$/iu.test(gap) || g.all.some(x => x.p.id && x.p.id === e.p.id))))) g.all.push(e);
+      else groups.push({ all: [e], by: e.by || null, days: e.days });
+    });
+
+    /* ---- where one piece ends and the next begins ---- */
+    const strong = t => { let at = -1; for (const m of t.matchAll(/[,;\n!]|\.(?!\d)|\?/g)) at = m[0] === "?" && /(?:^|\s)$/.test(t.slice(0, m.index)) && /^\p{L}/u.test(t.slice(m.index + 1)) ? m.index : m.index + 1; return at; };
+    const cutAt = (from, to) => {
+      const t = S.slice(from, to), at = strong(t);
+      if (at >= 0) return from + at;
+      const w = [...t.matchAll(/\p{L}+/gu)];
+      let k = to;
+      while (w.length && QUALITY.has(w[w.length - 1][0].toLowerCase())) k = from + w.pop().index;     // "severe headache"
+      return k;
+    };
+    groups.forEach((g, i) => {
+      const first = g.all[0], prev = groups[i - 1], lead = g.by && g.by.to <= first.a ? g.by.from : first.a;
+      const left = prev ? Math.max(prev.all[prev.all.length - 1].b, prev.by && prev.by.to <= first.a ? prev.by.to : 0, ...prev.all.map(e => e.b)) : 0;
+      g.start = prev ? cutAt(Math.min(left, lead), lead) : Math.max(0, strong(S.slice(0, lead)));
+    });
+    const extra = [], also = (from, to) => { let t = S.slice(from, to); [...r.times].filter(d => used.has(d) && d.from >= from && d.to <= to).sort((a, b) => b.from - a.from).forEach(d => { t = t.slice(0, d.from - from) + " " + t.slice(d.to - from); }); return t.split("\n").map(neat).filter(x => /[\p{L}\p{N}]/u.test(x)); };
+    extra.push(...also(0, groups[0].start));
+
+    const loud = !/\p{Ll}/u.test(S), quiet = t => (loud ? t.replace(/\p{L}{5,}/gu, x => x.toLowerCase()) : t);
+    groups.forEach((g, i) => {
+      let end = i + 1 < groups.length ? groups[i + 1].start : S.length;
+      const last = Math.max(...g.all.map(e => e.b), g.by && g.by.from >= g.start && g.by.to <= end ? g.by.to : 0), nl = S.slice(last, end).indexOf("\n");
+      if (nl >= 0) { g.after = also(last + nl, end); end = last + nl; }
+      // the pieces to be rewritten, from the left
+      const inside = !!g.by && g.by.from >= g.all[0].b && g.by.to <= end, holder = g.by && [...g.all].reverse().find(e => e.by === g.by);
+      const parts = [...g.all.map(e => ({ a: e.a, b: e.b, e, t: e.fixed || !e.p.id ? quiet(S.slice(e.a, e.b)) : sayName(S.slice(e.a, e.b), e.p.id) })),
+        ...r.times.filter(d => used.has(d) && d.from >= g.start && d.to <= end && !g.all.some(e => d.a < e.b && d.b > e.a)).map(d => ({ a: d.from, b: d.to, d, t: inside && d === g.by ? d.text : "" }))].sort((x, y) => x.a - y.a);
+      let t = "", at = g.start, was = null;
+      parts.forEach(x => {
+        const gap = S.slice(Math.min(at, x.a), x.a);
+        t += was && was.e && x.e && !gap.trim() ? ", " : x.d && x.t ? gap.replace(/\s*$/, " ") : quiet(gap);
+        t += x.t + (x.e && x.e === holder && !inside ? " " + g.by.text : "");
+        at = x.b; was = x;
+        // "x 2 days no sputum" gets its comma
+        const z = S.slice(at, end);
+        if (((x.d && x.t) || (x.e === holder && x.e && !inside)) && /^\s*[\p{L}\p{N}?]/u.test(z) && !/^\s*(?:with|after|following|since|while|when|during|due|on\s+(?!and\s+off)|and|or|then|but|in|at|morning|afternoon|evening|night)\b/i.test(z)) t += ",";
+        else if (x.d && !x.t) t += " ";
+        if (/^[\p{L}\p{N}]/u.test(z) && x.t) t += " ";
+      });
+      t = neat((t + quiet(S.slice(at, end))).replace(/^\s*(?:(?:the\s+)?(?:pt|patient)\s+)?(?:c\/o|cc|p\/w|complain(?:s|t|ts|ing|ed)?(?:\s+of)?|present(?:s|ed|ing)?\s+with|came\s+with)(?![\p{L}])[\s:.-]*/iu, ""));
+      g.text = t.replace(/^\p{Ll}/u, x => x.toUpperCase());
+    });
+    const timed = groups.filter(g => g.days != null).sort((a, b) => a.days - b.days), rest = groups.filter(g => g.days == null);
+    return { lines: [...timed.map(g => g.text), ...rest.map(g => g.text), ...[...extra, ...groups.flatMap(g => g.after || [])].map(t => t.replace(/^\p{Ll}/u, x => x.toUpperCase()))].filter(Boolean), says };
+  };
+
+  /* ---------- what is being typed, offered in full ----------
+     { from, to, items: [{ text, id?, note? }], sure } for the word or the time that ends at the caret. sure: the word is not
+     finished, so Enter takes the first one; when what is typed can be read already, Enter stays a new line. */
+  const NO_OFFER = new Set("no not and with for since from on off of in the at to is are was has had have or but also a an he she pt".split(" "));
+  const NOT_A_TIME = /(?:\b(?:bp|hr|pr|rr|spo2|sats?|temp|temperature|hb|age[ds]?|after|every|each|lasting|g|p|t|gcs|wt|weight)\s*[:=]?|\/|\.|[<>])\s*$/i;
+  const OFFER_UNITS = [["day", 90], ["week", 60], ["month", 36], ["hour", 72], ["year", 90], ["minute", 90]];
+  const checked = new WeakMap();
+  // offered only when it is read as that complaint in this patient
+  const readsAs = (text, id, data, pt) => {
+    if (!checked.has(data)) checked.set(data, new Map());
+    const seen = checked.get(data), key = [text, pt && pt.sex, pt && pt.ageY != null && Math.floor(pt.ageY / 5)].join("|");
+    if (!seen.has(key)) seen.set(key, OPD.readComplaints(text, "", data, pt).found.some(f => f.id === id));
+    return seen.get(key);
+  };
+  OPD.suggest = (text, caret, data, pt = null) => {
+    const S = String(text || ""), head = S.slice(0, caret), none = { items: [], from: caret, to: caret, sure: false };
+    if (/^[\p{L}\p{N}]/u.test(S.slice(caret))) return none;                    // inside a word
+    const t = /(?:([x×*]\s*)|\b(?:for|since|from)\s+|^|[\s,;:.(=–-]|(?<=\p{L}))(\d{1,3}(?:\.\d)?|half|one|two|three|four|five|six|seven|eight|nine|ten|few|several)(\s*)(\p{L}{0,7})$/iu.exec(head);
+    if (t && (!t[4] || /\d/.test(t[2]) || t[3])) {
+      const lead = t[1] || "", at = head.length - t[2].length - t[3].length - t[4].length, before = head.slice(0, at - lead.length), n = numberOf(t[2].toLowerCase()), u = t[4].toLowerCase(), digits = /^\d/.test(t[2]);
+      if (digits || u || /\b(?:for|since|x)\s+$/i.test(head.slice(0, at))) {
+        const full = OFFER_UNITS.some(([x]) => u === x || u === x + "s") || /^(?:hrs?|wks?|yrs?|mths?|mins?)$/.test(u), alias = { t: "day", mt: "month" }[u];      // written in full, or as short as everyone writes it
+        const units = full || NOT_A_TIME.test(before) || !(n > 0) ? [] : OFFER_UNITS.filter(([x, most]) => (alias ? x === alias : x.startsWith(u)) && n <= most && !(x === "minute" && n < 5) && !(n === 0.5 && x !== "day" && x !== "hour"));
+        if (units.length) return { from: at - lead.length, to: caret, sure: !!u && unitOf(u) == null,
+          items: units.slice(0, 6).map(([x]) => ({ text: (lead ? "x " : "") + (digits ? plural(+t[2], x) : sayUnit(t[2].toLowerCase(), n, UNIT[x], x)), time: true })) };
+        if (full || !u) return none;
+      }
+    }
+    const m = /(?:\p{L}+[ -]+){0,4}\p{L}+ ?$/u.exec(head);
+    if (!m) return none;
+    const words = [...m[0].matchAll(/\p{L}+/gu)], open = / $/.test(m[0]), cap = c => (t0 => (/^\p{Lu}/u.test(c) && !/^\p{Lu}{2}/u.test(c) ? t0.replace(/^\p{Ll}/u, x => x.toUpperCase()) : t0));
+    const all = Object.keys(data.presentations || {}).filter(id => OPD.NAMES[id] && !(data.presentations[id].who === "f" && pt && pt.sex === "m")).flatMap(id => OPD.NAMES[id].map((n, i) => ({ n, id, i, low: n.toLowerCase() })));
+    for (let k = 0; k < words.length; k++) {
+      const from = m.index + words[k].index, raw = head.slice(from), q = raw.toLowerCase().replace(/[ -]+/g, " "), bare = q.trim(), one = k === words.length - 1;
+      if (bare.length < 2 || (one && NO_OFFER.has(bare)) || NO_OFFER.has(bare.split(" ")[0]) && bare !== "no" && !/^no \p{L}/u.test(bare)) continue;
+      const short = SHORT_FOR[bare], known = all.some(x => x.low === bare);
+      if (known || (open && (short || one && readTail(bare, data, pt)))) return none;             // the complaint is finished
+      const rank = x => (short === x.n ? 0 : x.low === bare ? 9 : x.low.startsWith(q) ? 1 : one && !open && x.low.split(" ").some((y, j) => j && y.startsWith(bare)) ? 2 : one && !open && bare.length >= 4 && misses(bare, x.low) ? 3 : 9);
+      const got = all.map(x => ({ ...x, r: rank(x) })).filter(x => x.r < 9).sort((a, b) => a.r - b.r || (a.r === 1 ? 0 : a.i - b.i));
+      const best = got.filter(x => x.r < 3 || !got.some(y => y.r < 3)), items = [];
+      for (const x of best) { if (items.length >= 6) break; if (readsAs(x.n, x.id, data, pt)) items.push({ text: cap(raw)(x.n), id: x.id }); }
+      if (items.length) return { from, to: caret, items, sure: !known && !(short ? false : one && bare.length > 3 && best[0].r > 1 && readTail(bare, data, pt)) };
+    }
+    return none;
+  };
+  const readTail = (t, data, pt) => OPD.readComplaints(t, "", data, pt).found.length > 0;
+  // one letter wrong so far: "diah" for "diarrhoea", "feav" for "fever"
+  const misses = (q, name) => name.split(" ").some(y => y.length >= 4 && y[0] === q[0] && [0, -1, 1].some(d => q.length + d >= 3 && q.length + d <= y.length && edits(q, y.slice(0, q.length + d), 1) <= 1)) || (heard(q) !== q && name.split(" ").some(y => y === heard(q)));
+
+  /* a symptom picked from the list of those worked on: it takes the place of the one picked before it, unless the doctor has typed since */
+  OPD.pickComplaint = (cc, last, name) => {
+    const cur = String(cc || "").trim();
+    return !cur || (last && cur === last) ? name : `${cur.replace(/[,;.\s]+$/, "")}, ${name}`;
+  };
+  OPD.workedOn = data => Object.entries(data.presentations || {}).filter(([, p]) => !p.unwritten).map(([id, p]) => ({ id, title: p.title, text: p.title.toLowerCase() }));
 
   // what an examination line adds to the history: the ready-made normal words, and parts that say normal, are left out
   const NORMAL_WORDS = /\b(?:normal|nad|unremarkable|soft|supple|clear|non[- ]?tender|not tender)\b/i;
@@ -1085,13 +1463,13 @@
   // "Oral rehydration salts powder ... 1L: containing (Glucose: 75 mEq; ...) sachet": the note needs the name only
   OPD.shortFormulation = f => String(f).replace(/:\s*containing\b.*$/i, "").replace(/\s+SUMMARY Vital\b.*$/, "");     // the second: a table heading of the printed NEML caught in a name
 
-  // view: {exam: [{id, label}], ddx: [{id, short}], tests: {id: test}, rx: [{key, short, formulation, dose, off?, why?}]}
+  // view: {cc: [line], exam: [{id, label}], ddx: [{id, short}], tests: {id: test}, rx: [{key, short, formulation, dose, off?, why?}]}
   OPD.noteBlocks = (consult, pt, view) => {
     const out = [], put = (k, s, g, name, t, more) => { if (t) out.push({ k, s, g, name, t, ...more }); };
     const list = (k, g, name, label, items) => { const v = Object.values(items); put(k, k === "vitals" ? "oe" : k, g, name, v.length ? label + " " + v.join(", ") : "", { items, ...(k === "vitals" ? { head: "O/E:" } : {}) }); };
     put("pt", "hx", "hx", "patient", OPD.patientLine(pt, consult));
-    const cc = clean(consult.cc).split("\n").map(x => x.trim()).filter(Boolean).join("; ");
-    if (cc) put("cc", "hx", "hx", "complaints", "C/O: " + cc);
+    const cc = view.cc || [clean(consult.cc).split("\n").map(x => x.trim()).filter(Boolean).join("; ")].filter(Boolean);     // the most recent first: OPD.complaintLines
+    if (cc.length) put("cc", "hx", "hx", "complaints", "C/O:" + (cc.length > 1 ? cc.map(x => "\n- " + x).join("") : " " + cc[0]));
     OPD.HISTORY_FIELDS.forEach(([k, , label]) => {
       const v = clean(consult[k]);
       if (v) put(k, "hx", "hx", label, label + ": " + v, k === "obs" && !OPD.showPregnancyToggles(pt) ? { off: true } : {});
