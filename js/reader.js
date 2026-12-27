@@ -79,9 +79,12 @@
     var t = THEMES.filter(function (x) { return x[0] === P.rt; })[0];
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute("content", P.rt === "classic" ? "#0F2C59" : t[3]);
+    document.dispatchEvent(new Event("cdg-theme"));   // js/app.js sets the light or dark tint that goes with the theme
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} apply(); }
   apply();   // before first paint
+  // for the light/dark button and "Reset to default" in js/app.js
+  window.CDG_THEME = { get: function () { return P.rt || "classic"; }, set: function (rt) { P.rt = rt; save(); }, reset: function () { P = Object.assign({}, DEF); save(); } };
 
   /* ---------- helpers ---------- */
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -319,10 +322,7 @@
   }
   function refreshPanel() { var o = $("#prefsBody .rd-opts"); if (o) o.remove(); enhancePanel(); }
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(".rd-opts button[data-rk]"); if (!b) {
-      if (e.target.closest && e.target.closest("#prefsWrap [data-reset]")) { P = Object.assign({}, DEF); save(); setTimeout(refreshPanel, 0); }
-      return;
-    }
+    var b = e.target.closest && e.target.closest(".rd-opts button[data-rk]"); if (!b) return;
     var k = b.getAttribute("data-rk"), v = b.getAttribute("data-rv");
     P[k] = v;
     if (k === "rl" && v === "side") { var s = $("#tocShow"); if (s && root.dataset.toc === "closed") s.click(); }

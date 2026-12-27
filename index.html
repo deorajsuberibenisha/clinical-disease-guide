@@ -19,17 +19,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>
 /* Apply saved reading preferences before first paint, so nothing flashes */
-(function(){var d=document.documentElement,p={};try{p=JSON.parse(localStorage.getItem("cdg-prefs")||"{}")}catch(e){}
-var dark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
-d.dataset.tint=p.tint&&p.tint!=="auto"?p.tint:(dark?"sepia":"paper");d.dataset.style=p.style||"classic";d.dataset.font=p.font||"textbook";
+(function(){var d=document.documentElement,p={},rt="";try{p=JSON.parse(localStorage.getItem("cdg-prefs")||"{}")}catch(e){}try{rt=JSON.parse(localStorage.getItem("cdg-reader")||"{}").rt}catch(e){}
+/* The page is dark when data-tint is "sepia". A reading theme (js/reader.js) that is light or dark by itself decides; otherwise the chosen tint, and "auto" follows the device */
+window.CDG_TINT=function(tint,rt){var t=tint&&tint!=="auto"?tint:window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"sepia":"paper";
+return rt==="midnight"||rt==="graphite"?"sepia":rt&&rt!=="classic"&&t==="sepia"?"paper":t};
+d.dataset.tint=CDG_TINT(p.tint,rt);d.dataset.style=p.style||"classic";d.dataset.font=p.font||"textbook";
 d.dataset.width=p.width||"medium";d.dataset.spacing=p.spacing||"comfortable";d.style.setProperty("--scale",(p.size||100)/100);d.dataset.toc=p.toc||"open";
 if(p.hideBhutan)d.dataset.hideBhutan="1";if(p.hideImages)d.dataset.hideImages="1";})();
 </script>
-<link rel="stylesheet" href="css/guide.css?v=20261231nwq7">
+<link rel="stylesheet" href="css/guide.css?v=20261227m">
 <link rel="stylesheet" href="css/opd.css?v=20261227a">
 <link rel="stylesheet" href="css/game.css?v=20261231nvq14">
-<link rel="stylesheet" href="css/reader.css?v=20261231nxr4">
-<script src="js/reader.js?v=20261231nxr4"></script>
+<link rel="stylesheet" href="css/reader.css?v=20261227m">
+<script src="js/reader.js?v=20261227m"></script>
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -49,6 +51,7 @@ if(p.hideBhutan)d.dataset.hideBhutan="1";if(p.hideImages)d.dataset.hideImages="1
   <a class="aa" href="#/drugs" title="Drug library"><span aria-hidden="true">℞</span><span class="aa-txt">Drugs</span></a>
   <a class="aa" href="#/opd" title="OPD consult"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6v-1a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1z"/><path d="M9 11h6M9 15h4"/></svg><span class="aa-txt">OPD</span></a>
   <button type="button" class="aa pt-btn" id="ptBtn" aria-haspopup="dialog" aria-expanded="false" title="Patient for dose calculations"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.6 3.8-5.6 7.5-5.6s6.7 2 7.5 5.6"/></svg><span class="aa-txt" id="ptLbl">Patient</span></button>
+  <button type="button" class="aa mode" id="modeBtn" title="Switch to dark mode" aria-label="Switch to dark mode"><b class="m-ic" aria-hidden="true"><svg class="m-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6Z"/></svg><svg class="m-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg></b><span class="aa-txt m-tx"><span class="m-moon">Dark</span><span class="m-sun">Light</span></span></button>
   <button type="button" class="aa" id="aaBtn" aria-haspopup="dialog" aria-expanded="false" title="Reading settings">
     <span aria-hidden="true">Aa</span><span class="aa-txt">Reading</span>
   </button>
@@ -3354,7 +3357,7 @@ if(p.hideBhutan)d.dataset.hideBhutan="1";if(p.hideImages)d.dataset.hideImages="1
 <script src="js/opd-ui.js?v=20261227a"></script>
 <!-- OPD end -->
 </template>
-<script type="application/json" id="packs">{"core":{"u":"js/pack-core.json?v=h7ff93b0d0f","s":"1oojl0q"},"opd":{"u":"js/pack-opd.json?v=h0973021c68","s":"954o6g"},"app":"20261231nxr47","v":{"js/search-text.js":"h006037f751","js/catalog-uses.js":"h26e6a3b6b2","js/vendor/pdfmake.min.js":"he315f3e0df","js/vendor/vfs_fonts.js":"h1c50e5eb87","js/vendor/html-to-pdfmake.js":"h2fbbcf10f3","js/pdf-make.js":"h6733fcc415"}}</script>
+<script type="application/json" id="packs">{"core":{"u":"js/pack-core.json?v=h7ff93b0d0f","s":"1oojl0q"},"opd":{"u":"js/pack-opd.json?v=h0973021c68","s":"954o6g"},"app":"20261227m","v":{"js/search-text.js":"h006037f751","js/catalog-uses.js":"h26e6a3b6b2","js/vendor/pdfmake.min.js":"he315f3e0df","js/vendor/vfs_fonts.js":"h1c50e5eb87","js/vendor/html-to-pdfmake.js":"h2fbbcf10f3","js/pdf-make.js":"h6733fcc415"}}</script>
 <template id="lazylearn">
 <link rel="stylesheet" href="css/learn.css?v=20261231nxr54">
 <script src="js/game-monitor.js?v=20261231nxr39"></script>
@@ -3831,7 +3834,7 @@ if(p.hideBhutan)d.dataset.hideBhutan="1";if(p.hideImages)d.dataset.hideImages="1
 <script src="js/game-cases-590.js?v=h8a49697a3f"></script>
 </template><!--lazygame-end-->
 <script src="js/game.js?v=20261231nvq14"></script>
-<script src="js/app.js?v=20261231nxr47"></script>
+<script src="js/app.js?v=20261227m"></script>
 <script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <div class="ios-tip" id="iosTip" hidden role="dialog" aria-label="Install on iPhone or iPad"><div class="ios-card"><b>Install on iPhone or iPad</b><ol><li>Tap the <b>Share</b> button <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 15V3m0 0-4 4m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> in Safari.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol><p>The guide then opens full-screen from its own icon and works offline.</p><button type="button" class="btn" data-close>Got it</button></div></div>
 <script src="js/install.js?v=20261223z"></script>

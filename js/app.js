@@ -735,9 +735,20 @@
   /* ---------- reading settings ---------- */
   const DEF = { style: "classic", tint: "auto", font: "textbook", size: 100, width: "medium", spacing: "comfortable", hideBhutan: false, hideImages: false, toc: "open" };
   let prefs = { ...DEF }; try { prefs = { ...DEF, ...JSON.parse(localStorage.getItem("cdg-prefs") || "{}") }; } catch (e) {}
+  // Light or dark, from the button in the top bar. It goes back to the light look and the dark look used last (tint + reading theme).
+  const modeBtn = $("#modeBtn"), isDark = () => root.dataset.tint === "sepia";
+  const PAIR = { classic: "classic", lavender: "midnight", midnight: "lavender", graphite: "classic" };   // the first time: the same look after dark, or before it
+  function setDark(on) {
+    const rt = CDG_THEME.get(), looks = prefs.looks = { ...prefs.looks, [on ? "light" : "dark"]: [prefs.tint, rt] };
+    const [tint, theme] = looks[on ? "dark" : "light"] || ["auto", PAIR[rt] || "graphite"];
+    prefs.tint = (CDG_TINT(tint, theme) === "sepia") === on ? tint : on ? "sepia" : "paper";   // "auto" stays "auto" while the device agrees
+    CDG_THEME.set(theme);   // saves the theme and calls applyPrefs
+  }
+  modeBtn.addEventListener("click", () => setDark(!isDark()));
+  document.addEventListener("cdg-theme", () => applyPrefs());
   function applyPrefs() {
-    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.tint = prefs.tint === "auto" ? (dark ? "sepia" : "paper") : prefs.tint;
+    root.dataset.tint = CDG_TINT(prefs.tint, CDG_THEME.get());
+    const go = "Switch to " + (isDark() ? "light" : "dark") + " mode"; modeBtn.title = go; modeBtn.setAttribute("aria-label", go);
     root.dataset.style = prefs.style; root.dataset.font = prefs.font; root.dataset.width = prefs.width; root.dataset.spacing = prefs.spacing;
     root.style.setProperty("--scale", prefs.size / 100); root.dataset.toc = prefs.toc;
     prefs.hideBhutan ? root.dataset.hideBhutan = "1" : delete root.dataset.hideBhutan;
@@ -745,7 +756,7 @@
     try { localStorage.setItem("cdg-prefs", JSON.stringify(prefs)); } catch (e) {}
   }
   const STYLES = [["classic", "Classic", "Paper cards, serif headings, floating contents"], ["minimal", "Minimal", "Flat and quiet, modern type, no boxes"], ["focus", "Focus", "One calm column, larger text, bar hides as you read"], ["compact", "Compact", "Dense tables and small type for the bedside"]];
-  const TINTS = [["auto", "Auto", "linear-gradient(90deg,#F8F6F1 50%,#28231E 50%)"], ["paper", "Paper", "#F8F6F1"], ["white", "White", "#FFFFFF"], ["sage", "Sage", "#EDF2EC"], ["sepia", "Night", "#28231E"]];
+  const TINTS = [["auto", "Auto", "linear-gradient(90deg,#F8F6F1 50%,#28231E 50%)"], ["paper", "Paper", "#F8F6F1"], ["white", "White", "#FFFFFF"], ["sage", "Sage", "#EDF2EC"], ["sepia", "Dark", "#28231E"]];
   const seg = (key, opts) => `<div class="seg">${opts.map(([v, l]) => `<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${prefs[key] === v}">${l}</button>`).join("")}</div>`;
   function renderPrefs() {
     $("#prefsBody").innerHTML = `
@@ -767,7 +778,7 @@
   aa.addEventListener("click", () => prefsWrap.hidden ? openPrefs() : closePrefs());
   prefsWrap.addEventListener("click", e => {
     if (e.target.closest("[data-close-prefs]")) return closePrefs();
-    if (e.target.closest("[data-reset]")) { prefs = { ...DEF }; applyPrefs(); return renderPrefs(); }
+    if (e.target.closest("[data-reset]")) { prefs = { ...DEF }; CDG_THEME.reset(); return renderPrefs(); }   // the reading theme too; it calls applyPrefs
     const b = e.target.closest("button[data-k]"); if (!b) return;
     prefs[b.dataset.k] = b.dataset.v; applyPrefs(); renderPrefs();
   });
