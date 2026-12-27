@@ -5094,6 +5094,704 @@ CDG_LEARN.add("lab", [
   ]
  ]
 },
+{
+id:"lab-trop",
+grp:"Heart and muscle",
+t:"Troponin",
+see:"Is heart muscle being injured now, and is the cause a blocked artery or something else?",
+also:["troponin I","troponin T","hs-cTn","high-sensitivity troponin","cardiac troponin","cTnI","cTnT"],
+ch:[["acs-adult","Acute coronary syndrome"],["chest-pain-adult-approach","Chest pain in adults"],["chest-pain-child","Chest pain in children"],["myocarditis","Myocarditis"],["pericarditis-adult","Pericarditis"],["acute-heart-failure","Acute heart failure"],["takotsubo-cardiomyopathy","Takotsubo cardiomyopathy"],["sepsis-adult","Sepsis in adults"],["ckd-adult","Chronic kidney disease"],["kawasaki-child","Kawasaki disease"]],
+rel:["lab-bnp","lab-ck","lab-ldh","lab-lactate","lab-creat","lab-ddimer","lab-k"],
+lt:[
+{n:"Troponin T, high sensitivity (Roche)",u:"ng/L",alt:[["ng/mL",0.001]],v0:68,r:[
+{w:"Cord blood and first 2 days, term baby",a:[0,2],lo:null,hi:88,src:"Stockholm term newborns, 2019"},
+{w:"Days 2 to 6, term baby",a:[2,7],lo:null,hi:664,src:"Stockholm term newborns, 2019"},
+{w:"1 to 4 weeks",a:[7,29],lo:null,hi:97,src:"Chinese children, 2024"},
+{w:"1 to 6 months",a:[29,182.63],lo:null,hi:60.6,src:"Chinese children, 2024"},
+{w:"6 to 12 months",a:[182.63,365.25],lo:null,hi:22.5,src:"Chinese children, 2024"},
+{w:"1 to 3 years",a:[365.25,1461],lo:null,hi:11.4,src:"Chinese children, 2024"},
+{w:"4 to 9 years",a:[1461,3652.5],lo:null,hi:9.1,src:"Chinese children, 2024"},
+{w:"Boys 10 to 17 years",s:"m",a:[3652.5,6574.5],lo:null,hi:8.9,src:"Chinese children, 2024"},
+{w:"Girls 10 to 17 years",s:"f",a:[3652.5,6574.5],lo:null,hi:8.6,src:"Chinese children, 2024"},
+{w:"Adults",a:[6574.5,null],lo:null,hi:14,src:"Manufacturer 99th percentile"}],
+z:[
+{a:[0,2],b:[[88.0001,"Within the newborn limit","Healthy term babies have far higher values than adults at birth.","No action for troponin alone.","n"],[null,"Above the newborn limit","Lack of oxygen, sepsis, heart disease or a high but still healthy value.","Examine, ECG, pulse oximetry in hand and foot, repeat. Ask a paediatrician.","b"]]},
+{a:[2,7],b:[[664.0001,"Within the limit for the first days","Troponin rises after birth in healthy term babies.","No action for troponin alone.","n"],[null,"Above even the first-week limit","Look for asphyxia, sepsis, myocarditis, a coronary or structural defect.","ECG, saturation, echocardiogram, senior paediatrician today.","d"]]},
+{a:[7,29],b:[[97.0001,"Within the newborn limit","Higher than in older children, and still falling from the first days of life.","No action for troponin alone.","n"],[null,"Above the newborn limit","Myocarditis, sepsis, a heart defect or an abnormal coronary artery.","ECG, echocardiogram, repeat in a few hours.","b"]]},
+{a:[29,182.63],b:[[60.6001,"Within the infant limit","Young infants run higher than older children.","No action for troponin alone.","n"],[null,"Raised for a young infant","Myocarditis, abnormal left coronary artery, sepsis, fast rhythm.","ECG and echocardiogram today.","b"]]},
+{a:[182.63,365.25],b:[[22.5001,"Within the infant limit","The limit is still above the adult one.","No action for troponin alone.","n"],[null,"Raised","Myocarditis, sepsis, Kawasaki disease, heart defect.","ECG, repeat, echocardiogram.","b"]]},
+{a:[365.25,1461],b:[[11.4001,"Within the child limit","No sign of heart muscle injury at this moment.","If pain began under 3 hours ago and the story is worrying, repeat.","n"],[null,"Raised for a child","Myocarditis is the first thought, then sepsis, Kawasaki disease, poisoning, kidney disease.","ECG, repeat, echocardiogram. Refer if rising, unwell or ECG abnormal.","b"]]},
+{a:[1461,3652.5],b:[[9.1001,"Within the child limit","No sign of heart muscle injury at this moment.","If pain began under 3 hours ago and the story is worrying, repeat.","n"],[null,"Raised for a child","Myocarditis is the first thought, then sepsis, Kawasaki disease, poisoning, kidney disease.","ECG, repeat, echocardiogram. Refer if rising, unwell or ECG abnormal.","b"]]},
+{a:[3652.5,6574.5],s:"m",b:[[8.9001,"Within the child limit","No sign of heart muscle injury at this moment.","Repeat if the story is worrying.","n"],[null,"Raised for a child","Myocarditis, pericarditis with muscle involvement, sepsis, poisoning, hard exercise.","ECG, repeat, echocardiogram. Refer if rising, unwell or ECG abnormal.","b"]]},
+{a:[3652.5,6574.5],s:"f",b:[[8.6001,"Within the child limit","No sign of heart muscle injury at this moment.","Repeat if the story is worrying.","n"],[null,"Raised for a child","Myocarditis, pericarditis with muscle involvement, sepsis, poisoning, hard exercise.","ECG, repeat, echocardiogram. Refer if rising, unwell or ECG abnormal.","b"]]},
+{a:[6574.5,null],b:[[5,"Very low","The level used to rule out a heart attack on one sample, if pain began more than 3 hours ago, the ECG shows no ischaemia and risk is low.","Look for the other causes of the pain.","n"],[14.0001,"Below the 99th percentile","No injury shown at this moment. One early sample can miss a heart attack.","Repeat after 1 to 3 hours if the story is worrying. Under 12 ng/L with a change under 3 ng/L at 1 hour rules out.","n"],[52,"Above the 99th percentile","Myocardial injury. It does not yet say why.","Repeat in 1 hour. A change of 5 ng/L or more rules in. ECG again.","b"],[null,"At or above the rule-in value","With a fitting story a heart attack is likely. Myocarditis, pulmonary embolism, shock and kidney failure can also do this.","ECG now, treat as acute coronary syndrome if the story fits, call for transfer.","d"]]}],
+note:"Each maker's assay has its own limits: never carry a number from one to another. Healthy women run lower than men, and the value rises with age. Adults here use the single limit of 14 ng/L; the 2026 universal definition asks for separate limits for women and men, so use your laboratory's if it prints them."},
+{n:"Troponin I, high sensitivity (Abbott)",u:"ng/L",alt:[["ng/mL",0.001]],v0:120,r:[
+{w:"Birth to 6 months",a:[0,182.63],lo:null,hi:55.8,src:"CALIPER, 2023"},
+{w:"6 months to 17 years",a:[182.63,6574.5],lo:null,hi:5.5,src:"CALIPER, 2023"},
+{w:"Women",s:"f",a:[6574.5,null],lo:null,hi:16,src:"High-STEACS trial"},
+{w:"Men",s:"m",a:[6574.5,null],lo:null,hi:34,src:"High-STEACS trial"}],
+z:[
+{a:[0,182.63],b:[[55.8001,"Within the limit for a young infant","Newborns run high.","No action for troponin alone.","n"],[null,"Raised for a young infant","Healthy newborns can exceed this. Also sepsis, asphyxia, myocarditis, coronary defect.","Examine, ECG, repeat, echocardiogram.","b"]]},
+{a:[182.63,6574.5],b:[[5.5001,"Within the child limit","No injury shown at this moment.","Repeat if the story is worrying.","n"],[null,"Raised for a child","Myocarditis first, then sepsis, Kawasaki disease, poisoning.","ECG, repeat, echocardiogram.","b"]]},
+{a:[6574.5,null],s:"f",b:[[4,"Very low","Rule-out level on one sample, if pain began more than 3 hours ago, the ECG shows no ischaemia and risk is low.","Look for other causes.","n"],[16.0001,"Below the 99th percentile for women","One early sample can miss a heart attack.","Repeat at 1 to 3 hours if the story is worrying.","n"],[64,"Above the 99th percentile","Myocardial injury, cause not yet known.","Repeat in 1 hour. A change of 6 ng/L or more rules in. ECG again.","b"],[null,"At or above the rule-in value","With a fitting story a heart attack is likely.","ECG now, treat as acute coronary syndrome if it fits, call for transfer.","d"]]},
+{a:[6574.5,null],s:"m",b:[[4,"Very low","Rule-out level on one sample, if pain began more than 3 hours ago, the ECG shows no ischaemia and risk is low.","Look for other causes.","n"],[34.0001,"Below the 99th percentile for men","One early sample can miss a heart attack.","Repeat at 1 to 3 hours if the story is worrying.","n"],[64,"Above the 99th percentile","Myocardial injury, cause not yet known.","Repeat in 1 hour. A change of 6 ng/L or more rules in. ECG again.","b"],[null,"At or above the rule-in value","With a fitting story a heart attack is likely.","ECG now, treat as acute coronary syndrome if it fits, call for transfer.","d"]]}],
+note:"These limits belong to the Abbott Architect and Alinity family only. Children's limits come from a Canadian study of healthy children. In pg/mL the number is the same as in ng/L."},
+{n:"Change in high-sensitivity troponin T after 1 hour (up or down), adult",u:"ng/L",v0:8,np:1,r:[],z:[
+{a:[0,6574.5],b:[[null,"The adult rule does not apply","The 1 hour rules were built and tested in adults.","In a child, judge the trend with a paediatrician.","w"]]},
+{a:[6574.5,null],b:[[3,"No important change","With a first value under 12 ng/L this rules out a heart attack.","If the first value was raised, think of chronic injury and check again later. A first value of 52 ng/L or more with chest pain still needs work-up: a late heart attack can be flat.","n"],[5,"Uncertain","Neither rules in nor out.","Third sample at 3 hours, ECG again.","w"],[null,"Significant change","Injury is acute. With ischaemic symptoms or ECG change this is a heart attack until shown otherwise.","Treat and transfer. If the story does not fit, search for the other cause.","d"]]}],
+note:"Roche assay, the 0 and 1 hour rule of the European Society of Cardiology (ESC). It needs exact sample times. A patient who presents very late can have a high, almost flat value."}
+],
+what:["Troponin is part of the switch on the thin filament of striated muscle. The heart makes its own forms of troponin <b>I</b> and <b>T</b>, so a test for them points at heart muscle. Most of it is built into the filament; about 5% floats free in the cell.","When a heart muscle cell is injured, the free part leaks first and the bound part follows over days. In a heart attack the level rises within 2 to 3 hours, peaks at 12 to 24 hours and stays raised for days or weeks. The half-life of the molecule itself is about 2 hours (I) and 2 to 4 hours (T).","<b>High-sensitivity</b> assays measure troponin in most healthy people. The upper limit is the <b>99th percentile</b> of a healthy group. A value above it means <b>myocardial injury</b>. It does not mean heart attack. A heart attack is injury with a rise or fall <b>and</b> evidence that the muscle was starved of blood: symptoms, ECG, imaging or a clot seen in the artery."],
+flow:[
+["An artery closes or demand outruns supply","the muscle downstream gets too little oxygen."],
+["Cell membranes fail","free troponin leaks into the blood within hours."],
+["The contractile filaments break down","release continues, so the level stays high long after the pain has gone."],
+["Kidneys and liver remove it slowly","a weak kidney leaves a higher background level."],
+["The pattern over time tells the story","a rise or fall means something is happening now; a flat high value means long-standing injury."]
+],
+key:[
+["ECG first, then troponin","ST elevation needs reperfusion at once. Do not wait for a result."],
+["Ask when the pain began","Under 3 hours, one normal value means little: the 99th percentile alone detects as few as 7 in 10 early heart attacks."],
+["Compare with the limit of this assay and this patient","Age, sex and maker all change the number."],
+["Repeat and calculate the change","Change = second value minus first. Example: troponin T 18 then 31 ng/L after 1 hour: change 13, more than 5, so acute injury."],
+["If raised but flat","A change of under 20% between samples suggests stable, chronic injury: heart failure, kidney disease, old age."],
+["If acute, ask why","Blocked artery (primary), supply and demand mismatch from another illness (secondary), or injury without ischaemia such as myocarditis."],
+["Match it to the patient","Chest pain and ECG change support a heart attack. Fever, sepsis, fast rhythm, bleeding or breathlessness from another cause point elsewhere, but sepsis and bleeding can also set off a true heart attack."]
+],
+hiT:"Raised troponin",
+loT:"Low or normal value that can mislead",
+hi:[
+["Heart attack from a clot (primary myocardial infarction)","A plaque breaks, a clot blocks the artery and the muscle dies.","Pressing chest pain, sweating, ECG change, large rise. Older people, women and people with diabetes may have breathlessness or vomiting instead.","acs-adult"],
+["Supply and demand mismatch (secondary infarction or injury)","Fast or very slow rhythm, very high or low pressure, hypoxia or severe anaemia.","The trigger is obvious; values are often lower. Correct it and repeat.","acs-adult"],
+["Sepsis and critical illness, any age","Inflammation, low pressure and toxins injure heart cells.","Fever, lactate, cultures. The rise tracks how ill the patient is.","sepsis-adult"],
+["Myocarditis","Virus or immune cells damage muscle directly.","Young person or child after a viral illness, chest pain, new breathlessness, fast pulse out of proportion to fever. ECG, echocardiogram.","myocarditis"],
+["Heart failure","Stretched walls lose cells continuously.","Usually modest and flat. BNP high.","acute-heart-failure"],
+["Kidney disease","Less clearance, and real heart muscle disease. Halving the filtration rate roughly doubles the background level.","High but steady. Judge by the change, not one value.","ckd-adult"],
+["Pulmonary embolism","The right ventricle is suddenly overloaded.","Sudden breathlessness, low saturation, clear chest, leg swelling."],
+["Takotsubo syndrome","A surge of stress hormones stuns the apex.","Older woman after shock or grief, ECG like a heart attack, modest rise, open arteries.","takotsubo-cardiomyopathy"],
+["Trauma, cardiac surgery, shock from the defibrillator, stroke","Direct damage or a nervous system surge.","The history."],
+["Kawasaki disease and abnormal coronary artery in infants","Inflamed or wrongly placed coronaries starve the muscle.","Child with 5 days of fever and red eyes and lips; or a baby who screams and sweats with feeds.","kawasaki-child"],
+["Poisons and cancer drugs","Anthracyclines, immune checkpoint drugs, carbon monoxide.","Exposure history.","carbon-monoxide"],
+["Healthy newborn","Birth stresses the heart.","Well baby; use the age limit."],
+["False positive in the tube","Fibrin clots, heterophile antibodies, or troponin bound to the patient's own antibody (macrotroponin).","Value does not fit, no pattern on repeats. Ask the laboratory to test another assay."]
+],
+lo:[
+["Sample taken too early","The protein has not yet reached the blood.","Repeat at 1 to 3 hours."],
+["Unstable angina","Ischaemia without cell death.","Normal troponin does not make ongoing pain safe. Manage as acute coronary syndrome (ACS) if the story fits."],
+["Biotin tablets","Biotin can lower the measured value in some immunoassays.","Ask about hair and nail supplements."],
+["Haemolysed sample","Can lower the result.","Collect again."],
+["Very early ST-elevation infarct","The blocked territory drains nothing: about 1 in 6 are still below the limit.","The ECG decides."]
+],
+pat:[
+{h:"Raised troponin: tell the patterns apart",hd:["Situation","Pattern over hours","Usual size","Other clue","Reasoning"],rows:[
+["Heart attack","Clear rise, then slow fall","Often many times the limit","Pain, ECG change","A block of muscle is dying."],
+["Sepsis, fast rhythm, bleeding","Rise and fall","Often smaller","Another illness dominates","Demand is high or supply low all over the heart."],
+["Kidney disease, stable heart failure","Flat","Mildly raised","Same as old results","A steady leak and slow clearance."],
+["Myocarditis","Rise, can stay up for days","Any","Young, viral illness, poor function","Inflammation continues."],
+["Late presentation","Falling or flat high","High","Pain days ago","The peak has passed."],
+["Interference","Erratic or unmoving","Any","Patient well, I and T disagree","The signal is not troponin."]]},
+{h:"Troponin and other markers",hd:["Marker","Starts to rise","Peak","Lasts","Use now"],rows:[
+["Troponin T","3 to 4 h","10 to 24 h","10 to 14 days","First choice."],
+["Troponin I","4 to 6 h","10 to 24 h","4 to 7 days","First choice."],
+["CK-MB","3 to 4 h","12 to 24 h","2 to 3 days","Only if troponin cannot be measured. A second infarct is also judged by troponin."],
+["Myoglobin","1 to 3 h","6 to 12 h","12 to 24 h","Not specific for the heart."],
+["LDH","10 to 12 h","24 to 72 h","8 to 14 days","No longer used for infarction."]]}
+],
+sp:[
+["Newborns","Far above adult values for days: 99th percentile 88 ng/L in cord blood and 664 ng/L at 2 to 5 days in one study of healthy term babies."],
+["Children","Heart attack from atheroma is rare. Think of myocarditis, sepsis, Kawasaki disease, coronary anomaly, poisoning. There is no validated rule-out pathway for children."],
+["Pregnancy","Heart attack is uncommon but real, and the artery may tear (dissection). Do not explain a raised value by pregnancy. Look for pre-eclampsia, embolism and cardiomyopathy."],
+["Older people","About 1 in 3 over 75 years assessed for heart attack has a value above the limit, against 1 in 20 under 50. The change on repeat sampling matters most."],
+["Kidney disease and dialysis","A raised steady value is common and still predicts risk. A rise of more than the usual swing is not explained by the kidney."]
+],
+crit:[
+["ST elevation or new serious ECG change, any troponin","Muscle is dying by the minute.","Call for reperfusion now. Aspirin and the other drugs by the acute coronary syndrome chapter. Do not wait for troponin."],
+["Raised and rising troponin with chest pain","Heart attack; dangerous rhythms.","Monitor, defibrillator near, ECG every time pain returns, treat as ACS, arrange transfer."],
+["Raised troponin with shock, breathlessness or fainting","Myocarditis, embolism or a large infarct.","Monitor, oxygen if saturation is under 90%, careful fluids, echocardiogram, senior help."],
+["Raised troponin in a child with tachycardia, poor perfusion or large liver","Myocarditis can collapse within hours.","Monitor, avoid large fluid boluses, call the paediatric intensive care team."]
+],
+pit:[
+["Calling every raised troponin a heart attack","Write 'myocardial injury' until symptoms, ECG and imaging show ischaemia."],
+["Comparing results from two hospitals","Different assays. Start the series again."],
+["Using a rule for one assay on another","The 0 and 1 hour cut-offs are assay specific."],
+["Point of care strips that only say positive or negative","Usually not high sensitivity: a negative early strip does not rule out. Repeat later and refer by the story."],
+["Ignoring kidney disease","Take two or three samples and look for change."],
+["Stopping at the second sample","If pain or suspicion continues, take a third."],
+["Forgetting the second attack","Troponin stays high; new pain needs serial values and ECG."]
+],
+cs:[
+{who:"Man, 58 years",story:"Smoker with diabetes. Heaviness in the upper belly and sweating for 2 hours. ECG shows slight ST depression in the side leads.",rows:[["Troponin T, on arrival","18","ng/L","up to 14","H"],["Troponin T, 1 hour later","31","ng/L","up to 14","H"],["Creatinine","1.0","mg/dL","0.68 to 1.30",""],["Potassium","4.1","mmol/L","3.4 to 5.3",""]],q:"What is the best reading?",o:["Acute myocardial injury, treat as a heart attack","Chronic injury from diabetes, repeat next week","Gastritis, since the first value was only slightly high","Kidney-related rise, so no action on the value"],w:"The change is 13 ng/L, above the 5 ng/L rule-in change, with symptoms and ECG change. A chronic rise would be flat. Gastritis cannot raise troponin. His creatinine is normal.",st:[["First value","18 is above 14 but below 52"],["Change","31 − 18 = 13 ng/L"],["Fit","Diabetes can hide typical pain"],["Act","Aspirin and the ACS chapter, transfer"]]},
+{who:"Woman, 71 years",story:"On dialysis three times a week. Seen for tiredness after a missed session. No chest pain. ECG unchanged from last year.",rows:[["Troponin T, on arrival","64","ng/L","up to 14","H"],["Troponin T, 3 hours later","66","ng/L","up to 14","H"],["Creatinine","8.4","mg/dL","0.69 to 1.00","H"],["Potassium","5.3","mmol/L","3.2 to 5.4",""]],q:"How should the troponin be read?",o:["Stable chronic injury, arrange her dialysis","Large heart attack, give thrombolysis now","Normal for dialysis, so ignore it for good","Laboratory error, since there is no chest pain"],w:"The value barely moves (3%), which fits chronic injury. It is above the rule-in number of 52, but that number is for patients suspected of a heart attack and is not a diagnosis by itself. It is not normal: it marks high risk. Thrombolysis without ST elevation is wrong. Silent ischaemia exists, so new symptoms restart the series.",st:[["Change","(66 − 64) / 64 = 3%"],["Meaning","Under 20%: not acute"],["Keep","Record it as her baseline"]]},
+{who:"Boy, 9 years",story:"Cold last week. Now tired, vomiting, chest ache. Temperature 37.8 °C, pulse 150, liver felt 3 cm below the ribs.",rows:[["Troponin T","1,240","ng/L","up to 9.1","HH"],["Sodium","134","mmol/L","133 to 144",""],["Haemoglobin","12.4","g/dL","11.5 to 14.7",""]],q:"What is most likely, and what next?",o:["Myocarditis: monitor and refer to intensive care","Dehydration: give a large fluid bolus and recheck","Muscle strain from coughing: give pain relief","Heart attack from atheroma: give thrombolysis"],w:"Very high troponin with a fast pulse and large liver after a virus is myocarditis until proved otherwise. A large bolus can drown a failing heart. Coughing strain does not raise cardiac troponin. Atheroma is not a cause at 9 years.",st:[["Limit","9.1 ng/L at this age"],["Signs","Pulse 150 and liver: the pump is failing"],["Act","Monitor, ECG, echocardiogram, small cautious fluids only"]]}
+],
+bt:{lv:"1100000",t:["The Health Service Standard 2019 says troponin should be offered at the national and regional referral hospitals. Elsewhere, do the ECG, treat on the story and ECG, and refer without waiting for a blood result.","Send the time of pain onset, the time of each sample and the assay name with the referral."]},
+g:{bt:"Standard Treatment Guidelines 2024, for suspected acute coronary syndrome: send for cardiac markers if possible; no troponin cut-off is given.",sa:"The India National Essential Diagnostics List names troponin I or T among serum tests.",int:"Fifth Universal Definition of Myocardial Infarction 2026: injury is a value above the sex-specific 99th percentile; acute injury needs a rise or fall; heart attacks are called primary, secondary or procedure related. ESC 0 and 1 hour algorithm: assay-specific rule-out and rule-in values."},
+q:[
+{q:"A man with 1 hour of crushing pain has a normal troponin and a normal first ECG. Next step?",o:["Repeat ECG and troponin after 1 to 3 hours","Discharge with an antacid and advice","Tell him a heart attack is now ruled out","Wait 24 hours before the next sample"],w:"Very early samples miss infarcts. Discharge or ruling out on one early value is unsafe. Waiting 24 hours loses the time for treatment."},
+{q:"What does a raised troponin prove on its own?",o:["Heart muscle has been injured","A coronary artery is blocked","The patient needs thrombolysis","The pain comes from the heart"],w:"Many conditions injure the heart. A blocked artery and the need for thrombolysis depend on the ECG and clinical picture, and a chronic rise may be unrelated to today's pain."},
+{q:"A patient with severe kidney disease has troponin raised above the limit. What best separates an acute from a chronic cause?",o:["A second sample showing a rise or fall","The creatinine level measured today","The size of the first troponin value","Whether troponin I or T was measured"],w:"Change over time shows an active process. Creatinine explains a background level but not timing; one value can be high in both."},
+{q:"A woman's troponin I is 24 ng/L on an assay with limits 16 for women and 34 for men. Reading?",o:["Above her limit: repeat to look for change","Normal, because it is under 34 ng/L","A heart attack, diagnosed on this one value","False, because women cannot exceed 16"],w:"Use the female limit, or injury in women is missed. A limit is not a ceiling: values above 16 are real. One value above the limit is not a heart attack without change and ischaemia."}
+],
+src:[
+["Task force. Fifth Universal Definition of Myocardial Infarction. 2026","https://europepmc.org/article/PMC/PMC13523810"],
+["Brazilian guideline for chest pain in the emergency unit (table of 0/1 h cut-offs). 2025","https://europepmc.org/article/PMC/PMC12981354"],
+["Age- and sex-specific upper reference limits for cardiac biomarkers in Chinese children. 2024","https://europepmc.org/article/PMC/PMC11569211"],
+["Cardiac troponin T in healthy full-term infants. 2019","https://europepmc.org/article/PMC/PMC6848050"],
+["Comprehensive pediatric reference limits for hs-cTnI and NT-proBNP in the CALIPER cohort. 2023 (abstract)","https://europepmc.org/article/MED/37021828"],
+["Specific reference interval for hs-cTnI among healthy children (table of earlier studies). 2024","https://europepmc.org/article/PMC/PMC11228900"],
+["Sex-specific thresholds of high-sensitivity troponin in suspected acute coronary syndrome (High-STEACS)","https://europepmc.org/article/PMC/PMC6876271"],
+["Inconsistent findings of cardiac troponin T and I in clinical routine (maker's limits)","https://europepmc.org/article/PMC/PMC8305654"],
+["Cardiac markers in pediatric laboratory medicine: critical review. 2025","https://europepmc.org/article/PMC/PMC11763470"],
+["High-sensitivity troponin: a review. 2022","https://europepmc.org/article/PMC/PMC8965602"],
+["Ministry of Health Bhutan. Health Service Standard 2019","https://moh.gov.bt/wp-content/uploads/2025/01/Health-Service-Standard_2019.pdf"],
+["Ministry of Health Bhutan. Standard Treatment Guidelines 2024"],
+["ICMR. National List of Essential In Vitro Diagnostics, India"]
+]
+},
+{
+id:"lab-bnp",
+grp:"Heart and muscle",
+t:"BNP and NT-proBNP",
+see:"Is the heart being stretched, and can heart failure be ruled out as the cause of breathlessness?",
+also:["BNP","NT-proBNP","natriuretic peptide","brain natriuretic peptide","B-type natriuretic peptide","proBNP"],
+ch:[["acute-heart-failure","Acute heart failure"],["cardiomyopathy-adult","Cardiomyopathy"],["peripartum-cardiomyopathy","Peripartum cardiomyopathy"],["heart-disease-pregnancy","Heart disease in pregnancy"],["af-adult","Atrial fibrillation"],["ckd-adult","Chronic kidney disease"],["pulmonary-hypertension","Pulmonary hypertension"],["myocarditis","Myocarditis"],["kawasaki-child","Kawasaki disease"],["chd-child","Congenital heart disease"]],
+rel:["lab-trop","lab-creat","lab-na","lab-k","lab-lactate"],
+lt:[
+{n:"NT-proBNP",u:"pg/mL",alt:[],v0:1400,r:[
+{w:"Pregnant, first trimester",s:"f",p:1,a:[4383,null],lo:null,hi:200,src:"Review of BNP in pregnancy, 2026"},
+{w:"Pregnant, second trimester",s:"f",p:2,a:[4383,null],lo:null,hi:200,src:"Review of BNP in pregnancy, 2026"},
+{w:"Pregnant, third trimester",s:"f",p:3,a:[4383,null],lo:null,hi:150,src:"Review of BNP in pregnancy, 2026"},
+{w:"First week of life",a:[0,7],lo:null,hi:13224,src:"Review of children's studies, 2024"},
+{w:"1 to 4 weeks",a:[7,29],lo:null,hi:3876,src:"Chinese children, 2024"},
+{w:"1 to 11 months",a:[29,365.25],lo:null,hi:577,src:"Chinese children, 2024"},
+{w:"1 to 3 years",a:[365.25,1461],lo:null,hi:351,src:"Chinese children, 2024"},
+{w:"4 to 6 years",a:[1461,2556.75],lo:null,hi:319,src:"Chinese children, 2024"},
+{w:"7 to 9 years",a:[2556.75,3652.5],lo:null,hi:245,src:"Chinese children, 2024"},
+{w:"10 to 12 years",a:[3652.5,4748],lo:null,hi:178,src:"Chinese children, 2024"},
+{w:"13 to 17 years",a:[4748,6574.5],lo:null,hi:144,src:"Chinese children, 2024"},
+{w:"Adults, not acutely ill",a:[6574.5,null],lo:null,hi:125,src:"ESC cut-off for chronic heart failure"}],
+z:[
+{a:[4383,null],s:"f",p:1,b:[[200.0001,"Usual for pregnancy","Blood volume rises, the peptide rises only a little.","No action for this value alone.","n"],[null,"Raised for pregnancy","Heart disease, pre-eclampsia or lung embolism strain.","Blood pressure, urine protein, saturation, ECG, echocardiogram; same day if breathless.","b"]]},
+{a:[4383,null],s:"f",p:2,b:[[200.0001,"Usual for pregnancy","Blood volume rises, the peptide rises only a little.","No action for this value alone.","n"],[null,"Raised for pregnancy","Heart disease, pre-eclampsia or lung embolism strain.","Blood pressure, urine protein, saturation, ECG, echocardiogram; same day if breathless.","b"]]},
+{a:[4383,null],s:"f",p:3,b:[[150.0001,"Usual for late pregnancy","A normal value argues against heart failure.","If breathless, look for other causes.","n"],[null,"Raised for pregnancy","Valve disease, cardiomyopathy or pre-eclampsia until explained.","Examine, saturation, ECG, echocardiogram; obstetric and medical review today if breathless.","b"]]},
+{a:[0,7],b:[[13224.0001,"Within the wide first-week range","The changeover of circulation at birth loads the ventricles.","Judge by the baby, not by this value.","n"],[null,"Above the first-week range","Heart defect, heart muscle disease or severe illness.","Saturation in hand and foot, four limb pulses, echocardiogram.","d"]]},
+{a:[7,29],b:[[3876.0001,"Within the newborn limit","Still high after birth, falling fast.","A healthy baby needs nothing.","n"],[null,"Raised for a newborn","Heart defect, cardiomyopathy, arrhythmia, sepsis.","Echocardiogram.","b"]]},
+{a:[29,365.25],b:[[577.0001,"Within the infant limit","Heart failure is unlikely in an acutely breathless infant, though not excluded.","Look for lung causes.","n"],[null,"Raised for an infant","Left to right shunt, cardiomyopathy, myocarditis, coronary anomaly, sepsis.","Examine liver and pulses, ECG, echocardiogram.","b"]]},
+{a:[365.25,1461],b:[[351.0001,"Within the child limit","The heart is probably not under strain.","Look for other causes.","n"],[null,"Raised","Heart disease, Kawasaki disease, sepsis, kidney disease.","ECG, echocardiogram.","b"]]},
+{a:[1461,2556.75],b:[[319.0001,"Within the child limit","The heart is probably not under strain.","Look for other causes.","n"],[null,"Raised","Heart disease, rheumatic heart disease, sepsis, kidney disease.","ECG, echocardiogram.","b"]]},
+{a:[2556.75,3652.5],b:[[245.0001,"Within the child limit","The heart is probably not under strain.","Look for other causes.","n"],[null,"Raised","Heart disease, rheumatic heart disease, myocarditis, kidney disease.","ECG, echocardiogram.","b"]]},
+{a:[3652.5,4748],b:[[178.0001,"Within the child limit","The heart is probably not under strain.","Look for other causes.","n"],[null,"Raised","Rheumatic heart disease, cardiomyopathy, myocarditis, kidney disease.","ECG, echocardiogram.","b"]]},
+{a:[4748,6574.5],b:[[144.0001,"Within the limit for age","The heart is probably not under strain.","Look for other causes.","n"],[null,"Raised","Rheumatic heart disease, cardiomyopathy, myocarditis, kidney disease.","ECG, echocardiogram.","b"]]},
+{a:[6574.5,18262.5],b:[[125,"Heart failure unlikely","Stretched heart muscle would release more.","Look for lung, anaemia, obesity or other causes.","n"],[300,"Above the clinic cut-off","If symptoms came on slowly, heart failure is possible. In an acute attack it is still unlikely.","Slow symptoms: ECG and echocardiogram.","w"],[450,"Uncertain zone","Heart failure or another strain.","Examine, chest film, ECG, echocardiogram.","w"],[2000,"Acute heart failure likely if acutely breathless","Above the rule-in value for under 50 years. In a stable patient the echocardiogram is needed soon.","Treat congestion if present; echocardiogram.","b"],[null,"Very high","High risk whatever the cause.","Echocardiogram and specialist within 2 weeks if stable; admit if unwell.","d"]]},
+{a:[18262.5,27758],b:[[125,"Heart failure unlikely","Stretched heart muscle would release more.","Look for other causes.","n"],[300,"Above the clinic cut-off","Under 250 is common at this age without heart failure, but it is not fully excluded.","Slow symptoms: echocardiogram if 250 or more, or if signs or ECG suggest heart disease.","w"],[900,"Uncertain zone","Heart failure, atrial fibrillation, kidney or lung strain.","Examine, chest film, ECG, echocardiogram.","w"],[2000,"Acute heart failure likely if acutely breathless","Above the rule-in value for 50 to 75 years.","Treat congestion if present; echocardiogram.","b"],[null,"Very high","High risk whatever the cause.","Echocardiogram and specialist within 2 weeks if stable; admit if unwell.","d"]]},
+{a:[27758,null],b:[[125,"Heart failure unlikely","A low value at this age is strong evidence against.","Look for other causes.","n"],[300,"Often only age","Over 75 the suggested clinic threshold is 500.","Echocardiogram if symptoms or signs fit.","w"],[1800,"Uncertain zone","Age, kidney function and rhythm all add to it.","Examine, chest film, ECG, echocardiogram at 500 or more.","w"],[2000,"Acute heart failure likely if acutely breathless","Above the rule-in value for over 75 years.","Treat congestion if present; echocardiogram.","b"],[null,"Very high","High risk whatever the cause.","Echocardiogram and specialist within 2 weeks if stable; admit if unwell.","d"]]}
+],
+note:"Cut-offs are decision limits, not healthy ranges: under 125 for slow symptoms, under 300 in an acute attack. Newborn studies disagree widely: one gives 3,876 as the upper limit for the whole first month, another found healthy babies up to 13,224. For infants, one pooled study allows values up to about 1,100, higher than the 577 used here. Values in pg/mL equal ng/L."},
+{n:"BNP",u:"pg/mL",alt:[],v0:450,r:[
+{w:"Pregnant, first trimester",s:"f",p:1,a:[4383,null],lo:null,hi:50,src:"Review of BNP in pregnancy, 2026"},
+{w:"Pregnant, second trimester",s:"f",p:2,a:[4383,null],lo:null,hi:50,src:"Review of BNP in pregnancy, 2026"},
+{w:"Pregnant, third trimester",s:"f",p:3,a:[4383,null],lo:null,hi:50,src:"Review of BNP in pregnancy, 2026"},
+{w:"2 weeks to 17 years",a:[14,6574.5],lo:null,hi:32.7,src:"Review of children's studies, 2024"},
+{w:"Adults, not acutely ill",a:[6574.5,null],lo:null,hi:35,src:"ESC cut-off for chronic heart failure"}],
+z:[
+{a:[4383,null],s:"f",p:1,b:[[50.0001,"Usual for pregnancy","","No action.","n"],[100,"Above the usual pregnancy value","Early strain or a high normal.","Examine; repeat or echocardiogram if symptoms.","w"],[null,"Likely cardiac complication","Above 100 in pregnancy points to a heart problem.","Echocardiogram and senior review today.","d"]]},
+{a:[4383,null],s:"f",p:2,b:[[50.0001,"Usual for pregnancy","","No action.","n"],[100,"Above the usual pregnancy value","Early strain or a high normal.","Examine; repeat or echocardiogram if symptoms.","w"],[null,"Likely cardiac complication","Above 100 in pregnancy points to a heart problem.","Echocardiogram and senior review today.","d"]]},
+{a:[4383,null],s:"f",p:3,b:[[50.0001,"Usual for pregnancy","","No action.","n"],[100,"Above the usual pregnancy value","Early strain or a high normal.","Examine; repeat or echocardiogram if symptoms.","w"],[null,"Likely cardiac complication","Above 100 in pregnancy points to a heart problem.","Echocardiogram and senior review today.","d"]]},
+{a:[0,14],b:[[null,"No reliable newborn limit","Healthy newborns have high and very variable values that fall fast: in one study the mean was 232 pg/mL on day 0 to 1 and 48 pg/mL on days 4 to 6, with a wide scatter.","Judge by the baby. If unwell: saturation in hand and foot, four limb pulses, echocardiogram.","w"]]},
+{a:[14,6574.5],b:[[32.8,"Within the child range","The heart is probably not under strain.","Look for other causes.","n"],[100,"Mildly raised","Shunt, valve or muscle disease, or illness.","Examine, ECG; echocardiogram if it fits.","w"],[null,"Raised","Significant strain on the heart or kidneys.","ECG, echocardiogram, paediatric referral.","b"]]},
+{a:[6574.5,null],b:[[35,"Heart failure unlikely","","Look for other causes.","n"],[100,"Above the clinic cut-off","Possible heart failure if symptoms came on slowly; unlikely in an acute attack.","Slow symptoms: ECG and echocardiogram.","w"],[400,"Grey zone, heart failure possible","Heart failure, lung embolism, lung disease, kidney disease or atrial fibrillation.","Examine, chest film, ECG, echocardiogram.","b"],[null,"Very high","Strongly in favour of heart failure.","Treat congestion, echocardiogram, admit if unwell.","d"]]}
+],
+note:"Under 35 for slow symptoms, under 100 in an acute attack. Sacubitril raises BNP. No upper limit is given for the first 2 weeks of life; the limit of 32.7 after that comes from one study with one rapid assay."}
+],
+what:["When the wall of a ventricle is stretched, the muscle makes proBNP and cuts it into two pieces: <b>BNP</b>, the active hormone, and <b>NT-proBNP</b>, an inactive remainder. Both measure the same event.","BNP makes the kidney lose salt and water, relaxes vessels and damps the renin system: it is the heart's own defence against overload.","BNP lasts about <b>20 minutes</b>, NT-proBNP <b>60 to 120 minutes</b>. NT-proBNP depends more on the kidneys for clearance and is more stable in the tube. The two numbers are not interchangeable.","The test is strongest when <b>low</b>: it rules heart failure out. A high value needs a cause and an echocardiogram."],
+flow:[
+["Pressure or volume overload","ventricle walls stretch."],
+["Muscle cells release BNP and NT-proBNP","more stretch, more release."],
+["Kidneys excrete salt and water","BNP tries to unload the heart."],
+["The defence is overwhelmed","congestion appears although the level is high."],
+["Treatment unloads the ventricle","the level falls over days; a failure to fall warns of poor outcome."]
+],
+key:[
+["Ask: acute attack or slow symptoms","Acute breathlessness uses BNP 100 or NT-proBNP 300. Slow symptoms use 35 or 125."],
+["Below the cut-off","Heart failure is very unlikely. Search elsewhere: pneumonia, asthma, COPD, anaemia, obesity."],
+["Acute attack, apply age to NT-proBNP","Rule in: over 450 under 50 years, over 900 at 50 to 75, over 1,800 over 75."],
+["Slow symptoms, apply age","Suggested thresholds 125 under 50 years, 250 at 50 to 74, 500 from 75. A value between 125 and the age threshold does not fully exclude heart failure: examine, do an ECG and get an echocardiogram if these suggest it."],
+["Correct for body weight","In obesity the value is lower. For NT-proBNP cut the threshold by 25% at BMI 30 to 34.9, 30% at 35 to 39.9, 40% at 40 or more. Example: age 60, BMI 37: 250 × 0.70 = 175."],
+["Look for other reasons to be high","Atrial fibrillation, kidney disease, old age, sepsis, embolism."],
+["Then echocardiogram","The peptide says that the heart is strained, not why or how it pumps."]
+],
+hiT:"Raised natriuretic peptide",
+loT:"Low value, and when it misleads",
+hi:[
+["Heart failure, pumping or filling type","High filling pressure stretches the wall. Filling failure (the share of blood pumped out, the ejection fraction, is preserved) gives lower values.","Orthopnoea, raised neck veins, crackles, oedema; echocardiogram.","acute-heart-failure"],
+["Rheumatic and other valve disease","Volume or pressure load on a chamber.","Murmur, young adult or child.","heart-disease-pregnancy"],
+["Atrial fibrillation","Atria and ventricles are strained even without failure.","Irregular pulse, ECG. Use higher thresholds.","af-adult"],
+["Kidney disease","Less clearance and more volume.","Creatinine. NT-proBNP rises more.","ckd-adult"],
+["Acute coronary syndrome","Ischaemic muscle stiffens and stretches.","ECG, troponin.","acs-adult"],
+["Pulmonary embolism and pulmonary hypertension","The right ventricle is overloaded.","Clear lungs, low saturation.","pulmonary-hypertension"],
+["Chronic lung disease with right heart strain","High lung artery pressure strains the right ventricle.","History, saturation, raised neck veins, oedema."],
+["Sepsis","Inflammation and fluids.","Fever, lactate.","sepsis-adult"],
+["Myocarditis and cardiomyopathy, including after delivery","Weak muscle.","Young person or recent mother with new breathlessness.","peripartum-cardiomyopathy"],
+["Congenital heart disease in children","Left to right shunt overloads the ventricle.","Sweating with feeds, poor growth, fast breathing, large liver.","chd-child"],
+["Kawasaki disease","Heart muscle is inflamed; higher values go with resistance to immunoglobulin.","Fever 5 days, rash, red eyes and lips.","kawasaki-child"],
+["Older age, female sex","Healthy levels are higher.","Use age thresholds."],
+["Sacubitril with valsartan","The drug stops BNP being broken down.","Follow NT-proBNP instead."]
+],
+lo:[
+["No cardiac strain","The usual meaning.","Look for another cause."],
+["Obesity","Fat tissue goes with lower levels.","Lower the threshold."],
+["Constriction around the heart","The stiff sac stops the ventricle from stretching, so the value is lower than the congestion suggests.","Raised neck veins, previous TB, calcified pericardium."],
+["Well treated heart failure","Unloading lowers it.","The diagnosis still stands."]
+],
+pat:[
+{h:"Acute breathlessness in an adult",hd:["Finding","NT-proBNP","Think of","Reasoning"],rows:[
+["Crackles, orthopnoea, big heart","Far above the age cut-off","Heart failure","Stretch is large."],
+["Wheeze, smoker","Under 300","COPD or asthma","The ventricle is not stretched."],
+["Wheeze, smoker, swollen legs","Moderately raised","Right heart strain or both diseases","Lung disease can strain the right ventricle."],
+["Sudden, clear chest","Moderately raised","Pulmonary embolism","Right ventricle only."],
+["Fever, shock","Raised","Sepsis, or heart failure as well","The value cannot separate them; use echocardiogram."]]},
+{h:"BNP or NT-proBNP",hd:["Feature","BNP","NT-proBNP","Reasoning"],rows:[
+["Half-life","20 minutes","60 to 120 minutes","NT-proBNP changes more slowly."],
+["Acute rule-out","Under 100","Under 300","Different molecules, different numbers."],
+["Chronic rule-out","Under 35","Under 125","For slow symptoms."],
+["Kidney disease","Raised","Raised more","Kidney clears NT-proBNP."],
+["Sacubitril","Rises","Falls with response","Only BNP is broken down by neprilysin."]]}
+],
+sp:[
+["Newborns","Very high in the first days, falling through the first month. One value rarely decides; repeat and do an echocardiogram if unwell."],
+["Children","Limits fall steadily with age. Healthy children's limits do not diagnose heart failure by themselves."],
+["Pregnancy","Suggested upper limits: BNP 50, NT-proBNP 200 in the first two trimesters and 150 in the third. Breathlessness with a high value needs an echocardiogram: rheumatic mitral stenosis and cardiomyopathy are missed as 'normal pregnancy'."],
+["Older people","Thresholds rise with age; a very low value remains useful."],
+["Kidney disease","Expect a higher background. Compare with the patient's own earlier value."]
+],
+crit:[
+["Very high value with breathlessness, low saturation or low pressure","Pulmonary oedema or cardiogenic shock.","Sit up, oxygen, ECG, treat by the acute heart failure chapter, refer."],
+["Raised value in a pregnant or recently delivered woman who cannot lie flat","Maternal death from cardiomyopathy or mitral stenosis.","Oxygen, restrict fluids, urgent physician and obstetric care."],
+["Raised value in an infant who sweats and tires with feeds","Heart failure or coronary anomaly.","Saturation, ECG, urgent paediatric referral."]
+],
+pit:[
+["Treating a number without the patient","Examine; the value supports, it does not decide."],
+["Using the adult limit in a baby","Use the age row."],
+["Mixing BNP with NT-proBNP cut-offs","Check which test the report names."],
+["Forgetting obesity","A borderline value in a very obese person can hide failure."],
+["Withholding fluids or diuretic on the number alone","Decide on congestion and perfusion."],
+["Comparing across laboratories","Trend with one method."]
+],
+cs:[
+{who:"Woman, 67 years",story:"Cooks on a wood fire. Cough for years, now breathless for two days with wheeze. No oedema, pulse regular, temperature normal.",rows:[["NT-proBNP","180","pg/mL","below 125","H"],["Haemoglobin","15.1","g/dL","12.0 to 16.0",""],["Creatinine","0.8","mg/dL","0.69 to 1.00",""]],q:"What does the result support?",o:["A lung cause; acute heart failure is unlikely","Acute heart failure; start a diuretic infusion","Heart failure; the value is above 125","Nothing, because she is over 65 years"],w:"In an acute attack the rule-out value is 300, and 180 is below it. The 125 limit belongs to slow symptoms. A diuretic has no target without congestion. Age raises the value, so a low one is still useful.",st:[["Setting","Acute"],["Cut-off","300"],["Next","Treat the airway disease; echocardiogram later if symptoms persist"]]},
+{who:"Woman, 29 years",story:"Three weeks after delivery. Cough at night, sleeps sitting up, told it is a chest infection. Pulse 118, temperature normal.",rows:[["NT-proBNP","3,800","pg/mL","below 125","H"],["Haemoglobin","10.8","g/dL","12.0 to 16.0","L"],["White cells","9.4","×10⁹/L","4.2 to 10.3",""]],q:"What should be done now?",o:["Echocardiogram and treat as heart failure","Change the antibiotic and review in a week","Iron tablets, as anaemia explains the value","Reassure, since delivery raises the value"],w:"A woman who cannot lie flat with a very high value has heart failure until disproved; cardiomyopathy after delivery fits. Infection and mild anaemia do not explain this level or orthopnoea. Delivery does not excuse it.",st:[["Value","Over ten times the acute rule-out"],["Story","Orthopnoea, tachycardia, no fever"],["Act","Echocardiogram, referral"]]},
+{who:"Boy, 3 months",story:"Feeds slowly, sweats on the forehead, has not gained weight. Breathing 70 a minute, liver 3 cm.",rows:[["NT-proBNP","9,600","pg/mL","below 577","H"],["Haemoglobin","10.9","g/dL","9.4 to 13.0",""]],q:"What is the likely problem?",o:["Heart failure, probably from a heart defect","Healthy infant with a normal high value","Iron deficiency causing fast breathing","A simple viral cough that needs no tests"],w:"At 3 months the upper limit is 577. Sweating with feeds, poor gain and a large liver are signs of heart failure. A newborn's high values have gone by this age. Haemoglobin 10.9 does not cause this.",st:[["Age limit","577"],["Signs","Feeding sweat, growth, liver"],["Act","Saturation, pulses, echocardiogram, refer"]]}
+],
+bt:{lv:"1000000",t:["The Health Service Standard 2019 lists BNP at the national referral hospital only; NT-proBNP is not named. Ask your laboratory.","Without the test, use history, neck veins, crackles, chest film, ECG and ultrasound of heart and lungs, and refer for echocardiogram."]},
+g:{bt:"The searchable text of the Standard Treatment Guidelines 2024 gives no natriuretic peptide cut-off.",sa:"No Indian or South Asian cut-off was opened for this page.",int:"European Society of Cardiology: rule-out in acute cases BNP under 100 and NT-proBNP under 300; in chronic cases under 35 and under 125. Heart Failure Association 2023 algorithm: age thresholds 125, 250, 500 and lower ones in obesity."},
+q:[
+{q:"Which statement about a low natriuretic peptide is most useful?",o:["It makes heart failure very unlikely","It proves the lungs are the cause","It shows the ejection fraction is normal","It excludes every kind of heart disease"],w:"The strength of the test is ruling out heart failure. It does not name the other cause, measure ejection fraction, or exclude coronary or valve disease."},
+{q:"A 45 year old man with BMI 41 has slow breathlessness and NT-proBNP 95. What is right?",o:["Obesity lowers it, so consider an echocardiogram","It is under 125, so heart failure is excluded","The value is high for his age and weight","Repeat as BNP, which obesity cannot affect"],w:"At BMI 40 or more the threshold falls by 40%: 125 × 0.6 = 75, and 95 is above it. BNP is also lower in obesity."},
+{q:"A patient starts sacubitril with valsartan. Two weeks later BNP is higher though he is better. Why?",o:["The drug slows the breakdown of BNP","His heart failure is getting worse","The sample was surely haemolysed","The drug raises NT-proBNP instead"],w:"Sacubitril blocks neprilysin, which degrades BNP. NT-proBNP is not a substrate and tends to fall with response."},
+{q:"An 80 year old with atrial fibrillation has NT-proBNP 700 and slow ankle swelling. Best reading?",o:["Raised, but age and rhythm add; do an echo","Over 500, which on its own proves heart failure","Normal, so heart failure is ruled out","Useless in any patient over 75 years"],w:"700 is above the 500 threshold for this age but atrial fibrillation also raises it. The echocardiogram decides. It is not below the rule-out value."}
+],
+src:[
+["Natriuretic peptide testing and heart failure diagnosis in primary care (ESC and NICE thresholds)","https://europepmc.org/article/PMC/PMC9799346"],
+["Age-adjusted natriuretic peptide thresholds (HFA 2023, obesity adjustment)","https://europepmc.org/article/PMC/PMC12450762"],
+["The role of biomarkers across the care continuum in acute heart failure","https://europepmc.org/article/PMC/PMC13488223"],
+["Natriuretic peptides in chronic heart failure (atrial fibrillation, obesity, neprilysin)","https://europepmc.org/article/PMC/PMC6396059"],
+["Usefulness of BNP levels in pregnancy. 2026 (abstract)","https://europepmc.org/article/MED/41451358"],
+["BNP and NT-proBNP in pediatric patients: review. 2024","https://europepmc.org/article/PMC/PMC11354905"],
+["Age- and sex-specific upper reference limits for cardiac biomarkers in Chinese children. 2024","https://europepmc.org/article/PMC/PMC11569211"],
+["NT-proBNP in constrictive pericarditis and restrictive cardiomyopathy. 2015 (abstract)","https://europepmc.org/article/MED/25820049"],
+["Koch A, Singer H. Normal values of B type natriuretic peptide in infants, children, and adolescents. Heart 2003 (abstract)","https://europepmc.org/article/MED/12860862"],
+["Cardiac markers in pediatric laboratory medicine (half-lives). 2025","https://europepmc.org/article/PMC/PMC11763470"],
+["NT-proBNP to predict immunoglobulin resistance in Kawasaki disease: meta-analysis. 2026 (abstract)","https://europepmc.org/article/MED/43190097"],
+["Ministry of Health Bhutan. Health Service Standard 2019","https://moh.gov.bt/wp-content/uploads/2025/01/Health-Service-Standard_2019.pdf"],
+["Ministry of Health Bhutan. Standard Treatment Guidelines 2024"]
+]
+},
+{
+id:"lab-ck",
+grp:"Heart and muscle",
+t:"CK, CK-MB and myoglobin",
+see:"Is muscle breaking down, how badly, and are the kidneys at risk?",
+also:["CPK","CK","creatine kinase","creatine phosphokinase","CK-MB","myoglobin","rhabdomyolysis test"],
+ch:[["rhabdomyolysis","Muscle breakdown"],["compartment-adult","Compartment syndrome"],["myositis-adult","Inflammatory myositis"],["juvenile-dermatomyositis","Juvenile dermatomyositis"],["duchenne-muscular-dystrophy","Duchenne muscular dystrophy"],["statin-intolerance","Statin intolerance"],["heat-illness","Heat illness"],["snakebite-adult","Snake bite"],["aki-adult","Acute kidney injury in adults"],["aki-child","Acute kidney injury in children"],["subclinical-hypothyroidism","Thyroid underactivity"],["acs-adult","Acute coronary syndrome"]],
+rel:["lab-trop","lab-ldh","lab-alt","lab-k","lab-creat","lab-ca","lab-phos","lab-uric","lab-tft"],
+lt:[
+{n:"Creatine kinase (CK)",u:"U/L",alt:[],v0:6400,r:[
+{w:"1 to 11 months",a:[28,365.25],lo:38,hi:346,src:"Beijing children, 2026"},
+{w:"1 year",a:[365.25,730.5],lo:49,hi:265,src:"Beijing children, 2026"},
+{w:"2 to 11 years",a:[730.5,4383],lo:48,hi:192,src:"Beijing children, 2026"},
+{w:"Boys 12 to 17 years",s:"m",a:[4383,6574.5],lo:47,hi:250,src:"Beijing children, 2026"},
+{w:"Girls 12 to 17 years",s:"f",a:[4383,6574.5],lo:28,hi:184,src:"Beijing children, 2026"},
+{w:"Men",s:"m",a:[6574.5,null],lo:61,hi:311,src:"Bhutanese adults, 2022"},
+{w:"Women",s:"f",a:[6574.5,null],lo:46,hi:212,src:"Bhutanese adults, 2022"}],
+z:[
+{a:[0,28],b:[[5000.0001,"No firm range in the first 4 weeks","Healthy newborns run higher than older babies, and adult limits do not apply.","Judge by tone, feeding and breathing. Repeat after 1 to 2 weeks if raised.","w"],[null,"Very high even for a newborn","Birth asphyxia, muscle disease, infection or a metabolic disorder.","Creatinine, potassium, urine output; senior paediatrician today.","d"]]},
+{a:[28,365.25],b:[[38,"Low","Little muscle mass.","Usually no action.","w"],[346.0001,"Normal","","No action.","n"],[1730,"Raised","Injection, fall, fit, viral illness or muscle disease.","Examine tone and strength. Repeat after a week.","w"],[5000,"Over 5 times the limit","Muscle breakdown, dystrophy or myositis.","Creatinine, potassium, urine. If well and it persists, look for muscle disease.","b"],[15000,"High kidney risk if this is breakdown","A large amount of muscle protein in the blood.","Fluids, urine output, potassium and creatinine repeatedly.","b"],[null,"Very high","Severe breakdown or muscular dystrophy.","Treat as muscle breakdown until the history shows otherwise; refer.","d"]]},
+{a:[365.25,730.5],b:[[49,"Low","Little muscle mass.","Usually no action.","w"],[265.0001,"Normal","","No action.","n"],[1325,"Raised","Fall, fit, injection, viral illness or muscle disease.","Repeat after a week of rest.","w"],[5000,"Over 5 times the limit","Myositis, muscle breakdown or dystrophy.","Creatinine, potassium, urine today.","b"],[15000,"High kidney risk if this is breakdown","A large amount of muscle protein in the blood.","Fluids, urine output, potassium and creatinine repeatedly.","b"],[null,"Very high","Severe breakdown or muscular dystrophy.","Treat as muscle breakdown until shown otherwise; refer.","d"]]},
+{a:[730.5,4383],b:[[48,"Low","Little muscle mass.","Usually no action.","w"],[192.0001,"Normal","","No action.","n"],[960,"Raised","Running, falls, injection, viral illness or muscle disease.","Repeat after a week without hard play.","w"],[5000,"Over 5 times the limit","Viral myositis, muscle breakdown or dystrophy.","Creatinine, potassium, urine. Repeat until normal.","b"],[15000,"High kidney risk if this is breakdown","A large amount of muscle protein in the blood.","Admit, fluids, urine output, potassium and creatinine.","b"],[null,"Very high","Severe breakdown, or muscular dystrophy in a boy.","Admit unless known dystrophy and well; check kidneys.","d"]]},
+{a:[4383,6574.5],s:"m",b:[[47,"Low","Little muscle mass.","Usually no action.","w"],[250.0001,"Normal","","No action.","n"],[1250,"Raised","Sport, injection, fit or muscle disease.","Repeat after a week of rest.","w"],[5000,"Over 5 times the limit","Muscle breakdown or muscle disease.","Creatinine, potassium, urine today.","b"],[15000,"High kidney risk","Large muscle breakdown.","Admit, fluids, urine output, potassium, creatinine.","b"],[null,"Very high","Severe breakdown.","Emergency care; refer.","d"]]},
+{a:[4383,6574.5],s:"f",b:[[28,"Low","Little muscle mass.","Usually no action.","w"],[184.0001,"Normal","","No action.","n"],[920,"Raised","Sport, injection, fit or muscle disease.","Repeat after a week of rest.","w"],[5000,"Over 5 times the limit","Muscle breakdown or muscle disease.","Creatinine, potassium, urine today.","b"],[15000,"High kidney risk","Large muscle breakdown.","Admit, fluids, urine output, potassium, creatinine.","b"],[null,"Very high","Severe breakdown.","Emergency care; refer.","d"]]},
+{a:[6574.5,null],s:"m",b:[[61,"Low","Little muscle mass, inactivity or old age.","Usually no action.","w"],[311.0001,"Normal","","No action.","n"],[1555,"Raised","Exercise, injection, fit, statin, low thyroid or muscle disease.","Ask about these. Repeat after 3 to 7 days of rest.","w"],[5000,"Over 5 times the limit","Muscle breakdown if it came on acutely.","Creatinine, potassium, calcium, urine. Stop statin and other causes.","b"],[15000,"High kidney risk","From about 5,000 the risk of kidney injury climbs.","Fluids, urine output, repeat potassium and creatinine, admit.","b"],[null,"Very high","Severe breakdown with danger to the kidneys and heart rhythm.","ECG, potassium now, early fluids, refer.","d"]]},
+{a:[6574.5,null],s:"f",b:[[46,"Low","Little muscle mass, inactivity or old age.","Usually no action.","w"],[212.0001,"Normal","","No action.","n"],[1060,"Raised","Exercise, injection, fit, statin, low thyroid or muscle disease.","Ask about these. Repeat after 3 to 7 days of rest.","w"],[5000,"Over 5 times the limit","Muscle breakdown if it came on acutely.","Creatinine, potassium, calcium, urine. Stop statin and other causes.","b"],[15000,"High kidney risk","From about 5,000 the risk of kidney injury climbs.","Fluids, urine output, repeat potassium and creatinine, admit.","b"],[null,"Very high","Severe breakdown with danger to the kidneys and heart rhythm.","ECG, potassium now, early fluids, refer.","d"]]}
+],
+note:"CK depends on muscle mass, sex and recent work; many healthy people run above the maker's limit. Children's limits are from China; no Bhutanese child limits or firm newborn limits were found."},
+{n:"CK-MB activity as a share of total CK",u:"%",alt:[],v0:30,np:1,r:[],z:[{a:[0,null],b:[[6,"Pattern of skeletal muscle","Skeletal muscle holds little MB.","Look for a muscle cause.","n"],[20.0001,"Fits heart muscle, if total CK is raised","Heart muscle holds more MB.","ECG and troponin.","b"],[25.0001,"Unclear","Between the heart pattern and interference.","Troponin and ECG.","w"],[null,"Think of interference (macro-CK)","An antibody-bound enzyme fools the MB method.","Trust troponin; tell the laboratory.","w"]]}],
+note:"Applies to the activity method in adults. Young children have more CK-MB. Use troponin for the heart whenever it is available."}
+],
+what:["<b>Creatine kinase</b> moves energy in muscle: it rebuilds ATP from creatine phosphate. It has forms from skeletal muscle (almost all MM), heart (more MB) and brain (BB).","A healthy muscle leaks a little. A damaged membrane pours it out. CK starts to rise <b>2 to 12 hours</b> after injury, peaks at <b>24 to 72 hours</b> and then falls by about 40 to 50% a day if injury has stopped. Half-life about 36 hours.","<b>Myoglobin</b> is the oxygen store of muscle. It is small, appears first and is gone within a day (half-life 1 to 3 hours). The kidney filters it; it colours urine tea or cola brown and injures the tubules.","<b>CK-MB</b> was the old heart test. Troponin has replaced it."],
+flow:[
+["Muscle is crushed, starved, overworked or poisoned","energy runs out and calcium floods the cells."],
+["Cell membranes break","CK, myoglobin, potassium, phosphate and AST spill out."],
+["Swollen muscle soaks up fluid","blood volume falls and calcium is deposited in dead muscle."],
+["Myoglobin reaches a dry, acid tubule","casts block it and oxidants damage it."],
+["Kidney injury and high potassium","these are what kill, so act on them, not on the CK number."]
+],
+key:[
+["Compare with the limit for age and sex","Divide the result by the upper limit. Example: man, 4,665 ÷ 311 = 15 times."],
+["Over 5 times or over 1,000 with muscle symptoms","This is the usual definition of muscle breakdown (rhabdomyolysis)."],
+["Ask what happened 1 to 3 days ago","Crush, long lie, fit, hard work or march, injection, snake bite, alcohol, drugs, fever."],
+["Look at the kidneys and salts","Creatinine, potassium, calcium, phosphate, uric acid."],
+["Test the urine","Dipstick positive for blood with no red cells under the microscope suggests myoglobin."],
+["Repeat","A falling value means the injury has stopped. A second rise means continuing damage or compartment syndrome."],
+["If raised for weeks in a well person","Rest for a week and repeat. Over 1.5 times the limit and persisting: check thyroid, drugs, electrolytes, then muscle disease."]
+],
+hiT:"Raised CK",
+loT:"Normal or low CK that can mislead",
+hi:[
+["Hard or unaccustomed exercise, carrying loads, marching","Muscle fibres tear.","History; falls with rest."],
+["Trauma, crush, long lie, electric shock, burns","Direct damage and pressure cutting the blood supply.","Swollen tense limb: check for compartment syndrome.","compartment-adult"],
+["Fits and intramuscular injections","Violent contraction or needle damage.","History; modest and settles."],
+["Viral myositis in children","Virus inflames calf muscle, often influenza B; also dengue.","Child 5 to 9 years, calf pain, walks on toes after a cold. Usually benign."],
+["Snake bite","Venom breaks down muscle.","Bite history, muscle pain, dark urine.","snakebite-adult"],
+["Heat stroke, fever with shivering","Heat and energy failure.","Temperature, confusion.","heat-illness"],
+["Alcohol, cocaine and other toxins","Toxic to muscle, and long immobility.","History."],
+["Drugs: statins, fibrates, colchicine, some antipsychotics, hydroxychloroquine, isotretinoin","Damage to the muscle membrane or its energy supply.","Timing after start or dose rise; interacting medicines.","statin-intolerance"],
+["Underactive thyroid","Muscle turnover and clearance slow.","Tired, cold, slow reflexes; TSH.","subclinical-hypothyroidism"],
+["Low potassium, sodium or phosphate","The muscle cell cannot keep its membrane charge.","Salts."],
+["Inflammatory myositis","Immune attack on muscle.","Weak hips and shoulders over weeks, rash in dermatomyositis.","myositis-adult"],
+["Muscular dystrophy","The membrane is fragile from birth.","Boy, late walking, big calves, uses hands to stand. Very high CK.","duchenne-muscular-dystrophy"],
+["Malignant hyperthermia and neuroleptic malignant syndrome","Uncontrolled muscle contraction.","Anaesthetic or antipsychotic, rigidity, high fever."],
+["Heart attack or myocarditis","Heart CK.","Troponin and ECG.","acs-adult"],
+["Macro-CK","CK bound to antibody is cleared slowly.","Well person, unchanging; CK-MB share over 25%."]
+],
+lo:[
+["Sample taken late","CK has already fallen; myoglobin is gone.","Dark urine, creatinine."],
+["Sample taken very early","The peak has not come.","Repeat after 6 to 12 hours."],
+["Little muscle left","Old age, wasting, late muscular dystrophy.","Normal does not exclude damage."],
+["Myoglobin normal","Short half-life.","Use CK to judge muscle injury."]
+],
+pat:[
+{h:"Which muscle problem?",hd:["Situation","CK","Other clue","Reasoning"],rows:[
+["After heavy exercise","Up to several times, sometimes very high","Well, normal creatinine","Falls within days."],
+["Muscle breakdown with kidney risk","Over 5 times, often many thousands","Dark urine, high potassium, low calcium","Cells have burst."],
+["Viral myositis in a child","Often 1,000 to 5,000 or more","Calf pain after a cold","Gone in about a week."],
+["Dystrophy","Very high and stays high","Weakness since early childhood","A lifelong leak."],
+["Inflammatory myositis","Raised for weeks","Proximal weakness, rash","Continuing immune damage."],
+["Low thyroid","Mild to moderate","Slow, cold, high TSH","Improves with thyroxine."]]},
+{h:"Statin and muscle symptoms",hd:["CK","Name","Do","Reasoning"],rows:[
+["Normal","Muscle symptoms only","Review the need, other causes, interactions","Most statin complaints look like this."],
+["Under 4 times","Mild rise","Recheck; weigh benefit against symptoms","Often settles or is unrelated."],
+["4 to 10 times","Marked rise","With symptoms: stop if heart risk is low; if heart risk is high, weigh and recheck CK","Heart benefit has to be weighed against muscle harm."],
+["Over 10 times","Myopathy","Stop the statin, check kidneys","Uncommon and dangerous."],
+["Weakness and high CK after stopping","Immune necrotising myopathy","Refer for antibodies","It does not settle on its own."]]}
+],
+sp:[
+["Newborns","CK is higher after birth. A very high value in a boy that persists needs testing for dystrophy."],
+["Children","Viral myositis is the commonest cause of breakdown. A boy with persistent very high CK or unexplained high ALT needs assessment for Duchenne dystrophy."],
+["Pregnancy","No trimester limits were found. Ask about fits (eclampsia) and injections."],
+["Older people","A fall with a long lie is the classic cause; check CK even without pain."],
+["Kidney disease","Watch potassium closely and give fluid with care."]
+],
+crit:[
+["Potassium high or ECG changed","Cardiac arrest.","Treat potassium at once (see the potassium page). Give calcium for ECG change; avoid routine calcium otherwise, as it can rebound high later."],
+["Muscle breakdown with low volume","Kidney failure.","<b>Adult:</b> isotonic saline early, aim for urine 200 to 300 mL an hour, less in heart disease or old age. <b>Child:</b> 10 to 20 mL/kg if in shock, then 1.5 to 2 times maintenance with a potassium-free isotonic fluid, urine 2 to 4 mL/kg an hour."],
+["No urine, or fluid overload","Acute kidney injury.","Stop forcing fluid; refer for dialysis."],
+["Tense painful limb, pain on stretching","Compartment syndrome.","Urgent surgical review; do not wait for loss of pulse."]
+],
+pit:[
+["Sodium bicarbonate or mannitol by habit","Not shown to help; bicarbonate can lower ionised calcium."],
+["Calling AST and ALT rise 'hepatitis'","Muscle holds both; early AST is far above ALT. They should fall with CK."],
+["One CK only","Repeat daily while it matters."],
+["Intramuscular injection before sampling","Ask; it raises CK."],
+["Using a normal dipstick to exclude","Myoglobin clears quickly."],
+["Giving NSAIDs for the pain","They can harm a stressed kidney."]
+],
+cs:[
+{who:"Man, 24 years",story:"Two days of carrying stones on a road site in the heat. Thighs swollen and painful, urine like black tea. Dipstick: blood 3+, no red cells.",rows:[["CK","48,000","U/L","61 to 311","HH"],["Creatinine","2.4","mg/dL","0.68 to 1.30","H"],["Potassium","5.9","mmol/L","3.4 to 5.3","H"],["Calcium, total","6.4","mg/dL","7.2 to 10.3","L"]],q:"What is most important now?",o:["ECG, potassium treatment and saline with urine watched","Calcium by vein to bring the level back to normal","Blood transfusion for the blood seen on the dipstick","Frusemide and fluid restriction to protect the kidney"],w:"He has muscle breakdown with kidney injury and high potassium. The low calcium is in the dead muscle and returns later, so routine calcium is not given. The dipstick reads myoglobin, not bleeding. He is dry: restriction and early diuretic would harm.",st:[["Times limit","48,000 ÷ 311 = 154"],["Danger","Potassium first"],["Kidney","Early isotonic fluid, refer if little urine"]]},
+{who:"Boy, 6 years",story:"Cold and fever last week. Today refuses to walk, stands on his toes, calves tender. Reflexes and power otherwise normal, urine pale.",rows:[["CK","2,400","U/L","48 to 192","H"],["Creatinine","0.4","mg/dL","0.26 to 0.53",""],["Potassium","4.2","mmol/L","3.6 to 5.3",""]],q:"What is the most likely diagnosis?",o:["Viral myositis; fluids, rest and repeat the CK","Guillain-Barré syndrome; refer for immunoglobulin","Duchenne dystrophy; arrange genetic testing now","Septic arthritis of both hips; start antibiotics"],w:"Sudden calf pain after a viral illness in a school-age child with normal reflexes is benign acute childhood myositis. Guillain-Barré weakens and loses reflexes, with little CK rise. Dystrophy is gradual. Septic arthritis does not raise CK like this.",st:[["Times limit","12.5"],["Kidney","Creatinine and urine normal"],["Follow up","Repeat CK until normal; if it stays high, think again"]]},
+{who:"Boy, 3 years",story:"ALT found high twice during checks for tummy ache. Walked at 20 months, falls often, climbs up his own legs to stand.",rows:[["CK","18,500","U/L","48 to 192","HH"],["ALT","210","U/L","9 to 25","H"],["Bilirubin, total","0.4","mg/dL","0.14 to 0.75",""]],q:"What explains these results?",o:["A muscle disease, probably Duchenne dystrophy","Chronic viral hepatitis needing a liver biopsy","Muscle breakdown needing forced fluid for days","A statin or other drug harming liver and muscle"],w:"ALT comes from muscle too. Late walking, falls and the Gowers sign with very high CK point to dystrophy. A biopsy of the liver would be wrong. The high CK is lifelong, not an acute breakdown. No drug is given.",st:[["Times limit","96"],["ALT","From muscle"],["Act","Paediatric referral, genetic test, family counselling"]]}
+],
+bt:{lv:"1111000",t:["The Health Service Standard 2019 says CPK and CK-MB should be offered down to the 20-bed hospitals. Below that, use history, urine dipstick, creatinine referral and potassium.","Refer early if urine is scanty, potassium is high or a limb is tense."]},
+g:{bt:"The searchable text of the Standard Treatment Guidelines 2024 gives no CK cut-off for muscle breakdown.",sa:"The India National Essential Diagnostics List names CPK and CK-MB among serum tests.",int:"European Academy of Neurology 2024: investigate a lasting CK above 1.5 times the limit in adults; repeat after at least 3 days, preferably a week, without exercise. European Atherosclerosis Society: CK above 10 times the limit with symptoms is statin myopathy."},
+q:[
+{q:"A man's CK is 900 two days after a football match. He is well. Best step?",o:["Rest a week and repeat the test","Admit him for forced fluid therapy","Refer for a muscle biopsy now","Start a course of prednisolone"],w:"Exercise commonly raises CK. Fluids, biopsy and steroid are not indicated in a well man with a likely reason."},
+{q:"Urine dipstick is strongly positive for blood, microscopy shows no red cells. Which fits?",o:["Myoglobin or free haemoglobin","A kidney stone with bleeding","Infection of the bladder only","Contamination from menstrual loss"],w:"The strip reacts to haem pigment. Stones and menses give red cells; infection shows white cells."},
+{q:"Why can calcium be low early in muscle breakdown?",o:["Calcium moves into the damaged muscle","The kidney loses calcium in urine","The parathyroid glands suddenly stop working","CK binds calcium in the blood"],w:"Injured muscle takes up calcium, and it may come back later causing high calcium. That is why it is not replaced without symptoms or need."},
+{q:"A patient with chest pain days after an injection has CK raised, CK-MB 3% of total. Best test?",o:["Troponin with an ECG","A second CK-MB today","Myoglobin in the blood","LDH and its fractions"],w:"A low MB share suggests skeletal muscle, but only troponin and ECG test the heart properly. Myoglobin is not specific; LDH is obsolete for this."}
+],
+src:[
+["Dorji T and others. Reference intervals in healthy Bhutanese adults. PLoS One 2022","https://doi.org/10.1371/journal.pone.0273778"],
+["Pediatric reference intervals for myocardial enzymes in Beijing. 2026","https://europepmc.org/article/PMC/PMC13818085"],
+["EAN 2024 guideline on the diagnostic approach to oligo/asymptomatic hyperCKemia","https://europepmc.org/article/PMC/PMC12860458"],
+["Updates on rhabdomyolysis: a clinically oriented narrative review. 2026","https://europepmc.org/article/PMC/PMC13494421"],
+["Rhabdomyolysis in children: a state-of-the-art review. 2025","https://europepmc.org/article/PMC/PMC12025397"],
+["Critical care considerations in rhabdomyolysis-associated acute kidney injury. 2026","https://europepmc.org/article/PMC/PMC13324666"],
+["Recognising atypical presentations of benign acute childhood myositis. 2025","https://europepmc.org/article/PMC/PMC12432339"],
+["Clinical features of dengue-associated myositis in children. 2026","https://europepmc.org/article/PMC/PMC13157141"],
+["European Atherosclerosis Society consensus on statin-associated muscle symptoms. 2015","https://europepmc.org/article/PMC/PMC4416140"],
+["Newborn screening for Duchenne muscular dystrophy. 2026","https://europepmc.org/article/PMC/PMC13818008"],
+["Ministry of Health Bhutan. Health Service Standard 2019","https://moh.gov.bt/wp-content/uploads/2025/01/Health-Service-Standard_2019.pdf"],
+["ICMR. National List of Essential In Vitro Diagnostics, India"]
+]
+},
+{
+id:"lab-ldh",
+grp:"Heart and muscle",
+t:"LDH",
+see:"Are cells breaking somewhere, how much, and where should you look?",
+also:["lactate dehydrogenase","LD","serum LDH"],
+ch:[["haemolytic-anaemia","Haemolytic anaemia"],["vitamin-b12-deficiency","Vitamin B12 deficiency"],["leukaemia-lymphoma","Leukaemia and lymphoma"],["tumour-lysis-syndrome","Tumour lysis syndrome"],["testicular-cancer","Testicular cancer"],["pneumocystis-pneumonia","Pneumocystis pneumonia"],["pleural-effusion-adult","Pleural effusion"],["preeclampsia-preg","Pre-eclampsia"],["rhabdomyolysis","Muscle breakdown"],["acute-liver-failure-adult","Acute liver failure"]],
+rel:["lab-haemolysis","lab-alt","lab-ck","lab-retic","lab-smear","lab-b12","lab-uric","lab-trop"],
+lt:[
+{n:"LDH",u:"U/L",alt:[],v0:780,r:[
+{w:"0 to 14 days",a:[0,15],lo:null,hi:1128,src:"Gloucestershire Hospitals NHS"},
+{w:"15 days to 11 months",a:[15,365],lo:null,hi:424,src:"Gloucestershire Hospitals NHS"},
+{w:"1 to 9 years",a:[365,3652],lo:null,hi:305,src:"Gloucestershire Hospitals NHS"},
+{w:"10 to 14 years",a:[3652,5479],lo:null,hi:260,src:"Gloucestershire Hospitals NHS"},
+{w:"15 years and older",a:[5479,null],lo:null,hi:250,src:"Gloucestershire Hospitals NHS"}],
+z:[
+{a:[4383,null],s:"f",p:1,b:[[250,"Within the usual limit","","No action.","n"],[600,"Raised in pregnancy","Haemolysis, liver strain, muscle or a haemolysed sample.","Platelets, AST, smear and blood pressure.","b"],[null,"In the HELLP range","Above 600 with low platelets and high AST defines HELLP syndrome.","Blood pressure, platelets and AST now; obstetric emergency team.","d"]]},
+{a:[4383,null],s:"f",p:2,b:[[250,"Within the usual limit","","No action.","n"],[600,"Raised in pregnancy","Haemolysis, liver strain, muscle or a haemolysed sample.","Platelets, AST, smear and blood pressure.","b"],[null,"In the HELLP range","Above 600 with low platelets and high AST defines HELLP syndrome.","Blood pressure, platelets and AST now; obstetric emergency team.","d"]]},
+{a:[4383,null],s:"f",p:3,b:[[250,"Within the usual limit","","No action.","n"],[600,"Raised in pregnancy","Haemolysis, liver strain, muscle or a haemolysed sample.","Platelets, AST, smear and blood pressure.","b"],[null,"In the HELLP range","Above 600 with low platelets and high AST defines HELLP syndrome.","Blood pressure, platelets and AST now; obstetric emergency team.","d"]]},
+{a:[0,15],b:[[1128,"Normal for a newborn","Birth and a high cell turnover release LDH.","No action.","n"],[2256,"High","Haemolysis, lack of oxygen, sepsis, or a squeezed heel sample.","Repeat from a vein. Bilirubin, blood group, smear.","w"],[null,"Very high: twice the limit or more","Severe lack of oxygen, sepsis, viral infection, haemolysis or a metabolic disorder.","Examine now. Repeat from a vein, glucose, bilirubin, blood count, ALT; senior paediatrician today.","b"]]},
+{a:[15,365],b:[[424,"Normal","","No action.","n"],[848,"Raised","Spleen haemolysis, liver or muscle disease, or a haemolysed sample.","ALT, CK, reticulocytes, smear.","w"],[null,"Very high","Red cells burst in the vessels, or B12 deficiency, or leukaemia.","Smear today.","b"]]},
+{a:[365,3652],b:[[305,"Normal","","No action.","n"],[610,"Raised","Spleen haemolysis, liver or muscle disease, or a haemolysed sample.","ALT, CK, reticulocytes, smear.","w"],[1220,"Clearly raised","Strong haemolysis, lymphoma, leukaemia, liver damage.","Smear, reticulocytes, direct antiglobulin test today.","b"],[null,"Very high: 4 times the limit or more","Typical when red cells burst inside the vessels, and in B12 deficiency.","Urine for blood, smear, platelets, creatinine now.","d"]]},
+{a:[3652,5479],b:[[260,"Normal","","No action.","n"],[520,"Raised","Spleen haemolysis, liver or muscle disease, or a haemolysed sample.","ALT, CK, reticulocytes, smear.","w"],[1040,"Clearly raised","Strong haemolysis, lymphoma, leukaemia, liver damage.","Smear, reticulocytes, direct antiglobulin test today.","b"],[null,"Very high: 4 times the limit or more","Typical when red cells burst inside the vessels, and in B12 deficiency.","Urine for blood, smear, platelets, creatinine now.","d"]]},
+{a:[5479,null],b:[[250,"Normal","","No action.","n"],[500,"Raised","Spleen haemolysis, liver, muscle or lung disease, or a haemolysed sample.","ALT, CK, reticulocytes, smear.","w"],[1000,"Clearly raised","Strong haemolysis, lymphoma, liver damage.","Smear, reticulocytes, platelets, direct antiglobulin test today.","b"],[null,"Very high: 4 times the limit or more","Typical when red cells burst inside the vessels, and in B12 deficiency.","Urine for blood, smear, platelets, creatinine now.","d"]]}
+],
+note:"Methods differ a lot. A study of healthy Bhutanese adults found 304 to 630 U/L with an older method, so compare with the limit printed on your report and think in multiples of that limit. No range for each trimester was found."},
+{n:"Pleural fluid LDH ÷ serum LDH",u:"ratio",alt:[],v0:0.9,np:1,r:[],z:[{a:[0,null],b:[[0.6001,"Does not show an exudate by itself","Little leak or cell death in the pleural space.","Check the protein ratio and the fluid LDH against the serum limit.","n"],[null,"Exudate","Inflamed or cancerous pleura.","Cells, ADA, cytology, Gram and acid-fast stains.","b"]]}],note:"Light's criteria: exudate if fluid protein ÷ serum protein is over 0.5, LDH ratio over 0.6, or fluid LDH above two thirds of the serum upper limit. Any one is enough."},
+{n:"ALT ÷ LDH (both as raw U/L) when ALT is very high",u:"ratio",alt:[],v0:0.8,np:1,r:[],z:[{a:[0,null],b:[[1.5,"Favours liver starved of blood","Low flow releases LDH heavily.","Look for shock, heart failure, low oxygen.","b"],[null,"Favours another liver injury","Virus or drug releases ALT far more than LDH.","Hepatitis tests, drug and herb history, paracetamol.","b"]]}],note:"A pointer used in adults with ALT in the thousands, not a proof."}
+],
+what:["<b>LDH</b> turns pyruvate into lactate and back. It sits in the cytoplasm of almost every cell: heart, red cells, liver, muscle, lung, kidney, white cells and tumours.","A raised value means that cells have broken or are turning over fast. It does not say which cells. That is its weakness and, with the right companions, its use.","It is released by the sample itself if red cells break in the tube. It rises 10 to 12 hours after injury, peaks at 1 to 3 days and can stay up for 8 to 14 days."],
+flow:[
+["A cell is injured or dies","its cytoplasm empties."],
+["LDH enters the blood","the more tissue, the higher the value."],
+["Companions name the source","red cells: indirect bilirubin and reticulocytes; muscle: CK; liver: ALT."],
+["The level follows the disease","falls with effective treatment, rises with relapse."]
+],
+key:[
+["Reject a pink sample","Haemolysis raises LDH falsely; repeat."],
+["State the multiple of the limit","Result ÷ upper limit. Example: 1,480 ÷ 250 = 5.9 times."],
+["Run the companions","CBC with smear, reticulocytes, bilirubin split, ALT, AST, CK, creatinine."],
+["Red cell pattern","High LDH with indirect bilirubin, reticulocytes and low haptoglobin means haemolysis. 4 to 5 times or more suggests destruction inside the vessels."],
+["Few reticulocytes with very high LDH","Think of B12 or folate deficiency or marrow disease: cells die inside the marrow."],
+["No obvious source","Look for lymphoma, leukaemia, other cancer, tissue without blood supply (kidney, gut, limb)."],
+["Follow the trend","One method, serial values."]
+],
+hiT:"Raised LDH",
+loT:"Low LDH",
+hi:[
+["Haemolysed sample or slow separation","Red cells are full of LDH.","Pink serum, high potassium; repeat."],
+["Haemolysis: malaria, G6PD deficiency, autoimmune, transfusion reaction, thalassaemia","Red cells break.","Anaemia, indirect bilirubin, reticulocytes, smear.","haemolytic-anaemia"],
+["B12 or folate deficiency","Large red cell precursors die in the marrow.","Large cells, low platelets, low reticulocytes; can mimic clotting emergencies.","vitamin-b12-deficiency"],
+["HELLP syndrome (haemolysis, raised liver enzymes, low platelets) and severe pre-eclampsia","Red cells are cut and the liver injured.","Pregnancy after 20 weeks or just delivered; platelets low, AST high.","preeclampsia-preg"],
+["Clots in small vessels (thrombotic microangiopathy, TMA): thrombotic thrombocytopenic purpura (TTP), haemolytic uraemic syndrome (HUS); also disseminated intravascular coagulation (DIC)","Cells are sheared in clotted small vessels.","Fragments on smear, low platelets; kidney or brain signs."],
+["Liver injury, above all from low blood flow","Liver cells empty.","ALT very high; see ALT to LDH ratio.","acute-liver-failure-adult"],
+["Muscle injury","Muscle holds much LDH.","CK high.","rhabdomyolysis"],
+["Lymphoma and leukaemia","Fast turnover.","Nodes, spleen, fever, weight loss; smear. Level above the limit counts against outlook in lymphoma scoring.","leukaemia-lymphoma"],
+["Tumour lysis","Dying cancer cells after treatment or spontaneously.","Uric acid, potassium, phosphate up, calcium down.","tumour-lysis-syndrome"],
+["Germ cell tumour of testis or ovary","Tumour bulk.","Lump; AFP and hCG with LDH.","testicular-cancer"],
+["Pneumocystis pneumonia","Injured lung.","HIV or immune suppression, breathless on effort, low saturation. Sensitive but not specific.","pneumocystis-pneumonia"],
+["Infarction of heart, lung, kidney, gut","Dead tissue.","Pain at the site, CT or troponin."],
+["Severe infection, shock, lack of oxygen at birth","Widespread cell injury.","The clinical picture; lactate."]
+],
+lo:[
+["Usually of no meaning","Little normal variation downwards.","No action."],
+["Inherited LDH subunit lack (rare)","An enzyme form is missing.","Exercise cramps with unexpectedly low LDH."]
+],
+pat:[
+{h:"High LDH: which tissue?",hd:["Pattern","Smear and count","Other tests","Think of","Reasoning"],rows:[
+["LDH, indirect bilirubin, reticulocytes up","Spherocytes, bite cells or parasites","Coombs, G6PD, malaria test","Haemolysis","Marrow replaces losses."],
+["LDH very high, reticulocytes low","Oval large cells, pale counts","B12, folate","Megaloblastic anaemia","Cells die before release."],
+["LDH up, platelets low, fragments","Schistocytes","Creatinine, coagulation","TMA, DIC, HELLP","Shearing in small vessels."],
+["LDH up with CK","Normal","Urine blood without cells","Muscle","CK is specific for muscle."],
+["LDH up with ALT in thousands","Normal","ALT ÷ LDH under 1.5","Low-flow liver","Shock releases much LDH."],
+["LDH up, lymph nodes","May show blasts","Biopsy, imaging","Lymphoma, leukaemia","Turnover."]]},
+{h:"LDH in body fluids",hd:["Fluid","Use","Reasoning"],rows:[
+["Pleural","Light's criteria: exudate or not","Inflamed pleura leaks and cells die."],
+["Ascites and CSF","Raised in infection and cancer, not specific","Cells die in the fluid."]]}
+],
+sp:[
+["Newborns","Up to 1,128 U/L is normal in the first 2 weeks; heel pricks add haemolysis."],
+["Children","Higher than adults. A very high value with pallor, bruises or bone pain needs a smear the same day for leukaemia."],
+["Pregnancy","Over 600 U/L with AST 70 or more and platelets under 100 is HELLP. LDH rises with labour-related haemolysis too, so recheck."],
+["Older people","Unexplained lasting rise needs a search for cancer or B12 deficiency."],
+["Kidney disease","Kidney infarction raises LDH strikingly with flank pain."]
+],
+crit:[
+["LDH high with low platelets and fragments","TTP, HUS, DIC or HELLP can kill within days.","Smear, coagulation, creatinine; urgent referral. In HELLP also control blood pressure, give magnesium by the pre-eclampsia chapter and refer for delivery. Do not give platelets in suspected TTP without specialist advice."],
+["LDH very high with anaemia and dark urine","Fast haemolysis and kidney injury.","Malaria test, G6PD history, stop the drug, fluids, transfuse for symptoms, refer."],
+["LDH high with high uric acid and potassium in a new leukaemia","Tumour lysis: arrhythmia and kidney failure.","Hydrate, monitor potassium, call a specialist before treatment."]
+],
+pit:[
+["Using LDH to find a heart attack","Obsolete; use troponin."],
+["Comparing with a range from a different method","Older Bhutanese values use another method."],
+["Accepting a haemolysed result","Repeat."],
+["Ruling out cancer with a normal value","Many cancers have normal LDH."],
+["Calling it haemolysis without reticulocytes and bilirubin","LDH has many sources."]
+],
+cs:[
+{who:"Woman, 44 years",story:"Vegan. Tired for months, sore tongue, pins and needles in the feet. Pale and faintly yellow.",rows:[["Haemoglobin","6.8","g/dL","12.0 to 16.0","L"],["MCV","118","fL","76 to 96","H"],["Platelets","96","×10⁹/L","151 to 399","L"],["Reticulocytes","0.8","%","0.5 to 2",""],["LDH","2,900","U/L","below 250","H"]],q:"What explains the LDH?",o:["B12 deficiency: red cell precursors dying in marrow","Autoimmune haemolysis breaking cells in the spleen","A heart attack that has passed without any pain","A haemolysed sample from a difficult venepuncture"],w:"Very large cells, low platelets and few reticulocytes with a vegan diet and neuropathy fit B12 deficiency. Autoimmune haemolysis usually raises reticulocytes. A heart attack does not give big cells. A haemolysed tube does not explain the blood count.",st:[["Times limit","11.6"],["Marrow","Reticulocytes not raised"],["Act","B12 level and treatment; watch potassium at the start"]]},
+{who:"Woman, 27 years, 34 weeks pregnant",story:"Pain under the right ribs and headache. BP 162/104.",rows:[["LDH","940","U/L","below 250","H"],["AST","182","U/L","12 to 48","H"],["Platelets","72","×10⁹/L","151 to 399","L"],["Haemoglobin","10.6","g/dL","11.0 or more","L"]],q:"What must be done?",o:["Treat as HELLP: obstetric emergency and delivery plan","Treat as gallstones: antacid and review next week","Treat as normal late pregnancy: repeat in a month","Treat as viral hepatitis: rest and fluids at home"],w:"LDH over 600, AST over 70 and platelets under 100 define HELLP; the high pressure fits, though 10 to 20% of cases have no hypertension or proteinuria. Gallstones would not lower platelets or give this pressure. Pregnancy alone never does this. Hepatitis does not explain the pressure.",st:[["LDH","Over 600"],["AST","Over 70"],["Platelets","Under 100"],["Act","Control pressure, magnesium by the chapter, refer"]]},
+{who:"Boy, 5 years",story:"Two weeks of bone pain, pallor and bruises on the shins and back.",rows:[["LDH","1,650","U/L","below 305","H"],["Haemoglobin","7.1","g/dL","11.5 to 14.7","L"],["Platelets","24","×10⁹/L","210 to 490","L"],["White cells","38","×10⁹/L","6 to 17","H"],["Uric acid","9.2","mg/dL","2.0 to 5.0","H"]],q:"What should happen next?",o:["Smear today and urgent transfer to a child cancer unit","Iron syrup for the anaemia and recheck in one month","Antibiotics for infection and repeat counts in a week","Vitamin D for bone pain and review in three months"],w:"Bone pain, bruises, low platelets and high white cells with high LDH point to leukaemia. Iron, antibiotics or vitamin D delay it while tumour lysis can start.",st:[["Times limit","5.4"],["Count","Two lines low, white cells high"],["Act","Smear, fluids, uric acid and potassium, transfer"]]}
+],
+bt:{lv:"1111000",t:["The Health Service Standard 2019 lists LDH down to the 20-bed hospitals.","If LDH cannot be done, smear, reticulocytes, bilirubin and CK still sort most cases."]},
+g:{bt:"The searchable text of the Standard Treatment Guidelines 2024 gives no LDH cut-off.",sa:"The India National Essential Diagnostics List names LDH among serum tests.",int:"Tennessee criteria for HELLP: LDH over 600 U/L, AST 70 or more, platelets under 100. Light's criteria for pleural fluid as above."},
+q:[
+{q:"Why is LDH alone a poor guide to the diseased organ?",o:["Almost every tissue contains the enzyme","It is released mainly by liver cells","It is cleared too fast to be measured","It rises only in healthy exercising people"],w:"LDH is in heart, red cells, liver, muscle, lung and tumours. Companions such as CK, ALT and reticulocytes are needed."},
+{q:"LDH and potassium are high in a well man; the serum is pink. Next?",o:["Take a new sample carefully","Start insulin for potassium","Order a bone marrow test","Treat for haemolytic anaemia"],w:"A haemolysed tube gives both. Act on a repeat, unless the ECG is abnormal. Marrow tests and anaemia treatment have no basis."},
+{q:"Which finding best shows that a high LDH comes from haemolysis?",o:["Raised reticulocytes and indirect bilirubin","Raised CK together with aching muscles","Raised ALT, several times above the LDH","Raised uric acid together with high calcium"],w:"Red cell loss gives bilirubin and a marrow response. CK points to muscle, high ALT to liver, uric acid to turnover."},
+{q:"A man found very ill has ALT 3,000 U/L and LDH 4,000 U/L. What does the ratio suggest?",o:["Liver injury from low blood flow","Acute viral hepatitis alone","A gallstone blocking the bile duct","Alcohol-related liver disease"],w:"3,000 ÷ 4,000 = 0.75, under 1.5, favouring low flow. Viral hepatitis usually gives ALT far above LDH; stones raise ALP and bilirubin; alcohol rarely pushes ALT this high."}
+],
+src:[
+["Gloucestershire Hospitals NHS. Lactate dehydrogenase","https://gloshospitals.nhs.uk/our-services/services-we-offer/pathology/tests-and-investigations/lactate-dehydrogenase-ldh"],
+["Dorji T and others. Reference intervals in healthy Bhutanese adults. PLoS One 2022","https://doi.org/10.1371/journal.pone.0273778"],
+["Barcellini and Fattizzo. Clinical applications of hemolytic markers. Dis Markers 2015","https://doi.org/10.1155/2015/635670"],
+["Haram K and others. The HELLP syndrome. BMC Pregnancy Childbirth 2009","https://doi.org/10.1186/1471-2393-9-8"],
+["Effectiveness of pleural cholesterol compared with Light's criteria","https://europepmc.org/article/PMC/PMC13413300"],
+["Heart-liver interactions: hypoxic hepatitis. Diagnostics 2026","https://doi.org/10.3390/diagnostics16193126"],
+["Vitamin B12 deficiency in TTP-like cases. 2024","https://europepmc.org/article/PMC/PMC11451856"],
+["Advances in pathogen detection of Pneumocystis jirovecii pneumonia. 2025","https://europepmc.org/article/PMC/PMC12720040"],
+["IMPI and NCCN-IPI in diffuse large B-cell lymphoma (scoring of LDH). 2026","https://europepmc.org/article/PMC/PMC13863824"],
+["Testicular cancer: diagnosis, treatment and biomarker advances","https://europepmc.org/article/PMC/PMC12795979"],
+["Cardiac markers in pediatric laboratory medicine (time course). 2025","https://europepmc.org/article/PMC/PMC11763470"],
+["Ministry of Health Bhutan. Health Service Standard 2019","https://moh.gov.bt/wp-content/uploads/2025/01/Health-Service-Standard_2019.pdf"],
+["ICMR. National List of Essential In Vitro Diagnostics, India"]
+]
+},
+{
+id:"lab-lactate",
+grp:"Heart and muscle",
+t:"Lactate",
+see:"Are the tissues short of oxygen or is something stopping the body from clearing lactate?",
+also:["lactic acid","blood lactate","plasma lactate","serum lactate","lactic acidosis"],
+ch:[["sepsis-adult","Sepsis in adults"],["sepsis-child","Sepsis in children"],["shock-adult","Shock in adults"],["shock-child","Shock in children"],["malaria-adult","Malaria in adults"],["malaria-child","Malaria in children"],["metformin-lactic-acidosis","Metformin lactic acidosis"],["thiamine-adult","Thiamine deficiency"],["mesenteric-ischaemia","Mesenteric ischaemia"],["carbon-monoxide","Carbon monoxide poisoning"],["cyanide-poisoning","Cyanide poisoning"],["inborn-errors-metabolism","Inborn errors of metabolism"]],
+rel:["lab-ck","lab-ketone","lab-glucose","lab-na","lab-cl","lab-creat","lab-csf","lab-pct"],
+lt:[
+{n:"Lactate (blood or plasma)",u:"mmol/L",alt:[["mg/dL",9.008]],v0:5.4,r:[
+{w:"Birth to 2 months, capillary",a:[0,91],lo:null,hi:3.5,src:"Review of lactate in children, 2025"},
+{w:"3 to 23 months, capillary",a:[91,730.5],lo:null,hi:3.3,src:"Review of lactate in children, 2025"},
+{w:"2 to 17 years, venous",a:[730.5,6574.5],lo:null,hi:2.2,src:"Review of lactate in children, 2025"},
+{w:"Adults",a:[6574.5,null],lo:null,hi:2,src:"Threshold used in sepsis and TB guidance"}],
+z:[
+{a:[0,91],b:[[3.5001,"Normal for a young baby","","No action.","n"],[5,"Raised","Crying, a squeezed heel, cold limbs or early illness.","Repeat from a free-flowing sample and examine.","w"],[null,"High","Shock, lack of oxygen, sepsis, heart defect or a metabolic disorder.","Glucose, saturation, pulses; treat and refer. Think of inborn errors if no cause.","d"]]},
+{a:[91,730.5],b:[[3.3001,"Normal","","No action.","n"],[5,"Raised","Struggling, tourniquet, fever, fit or early illness.","Repeat and examine for shock.","w"],[null,"High","Shock, severe sepsis, severe malaria, lack of oxygen or metabolic disease.","Resuscitate, glucose, cause; refer.","d"]]},
+{a:[730.5,6574.5],b:[[2.2001,"Normal","","No action.","n"],[4,"Raised","Struggling, salbutamol, fit, dehydration or early shock.","Assess perfusion; repeat after treatment.","w"],[5,"High","Tissue oxygen supply or clearance is failing.","Treat now and repeat within hours.","b"],[null,"Very high","With acidosis this is lactic acidosis; in malaria it marks severe disease.","Emergency treatment of the cause; transfer.","d"]]},
+{a:[6574.5,null],b:[[2.0001,"Normal","A normal value does not exclude serious illness.","Judge the patient; repeat if unwell.","n"],[4,"Raised","Early shock, liver disease, drugs, fit or a poor sample.","Look for the cause and repeat after treatment.","w"],[5,"High","Lactic acidosis likely if pH is low; high risk of death.","Treat shock and the cause now.","b"],[null,"Very high","Severe shock, dead bowel or limb, metformin, poison or severe malaria.","Emergency care, cause and repeat; refer to intensive care.","d"]]}],
+note:"Venous values run slightly higher than arterial (about 0.2 mmol/L in a study of children in shock). A venous result of 2 or less can stand for arterial in sepsis; a raised one should be confirmed if it would change care. To change mmol/L to mg/dL multiply by 9."}
+],
+what:["When cells have too little oxygen, or work faster than oxygen can be used, glucose is turned into <b>lactate</b>. The liver (50 to 70%) and the kidneys (about 30%) turn it back into glucose or burn it.","A high level means too much is made, too little is cleared, or both. <b>Type A</b> comes from poor oxygen delivery; <b>type B</b> from drugs, liver failure, vitamin lack, cancer or inherited faults with normal circulation.","<b>Hyperlactataemia</b> is a raised level (usually 2 to 4 mmol/L) without acidosis. <b>Lactic acidosis</b> is a high level (typically over 5) with low pH or bicarbonate.","The ordinary test measures L-lactate only. D-lactate from gut bacteria in short bowel disease is missed."],
+flow:[
+["Oxygen supply falls or demand soars","shock, low oxygen, fit."],
+["Pyruvate cannot enter the mitochondria","it becomes lactate so that energy can still be made."],
+["Liver clears less when starved of blood","the level climbs further."],
+["Acid builds up","the heart and vessels respond less to treatment."],
+["Treatment restores flow","the level falls; a level that stays high warns of failure or a missed cause."]
+],
+key:[
+["Check the sample first","No fist pumping, avoid a tourniquet if possible, run at once or chill; a delayed sample rises falsely."],
+["Look for shock","Cold limbs, capillary refill, pulse, blood pressure, urine, confusion."],
+["Compare pH, bicarbonate and anion gap","Anion gap = sodium − (chloride + bicarbonate). Example: 138 − (98 + 6) = 34."],
+["If no shock, think type B","Metformin, salbutamol or adrenaline, linezolid, HIV medicines, liver failure, thiamine lack, lymphoma, poisons."],
+["Treat the cause, not the number","Bicarbonate does not fix the cause."],
+["Repeat after 2 to 4 hours","A falling value supports your treatment; also watch capillary refill."],
+["Septic shock in adults","Needing a vasopressor for mean pressure 65 and lactate over 2 after fluids. Deaths over 40% in that group."]
+],
+hiT:"Raised lactate",
+loT:"Normal lactate that can mislead",
+hi:[
+["Sample problem: tight tourniquet, fist pumping, struggling child, slow transport","Muscle or blood cells keep making lactate.","Patient well; repeat correctly."],
+["Sepsis and septic shock","Poor flow, stress hormones and slow clearance.","Fever, fast pulse, low pressure.","sepsis-adult"],
+["Bleeding, dehydration, heart failure shock","Too little blood reaching tissue.","Cold, fast pulse.","shock-adult"],
+["Severe falciparum malaria","Blocked small vessels and anaemia.","Fever, travel south; 5 or more marks severe disease.","malaria-adult"],
+["Low oxygen or severe anaemia, carbon monoxide","Oxygen cannot be delivered.","Saturation, haemoglobin; pulse oximeter misreads carbon monoxide.","carbon-monoxide"],
+["Dead bowel or limb, compartment syndrome","Local tissue dies.","Pain far more than the findings, atrial fibrillation.","mesenteric-ischaemia"],
+["Fits and hard exercise","Muscle work.","Falls after the muscle work stops; repeat."],
+["Salbutamol and adrenaline","Drive sugar use into lactate.","Asthma or anaphylaxis treatment; improving patient."],
+["Liver failure","Less clearance.","Jaundice, high INR."],
+["Thiamine deficiency: alcohol, poor food, pregnancy vomiting, rice-only diet","The enzyme that uses pyruvate needs thiamine.","Heart failure or confusion; give thiamine.","thiamine-adult"],
+["Metformin with kidney failure, linezolid, HIV nucleoside drugs, propofol","Mitochondria or clearance are blocked.","Drug history; kidney function.","metformin-lactic-acidosis"],
+["Cyanide, methanol and other poisons","Cells cannot use oxygen.","Fire smoke, sudden collapse.","cyanide-poisoning"],
+["Lymphoma and leukaemia","Tumour cells burn glucose to lactate.","Nodes, blasts, weight loss."],
+["Inherited metabolic disease","A block in energy pathways.","Sick baby, low sugar, no infection.","inborn-errors-metabolism"]
+],
+lo:[
+["Early or compensated shock","The liver keeps up.","Watch pulse, refill and urine."],
+["Local dead bowel early on","A small area may not raise it.","Keep looking if pain is severe."],
+["D-lactic acidosis","The assay does not see D-lactate.","Confusion after meals with short bowel."],
+["Low or very low values","No clinical meaning.","No action."]
+],
+pat:[
+{h:"High lactate: which kind?",hd:["Picture","pH","Other clue","Think of","Reasoning"],rows:[
+["Cold, low pressure","Low","Little urine","Shock","Supply failure."],
+["Warm, fever, low pressure","Low or normal","Infection focus","Sepsis","Supply and clearance."],
+["Well, improving asthma","Normal or mildly low","Recent salbutamol","Drug effect","Adrenergic drive."],
+["Kidney failure on metformin","Very low","Large anion gap","Metformin","Clearance lost."],
+["Alcohol, poor food","Low","Fast heart, oedema","Thiamine lack","Enzyme stalls."],
+["Well after a fit","Low, recovers","Falls fast","Muscle work","Clears within hours."]]},
+{h:"Thresholds in named guidance",hd:["Setting","Value","Source"],rows:[
+["Septic shock (with vasopressor need)","Over 2 mmol/L","Sepsis-3"],
+["Severe malaria, venous","5 mmol/L or more","WHO"],
+["Linezolid for drug-resistant TB","Over 2 raised; over 4 acidosis","Bhutan TB guideline 2025"]]}
+],
+sp:[
+["Newborns","Higher limits; birth stress raises it. A persisting high level with low sugar or poor feeding needs a metabolic search."],
+["Children","Crying, holding down and tourniquet raise it. In sick children measure it at first assessment."],
+["Pregnancy","Pre-eclampsia, bleeding, sepsis and thiamine lack from vomiting are causes. No pregnancy range was found."],
+["Older people","Sepsis may have little fever; a raised value is a warning. Check metformin and kidneys."],
+["Living at altitude","No altitude limits were found. Low oxygen saturation adds to any other cause."],
+["Kidney disease","Metformin accumulates; dialysis removes both."]
+],
+crit:[
+["Lactate 4 or more with low pressure or poor perfusion","Shock and death.","Airway, oxygen if low, IV access, fluid by the shock or sepsis chapter for age with reassessment, antibiotics early, refer."],
+["Very high lactate, pH low, on metformin","Arrest and arrhythmia.","Stop metformin, treat shock, refer for dialysis."],
+["High lactate with severe abdominal pain and soft belly","Dead bowel.","Urgent surgical review and CT."],
+["Sudden collapse with very high lactate after smoke","Cyanide.","100% oxygen; antidote by the cyanide chapter."],
+["High lactate with fever and possible malaria","Severe malaria.","Blood film or rapid test and artesunate by the malaria chapter."]
+],
+pit:[
+["Trusting a delayed or squeezed sample","Repeat correctly."],
+["Treating every high value with litres of fluid","Lactate from salbutamol, liver failure or drugs does not need it; fluid can harm."],
+["Waiting for lactate before treating shock","Examine and treat first."],
+["Calling a normal value reassuring","Trend and examination matter."],
+["Giving glucose to an alcohol user without thiamine","Give thiamine as well."]
+],
+cs:[
+{who:"Woman, 68 years",story:"Diabetes on metformin. Three days of vomiting and loose stool. Drowsy, deep fast breathing, BP 92/54.",rows:[["Lactate","14.0","mmol/L","below 2.0","HH"],["pH","7.05","","7.35–7.45","L"],["Bicarbonate","6","mmol/L","22 to 30","L"],["Sodium","138","mmol/L","137 to 147",""],["Chloride","98","mmol/L","102 to 111","L"],["Creatinine","5.1","mg/dL","0.69 to 1.00","H"],["Glucose","150","mg/dL","",""]],q:"What is the best interpretation and action?",o:["Metformin lactic acidosis: stop it and refer for dialysis","Diabetic ketoacidosis: start insulin and saline by vein","Simple dehydration: oral fluids and review tomorrow","Old kidney disease: restrict fluid and add bicarbonate"],w:"Kidney failure with metformin and a gap of 34 gives severe lactic acidosis. Glucose is near normal and there is no ketone clue. Oral fluid cannot treat shock. Bicarbonate alone and fluid restriction leave the cause.",st:[["Anion gap","138 − (98 + 6) = 34"],["Cause","Lactate 14 with kidney failure"],["Act","Stop metformin, support, dialysis"]]},
+{who:"Man, 50 years",story:"Fever and cough for four days, now confused. Pulse 126, BP 84/50, cold hands.",rows:[["Lactate, arrival","5.8","mmol/L","below 2.0","HH"],["Lactate, 3 hours","5.4","mmol/L","below 2.0","HH"],["White cells","19","×10⁹/L","3.6 to 9.6","H"],["Creatinine","1.8","mg/dL","0.68 to 1.30","H"]],q:"What does the second value tell you?",o:["Perfusion is still failing: reassess and escalate care","Treatment has worked: he can move to the general ward","The antibiotic is proven wrong: stop it and wait","The sample is faulty: ignore lactate from now on"],w:"The fall is small and still far above 2 with low pressure. It is not success. A lactate trend does not prove the antibiotic wrong; review the source and coverage without stopping. Nothing suggests a faulty sample.",st:[["Change","5.8 to 5.4: 7% fall"],["State","Shock, most likely septic"],["Act","Fluid response check, vasopressor, source, transfer"]]},
+{who:"Girl, 4 years",story:"Seen for two days of loose stool. Playing, refill 1 second. Blood taken with a tight tourniquet while she fought for several minutes.",rows:[["Lactate","4.6","mmol/L","below 2.2","H"],["Glucose","88","mg/dL","",""],["Bicarbonate","22","mmol/L","19 to 28",""]],q:"What should be done with the result?",o:["Repeat from a calm, free-flowing sample","Start a fluid bolus for hidden shock","Screen for an inherited metabolic fault","Begin antibiotics for probable sepsis"],w:"She is well perfused with normal bicarbonate, and struggling with a tourniquet raises lactate. A bolus, metabolic screen or antibiotics on this value alone would treat the sampling.",st:[["Sample","Poor technique"],["Child","Well, normal bicarbonate"],["Act","Repeat; continue rehydration"]]}
+],
+bt:{lv:"1100000",t:["The Health Service Standard 2019 lists lactate at the national and regional referral hospitals.","Elsewhere use capillary refill, pulse, pressure, urine and mental state; treat shock and refer without waiting.","Use a fluoride oxalate (grey) tube if the sample cannot be run at once, keep it cold and send quickly."]},
+g:{bt:"National TB guideline 2025: during linezolid treatment, lactate over 2.0 mmol/L is raised and confirmed lactic acidosis is over 4.0. Standard Treatment Guidelines 2024 give no lactate cut-off in the searched text.",sa:"No Indian or South Asian cut-off was opened for this page.",int:"Sepsis-3: septic shock needs a vasopressor to keep mean pressure 65 and lactate over 2. Surviving Sepsis Campaign for children 2026: measure lactate at initial assessment. WHO malaria guidance: venous plasma lactate 5 mmol/L or more is severe."},
+q:[
+{q:"Which sampling practice falsely raises lactate?",o:["Fist clenching with a long tourniquet","Running the sample within minutes","Keeping the blood cold while in transit","Using a fluoride oxalate tube"],w:"Working muscle and stasis make lactate. Quick running, cold and fluoride limit glycolysis."},
+{q:"An adult with asthma improves after much salbutamol, lactate 4.2, BP normal. Reading?",o:["Drug effect; watch and repeat","Septic shock; give vasopressors","Dead bowel; call the surgeon","Liver failure; check for coma"],w:"Salbutamol raises lactate in an otherwise improving patient. There is no shock, abdominal sign or liver disease."},
+{q:"Which lactate is not detected by the usual hospital assay?",o:["D-lactate from gut bacteria","L-lactate from shocked muscle","L-lactate from metformin use","L-lactate after a long seizure"],w:"Standard enzymes react with the L form. D-lactate, seen in short bowel, needs a special test."},
+{q:"A patient in shock has lactate 7. What matters most?",o:["Treat the cause and restore perfusion","Give bicarbonate until the value falls","Wait for a second lactate before acting","Restrict all fluids to protect the lungs"],w:"Lactate falls when flow returns. Bicarbonate does not correct the cause, waiting loses time, and restricting fluid worsens most shock."}
+],
+src:[
+["Lactate in pediatric conditions: review. 2025","https://europepmc.org/article/PMC/PMC11988452"],
+["Type B lactic acidosis: an educational review","https://europepmc.org/article/PMC/PMC13568782"],
+["Severe lactic acidosis: causes and management","https://europepmc.org/article/PMC/PMC13608886"],
+["Salbutamol-induced raised lactate in asthma: case report. 2025","https://europepmc.org/article/PMC/PMC12580530"],
+["Sepsis-3 definitions. JAMA 2016 (abstract)","https://europepmc.org/article/MED/26903338"],
+["Surviving Sepsis Campaign guidelines for children 2026 (abstract)","https://europepmc.org/article/MED/42329352"],
+["WHO guidelines for malaria","https://www.who.int/publications/i/item/guidelines-for-malaria"],
+["Ministry of Health Bhutan. National tuberculosis guideline 2025"],
+["Ministry of Health Bhutan. Health Service Standard 2019","https://moh.gov.bt/wp-content/uploads/2025/01/Health-Service-Standard_2019.pdf"]
+]
+},
 {id:"lab-crp",
  grp:"Inflammation and infection",
  t:"C-reactive protein",
