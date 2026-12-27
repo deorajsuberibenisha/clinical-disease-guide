@@ -5,7 +5,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
   const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
-  const credit = m => `<p class="lr-cred">${esc(m.by)}, ${m.lic ? `<a href="${esc(m.licu || "https://creativecommons.org/licenses/")}" target="_blank" rel="noopener">${esc(m.lic)}</a>` : "public domain"}, <a href="${esc(m.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>${m.note ? ". " + esc(m.note) : ""}</p>`;
+  const credit = m => `<p class="lr-cred">${esc(m.by)}, ${m.lic ? `<a href="${esc(m.licu || "https://creativecommons.org/licenses/")}" target="_blank" rel="noopener">${esc(m.lic)}</a>` : "public domain"}, <a href="${esc(m.page)}" target="_blank" rel="noopener">${/europepmc/.test(m.page) ? "Europe PMC" : "Wikimedia Commons"}</a>${m.note ? ". " + esc(m.note) : ""}</p>`;
 
   /* ---------- a moving scan. M-mode is drawn from the pixels of the clip itself, one column at a time ---------- */
   function clip(box, m) {
