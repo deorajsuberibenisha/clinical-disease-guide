@@ -1,16 +1,16 @@
 CLINICAL DISEASE GUIDE
 ======================
 A stand-alone, referenced disease reference for clinicians and students in Bhutan and South Asia.
-Separate from Bhutan Clinical Reference. Version of 22 November 2026.
+Separate from Bhutan Clinical Reference. Version of 27 December 2026.
 
 WHAT IS INSIDE
 --------------
-• 28 chapter pages covering 16 diseases, with separate adult, child and pregnancy pages where care differs:
-  acute kidney injury, chronic kidney disease, diabetes (adult, pregnancy, child), tuberculosis, pneumonia,
-  heart failure, asthma, acute coronary syndromes, cirrhosis, hypertension, stroke, COPD, gastroenteritis,
-  sepsis, upper GI bleeding, and peptic ulcer / H. pylori.
-• 39 working calculators and scores (also gathered on one Calculators page).
-• 136 drug cards plus a drug library with Bhutan formulary and NEML 2025 levels.
+• 2,075 chapter pages, with separate adult, child and pregnancy pages where care differs.
+• Working calculators and scores (also gathered on one Calculators page).
+• Drug cards and a drug library with Bhutan formulary and NEML 2025 levels.
+• Interactive learning: 114 lab test pages, 13 readers that interpret a whole lab report
+  (blood count, anaemia, liver, kidney and salts, thyroid, clotting, spinal fluid, chest fluid, belly fluid,
+  urine), and pages for ECG, blood gas, echo, ultrasound, X-ray, CT and MRI.
 • Every chapter reads Bhutan's Standard Treatment Guidelines and essential medicines list side by side with
   Indian and international guidelines, shows where they disagree, and cites its sources with links.
 
