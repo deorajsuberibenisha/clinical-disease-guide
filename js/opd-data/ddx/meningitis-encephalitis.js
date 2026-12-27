@@ -85,9 +85,13 @@ OPD_DATA.add("ddx", {
     "drowsy",
     "drowsiness",
     "fits",
+    "a fit",
+    "had fit",
     "seizure",
     "seizures",
     "convulsion",
+    "convulsions",
+    "convulsed",
     "altered consciousness",
     "altered sensorium",
     "altered mental"
@@ -191,6 +195,39 @@ OPD_DATA.add("ddx", {
        "bp 60",
        "bp 70",
        "bp 80"
+      ]
+     ]
+    },
+    {
+     "text": "Fever, headache and dislike of light: look for meningitis now. Stiff neck, Kernig, non-blanching rash, GCS. Any of them, or still in doubt: first antibiotic dose now (see Treatment), refer",
+     "only": {
+      "complaints": ["fever", "headache"]
+     },
+     "all": [
+      ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo"],
+      ["headache", "head ache", "headaches", "severe headache", "head pain", "pain in head", "pain in the head"],
+      [
+       "photophobia",
+       "cannot look at light",
+       "cannot look at the light",
+       "unable to look at light",
+       "not able to look at light",
+       "light hurts",
+       "light hurts eyes",
+       "light hurts the eyes",
+       "eyes hurt in light",
+       "dislikes light",
+       "dislike of light",
+       "sensitive to light",
+       "sensitivity to light",
+       "light sensitivity",
+       "cannot tolerate light",
+       "cannot bear light",
+       "afraid of light",
+       "avoids light",
+       "light sensitive",
+       "bothered by light",
+       "pain on looking at light"
       ]
      ]
     }

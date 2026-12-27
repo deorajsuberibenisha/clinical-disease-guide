@@ -266,14 +266,15 @@
   const BRIEF = [["course", "Time course"], ["likely", "Likely"], ["miss", "Don't miss"], ["ask", "Ask"], ["look", "Look for"], ["do", "Do"], ["avoid", "Avoid"]];
 
   function approachHtml(S, V) {
-    const data = S.data;
-    if (V.child && !V.found.length && V.unwritten.length) return `<div class="opd-card opd-notice" data-opd-child-notice><p>${esc(V.unwritten.map(f => f.title).join(", "))}: not written for ${S.band === "infant" ? "babies under 2 months" : "children"} yet. Use the disease chapters for children: <a href="#/az">Diseases A–Z</a>.</p></div>`;
-    if (!V.found.length) return `<div class="opd-card opd-notice">${V.any ? "No approach is written for this yet; the examination and the note still work." : "Type a complaint to see the approach, the differentials, what to examine, the tests and the treatment."}</div>`;
+    const data = S.data, lines = act => `<ul class="opd-lines opd-act" data-opd-act>${act.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+    const always = V.found.length ? [] : OPD.always(V.text, data), first = always.length ? `<div class="opd-card opd-brief"><h2>Approach</h2>${lines(always)}</div>` : "";
+    if (V.child && !V.found.length && V.unwritten.length) return `${first}<div class="opd-card opd-notice" data-opd-child-notice><p>${esc(V.unwritten.map(f => f.title).join(", "))}: not written for ${S.band === "infant" ? "babies under 2 months" : "children"} yet. Use the disease chapters for children: <a href="#/az">Diseases A–Z</a>.</p></div>`;
+    if (!V.found.length) return `${first}<div class="opd-card opd-notice">${V.any ? "No approach is written for this yet; the examination and the note still work." : "Type a complaint to see the approach, the differentials, what to examine, the tests and the treatment."}</div>`;
     const b = OPD.buildBrief(V.A, V.found, data, { text: V.text, pt: S.pt, fac: S.fac.fac, size: S.fac.size, pregnant: OPD.showPregnancyToggles(S.pt) && !!S.consult.pregnant });
     const danger = t => { const i = t.indexOf(": "); return `<li><b>${esc(t.slice(0, i))}</b>: ${esc(t.slice(i + 2))}</li>`; };
     const rows = BRIEF.filter(([k]) => b[k].length).map(([k, label]) => {
       const body = k === "miss" ? `<ul class="opd-miss">${b.miss.map(danger).join("")}</ul>${b.more.length ? `<details class="opd-more" data-opd-fold="missmore"><summary>${b.more.length} more</summary><ul class="opd-miss">${b.more.map(danger).join("")}</ul></details>` : ""}`
-        : (k === "do" && b.act.length ? `<ul class="opd-lines opd-act" data-opd-act>${b.act.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "") + `<ul class="${k === "course" ? "opd-lines" : "opd-inl"}">${b[k].map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+        : (k === "do" && b.act.length ? lines(b.act) : "") + `<ul class="${k === "course" ? "opd-lines" : "opd-inl"}">${b[k].map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
       return `<div class="opd-brow" data-opd-brief="${k}"><dt>${label}</dt><dd>${body}</dd></div>`;
     }).join("");
     return `<div class="opd-card opd-brief"><h2>Approach</h2><dl>${rows}</dl>${fullApproach(S, V)}</div>`;
@@ -444,6 +445,7 @@
     testList(S, V).forEach(r => add(r.test.sources));
     T.groups.forEach(g => g.options.forEach(o => add(o.option.sources)));
     if (V.found.length) OPD.contextAlerts(S.consult, data.alerts).forEach(a => add(a.sources));
+    if (OPD.always(V.text, data).length) Object.values(data.alerts).filter(a => a.always).forEach(a => add(a.sources));
     if (!ids.length) return "";
     return `<details class="opd-card opd-refs" data-opd-fold="refs"><summary>Sources</summary>
       <p class="opd-small">Medicines follow the NEML 2025 level lists${S.fac.fac === "THC" ? " (it has no THC level, so THC uses the PHC list)" : ""}; tests follow the MoH Health Service Standard 2019. Your own store or laboratory may differ.</p>

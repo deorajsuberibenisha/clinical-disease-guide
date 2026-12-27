@@ -215,6 +215,8 @@ def check(root):
         sources(f"allergyClasses/{cid}", c)
     for aid, a in data["alerts"].items():
         sources(f"alerts/{aid}", a)
+        if a.get("always") and not (a["always"] is True and a.get("text") and words(a.get("words")) and (a.get("unless") is None or words(a["unless"])) and not a.get("fields")):
+            err(f"alerts/{aid}: a line that is always looked for needs text and words, and no fields")
 
     views = [("", data["ddx"], data["presentations"])] + [(b + " ", *banded(data, b)) for b in ("child", "infant")]
     for band, D, P in views:
@@ -377,7 +379,7 @@ def check(root):
                     if not number(r.get("add")) or not (ages or r.get("fromM") is not None or r.get("toM") is not None or r.get("who") or r.get("pregnant")) or (ages and not day_range(r)):
                         err(f"{w}: people rule of {x.get('id')} needs who, pregnant and/or from and to (years), and add")
                 for r in x.get("said") or []:
-                    if not words(r.get("words")) or not number(r.get("add")) or (r.get("unless") is not None and not words(r["unless"])) or set(r) - {"words", "unless", "add"}:
+                    if not words(r.get("words")) or not number(r.get("add")) or (r.get("unless") is not None and not words(r["unless"])) or set(r) - {"words", "unless", "add", "sites"} or not set(r.get("sites") or []) <= {s.get("id") for s in p.get("sites") or []}:
                         err(f"{w}: said rule of {x.get('id')} needs words and add; unless must be words")
                 for r in x.get("days") or []:
                     if not day_range(r) or not number(r.get("add")):
@@ -440,6 +442,9 @@ def check(root):
                 err(f"{w}: takesFrom names other complaints")
             if p.get("behind") is not None and not (words(p["behind"]) and p.get("alone") and pid not in p["behind"] and set(p["behind"]) <= set(data["presentations"])):
                 err(f"{w}: behind names other complaints, and needs alone")
+            f = p.get("firm")
+            if f is not None and not ({"words", "behind"} <= set(f) <= {"words", "behind", "free"} and words(f["words"]) and ("free" not in f or words(f["free"])) and set(f["words"]) <= set(p.get("alone") or []) and pid not in f["behind"] and set(f["behind"]) <= set(data["presentations"])):
+                err(f"{w}: firm needs words, all of them in alone, and behind: other complaints; free is a list of words")
             if p.get("notSitesWith") is not None and not (isinstance(p["notSitesWith"], dict) and set(p["notSitesWith"]) <= {s.get("id") for s in p.get("sites") or []} and all(words(x) for x in p["notSitesWith"].values())):
                 err(f"{w}: notSitesWith: a site, and the words that name no other site beside it")
             n = p.get("likelyFrom")

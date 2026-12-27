@@ -350,7 +350,7 @@
     return s.slice(i) === l.slice(i + 1);
   }
   // a spelling slip keeps the first letter ("never" is not "fever"); these are real words one letter away
-  const REAL_WORDS = new Set(["confusion", "contusion", "fewer", "fiver", "couch", "conch", "chilli", "chilly", "waist", "waists", "wrist", "wrists", "saying", "wheel", "wheels", "wheat", "wells", "wets", "scald", "scalds", "scalp", "scale", "loose", "lose", "louise", "hides", "bull", "bully", "vehicle", "tinel"]);
+  const REAL_WORDS = new Set(["confusion", "contusion", "fewer", "fiver", "couch", "conch", "chilli", "chilly", "waist", "waists", "wrist", "wrists", "saying", "wheel", "wheels", "wheat", "wells", "wets", "scald", "scalds", "scalp", "scale", "loose", "lose", "louise", "hides", "bull", "bully", "vehicle", "tinel", "waking", "want", "wants", "wanted"]);
   const slip = (w, target) => target.length >= 5 && w.length >= 4 && !REAL_WORDS.has(w) && w[0] === target[0] && oneEdit(w, target);
 
   // the answer for each word is worked out once
@@ -367,7 +367,7 @@
     ...["difficulty breathing", "difficulty in breathing", "breathing difficulty", "unable to breathe", "cannot breathe", "trouble breathing"].flatMap(a => [`${a} through nose`, `${a} through the nose`, `${a} from nose`]),
     ...["cold"].flatMap(c => [...["hand", "hands", "foot", "feet", "finger", "fingers", "toe", "toes", "leg", "legs", "arm", "arms", "limb", "limbs", "extremity", "extremities", "periphery", "peripheries", "skin", "body", "sweat", "sweats", "sweating", "clammy", "and clammy", "and sweaty", "and pale", "and blue", "and numb", "to touch", "on touch", "to the touch", "intolerance", "sensation", "sensitivity", "exposure", "weather", "season", "climate", "place", "places", "wind", "air", "water", "bath", "drink", "drinks", "food", "foods", "milk", "ice", "compress", "sponging", "store", "chain", "nodule", "nodules", "abscess", "abscesses", "sore", "sores", "urticaria", "induced", "morning", "mornings", "night", "nights", "winter", "winters", "stone", "floor", "shivers", "war"].map(x => `${c} ${x}`),
       ...["feels", "feel", "feeling", "felt", "is", "very", "ice", "goes", "turns", "went", "turned", "becomes", "became", "gets", "in the", "in", "to the", "to", "on exposure to", "exposure to", "exposed to", "by", "from the", "hot and", "hot or", "hot", "body", "hands", "feet", "legs", "extremities", "peripheries", "skin", "hands are", "feet are", "limb", "leg", "foot", "hand"].map(x => `${x} ${c}`)]),     // cold, and not a cold
-    "fit for", "fit to", "fit and well", "medically fit", "physically fit", "not fit", "keep fit", "keeps fit", "rheumatic fever", "hay fever", "yellow fever", "burn scar", "old burn", "old burns", "old burn scar", "hair fall", "hair falling", "falling hair", "falling of hair", "rain fall", "rectal prolapse", "rectum prolapse", "prolapse rectum", "prolapse of rectum", "prolapse of the rectum", "prolapsed rectum", "prolapsed piles", "prolapse piles", "mitral valve prolapse", "collapsed lung", "collapse of lung", "lung collapse", "electrolyte imbalance", "hormonal imbalance",
+    "fit for", "fit to", "fit and well", "medically fit", "physically fit", "feels fit", "looks fit", "fit and healthy", "not fit", "keep fit", "keeps fit", "rheumatic fever", "hay fever", "yellow fever", "burn scar", "old burn", "old burns", "old burn scar", "hair fall", "hair falling", "falling hair", "falling of hair", "rain fall", "rectal prolapse", "rectum prolapse", "prolapse rectum", "prolapse of rectum", "prolapse of the rectum", "prolapsed rectum", "prolapsed piles", "prolapse piles", "mitral valve prolapse", "collapsed lung", "collapse of lung", "lung collapse", "electrolyte imbalance", "hormonal imbalance",
     ...["throat", "eye", "eyes", "nose", "ear", "ears"].flatMap(a => [`itchy ${a}`, `itching ${a}`, `itch in the ${a}`, `itching in ${a}`, `itching in the ${a}`, `itching of ${a}`, `itching of the ${a}`, `${a} itching`, `${a} itchy`, `${a} itch`]),     // not of the skin
     "for long periods", "for longer periods", "for prolonged periods", "long periods of", "prolonged periods of", "for short periods",
     "no period pain", "no period pains", "no period problem", "no period problems", "no menstrual problem", "no menstrual problems", "no menstrual complaint", "no menstrual complaints",
@@ -597,8 +597,9 @@
     const written = new Set(Object.values(presentations || {}).map(p => p.title));
     Object.entries(planned || {}).filter(([t]) => !written.has(t)).forEach(([title, ps]) => ps.forEach(t => push(t, { title, status: "planned" })));
     NOT_COMPLAINTS.forEach(t => push(t, { status: "ignore" })); OEDEMA.forEach(t => push(t, { status: "ignore" }));
-    list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.accident || p.takes || p.takesNew || p.takesFrom || p.aloneUnless || p.behind || p.bare).map(([id, p]) => [id,
-      { bare: p.bare && { said: p.bare.said, unless: new Set(p.bare.unless) }, notBefore: longFirst(p.notBefore), accident: p.accident, takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), takesNew: new Set((p.takesNew || []).map(t => wordsOf(t).join(" "))), takesFrom: new Set(p.takesFrom || []), aloneUnless: p.aloneUnless && new Set(p.aloneUnless), behind: p.behind && new Set(p.behind) }]));
+    list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.accident || p.takes || p.takesNew || p.takesFrom || p.aloneUnless || p.behind || p.firm || p.bare).map(([id, p]) => [id,
+      { bare: p.bare && { said: p.bare.said, unless: new Set(p.bare.unless) }, notBefore: longFirst(p.notBefore), accident: p.accident, takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), takesNew: new Set((p.takesNew || []).map(t => wordsOf(t).join(" "))), takesFrom: new Set(p.takesFrom || []), aloneUnless: p.aloneUnless && new Set(p.aloneUnless), behind: p.behind && new Set(p.behind),
+        firm: p.firm && { said: p.firm.words, words: new Set(p.firm.words.map(t => wordsOf(t).join(" "))), behind: new Set(p.firm.behind), free: p.firm.free || [] } }]));
     list.vocab = new Set(list.flatMap(e => e.words).concat(list.patterns.flatMap(p => [...p.before, ...p.at, ...p.after].flat())));
     return list.sort((a, b) => b.words.length - a.words.length || (b.status === "aged") - (a.status === "aged"));
   }
@@ -642,6 +643,9 @@
      notBefore: not this complaint when one of these follows ("yellow discharge" + "from the ear")
      aloneUnless: its "alone" words count beside another complaint too, but never when one of these is written ("ear pain, yellow discharge")
      behind: its "alone" words count beside another complaint too, but not beside one of these ("cold and cough" is the cough screen, "cold and loose stools" is two)
+     firm: those of its "alone" words that count beside any other complaint but firm.behind ("vomiting, seizure"), unless told of long ago; beside those too
+       once one of firm.free is written ("headache, fits, pregnant": eclampsia);
+       and when only the history has them, a word it takes opens it too ("tongue bite", then "had a seizure")
      men: in a man its words with men.has in them are the complaint men.to, and its other words are not read
      bare: words that open it beside another complaint only once one of its said words is written ("bleeding" + "pregnant");
        on their own they open it in a woman (those in alone: in anyone); never once one of its unless words is written ("gums")
@@ -662,6 +666,7 @@
      came after it; weak: a bare "injury", which needs more than vomiting; faint, after, sick, soft, giddy: the signs; notAfter: "hair" + "fall"; high: "fell off the" + "motorbike";
      site: the site of the head, named too; own: the causes that show a screen looks after the body itself */
   const LONG_AGO = /\b(?:\d+|one|two|three|four|five|six|several|many|few|a) (?:years?|yrs?) (?:ago|back|before|earlier)\b|\blast year\b|\bchildhood\b|\b(?:in|since|year) (?:19|20)\d\d\b|\b(?:[3-9]|1\d|three|four|five|six|several|many|few) months? (?:ago|back|before|earlier)\b/;
+  const lately = text => clausesOf(text).map(c => c.words.join(" ")).filter(t => !LONG_AGO.test(t)).join(". ");
   const DAYS_LONG = /\b(?:[2-9]|\d\d+|two|three|four|five|few|several) (?:d|days?|wks?|weeks?)\b/, TODAY = /\b(?:today|now|just|this (?:morning|afternoon|evening)|(?:\d+|one|two|few) (?:h|hrs?|hours?|mins?|minutes?))\b/;
   const CAME_FROM = new Set(["after", "since", "following", "post", "from", "due", "because", "when", "while", "during"]), OLD_ONE = new Set(["previous", "past", "prior"]);
   const oldOne = (w, i, fell) => w.slice(Math.max(0, i - 3), i).some(x => OLD_ONE.has(x)) || (!fell && w[i - 1] === "old" && !/^(?:years?|yrs?|y|months?|o)$/.test(w[i - 2] || ""));     // "old injury", not "72 year old fell"
@@ -779,6 +784,10 @@
     });
     const ruleOf = (e, k) => (list.rules.get(e.p.id) || {})[k] || new Set(), since = id => named.filter(e => e.p.id === id).reduce((a, e) => (e.days == null ? a : Math.max(a ?? 0, e.days)), null);
     const takenBy = (p, days) => named.find(e => e.p.id !== p.id && (ruleOf(e, "takes").has(p.words.join(" ")) || ((ruleOf(e, "takesNew").has(p.words.join(" ")) || (e.p.status === "match" && ruleOf(e, "takesFrom").has(p.id))) && (days == null || days <= (since(e.p.id) ?? 14)))));
+    list.rules.forEach((r, id) => {
+      const clue = r.firm && more && !named.some(e => e.p.id === id) && named.find(e => r.takes.has(e.p.words.join(" ")));
+      if (clue && OPD.clueState(more, r.firm.said) === "yes") named.push({ p: { id, title: presentations[id].title, status: "alone", words: [] }, days: clue.days });
+    });
     const ownTime = new Set();     // the complaints whose days are so far those of an ownDays word
     named.forEach(({ p, days }) => {
       if (p.status === "planned") { if (!later.includes(p.title)) later.push(p.title); return; }
@@ -797,7 +806,7 @@
       const site = how === "body" ? null : r.accident.site;
       if (had) Object.assign(had, { status: "match", accident: how, site: had.site || site }); else found.push({ id, title: presentations[id].title, status: "match", days: null, accident: how, site });
     });
-    const sure = found.filter(f => f.status !== "alone" && !added.has(f.id)), beside = f => { const b = (list.rules.get(f.id) || {}).behind; return !!b && !sure.some(x => b.has(x.id)); };
+    const sure = found.filter(f => f.status !== "alone" && !added.has(f.id)), beside = f => { const r = list.rules.get(f.id) || {}, b = r.behind || (r.firm && named.some(e => e.p.id === f.id && r.firm.words.has(e.p.words.join(" "))) && OPD.clueState(lately(text), r.firm.said) === "yes" && (OPD.clueState(text, r.firm.free) === "yes" ? new Set() : r.firm.behind)); return !!b && !sure.some(x => b.has(x.id)); };
     // also: a cold that stands behind a fever; the fever then knows of it (a "beside" rule of a differential)
     const hidden = f => found.filter(x => x.status === "alone" && ((list.rules.get(x.id) || {}).behind || new Set()).has(f.id)).map(x => x.id), with_ = f => { const h = hidden(f); return h.length ? { ...f, also: h } : f; };
     return { found: sure.length ? found.filter(f => f.status !== "alone" || beside(f)).map(f => (f.status === "alone" ? { ...f, status: "match" } : with_(f))) : found.map(f => ({ ...f, status: "match" })), planned: later, named, times };
@@ -1262,6 +1271,9 @@
     .filter(([, a]) => OPD.clueState((a.fields || []).map(f => consult[f] || "").join("\n"), a.words) === "yes")
     .map(([id, a]) => ({ id, text: a.text, sources: a.sources || [] }));
 
+  // always: a line for whatever is typed, also when no complaint opens (words of self-harm); it comes after the urgent lines of the body
+  OPD.always = (text, data) => Object.values(data.alerts || {}).filter(a => a.always && OPD.clueState(text, a.words) === "yes" && !(a.unless && OPD.clueState(text, a.unless) === "yes")).map(a => a.text);
+
   /* ---------- one picture from all the complaints: differentials ranked together ----------
      score = how well it explains each complaint (weights) + clues in the history and findings (up to 3)
      + 3 for a telling sign ("eschar") - 2 for words that speak against it + what the number of days, the age and the sex say. Ties go to the one that explains every
@@ -1321,8 +1333,8 @@
         if (pt && !elsewhere) (x.people || []).forEach(r => { if ((r.fromM == null && r.toM == null || (pt.ageM != null && inRange({ from: r.fromM, to: r.toM }, pt.ageM))) && (!r.pregnant || carrying) && (!r.who || (!!pt.sex && OPD.fitsPatient(r.who, pt))) && ((r.from == null && r.to == null) || (pt.ageY != null && inRange(r, pt.ageY)))) e.add += r.add; });
         // beside: likelier, or less likely, when another complaint is there too (vertigo of the ear with a fever); sites: only for that kind; behind: once that one gave way to this one (a cold with a fever)
         if (!elsewhere) (x.beside || []).forEach(r => { if (r.with.some(o => found.some(f => (r.behind ? (f.also || []).includes(o) : f.id === o))) && (!r.sites || r.sites.some(s => (sites || []).includes(s)))) { e.add += r.add; if (r.behind) e.beside = true; } });
-        // said: likelier, or less likely, for this complaint once one of its words is said (a krait far above the plains); unless: not once one of these is
-        (x.said || []).forEach(r => { if (OPD.clueState(text, r.words) === "yes" && !(r.unless && OPD.clueState(text, r.unless) === "yes")) e.add += r.add; });
+        // said: likelier, or less likely, for this complaint once one of its words is said (a krait far above the plains); unless: not once one of these is; sites: only for that kind
+        (x.said || []).forEach(r => { if ((!r.sites || r.sites.some(s => (sites || []).includes(s))) && OPD.clueState(text, r.words) === "yes" && !(r.unless && OPD.clueState(text, r.unless) === "yes")) e.add += r.add; });
         (x.clues || []).forEach(c => { if (!e.clues.some(y => y.text === c.text)) e.clues.push(pregnant && c.pregnant ? { ...c, state: "yes", told: true } : clueWithState(c, days, text)); });
       });
       (p.approach || []).forEach(b => approach.push({ pres: pid, presTitle: p.title, title: b.title, points: b.points || [], sources: b.sources || [] }));
@@ -1392,7 +1404,7 @@
     // act.unless: not once one of these is said (drooling from pesticide is not epiglottitis); act.sameAs: that cause's line already says it
     // act.more: other urgent lines of the same cause, each with its own words; the first that is met is shown
     const lineOf = d => { const a = entry(d).act; return a && [a, ...(a.more || [])].find(pressing); };
-    const urgent = A.ddx.filter(d => d.score > 0 && !d.out && lineOf(d)).filter((d, i, all) => !all.some(o => o.id === lineOf(d).sameAs)).slice(0, 3), act = urgent.map(d => lineOf(d).text);
+    const urgent = A.ddx.filter(d => d.score > 0 && !d.out && lineOf(d)).filter((d, i, all) => !all.some(o => o.id === lineOf(d).sameAs)).slice(0, 3), act = [...urgent.map(d => lineOf(d).text), ...OPD.always(text, data)];
     // calm: a reassuring line, left out once something urgent is suspected; unless: left out once one of these words is said
     const quiet = x => !(x.calm && urgent.length) && !(x.unless && says(x.unless));
 

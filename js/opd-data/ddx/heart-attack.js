@@ -459,6 +459,48 @@ OPD_DATA.add("ddx", {
       "after extraction",
       "after tooth extraction"
      ]
+    },
+    {
+     "text": "Chest pain with pain in the jaw: possible MI. ECG now, lie them down, treat at once (see Treatment), refer now",
+     "only": {
+      "complaints": ["chest-pain"]
+     },
+     "words": ["jaw", "jaws", "jaw pain"],
+     "unless": [
+      "fall",
+      "fell",
+      "fell down",
+      "fall down",
+      "a fall",
+      "slipped",
+      "slipped and fell",
+      "tripped",
+      "hit",
+      "hit by",
+      "hit on",
+      "punched",
+      "punch",
+      "kicked",
+      "injury",
+      "injured",
+      "trauma",
+      "blow",
+      "ball",
+      "football",
+      "hit by ball",
+      "fight",
+      "accident",
+      "fell from bicycle",
+      "fell from cycle",
+      "fell at school",
+      "stairs",
+      "stone",
+      "elbow",
+      "rta",
+      "assault",
+      "assaulted",
+      "beaten"
+     ]
     }
    ]
   },

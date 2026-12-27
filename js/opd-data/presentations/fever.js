@@ -237,7 +237,18 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Confusion, drowsiness or seizures",
-      "keywords": ["confusion", "confused", "drowsy", "drowsiness", "seizure", "fits", "convulsion", "altered"]
+      "keywords": [
+       "confusion",
+       "confused",
+       "drowsy",
+       "drowsiness",
+       "seizure",
+       "fits",
+       "a fit",
+       "had fit",
+       "convulsion",
+       "altered"
+      ]
      },
      {
       "text": "Non-blanching rash",

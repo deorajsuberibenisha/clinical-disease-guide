@@ -3,6 +3,11 @@ OPD_DATA.add("presentations", {
   "title": "Cough",
   "synonyms": [
    "coughing",
+   "coughing fits",
+   "coughing fit",
+   "cough fits",
+   "fits of cough",
+   "fits of coughing",
    "dry cough",
    "productive cough",
    "wet cough",

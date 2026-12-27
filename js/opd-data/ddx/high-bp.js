@@ -723,6 +723,7 @@ OPD_DATA.add("ddx", {
      "convultions",
      "fits",
      "a fit",
+     "had fit",
      "convulsion",
      "convulsions",
      "convulsed",
