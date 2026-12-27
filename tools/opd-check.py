@@ -359,8 +359,8 @@ def check(root):
                 if any(o not in data["presentations"] or o == pid for o in x.get("notBeside") or []):
                     err(f"{w} {x.get('id')}: notBeside names other complaints")
                 for r in x.get("beside") or []:
-                    if not (r.get("with") and pid not in r["with"] and set(r["with"]) <= set(data["presentations"]) and number(r.get("add")) and set(r.get("sites") or []) <= {s.get("id") for s in p.get("sites") or []}):
-                        err(f"{w} {x.get('id')}: a beside rule needs with (other complaints), add, and known sites")
+                    if not (r.get("with") and pid not in r["with"] and set(r["with"]) <= set(data["presentations"]) and number(r.get("add")) and set(r.get("sites") or []) <= {s.get("id") for s in p.get("sites") or []} and r.get("behind", True) is True and (not r.get("behind") or all(pid in (data["presentations"][o].get("behind") or []) for o in r["with"]))):
+                        err(f"{w} {x.get('id')}: a beside rule needs with (other complaints), add, and known sites; behind: true, for one that stands behind this complaint")
                 if x.get("pregnant", True) is not True or any(r.get("pregnant", True) is not True for r in x.get("people") or []):
                     err(f"{w} {x.get('id')}: pregnant is true or left out")
                 who(f"{w}: {x.get('id')}", x)
@@ -431,6 +431,8 @@ def check(root):
                     err(f"{w} site {s.get('id')}: a quiet site has no button and is part of an all")
             if p.get("takesFrom") is not None and not (words(p["takesFrom"]) and pid not in p["takesFrom"] and set(p["takesFrom"]) <= set(data["presentations"])):
                 err(f"{w}: takesFrom names other complaints")
+            if p.get("behind") is not None and not (words(p["behind"]) and p.get("alone") and pid not in p["behind"] and set(p["behind"]) <= set(data["presentations"])):
+                err(f"{w}: behind names other complaints, and needs alone")
             if p.get("notSitesWith") is not None and not (isinstance(p["notSitesWith"], dict) and set(p["notSitesWith"]) <= {s.get("id") for s in p.get("sites") or []} and all(words(x) for x in p["notSitesWith"].values())):
                 err(f"{w}: notSitesWith: a site, and the words that name no other site beside it")
             n = p.get("likelyFrom")

@@ -359,6 +359,8 @@
   const NOT_COMPLAINTS = ["snake like", "snake shaped", "like a snake", "snake phobia", "snake gourd",
     ...["fear of", "afraid of", "scared of", "scared by", "frightened of", "frightened by", "chased by", "phobia of", "dreams of", "saw", "killed"].flatMap(a => ["", "a ", "the "].flatMap(b => ["snake", "snakes", "cobra", "krait", "viper"].map(c => `${a} ${b}${c}`))),     // a snake that did not bite
     ...["difficulty breathing", "difficulty in breathing", "breathing difficulty", "unable to breathe", "cannot breathe", "trouble breathing"].flatMap(a => [`${a} through nose`, `${a} through the nose`, `${a} from nose`]),
+    ...["cold"].flatMap(c => [...["hand", "hands", "foot", "feet", "finger", "fingers", "toe", "toes", "leg", "legs", "arm", "arms", "limb", "limbs", "extremity", "extremities", "periphery", "peripheries", "skin", "body", "sweat", "sweats", "sweating", "clammy", "and clammy", "and sweaty", "and pale", "and blue", "and numb", "to touch", "on touch", "to the touch", "intolerance", "sensation", "sensitivity", "exposure", "weather", "season", "climate", "place", "places", "wind", "air", "water", "bath", "drink", "drinks", "food", "foods", "milk", "ice", "compress", "sponging", "store", "chain", "nodule", "nodules", "abscess", "abscesses", "sore", "sores", "urticaria", "induced", "morning", "mornings", "night", "nights", "winter", "winters", "stone", "floor", "shivers", "war"].map(x => `${c} ${x}`),
+      ...["feels", "feel", "feeling", "felt", "is", "very", "ice", "goes", "turns", "went", "turned", "becomes", "became", "gets", "in the", "in", "to the", "to", "on exposure to", "exposure to", "exposed to", "by", "from the", "hot and", "hot or", "hot", "body", "hands", "feet", "legs", "extremities", "peripheries", "skin", "hands are", "feet are", "limb", "leg", "foot", "hand"].map(x => `${x} ${c}`)]),     // cold, and not a cold
     "fit for", "fit to", "fit and well", "medically fit", "physically fit", "not fit", "keep fit", "keeps fit", "rheumatic fever", "hay fever", "yellow fever", "cut injury", "burn injury", "rectal prolapse", "rectum prolapse", "prolapse rectum", "prolapse of rectum", "prolapse of the rectum", "prolapsed rectum", "prolapsed piles", "prolapse piles", "mitral valve prolapse", "collapsed lung", "collapse of lung", "lung collapse", "electrolyte imbalance", "hormonal imbalance",
     ...["throat", "eye", "eyes", "nose", "ear", "ears"].flatMap(a => [`itchy ${a}`, `itching ${a}`, `itch in the ${a}`, `itching in ${a}`, `itching in the ${a}`, `itching of ${a}`, `itching of the ${a}`, `${a} itching`, `${a} itchy`, `${a} itch`]),     // not of the skin
     "for long periods", "for longer periods", "for prolonged periods", "long periods of", "prolonged periods of", "for short periods",
@@ -589,8 +591,8 @@
     const written = new Set(Object.values(presentations || {}).map(p => p.title));
     Object.entries(planned || {}).filter(([t]) => !written.has(t)).forEach(([title, ps]) => ps.forEach(t => push(t, { title, status: "planned" })));
     NOT_COMPLAINTS.forEach(t => push(t, { status: "ignore" }));
-    list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.takes || p.takesFrom || p.aloneUnless || p.bare).map(([id, p]) => [id,
-      { bare: p.bare && { said: p.bare.said, unless: new Set(p.bare.unless) }, notBefore: longFirst(p.notBefore), takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), takesFrom: new Set(p.takesFrom || []), aloneUnless: p.aloneUnless && new Set(p.aloneUnless) }]));
+    list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.takes || p.takesFrom || p.aloneUnless || p.behind || p.bare).map(([id, p]) => [id,
+      { bare: p.bare && { said: p.bare.said, unless: new Set(p.bare.unless) }, notBefore: longFirst(p.notBefore), takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), takesFrom: new Set(p.takesFrom || []), aloneUnless: p.aloneUnless && new Set(p.aloneUnless), behind: p.behind && new Set(p.behind) }]));
     list.vocab = new Set(list.flatMap(e => e.words).concat(list.patterns.flatMap(p => [...p.before, ...p.at, ...p.after].flat())));
     return list.sort((a, b) => b.words.length - a.words.length || (b.status === "aged") - (a.status === "aged"));
   }
@@ -633,6 +635,7 @@
      Rules a complaint's file can hold, for words that belong to it only sometimes:
      notBefore: not this complaint when one of these follows ("yellow discharge" + "from the ear")
      aloneUnless: its "alone" words count beside another complaint too, but never when one of these is written ("ear pain, yellow discharge")
+     behind: its "alone" words count beside another complaint too, but not beside one of these ("cold and cough" is the cough screen, "cold and loose stools" is two)
      men: in a man its words with men.has in them are the complaint men.to, and its other words are not read
      bare: words that open it beside another complaint only once one of its said words is written ("bleeding" + "pregnant");
        on their own they open it in a woman (those in alone: in anyone); never once one of its unless words is written ("gums")
@@ -734,8 +737,10 @@
       if (!had) { found.push({ id: p.id, title: p.title, status: p.status, days, ...(p.site ? { site: p.site } : {}) }); if (p.own) ownTime.add(p.id); }
       else { if (p.site) had.site = p.site; if (ownTime.has(p.id) && !p.own) { had.days = days; ownTime.delete(p.id); } else if (had.days == null && (!p.own || ownTime.has(p.id))) had.days = days; if (p.status === "match" || had.status === "alone") had.status = p.status; }
     });
-    const sure = found.filter(f => f.status !== "alone");
-    return { found: sure.length ? sure : found.map(f => ({ ...f, status: "match" })), planned: later, named, times };
+    const sure = found.filter(f => f.status !== "alone"), beside = f => { const b = (list.rules.get(f.id) || {}).behind; return !!b && !sure.some(x => b.has(x.id)); };
+    // also: a cold that stands behind a fever; the fever then knows of it (a "beside" rule of a differential)
+    const hidden = f => found.filter(x => x.status === "alone" && ((list.rules.get(x.id) || {}).behind || new Set()).has(f.id)).map(x => x.id), with_ = f => { const h = hidden(f); return h.length ? { ...f, also: h } : f; };
+    return { found: sure.length ? found.filter(f => f.status !== "alone" || beside(f)).map(f => (f.status === "alone" ? { ...f, status: "match" } : with_(f))) : found.map(f => ({ ...f, status: "match" })), planned: later, named, times };
   }
 
   OPD.daysLabel = d => {
@@ -898,7 +903,8 @@
     "vaginal-discharge": ["vaginal discharge", "white discharge", "white discharge PV", "foul smelling vaginal discharge"],
     "snake-bite": ["snake bite"],
     "animal-bite": ["dog bite", "cat bite", "monkey bite", "animal bite", "animal scratch"],
-    "heavy-irregular-periods": ["heavy periods", "irregular periods", "missed period", "no periods", "bleeding PV", "spotting between periods", "prolonged periods"]
+    "heavy-irregular-periods": ["heavy periods", "irregular periods", "missed period", "no periods", "bleeding PV", "spotting between periods", "prolonged periods"],
+    nose: ["common cold", "runny nose", "blocked nose", "sneezing", "epistaxis", "nose bleed", "foreign body in nose", "injury to nose", "sinusitis"]
   };
   // short forms, written out
   const SHORT_FOR = { fvr: "fever", cgh: "cough", st: "sore throat", ha: "headache", sob: "shortness of breath", "s o b": "shortness of breath", doe: "breathlessness on exertion", soboe: "breathlessness on exertion", cp: "chest pain", "ch pain": "chest pain", "c pain": "chest pain",
@@ -1248,8 +1254,8 @@
         if (days != null && !elsewhere) (x.days || []).forEach(r => { if (inRange(r, days)) e.add += r.add; });
         // people: likelier, or less likely, in men up to 44; counts only what is known of the patient
         if (pt && !elsewhere) (x.people || []).forEach(r => { if ((r.fromM == null && r.toM == null || (pt.ageM != null && inRange({ from: r.fromM, to: r.toM }, pt.ageM))) && (!r.pregnant || carrying) && (!r.who || (!!pt.sex && OPD.fitsPatient(r.who, pt))) && ((r.from == null && r.to == null) || (pt.ageY != null && inRange(r, pt.ageY)))) e.add += r.add; });
-        // beside: likelier, or less likely, when another complaint is there too (vertigo of the ear with a fever); sites: only for that kind
-        if (!elsewhere) (x.beside || []).forEach(r => { if (r.with.some(o => found.some(f => f.id === o)) && (!r.sites || r.sites.some(s => (sites || []).includes(s)))) e.add += r.add; });
+        // beside: likelier, or less likely, when another complaint is there too (vertigo of the ear with a fever); sites: only for that kind; behind: once that one gave way to this one (a cold with a fever)
+        if (!elsewhere) (x.beside || []).forEach(r => { if (r.with.some(o => found.some(f => (r.behind ? (f.also || []).includes(o) : f.id === o))) && (!r.sites || r.sites.some(s => (sites || []).includes(s)))) { e.add += r.add; if (r.behind) e.beside = true; } });
         // said: likelier, or less likely, for this complaint once one of its words is said (a krait far above the plains); unless: not once one of these is
         (x.said || []).forEach(r => { if (OPD.clueState(text, r.words) === "yes" && !(r.unless && OPD.clueState(text, r.unless) === "yes")) e.add += r.add; });
         (x.clues || []).forEach(c => { if (!e.clues.some(y => y.text === c.text)) e.clues.push(pregnant && c.pregnant ? { ...c, state: "yes", told: true } : clueWithState(c, days, text)); });
@@ -1271,9 +1277,9 @@
       const young = d.fromAge != null && pt && pt.ageY != null && pt.ageY < d.fromAge;
       const older = d.ageUp && pt && pt.ageY != null && pt.ageY >= d.ageUp.from && w.some(x => x > 0) ? d.ageUp.add : 0, out = ruledOut(d, text), against = !!d.against && OPD.clueState(text, d.against) === "yes";
       const score = w.reduce((a, b) => a + b, 0) + Math.min(3, lit.length) + Math.max(sign ? 3 : 0, Math.min(4, points)) + e.add + older - (young ? 2 : 0) - (out ? 2 : 0) - (against ? 2 : 0);
-      return { ...e, score, least: Math.max(0, Math.min(...w)), lit: !out && (sign || hit || lit.length > 0), young: !!young, off: (e.onlySaid && !sign && !hit && !lit.length) || (placed.some(Boolean) && !w.some(x => x > 0) && (out || !(sign || hit || (lit.length && !e.onlyHere)))), out, fits: found.filter((f, i) => w[i] > 0).map(f => f.id) };
+      return { ...e, score, least: Math.max(0, Math.min(...w)), lit: !out && (sign || hit || lit.length > 0), young: !!young, off: (e.onlySaid && !sign && !hit && !lit.length && !e.beside) || (placed.some(Boolean) && !w.some(x => x > 0) && (out || !(sign || hit || (lit.length && !e.onlyHere)))), out, fits: found.filter((f, i) => w[i] > 0).map(f => f.id) };
     }).filter(e => !e.off).sort((a, b) => b.score - a.score || b.least - a.least || a.first - b.first)
-      .map(({ listed, add, first, least, off, onlyHere, onlySaid, noSigns, out, ...d }) => (out ? { ...d, out } : d));
+      .map(({ listed, add, first, least, off, onlyHere, onlySaid, beside, noSigns, out, ...d }) => (out ? { ...d, out } : d));
     // "ectopic pregnancy stays in the first four for lower abdominal pain in a woman of childbearing age"; when she is
     // pregnant, also while no site has been given (pinned with pregnant: only when she is; least: not below this score)
     if (pt && pt.sex === "f") found.forEach(f => ((data.presentations[f.id] || {}).pinned || []).forEach(x => {

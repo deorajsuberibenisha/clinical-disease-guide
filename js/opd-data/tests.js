@@ -801,5 +801,23 @@ OPD_DATA.add("tests", {
   "sources": ["hss2019", "stg2024"],
   "who": "f",
   "short": "Serum beta-hCG"
+ },
+ "nasal-endoscopy": {
+  "name": "Nasal endoscopy",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "At the ENT units of the referral hospitals (this guide). Until then: a good light and a nasal speculum, or an otoscope with the widest tip.",
+  "sources": ["guide"],
+  "who": null,
+  "short": "Nasal endoscopy"
+ },
+ "ct-sinuses": {
+  "name": "CT scan of the sinuses and orbits",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.5 (CT plain and contrast)",
+  "note": "Not for a viral URTI or a simple sinusitis. Contrast when spread to the eye or brain is possible.",
+  "sources": ["hss2019", "guide"],
+  "who": null,
+  "short": "CT sinuses and orbits"
  }
 });

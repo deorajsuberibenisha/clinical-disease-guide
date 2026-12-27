@@ -246,6 +246,151 @@ OPD_DATA.add("presentations", {
     ]
    },
    {
+    "id": "viral-uri-bronchitis",
+    "tag": "Common",
+    "onlySaid": true,
+    "beside": [
+     {
+      "with": ["nose"],
+      "behind": true,
+      "add": 2.2
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "runny nose",
+       "running nose",
+       "nose running",
+       "blocked nose",
+       "nose blocked",
+       "nose block",
+       "stuffy nose",
+       "nasal congestion",
+       "nasal block",
+       "nasal blockage",
+       "nasal obstruction",
+       "nasal discharge",
+       "rhinorrhoea",
+       "rhinorrhea",
+       "coryza",
+       "coryzal symptoms",
+       "sneezing",
+       "urti",
+       "upper respiratory tract infection",
+       "common cold",
+       "head cold",
+       "has a cold",
+       "having a cold",
+       "had a cold",
+       "caught cold",
+       "caught a cold",
+       "cold symptoms",
+       "cold and flu",
+       "cold cough",
+       "cough cold",
+       "cold and cough",
+       "cough and cold"
+      ],
+      "add": 0.8
+     }
+    ],
+    "clues": [
+     {
+      "text": "Runny or blocked nose, sneezing",
+      "keywords": [
+       "runny nose",
+       "running nose",
+       "nose running",
+       "blocked nose",
+       "nose blocked",
+       "nose block",
+       "stuffy nose",
+       "nasal congestion",
+       "nasal block",
+       "nasal blockage",
+       "nasal obstruction",
+       "nasal discharge",
+       "rhinorrhoea",
+       "rhinorrhea",
+       "coryza",
+       "coryzal symptoms",
+       "sneezing",
+       "urti",
+       "upper respiratory tract infection",
+       "common cold",
+       "head cold",
+       "has a cold",
+       "having a cold",
+       "had a cold",
+       "caught cold",
+       "caught a cold",
+       "cold symptoms",
+       "cold and flu",
+       "cold cough",
+       "cough cold",
+       "cold and cough",
+       "cough and cold"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "influenza",
+    "tag": "Common",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "flu",
+       "the flu",
+       "influenza",
+       "influenza like illness",
+       "influenza like symptoms",
+       "flu like illness",
+       "flu like symptoms",
+       "flu symptoms",
+       "flue",
+       "seasonal flu",
+       "ili",
+       "covid",
+       "covid 19",
+       "covid positive",
+       "covid symptoms",
+       "corona"
+      ],
+      "add": 1
+     }
+    ],
+    "clues": [
+     {
+      "text": "Sudden start, myalgia, others ill",
+      "keywords": [
+       "flu",
+       "the flu",
+       "influenza",
+       "influenza like illness",
+       "influenza like symptoms",
+       "flu like illness",
+       "flu like symptoms",
+       "flu symptoms",
+       "flue",
+       "seasonal flu",
+       "ili",
+       "covid",
+       "covid 19",
+       "covid positive",
+       "covid symptoms",
+       "corona",
+       "loss of smell",
+       "loss of taste",
+       "many students sick",
+       "classmates sick"
+      ]
+     }
+    ]
+   },
+   {
     "id": "rabies-illness",
     "tag": "Don't miss",
     "onlySaid": true,

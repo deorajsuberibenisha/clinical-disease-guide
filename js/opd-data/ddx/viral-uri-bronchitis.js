@@ -45,6 +45,22 @@ OPD_DATA.add("ddx", {
     "sources": ["guide", "murtagh-ch32"]
    },
    {
+    "formulary": "OXYMETAZOLINE",
+    "formulation": "Oxymetazoline 0.05% nasal drop (5mL)",
+    "classes": [],
+    "role": "alternative",
+    "dose": {"text": "Blocked nose: 1 to 2 drops in each nostril twice a day, for 3 days at most", "calc": null},
+    "note": "Saline first. Longer use causes rebound congestion. Care with hypertension, heart disease, diabetes, hyperthyroidism and angle-closure glaucoma (NEMF). Stocked from DH.",
+    "link": "#/drug/oxymetazoline",
+    "avoidIn": {
+     "pregnancy": {"action": "warn", "text": "Oxymetazoline: NEMF pregnancy category C. Saline first."},
+     "breastfeeding": null,
+     "minAgeY": null
+    },
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
     "formulary": "CODEINE PHOSPHATE",
     "formulation": "Codeine phosphate 15mg tablet",
     "classes": [],
@@ -60,7 +76,15 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch32"],
   "short": "Viral URTI or acute bronchitis",
-  "weights": {"cough": 3, "fever": 1, "sore-throat": 2, "chest-pain": 0.6, "breathlessness": 0.8},
+  "weights": {
+   "cough": 3,
+   "fever": 1,
+   "sore-throat": 2,
+   "chest-pain": 0.6,
+   "breathlessness": 0.8,
+   "nose": 3.2,
+   "headache": 1
+  },
   "signs": [],
   "look": [
    {"sys": "ent", "text": "Rhinorrhoea, red throat"}
