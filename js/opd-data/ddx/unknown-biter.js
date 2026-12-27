@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "unknown-biter": {
-  "name": "Biter not seen",
+  "name": "Unidentified bite, possible snake envenomation",
   "page": "snakebite-adult",
   "ask": [
    "Where, when and doing what? A bed on the floor, a wood pile, a field at night?",
-   "How do you feel now: eyelids, belly, swelling, bleeding?",
+   "How do you feel now: eyelids, abdomen, swelling, bleeding?",
    "Could it be a dog, cat, bat, monkey or another wild animal? Then rabies.",
    "One mark, two, a line, or many?",
-   "Black scab, or fever later? Scrub typhus."
+   "Eschar, or fever later? Scrub typhus."
   ],
   "exam": ["general", "bite-limb", "bleeding-points", "cns", "chest", "heart"],
   "tests": [
@@ -39,7 +39,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Purified vero cell rabies vaccine injection (0.5mL) vial",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "0.1 mL into the skin at 2 places (both upper arms) on days 0, 3 and 7", "calc": null},
+    "dose": {"text": "0.1 mL intradermally at 2 places (both upper arms) on days 0, 3 and 7", "calc": null},
     "note": "When a dog, cat, bat, monkey or wild animal is possible. Wash for 15 minutes with soap first. Skin broken: rabies immunoglobulin into the wound as well (district hospital up).",
     "link": "#/drug/rabies_vaccine",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -85,7 +85,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Treat as a snake bite: watch for 24 hours in a hospital with antivenom.",
   "sources": ["snakebite-bt2024", "who-snake2016", "guide"],
-  "short": "Biter not seen: treat as a snake",
+  "short": "Unidentified bite, possible snakebite",
   "weights": {"snake-bite": 1.2, "animal-bite": 0.2},
   "signs": [],
   "look": [
@@ -96,7 +96,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "A bad headache, drowsy, a fit or one weak side after a bite: bleeding in the head until shown otherwise. Airway, clotting test, antivenom centre now",
+   "text": "A bad headache, drowsy, a seizure or hemiparesis after a bite: intracranial haemorrhage until shown otherwise. Airway, clotting test, antivenom centre now",
    "words": [
     "gcs 3",
     "gcs 4",

@@ -258,7 +258,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["cannot lie flat"]
      },
      {
-      "text": "Swollen legs",
+      "text": "Pedal oedema",
       "keywords": [
        "swollen legs",
        "leg swelling",
@@ -270,7 +270,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Heart disease, high BP, or a birth in the last months",
+      "text": "Heart disease, hypertension, or a birth in the last months",
       "keywords": [
        "heart failure",
        "heart disease",
@@ -304,7 +304,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["pale", "pallor", "tired", "tiredness", "fatigue", "easy fatigability", "weak and tired", "palpitations"]
      },
      {
-      "text": "Heavy periods, births, piles or black stool",
+      "text": "Heavy periods, births, haemorrhoids or melaena",
       "keywords": [
        "heavy periods",
        "heavy menstrual bleeding",
@@ -358,7 +358,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "Attacks with a racing heart and fear of dying",
+      "text": "Attacks with palpitations and fear of dying",
       "keywords": [
        "attacks",
        "attack like",
@@ -440,7 +440,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Sweating, vomiting or a faint",
+      "text": "Sweating, vomiting or syncope",
       "keywords": [
        "sweating",
        "sweaty",
@@ -468,7 +468,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Diabetes, high BP, smoking, heart or kidney disease",
+      "text": "Diabetes, hypertension, smoking, heart or renal disease",
       "keywords": [
        "diabetes",
        "diabetic",
@@ -512,7 +512,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "One leg swollen or sore, or a clot before",
+      "text": "One leg swollen or sore, or previous VTE",
       "keywords": [
        "calf",
        "swollen calf",
@@ -567,7 +567,7 @@ OPD_DATA.add("presentations", {
       "pregnant": true
      },
      {
-      "text": "Blood in the sputum",
+      "text": "Haemoptysis",
       "keywords": [
        "coughing blood",
        "coughed blood",
@@ -580,7 +580,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Pain on breathing in, or a faint",
+      "text": "Pain on breathing in, or syncope",
       "keywords": ["pleuritic", "pain on breathing in", "pain on breathing", "fainted", "syncope", "collapsed"]
      }
     ],
@@ -700,7 +700,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["night sweat", "weight loss", "lost weight", "losing weight"]
      },
      {
-      "text": "Blood in the sputum",
+      "text": "Haemoptysis",
       "keywords": ["haemoptysis", "hemoptysis", "blood in sputum", "blood stained", "coughing blood"]
      },
      {
@@ -733,7 +733,7 @@ OPD_DATA.add("presentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Started with a cold",
+      "text": "Started with a viral URTI",
       "keywords": ["runny nose", "running nose", "coryza", "sneezing", "common cold", "sore throat", "blocked nose"]
      }
     ],
@@ -755,7 +755,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["murmur", "valve disease", "valve replacement", "mitral", "aortic stenosis", "rheumatic heart", "rhd"]
      },
      {
-      "text": "A faint on effort",
+      "text": "Syncope on effort",
       "keywords": [
        "fainted",
        "fainting",
@@ -775,7 +775,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["rheumatic fever", "penicillin injections", "benzathine", "joint pains as a child"]
      },
      {
-      "text": "Uneven pulse, or a stroke before",
+      "text": "Irregular pulse, or a stroke before",
       "keywords": ["irregular pulse", "irregularly irregular", "atrial fibrillation", "af", "stroke"]
      }
     ],
@@ -811,7 +811,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Diabetes, high BP, smoking, heart disease",
+      "text": "Diabetes, hypertension, smoking, heart disease",
       "keywords": [
        "diabetes",
        "diabetic",
@@ -845,7 +845,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["known angina", "angina"]
      },
      {
-      "text": "Tight chest with it",
+      "text": "Chest tightness with it",
       "keywords": ["chest tightness", "tight chest", "chest pain", "chest heaviness"]
      }
     ],
@@ -930,7 +930,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Hives, itching, or a swollen face, lips or tongue",
+      "text": "Urticaria, itching, or facial swelling, lips or tongue",
       "keywords": [
        "hives",
        "urticaria",
@@ -969,7 +969,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Low BP, a faint or vomiting",
+      "text": "Hypotension, syncope or vomiting",
       "keywords": [
        "low bp",
        "hypotension",
@@ -1052,7 +1052,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Blood in the sputum at times",
+      "text": "Haemoptysis at times",
       "keywords": [
        "coughing blood",
        "coughed blood",
@@ -1186,7 +1186,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["weight loss", "lost weight", "losing weight", "loss of appetite"]
      },
      {
-      "text": "Blood in the sputum",
+      "text": "Haemoptysis",
       "keywords": [
        "coughing blood",
        "coughed blood",
@@ -1220,7 +1220,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Hoarse, a neck gland, or a weak hand",
+      "text": "Hoarse, a cervical node, or a weak hand",
       "keywords": [
        "hoarse",
        "hoarseness",
@@ -1259,7 +1259,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "On an ACE inhibitor, or no hives",
+      "text": "On an ACE inhibitor, or no urticaria",
       "keywords": [
        "enalapril",
        "lisinopril",
@@ -1343,7 +1343,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Thrush",
+      "text": "Candidiasis",
       "keywords": ["thrush", "oral thrush", "oral candidiasis", "white patches"]
      }
     ],
@@ -1357,7 +1357,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Little urine, or swelling",
+      "text": "Oliguria, or swelling",
       "keywords": [
        "little urine",
        "less urine",
@@ -1373,7 +1373,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Diabetes, high BP or known kidney disease",
+      "text": "Diabetes, hypertension or known renal disease",
       "keywords": ["diabetes", "diabetic", "hypertension", "htn", "ckd", "kidney disease", "dialysis", "high creatinine"]
      },
      {
@@ -1381,7 +1381,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["itching", "hiccup", "hiccups", "pruritus"]
      },
      {
-      "text": "Painkillers or herbal medicine",
+      "text": "Analgesics or herbal medicine",
       "keywords": ["nsaid", "nsaids", "diclofenac", "ibuprofen", "painkillers", "herbal", "traditional medicine"]
      }
     ]
@@ -1494,7 +1494,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Diabetes, or thirst with much urine",
+      "text": "Diabetes, or thirst with polyuria",
       "keywords": ["diabetes", "diabetic", "dm", "t1dm", "t2dm", "polyuria", "polydipsia", "very thirsty", "thirsty"]
      },
      {
@@ -1502,7 +1502,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["vomiting", "vomited", "vomits", "vomit"]
      },
      {
-      "text": "Deep, fast breathing",
+      "text": "Deep (Kussmaul) breathing",
       "keywords": ["deep breathing", "kussmaul", "acidotic breathing", "fruity breath"]
      },
      {
@@ -1521,7 +1521,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Thirst, passing much urine, weight loss",
+      "text": "Thirst, polyuria, weight loss",
       "keywords": ["thirst", "thirsty", "polyuria", "polydipsia", "passing much urine"]
      }
     ],
@@ -1589,7 +1589,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Blue lips, dark red face, or a high Hb",
+      "text": "Central cyanosis, plethoric face, or a high Hb",
       "keywords": [
        "blue lips",
        "cyanosis",
@@ -1605,7 +1605,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "A faint on effort, or swollen legs",
+      "text": "Syncope on effort, or pedal oedema",
       "keywords": ["fainted", "syncope", "swollen legs", "leg swelling", "swelling of legs", "pedal oedema", "pedal edema"]
      },
      {
@@ -1651,7 +1651,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Drooping eyelids, double vision, nasal voice",
+      "text": "Ptosis, diplopia, nasal voice",
       "keywords": [
        "drooping eyelids",
        "drooping eyelid",
@@ -1687,7 +1687,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Drooping eyelids, double vision, or trouble swallowing",
+      "text": "Ptosis, diplopia, or dysphagia",
       "keywords": [
        "drooping eyelids",
        "drooping eyelid",
@@ -1757,7 +1757,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["self harm", "took poison", "drank poison", "overdose"]
      },
      {
-      "text": "Drooling, sweating, small pupils",
+      "text": "Drooling, sweating, miosis",
       "keywords": [
        "drooling",
        "excess saliva",
@@ -1876,7 +1876,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["rub", "pericardial rub", "friction rub"]
      },
      {
-      "text": "TB, kidney failure, lupus, or a recent heart attack",
+      "text": "TB, renal failure, lupus, or a recent MI",
       "keywords": ["tb", "tb contact", "dialysis", "kidney failure", "ckd", "lupus", "sle", "heart attack last month"]
      }
     ]
@@ -1937,7 +1937,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["tender rib", "tender ribs", "ribs tender", "bruise", "bruised", "crepitus", "crackling", "rib tenderness"]
      },
      {
-      "text": "Breathless or coughing blood after it",
+      "text": "Breathless or haemoptysis after it",
       "keywords": [
        "breathless after the fall",
        "breathless since the fall",
@@ -1963,9 +1963,9 @@ OPD_DATA.add("presentations", {
   "sites": [
    {
     "id": "sudden",
-    "label": "Sudden, in minutes",
+    "label": "Sudden, within minutes",
     "buttons": [
-     {"label": "Sudden, in minutes", "text": "sudden"}
+     {"label": "Sudden, within minutes", "text": "sudden"}
     ],
     "words": [
      "acute breathlessness",
@@ -2061,9 +2061,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "effort",
-    "label": "On effort",
+    "label": "Exertional",
     "buttons": [
-     {"label": "On effort", "text": "on effort"}
+     {"label": "Exertional", "text": "on effort"}
     ],
     "words": [
      "exertion",
@@ -2125,9 +2125,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "flat",
-    "label": "Lying flat or at night",
+    "label": "Orthopnoea",
     "buttons": [
-     {"label": "Lying flat or at night", "text": "on lying flat"}
+     {"label": "Orthopnoea or PND", "text": "on lying flat"}
     ],
     "words": [
      "lying flat",
@@ -2242,7 +2242,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "noisy",
-    "label": "Noisy on breathing in, or choking",
+    "label": "Stridor or choking",
     "words": [
      "stridor",
      "noisy breathing",
@@ -2359,7 +2359,7 @@ OPD_DATA.add("presentations", {
      "Measure before the long history: SpO₂, breathing rate for a full minute, pulse, BP. Can they finish a sentence?",
      "In danger: only single words, drowsy or confused, blue, a silent chest, SpO₂ under 92%, breathing over 30 a minute.",
      "Sit them up. Oxygen to 94 to 98%; 88 to 92% with COPD. In a high village a healthy person's SpO₂ is lower too: compare.",
-     "Noise on breathing in is the throat or windpipe. A wheeze on breathing out is the small airways, or the heart."
+     "Stridor is the throat or trachea. A wheeze on breathing out is the small airways, or the heart."
     ],
     "sources": ["guide", "stg2024", "murtagh-ch38"]
    },
@@ -2377,23 +2377,23 @@ OPD_DATA.add("presentations", {
    {
     "title": "Serious, not to be missed",
     "points": [
-     "Heart: heart attack, water on the lungs, a fast heart, a tight valve, fluid round the heart",
-     "Clot in the lung; collapsed lung",
-     "Severe asthma, pneumonia, TB, fluid or pus round the lung, PCP",
+     "Heart: MI, pulmonary oedema, tachycardia, aortic stenosis, pericardial effusion",
+     "Pulmonary embolism; pneumothorax",
+     "Severe asthma, pneumonia, TB, pleural effusion, PCP",
      "Anaphylaxis, choking, epiglottitis",
-     "Acid blood: diabetes, kidney failure. Pesticide, carbon monoxide, a krait bite",
-     "Weak breathing muscles; cancer"
+     "Acid blood: diabetes, renal failure. Pesticide, carbon monoxide, a krait bite",
+     "Neuromuscular respiratory failure; cancer"
     ],
     "sources": ["murtagh-ch38", "guide"]
    },
    {
     "title": "Pitfalls (often missed)",
     "points": [
-     "A heart attack with no pain, only breathlessness: diabetes, women, old age",
-     "Many small clots: breathless for weeks, with a clear chest and a normal X-ray",
+     "An MI with no pain, only breathlessness: diabetes, women, old age",
+     "Recurrent small pulmonary emboli: breathless for weeks, with a clear chest and a normal X-ray",
      "Asthma called bronchitis again and again; heart failure called asthma after 50",
      "Scarred lungs from dust, birds, hay or a medicine (nitrofurantoin, methotrexate, amiodarone)",
-     "Kidney failure. Anaemia called weakness",
+     "Renal failure. Anaemia called weakness",
      "Failing muscles with a normal SpO₂"
     ],
     "sources": ["murtagh-ch38", "guide"]
@@ -2401,9 +2401,9 @@ OPD_DATA.add("presentations", {
    {
     "title": "How fast it came",
     "points": [
-     "Minutes: clot, collapsed lung, heart attack, fast heart, anaphylaxis, choking, panic",
-     "Hours: asthma, COPD flare, water on the lungs, pneumonia, altitude, diabetes, poison",
-     "Days to weeks: heart failure, fluid round the lung, TB, anaemia, PCP, cancer",
+     "Minutes: pulmonary embolism, pneumothorax, MI, tachycardia, anaphylaxis, choking, panic",
+     "Hours: asthma, COPD flare, pulmonary oedema, pneumonia, altitude, diabetes, poison",
+     "Days to weeks: heart failure, pleural effusion, TB, anaemia, PCP, cancer",
      "Months to years: COPD, scarred or dusty lungs, damage after TB, valve disease, anaemia, weight"
     ],
     "sources": ["murtagh-ch38", "guide"]
@@ -2413,7 +2413,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "Anxiety and depression",
      "Anaemia",
-     "Diabetes: deep, fast breathing with vomiting",
+     "Diabetes: deep (Kussmaul) breathing with vomiting",
      "Thyroid disease",
      "Medicines: beta-blocker, NSAID and aspirin (asthma), ACE inhibitor (swelling, cough)"
     ],
@@ -2425,8 +2425,8 @@ OPD_DATA.add("presentations", {
      "How far can you walk on the flat? How many stairs? What could you do last year?",
      "Does it come lying flat? How many pillows? Does it wake you?",
      "Did it come in a moment, in hours or over weeks?",
-     "Wheeze, cough, sputum, blood, fever, chest pain, palpitations, swollen legs?",
-     "Heavy periods, black stool, a birth, an operation, a long journey?",
+     "Wheeze, cough, sputum, blood, fever, chest pain, palpitations, pedal oedema?",
+     "Heavy periods, melaena, a birth, an operation, a long journey?",
      "Work: dust, hay, birds, pesticide. At home: bukhari, open fire. Tobacco: how much, how long?",
      "Which village, how high, and when did you arrive?",
      "Asthma, TB, heart trouble, HIV, diabetes? Which tablets and inhalers?",
@@ -2439,7 +2439,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "General: sentences, colour, pale palms, sweat, fever, weight and BMI. Measure the breathing rate yourself.",
      "Hands: clubbed fingers mean cancer, scarred or damaged lungs, long infection. Not COPD alone.",
-     "Neck: windpipe in the middle, goitre, glands, noise on breathing in, full neck veins.",
+     "Neck: trachea in the middle, goitre, lymph nodes, stridor, raised JVP.",
      "Chest: compare the two sides. Dull: fluid. Drum-like and quiet: air. Silent all over: an attack about to kill.",
      "Heart: rate and rhythm, a murmur, an extra sound. Legs: swelling of both, or one big calf.",
      "Peak flow before and 15 minutes after an inhaler. A clear rise points to asthma.",
@@ -2455,7 +2455,7 @@ OPD_DATA.add("presentations", {
      "Chest X-ray for everyone but a known asthma attack that is getting better.",
      "Sputum for TB (Xpert) from 2 weeks. HIV test.",
      "RBS, kidneys and potassium when breathing is deep and fast.",
-     "Echocardiogram for a murmur, swollen legs, a big heart, or breathless on effort with a clear chest.",
+     "Echocardiogram for a murmur, pedal oedema, cardiomegaly, or breathless on effort with a clear chest.",
      "BNP and D-dimer: JDWNRH only. CT and troponin: regional hospitals and JDWNRH."
     ],
     "sources": ["guide", "stg2024", "hss2019"]
@@ -2463,7 +2463,7 @@ OPD_DATA.add("presentations", {
    {
     "title": "When to refer, and practice tips",
     "points": [
-     "Now, sitting up, with oxygen and a nurse: any danger sign, a possible clot, heart attack, collapsed lung, water on the lungs, noise on breathing in, weak muscles.",
+     "Now, sitting up, with oxygen and a nurse: any danger sign, a possible pulmonary embolism, MI, pneumothorax, pulmonary oedema, stridor, weak muscles.",
      "This week: heart failure, one-sided fluid, a murmur, Hb under 8, PCP, clubbed fingers.",
      "A first wheeze after 40 is the heart or COPD before it is asthma.",
      "No sedative for anyone breathless without a diagnosis.",
@@ -2478,17 +2478,17 @@ OPD_DATA.add("presentations", {
      "COPD in women who never smoked: years of kitchen and bukhari smoke.",
      "Mines, quarries, crushers, tunnels and stone carving: silica, with TB on top. Write the work down.",
      "TB in the past: damaged lungs that bleed and get infected. Test again before treating as TB.",
-     "Laya, Lunana, Lingshi, Merak, Sakteng, passes and treks: water in the lungs within days. People who live there for years: too thick blood.",
+     "Laya, Lunana, Lingshi, Merak, Sakteng, passes and treks: pulmonary oedema within days. People who live there for years: too polycythaemia.",
      "Rheumatic valve disease, found when a young woman is pregnant.",
      "Hookworm, many pregnancies and tea with every meal: anaemia.",
      "The south in the rains: a krait bite no one noticed; scrub typhus and malaria that reach the lungs.",
-     "Pesticide, sprayed or swallowed: a wet chest and tiny pupils. Ask kindly, and alone.",
+     "Pesticide, sprayed or swallowed: bronchorrhoea and miosis. Ask kindly, and alone.",
      "Meat, doma and false teeth: what adults choke on, more so after ara."
     ],
     "sources": ["guide", "stg2024"]
    }
   ],
-  "alsoConsider": "Also consider: chemical pneumonia after vomit goes down the wrong way, a lung abscess, mushroom or hay fever of the lungs, sarcoidosis, a high diaphragm (nerve damage, a big liver, ascites), a bent spine, motor neurone disease, tetanus, sepsis, blood loss, malaria and leptospirosis with wet lungs, a scorpion sting, aspirin overdose, heat, cirrhosis, heart muscle disease after a birth, sleep apnoea, a narrow windpipe after a breathing tube, vocal cords closing, thalassaemia, fever.",
+  "alsoConsider": "Also consider: chemical pneumonia after vomit goes down the wrong way, a lung abscess, mushroom or hay fever of the lungs, sarcoidosis, a high diaphragm (nerve damage, hepatomegaly, ascites), a bent spine, motor neurone disease, tetanus, sepsis, blood loss, malaria and leptospirosis with pulmonary oedema, a scorpion sting, aspirin overdose, heat, cirrhosis, heart muscle disease after a birth, sleep apnoea, a narrow trachea after a breathing tube, vocal cords closing, thalassaemia, fever.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch38"],
   "updated": "2026-12-23",
   "review": "2027-12-23",
@@ -2534,29 +2534,29 @@ OPD_DATA.add("presentations", {
      "broken rib",
      "broken ribs"
     ],
-    "text": "Chest injury: air or blood round the lung"
+    "text": "Chest injury: pneumothorax or haemothorax"
    },
    {
     "id": "heart-attack",
     "ddx": "heart-attack",
     "minAgeY": 35,
-    "text": "Heart attack: can be only breathlessness; sweating, tight chest, diabetes"
+    "text": "MI: can be only breathlessness; sweating, chest tightness, diabetes"
    },
    {
     "id": "heart-failure",
     "ddx": "heart-failure",
-    "text": "Heart failure with water on the lungs: cannot lie flat, crackles, pink froth, swollen legs"
+    "text": "Heart failure with pulmonary oedema: cannot lie flat, crackles, pink froth, pedal oedema"
    },
    {
     "id": "tb-fluid",
     "ddx": "pleural-effusion",
     "minDays": 14,
-    "text": "TB, or fluid round the lung: evening fever, weight loss, one dull base"
+    "text": "TB, or pleural effusion: evening fever, weight loss, one dull base"
    },
    {
     "id": "clot",
     "ddx": "pulmonary-embolism",
-    "text": "Clot in the lung: sudden, clear chest, one swollen leg; after a birth, an operation or days in bed"
+    "text": "Pulmonary embolism: sudden, clear chest, unilateral leg swelling; after a birth, an operation or days in bed"
    },
    {
     "id": "anaemia",
@@ -2564,11 +2564,11 @@ OPD_DATA.add("presentations", {
     "minDays": 7,
     "text": "Severe anaemia: pale palms, Hb under 7, breathless at rest"
    },
-   {"id": "pneumothorax", "ddx": "pneumothorax", "text": "Collapsed lung: sudden, one side quiet and drum-like"},
+   {"id": "pneumothorax", "ddx": "pneumothorax", "text": "Pneumothorax: sudden, one side quiet and drum-like"},
    {
     "id": "anaphylaxis",
     "ddx": "anaphylaxis",
-    "text": "Anaphylaxis: hives, swelling, a faint, soon after a medicine, food or a sting"
+    "text": "Anaphylaxis: urticaria, swelling, syncope, soon after a medicine, food or a sting"
    },
    {
     "id": "pneumonia",
@@ -2594,7 +2594,7 @@ OPD_DATA.add("presentations", {
      "drooping eyelids",
      "double vision"
     ],
-    "text": "Weak breathing muscles: limbs or eyelids weak, SpO₂ still normal"
+    "text": "Neuromuscular respiratory failure: limbs or eyelids weak, SpO₂ still normal"
    },
    {
     "id": "hape",
@@ -2617,26 +2617,26 @@ OPD_DATA.add("presentations", {
      "snowman",
      "jomolhari"
     ],
-    "text": "Water in the lungs from altitude: breathless at rest, cough, 1 to 5 days after going up"
+    "text": "High-altitude pulmonary oedema: breathless at rest, cough, 1 to 5 days after going up"
    },
    {
     "id": "lung-cancer",
     "ddx": "lung-cancer",
     "minAgeY": 40,
     "minDays": 14,
-    "text": "Lung cancer: from 40, weight loss, blood in the sputum, a hoarse voice"
+    "text": "Lung cancer: from 40, weight loss, haemoptysis, a hoarse voice"
    },
    {
     "id": "dka",
     "ddx": "dka",
     "words": ["diabetes", "diabetic", "dm", "t1dm", "t2dm", "vomiting", "thirsty", "deep breathing"],
-    "text": "DKA: diabetes, vomiting, deep, fast breathing"
+    "text": "DKA: diabetes, vomiting, deep (Kussmaul) breathing"
    },
    {
     "id": "poisoning",
     "ddx": "poisoning",
     "words": ["pesticide", "insecticide", "poison", "drooling", "small pupils"],
-    "text": "Pesticide: drooling, wet chest, small pupils, slow pulse"
+    "text": "Pesticide: drooling, bronchorrhoea, miosis, bradycardia"
    },
    {
     "id": "airway",
@@ -2652,30 +2652,30 @@ OPD_DATA.add("presentations", {
      "swelling of tongue",
      "tongue swelling"
     ],
-    "text": "Blocked airway: noise on breathing in, cannot speak or cough, a swollen tongue"
+    "text": "Airway obstruction: stridor, cannot speak or cough, a swollen tongue"
    }
   ],
   "course": [
    {
     "from": 0,
     "sites": ["noisy"],
-    "text": "noise on breathing in is a narrow throat or windpipe: transfer today, however well they look"
+    "text": "stridor is a narrow throat or trachea: transfer today, however well they look"
    },
    {
     "from": 0,
     "sites": ["injury"],
-    "text": "air or blood round the lung first, then broken ribs; look again after a few hours"
+    "text": "pneumothorax or haemothorax first, then rib fractures; look again after a few hours"
    },
    {
     "from": 0,
     "to": 13,
     "sites": ["sudden"],
-    "text": "a clot, air round the lung, the heart and an allergy first; asthma and panic after them"
+    "text": "pulmonary embolism, pneumothorax, the heart and an allergy first; asthma and panic after them"
    },
    {
     "from": 14,
     "sites": ["sudden"],
-    "text": "a clot, or air that is still there: X-ray and ECG today"
+    "text": "pulmonary embolism, or a pneumothorax that is still there: X-ray and ECG today"
    },
    {
     "from": 0,
@@ -2697,7 +2697,7 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 13,
     "sites": ["effort"],
-    "text": "new on effort: the heart, a clot, pneumonia and anaemia"
+    "text": "new on effort: the heart, pulmonary embolism, pneumonia and anaemia"
    },
    {
     "from": 14,
@@ -2718,13 +2718,13 @@ OPD_DATA.add("presentations", {
    {
     "from": 0,
     "to": 2,
-    "text": "asthma, the heart, a clot, air round the lung and an allergy come in hours: measure first"
+    "text": "asthma, the heart, pulmonary embolism, pneumothorax and an allergy come in hours: measure first"
    },
-   {"from": 3, "to": 13, "text": "pneumonia, asthma, COPD and the heart; a clot at any time"},
+   {"from": 3, "to": 13, "text": "pneumonia, asthma, COPD and the heart; pulmonary embolism at any time"},
    {
     "from": 14,
     "to": 59,
-    "text": "TB, fluid round the lung, the heart and anaemia take weeks: X-ray, Hb and sputum for TB"
+    "text": "TB, pleural effusion, the heart and anaemia take weeks: X-ray, Hb and sputum for TB"
    },
    {"from": 60, "text": "COPD, the heart, anaemia and TB; then dust, scars and damage after TB"}
   ],
@@ -2746,7 +2746,7 @@ OPD_DATA.add("presentations", {
     "notWith": ["anaphylaxis"]
    },
    {
-    "text": "ECG, as a heart attack can be only breathlessness",
+    "text": "ECG, as an MI can be only breathlessness",
     "minAgeY": 40,
     "sites": ["sudden", "wheeze", "effort", "flat", "sigh", "injury"],
     "notBeside": ["chest-pain"],
@@ -2867,7 +2867,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "A fast drip with swollen legs or a wet chest",
+    "text": "A rapid infusion with pedal oedema or pulmonary oedema",
     "sites": ["flat"],
     "named": true
    },

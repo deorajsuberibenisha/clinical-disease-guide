@@ -26,7 +26,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -51,13 +51,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: diclofenac is not recommended in moderate kidney impairment."
+      "text": "NEMF: diclofenac is not recommended in moderate renal impairment."
      },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "NEMF: diclofenac is not recommended in severe kidney impairment."
-     }
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: diclofenac is not recommended in severe renal impairment."}
     ],
     "sources": ["neml2025"]
    }

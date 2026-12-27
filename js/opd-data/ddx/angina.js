@@ -1,21 +1,21 @@
 OPD_DATA.add("ddx", {
  "angina": {
-  "name": "Angina (narrow heart arteries)",
+  "name": "Angina pectoris (coronary artery disease)",
   "page": "angina-adult",
   "ask": [
    "Tight or heavy on effort, on a hill, in the cold or with anger; gone within 5 minutes of rest?",
-   "The same pattern for weeks? If it is new this month, worse, longer or at rest, treat it as a heart attack: refer now.",
-   "Fainting on effort, or a murmur: a tight aortic valve?",
-   "Pale, a fast heart, a thyroid: does something make the heart work too hard?",
-   "Diabetes, high BP, smoking or chewed tobacco, a heart attack in the family?"
+   "The same pattern for weeks? If it is new this month, worse, longer or at rest, treat it as an MI: refer now.",
+   "Syncope on effort, or a murmur: aortic stenosis?",
+   "Pallor, tachycardia, a goitre: does something make the heart work too hard?",
+   "Diabetes, hypertension, smoking or chewed tobacco, an MI in the family?"
   ],
   "exam": ["general", "heart", "chest", "jvp-legs"],
   "tests": [
-   {"test": "ecg", "supports": "ST changes, or an old heart attack", "against": "Often normal between attacks"},
+   {"test": "ecg", "supports": "ST changes, or an old MI", "against": "Often normal between attacks"},
    {"test": "cbc", "supports": "Anaemia can bring it on", "against": ""},
    {"test": "lipids", "supports": "Before the statin, if quick", "against": ""},
    {"test": "rbs", "supports": "Diabetes", "against": ""},
-   {"test": "echo", "supports": "Weak heart muscle, or a tight valve", "against": ""}
+   {"test": "echo", "supports": "Cardiomyopathy, or aortic stenosis", "against": ""}
   ],
   "treatment": [
    {
@@ -52,7 +52,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "5 mg under the tongue, sitting, when the pain starts; again after 5 minutes", "calc": null},
-    "note": "Still there 5 minutes after the second one: come at once, as for a heart attack. Also 15 minutes before a climb. Only with a systolic BP over 90. Not within 1 to 2 days of sildenafil or tadalafil, and not with a tight aortic valve.",
+    "note": "Still there 5 minutes after the second one: come at once, as for an MI. Also 15 minutes before a climb. Only with a systolic BP over 90. Not within 1 to 2 days of sildenafil or tadalafil, and not with aortic stenosis.",
     "link": null,
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Isosorbide dinitrate: NEMF pregnancy category C."},
@@ -84,7 +84,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "5 mg (1 tablet) once a day; up to 10 mg", "calc": null},
-    "note": "When metoprolol does not suit, or added to it. Not in unstable angina or with a tight aortic valve (NEMF).",
+    "note": "When metoprolol does not suit, or added to it. Not in unstable angina or with aortic stenosis (NEMF).",
     "link": "#/drug/amlodipine",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Amlodipine: NEMF pregnancy category C."},
@@ -100,7 +100,7 @@ OPD_DATA.add("ddx", {
     "classes": ["nsaid"],
     "role": "avoid",
     "dose": {"text": "No ibuprofen, diclofenac or other NSAID", "calc": null},
-    "note": "They raise the risk of a heart attack. Paracetamol for other pains.",
+    "note": "They raise the risk of an MI. Paracetamol for other pains.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -109,11 +109,11 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "No heavy work or climbs until seen. Refer this week for an ECG, an echocardiogram and treatment; at once if it comes at rest.",
   "sources": ["guide", "neml2025", "stg2024", "murtagh-ch30"],
-  "short": "Angina",
+  "short": "Angina pectoris",
   "weights": {"chest-pain": 1.8, "breathlessness": 0.6},
   "signs": ["known angina", "stable angina"],
   "look": [
-   {"sys": "cvs", "text": "Murmur of a tight aortic valve"},
+   {"sys": "cvs", "text": "Murmur of aortic stenosis"},
    {"sys": "general", "text": "BP, pallor"}
   ],
   "first": [
@@ -122,7 +122,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Angina that is new, worse or at rest: treat it as a heart attack. ECG now, refer now",
+   "text": "Angina that is new, worse or at rest: treat it as an MI. ECG now, refer now",
    "words": ["unstable angina", "crescendo angina", "angina at rest", "rest angina", "pain at rest"],
    "only": {
     "complaints": ["chest-pain", "breathlessness"]

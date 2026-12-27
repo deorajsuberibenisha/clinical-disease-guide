@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "rabies-cat1": {
-  "name": "Category I: skin whole",
+  "name": "Category I contact: intact skin, no rabies exposure",
   "page": "rabies-adult",
   "ask": [
    "Who tells the story, and are they sure? A child, alcohol or sleep: treat as category II.",
@@ -13,7 +13,7 @@ OPD_DATA.add("ddx", {
   "treatment": [],
   "noFirstLineVerdict": "No vaccine. Wash with soap, explain why, and say when to come back: any break in the skin that was missed.",
   "sources": ["rabies-bt2024"],
-  "short": "Category I: no vaccine",
+  "short": "Category I contact (no exposure)",
   "weights": {"animal-bite": 1.2},
   "signs": [],
   "look": [

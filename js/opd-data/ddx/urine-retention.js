@@ -1,16 +1,16 @@
 OPD_DATA.add("ddx", {
  "urine-retention": {
-  "name": "Urine retention",
+  "name": "Urinary retention",
   "page": "bph-adult",
   "ask": [
    "Cannot pass urine, or only dribbles, with a painful swelling above the pubis?",
    "Weak stream, straining, getting up at night for months (prostate)?",
    "New medicines: amitriptyline, dicyclomine, cold tablets, opioids?",
-   "Numb between the legs, weak legs, or no control of stool? Refer now: the spinal cord or its roots."
+   "Saddle anaesthesia, weak legs, or no control of stool? Refer now: the spinal cord or its roots."
   ],
   "exam": ["general", "abdomen", "rectal", "cns"],
   "tests": [
-   {"test": "ultrasound-abdomen", "supports": "A full bladder; wide kidneys", "against": ""},
+   {"test": "ultrasound-abdomen", "supports": "A distended bladder; hydronephrosis", "against": ""},
    {"test": "rft", "supports": "Kidney damage from the back pressure", "against": ""},
    {"test": "urine-re", "supports": "Infection", "against": ""}
   ],
@@ -42,7 +42,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "The treatment is a catheter, which can be passed here. Then refer; tamsulosin is stocked from DH.",
   "sources": ["stg2024", "guide"],
-  "short": "Urine retention",
+  "short": "Urinary retention",
   "weights": {"abdominal-pain": 0.8, "urine-symptoms": 1},
   "signs": [],
   "look": [

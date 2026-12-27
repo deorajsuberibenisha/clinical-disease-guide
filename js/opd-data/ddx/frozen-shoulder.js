@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "frozen-shoulder": {
-  "name": "Frozen shoulder",
+  "name": "Adhesive capsulitis (frozen shoulder)",
   "page": "shoulder-adult",
   "ask": [
    "Stiff in every direction: cannot turn the arm out, comb the hair, fasten the kira or gho at the back?",
@@ -39,7 +39,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -95,7 +95,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "It gets better, slowly, over 1 to 3 years. Gentle stretches every day, never forced. Physiotherapy; control the sugar.",
   "sources": ["guide", "murtagh-ch51"],
-  "short": "Frozen shoulder",
+  "short": "Adhesive capsulitis (frozen shoulder)",
   "weights": {"joint-pain": 0.8, "fever": -2},
   "signs": ["frozen shoulder", "adhesive capsulitis"],
   "look": [

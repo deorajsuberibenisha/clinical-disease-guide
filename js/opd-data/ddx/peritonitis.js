@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "peritonitis": {
-  "name": "Perforation or peritonitis",
+  "name": "Peritonitis or perforated viscus",
   "page": "acute-abdomen-adult",
   "ask": [
    "Sudden severe pain, then all over? (A perforated ulcer.)",
    "Lies still, and every movement or cough hurts?",
-   "Ulcer, painkillers or steroids before this?",
+   "Ulcer, analgesics or steroids before this?",
    "Fever for 2 to 3 weeks before the pain? (A typhoid ulcer can perforate.)",
    "Better for some hours, then worse? The relief can be false."
   ],
@@ -48,7 +48,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -149,20 +149,16 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: diclofenac is not recommended in moderate kidney impairment."
+      "text": "NEMF: diclofenac is not recommended in moderate renal impairment."
      },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "NEMF: diclofenac is not recommended in severe kidney impairment."
-     }
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: diclofenac is not recommended in severe renal impairment."}
     ],
     "sources": ["guide", "neml2025"]
    }
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
-  "short": "Perforation or peritonitis",
+  "short": "Peritonitis or perforation",
   "weights": {"abdominal-pain": 1, "fever": 1, "diarrhoea-vomiting": 0.6},
   "signs": [
    "rigid",
@@ -176,7 +172,7 @@ OPD_DATA.add("ddx", {
   ],
   "look": [
    {"sys": "abdomen", "text": "Rigid, guarding, rebound, no bowel sounds"},
-   {"sys": "general", "text": "Lies still, fast pulse"}
+   {"sys": "general", "text": "Lies still, tachycardia"}
   ],
   "first": [
    {"test": "cxr", "when": "erect, for free gas"}

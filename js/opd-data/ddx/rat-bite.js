@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "rat-bite": {
-  "name": "Rat, mouse or squirrel bite",
+  "name": "Rodent bite (rat, mouse or squirrel)",
   "page": "animal-bite-wounds",
   "ask": [
    "Sure that it was a rat? Not seen, at night, in the south: treat as a snake bite until 24 hours have passed.",
-   "Fever, rash or sore joints 3 days to 3 weeks later? Rat-bite fever.",
+   "Fever, rash or arthralgia 3 days to 3 weeks later? Rat-bite fever.",
    "Fever and rats round the house: leptospirosis and scrub typhus as well.",
    "Last tetanus vaccine?"
   ],
@@ -32,7 +32,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "250 IU IM once, in another limb than the Td", "calc": null},
-    "note": "Under 3 tetanus doses ever, or not known; with HIV or very weak immunity, always. 500 IU (the whole vial) when the wound is over 24 hours old or full of dirt. Stocked from the district hospital up.",
+    "note": "Under 3 tetanus doses ever, or not known; with HIV or very immunosuppression, always. 500 IU (the whole vial) when the wound is over 24 hours old or full of dirt. Stocked from the district hospital up.",
     "link": "#/drug/tetanus_ig",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -90,12 +90,12 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "No rabies vaccine. Wash, check tetanus, and say when to come back.",
   "sources": ["rabies-bt2024", "cdc-ratbite", "guide", "neml2025"],
-  "short": "Rat bite: no rabies vaccine",
+  "short": "Rodent bite",
   "weights": {"animal-bite": 0.1},
   "signs": [],
   "look": [
    {"sys": "skin", "text": "Tooth marks; a rash on hands and feet"},
-   {"sys": "msk", "text": "Sore joints"}
+   {"sys": "msk", "text": "Arthralgia"}
   ],
   "first": [
    {

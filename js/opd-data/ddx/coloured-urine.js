@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "coloured-urine": {
-  "name": "Coloured urine, or muscle breakdown",
+  "name": "Pigmenturia (food or drugs) or rhabdomyolysis",
   "page": "haematuria-adult",
   "ask": [
    "Beetroot, rifampicin (orange-red), nitrofurantoin or metronidazole (brown), or vitamins (yellow)?",
    "Too little water, heat or hard work? Then it is only concentrated.",
-   "Dark after a crush, a fit, heat, a very long climb or a snake bite, with sore muscles? The kidneys are at risk.",
+   "Dark after a crush, a seizure, heat, a very long climb or a snake bite, with myalgia? The kidneys are at risk.",
    "Pale or yellow after a medicine or broad beans (G6PD deficiency)?",
    "Is it the period, and not the urine?"
   ],
@@ -16,10 +16,10 @@ OPD_DATA.add("ddx", {
     "supports": "Dipstick positive for blood, but no red cells under the microscope: muscle or broken red cells",
     "against": "Red cells: real bleeding"
    },
-   {"test": "ck", "supports": "Over 1,000: muscle breakdown", "against": ""},
+   {"test": "ck", "supports": "Over 1,000: rhabdomyolysis", "against": ""},
    {"test": "rft", "supports": "High creatinine and potassium", "against": ""},
    {"test": "cbc", "supports": "Falling Hb: red cells breaking", "against": ""},
-   {"test": "lft", "supports": "Yellow eyes", "against": ""}
+   {"test": "lft", "supports": "Jaundice", "against": ""}
   ],
   "treatment": [
    {
@@ -27,7 +27,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Sodium chloride 0.9% solution for injection (500mL) plastic bottle",
     "classes": [],
     "role": "severe",
-    "dose": {"text": "Muscle breakdown: 1 to 2 L IV fast, then 200 to 300 mL an hour", "calc": null},
+    "dose": {"text": "Rhabdomyolysis: 1 to 2 L IV fast, then 200 to 300 mL an hour", "calc": null},
     "note": "Aim for about 200 mL of urine an hour, watch for overload, check the potassium and an ECG, and refer (this guide's rhabdomyolysis chapter).",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -37,7 +37,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Colour from food or a medicine is harmless: explain, and test again after it is stopped. Drink enough to keep the urine pale. Do not stop TB treatment for it.",
   "sources": ["guide", "murtagh-ch64"],
-  "short": "Coloured urine or muscle breakdown",
+  "short": "Pigmenturia or rhabdomyolysis",
   "weights": {"urine-symptoms": 0.7, "fever": 0.1},
   "signs": ["rifampicin", "beetroot", "crush injury", "crushed", "g6pd"],
   "look": [
@@ -48,7 +48,7 @@ OPD_DATA.add("ddx", {
    {"test": "urine-re", "when": null},
    {
     "test": "ck",
-    "when": "sore muscles",
+    "when": "myalgia",
     "needs": [
      "muscle pain",
      "sore muscles",
@@ -65,7 +65,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Dark or red urine after a crush, a fit, heat or a snake bite: IV fluids now (see Treatment), potassium, ECG, RFT, clotting; refer",
+   "text": "Dark or red urine after a crush, a seizure, heat or a snake bite: IV fluids now (see Treatment), potassium, ECG, RFT, clotting; refer",
    "words": ["rhabdomyolysis"],
    "all": [
     [

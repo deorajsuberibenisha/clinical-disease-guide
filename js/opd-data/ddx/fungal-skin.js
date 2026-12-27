@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "fungal-skin": {
-  "name": "Fungal infection (ringworm, groin, feet, nails)",
+  "name": "Superficial fungal infection (tinea, cutaneous candidiasis)",
   "page": "fungal-skin",
   "ask": [
    "A ring with a raised scaly edge, clearing in the middle?",
@@ -118,7 +118,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Stop any mixed cream. Keep it dry, own towel and clothes, hot wash. Treat others with patches at the same time. No better after 4 weeks of proper use: scrape and refer to dermatology.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch112"],
-  "short": "Fungal infection",
+  "short": "Tinea or cutaneous candidiasis",
   "weights": {"rash-itch": 2.7, "vaginal-discharge": 0.2},
   "signs": [
    "ringworm",

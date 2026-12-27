@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "eczema": {
-  "name": "Eczema (atopic, hands, legs)",
+  "name": "Eczema (atopic, hand, varicose)",
   "page": "eczema",
   "ask": [
    "Dry itchy patches in the elbow and knee folds, on and off for years?",
@@ -104,7 +104,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["stg2024", "guide"]
@@ -115,7 +115,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "30 mg (one and a half 20 mg tablets) once each morning for 5 to 7 days, then stop", "calc": null},
-    "note": "Only for a severe flare that keeps them from sleep or work. STG 2024 gives the same 30 mg as 10 mg three times a day. Not with an infection, chickenpox, possible TB or psoriasis. Check the sugar.",
+    "note": "Only for a severe flare that keeps them from sleep or work. STG 2024 gives the same 30 mg as 10 mg three times a day. Not with an infection, varicella, possible TB or psoriasis. Check the sugar.",
     "link": "#/drug/prednisolone",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Prednisolone: NEMF pregnancy category C; give the lowest dose that works."},

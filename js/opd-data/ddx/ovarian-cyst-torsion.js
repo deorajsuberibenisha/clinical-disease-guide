@@ -45,7 +45,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -70,7 +70,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,

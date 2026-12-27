@@ -1,15 +1,15 @@
 OPD_DATA.add("ddx", {
  "krait-bite": {
-  "name": "Krait bite",
+  "name": "Krait envenomation (neurotoxic)",
   "page": "snakebite-adult",
   "ask": [
-   "Woke in the night or morning with belly pain or vomiting? Slept on the floor, in the southern foothills?",
-   "Drooping eyelids, double vision, trouble swallowing or a weak neck?",
+   "Woke in the night or morning with abdominal pain or vomiting? Slept on the floor, in the southern foothills?",
+   "Ptosis, diplopia, dysphagia or a weak neck?",
    "A bite mark may not show, and the bite is often painless."
   ],
   "exam": ["general", "cns", "chest", "skin"],
   "tests": [
-   {"test": "rft", "supports": "Muscle breakdown and kidney injury", "against": ""},
+   {"test": "rft", "supports": "Rhabdomyolysis and kidney injury", "against": ""},
    {
     "test": "clotting-20",
     "supports": "Liquid at 20 minutes: a viper",
@@ -76,7 +76,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "0.01 mg/kg, 0.5 mg (1 mL) at most, IV or IM, every 30 minutes", "calc": null},
-    "note": "Helps cobra bites most. Stop when there is no gain after 3 doses (then it is probably a krait), or for twitching or a slow pulse. It never delays the antivenom, the airway or the transfer. Stocked at regional hospitals, and at district hospitals with a theatre.",
+    "note": "Helps cobra bites most. Stop when there is no gain after 3 doses (then it is probably a krait), or for twitching or bradycardia. It never delays the antivenom, the airway or the transfer. Stocked at regional hospitals, and at district hospitals with a theatre.",
     "link": "#/drug/neostigmine",
     "avoidIn": {
      "pregnancy": {
@@ -95,7 +95,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "By mask; bag and mask when the breathing weakens", "calc": null},
-    "note": "Weak breathing kills in krait bite: breathe for the patient, for days if needed. They recover.",
+    "note": "Respiratory muscle weakness kills in krait bite: breathe for the patient, for days if needed. They recover.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -104,7 +104,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Without antivenom here: support the breathing and transfer now to a hospital that has it.",
   "sources": ["snakebite-bt2024", "stg2024", "who-snake2016", "guide"],
-  "short": "Krait bite",
+  "short": "Krait envenomation",
   "weights": {"abdominal-pain": 0.5, "diarrhoea-vomiting": 0.6, "breathlessness": 0.2, "dizziness": 0.1, "snake-bite": 2.2},
   "signs": [
    "ptosis",
@@ -133,13 +133,13 @@ OPD_DATA.add("ddx", {
    "black krait"
   ],
   "look": [
-   {"sys": "cns", "text": "Drooping eyelids, weak neck"},
+   {"sys": "cns", "text": "Ptosis, weak neck"},
    {"sys": "skin", "text": "Bite mark (often none)"}
   ],
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Heavy eyelids, trouble swallowing, a weak neck or weak breathing after a bite: nerve venom. Support the breathing, nothing by mouth, antivenom centre now",
+   "text": "Ptosis, dysphagia, a weak neck or respiratory muscle weakness after a bite: nerve venom. Support the breathing, nil by mouth, antivenom centre now",
    "words": [
     "ptosis",
     "drooping of both eyelid",
@@ -457,7 +457,7 @@ OPD_DATA.add("ddx", {
    ],
    "more": [
     {
-     "text": "A night on the floor or in bed, then belly pain, vomiting or heavy eyelids: a krait bite, even with no mark. Watch the breathing, antivenom centre now",
+     "text": "A night on the floor or in bed, then abdominal pain, vomiting or ptosis: a krait bite, even with no mark. Watch the breathing, antivenom centre now",
      "only": {
       "complaints": ["snake-bite"]
      },

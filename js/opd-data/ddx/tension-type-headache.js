@@ -27,7 +27,7 @@ OPD_DATA.add("ddx", {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
      "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
     },
-    "note": "With reassurance, relaxation and regular meals and sleep (STG 2024). Keep painkillers to fewer than 10 to 15 days a month, or they cause medication-overuse headache.",
+    "note": "With reassurance, relaxation and regular meals and sleep (STG 2024). Keep analgesics to fewer than 10 to 15 days a month, or they cause medication-overuse headache.",
     "link": "#/drug/paracetamol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -39,7 +39,7 @@ OPD_DATA.add("ddx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {"text": "400 mg (1 tablet) three times daily after food, when needed", "calc": null},
-    "note": "Not with a stomach ulcer or bleeding, heart failure, or asthma made worse by NSAIDs (this guide's ibuprofen card); avoid with heart disease, a past stroke, uncontrolled BP or poor leg circulation (NEMF).",
+    "note": "Not with a peptic ulcer or bleeding, heart failure, or asthma made worse by NSAIDs (this guide's ibuprofen card); avoid with heart disease, a past stroke, uncontrolled BP or poor leg circulation (NEMF).",
     "link": "#/drug/ibuprofen",
     "avoidIn": {
      "pregnancy": {
@@ -53,7 +53,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -72,7 +72,7 @@ OPD_DATA.add("ddx", {
      "text": "600 to 900 mg (2 to 3 effervescent tablets of 300 mg) dissolved in water, when needed; maximum 4 g a day",
      "calc": null
     },
-    "note": "Stocked from DH. Not under 16, with a stomach ulcer, or with asthma made worse by aspirin (NEMF).",
+    "note": "Stocked from DH. Not under 16, with a peptic ulcer, or with asthma made worse by aspirin (NEMF).",
     "link": "#/drug/aspirin",
     "avoidIn": {
      "pregnancy": {
@@ -97,7 +97,7 @@ OPD_DATA.add("ddx", {
      "text": "For chronic tension-type headache (15 or more days a month): 12.5 mg (half a tablet) at night, increased slowly to 25 to 75 mg",
      "calc": null
     },
-    "note": "Stocked from DH. Not after a recent heart attack, or with an irregular heart rhythm, heart block, mania or severe liver disease; best avoided in older people (falls, confusion). Drowsiness and a dry mouth are common; it is dangerous in overdose, so ask about mood and give small supplies (this guide's amitriptyline card and headache chapter).",
+    "note": "Stocked from DH. Not after a recent MI, or with an irregular heart rhythm, heart block, mania or severe liver disease; best avoided in older people (falls, confusion). Drowsiness and a dry mouth are common; it is dangerous in overdose, so ask about mood and give small supplies (this guide's amitriptyline card and headache chapter).",
     "link": "#/drug/amitriptyline",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],

@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "cobra-bite": {
-  "name": "Cobra or king cobra bite",
+  "name": "Cobra or king cobra envenomation",
   "page": "snakebite-adult",
   "ask": [
    "Hood seen, in a field, near water or in the house?",
-   "Heavy eyelids, double vision, trouble swallowing, a weak neck?",
+   "Ptosis, diplopia, dysphagia, a weak neck?",
    "How far has the swelling gone, and is the skin turning dark?",
    "Was venom spat in the eyes?"
   ],
@@ -15,7 +15,7 @@ OPD_DATA.add("ddx", {
     "supports": "Liquid at 20 minutes: antivenom",
     "against": "Clotted: repeat every 6 hours for 24 hours"
    },
-   {"test": "ecg", "supports": "Uneven pulse", "against": ""},
+   {"test": "ecg", "supports": "Irregular pulse", "against": ""},
    {"test": "rft", "supports": "Kidneys and potassium", "against": ""}
   ],
   "treatment": [
@@ -78,7 +78,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "0.01 mg/kg, 0.5 mg (1 mL) at most, IV or IM, every 30 minutes", "calc": null},
-    "note": "Helps cobra bites most. Stop when there is no gain after 3 doses (then it is probably a krait), or for twitching or a slow pulse. It never delays the antivenom, the airway or the transfer. Stocked at regional hospitals, and at district hospitals with a theatre.",
+    "note": "Helps cobra bites most. Stop when there is no gain after 3 doses (then it is probably a krait), or for twitching or bradycardia. It never delays the antivenom, the airway or the transfer. Stocked at regional hospitals, and at district hospitals with a theatre.",
     "link": "#/drug/neostigmine",
     "avoidIn": {
      "pregnancy": {
@@ -112,7 +112,7 @@ OPD_DATA.add("ddx", {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
      "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
     },
-    "note": "Not by mouth when swallowing is weak.",
+    "note": "Not orally when swallowing is weak.",
     "link": "#/drug/paracetamol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -143,9 +143,9 @@ OPD_DATA.add("ddx", {
     "sources": ["snakebite-bt2024", "who-snake2016"]
    }
   ],
-  "noFirstLineVerdict": "Without antivenom here: support the breathing with a bag and mask, nothing by mouth, and transfer now to a hospital that has it.",
+  "noFirstLineVerdict": "Without antivenom here: support the breathing with a bag and mask, nil by mouth, and transfer now to a hospital that has it.",
   "sources": ["snakebite-bt2024", "stg2024", "who-snake2016"],
-  "short": "Cobra or king cobra bite",
+  "short": "Cobra envenomation",
   "weights": {"snake-bite": 2.1},
   "signs": ["cobra", "king cobra", "monocled cobra", "spectacled cobra"],
   "look": [
@@ -156,7 +156,7 @@ OPD_DATA.add("ddx", {
    {"test": "clotting-20", "when": null},
    {
     "test": "ecg",
-    "when": "uneven pulse or a faint",
+    "when": "irregular pulse or syncope",
     "needs": [
      "bp 40",
      "bp 41",

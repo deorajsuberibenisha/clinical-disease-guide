@@ -5,8 +5,8 @@ OPD_DATA.add("ddx", {
   "ask": [
    "Pain and swelling of one testis that came on over days, with fever or burning urine?",
    "Sudden, severe, with vomiting, or a teenager? Treat as torsion: surgeon now.",
-   "Under 35 or a new partner (STI); older, or a catheter or prostate trouble (urine infection)?",
-   "Swelling of the face in front of the ears (mumps)?",
+   "Under 35 or a new partner (STI); older, or a catheter or prostate trouble (UTI)?",
+   "Parotid swelling (mumps)?",
    "Weeks of painless swelling? Think of a tumour or TB, and ask for an ultrasound."
   ],
   "exam": ["general", "abdomen", "hernia-scars", "penis", "testes"],
@@ -18,7 +18,7 @@ OPD_DATA.add("ddx", {
     "supports": "Ultrasound of the scrotum: abscess, tumour",
     "against": "Never delays surgery for a possible torsion"
    },
-   {"test": "hiv-rapid", "supports": "With a syphilis test, if an STI is possible", "against": ""}
+   {"test": "hiv-rapid", "supports": "With syphilis serology, if an STI is possible", "against": ""}
   ],
   "treatment": [
    {
@@ -55,7 +55,7 @@ OPD_DATA.add("ddx", {
     "classes": ["fluoroquinolone"],
     "role": "first-line",
     "dose": {"text": "500 mg twice daily for 14 days", "calc": null},
-    "note": "Older men, or with a urine infection, and no STI risk: treated like prostatitis. Culture first.",
+    "note": "Older men, or with a UTI, and no STI risk: treated like prostatitis. Culture first.",
     "link": "#/drug/ciprofloxacin",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Ciprofloxacin: fluoroquinolones are avoided in pregnancy (NEMF category C)."},
@@ -91,7 +91,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,

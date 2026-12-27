@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "heel-pain": {
-  "name": "Heel pain (plantar fasciitis)",
+  "name": "Plantar fasciitis",
   "page": null,
   "ask": [
    "Worst on the first steps in the morning or after sitting, then easier, then back by evening?",
@@ -53,7 +53,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,

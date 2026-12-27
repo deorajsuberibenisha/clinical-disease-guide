@@ -811,7 +811,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Painkillers or steroids",
+      "text": "Analgesics or steroids",
       "keywords": [
        "nsaid",
        "nsaids",
@@ -830,7 +830,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["on and off", "off and on", "comes and goes", "intermittent", "recurrent", "for years"]
      },
      {
-      "text": "Black stool or vomiting blood",
+      "text": "Melaena or haematemesis",
       "keywords": [
        "black stool",
        "black stools",
@@ -923,7 +923,7 @@ OPD_DATA.add("presentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Yellow eyes",
+      "text": "Jaundice",
       "keywords": ["jaundice", "jaundiced", "icterus", "icteric", "yellow eyes", "yellowish eyes", "yellow skin"]
      },
      {
@@ -1041,7 +1041,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["step ladder", "stepladder", "prolonged fever", "fever for", "fever"]
      },
      {
-      "text": "Constipation, or pain in the belly",
+      "text": "Constipation, or pain in the abdomen",
       "keywords": ["constipation", "abdominal pain", "belly pain", "stomach pain"]
      },
      {
@@ -1118,7 +1118,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["worm", "worms", "passed worm", "worms in stool"]
      },
      {
-      "text": "On and off, around the navel",
+      "text": "On and off, periumbilical",
       "keywords": ["on and off", "off and on", "comes and goes", "intermittent", "recurrent"]
      },
      {
@@ -1264,7 +1264,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["weight loss", "lost weight", "losing weight"]
      },
      {
-      "text": "Thrush, shingles or TB",
+      "text": "Candidiasis, herpes zoster or TB",
       "keywords": ["oral thrush", "thrush", "shingles", "zoster", "tb", "tuberculosis"]
      },
      {
@@ -1404,7 +1404,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "A mass, or bowel cancer in the family",
+      "text": "A mass, or colorectal cancer in the family",
       "keywords": ["abdominal mass", "rectal mass", "mass felt", "family history of cancer", "polyp", "polyps"]
      }
     ],
@@ -1462,7 +1462,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Began at the navel, then moved to the right lower side",
+      "text": "Began at the umbilicus, then moved to the right lower side",
       "keywords": [
        "moved to the right",
        "moved to right",
@@ -1512,7 +1512,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["lying still", "lies still", "worse on movement", "worse with movement", "worse on coughing"]
      },
      {
-      "text": "Ulcer, painkillers or steroids",
+      "text": "Ulcer, analgesics or steroids",
       "keywords": ["peptic ulcer", "ulcer", "nsaid", "nsaids", "diclofenac", "steroid", "steroids"]
      },
      {
@@ -1544,7 +1544,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Swollen belly",
+      "text": "Abdominal distension",
       "keywords": ["distension", "distention", "distended", "bloated abdomen", "swollen belly", "swollen abdomen"]
      },
      {
@@ -1578,7 +1578,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Diabetes, or thirst with much urine",
+      "text": "Diabetes, or thirst with polyuria",
       "keywords": ["diabetes", "diabetic", "dm", "t1dm", "t2dm", "polyuria", "polydipsia", "very thirsty", "thirsty"]
      },
      {
@@ -1586,7 +1586,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["vomiting", "vomited", "vomits", "vomit"]
      },
      {
-      "text": "Deep, fast breathing",
+      "text": "Deep (Kussmaul) breathing",
       "keywords": ["deep breathing", "fast breathing", "kussmaul", "acidotic breathing", "fruity breath"]
      },
      {
@@ -1719,7 +1719,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["fever", "febrile", "rigors", "chills", "shivering", "high temperature"]
      },
      {
-      "text": "Yellow eyes or dark urine",
+      "text": "Jaundice or dark urine",
       "keywords": [
        "jaundice",
        "jaundiced",
@@ -1805,7 +1805,7 @@ OPD_DATA.add("presentations", {
       "pregnant": true
      },
      {
-      "text": "Pain low in the belly",
+      "text": "Pain low in the abdomen",
       "keywords": ["lower abdominal pain", "lower abdomen", "abdominal pain", "pelvic pain", "one sided pain"]
      },
      {
@@ -1813,7 +1813,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["bleeding", "spotting", "pv bleed", "pv bleeding", "vaginal bleeding"]
      },
      {
-      "text": "Fainting, or pain at the shoulder tip",
+      "text": "Syncope, or pain at the shoulder tip",
       "keywords": ["fainted", "fainting", "faint", "collapse", "collapsed", "syncope", "passed out", "shoulder tip"]
      }
     ]
@@ -1839,7 +1839,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["exertion", "exertional", "on walking uphill", "climbing"]
      },
      {
-      "text": "Diabetes, high BP or smoking",
+      "text": "Diabetes, hypertension or smoking",
       "keywords": ["diabetes", "diabetic", "hypertension", "hypertensive", "htn", "smoker", "smoking", "ihd"]
      }
     ],
@@ -1864,7 +1864,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["neck stiffness", "stiff neck", "photophobia"]
      },
      {
-      "text": "Confusion, drowsiness or fits",
+      "text": "Confusion, drowsiness or seizures",
       "keywords": ["confusion", "confused", "drowsy", "drowsiness", "seizure", "fits", "convulsion", "altered"]
      },
      {
@@ -1898,7 +1898,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["coughing", "straining", "sneezing", "bending"]
      },
      {
-      "text": "Fits, weakness or personality change",
+      "text": "Seizures, weakness or personality change",
       "keywords": ["seizure", "fits", "weakness", "personality", "behaviour change", "unsteady"]
      },
      {
@@ -1959,7 +1959,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Little urine, or swelling",
+      "text": "Oliguria, or swelling",
       "keywords": [
        "little urine",
        "less urine",
@@ -1975,7 +1975,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Diabetes, high BP or known kidney disease",
+      "text": "Diabetes, hypertension or known renal disease",
       "keywords": ["diabetes", "diabetic", "hypertension", "htn", "ckd", "kidney disease", "dialysis", "high creatinine"]
      },
      {
@@ -1983,7 +1983,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["itching", "hiccup", "hiccups", "pruritus"]
      },
      {
-      "text": "Painkillers or herbal medicine",
+      "text": "Analgesics or herbal medicine",
       "keywords": ["nsaid", "nsaids", "diclofenac", "ibuprofen", "painkillers", "herbal", "traditional medicine"]
      }
     ],
@@ -2008,7 +2008,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Ulcer, or painkillers",
+      "text": "Ulcer, or analgesics",
       "keywords": ["ulcer", "peptic ulcer", "nsaid", "nsaids", "diclofenac"]
      },
      {
@@ -2039,11 +2039,11 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Trouble swallowing, or vomiting old food",
+      "text": "Dysphagia, or vomiting old food",
       "keywords": ["dysphagia", "difficulty swallowing", "trouble swallowing", "vomiting old food", "persistent vomiting"]
      },
      {
-      "text": "Anaemia or black stool",
+      "text": "Anaemia or melaena",
       "keywords": ["anaemia", "anemia", "pallor", "pale", "black stool", "melaena", "melena"]
      },
      {
@@ -2092,7 +2092,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Irregular pulse, or a recent heart attack",
+      "text": "Irregular pulse, or a recent MI",
       "keywords": ["atrial fibrillation", "irregular pulse", "af", "irregularly irregular", "recent heart attack", "recent mi"]
      },
      {
@@ -2110,7 +2110,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Drooping eyelids, double vision, or trouble swallowing",
+      "text": "Ptosis, diplopia, or dysphagia",
       "keywords": [
        "drooping eyelids",
        "drooping eyelid",
@@ -3004,7 +3004,7 @@ OPD_DATA.add("presentations", {
   "extraExam": ["general", "hydration", "abdomen", "hernia-scars", "rectal"],
   "approach": [
    {
-    "title": "First: how dry, and is it really the bowel?",
+    "title": "First: how dehydrated, and is it really the bowel?",
     "points": [
      "Judge dehydration before anything else: eyes, mouth, skin pinch, pulse, BP lying and standing, urine, and how alert they are.",
      "Loose stools and vomiting together, with others ill, are usually gastroenteritis. Vomiting alone is not: look for another cause first.",
@@ -3027,9 +3027,9 @@ OPD_DATA.add("presentations", {
     "title": "Serious, not to be missed",
     "points": [
      "Infection: cholera, enteric fever, amoebic colitis, malaria, C. difficile after an antibiotic, HIV, meningitis",
-     "Surgical: appendicitis (a pelvic appendix gives loose stools), obstruction, peritonitis, pancreatitis, a blocked bowel artery",
-     "Heart attack with vomiting and sweating, above all in older people and diabetics",
-     "Raised pressure in the head; diabetic ketoacidosis; adrenal crisis; kidney failure",
+     "Surgical: appendicitis (a pelvic appendix gives loose stools), obstruction, peritonitis, pancreatitis, mesenteric artery occlusion",
+     "MI with vomiting and sweating, above all in older people and diabetics",
+     "Raised intracranial pressure; diabetic ketoacidosis; adrenal crisis; renal failure",
      "Poisoning: mushrooms, pesticide, aconite. Krait bite.",
      "Cancer of the bowel, stomach, pancreas or ovary; inflammatory bowel disease; abdominal TB"
     ],
@@ -3041,9 +3041,9 @@ OPD_DATA.add("presentations", {
      "Early pregnancy, not thought of",
      "Hard stool blocking the rectum with watery stool leaking past it, in the elderly: do a rectal examination",
      "Giardia, lactose intolerance and coeliac disease called irritable bowel",
-     "Blood put down to piles without looking for cancer",
+     "Blood put down to haemorrhoids without looking for cancer",
      "Steroids given to amoebic colitis",
-     "Kidney failure, liver failure, high calcium, glaucoma and inner ear disease as causes of vomiting",
+     "Renal failure, liver failure, high calcium, glaucoma and inner ear disease as causes of vomiting",
      "A patient who quietly takes laxatives, or makes themselves vomit"
     ],
     "sources": ["murtagh-ch34", "murtagh-ch49", "guide"]
@@ -3052,7 +3052,7 @@ OPD_DATA.add("presentations", {
     "title": "Masquerades to check",
     "points": [
      "Medicines: antibiotics, metformin, NSAIDs, opioids, digoxin, iron, colchicine; alcohol; herbal medicines",
-     "Diabetes (ketoacidosis, or a slow stomach after many years)",
+     "Diabetes (ketoacidosis, or gastroparesis after many years)",
      "Thyroid disease and Addison disease",
      "Urinary infection, mostly in older people",
      "Depression, anxiety and eating disorders"
@@ -3066,7 +3066,7 @@ OPD_DATA.add("presentations", {
      "Blood, mucus, black, greasy? Large and watery (small bowel), or small and often with straining (large bowel)?",
      "Does it wake you at night? Night diarrhoea is not irritable bowel.",
      "Vomit: food, green, blood, coffee grounds, foul? How long after eating? Every morning?",
-     "Fever, pain, headache, giddiness, jaundice, urine, weight; the last period",
+     "Fever, pain, headache, giddiness, jaundice, urine, weight; the LMP",
      "What did you eat and drink, and who else is ill? Stream water, mushrooms, wild honey, wild roots, travel to the south or to India",
      "Medicines in the last 3 months, alcohol, steroids stopped, pesticides at work"
     ],
@@ -3089,15 +3089,15 @@ OPD_DATA.add("presentations", {
      "Most acute cases need none.",
      "Pregnancy test, RBS and urine ketones for vomiting; an ECG from 40.",
      "Stool RE with blood, fever, or after 2 weeks; on 3 separate days when looking for Giardia or amoebae. Culture if ill, or no better after 2 days of treatment.",
-     "RFT if very dry, older, or passing little urine.",
-     "After 4 weeks: CBC, ESR or CRP, stool on 3 days, HIV, TSH, then coeliac blood test and colonoscopy."
+     "RFT if very dry, older, or oliguric.",
+     "After 4 weeks: CBC, ESR or CRP, stool on 3 days, HIV, TSH, then coeliac serology and colonoscopy."
     ],
     "sources": ["stg2024", "guide", "murtagh-ch34"]
    },
    {
     "title": "When to refer, and practice tips",
     "points": [
-     "Refer or admit: severe dehydration, cannot drink, shock, a tender or swollen belly, 6 or more bloody stools a day with fever, confusion, pregnancy with ketones, little urine, older or frail and living alone.",
+     "Refer or admit: severe dehydration, cannot drink, shock, a tender or abdominal distension, 6 or more bloody stools a day with fever, confusion, pregnancy with ketones, oliguria, older or frail and living alone.",
      "Refer for colonoscopy: blood or a new bowel habit from 40, iron-deficiency anaemia, a mass, or bloody stools for over 4 weeks.",
      "ORS works even while vomiting: a few sips every few minutes.",
      "Go on eating; there is no need to rest the bowel. No loperamide with blood or fever.",
@@ -3111,9 +3111,9 @@ OPD_DATA.add("presentations", {
     "points": [
      "Untreated spring and stream water: Giardia, amoebae, Shigella and enteric fever, more in the monsoon.",
      "In the south: malaria, dengue, scrub typhus and leptospirosis can begin with vomiting or loose stools. Fever with either needs a malaria RDT.",
-     "Krait bite: wakes at night with vomiting and belly pain, then drooping eyelids, often with no mark.",
-     "Forest and highland: mushrooms (vomiting 6 hours or more after eating is the dangerous kind), aconite roots (Tshendu: tingling mouth, irregular pulse), wild honey (slow pulse, low BP), altitude sickness.",
-     "Farms: pesticide gives vomiting, loose stools, sweating and small pupils. Mines and smelters: lead.",
+     "Krait bite: wakes at night with vomiting and abdominal pain, then ptosis, often with no mark.",
+     "Forest and highland: mushrooms (vomiting 6 hours or more after eating is the dangerous kind), aconite roots (Tshendu: tingling mouth, irregular pulse), wild honey (bradycardia, hypotension), altitude sickness.",
+     "Farms: pesticide gives vomiting, loose stools, sweating and miosis. Mines and smelters: lead.",
      "Alcohol and H. pylori gastritis for morning vomiting; winding roads for motion sickness.",
      "TB of the bowel and HIV before inflammatory bowel disease in any chronic diarrhoea.",
      "Suspected cholera, or several people ill together: tell the district health officer the same day (NEWARS)."
@@ -3121,7 +3121,7 @@ OPD_DATA.add("presentations", {
     "sources": ["stg2024", "guide"]
    }
   ],
-  "alsoConsider": "Also consider: a slow stomach in long-standing diabetes, cyclical vomiting, regular cannabis use (hot baths help), high calcium, Strongyloides, Cryptosporidium, chronic pancreatitis, tropical sprue, microscopic colitis, food allergy, opioid withdrawal, methanol poisoning, botulism (weak eyes and throat), an eating disorder, distress or violence at home, radiotherapy, and hormone-making tumours.",
+  "alsoConsider": "Also consider: gastroparesis in long-standing diabetes, cyclical vomiting, regular cannabis use (hot baths help), high calcium, Strongyloides, Cryptosporidium, chronic pancreatitis, tropical sprue, microscopic colitis, food allergy, opioid withdrawal, methanol poisoning, botulism (weak eyes and throat), an eating disorder, distress or violence at home, radiotherapy, and hormone-making tumours.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch34", "murtagh-ch49"],
   "updated": "2026-12-22",
   "review": "2027-12-22",
@@ -3139,7 +3139,7 @@ OPD_DATA.add("presentations", {
     "ddx": "bowel-obstruction",
     "text": "Bowel obstruction: green or foul vomit, distension, no stool or flatus; check the groins"
    },
-   {"id": "dka", "ddx": "dka", "text": "DKA: diabetes, vomiting, deep breathing"},
+   {"id": "dka", "ddx": "dka", "text": "DKA: diabetes, vomiting, deep (Kussmaul) breathing"},
    {
     "id": "poisoning",
     "ddx": "poisoning",
@@ -3150,30 +3150,25 @@ OPD_DATA.add("presentations", {
     "ddx": "ectopic-pregnancy",
     "female": true,
     "lit": ["pregnant", "pregnancy", "postpartum", "post partum", "postnatal", "delivered", "gestation"],
-    "text": "Ectopic pregnancy: late period, pain, bleeding, fainting"
+    "text": "Ectopic pregnancy: late period, pain, bleeding, syncope"
    },
-   {
-    "id": "heart-attack",
-    "ddx": "heart-attack",
-    "minAgeY": 40,
-    "text": "Heart attack: sweating, breathless, over 40"
-   },
+   {"id": "heart-attack", "ddx": "heart-attack", "minAgeY": 40, "text": "MI: sweating, breathless, over 40"},
    {
     "id": "meningitis",
     "ddx": "meningitis-encephalitis",
-    "text": "Meningitis or raised pressure in the head: headache, stiff neck, drowsy"
+    "text": "Meningitis or raised intracranial pressure: headache, stiff neck, drowsy"
    },
-   {"id": "gi-bleed", "ddx": "gastritis-ulcer", "text": "Bleeding ulcer: black stool, vomiting blood"},
+   {"id": "gi-bleed", "ddx": "gastritis-ulcer", "text": "Bleeding ulcer: melaena, haematemesis"},
    {
     "id": "colitis",
     "ddx": "inflammatory-bowel-disease",
-    "text": "Acute severe colitis: 6 or more bloody stools a day, fever, fast pulse"
+    "text": "Acute severe colitis: 6 or more bloody stools a day, fever, tachycardia"
    },
    {
     "id": "bowel-cancer",
     "ddx": "bowel-cancer",
     "minAgeY": 40,
-    "text": "Bowel cancer: over 40, blood, a new bowel habit, anaemia"
+    "text": "Colorectal cancer: over 40, blood, a new bowel habit, anaemia"
    },
    {
     "id": "abdominal-tb",
@@ -3185,16 +3180,16 @@ OPD_DATA.add("presentations", {
    {
     "id": "hus",
     "ddx": "dysentery",
-    "text": "Haemolytic uraemic syndrome: pale, little urine, days after bloody stools"
+    "text": "Haemolytic uraemic syndrome: pale, oliguria, days after bloody stools"
    },
-   {"id": "adrenal", "ddx": "adrenal-crisis", "text": "Adrenal crisis: steroids stopped, low BP, low RBS"},
-   {"id": "krait", "ddx": "krait-bite", "text": "Krait bite: woke with vomiting or belly pain, drooping eyelids"},
+   {"id": "adrenal", "ddx": "adrenal-crisis", "text": "Adrenal crisis: steroids stopped, hypotension, low RBS"},
+   {"id": "krait", "ddx": "krait-bite", "text": "Krait bite: woke with vomiting or abdominal pain, ptosis"},
    {
     "id": "stomach-cancer",
     "ddx": "stomach-cancer",
     "minAgeY": 40,
     "minDays": 14,
-    "text": "Stomach cancer: over 40, weight loss, vomiting old food, anaemia"
+    "text": "Gastric cancer: over 40, weight loss, vomiting old food, anaemia"
    }
   ],
   "course": [
@@ -3202,7 +3197,7 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 13,
     "sites": ["loose", "both", "loose-blood"],
-    "text": "usually an infection or food, and settles in a few days; look for dehydration, blood and a surgical belly"
+    "text": "usually an infection or food, and settles in a few days; look for dehydration, blood and a surgical abdomen"
    },
    {
     "from": 14,
@@ -3213,42 +3208,42 @@ OPD_DATA.add("presentations", {
    {
     "from": 28,
     "sites": ["loose", "both", "loose-blood"],
-    "text": "chronic: Giardia, IBS, a medicine or milk, after excluding TB, HIV, inflammatory bowel disease and, from 40, bowel cancer"
+    "text": "chronic: Giardia, IBS, a medicine or milk, after excluding TB, HIV, inflammatory bowel disease and, from 40, colorectal cancer"
    },
    {
     "from": 0,
     "to": 6,
     "sites": ["vomit"],
-    "text": "without loose stools, do not settle on gastroenteritis: think of the belly, pregnancy, alcohol, medicines, diabetes, the heart and the head"
+    "text": "without loose stools, do not settle on gastroenteritis: think of the abdomen, pregnancy, alcohol, medicines, diabetes, the heart and the head"
    },
    {
     "from": 7,
     "to": 27,
     "sites": ["vomit"],
     "who": "fertile",
-    "text": "pregnancy first; then an ulcer, alcohol, medicines, hepatitis, the kidneys, raised pressure in the head"
+    "text": "pregnancy first; then an ulcer, alcohol, medicines, hepatitis, the kidneys, raised intracranial pressure"
    },
    {
     "from": 7,
     "to": 27,
     "sites": ["vomit"],
-    "text": "think of an ulcer, alcohol, medicines, hepatitis, the kidneys, raised pressure in the head"
+    "text": "think of an ulcer, alcohol, medicines, hepatitis, the kidneys, raised intracranial pressure"
    },
    {
     "from": 28,
     "sites": ["vomit"],
-    "text": "think of a blocked stomach outlet, stomach cancer, kidney failure, raised pressure in the head, medicines, alcohol (and pregnancy)"
+    "text": "think of gastric outlet obstruction, gastric cancer, renal failure, raised intracranial pressure, medicines, alcohol (and pregnancy)"
    },
    {
     "from": 0,
     "to": 13,
     "sites": ["blood"],
-    "text": "often piles or a fissure, but look, and feel inside the rectum"
+    "text": "often haemorrhoids or a fissure, but look, and feel inside the rectum"
    },
    {
     "from": 14,
     "sites": ["blood"],
-    "text": "piles are common, but exclude bowel cancer, inflammatory bowel disease and amoebae"
+    "text": "haemorrhoids are common, but exclude colorectal cancer, inflammatory bowel disease and amoebae"
    },
    {
     "from": 0,

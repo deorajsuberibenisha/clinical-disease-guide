@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "viral-arthritis": {
-  "name": "Chikungunya or another virus",
+  "name": "Viral arthritis (chikungunya and others)",
   "page": "chikungunya",
   "ask": [
    "Sudden fever, then both hands, wrists and ankles so sore that they cannot make a fist?",
    "Southern districts, India, the rains, others at home with it?",
    "Rash? Children at home with red cheeks (parvovirus)?",
-   "Yellow eyes, dark urine, or a new partner? Hepatitis B can begin in the joints.",
-   "Bleeding, belly pain, vomiting? Treat as dengue."
+   "Jaundice, dark urine, or a new partner? Hepatitis B can begin in the joints.",
+   "Bleeding, abdominal pain, vomiting? Treat as dengue."
   ],
   "exam": ["general", "skin", "joint", "tourniquet", "eyes", "nodes", "msk"],
   "tests": [
@@ -19,8 +19,8 @@ OPD_DATA.add("ddx", {
     "against": "Falling platelets and a rising haematocrit: dengue"
    },
    {"test": "chikungunya-test", "supports": "Confirms it", "against": ""},
-   {"test": "hbsag", "supports": "Yellow eyes, or joints sore for over a week", "against": ""},
-   {"test": "hiv-rapid", "supports": "A new partner, a rash, swollen glands", "against": ""}
+   {"test": "hbsag", "supports": "Jaundice, or arthralgia for over a week", "against": ""},
+   {"test": "hiv-rapid", "supports": "A new partner, a rash, lymphadenopathy", "against": ""}
   ],
   "treatment": [
    {
@@ -32,7 +32,7 @@ OPD_DATA.add("ddx", {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
      "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
     },
-    "note": "With rest and fluids. The only painkiller until dengue is excluded.",
+    "note": "With rest and fluids. The only analgesic until dengue is excluded.",
     "link": "#/drug/paracetamol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -58,7 +58,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -71,7 +71,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Rest and fluids; most are better in 1 to 2 weeks. Joints can stay sore for months: gentle movement. Still swollen after 6 weeks: refer.",
   "sources": ["guide", "who-dengue2025", "murtagh-ch25"],
-  "short": "Chikungunya or another virus",
+  "short": "Viral arthritis (chikungunya)",
   "weights": {"joint-pain": 1.6, "fever": 1.6, "rash-itch": 0.3},
   "signs": ["chikungunya"],
   "look": [
@@ -81,7 +81,7 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "dengue-rapid", "when": "with a fever"},
    {"test": "cbc", "when": null},
-   {"test": "hbsag", "when": "yellow eyes, or over a week"}
+   {"test": "hbsag", "when": "jaundice, or over a week"}
   ],
   "avoid": null,
   "finds": [

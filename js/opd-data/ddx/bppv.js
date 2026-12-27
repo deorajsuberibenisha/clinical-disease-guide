@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "bppv": {
-  "name": "Positional vertigo (BPPV)",
+  "name": "Benign paroxysmal positional vertigo (BPPV)",
   "page": "vertigo-adult",
   "ask": [
    "Spins for seconds, under a minute, on rolling over in bed, looking up or bending down?",
    "Fine between the attacks, hearing unchanged?",
    "A head injury, days in bed or an ear infection before it?",
    "Which ear down sets it off?",
-   "Slurred speech, double vision, weakness, or cannot walk? That is not BPPV."
+   "Dysarthria, diplopia, weakness, or cannot walk? That is not BPPV."
   ],
   "exam": ["general", "balance", "ears", "standing-bp", "cns"],
   "tests": [

@@ -1,17 +1,17 @@
 OPD_DATA.add("ddx", {
  "reactive-arthritis": {
-  "name": "Reactive arthritis (after diarrhoea or an STI)",
+  "name": "Reactive arthritis (after enteritis or an STI)",
   "page": "reactive-arthritis",
   "ask": [
    "Loose stools, or burning urine, discharge or a new partner, 1 to 4 weeks ago?",
    "Knee, ankle or foot, more on one side? A whole toe or finger swollen? A sore heel?",
    "Red, sore eyes? Ulcers in the mouth or on the penis? Scaly soles?",
    "Fever and one hot joint? Infected until the fluid is clear.",
-   "Pus spots on the skin, sore tendons, sex without a condom? Gonococcus."
+   "Pustules on the skin, sore tendons, sex without a condom? Gonococcus."
   ],
   "exam": ["general", "joint", "eyes", "mouth-ears", "penis", "skin", "back"],
   "tests": [
-   {"test": "joint-fluid", "supports": "Many cells, no germs", "against": "Germs: septic arthritis"},
+   {"test": "joint-fluid", "supports": "Many cells, no organisms", "against": "Organisms: septic arthritis"},
    {"test": "urine-re", "supports": "Pus cells without bacteria: urethritis", "against": ""},
    {"test": "urethral-swab", "supports": "Gonococcus", "against": ""},
    {"test": "hiv-rapid", "supports": "With every STI", "against": ""},
@@ -40,7 +40,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -70,9 +70,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: the lowest dose of indomethacin for the shortest time in kidney impairment."
+      "text": "NEMF: the lowest dose of indomethacin for the shortest time in renal impairment."
      },
-     {"belowCrcl": 30, "action": "hide", "text": "NEMF: avoid indomethacin in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: avoid indomethacin in severe renal impairment."}
     ],
     "sources": ["guide", "neml2025"]
    },
@@ -98,7 +98,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "alternative",
     "dose": {"text": "1 g (4 vials of 250 mg) deep IM once", "calc": null},
-    "note": "With discharge or burning urine. For gonorrhoea, and doxycycline with it for chlamydia: treat both the same day. WHO 2024 and this guide give 1 g; STG 2024 gives 250 mg. Mix with lignocaine 1%, never into a vein with it. No sex until 7 days after both are treated.",
+    "note": "With discharge or burning urine. For gonorrhoea, and doxycycline with it for chlamydia: treat both the same day. WHO 2024 and this guide give 1 g; STG 2024 gives 250 mg. Mix with lignocaine 1%, never IV with it. No sex until 7 days after both are treated.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -128,7 +128,7 @@ OPD_DATA.add("ddx", {
   "signs": ["keratoderma", "circinate", "sausage toe", "sausage finger", "dactylitis"],
   "look": [
    {"sys": "eyes", "text": "Red eyes"},
-   {"sys": "msk", "text": "Sausage toe or finger, sore heel cord"},
+   {"sys": "msk", "text": "Sausage toe or finger, sore Achilles tendon"},
    {"sys": "abdomen", "text": "Discharge or sores on the penis"}
   ],
   "first": [

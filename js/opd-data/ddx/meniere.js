@@ -7,7 +7,7 @@ OPD_DATA.add("ddx", {
    "In the same ear: ringing, fullness, and hearing that falls with the attack?",
    "Between attacks: hearing slowly worse?",
    "Seconds only is BPPV; days is neuritis.",
-   "Told Ménière without a hearing test? It is called so too often."
+   "Told Ménière without audiometry? It is called so too often."
   ],
   "exam": ["general", "ears", "balance", "cns"],
   "tests": [

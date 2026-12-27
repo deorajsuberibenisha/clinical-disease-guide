@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "pit-viper-bite": {
-  "name": "Pit viper bite",
+  "name": "Pit viper envenomation",
   "page": "snakebite-adult",
   "ask": [
    "Green snake, in a bush or a fruit tree? Bitten on the hand or the foot while picking or cutting?",
    "How fast is the swelling moving?",
-   "Bleeding from the gums, the nose or old wounds; red urine; black stool?",
-   "Is a tight band on, or was it?",
+   "Bleeding from the gums, the nose or old wounds; red urine; melaena?",
+   "Is a tourniquet on, or was it?",
    "Warfarin, liver disease?",
    "Brown or olive, with a red neck? A red-necked keelback looks harmless and can bleed badly. Indian antivenom is not made for it: ring the specialist."
   ],
@@ -92,7 +92,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["snakebite-bt2024", "neml2025"]
@@ -146,9 +146,9 @@ OPD_DATA.add("ddx", {
     "sources": ["snakebite-bt2024"]
    }
   ],
-  "noFirstLineVerdict": "Without antivenom here: splint, drip, mark the swelling, and transfer now to a hospital that has it if the blood does not clot, there is bleeding, or the swelling runs.",
+  "noFirstLineVerdict": "Without antivenom here: splint, IV access, mark the swelling, and transfer now to a hospital that has it if the blood does not clot, there is bleeding, or the swelling runs.",
   "sources": ["snakebite-bt2024", "stg2024", "who-snake2016", "bijukchhe2025", "bhatt2020", "tshokey2025"],
-  "short": "Pit viper bite",
+  "short": "Pit viper envenomation",
   "weights": {"snake-bite": 2.8},
   "signs": ["pit viper", "pitviper", "pit vipers", "green viper", "green tree viper", "bamboo viper", "mountain viper"],
   "look": [
@@ -162,7 +162,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Blood that does not clot, or bleeding away from the bite: the venom is in the blood. Drip, no injection into a muscle, antivenom centre now",
+   "text": "Blood that does not clot, or bleeding away from the bite: the venom is in the blood. IV fluids, no IM injection, antivenom centre now",
    "words": [
     "blood remains liquid",
     "blood remained liquid",

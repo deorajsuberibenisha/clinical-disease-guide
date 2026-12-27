@@ -1,14 +1,14 @@
 OPD_DATA.add("ddx", {
  "heart-attack": {
-  "name": "Heart attack",
+  "name": "Acute coronary syndrome (myocardial infarction, unstable angina)",
   "page": "acs-adult",
   "ask": [
-   "Tight, heavy or crushing for over 15 minutes, with sweating, breathlessness, vomiting or a faint?",
-   "Into one or both arms, the jaw, neck, back or upper belly? Both arms makes it likelier.",
-   "Over 40, diabetes, high BP, smoking or chewed tobacco, kidney disease, or a heart attack in the family?",
+   "Tight, heavy or crushing for over 15 minutes, with sweating, breathlessness, vomiting or syncope?",
+   "Into one or both arms, the jaw, neck, back or upper abdomen? Both arms makes it likelier.",
+   "Over 40, diabetes, hypertension, smoking or chewed tobacco, renal disease, or an MI in the family?",
    "Diabetic, older or a woman? The pain may be slight, only in the stomach, or absent: breathless, weak, sick.",
    "Known angina that is new, worse, or comes at rest? The same emergency.",
-   "Before a clot-busting or blood-thinning medicine: a stroke, bleeding, head injury or surgery lately? BP the same in both arms?"
+   "Before a thrombolytic or anticoagulant: a stroke, bleeding, head injury or surgery lately? BP the same in both arms?"
   ],
   "exam": ["general", "heart", "chest", "jvp-legs"],
   "tests": [
@@ -22,7 +22,7 @@ OPD_DATA.add("ddx", {
     "supports": "Raised, or rising after 3 to 6 hours",
     "against": "One early normal result does not exclude it"
    },
-   {"test": "rft", "supports": "Before the blood thinner; potassium", "against": ""}
+   {"test": "rft", "supports": "Before the anticoagulant; potassium", "against": ""}
   ],
   "treatment": [
    {
@@ -71,7 +71,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "5 mg under the tongue; repeat after 5 to 10 minutes, up to 3 times", "calc": null},
-    "note": "For the pain. Only with a systolic BP over 90. Not within 1 to 2 days of sildenafil or tadalafil, and not with a tight aortic valve.",
+    "note": "For the pain. Only with a systolic BP over 90. Not within 1 to 2 days of sildenafil or tadalafil, and not with aortic stenosis.",
     "link": null,
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Isosorbide dinitrate: NEMF pregnancy category C."},
@@ -94,7 +94,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["stg2024", "guide"]
@@ -116,7 +116,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment avoid metoclopramide or use small doses (more abnormal movements)."
+      "text": "NEMF: in severe renal impairment avoid metoclopramide or use small doses (more abnormal movements)."
      }
     ],
     "sources": ["stg2024", "guide"]
@@ -139,10 +139,10 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "300 mg (4 tablets of 75 mg) once, then 75 mg once a day; from 76 years, 75 mg only if a clot-buster is given",
+     "text": "300 mg (4 tablets of 75 mg) once, then 75 mg once a day; from 76 years, 75 mg only if a thrombolytic is given",
      "calc": null
     },
-    "note": "Once the ECG or the troponin shows a heart attack, and the BP in both arms has been compared. Not with bleeding.",
+    "note": "Once the ECG or the troponin shows an MI, and the BP in both arms has been compared. Not with bleeding.",
     "link": "#/drug/clopidogrel",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Clopidogrel: NEMF pregnancy category D; only with the cardiologist."},
@@ -150,7 +150,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: use clopidogrel with caution in kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: use clopidogrel with caution in renal impairment."}
     ],
     "sources": ["guide", "neml2025"]
    },
@@ -163,7 +163,7 @@ OPD_DATA.add("ddx", {
      "text": "One IV push over 5 to 10 seconds by weight: under 60 kg 30 mg; 60 to 69 kg 35 mg; 70 to 79 kg 40 mg; 80 to 89 kg 45 mg; 90 kg or more 50 mg. From 75 years, half of it",
      "calc": null
     },
-    "note": "Only for ST elevation (or a new left bundle branch block with this story) within 12 hours, best within 3 (the NEMF says 6 hours), when a catheter laboratory is over 2 hours away. Ring the cardiologist, watch the rhythm, then transfer. Never with: any past brain bleed; a stroke in 3 months; bleeding; a possible torn aorta; a head injury or major surgery in 3 weeks; BP over 180/110 (NEMF).",
+    "note": "Only for ST elevation (or a new left bundle branch block with this story) within 12 hours, best within 3 (the NEMF says 6 hours), when a catheter laboratory is over 2 hours away. Ring the cardiologist, watch the rhythm, then transfer. Never with: any past intracranial haemorrhage; a stroke in 3 months; bleeding; possible aortic dissection; a head injury or major surgery in 3 weeks; BP over 180/110 (NEMF).",
     "link": "#/drug/tenecteplase",
     "avoidIn": {
      "pregnancy": {
@@ -185,7 +185,7 @@ OPD_DATA.add("ddx", {
      "text": "1 mg/kg under the skin every 12 hours",
      "calc": {"mgPerKg": 1, "per": "dose", "roundTo": 5}
     },
-    "note": "Once the heart attack is proven. With tenecteplase: under 75 years, 30 mg IV first; from 75 years, no IV dose and only 0.75 mg/kg each time. Stocked at RRH and NRH, and at district hospitals with specialists.",
+    "note": "Once the MI is proven. With tenecteplase: under 75 years, 30 mg IV first; from 75 years, no IV dose and only 0.75 mg/kg each time. Stocked at RRH and NRH, and at district hospitals with specialists.",
     "link": "#/drug/enoxaparin",
     "avoidIn": {
      "pregnancy": null,
@@ -207,7 +207,7 @@ OPD_DATA.add("ddx", {
     "classes": ["nsaid"],
     "role": "avoid",
     "dose": {"text": "No ibuprofen, diclofenac or other NSAID", "calc": null},
-    "note": "They raise the risk of another heart attack. Stop any that the patient takes.",
+    "note": "They raise the risk of another MI. Stop any that the patient takes.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -216,7 +216,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Lie them down, IV line, ECG, defibrillator near, and refer now. Ring the cardiologist while the ambulance is made ready.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch30", "murtagh-ch24"],
-  "short": "Heart attack",
+  "short": "Acute MI (ACS)",
   "weights": {
    "abdominal-pain": 0.8,
    "diarrhoea-vomiting": 0.4,
@@ -245,7 +245,7 @@ OPD_DATA.add("ddx", {
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Possible heart attack: lie them down, ECG if there is one, IV line, treat at once (see Treatment), defibrillator near, refer now",
+   "text": "Possible MI: lie them down, ECG if there is one, IV line, treat at once (see Treatment), defibrillator near, refer now",
    "words": [
     "st elevation",
     "st segment elevation",

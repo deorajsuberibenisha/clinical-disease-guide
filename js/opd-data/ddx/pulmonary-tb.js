@@ -5,7 +5,7 @@ OPD_DATA.add("ddx", {
   "ask": [
    "Cough for 2 weeks or more?",
    "Fever, night sweats, weight loss or poor appetite?",
-   "Blood in the sputum?",
+   "Haemoptysis?",
    "TB in the family or a close contact; TB treatment before?",
    "HIV, diabetes, steroids, heavy drinking or tobacco?"
   ],
@@ -94,7 +94,7 @@ OPD_DATA.add("ddx", {
   "signs": ["haemoptysis", "hemoptysis", "blood in sputum", "blood stained", "coughing blood"],
   "look": [
    {"sys": "resp", "text": "Coarse crackles or an effusion"},
-   {"sys": "nodes", "text": "Neck or armpit nodes"},
+   {"sys": "nodes", "text": "Neck or axilla nodes"},
    {"sys": "general", "text": "Weight loss, pallor"}
   ],
   "first": [],

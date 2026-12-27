@@ -5,7 +5,7 @@ OPD_DATA.add("ddx", {
   "ask": [
    "A sudden need that cannot wait, day and night, without burning?",
    "How much tea, coffee, alcohol and water, and how late in the day?",
-   "A water tablet, or a new medicine?",
+   "A diuretic, or a new medicine?",
    "Leaks on the way to the toilet?",
    "Stroke, back trouble, weak legs, or diabetes?"
   ],

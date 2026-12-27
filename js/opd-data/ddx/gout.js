@@ -1,21 +1,21 @@
 OPD_DATA.add("ddx", {
  "gout": {
-  "name": "Gout (or pseudogout)",
+  "name": "Crystal arthritis (gout or pseudogout)",
   "page": "gout-adult",
   "ask": [
    "Began in hours, often at night, red and so sore that a sheet hurts?",
    "Big toe, ankle, knee, wrist? The same before, and it settled in 1 to 2 weeks?",
-   "Ara or beer, meat, a water tablet (hydrochlorothiazide, furosemide), kidney disease?",
-   "Lumps (tophi) on the ears, elbows or fingers; kidney stones?",
+   "Ara or beer, meat, a diuretic (hydrochlorothiazide, furosemide), renal disease?",
+   "Lumps (tophi) on the ears, elbows or fingers; renal calculi?",
    "Over 65, knee or wrist, after an illness or operation? Pseudogout: treat the attack the same way, no allopurinol.",
-   "Fever, or never had gout before? Take joint fluid: it may be infected."
+   "Fever, or never had gout before? Take synovial fluid: it may be infected."
   ],
   "exam": ["general", "joint", "skin", "msk"],
   "tests": [
    {
     "test": "joint-fluid",
-    "supports": "Crystals, and no germs",
-    "against": "Germs or over 50,000 cells: infected, even with crystals"
+    "supports": "Crystals, and no organisms",
+    "against": "Organisms or over 50,000 cells: infected, even with crystals"
    },
    {
     "test": "uric-acid",
@@ -51,7 +51,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -67,7 +67,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "40 mg (2 tablets of 20 mg) each morning for 5 days; 30 mg if small or older", "calc": null},
-    "note": "When an NSAID does not suit: kidney disease, heart failure, an ulcer, a blood thinner. Only once infection is excluded. Watch the sugar in diabetes.",
+    "note": "When an NSAID does not suit: renal disease, heart failure, an ulcer, an anticoagulant. Only once infection is excluded. Watch the sugar in diabetes.",
     "link": "#/drug/prednisolone",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Prednisolone: NEMF pregnancy category C; give the lowest dose that works."},
@@ -100,9 +100,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: the lowest dose of indomethacin for the shortest time in kidney impairment."
+      "text": "NEMF: the lowest dose of indomethacin for the shortest time in renal impairment."
      },
-     {"belowCrcl": 30, "action": "hide", "text": "NEMF: avoid indomethacin in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: avoid indomethacin in severe renal impairment."}
     ],
     "sources": ["neml2025"]
    },
@@ -142,7 +142,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Allopurinol: start with 50 to 100 mg and go up by 50 mg. The NEMF keeps to 100 mg a day in kidney impairment unless that is not enough."
+      "text": "Allopurinol: start with 50 to 100 mg and go up by 50 mg. The NEMF keeps to 100 mg a day in renal impairment unless that is not enough."
      },
      {
       "belowCrcl": 30,
@@ -153,7 +153,7 @@ OPD_DATA.add("ddx", {
     "sources": ["stg2024", "guide", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Rest and ice for the attack. Less ara and beer, fewer sweet drinks and less meat, more water, less weight. Change a water tablet for another BP medicine if possible.",
+  "noFirstLineVerdict": "Rest and ice for the attack. Less ara and beer, fewer sweet drinks and less meat, more water, less weight. Change a diuretic for another BP medicine if possible.",
   "sources": ["stg2024", "guide", "neml2025", "murtagh-ch25"],
   "short": "Gout or pseudogout",
   "weights": {"joint-pain": 1.6, "fever": 0.3, "rash-itch": 0.1},

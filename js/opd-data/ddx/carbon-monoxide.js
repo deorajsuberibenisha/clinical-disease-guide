@@ -6,7 +6,7 @@ OPD_DATA.add("ddx", {
    "Others in the same house or room with headache, dizziness, vomiting or drowsiness?",
    "Worse indoors (often in the morning), better outside?",
    "A bukhari, charcoal brazier, gas or kerosene heater, or a generator in a closed room; or an engine running in a closed garage?",
-   "Fainting, confusion, chest pain, or pregnant? These make it severe."
+   "Syncope, confusion, chest pain, or pregnant? These make it severe."
   ],
   "exam": ["general", "cns", "heart"],
   "tests": [

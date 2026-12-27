@@ -1,17 +1,17 @@
 OPD_DATA.add("ddx", {
  "vertigo-motion": {
-  "name": "Vertigo (inner ear) or motion sickness",
+  "name": "Vestibular vertigo or motion sickness",
   "page": "vertigo-adult",
   "ask": [
    "Is the room spinning? Does turning in bed or looking up set it off?",
    "On winding roads, in a car or a bus?",
    "Hearing loss, ringing, or a full ear?",
-   "Double vision, slurred speech, weakness, a bad headache, or cannot stand? Think of a stroke."
+   "Diplopia, dysarthria, weakness, a bad headache, or cannot stand? Think of a stroke."
   ],
   "exam": ["general", "cns", "mouth-ears", "eyes"],
   "tests": [
    {"test": "rbs", "supports": "Low or high glucose", "against": ""},
-   {"test": "ecg", "supports": "Irregular or slow pulse, if faint rather than spinning", "against": ""}
+   {"test": "ecg", "supports": "Irregular or bradycardia, if faint rather than spinning", "against": ""}
   ],
   "treatment": [
    {
@@ -20,7 +20,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "20 mg (2 tablets) up to 3 times a day, for a few days only", "calc": null},
-    "note": "For travel: 1 hour before leaving. Causes drowsiness: no driving, no alcohol. Care with asthma, epilepsy, glaucoma, prostate trouble or a blocked stomach outlet (NEMF). Turning in bed sets it off (BPPV): the Epley manoeuvre works better than any tablet.",
+    "note": "For travel: 1 hour before leaving. Causes drowsiness: no driving, no alcohol. Care with asthma, epilepsy, glaucoma, prostate trouble or gastric outlet obstruction (NEMF). Turning in bed sets it off (BPPV): the Epley manoeuvre works better than any tablet.",
     "link": "#/drug/promethazine",
     "avoidIn": {
      "pregnancy": null,

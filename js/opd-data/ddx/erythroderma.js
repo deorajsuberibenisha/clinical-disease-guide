@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "erythroderma": {
-  "name": "Red skin all over (erythroderma)",
+  "name": "Erythroderma",
   "page": "erythroderma",
   "ask": [
    "Nine tenths of the skin red and scaling?",
    "Psoriasis or eczema before? Steroid tablets just stopped?",
    "A new medicine in the last 8 weeks?",
-   "Shivering, swollen legs, weak, little urine?"
+   "Shivering, pedal oedema, weak, oliguria?"
   ],
   "exam": ["general", "rash", "nodes", "hydration", "heart"],
   "tests": [
@@ -81,7 +81,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "avoid",
     "dose": {"text": "No steroid tablets until the cause is known", "calc": null},
-    "note": "If it is psoriasis, pus spots can follow.",
+    "note": "If it is psoriasis, pustules can follow.",
     "link": "#/drug/prednisolone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -90,7 +90,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Admit. Warm room, blankets, fluids, food, grease, stop every new medicine, watch the pulse, BP and urine. Then dermatology.",
   "sources": ["guide", "murtagh-ch113"],
-  "short": "Red skin all over",
+  "short": "Erythroderma",
   "weights": {"rash-itch": 0.3, "fever": 0.2},
   "signs": [
    "erythroderma",
@@ -106,8 +106,8 @@ OPD_DATA.add("ddx", {
    "red from head to toe"
   ],
   "look": [
-   {"sys": "general", "text": "Temperature (can be low), pulse, BP, swollen legs"},
-   {"sys": "skin", "text": "How much is red? Scales, pus spots"}
+   {"sys": "general", "text": "Temperature (can be low), pulse, BP, pedal oedema"},
+   {"sys": "skin", "text": "How much is red? Scales, pustules"}
   ],
   "first": [
    {"test": "cbc", "when": null},

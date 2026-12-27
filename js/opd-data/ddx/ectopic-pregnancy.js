@@ -3,9 +3,9 @@ OPD_DATA.add("ddx", {
   "name": "Ectopic pregnancy",
   "page": "ectopic-preg",
   "ask": [
-   "Last normal period? Late, missed, or lighter than usual?",
+   "LMP? Late, missed, or lighter than usual?",
    "Bleeding, even slight? It can be mistaken for a period.",
-   "Fainting, dizziness, or pain at the tip of the shoulder?",
+   "Syncope, dizziness, or pain at the tip of the shoulder?",
    "PID, an ectopic, or tubal surgery before; trying for a baby for long; an IUD or sterilised?",
    "Using contraception does not exclude it."
   ],
@@ -13,13 +13,13 @@ OPD_DATA.add("ddx", {
   "tests": [
    {
     "test": "pregnancy-test",
-    "supports": "Positive: ectopic until an ultrasound shows a pregnancy in the womb",
+    "supports": "Positive: ectopic until an ultrasound shows a pregnancy in the uterus",
     "against": "A negative urine test makes it very unlikely"
    },
    {
     "test": "ultrasound-abdomen",
-    "supports": "Empty womb with a positive test; free fluid",
-    "against": "A pregnancy seen in the womb"
+    "supports": "Empty uterus with a positive test; free fluid",
+    "against": "A pregnancy seen in the uterus"
    },
    {
     "test": "cbc",
@@ -53,7 +53,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["stg2024", "guide"]
@@ -93,13 +93,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: diclofenac is not recommended in moderate kidney impairment."
+      "text": "NEMF: diclofenac is not recommended in moderate renal impairment."
      },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "NEMF: diclofenac is not recommended in severe kidney impairment."
-     }
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: diclofenac is not recommended in severe renal impairment."}
     ],
     "sources": ["guide", "neml2025"]
    }
@@ -134,7 +130,7 @@ OPD_DATA.add("ddx", {
    "positive upt"
   ],
   "look": [
-   {"sys": "general", "text": "Pallor, fast pulse, low BP"},
+   {"sys": "general", "text": "Pallor, tachycardia, hypotension"},
    {"sys": "abdomen", "text": "One-sided lower tenderness; cervical motion tenderness"}
   ],
   "first": [],
@@ -215,7 +211,7 @@ OPD_DATA.add("ddx", {
      ]
     },
     {
-     "text": "Late period, bleeding or a positive test, with low belly pain, shoulder pain or a faint: ectopic until shown otherwise. Two IV lines, blood group, ultrasound, refer now",
+     "text": "Late period, bleeding or a positive test, with lower abdominal pain, shoulder pain or syncope: ectopic until shown otherwise. Two IV lines, blood group, ultrasound, refer now",
      "words": ["ruptured ectopic"],
      "sex": "f",
      "only": {

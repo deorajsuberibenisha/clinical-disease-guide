@@ -33,7 +33,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 to 2 drops in each nostril twice daily, for up to 3 days (NEMF)", "calc": null},
-    "note": "Longer use causes rebound blockage. Caution with high BP, heart disease, diabetes, an overactive thyroid and angle-closure glaucoma (NEMF). Stocked from DH.",
+    "note": "Longer use causes rebound blockage. Caution with hypertension, heart disease, diabetes, hyperthyroidism and angle-closure glaucoma (NEMF). Stocked from DH.",
     "link": "#/drug/oxymetazoline",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],

@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "postnasal-drip": {
-  "name": "Postnasal drip (rhinitis or sinusitis)",
+  "name": "Upper airway cough syndrome (postnasal drip from rhinitis or sinusitis)",
   "page": "allergic-rhinitis",
   "ask": [
    "Runny or blocked nose, sneezing or itchy eyes?",
@@ -66,7 +66,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch32"],
-  "short": "Postnasal drip",
+  "short": "Postnasal drip (rhinosinusitis)",
   "weights": {"cough": 2, "sore-throat": 1},
   "signs": [],
   "look": [

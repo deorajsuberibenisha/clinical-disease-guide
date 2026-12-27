@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "sprain": {
-  "name": "Sprain or torn ligament",
+  "name": "Ligament sprain or tear",
   "page": "sprain-adult",
   "ask": [
    "Twisted, wrenched or landed badly? Could they walk on it at once?",
    "A pop, swelling within 2 hours (blood in the joint), or the knee gives way? A torn ligament.",
    "Knee locks, or swells the next day? A torn cartilage (meniscus).",
    "Pain on the bone itself, or cannot take 4 steps? X-ray for a break.",
-   "Kneecap or shoulder slipped out and back?"
+   "Patella or shoulder slipped out and back?"
   ],
   "exam": ["general", "joint", "limb", "msk"],
   "tests": [
@@ -39,7 +39,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -67,7 +67,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Rest it for 2 days, ice 15 minutes at a time, a firm bandage, keep it raised. Then move and load it early, with balance exercises. See it again after a week.",
   "sources": ["stg2024", "guide", "murtagh-ch55", "murtagh-ch56"],
-  "short": "Sprain or torn ligament",
+  "short": "Ligament sprain or tear",
   "weights": {"joint-pain": 1.4, "fever": -2},
   "signs": [],
   "look": [

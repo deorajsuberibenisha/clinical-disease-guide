@@ -32,7 +32,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment, maximum 1.5 g a day (risk to hearing)."
+      "text": "NEMF: in severe renal impairment, maximum 1.5 g a day (risk to hearing)."
      }
     ],
     "sources": ["stg2024", "guide", "neml2025"]

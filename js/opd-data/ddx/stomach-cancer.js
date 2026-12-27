@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "stomach-cancer": {
-  "name": "Stomach cancer",
+  "name": "Gastric cancer",
   "page": "gastric-cancer-adult",
   "ask": [
    "Weight loss, poor appetite, or full after a few mouthfuls?",
-   "Vomiting food eaten hours before, or trouble swallowing?",
-   "Black stool, tiredness or pallor?",
+   "Vomiting food eaten hours before, or dysphagia?",
+   "Melaena, tiredness or pallor?",
    "Over 40, a family history, H. pylori, smoked or salty food, smoking or alcohol?",
    "Pain that omeprazole or antacids no longer help?"
   ],
@@ -46,7 +46,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "avoid",
     "dose": {"text": "No long trial of omeprazole before endoscopy when there is an alarm feature", "calc": null},
-    "note": "It can ease the pain and delay the diagnosis. Alarm features: weight loss, vomiting, bleeding, anaemia, trouble swallowing, a mass, or new dyspepsia from about 40.",
+    "note": "It can ease the pain and delay the diagnosis. Alarm features: weight loss, vomiting, bleeding, anaemia, dysphagia, a mass, or new dyspepsia from about 40.",
     "link": "#/drug/omeprazole",
     "avoidIn": {
      "pregnancy": null,
@@ -59,12 +59,12 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
-  "short": "Stomach cancer",
+  "short": "Gastric cancer",
   "weights": {"abdominal-pain": 1, "diarrhoea-vomiting": 0.3},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Epigastric mass"},
-   {"sys": "nodes", "text": "Node above the left collarbone"},
+   {"sys": "nodes", "text": "Node above the left clavicle"},
    {"sys": "general", "text": "Weight loss, pallor"}
   ],
   "first": [],

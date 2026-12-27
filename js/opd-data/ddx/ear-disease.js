@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "ear-disease": {
-  "name": "Ear disease: wax, or a chronic infection",
+  "name": "Otitis media (acute or chronic) or impacted cerumen",
   "page": "otitis-adult",
   "ask": [
    "Blocked, dull hearing: wax? Cotton buds or sticks used?",
    "Pus from the ear, now or for years? Foul-smelling?",
-   "Pain after a cold, or after water went in?",
+   "Pain after a viral URTI, or after water went in?",
    "Dizzy with a discharging ear, a weak face, a fever, or swelling behind the ear? Refer today.",
    "A blow to the ear, a blast, a flight or a dive?"
   ],
@@ -97,7 +97,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Wax: warm (not hot) cooking oil, 2 to 3 drops 3 times a day for 5 days, then syringe with water at body warmth. Never syringe an ear that has ever discharged. Discharging ear: dry it with a twist of cotton 3 times a day, keep water out, and refer to ENT; today if they are dizzy.",
   "sources": ["stg2024", "guide", "murtagh-ch35"],
-  "short": "Ear disease",
+  "short": "Otitis media or impacted cerumen",
   "weights": {"dizziness": 1.2},
   "signs": [
    "ear discharge",

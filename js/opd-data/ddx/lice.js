@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "lice": {
-  "name": "Lice (head, body, pubic)",
+  "name": "Pediculosis (head, body or pubic lice)",
   "page": null,
   "ask": [
    "Itch behind the ears and at the neck, nits stuck to the hair?",
@@ -20,7 +20,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "Head lice: on dry hair and scalp overnight, wash off; again on day 9", "calc": null},
-    "note": "Off label: the NEML stocks this cream for scabies, and the head-lice strength (1%) is bought. Pubic lice: on the hair of the groin, armpits and thighs.",
+    "note": "Off label: the NEML stocks this cream for scabies, and the head-lice strength (1%) is bought. Pubic lice: on the hair of the groin, axillae and thighs.",
     "link": "#/drug/permethrin",
     "avoidIn": {
      "pregnancy": null,
@@ -58,7 +58,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Comb wet, soapy hair with a fine comb from the scalp out, every 3 to 4 days for 2 weeks, until none are found twice. Look at everyone in the house and treat those with live lice. No need to shave. Body lice live in the clothes: hot wash, iron the seams, clean clothes. Never kerosene or insecticide.",
   "sources": ["cdc-lice", "murtagh-ch112", "neml2025"],
-  "short": "Lice",
+  "short": "Pediculosis (lice)",
   "weights": {"rash-itch": 1.0, "vaginal-discharge": 0.15},
   "signs": ["lice", "louse", "nits", "pediculosis"],
   "look": [

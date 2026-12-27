@@ -14,7 +14,7 @@ OPD_DATA.add("ddx", {
     "supports": "Every adult with this rash",
     "against": "A negative test makes syphilis unlikely"
    },
-   {"test": "hiv-rapid", "supports": "With the syphilis test", "against": ""}
+   {"test": "hiv-rapid", "supports": "With the syphilis serology", "against": ""}
   ],
   "treatment": [
    {

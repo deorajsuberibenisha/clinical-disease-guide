@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "menopause-bladder": {
-  "name": "Dryness after the menopause",
+  "name": "Genitourinary syndrome of menopause (atrophic vaginitis)",
   "page": "menopause-adult",
   "ask": [
    "Have the periods stopped? Hot flushes?",
-   "Dry, sore, or pain on sex, with burning and frequency?",
+   "Dryness, soreness or dyspareunia, with burning and frequency?",
    "Bladder infections that keep coming back?",
-   "Any bleeding after the menopause? Refer: cancer has to be excluded."
+   "Any postmenopausal bleeding? Refer: cancer has to be excluded."
   ],
   "exam": ["general", "abdomen", "bimanual"],
   "tests": [
@@ -17,7 +17,7 @@ OPD_DATA.add("ddx", {
   "treatment": [],
   "noFirstLineVerdict": "A water-based lubricant, and no soap. Hormone treatment put into the vagina works best; it is not on the NEML 2025, so ask a gynaecologist.",
   "sources": ["guide", "murtagh-ch64"],
-  "short": "Dryness after the menopause",
+  "short": "Atrophic vaginitis (menopause)",
   "weights": {"urine-symptoms": 1, "fever": -1, "vaginal-discharge": 0.5, "heavy-irregular-periods": 0.1},
   "signs": [],
   "look": [

@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "hyperthyroidism": {
-  "name": "Overactive thyroid",
+  "name": "Hyperthyroidism (thyrotoxicosis)",
   "page": "thyroid-adult",
   "ask": [
    "Weight loss in spite of eating well, feeling hot, sweating, shaking hands, palpitations?",
@@ -42,7 +42,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "20 to 40 mg (half to 1 tablet) 3 times a day, for palpitations and tremor", "calc": null},
-    "note": "Never in asthma, a slow pulse or untreated heart failure.",
+    "note": "Never in asthma, bradycardia or untreated heart failure.",
     "link": "#/drug/propranolol",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Propranolol: only with a specialist in pregnancy."},
@@ -55,7 +55,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Send the TSH and refer if it is low.",
   "sources": ["stg2024", "guide", "murtagh-ch34"],
-  "short": "Overactive thyroid",
+  "short": "Hyperthyroidism",
   "weights": {
    "diarrhoea-vomiting": 0.3,
    "abdominal-pain": 0.1,

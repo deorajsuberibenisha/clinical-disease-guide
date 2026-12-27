@@ -10,8 +10,8 @@ OPD_DATA.add("childDdx", {
    "Rotavirus vaccine given?"
   ],
   "tests": [
-   {"test": "rbs", "supports": "Low sugar in a drowsy or badly dry child", "against": ""},
-   {"test": "rft", "supports": "Severe dehydration, or fits", "against": ""},
+   {"test": "rbs", "supports": "Hypoglycaemia in a drowsy or badly dry child", "against": ""},
+   {"test": "rft", "supports": "Severe dehydration, or seizures", "against": ""},
    {"test": "stool-re", "supports": "Blood or pus cells", "against": "Not needed for watery stools"}
   ],
   "finds": [
@@ -29,7 +29,7 @@ OPD_DATA.add("childDdx", {
   ],
   "exam": ["hydration", "abdomen", "fontanelle"],
   "act": {
-   "text": "Dry child. Drowsy, cannot drink, or a skin pinch over 2 seconds is severe: drip now (plan C). Sunken eyes, restless or drinks eagerly is some: ORS in the clinic over 4 hours (plan B)",
+   "text": "Dry child. Drowsy, cannot drink, or a skin pinch over 2 seconds is severe: IV fluids now (plan C). Sunken eyes, restless or drinks eagerly is some: ORS in the clinic over 4 hours (plan B)",
    "words": [],
    "all": [
     [
@@ -163,7 +163,7 @@ OPD_DATA.add("childDdx", {
      "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
      "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
     },
-    "note": "Then feed, or go on with sugar in the drip.",
+    "note": "Then feed, or go on with dextrose in the infusion.",
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -176,10 +176,10 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "0.15 mg/kg by mouth once, if vomiting stops the ORS",
+     "text": "0.15 mg/kg orally once, if vomiting stops the ORS",
      "calc": {"mgPerKg": 0.15, "maxMg": 4, "per": "dose", "roundTo": 0.5}
     },
-    "note": "Not while the bowel may be blocked, or with green vomit.",
+    "note": "Not while the bowel may be blocked, or with bilious vomiting.",
     "link": "#/drug/ondansetron",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 6},
     "renal": [],
@@ -192,7 +192,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -209,9 +209,9 @@ OPD_DATA.add("childDdx", {
   "page": "ge-child",
   "ask": [
    "Blood seen in the stool? How often?",
-   "Fever? Fits?",
+   "Fever? Seizures?",
    "Drinking and passing urine?",
-   "Pale, with little urine a few days later? Think of kidney failure (HUS)."
+   "Pale, with oliguria a few days later? Think of renal failure (HUS)."
   ],
   "finds": [
    ["blood-mucus", 3],
@@ -231,7 +231,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["sulfonamide"],
     "role": "first-line",
     "dose": {
-     "text": "4 mg/kg of trimethoprim by mouth twice daily for 5 days",
+     "text": "4 mg/kg of trimethoprim orally twice daily for 5 days",
      "calc": {"mgPerKg": 4, "maxMg": 160, "per": "dose", "roundTo": 4, "unit": "mg of trimethoprim", "perMl": 8}
     },
     "note": "The syrup holds 40 mg of trimethoprim in 5 mL.",
@@ -249,7 +249,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["fluoroquinolone"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth twice daily for 3 days",
+     "text": "15 mg/kg orally twice daily for 3 days",
      "calc": {"mgPerKg": 15, "maxMg": 500, "per": "dose", "roundTo": 25}
     },
     "note": "Second choice in IMNCI: use it if no better after 3 days of co-trimoxazole. Crush part of a tablet into food.",
@@ -307,7 +307,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "50 to 80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found. The sum is for 50",
+     "text": "50 to 80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found. The sum is for 50",
      "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "Not in the same line as Ringer's lactate.",
@@ -334,7 +334,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "10 mg/kg by mouth 3 times daily for 5 days",
+     "text": "10 mg/kg orally 3 times daily for 5 days",
      "calc": {"mgPerKg": 10, "maxMg": 800, "per": "dose", "roundTo": 25}
     },
     "note": "After food. The tablet is bitter: crush it into something sweet.",
@@ -454,10 +454,10 @@ OPD_DATA.add("childDdx", {
   "look": [
    {"sys": "general", "text": "Growing well, looks well, soft abdomen"}
   ],
-  "name": "Functional pain (no disease found)",
-  "short": "Functional pain",
+  "name": "Functional abdominal pain",
+  "short": "Functional abdominal pain",
   "ask": [
-   "Round the navel, on and off for 2 months or more, well between?",
+   "Periumbilical, on and off for 2 months or more, well between?",
    "Growing well? No weight loss, fever, blood, or vomiting?",
    "Does it wake the child at night? Then look for a disease.",
    "School, exams, boarding, bullying, trouble at home?",
@@ -484,10 +484,10 @@ OPD_DATA.add("childDdx", {
   "look": [
    {"sys": "ent", "text": "Red throat, neck nodes; tender place moves, no guarding"}
   ],
-  "name": "Swollen belly glands (mesenteric adenitis)",
+  "name": "Mesenteric adenitis",
   "short": "Mesenteric adenitis",
   "ask": [
-   "A cold, sore throat or fever just before?",
+   "A viral URTI, sore throat or fever just before?",
    "Pain that moves about, in a child who still eats and plays?",
    "Is the tender point the same each time? Then think of the appendix."
   ],
@@ -512,7 +512,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -531,7 +531,7 @@ OPD_DATA.add("childDdx", {
    "Last deworming?",
    "Barefoot, or eats soil?",
    "Pale or tired?",
-   "Vomiting with a swollen belly and no stool? A ball of worms can block the bowel."
+   "Vomiting with abdominal distension and no stool? A ball of worms can block the bowel."
   ],
   "treatment": [
    {
@@ -549,7 +549,7 @@ OPD_DATA.add("childDdx", {
       ]
      }
     },
-    "note": "Never while the bowel may be blocked: vomiting with a swollen belly, or no stool.",
+    "note": "Never while the bowel may be blocked: vomiting with abdominal distension, or no stool.",
     "link": "#/drug/albendazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
     "renal": [],
@@ -591,10 +591,10 @@ OPD_DATA.add("childDdx", {
  "appendicitis": {
   "page": "appendicitis-child",
   "ask": [
-   "Began at the navel, then moved to the right lower side?",
+   "Periumbilical at first, then moved to the right iliac fossa?",
    "Not eating? Vomiting after the pain began?",
    "Hurts to walk, jump or go over bumps?",
-   "Under 5? It is often burst by the time it is found: fever, belly pain all over, loose stools."
+   "Under 5? It is often burst by the time it is found: fever, generalised abdominal pain, loose stools."
   ],
   "tests": [
    {"test": "cbc", "supports": "High WBC with neutrophils", "against": "Normal in some"},
@@ -634,7 +634,7 @@ OPD_DATA.add("childDdx", {
      "text": "While nil by mouth, IV through the day: 4 mL/kg an hour for the first 10 kg, 2 for the next 10, 1 for the rest",
      "calc": {"hourly": true}
     },
-    "note": "Add what the stomach tube drains. Check the RBS.",
+    "note": "Add what the nasogastric tube drains. Check the RBS.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -711,7 +711,7 @@ OPD_DATA.add("childDdx", {
      "text": "5 mg/kg IV once daily",
      "calc": {"mgPerKg": 5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
     },
-    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child passes little urine; check creatinine.",
+    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
     "link": "#/drug/gentamicin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -748,7 +748,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "With metronidazole, in place of ampicillin and gentamicin where it is stocked: many E. coli resist ampicillin. Not in the same line as Ringer's lactate.",
@@ -781,7 +781,7 @@ OPD_DATA.add("childDdx", {
    "Bouts of screaming with the knees drawn up, pale, then quiet or well?",
    "Every 10 to 20 minutes?",
    "Vomiting, green later? Blood and mucus like red jelly (late)?",
-   "A cold or loose stools just before? Rotavirus vaccine in the last 2 weeks?",
+   "A viral URTI or loose stools just before? Rotavirus vaccine in the last 2 weeks?",
    "Over 3 years, or it comes back: look for a cause such as HSP."
   ],
   "tests": [
@@ -810,7 +810,7 @@ OPD_DATA.add("childDdx", {
   ],
   "often": "between bouts the child looks well: feel the abdomen then, and look at the nappy",
   "act": {
-   "text": "Possible intussusception: nil by mouth, drip, stomach tube; ultrasound and a surgeon today",
+   "text": "Possible intussusception: nil by mouth, IV fluids, nasogastric tube; ultrasound and a surgeon today",
    "words": [
     "red currant",
     "redcurrant",
@@ -866,7 +866,7 @@ OPD_DATA.add("childDdx", {
      "text": "While nil by mouth, IV through the day: 4 mL/kg an hour for the first 10 kg, 2 for the next 10, 1 for the rest",
      "calc": {"hourly": true}
     },
-    "note": "Add what the stomach tube drains. Check the RBS.",
+    "note": "Add what the nasogastric tube drains. Check the RBS.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -888,7 +888,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -926,7 +926,7 @@ OPD_DATA.add("childDdx", {
      "text": "5 mg/kg IV once daily",
      "calc": {"mgPerKg": 5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
     },
-    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child passes little urine; check creatinine.",
+    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
     "link": "#/drug/gentamicin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -961,7 +961,7 @@ OPD_DATA.add("childDdx", {
  "volvulus": {
   "page": "acute-abdomen-child",
   "look": [
-   {"sys": "abdomen", "text": "Belly flat and soft early; later swollen, tight, in shock"}
+   {"sys": "abdomen", "text": "Abdomen flat and soft early; later swollen, tight, in shock"}
   ],
   "signs": [
    "green vomit",
@@ -979,10 +979,10 @@ OPD_DATA.add("childDdx", {
    "volvulus",
    "malrotation"
   ],
-  "name": "Twisted bowel (malrotation with volvulus)",
-  "short": "Volvulus",
+  "name": "Malrotation with midgut volvulus",
+  "short": "Malrotation with volvulus",
   "ask": [
-   "Green vomit? In a baby or child it means a twisted bowel until shown otherwise.",
+   "Bilious vomiting? In a baby or child it means volvulus until shown otherwise.",
    "Sudden pain, pale, then swollen?",
    "Blood in the stool (late)?",
    "Vomited green on and off before?"
@@ -1007,9 +1007,9 @@ OPD_DATA.add("childDdx", {
    ["red-blood", 2],
    ["drowsy", 2]
   ],
-  "often": "early the abdomen is flat and soft: go by the green vomit",
+  "often": "early the abdomen is flat and soft: go by the bilious vomiting",
   "act": {
-   "text": "Green vomit: a twisted bowel until shown otherwise. Nil by mouth, stomach tube, drip, and a surgeon now",
+   "text": "Bilious vomiting: volvulus until shown otherwise. Nil by mouth, nasogastric tube, IV fluids, and a surgeon now",
    "words": [
     "green vomit",
     "green vomiting",
@@ -1046,7 +1046,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -1062,7 +1062,7 @@ OPD_DATA.add("childDdx", {
      "text": "While nil by mouth, IV through the day: 4 mL/kg an hour for the first 10 kg, 2 for the next 10, 1 for the rest",
      "calc": {"hourly": true}
     },
-    "note": "Add what the stomach tube drains. Check the RBS.",
+    "note": "Add what the nasogastric tube drains. Check the RBS.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -1100,7 +1100,7 @@ OPD_DATA.add("childDdx", {
      "text": "5 mg/kg IV once daily",
      "calc": {"mgPerKg": 5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
     },
-    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child passes little urine; check creatinine.",
+    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
     "link": "#/drug/gentamicin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -1153,7 +1153,7 @@ OPD_DATA.add("childDdx", {
   "page": "acute-abdomen-child",
   "ask": [
    "Vomiting, then green?",
-   "Swollen belly? No stool or wind?",
+   "Abdominal distension? No stool or flatus?",
    "Lump in the groin? Look at both groins.",
    "An operation before? Worms passed? Constipated from birth?"
   ],
@@ -1208,7 +1208,7 @@ OPD_DATA.add("childDdx", {
      "text": "While nil by mouth, IV through the day: 4 mL/kg an hour for the first 10 kg, 2 for the next 10, 1 for the rest",
      "calc": {"hourly": true}
     },
-    "note": "Add what the stomach tube drains. Check the RBS.",
+    "note": "Add what the nasogastric tube drains. Check the RBS.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -1230,7 +1230,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -1268,7 +1268,7 @@ OPD_DATA.add("childDdx", {
      "text": "5 mg/kg IV once daily",
      "calc": {"mgPerKg": 5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
     },
-    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child passes little urine; check creatinine.",
+    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
     "link": "#/drug/gentamicin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -1312,7 +1312,7 @@ OPD_DATA.add("childDdx", {
    "Pain all over, worse on any movement?",
    "Pain for days, then suddenly easier, then worse all over? A burst appendix.",
    "Fever for 2 to 3 weeks before? Typhoid can burst the bowel.",
-   "Swollen face or legs before? Nephrotic syndrome."
+   "Swelling of the face or legs before? Nephrotic syndrome."
   ],
   "act": {
    "text": "Possible peritonitis: nil by mouth, IV fluids, nasogastric tube, IV antibiotics (see Treatment), refer now",
@@ -1346,7 +1346,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -1362,7 +1362,7 @@ OPD_DATA.add("childDdx", {
      "text": "While nil by mouth, IV through the day: 4 mL/kg an hour for the first 10 kg, 2 for the next 10, 1 for the rest",
      "calc": {"hourly": true}
     },
-    "note": "Add what the stomach tube drains. Check the RBS.",
+    "note": "Add what the nasogastric tube drains. Check the RBS.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -1375,7 +1375,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "Not in the same line as Ringer's lactate.",
@@ -1434,7 +1434,7 @@ OPD_DATA.add("childDdx", {
      "text": "5 mg/kg IV once daily",
      "calc": {"mgPerKg": 5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
     },
-    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child passes little urine; check creatinine.",
+    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
     "link": "#/drug/gentamicin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -1482,7 +1482,7 @@ OPD_DATA.add("childDdx", {
    "inguinal hernia",
    "hernia"
   ],
-  "name": "Stuck groin hernia",
+  "name": "Incarcerated inguinal hernia",
   "ask": [
    "A lump in the groin or scrotum that comes and goes? Now it stays?",
    "Crying, vomiting?",
@@ -1568,7 +1568,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -1587,20 +1587,20 @@ OPD_DATA.add("childDdx", {
      "text": "While nil by mouth, IV through the day: 4 mL/kg an hour for the first 10 kg, 2 for the next 10, 1 for the rest",
      "calc": {"hourly": true}
     },
-    "note": "Add what the stomach tube drains. Check the RBS.",
+    "note": "Add what the nasogastric tube drains. Check the RBS.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
     "sources": ["stg2024", "guide"]
    }
   ],
-  "short": "Stuck groin hernia",
+  "short": "Incarcerated inguinal hernia",
   "weights": {"abdominal-pain": 1.1, "diarrhoea-vomiting": 0.5, "urine-symptoms": 0.3}
  },
  "hsp": {
   "page": "hsp-child",
   "look": [
-   {"sys": "skin", "text": "Raised purple spots on the legs and buttocks; swollen ankles"}
+   {"sys": "skin", "text": "Palpable purpura on the legs and buttocks; ankle oedema"}
   ],
   "signs": [
    "purple spots",
@@ -1622,18 +1622,18 @@ OPD_DATA.add("childDdx", {
    "hsp",
    "henoch"
   ],
-  "name": "Henoch-Schönlein purpura (HSP)",
-  "short": "HSP",
+  "name": "IgA vasculitis (Henoch-Schönlein purpura)",
+  "short": "IgA vasculitis (HSP)",
   "ask": [
-   "Raised purple spots on the legs and buttocks? The pain can come days before them.",
+   "Palpable purpura on the legs and buttocks? The pain can come days before them.",
    "Sore, swollen ankles or knees?",
-   "A cold 1 to 3 weeks ago?",
+   "A viral URTI 1 to 3 weeks ago?",
    "Red or dark urine? Black or bloody stool?",
    "Ill with fever and spots? Think of meningococcal sepsis."
   ],
   "tests": [
    {"test": "urine-re", "supports": "Blood or protein: the kidneys", "against": ""},
-   {"test": "cbc", "supports": "", "against": "Low platelets mean another disease"},
+   {"test": "cbc", "supports": "", "against": "Thrombocytopenia mean another disease"},
    {"test": "rft", "supports": "If the urine is abnormal", "against": ""},
    {"test": "ultrasound-abdomen", "supports": "Intussusception, if the pain is severe", "against": ""}
   ],
@@ -1659,7 +1659,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -1675,10 +1675,10 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "1 mg/kg by mouth once daily for 1 to 2 weeks, then stop in steps",
+     "text": "1 mg/kg orally once daily for 1 to 2 weeks, then stop in steps",
      "calc": {"mgPerKg": 1, "maxMg": 40, "per": "day", "roundTo": 2.5}
     },
-    "note": "For bad belly or joint pain. First make sure it is not an intussusception.",
+    "note": "For bad abdomen or joint pain. First make sure it is not an intussusception.",
     "link": "#/drug/prednisolone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -1691,7 +1691,7 @@ OPD_DATA.add("childDdx", {
  "strep-pharyngitis": {
   "page": "urti-child",
   "ask": [
-   "Sore throat, or will not swallow? Young children often point to the belly instead.",
+   "Sore throat, or will not swallow? Young children often point to the abdomen instead.",
    "Fever, headache, no cough?",
    "Fine red rash?"
   ],
@@ -1703,7 +1703,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {
-     "text": "50 mg/kg by mouth once daily for 10 days",
+     "text": "50 mg/kg orally once daily for 10 days",
      "calc": {"mgPerKg": 50, "maxMg": 1000, "per": "day", "roundTo": 50, "perMl": 25}
     },
     "note": "The STG gives 15 mg/kg 3 times a day. Bigger children can take the 250 mg capsules or a 1 g tablet.",
@@ -1719,7 +1719,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -1735,12 +1735,9 @@ OPD_DATA.add("childDdx", {
  "pneumonia": {
   "page": "pneumonia-child",
   "look": [
-   {
-    "sys": "resp",
-    "text": "Fast breathing (50 or more under 1 year, 40 from 1 year), indrawing, crackles at a base"
-   }
+   {"sys": "resp", "text": "Tachypnoea (50 or more under 1 year, 40 from 1 year), indrawing, crackles at a base"}
   ],
-  "ask": ["Cough, fast breathing, grunting?", "Fever?", "Refuses to feed or drink?"],
+  "ask": ["Cough, tachypnoea, grunting?", "Fever?", "Refuses to feed or drink?"],
   "tests": [
    {"test": "cxr", "supports": "Shadow at a base", "against": "Early film can be clear"}
   ],
@@ -1770,7 +1767,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {
-     "text": "25 mg/kg by mouth twice daily for 5 days",
+     "text": "25 mg/kg orally twice daily for 5 days",
      "calc": {"mgPerKg": 25, "maxMg": 1000, "per": "dose", "roundTo": 25, "perMl": 25}
     },
     "note": "IMNCI 2025. The STG gives 15 mg/kg 3 times a day. Bigger children can take the 250 mg capsule.",
@@ -1786,7 +1783,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -1827,7 +1824,7 @@ OPD_DATA.add("childDdx", {
      "text": "7.5 mg/kg IV or IM once daily",
      "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
     },
-    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child passes little urine; check creatinine.",
+    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
     "link": "#/drug/gentamicin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -1869,9 +1866,9 @@ OPD_DATA.add("childDdx", {
    "t1dm",
    "missed insulin"
   ],
-  "ask": ["Drinking and passing much urine? Bed-wetting again?", "Weight loss?", "Vomiting, with deep fast breathing?"],
+  "ask": ["Drinking and polyuria? Bed-wetting again?", "Weight loss?", "Vomiting, with deep (Kussmaul) breathing?"],
   "act": {
-   "text": "Thirst or much urine with weight loss, vomiting or belly pain: RBS and urine ketones now; if both are high, start fluids slowly and refer",
+   "text": "Thirst or polyuria with weight loss, vomiting or abdominal pain: RBS and urine ketones now; if both are high, start fluids slowly and refer",
    "words": ["kussmaul", "acidotic breathing", "fruity breath", "diabetic ketoacidosis"],
    "all": [
     [
@@ -1923,7 +1920,7 @@ OPD_DATA.add("childDdx", {
      "text": "10 mL/kg IV over 1 hour (in shock 20 mL/kg fast); then the slow fluids of the DKA chapter",
      "calc": {"mgPerKg": 10, "maxMg": 500, "per": "first hour", "roundTo": 5, "unit": "mL"}
     },
-    "note": "Too much fluid too fast swells the brain. Insulin only after the first hour of fluid, in hospital, and never as a bolus.",
+    "note": "Too much fluid too fast causes cerebral oedema. Insulin only after the first hour of fluid, in hospital, and never as a bolus.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -1965,10 +1962,10 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "first-line",
     "dose": {
-     "text": "10 mg/kg by mouth twice daily for 14 days",
+     "text": "10 mg/kg orally twice daily for 14 days",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 10}
     },
-    "note": "By mouth where azithromycin tablets are not stocked, or to finish after ceftriaxone.",
+    "note": "Orally where azithromycin tablets are not stocked, or to finish after ceftriaxone.",
     "link": "#/drug/cefixime",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 6},
     "renal": [],
@@ -1981,10 +1978,10 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
-    "note": "When ill or vomiting; then cefixime by mouth. Not in the same line as Ringer's lactate.",
+    "note": "When ill or vomiting; then cefixime orally. Not in the same line as Ringer's lactate.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -1997,7 +1994,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -2012,14 +2009,14 @@ OPD_DATA.add("childDdx", {
  },
  "acute-hepatitis": {
   "page": "hepatitis-child",
-  "name": "Viral hepatitis",
+  "name": "Acute viral hepatitis",
   "tests": [
    {"test": "lft", "supports": "ALT and AST in the hundreds or more", "against": "A normal ALT"},
    {"test": "hbsag", "supports": "Hepatitis B", "against": ""},
    {"test": "inr", "supports": "Raised: the liver is failing, refer now", "against": ""}
   ],
   "ask": [
-   "Yellow eyes, dark urine, pale stool?",
+   "Jaundice, dark urine, pale stool?",
    "Not eating, tired, vomiting?",
    "Others at home or school with it? Unsafe water?",
    "Drowsy, bleeding, or odd behaviour? The liver may be failing.",
@@ -2034,7 +2031,7 @@ OPD_DATA.add("childDdx", {
   ],
   "avoid": "Paracetamol above the dose, and herbal medicines",
   "noFirstLineVerdict": "No medicine cures it. Fluids, food as wanted, rest; keep from school until 7 days after the yellow began (STG 2024). Refer if drowsy, bleeding or vomiting everything.",
-  "short": "Viral hepatitis",
+  "short": "Acute viral hepatitis",
   "weights": {"abdominal-pain": 1.2, "fever": 0.7, "diarrhoea-vomiting": 0.5, "urine-symptoms": 0.4, "rash-itch": 0.3},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
@@ -2048,7 +2045,7 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "Upper middle, with meals or at night?",
    "Ibuprofen or steroids?",
-   "Black stool, or vomited blood?",
+   "Melaena, or vomited blood?",
    "Parent with an ulcer or H. pylori?"
   ],
   "act": {
@@ -2108,7 +2105,7 @@ OPD_DATA.add("childDdx", {
   "page": "pancreatitis-adult",
   "ask": [
    "Constant upper pain, to the back, with much vomiting?",
-   "A blow to the belly, as from handlebars?",
+   "A blow to the abdomen, as from handlebars?",
    "Mumps, gallstones, or a medicine such as valproate?"
   ],
   "sources": ["guide"],
@@ -2129,7 +2126,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -2145,7 +2142,7 @@ OPD_DATA.add("childDdx", {
      "text": "While nil by mouth, IV through the day: 4 mL/kg an hour for the first 10 kg, 2 for the next 10, 1 for the rest",
      "calc": {"hourly": true}
     },
-    "note": "Add what the stomach tube drains. Check the RBS.",
+    "note": "Add what the nasogastric tube drains. Check the RBS.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -2174,7 +2171,7 @@ OPD_DATA.add("childDdx", {
   "page": "gallstones-adult",
   "ask": [
    "Right upper pain after food?",
-   "Fever with yellow eyes?",
+   "Fever with jaundice?",
    "Worms passed before? A roundworm can block the duct.",
    "A blood disease such as thalassaemia?"
   ],
@@ -2196,7 +2193,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -2212,7 +2209,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "Not in the same line as Ringer's lactate.",
@@ -2269,7 +2266,7 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "Burning, passing urine often, wetting again?",
    "Smelly or cloudy urine?",
-   "Fever? Then treat as a kidney infection.",
+   "Fever? Then treat as pyelonephritis.",
    "Constipated? UTI before?",
    "Sore vulva, or a foreskin that balloons?"
   ],
@@ -2302,7 +2299,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["sulfonamide"],
     "role": "first-line",
     "dose": {
-     "text": "4 mg/kg of trimethoprim by mouth twice daily for 5 days",
+     "text": "4 mg/kg of trimethoprim orally twice daily for 5 days",
      "calc": {"mgPerKg": 4, "maxMg": 160, "per": "dose", "roundTo": 4, "unit": "mg of trimethoprim", "perMl": 8}
     },
     "note": "STG 2024. The syrup holds 40 mg of trimethoprim in 5 mL. Change by the culture.",
@@ -2320,7 +2317,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth 3 times daily for 5 days",
+     "text": "15 mg/kg orally 3 times daily for 5 days",
      "calc": {"mgPerKg": 15, "maxMg": 500, "per": "dose", "roundTo": 25, "perMl": 25}
     },
     "note": "The STG's choice. Many E. coli resist it, so send a urine culture first and change if no better in 2 days.",
@@ -2336,7 +2333,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "alternative",
     "dose": {
-     "text": "8 mg/kg by mouth once daily for 7 days",
+     "text": "8 mg/kg orally once daily for 7 days",
      "calc": {"mgPerKg": 8, "maxMg": 400, "per": "day", "roundTo": 10}
     },
     "note": "Stocked at the referral hospitals. Better cover than amoxicillin.",
@@ -2352,7 +2349,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -2390,7 +2387,7 @@ OPD_DATA.add("childDdx", {
    {"test": "urine-culture", "when": null}
   ],
   "act": {
-   "text": "Infection with possible sepsis: culture, IV fluids and IV antibiotic now (see Treatment), ultrasound for a blocked kidney, refer",
+   "text": "Infection with possible sepsis: culture, IV fluids and IV antibiotic now (see Treatment), ultrasound for an obstructed kidney, refer",
    "words": ["urosepsis"],
    "all": [
     ["fever", "febrile", "rigors", "chills", "shivering"],
@@ -2426,7 +2423,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "first-line",
     "dose": {
-     "text": "8 mg/kg by mouth once daily for 7 to 10 days",
+     "text": "8 mg/kg orally once daily for 7 to 10 days",
      "calc": {"mgPerKg": 8, "maxMg": 400, "per": "day", "roundTo": 10}
     },
     "note": "Stocked at the referral hospitals. Better cover than amoxicillin.",
@@ -2467,7 +2464,7 @@ OPD_DATA.add("childDdx", {
      "text": "7.5 mg/kg IV or IM once daily",
      "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
     },
-    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child passes little urine; check creatinine.",
+    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
     "link": "#/drug/gentamicin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -2486,7 +2483,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "50 to 80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found. The sum is for 50",
+     "text": "50 to 80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found. The sum is for 50",
      "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "Not in the same line as Ringer's lactate.",
@@ -2502,7 +2499,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -2524,7 +2521,7 @@ OPD_DATA.add("childDdx", {
   ],
   "ask": ["Bouts of pain from the loin to the groin?", "Red urine?", "Stones in the family?"],
   "act": {
-   "text": "Possible infected blocked kidney: IV antibiotics (see Treatment), ultrasound, refer now",
+   "text": "Possible infected obstructed kidney: IV antibiotics (see Treatment), ultrasound, refer now",
    "words": ["pyonephrosis", "infected hydronephrosis"],
    "all": [
     ["fever", "febrile", "rigors", "chills", "shivering"],
@@ -2568,7 +2565,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -2583,7 +2580,7 @@ OPD_DATA.add("childDdx", {
  "nephrotic": {
   "page": "nephrotic-child",
   "look": [
-   {"sys": "general", "text": "Puffy eyes, swollen legs, shifting dullness; protein in the urine"}
+   {"sys": "general", "text": "Puffy eyes, pedal oedema, shifting dullness; protein in the urine"}
   ],
   "signs": [
    "nephrotic",
@@ -2598,12 +2595,12 @@ OPD_DATA.add("childDdx", {
    "periorbital swelling",
    "anasarca"
   ],
-  "name": "Nephrotic syndrome with belly infection",
+  "name": "Nephrotic syndrome, with possible bacterial peritonitis",
   "short": "Nephrotic syndrome",
   "ask": [
-   "Puffy eyes in the morning, swollen legs or belly?",
-   "Frothy urine, little urine?",
-   "Now fever and belly pain? The fluid is infected until shown otherwise.",
+   "Puffy eyes in the morning, swelling of the feet or abdomen?",
+   "Frothy urine, oliguria?",
+   "Now fever and abdominal pain? The fluid is infected until shown otherwise.",
    "On steroids?"
   ],
   "tests": [
@@ -2625,7 +2622,7 @@ OPD_DATA.add("childDdx", {
    {"test": "urine-re", "when": null}
   ],
   "act": {
-   "text": "Swelling with belly pain or fever: possible peritonitis. Blood culture, first injection of antibiotic, refer now",
+   "text": "Swelling with abdominal pain or fever: possible peritonitis. Blood culture, first injection of antibiotic, refer now",
    "words": ["spontaneous bacterial peritonitis"],
    "all": [
     [
@@ -2649,7 +2646,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "Not in the same line as Ringer's lactate.",
@@ -2659,13 +2656,13 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "No medicine by mouth for the pain. If it could be infected, give the injection and refer.",
+  "noFirstLineVerdict": "No oral medicine for the pain. If it could be infected, give the injection and refer.",
   "weights": {"abdominal-pain": 0.7, "urine-symptoms": 0.6}
  },
  "testicular-torsion": {
   "page": "acute-scrotum-child",
   "ask": [
-   "Boys often say only that the belly hurts: ask, and look.",
+   "Boys often say only that the abdomen hurts: ask, and look.",
    "Sudden, with vomiting?",
    "How many hours? Best within 6."
   ],
@@ -2687,7 +2684,7 @@ OPD_DATA.add("childDdx", {
    "unless": ["painless", "no pain", "without pain", "not painful"]
   },
   "exam": ["testes", "hernia-scars"],
-  "often": "look at the testes of every boy with belly pain",
+  "often": "look at the testes of every boy with abdominal pain",
   "sources": ["guide", "who-pocket2013"],
   "treatment": [
    {
@@ -2778,7 +2775,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -2794,11 +2791,11 @@ OPD_DATA.add("childDdx", {
  "period-pain": {
   "page": "endometriosis-dysmenorrhoea",
   "who": "f",
-  "name": "Period pain",
-  "short": "Period pain",
+  "name": "Dysmenorrhoea",
+  "short": "Dysmenorrhoea",
   "ask": ["Periods begun? Pain with them?", "Pain every month but no period yet? The hymen may be closed."],
   "tests": [
-   {"test": "ultrasound-abdomen", "supports": "Blood behind a closed hymen", "against": ""}
+   {"test": "ultrasound-abdomen", "supports": "Blood behind an imperforate hymen", "against": ""}
   ],
   "finds": [
    ["suprapubic", 1],
@@ -2815,7 +2812,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -2831,7 +2828,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "first-line",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -2841,7 +2838,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -2938,7 +2935,7 @@ OPD_DATA.add("childDdx", {
      ]
     },
     {
-     "text": "Late period, bleeding or a positive test, with low belly pain, shoulder pain or a faint: ectopic until shown otherwise. Two IV lines, blood group, ultrasound, refer now",
+     "text": "Late period, bleeding or a positive test, with lower abdominal pain, shoulder pain or syncope: ectopic until shown otherwise. Two IV lines, blood group, ultrasound, refer now",
      "words": ["ruptured ectopic"],
      "sex": "f",
      "only": {
@@ -4748,14 +4745,14 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
     "sources": ["stg2024", "guide"]
    }
   ],
-  "noFirstLineVerdict": "Drip, blood group, and refer now.",
+  "noFirstLineVerdict": "IV fluids, blood group, and refer now.",
   "weights": {"abdominal-pain": 0.5, "heavy-irregular-periods": 0.4}
  },
  "poisoning": {
@@ -4802,7 +4799,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "Pesticide, with a wet chest: 0.02 to 0.05 mg/kg IV, doubled every 5 minutes until the chest is clear; the sum is for 0.02",
+     "text": "Pesticide, with bronchorrhoea: 0.02 to 0.05 mg/kg IV, doubled every 5 minutes until the chest is clear; the sum is for 0.02",
      "calc": {"mgPerKg": 0.02, "maxMg": 2, "per": "dose", "roundTo": 0.06, "perMl": 0.6}
     },
     "note": "The chest is the target, not the pupils. No top dose here: go on until the chest is dry.",
@@ -4819,11 +4816,11 @@ OPD_DATA.add("childDdx", {
   "page": "snakebite-adult",
   "ask": [
    "Slept on the floor? Woke with the pain?",
-   "Heavy eyelids, choking on water, weak neck?",
+   "Ptosis, choking on water, weak neck?",
    "A snake seen in the house?"
   ],
   "act": {
-   "text": "Heavy eyelids, trouble swallowing, a weak neck or weak breathing after a bite: nerve venom. Support the breathing, nothing by mouth, antivenom centre now",
+   "text": "Ptosis, dysphagia, a weak neck or respiratory muscle weakness after a bite: nerve venom. Support the breathing, nil by mouth, antivenom centre now",
    "words": [
     "ptosis",
     "drooping of both eyelid",
@@ -5141,7 +5138,7 @@ OPD_DATA.add("childDdx", {
    ],
    "more": [
     {
-     "text": "A night on the floor or in bed, then belly pain, vomiting or heavy eyelids: a krait bite, even with no mark. Watch the breathing, antivenom centre now",
+     "text": "A night on the floor or in bed, then abdominal pain, vomiting or ptosis: a krait bite, even with no mark. Watch the breathing, antivenom centre now",
      "only": {
       "complaints": ["snake-bite"]
      },
@@ -5303,10 +5300,10 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
-    "note": "Not by mouth when swallowing is weak.",
+    "note": "Not orally when swallowing is weak.",
     "link": "#/drug/paracetamol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -5326,7 +5323,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -5587,7 +5584,7 @@ OPD_DATA.add("childDdx", {
    "gulped a bone",
    "gulped the bone"
   ],
-  "name": "Swallowed object",
+  "name": "Foreign body ingestion",
   "ask": [
    "Coin, battery, magnet, pin or toy missing?",
    "Drooling, choking, or will not eat?",
@@ -5597,7 +5594,7 @@ OPD_DATA.add("childDdx", {
   "tests": [
    {
     "test": "cxr",
-    "supports": "Coin or battery (double ring) in the gullet",
+    "supports": "Coin or battery (double ring) in the oesophagus",
     "against": "Wood, plastic and thin metal do not show"
    },
    {"test": "xray-abdomen", "supports": "Where it is; one magnet or more", "against": ""}
@@ -5730,8 +5727,8 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "avoid": "Making the child vomit",
   "treatment": [],
-  "noFirstLineVerdict": "No medicine. A coin in the stomach usually passes: watch the stools, X-ray again if not seen. A battery, magnets, or something sharp or stuck in the gullet: refer now.",
-  "short": "Swallowed object",
+  "noFirstLineVerdict": "No medicine. A coin in the stomach usually passes: watch the stools, X-ray again if not seen. A battery, magnets, or something sharp or stuck in the oesophagus: refer now.",
+  "short": "Foreign body ingestion",
   "weights": {"abdominal-pain": 0.8, "sore-throat": 0.4, "diarrhoea-vomiting": 0.3, "chest-pain": 0.5}
  },
  "abdominal-tumour": {
@@ -5846,7 +5843,10 @@ OPD_DATA.add("childDdx", {
  "injury-abuse": {
   "page": "trauma-child",
   "look": [
-   {"sys": "general", "text": "Bruises on the belly, tender spleen or liver, injuries that do not fit the story"}
+   {
+    "sys": "general",
+    "text": "Bruises on the abdomen, tender spleen or liver, injuries that do not fit the story"
+   }
   ],
   "signs": [
    "handlebar",
@@ -5869,8 +5869,8 @@ OPD_DATA.add("childDdx", {
    "abdominal injury",
    "abdominal trauma"
   ],
-  "name": "Injury, seen or hidden",
-  "short": "Injury",
+  "name": "Trauma, accidental or non-accidental",
+  "short": "Trauma, accidental or non-accidental",
   "ask": [
    "A fall, a kick, handlebars, a road accident? Even days ago?",
    "Who saw it? Does the story fit the child's age and the injury?",
@@ -5897,7 +5897,7 @@ OPD_DATA.add("childDdx", {
    ["vulva-injury", 2]
   ],
   "act": {
-   "text": "Belly injury: two drips, blood group, nil by mouth, ultrasound, and a surgeon now if pale or fast pulse",
+   "text": "Abdominal trauma: two IV lines, blood group, nil by mouth, ultrasound, and a surgeon now if pale or tachycardic",
    "words": [
     "handlebar",
     "handle bar",
@@ -5929,7 +5929,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -5971,7 +5971,7 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "Cries for hours, mostly in the evening, and well between?",
    "Began in the first month? It ends by 3 to 4 months.",
-   "Feeding and gaining well? No fever, green vomit or blood?",
+   "Feeding and gaining well? No fever, bilious vomiting or blood?",
    "How are the parents coping? Never shake a baby."
   ],
   "exam": ["general", "growth", "abdomen", "hernia-scars", "testes", "ears", "skin"],
@@ -5994,7 +5994,7 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "Formula or cow's milk begun? Or the mother takes much milk?",
    "Mucus or streaks of blood in the stool, in a well baby?",
-   "Eczema, hives, vomiting?",
+   "Eczema, urticaria, vomiting?",
    "Allergy in the family?"
   ],
   "exam": ["growth", "rash", "abdomen", "rectal"],
@@ -6012,12 +6012,12 @@ OPD_DATA.add("childDdx", {
  },
  "viral-uri-bronchitis": {
   "page": "urti-child",
-  "name": "Cold (viral infection of the nose and throat)",
-  "short": "Cold (viral)",
+  "name": "Viral upper respiratory tract infection (common cold)",
+  "short": "Viral URTI",
   "ask": [
-   "Runny nose, cough, sneezing? Others at home with it?",
+   "Rhinorrhoea, cough, sneezing? Others at home with it?",
    "Still drinks and plays when the fever is down?",
-   "Fast or hard breathing? Then think of pneumonia.",
+   "Tachypnoea or respiratory distress? Then think of pneumonia.",
    "Longer than 10 days, or better and then worse again?"
   ],
   "tests": [
@@ -6029,10 +6029,10 @@ OPD_DATA.add("childDdx", {
    ["crackles-coarse", 1]
   ],
   "look": [
-   {"sys": "ent", "text": "Runny nose, red throat without pus"}
+   {"sys": "ent", "text": "Rhinorrhoea, red throat without pus"}
   ],
   "often": "the chest is clear, and the child plays when the fever is down",
-  "avoid": "Antibiotics, cough syrup and steroids for a cold",
+  "avoid": "Antibiotics, cough syrup and steroids for a viral URTI",
   "sources": ["guide", "stg2024", "imnci2025"],
   "treatment": [
    {
@@ -6042,7 +6042,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -6056,12 +6056,12 @@ OPD_DATA.add("childDdx", {
  },
  "ear-infection": {
   "page": "otitis-child",
-  "name": "Middle ear infection (acute otitis media)",
-  "short": "Ear infection",
+  "name": "Acute otitis media",
+  "short": "Acute otitis media",
   "ask": [
    "Ear pain, or a baby who pulls the ear and cries at night?",
    "Pus from the ear? For how many days? 14 days or more is a chronic ear.",
-   "A cold just before?",
+   "A viral URTI just before?",
    "Swelling behind the ear? Mastoiditis."
   ],
   "tests": [
@@ -6089,7 +6089,7 @@ OPD_DATA.add("childDdx", {
     "ear pushed out"
    ]
   },
-  "avoid": "Drops in an ear with a hole in the drum, unless IMNCI's for a chronic ear",
+  "avoid": "Drops in an ear with a perforated tympanic membrane, unless IMNCI's for a chronic ear",
   "sources": ["imnci2025", "stg2024", "guide"],
   "treatment": [
    {
@@ -6099,7 +6099,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {
-     "text": "25 mg/kg by mouth twice daily for 5 days",
+     "text": "25 mg/kg orally twice daily for 5 days",
      "calc": {"mgPerKg": 25, "maxMg": 1000, "per": "dose", "roundTo": 25, "perMl": 25}
     },
     "note": "IMNCI 2025. The STG gives 15 mg/kg 3 times a day; the guide's chapter goes up to 45 mg/kg twice a day. Over 2 years, one ear, not very ill: pain relief first, and look again in 2 to 3 days.",
@@ -6115,7 +6115,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -6131,7 +6131,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["sulfonamide"],
     "role": "alternative",
     "dose": {
-     "text": "4 mg/kg of trimethoprim by mouth twice daily for 5 days",
+     "text": "4 mg/kg of trimethoprim orally twice daily for 5 days",
      "calc": {"mgPerKg": 4, "maxMg": 160, "per": "dose", "roundTo": 4, "unit": "mg of trimethoprim", "perMl": 8}
     },
     "note": "The syrup holds 40 mg of trimethoprim in 5 mL.",
@@ -6149,7 +6149,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "Mastoiditis: first dose, then refer. Not in the same line as Ringer's lactate.",
@@ -6163,8 +6163,8 @@ OPD_DATA.add("childDdx", {
  },
  "viral-rash": {
   "page": "roseola-fifth-disease",
-  "name": "Viral rash (roseola, fifth disease)",
-  "short": "Viral rash",
+  "name": "Viral exanthem (roseola, erythema infectiosum)",
+  "short": "Viral exanthem",
   "ask": [
    "Three days of high fever, then a pink rash as it falls, in a child of 6 months to 2 years? Roseola.",
    "Bright red cheeks, then a lace-like rash? Fifth disease.",
@@ -6193,7 +6193,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -6208,9 +6208,9 @@ OPD_DATA.add("childDdx", {
  "hfmd": {
   "page": "hfmd-child",
   "name": "Hand, foot and mouth disease",
-  "short": "Hand, foot and mouth",
+  "short": "Hand, foot and mouth disease",
   "ask": [
-   "Mouth sores, not eating?",
+   "Oral ulcers, not eating?",
    "Small blisters on the palms, soles or buttocks?",
    "Others at the crèche or school?",
    "Sudden jerks, unsteady, drowsy, vomiting? The brain can be involved: refer."
@@ -6230,7 +6230,7 @@ OPD_DATA.add("childDdx", {
   ],
   "signs": ["hand foot and mouth", "hand foot mouth", "hfmd"],
   "act": {
-   "text": "Hand, foot and mouth disease with jerks, unsteadiness, drowsiness or fast breathing: refer now",
+   "text": "Hand, foot and mouth disease with jerks, unsteadiness, drowsiness or tachypnoea: refer now",
    "words": [],
    "all": [
     [
@@ -6253,7 +6253,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -6290,7 +6290,7 @@ OPD_DATA.add("childDdx", {
   "page": "chickenpox-child",
   "ask": [
    "Itchy spots that turn to blisters and crusts, in crops?",
-   "Contact with chickenpox or shingles 10 to 21 days ago?",
+   "Contact with varicella or herpes zoster 10 to 21 days ago?",
    "On steroids, or with a weak immune system? Refer.",
    "A newborn, a pregnant mother or a sick person at home?"
   ],
@@ -6312,7 +6312,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -6361,10 +6361,10 @@ OPD_DATA.add("childDdx", {
  "measles-rubella": {
   "page": "measles-child",
   "ask": [
-   "Fever with cough, runny nose and red eyes, then a rash from the face down?",
+   "Fever with cough, rhinorrhoea and red eyes, then a rash from the face down?",
    "Vaccine at 9 and 24 months given? See the card.",
    "Contact, or travel to India?",
-   "Fast breathing, cloudy eye, mouth ulcers, not drinking? These are the dangers."
+   "Tachypnoea, cloudy eye, mouth ulcers, not drinking? These are the dangers."
   ],
   "finds": [
    ["morbilli", 3],
@@ -6417,7 +6417,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "By mouth on days 1, 2 and 14: 50,000 units under 6 months, 100,000 from 6 to 11 months, 200,000 from 12 months",
+     "text": "Orally on days 1, 2 and 14: 50,000 units under 6 months, 100,000 from 6 to 11 months, 200,000 from 12 months",
      "calc": {
       "ageBands": [
        {"to": 6, "text": "a quarter of the capsule"},
@@ -6439,7 +6439,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -6468,7 +6468,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "alternative",
     "dose": {
-     "text": "25 mg/kg by mouth twice daily for 5 days",
+     "text": "25 mg/kg orally twice daily for 5 days",
      "calc": {"mgPerKg": 25, "maxMg": 1000, "per": "dose", "roundTo": 25, "perMl": 25}
     },
     "note": "Only with pneumonia or an ear infection.",
@@ -6505,7 +6505,7 @@ OPD_DATA.add("childDdx", {
   "page": "dengue-child",
   "ask": [
    "Which day of fever? Danger comes on days 3 to 7, as the fever falls.",
-   "Belly pain, vomiting again and again, bleeding, drowsy or restless?",
+   "Abdominal pain, vomiting again and again, bleeding, drowsy or restless?",
    "Passed urine in the last 6 hours?",
    "South, or travel to India? Others with dengue nearby?"
   ],
@@ -6584,7 +6584,7 @@ OPD_DATA.add("childDdx", {
   "look": [
    {"sys": "general", "text": "Cold hands, slow capillary refill, big tender liver, small red spots"}
   ],
-  "avoid": "Ibuprofen, aspirin, steroids and injections into the muscle",
+  "avoid": "Ibuprofen, aspirin, steroids and IM injections",
   "sources": ["guide", "stg2024"],
   "treatment": [
    {
@@ -6594,7 +6594,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -6662,7 +6662,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -6685,7 +6685,7 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "Fever for 5 days or more?",
    "Plays in grass, fields or forest? Rats near the house?",
-   "A black scab: groin, nappy area, armpit, behind the ears, scalp, navel?",
+   "An eschar: groin, nappy area, axilla, behind the ears, scalp, umbilicus?",
    "Amoxicillin or ceftriaxone, and no better?"
   ],
   "finds": [
@@ -6701,7 +6701,7 @@ OPD_DATA.add("childDdx", {
    ["drowsy", 1]
   ],
   "act": {
-   "text": "Fever with a black scab: scrub typhus. Treat today (see Treatment), do not wait for the test",
+   "text": "Fever with an eschar: scrub typhus. Treat today (see Treatment), do not wait for the test",
    "words": ["tsutsugamushi"],
    "all": [
     ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo"],
@@ -6760,7 +6760,7 @@ OPD_DATA.add("childDdx", {
   "look": [
    {
     "sys": "skin",
-    "text": "Black scab in the groin, armpit, scalp or behind the ear; big glands, liver and spleen"
+    "text": "Eschar in the groin, axilla, scalp or behind the ear; lymphadenopathy, liver and spleen"
    }
   ],
   "avoid": "Waiting for the test, and relying on amoxicillin or ceftriaxone",
@@ -6773,7 +6773,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["tetracycline"],
     "role": "first-line",
     "dose": {
-     "text": "2.2 mg/kg by mouth twice daily for 7 days",
+     "text": "2.2 mg/kg orally twice daily for 7 days",
      "calc": {"mgPerKg": 2.2, "maxMg": 100, "per": "dose", "roundTo": 1, "perMl": 10}
     },
     "note": "Safe at any age in a short course. Only the 100 mg capsule is stocked: for a small dose open it into 10 mL of water (10 mg in each mL), mix, give at once with food. Upright for 30 minutes after.",
@@ -6805,7 +6805,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -6822,7 +6822,7 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "Lives in, or came from, the south or India?",
    "Shivering, then sweating?",
-   "Drowsy, fits, pale, dark urine, not drinking? Severe malaria.",
+   "Drowsy, seizures, pale, dark urine, not drinking? Severe malaria.",
    "Malaria tablets already taken?"
   ],
   "tests": [
@@ -6833,7 +6833,7 @@ OPD_DATA.add("childDdx", {
    },
    {"test": "malaria-smear", "supports": "Which kind, and how many", "against": "Three negative smears"},
    {"test": "cbc", "supports": "Low Hb and platelets", "against": ""},
-   {"test": "rbs", "supports": "Low sugar is common in a drowsy child", "against": ""}
+   {"test": "rbs", "supports": "Hypoglycaemia is common in a drowsy child", "against": ""}
   ],
   "finds": [
    ["spleen", 3],
@@ -6848,10 +6848,10 @@ OPD_DATA.add("childDdx", {
    {"test": "malaria-smear", "when": null}
   ],
   "look": [
-   {"sys": "abdomen", "text": "Big spleen; pallor, yellow eyes"}
+   {"sys": "abdomen", "text": "Splenomegaly; pallor, jaundice"}
   ],
   "act": {
-   "text": "Malaria risk with drowsiness, fits or fast breathing: RDT and sugar now, first injection, refer",
+   "text": "Malaria risk with drowsiness, seizures or tachypnoea: RDT and sugar now, first injection, refer",
    "words": ["cerebral malaria", "severe malaria"],
    "all": [
     [
@@ -6915,7 +6915,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["antimalarial"],
     "role": "first-line",
     "dose": {
-     "text": "P. vivax: 0.5 mg/kg by mouth once daily for 7 days",
+     "text": "P. vivax: 0.5 mg/kg orally once daily for 7 days",
      "calc": {"mgPerKg": 0.5, "maxMg": 30, "per": "day", "roundTo": 1.25}
     },
     "note": "7.5 mg in each tablet. Test for G6PD first. With food, each dose watched.",
@@ -6956,7 +6956,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["antimalarial"],
     "role": "first-line",
     "dose": {
-     "text": "P. falciparum: 0.5 mg/kg by mouth once, on the first day",
+     "text": "P. falciparum: 0.5 mg/kg orally once, on the first day",
      "calc": {"mgPerKg": 0.5, "maxMg": 30, "per": "single dose", "roundTo": 1.25}
     },
     "note": "7.5 mg in each tablet.",
@@ -6996,7 +6996,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -7015,7 +7015,7 @@ OPD_DATA.add("childDdx", {
      "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
      "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
     },
-    "note": "Then feed, or go on with sugar in the drip.",
+    "note": "Then feed, or go on with dextrose in the infusion.",
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -7028,11 +7028,11 @@ OPD_DATA.add("childDdx", {
   "page": "leptospirosis",
   "ask": [
    "Flood water, paddy, mud, a pond or animals in the last month?",
-   "Very sore calves? Red eyes?",
-   "Yellow eyes, little urine, bleeding?"
+   "Marked calf tenderness? Red eyes?",
+   "Jaundice, oliguria, bleeding?"
   ],
   "act": {
-   "text": "Jaundice or little urine with a fever: LFT, RFT and a malaria RDT, and refer",
+   "text": "Jaundice or oliguria with a fever: LFT, RFT and a malaria RDT, and refer",
    "words": ["jaundice", "jaundiced", "icterus", "yellow eyes", "oliguria", "anuria", "little urine", "dark urine"],
    "only": {
     "complaints": ["fever", "headache", "abdominal-pain"],
@@ -7048,7 +7048,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["tetracycline"],
     "role": "first-line",
     "dose": {
-     "text": "2.2 mg/kg by mouth twice daily for 7 days",
+     "text": "2.2 mg/kg orally twice daily for 7 days",
      "calc": {"mgPerKg": 2.2, "maxMg": 100, "per": "dose", "roundTo": 1, "perMl": 10}
     },
     "note": "Safe at any age in a short course. Only the 100 mg capsule is stocked: for a small dose open it into 10 mL of water (10 mg in each mL), mix, give at once with food. Upright for 30 minutes after.",
@@ -7064,7 +7064,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "Not in the same line as Ringer's lactate.",
@@ -7080,7 +7080,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -7099,7 +7099,7 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "Drowsy, irritable, or not himself?",
    "Headache, vomiting, dislike of light? A baby has none of these: ask about feeding and the cry.",
-   "Fits: longer than 15 minutes, one-sided, or more than one?",
+   "Seizures: longer than 15 minutes, one-sided, or more than one?",
    "Antibiotics already taken? They can hide it.",
    "Lives with pigs or rice fields, Japanese encephalitis vaccine given? Contact with TB?"
   ],
@@ -7119,7 +7119,7 @@ OPD_DATA.add("childDdx", {
    ["pus-ear", 1]
   ],
   "look": [
-   {"sys": "cns", "text": "Bulging soft spot, stiff neck, cries when picked up, spots that do not fade"}
+   {"sys": "cns", "text": "Bulging fontanelle, stiff neck, cries when picked up, non-blanching rash"}
   ],
   "act": {
    "text": "Possible meningitis: first injection of antibiotic now (see Treatment), check the RBS and a malaria RDT, and refer",
@@ -7172,7 +7172,7 @@ OPD_DATA.add("childDdx", {
     ]
    }
   },
-  "often": "under 18 months the neck can be soft: go by the cry, the soft spot and how the baby feeds",
+  "often": "under 18 months the neck can be soft: go by the cry, the fontanelle and how the baby feeds",
   "avoid": "Waiting for a lumbar puncture or a scan before the first dose",
   "sources": ["guide", "stg2024"],
   "treatment": [
@@ -7183,7 +7183,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "first-line",
     "dose": {
-     "text": "100 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "100 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 100, "maxMg": 4000, "per": "day", "roundTo": 50}
     },
     "note": "First dose now, before the lumbar puncture and the journey. Not in the same line as Ringer's lactate.",
@@ -7224,7 +7224,7 @@ OPD_DATA.add("childDdx", {
      "text": "7.5 mg/kg IV or IM once daily",
      "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
     },
-    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child passes little urine; check creatinine.",
+    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
     "link": "#/drug/gentamicin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -7272,7 +7272,7 @@ OPD_DATA.add("childDdx", {
     "link": "#/drug/diazepam",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
     ],
     "sources": ["imnci2025", "stg2024"]
    },
@@ -7286,7 +7286,7 @@ OPD_DATA.add("childDdx", {
      "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
      "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
     },
-    "note": "Then feed, or go on with sugar in the drip.",
+    "note": "Then feed, or go on with dextrose in the infusion.",
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -7299,7 +7299,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -7321,18 +7321,18 @@ OPD_DATA.add("childDdx", {
  },
  "sepsis": {
   "page": "sepsis-child",
-  "name": "Sepsis (serious infection of the blood)",
+  "name": "Sepsis",
   "short": "Sepsis",
   "ask": [
-   "Drinks or breastfeeds? Vomits everything? Fits? Drowsy?",
+   "Drinks or breastfeeds? Vomits everything? Seizures? Drowsy?",
    "Last passed urine?",
    "Cold hands with a hot body? Mottled or spotted skin?",
    "Measles, malnutrition, HIV, steroids, or no spleen?"
   ],
   "tests": [
    {"test": "blood-culture", "supports": "Take it before the antibiotic if it takes no time", "against": ""},
-   {"test": "rbs", "supports": "Low sugar", "against": ""},
-   {"test": "cbc", "supports": "High or very low WBC, low platelets", "against": ""},
+   {"test": "rbs", "supports": "Hypoglycaemia", "against": ""},
+   {"test": "cbc", "supports": "High or very low WBC, thrombocytopenia", "against": ""},
    {"test": "crp", "supports": "Raised", "against": "A low CRP in the first 12 hours does not exclude it"},
    {"test": "rft", "supports": "Kidneys", "against": ""},
    {"test": "malaria-rdt", "supports": "Malaria looks the same", "against": ""}
@@ -7409,7 +7409,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "first-line",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "First dose now, before the journey. Not in the same line as Ringer's lactate.",
@@ -7450,7 +7450,7 @@ OPD_DATA.add("childDdx", {
      "text": "7.5 mg/kg IV or IM once daily",
      "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
     },
-    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child passes little urine; check creatinine.",
+    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
     "link": "#/drug/gentamicin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -7479,7 +7479,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide"]
@@ -7500,7 +7500,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -7516,7 +7516,7 @@ OPD_DATA.add("childDdx", {
      "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
      "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
     },
-    "note": "Then feed, or go on with sugar in the drip.",
+    "note": "Then feed, or go on with dextrose in the infusion.",
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -7533,15 +7533,15 @@ OPD_DATA.add("childDdx", {
    "How long did it last? All over, or one side? More than one in 24 hours?",
    "Awake and himself within the hour?",
    "Drowsy, vomiting, stiff neck before or after? Think of meningitis.",
-   "Fits before, without fever? Delayed development? Family?"
+   "Seizures before, without fever? Delayed development? Family?"
   ],
   "tests": [
-   {"test": "rbs", "supports": "Low sugar", "against": ""},
+   {"test": "rbs", "supports": "Hypoglycaemia", "against": ""},
    {"test": "malaria-rdt", "supports": "From a risk area", "against": ""},
    {
     "test": "csf",
     "supports": "Under 1 year, drowsy, or already on antibiotics",
-    "against": "Not needed after a short fit in a child who is well again"
+    "against": "Not needed after a short seizure in a child who is well again"
    },
    {"test": "urine-re", "supports": "The source of the fever", "against": ""}
   ],
@@ -7572,7 +7572,7 @@ OPD_DATA.add("childDdx", {
    "febrile fit"
   ],
   "act": {
-   "text": "A fit: if still fitting, lay on the side, oxygen, check the sugar, stop the fit (see Treatment). Over 15 minutes, one-sided, repeated, or drowsy after it: treat as meningitis and refer",
+   "text": "A seizure: if still fitting, lay on the side, oxygen, check the sugar, stop the seizure (see Treatment). Over 15 minutes, one-sided, repeated, or drowsy after it: treat as meningitis and refer",
    "words": [],
    "all": [
     [
@@ -7605,7 +7605,7 @@ OPD_DATA.add("childDdx", {
    ],
    "toAge": 6
   },
-  "avoid": "A spoon or cloth in the mouth; daily medicine to prevent fits",
+  "avoid": "A spoon or cloth in the mouth; daily medicine to prevent seizures",
   "sources": ["stg2024", "imnci2025", "guide"],
   "treatment": [
    {
@@ -7628,7 +7628,7 @@ OPD_DATA.add("childDdx", {
     "link": "#/drug/diazepam",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
     ],
     "sources": ["imnci2025", "stg2024"]
    },
@@ -7642,7 +7642,7 @@ OPD_DATA.add("childDdx", {
      "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
      "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
     },
-    "note": "Then feed, or go on with sugar in the drip.",
+    "note": "Then feed, or go on with dextrose in the infusion.",
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -7655,10 +7655,10 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
-    "note": "For comfort: it does not prevent the next fit.",
+    "note": "For comfort: it does not prevent the next seizure.",
     "link": "#/drug/paracetamol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -7673,14 +7673,14 @@ OPD_DATA.add("childDdx", {
   "short": "Kawasaki disease",
   "ask": [
    "Fever for 5 days or more?",
-   "Red eyes without pus? Red cracked lips? Rash? Swollen hands or feet? A big neck gland?",
+   "Red eyes without pus? Red cracked lips? Rash? Swollen hands or feet? A big cervical node?",
    "Skin peeling at the fingertips?",
    "Under 1 year only one or two of these may show."
   ],
   "tests": [
    {"test": "crp", "supports": "High", "against": "Low speaks against it"},
    {"test": "cbc", "supports": "High WBC; platelets rise in week 2", "against": ""},
-   {"test": "urine-re", "supports": "White cells without germs", "against": ""},
+   {"test": "urine-re", "supports": "White cells without organisms", "against": ""},
    {"test": "echo", "supports": "Widened heart arteries", "against": "Can be normal in the first week"}
   ],
   "exam": ["eyes", "mouth-genitals", "nodes", "skin"],
@@ -7694,7 +7694,10 @@ OPD_DATA.add("childDdx", {
    ["eyes-red-sore", 1]
   ],
   "look": [
-   {"sys": "eyes", "text": "Red eyes without pus, red cracked lips, swollen hands and feet, one big neck gland"}
+   {
+    "sys": "eyes",
+    "text": "Red eyes without pus, red cracked lips, swollen hands and feet, one big cervical node"
+   }
   ],
   "signs": ["kawasaki", "strawberry tongue", "peeling of fingertips", "peeling fingertips"],
   "act": {
@@ -7706,18 +7709,18 @@ OPD_DATA.add("childDdx", {
    ]
   },
   "sources": ["guide"],
-  "noFirstLineVerdict": "Refer to the national hospital: the treatment is immunoglobulin through a vein, best before day 10 of the fever.",
+  "noFirstLineVerdict": "Refer to the national hospital: the treatment is immunoglobulin IV, best before day 10 of the fever.",
   "weights": {"fever": 0.7, "sore-throat": 0.3, "joint-pain": 0.2, "chest-pain": 0.1, "rash-itch": 0.6}
  },
  "septic-arthritis": {
   "page": "bonejoint-child",
-  "name": "Pus in a joint or bone (septic arthritis, osteomyelitis)",
-  "short": "Joint or bone infection",
+  "name": "Septic arthritis or osteomyelitis",
+  "short": "Septic arthritis or osteomyelitis",
   "ask": [
    "Will not walk, or will not use an arm or leg?",
    "Cries when the nappy is changed? Think of the hip.",
    "A fall a few days before? It does not exclude infection.",
-   "A skin sore or boil?"
+   "A skin sore or furuncle?"
   ],
   "tests": [
    {
@@ -7800,7 +7803,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide"]
@@ -7812,7 +7815,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "Under 5 years, together with or in place of cloxacillin. Not in the same line as Ringer's lactate.",
@@ -7844,7 +7847,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -7896,10 +7899,10 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth 4 times daily with food, once rheumatic fever is confirmed",
+     "text": "15 mg/kg orally 4 times daily with food, once rheumatic fever is confirmed",
      "calc": {"mgPerKg": 15, "maxMg": 900, "per": "dose", "roundTo": 75}
     },
-    "note": "Not with chickenpox, influenza or dengue. Ringing ears: lower the dose.",
+    "note": "Not with varicella, influenza or dengue. Ringing ears: lower the dose.",
     "link": "#/drug/aspirin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -7912,7 +7915,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -7927,12 +7930,12 @@ OPD_DATA.add("childDdx", {
  "pulmonary-tb": {
   "page": "tb-child",
   "name": "Tuberculosis",
-  "short": "TB",
+  "short": "Tuberculosis",
   "ask": [
    "Fever or cough for more than 2 weeks?",
    "Not gaining, or losing weight? See the growth card.",
    "Anyone at home with TB or a long cough?",
-   "Less playful? A painless gland in the neck?"
+   "Less playful? A painless node in the neck?"
   ],
   "finds": [
    ["matted", 3],
@@ -7944,7 +7947,7 @@ OPD_DATA.add("childDdx", {
    ["pallor", 1]
   ],
   "look": [
-   {"sys": "nodes", "text": "Matted glands in the neck; weight falling across the lines"}
+   {"sys": "nodes", "text": "Matted lymph nodes in the neck; weight falling across the lines"}
   ],
   "sources": ["guide", "imnci2025"],
   "noFirstLineVerdict": "TB medicines come through the national TB programme, by weight. Refer for tests, and trace the adult who has it.",
@@ -7963,7 +7966,7 @@ OPD_DATA.add("childDdx", {
   "tests": [
    {
     "test": "cbc",
-    "supports": "Low Hb, low platelets, very high or very low WBC",
+    "supports": "Low Hb, thrombocytopenia, very high or very low WBC",
     "against": "A normal count makes it unlikely, but does not exclude it"
    },
    {"test": "blood-film", "supports": "Blast cells", "against": ""}
@@ -7984,10 +7987,10 @@ OPD_DATA.add("childDdx", {
    {"test": "blood-film", "when": null}
   ],
   "look": [
-   {"sys": "general", "text": "Pale, bruises, glands in several places, big liver and spleen"}
+   {"sys": "general", "text": "Pale, bruises, lymph nodes in several places, hepatosplenomegaly"}
   ],
   "act": {
-   "text": "Paleness with bruises, bleeding or bone pain: CBC and blood film today, and refer",
+   "text": "Pallor with bruises, bleeding or bone pain: CBC and peripheral smear today, and refer",
    "words": ["leukaemia", "leukemia"],
    "all": [
     ["pale", "pallor", "looks pale", "paleness"],
@@ -8004,15 +8007,15 @@ OPD_DATA.add("childDdx", {
     ]
    ]
   },
-  "avoid": "Steroids before the diagnosis; injections into the muscle",
+  "avoid": "Steroids before the diagnosis; IM injections",
   "sources": ["guide"],
   "noFirstLineVerdict": "Refer to the national hospital. No steroid before the diagnosis: it hides the disease.",
   "weights": {"fever": 0.6, "back-pain": 0.8, "joint-pain": 0.9, "rash-itch": 0.5, "heavy-irregular-periods": 0.3}
  },
  "jia": {
   "page": "jia-child",
-  "name": "Juvenile arthritis",
-  "short": "Juvenile arthritis",
+  "name": "Juvenile idiopathic arthritis (JIA)",
+  "short": "Juvenile idiopathic arthritis (JIA)",
   "ask": [
    "Fever once a day for 2 weeks or more, well between?",
    "A pink rash that comes with the fever?",
@@ -8045,7 +8048,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "first-line",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -8055,7 +8058,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -8070,10 +8073,10 @@ OPD_DATA.add("childDdx", {
  },
  "cellulitis": {
   "page": "ssti-child",
-  "name": "Skin infection or abscess",
-  "short": "Skin infection",
+  "name": "Cellulitis or abscess",
+  "short": "Cellulitis or abscess",
   "ask": [
-   "A boil, sore, or hot red skin?",
+   "A furuncle, sore, or hot red skin?",
    "Insect bite, scabies or eczema scratched open?",
    "Swelling round an eye? Painful to move the eye: refer now.",
    "Pain far worse than it looks?"
@@ -8125,7 +8128,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {
-     "text": "25 mg/kg by mouth 6-hourly for 7 days, on an empty stomach",
+     "text": "25 mg/kg orally 6-hourly for 7 days, on an empty stomach",
      "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
     },
     "note": "Capsules only. For a small child amoxicillin syrup is easier.",
@@ -8141,7 +8144,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "alternative",
     "dose": {
-     "text": "25 mg/kg by mouth twice daily for 7 days",
+     "text": "25 mg/kg orally twice daily for 7 days",
      "calc": {"mgPerKg": 25, "maxMg": 1000, "per": "dose", "roundTo": 25, "perMl": 25}
     },
     "note": "",
@@ -8157,7 +8160,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["sulfonamide"],
     "role": "alternative",
     "dose": {
-     "text": "4 mg/kg of trimethoprim by mouth twice daily for 5 days",
+     "text": "4 mg/kg of trimethoprim orally twice daily for 5 days",
      "calc": {"mgPerKg": 4, "maxMg": 160, "per": "dose", "roundTo": 4, "unit": "mg of trimethoprim", "perMl": 8}
     },
     "note": "",
@@ -8185,7 +8188,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide"]
@@ -8197,7 +8200,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -8216,7 +8219,7 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "Swelling in front of and below the ear, one side then the other?",
    "Hurts to chew, or with sour food?",
-   "Headache with vomiting? Belly pain? Sore testis?",
+   "Headache with vomiting? Abdominal pain? Sore testis?",
    "Contact at school?"
   ],
   "tests": [
@@ -8248,7 +8251,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -8264,7 +8267,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -8274,7 +8277,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -8289,8 +8292,8 @@ OPD_DATA.add("childDdx", {
  },
  "vaccine-fever": {
   "page": "aefi",
-  "name": "Fever after a vaccine",
-  "short": "Vaccine fever",
+  "name": "Post-vaccination fever",
+  "short": "Post-vaccination fever",
   "ask": [
    "Which vaccine, and when? Within 2 days of most; 5 to 12 days after measles-rubella.",
    "Red, hot swelling at the injection site, growing after day 3? An abscess.",
@@ -8316,7 +8319,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -8336,7 +8339,7 @@ OPD_DATA.add("childDdx", {
    "Afraid to drink, or of moving air? Tingling at the old wound?"
   ],
   "act": {
-   "text": "Fear of water or air, or weakness that climbs after a bite: rabies until shown otherwise. Quiet room, gloves, mask and eye cover; notify now",
+   "text": "Hydrophobia, or ascending weakness after a bite: rabies until shown otherwise. Quiet room, gloves, mask and eye cover; notify now",
    "words": [
     "hydrophobia",
     "aerophobia",
@@ -8404,7 +8407,7 @@ OPD_DATA.add("childDdx", {
    ],
    "more": [
     {
-     "text": "Weak limbs, tingling or trouble swallowing after an animal bite: think of rabies. Ask about fear of water and air; gloves, mask and eye cover",
+     "text": "Weak limbs, tingling or dysphagia after an animal bite: think of rabies. Ask about hydrophobia; gloves, mask and eye cover",
      "only": {
       "complaints": ["fever", "sore-throat"]
      },
@@ -8678,7 +8681,7 @@ OPD_DATA.add("childDdx", {
    ]
   },
   "sources": ["guide"],
-  "noFirstLineVerdict": "There is no cure once it starts. A quiet dark room, treat fits and pain, refer, and notify. Everyone bitten, scratched or splashed by saliva needs vaccine.",
+  "noFirstLineVerdict": "There is no cure once it starts. A quiet dark room, treat seizures and pain, refer, and notify. Everyone bitten, scratched or splashed by saliva needs vaccine.",
   "weights": {"fever": 0.2, "sore-throat": 0.2, "animal-bite": 0.4}
  },
  "croup": {
@@ -8687,7 +8690,7 @@ OPD_DATA.add("childDdx", {
   "short": "Croup",
   "ask": [
    "A cough like a barking dog, a hoarse voice, worse at night?",
-   "A harsh noise on breathing in: only when upset, or also at rest?",
+   "A harsh stridor: only when upset, or also at rest?",
    "Drooling, very ill, high fever? That is not croup: do not look in the throat.",
    "Sudden, after eating or playing? An inhaled object."
   ],
@@ -8702,11 +8705,11 @@ OPD_DATA.add("childDdx", {
    ["neck-muscles", 1]
   ],
   "look": [
-   {"sys": "resp", "text": "Harsh noise on breathing in; look and listen from the parent's lap"}
+   {"sys": "resp", "text": "Harsh stridor; look and listen from the parent's lap"}
   ],
   "signs": ["barking cough", "barky cough", "seal like cough", "croup"],
   "act": {
-   "text": "Harsh noise on breathing in, also at rest: keep the child calm on the lap, do not look in the throat, oxygen, nebuliser and steroid now (see Treatment)",
+   "text": "Harsh stridor, also at rest: keep the child calm on the lap, do not look in the throat, oxygen, nebuliser and steroid now (see Treatment)",
    "words": ["stridor", "noisy breathing", "noise on breathing in", "noisy breathing in", "harsh breathing"]
   },
   "avoid": "Looking in the throat, lying the child down, and antibiotics",
@@ -8719,7 +8722,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "By mouth once: 0.15 mg/kg, or 0.6 mg/kg with stridor at rest",
+     "text": "Orally once: 0.15 mg/kg, or 0.6 mg/kg with stridor at rest",
      "calc": {
       "parts": [
        {"say": "mild", "mgPerKg": 0.15, "maxMg": 12, "roundTo": 0.1},
@@ -8757,7 +8760,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -8774,9 +8777,9 @@ OPD_DATA.add("childDdx", {
   "name": "Bronchiolitis",
   "short": "Bronchiolitis",
   "ask": [
-   "Under 2 years, a cold first, then cough and fast breathing, worst on days 3 to 5?",
+   "Under 2 years, a viral URTI first, then cough and tachypnoea, worst on days 3 to 5?",
    "How much of the usual feeds? Under half is a reason to admit.",
-   "Any pause in the breathing, or a blue spell?",
+   "Any pause in the breathing, or cyanotic spells?",
    "Born early, heart or lung trouble, or under 3 months?"
   ],
   "tests": [
@@ -8832,7 +8835,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -8847,8 +8850,8 @@ OPD_DATA.add("childDdx", {
  },
  "viral-wheeze": {
   "page": "preschool-wheeze",
-  "name": "Wheeze with a cold (viral wheeze)",
-  "short": "Viral wheeze",
+  "name": "Viral-induced wheeze",
+  "short": "Viral-induced wheeze",
   "ask": [
    "Wheeze only with colds, and well between?",
    "How many times before? Any night cough or wheeze with running?",
@@ -8910,7 +8913,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -9024,7 +9027,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "1 to 2 mg/kg by mouth once a day for 3 to 5 days; the sum is for 1",
+     "text": "1 to 2 mg/kg orally once a day for 3 to 5 days; the sum is for 1",
      "calc": {"mgPerKg": 1, "maxMg": 40, "per": "day", "roundTo": 2.5}
     },
     "note": "For a moderate or severe attack. No need to stop in steps.",
@@ -9070,8 +9073,8 @@ OPD_DATA.add("childDdx", {
  },
  "inhaled-object": {
   "page": "foreign-body-aspiration",
-  "name": "Inhaled object (foreign body in the airway)",
-  "short": "Inhaled object",
+  "name": "Foreign body aspiration",
+  "short": "Foreign body aspiration",
   "ask": [
    "A sudden choking fit while eating or playing, even weeks ago? Ask who saw it.",
    "Nuts, seeds, doma, beads?",
@@ -9124,10 +9127,10 @@ OPD_DATA.add("childDdx", {
   ],
   "signs": ["whooping cough", "whoop", "whooping"],
   "act": {
-   "text": "Whooping cough: tell the health officer today; admit every baby under 6 months and any child with blue spells",
+   "text": "Pertussis: tell the health officer today; admit every baby under 6 months and any child with cyanotic spells",
    "words": ["whooping cough", "whoop", "whooping", "pertussis"]
   },
-  "avoid": "Cough syrup; sending home a young baby with blue spells",
+  "avoid": "Cough syrup; sending home a young baby with cyanotic spells",
   "sources": ["guide"],
   "treatment": [
    {
@@ -9137,7 +9140,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["sulfonamide"],
     "role": "first-line",
     "dose": {
-     "text": "4 mg/kg of trimethoprim by mouth twice daily for 14 days",
+     "text": "4 mg/kg of trimethoprim orally twice daily for 14 days",
      "calc": {"mgPerKg": 4, "maxMg": 160, "per": "dose", "roundTo": 4, "unit": "mg of trimethoprim", "perMl": 8}
     },
     "note": "The syrup is stocked everywhere. A macrolide is better, but no macrolide syrup is on the national list.",
@@ -9155,7 +9158,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["macrolide"],
     "role": "first-line",
     "dose": {
-     "text": "10 mg/kg by mouth 4 times daily for 14 days",
+     "text": "10 mg/kg orally 4 times daily for 14 days",
      "calc": {"mgPerKg": 10, "maxMg": 500, "per": "dose", "roundTo": 62.5}
     },
     "note": "Tablets of 250 mg only.",
@@ -9185,8 +9188,8 @@ OPD_DATA.add("childDdx", {
  },
  "wet-cough": {
   "page": "chronic-wet-cough-child",
-  "name": "Long wet cough (infected airways)",
-  "short": "Long wet cough",
+  "name": "Protracted bacterial bronchitis",
+  "short": "Protracted bacterial bronchitis",
   "ask": [
    "Wet cough every day for more than 4 weeks?",
    "TB contact, falling weight, clubbed fingers, choking before it, or cough with feeds? Then look for that cause.",
@@ -9221,10 +9224,10 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {
-     "text": "40 mg/kg by mouth twice daily for 14 days",
+     "text": "40 mg/kg orally twice daily for 14 days",
      "calc": {"mgPerKg": 40, "maxMg": 1000, "per": "dose", "roundTo": 25, "perMl": 25}
     },
-    "note": "Co-amoxiclav by mouth is the usual choice, but it is not on the national list. Still wet after it: 2 more weeks, then refer. Bigger children can take the 250 mg capsules.",
+    "note": "Oral co-amoxiclav is the usual choice, but it is not on the national list. Still wet after it: 2 more weeks, then refer. Bigger children can take the 250 mg capsules.",
     "link": "#/drug/amoxicillin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -9235,10 +9238,10 @@ OPD_DATA.add("childDdx", {
  },
  "postnasal-drip": {
   "page": "allergic-rhinitis",
-  "name": "Allergic nose, or large adenoids",
-  "short": "Allergic nose",
+  "name": "Allergic rhinitis or adenoid hypertrophy",
+  "short": "Allergic rhinitis or adenoid hypertrophy",
   "ask": [
-   "Sneezing, itchy or clear runny nose on most days?",
+   "Sneezing, itchy or clear rhinorrhoea on most days?",
    "Cough on lying down and on waking, throat clearing?",
    "Snores, sleeps with an open mouth, pauses in breathing? Adenoids.",
    "Dust, animals, smoke, a season?"
@@ -9294,7 +9297,7 @@ OPD_DATA.add("childDdx", {
  "acute-sinusitis": {
   "page": "sinusitis-child",
   "ask": [
-   "A cold for more than 10 days, not getting better?",
+   "A viral URTI for more than 10 days, not getting better?",
    "Better, then worse again?",
    "Fever of 39 °C with thick discharge for 3 days?",
    "Swollen eye, bad headache, drowsy? Refer today."
@@ -9315,7 +9318,7 @@ OPD_DATA.add("childDdx", {
     ["swollen eye", "swelling around eye", "swelling around the eye", "swollen eyelid", "drowsy"]
    ]
   },
-  "avoid": "Antibiotics for a cold of less than 10 days",
+  "avoid": "Antibiotics for a viral URTI of less than 10 days",
   "sources": ["guide"],
   "treatment": [
    {
@@ -9325,7 +9328,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {
-     "text": "40 mg/kg by mouth twice daily for 10 days",
+     "text": "40 mg/kg orally twice daily for 10 days",
      "calc": {"mgPerKg": 40, "maxMg": 1000, "per": "dose", "roundTo": 25, "perMl": 25}
     },
     "note": "Look again after 3 days. The number of days is not fixed in the guide: 10 is the usual course. Bigger children can take the 250 mg capsules.",
@@ -9341,7 +9344,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -9360,11 +9363,11 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "Tires, sweats or stops while feeding?",
    "Poor weight gain? Many chest infections?",
-   "Blue lips? Known heart murmur?",
+   "Central cyanosis? Known heart murmur?",
    "Older child: breathless on walking uphill, swollen feet, sore throat and joint pains before?"
   ],
   "tests": [
-   {"test": "cxr", "supports": "Big heart, wet lungs", "against": ""},
+   {"test": "cxr", "supports": "Cardiomegaly, pulmonary oedema", "against": ""},
    {"test": "echo", "supports": "The heart defect or the valves", "against": ""},
    {"test": "ecg", "supports": "", "against": ""},
    {"test": "cbc", "supports": "Severe anaemia can do this too", "against": ""}
@@ -9384,10 +9387,10 @@ OPD_DATA.add("childDdx", {
    ["no-gain", 2]
   ],
   "look": [
-   {"sys": "cvs", "text": "Fast pulse, murmur, big liver, sweating; feel the femoral pulses"}
+   {"sys": "cvs", "text": "Tachycardia, murmur, hepatomegaly, sweating; feel the femoral pulses"}
   ],
   "act": {
-   "text": "Breathless with a big liver, or too breathless to feed: heart failure. Sit up, oxygen, and refer today",
+   "text": "Breathless with hepatomegaly, or too breathless to feed: heart failure. Sit up, oxygen, and refer today",
    "words": [
     "sweating with feeds",
     "sweats with feeds",
@@ -9400,7 +9403,7 @@ OPD_DATA.add("childDdx", {
     "breathless while feeding"
    ]
   },
-  "avoid": "Fast or large drips",
+  "avoid": "Fast or large infusions",
   "sources": ["stg2024", "guide"],
   "treatment": [
    {
@@ -9410,7 +9413,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["sulfonamide"],
     "role": "first-line",
     "dose": {
-     "text": "1 to 2 mg/kg by mouth once or twice daily; the sum is for 1",
+     "text": "1 to 2 mg/kg orally once or twice daily; the sum is for 1",
      "calc": {"mgPerKg": 1, "maxMg": 50, "per": "dose", "roundTo": 6.25}
     },
     "note": "Then refer to the specialist.",
@@ -9436,7 +9439,7 @@ OPD_DATA.add("childDdx", {
      "text": "1 mg/kg IV slowly",
      "calc": {"mgPerKg": 1, "maxMg": 40, "per": "dose", "roundTo": 1, "perMl": 10}
     },
-    "note": "Wet lungs. After talking to the hospital.",
+    "note": "Pulmonary oedema. After talking to the hospital.",
     "link": "#/drug/furosemide",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -9448,7 +9451,7 @@ OPD_DATA.add("childDdx", {
  "viral-pharyngitis": {
   "page": "tonsillopharyngitis",
   "ask": [
-   "Runny nose, cough, hoarse voice or red eyes with it? That points to a virus.",
+   "Rhinorrhoea, cough, hoarse voice or red eyes with it? That points to a virus.",
    "Drinks and swallows saliva?",
    "Under 3 years? Strep is rare then.",
    "A child too small to say so stops eating, drools or cries on swallowing."
@@ -9460,10 +9463,10 @@ OPD_DATA.add("childDdx", {
    ["red-both", 1]
   ],
   "look": [
-   {"sys": "ent", "text": "Red throat without pus; runny nose, hoarse voice"}
+   {"sys": "ent", "text": "Red throat without pus; rhinorrhoea, hoarse voice"}
   ],
   "often": "the throat is only a little red",
-  "avoid": "Antibiotics when there is a cough and a runny nose",
+  "avoid": "Antibiotics when there is a cough and rhinorrhoea",
   "sources": ["stg2024", "guide"],
   "treatment": [
    {
@@ -9473,7 +9476,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -9489,7 +9492,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -9499,7 +9502,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -9547,7 +9550,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {
-     "text": "50 mg/kg by mouth once daily for 10 days",
+     "text": "50 mg/kg orally once daily for 10 days",
      "calc": {"mgPerKg": 50, "maxMg": 1000, "per": "day", "roundTo": 50, "perMl": 25}
     },
     "note": "The STG gives 15 mg/kg 3 times a day. Bigger children can take the 250 mg capsules or a 1 g tablet.",
@@ -9584,7 +9587,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -9601,7 +9604,7 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "Sore throat and fever for over a week, very tired?",
    "A rash after amoxicillin?",
-   "Swollen glands everywhere, puffy eyes?",
+   "Generalised lymphadenopathy, puffy eyes?",
    "Pain under the left ribs? The spleen."
   ],
   "avoid": "Amoxicillin; rough play and sport for 4 weeks",
@@ -9614,7 +9617,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -9630,7 +9633,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -9640,7 +9643,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -9655,16 +9658,16 @@ OPD_DATA.add("childDdx", {
  },
  "oral-candidiasis": {
   "page": "oral-candidiasis",
-  "name": "Oral thrush",
-  "short": "Oral thrush",
+  "name": "Oral candidiasis",
+  "short": "Oral candidiasis",
   "ask": [
    "White patches that leave a raw surface when wiped? Milk wipes off clean.",
    "Antibiotics, a steroid inhaler, or a bottle and dummy?",
    "Over 1 year with no reason, or coming back? Offer an HIV test, and check the sugar and the weight.",
-   "Pain on swallowing food too? It has gone down the gullet: refer."
+   "Pain on swallowing food too? It has gone down the oesophagus: refer."
   ],
   "tests": [
-   {"test": "hiv-rapid", "supports": "Thrush over 1 year without a reason", "against": ""},
+   {"test": "hiv-rapid", "supports": "Candidiasis over 1 year without a reason", "against": ""},
    {"test": "rbs", "supports": "Diabetes", "against": ""}
   ],
   "look": [
@@ -9691,8 +9694,8 @@ OPD_DATA.add("childDdx", {
  },
  "mouth-ulcers": {
   "page": "stomatitis",
-  "name": "Mouth ulcers (herpes or aphthous)",
-  "short": "Mouth ulcers",
+  "name": "Stomatitis (herpetic or aphthous)",
+  "short": "Stomatitis (herpetic or aphthous)",
   "ask": [
    "Fever, swollen bleeding gums and many small ulcers, 1 to 5 years? First herpes infection.",
    "One or two ulcers that come back, child well? Aphthous.",
@@ -9744,7 +9747,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -9794,7 +9797,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "first-line",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "First dose, then refer. Not in the same line as Ringer's lactate.",
@@ -9855,7 +9858,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -9869,8 +9872,8 @@ OPD_DATA.add("childDdx", {
  },
  "deep-neck-abscess": {
   "page": "deep-neck-infection",
-  "name": "Abscess behind the throat or in the neck",
-  "short": "Deep neck abscess",
+  "name": "Retropharyngeal or other deep neck abscess",
+  "short": "Retropharyngeal or deep neck abscess",
   "ask": [
    "Under 5 years, fever, will not turn or lift the head?",
    "Drooling, not eating, noisy breathing?",
@@ -9935,7 +9938,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "first-line",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "First dose, then refer. Not in the same line as Ringer's lactate.",
@@ -9989,7 +9992,7 @@ OPD_DATA.add("childDdx", {
    "Pentavalent vaccine given?"
   ],
   "act": {
-   "text": "Drooling, sitting forward, or a harsh noise on breathing in with a high fever: do not look in the throat or lay the child down. Oxygen on the lap, call the most experienced airway person, refer now",
+   "text": "Drooling, sitting forward, or a harsh stridor with a high fever: do not look in the throat or lay the child down. Oxygen on the lap, call the most experienced airway person, refer now",
    "words": ["sits forward", "sitting forward", "tripod", "cannot lie down", "epiglottitis"],
    "all": [
     [
@@ -10033,7 +10036,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "first-line",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "Once the airway is safe: do not upset the child for a cannula. Not in the same line as Ringer's lactate.",
@@ -10066,7 +10069,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["macrolide"],
     "role": "first-line",
     "dose": {
-     "text": "10 mg/kg by mouth 4 times daily for 14 days",
+     "text": "10 mg/kg orally 4 times daily for 14 days",
      "calc": {"mgPerKg": 10, "maxMg": 500, "per": "dose", "roundTo": 62.5}
     },
     "note": "Tablets of 250 mg only; for a child who can swallow.",
@@ -10118,7 +10121,7 @@ OPD_DATA.add("childDdx", {
    {"sys": "cns", "text": "Everything normal: gait, eyes, fundi, BP"}
   ],
   "often": "the examination is normal",
-  "avoid": "Painkillers on more than 2 days a week; a scan when all is normal",
+  "avoid": "Analgesics on more than 2 days a week; a scan when all is normal",
   "sources": ["stg2024", "guide"],
   "treatment": [
    {
@@ -10128,7 +10131,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -10144,7 +10147,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -10154,7 +10157,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -10175,14 +10178,14 @@ OPD_DATA.add("childDdx", {
    "Attacks of 2 hours or more, pale, vomiting, wants a dark room, better after sleep?",
    "In children it is often in front and on both sides.",
    "A parent with migraine? None in the family: the STG asks for a scan.",
-   "Belly pain or travel sickness as well?"
+   "Abdominal pain or travel sickness as well?"
   ],
   "exam": ["general", "arms-bp", "cns", "eyes", "fundi"],
   "look": [
    {"sys": "cns", "text": "Normal between attacks; look at the fundi and the gait"}
   ],
   "often": "the examination is normal between attacks",
-  "avoid": "Aspirin; painkillers on more than 2 days a week",
+  "avoid": "Aspirin; analgesics on more than 2 days a week",
   "sources": ["stg2024", "guide"],
   "treatment": [
    {
@@ -10192,7 +10195,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "first-line",
     "dose": {
-     "text": "10 mg/kg by mouth at the very start of the attack, after food; up to 3 times a day",
+     "text": "10 mg/kg orally at the very start of the attack, after food; up to 3 times a day",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -10202,7 +10205,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -10219,7 +10222,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -10235,7 +10238,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "0.15 mg/kg by mouth once, for vomiting",
+     "text": "0.15 mg/kg orally once, for vomiting",
      "calc": {"mgPerKg": 0.15, "maxMg": 4, "per": "dose", "roundTo": 0.5}
     },
     "note": "Then a dark quiet room, and sleep.",
@@ -10250,7 +10253,7 @@ OPD_DATA.add("childDdx", {
     "formulation": "Propranolol 40mg tablet",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "Preventer: 10 to 20 mg by mouth 3 times daily (a quarter to half a tablet)", "calc": null},
+    "dose": {"text": "Preventer: 10 to 20 mg orally 3 times daily (a quarter to half a tablet)", "calc": null},
     "note": "For attacks that are frequent or keep the child from school. Not in asthma. Look again at 6 weeks.",
     "link": "#/drug/propranolol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
@@ -10262,8 +10265,8 @@ OPD_DATA.add("childDdx", {
  },
  "eyesight": {
   "page": "refractive-error",
-  "name": "Eyesight needs glasses",
-  "short": "Eyesight",
+  "name": "Refractive error",
+  "short": "Refractive error",
   "ask": [
    "Comes with reading or screens, late in the day?",
    "Sits near the board or the television, screws up the eyes?",
@@ -10279,13 +10282,13 @@ OPD_DATA.add("childDdx", {
   ],
   "signs": ["cannot see the board", "cannot see board", "spectacles", "glasses"],
   "sources": ["guide"],
-  "noFirstLineVerdict": "Test the sight of each eye, then send to the eye clinic for glasses.",
+  "noFirstLineVerdict": "Test the vision of each eye, then send to the eye clinic for glasses.",
   "weights": {"headache": 1.2}
  },
  "space-occupying-lesion": {
   "page": "brain-tumours-child",
-  "name": "Brain tumour, or raised pressure in the head",
-  "short": "Raised pressure in the head",
+  "name": "Raised intracranial pressure or brain tumour",
+  "short": "Raised ICP or brain tumour",
   "ask": [
    "Worse on waking, with vomiting, getting worse over weeks?",
    "Unsteady, falls, new squint, head held to one side?",
@@ -10317,7 +10320,7 @@ OPD_DATA.add("childDdx", {
    {"sys": "cns", "text": "Walk heel to toe, finger to nose, eye movements, fundi, head size"}
   ],
   "act": {
-   "text": "Headache with vomiting on waking, a new squint, unsteady walking or drowsiness: raised pressure in the head. Refer today for a scan; no lumbar puncture first",
+   "text": "Headache with vomiting on waking, a new squint, unsteady walking or drowsiness: raised intracranial pressure. Refer today for a scan; no lumbar puncture first",
    "words": [
     "squint",
     "new squint",
@@ -10352,7 +10355,7 @@ OPD_DATA.add("childDdx", {
    ],
    "more": [
     {
-     "text": "Headache with vomiting on waking, a new squint, unsteady walking or drowsiness: raised pressure in the head. Refer today for a scan; no lumbar puncture first",
+     "text": "Headache with vomiting on waking, a new squint, unsteady walking or drowsiness: raised intracranial pressure. Refer today for a scan; no lumbar puncture first",
      "words": ["unsteady", "unsteady gait", "staggering", "cannot walk straight"],
      "unless": ["sudden", "suddenly", "since today", "since yesterday", "since morning", "chickenpox"]
     }
@@ -10366,8 +10369,8 @@ OPD_DATA.add("childDdx", {
  },
  "hydrocephalus": {
   "page": "hydrocephalus-child",
-  "name": "Water on the brain, or a blocked shunt (hydrocephalus)",
-  "short": "Hydrocephalus or shunt",
+  "name": "Hydrocephalus or shunt malfunction",
+  "short": "Hydrocephalus or shunt malfunction",
   "ask": [
    "Has a shunt? Last operation?",
    "Headache, vomiting, sleepy, or fever since then?",
@@ -10386,7 +10389,7 @@ OPD_DATA.add("childDdx", {
    ["gcs-low", 2]
   ],
   "look": [
-   {"sys": "cns", "text": "Head size on the chart, soft spot, eyes that look down, shunt under the skin"}
+   {"sys": "cns", "text": "Head size on the chart, fontanelle, eyes that look down, shunt under the skin"}
   ],
   "act": {
    "text": "A child with a shunt and headache, vomiting, fever or drowsiness: blocked or infected shunt until shown otherwise. Refer now",
@@ -10402,7 +10405,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "Raised pressure in the head: 3 to 5 mL/kg IV over 10 to 20 minutes; the sum is for 3",
+     "text": "Raised intracranial pressure: 3 to 5 mL/kg IV over 10 to 20 minutes; the sum is for 3",
      "calc": {"mgPerKg": 3, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
     },
     "note": "Head up 30°, head straight. While the referral is arranged.",
@@ -10418,7 +10421,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "Raised pressure in the head: 0.5 g/kg IV over 30 minutes",
+     "text": "Raised intracranial pressure: 0.5 g/kg IV over 30 minutes",
      "calc": {"mgPerKg": 0.5, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "g", "perMl": 0.2}
     },
     "note": "Where 3% saline is not at hand. Not in shock or with no urine. 20% holds 0.2 g in each mL.",
@@ -10437,7 +10440,7 @@ OPD_DATA.add("childDdx", {
   "short": "Head injury",
   "ask": [
    "When, how high, on to what? Passed out, and for how long?",
-   "Vomited how many times? A fit? Sleepy, or not himself?",
+   "Vomited how many times? A seizure? Sleepy, or not himself?",
    "Does the story fit the injury and the age?",
    "Clear fluid or blood from the nose or ear?"
   ],
@@ -10467,7 +10470,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "act": {
-   "text": "After a blow to the head: drowsy, vomiting again and again, a fit, or blood or clear fluid from the ear or nose. Airway, oxygen, neck still, and refer now for a scan",
+   "text": "After a blow to the head: drowsy, vomiting again and again, a seizure, or blood or clear fluid from the ear or nose. Airway, oxygen, neck still, and refer now for a scan",
    "words": [],
    "all": [
     [
@@ -10527,7 +10530,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -10541,12 +10544,12 @@ OPD_DATA.add("childDdx", {
  },
  "glomerulonephritis": {
   "page": "agn-child",
-  "name": "Kidney inflammation, or high blood pressure",
-  "short": "Nephritis or high BP",
+  "name": "Acute glomerulonephritis or hypertension",
+  "short": "Glomerulonephritis or hypertension",
   "ask": [
-   "Puffy face in the morning, dark or little urine?",
+   "Facial puffiness in the morning, dark urine or oliguria?",
    "Sore throat or skin sores 1 to 3 weeks before? Scabies?",
-   "Fits, blurred sight or drowsiness: the pressure is too high for the brain."
+   "Seizures, blurred vision or drowsiness: hypertensive encephalopathy."
   ],
   "finds": [
    ["puffy", 3],
@@ -10558,7 +10561,10 @@ OPD_DATA.add("childDdx", {
   ],
   "exam": ["general", "arms-bp", "face", "jvp-legs", "chest", "fundi", "skin"],
   "look": [
-   {"sys": "cvs", "text": "BP with a child's cuff in every child with a headache; puffy face, sores on the skin"}
+   {
+    "sys": "cvs",
+    "text": "BP with a child's cuff in every child with a headache; facial puffiness, sores on the skin"
+   }
   ],
   "tests": [
    {"test": "urine-re", "supports": "Blood, protein, casts", "against": "Normal urine makes it unlikely"},
@@ -10566,7 +10572,7 @@ OPD_DATA.add("childDdx", {
    {"test": "cbc", "supports": "", "against": ""}
   ],
   "act": {
-   "text": "High BP with headache, blurred sight, fits or drowsiness: the brain is at risk. Lower the BP slowly through a vein, stop fits, refer now",
+   "text": "Hypertension with headache, blurred vision, seizures or drowsiness: the brain is at risk. Lower the BP slowly IV, stop seizures, refer now",
    "words": [],
    "all": [
     [
@@ -10623,10 +10629,10 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "1 to 2 mg/kg by mouth once or twice daily; the sum is for 1",
+     "text": "1 to 2 mg/kg orally once or twice daily; the sum is for 1",
      "calc": {"mgPerKg": 1, "maxMg": 40, "per": "dose", "roundTo": 5}
     },
-    "note": "For swelling and high BP, with less salt and water.",
+    "note": "For swelling and hypertension, with less salt and water.",
     "link": "#/drug/furosemide",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -10639,7 +10645,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "Very high BP with headache, fits or drowsiness: 0.15 mg/kg IV slowly; again after 4 to 6 hours if needed",
+     "text": "Severe hypertension with headache, seizures or drowsiness: 0.15 mg/kg IV slowly; again after 4 to 6 hours if needed",
      "calc": {"mgPerKg": 0.15, "maxMg": 10, "per": "dose", "roundTo": 0.5}
     },
     "note": "Bring the BP down by no more than a quarter in the first 8 hours.",
@@ -10655,7 +10661,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "alternative",
     "dose": {
-     "text": "50 mg/kg by mouth once daily for 10 days",
+     "text": "50 mg/kg orally once daily for 10 days",
      "calc": {"mgPerKg": 50, "maxMg": 1000, "per": "day", "roundTo": 50, "perMl": 25}
     },
     "note": "The STG gives 15 mg/kg 3 times a day. Bigger children can take the 250 mg capsules or a 1 g tablet.",
@@ -10673,7 +10679,7 @@ OPD_DATA.add("childDdx", {
   "exam": ["general", "arms-bp", "cns", "fundi"],
   "often": "the examination is normal",
   "sources": ["guide"],
-  "noFirstLineVerdict": "Stop the daily painkiller; explain that it gets worse for some days first. See again in 2 weeks.",
+  "noFirstLineVerdict": "Stop the daily analgesic; explain that it gets worse for some days first. See again in 2 weeks.",
   "weights": {"headache": 0.4}
  },
  "carbon-monoxide": {
@@ -10732,7 +10738,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -10748,8 +10754,8 @@ OPD_DATA.add("childDdx", {
   "page": "sah-adult",
   "ask": [
    "Sudden and the worst ever?",
-   "Passed out, a fit or vomiting at the start?",
-   "Haemophilia, or low platelets?"
+   "Passed out, a seizure or vomiting at the start?",
+   "Haemophilia, or thrombocytopenia?"
   ],
   "act": {
    "text": "Sudden severe headache: refer now for a CT head, within 6 hours if possible",
@@ -10782,7 +10788,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -10797,10 +10803,10 @@ OPD_DATA.add("childDdx", {
  },
  "neurocysticercosis": {
   "page": "neurocysticercosis",
-  "name": "Pork tapeworm in the brain (neurocysticercosis)",
+  "name": "Neurocysticercosis",
   "short": "Neurocysticercosis",
   "ask": [
-   "Fits, one-sided or in one limb, in a child who is well between?",
+   "Seizures, one-sided or in one limb, in a child who is well between?",
    "Pork raised or eaten at home? Someone passing tapeworm pieces?"
   ],
   "tests": [
@@ -10811,10 +10817,10 @@ OPD_DATA.add("childDdx", {
    ["papilloedema", 1]
   ],
   "look": [
-   {"sys": "cns", "text": "Usually normal between fits"}
+   {"sys": "cns", "text": "Usually normal between seizures"}
   ],
-  "often": "the examination is normal between fits",
-  "avoid": "Albendazole before a scan and an eye check: it can bring on fits",
+  "often": "the examination is normal between seizures",
+  "avoid": "Albendazole before a scan and an eye check: it can bring on seizures",
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer for a scan and treatment with steroid cover.",
@@ -10822,8 +10828,8 @@ OPD_DATA.add("childDdx", {
  },
  "toothache": {
   "page": "toothache",
-  "name": "Tooth pain",
-  "short": "Tooth pain",
+  "name": "Dental caries or abscess",
+  "short": "Dental caries or abscess",
   "ask": ["Pain on chewing, or with cold and sweet food?", "Swollen cheek or gum? Fever?"],
   "tests": [],
   "exam": ["mouth-ears", "face", "nodes"],
@@ -10843,7 +10849,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -10859,7 +10865,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -10869,7 +10875,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -10884,7 +10890,7 @@ OPD_DATA.add("childDdx", {
  },
  "cholera": {
   "page": "cholera",
-  "name": "Cholera, or very heavy watery diarrhoea",
+  "name": "Cholera, or another severe acute watery diarrhoea",
   "short": "Cholera",
   "ask": [
    "Large watery stools like rice water, over and over?",
@@ -10892,7 +10898,7 @@ OPD_DATA.add("childDdx", {
    "Others ill, an outbreak, or travel to India?"
   ],
   "act": {
-   "text": "Stools like rice water, or many cases at once: possible cholera. Drip and ORS now, stool culture, tell the health officer today",
+   "text": "Stools like rice water, or many cases at once: possible cholera. IV fluids and ORS now, stool culture, tell the health officer today",
    "words": ["rice water", "rice watery", "rice water stool", "rice water stools", "cholera", "outbreak"]
   },
   "avoid": "Waiting for the culture before giving fluids; loperamide",
@@ -10943,10 +10949,10 @@ OPD_DATA.add("childDdx", {
     "classes": ["tetracycline"],
     "role": "alternative",
     "dose": {
-     "text": "4 mg/kg by mouth once",
+     "text": "4 mg/kg orally once",
      "calc": {"mgPerKg": 4, "maxMg": 300, "per": "single dose", "roundTo": 10}
     },
-    "note": "One dose, once vomiting has stopped. ORS or the drip is the real treatment. For a small dose open the capsule into 10 mL of water (10 mg in each mL), and give it at once with food.",
+    "note": "One dose, once vomiting has stopped. ORS or the infusion is the real treatment. For a small dose open the capsule into 10 mL of water (10 mg in each mL), and give it at once with food.",
     "link": "#/drug/doxycycline",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 2},
     "renal": [],
@@ -10999,7 +11005,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "5 mg/kg by mouth 3 times daily for 5 days",
+     "text": "5 mg/kg orally 3 times daily for 5 days",
      "calc": {"mgPerKg": 5, "maxMg": 400, "per": "dose", "roundTo": 25}
     },
     "note": "After food. The tablet is bitter: crush it into something sweet.",
@@ -11053,7 +11059,7 @@ OPD_DATA.add("childDdx", {
    ["no-point", 1]
   ],
   "look": [
-   {"sys": "general", "text": "A happy child on the growth line; soft belly"}
+   {"sys": "general", "text": "A happy child on the growth line; soft abdomen"}
   ],
   "often": "the examination and the growth are normal",
   "avoid": "Loperamide, antibiotics and a low-fat diet",
@@ -11076,10 +11082,10 @@ OPD_DATA.add("childDdx", {
  },
  "malabsorption": {
   "page": "coeliac-malabsorption",
-  "name": "Coeliac disease, or food not taken up",
-  "short": "Malabsorption",
+  "name": "Coeliac disease or malabsorption",
+  "short": "Coeliac disease or malabsorption",
   "ask": [
-   "Bulky pale stools, swollen belly, thin arms and buttocks?",
+   "Bulky pale stools, abdominal distension, thin arms and buttocks?",
    "Began months after wheat was first eaten?",
    "Chest infections too? Think of cystic fibrosis."
   ],
@@ -11093,7 +11099,7 @@ OPD_DATA.add("childDdx", {
    ["smooth-tongue", 1]
   ],
   "look": [
-   {"sys": "general", "text": "Weight and height on the chart, wasted buttocks, swollen belly"}
+   {"sys": "general", "text": "Weight and height on the chart, wasted buttocks, abdominal distension"}
   ],
   "avoid": "Stopping wheat before the test",
   "sources": ["guide"],
@@ -11106,7 +11112,7 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "Loose stools with blood for over 4 weeks, also at night?",
    "Not growing, late puberty, tired, pale?",
-   "Mouth ulcers, sore joints, red eyes, sores at the anus?"
+   "Mouth ulcers, arthralgia, red eyes, sores at the anus?"
   ],
   "exam": ["general", "growth", "abdomen", "rectal", "mouth-ears", "skin", "eyes"],
   "finds": [
@@ -11130,10 +11136,10 @@ OPD_DATA.add("childDdx", {
  "hus": {
   "page": "ttp-hus",
   "name": "Haemolytic uraemic syndrome (HUS)",
-  "short": "HUS",
+  "short": "Haemolytic uraemic syndrome (HUS)",
   "ask": [
    "Bloody stools about a week ago?",
-   "Now pale, little urine, puffy, drowsy or fits?",
+   "Now pale, oliguric, puffy, drowsy, or a seizure?",
    "Bruises or small red spots?"
   ],
   "tests": [
@@ -11152,10 +11158,10 @@ OPD_DATA.add("childDdx", {
    ["drowsy", 1]
   ],
   "look": [
-   {"sys": "general", "text": "Pale, puffy, little urine, small red spots; measure the BP"}
+   {"sys": "general", "text": "Pale, puffy, oliguria, small red spots; measure the BP"}
   ],
   "act": {
-   "text": "Pale with little urine after bloody stools: HUS, the kidneys are failing. Blood count and creatinine now, careful fluids, refer today",
+   "text": "Pale with oliguria after bloody stools: HUS, the kidneys are failing. Blood count and creatinine now, careful fluids, refer today",
    "words": [],
    "all": [
     [
@@ -11191,8 +11197,8 @@ OPD_DATA.add("childDdx", {
  },
  "medicine-gut-upset": {
   "page": "adverse-drug-reactions",
-  "name": "Medicine side effect (often an antibiotic)",
-  "short": "Medicine side effect",
+  "name": "Drug-induced vomiting or diarrhoea (often an antibiotic)",
+  "short": "Drug-induced vomiting or diarrhoea",
   "ask": ["Antibiotic, iron, zinc or a syrup in the last weeks?", "Began after it, and the child is well?"],
   "sources": ["guide"],
   "treatment": [],
@@ -11201,7 +11207,7 @@ OPD_DATA.add("childDdx", {
  },
  "hiv-diarrhoea": {
   "page": "hiv-child",
-  "ask": ["Diarrhoea for 14 days or more, thrush, poor growth?", "Mother tested in pregnancy? Result?"],
+  "ask": ["Diarrhoea for 14 days or more, candidiasis, poor growth?", "Mother tested in pregnancy? Result?"],
   "sources": ["imnci2025", "guide"],
   "treatment": [],
   "noFirstLineVerdict": "Offer the HIV test to mother and child; with a positive test refer to the ART centre.",
@@ -11209,15 +11215,15 @@ OPD_DATA.add("childDdx", {
  },
  "cyclical-vomiting": {
   "page": "cyclical-vomiting",
-  "name": "Cyclical vomiting",
-  "short": "Cyclical vomiting",
+  "name": "Cyclical vomiting syndrome",
+  "short": "Cyclical vomiting syndrome",
   "ask": [
    "The same attack again and again: hours of vomiting, then well for weeks?",
    "Pale, sleepy, starts at the same hour?",
    "Migraine in the family? Set off by excitement, fasting or infection?"
   ],
   "tests": [
-   {"test": "rbs", "supports": "Low sugar, or diabetes", "against": ""},
+   {"test": "rbs", "supports": "Hypoglycaemia, or diabetes", "against": ""},
    {"test": "urine-re", "supports": "Ketones; infection", "against": ""},
    {"test": "rft", "supports": "", "against": ""}
   ],
@@ -11239,10 +11245,10 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "0.15 mg/kg by mouth or IV at the start of the attack",
+     "text": "0.15 mg/kg orally or IV at the start of the attack",
      "calc": {"mgPerKg": 0.15, "maxMg": 4, "per": "dose", "roundTo": 0.5}
     },
-    "note": "Then a dark quiet room, sleep, and sips of ORS. Green vomit or a swollen belly is never this.",
+    "note": "Then a dark quiet room, sleep, and sips of ORS. Bilious vomiting or abdominal distension is never this.",
     "link": "#/drug/ondansetron",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 6},
     "renal": [],
@@ -11307,7 +11313,7 @@ OPD_DATA.add("childDdx", {
  },
  "piles-fissure": {
   "page": "constipation-child",
-  "name": "Split at the anus (anal fissure)",
+  "name": "Anal fissure",
   "short": "Anal fissure",
   "ask": [
    "Bright red blood on hard stool or on the paper?",
@@ -11353,8 +11359,8 @@ OPD_DATA.add("childDdx", {
  },
  "vaginitis": {
   "page": "vulvovaginitis-child",
-  "name": "Sore vulva (vulvovaginitis)",
-  "short": "Sore vulva",
+  "name": "Vulvovaginitis",
+  "short": "Vulvovaginitis",
   "ask": [
    "Burning on the outside, itching, redness, some discharge?",
    "Soap, bubble bath, tight nylon pants, wiping from back to front?",
@@ -11363,7 +11369,7 @@ OPD_DATA.add("childDdx", {
    "Ask gently, and once alone with the carer: could anyone have hurt or touched her?"
   ],
   "tests": [
-   {"test": "urine-re", "supports": "To tell it from a bladder infection", "against": ""},
+   {"test": "urine-re", "supports": "To tell it from cystitis", "against": ""},
    {"test": "vaginal-swab", "supports": "Pus or fever: a swab from the outside only", "against": ""}
   ],
   "exam": ["general", "vulva", "abdomen", "rectal"],
@@ -11386,8 +11392,8 @@ OPD_DATA.add("childDdx", {
  },
  "balanitis": {
   "page": "phimosis-child",
-  "name": "Sore foreskin (balanitis), or a tight one",
-  "short": "Sore or tight foreskin",
+  "name": "Balanitis or phimosis",
+  "short": "Balanitis or phimosis",
   "ask": [
    "Red, swollen, pus under the foreskin, burning?",
    "Does not go back but no pain? Normal in most boys before school age.",
@@ -11422,7 +11428,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "alternative",
     "dose": {
-     "text": "25 mg/kg by mouth 6-hourly for 7 days, on an empty stomach",
+     "text": "25 mg/kg orally 6-hourly for 7 days, on an empty stomach",
      "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
     },
     "note": "Only when red, swollen and hot, or with a fever; 5 to 7 days.",
@@ -11438,7 +11444,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -11453,8 +11459,8 @@ OPD_DATA.add("childDdx", {
  },
  "bed-wetting": {
   "page": "enuresis-child",
-  "name": "Bed-wetting, or wet by day",
-  "short": "Bed-wetting",
+  "name": "Enuresis or daytime incontinence",
+  "short": "Enuresis",
   "ask": [
    "Never dry for 6 months, or dry before and wet again? Again: sugar, infection, worry.",
    "Wet by day too, runs to the toilet, holds on?",
@@ -11473,7 +11479,7 @@ OPD_DATA.add("childDdx", {
    ["bladder", 2]
   ],
   "look": [
-   {"sys": "msk", "text": "Low back for a dimple, hair or lump; ankle jerks; the belly for stool"}
+   {"sys": "msk", "text": "Low back for a dimple, hair or lump; ankle jerks; the abdomen for stool"}
   ],
   "often": "the examination is normal",
   "avoid": "Punishing, waking the child again and again, and medicine before these",
@@ -11484,19 +11490,19 @@ OPD_DATA.add("childDdx", {
  },
  "urine-retention": {
   "page": "acute-urinary-retention",
-  "name": "Cannot pass urine (full bladder)",
-  "short": "Full bladder",
+  "name": "Urinary retention",
+  "short": "Urinary retention",
   "ask": [
-   "Last passed when? Full lump low in the belly?",
+   "Last passed when? Full lump low in the abdomen?",
    "Sore vulva or foreskin, or hard stools? Usual reasons.",
    "Weak legs, back pain, numb? The spinal cord.",
    "Boy with a weak stream since birth? Valves.",
-   "A cold or antihistamine medicine?"
+   "A decongestant or an antihistamine?"
   ],
   "tests": [
    {
     "test": "ultrasound-abdomen",
-    "supports": "Full bladder, swollen kidneys",
+    "supports": "Distended bladder, hydronephrosis",
     "against": "An empty bladder: think of dehydration or the kidneys"
    },
    {"test": "urine-re", "supports": "", "against": ""},
@@ -11514,7 +11520,7 @@ OPD_DATA.add("childDdx", {
    {"sys": "abdomen", "text": "Bladder above the pubis; genitals; legs and low back"}
   ],
   "act": {
-   "text": "No urine for 12 hours: feel or scan the bladder now. Full: warm bath, pain relief, then a catheter. Empty: fluids if dry, RFT, refer",
+   "text": "Anuria for 12 hours: feel or scan the bladder now. Full: warm bath, pain relief, then a catheter. Empty: fluids if dry, RFT, refer",
    "words": [
     "not passing urine",
     "no urine",
@@ -11533,7 +11539,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -11547,15 +11553,15 @@ OPD_DATA.add("childDdx", {
  },
  "urethral-valves": {
   "page": "posterior-urethral-valves",
-  "name": "Valves in the urethra (boys)",
-  "short": "Urethral valves",
+  "name": "Posterior urethral valves",
+  "short": "Posterior urethral valves",
   "ask": [
    "Weak stream or dribbling since birth?",
    "Infections of the urine again and again? Poor growth?",
    "Seen on the scan before birth?"
   ],
   "tests": [
-   {"test": "ultrasound-abdomen", "supports": "Swollen kidneys, thick bladder", "against": ""},
+   {"test": "ultrasound-abdomen", "supports": "Hydronephrosis, thick bladder", "against": ""},
    {"test": "rft", "supports": "", "against": ""},
    {"test": "urine-re", "supports": "", "against": ""}
   ],
@@ -11569,7 +11575,7 @@ OPD_DATA.add("childDdx", {
   ],
   "who": "m",
   "act": {
-   "text": "A boy with a weak stream or dribbling since birth: valves until shown otherwise. Kidney function and ultrasound now, refer this week; today if ill",
+   "text": "A boy with a weak stream or dribbling since birth: valves until shown otherwise. Renal function and ultrasound now, refer this week; today if ill",
    "words": ["weak stream since birth", "dribbling since birth", "poor stream since birth"]
   },
   "sources": ["guide"],
@@ -11579,8 +11585,8 @@ OPD_DATA.add("childDdx", {
  },
  "coloured-urine": {
   "page": "haematuria-child",
-  "name": "Coloured urine from food or medicine",
-  "short": "Coloured urine",
+  "name": "Pigmenturia (food or drugs)",
+  "short": "Pigmenturia (food or drugs)",
   "ask": [
    "Beetroot, sweets, rifampicin, a red syrup?",
    "Pale and yellow after a medicine, beans or an infection? G6PD.",
@@ -11600,7 +11606,7 @@ OPD_DATA.add("childDdx", {
   ],
   "exam": ["general", "skin", "abdomen", "msk"],
   "look": [
-   {"sys": "general", "text": "Pale, yellow, sore calves"}
+   {"sys": "general", "text": "Pale, yellow, calf tenderness"}
   ],
   "act": {
    "text": "Dark urine in a pale child, or after a new medicine: red cells may be breaking down. Stop new medicines, Hb and creatinine now, refer today",
@@ -11617,15 +11623,15 @@ OPD_DATA.add("childDdx", {
  },
  "kidney-failure": {
   "page": "aki-child",
-  "name": "Kidney failure",
-  "short": "Kidney failure",
+  "name": "Renal failure: acute kidney injury or chronic kidney disease",
+  "short": "Renal failure (AKI or CKD)",
   "ask": [
-   "Little or no urine for 12 hours although drinking?",
+   "Oliguria or anuria for 12 hours although drinking?",
    "Loose stools, a snake bite, leptospirosis, or new medicines before it?",
-   "Swollen, breathing deeply, fits?"
+   "Swollen, breathing deeply, seizures?"
   ],
   "act": {
-   "text": "Little urine with swelling, deep breathing or drowsiness: potassium, creatinine and ECG now, measure what goes in and out, refer today",
+   "text": "Oliguria with swelling, deep (Kussmaul) breathing or drowsiness: potassium, creatinine and ECG now, measure what goes in and out, refer today",
    "words": [],
    "all": [
     ["little urine", "less urine", "no urine", "not passing urine"],
@@ -11640,8 +11646,8 @@ OPD_DATA.add("childDdx", {
  },
  "epididymo-orchitis": {
   "page": "acute-scrotum-child",
-  "name": "Swollen scrotum: torsion of a small appendage, infection, or a hydrocele",
-  "short": "Swollen scrotum, other",
+  "name": "Torsion of the appendix testis, epididymo-orchitis or hydrocele",
+  "short": "Epididymo-orchitis or hydrocele",
   "ask": [
    "Sudden pain: torsion of the testis until shown otherwise.",
    "Painless, soft, bigger by evening, light shines through? A hydrocele.",
@@ -11671,7 +11677,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -11686,11 +11692,11 @@ OPD_DATA.add("childDdx", {
  },
  "genital-ulcer": {
   "page": "genital-ulcer-approach",
-  "name": "Sores on the genitals (think of abuse)",
-  "short": "Genital sores",
+  "name": "Genital ulcers (consider sexual abuse)",
+  "short": "Genital ulcers",
   "ask": [
-   "Painful small blisters: herpes. Painless sore or flat wet lumps: syphilis.",
-   "Sores in the mouth too?",
+   "Painful small vesicles: herpes. Painless ulcer or condylomata lata: syphilis.",
+   "Oral ulcers too?",
    "Say it once, calmly: these can come from abuse. Who looks after the child?"
   ],
   "tests": [
@@ -11702,7 +11708,7 @@ OPD_DATA.add("childDdx", {
    {"sys": "repro", "text": "Look only; draw what you see"}
   ],
   "act": {
-   "text": "Genital sores or warts in a child: possible sexual abuse. Keep the child safe today, do not question again and again, tell the hospital's child protection team and refer",
+   "text": "Genital ulcers or warts in a child: possible sexual abuse. Keep the child safe today, do not question again and again, tell the hospital's child protection team and refer",
    "words": [
     "genital sores",
     "genital ulcer",
@@ -11723,8 +11729,8 @@ OPD_DATA.add("childDdx", {
  },
  "muscle-spine": {
   "page": "back-pain-child",
-  "name": "Muscle or posture pain",
-  "short": "Muscle or posture pain",
+  "name": "Musculoskeletal or postural back pain",
+  "short": "Musculoskeletal or postural pain",
   "ask": [
    "After sport, a heavy bag, loads or long sitting?",
    "Better at rest, sleeps through, plays again?",
@@ -11753,7 +11759,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -11769,7 +11775,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -11779,7 +11785,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -11794,8 +11800,8 @@ OPD_DATA.add("childDdx", {
  },
  "spondylolisthesis": {
   "page": "back-pain-child",
-  "name": "Stress fracture of the low spine (spondylolysis), or a slipped vertebra",
-  "short": "Spondylolysis",
+  "name": "Spondylolysis or spondylolisthesis",
+  "short": "Spondylolysis or spondylolisthesis",
   "ask": ["Football, gymnastics, dance, archery or heavy loads?", "Worse on bending back, better at rest?"],
   "tests": [
    {"test": "xray-spine", "supports": "A break in the arch, or a slip", "against": "Can be normal early: MRI"}
@@ -11813,7 +11819,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -11823,7 +11829,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -11838,8 +11844,8 @@ OPD_DATA.add("childDdx", {
  },
  "curved-spine": {
   "page": "scoliosis",
-  "name": "Curved spine (scoliosis), or a round back",
-  "short": "Curved spine",
+  "name": "Scoliosis or kyphosis",
+  "short": "Scoliosis or kyphosis",
   "ask": [
    "One shoulder higher, clothes hang uneven?",
    "Growing fast? Periods begun?",
@@ -11908,11 +11914,11 @@ OPD_DATA.add("childDdx", {
  },
  "spinal-infection": {
   "page": "spondylodiscitis",
-  "name": "Infection of the spine (disc or bone)",
-  "short": "Spine infection",
+  "name": "Discitis or vertebral osteomyelitis",
+  "short": "Discitis or vertebral osteomyelitis",
   "ask": [
    "A small child who stops walking, sitting or bending, cries on nappy change?",
-   "Fever, even a low one? A boil or skin sore before?",
+   "Fever, even a low one? A furuncle or skin sore before?",
    "Yaks, cattle or raw milk?"
   ],
   "finds": [
@@ -11972,7 +11978,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide"]
@@ -11984,7 +11990,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "alternative",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "Not in the same line as Ringer's lactate.",
@@ -11998,8 +12004,8 @@ OPD_DATA.add("childDdx", {
  },
  "spinal-cancer": {
   "page": "back-pain-child",
-  "name": "Tumour of the spine, cord or belly",
-  "short": "Tumour",
+  "name": "Spinal, cord or abdominal tumour",
+  "short": "Spinal or abdominal tumour",
   "ask": [
    "Pain at night that wakes the child, getting worse for weeks?",
    "Pale, bruises, tired, not eating?",
@@ -12024,18 +12030,18 @@ OPD_DATA.add("childDdx", {
    ["liver-big", 1]
   ],
   "look": [
-   {"sys": "msk", "text": "Tap the spine; legs, reflexes; feel the belly for a mass"}
+   {"sys": "msk", "text": "Tap the spine; legs, reflexes; feel the abdomen for a mass"}
   ],
-  "avoid": "Steroids before a diagnosis, and weeks of painkillers",
+  "avoid": "Steroids before a diagnosis, and weeks of analgesics",
   "sources": ["guide"],
   "treatment": [],
-  "noFirstLineVerdict": "Blood count and film today, X-ray, ultrasound of the belly; refer for MRI this week.",
+  "noFirstLineVerdict": "Blood count and film today, X-ray, ultrasound of the abdomen; refer for MRI this week.",
   "weights": {"back-pain": 0.7}
  },
  "cauda-equina": {
   "page": "back-pain-child",
-  "name": "Pressed spinal cord",
-  "short": "Pressed cord",
+  "name": "Spinal cord compression",
+  "short": "Spinal cord compression",
   "ask": [
    "Legs weak, unsteady, or numb?",
    "Cannot pass urine, or wet and soiled again?",
@@ -12071,8 +12077,8 @@ OPD_DATA.add("childDdx", {
  },
  "spinal-injury": {
   "page": "trauma-child",
-  "name": "Injury of the spine",
-  "short": "Spine injury",
+  "name": "Spinal trauma",
+  "short": "Spinal trauma",
   "ask": [
    "Height of the fall, vehicle, landed on the head or bottom?",
    "Weak, numb or tingling, even for a moment?",
@@ -12118,7 +12124,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -12148,8 +12154,8 @@ OPD_DATA.add("childDdx", {
  },
  "axial-spondyloarthritis": {
   "page": "jia-child",
-  "name": "Arthritis with a stiff back",
-  "short": "Arthritis of the back",
+  "name": "Juvenile spondyloarthritis (enthesitis-related arthritis)",
+  "short": "Juvenile spondyloarthritis",
   "ask": [
    "Over 6 years, stiff in the morning, better on moving?",
    "Sore heels or knees, red eye, bowel disease, a relative?"
@@ -12169,7 +12175,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -12179,7 +12185,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -12194,7 +12200,7 @@ OPD_DATA.add("childDdx", {
  },
  "chronic-pain": {
   "page": "acute-pain-child",
-  "name": "Pain without a disease (functional pain)",
+  "name": "Functional (chronic primary) pain",
   "short": "Functional pain",
   "ask": ["Pain in many places for over 3 months, tests normal?", "Sleep, school missed, bullying, worry?"],
   "avoid": "More tests, and injections",
@@ -12205,10 +12211,10 @@ OPD_DATA.add("childDdx", {
  },
  "transient-synovitis": {
   "page": "limping-child",
-  "name": "Irritable hip after a cold (transient synovitis)",
-  "short": "Irritable hip",
+  "name": "Transient synovitis of the hip",
+  "short": "Transient synovitis",
   "ask": [
-   "3 to 10 years, limps for a day or two, had a cold a week or two ago?",
+   "3 to 10 years, limps for a day or two, had a viral URTI a week or two ago?",
    "No fever, walks a few steps, eats and plays?",
    "Fever, will not stand at all? Then it is a septic hip until shown otherwise."
   ],
@@ -12236,7 +12242,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -12246,7 +12252,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -12263,7 +12269,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -12277,8 +12283,8 @@ OPD_DATA.add("childDdx", {
  },
  "perthes": {
   "page": "hip-child",
-  "name": "Perthes disease of the hip",
-  "short": "Perthes",
+  "name": "Legg-Calvé-Perthes disease",
+  "short": "Perthes disease",
   "ask": [
    "4 to 9 years, more often a boy, limps for weeks, little pain?",
    "Pain in the knee with a normal knee? Examine the hip."
@@ -12308,7 +12314,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -12377,7 +12383,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -12392,8 +12398,8 @@ OPD_DATA.add("childDdx", {
  },
  "limb-fracture": {
   "page": "fractures-child",
-  "name": "Broken bone",
-  "short": "Broken bone",
+  "name": "Fracture",
+  "short": "Fracture",
   "ask": [
    "What happened, who saw it? Does the story fit?",
    "1 to 3 years: a small twist can break the shin, and the first X-ray can be normal.",
@@ -12433,7 +12439,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -12449,7 +12455,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -12459,7 +12465,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -12491,8 +12497,8 @@ OPD_DATA.add("childDdx", {
  },
  "sprain": {
   "page": "fractures-child",
-  "name": "Sprain or bruise",
-  "short": "Sprain or bruise",
+  "name": "Sprain or contusion",
+  "short": "Sprain or contusion",
   "ask": [
    "Twisted while playing? Walks on it?",
    "In children the bone breaks before the ligament: press the bone ends."
@@ -12507,7 +12513,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -12523,7 +12529,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -12533,7 +12539,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -12574,7 +12580,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -12589,10 +12595,10 @@ OPD_DATA.add("childDdx", {
  },
  "kneecap-pain": {
   "page": "osgood-schlatter",
-  "name": "Sore bump below the knee (Osgood-Schlatter), or behind the kneecap",
-  "short": "Knee, from sport",
+  "name": "Osgood-Schlatter disease or patellofemoral pain",
+  "short": "Osgood-Schlatter or patellofemoral",
   "ask": [
-   "10 years or more, runs and jumps, a sore bump below the kneecap?",
+   "10 years or more, runs and jumps, a sore bump below the patella?",
    "Night pain or a limp? X-ray, and examine the hip."
   ],
   "finds": [
@@ -12600,7 +12606,7 @@ OPD_DATA.add("childDdx", {
    ["shin-lump", 1]
   ],
   "look": [
-   {"sys": "msk", "text": "Press the bump below the kneecap; then turn the hip"}
+   {"sys": "msk", "text": "Press the bump below the patella; then turn the hip"}
   ],
   "avoid": "Injections and plaster",
   "sources": ["guide"],
@@ -12612,7 +12618,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -12628,7 +12634,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -12638,7 +12644,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -12654,8 +12660,8 @@ OPD_DATA.add("childDdx", {
  },
  "heel-pain": {
   "page": "sever-disease",
-  "name": "Sore heel in a growing child (Sever)",
-  "short": "Sever heel",
+  "name": "Calcaneal apophysitis (Sever disease)",
+  "short": "Calcaneal apophysitis (Sever disease)",
   "ask": ["8 to 14 years, football or running, both heels?"],
   "finds": [
    ["heel-tender", 3]
@@ -12674,7 +12680,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -12689,8 +12695,8 @@ OPD_DATA.add("childDdx", {
  },
  "viral-arthritis": {
   "page": "chikungunya",
-  "name": "Sore joints with a virus",
-  "short": "Viral joints",
+  "name": "Viral arthralgia or arthritis",
+  "short": "Viral arthralgia or arthritis",
   "ask": [
    "Fever or a rash in the last 2 weeks?",
    "South or India, mosquito bites, others ill?",
@@ -12706,7 +12712,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -12732,7 +12738,7 @@ OPD_DATA.add("childDdx", {
     "complaints": ["joint-pain"]
    }
   },
-  "avoid": "Ibuprofen, aspirin, injections into the muscle and a needle in the joint",
+  "avoid": "Ibuprofen, aspirin, IM injections and a needle in the joint",
   "sources": ["guide"],
   "treatment": [
    {
@@ -12742,7 +12748,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -12777,7 +12783,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -12797,7 +12803,7 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "Bowed legs, thick wrists, late to walk?",
    "Kept indoors, only breast milk without vitamin D, little milk or egg?",
-   "Fits or cramps? Low calcium."
+   "Seizures or cramps? Low calcium."
   ],
   "tests": [
    {"test": "calcium", "supports": "Low, with a high alkaline phosphatase", "against": ""},
@@ -12821,7 +12827,7 @@ OPD_DATA.add("childDdx", {
  "lupus": {
   "page": "jia-child",
   "ask": [
-   "Over 9 years, girl, sore joints with a rash of the cheeks, mouth ulcers, hair loss?",
+   "Over 9 years, girl, arthralgia with a rash of the cheeks, mouth ulcers, hair loss?",
    "Foamy urine, tired, fever?"
   ],
   "sources": ["guide"],
@@ -12831,7 +12837,7 @@ OPD_DATA.add("childDdx", {
  },
  "reactive-arthritis": {
   "page": "jia-child",
-  "name": "Sore joint after loose stools (reactive arthritis)",
+  "name": "Reactive arthritis (after enteritis)",
   "short": "Reactive arthritis",
   "ask": ["Loose stools or a sore throat 1 to 4 weeks before?", "Red eyes?"],
   "sources": ["guide"],
@@ -12843,7 +12849,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -12853,7 +12859,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -12868,8 +12874,8 @@ OPD_DATA.add("childDdx", {
  },
  "pulled-elbow": {
   "page": "pulled-elbow",
-  "name": "Pulled elbow",
-  "short": "Pulled elbow",
+  "name": "Radial head subluxation (pulled elbow)",
+  "short": "Radial head subluxation (pulled elbow)",
   "ask": ["1 to 4 years, lifted or pulled by the hand, then stopped using the arm?", "A fall? Then X-ray first."],
   "tests": [
    {
@@ -12893,13 +12899,13 @@ OPD_DATA.add("childDdx", {
  },
  "chest-wall-pain": {
   "page": "chest-pain-child",
-  "name": "Chest wall pain (muscle, rib joint, or a catch)",
-  "short": "Chest wall pain",
+  "name": "Musculoskeletal chest pain (costochondritis, precordial catch)",
+  "short": "Musculoskeletal chest pain",
   "ask": [
    "One spot, worse on moving or pressing?",
    "A stab for seconds to minutes at rest, sharp on breathing in, then gone? A harmless catch.",
    "After sport, coughing or a heavy load?",
-   "Never with running, never with a faint?"
+   "Never with running, never with syncope?"
   ],
   "tests": [],
   "exam": ["general", "chest-wall", "chest", "heart"],
@@ -12908,7 +12914,7 @@ OPD_DATA.add("childDdx", {
    ["pain-breath", 1]
   ],
   "look": [
-   {"sys": "resp", "text": "Press along the ribs and the breastbone: the same pain; the rest is normal"}
+   {"sys": "resp", "text": "Press along the ribs and the sternum: the same pain; the rest is normal"}
   ],
   "avoid": "ECG, X-ray and blood tests when nothing else is wrong",
   "sources": ["guide"],
@@ -12920,7 +12926,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -12936,7 +12942,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -12946,7 +12952,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -12961,10 +12967,10 @@ OPD_DATA.add("childDdx", {
  },
  "gord": {
   "page": "chest-pain-child",
-  "name": "Reflux or a sore gullet",
-  "short": "Reflux",
+  "name": "Gastro-oesophageal reflux or oesophagitis",
+  "short": "GORD or oesophagitis",
   "ask": [
-   "Burning behind the breastbone after food or on lying down?",
+   "Burning behind the sternum after food or on lying down?",
    "Swallowed a tablet dry, or something sharp or burning?"
   ],
   "tests": [],
@@ -12997,15 +13003,15 @@ OPD_DATA.add("childDdx", {
  },
  "anxiety-panic": {
   "page": "anxiety-depression-child",
-  "name": "Worry or a panic attack",
-  "short": "Worry or panic",
+  "name": "Anxiety or panic attack",
+  "short": "Anxiety or panic attack",
   "ask": [
    "School, exams, bullying, a loss at home?",
    "Tingling fingers, cannot get a full breath, afraid?",
    "Ask the older child alone; ask about harm to self."
   ],
   "tests": [
-   {"test": "ecg", "supports": "If it comes with running, a faint or a racing heart", "against": "Normal"}
+   {"test": "ecg", "supports": "If it comes with running, syncope or palpitations", "against": "Normal"}
   ],
   "exam": ["general", "heart", "chest"],
   "finds": [
@@ -13020,8 +13026,8 @@ OPD_DATA.add("childDdx", {
  },
  "pleural-effusion": {
   "page": "pneumonia-child",
-  "name": "Fluid or pus round the lung",
-  "short": "Fluid round the lung",
+  "name": "Pleural effusion or empyema",
+  "short": "Pleural effusion or empyema",
   "ask": [
    "Pneumonia that is not better after 2 days of treatment?",
    "Weeks of fever, weight loss, TB at home?",
@@ -13041,7 +13047,7 @@ OPD_DATA.add("childDdx", {
    ["trachea-away", 2]
   ],
   "act": {
-   "text": "Pus round the lung is possible: oxygen, X-ray, first antibiotic through a vein, refer today for a drain",
+   "text": "Empyema is possible: oxygen, X-ray, IV first antibiotic, refer today for a drain",
    "words": [
     "empyema",
     "pus in chest",
@@ -13061,7 +13067,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "Not in the same line as Ringer's lactate.",
@@ -13080,14 +13086,14 @@ OPD_DATA.add("childDdx", {
      "text": "50 mg/kg IV 6-hourly",
      "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "dose", "roundTo": 25}
     },
-    "note": "With ceftriaxone when it came on fast, after a skin infection or measles.",
+    "note": "With ceftriaxone when it came on fast, after a skin and soft tissue infection or measles.",
     "link": "#/drug/cloxacillin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide"]
@@ -13097,11 +13103,11 @@ OPD_DATA.add("childDdx", {
  },
  "pneumothorax": {
   "page": "pneumothorax-child",
-  "name": "Collapsed lung (pneumothorax)",
-  "short": "Collapsed lung",
+  "name": "Pneumothorax",
+  "short": "Pneumothorax",
   "ask": ["Sudden, one side, then short of breath?", "Tall and thin, asthma, or a blow to the chest?"],
   "act": {
-   "text": "Air round the lung with hard breathing, blue lips or a low BP: needle into that side now, before any X-ray, then a drain and refer",
+   "text": "Pneumothorax with respiratory distress, central cyanosis or hypotension: needle into that side now, before any X-ray, then a drain and refer",
    "words": ["pneumothorax", "collapsed lung"],
    "all": [
     ["sudden", "suddenly"],
@@ -13144,7 +13150,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -13159,16 +13165,16 @@ OPD_DATA.add("childDdx", {
  },
  "pericarditis": {
   "page": "myocarditis",
-  "name": "Inflamed heart (myocarditis or pericarditis)",
-  "short": "Inflamed heart",
+  "name": "Myocarditis or pericarditis",
+  "short": "Myocarditis or pericarditis",
   "ask": [
-   "A cold or loose stools in the last 2 weeks, now pale, tired, breathless?",
+   "A viral URTI or loose stools in the last 2 weeks, now pale, tired, breathless?",
    "Better sitting forward, worse lying flat?",
-   "Belly pain and vomiting with a fast heart? Easily missed."
+   "Abdominal pain and vomiting with tachycardia? Easily missed."
   ],
   "tests": [
    {"test": "ecg", "supports": "ST changes, small waves", "against": "Does not exclude it"},
-   {"test": "cxr", "supports": "Big heart", "against": ""},
+   {"test": "cxr", "supports": "Cardiomegaly", "against": ""},
    {"test": "troponin", "supports": "Raised", "against": ""},
    {"test": "echo", "supports": "Fluid, or a weak heart", "against": ""}
   ],
@@ -13183,7 +13189,7 @@ OPD_DATA.add("childDdx", {
    ["liver-big", 2]
   ],
   "act": {
-   "text": "Fast heart, pale and breathless after a virus: the heart may be inflamed. Oxygen, ECG, no fast drip, refer now",
+   "text": "Tachycardia, pale and breathless after a virus: the heart may be inflamed. Oxygen, ECG, no rapid infusion, refer now",
    "words": ["myocarditis", "pericarditis"],
    "all": [
     ["chest pain", "breathless", "breathlessness", "difficulty breathing", "fast breathing", "short of breath"],
@@ -13217,13 +13223,13 @@ OPD_DATA.add("childDdx", {
   "avoid": "Fast fluids; sport for 3 to 6 months",
   "sources": ["guide"],
   "treatment": [],
-  "noFirstLineVerdict": "Admit and refer: rest, oxygen, ECG watched. Water tablets only with wet lungs, after talking to the hospital.",
+  "noFirstLineVerdict": "Admit and refer: rest, oxygen, ECG watched. Diuretics only with pulmonary oedema, after talking to the hospital.",
   "weights": {"chest-pain": 0.7, "breathlessness": 0.5}
  },
  "fast-heartbeat": {
   "page": "arrhythmias-child",
-  "name": "Racing heart (SVT)",
-  "short": "Racing heart",
+  "name": "Supraventricular tachycardia (SVT)",
+  "short": "Supraventricular tachycardia (SVT)",
   "ask": [
    "Starts and stops at once, like a switch?",
    "Too fast to count? Over 180 a minute at rest, over 220 in a baby.",
@@ -13240,7 +13246,7 @@ OPD_DATA.add("childDdx", {
    ["fast", 1]
   ],
   "act": {
-   "text": "Racing heart with a faint, grey skin or hard breathing: oxygen, ECG running, synchronised shock 1 J/kg now, refer. Well: ice water on the face first (see Treatment)",
+   "text": "Palpitations with syncope, grey skin or respiratory distress: oxygen, ECG running, synchronised shock 1 J/kg now, refer. Well: ice water on the face first (see Treatment)",
    "words": ["svt", "supraventricular tachycardia"],
    "all": [
     [
@@ -13306,16 +13312,16 @@ OPD_DATA.add("childDdx", {
  },
  "child-heart": {
   "page": "chd-child",
-  "name": "Heart disease: from birth, thick heart muscle, or a tight valve",
-  "short": "Heart disease",
+  "name": "Structural heart disease (congenital, hypertrophic cardiomyopathy, aortic stenosis)",
+  "short": "Structural heart disease",
   "ask": [
    "Pain, faint or breathlessness on running?",
-   "Blue lips, squats after play, does not grow?",
+   "Central cyanosis, squats after play, does not grow?",
    "A murmur heard before, or an operation?",
    "A sudden death under 50 in the family?"
   ],
   "tests": [
-   {"test": "ecg", "supports": "Thick heart, long QT", "against": ""},
+   {"test": "ecg", "supports": "Hypertrophic cardiomyopathy, long QT", "against": ""},
    {"test": "cxr", "supports": "Size and shape of the heart", "against": ""},
    {"test": "echo", "supports": "", "against": ""}
   ],
@@ -13331,7 +13337,7 @@ OPD_DATA.add("childDdx", {
    ["no-gain", 1]
   ],
   "act": {
-   "text": "Chest pain or a faint while running: the heart until shown otherwise. ECG now, no sport, refer this week; today if fainted",
+   "text": "Chest pain or syncope while running: the heart until shown otherwise. ECG now, no sport, refer this week; today if fainted",
    "words": [
     "sudden death in family",
     "sudden death in the family",
@@ -13382,16 +13388,16 @@ OPD_DATA.add("childDdx", {
   },
   "sources": ["guide"],
   "treatment": [],
-  "noFirstLineVerdict": "No sport until an echo is done. Refer; blue spells or a faint: today.",
+  "noFirstLineVerdict": "No sport until an echo is done. Refer; cyanotic spells or syncope: today.",
   "weights": {"chest-pain": 0.6, "breathlessness": 0.7, "dizziness": 0.9}
  },
  "chest-injury": {
   "page": "trauma-child",
-  "name": "Chest injury",
-  "short": "Chest injury",
+  "name": "Chest trauma",
+  "short": "Chest trauma",
   "ask": ["Height, vehicle, handlebar, horn or kick?", "A child's ribs bend: the lung can be hurt without a break."],
   "act": {
-   "text": "Serious chest injury: oxygen, IV line, look for air and blood round the lung (needle first if the BP falls), feel the belly, refer now",
+   "text": "Serious chest injury: oxygen, IV line, look for pneumothorax and haemothorax (needle first if the BP falls), feel the abdomen, refer now",
    "words": ["flail", "flail chest", "stab wound", "gunshot", "stabbed"],
    "all": [
     [
@@ -13466,7 +13472,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -13499,7 +13505,7 @@ OPD_DATA.add("childDdx", {
   "page": "chickenpox-child",
   "ask": [
    "Burning pain in a band on one side, then blisters?",
-   "Chickenpox before, often in the first year? Weak defences?"
+   "Varicella before, often in the first year? Weak defences?"
   ],
   "avoid": "Aspirin",
   "sources": ["guide"],
@@ -13511,7 +13517,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -13526,8 +13532,8 @@ OPD_DATA.add("childDdx", {
  },
  "breast-bud": {
   "page": "puberty-disorders",
-  "name": "Normal breast bud",
-  "short": "Breast bud",
+  "name": "Thelarche (normal breast bud)",
+  "short": "Thelarche (normal breast bud)",
   "ask": [
    "Girl from 8 years or boy from 9: a sore button under the nipple, one side first?",
    "Girl under 8, or boy under 9? Too early: refer."
@@ -13546,11 +13552,11 @@ OPD_DATA.add("childDdx", {
  },
  "anaphylaxis": {
   "page": "anaphylaxis-child",
-  "name": "Severe allergy (anaphylaxis)",
-  "short": "Severe allergy",
+  "name": "Anaphylaxis",
+  "short": "Anaphylaxis",
   "ask": [
    "Food, a sting, an injection or a medicine in the last 2 hours?",
-   "Hives, swollen lips, vomiting, went quiet or floppy?",
+   "Urticaria, swollen lips, vomiting, went quiet or floppy?",
    "Had it before? Asthma?"
   ],
   "tests": [],
@@ -13564,10 +13570,10 @@ OPD_DATA.add("childDdx", {
    ["tongue-swollen", 2]
   ],
   "look": [
-   {"sys": "general", "text": "Skin, lips, tongue; noise on breathing in; wheeze; pulse and BP"}
+   {"sys": "general", "text": "Skin, lips, tongue; stridor; wheeze; pulse and BP"}
   ],
   "act": {
-   "text": "Possible anaphylaxis: the injection into the outer thigh now (see Treatment), again after 5 minutes. Lay flat, or on the lap if breathing is hard; oxygen, drip 10 mL/kg, watch 6 to 12 hours",
+   "text": "Possible anaphylaxis: the injection into the outer thigh now (see Treatment), again after 5 minutes. Lay flat, or on the lap if breathing is hard; oxygen, IV fluids 10 mL/kg, watch 6 to 12 hours",
    "words": ["anaphylaxis"],
    "all": [
     [
@@ -13682,7 +13688,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -13714,7 +13720,7 @@ OPD_DATA.add("childDdx", {
      "text": "Stridor at rest: 0.5 mL/kg of 1 mg/mL (at most 5 mL) by nebuliser, with oxygen",
      "calc": {"mgPerKg": 0.5, "maxMg": 5, "per": "dose", "roundTo": 0.5, "unit": "mL"}
     },
-    "note": "For a noise on breathing in, after the injection.",
+    "note": "For stridor, after the injection.",
     "link": "#/drug/adrenaline_im",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -13752,7 +13758,7 @@ OPD_DATA.add("childDdx", {
    "Pale, tired, eats soil or ice?",
    "Much cow's milk or tea, little meat or egg?",
    "Barefoot: hookworm? Blood in the stool? Malaria area?",
-   "Yellow eyes, a big spleen, or relatives with it? Thalassaemia."
+   "Jaundice, splenomegaly, or relatives with it? Thalassaemia."
   ],
   "tests": [
    {
@@ -13778,7 +13784,7 @@ OPD_DATA.add("childDdx", {
    ["spoon-nails", 2]
   ],
   "act": {
-   "text": "Very pale and breathless: Hb and blood group now, oxygen. Under 4 g/dL, or under 6 with hard breathing: blood today, 10 mL/kg slowly; refer",
+   "text": "Very pale and breathless: Hb and blood group now, oxygen. Under 4 g/dL, or under 6 with respiratory distress: blood today, 10 mL/kg slowly; refer",
    "words": ["severe anaemia", "severe pallor", "very pale"],
    "all": [
     ["pale", "pallor", "looks pale", "paleness"],
@@ -13836,7 +13842,7 @@ OPD_DATA.add("childDdx", {
       ]
      }
     },
-    "note": "Never while the bowel may be blocked: vomiting with a swollen belly, or no stool.",
+    "note": "Never while the bowel may be blocked: vomiting with abdominal distension, or no stool.",
     "link": "#/drug/albendazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 1},
     "renal": [],
@@ -13847,11 +13853,11 @@ OPD_DATA.add("childDdx", {
  },
  "hape": {
   "page": "altitude-adult",
-  "name": "Water on the lungs from height",
-  "short": "High altitude lungs",
+  "name": "High-altitude pulmonary oedema (HAPE)",
+  "short": "High-altitude pulmonary oedema (HAPE)",
   "ask": [
    "Came up over 2500 m in the last 4 days, or came home from the lowlands?",
-   "Breathless at rest, cough, blue lips, worse at night?"
+   "Breathless at rest, cough, central cyanosis, worse at night?"
   ],
   "act": {
    "text": "Breathless at rest after coming up: oxygen and go down at least 1000 m now; carry the child",
@@ -13887,7 +13893,7 @@ OPD_DATA.add("childDdx", {
     ]
    ]
   },
-  "avoid": "Walking, and water tablets",
+  "avoid": "Walking, and diuretics",
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Oxygen and going down are the treatment. Fever too: treat pneumonia as well.",
@@ -13895,11 +13901,11 @@ OPD_DATA.add("childDdx", {
  },
  "weak-breathing": {
   "page": "neuromuscular-child",
-  "name": "Weak breathing muscles (Guillain-Barré, snake bite, muscle disease)",
-  "short": "Weak breathing muscles",
+  "name": "Neuromuscular respiratory failure (Guillain-Barré, snakebite, myopathy)",
+  "short": "Neuromuscular respiratory failure",
   "ask": [
    "Legs weak first, then climbing up, after loose stools or a cold?",
-   "Drooping eyelids, choking, weak voice, slept on the floor? A krait.",
+   "Ptosis, choking, weak voice, slept on the floor? A krait.",
    "A boy who falls often and climbs up his own legs?"
   ],
   "tests": [
@@ -13916,7 +13922,7 @@ OPD_DATA.add("childDdx", {
   ],
   "act": {
    "notIn": ["snake-bite"],
-   "text": "Weak child with shallow breathing or a weak cry: the breathing muscles may be failing, even with a normal SpO₂. Nothing by mouth, bag and mask ready, refer now",
+   "text": "Weak child with shallow breathing or a weak cry: the breathing muscles may be failing, even with a normal SpO₂. Nil by mouth, bag and mask ready, refer now",
    "words": ["drooping eyelids", "ptosis"],
    "all": [
     [
@@ -13953,8 +13959,8 @@ OPD_DATA.add("childDdx", {
  },
  "unfit-overweight": {
   "page": "obesity-child",
-  "name": "Unfit or overweight",
-  "short": "Unfit or overweight",
+  "name": "Physical deconditioning or obesity",
+  "short": "Deconditioning or obesity",
   "ask": ["Only on running, better within minutes of rest, no cough, no wheeze?", "Snores, sleepy by day?"],
   "tests": [],
   "exam": ["general", "growth", "chest", "heart"],
@@ -13968,10 +13974,10 @@ OPD_DATA.add("childDdx", {
  },
  "pneumocystis": {
   "page": "hiv-child",
-  "name": "Pneumocystis lungs (HIV)",
-  "short": "Pneumocystis",
+  "name": "Pneumocystis pneumonia (PCP), with HIV",
+  "short": "Pneumocystis pneumonia (PCP)",
   "ask": [
-   "2 to 12 months, very fast breathing, little to hear, low SpO₂?",
+   "2 to 12 months, marked tachypnoea, little to hear, low SpO₂?",
    "Mother's HIV test? White patches, not growing?"
   ],
   "tests": [
@@ -13993,7 +13999,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["sulfonamide"],
     "role": "severe",
     "dose": {
-     "text": "4 mg/kg of trimethoprim by mouth twice daily for 5 days",
+     "text": "4 mg/kg of trimethoprim orally twice daily for 5 days",
      "calc": {"mgPerKg": 4, "maxMg": 160, "per": "dose", "roundTo": 4, "unit": "mg of trimethoprim", "perMl": 8}
     },
     "note": "High dose, 4 times a day for 3 weeks: the hospital sets it. The first dose here only after talking to them.",
@@ -14009,8 +14015,8 @@ OPD_DATA.add("childDdx", {
  },
  "simple-faint": {
   "page": "syncope-child",
-  "name": "Simple faint",
-  "short": "Simple faint",
+  "name": "Vasovagal syncope",
+  "short": "Vasovagal syncope",
   "ask": [
    "Standing long, hot, hungry, saw blood, in pain or afraid?",
    "Felt sick, warm, vision grey, then slid down, pale?",
@@ -14035,11 +14041,11 @@ OPD_DATA.add("childDdx", {
  },
  "postural-hypotension": {
   "page": "syncope-child",
-  "name": "Dry, or BP that falls on standing",
-  "short": "Dry, or low BP",
+  "name": "Dehydration or orthostatic hypotension",
+  "short": "Dehydration or orthostatic hypotension",
   "ask": [
    "Loose stools, vomiting, fever, little to drink?",
-   "Bleeding, black stool, heavy periods?",
+   "Bleeding, melaena, heavy periods?",
    "Growing fast, thin, worse in the morning?"
   ],
   "tests": [
@@ -14076,8 +14082,8 @@ OPD_DATA.add("childDdx", {
  },
  "benign-vertigo": {
   "page": "vertigo-child",
-  "name": "Short spells of spinning in small children (benign vertigo)",
-  "short": "Benign vertigo of childhood",
+  "name": "Benign paroxysmal vertigo of childhood",
+  "short": "Benign paroxysmal vertigo of childhood",
   "ask": [
    "1 to 6 years: suddenly afraid, holds on to you, pale, eyes may flicker?",
    "Over in seconds to minutes, awake the whole time, then plays at once?",
@@ -14097,9 +14103,9 @@ OPD_DATA.add("childDdx", {
  },
  "vestibular-neuritis": {
   "page": "vertigo-child",
-  "name": "Inflamed inner ear",
-  "short": "Inflamed inner ear",
-  "ask": ["Spinning for days after a cold or with an ear infection?", "Hears less? Discharge from the ear?"],
+  "name": "Labyrinthitis or vestibular neuritis",
+  "short": "Labyrinthitis or vestibular neuritis",
+  "ask": ["Spinning for days after a viral URTI or with an ear infection?", "Hears less? Discharge from the ear?"],
   "avoid": "More than 3 days of tablets for dizziness",
   "sources": ["guide"],
   "treatment": [
@@ -14110,7 +14116,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "5 to 11 years 15 mg, 12 years 30 mg, by mouth 3 times a day",
+     "text": "5 to 11 years 15 mg, 12 years 30 mg, orally 3 times a day",
      "calc": {
       "ageBands": [
        {"from": 60, "to": 144, "text": "15 mg, 3 times a day"},
@@ -14131,10 +14137,10 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "0.15 mg/kg by mouth once, if vomiting stops the ORS",
+     "text": "0.15 mg/kg orally once, if vomiting stops the ORS",
      "calc": {"mgPerKg": 0.15, "maxMg": 4, "per": "dose", "roundTo": 0.5}
     },
-    "note": "Not while the bowel may be blocked, or with green vomit.",
+    "note": "Not while the bowel may be blocked, or with bilious vomiting.",
     "link": "#/drug/ondansetron",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 6},
     "renal": [],
@@ -14153,8 +14159,8 @@ OPD_DATA.add("childDdx", {
  },
  "ear-disease": {
   "page": "otitis-child",
-  "name": "Long-standing ear infection, glue or wax",
-  "short": "Ear disease",
+  "name": "Chronic otitis media, glue ear or impacted cerumen",
+  "short": "Chronic otitis media or cerumen",
   "ask": [
    "Discharge for over 2 weeks? Smelly?",
    "Hears less, clumsy, poor at school?",
@@ -14182,13 +14188,13 @@ OPD_DATA.add("childDdx", {
   "avoid": "Syringing; gentamicin drops",
   "sources": ["guide", "imnci2025"],
   "treatment": [],
-  "noFirstLineVerdict": "Dry the ear with a wick 4 times a day; with a hole in the drum, ear drops that do not harm the ear. ENT.",
+  "noFirstLineVerdict": "Dry the ear with a wick 4 times a day; with a perforated tympanic membrane, ear drops that do not harm the ear. ENT.",
   "weights": {"dizziness": 0.8}
  },
  "low-sugar": {
   "page": "hypo-child",
-  "name": "Low blood sugar",
-  "short": "Low sugar",
+  "name": "Hypoglycaemia",
+  "short": "Hypoglycaemia",
   "ask": [
    "No food since last night? Ill, not eating, loose stools?",
    "On insulin, or took someone's diabetes tablets?",
@@ -14198,7 +14204,7 @@ OPD_DATA.add("childDdx", {
    {"test": "rbs", "supports": "Under 54 mg/dL: treat", "against": ""}
   ],
   "act": {
-   "text": "Low sugar: treat now, by mouth if awake (sugar water, then food), into the vein if drowsy (see Treatment). Check again in 15 minutes",
+   "text": "Hypoglycaemia: treat now, orally if awake (sugar water, then food), IV if drowsy (see Treatment). Check again in 15 minutes",
    "words": ["low sugar", "hypoglycaemia", "hypoglycemia", "low rbs"],
    "all": [
     ["insulin", "diabetic", "diabetes tablets", "not eaten", "drank alcohol"],
@@ -14241,7 +14247,7 @@ OPD_DATA.add("childDdx", {
      "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
      "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
     },
-    "note": "Then feed, or go on with sugar in the drip.",
+    "note": "Then feed, or go on with dextrose in the infusion.",
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -14252,8 +14258,8 @@ OPD_DATA.add("childDdx", {
  },
  "epileptic-fit": {
   "page": "epilepsy-child",
-  "name": "Fit (epilepsy or another cause)",
-  "short": "Fit",
+  "name": "Seizure (epilepsy or another cause)",
+  "short": "Seizure",
   "ask": [
    "Someone saw it? Ask for a phone video.",
    "Stiff, then jerks, eyes open, blue, bit the tongue, wet; sleepy after?",
@@ -14263,7 +14269,7 @@ OPD_DATA.add("childDdx", {
   "tests": [
    {"test": "rbs", "supports": "Every time", "against": ""},
    {"test": "calcium", "supports": "Under 2 years, or rickets", "against": ""},
-   {"test": "ecg", "supports": "First fit without fever", "against": ""},
+   {"test": "ecg", "supports": "First seizure without fever", "against": ""},
    {"test": "ct-head", "supports": "One-sided, or not fully awake after it", "against": ""},
    {"test": "eeg", "supports": "Before any long-term medicine", "against": ""}
   ],
@@ -14275,7 +14281,7 @@ OPD_DATA.add("childDdx", {
    ["burn-cig", 1]
   ],
   "look": [
-   {"sys": "cns", "text": "Awake? One side weak? Pale patches on the skin; head size"}
+   {"sys": "cns", "text": "Awake? Hemiparesis? Pale patches on the skin; head size"}
   ],
   "signs": [
    "fits",
@@ -14293,7 +14299,7 @@ OPD_DATA.add("childDdx", {
    "febrile fit"
   ],
   "act": {
-   "text": "Still fitting, or not awake between fits: on the side, oxygen, check the sugar, stop the fit now (see Treatment). Over 5 minutes, one-sided, or first fit without fever: refer today",
+   "text": "Still fitting, or not awake between seizures: on the side, oxygen, check the sugar, stop the seizure now (see Treatment). Over 5 minutes, one-sided, or first seizure without fever: refer today",
    "words": [
     "still fitting",
     "fitting now",
@@ -14303,7 +14309,7 @@ OPD_DATA.add("childDdx", {
     "continuous fits"
    ]
   },
-  "avoid": "Long-term medicine after one fit; a spoon in the mouth",
+  "avoid": "Long-term medicine after one seizure; a spoon in the mouth",
   "sources": ["guide", "stg2024"],
   "treatment": [
    {
@@ -14326,7 +14332,7 @@ OPD_DATA.add("childDdx", {
     "link": "#/drug/diazepam",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
     ],
     "sources": ["imnci2025", "stg2024"]
    },
@@ -14347,7 +14353,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 50,
       "action": "warn",
-      "text": "Levetiracetam: the first dose stays the same; smaller doses after it in kidney impairment (this guide's card)."
+      "text": "Levetiracetam: the first dose stays the same; smaller doses after it in renal impairment (this guide's card)."
      }
     ],
     "sources": ["guide"]
@@ -14374,14 +14380,14 @@ OPD_DATA.add("childDdx", {
  "breath-holding": {
   "page": "breath-holding-spells",
   "name": "Breath-holding spell",
-  "short": "Breath-holding",
+  "short": "Breath-holding spell",
   "ask": [
    "6 months to 5 years: always after crying, anger, pain or fright?",
    "Blue or pale, then limp or stiff, awake within a minute?",
    "Without a trigger, or in sleep? Then not this: ECG, epilepsy."
   ],
   "tests": [
-   {"test": "hb", "supports": "Low iron is common", "against": ""},
+   {"test": "hb", "supports": "Iron deficiency is common", "against": ""},
    {"test": "ecg", "supports": "Pale spells, or often", "against": "Normal"}
   ],
   "exam": ["general", "heart", "cns"],
@@ -14425,7 +14431,7 @@ OPD_DATA.add("childDdx", {
    "Mother with lupus?"
   ],
   "act": {
-   "text": "Slow heart with a faint or a low BP: lie them flat, ECG, IV line, treat now (see Treatment), stop what slows the heart, refer now",
+   "text": "Bradycardia with syncope or hypotension: lie them flat, ECG, IV line, treat now (see Treatment), stop what slows the heart, refer now",
    "words": ["complete heart block", "third degree heart block", "third degree block"],
    "all": [
     [
@@ -14587,7 +14593,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "Pesticide, with a wet chest: 0.02 to 0.05 mg/kg IV, doubled every 5 minutes until the chest is clear; the sum is for 0.02",
+     "text": "Pesticide, with bronchorrhoea: 0.02 to 0.05 mg/kg IV, doubled every 5 minutes until the chest is clear; the sum is for 0.02",
      "calc": {"mgPerKg": 0.02, "maxMg": 2, "per": "dose", "roundTo": 0.06, "perMl": 0.6}
     },
     "note": "The chest is the target, not the pupils. No top dose here: go on until the chest is dry.",
@@ -14601,10 +14607,10 @@ OPD_DATA.add("childDdx", {
  },
  "after-virus-ataxia": {
   "page": "acute-ataxia-child",
-  "name": "Unsteady after a virus (cerebellar ataxia)",
-  "short": "Unsteady after a virus",
+  "name": "Acute post-infectious cerebellar ataxia",
+  "short": "Post-infectious cerebellar ataxia",
   "ask": [
-   "Chickenpox or another virus 1 to 3 weeks before?",
+   "Varicella or another virus 1 to 3 weeks before?",
    "Wide, drunken walk since today or yesterday, but bright and awake?",
    "No fever, headache, vomiting or drowsiness? If any: scan."
   ],
@@ -14647,16 +14653,16 @@ OPD_DATA.add("childDdx", {
  },
  "stroke": {
   "page": "stroke-child",
-  "name": "Stroke, or weak on one side after a fit",
-  "short": "Stroke, or weak side",
+  "name": "Stroke, or post-ictal (Todd) paresis",
+  "short": "Stroke, or post-ictal (Todd) paresis",
   "ask": [
    "Time last seen well?",
-   "A fit just before? Weakness after a fit goes within a day.",
-   "Heart disease, sickle cell, chickenpox in the last year, a neck injury, very dry?"
+   "A seizure just before? Weakness after a seizure goes within a day.",
+   "Heart disease, sickle cell, varicella in the last year, a neck injury, very dry?"
   ],
   "act": {
    "notIn": ["snake-bite"],
-   "text": "A child suddenly weak on one side, or who cannot speak: write the time, RBS now, oxygen over 94%, nothing by mouth, ring for a scan, refer now",
+   "text": "A child with sudden hemiparesis, or who cannot speak: write the time, RBS now, oxygen over 94%, nil by mouth, ring for a scan, refer now",
    "words": [
     "weak on one side",
     "weakness of one side",
@@ -14678,18 +14684,18 @@ OPD_DATA.add("childDdx", {
     "hemiplegia"
    ]
   },
-  "avoid": "Lowering the BP, and any blood-thinning medicine before the scan",
+  "avoid": "Lowering the BP, and any anticoagulant before the scan",
   "sources": ["guide"],
   "treatment": [],
-  "noFirstLineVerdict": "Scan first, then the hospital decides on blood-thinning medicine.",
+  "noFirstLineVerdict": "Scan first, then the hospital decides on anticoagulant.",
   "weights": {"dizziness": 0.7, "snake-bite": 0.1}
  },
  "medicine-dizziness": {
   "page": "poisoning-child",
-  "name": "Side effect of a medicine",
-  "short": "Medicine side effect",
+  "name": "Drug-induced dizziness",
+  "short": "Drug-induced dizziness",
   "ask": [
-   "New medicine: for fits, allergy, worms, vomiting?",
+   "New medicine: for seizures, allergy, worms, vomiting?",
    "Injections for TB or sepsis: hears less?",
    "Whose tablets are in the house?"
   ],
@@ -14705,7 +14711,7 @@ OPD_DATA.add("childDdx", {
   "page": "heat-illness",
   "ask": ["Hot day, sport, closed car, wrapped up?", "Confused, or stopped sweating?"],
   "act": {
-   "text": "Possible heatstroke: cool them first, now (strip, wet the skin and fan, or cold water up to the neck), then a drip and RBS; refer",
+   "text": "Possible heatstroke: cool them first, now (strip, wet the skin and fan, or cold water up to the neck), then IV fluids and RBS; refer",
    "words": ["heat stroke", "heatstroke"],
    "all": [
     [
@@ -14823,7 +14829,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -14839,7 +14845,7 @@ OPD_DATA.add("childDdx", {
      "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
      "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
     },
-    "note": "Then feed, or go on with sugar in the drip.",
+    "note": "Then feed, or go on with dextrose in the infusion.",
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -15005,7 +15011,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "alternative",
     "dose": {
-     "text": "25 mg/kg by mouth 6-hourly for 7 days, on an empty stomach",
+     "text": "25 mg/kg orally 6-hourly for 7 days, on an empty stomach",
      "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
     },
     "note": "Only when infected: wet, crusted, hot. For 5 to 7 days.",
@@ -15019,10 +15025,10 @@ OPD_DATA.add("childDdx", {
  },
  "bites-stings": {
   "page": "papular-urticaria",
-  "name": "Insect bites (papular urticaria) or a sting",
-  "short": "Insect bites",
+  "name": "Insect bites (papular urticaria) or stings",
+  "short": "Insect bites or papular urticaria",
   "ask": [
-   "Itchy bumps in groups or lines, on arms, legs and waist, new ones each morning? The family may have none.",
+   "Itchy papules in groups or lines, on arms, legs and waist, new ones each morning? The family may have none.",
    "Fleas, bedbugs, mosquitoes, animals in the bed?",
    "A sting: how many? Swollen lips, wheeze, vomiting?",
    "A thin winding line that moves, after barefoot play? Creeping worm."
@@ -15036,7 +15042,7 @@ OPD_DATA.add("childDdx", {
    ["golden", 1]
   ],
   "act": {
-   "text": "Many stings: the venom can hurt the blood, muscles and kidneys. Drip, urine colour and amount, kidneys and potassium now, admit, again next day",
+   "text": "Many stings: the venom can hurt the blood, muscles and kidneys. IV fluids, urine colour and amount, kidneys and potassium now, admit, again next day",
    "words": [
     "many stings",
     "many bees",
@@ -15213,7 +15219,7 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "Honey-coloured crusts, spreading? Blisters that burst?",
    "Itch under it? Scabies, eczema, lice or bites first.",
-   "Swollen face or red urine 2 to 3 weeks later? Kidneys."
+   "Facial swelling or red urine 2 to 3 weeks later? Kidneys."
   ],
   "tests": [
    {"test": "pus-swab", "supports": "If it does not heal", "against": ""},
@@ -15247,7 +15253,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {
-     "text": "25 mg/kg by mouth 6-hourly for 7 days, on an empty stomach",
+     "text": "25 mg/kg orally 6-hourly for 7 days, on an empty stomach",
      "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
     },
     "note": "Many sores, blisters, or fever. 5 to 7 days. Capsules only.",
@@ -15263,7 +15269,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "alternative",
     "dose": {
-     "text": "25 mg/kg by mouth 12-hourly for 5 days",
+     "text": "25 mg/kg orally 12-hourly for 5 days",
      "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
     },
     "note": "Capsules only: open one into food for a small child.",
@@ -15279,7 +15285,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["macrolide"],
     "role": "alternative",
     "dose": {
-     "text": "Penicillin allergy: 10 mg/kg by mouth 4 times daily for 5 days",
+     "text": "Penicillin allergy: 10 mg/kg orally 4 times daily for 5 days",
      "calc": {"mgPerKg": 10, "maxMg": 500, "per": "dose", "roundTo": 62.5}
     },
     "note": "Tablets of 250 mg only.",
@@ -15296,10 +15302,10 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "A sore lump, soft in the middle?",
    "Fever, or redness spreading round it?",
-   "Boils that come back? Look at the family, sugar, HIV."
+   "Furuncles that come back? Look at the family, sugar, HIV."
   ],
   "tests": [
-   {"test": "rbs", "supports": "Boils that come back", "against": ""},
+   {"test": "rbs", "supports": "Furuncles that come back", "against": ""},
    {"test": "pus-swab", "supports": "", "against": ""}
   ],
   "exam": ["general", "rash", "nodes"],
@@ -15313,7 +15319,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "alternative",
     "dose": {
-     "text": "25 mg/kg by mouth 6-hourly for 7 days, on an empty stomach",
+     "text": "25 mg/kg orally 6-hourly for 7 days, on an empty stomach",
      "calc": {"mgPerKg": 25, "maxMg": 500, "per": "dose", "roundTo": 62.5}
     },
     "note": "After draining: only with spreading redness, fever, the face or hand, or a small baby. 5 days.",
@@ -15329,7 +15335,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -15344,8 +15350,8 @@ OPD_DATA.add("childDdx", {
  },
  "fungal-skin": {
   "page": "fungal-skin",
-  "name": "Ringworm (skin or scalp)",
-  "short": "Ringworm",
+  "name": "Tinea (corporis or capitis)",
+  "short": "Tinea (corporis or capitis)",
   "ask": [
    "A ring with a scaly edge?",
    "Scalp: bald, scaly, broken hairs? A wet, sore swelling (kerion)?",
@@ -15386,7 +15392,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "Scalp ringworm: 20 mg/kg by mouth once a day with milk or fatty food, for 6 to 8 weeks",
+     "text": "Scalp tinea: 20 mg/kg orally once a day with milk or fatty food, for 6 to 8 weeks",
      "calc": {"mgPerKg": 20, "maxMg": 1000, "per": "day", "roundTo": 62.5}
     },
     "note": "From 1 month. Liver test first. A cream alone does not cure the scalp.",
@@ -15402,7 +15408,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "Wide, or a steroid cream was used: 10 mg/kg by mouth once a day with fatty food, for 4 weeks",
+     "text": "Wide, or a steroid cream was used: 10 mg/kg orally once a day with fatty food, for 4 weeks",
      "calc": {"mgPerKg": 10, "maxMg": 500, "per": "day", "roundTo": 62.5}
     },
     "note": "Liver test first.",
@@ -15416,8 +15422,8 @@ OPD_DATA.add("childDdx", {
  },
  "nappy-rash": {
   "page": "nappy-rash",
-  "name": "Nappy rash",
-  "short": "Nappy rash",
+  "name": "Napkin dermatitis (nappy rash)",
+  "short": "Napkin dermatitis",
   "ask": [
    "Red where the nappy touches, folds clear? Irritation.",
    "Folds red too, small spots at the edge, after antibiotics or loose stools? Yeast.",
@@ -15482,7 +15488,7 @@ OPD_DATA.add("childDdx", {
   "page": "urticaria",
   "ask": [
    "Each wheal gone within a day, new ones elsewhere?",
-   "A cold or fever this week? The usual cause in children.",
+   "A viral URTI or fever this week? The usual cause in children.",
    "Egg, milk, peanut, fish, a medicine or a sting within 2 hours before?",
    "Swollen lips, hoarse, wheeze, vomiting, floppy? That is severe allergy."
   ],
@@ -15537,7 +15543,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "1 mg/kg by mouth once each morning for 3 to 5 days",
+     "text": "1 mg/kg orally once each morning for 3 to 5 days",
      "calc": {"mgPerKg": 1, "maxMg": 40, "per": "day", "roundTo": 2.5}
     },
     "note": "",
@@ -15552,7 +15558,7 @@ OPD_DATA.add("childDdx", {
  },
  "contact-dermatitis": {
   "page": "hand-foot-dermatitis",
-  "name": "Skin reaction to touch (contact dermatitis)",
+  "name": "Contact dermatitis",
   "short": "Contact dermatitis",
   "ask": [
    "Shape of a shoe, button, earring, elastic, plaster or plant?",
@@ -15615,8 +15621,8 @@ OPD_DATA.add("childDdx", {
  },
  "seborrhoeic-dermatitis": {
   "page": "seb-napkin-dermatitis",
-  "name": "Cradle cap (seborrhoeic dermatitis)",
-  "short": "Cradle cap",
+  "name": "Seborrhoeic dermatitis (cradle cap)",
+  "short": "Seborrhoeic dermatitis",
   "ask": [
    "Greasy yellow scale on the scalp, brows, behind the ears, in the folds?",
    "Not itchy, feeds and sleeps well?"
@@ -15685,8 +15691,8 @@ OPD_DATA.add("childDdx", {
  },
  "molluscum-warts": {
   "page": "viral-skin",
-  "name": "Molluscum or warts",
-  "short": "Molluscum or warts",
+  "name": "Molluscum contagiosum or viral warts",
+  "short": "Molluscum contagiosum or viral warts",
   "ask": [
    "Small shiny domes with a dimple, for weeks? Molluscum.",
    "Rough lumps on hands or soles? Warts.",
@@ -15706,12 +15712,12 @@ OPD_DATA.add("childDdx", {
  },
  "lice": {
   "page": "pediculosis",
-  "name": "Head lice",
-  "short": "Head lice",
+  "name": "Pediculosis capitis (head lice)",
+  "short": "Pediculosis capitis (head lice)",
   "ask": [
    "Itch behind the ears and at the nape?",
    "A live louse on wet combing? Nits alone do not prove it.",
-   "Sores on the scalp, big glands at the back of the neck?"
+   "Sores on the scalp, lymphadenopathy at the back of the neck?"
   ],
   "tests": [],
   "exam": ["scalp-nails", "nodes", "rash"],
@@ -15747,7 +15753,7 @@ OPD_DATA.add("childDdx", {
   "page": "drug-eruptions",
   "ask": [
    "Which medicine, begun when? Usually day 4 to 14.",
-   "Fever, sore mouth or eyes, painful skin, swollen face? Dangerous.",
+   "Fever, painful mouth or eyes, painful skin, facial swelling? Dangerous.",
    "A flat red rash on day 5 of amoxicillin in a well child is often the virus."
   ],
   "tests": [
@@ -15793,18 +15799,18 @@ OPD_DATA.add("childDdx", {
     "sources": ["stg2024", "guide"]
    }
   ],
-  "noFirstLineVerdict": "Stop the medicine. A flat rash fades in 1 to 2 weeks. Write it on the card, and say whether it was hives or a flat rash.",
+  "noFirstLineVerdict": "Stop the medicine. A flat rash fades in 1 to 2 weeks. Write it on the card, and say whether it was urticaria or a flat rash.",
   "weights": {"rash-itch": 1.1}
  },
  "severe-medicine-rash": {
   "page": "sjs-child",
   "ask": [
-   "Sore mouth, eyes or genitals, with fever?",
-   "Medicine for fits, co-trimoxazole, or a painkiller in the last 8 weeks? Or a cough (Mycoplasma)?",
+   "Painful mouth, eyes or genitals, with fever?",
+   "Antiepileptics, co-trimoxazole, or an analgesic in the last 8 weeks? Or a cough (Mycoplasma)?",
    "Skin painful, dusky, or coming off?"
   ],
   "act": {
-   "text": "Painful skin, or a sore mouth or eyes, after a medicine: stop every medicine that could have done it, now, and refer today (possible SJS or TEN)",
+   "text": "Painful skin, or a painful mouth or eyes, after a medicine: stop every medicine that could have done it, now, and refer today (possible SJS or TEN)",
    "words": [
     "stevens johnson",
     "sjs",
@@ -15958,7 +15964,7 @@ OPD_DATA.add("childDdx", {
      ]
     },
     {
-     "text": "Fever with a swollen face or glands after a medicine (possible DRESS): stop it now, CBC, LFT and RFT, refer today",
+     "text": "Fever with facial swelling or lymph nodes after a medicine (possible DRESS): stop it now, CBC, LFT and RFT, refer today",
      "words": ["dress syndrome"],
      "only": {
       "complaints": ["rash-itch"]
@@ -16071,7 +16077,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -16086,8 +16092,8 @@ OPD_DATA.add("childDdx", {
  },
  "skin-herpes": {
   "page": "viral-skin",
-  "name": "Herpes of the skin (cold sore, or on eczema)",
-  "short": "Herpes of the skin",
+  "name": "Cutaneous herpes simplex (labialis, eczema herpeticum)",
+  "short": "Cutaneous herpes simplex",
   "ask": [
    "Small blisters in a group, on the lip or a finger?",
    "Eczema that is suddenly painful, with punched-out sores and fever? Dangerous."
@@ -16095,7 +16101,7 @@ OPD_DATA.add("childDdx", {
   "tests": [],
   "exam": ["general", "rash", "mouth-genitals", "eyes", "nodes"],
   "act": {
-   "text": "Eczema with painful punched-out sores or fever: herpes on eczema. Aciclovir through a vein today; near the eye: eye doctor today",
+   "text": "Eczema with painful punched-out sores or fever: herpes on eczema. IV aciclovir today; near the eye: eye doctor today",
    "words": ["eczema herpeticum", "punched out sores"],
    "all": [
     ["eczema", "known eczema"],
@@ -16126,7 +16132,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "Under 2 years 100 mg, from 2 years 200 mg, by mouth 5 times a day for 5 days",
+     "text": "Under 2 years 100 mg, from 2 years 200 mg, orally 5 times a day for 5 days",
      "calc": {
       "ageBands": [
        {"to": 24, "text": "100 mg: a quarter of a tablet"},
@@ -16157,13 +16163,13 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025"]
    }
   ],
-  "noFirstLineVerdict": "A cold sore heals by itself in 10 days; aciclovir only early or when severe.",
+  "noFirstLineVerdict": "Herpes labialis heals by itself in 10 days; aciclovir only early or when severe.",
   "weights": {"rash-itch": 0.7}
  },
  "scalded-skin": {
   "page": "ssti-child",
-  "name": "Staph scalded skin",
-  "short": "Scalded skin",
+  "name": "Staphylococcal scalded skin syndrome (SSSS)",
+  "short": "Scalded skin syndrome (SSSS)",
   "ask": [
    "Under 5 years, fever, cries when touched?",
    "Skin red like sunburn, then peels in sheets; crusts round the mouth and nose?",
@@ -16171,7 +16177,7 @@ OPD_DATA.add("childDdx", {
   ],
   "tests": [
    {"test": "blood-culture", "supports": "", "against": ""},
-   {"test": "pus-swab", "supports": "Nose, navel, eye", "against": ""},
+   {"test": "pus-swab", "supports": "Nose, umbilicus, eye", "against": ""},
    {"test": "rft", "supports": "", "against": ""}
   ],
   "exam": ["general", "rash", "mouth-genitals", "hydration"],
@@ -16184,7 +16190,7 @@ OPD_DATA.add("childDdx", {
    {"sys": "skin", "text": "Rub gently: does it slip? Inside of the mouth stays clear"}
   ],
   "act": {
-   "text": "Fever with sore red skin that peels: staph scalded skin. Handle gently, fluids as for a burn, antibiotic through a vein, refer today",
+   "text": "Fever with sore red skin that peels: staph scalded skin. Handle gently, fluids as for a burn, IV antibiotic, refer today",
    "words": ["scalded skin", "staphylococcal scalded skin", "ssss"],
    "all": [
     [
@@ -16259,7 +16265,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide"]
@@ -16271,7 +16277,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -16285,13 +16291,13 @@ OPD_DATA.add("childDdx", {
  },
  "bleeding-rash": {
   "page": "itp",
-  "name": "Low platelets (ITP) or another bleeding disorder",
-  "short": "Low platelets",
+  "name": "Immune thrombocytopenia (ITP) or another bleeding disorder",
+  "short": "ITP or another bleeding disorder",
   "ask": [
    "Well child, small red spots and bruises, 1 to 4 weeks after a virus?",
    "Bleeding from the mouth, nose, gut or in the urine? Headache?",
    "Bruises since a baby, big ones after small knocks, boy, or in the family? Haemophilia.",
-   "Pale, tired, bone pain, big glands or spleen? Leukaemia.",
+   "Pale, tired, bone pain, lymphadenopathy or splenomegaly? Leukaemia.",
    "Fever? Meningococcal infection first."
   ],
   "tests": [
@@ -16309,7 +16315,7 @@ OPD_DATA.add("childDdx", {
    ["nose-bleed", 1]
   ],
   "act": {
-   "text": "Spots that do not fade with bleeding, or with a headache or a blow to the head: blood count now, refer today; no injection into a muscle",
+   "text": "Non-blanching rash with bleeding, or with a headache or a blow to the head: blood count now, refer today; no IM injection",
    "words": [],
    "all": [
     [
@@ -16352,8 +16358,8 @@ OPD_DATA.add("childDdx", {
  },
  "pale-patches": {
   "page": "pityriasis-alba",
-  "name": "Pale dry patches (pityriasis alba)",
-  "short": "Pale dry patches",
+  "name": "Pityriasis alba",
+  "short": "Pityriasis alba",
   "ask": [
    "Pale patches on the cheeks, a little scaly, clearer after the sun?",
    "Feels normally in the patch? If not: leprosy.",
@@ -16404,7 +16410,7 @@ OPD_DATA.add("childDdx", {
   "page": "vitiligo",
   "ask": [
    "Milk white, sharp edge, round the eyes, mouth, hands, knees?",
-   "Fits, slow to learn, leaf-shaped white marks since birth? Tuberous sclerosis.",
+   "Seizures, slow to learn, leaf-shaped white marks since birth? Tuberous sclerosis.",
    "Thyroid disease or diabetes in the family?"
   ],
   "tests": [
@@ -16419,7 +16425,7 @@ OPD_DATA.add("childDdx", {
  "psoriasis": {
   "page": "psoriasis",
   "ask": [
-   "Thick red patches with silver scale: scalp, elbows, knees, navel?",
+   "Thick red patches with silver scale: scalp, elbows, knees, umbilicus?",
    "Many small drops 2 weeks after a sore throat?",
    "Pitted nails, a swollen finger or knee?"
   ],
@@ -16529,7 +16535,7 @@ OPD_DATA.add("childDdx", {
   "ask": [
    "Face, ears, backs of the hands after sun or snow?",
    "Every spring? Scars or blisters after minutes of sun: refer.",
-   "Cheeks, sore joints, mouth ulcers? Lupus."
+   "Cheeks, arthralgia, mouth ulcers? Lupus."
   ],
   "exam": ["general", "rash", "joint"],
   "sources": ["guide", "neml2025"],
@@ -16582,8 +16588,8 @@ OPD_DATA.add("childDdx", {
  },
  "birthmark": {
   "page": "infantile-haemangioma",
-  "name": "Birthmark or strawberry mark",
-  "short": "Birthmark",
+  "name": "Infantile haemangioma or naevus",
+  "short": "Infantile haemangioma or naevus",
   "ask": [
    "There at birth, or came in the first weeks and grows? Strawberry mark.",
    "Near the eye, on the lip, beard area, lower back, more than 5, or an open sore? Refer now, not later.",
@@ -16605,7 +16611,7 @@ OPD_DATA.add("childDdx", {
  "flesh-eating": {
   "page": "necfasc-fournier",
   "act": {
-   "text": "Pain far worse than the skin looks, or skin that is black, numb or crackling: possible flesh-eating infection. Surgeon now, antibiotic at once (see Treatment)",
+   "text": "Pain far worse than the skin looks, or skin that is black, numb or crackling: possible necrotising fasciitis. Surgeon now, antibiotic at once (see Treatment)",
    "words": [
     "necrotising",
     "necrotizing",
@@ -16669,7 +16675,7 @@ OPD_DATA.add("childDdx", {
    },
    "sameAs": "cellulitis"
   },
-  "ask": ["Pain far worse than it looks, very ill?", "In the days after chickenpox?"],
+  "ask": ["Pain far worse than it looks, very ill?", "In the days after varicella?"],
   "sources": ["guide"],
   "treatment": [
    {
@@ -16679,7 +16685,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "Not in the same line as Ringer's lactate.",
@@ -16705,7 +16711,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide"]
@@ -16749,9 +16755,9 @@ OPD_DATA.add("childDdx", {
  },
  "inside-itch": {
   "page": "generalised-pruritus",
-  "name": "Itch from an illness inside",
-  "short": "Itch from inside",
-  "ask": ["Yellow eyes, dark urine, pale stools?", "Tired, pale, losing weight, big glands?", "Swollen, little urine?"],
+  "name": "Pruritus of systemic disease",
+  "short": "Pruritus of systemic disease",
+  "ask": ["Jaundice, dark urine, pale stools?", "Tired, pale, losing weight, lymphadenopathy?", "Oedema, oliguria?"],
   "tests": [
    {"test": "lft", "supports": "", "against": ""},
    {"test": "cbc", "supports": "", "against": ""},
@@ -16779,8 +16785,8 @@ OPD_DATA.add("childDdx", {
  },
  "forgotten-tampon": {
   "page": "vulvovaginitis-child",
-  "name": "Something left inside (paper, bead, toy)",
-  "short": "Something left inside",
+  "name": "Vaginal foreign body",
+  "short": "Vaginal foreign body",
   "ask": [
    "Foul or blood-stained discharge that comes back after each treatment?",
    "Age 3 to 8; toilet paper is the usual thing.",
@@ -16810,8 +16816,8 @@ OPD_DATA.add("childDdx", {
  },
  "strep-vulva": {
   "page": "vulvovaginitis-child",
-  "name": "Bacterial infection of the vulva (strep)",
-  "short": "Strep infection",
+  "name": "Streptococcal vulvovaginitis",
+  "short": "Streptococcal vulvovaginitis",
   "ask": [
    "Bright red, sore, sudden, with pus?",
    "Sore throat, scarlet fever or skin sores in the last weeks, in her or at home?",
@@ -16837,7 +16843,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {
-     "text": "50 mg/kg by mouth once daily for 10 days",
+     "text": "50 mg/kg orally once daily for 10 days",
      "calc": {"mgPerKg": 50, "maxMg": 1000, "per": "day", "roundTo": 50, "perMl": 25}
     },
     "note": "For 10 days.",
@@ -16851,12 +16857,12 @@ OPD_DATA.add("childDdx", {
  },
  "thrush": {
   "page": "vulvovaginal-candidiasis",
-  "name": "Thrush (rare before puberty)",
-  "short": "Thrush",
+  "name": "Candidal vulvovaginitis (rare before puberty)",
+  "short": "Candidal vulvovaginitis",
   "ask": [
    "In nappies, on antibiotics or steroids?",
    "Thirst, passes a lot of urine, losing weight? Diabetes.",
-   "None of these? Then it is probably not thrush."
+   "None of these? Then it is probably not candidiasis."
   ],
   "tests": [
    {"test": "rbs", "supports": "Always, when out of nappies", "against": ""}
@@ -16887,10 +16893,10 @@ OPD_DATA.add("childDdx", {
  },
  "normal-discharge": {
   "page": "vulvovaginitis-child",
-  "name": "Normal discharge before the first period",
-  "short": "Normal, before periods",
+  "name": "Physiological discharge before menarche",
+  "short": "Physiological discharge before menarche",
   "ask": [
-   "Breast buds already? The first period comes about 2 years after them.",
+   "Breast buds already? Menarche comes about 2 years after them.",
    "Clear or white, no smell, no itch, no blood?"
   ],
   "tests": [],
@@ -16911,8 +16917,8 @@ OPD_DATA.add("childDdx", {
  },
  "sexual-assault": {
   "page": "child-abuse",
-  "name": "Sexual abuse",
-  "short": "Possible abuse",
+  "name": "Child sexual abuse",
+  "short": "Suspected sexual abuse",
   "ask": [
    "Speak with her alone and with a trusted woman present: \"Has anyone touched you there, or hurt you?\" Once, calmly, in her own words.",
    "When was the last time? Under 72 hours matters most.",
@@ -16963,8 +16969,8 @@ OPD_DATA.add("childDdx", {
  },
  "straddle-injury": {
   "page": "vulvovaginitis-child",
-  "name": "Injury from a fall astride",
-  "short": "Fall astride",
+  "name": "Straddle injury",
+  "short": "Straddle injury",
   "ask": [
    "Fell on a bicycle bar, fence or edge? Who saw it?",
    "Bruise in front and to one side fits a fall. A tear at the back or inside does not: think of abuse.",
@@ -17006,7 +17012,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -17022,7 +17028,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day, after food",
+     "text": "Up to 10 mg/kg orally 3 times a day, after food",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Only the 400 mg tablet is stocked: a quarter is 100 mg, a half 200 mg. Not if dry, bleeding, with kidney trouble, or while dengue is possible.",
@@ -17032,7 +17038,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -17048,8 +17054,8 @@ OPD_DATA.add("childDdx", {
  },
  "urethral-prolapse": {
   "page": "vulvovaginitis-child",
-  "name": "Urethra turned out (prolapse)",
-  "short": "Prolapse of the urethra",
+  "name": "Urethral prolapse",
+  "short": "Urethral prolapse",
   "ask": ["Spots of blood in the pants, no pain?", "A soft red ring round the urine opening?"],
   "tests": [
    {"test": "urine-re", "supports": "", "against": ""}
@@ -17066,8 +17072,8 @@ OPD_DATA.add("childDdx", {
  },
  "joined-labia": {
   "page": "vulvovaginitis-child",
-  "name": "Joined labia",
-  "short": "Joined labia",
+  "name": "Labial adhesion",
+  "short": "Labial adhesion",
   "ask": ["Under 6 years, seen by the mother, no pain?", "Dribbles after passing urine? Urine infections?"],
   "tests": [
    {"test": "urine-re", "supports": "If burning", "against": ""}
@@ -17132,19 +17138,19 @@ OPD_DATA.add("childDdx", {
  },
  "early-puberty": {
   "page": "puberty-disorders",
-  "name": "Early puberty",
-  "short": "Early puberty",
+  "name": "Precocious puberty",
+  "short": "Precocious puberty",
   "ask": [
    "Breasts, pubic hair or a period before 8 years?",
    "Growing much faster than her friends?",
-   "Headache, poor sight, fits? A brain cause.",
+   "Headache, poor vision, seizures? A brain cause.",
    "Eaten or used hormone tablets or creams?",
    "Milk-coffee spots with ragged edges?"
   ],
   "tests": [
    {"test": "xray-joint", "supports": "Left hand: bone age", "against": ""},
    {"test": "tsh", "supports": "", "against": ""},
-   {"test": "ultrasound-abdomen", "supports": "Ovaries and womb", "against": ""},
+   {"test": "ultrasound-abdomen", "supports": "Ovaries and uterus", "against": ""},
    {"test": "fsh-prolactin", "supports": "Referral level", "against": ""}
   ],
   "exam": ["general", "growth", "breasts", "vulva", "fundi", "abdomen"],
@@ -17156,16 +17162,16 @@ OPD_DATA.add("childDdx", {
   ],
   "sources": ["guide"],
   "treatment": [],
-  "noFirstLineVerdict": "Refer within weeks: height chart, X-ray of the left hand. Under 6 years, a period, headache or poor sight: this week.",
+  "noFirstLineVerdict": "Refer within weeks: height chart, X-ray of the left hand. Under 6 years, a period, headache or poor vision: this week.",
   "weights": {"vaginal-discharge": 0.5, "heavy-irregular-periods": 1.2}
  },
  "diabetes": {
   "page": "dm-child",
-  "name": "Diabetes",
-  "short": "Diabetes",
+  "name": "Diabetes mellitus",
+  "short": "Diabetes mellitus",
   "ask": [
-   "Thirst, much urine, wets the bed again, losing weight?",
-   "Vomits, belly pain, deep breathing? Acid in the blood."
+   "Thirst, polyuria, wets the bed again, losing weight?",
+   "Vomits, abdominal pain, deep (Kussmaul) breathing? Ketoacidosis."
   ],
   "tests": [
    {"test": "rbs", "supports": "11 or more with these signs", "against": "Under 7.8"},
@@ -17173,7 +17179,7 @@ OPD_DATA.add("childDdx", {
   ],
   "exam": ["general", "hydration", "growth", "vulva"],
   "act": {
-   "text": "Thirst, much urine and losing weight: sugar and ketones now, admit today",
+   "text": "Thirst, polyuria and losing weight: sugar and ketones now, admit today",
    "words": ["high sugar", "rbs high"],
    "all": [
     [
@@ -17196,8 +17202,8 @@ OPD_DATA.add("childDdx", {
  },
  "genital-warts": {
   "page": "anogenital-warts",
-  "name": "Genital warts",
-  "short": "Genital warts",
+  "name": "Anogenital warts",
+  "short": "Anogenital warts",
   "ask": [
    "Since when? Mother with warts at the birth, warts on the child's own hands?",
    "From 3 years think of abuse first."
@@ -17230,7 +17236,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "The only pain medicine at first.",
@@ -17298,7 +17304,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -17316,7 +17322,7 @@ OPD_DATA.add("childDdx", {
   "page": "snakebite-adult",
   "sources": ["snakebite-bt2024", "stg2024", "who-snake2016", "bijukchhe2025", "bhatt2020", "tshokey2025"],
   "act": {
-   "text": "Blood that does not clot, or bleeding away from the bite: the venom is in the blood. Drip, no injection into a muscle, antivenom centre now",
+   "text": "Blood that does not clot, or bleeding away from the bite: the venom is in the blood. IV fluids, no IM injection, antivenom centre now",
    "words": [
     "blood remains liquid",
     "blood remained liquid",
@@ -17894,7 +17900,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "The only pain medicine at first.",
@@ -17917,7 +17923,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -17928,14 +17934,14 @@ OPD_DATA.add("childDdx", {
     "sources": ["snakebite-bt2024", "who-snake2016"]
    }
   ],
-  "noFirstLineVerdict": "Without antivenom here: splint, drip, mark the swelling, and transfer now to a hospital that has it if the blood does not clot, there is bleeding, or the swelling runs.",
+  "noFirstLineVerdict": "Without antivenom here: splint, IV access, mark the swelling, and transfer now to a hospital that has it if the blood does not clot, there is bleeding, or the swelling runs.",
   "weights": {"snake-bite": 2.8}
  },
  "russells-viper-bite": {
   "page": "snakebite-adult",
   "sources": ["snakebite-bt2024", "stg2024", "who-snake2016"],
   "act": {
-   "text": "A faint, a low BP or an uneven pulse after a bite: lie them flat, drip, treat the shock, antivenom centre now",
+   "text": "Syncope, hypotension or irregular pulse after a bite: lie them flat, IV fluids, treat the shock, antivenom centre now",
    "words": [
     "bp 40",
     "bp 41",
@@ -18075,7 +18081,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -18104,7 +18110,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "The only pain medicine at first.",
@@ -18127,7 +18133,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -18138,7 +18144,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["snakebite-bt2024", "who-snake2016"]
    }
   ],
-  "noFirstLineVerdict": "Without antivenom here: treat the shock with a drip and fluids, and transfer now to a hospital that has it. Kidneys failing: one with dialysis.",
+  "noFirstLineVerdict": "Without antivenom here: treat the shock with IV fluids, and transfer now to a hospital that has it. Kidneys failing: one with dialysis.",
   "weights": {"snake-bite": 1.8}
  },
  "cobra-bite": {
@@ -18755,7 +18761,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "The only pain medicine at first.",
@@ -18778,7 +18784,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -18789,7 +18795,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["snakebite-bt2024", "who-snake2016"]
    }
   ],
-  "noFirstLineVerdict": "Without antivenom here: support the breathing with a bag and mask, nothing by mouth, and transfer now to a hospital that has it.",
+  "noFirstLineVerdict": "Without antivenom here: support the breathing with a bag and mask, nil by mouth, and transfer now to a hospital that has it.",
   "weights": {"snake-bite": 2.1}
  },
  "unknown-biter": {
@@ -18797,12 +18803,12 @@ OPD_DATA.add("childDdx", {
   "sources": ["snakebite-bt2024", "who-snake2016", "guide"],
   "ask": [
    "Woke at night crying, with a mark or none? A bed on the floor?",
-   "How is the child now: eyelids, belly, swelling, bleeding, swallowing?",
+   "How is the child now: eyelids, abdomen, swelling, bleeding, swallowing?",
    "Could it be a dog, cat, bat, monkey or another wild animal? Then rabies.",
    "One mark, two, a line, or many?"
   ],
   "act": {
-   "text": "A bad headache, drowsy, a fit or one weak side after a bite: bleeding in the head until shown otherwise. Airway, clotting test, antivenom centre now",
+   "text": "A bad headache, drowsy, a seizure or hemiparesis after a bite: intracranial haemorrhage until shown otherwise. Airway, clotting test, antivenom centre now",
    "words": [
     "gcs 3",
     "gcs 4",
@@ -18898,7 +18904,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "The only pain medicine at first.",
@@ -18914,7 +18920,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "0.1 mL into the skin at 2 places on days 0, 3 and 7",
+     "text": "0.1 mL intradermally at 2 places on days 0, 3 and 7",
      "calc": {
       "ageBands": [
        {"to": 24, "text": "front outer side of both thighs"},
@@ -18987,7 +18993,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -19005,7 +19011,7 @@ OPD_DATA.add("childDdx", {
   "page": "anaphylaxis-adult",
   "sources": ["snakebite-bt2024", "stg2024", "who-snake2016"],
   "act": {
-   "text": "Hives, wheeze, vomiting or a low BP while antivenom runs: stop the drip and treat as anaphylaxis (see Treatment). Start again slowly once it has settled",
+   "text": "Urticaria, wheeze, vomiting or hypotension while antivenom runs: stop the infusion and treat as anaphylaxis (see Treatment). Start again slowly once it has settled",
    "words": ["antivenom reaction", "asv reaction", "anaphylaxis to antivenom", "anaphylaxis to asv"],
    "all": [
     [
@@ -19567,7 +19573,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -19593,10 +19599,10 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth",
+     "text": "15 mg/kg orally",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
-    "note": "For shivering and fever only: a fever reaction. The drip goes on.",
+    "note": "For shivering and fever only: a fever reaction. The infusion goes on.",
     "link": "#/drug/paracetamol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -19794,7 +19800,7 @@ OPD_DATA.add("childDdx", {
      "text": "1 to 1.5 mg/kg IV slowly, once; the sum is for 1",
      "calc": {"mgPerKg": 1, "maxMg": 40, "per": "dose", "roundTo": 1, "perMl": 10}
     },
-    "note": "Only after the fluid, and once. Still little urine: refer for dialysis.",
+    "note": "Only after the fluid, and once. Still oliguria: refer for dialysis.",
     "link": "#/drug/furosemide",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -19814,7 +19820,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -19832,7 +19838,7 @@ OPD_DATA.add("childDdx", {
   "page": "compartment-adult",
   "sources": ["snakebite-bt2024", "who-snake2016", "guide"],
   "act": {
-   "text": "A tight band is on: leave it until a drip and the team are ready for a collapse, then release it. Write down when it was tied",
+   "text": "A tourniquet is on: leave it until IV access and the team are ready for a collapse, then release it. Write down when it was tied",
    "words": [
     "tied a",
     "tied around",
@@ -19990,7 +19996,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -20033,7 +20039,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "alternative",
     "dose": {
-     "text": "80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found",
+     "text": "80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
      "calc": {"mgPerKg": 80, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "When the first one does not suit. From a PHC: the first dose, then refer.",
@@ -20049,7 +20055,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "The only pain medicine at first.",
@@ -20104,7 +20110,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -20150,7 +20156,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "0.7 mg/kg a day by mouth for 5 to 7 days",
+     "text": "0.7 mg/kg a day orally for 5 to 7 days",
      "calc": {"mgPerKg": 0.7, "maxMg": 20, "per": "day", "roundTo": 2.5}
     },
     "note": "When it is no better after 3 days. Stocked from DH.",
@@ -20166,7 +20172,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -20203,7 +20209,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -20225,7 +20231,7 @@ OPD_DATA.add("childDdx", {
    "When, and washed how long, with what?",
    "Were other children bitten or licked by the same animal?",
    "Rabies vaccine before? How many doses, and is there a card?",
-   "Weak immunity: HIV, steroids, cancer treatment, very thin?"
+   "Immunosuppression: HIV, steroids, cancer treatment, very thin?"
   ],
   "act": {
    "text": "High risk of rabies: first vaccine dose now and RIG into the wounds today. No RIG here: give the vaccine, then send today",
@@ -23258,7 +23264,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "0.1 mL into the skin at 2 places on days 0, 3 and 7",
+     "text": "0.1 mL intradermally at 2 places on days 0, 3 and 7",
      "calc": {
       "ageBands": [
        {"to": 24, "text": "front outer side of both thighs"},
@@ -23353,7 +23359,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "For the pain; 20 minutes before the washing and the RIG.",
@@ -23373,7 +23379,7 @@ OPD_DATA.add("childDdx", {
    "Look in a good light: is the skin truly whole at every mark? If not, category III.",
    "Did it bleed at all, even once? Ask the child and the parent.",
    "A wild animal or a bat? Then category III.",
-   "Weak immunity? Then RIG as well."
+   "Immunosuppression? Then RIG as well."
   ],
   "treatment": [
    {
@@ -23383,7 +23389,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "0.1 mL into the skin at 2 places on days 0, 3 and 7",
+     "text": "0.1 mL intradermally at 2 places on days 0, 3 and 7",
      "calc": {
       "ageBands": [
        {"to": 24, "text": "front outer side of both thighs"},
@@ -23420,7 +23426,7 @@ OPD_DATA.add("childDdx", {
      "text": "40 IU/kg at most, once, into and round every wound",
      "calc": {"mgPerKg": 40, "maxMg": 3000, "per": "dose", "roundTo": 10, "unit": "IU", "perMl": 300}
     },
-    "note": "Only with weak immunity, or in doubt whether the skin broke. The doses as in category III.",
+    "note": "Only with immunosuppression, or in doubt whether the skin broke. The doses as in category III.",
     "link": "#/drug/erig",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -23486,7 +23492,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "0.1 mL into the skin at 1 place on days 0 and 3",
+     "text": "0.1 mL intradermally at 1 place on days 0 and 3",
      "calc": {
       "ageBands": [
        {"to": 24, "text": "front outer side of one thigh"},
@@ -23554,10 +23560,10 @@ OPD_DATA.add("childDdx", {
     "classes": ["sulfonamide"],
     "role": "first-line",
     "dose": {
-     "text": "4 mg/kg of trimethoprim by mouth twice a day for 3 days",
+     "text": "4 mg/kg of trimethoprim orally twice a day for 3 days",
      "calc": {"mgPerKg": 4, "maxMg": 160, "per": "dose", "roundTo": 4, "perMl": 8}
     },
-    "note": "Together with metronidazole. NICE's choice under 12 years when co-amoxiclav by mouth is not to be had (the NEML has it only for the vein). The syrup holds 40 mg of trimethoprim in 5 mL.",
+    "note": "Together with metronidazole. NICE's choice under 12 years when oral co-amoxiclav is not to be had (the NEML has it only for the vein). The syrup holds 40 mg of trimethoprim in 5 mL.",
     "link": "#/drug/cotrimoxazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -23572,10 +23578,10 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "7.5 mg/kg by mouth 3 times a day for 3 days",
+     "text": "7.5 mg/kg orally 3 times a day for 3 days",
      "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "dose", "roundTo": 25}
     },
-    "note": "Together with the other one, never alone. Under 12 years and co-trimoxazole does not suit: co-amoxiclav into the vein, from the district hospital up. Bitter: crush it into something sweet.",
+    "note": "Together with the other one, never alone. Under 12 years and co-trimoxazole does not suit: IV co-amoxiclav, from the district hospital up. Bitter: crush it into something sweet.",
     "link": "#/drug/metronidazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -23590,7 +23596,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["tetracycline"],
     "role": "alternative",
     "dose": {
-     "text": "2.2 mg/kg by mouth twice a day for 3 days",
+     "text": "2.2 mg/kg orally twice a day for 3 days",
      "calc": {"mgPerKg": 2.2, "maxMg": 100, "per": "dose", "roundTo": 5, "perMl": 10}
     },
     "note": "Only from 12 years. Instead of co-trimoxazole, always with metronidazole. Open the capsule into 10 mL of water (10 mg in each mL) for a small dose. Upright for 30 minutes after.",
@@ -23669,7 +23675,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "For the pain; 20 minutes before the washing and the RIG.",
@@ -23686,7 +23692,7 @@ OPD_DATA.add("childDdx", {
   "page": "animal-bite-wounds",
   "sources": ["nice-ng184", "guide", "neml2025", "murtagh-ch122"],
   "act": {
-   "text": "Infected bite with confusion, fast breathing or a low BP: sepsis. Antibiotic into the vein now (see Treatment), drip, refer",
+   "text": "Infected bite with confusion, tachypnoea or hypotension: sepsis. IV antibiotic now (see Treatment), IV fluids, refer",
    "words": ["sepsis", "septic", "septic shock"],
    "all": [
     [
@@ -23815,10 +23821,10 @@ OPD_DATA.add("childDdx", {
     "classes": ["sulfonamide"],
     "role": "first-line",
     "dose": {
-     "text": "4 mg/kg of trimethoprim by mouth twice a day for 5 days",
+     "text": "4 mg/kg of trimethoprim orally twice a day for 5 days",
      "calc": {"mgPerKg": 4, "maxMg": 160, "per": "dose", "roundTo": 4, "perMl": 8}
     },
-    "note": "Together with metronidazole. NICE's choice under 12 years when co-amoxiclav by mouth is not to be had (the NEML has it only for the vein). The syrup holds 40 mg of trimethoprim in 5 mL.",
+    "note": "Together with metronidazole. NICE's choice under 12 years when oral co-amoxiclav is not to be had (the NEML has it only for the vein). The syrup holds 40 mg of trimethoprim in 5 mL.",
     "link": "#/drug/cotrimoxazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -23833,10 +23839,10 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "7.5 mg/kg by mouth 3 times a day for 5 days, 7 if slow",
+     "text": "7.5 mg/kg orally 3 times a day for 5 days, 7 if slow",
      "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "dose", "roundTo": 25}
     },
-    "note": "Together with the other one, never alone. Under 12 years and co-trimoxazole does not suit: co-amoxiclav into the vein, from the district hospital up. Bitter: crush it into something sweet.",
+    "note": "Together with the other one, never alone. Under 12 years and co-trimoxazole does not suit: IV co-amoxiclav, from the district hospital up. Bitter: crush it into something sweet.",
     "link": "#/drug/metronidazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -23851,7 +23857,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["tetracycline"],
     "role": "alternative",
     "dose": {
-     "text": "2.2 mg/kg by mouth twice a day for 5 days",
+     "text": "2.2 mg/kg orally twice a day for 5 days",
      "calc": {"mgPerKg": 2.2, "maxMg": 100, "per": "dose", "roundTo": 5, "perMl": 10}
     },
     "note": "Only from 12 years. Instead of co-trimoxazole, always with metronidazole. Open the capsule into 10 mL of water (10 mg in each mL) for a small dose. Upright for 30 minutes after.",
@@ -23885,10 +23891,10 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "50 to 80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found. The sum is for 50",
+     "text": "50 to 80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found. The sum is for 50",
      "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
-    "note": "With metronidazole into the vein, when the first one does not suit or the child is very ill. From a PHC: the first dose, then refer.",
+    "note": "With IV metronidazole, when the first one does not suit or the child is very ill. From a PHC: the first dose, then refer.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -23919,7 +23925,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "For the pain; 20 minutes before the washing and the RIG.",
@@ -23968,7 +23974,7 @@ OPD_DATA.add("childDdx", {
   "page": "hand-injuries",
   "sources": ["nice-ng184", "guide", "murtagh-ch122", "neml2025"],
   "act": {
-   "text": "A finger that will not move, a hot joint, or tendon or bone in view: splint it, raise it, nothing by mouth, surgeon today",
+   "text": "A finger that will not move, a hot joint, or tendon or bone in view: splint it, raise it, nil by mouth, surgeon today",
    "words": [
     "cannot bend finger",
     "cannot bend fingers",
@@ -24737,10 +24743,10 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "50 to 80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found. The sum is for 50",
+     "text": "50 to 80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found. The sum is for 50",
      "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
-    "note": "With metronidazole into the vein. From a PHC: the first dose, then refer.",
+    "note": "With IV metronidazole. From a PHC: the first dose, then refer.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -24832,7 +24838,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "For the pain; 20 minutes before the washing and the RIG.",
@@ -24842,7 +24848,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Splint the hand, hold it high, nothing by mouth, and send to a surgeon today.",
+  "noFirstLineVerdict": "Splint the hand, hold it high, nil by mouth, and send to a surgeon today.",
   "weights": {"animal-bite": 1.2}
  },
  "human-bite": {
@@ -24880,10 +24886,10 @@ OPD_DATA.add("childDdx", {
     "classes": ["sulfonamide"],
     "role": "first-line",
     "dose": {
-     "text": "4 mg/kg of trimethoprim by mouth twice a day for 3 days",
+     "text": "4 mg/kg of trimethoprim orally twice a day for 3 days",
      "calc": {"mgPerKg": 4, "maxMg": 160, "per": "dose", "roundTo": 4, "perMl": 8}
     },
-    "note": "Together with metronidazole. NICE's choice under 12 years when co-amoxiclav by mouth is not to be had (the NEML has it only for the vein). The syrup holds 40 mg of trimethoprim in 5 mL.",
+    "note": "Together with metronidazole. NICE's choice under 12 years when oral co-amoxiclav is not to be had (the NEML has it only for the vein). The syrup holds 40 mg of trimethoprim in 5 mL.",
     "link": "#/drug/cotrimoxazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -24898,10 +24904,10 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "7.5 mg/kg by mouth 3 times a day for 3 days",
+     "text": "7.5 mg/kg orally 3 times a day for 3 days",
      "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "dose", "roundTo": 25}
     },
-    "note": "Together with the other one, never alone. Under 12 years and co-trimoxazole does not suit: co-amoxiclav into the vein, from the district hospital up. Bitter: crush it into something sweet.",
+    "note": "Together with the other one, never alone. Under 12 years and co-trimoxazole does not suit: IV co-amoxiclav, from the district hospital up. Bitter: crush it into something sweet.",
     "link": "#/drug/metronidazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -24916,7 +24922,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["tetracycline"],
     "role": "alternative",
     "dose": {
-     "text": "2.2 mg/kg by mouth twice a day for 3 days",
+     "text": "2.2 mg/kg orally twice a day for 3 days",
      "calc": {"mgPerKg": 2.2, "maxMg": 100, "per": "dose", "roundTo": 5, "perMl": 10}
     },
     "note": "Only from 12 years. Instead of co-trimoxazole, always with metronidazole. Open the capsule into 10 mL of water (10 mg in each mL) for a small dose. Upright for 30 minutes after.",
@@ -25019,7 +25025,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "For the pain; 20 minutes before the washing and the RIG.",
@@ -25043,7 +25049,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "0.1 mL into the skin at 2 places on days 0, 3 and 7",
+     "text": "0.1 mL intradermally at 2 places on days 0, 3 and 7",
      "calc": {
       "ageBands": [
        {"to": 24, "text": "front outer side of both thighs"},
@@ -25117,10 +25123,10 @@ OPD_DATA.add("childDdx", {
     "classes": ["penicillin"],
     "role": "alternative",
     "dose": {
-     "text": "25 mg/kg by mouth twice a day for 7 days",
+     "text": "25 mg/kg orally twice a day for 7 days",
      "calc": {"mgPerKg": 25, "maxMg": 1000, "per": "dose", "roundTo": 25, "perMl": 25}
     },
-    "note": "For rat-bite fever: fever, rash or sore joints later. A plain rat bite needs only washing.",
+    "note": "For rat-bite fever: fever, rash or arthralgia later. A plain rat bite needs only washing.",
     "link": "#/drug/amoxicillin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -25205,7 +25211,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "For the pain; 20 minutes before the washing and the RIG.",
@@ -25222,7 +25228,7 @@ OPD_DATA.add("childDdx", {
   "page": "wild-animal-attacks",
   "sources": ["guide", "bear2020", "stg2024", "rabies-bt2024", "nice-ng184"],
   "act": {
-   "text": "Airway, neck, breathing and bleeding first; then the eyes, skull, chest and belly. Surgeon now",
+   "text": "Airway, neck, breathing and bleeding first; then the eyes, skull, chest and abdomen. Surgeon now",
    "words": [
     "heavy bleeding",
     "profuse bleeding",
@@ -25469,7 +25475,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -25500,7 +25506,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {
-     "text": "50 to 80 mg/kg once daily, as an IV drip over 30 minutes; IM only if no vein can be found. The sum is for 50",
+     "text": "50 to 80 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found. The sum is for 50",
      "calc": {"mgPerKg": 50, "maxMg": 2000, "per": "day", "roundTo": 50}
     },
     "note": "When the first one is not there. From a PHC: the first dose, then refer.",
@@ -25532,7 +25538,7 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "0.1 mL into the skin at 2 places on days 0, 3 and 7",
+     "text": "0.1 mL intradermally at 2 places on days 0, 3 and 7",
      "calc": {
       "ageBands": [
        {"to": 24, "text": "front outer side of both thighs"},
@@ -25621,7 +25627,7 @@ OPD_DATA.add("childDdx", {
    "Pentavalent and DPT on the card?"
   ],
   "act": {
-   "text": "Stiff jaw or spasms after a wound: treat as tetanus. Dark quiet room, airway ready, refer now to a hospital with an ICU",
+   "text": "Trismus or spasms after a wound: treat as tetanus. Dark quiet room, airway ready, refer now to a hospital with an ICU",
    "words": [
     "stiff jaw",
     "jaw stiff",
@@ -25687,7 +25693,7 @@ OPD_DATA.add("childDdx", {
     "link": "#/drug/diazepam",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
     ],
     "sources": ["guide"]
    },
@@ -25747,10 +25753,10 @@ OPD_DATA.add("childDdx", {
  },
  "first-years-cycles": {
   "page": "heavy-menstrual-bleeding-adolescent",
-  "name": "Cycles not yet settled (first years of periods)",
-  "short": "First years of periods",
+  "name": "Anovulatory cycles of adolescence",
+  "short": "Anovulatory cycles of adolescence",
   "ask": [
-   "When was the first period? Is this within 3 years of it?",
+   "When was menarche? Is this within 3 years of it?",
    "How many days, how many pads a day, clots? Does she leak at night or miss school?",
    "Heavy since the very first period? Think of a bleeding disorder.",
    "Could she be pregnant? Ask alone, gently."
@@ -25764,7 +25770,7 @@ OPD_DATA.add("childDdx", {
   ],
   "exam": ["general", "skin", "abdomen", "breasts"],
   "act": {
-   "text": "Soaking a pad an hour, faint, fast pulse or low BP: two IV lines, fluids fast, Hb and blood group, refer now with two donors",
+   "text": "Soaking a pad an hour, syncope, tachycardia or hypotension: two IV lines, fluids fast, Hb and blood group, refer now with two donors",
    "words": [
     "flooding now",
     "flooding",
@@ -26124,7 +26130,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {
-     "text": "Up to 10 mg/kg by mouth 3 times a day with food, on the bleeding days",
+     "text": "Up to 10 mg/kg orally 3 times a day with food, on the bleeding days",
      "calc": {"mgPerKg": 10, "maxMg": 400, "per": "dose", "roundTo": 50}
     },
     "note": "Less pain and less blood. Not with a bleeding disorder, dengue or kidney trouble.",
@@ -26134,7 +26140,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -26151,17 +26157,17 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "15 to 25 mg/kg by mouth 3 times a day on the heavy days, for up to 4 days; the sum is for 15",
+     "text": "15 to 25 mg/kg orally 3 times a day on the heavy days, for up to 4 days; the sum is for 15",
      "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 125}
     },
-    "note": "Not with a clot before, or blood in the urine. The national formulary's dose by weight; it names adults.",
+    "note": "Not with previous VTE, or haematuria. The national formulary's dose by weight; it names adults.",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 8},
     "renal": [
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["neml2025", "guide"]
@@ -26183,7 +26189,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["neml2025", "guide"]
@@ -26195,11 +26201,11 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "1 tablet 3 times a day for 7 days, then 1 a day for 3 weeks", "calc": null},
-    "note": "For a heavy bleed that does not stop, after talking to the gynaecologist and after a pregnancy test. Take the clotting blood first. Not with migraine with aura, a clot, or liver disease.",
+    "note": "For a heavy bleed that does not stop, after talking to the gynaecologist and after a pregnancy test. Take the clotting blood first. Not with migraine with aura, VTE, or liver disease.",
     "link": "#/drug/coc",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 9},
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in kidney disease."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in renal disease."}
     ],
     "sources": ["guide"]
    }
@@ -26209,12 +26215,12 @@ OPD_DATA.add("childDdx", {
  },
  "periods-not-yet": {
   "page": "puberty-disorders",
-  "name": "Periods not begun yet: normal at this age",
-  "short": "Not begun yet: normal",
+  "name": "Premenarchal, normal for age",
+  "short": "Premenarchal, normal for age",
   "ask": [
-   "Breast buds already? The first period comes 2 to 3 years later.",
+   "Breast buds already? Menarche comes 2 to 3 years later.",
    "When did her mother and sisters start?",
-   "Pain in the belly every month? A closed hymen.",
+   "Cyclical abdominal pain? An imperforate hymen.",
    "Could she be pregnant?"
   ],
   "tests": [],
@@ -26226,11 +26232,11 @@ OPD_DATA.add("childDdx", {
  },
  "bleeding-disorder": {
   "page": "haemophilia-vwd",
-  "name": "Bleeding disorder (von Willebrand, platelets that do not work)",
+  "name": "Bleeding disorder (von Willebrand disease, platelet dysfunction)",
   "short": "Bleeding disorder",
   "ask": [
    "Heavy since the very first period?",
-   "Nose bleeds over 10 minutes, bruises, bled long after a tooth or a cut?",
+   "Epistaxis over 10 minutes, bruises, bled long after a tooth or a cut?",
    "Does her mother, sister or brother bleed too?"
   ],
   "tests": [
@@ -26242,7 +26248,7 @@ OPD_DATA.add("childDdx", {
   ],
   "exam": ["general", "skin", "mouth-ears", "abdomen"],
   "act": {
-   "text": "Heavy bleeding with bruises, nose or gum bleeding, or fever: CBC and clotting tests today. Think of low platelets, leukaemia and dengue. No injection into a muscle, refer",
+   "text": "Heavy bleeding with bruises, nose or gum bleeding, or fever: CBC and clotting tests today. Think of thrombocytopenia, leukaemia and dengue. No IM injection, refer",
    "words": [],
    "all": [
     ["heavy", "heavy periods", "heavy bleeding", "soaking pads", "bleeding", "flooding", "period", "periods"],
@@ -26278,17 +26284,17 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "15 to 25 mg/kg by mouth 3 times a day on the heavy days, for up to 4 days; the sum is for 15",
+     "text": "15 to 25 mg/kg orally 3 times a day on the heavy days, for up to 4 days; the sum is for 15",
      "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 125}
     },
-    "note": "Not with a clot before, or blood in the urine. The national formulary's dose by weight; it names adults.",
+    "note": "Not with previous VTE, or haematuria. The national formulary's dose by weight; it names adults.",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 8},
     "renal": [
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["neml2025", "guide"]
@@ -26323,7 +26329,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["neml2025", "guide"]
@@ -26342,7 +26348,7 @@ OPD_DATA.add("childDdx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -26362,14 +26368,14 @@ OPD_DATA.add("childDdx", {
   "short": "Pregnancy",
   "ask": [
    "Ask her alone, without blame. Periods can be missed or never have come before the first pregnancy.",
-   "Sickness, sore breasts, belly growing?",
-   "Pain low down or in the shoulder, a faint? Ectopic.",
+   "Sickness, sore breasts, abdomen growing?",
+   "Pain low down or in the shoulder, syncope? Ectopic.",
    "Who, and is she safe at home?"
   ],
   "tests": [
    {
     "test": "pregnancy-test",
-    "supports": "In every girl with breast buds and bleeding, a missed period or belly pain",
+    "supports": "In every girl with breast buds and bleeding, a missed period or abdominal pain",
     "against": ""
    },
    {"test": "ultrasound-abdomen", "supports": "", "against": ""},
@@ -26378,7 +26384,7 @@ OPD_DATA.add("childDdx", {
   ],
   "exam": ["general", "abdomen", "breasts"],
   "act": {
-   "text": "Pregnant under 13: treat it as sexual abuse. Keep her safe here, senior doctor, One-Stop Crisis Centre and the obstetric unit today; bleeding or pain: drip, blood group, refer now",
+   "text": "Pregnant under 13: treat it as sexual abuse. Keep her safe here, senior doctor, One-Stop Crisis Centre and the obstetric unit today; bleeding or pain: IV fluids, blood group, refer now",
    "words": [
     "pregnancy test positive",
     "positive pregnancy test",
@@ -26407,7 +26413,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mL"
      }
     },
-    "note": "Stop if the liver grows, or crackles or fast breathing appear.",
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -26420,7 +26426,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg by mouth every 6 hours when needed; not more than 4 doses a day",
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
@@ -26435,8 +26441,8 @@ OPD_DATA.add("childDdx", {
  },
  "hypothyroidism": {
   "page": "thyroid-child",
-  "name": "Slow thyroid",
-  "short": "Slow thyroid",
+  "name": "Hypothyroidism",
+  "short": "Hypothyroidism",
   "ask": [
    "Growing less than her friends, tired, cold, constipated?",
    "Dry skin, a swelling in the neck?",

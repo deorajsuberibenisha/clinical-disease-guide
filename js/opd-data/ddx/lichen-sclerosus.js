@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "lichen-sclerosus": {
-  "name": "Lichen sclerosus (white, thin skin)",
+  "name": "Lichen sclerosus",
   "page": "lichen-sclerosus",
   "ask": [
    "White, thin, crinkled skin that itches and splits, round the vulva and the anus?",
-   "Pain on sex or on passing stool; is the opening narrower?",
-   "Treated for thrush again and again?",
+   "Dyspareunia or pain on passing stool; is the introitus narrower?",
+   "Treated for candidiasis again and again?",
    "A lump, a thick patch or a sore that stays? Cancer of the vulva: biopsy."
   ],
   "exam": ["general", "vulva", "skin", "nodes"],

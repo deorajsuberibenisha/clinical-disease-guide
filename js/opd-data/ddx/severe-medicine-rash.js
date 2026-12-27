@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "severe-medicine-rash": {
-  "name": "Severe medicine rash (SJS, TEN, DRESS)",
+  "name": "Severe cutaneous drug reaction (SJS, TEN, DRESS)",
   "page": "sjs-adult",
   "ask": [
    "Skin that hurts, blisters, or peels when rubbed?",
-   "Sore mouth, lips, eyes or genitals?",
+   "Painful mouth, lips, eyes or genitals?",
    "Allopurinol, carbamazepine, phenytoin, co-trimoxazole, nevirapine, an NSAID, TB medicine, in the last 8 weeks?",
-   "Fever, swollen face, glands, yellow eyes, 2 to 8 weeks after the start? DRESS."
+   "Fever, facial swelling, lymph nodes, jaundice, 2 to 8 weeks after the start? DRESS."
   ],
   "exam": ["general", "rash", "mouth-genitals", "eyes", "nodes"],
   "tests": [
@@ -92,9 +92,9 @@ OPD_DATA.add("ddx", {
     "sources": ["guide"]
    }
   ],
-  "noFirstLineVerdict": "Stop every suspect medicine now: each day counts. Keep warm, drip, clean gauze, salt water to the eyes every 2 hours, and refer today to a burns or intensive care unit; the eye doctor sees them there. Never that medicine again, nor its relatives; tell the family.",
+  "noFirstLineVerdict": "Stop every suspect medicine now: each day counts. Keep warm, IV fluids, clean gauze, salt water to the eyes every 2 hours, and refer today to a burns or intensive care unit; the eye doctor sees them there. Never that medicine again, nor its relatives; tell the family.",
   "sources": ["stg2024", "guide", "murtagh-ch113"],
-  "short": "Severe medicine rash",
+  "short": "SJS, TEN or DRESS",
   "weights": {"rash-itch": 0.6, "fever": 0.8, "sore-throat": 0.2},
   "signs": [
    "stevens johnson",
@@ -109,7 +109,7 @@ OPD_DATA.add("ddx", {
    {"sys": "skin", "text": "Dusky, sore, blisters; rub: does it peel? How much of the body?"},
    {"sys": "ent", "text": "Raw lips, mouth, genitals"},
    {"sys": "eyes", "text": "Red, sore"},
-   {"sys": "nodes", "text": "Swollen face, glands"}
+   {"sys": "nodes", "text": "Facial swelling, lymph nodes"}
   ],
   "first": [
    {"test": "cbc", "when": "suspected"},
@@ -118,7 +118,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Painful skin, or a sore mouth or eyes, after a medicine: stop every medicine that could have done it, now, and refer today (possible SJS or TEN)",
+   "text": "Painful skin, or a painful mouth or eyes, after a medicine: stop every medicine that could have done it, now, and refer today (possible SJS or TEN)",
    "words": [
     "stevens johnson",
     "sjs",
@@ -272,7 +272,7 @@ OPD_DATA.add("ddx", {
      ]
     },
     {
-     "text": "Fever with a swollen face or glands after a medicine (possible DRESS): stop it now, CBC, LFT and RFT, refer today",
+     "text": "Fever with facial swelling or lymph nodes after a medicine (possible DRESS): stop it now, CBC, LFT and RFT, refer today",
      "words": ["dress syndrome"],
      "only": {
       "complaints": ["rash-itch"]

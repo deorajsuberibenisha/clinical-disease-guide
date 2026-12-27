@@ -1586,7 +1586,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Belly pain, vomiting",
+      "text": "Abdominal pain, vomiting",
       "keywords": [
        "abdominal pain",
        "pain abdomen",
@@ -1642,7 +1642,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["no pain", "painless", "not painful", "no mark", "no marks", "no bite mark", "no bite marks"]
      },
      {
-      "text": "Drooping eyelids, double vision, weak neck",
+      "text": "Ptosis, diplopia, weak neck",
       "keywords": [
        "ptosis",
        "drooping of both eyelid",
@@ -1907,7 +1907,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Drooping eyelids, slurred speech",
+      "text": "Ptosis, dysarthria",
       "keywords": [
        "ptosis",
        "drooping of both eyelid",
@@ -2089,7 +2089,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Low BP or heavy bleeding first",
+      "text": "Hypotension or heavy bleeding first",
       "keywords": ["low bp", "shock", "fainted", "collapsed", "heavy bleeding"]
      },
      {
@@ -2101,7 +2101,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["puffy", "swollen face", "facial puffiness", "hiccups", "drowsy"]
      },
      {
-      "text": "Kidney disease or diabetes",
+      "text": "Renal disease or diabetes",
       "keywords": ["ckd", "kidney disease", "diabetes", "diabetic"]
      }
     ],
@@ -2186,7 +2186,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "A tight band is or was on",
+      "text": "A tourniquet is or was on",
       "keywords": [
        "tied a",
        "tied around",
@@ -2324,7 +2324,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["antivenom", "anti venom", "asv", "anti snake venom", "vials given"]
      },
      {
-      "text": "Sore joints",
+      "text": "Arthralgia",
       "keywords": [
        "joint pain",
        "joint pains",
@@ -2394,7 +2394,7 @@ OPD_DATA.add("presentations", {
     "onlyHere": true,
     "clues": [
      {
-      "text": "Frightened, fast breathing, tingling",
+      "text": "Frightened, tachypnoea, tingling",
       "keywords": ["frightened", "scared", "anxious", "panic", "tingling", "hyperventilating", "crying"]
      }
     ]
@@ -2430,7 +2430,7 @@ OPD_DATA.add("presentations", {
     "onlyHere": true,
     "clues": [
      {
-      "text": "Pesticide: drooling, small pupils, sweating",
+      "text": "Pesticide: drooling, miosis, sweating",
       "keywords": ["pesticide", "insecticide", "spraying", "sprayed", "small pupils", "sweating a lot"]
      },
      {
@@ -2511,7 +2511,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "One side weak, sudden",
+      "text": "Hemiparesis, sudden",
       "keywords": [
        "one side weak",
        "weakness of one side",
@@ -2523,7 +2523,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "High BP, diabetes or an uneven pulse",
+      "text": "Hypertension, diabetes or irregular pulse",
       "keywords": ["high bp", "hypertension", "htn", "atrial fibrillation"]
      }
     ]
@@ -2551,9 +2551,9 @@ OPD_DATA.add("presentations", {
   "sites": [
    {
     "id": "none",
-    "label": "Nothing yet",
+    "label": "No symptoms yet",
     "buttons": [
-     {"label": "Nothing yet: marks only, or no marks", "text": "nothing yet"}
+     {"label": "No symptoms yet: marks only, or no marks", "text": "nothing yet"}
     ],
     "words": [
      "nothing yet",
@@ -2597,9 +2597,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "swell",
-    "label": "Pain and swelling",
+    "label": "Local pain and swelling",
     "buttons": [
-     {"label": "Pain and swelling at the bite", "text": "pain and swelling"}
+     {"label": "Local pain and swelling", "text": "pain and swelling"}
     ],
     "words": ["swelling", "swollen", "swells", "swelled", "pain and swelling", "bruising", "bruise", "ecchymosis"],
     "ccWords": ["pain", "painful", "severe pain", "burning pain", "pain at bite", "pain at the bite", "redness", "tender"],
@@ -3165,9 +3165,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "nerve",
-    "label": "Drooping eyelids, weak",
+    "label": "Ptosis, weakness",
     "buttons": [
-     {"label": "Drooping eyelids, weak, trouble swallowing or breathing", "text": "drooping eyelids or weak"}
+     {"label": "Ptosis, weakness, dysphagia or dyspnoea", "text": "drooping eyelids or weak"}
     ],
     "words": [
      "ptosis",
@@ -3435,9 +3435,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "shock",
-    "label": "Faint, low BP",
+    "label": "Syncope, hypotension",
     "buttons": [
-     {"label": "Faint, low BP or collapse", "text": "faint or low BP"}
+     {"label": "Syncope, hypotension or collapse", "text": "faint or low BP"}
     ],
     "words": [
      "bp 40",
@@ -3544,9 +3544,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "urine",
-    "label": "Dark or little urine",
+    "label": "Dark urine or oliguria",
     "buttons": [
-     {"label": "Dark urine, or little urine", "text": "dark or little urine"}
+     {"label": "Dark urine or oliguria", "text": "dark or little urine"}
     ],
     "words": [
      "dark urine",
@@ -3679,9 +3679,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "dead",
-    "label": "Black skin, blisters, pus",
+    "label": "Necrosis, blisters, pus",
     "buttons": [
-     {"label": "Black skin, blisters or pus", "text": "black skin or blisters"}
+     {"label": "Necrosis, blisters or pus", "text": "black skin or blisters"}
     ],
     "words": [
      "black skin",
@@ -3948,7 +3948,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "tight",
-    "label": "Tight limb",
+    "label": "Tense limb",
     "words": [
      "compartment syndrome",
      "possible compartment syndrome",
@@ -4205,7 +4205,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "itch",
-    "label": "Hives, itch or wheeze",
+    "label": "Urticaria, itch or wheeze",
     "words": [
      "hives",
      "urticaria",
@@ -4261,7 +4261,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "serum",
-    "label": "Fever or joints after antivenom",
+    "label": "Fever or arthralgia after antivenom",
     "words": [
      "serum sickness",
      "days after antivenom",
@@ -4709,8 +4709,8 @@ OPD_DATA.add("presentations", {
     "points": [
      "Is there venom? Look for four things: eyelids, clotting, swelling, BP.",
      "Do they need antivenom? Only with one of the signs in the next block.",
-     "Can it be given here? It needs the vials, a drip, adrenaline, a bag and mask, and someone who stays.",
-     "What must be done before the journey? Airway, splint, drip, pen mark, phone call, note.",
+     "Can it be given here? It needs the vials, IV access, adrenaline, a bag and mask, and someone who stays.",
+     "What must be done before the journey? Airway, splint, IV access, pen mark, phone call, note.",
      "The snake is unknown in 7 of 10 bites. The dose is the same for all of them, so treat what you see."
     ],
     "sources": ["snakebite-bt2024", "tshokey2025", "who-snake2016"]
@@ -4718,11 +4718,11 @@ OPD_DATA.add("presentations", {
    {
     "title": "Who gets antivenom (any one of these)",
     "points": [
-     "Drooping eyelids, double vision, trouble swallowing or speaking, a weak neck, weak limbs or weak breathing.",
+     "Ptosis, diplopia, dysphagia or speaking, a weak neck, weak limbs or respiratory muscle weakness.",
      "Blood that does not clot at 20 minutes, INR over 1.2, or platelets under 100,000; bleeding away from the bite.",
-     "Shock, or an uneven pulse.",
-     "Dark urine, little urine, or a rising creatinine.",
-     "Swelling past one large joint in 24 hours, or over half the limb in 48 hours, with no tight band on.",
+     "Shock, or irregular pulse.",
+     "Dark urine, oliguria, or a rising creatinine.",
+     "Swelling past one large joint in 24 hours, or over half the limb in 48 hours, with no tourniquet on.",
      "Not for: a mark alone, mild local swelling, or a tender node alone."
     ],
     "sources": ["snakebite-bt2024", "stg2024", "who-snake2016"]
@@ -4740,7 +4740,7 @@ OPD_DATA.add("presentations", {
     "title": "Serious, not to be missed",
     "points": [
      "Krait: no pain, often no mark, then the breathing stops",
-     "Bleeding in the head; shock; kidney failure",
+     "Intracranial haemorrhage; shock; renal failure",
      "A tight band, and what happens when it comes off",
      "Anaphylaxis from the antivenom",
      "Pregnancy: mother first, then the baby"
@@ -4753,7 +4753,7 @@ OPD_DATA.add("presentations", {
      "A first clotting test that is normal: repeat it every 6 hours",
      "A paralysed patient who seems dead or in a coma, and is awake",
      "\"It was a harmless snake\": the red-necked keelback can bleed badly",
-     "Belly pain at dawn treated as gastritis: look at the eyelids",
+     "Abdominal pain at dawn treated as gastritis: look at the eyelids",
      "A swollen limb cut open: it is seldom needed, and it bleeds"
     ],
     "sources": ["snakebite-bt2024", "who-snake2016", "murtagh-ch119"]
@@ -4774,7 +4774,7 @@ OPD_DATA.add("presentations", {
      "Ask them to look up: do both upper lids lift fully? Open the mouth, put the tongue out, swallow, lift the head, count in one breath.",
      "Bite and limb: marks, the edge of the swelling with a pen and the time, blisters, colour, pulses, nodes.",
      "Gums, nose, needle sites, urine.",
-     "BP, pulse, breathing rate, SpO₂. Weak breathing with a normal SpO₂ is still weak breathing."
+     "BP, pulse, breathing rate, SpO₂. Respiratory muscle weakness with a normal SpO₂ is still respiratory muscle weakness."
     ],
     "sources": ["snakebite-bt2024", "who-snake2016"]
    },
@@ -4789,11 +4789,11 @@ OPD_DATA.add("presentations", {
     "sources": ["snakebite-bt2024", "who-snake2016", "hss2019"]
    },
    {
-    "title": "First aid, and the tight band",
+    "title": "First aid, and the tourniquet",
     "points": [
      "Lie still, splint the limb, carry the patient. Rings, shoes and tight clothes off.",
      "A firm pad over the bite only when a cobra or a krait is possible, someone is trained to do it, and the road is long.",
-     "A tight band already on stays on until a drip, adrenaline and antivenom are ready. Then release it, watching for a sudden collapse. Write down when it was tied, and tell the hospital.",
+     "A tourniquet already on stays on until IV access, adrenaline and antivenom are ready. Then release it, watching for a sudden collapse. Write down when it was tied, and tell the hospital.",
      "Leave the snake alone. A photo is enough; a dead snake can still bite."
     ],
     "sources": ["snakebite-bt2024", "who-snake2016", "murtagh-ch119"]
@@ -4801,9 +4801,9 @@ OPD_DATA.add("presentations", {
    {
     "title": "When to refer, and practice tips",
     "points": [
-     "PHC: splint, clotting test, drip, pen mark; ring 112 and the hospital, and refer. Someone with no signs goes too, early, while still well. Stay only if staff are awake all night and transport is ready.",
-     "Hospital, refer up: weak breathing or nerve signs getting worse, bleeding after enough antivenom, falling urine, black skin or a tight limb, heart or kidney disease, near term.",
-     "Journey: on the left side, limb splinted and level with the body, drip in, bag and mask and adrenaline in the vehicle, a health worker who can use them. Note: time of the bite, clotting test, pen marks, vials given.",
+     "PHC: splint, clotting test, IV access, pen mark; ring 112 and the hospital, and refer. Someone with no signs goes too, early, while still well. Stay only if staff are awake all night and transport is ready.",
+     "Hospital, refer up: respiratory muscle weakness or nerve signs getting worse, bleeding after enough antivenom, falling urine, black skin or compartment syndrome, heart or renal disease, near term.",
+     "Journey: on the left side, limb splinted and level with the body, IV line in, bag and mask and adrenaline in the vehicle, a health worker who can use them. Note: time of the bite, clotting test, pen marks, vials given.",
      "Home after 24 hours only if the last clotting test is normal, the swelling has stopped and there are no nerve signs. Viper bites with blood that did not clot stayed 3 to 7 days in Nepal.",
      "Come back for bleeding, heavy eyelids, dark urine, or fever with sore joints. See them at 7 days. Tired for months after a viper bite: think of the pituitary."
     ],
@@ -4815,12 +4815,12 @@ OPD_DATA.add("presentations", {
      "About 200 bites a year. Two in three of those seen in hospitals came from Chhukha, Samtse, Samdrup Jongkhar, Sarpang and Pemagatshel, most from June to August.",
      "Kraits and cobras live in the south, below about 500 m. Pit vipers also live in the hills.",
      "The antivenom comes from India, made for four Indian snakes. It is not made for pit vipers, the greater black krait or the keelback.",
-     "Many go to a healer first, or tie a tight band. Prevent: a bed off the floor, a net tucked in, boots and a torch."
+     "Many go to a healer first, or tie a tourniquet. Prevent: a bed off the floor, a net tucked in, boots and a torch."
     ],
     "sources": ["snakebite-bt2024", "tshokey2025", "koirala2018", "sapkota2020"]
    }
   ],
-  "alsoConsider": "Also consider: a centipede, scorpion or spider, a thorn or a barbed wire scratch, a faint from fear, warfarin or liver disease when the blood does not clot, botulism, tick paralysis, tetanus, scrub typhus when a black scab and a fever come later, and self-harm.",
+  "alsoConsider": "Also consider: a centipede, scorpion or spider, a thorn or a barbed wire scratch, syncope from fear, warfarin or liver disease when the blood does not clot, botulism, tick paralysis, tetanus, scrub typhus when an eschar and a fever come later, and self-harm.",
   "sources": [
    "stg2024",
    "snakebite-bt2024",
@@ -4843,7 +4843,7 @@ OPD_DATA.add("presentations", {
     "id": "krait",
     "ddx": "krait-bite",
     "sites": ["none", "swell", "nerve", "shock", "unseen"],
-    "text": "Krait bite: no pain, often no mark; belly pain, then heavy eyelids"
+    "text": "Krait bite: no pain, often no mark; abdominal pain, then ptosis"
    },
    {
     "id": "awake",
@@ -4854,31 +4854,31 @@ OPD_DATA.add("presentations", {
     "id": "head-bleed",
     "ddx": "russells-viper-bite",
     "sites": ["bleed", "shock", "swell", "urine"],
-    "text": "Bleeding in the head: bad headache, drowsy, a fit, one side weak"
+    "text": "Intracranial haemorrhage: bad headache, drowsy, a seizure, hemiparesis"
    },
    {
     "id": "reaction",
     "ddx": "antivenom-reaction",
     "words": ["antivenom", "anti venom", "asv", "antisnake venom", "anti snake venom", "antivenin"],
-    "text": "Anaphylaxis from the antivenom: hives, wheeze, vomiting, low BP"
+    "text": "Anaphylaxis from the antivenom: urticaria, wheeze, vomiting, hypotension"
    },
    {
     "id": "band",
     "ddx": "tight-limb",
     "sites": ["none", "swell", "dead", "tight", "unseen"],
-    "text": "Tight band: the limb can die below it, and they can collapse when it comes off"
+    "text": "Tourniquet: the limb can die below it, and they can collapse when it comes off"
    },
    {
     "id": "kidney",
     "ddx": "bite-kidney",
     "sites": ["bleed", "shock", "urine", "dead", "serum", "drip"],
-    "text": "Kidney failure: dark urine, or less every hour"
+    "text": "Renal failure: dark urine, or less every hour"
    },
    {
     "id": "tight-limb",
     "ddx": "tight-limb",
     "sites": ["swell", "dead", "tight"],
-    "text": "Tight limb: tense, far more pain on stretching the fingers or toes"
+    "text": "Compartment syndrome: tense, far more pain on stretching the fingers or toes"
    },
    {
     "id": "baby",
@@ -4902,7 +4902,7 @@ OPD_DATA.add("presentations", {
     "id": "scrub",
     "ddx": "unknown-biter",
     "sites": ["unseen"],
-    "text": "Scrub typhus: a black scab, and a fever days later"
+    "text": "Scrub typhus: an eschar, and a fever days later"
    },
    {
     "id": "flesh",
@@ -4959,7 +4959,7 @@ OPD_DATA.add("presentations", {
      "black wound",
      "wound black"
     ],
-    "text": "Flesh-eating infection: pain far past the bite, crackling skin, very ill"
+    "text": "Necrotising fasciitis: pain far past the bite, crackling skin, very ill"
    },
    {
     "id": "cornea",
@@ -5025,7 +5025,7 @@ OPD_DATA.add("presentations", {
      "splashed with venom",
      "hit by venom"
     ],
-    "text": "Ulcer of the cornea: pain that stays, blurred sight, cannot open the eye"
+    "text": "Corneal ulcer: pain that stays, blurred vision, cannot open the eye"
    },
    {
     "id": "bite-too",
@@ -5091,7 +5091,7 @@ OPD_DATA.add("presentations", {
      "splashed with venom",
      "hit by venom"
     ],
-    "text": "A bite as well: look for marks and heavy eyelids"
+    "text": "A bite as well: look for marks and ptosis"
    }
   ],
   "course": [
@@ -5124,14 +5124,18 @@ OPD_DATA.add("presentations", {
    {
     "from": 0,
     "sites": ["dead"],
-    "text": "dead skin shows from day 2 to 5; pus and fever mean infection"
+    "text": "skin necrosis shows from day 2 to 5; pus and fever mean infection"
    },
    {
     "from": 0,
     "to": 1,
     "text": "the first day decides: eyelids, swelling, and whether the blood clots, every 6 hours"
    },
-   {"from": 1.01, "to": 3.99, "text": "bleeding, kidneys and dead skin now; no clotting test yet: do it today"},
+   {
+    "from": 1.01,
+    "to": 3.99,
+    "text": "bleeding, kidneys and skin necrosis now; no clotting test yet: do it today"
+   },
    {"from": 4, "text": "late trouble: dead or infected skin, kidneys, serum sickness after antivenom"}
   ],
   "do": [
@@ -5154,7 +5158,7 @@ OPD_DATA.add("presentations", {
     "from": 2.01
    },
    {
-    "text": "Stay beside the drip for 2 hours: skin, breathing, pulse and BP",
+    "text": "Stay beside the infusion for 2 hours: skin, breathing, pulse and BP",
     "lead": true,
     "sites": ["drip", "itch", "reaction"],
     "named": true,
@@ -5243,12 +5247,12 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Injections into a muscle while the blood does not clot, unless it is for anaphylaxis",
+    "text": "IM injections while the blood does not clot, unless it is for anaphylaxis",
     "sites": ["bleed"],
     "named": true
    },
    {
-    "text": "Taking the tight band off before the team is ready",
+    "text": "Taking the tourniquet off before the team is ready",
     "words": [
      "tied a",
      "tied around",
@@ -5326,7 +5330,7 @@ OPD_DATA.add("presentations", {
     "sites": ["none", "unseen"]
    },
    {
-    "text": "Cutting, sucking, ice, black stone, herbs, or a new tight band",
+    "text": "Cutting, sucking, ice, black stone, herbs, or a new tourniquet",
     "notSites": ["eye", "serum"]
    },
    {

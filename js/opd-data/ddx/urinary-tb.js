@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "urinary-tb": {
-  "name": "TB of the urinary tract",
+  "name": "Tuberculosis of the urinary tract",
   "page": "tb-adult",
   "ask": [
    "Weeks of burning and frequency that antibiotics did not clear?",
@@ -17,7 +17,7 @@ OPD_DATA.add("ddx", {
    },
    {"test": "urine-culture", "supports": "Pus cells with no growth", "against": ""},
    {"test": "cxr", "supports": "Old or active TB", "against": "A normal film does not exclude it"},
-   {"test": "ultrasound-abdomen", "supports": "Scarred or wide kidneys, a small bladder", "against": ""},
+   {"test": "ultrasound-abdomen", "supports": "Scarred or hydronephrosis, a small bladder", "against": ""},
    {"test": "hiv-rapid", "supports": "Test everyone with possible TB", "against": ""}
   ],
   "treatment": [
@@ -46,7 +46,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "TB medicines come through the national TB programme, not from here: send the samples, test for HIV, and refer. The usual course is 6 months.",
   "sources": ["tb2024", "guide", "murtagh-ch64"],
-  "short": "Urinary TB",
+  "short": "Urinary tract TB",
   "weights": {"urine-symptoms": 0.6, "fever": 0.8, "abdominal-pain": 0.3},
   "signs": ["sterile pyuria", "no growth"],
   "look": [

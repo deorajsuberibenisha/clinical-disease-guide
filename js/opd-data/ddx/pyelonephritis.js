@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "pyelonephritis": {
-  "name": "Pyelonephritis (kidney infection)",
+  "name": "Acute pyelonephritis",
   "page": "uti-adult",
   "ask": [
    "Fever with shaking chills and loin pain?",
@@ -16,7 +16,7 @@ OPD_DATA.add("ddx", {
    {"test": "rft", "supports": "Before gentamicin", "against": ""},
    {
     "test": "ultrasound-abdomen",
-    "supports": "A blocked kidney or an abscess; at once if very ill or no better in 48 to 72 hours",
+    "supports": "An obstructed kidney or an abscess; at once if very ill or no better in 48 to 72 hours",
     "against": ""
    },
    {"test": "pregnancy-test", "supports": "Pregnancy means admission", "against": ""}
@@ -49,7 +49,7 @@ OPD_DATA.add("ddx", {
      "text": "5 mg/kg IV once daily",
      "calc": {"mgPerKg": 5, "per": "day", "roundTo": 20}
     },
-    "note": "STG 2024, with ampicillin, only if the kidney function is normal.",
+    "note": "STG 2024, with ampicillin, only if the renal function is normal.",
     "link": "#/drug/gentamicin",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Gentamicin: NEMF pregnancy category D."},
@@ -97,7 +97,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Nitrofurantoin 100mg tablet (Monohydrate & Macrocrystal Combination)",
     "classes": [],
     "role": "avoid",
-    "dose": {"text": "No nitrofurantoin for a kidney infection", "calc": null},
+    "dose": {"text": "No nitrofurantoin for pyelonephritis", "calc": null},
     "note": "It does not reach the kidney tissue.",
     "link": "#/drug/nitrofurantoin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -107,7 +107,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "An injection comes first: see those below that suit this patient. Admit or refer if vomiting, pregnant, or very ill.",
   "sources": ["stg2024", "guide"],
-  "short": "Kidney infection",
+  "short": "Acute pyelonephritis",
   "weights": {"abdominal-pain": 1.2, "fever": 2, "diarrhoea-vomiting": 0.6, "urine-symptoms": 1.5, "back-pain": 1.5},
   "signs": [],
   "look": [
@@ -118,7 +118,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Infection with possible sepsis: culture, IV fluids and IV antibiotic now (see Treatment), ultrasound for a blocked kidney, refer",
+   "text": "Infection with possible sepsis: culture, IV fluids and IV antibiotic now (see Treatment), ultrasound for an obstructed kidney, refer",
    "words": ["urosepsis"],
    "all": [
     ["fever", "febrile", "rigors", "chills", "shivering"],

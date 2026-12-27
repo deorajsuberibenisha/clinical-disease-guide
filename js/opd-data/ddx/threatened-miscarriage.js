@@ -3,9 +3,9 @@ OPD_DATA.add("ddx", {
   "name": "Threatened miscarriage",
   "page": "miscarriage-preg",
   "ask": [
-   "Weeks since the last period? Test positive?",
+   "Weeks since the LMP? Pregnancy test positive?",
    "Spots, or like a period? Clots or tissue?",
-   "Pain in the middle or on one side? Faint? Then ectopic until the scan shows the womb holds it.",
+   "Pain in the middle or on one side? Faint? Then ectopic until the scan shows the uterus holds it.",
    "A fall, a blow, or violence at home?",
    "Miscarriages before? Blood group known?"
   ],
@@ -14,7 +14,7 @@ OPD_DATA.add("ddx", {
    {"test": "pregnancy-test", "supports": "Positive", "against": "Clear: look for another cause"},
    {
     "test": "ultrasound-abdomen",
-    "supports": "Shows that the pregnancy is in the womb, and the heartbeat",
+    "supports": "Shows that the pregnancy is in the uterus, and the heartbeat",
     "against": "Before 6 weeks it may show nothing: again in 7 to 14 days"
    },
    {"test": "blood-group", "supports": "Everyone", "against": ""},
@@ -74,7 +74,7 @@ OPD_DATA.add("ddx", {
    "threaten miscarriage"
   ],
   "look": [
-   {"sys": "abdomen", "text": "The opening closed; womb fits the dates"}
+   {"sys": "abdomen", "text": "The opening closed; uterus fits the dates"}
   ],
   "first": [
    {"test": "blood-group", "when": "pregnant"}

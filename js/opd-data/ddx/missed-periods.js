@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "missed-periods": {
-  "name": "Missed periods: weight, stress, prolactin or early menopause",
+  "name": "Amenorrhoea (weight, stress, prolactin or ovarian insufficiency)",
   "page": "amenorrhoea-approach",
   "ask": [
    "Weight lost, hard training, exams, grief, a move or an illness?",
-   "Milk from the breasts, headache, poor sight at the sides?",
+   "Galactorrhoea, headache, poor vision at the sides?",
    "Hot flushes or dryness before 40?",
    "Breastfeeding? Antipsychotic, metoclopramide, opioids, or the injection?",
    "Heavy bleeding at a birth, or an evacuation, before they stopped? Never had a period by 15?"
@@ -26,9 +26,9 @@ OPD_DATA.add("ddx", {
    {"test": "rbs", "supports": "Weight loss with thirst", "against": ""}
   ],
   "treatment": [],
-  "noFirstLineVerdict": "Breastfeeding and the test clear: normal, explain. Else treat the cause: weight, meals, rest and stress first. A medicine that raises prolactin: ask the doctor who gave it, do not just stop it. Refer: no period for 6 months, no first period by 16 (by 14 without breasts), milk, headache with poor sight, or flushes before 40.",
+  "noFirstLineVerdict": "Breastfeeding and the test clear: normal, explain. Else treat the cause: weight, meals, rest and stress first. A medicine that raises prolactin: ask the doctor who gave it, do not just stop it. Refer: no period for 6 months, no menarche by 16 (by 14 without breasts), milk, headache with poor vision, or flushes before 40.",
   "sources": ["guide", "murtagh-ch94"],
-  "short": "Weight, stress, prolactin or early menopause",
+  "short": "Secondary amenorrhoea",
   "weights": {"heavy-irregular-periods": 0.3},
   "signs": [
    "galactorrhoea",
@@ -44,8 +44,8 @@ OPD_DATA.add("ddx", {
   ],
   "look": [
    {"sys": "general", "text": "Weight and height"},
-   {"sys": "skin", "text": "Milk from the breasts"},
-   {"sys": "eyes", "text": "Sight at the sides"}
+   {"sys": "skin", "text": "Galactorrhoea"},
+   {"sys": "eyes", "text": "Vision at the sides"}
   ],
   "first": [
    {"test": "tsh", "when": "3 months without a period"},

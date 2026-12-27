@@ -1,28 +1,28 @@
 OPD_DATA.add("ddx", {
  "epileptic-fit": {
-  "name": "Fit (epileptic seizure)",
+  "name": "Epileptic seizure",
   "page": "epilepsy-adult",
   "ask": [
    "Who saw it? Stiff, then jerking of all limbs for 1 to 2 minutes, eyes open?",
    "Bitten side of the tongue, passed urine, confused or asleep for 30 minutes after?",
-   "A few jerks in a faint are common: pale, sweating, awake at once.",
+   "A few jerks in syncope are common: pale, sweating, awake at once.",
    "Ara: stopped 6 to 48 hours before? Head injury, fever, pork tapeworm, pregnancy?",
    "Known epilepsy: tablets missed?"
   ],
   "exam": ["general", "cns", "head-scalp", "heart", "fundi", "mouth-ears"],
   "tests": [
-   {"test": "rbs", "supports": "Low sugar causes fits", "against": ""},
-   {"test": "ecg", "supports": "", "against": "A slow or fast heart, or a long QT, looks like a fit"},
-   {"test": "rft", "supports": "Low sodium, kidney failure", "against": ""},
+   {"test": "rbs", "supports": "Hypoglycaemia causes seizures", "against": ""},
+   {"test": "ecg", "supports": "", "against": "Bradycardia or tachycardia, or a long QT, looks like a seizure"},
+   {"test": "rft", "supports": "Low sodium, renal failure", "against": ""},
    {"test": "calcium", "supports": "Low calcium", "against": ""},
    {
     "test": "ct-head",
-    "supports": "First fit from 30, or with a weak side, a headache or a fever",
+    "supports": "First seizure from 30, or with hemiparesis, a headache or a fever",
     "against": ""
    },
    {"test": "eeg", "supports": "When they have come back", "against": "Normal does not exclude it"},
    {"test": "mri-brain", "supports": "Scars and tapeworm cysts", "against": ""},
-   {"test": "pregnancy-test", "supports": "A fit after 20 weeks: eclampsia", "against": ""}
+   {"test": "pregnancy-test", "supports": "A seizure after 20 weeks: eclampsia", "against": ""}
   ],
   "treatment": [
    {
@@ -39,13 +39,13 @@ OPD_DATA.add("ddx", {
     "avoidIn": {
      "pregnancy": {
       "action": "warn",
-      "text": "Diazepam: NEMF pregnancy category D, but a fit that does not stop is more dangerous. Pregnant or just delivered: think of eclampsia, and give the magnesium."
+      "text": "Diazepam: NEMF pregnancy category D, but a seizure that does not stop is more dangerous. Pregnant or just delivered: think of eclampsia, and give the magnesium."
      },
      "breastfeeding": {"action": "warn", "text": "Diazepam: the NEMF advises avoiding it in breastfeeding."},
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
     ],
     "sources": ["stg2024", "guide", "neml2025"]
    },
@@ -72,7 +72,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 50,
       "action": "warn",
-      "text": "Levetiracetam: the first dose stays the same; smaller doses after it in kidney impairment (this guide's card)."
+      "text": "Levetiracetam: the first dose stays the same; smaller doses after it in renal impairment (this guide's card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -86,12 +86,12 @@ OPD_DATA.add("ddx", {
      "text": "Or: 20 mg/kg in saline IV, no faster than 50 mg a minute, 2 g at most, with an ECG running",
      "calc": {"mgPerKg": 20, "maxMg": 2000, "per": "dose", "roundTo": 50}
     },
-    "note": "Half that speed in the old or with heart disease. Never in dextrose; not for fits from alcohol (this guide). The NEMF gives 15 mg/kg.",
+    "note": "Half that speed in the old or with heart disease. Never in dextrose; not for seizures from alcohol (this guide). The NEMF gives 15 mg/kg.",
     "link": "#/drug/phenytoin",
     "avoidIn": {
      "pregnancy": {
       "action": "warn",
-      "text": "Phenytoin: NEMF pregnancy category D; in a fit that does not stop, the benefit is greater."
+      "text": "Phenytoin: NEMF pregnancy category D; in a seizure that does not stop, the benefit is greater."
      },
      "breastfeeding": null,
      "minAgeY": null
@@ -108,14 +108,14 @@ OPD_DATA.add("ddx", {
      "text": "Pregnant, or within 6 weeks of a birth (eclampsia): 4 g (4 ampoules, 8 mL) mixed with 12 mL saline, IV over 5 to 15 minutes, then 1 g an hour",
      "calc": null
     },
-    "note": "Before the other fits medicines. Watch the knee jerks and the breathing.",
+    "note": "Before the other antiepileptics. Watch the knee jerks and the breathing.",
     "link": "#/drug/magnesium_sulfate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "Magnesium builds up in kidney failure: give the first dose, then ask before the drip."
+      "text": "Magnesium builds up in renal failure: give the first dose, then ask before the infusion."
      }
     ],
     "sources": ["neml2025", "guide"]
@@ -125,7 +125,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Phenytoin 100mg tablet",
     "classes": [],
     "role": "avoid",
-    "dose": {"text": "No daily tablet after one fit", "calc": null},
+    "dose": {"text": "No daily tablet after one seizure", "calc": null},
     "note": "Look for the cause and refer. Daily treatment starts when the diagnosis is sure and there has been more than one.",
     "link": "#/drug/phenytoin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -135,7 +135,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "neml2025", "murtagh-ch43"],
-  "short": "Fit",
+  "short": "Seizure (epilepsy)",
   "weights": {"dizziness": 0.4},
   "signs": [
    "seizure",
@@ -164,18 +164,18 @@ OPD_DATA.add("ddx", {
   ],
   "look": [
    {"sys": "ent", "text": "Bite on the side of the tongue"},
-   {"sys": "cns", "text": "Weak on one side after it; neck stiffness"},
+   {"sys": "cns", "text": "Hemiparesis after it; neck stiffness"},
    {"sys": "eyes", "text": "Swollen discs"}
   ],
   "first": [
    {"test": "ecg", "when": null},
-   {"test": "ct-head", "when": "first fit from 30, or a weak side"},
+   {"test": "ct-head", "when": "first seizure from 30, or hemiparesis"},
    {"test": "rft", "when": "sodium"},
    {"test": "calcium", "when": null}
   ],
   "avoid": null,
   "act": {
-   "text": "A fit that goes on for 5 minutes, or comes again before they wake, or in pregnancy: on the side, clear airway, oxygen, RBS, treat now (see Treatment), refer now",
+   "text": "A seizure that goes on for 5 minutes, or comes again before they wake, or in pregnancy: on the side, clear airway, oxygen, RBS, treat now (see Treatment), refer now",
    "words": [
     "still fitting",
     "still jerking",

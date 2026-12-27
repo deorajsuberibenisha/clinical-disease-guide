@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "chickenpox": {
-  "name": "Chickenpox",
+  "name": "Varicella (chickenpox)",
   "page": "chickenpox-child",
   "ask": [
    "Spots, blisters and crusts all at the same time, trunk and face first?",
@@ -87,7 +87,7 @@ OPD_DATA.add("ddx", {
     "classes": ["nsaid"],
     "role": "avoid",
     "dose": {"text": "No ibuprofen or aspirin", "calc": null},
-    "note": "Deep skin infection is more common with them.",
+    "note": "Deep skin and soft tissue infection is more common with them.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -99,7 +99,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "avoid",
     "dose": {"text": "No steroid", "calc": null},
-    "note": "Chickenpox can become severe (NEMF: contraindicated).",
+    "note": "Varicella can become severe (NEMF: contraindicated).",
     "link": "#/drug/prednisolone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -108,7 +108,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Home until every spot is crusted, about 7 days; away from pregnant women, newborns and the weak. Short nails. Pregnant, breathless, drowsy, HIV or on steroids: refer today.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch113"],
-  "short": "Chickenpox",
+  "short": "Varicella (chickenpox)",
   "weights": {"rash-itch": 0.8, "fever": 1.6},
   "signs": ["chickenpox", "chicken pox", "chiken pox", "varicella"],
   "look": [

@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "rabies-illness": {
-  "name": "Rabies (the illness)",
+  "name": "Clinical rabies (encephalitic or paralytic)",
   "page": "rabies-adult",
   "ask": [
    "Bitten, scratched or licked in the last months, even years? What was given?",
    "Tingling, pain or itch at the old bite?",
    "Throat closes on seeing or drinking water, or in a draught?",
-   "Weakness that climbs from the bitten limb, with no fear of water? One form is only that.",
+   "Ascending weakness from the bitten limb, with no hydrophobia? One form is only that.",
    "Another cause that can be treated? Encephalitis, malaria, tetanus, Guillain-Barré.",
    "Who touched the saliva? They need the vaccine."
   ],
@@ -23,7 +23,7 @@ OPD_DATA.add("ddx", {
     "link": "#/drug/diazepam",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
     ],
     "sources": ["rabies-bt2024", "guide"]
    },
@@ -52,7 +52,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["rabies-bt2024", "neml2025"]
@@ -84,7 +84,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Quiet, dim room, comfort, family beside them. Notify at once. The national guideline keeps a clear case where it is; if in doubt, ring the specialist.",
   "sources": ["rabies-bt2024", "stg2024", "dorji2023"],
-  "short": "Rabies, the illness",
+  "short": "Clinical rabies",
   "weights": {"animal-bite": 0.4, "fever": 0.1, "sore-throat": 0.1},
   "signs": [
    "hydrophobia",
@@ -115,13 +115,13 @@ OPD_DATA.add("ddx", {
    "spasms on seeing water"
   ],
   "look": [
-   {"sys": "cns", "text": "Throat spasm with water or a draught; weakness that climbs, reflexes"},
+   {"sys": "cns", "text": "Throat spasm with water or a draught; ascending weakness, reflexes"},
    {"sys": "general", "text": "Restless, then clear again; drooling, sweating"}
   ],
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Fear of water or air, or weakness that climbs after a bite: rabies until shown otherwise. Quiet room, gloves, mask and eye cover; notify now",
+   "text": "Hydrophobia, or ascending weakness after a bite: rabies until shown otherwise. Quiet room, gloves, mask and eye cover; notify now",
    "words": [
     "hydrophobia",
     "aerophobia",
@@ -189,7 +189,7 @@ OPD_DATA.add("ddx", {
    ],
    "more": [
     {
-     "text": "Weak limbs, tingling or trouble swallowing after an animal bite: think of rabies. Ask about fear of water and air; gloves, mask and eye cover",
+     "text": "Weak limbs, tingling or dysphagia after an animal bite: think of rabies. Ask about hydrophobia; gloves, mask and eye cover",
      "only": {
       "complaints": ["fever", "sore-throat"]
      },

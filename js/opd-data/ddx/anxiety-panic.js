@@ -1,9 +1,9 @@
 OPD_DATA.add("ddx", {
  "anxiety-panic": {
-  "name": "Panic attack or anxiety",
+  "name": "Anxiety disorder or panic attack",
   "page": "anxiety-adult",
   "ask": [
-   "Attacks that peak within 10 minutes: racing heart, short of breath, tingling hands or mouth, fear of dying?",
+   "Attacks that peak within 10 minutes: palpitations, breathlessness, tingling hands or mouth, fear of dying?",
    "Between them: worry on most days, poor sleep, tired, cannot relax?",
    "Sharp for seconds or tight all day, and not brought on by effort?",
    "Low mood, thoughts of suicide, a loss, debt, violence at home, ara?",
@@ -12,7 +12,7 @@ OPD_DATA.add("ddx", {
   "exam": ["general", "heart", "chest", "neck", "cns"],
   "tests": [
    {"test": "ecg", "supports": "", "against": "Do one, once, and show them that it is normal"},
-   {"test": "tsh", "supports": "Overactive thyroid", "against": ""},
+   {"test": "tsh", "supports": "Hyperthyroidism", "against": ""},
    {"test": "cbc", "supports": "Anaemia", "against": ""}
   ],
   "treatment": [
@@ -36,7 +36,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: use fluoxetine with caution in kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: use fluoxetine with caution in renal impairment."}
     ],
     "sources": ["stg2024", "neml2025", "guide"]
    },
@@ -46,7 +46,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "12.5 to 25 mg (half to 1 tablet) at night, up by 25 mg a week; usually 25 to 100 mg", "calc": null},
-    "note": "When sleep is poor. Dangerous in overdose: give few tablets if there is any risk of suicide. Not after a recent heart attack or with a heart rhythm problem.",
+    "note": "When sleep is poor. Dangerous in overdose: give few tablets if there is any risk of suicide. Not after a recent MI or with a heart rhythm problem.",
     "link": "#/drug/amitriptyline",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Amitriptyline: NEMF pregnancy category C; only when clearly needed."},
@@ -70,18 +70,18 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
     ],
     "sources": ["stg2024", "guide"]
    }
   ],
   "noFirstLineVerdict": "Explain: the alarm of the body, frightening but not dangerous. Breathe in for 4 seconds and out for 6, for 5 minutes. PEMA helpline 1098, day and night. See them again in a week.",
   "sources": ["stg2024", "guide", "neml2025", "murtagh-ch30"],
-  "short": "Panic or anxiety",
+  "short": "Anxiety or panic attack",
   "weights": {"chest-pain": 1.5, "breathlessness": 1.3, "dizziness": 1.7, "snake-bite": 0.5, "animal-bite": 0.3},
   "signs": ["panic attack", "panic attacks", "fear of dying"],
   "look": [
-   {"sys": "general", "text": "Fast breathing, tremor, sweaty hands"},
+   {"sys": "general", "text": "Tachypnoea, tremor, sweaty hands"},
    {"sys": "nodes", "text": "Goitre"}
   ],
   "first": [

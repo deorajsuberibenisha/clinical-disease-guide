@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "vaginal-fistula": {
-  "name": "Fistula (urine or stool through the vagina)",
+  "name": "Vesicovaginal or rectovaginal fistula",
   "page": "obstetric-fistula",
   "ask": [
    "Wet all the time, day and night, and still passing urine?",
-   "Since when: days after a long labour, a caesarean or a removal of the womb?",
+   "Since when: days after a long labour, a caesarean or a removal of the uterus?",
    "Stool or wind through the vagina?",
    "Cancer or radiotherapy before?",
    "Does she hide it? Does she live alone because of it?"
@@ -13,13 +13,13 @@ OPD_DATA.add("ddx", {
   "tests": [
    {"test": "urine-re", "supports": "Infection", "against": ""},
    {"test": "rft", "supports": "Kidneys", "against": ""},
-   {"test": "ultrasound-abdomen", "supports": "Swollen kidneys", "against": ""},
+   {"test": "ultrasound-abdomen", "supports": "Hydronephrosis", "against": ""},
    {"test": "cervix-biopsy", "supports": "A hard edge or a growth", "against": ""}
   ],
   "treatment": [],
   "noFirstLineVerdict": "Refer: it can be repaired (JDWNRH). Fresh after a birth: a catheter now, for 2 to 4 weeks, can let a small one close. Grease on the skin, plenty to drink. Tell her that it is an injury of the birth, not her fault.",
   "sources": ["guide", "murtagh-ch97"],
-  "short": "Fistula",
+  "short": "Vesicovaginal or rectovaginal fistula",
   "weights": {"vaginal-discharge": 0.25},
   "signs": [
    "urine from vagina",

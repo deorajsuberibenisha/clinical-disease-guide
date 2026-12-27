@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "dry-skin": {
-  "name": "Dry skin",
+  "name": "Xerosis (dry skin)",
   "page": "asteatotic-eczema",
   "ask": [
    "Shins, arms and flanks, worse in winter, by the bukhari, or after a hot bath?",
    "Hot stone baths, much soap?",
-   "Older? Water tablets?",
+   "Older? Diuretics?",
    "Fine cracks like dry mud?"
   ],
   "exam": ["rash", "general"],
@@ -60,7 +60,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Short lukewarm baths, soap only in the folds, pat dry, grease within 3 minutes. A pot of water on the bukhari. If grease for 2 weeks does not stop the itch, look for scabies and for a cause inside.",
   "sources": ["guide", "murtagh-ch111"],
-  "short": "Dry skin",
+  "short": "Xerosis (dry skin)",
   "weights": {"rash-itch": 1.3},
   "signs": ["xerosis", "asteatotic", "dry cracked skin", "like dry mud", "winter itch"],
   "look": [

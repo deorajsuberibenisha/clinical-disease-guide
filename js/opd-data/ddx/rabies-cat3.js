@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "rabies-cat3": {
-  "name": "Category III: skin broken, or saliva on a wound, eye or mouth",
+  "name": "Rabies exposure, WHO category III (broken skin, or saliva on a wound or mucosa)",
   "page": "rabies-adult",
   "ask": [
    "Any break in the skin, however small, or any blood?",
    "Which animal: stray, sick, dead, missing? Any wild animal or bat counts as category III.",
    "When, and washed how long, with what?",
    "Rabies vaccine before? How many doses, and is there a card?",
-   "Weak immunity: HIV, steroids, cancer treatment?",
+   "Immunosuppression: HIV, steroids, cancer treatment?",
    "Owned and vaccinated? It still counts: vaccinated dogs can carry rabies."
   ],
   "exam": ["general", "bite-wound", "nodes"],
@@ -18,7 +18,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Purified vero cell rabies vaccine injection (0.5mL) vial",
     "classes": [],
     "role": "first-line",
-    "dose": {"text": "0.1 mL into the skin at 2 places (both upper arms) on days 0, 3 and 7", "calc": null},
+    "dose": {"text": "0.1 mL intradermally at 2 places (both upper arms) on days 0, 3 and 7", "calc": null},
     "note": "Each dose must raise a pale blister in the skin; if not, give that one again beside it. Never in the buttock. Watch for 15 to 20 minutes. Late for a dose: go on from there, do not start again.",
     "link": "#/drug/rabies_vaccine",
     "avoidIn": {
@@ -94,7 +94,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "250 IU IM once, in another limb than the Td", "calc": null},
-    "note": "Under 3 tetanus doses ever, or not known; with HIV or very weak immunity, always. 500 IU (the whole vial) when the wound is over 24 hours old or full of dirt. Stocked from the district hospital up.",
+    "note": "Under 3 tetanus doses ever, or not known; with HIV or very immunosuppression, always. 500 IU (the whole vial) when the wound is over 24 hours old or full of dirt. Stocked from the district hospital up.",
     "link": "#/drug/tetanus_ig",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -118,7 +118,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Wash for 15 minutes and send the patient today to where the vaccine and RIG are kept.",
   "sources": ["rabies-bt2024", "stg2024", "neml2025", "dorji2023", "penjor2020"],
-  "short": "Category III: vaccine and RIG today",
+  "short": "Category III rabies exposure",
   "weights": {"animal-bite": 3.0},
   "signs": [],
   "look": [

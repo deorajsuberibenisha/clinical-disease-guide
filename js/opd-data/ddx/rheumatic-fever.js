@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "rheumatic-fever": {
-  "name": "Rheumatic fever",
+  "name": "Acute rheumatic fever",
   "page": "rhd-child",
   "ask": [
    "5 to 25 years, sore throat or skin sores 2 to 4 weeks ago?",
    "Large joints, one after the other: one settles as the next begins?",
-   "Breathless, fast heart, chest pain, a new murmur?",
+   "Breathless, tachycardia, chest pain, a new murmur?",
    "Jerky movements, dropping things, sudden crying (chorea)? Pink rings on the trunk, lumps over the elbows?",
    "Rheumatic fever before, or in a brother or sister?"
   ],
@@ -27,7 +27,7 @@ OPD_DATA.add("ddx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {"text": "2.4 million units (24 lakh, 1 vial) deep IM once", "calc": null},
-    "note": "STG 2024. This guide's chapter and WHO give 1.2 million units (half a vial) from 30 kg, and 0.6 million under 30 kg. Test dose first; never into a vein; watch them for 30 minutes. Then 1.2 million units every 4 weeks for years: give the date of the next injection.",
+    "note": "STG 2024. This guide's chapter and WHO give 1.2 million units (half a vial) from 30 kg, and 0.6 million under 30 kg. Test dose first; never IV; watch them for 30 minutes. Then 1.2 million units every 4 weeks for years: give the date of the next injection.",
     "link": "#/drug/benzathine_pen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -60,7 +60,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment, maximum 1.5 g a day (risk to hearing)."
+      "text": "NEMF: in severe renal impairment, maximum 1.5 g a day (risk to hearing)."
      }
     ],
     "sources": ["neml2025", "guide"]
@@ -74,7 +74,7 @@ OPD_DATA.add("ddx", {
      "text": "15 mg/kg every 6 hours after food (60 mg/kg a day); 4 g a day at most",
      "calc": {"mgPerKg": 15, "maxMg": 900, "per": "dose", "roundTo": 150}
     },
-    "note": "Once the diagnosis is made, for 2 to 4 weeks, then less over 4 weeks. The joints settle in 1 to 2 days: if not, think again. Stop for ringing in the ears, fast breathing, flu or chickenpox. Under 16 the NEMF avoids aspirin; the STG 2024 uses it for this illness.",
+    "note": "Once the diagnosis is made, for 2 to 4 weeks, then less over 4 weeks. The joints settle in 1 to 2 days: if not, think again. Stop for tinnitus, tachypnoea, flu or varicella. Under 16 the NEMF avoids aspirin; the STG 2024 uses it for this illness.",
     "link": "#/drug/aspirin",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Aspirin at this dose: not late in pregnancy; ring the specialist."},
@@ -85,7 +85,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "Aspirin at this dose: avoid in severe kidney impairment; ring the specialist."
+      "text": "Aspirin at this dose: avoid in severe renal impairment; ring the specialist."
      }
     ],
     "sources": ["stg2024", "guide", "neml2025"]
@@ -108,7 +108,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Rest, and refer everyone for an echo. Then an injection every 4 weeks for years: it is what saves the valves.",
   "sources": ["stg2024", "guide", "murtagh-ch25"],
-  "short": "Rheumatic fever",
+  "short": "Acute rheumatic fever",
   "weights": {"joint-pain": 1.2, "fever": 1.5, "sore-throat": 0.8},
   "signs": [
    "chorea",
@@ -122,7 +122,7 @@ OPD_DATA.add("ddx", {
    "flitting"
   ],
   "look": [
-   {"sys": "cvs", "text": "Murmur, fast pulse at rest, crackles, swollen legs"},
+   {"sys": "cvs", "text": "Murmur, tachycardia at rest, crackles, pedal oedema"},
    {"sys": "cns", "text": "Jerky movements, milkmaid grip"},
    {"sys": "skin", "text": "Pink rings, lumps over the elbows"}
   ],

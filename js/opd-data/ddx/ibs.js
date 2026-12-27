@@ -6,7 +6,7 @@ OPD_DATA.add("ddx", {
    "On and off for months, tied to passing stool or to a change in the stools?",
    "Bloating; loose, hard or mixed stools; worse with stress or milk?",
    "Never wakes them at night? No blood, weight loss or fever?",
-   "Under 50, and no family history of bowel cancer?",
+   "Under 50, and no family history of colorectal cancer?",
    "Worry, low mood, or trouble at home or work?"
   ],
   "exam": ["general", "abdomen"],
@@ -41,7 +41,7 @@ OPD_DATA.add("ddx", {
      "text": "10 mg at night, up to 30 mg. The tablet is 25 mg: half a tablet (12.5 mg) is the nearest dose",
      "calc": null
     },
-    "note": "When dicyclomine has not helped (this guide's IBS chapter). Drowsiness and a dry mouth are common; not after a recent heart attack or with heart block. Dangerous in overdose: ask about mood.",
+    "note": "When dicyclomine has not helped (this guide's IBS chapter). Drowsiness and a dry mouth are common; not after a recent MI or with heart block. Dangerous in overdose: ask about mood.",
     "link": "#/drug/amitriptyline",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -50,7 +50,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch24"],
-  "short": "IBS",
+  "short": "Irritable bowel syndrome (IBS)",
   "weights": {"abdominal-pain": 1.2, "fever": -2, "diarrhoea-vomiting": 0.6},
   "signs": [],
   "look": [],

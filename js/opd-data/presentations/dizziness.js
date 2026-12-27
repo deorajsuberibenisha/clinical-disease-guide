@@ -532,7 +532,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["pale", "pallor", "tired", "tiredness", "fatigue", "easy fatigability", "weak and tired", "palpitations"]
      },
      {
-      "text": "Heavy periods, births, piles or black stool",
+      "text": "Heavy periods, births, haemorrhoids or melaena",
       "keywords": [
        "heavy periods",
        "heavy menstrual bleeding",
@@ -597,7 +597,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "Attacks with a racing heart and fear of dying",
+      "text": "Attacks with palpitations and fear of dying",
       "keywords": [
        "attacks",
        "attack like",
@@ -723,7 +723,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Warm, sweaty or sight going dark before it",
+      "text": "Warm, sweaty or vision going dark before it",
       "keywords": [
        "felt sweaty",
        "felt hot",
@@ -773,7 +773,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "Known high BP, or tablets missed",
+      "text": "Known hypertension, or tablets missed",
       "keywords": [
        "hypertension",
        "hypertensive",
@@ -789,7 +789,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Headache, sight or nose bleed with it",
+      "text": "Headache, vision or epistaxis with it",
       "keywords": ["headache", "blurred vision", "blurring of vision", "nose bleed", "epistaxis"]
      },
      {
@@ -830,7 +830,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["vomiting", "vomited", "vomits", "vomit", "nausea", "nauseated"]
      },
      {
-      "text": "A cold or a fever before it",
+      "text": "A viral URTI or a fever before it",
       "keywords": [
        "had a cold",
        "after a cold",
@@ -956,7 +956,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Fits tablets",
+      "text": "Antiepileptics",
       "keywords": ["phenytoin", "carbamazepine", "valproate", "phenobarbitone", "phenobarbital", "levetiracetam", "eptoin"]
      },
      {
@@ -1043,7 +1043,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Slurred speech, double vision or trouble swallowing",
+      "text": "Dysarthria, diplopia or dysphagia",
       "keywords": [
        "slurred speech",
        "slurring of speech",
@@ -1082,7 +1082,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "High BP, diabetes, smoking, uneven pulse, or a stroke before",
+      "text": "Hypertension, diabetes, smoking, irregular pulse, or a stroke before",
       "keywords": [
        "hypertension",
        "hypertensive",
@@ -1240,7 +1240,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "A hole in the drum, a slap or a blast",
+      "text": "A perforated tympanic membrane, a slap or a blast",
       "keywords": ["perforation", "perforated drum", "perforated ear drum", "slapped", "blast"]
      }
     ],
@@ -1377,7 +1377,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "A slow pulse or a block on the ECG",
+      "text": "Bradycardia or a block on the ECG",
       "keywords": [
        "slow pulse",
        "pulse slow",
@@ -1453,7 +1453,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Heart disease or kidney failure",
+      "text": "Heart disease or renal failure",
       "keywords": [
        "heart attack before",
        "previous mi",
@@ -1569,7 +1569,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Numb feet, or worse in the dark",
+      "text": "Peripheral neuropathy, or worse in the dark",
       "keywords": [
        "numb feet",
        "numbness of feet",
@@ -1585,7 +1585,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Clumsy hands, slurred speech, others in the family",
+      "text": "Clumsy hands, dysarthria, others in the family",
       "keywords": [
        "clumsy",
        "clumsiness",
@@ -1663,7 +1663,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Diabetes, high BP, smoking, heart or kidney disease",
+      "text": "Diabetes, hypertension, smoking, heart or renal disease",
       "keywords": [
        "diabetes",
        "diabetic",
@@ -1777,7 +1777,7 @@ OPD_DATA.add("presentations", {
       "pregnant": true
      },
      {
-      "text": "Pain low in the belly",
+      "text": "Pain low in the abdomen",
       "keywords": ["lower abdominal pain", "lower abdomen", "abdominal pain", "pelvic pain", "one sided pain"]
      },
      {
@@ -1799,7 +1799,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Black stool or vomiting blood",
+      "text": "Melaena or haematemesis",
       "keywords": [
        "black stool",
        "black stools",
@@ -1830,7 +1830,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Upper belly pain, or an ulcer before",
+      "text": "Upper abdominal pain, or an ulcer before",
       "keywords": [
        "epigastric pain",
        "epigastric",
@@ -1995,7 +1995,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["weakness", "personality", "behaviour change", "change in behaviour"]
      },
      {
-      "text": "A knock on the head weeks before, or a blood thinner",
+      "text": "A knock on the head weeks before, or an anticoagulant",
       "keywords": [
        "head injury weeks ago",
        "fall weeks ago",
@@ -2037,7 +2037,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["headache"]
      },
      {
-      "text": "Blood thinner, ara, or over 65",
+      "text": "Anticoagulant, ara, or over 65",
       "keywords": ["warfarin", "blood thinner", "clopidogrel", "aspirin", "drunk", "alcohol", "ara"]
      },
      {
@@ -2086,7 +2086,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["rheumatic fever", "penicillin injections", "benzathine", "joint pains as a child"]
      },
      {
-      "text": "Uneven pulse, or a stroke before",
+      "text": "Irregular pulse, or a stroke before",
       "keywords": ["irregular pulse", "irregularly irregular", "atrial fibrillation", "af", "stroke"]
      },
      {
@@ -2121,7 +2121,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "One leg swollen or sore, or a clot before",
+      "text": "One leg swollen or sore, or previous VTE",
       "keywords": [
        "calf",
        "swollen calf",
@@ -2176,7 +2176,7 @@ OPD_DATA.add("presentations", {
       "pregnant": true
      },
      {
-      "text": "Blood in the sputum",
+      "text": "Haemoptysis",
       "keywords": [
        "coughing blood",
        "coughed blood",
@@ -2207,7 +2207,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "A fit at the start",
+      "text": "A seizure at the start",
       "keywords": ["seizure", "had a fit", "fitting", "convulsion"]
      },
      {
@@ -2377,7 +2377,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["mushroom", "mushrooms"]
      },
      {
-      "text": "A slow pulse, or drooling and sweating",
+      "text": "Bradycardia, or drooling and sweating",
       "keywords": [
        "slow pulse",
        "bradycardia",
@@ -2480,7 +2480,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Thirst, much urine or weight loss",
+      "text": "Thirst, polyuria or weight loss",
       "keywords": [
        "thirst",
        "thirsty",
@@ -2535,7 +2535,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Very weak, with a low BP",
+      "text": "Very weak, with hypotension",
       "keywords": ["very weak", "low bp", "hypotension"]
      },
      {
@@ -2698,7 +2698,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["neck stiffness", "stiff neck", "photophobia"]
      },
      {
-      "text": "Confusion, drowsiness or fits",
+      "text": "Confusion, drowsiness or seizures",
       "keywords": ["confusion", "confused", "drowsy", "drowsiness", "seizure", "fits", "convulsion", "altered"]
      },
      {
@@ -2726,7 +2726,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Blue lips, dark red face, or a high Hb",
+      "text": "Central cyanosis, plethoric face, or a high Hb",
       "keywords": [
        "blue lips",
        "cyanosis",
@@ -2742,7 +2742,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "A faint on effort, or swollen legs",
+      "text": "Syncope on effort, or pedal oedema",
       "keywords": ["swollen legs", "leg swelling", "swelling of legs", "pedal oedema", "pedal edema"]
      },
      {
@@ -2785,7 +2785,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Drooping eyelids, double vision, or trouble swallowing",
+      "text": "Ptosis, diplopia, or dysphagia",
       "keywords": [
        "drooping eyelids",
        "drooping eyelid",
@@ -2819,9 +2819,9 @@ OPD_DATA.add("presentations", {
   "sites": [
    {
     "id": "turning",
-    "label": "Spins on turning the head",
+    "label": "Positional vertigo",
     "buttons": [
-     {"label": "Spins on turning the head", "text": "on turning the head"}
+     {"label": "Positional vertigo", "text": "on turning the head"}
     ],
     "words": [
      "positional vertigo",
@@ -3095,9 +3095,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "spinning",
-    "label": "Room spins",
+    "label": "Vertigo",
     "buttons": [
-     {"label": "Room spins", "text": "room spinning"}
+     {"label": "Vertigo", "text": "vertigo"}
     ],
     "words": [
      "vertigo",
@@ -3160,9 +3160,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "standing",
-    "label": "Light-headed, or on standing",
+    "label": "Postural light-headedness",
     "buttons": [
-     {"label": "Light-headed, or on standing", "text": "light-headed on standing"}
+     {"label": "Postural light-headedness", "text": "light-headed on standing"}
     ],
     "words": [
      "light headed",
@@ -3256,9 +3256,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "faint",
-    "label": "Blacked out",
+    "label": "Syncope or blackout",
     "buttons": [
-     {"label": "Blacked out", "text": "blacked out"}
+     {"label": "Syncope or blackout", "text": "syncope"}
     ],
     "words": [
      "fainted",
@@ -3364,9 +3364,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "unsteady",
-    "label": "Unsteady on the feet",
+    "label": "Unsteady gait",
     "buttons": [
-     {"label": "Unsteady on the feet", "text": "unsteady walking"}
+     {"label": "Unsteady gait", "text": "unsteady gait"}
     ],
     "words": [
      "unsteady",
@@ -3534,7 +3534,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "stroke",
-    "label": "Stroke, or weak on one side",
+    "label": "Stroke, or hemiparesis",
     "words": ["acute stroke", "possible stroke", "new stroke"],
     "ccWords": [
      "stroke",
@@ -3631,7 +3631,7 @@ OPD_DATA.add("presentations", {
     "title": "First: what does the patient mean by dizzy?",
     "points": [
      "Let them tell it without your words. Then ask: does the room turn, do you feel you will faint, or are your legs unsure?",
-     "Turning: the inner ear or the back of the brain. Near to fainting: blood pressure, heart, blood, sugar. Unsure legs: brain, nerves, eyes, joints, tablets.",
+     "Turning: the inner ear or the back of the brain. Near-syncope: blood pressure, heart, blood, sugar. Unsure legs: brain, nerves, eyes, joints, tablets.",
      "None of these, floating for weeks: worry, low mood, overbreathing, or many tablets.",
      "Old people often have three small causes together. Treat each one."
     ],
@@ -3642,7 +3642,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "BPPV, the commonest true spinning",
      "BP that falls on standing, often from tablets or too little water",
-     "A simple faint",
+     "Vasovagal syncope",
      "Worry and overbreathing",
      "Anaemia (more in Bhutan than in the books)",
      "Migraine with dizziness; inflamed balance nerve",
@@ -3655,10 +3655,10 @@ OPD_DATA.add("presentations", {
     "title": "Serious, not to be missed",
     "points": [
      "Stroke or TIA at the back of the brain",
-     "Heart: too slow, too fast, a tight valve, a heart attack without pain",
+     "Heart: too slow, too fast, aortic stenosis, an MI without pain",
      "Bleeding inside: ulcer, ectopic pregnancy",
-     "Low sugar; carbon monoxide; poison",
-     "Growth or old blood in the skull; a tumour on the hearing nerve",
+     "Hypoglycaemia; carbon monoxide; poison",
+     "Growth or old blood in the skull; a tumour on the vestibulocochlear nerve",
      "Infection: a bad ear going inward, meningitis",
      "Wernicke in anyone who drinks"
     ],
@@ -3671,15 +3671,15 @@ OPD_DATA.add("presentations", {
      "Tablets: three or more in an old person",
      "Calling every spinning Ménière or labyrinthitis",
      "Blaming the neck bones: worn necks are found in most people over 50",
-     "Blaming high BP and adding a tablet, when the BP falls on standing",
-     "A few jerks in a faint called epilepsy",
+     "Blaming hypertension and adding a tablet, when the BP falls on standing",
+     "A few jerks in syncope called epilepsy",
      "Multiple sclerosis, B12 deficiency, late syphilis, Parkinson disease",
      "Alcohol not asked about"
     ],
     "sources": ["murtagh-ch35", "murtagh-ch43", "guide"]
    },
    {
-    "title": "How long each attack lasts (true spinning)",
+    "title": "How long each attack lasts (true vertigo)",
     "points": [
      "Seconds, on moving the head: BPPV",
      "Minutes: TIA, migraine, panic",
@@ -3691,7 +3691,7 @@ OPD_DATA.add("presentations", {
     "sources": ["murtagh-ch35", "guide"]
    },
    {
-    "title": "Spinning all day: ear or brain?",
+    "title": "Continuous vertigo: peripheral or central?",
     "points": [
      "Test only while they are dizzy and the eyes jerk. Three looks (HINTS):",
      "1. Turn the head fast to each side while they look at your nose. Eyes that lag and jump back: the ear. Eyes that stay fixed: think of a stroke.",
@@ -3702,10 +3702,10 @@ OPD_DATA.add("presentations", {
     "sources": ["guide"]
    },
    {
-    "title": "Blacked out: faint, heart or fit?",
+    "title": "Blackout: syncope, arrhythmia or seizure?",
     "points": [
      "Get the person who saw it, by phone if need be. A phone video is better still.",
-     "Faint: upright, a trigger, warm and sweaty first, pale, down for under a minute, clear at once.",
+     "Syncope: upright, a trigger, warm and sweaty first, pale, down for under a minute, clear at once.",
      "Heart: no warning, sitting, lying or on effort, palpitations, known heart disease, a sudden death in the family.",
      "Fit: stiff then jerking, eyes open, bitten side of the tongue, blue, confused for half an hour.",
      "Down with no loss of memory, eyes shut, many times a day: think of distress, after the heart is cleared."
@@ -3716,10 +3716,10 @@ OPD_DATA.add("presentations", {
     "title": "Masquerades to check",
     "points": [
      "Depression and anxiety",
-     "Diabetes: low sugar, high sugar, dead nerves",
+     "Diabetes: hypoglycaemia, hyperglycaemia, peripheral neuropathy",
      "Medicines, alcohol",
      "Anaemia",
-     "Thyroid: fast heart, or a slow cerebellum",
+     "Thyroid: tachycardia, or a slow cerebellum",
      "The spine: only a line in the list, after the rest"
     ],
     "sources": ["murtagh-ch35", "murtagh-ch43"]
@@ -3730,7 +3730,7 @@ OPD_DATA.add("presentations", {
      "BP and pulse after 5 minutes lying, then after 1 and 3 minutes standing. A fall of 20/10 or more counts.",
      "Pulse for a full minute; heart for a murmur; neck and palms for colour.",
      "Both ears: wax, a hole, pus. Whisper behind each. Tuning fork if you have one.",
-     "Eyes: jerking, double vision, droop, pupils, and the discs.",
+     "Eyes: jerking, diplopia, droop, pupils, and the discs.",
      "Dix-Hallpike on both sides when it comes in attacks. Not with a neck injury.",
      "Face, arms, legs, speech, finger to nose. Then watch them walk, turn, and walk heel to toe.",
      "Stand with feet together: worse with eyes shut is nerves; bad with eyes open is the cerebellum.",
@@ -3742,10 +3742,10 @@ OPD_DATA.add("presentations", {
     "title": "Tests that change what you do",
     "points": [
      "RBS and Hb at every post; pregnancy test in women who could be pregnant.",
-     "ECG for every faint, and from 40 for every dizziness.",
-     "Kidneys and electrolytes on water tablets, after a fit, or with a slow heart.",
-     "Hearing test for one-sided hearing loss or ringing.",
-     "CT: regional hospitals and JDWNRH. For weakness, a first fit, a head injury with a sign, or worse week by week. It misses many strokes at the back of the brain; the MRI at JDWNRH does not.",
+     "ECG for every syncopal episode, and from 40 for every dizziness.",
+     "Kidneys and electrolytes on diuretics, after a seizure, or with bradycardia.",
+     "Audiometry for one-sided hearing loss or ringing.",
+     "CT: regional hospitals and JDWNRH. For weakness, a first seizure, a head injury with a sign, or worse week by week. It misses many strokes at the back of the brain; the MRI at JDWNRH does not.",
      "No scan and no neck X-ray for clear BPPV."
     ],
     "sources": ["guide", "stg2024", "hss2019"]
@@ -3753,9 +3753,9 @@ OPD_DATA.add("presentations", {
    {
     "title": "When to refer, and practice tips",
     "points": [
-     "Now: stroke signs, cannot stand, a slow or very fast pulse with a faint, a fit that goes on, a head injury with a sign, a discharging ear with dizziness, bleeding.",
+     "Now: stroke signs, cannot stand, bradycardia or marked tachycardia with syncope, a seizure that goes on, a head injury with a sign, a discharging ear with dizziness, bleeding.",
      "Sudden deafness: ENT within 24 hours.",
-     "This week: a faint on effort or without warning, a first fit, one-sided deafness, unsteadiness that grows.",
+     "This week: syncope on effort or without warning, a first seizure, unilateral hearing loss, unsteadiness that grows.",
      "The manoeuvre does more for BPPV than any tablet, and takes five minutes.",
      "Dizziness tablets for more than 3 days keep people dizzy.",
      "After a blackout: no driving, heights, machines, open fire or river until the cause is known.",
@@ -3767,19 +3767,19 @@ OPD_DATA.add("presentations", {
     "title": "Seen often in Bhutan",
     "points": [
      "Women with heavy periods, many births, hookworm, and tea with meals: anaemia.",
-     "Salted butter tea and high BP; tablets doubled by two clinics: the BP falls on standing.",
-     "Ara daily, little food: low sugar, Wernicke, a head injury no one saw, a slow bleed in the skull.",
-     "Winding roads. Hot stone baths and long tshechu days: a simple faint.",
-     "Fits: pork tapeworm in the brain, ara, old falls from trees, roofs and slopes.",
+     "Salted butter tea and hypertension; tablets doubled by two clinics: the BP falls on standing.",
+     "Ara daily, little food: hypoglycaemia, Wernicke, a head injury no one saw, a slow bleed in the skull.",
+     "Winding roads. Hot stone baths and long tshechu days: vasovagal syncope.",
+     "Seizures: neurocysticercosis, ara, old falls from trees, roofs and slopes.",
      "Ears that have run since childhood. TB injections that harm the balance.",
      "Bukhari or charcoal in a shut room in winter. Passes, Laya and Lunana: altitude.",
-     "Tshendu (aconite) and wild honey: a slow, uneven pulse.",
+     "Tshendu (aconite) and wild honey: a slow, irregular pulse.",
      "The southern foothills in summer, road and building sites: heat, dengue, malaria."
     ],
     "sources": ["guide", "stg2024"]
    }
   ],
-  "alsoConsider": "Also consider: multiple sclerosis, a worn neck (a last guess, not a first), low mood, long-lasting functional dizziness, a hole in the inner ear after a blast or dive, shingles of the ear, late syphilis, low sodium or potassium, an underactive thyroid, sepsis, malaria, a narrowed artery to the arm, poor sight or new glasses, fluid round the heart, a long QT on the ECG, a seizure that is not epilepsy.",
+  "alsoConsider": "Also consider: multiple sclerosis, a worn neck (a last guess, not a first), low mood, long-lasting functional dizziness, a hole in the inner ear after a blast or dive, herpes zoster of the ear, late syphilis, low sodium or potassium, hypothyroidism, sepsis, malaria, a narrowed artery to the arm, poor vision or new glasses, pericardial effusion, a long QT on the ECG, a seizure that is not epilepsy.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch35", "murtagh-ch43"],
   "updated": "2026-12-23",
   "review": "2027-12-23",
@@ -3788,7 +3788,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "stroke",
     "ddx": "stroke",
-    "text": "Stroke: sudden; face, arm, speech, double vision, or cannot stand without help"
+    "text": "Stroke: sudden; face, arm, speech, diplopia, or cannot stand without help"
    },
    {
     "id": "head-injury",
@@ -3883,55 +3883,55 @@ OPD_DATA.add("presentations", {
      "rta",
      "assault"
     ],
-    "text": "Head injury: vomiting, drowsy, a fit, a blood thinner, over 65"
+    "text": "Head injury: vomiting, drowsy, a seizure, an anticoagulant, over 65"
    },
    {
     "id": "rhythm",
     "ddx": "slow-heartbeat",
-    "text": "Slow or fast heart: no warning, palpitations, a faint lying down or on effort, a sudden death in the family"
+    "text": "Bradycardia or tachycardia: no warning, palpitations, syncope lying down or on effort, a sudden death in the family"
    },
    {
     "id": "low-sugar",
     "ddx": "low-sugar",
-    "text": "Low sugar: sweating, hungry, odd or drowsy; glipizide, insulin or ara"
+    "text": "Hypoglycaemia: sweating, hungry, odd or drowsy; glipizide, insulin or ara"
    },
    {
     "id": "bleeding",
     "ddx": "gastritis-ulcer",
     "sites": ["standing", "faint"],
-    "text": "Bleeding inside: black stool, pale, a fast pulse"
+    "text": "Bleeding inside: melaena, pale, tachycardia"
    },
    {
     "id": "ectopic",
     "ddx": "ectopic-pregnancy",
     "female": true,
     "sites": ["standing", "faint"],
-    "text": "Ectopic pregnancy: late period, pain in the belly or shoulder, a faint"
+    "text": "Ectopic pregnancy: late period, pain in the abdomen or shoulder, syncope"
    },
    {
     "id": "heart-attack",
     "ddx": "heart-attack",
     "minAgeY": 35,
-    "text": "Heart attack: can be only a faint or a cold sweat in diabetes, old age and women"
+    "text": "MI: can be only syncope or a cold sweat in diabetes, old age and women"
    },
    {
     "id": "clot",
     "ddx": "pulmonary-embolism",
     "sites": ["faint", "standing"],
-    "text": "Clot in the lung: a faint, breathless, one swollen leg; after a birth, an operation or days in bed"
+    "text": "Pulmonary embolism: syncope, breathless, unilateral leg swelling; after a birth, an operation or days in bed"
    },
    {
     "id": "valve",
     "ddx": "valve-disease",
     "sites": ["faint"],
-    "text": "Tight valve or thick heart muscle: a faint on effort, a murmur"
+    "text": "Aortic stenosis or hypertrophic cardiomyopathy: syncope on effort, a murmur"
    },
    {
     "id": "pre-eclampsia",
     "ddx": "high-bp",
     "female": true,
     "words": ["pregnant", "pregnancy", "postpartum", "post partum", "postnatal", "delivered", "gestation"],
-    "text": "Pre-eclampsia: pregnant or just delivered, BP 140/90 or more, headache, blurred sight"
+    "text": "Pre-eclampsia: pregnant or just delivered, BP 140/90 or more, headache, blurred vision"
    },
    {
     "id": "wernicke",
@@ -3995,14 +3995,14 @@ OPD_DATA.add("presentations", {
     "id": "meningitis",
     "ddx": "meningitis-encephalitis",
     "words": ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo", "neck stiffness", "stiff neck"],
-    "text": "Meningitis: neck stiffness, confusion, fits"
+    "text": "Meningitis: neck stiffness, confusion, seizures"
    },
    {
     "id": "brain-bleed",
     "ddx": "subarachnoid-haemorrhage",
     "sites": ["faint"],
     "words": ["headache", "neck stiffness", "stiff neck", "neck pain"],
-    "text": "Bleed in the brain: the worst headache ever, a stiff neck, a faint"
+    "text": "Intracranial haemorrhage: the worst headache ever, a stiff neck, syncope"
    },
    {
     "id": "growth",
@@ -4032,7 +4032,7 @@ OPD_DATA.add("presentations", {
    {
     "from": 0,
     "sites": ["faint"],
-    "text": "the heart first, then sugar, bleeding and a fit; call it a simple faint only with a trigger, a warning and a normal ECG"
+    "text": "the heart first, then sugar, bleeding and a seizure; call it vasovagal syncope only with a trigger, a warning and a normal ECG"
    },
    {
     "from": 0,
@@ -4054,7 +4054,7 @@ OPD_DATA.add("presentations", {
    {
     "from": 60,
     "sites": ["unsteady"],
-    "text": "Parkinson, the cerebellum, numb feet, old strokes, alcohol; more than one in old people"
+    "text": "Parkinson, the cerebellum, peripheral neuropathy, old strokes, alcohol; more than one in old people"
    },
    {
     "from": 0,
@@ -4077,7 +4077,7 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 13,
     "sites": ["standing"],
-    "text": "too little water, blood lost, or a tablet: ask about loose stools, black stool, a late period, new medicines"
+    "text": "too little water, blood lost, or a tablet: ask about loose stools, melaena, a late period, new medicines"
    },
    {
     "from": 14,
@@ -4092,11 +4092,11 @@ OPD_DATA.add("presentations", {
    {
     "from": 3,
     "to": 13,
-    "text": "BPPV, the BP on standing and anaemia are common; look for a slow bleed, a new medicine and an uneven pulse"
+    "text": "BPPV, the BP on standing and anaemia are common; look for a slow bleed, a new medicine and irregular pulse"
    },
    {
     "from": 14,
-    "text": "BPPV, anaemia, medicines, worry and the BP on standing; one-sided deafness or getting worse needs a scan"
+    "text": "BPPV, anaemia, medicines, worry and the BP on standing; unilateral hearing loss or getting worse needs a scan"
    }
   ],
   "do": [
@@ -4187,7 +4187,7 @@ OPD_DATA.add("presentations", {
     "away": "No ECG here: send for one today"
    },
    {
-    "text": "Time last seen well, head up 30 degrees, a swallow test before anything by mouth",
+    "text": "Time last seen well, head up 30 degrees, a swallow test before any oral intake",
     "sites": ["stroke"],
     "named": true
    },
@@ -4203,7 +4203,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "A first fit: CT head",
+    "text": "A first seizure: CT head",
     "words": [
      "seizure",
      "seizures",
@@ -4220,7 +4220,7 @@ OPD_DATA.add("presentations", {
     ],
     "unless": ["epilepsy", "epileptic", "known seizure disorder", "fits before", "seizures before"],
     "test": "ct-head",
-    "away": "A first fit: refer for a CT head"
+    "away": "A first seizure: refer for a CT head"
    },
    {
     "text": "Dix-Hallpike on both sides, then the Epley manoeuvre at once for the bad side (see Treatment)",
@@ -4238,7 +4238,7 @@ OPD_DATA.add("presentations", {
     "sites": ["spinning", "turning"]
    },
    {
-    "text": "Hears less, or ringing, in one ear: a hearing test at ENT, then an MRI",
+    "text": "Hears less, or ringing, in one ear: audiometry at ENT, then an MRI",
     "words": [
      "ringing",
      "tinnitus",
@@ -4313,7 +4313,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Calling it a simple faint before the ECG",
+    "text": "Calling it vasovagal syncope before the ECG",
     "sites": ["faint"],
     "named": true
    },
@@ -4322,7 +4322,7 @@ OPD_DATA.add("presentations", {
     "sites": ["standing"]
    },
    {
-    "text": "A sleeping tablet or painkiller that makes them drowsy",
+    "text": "A sleeping tablet or analgesic that makes them drowsy",
     "sites": ["injury"],
     "named": true
    },

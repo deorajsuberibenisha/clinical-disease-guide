@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "antivenom-reaction": {
-  "name": "Reaction to antivenom",
+  "name": "Antivenom reaction (anaphylactic or pyrogenic)",
   "page": "anaphylaxis-adult",
   "ask": [
-   "How many minutes into the drip, or after it?",
-   "Hives, itch, cough, vomiting, wheeze, a tight throat, faint?",
+   "How many minutes into the infusion, or after it?",
+   "Urticaria, itch, cough, vomiting, wheeze, a tight throat, faint?",
    "Only shivering and fever, 1 to 2 hours in? A fever reaction.",
    "Asthma, allergy, or antivenom before?"
   ],
@@ -17,7 +17,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "0.5 mg (0.5 mL) into the outer thigh now, again after 5 minutes if no better", "calc": null},
-    "note": "Stop the drip first. Up to 3 doses.",
+    "note": "Stop the infusion first. Up to 3 doses.",
     "link": "#/drug/adrenaline_im",
     "avoidIn": {
      "pregnancy": {
@@ -36,7 +36,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "1 to 2 L IV fast", "calc": null},
-    "note": "For a low BP, lying flat with the legs up.",
+    "note": "For hypotension, lying flat with the legs up.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -63,7 +63,7 @@ OPD_DATA.add("ddx", {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
      "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
     },
-    "note": "Only shivering and fever: cool the patient and go on with the drip, unless the BP falls.",
+    "note": "Only shivering and fever: cool the patient and go on with the infusion, unless the BP falls.",
     "link": "#/drug/paracetamol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -84,18 +84,18 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["snakebite-bt2024", "stg2024", "who-snake2016"],
-  "short": "Reaction to antivenom",
+  "short": "Antivenom reaction",
   "weights": {"snake-bite": 0.5},
   "signs": [],
   "look": [
-   {"sys": "skin", "text": "Hives, swollen lips or tongue"},
+   {"sys": "skin", "text": "Urticaria, swollen lips or tongue"},
    {"sys": "resp", "text": "Wheeze, noisy breathing"},
    {"sys": "cvs", "text": "BP, pulse"}
   ],
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Hives, wheeze, vomiting or a low BP while antivenom runs: stop the drip and treat as anaphylaxis (see Treatment). Start again slowly once it has settled",
+   "text": "Urticaria, wheeze, vomiting or hypotension while antivenom runs: stop the infusion and treat as anaphylaxis (see Treatment). Start again slowly once it has settled",
    "words": ["antivenom reaction", "asv reaction", "anaphylaxis to antivenom", "anaphylaxis to asv"],
    "all": [
     [

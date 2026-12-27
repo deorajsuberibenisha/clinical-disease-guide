@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "gord": {
-  "name": "Reflux (GORD)",
+  "name": "Gastro-oesophageal reflux disease (GORD)",
   "page": "gerd-adult",
   "ask": [
    "Heartburn, a sour taste, or food coming back up?",
    "Cough after meals, on lying down or at night?",
    "Hoarse voice in the morning, or frequent throat clearing?",
    "Overweight, alcohol, smoking or late heavy meals?",
-   "Trouble swallowing, vomiting blood, black stools or weight loss? Refer for endoscopy."
+   "Dysphagia, haematemesis, melaena or weight loss? Refer for endoscopy."
   ],
   "exam": ["general", "abdomen"],
   "tests": [],
@@ -22,7 +22,7 @@ OPD_DATA.add("ddx", {
     "link": "#/drug/antacid",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: avoid in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: avoid in severe renal impairment."}
     ],
     "sources": ["stg2024", "guide"]
    },
@@ -66,7 +66,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch32"],
-  "short": "Reflux (GORD)",
+  "short": "GORD",
   "weights": {"cough": 2, "sore-throat": 1, "abdominal-pain": 1.2, "chest-pain": 2.2, "breathlessness": 0.2},
   "signs": [],
   "look": [],

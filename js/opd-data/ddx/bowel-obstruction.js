@@ -1,9 +1,9 @@
 OPD_DATA.add("ddx", {
  "bowel-obstruction": {
-  "name": "Bowel obstruction (hernia, adhesions, volvulus)",
+  "name": "Intestinal obstruction (hernia, adhesions, volvulus)",
   "page": "bowel-obstruction-adult",
   "ask": [
-   "Cramps that come and go, with vomiting and a swollen belly?",
+   "Cramps that come and go, with vomiting and abdominal distension?",
    "Last stool, and last flatus?",
    "An operation before, or a groin lump that no longer goes back?",
    "Older man with sudden great distension? Think of sigmoid volvulus.",
@@ -50,7 +50,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -111,7 +111,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment avoid metoclopramide or use small doses (more abnormal movements)."
+      "text": "NEMF: in severe renal impairment avoid metoclopramide or use small doses (more abnormal movements)."
      }
     ],
     "sources": ["neml2025"]
@@ -131,7 +131,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
-  "short": "Bowel obstruction",
+  "short": "Intestinal obstruction",
   "weights": {"abdominal-pain": 1.4, "diarrhoea-vomiting": 0.9},
   "signs": [
    "no stool or flatus",

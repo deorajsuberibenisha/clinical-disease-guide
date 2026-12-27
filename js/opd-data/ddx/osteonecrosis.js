@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "osteonecrosis": {
-  "name": "Dead bone in the hip (osteonecrosis)",
+  "name": "Avascular necrosis of the femoral head (osteonecrosis)",
   "page": "osteonecrosis",
   "ask": [
    "Groin or buttock ache for weeks, a limp, worse on standing?",
@@ -55,7 +55,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -68,7 +68,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Crutches, and refer early: the hip can be saved before the head goes flat. Stop alcohol. Never stop a long steroid suddenly.",
   "sources": ["guide", "murtagh-ch53"],
-  "short": "Dead bone in the hip",
+  "short": "Avascular necrosis of the hip",
   "weights": {"joint-pain": 0.4, "fever": -1},
   "signs": ["avascular necrosis", "avn", "osteonecrosis"],
   "look": [

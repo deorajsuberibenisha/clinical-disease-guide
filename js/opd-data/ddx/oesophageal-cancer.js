@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "oesophageal-cancer": {
-  "name": "Cancer of the food pipe",
+  "name": "Oesophageal cancer",
   "page": "oesophageal-cancer-adult",
   "ask": [
    "Food sticks: first rice and meat, then soft food, then drinks?",
    "Weight loss, a hoarse voice, coughing on drinking?",
    "Tobacco, ara, very hot tea, doma?",
-   "Trouble swallowing that is getting worse needs an endoscopy soon, at any age."
+   "Dysphagia that is getting worse needs an endoscopy soon, at any age."
   ],
   "exam": ["general", "nodes", "abdomen", "chest"],
   "tests": [
@@ -33,7 +33,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Refer for an endoscopy within 2 weeks. Soft, rich food in small meals meanwhile. No trial of acid medicine first.",
   "sources": ["guide", "murtagh-ch30"],
-  "short": "Cancer of the food pipe",
+  "short": "Oesophageal cancer",
   "weights": {"chest-pain": 0.3},
   "signs": [
    "dysphagia",
@@ -46,7 +46,7 @@ OPD_DATA.add("ddx", {
   ],
   "look": [
    {"sys": "general", "text": "Wasting, pallor"},
-   {"sys": "nodes", "text": "Gland above the left collarbone"}
+   {"sys": "nodes", "text": "Node above the left clavicle"}
   ],
   "first": [
    {"test": "endoscopy", "when": null}

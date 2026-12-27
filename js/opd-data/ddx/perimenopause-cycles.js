@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "perimenopause-cycles": {
-  "name": "Changing cycles before the menopause",
+  "name": "Perimenopausal irregular bleeding",
   "page": "menopause-adult",
   "ask": [
    "Cycles longer, shorter or skipped over the last years? Hot flushes, poor sleep?",
    "Could she be pregnant? It still happens.",
-   "Bleeding between periods, after sex, or for more than 7 days?",
+   "Intermenstrual or postcoital bleeding, or bleeding for more than 7 days?",
    "Overweight, diabetes, tamoxifen, few periods for years?",
    "When was the last cervical test?"
   ],
@@ -29,7 +29,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "1 g (4 tablets) 3 times a day on the heavy days, for up to 4 days", "calc": null},
-    "note": "While she waits for the check of the womb lining. Not with a past clot or fits, and not together with the pill (NEMF: care).",
+    "note": "While she waits for the check of the endometrium. Not with previous VTE or seizures, and not together with the pill (NEMF: care).",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {
      "pregnancy": {
@@ -43,7 +43,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["neml2025", "guide", "nice-ng88"]
@@ -68,7 +68,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -84,7 +84,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "10 mg once a day for 10 to 14 days each month", "calc": null},
-    "note": "Only after the womb lining is checked. Not with liver disease, breast cancer or a past stroke or heart attack (NEMF).",
+    "note": "Only after the endometrium is checked. Not with liver disease, breast cancer or a past stroke or MI (NEMF).",
     "link": null,
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Medroxyprogesterone: NEMF pregnancy category X. Pregnancy test first."},
@@ -100,7 +100,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day", "calc": null},
-    "note": "Only after the womb lining is checked, and through a gynaecologist at this age. First a pregnancy test and the BP. Not with a past clot, a high BP, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some fit medicines weaken it.",
+    "note": "Only after the endometrium is checked, and through a gynaecologist at this age. First a pregnancy test and the BP. Not with previous VTE, hypertension, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some antiepileptics weaken it.",
     "link": "#/drug/coc",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Combined pill: NEMF pregnancy category X. Pregnancy test first."},
@@ -108,7 +108,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in kidney disease."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in renal disease."}
     ],
     "sources": ["stg2024", "guide", "neml2025"]
    },
@@ -118,7 +118,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day, until 3 months after the Hb is normal", "calc": null},
-    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Black stools are normal. Not with tea or milk. A line on food and worms too.",
+    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Melaena are normal. Not with tea or milk. A line on food and worms too.",
     "link": "#/drug/ferrous",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -133,7 +133,7 @@ OPD_DATA.add("ddx", {
      "text": "10 mg/kg (at most 600 mg, 6 mL) IV slowly over 10 minutes, every 8 hours",
      "calc": {"mgPerKg": 10, "maxMg": 600, "per": "dose", "roundTo": 50}
     },
-    "note": "Bleeding that does not stop, and she is not pregnant. At every PHC. Fluids with it, and refer. Not with a past clot or fits, and not together with the pill (NEMF: care).",
+    "note": "Bleeding that does not stop, and she is not pregnant. At every PHC. Fluids with it, and refer. Not with previous VTE or seizures, and not together with the pill (NEMF: care).",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {
      "pregnancy": {
@@ -147,7 +147,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["msf-gynae", "aafp-aub2019", "neml2025"]
@@ -155,7 +155,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "aafp-aub2019", "jdwnrh-aub2024", "murtagh-ch93"],
-  "short": "Changing cycles before the menopause",
+  "short": "Perimenopausal bleeding",
   "weights": {"heavy-irregular-periods": 1.2},
   "signs": [],
   "look": [

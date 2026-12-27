@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "incomplete-miscarriage": {
-  "name": "Miscarriage: incomplete or going on",
+  "name": "Incomplete or inevitable miscarriage",
   "page": "miscarriage-preg",
   "ask": [
-   "Weeks since the last period? How many pads, clots, tissue?",
-   "Faint, or fast pulse?",
+   "Weeks since the LMP? How many pads, clots, tissue?",
+   "Syncope, or tachycardia?",
    "Fever or a bad smell? Then it is infected.",
    "Alone, once, without blame: any tablets or anything else to bring the period on?",
    "Blood group known?"
@@ -21,7 +21,7 @@ OPD_DATA.add("ddx", {
    {"test": "cross-match", "supports": "Bleeding hard", "against": ""},
    {
     "test": "ultrasound-abdomen",
-    "supports": "Tissue left in the womb",
+    "supports": "Tissue left in the uterus",
     "against": "Do not wait for it when she bleeds hard"
    },
    {"test": "blood-culture", "supports": "Fever", "against": ""}
@@ -32,7 +32,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
     "classes": [],
     "role": "first-line",
-    "dose": {"text": "Faint or low BP: 20 mL/kg fast, and again until the BP comes up", "calc": null},
+    "dose": {"text": "Syncope or hypotension: 20 mL/kg fast, and again until the BP comes up", "calc": null},
     "note": "Two lines. Take out tissue seen at the opening with sponge forceps: the bleeding and the shock can stop at once.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -45,7 +45,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "10 IU (2 ampoules) IM once", "calc": null},
-    "note": "Heavy bleeding, after the tissue at the opening is out. Then refer to empty the womb.",
+    "note": "Heavy bleeding, after the tissue at the opening is out. Then refer to evacuate the uterus.",
     "link": "#/drug/oxytocin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -56,8 +56,8 @@ OPD_DATA.add("ddx", {
     "formulation": "Misoprostol 100µg tablet",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "600 micrograms (6 tablets) by mouth once", "calc": null},
-    "note": "Only with a gynaecologist, only when she is stable and without fever, and the pregnancy is surely in the womb. Cramps, shivering and loose stools follow.",
+    "dose": {"text": "600 micrograms (6 tablets) orally once", "calc": null},
+    "note": "Only with a gynaecologist, only when she is stable and without fever, and the pregnancy is surely in the uterus. Cramps, shivering and loose stools follow.",
     "link": "#/drug/misoprostol",
     "avoidIn": {
      "pregnancy": null,
@@ -88,7 +88,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day, until 3 months after the Hb is normal", "calc": null},
-    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Black stools are normal. Not with tea or milk. A line on food and worms too.",
+    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Melaena are normal. Not with tea or milk. A line on food and worms too.",
     "link": "#/drug/ferrous",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -109,7 +109,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch94"],
-  "short": "Incomplete miscarriage",
+  "short": "Incomplete or inevitable miscarriage",
   "weights": {"heavy-irregular-periods": 1.4},
   "signs": [
    "incomplete abortion",
@@ -161,7 +161,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Pregnant, or just was, with heavy bleeding or tissue coming: look inside and take out tissue at the opening. IV line, blood group, refer now to empty the womb",
+   "text": "Pregnant, or just was, with heavy bleeding or tissue coming: look inside and take out tissue at the opening. IV line, blood group, refer now to evacuate the uterus",
    "words": [
     "incomplete abortion",
     "incomplete miscarriage",

@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "axial-spondyloarthritis": {
-  "name": "Ankylosing spondylitis (inflammatory back pain)",
+  "name": "Axial spondyloarthritis (ankylosing spondylitis)",
   "page": "spondyloarthritis-adult",
   "ask": [
    "Began before 45, slowly, and has lasted over 3 months?",
@@ -36,7 +36,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -66,9 +66,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: the lowest dose of indomethacin for the shortest time in kidney impairment."
+      "text": "NEMF: the lowest dose of indomethacin for the shortest time in renal impairment."
      },
-     {"belowCrcl": 30, "action": "hide", "text": "NEMF: avoid indomethacin in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: avoid indomethacin in severe renal impairment."}
     ],
     "sources": ["neml2025", "guide"]
    },
@@ -110,7 +110,7 @@ OPD_DATA.add("ddx", {
   "weights": {"back-pain": 1.2, "fever": -0.5, "joint-pain": 0.8},
   "signs": [],
   "look": [
-   {"sys": "msk", "text": "Sacroiliac joints sore, bending forward limited"},
+   {"sys": "msk", "text": "Sacroiliac joint tenderness, bending forward limited"},
    {"sys": "eyes", "text": "Red, painful eye"}
   ],
   "first": [

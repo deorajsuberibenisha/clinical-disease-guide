@@ -39,7 +39,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "tb-symptoms",
-    "text": "Cough for 2 weeks or more; or any cough with fever, night sweats, weight loss, blood in the sputum or chest pain; or a chest X-ray that suggests TB",
+    "text": "Cough for 2 weeks or more; or any cough with fever, night sweats, weight loss, haemoptysis or chest pain; or a chest X-ray that suggests TB",
     "detail": "Presumptive TB (national TB guideline 2024, as in this guide's TB chapter).",
     "action": "Sputum for Xpert MTB/RIF with a chest X-ray, and an HIV test. Where there is no GeneXpert, send sputum to the nearest GeneXpert site (and do smears where the laboratory does them).",
     "page": "tb-adult",
@@ -47,7 +47,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "haemoptysis",
-    "text": "Coughing blood (more than streaks), or any blood in a smoker or someone over 50",
+    "text": "Haemoptysis (more than streaks), or any blood in a smoker or someone over 50",
     "detail": "TB, lung cancer, bronchiectasis or a pulmonary embolism. Blood from the nose or throat, or vomited blood, is not haemoptysis.",
     "action": "Sputum for TB and a chest X-ray; refer urgently if more than a few spoonfuls or with breathlessness.",
     "page": "haemoptysis-adult",
@@ -63,7 +63,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "heart-failure",
-    "text": "Cough or breathlessness on lying flat or at night, with swollen ankles or a raised JVP",
+    "text": "Cough or breathlessness on lying flat or at night, with ankle oedema or a raised JVP",
     "detail": "Left ventricular failure. Pink frothy sputum means pulmonary oedema.",
     "action": "ECG and chest X-ray; assess and refer (see the heart failure chapter).",
     "page": "hf-adult",
@@ -92,11 +92,11 @@ OPD_DATA.add("presentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Started with a cold",
+      "text": "Started with a viral URTI",
       "keywords": ["runny nose", "running nose", "coryza", "sneezing", "common cold", "sore throat", "blocked nose"]
      },
      {
-      "text": "Wheeze with the cold",
+      "text": "Wheeze with a viral URTI",
       "keywords": ["wheeze", "wheezing", "wheezy"]
      }
     ],
@@ -142,7 +142,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["night sweat", "weight loss", "lost weight", "losing weight"]
      },
      {
-      "text": "Blood in the sputum",
+      "text": "Haemoptysis",
       "keywords": ["haemoptysis", "hemoptysis", "blood in sputum", "blood stained", "coughing blood"]
      },
      {
@@ -284,7 +284,7 @@ OPD_DATA.add("presentations", {
    {
     "title": "How long has the cough lasted?",
     "points": [
-     "Under 3 weeks (acute): usually a viral upper respiratory infection or acute bronchitis; the cough after a cold can last 3 weeks.",
+     "Under 3 weeks (acute): usually a viral upper respiratory infection or acute bronchitis; the cough after a viral URTI can last 3 weeks.",
      "A viral cough should settle within about 2 weeks. In Bhutan, a cough of 2 weeks or more means a sputum test for TB.",
      "Over 8 weeks (chronic): once TB and lung cancer are excluded, the common causes are postnasal drip, asthma, reflux, COPD or smoking, and ACE inhibitors. More than one can act at once."
     ],
@@ -321,7 +321,7 @@ OPD_DATA.add("presentations", {
      "Atypical pneumonia",
      "Reflux, especially a cough at night",
      "Bronchiectasis",
-     "Whooping cough, often without the whoop",
+     "Pertussis, often without the whoop",
      "Obstructive sleep apnoea",
      "Interstitial lung disease and sarcoidosis",
      "Eosinophilic bronchitis and vocal cord dysfunction",
@@ -345,15 +345,15 @@ OPD_DATA.add("presentations", {
      "How much sputum (a teaspoon, an eggcup or more), what colour, and any blood?",
      "Fever, sweats, weight loss, wheeze, hay fever, or TB in the family?",
      "Smoking and smoke at home (bukhari, open fire); work with dust, mining, mouldy hay, or birds?",
-     "Could something have been inhaled? Recent surgery or bed rest, or swollen legs (pulmonary embolism, heart failure)?"
+     "Could something have been inhaled? Recent surgery or bed rest, or pedal oedema (pulmonary embolism, heart failure)?"
     ],
     "sources": ["murtagh-ch32", "guide"]
    },
    {
     "title": "Clues in the cough and the sputum",
     "points": [
-     "Dry and chronic: reflux or an ACE inhibitor. In bouts with a whoop: whooping cough. Barking: the larynx. Weak and 'bovine', without the explosive start: vocal cord palsy, often from lung cancer.",
-     "At night: asthma, heart failure, postnasal drip, chronic bronchitis, whooping cough. On waking: bronchiectasis, asthma, chronic bronchitis, reflux. With a change of posture: bronchiectasis or lung abscess.",
+     "Dry and chronic: reflux or an ACE inhibitor. In bouts with a whoop: pertussis. Barking: the larynx. Weak and 'bovine', without the explosive start: vocal cord palsy, often from lung cancer.",
+     "At night: asthma, heart failure, postnasal drip, chronic bronchitis, pertussis. On waking: bronchiectasis, asthma, chronic bronchitis, reflux. With a change of posture: bronchiectasis or lung abscess.",
      "Sputum: clear and white in uninfected bronchitis; yellow or green means cells, not always bacteria (asthma too); rusty in pneumococcal pneumonia; copious in bronchiectasis; foul in lung abscess; pink and frothy in pulmonary oedema.",
      "Haemoptysis: always think of TB and cancer. Blood-stained saliva from the nose or sinuses, or vomited blood, is not haemoptysis."
     ],
@@ -362,7 +362,7 @@ OPD_DATA.add("presentations", {
    {
     "title": "Examination pointers",
     "points": [
-     "Neck and armpit nodes, finger clubbing, and a small pupil with a droopy lid (Horner syndrome) suggest lung cancer.",
+     "Neck and axilla nodes, finger clubbing, and a small pupil with a droopy lid (Horner syndrome) suggest lung cancer.",
      "Fine crackles: pulmonary oedema, lung fibrosis or early pneumonia. Coarse crackles: resolving pneumonia, bronchiectasis or TB.",
      "Look at the sputum yourself. The first test is usually a plain chest X-ray."
     ],
@@ -384,9 +384,9 @@ OPD_DATA.add("presentations", {
      "Refer for bronchoscopy when lung cancer has to be excluded: a normal chest X-ray does not rule it out.",
      "Hoarseness that persists needs the larynx examined by ENT.",
      "Evidence of pulmonary TB: refer into the national TB programme.",
-     "Think of TB with an unusual cough, with or without wheeze. Bright red blood in the sputum of a young person can be the first sign of TB.",
+     "Think of TB with an unusual cough, with or without wheeze. Bright red haemoptysis of a young person can be the first sign of TB.",
      "Do not accept bronchitis as the cause of haemoptysis until lung cancer has been excluded. A large bleed is usually bronchiectasis or TB.",
-     "Bouts of coughing can end in vomiting or fainting (cough syncope)."
+     "Bouts of coughing can end in vomiting or syncope (cough syncope)."
     ],
     "sources": ["murtagh-ch32"]
    },
@@ -415,15 +415,11 @@ OPD_DATA.add("presentations", {
   "danger": [
    {
     "id": "severe-chest",
-    "text": "Severe pneumonia or asthma: fast breathing, SpO₂ below 94%, cannot finish sentences"
+    "text": "Severe pneumonia or asthma: tachypnoea, SpO₂ below 94%, cannot finish sentences"
    },
-   {
-    "id": "tb",
-    "ddx": "pulmonary-tb",
-    "text": "TB: 2 weeks or more, night sweats, weight loss, blood in the sputum"
-   },
+   {"id": "tb", "ddx": "pulmonary-tb", "text": "TB: 2 weeks or more, night sweats, weight loss, haemoptysis"},
    {"id": "lung-cancer", "text": "Lung cancer: smoker or over 50 with a new or changed cough", "minDays": 14},
-   {"id": "heart-failure", "text": "Heart failure: worse lying flat, swollen ankles"},
+   {"id": "heart-failure", "text": "Heart failure: worse lying flat, ankle oedema"},
    {"id": "pe-pneumothorax", "text": "Pulmonary embolism or pneumothorax: sudden breathlessness, one-sided pain"},
    {"id": "inhaled-object", "text": "Inhaled object: began with choking, stridor"}
   ],
@@ -431,7 +427,7 @@ OPD_DATA.add("presentations", {
    {
     "from": 0,
     "to": 13,
-    "text": "usually viral, and most settle within 2 weeks; with weight loss, night sweats or blood in the sputum, test for TB now"
+    "text": "usually viral, and most settle within 2 weeks; with weight loss, night sweats or haemoptysis, test for TB now"
    },
    {"from": 14, "to": 56, "text": "test for TB from 2 weeks, although a viral cough can last 3 to 4 weeks"},
    {

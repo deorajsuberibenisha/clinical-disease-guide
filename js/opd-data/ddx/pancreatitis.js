@@ -6,7 +6,7 @@ OPD_DATA.add("ddx", {
    "Severe steady upper pain going through to the back, easier leaning forward?",
    "Heavy alcohol, in the days before?",
    "Gallstones, or pain after fatty meals before?",
-   "Repeated vomiting; little urine?"
+   "Repeated vomiting; oliguria?"
   ],
   "exam": ["general", "abdomen", "chest"],
   "tests": [
@@ -34,7 +34,7 @@ OPD_DATA.add("ddx", {
      "text": "If dry: 10 mL/kg over 2 hours, then about 1.5 mL/kg an hour; check the pulse, BP and urine often",
      "calc": null
     },
-    "note": "More is not better: large volumes overload without helping (this guide's pancreatitis chapter). Nothing by mouth while vomiting; food again as soon as they can take it.",
+    "note": "More is not better: large volumes overload without helping (this guide's pancreatitis chapter). Nil by mouth while vomiting; food again as soon as they can take it.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -53,7 +53,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -90,7 +90,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment avoid metoclopramide or use small doses (more abnormal movements)."
+      "text": "NEMF: in severe renal impairment avoid metoclopramide or use small doses (more abnormal movements)."
      }
     ],
     "sources": ["neml2025"]
@@ -110,11 +110,11 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Ringer's lactate is stocked everywhere, stronger pain relief from DH. Start the fluid, treat the pain and refer. Antibiotics are not needed unless infection is proven (this guide's pancreatitis chapter).",
   "sources": ["stg2024", "guide", "murtagh-ch24"],
-  "short": "Pancreatitis",
+  "short": "Acute pancreatitis",
   "weights": {"abdominal-pain": 1.2, "diarrhoea-vomiting": 0.7, "back-pain": 0.4, "chest-pain": 0.4},
   "signs": [],
   "look": [
-   {"sys": "general", "text": "Fast pulse, low BP, little urine"},
+   {"sys": "general", "text": "Tachycardia, hypotension, oliguria"},
    {"sys": "abdomen", "text": "Upper tenderness, guarding"}
   ],
   "first": [

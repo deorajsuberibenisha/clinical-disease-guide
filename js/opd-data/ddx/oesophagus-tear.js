@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "oesophagus-tear": {
-  "name": "Torn food pipe",
+  "name": "Oesophageal perforation or rupture (Boerhaave)",
   "page": "chest-pain-adult-approach",
   "ask": [
    "Hard or repeated vomiting, then sudden, severe pain?",
@@ -15,7 +15,7 @@ OPD_DATA.add("ddx", {
     "against": "Can be normal in the first hours"
    },
    {"test": "ct-chest", "supports": "Shows it", "against": ""},
-   {"test": "ecg", "supports": "", "against": "A heart attack also comes with vomiting"}
+   {"test": "ecg", "supports": "", "against": "An MI also comes with vomiting"}
   ],
   "treatment": [
    {
@@ -31,7 +31,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["neml2025", "guide"]
@@ -42,7 +42,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {"text": "2 g (2 vials of 1 g) IV once daily", "calc": null},
-    "note": "With metronidazole: the pair this guide uses for a torn bowel. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
+    "note": "With metronidazole: the pair this guide uses for bowel perforation. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -82,9 +82,9 @@ OPD_DATA.add("ddx", {
     "sources": ["guide", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Nothing by mouth, not even tablets. IV fluids, oxygen, the first dose of IV antibiotics below, and a surgeon now: every hour counts.",
+  "noFirstLineVerdict": "Nil by mouth, not even tablets. IV fluids, oxygen, the first dose of IV antibiotics below, and a surgeon now: every hour counts.",
   "sources": ["murtagh-ch30", "guide"],
-  "short": "Torn food pipe",
+  "short": "Oesophageal perforation",
   "weights": {"chest-pain": 0.2},
   "signs": ["surgical emphysema", "subcutaneous emphysema", "crackling under the skin", "boerhaave"],
   "look": [
@@ -95,7 +95,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Possible torn food pipe: nil by mouth, IV fluids, IV antibiotics (see Treatment), chest X-ray, surgeon now",
+   "text": "Possible oesophageal perforation: nil by mouth, IV fluids, IV antibiotics (see Treatment), chest X-ray, surgeon now",
    "words": ["boerhaave"],
    "all": [
     [

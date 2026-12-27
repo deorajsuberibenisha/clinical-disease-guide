@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "heat-illness": {
-  "name": "Heat exhaustion or heatstroke",
+  "name": "Heat exhaustion or heat stroke",
   "page": "heat-illness",
   "ask": [
    "Work or walking in the sun or a hot room: road, field, building site, kitchen, army?",
-   "Confused, odd, unsteady or a fit: heatstroke, even if still sweating.",
+   "Confused, odd, unsteady or a seizure: heatstroke, even if still sweating.",
    "Cramps, thirst, headache, vomiting: exhaustion.",
    "Fever before the heat? Think of malaria and meningitis."
   ],
@@ -50,7 +50,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "A fit, or shivering that stops the cooling: 5 to 10 mg (1 to 2 mL) IV over 2 to 5 minutes",
+     "text": "A seizure, or shivering that stops the cooling: 5 to 10 mg (1 to 2 mL) IV over 2 to 5 minutes",
      "calc": null
     },
     "note": "Watch the breathing.",
@@ -58,13 +58,13 @@ OPD_DATA.add("ddx", {
     "avoidIn": {
      "pregnancy": {
       "action": "warn",
-      "text": "Diazepam: NEMF pregnancy category D, but a fit that does not stop is more dangerous. Pregnant or just delivered: think of eclampsia, and give the magnesium."
+      "text": "Diazepam: NEMF pregnancy category D, but a seizure that does not stop is more dangerous. Pregnant or just delivered: think of eclampsia, and give the magnesium."
      },
      "breastfeeding": {"action": "warn", "text": "Diazepam: the NEMF advises avoiding it in breastfeeding."},
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
     ],
     "sources": ["guide", "neml2025"]
    },
@@ -83,7 +83,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025"],
-  "short": "Heat illness",
+  "short": "Heat exhaustion or heat stroke",
   "weights": {"dizziness": 0.9},
   "signs": [
    "heat stroke",
@@ -102,7 +102,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Possible heatstroke: cool them first, now (strip, wet the skin and fan, or cold water up to the neck), then a drip and RBS; refer",
+   "text": "Possible heatstroke: cool them first, now (strip, wet the skin and fan, or cold water up to the neck), then IV fluids and RBS; refer",
    "words": ["heat stroke", "heatstroke"],
    "all": [
     [

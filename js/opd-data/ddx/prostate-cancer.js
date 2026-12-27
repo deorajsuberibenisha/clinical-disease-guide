@@ -5,7 +5,7 @@ OPD_DATA.add("ddx", {
   "ask": [
    "Poor stream that came on over months, or blood in the urine or semen?",
    "Back or bone pain, weight loss?",
-   "Weak legs, or numb between the legs? Spinal cord: refer today.",
+   "Weak legs, or saddle anaesthesia? Spinal cord: refer today.",
    "Father or brother with it?"
   ],
   "exam": ["general", "abdomen", "rectal", "cns", "nodes"],
@@ -16,7 +16,7 @@ OPD_DATA.add("ddx", {
     "against": "Raised by infection and retention too"
    },
    {"test": "rft", "supports": "Blocked ureters", "against": ""},
-   {"test": "ultrasound-abdomen", "supports": "Urine left in the bladder, wide kidneys", "against": ""}
+   {"test": "ultrasound-abdomen", "supports": "Urine left in the bladder, hydronephrosis", "against": ""}
   ],
   "treatment": [],
   "noFirstLineVerdict": "A hard, lumpy or uneven prostate goes to urology, whatever the PSA. No medicine to start here.",

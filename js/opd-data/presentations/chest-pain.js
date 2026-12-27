@@ -340,7 +340,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Sweating, vomiting or a faint",
+      "text": "Sweating, vomiting or syncope",
       "keywords": [
        "sweating",
        "sweaty",
@@ -385,7 +385,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Diabetes, high BP, smoking, heart or kidney disease",
+      "text": "Diabetes, hypertension, smoking, heart or renal disease",
       "keywords": [
        "diabetes",
        "diabetic",
@@ -564,7 +564,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Diabetes, high BP, smoking, heart disease",
+      "text": "Diabetes, hypertension, smoking, heart disease",
       "keywords": [
        "diabetes",
        "diabetic",
@@ -639,7 +639,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "Attacks with a racing heart and fear of dying",
+      "text": "Attacks with palpitations and fear of dying",
       "keywords": [
        "attacks",
        "attack like",
@@ -782,7 +782,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "One leg swollen or sore, or a clot before",
+      "text": "One leg swollen or sore, or previous VTE",
       "keywords": [
        "calf",
        "swollen calf",
@@ -837,7 +837,7 @@ OPD_DATA.add("presentations", {
       "pregnant": true
      },
      {
-      "text": "Blood in the sputum",
+      "text": "Haemoptysis",
       "keywords": [
        "coughing blood",
        "coughed blood",
@@ -924,7 +924,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["night sweat", "weight loss", "lost weight", "losing weight"]
      },
      {
-      "text": "Blood in the sputum",
+      "text": "Haemoptysis",
       "keywords": ["haemoptysis", "hemoptysis", "blood in sputum", "blood stained", "coughing blood"]
      },
      {
@@ -976,7 +976,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["nsaid", "nsaids", "ibuprofen", "diclofenac", "brufen", "painkillers", "pain killers", "ara", "alcohol"]
      },
      {
-      "text": "Black stool or vomiting blood",
+      "text": "Melaena or haematemesis",
       "keywords": ["black stool", "black stools", "melaena", "melena", "vomiting blood", "haematemesis", "hematemesis"]
      },
      {
@@ -1023,7 +1023,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["rub", "pericardial rub", "friction rub"]
      },
      {
-      "text": "TB, kidney failure, lupus, or a recent heart attack",
+      "text": "TB, renal failure, lupus, or a recent MI",
       "keywords": ["tb", "tb contact", "dialysis", "kidney failure", "ckd", "lupus", "sle", "heart attack last month"]
      }
     ],
@@ -1081,7 +1081,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Swollen legs",
+      "text": "Pedal oedema",
       "keywords": [
        "swollen legs",
        "leg swelling",
@@ -1108,7 +1108,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Heart disease, high BP, or a birth in the last months",
+      "text": "Heart disease, hypertension, or a birth in the last months",
       "keywords": [
        "heart failure",
        "heart disease",
@@ -1231,7 +1231,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "High BP, pregnancy, Marfan",
+      "text": "Hypertension, pregnancy, Marfan",
       "keywords": ["hypertension", "hypertensive", "htn", "high bp", "marfan", "pregnant", "tall and thin", "aneurysm"]
      }
     ],
@@ -1245,15 +1245,15 @@ OPD_DATA.add("presentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Started with a cold",
+      "text": "Started with a viral URTI",
       "keywords": ["runny nose", "running nose", "coryza", "sneezing", "common cold", "sore throat", "blocked nose"]
      },
      {
-      "text": "Wheeze with the cold",
+      "text": "Wheeze with a viral URTI",
       "keywords": ["wheeze", "wheezing", "wheezy"]
      },
      {
-      "text": "Sore behind the breastbone on coughing",
+      "text": "Sore behind the sternum on coughing",
       "keywords": ["on coughing", "with coughing", "while coughing", "dry cough"]
      }
     ],
@@ -1325,7 +1325,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Breathless or coughing blood after it",
+      "text": "Breathless or haemoptysis after it",
       "keywords": [
        "breathless after the fall",
        "breathless since the fall",
@@ -1410,7 +1410,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["rheumatic fever", "penicillin injections", "benzathine", "joint pains as a child"]
      },
      {
-      "text": "Uneven pulse, or a stroke before",
+      "text": "Irregular pulse, or a stroke before",
       "keywords": ["irregular pulse", "irregularly irregular", "atrial fibrillation", "af", "stroke"]
      }
     ],
@@ -1454,7 +1454,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["right shoulder", "rt shoulder", "right scapula", "shoulder blade", "shoulder tip"]
      },
      {
-      "text": "Yellow eyes or dark urine",
+      "text": "Jaundice or dark urine",
       "keywords": [
        "jaundice",
        "jaundiced",
@@ -1544,7 +1544,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["weight loss", "lost weight", "losing weight", "loss of appetite"]
      },
      {
-      "text": "Blood in the sputum",
+      "text": "Haemoptysis",
       "keywords": [
        "coughing blood",
        "coughed blood",
@@ -1578,7 +1578,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Hoarse, a neck gland, or a weak hand",
+      "text": "Hoarse, a cervical node, or a weak hand",
       "keywords": [
        "hoarse",
        "hoarseness",
@@ -2066,7 +2066,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["raynaud", "raynauds", "fingers turn white", "fingers turn blue", "white fingers"]
      },
      {
-      "text": "Miscarriages, a clot, swollen legs or foamy urine",
+      "text": "Miscarriages, VTE, pedal oedema or foamy urine",
       "keywords": [
        "miscarriage",
        "miscarriages",
@@ -2088,9 +2088,9 @@ OPD_DATA.add("presentations", {
   "sites": [
    {
     "id": "tight",
-    "label": "Tight or heavy, or on effort",
+    "label": "Tight, heavy or exertional",
     "buttons": [
-     {"label": "Tight or heavy, or on effort", "text": "tight"}
+     {"label": "Tight, heavy or exertional", "text": "tight"}
     ],
     "words": [
      "tight",
@@ -2164,9 +2164,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "breath",
-    "label": "Sharp, on breathing in",
+    "label": "Pleuritic",
     "buttons": [
-     {"label": "Sharp, on breathing in", "text": "on breathing in"}
+     {"label": "Pleuritic", "text": "on breathing in"}
     ],
     "words": [
      "pleuritic",
@@ -2213,9 +2213,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "burning",
-    "label": "Burning",
+    "label": "Burning, retrosternal",
     "buttons": [
-     {"label": "Burning", "text": "burning"}
+     {"label": "Burning, retrosternal", "text": "burning"}
     ],
     "words": [
      "burning",
@@ -2254,9 +2254,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "sore",
-    "label": "Sore to press or on moving",
+    "label": "Tender, or worse on movement",
     "buttons": [
-     {"label": "Sore to press or on moving", "text": "sore to press"}
+     {"label": "Tender, or worse on movement", "text": "sore to press"}
     ],
     "words": [
      "sore",
@@ -2458,11 +2458,11 @@ OPD_DATA.add("presentations", {
   "extraExam": ["general", "heart", "arms-bp", "chest", "jvp-legs", "chest-wall", "calves"],
   "approach": [
    {
-    "title": "First: is it the heart, the aorta, a clot or air?",
+    "title": "First: MI, aortic dissection, pulmonary embolism or pneumothorax?",
     "points": [
      "ECG within 10 minutes, before the long history. Repeat it after 15 to 30 minutes if the pain goes on: one normal ECG proves nothing.",
-     "Look: grey, sweating, breathless? Pulse, SpO₂, BP in both arms, windpipe, both lungs, one swollen leg.",
-     "Heavy, over 15 minutes, into the arms or jaw, with sweating: a heart attack until the tests say otherwise.",
+     "Look: grey, sweating, breathless? Pulse, SpO₂, BP in both arms, trachea, both lungs, unilateral leg swelling.",
+     "Heavy, over 15 minutes, into the arms or jaw, with sweating: an MI until the tests say otherwise.",
      "Sharp, on breathing in, or sore to press makes the heart less likely, never impossible."
     ],
     "sources": ["guide", "stg2024", "murtagh-ch30"]
@@ -2481,26 +2481,26 @@ OPD_DATA.add("presentations", {
    {
     "title": "Serious, not to be missed",
     "points": [
-     "Heart attack and unstable angina; a torn aorta",
-     "Clot in the lung",
-     "Collapsed lung, above all under tension",
-     "Pneumonia, fluid or pus round the lung, TB",
-     "Pericarditis and myocarditis; fluid pressing on the heart",
-     "Cancer of the lung or food pipe, or spread to a rib",
-     "A torn food pipe after vomiting"
+     "MI and unstable angina; aortic dissection",
+     "Pulmonary embolism",
+     "Pneumothorax, above all under tension",
+     "Pneumonia, pleural effusion, TB",
+     "Pericarditis and myocarditis; cardiac tamponade",
+     "Cancer of the lung or oesophagus, or spread to a rib",
+     "Oesophageal perforation after vomiting"
     ],
     "sources": ["murtagh-ch30", "guide"]
    },
    {
     "title": "Pitfalls (often missed)",
     "points": [
-     "A silent heart attack: diabetes, over 75, women. Only weak, sick, confused or breathless.",
-     "Shingles in the days before the blisters",
-     "Spasm of the food pipe: tight, and eased by a nitrate, just like angina",
+     "A silent MI: diabetes, over 75, women. Only weak, sick, confused or breathless.",
+     "Herpes zoster in the days before the blisters",
+     "Oesophageal spasm: tight, and eased by a nitrate, just like angina",
      "Gallstones and pancreatitis",
      "A rib cracked by coughing",
      "The thoracic spine; TB of the spine",
-     "Rare: a slack mitral valve, thick heart muscle in the young, a heart stunned by grief (Takotsubo), Bornholm disease (a virus of the chest muscles)"
+     "Rare: mitral valve prolapse, hypertrophic cardiomyopathy in the young, a heart stunned by grief (Takotsubo), Bornholm disease (a virus of the chest muscles)"
     ],
     "sources": ["murtagh-ch30", "guide"]
    },
@@ -2509,7 +2509,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "Depression and anxiety",
      "Anaemia: brings on angina",
-     "Thyroid disease: a fast heart",
+     "Thyroid disease: tachycardia",
      "Medicines: NSAIDs, salbutamol, the pill",
      "The spine: pain sent round the ribs"
     ],
@@ -2524,8 +2524,8 @@ OPD_DATA.add("presentations", {
      "Where does it go? What else came with it: sweat, sick, breathless, faint?",
      "What makes it worse: walking uphill, a breath, turning, lying flat, food?",
      "Any leg pain, operation, birth or long journey in the last weeks?",
-     "Fever, cough, blood in the sputum, weight loss, TB at home?",
-     "Diabetes, BP, tobacco (also chewed), a heart attack in the family? Sildenafil?",
+     "Fever, cough, haemoptysis, weight loss, TB at home?",
+     "Diabetes, BP, tobacco (also chewed), an MI in the family? Sildenafil?",
      "What do you think it is? What worries you at home or at work?"
     ],
     "sources": ["murtagh-ch30", "guide"]
@@ -2537,8 +2537,8 @@ OPD_DATA.add("presentations", {
      "Heart: rhythm, a new murmur, a rub, quiet sounds. Neck veins and legs.",
      "Chest: compare the two sides. Dull is fluid or pneumonia; drum-like and quiet is air.",
      "Chest wall: press each rib joint and the spine, spring the ribs, look for blisters and bruises.",
-     "Legs: measure both calves. Belly: the upper part, and the gallbladder point.",
-     "A normal examination is usual in a heart attack."
+     "Legs: measure both calves. Abdomen: the upper part, and the gallbladder point.",
+     "A normal examination is usual in an MI."
     ],
     "sources": ["murtagh-ch30", "guide"]
    },
@@ -2550,18 +2550,18 @@ OPD_DATA.add("presentations", {
      "Chest X-ray: fever, cough, breathlessness, an injury, or over 2 weeks.",
      "Marburg points when the pain is not acute (on the chest wall card).",
      "Hb and glucose. Sputum for TB from 2 weeks. Ultrasound for fluid.",
-     "D-dimer only when a clot is unlikely, and only at JDWNRH. Likely: treat and refer."
+     "D-dimer only when PE or DVT is unlikely, and only at JDWNRH. Likely: treat and refer."
     ],
     "sources": ["guide", "stg2024", "hss2019"]
    },
    {
     "title": "When to refer, and practice tips",
     "points": [
-     "Now, lying down, with an ambulance and a nurse: any possible heart attack, torn aorta, clot, collapsed lung, or a faint with chest pain.",
+     "Now, lying down, with an ambulance and a nurse: any possible MI, aortic dissection, pulmonary embolism, pneumothorax, or syncope with chest pain.",
      "This week: steady angina, a murmur, pericarditis, fluid on one side.",
      "Relief from an antacid or a nitrate does not tell the heart from the stomach.",
      "Known panic attacks do not protect the heart: a new kind of pain gets a new ECG.",
-     "A torn aorta looks like a heart attack. Take the BP in both arms before thinning the blood.",
+     "Aortic dissection looks like an MI. Take the BP in both arms before anticoagulation.",
      "When it is not the heart, say so clearly, name what it is, and say when to come back."
     ],
     "sources": ["murtagh-ch30", "guide", "stg2024"]
@@ -2569,19 +2569,19 @@ OPD_DATA.add("presentations", {
    {
     "title": "Seen often in Bhutan",
     "points": [
-     "Heart attacks before 50, with diabetes, high BP and tobacco, smoked or chewed.",
+     "MIs before 50, with diabetes, hypertension and tobacco, smoked or chewed.",
      "One-sided fluid from TB in the young. Rheumatic valve disease in the young, found in pregnancy.",
-     "High villages, passes, treks and army posts: water in the lungs within days of going up, also in people coming home from the plains.",
+     "High villages, passes, treks and army posts: pulmonary oedema within days of going up, also in people coming home from the plains.",
      "Mines, quarries, crushers and tunnels: silica dust, which scars the lungs and opens the door to TB; crushed chests. Write the work down.",
      "Falls from trees and roofs, logs and loads on a head strap, archery, a bull or a bear.",
-     "\"Gastric\" is what many people call any pain from the navel to the neck. Ask what they feel, and do the ECG.",
-     "Smoke from a bukhari: COPD; and carbon monoxide, which can bring on a heart attack.",
+     "\"Gastric\" is what many people call any pain from the umbilicus to the neck. Ask what they feel, and do the ECG.",
+     "Smoke from a bukhari: COPD; and carbon monoxide, which can bring on an MI.",
      "The road is long: decide early who must travel, and send the ECG ahead by phone."
     ],
     "sources": ["guide", "stg2024"]
    }
   ],
-  "alsoConsider": "Also consider: spasm of the food pipe, coronary spasm, thick heart muscle (hypertrophic cardiomyopathy), mitral valve prolapse, Takotsubo, infection of the space between the lungs, a lung abscess, silicosis, sickle cell crisis, carbon monoxide, severe anaemia, an overactive thyroid, Bornholm disease, a slipping lower rib, rib infection or TB of a rib, fibromyalgia, a hiatus hernia, a swallowed bone, a spleen infarct, an abscess under the diaphragm, a snake or scorpion sting with a fast heart, enlarged breasts in men.",
+  "alsoConsider": "Also consider: oesophageal spasm, coronary spasm, hypertrophic cardiomyopathy, mitral valve prolapse, Takotsubo, infection of the space between the lungs, a lung abscess, silicosis, sickle cell crisis, carbon monoxide, severe anaemia, hyperthyroidism, Bornholm disease, a slipping lower rib, rib infection or TB of a rib, fibromyalgia, a hiatus hernia, a swallowed bone, a spleen infarct, an abscess under the diaphragm, a snake or scorpion sting with tachycardia, enlarged breasts in men.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch30"],
   "updated": "2026-12-23",
   "review": "2027-12-23",
@@ -2600,7 +2600,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "heart-attack",
     "ddx": "heart-attack",
-    "text": "Heart attack: heavy, over 15 minutes, sweating, into the arms or jaw. Slight or silent in diabetes, old age and women"
+    "text": "MI: heavy, over 15 minutes, sweating, into the arms or jaw. Slight or silent in diabetes, old age and women"
    },
    {
     "id": "injury",
@@ -2633,35 +2633,35 @@ OPD_DATA.add("presentations", {
      "fractured rib",
      "fractured ribs"
     ],
-    "text": "Chest injury: air or blood round the lung, a loose piece of chest, a torn spleen or liver"
+    "text": "Chest injury: pneumothorax or haemothorax, a flail segment, a ruptured spleen or liver"
    },
    {
     "id": "dissection",
     "ddx": "aortic-dissection",
-    "text": "Torn aorta: tearing, worst from the first minute, to the back, BP different in the arms"
+    "text": "Aortic dissection: tearing, worst from the first minute, to the back, BP different in the arms"
    },
    {
     "id": "clot",
     "ddx": "pulmonary-embolism",
-    "text": "Clot in the lung: sudden, breathless, one swollen leg; after an operation, a birth or days in bed"
+    "text": "Pulmonary embolism: sudden, breathless, unilateral leg swelling; after an operation, a birth or days in bed"
    },
    {
     "id": "pneumothorax",
     "ddx": "pneumothorax",
-    "text": "Collapsed lung: sudden, one side, breathless, no breath sounds there"
+    "text": "Pneumothorax: sudden, one side, breathless, no breath sounds there"
    },
    {
     "id": "tb-fluid",
     "ddx": "pleural-effusion",
     "minDays": 14,
-    "text": "TB or fluid round the lung: evening fever, sweats, weight loss, one dull base"
+    "text": "TB or pleural effusion: evening fever, sweats, weight loss, one dull base"
    },
    {
     "id": "lung-cancer",
     "ddx": "lung-cancer",
     "minAgeY": 40,
     "minDays": 14,
-    "text": "Lung cancer: from 40, weight loss, blood in the sputum, a hoarse voice"
+    "text": "Lung cancer: from 40, weight loss, haemoptysis, a hoarse voice"
    },
    {
     "id": "hape",
@@ -2684,29 +2684,25 @@ OPD_DATA.add("presentations", {
      "snowman",
      "jomolhari"
     ],
-    "text": "Water in the lungs from altitude: breathless at rest, cough, 1 to 5 days after going up"
+    "text": "High-altitude pulmonary oedema: breathless at rest, cough, 1 to 5 days after going up"
    },
    {
     "id": "tamponade",
     "ddx": "pericarditis",
-    "text": "Pericarditis, with fluid pressing on the heart: worse lying flat, full neck veins, low BP"
+    "text": "Pericarditis with tamponade: worse lying flat, raised JVP, hypotension"
    },
-   {
-    "id": "pneumonia",
-    "ddx": "pneumonia",
-    "text": "Pneumonia, or pus round the lung: fever, cough, fast breathing"
-   },
+   {"id": "pneumonia", "ddx": "pneumonia", "text": "Pneumonia, or empyema: fever, cough, tachypnoea"},
    {
     "id": "valve",
     "ddx": "valve-disease",
     "sites": ["tight"],
-    "text": "Tight valve or thick heart muscle: a faint on effort, a murmur"
+    "text": "Aortic stenosis or hypertrophic cardiomyopathy: syncope on effort, a murmur"
    },
    {
     "id": "food-pipe",
     "ddx": "oesophagus-tear",
     "words": ["vomiting", "vomited", "retching", "endoscopy", "fish bone"],
-    "text": "Torn food pipe: hard vomiting, then sudden, severe pain"
+    "text": "Oesophageal perforation: hard vomiting, then sudden, severe pain"
    },
    {
     "id": "breast-cancer",
@@ -2721,7 +2717,7 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 41,
     "sites": ["injury"],
-    "text": "a broken rib hurts for weeks; more breathless, a fever or a cough means air, blood or pneumonia: see them again within 3 days"
+    "text": "a rib fracture hurts for weeks; more breathless, a fever or a cough means air, blood or pneumonia: see them again within 3 days"
    },
    {
     "from": 42,
@@ -2732,18 +2728,18 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 13,
     "sites": ["breath"],
-    "text": "pneumonia and the chest wall are common; look today for a clot, a collapsed lung and fluid"
+    "text": "pneumonia and the chest wall are common; look today for pulmonary embolism, a pneumothorax and fluid"
    },
    {
     "from": 14,
     "sites": ["breath"],
-    "text": "one-sided fluid is TB until the tap says otherwise; also a clot, or cancer from 40"
+    "text": "one-sided fluid is TB until the tap says otherwise; also pulmonary embolism, or cancer from 40"
    },
    {
     "from": 0,
     "to": 13,
     "sites": ["tight"],
-    "text": "a heart attack until the ECG and the troponin say no; angina that is new, worse or at rest counts as one"
+    "text": "an MI until the ECG and the troponin say no; angina that is new, worse or at rest counts as one"
    },
    {
     "from": 14,
@@ -2754,12 +2750,12 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 13,
     "sites": ["burning"],
-    "text": "acid is common, but a heart attack can burn too: ECG first"
+    "text": "acid is common, but an MI can burn too: ECG first"
    },
    {
     "from": 14,
     "sites": ["burning"],
-    "text": "reflux is likely once the ECG is normal; food that sticks, weight loss or black stool needs an endoscopy"
+    "text": "reflux is likely once the ECG is normal; food that sticks, weight loss or melaena needs an endoscopy"
    },
    {
     "from": 0,
@@ -2775,7 +2771,7 @@ OPD_DATA.add("presentations", {
    {
     "from": 0,
     "sites": ["breast"],
-    "text": "both breasts before the period is common and is not cancer; hot and red while breastfeeding is mastitis: keep feeding; any lump needs tests within 2 weeks"
+    "text": "both breasts before the period is common and is not cancer; red and warm while breastfeeding is mastitis: keep feeding; any lump needs tests within 2 weeks"
    },
    {
     "from": 0,
@@ -2805,19 +2801,19 @@ OPD_DATA.add("presentations", {
     "away": "No ECG here: send for one, today if the pain is new, worse or at rest"
    },
    {
-    "text": "ECG if hit on the breastbone, or from 40",
+    "text": "ECG if hit on the sternum, or from 40",
     "sites": ["injury"],
     "named": true,
     "test": "ecg",
-    "away": "Hit on the breastbone, or from 40: send for an ECG"
+    "away": "Hit on the sternum, or from 40: send for an ECG"
    },
    {
-    "text": "ECG: a heart attack can be felt in the breast",
+    "text": "ECG: an MI can be felt in the breast",
     "minAgeY": 40,
     "sites": ["breast"],
     "named": true,
     "test": "ecg",
-    "away": "From 40, send for an ECG: a heart attack can be felt in the breast"
+    "away": "From 40, send for an ECG: an MI can be felt in the breast"
    },
    {
     "text": "Troponin now and after 3 to 6 hours",

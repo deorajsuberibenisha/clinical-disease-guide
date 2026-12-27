@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "bowel-cancer": {
-  "name": "Bowel cancer",
+  "name": "Colorectal cancer",
   "page": "colorectal-cancer-adult",
   "ask": [
    "Over 40, with loose stools or constipation that is new for them?",
-   "Blood in the stool? Do not put it down to piles without examining.",
+   "Blood in the stool? Do not put it down to haemorrhoids without examining.",
    "Weight loss, tiredness, or a feeling of not emptying?",
-   "Bowel cancer or polyps in the family?"
+   "Colorectal cancer or polyps in the family?"
   ],
   "exam": ["general", "abdomen", "rectal", "nodes"],
   "tests": [
@@ -17,11 +17,11 @@ OPD_DATA.add("ddx", {
   "treatment": [],
   "noFirstLineVerdict": "No medicine to start: do a rectal examination and refer for colonoscopy.",
   "sources": ["guide", "murtagh-ch34"],
-  "short": "Bowel cancer",
+  "short": "Colorectal cancer",
   "weights": {"diarrhoea-vomiting": 0.3, "abdominal-pain": 0.6, "fever": -1},
   "signs": [],
   "look": [
-   {"sys": "abdomen", "text": "Mass in the belly or on rectal examination"},
+   {"sys": "abdomen", "text": "Mass in the abdomen or on rectal examination"},
    {"sys": "general", "text": "Pallor, weight loss"}
   ],
   "first": [

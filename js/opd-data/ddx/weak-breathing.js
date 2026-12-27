@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "weak-breathing": {
-  "name": "Weak breathing muscles (Guillain-Barré, myasthenia)",
+  "name": "Neuromuscular respiratory failure (Guillain-Barré, myasthenia)",
   "page": "gbs-adult",
   "ask": [
-   "Weak legs, then arms, over days, with tingling feet? Loose stools or a cold in the weeks before?",
-   "Drooping eyelids, double vision, a nasal voice, worse by the evening?",
+   "Weak legs, then arms, over days, with tingling feet? Loose stools or a viral URTI in the weeks before?",
+   "Ptosis, diplopia, a nasal voice, worse by the evening?",
    "Chokes on water, a weak cough, cannot lift the head off the pillow?",
    "How far can they count in one breath? Under 15: in danger. The SpO₂ stays normal until late.",
    "A night on the floor, a snake, a pesticide? See those cards."
@@ -13,7 +13,7 @@ OPD_DATA.add("ddx", {
   "tests": [
    {"test": "rft", "supports": "Low or high potassium also makes the muscles weak", "against": ""},
    {"test": "csf", "supports": "Protein high with few cells", "against": "Normal in the first week"},
-   {"test": "ecg", "supports": "An uneven or very slow pulse", "against": ""}
+   {"test": "ecg", "supports": "An irregular pulse or marked bradycardia", "against": ""}
   ],
   "treatment": [
    {
@@ -53,9 +53,9 @@ OPD_DATA.add("ddx", {
     "sources": ["guide"]
    }
   ],
-  "noFirstLineVerdict": "Refer now to a hospital with a breathing machine, with a nurse, a bag and a mask. Nothing by mouth if they choke. Have them count in one breath every hour on the way; do not wait for the SpO₂ to fall.",
+  "noFirstLineVerdict": "Refer now to a hospital with a breathing machine, with a nurse, a bag and a mask. Nil by mouth if they choke. Have them count in one breath every hour on the way; do not wait for the SpO₂ to fall.",
   "sources": ["guide", "murtagh-ch38"],
-  "short": "Weak breathing muscles",
+  "short": "Neuromuscular respiratory failure",
   "weights": {"breathlessness": 0.2, "snake-bite": 0.1, "animal-bite": 0.1},
   "signs": [
    "ascending weakness",
@@ -78,7 +78,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "The breathing muscles may be failing, even with a normal SpO₂: count in one breath, nothing by mouth if they choke, refer now with a nurse, a bag and a mask",
+   "text": "The breathing muscles may be failing, even with a normal SpO₂: count in one breath, nil by mouth if they choke, refer now with a nurse, a bag and a mask",
    "words": ["guillain barre", "myasthenic crisis"],
    "all": [
     [

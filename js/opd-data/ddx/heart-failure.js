@@ -4,19 +4,15 @@ OPD_DATA.add("ddx", {
   "page": "hf-adult",
   "ask": [
    "Breathless on effort, on lying flat, or waking at night gasping?",
-   "Swollen legs, weight up in days, very tired?",
-   "High BP, a heart attack, valve disease, a birth in the last 5 months, heavy ara?",
-   "What tipped it over: tablets missed, salt, an NSAID, an infection, a fast heart, a heart attack?",
-   "Pink froth, cannot speak in sentences: water on the lungs. Sit them up and treat now."
+   "Pedal oedema, weight up in days, very tired?",
+   "Hypertension, an MI, valve disease, a birth in the last 5 months, heavy ara?",
+   "What tipped it over: tablets missed, salt, an NSAID, an infection, tachycardia, an MI?",
+   "Pink froth, cannot speak in sentences: pulmonary oedema. Sit them up and treat now."
   ],
   "exam": ["general", "heart", "jvp-legs", "chest", "abdomen"],
   "tests": [
    {"test": "cxr", "supports": "Large heart, fluid in the lungs", "against": ""},
-   {
-    "test": "ecg",
-    "supports": "Old or new heart attack, fast AF",
-    "against": "A fully normal ECG makes it unlikely"
-   },
+   {"test": "ecg", "supports": "Old or new MI, fast AF", "against": "A fully normal ECG makes it unlikely"},
    {"test": "echo", "supports": "How well it pumps, and the valves", "against": ""},
    {"test": "rft", "supports": "Before and after enalapril", "against": ""},
    {"test": "cbc", "supports": "Anaemia makes it worse", "against": ""}
@@ -78,7 +74,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "5 mg under the tongue; repeat after 5 to 10 minutes, up to 3 times", "calc": null},
-    "note": "Water on the lungs with a systolic BP over 110. Not within 1 to 2 days of sildenafil, and not with a tight aortic valve.",
+    "note": "Pulmonary oedema with a systolic BP over 110. Not within 1 to 2 days of sildenafil, and not with aortic stenosis.",
     "link": null,
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Isosorbide dinitrate: NEMF pregnancy category C."},
@@ -97,7 +93,7 @@ OPD_DATA.add("ddx", {
      "text": "2.5 mg (half a tablet) twice a day, doubled every 2 to 4 weeks up to 10 to 20 mg twice a day",
      "calc": null
     },
-    "note": "Once stable, after the echo. Check potassium and creatinine 1 to 2 weeks after each step. Not after a swollen face or tongue from one before.",
+    "note": "Once stable, after the echo. Check potassium and creatinine 1 to 2 weeks after each step. Not after angioedema from one before.",
     "link": "#/drug/enalapril",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Enalapril: the NEMF lists pregnancy as a contraindication."},
@@ -144,7 +140,7 @@ OPD_DATA.add("ddx", {
   "weights": {"chest-pain": 0.6, "breathlessness": 1.8},
   "signs": ["orthopnoea", "orthopnea", "pnd", "raised jvp", "jvp raised", "pulmonary oedema", "pulmonary edema"],
   "look": [
-   {"sys": "cvs", "text": "Full neck veins, swollen legs, extra heart sound"},
+   {"sys": "cvs", "text": "Raised JVP, pedal oedema, extra heart sound"},
    {"sys": "resp", "text": "Crackles at both bases"}
   ],
   "first": [
@@ -154,7 +150,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Water on the lungs: sit them up, legs down, oxygen if the SpO₂ is under 90%, treat now (see Treatment), ECG, refer now",
+   "text": "Pulmonary oedema: sit them up, legs down, oxygen if the SpO₂ is under 90%, treat now (see Treatment), ECG, refer now",
    "words": ["pulmonary oedema", "pulmonary edema"],
    "all": [
     [

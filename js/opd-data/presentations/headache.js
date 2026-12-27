@@ -39,7 +39,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "altered-consciousness",
-    "text": "Confusion, drowsiness, fits or neck stiffness",
+    "text": "Confusion, drowsiness, seizures or neck stiffness",
     "detail": "With fever: meningitis, encephalitis or cerebral malaria. Without fever, meningitis is still possible (paracetamol can hide a fever); also a bleed, a stroke, a tumour or carbon monoxide.",
     "action": "Check the RBS. If meningitis is possible (any fever, or neck stiffness or confusion without a thunderclap start), give ceftriaxone 2 g IV now. Where there is fever, do a malaria RDT first; add dexamethasone unless the RDT is positive (steroids harm cerebral malaria). Refer urgently; for a CT scan if the start was sudden, or with focal signs or papilloedema.",
     "page": "meningitis-adult",
@@ -55,8 +55,8 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "focal",
-    "text": "New weakness or numbness of the face, arm or leg, slurred speech, double vision, loss of vision, unsteadiness, or unequal pupils",
-    "detail": "A stroke or TIA, a bleed, a tumour or abscess, or arterial dissection. A large pupil with a drooping lid suggests an aneurysm pressing on the third nerve.",
+    "text": "New weakness or numbness of the face, arm or leg, dysarthria, diplopia, loss of vision, unsteadiness, or unequal pupils",
+    "detail": "A stroke or TIA, a bleed, a tumour or abscess, or arterial dissection. A large pupil with ptosis suggests an aneurysm pressing on the third nerve.",
     "action": "Check the BP and blood glucose. No aspirin until a CT has excluded a bleed (this guide's stroke chapter). Refer urgently for a CT scan; if the weakness began in the last few hours, refer as a stroke emergency.",
     "page": "stroke-adult",
     "sources": ["murtagh-ch45", "guide"]
@@ -64,7 +64,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "raised-icp",
     "text": "Headache getting steadily worse over days or weeks, waking the patient or worst on waking with vomiting, or worse on coughing, straining or bending; or any new headache with HIV or cancer",
-    "detail": "Raised pressure in the skull: a tumour, brain abscess, TB or cryptococcal meningitis, a chronic subdural haematoma, idiopathic intracranial hypertension or venous sinus thrombosis.",
+    "detail": "Raised intracranial pressure: a tumour, brain abscess, TB or cryptococcal meningitis, a chronic subdural haematoma, idiopathic intracranial hypertension or venous sinus thrombosis.",
     "action": "Look at the fundi for papilloedema and check for focal signs. Refer for a CT scan. No lumbar puncture until a scan has excluded a mass.",
     "page": "brain-tumour-adult",
     "sources": ["murtagh-ch45", "guide"]
@@ -72,7 +72,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "gca",
     "text": "Over 50 with a new headache, especially with a tender scalp or temple, jaw pain on chewing, or any blurring or loss of vision",
-    "detail": "Giant cell (temporal) arteritis. Untreated, it can blind within days, and the sight loss is usually permanent.",
+    "detail": "Giant cell (temporal) arteritis. Untreated, it can blind within days, and the visual loss is usually permanent.",
     "action": "CBC with ESR (and CRP where available) today. If it is likely, start prednisolone 40 to 60 mg at once, without waiting for results, and refer within 24 hours; the same day if vision is affected.",
     "page": "pmr-gca-adult",
     "sources": ["guide", "murtagh-ch45"]
@@ -81,21 +81,21 @@ OPD_DATA.add("presentations", {
     "id": "head-injury",
     "text": "A head injury in the last 3 months, especially in an older person, a heavy drinker, or someone on aspirin, clopidogrel or warfarin",
     "detail": "A subdural (or extradural) haematoma. A chronic subdural can appear weeks later with headache, confusion or drowsiness.",
-    "action": "Refer for a CT scan; urgently if drowsy, vomiting or getting worse. Name any blood thinner in the referral.",
+    "action": "Refer for a CT scan; urgently if drowsy, vomiting or getting worse. Name any anticoagulant in the referral.",
     "page": "chronic-subdural-adult",
     "sources": ["murtagh-ch45", "guide"]
    },
    {
     "id": "red-eye",
     "text": "A red, painful eye with blurred vision or haloes around lights, a hazy cornea, or a mid-sized pupil that reacts poorly; often with vomiting",
-    "detail": "Acute angle-closure glaucoma. The eye feels stony hard through the closed lid (STG 2024). Sight can be lost within hours.",
+    "detail": "Acute angle-closure glaucoma. The eye feels stony hard through the closed lid (STG 2024). Vision can be lost within hours.",
     "action": "Give acetazolamide 500 mg and timolol drops where stocked (DH and up), with pain relief and an anti-emetic, and send to the eye team the same day.",
     "page": "glaucoma",
     "sources": ["stg2024", "guide"]
    },
    {
     "id": "bp-crisis",
-    "text": "BP 180/110 or higher with confusion, fits, blurred vision, swollen discs (papilloedema) or retinal haemorrhages, chest pain, breathlessness or little urine",
+    "text": "BP 180/110 or higher with confusion, seizures, blurred vision, swollen discs (papilloedema) or retinal haemorrhages, chest pain, breathlessness or oliguria",
     "detail": "A hypertensive emergency (encephalopathy, malignant hypertension, stroke, heart failure, kidney injury). On its own, a raised BP is an uncommon cause of headache (Murtagh).",
     "action": "Refer urgently for admission and controlled lowering. No sublingual nifedipine. Without these features: rest 30 minutes and recheck, start or step up tablets, and review within a week (this guide's hypertension chapter).",
     "page": "htn-adult",
@@ -104,7 +104,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "pregnancy",
     "text": "Headache in pregnancy after 20 weeks or within 6 weeks of delivery, especially with BP 140/90 or more, blurred vision or pain under the ribs",
-    "detail": "Pre-eclampsia (eclampsia if fits follow); after delivery, also cerebral venous thrombosis. A headache unlike her usual migraine is a red flag (Murtagh).",
+    "detail": "Pre-eclampsia (eclampsia if seizures follow); after delivery, also cerebral venous thrombosis. A headache unlike her usual migraine is a red flag (Murtagh).",
     "action": "Check the BP and urine protein now. With severe features (BP 160/110 or more, headache, visual change, epigastric pain) give magnesium sulphate (STG 2024: 4 g IV and 10 g IM) where stocked (DH and up) and refer urgently, controlling the BP (this guide's pre-eclampsia chapter).",
     "page": "preeclampsia-preg",
     "sources": ["stg2024", "guide", "murtagh-ch45"]
@@ -217,7 +217,7 @@ OPD_DATA.add("presentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Painkillers on most days",
+      "text": "Analgesics on most days",
       "keywords": [
        "painkiller",
        "painkillers",
@@ -302,7 +302,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["neck stiffness", "stiff neck", "photophobia"]
      },
      {
-      "text": "Confusion, drowsiness or fits",
+      "text": "Confusion, drowsiness or seizures",
       "keywords": ["confusion", "confused", "drowsy", "drowsiness", "seizure", "fits", "convulsion", "altered"]
      },
      {
@@ -329,7 +329,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Collapse, a fit or vomiting at the start",
+      "text": "Collapse, a seizure or vomiting at the start",
       "keywords": [
        "collapse",
        "collapsed",
@@ -383,7 +383,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["coughing", "straining", "sneezing", "bending"]
      },
      {
-      "text": "Fits, weakness or personality change",
+      "text": "Seizures, weakness or personality change",
       "keywords": ["seizure", "fits", "weakness", "personality", "behaviour change", "unsteady"]
      },
      {
@@ -489,7 +489,7 @@ OPD_DATA.add("presentations", {
     "title": "Probability diagnosis",
     "points": [
      "Acute: a respiratory or other feverish illness",
-     "Recurrent or chronic: tension-type headache, migraine (including chronic migraine), and mixed headaches combining tension, neck problems, migraine and painkiller overuse",
+     "Recurrent or chronic: tension-type headache, migraine (including chronic migraine), and mixed headaches combining tension, neck problems, migraine and analgesic overuse",
      "Medication-overuse headache"
     ],
     "sources": ["murtagh-ch45", "stg2024"]
@@ -515,7 +515,7 @@ OPD_DATA.add("presentations", {
      "Sinusitis without obvious nose symptoms",
      "Teeth and jaw joint (TMJ) problems",
      "Uncorrected vision: uncommon, but check the acuity",
-     "Shingles of the forehead before the rash appears",
+     "Herpes zoster of the forehead before the rash appears",
      "Headache with coughing, exertion or sex (scan the first episode)",
      "Low blood glucose; sleep apnoea",
      "Headache after a lumbar puncture or spinal anaesthetic (eased by lying flat)",
@@ -528,7 +528,7 @@ OPD_DATA.add("presentations", {
     "title": "Masquerades to check",
     "points": [
      "Depression and anxiety",
-     "Medicines: painkillers (rebound), nitrates and calcium-channel blockers, the combined pill, steroids, NSAIDs, caffeine, alcohol",
+     "Medicines: analgesics (rebound), nitrates and calcium-channel blockers, the combined pill, steroids, NSAIDs, caffeine, alcohol",
      "Anaemia (usually when Hb is under 100 g/L)",
      "Thyroid disease, too low or too high",
      "Diabetes, through low glucose",
@@ -544,7 +544,7 @@ OPD_DATA.add("presentations", {
      "Where is it, what is it like, how long does it last, what time of day is it worst, and does it wake you?",
      "Nausea, vomiting, light or noise sensitivity; flashing lights or another aura; a red or watering eye?",
      "Fever, neck stiffness, weakness, numbness, or a change in speech or vision?",
-     "Every medicine and painkiller, and on how many days a month; caffeine and alcohol; a head injury; pregnancy?",
+     "Every medicine and analgesic, and on how many days a month; caffeine and alcohol; a head injury; pregnancy?",
      "Work, stress, sleep and mood; a recent trip to altitude; how the home is heated?"
     ],
     "sources": ["murtagh-ch45", "guide"]
@@ -555,7 +555,7 @@ OPD_DATA.add("presentations", {
      "Tension-type: both sides, pressing or a tight band, mild to moderate, not worse with activity, no vomiting; often daily for hours (STG 2024).",
      "Migraine: often one side, throbbing, moderate to severe, worse with activity, with nausea or dislike of light and noise; 4 to 72 hours; an aura in about a quarter.",
      "Cluster: severe pain around one eye for 15 minutes to 3 hours, with a red watering eye and blocked nostril on that side; the patient paces.",
-     "Medication overuse: a dull daily headache, present on waking, in someone taking painkillers on most days.",
+     "Medication overuse: a dull daily headache, present on waking, in someone taking analgesics on most days.",
      "Sinusitis: pain over the forehead or cheeks, worse on bending, with a blocked nose.",
      "Raised pressure: worse in the morning and on coughing or straining, with vomiting and, later, drowsiness."
     ],
@@ -579,7 +579,7 @@ OPD_DATA.add("presentations", {
      "Migraine attack: treat early with ibuprofen and metoclopramide (STG 2024), or aspirin 900 mg or paracetamol 1 g with metoclopramide, and rest in a dark, quiet room. No opioids. No triptan is on the NEML 2025.",
      "Migraine prevention when attacks are frequent or disabling: propranolol or amitriptyline (STG 2024), each given about 6 weeks at a full dose before judging it.",
      "Migraine with aura: avoid the combined pill and offer another method (Murtagh; this guide's chapter).",
-     "For any headache, keep painkillers to fewer than 10 to 15 days a month, to prevent medication-overuse headache."
+     "For any headache, keep analgesics to fewer than 10 to 15 days a month, to prevent medication-overuse headache."
     ],
     "sources": ["stg2024", "guide", "murtagh-ch45"]
    },
@@ -602,8 +602,8 @@ OPD_DATA.add("presentations", {
      "Severe, disabling pain, or pain that keeps getting worse",
      "Fever, vomiting, drowsiness, confusion or a change in personality",
      "Worse on bending, changing posture, coughing or sneezing; worst in the morning; waking from sleep",
-     "Neurological or visual symptoms or signs; a fit",
-     "A young overweight woman whose sight is failing",
+     "Neurological or visual symptoms or signs; a seizure",
+     "A young overweight woman whose vision is failing",
      "New after 50, after a head injury, or in pregnancy or soon after birth when unlike her usual migraine",
      "On examination: reduced consciousness, neck stiffness, abnormal vital signs, focal signs, tender poorly pulsating temporal arteries, or papilloedema"
     ],
@@ -620,13 +620,17 @@ OPD_DATA.add("presentations", {
     "sources": ["stg2024", "guide"]
    }
   ],
-  "alsoConsider": "Also consider: headache from the neck (cervicogenic) and occipital neuralgia, dental pain and jaw joint (TMJ) problems, eye strain from uncorrected vision, shingles of the forehead before the rash, trigeminal neuralgia (brief electric-shock pains in the face), idiopathic intracranial hypertension, cerebral venous thrombosis, a tear in a neck artery (neck pain after a twist or minor injury), a pituitary tumour, a hangover or caffeine withdrawal, low blood glucose, sleep apnoea, anaemia, low CSF pressure after a lumbar puncture (better lying flat), and headaches brought on by coughing, exertion or sex (scan the first one).",
+  "alsoConsider": "Also consider: headache from the neck (cervicogenic) and occipital neuralgia, dental pain and jaw joint (TMJ) problems, eye strain from uncorrected vision, herpes zoster of the forehead before the rash, trigeminal neuralgia (brief electric-shock pains in the face), idiopathic intracranial hypertension, cerebral venous thrombosis, a tear in a neck artery (neck pain after a twist or minor injury), a pituitary tumour, a hangover or caffeine withdrawal, low blood glucose, sleep apnoea, anaemia, low CSF pressure after a lumbar puncture (better lying flat), and headaches brought on by coughing, exertion or sex (scan the first one).",
   "sources": ["stg2024", "neml2025", "murtagh-ch45", "guide"],
   "updated": "2026-12-11",
   "review": "2027-12-11",
   "abbr": ["ha", "ceph", "pain head"],
   "danger": [
-   {"id": "meningitis", "ddx": "meningitis-encephalitis", "text": "Meningitis: neck stiffness, confusion, fits"},
+   {
+    "id": "meningitis",
+    "ddx": "meningitis-encephalitis",
+    "text": "Meningitis: neck stiffness, confusion, seizures"
+   },
    {
     "id": "sah",
     "ddx": "subarachnoid-haemorrhage",
@@ -635,9 +639,9 @@ OPD_DATA.add("presentations", {
    {
     "id": "raised-pressure",
     "ddx": "space-occupying-lesion",
-    "text": "Raised intracranial pressure: worst on waking, vomiting, fits"
+    "text": "Raised intracranial pressure: worst on waking, vomiting, seizures"
    },
-   {"id": "stroke", "text": "Stroke: weakness, slurred speech, loss of vision"},
+   {"id": "stroke", "text": "Stroke: weakness, dysarthria, loss of vision"},
    {
     "id": "gca",
     "ddx": "giant-cell-arteritis",

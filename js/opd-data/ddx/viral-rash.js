@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "viral-rash": {
-  "name": "Viral rash",
+  "name": "Viral exanthem",
   "page": "viral-skin",
   "ask": [
-   "Fever, sore throat, runny nose or loose stool first?",
+   "Fever, sore throat, rhinorrhoea or loose stool first?",
    "Others ill with the same?",
    "Small blisters on palms, soles and in the mouth? Hand, foot and mouth disease.",
-   "Sores, glands and rash 2 to 4 weeks after a new partner? Early HIV.",
+   "Sores, lymph nodes and rash 2 to 4 weeks after a new partner? Early HIV.",
    "Pregnant, or a pregnant woman at home?"
   ],
   "exam": ["general", "rash", "mouth-genitals", "nodes"],
@@ -72,7 +72,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "It goes in about a week. First make sure that it is not dengue, scrub typhus, measles, meningococcal infection or a medicine. Water, rest, home until the fever is gone. Come back if the spots turn purple, the skin hurts, or the fever lasts over 3 days.",
   "sources": ["stg2024", "guide", "murtagh-ch113"],
-  "short": "Viral rash",
+  "short": "Viral exanthem",
   "weights": {"rash-itch": 1.4, "fever": 1.6, "sore-throat": 0.8, "joint-pain": 0.4},
   "signs": [
    "viral exanthem",
@@ -87,7 +87,7 @@ OPD_DATA.add("ddx", {
   "look": [
    {"sys": "ent", "text": "Throat; spots or blisters in the mouth"},
    {"sys": "skin", "text": "Palms and soles"},
-   {"sys": "nodes", "text": "Neck glands"}
+   {"sys": "nodes", "text": "Cervical nodes"}
   ],
   "first": [],
   "avoid": null,

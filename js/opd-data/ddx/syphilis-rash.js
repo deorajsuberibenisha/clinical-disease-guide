@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "syphilis-rash": {
-  "name": "Syphilis (second stage)",
+  "name": "Secondary syphilis",
   "page": "sti-adult",
   "ask": [
    "Coppery spots that do not itch, palms and soles too?",
-   "A painless sore on the genitals, mouth or anus in the last 6 months?",
-   "Patchy hair loss, flat moist lumps at the anus, sore mouth, glands all over?",
+   "A painless ulcer on the genitals, mouth or anus in the last 6 months?",
+   "Patchy hair loss, condylomata lata at the anus, painful mouth, generalised lymphadenopathy?",
    "New partner? Pregnant?"
   ],
   "exam": ["general", "rash", "mouth-genitals", "nodes", "scalp-nails"],
@@ -15,7 +15,7 @@ OPD_DATA.add("ddx", {
     "supports": "Positive",
     "against": "A negative test at this stage makes it very unlikely"
    },
-   {"test": "hiv-rapid", "supports": "With every syphilis test", "against": ""},
+   {"test": "hiv-rapid", "supports": "With every syphilis serology", "against": ""},
    {"test": "pregnancy-test", "supports": "It harms the baby", "against": ""}
   ],
   "treatment": [
@@ -25,7 +25,7 @@ OPD_DATA.add("ddx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {"text": "2.4 million units (1 vial) deep IM once, half in each buttock", "calc": null},
-    "note": "A fever and shivering in the first day is the germs dying: paracetamol. Over a year, or not known: once a week for 3 weeks. Test and treat the partners.",
+    "note": "A fever and shivering in the first day is the organisms dying: paracetamol. Over a year, or not known: once a week for 3 weeks. Test and treat the partners.",
     "link": "#/drug/benzathine_pen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -50,7 +50,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Partners of the last 6 months are tested and treated the same way. No sex for 7 days. Test again at 3, 6 and 12 months. Allergic and pregnant: refer, to be made ready for the injection. Free at every hospital.",
   "sources": ["stg2024", "neml2025", "cdc-syphilis2021", "guide"],
-  "short": "Syphilis",
+  "short": "Secondary syphilis",
   "weights": {"rash-itch": 0.6, "fever": 0.3, "sore-throat": 0.2},
   "signs": [
    "syphilis",
@@ -71,7 +71,7 @@ OPD_DATA.add("ddx", {
   "look": [
    {"sys": "skin", "text": "Coppery spots, palms and soles"},
    {"sys": "ent", "text": "Grey patches in the mouth; genitals and anus"},
-   {"sys": "nodes", "text": "Glands all over"}
+   {"sys": "nodes", "text": "Lymph nodes all over"}
   ],
   "first": [
    {"test": "syphilis", "when": null},

@@ -3,9 +3,9 @@ OPD_DATA.add("ddx", {
   "name": "Diabetic ketoacidosis (DKA)",
   "page": "dka-adult",
   "ask": [
-   "Known diabetes, or weeks of thirst, passing much urine and weight loss?",
+   "Known diabetes, or weeks of thirst, polyuria and weight loss?",
    "Missed insulin, or an infection?",
-   "Vomiting, deep fast breathing, sleepy?"
+   "Vomiting, deep (Kussmaul) breathing, sleepy?"
   ],
   "exam": ["general", "abdomen", "chest", "cns"],
   "tests": [
@@ -24,7 +24,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "20 mL/kg IV, then maintenance, and refer (STG 2024)", "calc": null},
-    "note": "Less, and slower, if old or with heart or kidney failure. No insulin until the potassium is known. The abdominal pain should settle as the DKA does; if not, look for a surgical cause.",
+    "note": "Less, and slower, if old or with heart or renal failure. No insulin until the potassium is known. The abdominal pain should settle as the DKA does; if not, look for a surgical cause.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -45,11 +45,11 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
-  "short": "DKA",
+  "short": "Diabetic ketoacidosis (DKA)",
   "weights": {"abdominal-pain": 0.8, "diarrhoea-vomiting": 1, "urine-symptoms": 0.5, "breathlessness": 0.3},
   "signs": ["deep breathing", "kussmaul", "fruity breath", "acidotic breathing"],
   "look": [
-   {"sys": "resp", "text": "Deep, fast breathing"},
+   {"sys": "resp", "text": "Deep (Kussmaul) breathing"},
    {"sys": "general", "text": "Dry, drowsy"}
   ],
   "first": [

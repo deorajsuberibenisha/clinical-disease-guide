@@ -3693,7 +3693,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Weak immunity",
+      "text": "Immunosuppression",
       "keywords": [
        "hiv",
        "plhiv",
@@ -3853,7 +3853,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["cat", "kitten"]
      },
      {
-      "text": "Diabetes, weak immunity, liver disease, no spleen",
+      "text": "Diabetes, immunosuppression, liver disease, no spleen",
       "keywords": [
        "diabetes",
        "diabetic",
@@ -5007,7 +5007,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["raw meat", "carcass", "slaughtered", "butchered", "skinned"]
      },
      {
-      "text": "Weak immunity: RIG too",
+      "text": "Immunosuppression: RIG too",
       "keywords": [
        "hiv",
        "plhiv",
@@ -6593,7 +6593,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["cat", "kitten", "hand", "finger", "fingers", "thumb", "knuckle", "knuckles", "wrist", "palm"]
      },
      {
-      "text": "Diabetes, weak immunity, liver disease, no spleen",
+      "text": "Diabetes, immunosuppression, liver disease, no spleen",
       "keywords": [
        "diabetes",
        "diabetic",
@@ -9134,7 +9134,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "Fever, rash or sore joints days later",
+      "text": "Fever, rash or arthralgia days later",
       "keywords": [
        "fever",
        "febrile",
@@ -9185,7 +9185,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Eye, scalp, neck, chest or belly",
+      "text": "Eye, scalp, neck, chest or abdomen",
       "keywords": ["eye injury", "eyeball", "eye torn", "scalp", "neck", "chest", "abdomen", "skull"]
      },
      {
@@ -9320,7 +9320,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["agitated", "agitation", "restless", "hallucinations", "talkative"]
      },
      {
-      "text": "Weakness that climbs",
+      "text": "Ascending weakness",
       "keywords": [
        "legs are weak",
        "legs weak",
@@ -9354,7 +9354,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Stiff jaw, or spasms with a clear mind",
+      "text": "Trismus, or spasms with a clear mind",
       "keywords": [
        "stiff jaw",
        "jaw stiff",
@@ -9437,7 +9437,7 @@ OPD_DATA.add("presentations", {
     "onlyHere": true,
     "clues": [
      {
-      "text": "Hives, wheeze or faint after RIG or vaccine",
+      "text": "Urticaria, wheeze or faint after RIG or vaccine",
       "keywords": [
        "after rig",
        "after erig",
@@ -9459,7 +9459,7 @@ OPD_DATA.add("presentations", {
     "onlyHere": true,
     "clues": [
      {
-      "text": "Fever with confusion, fits or a stiff neck",
+      "text": "Fever with confusion, seizures or a stiff neck",
       "keywords": ["confused", "confusion", "fits", "seizure", "stiff neck", "neck stiffness", "drowsy"]
      }
     ]
@@ -9524,9 +9524,9 @@ OPD_DATA.add("presentations", {
   "sites": [
    {
     "id": "whole",
-    "label": "Skin whole",
+    "label": "Intact skin",
     "buttons": [
-     {"label": "Skin whole: touched, fed, licked", "text": "skin whole"}
+     {"label": "Intact skin: touched, fed, licked", "text": "intact skin"}
     ],
     "words": [
      "category 1",
@@ -9597,9 +9597,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "nibble",
-    "label": "Scratch without blood",
+    "label": "Scratch without bleeding",
     "buttons": [
-     {"label": "Nibble or scratch, no blood", "text": "scratch without blood"}
+     {"label": "Nibble or scratch, no bleeding", "text": "scratch without blood"}
     ],
     "words": [
      "category 2",
@@ -9689,9 +9689,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "broken",
-    "label": "Skin broken",
+    "label": "Broken skin",
     "buttons": [
-     {"label": "Skin broken, or any blood", "text": "skin broken"}
+     {"label": "Broken skin, or any bleeding", "text": "skin broken"}
     ],
     "words": [
      "category 3",
@@ -9750,9 +9750,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "mucosa",
-    "label": "Saliva on a wound, eye or mouth",
+    "label": "Saliva on a wound or mucosa",
     "buttons": [
-     {"label": "Saliva on a wound, eye or mouth", "text": "saliva on wound eye or mouth"}
+     {"label": "Saliva on a wound or mucosa", "text": "saliva on wound eye or mouth"}
     ],
     "words": [
      "lick on wound",
@@ -10514,9 +10514,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "infected",
-    "label": "Red, hot or pus",
+    "label": "Infected, red, hot or pus",
     "buttons": [
-     {"label": "Red, hot or pus now", "text": "red hot or pus"}
+     {"label": "Infected now: red, hot or pus", "text": "red hot or pus"}
     ],
     "words": [
      "infected",
@@ -10628,9 +10628,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "nerve",
-    "label": "Tingling, fear of water, stiff jaw or weak",
+    "label": "Tingling, hydrophobia, trismus or weakness",
     "buttons": [
-     {"label": "Tingling, fear of water, stiff jaw or weak", "text": "tingling fear of water or weak"}
+     {"label": "Tingling, hydrophobia, trismus or weakness", "text": "tingling fear of water or weak"}
     ],
     "words": [
      "hydrophobia",
@@ -12983,7 +12983,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "Is rabies possible? Look at the contact yourself: skin whole, skin marked but no blood, or skin broken.",
      "Can all of it be given here? The vaccine is at every PHC; RIG only from the district hospital up.",
-     "Does the wound need an antibiotic? Hand, foot, face, puncture, cat, human, weak immunity.",
+     "Does the wound need an antibiotic? Hand, foot, face, puncture, cat, human, immunosuppression.",
      "Tetanus: how many doses ever, and when was the last?"
     ],
     "sources": ["rabies-bt2024", "nice-ng184", "neml2025"]
@@ -13003,7 +13003,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "The vaccine needs a week or more to work. RIG guards the wound until then.",
      "In 2023 a man of 35 in Gelephu had the vaccine on days 0, 3 and 7 for a deep bite in the thigh, but no RIG until he was ill. He died of rabies.",
-     "RIG short: first those with many or deep bites, or bites on the head, neck, hands or genitals; weak immunity; a bat; an animal that was probably rabid."
+     "RIG short: first those with many or deep bites, or bites on the head, neck, hands or genitals; immunosuppression; a bat; an animal that was probably rabid."
     ],
     "sources": ["dorji2023", "rabies-bt2024"]
    },
@@ -13022,8 +13022,8 @@ OPD_DATA.add("presentations", {
     "points": [
      "Category III taken for II",
      "A tooth in a joint or tendon, above all the knuckle after a fight",
-     "Bear: the eyes, the skull, broken bones of the face",
-     "Infection of the blood after a dog bite, with no spleen or with liver disease",
+     "Bear: the eyes, the skull, fractures of the face",
+     "Sepsis after a dog bite, with no spleen or with liver disease",
      "Rabies itself, and tetanus"
     ],
     "sources": ["rabies-bt2024", "nice-ng184", "bear2020", "murtagh-ch122"]
@@ -13034,9 +13034,9 @@ OPD_DATA.add("presentations", {
      "\"The dog is ours and vaccinated\": people stay away for this reason, and it still counts",
      "Waiting 10 days to see whether the dog dies, before the first dose",
      "A small bite of a bat, or a bite in a child or a drunk person, that nobody noticed",
-     "Stitches that close the virus and the germs in",
+     "Stitches that close the virus and the organisms in",
      "RIG given into the arm and not into the wound",
-     "Weakness that climbs weeks after a bite, taken for Guillain-Barré"
+     "Ascending weakness weeks after a bite, taken for Guillain-Barré"
     ],
     "sources": ["penjor2019", "rabies-bt2024", "guide"]
    },
@@ -13092,7 +13092,7 @@ OPD_DATA.add("presentations", {
     "id": "rabies",
     "ddx": "rabies-cat3",
     "sites": ["nibble", "broken", "mucosa", "infected", "mauled", "monkey", "wild", "before"],
-    "text": "Rabies: tingling at the bite, fear of water, or weakness that climbs, mostly at 2 to 3 months"
+    "text": "Rabies: tingling at the bite, hydrophobia, or ascending weakness, mostly at 2 to 3 months"
    },
    {
     "id": "joint",
@@ -13104,27 +13104,27 @@ OPD_DATA.add("presentations", {
     "id": "blood",
     "ddx": "bite-infected",
     "sites": ["broken", "infected", "mucosa", "monkey"],
-    "text": "Infection of the blood: fever, shaking, confused, above all with no spleen or liver disease"
+    "text": "Sepsis: fever, shaking, confused, above all with no spleen or liver disease"
    },
    {
     "id": "tetanus",
     "ddx": "tetanus",
     "sites": ["broken", "infected", "mauled", "nerve", "human", "rat", "wild", "monkey"],
-    "text": "Tetanus: stiff jaw, then spasms, 3 to 21 days after"
+    "text": "Tetanus: trismus, then spasms, 3 to 21 days after"
    },
    {
     "id": "flesh",
     "ddx": "flesh-eating",
     "sites": ["infected"],
     "named": true,
-    "text": "Flesh-eating infection: pain far past the redness, crackling skin, very ill"
+    "text": "Necrotising fasciitis: pain far past the redness, crackling skin, very ill"
    },
    {
     "id": "skull",
     "ddx": "mauling",
     "sites": ["mauled"],
     "named": true,
-    "text": "Skull, eye, chest or belly: a deep hole under a small tear"
+    "text": "Skull, eye, chest or abdomen: a deep hole under a small tear"
    },
    {
     "id": "b-virus",
@@ -13138,14 +13138,14 @@ OPD_DATA.add("presentations", {
     "ddx": "rat-bite",
     "sites": ["rat"],
     "named": true,
-    "text": "Rat-bite fever: fever, rash and sore joints 3 days to 3 weeks later"
+    "text": "Rat-bite fever: fever, rash and arthralgia 3 days to 3 weeks later"
    },
    {
     "id": "snake",
     "ddx": "unknown-biter",
     "sites": ["rat"],
     "named": true,
-    "text": "Snake: the biter was not seen; heavy eyelids or belly pain by morning"
+    "text": "Snake: the biter was not seen; ptosis or abdominal pain by morning"
    },
    {
     "id": "blood-borne",
@@ -13173,7 +13173,7 @@ OPD_DATA.add("presentations", {
     "ddx": "meningitis-encephalitis",
     "sites": ["nerve"],
     "named": true,
-    "text": "Encephalitis: fever, confused, fits; some causes can be treated"
+    "text": "Encephalitis: fever, confused, seizures; some causes can be treated"
    },
    {
     "id": "reaction",
@@ -13187,7 +13187,7 @@ OPD_DATA.add("presentations", {
      "after the vaccine",
      "after arv"
     ],
-    "text": "Anaphylaxis: hives, wheeze or a faint within 30 minutes of RIG"
+    "text": "Anaphylaxis: urticaria, wheeze or syncope within 30 minutes of RIG"
    }
   ],
   "course": [
@@ -13394,7 +13394,7 @@ OPD_DATA.add("presentations", {
     "notSites": ["nerve", "mauled", "whole"]
    },
    {
-    "text": "Airway, neck, breathing, bleeding; then eyes, skull, chest, belly, limbs. Keep warm, nothing by mouth, surgeon now",
+    "text": "Airway, neck, breathing, bleeding; then eyes, skull, chest, abdomen, limbs. Keep warm, nil by mouth, surgeon now",
     "lead": true,
     "sites": ["mauled"],
     "named": true
@@ -13845,7 +13845,7 @@ OPD_DATA.add("presentations", {
     ]
    },
    {
-    "text": "Weak immunity: all 3 vaccine days and RIG, for category II as well, even if vaccinated before",
+    "text": "Immunosuppression: all 3 vaccine days and RIG, for category II as well, even if vaccinated before",
     "words": [
      "hiv",
      "plhiv",
@@ -13946,7 +13946,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Fever, rash or sore joints within 3 weeks: come back the same day",
+    "text": "Fever, rash or arthralgia within 3 weeks: come back the same day",
     "sites": ["rat"],
     "named": true,
     "unless": [
@@ -13966,7 +13966,7 @@ OPD_DATA.add("presentations", {
     ]
    },
    {
-    "text": "Fever, rash or sore joints now: rat-bite fever, leptospirosis or scrub typhus. Blood tests and treatment today",
+    "text": "Fever, rash or arthralgia now: rat-bite fever, leptospirosis or scrub typhus. Blood tests and treatment today",
     "sites": ["rat"],
     "named": true,
     "words": [
@@ -14010,7 +14010,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Antibiotic for 3 days: hand, foot or face, puncture, cat or human bite, weak immunity. Not for a clean graze",
+    "text": "Antibiotic for 3 days: hand, foot or face, puncture, cat or human bite, immunosuppression. Not for a clean graze",
     "notSites": ["whole", "nibble", "infected", "nerve", "mauled"]
    },
    {

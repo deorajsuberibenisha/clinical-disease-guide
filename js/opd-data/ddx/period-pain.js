@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "period-pain": {
-  "name": "Period pain or endometriosis",
+  "name": "Dysmenorrhoea or endometriosis",
   "page": "endometriosis-dysmenorrhoea",
   "ask": [
    "Cramps that start with the period and last 1 to 3 days?",
    "Starting days before the period, or getting worse each year (endometriosis)?",
-   "Pain on sex, or on passing stool during the period? Trying for a baby?",
+   "Dyspareunia, or pain on passing stool during the period? Trying to conceive?",
    "Heavy bleeding? Late period?"
   ],
   "exam": ["general", "abdomen", "bimanual"],
@@ -41,7 +41,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -62,7 +62,7 @@ OPD_DATA.add("ddx", {
     "avoidIn": {
      "pregnancy": {
       "action": "warn",
-      "text": "Mefenamic acid: NEMF pregnancy category C, and NSAIDs are avoided in pregnancy, especially from 20 weeks. Period pain with a missed period needs a pregnancy test."
+      "text": "Mefenamic acid: NEMF pregnancy category C, and NSAIDs are avoided in pregnancy, especially from 20 weeks. Dysmenorrhoea with a missed period needs a pregnancy test."
      },
      "breastfeeding": null,
      "minAgeY": null
@@ -71,9 +71,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: use the lowest dose for the shortest time in kidney impairment."
+      "text": "NEMF: use the lowest dose for the shortest time in renal impairment."
      },
-     {"belowCrcl": 30, "action": "hide", "text": "NEMF: avoid mefenamic acid in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: avoid mefenamic acid in severe renal impairment."}
     ],
     "sources": ["neml2025", "guide"]
    },
@@ -95,7 +95,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025", "murtagh-ch94"],
-  "short": "Period pain or endometriosis",
+  "short": "Dysmenorrhoea or endometriosis",
   "weights": {"abdominal-pain": 1, "back-pain": 0.9, "heavy-irregular-periods": 0.5},
   "signs": [],
   "look": [],

@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "kneecap-pain": {
-  "name": "Pain behind the kneecap",
+  "name": "Patellofemoral pain syndrome",
   "page": "patellofemoral-pain",
   "ask": [
    "Under 40, front of the knee, worse on stairs, downhill, squatting, or after long sitting?",
    "No swelling, no locking, no giving way?",
    "New training, steep paths with loads?",
-   "Teenager, sore lump just below the kneecap? Osgood-Schlatter: it settles when growth ends.",
+   "Teenager, sore lump just below the patella? Osgood-Schlatter: it settles when growth ends.",
    "Teenager with a limp, or a hip that hurts on turning? Examine the hip."
   ],
   "exam": ["general", "joint", "msk"],
@@ -53,7 +53,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -66,7 +66,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Strengthen the hip and thigh for 6 to 12 weeks. Less downhill and squatting for now, not full rest. No lasting harm to the knee.",
   "sources": ["guide", "murtagh-ch55"],
-  "short": "Pain behind the kneecap",
+  "short": "Patellofemoral pain",
   "weights": {"joint-pain": 1, "fever": -2},
   "signs": ["patellofemoral", "osgood"],
   "look": [

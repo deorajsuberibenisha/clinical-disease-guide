@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "osteoarthritis": {
-  "name": "Osteoarthritis (worn joint)",
+  "name": "Osteoarthritis",
   "page": "oa-adult",
   "ask": [
    "45 or over, pain on use that eases with rest, stiff for under half an hour in the morning?",
@@ -39,7 +39,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,

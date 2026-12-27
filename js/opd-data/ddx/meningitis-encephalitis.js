@@ -4,8 +4,8 @@ OPD_DATA.add("ddx", {
   "page": "meningitis-adult",
   "ask": [
    "Headache with neck stiffness, vomiting or dislike of light?",
-   "Confusion, drowsiness, fits or a change in behaviour?",
-   "A rash that does not fade on pressure?",
+   "Confusion, drowsiness, seizures or a change in behaviour?",
+   "Non-blanching rash?",
    "Ear or sinus infection, head injury, HIV or steroid use?"
   ],
   "exam": ["general", "cns", "skin", "mouth-ears"],
@@ -67,7 +67,7 @@ OPD_DATA.add("ddx", {
   "signs": ["neck stiffness", "stiff neck", "purpura", "purpuric", "non blanching"],
   "look": [
    {"sys": "cns", "text": "Neck stiffness, GCS, Kernig, focal signs"},
-   {"sys": "skin", "text": "Rash that does not fade on pressure"},
+   {"sys": "skin", "text": "Non-blanching rash"},
    {"sys": "ent", "text": "Ear infection"}
   ],
   "first": [],
@@ -148,7 +148,7 @@ OPD_DATA.add("ddx", {
    },
    "more": [
     {
-     "text": "Purple spots with a fever: possible meningococcal infection. First antibiotic now, before the journey (see Treatment), mask, refer now",
+     "text": "Purpura with a fever: possible meningococcal infection. First antibiotic now, before the journey (see Treatment), mask, refer now",
      "words": ["meningococcal", "meningococcaemia", "meningococcemia"],
      "only": {
       "complaints": ["rash-itch"]

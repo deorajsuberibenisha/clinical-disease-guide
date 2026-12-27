@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "bone-infection": {
-  "name": "Bone or muscle infection",
+  "name": "Osteomyelitis or pyomyositis",
   "page": "bonejoint-adult",
   "ask": [
    "Deep pain in one bone or in the thigh or buttock, with fever, and the joint itself moves?",
    "Muscle swollen, hard and very tender, skin normal at first (pyomyositis)?",
-   "Diabetes with a foot ulcer, HIV, a boil, an open fracture or a plate before?",
+   "Diabetes with a foot ulcer, HIV, a furuncle, an open fracture or a plate before?",
    "A hole that lets out pus for months? Old bone infection.",
    "Hip held bent, sore on straightening? An abscess in the psoas."
   ],
@@ -16,7 +16,7 @@ OPD_DATA.add("ddx", {
    {"test": "blood-culture", "supports": "Before the antibiotic", "against": ""},
    {
     "test": "xray-joint",
-    "supports": "Changes after 10 to 14 days; a piece of dead bone later",
+    "supports": "Changes after 10 to 14 days; a piece of necrotic bone later",
     "against": "Normal early: does not exclude it"
    },
    {"test": "ultrasound-abdomen", "supports": "Pus in the muscle or the psoas", "against": ""},
@@ -37,7 +37,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -48,7 +48,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {"text": "1 g (1 vial) IV every 12 hours", "calc": null},
-    "note": "The STG 2024 medicine for bone and muscle infection (1 g 12-hourly). Also for a diabetic foot or a gut germ. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
+    "note": "The STG 2024 medicine for bone and muscle infection (1 g 12-hourly). Also for a diabetic foot or an enteric organism. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -84,7 +84,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Refer urgently for drainage (STG 2024): pus does not go away with medicine alone. Then weeks of treatment.",
   "sources": ["stg2024", "guide"],
-  "short": "Bone or muscle infection",
+  "short": "Osteomyelitis or pyomyositis",
   "weights": {"joint-pain": 0.4, "fever": 1.3},
   "signs": ["osteomyelitis", "pyomyositis"],
   "look": [

@@ -1,25 +1,21 @@
 OPD_DATA.add("ddx", {
  "vaginitis": {
-  "name": "Vaginitis (thrush, BV or trichomonas)",
+  "name": "Vaginitis (candidiasis, bacterial vaginosis or trichomoniasis)",
   "page": "vaginal-discharge-approach",
   "ask": [
    "Burning on the outside as the urine passes, with itching or discharge?",
-   "White and curdy with itching (thrush); thin, grey and fishy (BV); yellow-green, frothy and sore (trichomonas)?",
+   "White and curdy with itching (candidiasis); thin, grey and fishy (BV); yellow-green, frothy and sore (trichomonas)?",
    "Pregnant, diabetic, or a recent antibiotic?",
-   "Lower belly pain, fever, or pain deep inside on sex? Then it may be PID.",
+   "Lower abdominal pain, fever, or pain deep inside on sex? Then it may be PID.",
    "A new partner, or a partner with symptoms?"
   ],
   "exam": ["general", "abdomen", "bimanual"],
   "tests": [
    {"test": "vaginal-swab", "supports": "Yeasts, or moving trichomonas", "against": "Do not wait for it"},
-   {
-    "test": "urine-re",
-    "supports": "Clean urine points here",
-    "against": "Bacteria and pus cells: bladder infection"
-   },
+   {"test": "urine-re", "supports": "Clean urine points here", "against": "Bacteria and pus cells: cystitis"},
    {"test": "pregnancy-test", "supports": "Changes the treatment", "against": ""},
-   {"test": "rbs", "supports": "Thrush that keeps coming back", "against": ""},
-   {"test": "hiv-rapid", "supports": "If an STI is possible, with a syphilis test", "against": ""}
+   {"test": "rbs", "supports": "Candidiasis that keeps coming back", "against": ""},
+   {"test": "hiv-rapid", "supports": "If an STI is possible, with syphilis serology", "against": ""}
   ],
   "treatment": [
    {
@@ -27,7 +23,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Clotrimazole 100mg viginal tablet with applicator",
     "classes": [],
     "role": "first-line",
-    "dose": {"text": "Thrush: 200 mg (2 vaginal tablets) high in the vagina at night, for 3 nights", "calc": null},
+    "dose": {"text": "Candidiasis: 200 mg (2 vaginal tablets) high in the vagina at night, for 3 nights", "calc": null},
     "note": "Pregnant: 1 tablet each night for 6 nights, one pack (NEMF); WHO and CDC give 7.",
     "link": "#/drug/clotrimazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -61,7 +57,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "150 mg (one and a half tablets) once", "calc": null},
-    "note": "Thrush, in place of the vaginal tablets. Not in pregnancy. Not with medicines that disturb the heart rhythm (NEMF).",
+    "note": "Candidiasis, in place of the vaginal tablets. Not in pregnancy. Not with medicines that disturb the heart rhythm (NEMF).",
     "link": "#/drug/fluconazole",
     "avoidIn": {
      "pregnancy": {
@@ -89,7 +85,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch64"],
-  "short": "Vaginitis (thrush, BV, trichomonas)",
+  "short": "Vaginitis (candida, BV, trichomonas)",
   "weights": {"urine-symptoms": 1.7, "fever": -1, "abdominal-pain": 0.2, "rash-itch": 0.3},
   "signs": ["curdy", "curdy white discharge", "fishy smell", "vulval itching"],
   "look": [

@@ -4,7 +4,7 @@ OPD_DATA.add("ddx", {
   "page": "tetanus-adult",
   "ask": [
    "Can they open the mouth? Three fingers between the teeth.",
-   "Spasms of the back or belly with noise, light or touch, and a clear mind?",
+   "Spasms of the back or abdomen with noise, light or touch, and a clear mind?",
    "Any wound in the last 3 weeks?",
    "Tetanus vaccine: how many, and when?"
   ],
@@ -33,7 +33,7 @@ OPD_DATA.add("ddx", {
     "link": "#/drug/diazepam",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
     ],
     "sources": ["stg2024", "guide"]
    },
@@ -113,12 +113,12 @@ OPD_DATA.add("ddx", {
   ],
   "look": [
    {"sys": "ent", "text": "Mouth opens less than three fingers"},
-   {"sys": "cns", "text": "Stiff neck, back and belly; clear mind"}
+   {"sys": "cns", "text": "Stiff neck, back and abdomen; clear mind"}
   ],
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Stiff jaw or spasms after a wound: treat as tetanus. Dark quiet room, airway ready, refer now to a hospital with an ICU",
+   "text": "Trismus or spasms after a wound: treat as tetanus. Dark quiet room, airway ready, refer now to a hospital with an ICU",
    "words": [
     "stiff jaw",
     "jaw stiff",

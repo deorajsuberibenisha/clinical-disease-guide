@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "blistering-disease": {
-  "name": "Blistering skin disease (pemphigoid, pemphigus)",
+  "name": "Autoimmune blistering disease (pemphigoid, pemphigus)",
   "page": "bullous-skin",
   "ask": [
    "Large tight blisters on itchy red skin, over 60?",
-   "Loose blisters that burst and leave raw skin, with sores in the mouth?",
+   "Loose blisters that burst and leave raw skin, with oral ulcers?",
    "A new medicine: furosemide, gliptin, penicillin?"
   ],
   "exam": ["general", "rash", "mouth-genitals"],
@@ -73,7 +73,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Refer within days; today if the mouth is raw, over a tenth of the skin is raw, or there is a fever. Clean gauze, grease, fluids.",
   "sources": ["guide", "murtagh-ch113"],
-  "short": "Blistering disease",
+  "short": "Pemphigoid or pemphigus",
   "weights": {"rash-itch": 0.2},
   "signs": [
    "pemphigus",
@@ -86,7 +86,7 @@ OPD_DATA.add("ddx", {
   ],
   "look": [
    {"sys": "skin", "text": "Tight or loose blisters; how much is raw"},
-   {"sys": "ent", "text": "Sores in the mouth"}
+   {"sys": "ent", "text": "Oral ulcers"}
   ],
   "first": [
    {"test": "skin-biopsy", "when": "suspected"}

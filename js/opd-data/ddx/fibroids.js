@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "fibroids": {
-  "name": "Fibroids",
+  "name": "Uterine fibroids (leiomyoma)",
   "page": "fibroids-adult",
   "ask": [
    "Heavy regular periods for years, slowly worse?",
@@ -11,14 +11,14 @@ OPD_DATA.add("ddx", {
   ],
   "exam": ["general", "abdomen", "bimanual", "speculum"],
   "tests": [
-   {"test": "pregnancy-test", "supports": "A large womb: pregnant first", "against": ""},
+   {"test": "pregnancy-test", "supports": "A large uterus: pregnant first", "against": ""},
    {"test": "hb", "supports": "Everyone", "against": ""},
    {
     "test": "ultrasound-abdomen",
     "supports": "Shows the number, size and place",
     "against": "Small ones may have nothing to do with the bleeding"
    },
-   {"test": "rft", "supports": "A very large womb that presses on the ureters", "against": ""}
+   {"test": "rft", "supports": "A very large uterus that presses on the ureters", "against": ""}
   ],
   "treatment": [
    {
@@ -27,7 +27,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "1 g (4 tablets) 3 times a day on the heavy days, for up to 4 days", "calc": null},
-    "note": "Not with a past clot or fits, and not together with the pill (NEMF: care).",
+    "note": "Not with previous VTE or seizures, and not together with the pill (NEMF: care).",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {
      "pregnancy": {
@@ -41,7 +41,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["neml2025", "guide", "nice-ng88"]
@@ -66,7 +66,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -82,7 +82,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day", "calc": null},
-    "note": "Lighter bleeding; it does not shrink them. First a pregnancy test and the BP. Not with a past clot, a high BP, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some fit medicines weaken it.",
+    "note": "Lighter bleeding; it does not shrink them. First a pregnancy test and the BP. Not with previous VTE, hypertension, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some antiepileptics weaken it.",
     "link": "#/drug/coc",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Combined pill: NEMF pregnancy category X. Pregnancy test first."},
@@ -90,7 +90,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in kidney disease."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in renal disease."}
     ],
     "sources": ["stg2024", "guide", "neml2025"]
    },
@@ -100,7 +100,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day, until 3 months after the Hb is normal", "calc": null},
-    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Black stools are normal. Not with tea or milk. A line on food and worms too.",
+    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Melaena are normal. Not with tea or milk. A line on food and worms too.",
     "link": "#/drug/ferrous",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -115,7 +115,7 @@ OPD_DATA.add("ddx", {
      "text": "10 mg/kg (at most 600 mg, 6 mL) IV slowly over 10 minutes, every 8 hours",
      "calc": {"mgPerKg": 10, "maxMg": 600, "per": "dose", "roundTo": 50}
     },
-    "note": "Bleeding that does not stop, and she is not pregnant. At every PHC. Fluids with it, and refer. Not with a past clot or fits, and not together with the pill (NEMF: care).",
+    "note": "Bleeding that does not stop, and she is not pregnant. At every PHC. Fluids with it, and refer. Not with previous VTE or seizures, and not together with the pill (NEMF: care).",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {
      "pregnancy": {
@@ -129,7 +129,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["msf-gynae", "aafp-aub2019", "neml2025"]
@@ -139,7 +139,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
     "classes": [],
     "role": "severe",
-    "dose": {"text": "Faint or low BP: 20 mL/kg fast, and again until the BP comes up", "calc": null},
+    "dose": {"text": "Syncope or hypotension: 20 mL/kg fast, and again until the BP comes up", "calc": null},
     "note": "Two lines, blood group, and refer with two donors.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -147,9 +147,9 @@ OPD_DATA.add("ddx", {
     "sources": ["guide"]
    }
   ],
-  "noFirstLineVerdict": "Refer to a gynaecologist: 3 cm or more, a womb felt in the belly, or not better after 3 months. Small and silent ones need nothing.",
+  "noFirstLineVerdict": "Refer to a gynaecologist: 3 cm or more, a uterus felt in the abdomen, or not better after 3 months. Small and silent ones need nothing.",
   "sources": ["stg2024", "guide", "nice-ng88", "murtagh-ch93"],
-  "short": "Fibroids",
+  "short": "Uterine fibroids",
   "weights": {"heavy-irregular-periods": 1.5},
   "signs": [
    "fibroid",
@@ -161,10 +161,10 @@ OPD_DATA.add("ddx", {
    "nodular uterus"
   ],
   "look": [
-   {"sys": "abdomen", "text": "A firm, uneven womb, felt from above"}
+   {"sys": "abdomen", "text": "A firm, uneven uterus, felt from above"}
   ],
   "first": [
-   {"test": "ultrasound-abdomen", "when": "womb felt, or no better in 3 months"}
+   {"test": "ultrasound-abdomen", "when": "uterus felt, or no better in 3 months"}
   ],
   "avoid": null,
   "who": "f",

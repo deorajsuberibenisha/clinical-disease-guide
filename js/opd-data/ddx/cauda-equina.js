@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "cauda-equina": {
-  "name": "Pressure on the cauda equina or spinal cord",
+  "name": "Cauda equina syndrome or spinal cord compression",
   "page": "cauda-equina-syndrome",
   "ask": [
    "Cannot pass urine, or does not feel it pass?",
-   "Numb between the legs or around the anus?",
+   "Saddle or perianal anaesthesia?",
    "Both legs painful, weak or numb? A new trouble walking?",
    "Bowel control lost, or no feeling on sex?",
-   "Cancer, TB, fever, an injury or a blood thinner? That is the likely cause."
+   "Cancer, TB, fever, an injury or an anticoagulant? That is the likely cause."
   ],
   "exam": ["general", "back", "leg-nerves", "abdomen", "rectal"],
   "tests": [
@@ -33,7 +33,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["neml2025", "guide"]
@@ -44,7 +44,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "16 mg (4 mL, 2 vials) IV once, then 16 mg a day", "calc": null},
-    "note": "Only for known or likely cancer pressing on the cord. Not for a slipped disc, and not for possible TB or an abscess unless the specialist asks. Add omeprazole.",
+    "note": "Only for known or likely cancer pressing on the cord. Not for a disc prolapse, and not for possible TB or an abscess unless the specialist asks. Add omeprazole.",
     "link": "#/drug/dexamethasone",
     "avoidIn": {
      "pregnancy": null,

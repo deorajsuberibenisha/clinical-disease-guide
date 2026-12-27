@@ -1,6 +1,6 @@
 OPD_DATA.add("infantPresentations", {
  "abdominal-pain": {
-  "title": "Crying or belly pain",
+  "title": "Crying or abdominal pain",
   "ages": ["infant"],
   "ddx": [
    {
@@ -61,7 +61,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["fever", "febrile", "high temperature", "hot to touch", "rigors", "chills", "cold to touch", "cold body"]
      },
      {
-      "text": "Drowsy, floppy or fits",
+      "text": "Drowsy, floppy or seizures",
       "keywords": ["drowsy", "lethargic", "floppy", "fits", "convulsion", "convulsions", "moves less", "weak cry"]
      }
     ]
@@ -71,7 +71,7 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Green vomit",
+      "text": "Bilious vomiting",
       "keywords": [
        "green vomit",
        "green vomiting",
@@ -200,11 +200,11 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Swollen belly",
+      "text": "Abdominal distension",
       "keywords": ["distension", "distended", "swollen belly", "swollen abdomen", "abdominal distension"]
      },
      {
-      "text": "Green vomit",
+      "text": "Bilious vomiting",
       "keywords": [
        "green vomit",
        "green vomiting",
@@ -234,7 +234,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["preterm", "premature", "born early", "low birth weight", "lbw"]
      },
      {
-      "text": "Swollen belly",
+      "text": "Abdominal distension",
       "keywords": ["distension", "distended", "swollen belly", "swollen abdomen", "abdominal distension"]
      },
      {
@@ -270,7 +270,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["constipation", "constipated", "constipation since birth", "constipated since birth"]
      },
      {
-      "text": "Swollen belly",
+      "text": "Abdominal distension",
       "keywords": ["distension", "distended", "swollen belly", "swollen abdomen"]
      }
     ]
@@ -329,16 +329,16 @@ OPD_DATA.add("infantPresentations", {
    {
     "id": "sepsis",
     "ddx": "newborn-sepsis",
-    "text": "Serious infection: feeds less, fever or cold, moves less, fast breathing"
+    "text": "Serious infection: feeds less, fever or cold, moves less, tachypnoea"
    },
-   {"id": "volvulus", "ddx": "volvulus", "text": "Twisted bowel: green vomit, even once"},
+   {"id": "volvulus", "ddx": "volvulus", "text": "Volvulus: bilious vomiting, even once"},
    {
     "id": "obstruction",
     "ddx": "newborn-obstruction",
-    "text": "Blocked bowel: no first stool, swollen belly, no opening at the anus"
+    "text": "Intestinal obstruction: no first stool, abdominal distension, no opening at the anus"
    },
-   {"id": "nec", "ddx": "nec", "text": "NEC: born early, swollen belly, blood in the stool"},
-   {"id": "hernia", "ddx": "stuck-hernia", "text": "Stuck hernia: a groin lump that does not go back"},
+   {"id": "nec", "ddx": "nec", "text": "NEC: born early, abdominal distension, blood in the stool"},
+   {"id": "hernia", "ddx": "stuck-hernia", "text": "Incarcerated hernia: a groin lump that does not go back"},
    {
     "id": "pyloric",
     "ddx": "pyloric-stenosis",
@@ -358,7 +358,7 @@ OPD_DATA.add("infantPresentations", {
   ],
   "do": [
    {
-    "text": "Undress the baby fully: groins, anus, navel, skin, fingers, toes and penis (a tight hair)",
+    "text": "Undress the baby fully: groins, anus, umbilicus, skin, fingers, toes and penis (a tight hair)",
     "lead": true
    },
    {"text": "Temperature, breaths for a full minute, SpO₂, weight", "lead": true},
@@ -371,22 +371,22 @@ OPD_DATA.add("infantPresentations", {
     "title": "Ill or well?",
     "points": [
      "A baby cannot tell you about pain: crying, drawing up the legs and poor feeding are all you get.",
-     "Any one IMNCI danger sign means first injections and referral today: feeding poorly, fits, 60 breaths a minute or more, severe indrawing, 37.5 °C or above, below 35.5 °C, or moving only when touched.",
-     "Green vomit is a surgical emergency."
+     "Any one IMNCI danger sign means first injections and referral today: feeding poorly, seizures, 60 breaths a minute or more, severe indrawing, 37.5 °C or above, below 35.5 °C, or moving only when touched.",
+     "Bilious vomiting is a surgical emergency."
     ],
     "sources": ["imnci2025", "guide"]
    },
    {
     "title": "By age",
     "points": [
-     "First week: blocked bowel, closed anus, volvulus, sepsis",
-     "2 to 8 weeks: pyloric stenosis, stuck hernia, volvulus, UTI, colic, reflux",
+     "First week: intestinal obstruction, closed anus, volvulus, sepsis",
+     "2 to 8 weeks: pyloric stenosis, incarcerated hernia, volvulus, UTI, colic, reflux",
      "Born early: NEC"
     ],
     "sources": ["guide", "stg2024"]
    }
   ],
-  "alsoConsider": "Also consider: a hair wound round a toe, finger or the penis; ear infection; a scratched eye; meningitis; heart failure; a fast heart rhythm; a broken bone from birth; and hunger.",
+  "alsoConsider": "Also consider: a hair wound round a toe, finger or the penis; ear infection; a scratched eye; meningitis; heart failure; a tachyarrhythmia; a fracture from birth; and hunger.",
   "moreWords": [
    "crying",
    "crying baby",
@@ -421,7 +421,8 @@ OPD_DATA.add("infantPresentations", {
    "swelling of the abdomen",
    "bloated abdomen",
    "abdomen distended",
-   "belly swollen"
+   "belly swollen",
+   "crying or belly pain"
   ],
   "extraExam": [
    "general",
@@ -597,7 +598,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["drowsy", "floppy", "lethargic", "not active", "less active", "moves less", "sleepy", "not moving"]
      },
      {
-      "text": "Fast or hard breathing",
+      "text": "Tachypnoea or respiratory distress",
       "keywords": ["fast breathing", "rapid breathing", "grunting", "indrawing", "difficulty breathing"]
      },
      {
@@ -626,7 +627,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["high pitched cry", "irritable", "irritability", "inconsolable", "shrill cry"]
      },
      {
-      "text": "Fits, or a bulging soft spot",
+      "text": "Seizures, or a bulging fontanelle",
       "keywords": [
        "fits",
        "fit",
@@ -703,11 +704,11 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Pus or redness at the navel",
+      "text": "Pus or redness at the umbilicus",
       "keywords": ["navel", "umbilicus", "umbilical", "cord", "umbilical discharge"]
      },
      {
-      "text": "Pus spots on the skin",
+      "text": "Pustules on the skin",
       "keywords": ["pustules", "pus spots", "boil", "boils", "skin infection"]
      },
      {
@@ -721,7 +722,7 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Blocked or runny nose",
+      "text": "Blocked or rhinorrhoea",
       "keywords": [
        "runny nose",
        "running nose",
@@ -737,7 +738,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Others at home with a cold",
+      "text": "Others at home with a viral URTI",
       "keywords": ["others with cold", "siblings with cold", "family has cold", "others at home"]
      }
     ]
@@ -838,7 +839,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["preterm", "premature", "born early", "low birth weight"]
      },
      {
-      "text": "Swollen belly",
+      "text": "Abdominal distension",
       "keywords": ["distension", "distended", "swollen belly", "swollen abdomen", "abdominal distension"]
      },
      {
@@ -920,11 +921,11 @@ OPD_DATA.add("infantPresentations", {
    {
     "id": "meningitis",
     "ddx": "meningitis-encephalitis",
-    "text": "Meningitis: high-pitched cry, fits, bulging soft spot; the neck stays soft"
+    "text": "Meningitis: high-pitched cry, seizures, bulging fontanelle; the neck stays soft"
    },
-   {"id": "uti", "ddx": "uti", "text": "Urine infection: often a fever alone"},
+   {"id": "uti", "ddx": "uti", "text": "UTI: often a fever alone"},
    {"id": "joint", "ddx": "septic-arthritis", "text": "Pus in a joint: does not move one limb"},
-   {"id": "nec", "ddx": "nec", "text": "NEC: born early, swollen belly, blood in the stool"}
+   {"id": "nec", "ddx": "nec", "text": "NEC: born early, abdominal distension, blood in the stool"}
   ],
   "course": [
    {
@@ -933,8 +934,11 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "do": [
-   {"text": "Danger signs: feeds? fits? 60 breaths or more? severe indrawing? moves on his own?", "lead": true},
-   {"text": "Undress: navel, skin, eyes, soft spot, joints; then wrap again", "lead": true},
+   {
+    "text": "Danger signs: feeds? seizures? 60 breaths or more? severe indrawing? moves on his own?",
+    "lead": true
+   },
+   {"text": "Undress: umbilicus, skin, eyes, fontanelle, joints; then wrap again", "lead": true},
    {
     "text": "Take the temperature again after 30 minutes in light clothes, but do not wait if there is any danger sign",
     "lead": true
@@ -948,7 +952,7 @@ OPD_DATA.add("infantPresentations", {
     "title": "At this age",
     "points": [
      "A baby cannot show where the infection is. About 1 in 10 with a fever has a bacterial infection, most often of the urine.",
-     "Any one IMNCI danger sign means first injections and referral today: feeding poorly, fits, 60 breaths a minute or more, severe indrawing, 37.5 °C or above, below 35.5 °C, or moving only when touched.",
+     "Any one IMNCI danger sign means first injections and referral today: feeding poorly, seizures, 60 breaths a minute or more, severe indrawing, 37.5 °C or above, below 35.5 °C, or moving only when touched.",
      "Under 1 month: blood, urine and spinal fluid in hospital, even if well."
     ],
     "sources": ["imnci2025", "guide"]
@@ -959,7 +963,7 @@ OPD_DATA.add("infantPresentations", {
     "sources": ["imnci2025"]
    }
   ],
-  "alsoConsider": "Also consider: herpes (blisters, fits, bleeding), malaria from the mother in a risk area, pneumonia, a dry baby who takes too little milk, and a cold room.",
+  "alsoConsider": "Also consider: herpes (blisters, seizures, bleeding), malaria from the mother in a risk area, pneumonia, a dry baby who takes too little milk, and a cold room.",
   "moreWords": [
    "cold to touch",
    "low temperature",
@@ -1048,7 +1052,7 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Fast or hard breathing",
+      "text": "Tachypnoea or respiratory distress",
       "keywords": [
        "fast breathing",
        "rapid breathing",
@@ -1101,7 +1105,7 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Blocked or runny nose",
+      "text": "Blocked or rhinorrhoea",
       "keywords": [
        "runny nose",
        "running nose",
@@ -1117,7 +1121,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Others at home with a cold",
+      "text": "Others at home with a viral URTI",
       "keywords": ["others with cold", "siblings with cold", "family has cold", "others at home"]
      },
      {
@@ -1131,7 +1135,7 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "A cold first",
+      "text": "A viral URTI first",
       "keywords": [
        "runny nose",
        "running nose",
@@ -1145,7 +1149,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Wheeze or fast breathing",
+      "text": "Wheeze or tachypnoea",
       "keywords": [
        "wheeze",
        "wheezing",
@@ -1280,7 +1284,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Blue lips or tongue",
+      "text": "Central cyanosis",
       "keywords": ["blue lips", "blue tongue", "blue baby", "cyanosis", "cyanosed", "bluish"]
      },
      {
@@ -1369,9 +1373,13 @@ OPD_DATA.add("infantPresentations", {
    {
     "id": "pertussis",
     "ddx": "pertussis",
-    "text": "Whooping cough: blue spells or pauses in the breathing, often without a whoop"
+    "text": "Pertussis: cyanotic spells or pauses in the breathing, often without a whoop"
    },
-   {"id": "heart", "ddx": "heart-failure", "text": "Heart defect: sweats with feeds, blue tongue, big liver"}
+   {
+    "id": "heart",
+    "ddx": "heart-failure",
+    "text": "Heart defect: sweats with feeds, central cyanosis, hepatomegaly"
+   }
   ],
   "course": [
    {"from": 0, "text": "a cough is not common under 2 months; count the breaths for a full minute, twice"}
@@ -1387,14 +1395,14 @@ OPD_DATA.add("infantPresentations", {
    {
     "title": "At this age",
     "points": [
-     "Any one IMNCI danger sign means first injections and referral today: feeding poorly, fits, 60 breaths a minute or more, severe indrawing, 37.5 °C or above, below 35.5 °C, or moving only when touched.",
-     "Bronchiolitis and whooping cough can show only as pauses in the breathing.",
+     "Any one IMNCI danger sign means first injections and referral today: feeding poorly, seizures, 60 breaths a minute or more, severe indrawing, 37.5 °C or above, below 35.5 °C, or moving only when touched.",
+     "Bronchiolitis and pertussis can show only as pauses in the breathing.",
      "A blocked nose alone, in a baby who feeds well: clear it with saline drops and see again in 2 days."
     ],
     "sources": ["imnci2025", "guide"]
    }
   ],
-  "alsoConsider": "Also consider: milk going the wrong way (cough and blue spells with every feed: a hole between windpipe and gullet, or a cleft palate), chlamydia pneumonia (3 to 12 weeks, sticky eyes, no fever), a hernia of the diaphragm, and TB in the mother.",
+  "alsoConsider": "Also consider: milk going the wrong way (cough and cyanotic spells with every feed: a hole between trachea and oesophagus, or a cleft palate), chlamydia pneumonia (3 to 12 weeks, sticky eyes, no fever), a hernia of the diaphragm, and TB in the mother.",
   "moreWords": ["noisy breathing", "noisy breath", "stridor", "chesty", "blocked nose"],
   "extraExam": ["general", "growth", "resp-look", "chest", "heart", "jvp-legs", "nose-sinuses", "mouth-ears", "abdomen"]
  },
@@ -1483,7 +1491,7 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Blocked or runny nose",
+      "text": "Blocked or rhinorrhoea",
       "keywords": [
        "runny nose",
        "running nose",
@@ -1550,7 +1558,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["blisters", "blister", "vesicles", "sores"]
      },
      {
-      "text": "Mother with sores, or a cold sore at home",
+      "text": "Mother with sores, or herpes labialis at home",
       "keywords": ["herpes", "cold sore", "mother has sores", "genital sores"]
      }
     ],
@@ -1581,7 +1589,7 @@ OPD_DATA.add("infantPresentations", {
   "course": [
    {
     "from": 0,
-    "text": "a baby cannot tell of a sore throat: refusing to suck is a danger sign first, and thrush second"
+    "text": "a baby cannot tell of a sore throat: refusing to suck is a danger sign first, and candidiasis second"
    }
   ],
   "do": [
@@ -1596,13 +1604,13 @@ OPD_DATA.add("infantPresentations", {
     "title": "At this age",
     "points": [
      "Not able to feed is an IMNCI danger sign: first injections and referral today.",
-     "Feeds well with white patches: thrush. Treat the baby and the mother's nipples together.",
+     "Feeds well with white patches: candidiasis. Treat the baby and the mother's nipples together.",
      "Feeds poorly but well and pink: check how the baby takes the breast, tongue-tie, a cleft in the palate and a blocked nose."
     ],
     "sources": ["imnci2025", "guide"]
    }
   ],
-  "alsoConsider": "Also consider: a cleft palate, tongue-tie, a blocked nose, a baby put to the breast badly, low sugar, jaundice, and meningitis.",
+  "alsoConsider": "Also consider: a cleft palate, tongue-tie, a blocked nose, a baby put to the breast badly, hypoglycaemia, jaundice, and meningitis.",
   "moreWords": [
    "white patches in mouth",
    "white tongue",
@@ -1680,7 +1688,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["irritable", "irritability", "high pitched cry", "shrill cry", "cries when handled", "inconsolable"]
      },
      {
-      "text": "Fits or staring",
+      "text": "Seizures or staring",
       "keywords": [
        "fits",
        "fit",
@@ -1700,7 +1708,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Bulging soft spot",
+      "text": "Bulging fontanelle",
       "keywords": ["bulging fontanelle", "bulging fontanel", "bulging soft spot", "swollen soft spot", "stiff neck"]
      },
      {
@@ -1812,7 +1820,7 @@ OPD_DATA.add("infantPresentations", {
    {
     "id": "meningitis",
     "ddx": "meningitis-encephalitis",
-    "text": "Meningitis: irritable, high-pitched cry, fits, bulging soft spot; the neck is often soft"
+    "text": "Meningitis: irritable, high-pitched cry, seizures, bulging fontanelle; the neck is often soft"
    },
    {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, moves less"},
    {"id": "head", "ddx": "hydrocephalus", "text": "Hydrocephalus: head size crossing the lines, eyes look down"},
@@ -1825,24 +1833,24 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "do": [
-   {"text": "Feel the soft spot with the baby held up and calm", "lead": true},
+   {"text": "Feel the fontanelle with the baby held up and calm", "lead": true},
    {"text": "Head size on the chart, against the size at birth", "lead": true},
    {"text": "Temperature, breaths for a full minute, RBS", "lead": true},
-   {"text": "Undress fully: bruises, spine, navel, skin"}
+   {"text": "Undress fully: bruises, spine, umbilicus, skin"}
   ],
   "avoid": "Colic drops, gripe water and sedatives",
   "approach": [
    {
     "title": "At this age",
     "points": [
-     "Bulging soft spot with fever, poor feeding or fits: treat as meningitis, first injections now, then refer.",
+     "Bulging fontanelle with fever, poor feeding or seizures: treat as meningitis, first injections now, then refer.",
      "Bulging while crying is normal: feel again when calm.",
      "A soft swelling of the scalp from birth that is well and pink usually goes by itself; pale, spreading or growing: refer today."
     ],
     "sources": ["imnci2025", "guide"]
    }
   ],
-  "alsoConsider": "Also consider: swelling under the scalp from birth, low sugar or calcium, withdrawal from the mother's medicines, a broken bone from birth, vitamin K not given (bleeding in the brain), and hunger.",
+  "alsoConsider": "Also consider: swelling under the scalp from birth, hypoglycaemia or calcium, withdrawal from the mother's medicines, a fracture from birth, vitamin K not given (intracranial haemorrhage), and hunger.",
   "moreWords": [
    "irritable",
    "irritability",
@@ -1923,7 +1931,7 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Green vomit",
+      "text": "Bilious vomiting",
       "keywords": [
        "green vomit",
        "green vomiting",
@@ -1952,7 +1960,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Swollen belly",
+      "text": "Abdominal distension",
       "keywords": [
        "abdominal distension",
        "abdominal distention",
@@ -2144,7 +2152,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Swollen belly",
+      "text": "Abdominal distension",
       "keywords": [
        "abdominal distension",
        "abdominal distention",
@@ -2162,7 +2170,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Green vomit",
+      "text": "Bilious vomiting",
       "keywords": [
        "green vomit",
        "green vomiting",
@@ -2192,7 +2200,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["preterm", "premature", "born early", "low birth weight", "lbw"]
      },
      {
-      "text": "Swollen belly",
+      "text": "Abdominal distension",
       "keywords": [
        "abdominal distension",
        "abdominal distention",
@@ -2234,7 +2242,7 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Irritable, high-pitched cry, or fits",
+      "text": "Irritable, high-pitched cry, or seizures",
       "keywords": [
        "irritable",
        "high pitched cry",
@@ -2255,7 +2263,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Bulging soft spot",
+      "text": "Bulging fontanelle",
       "keywords": ["bulging fontanelle", "bulging fontanel", "bulging soft spot"]
      }
     ]
@@ -2336,7 +2344,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["constipation", "constipated", "constipation since birth", "foul", "explosive"]
      },
      {
-      "text": "Swollen belly",
+      "text": "Abdominal distension",
       "keywords": [
        "abdominal distension",
        "abdominal distention",
@@ -2362,34 +2370,34 @@ OPD_DATA.add("infantPresentations", {
     "ddx": "newborn-sepsis",
     "text": "Serious infection: vomiting or loose stools can be the first sign"
    },
-   {"id": "volvulus", "ddx": "volvulus", "text": "Twisted bowel: green vomit, even once"},
+   {"id": "volvulus", "ddx": "volvulus", "text": "Volvulus: bilious vomiting, even once"},
    {
     "id": "pyloric",
     "ddx": "pyloric-stenosis",
     "text": "Pyloric stenosis: 2 to 8 weeks, forceful after every feed, hungry"
    },
-   {"id": "nec", "ddx": "nec", "text": "NEC: born early, swollen belly, blood in the stool"},
-   {"id": "hernia", "ddx": "stuck-hernia", "text": "Stuck hernia: a groin lump that does not go back"}
+   {"id": "nec", "ddx": "nec", "text": "NEC: born early, abdominal distension, blood in the stool"},
+   {"id": "hernia", "ddx": "stuck-hernia", "text": "Incarcerated hernia: a groin lump that does not go back"}
   ],
   "course": [
    {"from": 0, "text": "a small baby dries out within hours; weigh against the last weight"}
   ],
   "do": [
    {"text": "Colour of the vomit: green goes to the surgeon today", "lead": true},
-   {"text": "Eyes, skin pinch, soft spot, weight", "lead": true},
+   {"text": "Eyes, skin pinch, fontanelle, weight", "lead": true},
    {"text": "Watch a feed, and what comes up", "lead": true},
-   {"text": "Undress: groins, anus, belly, navel"},
+   {"text": "Undress: groins, anus, abdomen, umbilicus"},
    {"text": "RBS if feeding poorly or drowsy"}
   ],
   "avoid": [
-   {"text": "Ondansetron, loperamide, zinc and antibiotics by mouth at this age"},
+   {"text": "Ondansetron, loperamide, zinc and oral antibiotics at this age"},
    {"text": "Water, sugar water and stopping the breast"}
   ],
   "approach": [
    {
     "title": "At this age",
     "points": [
-     "Any one IMNCI danger sign means first injections and referral today: feeding poorly, fits, 60 breaths a minute or more, severe indrawing, 37.5 °C or above, below 35.5 °C, or moving only when touched.",
+     "Any one IMNCI danger sign means first injections and referral today: feeding poorly, seizures, 60 breaths a minute or more, severe indrawing, 37.5 °C or above, below 35.5 °C, or moving only when touched.",
      "Loose yellow seedy stools in a breastfed baby who gains weight are normal.",
      "Blood in the stool: refer, whatever the baby looks like."
     ],
@@ -2586,7 +2594,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Swollen belly, vomiting",
+      "text": "Abdominal distension, vomiting",
       "keywords": ["swollen belly", "distended", "vomiting", "swelling of abdomen"]
      }
     ],
@@ -2738,16 +2746,12 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "danger": [
-   {
-    "id": "sepsis",
-    "ddx": "newborn-sepsis",
-    "text": "Serious infection: a urine infection at this age is an infection of the blood"
-   },
+   {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: a UTI at this age is sepsis"},
    {
     "id": "valves",
     "ddx": "urethral-valves",
     "who": "m",
-    "text": "Valves: a boy with a weak stream or a full bladder"
+    "text": "Valves: a boy with a weak stream or a distended bladder"
    },
    {
     "id": "dry",
@@ -2760,7 +2764,7 @@ OPD_DATA.add("infantPresentations", {
   ],
   "do": [
    {"text": "Weigh against the birth weight; count wet nappies", "lead": true},
-   {"text": "Temperature, soft spot, watch a feed", "lead": true},
+   {"text": "Temperature, fontanelle, watch a feed", "lead": true},
    {"text": "Feel the bladder and kidneys; see him pass urine", "lead": true},
    {"text": "Clean-catch or catheter urine"}
   ],
@@ -3092,7 +3096,7 @@ OPD_DATA.add("infantPresentations", {
     "sources": ["guide"]
    }
   ],
-  "alsoConsider": "Also consider: a teratoma at the tailbone, a haemangioma, a broken collar bone or arm from birth, and fat necrosis (a hard lump under the skin in the first weeks).",
+  "alsoConsider": "Also consider: a teratoma at the coccyx, a haemangioma, a broken clavicle or arm from birth, and fat necrosis (a hard lump under the skin in the first weeks).",
   "moreWords": [
    "swelling on back",
    "lump on back",
@@ -3241,7 +3245,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Swollen or a lump on the collar bone",
+      "text": "Swollen or a lump on the clavicle",
       "keywords": ["swollen", "swelling", "lump on collar bone", "clavicle", "collar bone"]
      }
     ],
@@ -3489,7 +3493,7 @@ OPD_DATA.add("infantPresentations", {
     "sources": ["guide"]
    }
   ],
-  "alsoConsider": "Also consider: a clubfoot, a cerebral bleed or stroke (one side weak), vitamin K not given (bleeding into a joint), and fragile bones.",
+  "alsoConsider": "Also consider: a clubfoot, a cerebral bleed or stroke (hemiparesis), vitamin K not given (bleeding into a joint), and fragile bones.",
   "moreWords": [
    "not moving arm",
    "not moving leg",
@@ -3863,7 +3867,7 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Fast or hard breathing",
+      "text": "Tachypnoea or respiratory distress",
       "keywords": [
        "fast breathing",
        "rapid breathing",
@@ -3946,12 +3950,12 @@ OPD_DATA.add("infantPresentations", {
    {
     "title": "At this age",
     "points": [
-     "A baby cannot tell of chest pain. Fast breathing, crying on a feed or sweating are looked up under breathlessness or cough."
+     "A baby cannot tell of chest pain. Tachypnoea, crying on a feed or sweating are looked up under breathlessness or cough."
     ],
     "sources": ["guide"]
    }
   ],
-  "alsoConsider": "Also consider: a healing collar bone, a hollow or pigeon chest, the normal soft tip of the breastbone (a small lump that moves), and a haemangioma.",
+  "alsoConsider": "Also consider: a healing clavicle, a hollow or pigeon chest, the normal soft tip of the sternum (a small lump that moves), and a haemangioma.",
   "moreWords": [
    "swollen breast",
    "swollen breasts",
@@ -4100,7 +4104,7 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Cold at home, runny nose",
+      "text": "Cold at home, rhinorrhoea",
       "keywords": ["runny nose", "cold", "siblings with cold", "brother has cold", "sister has cold", "blocked nose"]
      },
      {
@@ -4332,7 +4336,7 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Racing heart, pale",
+      "text": "Palpitations, pale",
       "keywords": [
        "palpitation",
        "palpitations",
@@ -4417,7 +4421,7 @@ OPD_DATA.add("infantPresentations", {
     "sources": ["imnci2025", "guide"]
    }
   ],
-  "alsoConsider": "Also consider: a hole in the diaphragm (flat belly, heart sounds on the right), blocked back of the nose (pink when crying), milk in the lungs, acid blood from a disorder of birth, severe anaemia, and low sugar.",
+  "alsoConsider": "Also consider: a hole in the diaphragm (flat abdomen, heart sounds on the right), blocked back of the nose (pink when crying), milk in the lungs, acid blood from a disorder of birth, severe anaemia, and hypoglycaemia.",
   "moreWords": [
    "fast breathing",
    "hard breathing",
@@ -4534,7 +4538,7 @@ OPD_DATA.add("infantPresentations", {
   }
  },
  "dizziness": {
-  "title": "Fit, or a blue or floppy spell",
+  "title": "Seizure, or a cyanotic or floppy spell",
   "ages": ["infant"],
   "ddx": [
    {
@@ -4702,11 +4706,11 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "High cry, irritable, bulging soft spot",
+      "text": "High cry, irritable, bulging fontanelle",
       "keywords": ["high pitched cry", "irritable", "shrill cry", "bulging fontanelle"]
      },
      {
-      "text": "Fever or fits",
+      "text": "Fever or seizures",
       "keywords": [
        "fever",
        "febrile",
@@ -4910,7 +4914,7 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Racing heart, pale",
+      "text": "Palpitations, pale",
       "keywords": [
        "palpitation",
        "palpitations",
@@ -4980,20 +4984,24 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "danger": [
-   {"id": "fits", "ddx": "newborn-fits", "text": "Fits: jerks that go on when you hold the limb; sugar first"},
+   {
+    "id": "fits",
+    "ddx": "newborn-fits",
+    "text": "Seizures: jerks that go on when you hold the limb; sugar first"
+   },
    {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, floppy"},
-   {"id": "harm", "ddx": "injury-abuse", "text": "Harm: bruise, tense soft spot, no story"}
+   {"id": "harm", "ddx": "injury-abuse", "text": "Harm: bruise, tense fontanelle, no story"}
   ],
   "course": [
    {
     "from": 0,
-    "text": "days 1 to 3: hard birth, low sugar, bleeding; after day 3: infection, low calcium, tetanus, disorders of birth"
+    "text": "days 1 to 3: hard birth, hypoglycaemia, bleeding; after day 3: infection, low calcium, tetanus, disorders of birth"
    }
   ],
   "do": [
    {"text": "RBS now", "lead": true},
-   {"text": "Hold the limb: a jitter stops, a fit goes on; watch the eyes", "lead": true},
-   {"text": "Temperature, soft spot, breaths, SpO₂ of hand and foot, femoral pulses", "lead": true},
+   {"text": "Hold the limb: a jitter stops, a seizure goes on; watch the eyes", "lead": true},
+   {"text": "Temperature, fontanelle, breaths, SpO₂ of hand and foot, femoral pulses", "lead": true},
    {"text": "Ask for a video; watch a feed"}
   ],
   "avoid": "Diazepam in the first 4 weeks; sending home the same hour after a blue spell",
@@ -5001,13 +5009,13 @@ OPD_DATA.add("infantPresentations", {
    {
     "title": "At this age",
     "points": [
-     "Any fit, a blue or a floppy spell means admission today.",
-     "Sugar, then the fit, then infection: treat for meningitis until it is excluded."
+     "Any seizure, a blue or a floppy spell means admission today.",
+     "Sugar, then the seizure, then infection: treat for meningitis until it is excluded."
     ],
     "sources": ["imnci2025", "guide"]
    }
   ],
-  "alsoConsider": "Also consider: bleeding in the head (no vitamin K), low calcium or sodium, a mother on opioids or sedatives, disorders of body chemistry, and spinal muscular atrophy (floppy, bright eyes).",
+  "alsoConsider": "Also consider: intracranial haemorrhage (no vitamin K), low calcium or sodium, a mother on opioids or sedatives, disorders of body chemistry, and spinal muscular atrophy (floppy, bright eyes).",
   "moreWords": [
    "blue spell",
    "blue spells",
@@ -5019,7 +5027,8 @@ OPD_DATA.add("infantPresentations", {
    "stiffening",
    "twitching",
    "jerks in sleep",
-   "turned blue"
+   "turned blue",
+   "fit, or a blue or floppy spell"
   ],
   "extraExam": ["general", "fontanelle", "motor", "hydration", "heart", "chest", "cns", "skin"],
   "siteDdx": {
@@ -5378,11 +5387,11 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Pus spots",
+      "text": "Pustules",
       "keywords": ["pus", "pus filled", "pustules", "pus spots", "boils", "yellow crusts"]
      },
      {
-      "text": "Red or smelly navel, sticky eyes",
+      "text": "Red or smelly umbilicus, sticky eyes",
       "keywords": ["red navel", "navel", "umbilicus", "sticky eyes", "cord"]
      }
     ],
@@ -5502,7 +5511,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["cold sore", "mother has sores", "genital sores", "herpes"]
      },
      {
-      "text": "Sleepy, fits",
+      "text": "Sleepy, seizures",
       "keywords": ["sleepy", "fits", "jerking", "lethargic"]
      }
     ],
@@ -5549,7 +5558,7 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Spots that do not fade, bruises",
+      "text": "Non-blanching rash, bruises",
       "keywords": [
        "purple spots",
        "purple rash",
@@ -5688,7 +5697,7 @@ OPD_DATA.add("infantPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Mother or home with chickenpox",
+      "text": "Mother or home with varicella",
       "keywords": ["mother chickenpox", "mother has chickenpox", "mother had chickenpox", "chickenpox", "chickenpox contact"]
      },
      {
@@ -5738,13 +5747,9 @@ OPD_DATA.add("infantPresentations", {
    {
     "id": "pus",
     "ddx": "newborn-local-infection",
-    "text": "Pus spots: more than 10, or a red navel, is a serious infection"
+    "text": "Pustules: more than 10, or a red umbilicus, is a serious infection"
    },
-   {
-    "id": "bleed",
-    "ddx": "newborn-bleeding",
-    "text": "Bleeding: spots that do not fade, bruises, a bleeding cord"
-   },
+   {"id": "bleed", "ddx": "newborn-bleeding", "text": "Bleeding: non-blanching rash, bruises, a bleeding cord"},
    {"id": "peel", "ddx": "scalded-skin", "text": "Scalded skin: sore, red, comes off in sheets"}
   ],
   "course": [
@@ -5760,12 +5765,12 @@ OPD_DATA.add("infantPresentations", {
   "avoid": "Oils, powders, herbal pastes, and steroid creams",
   "approach": [
    {
-    "title": "Peeling at this age",
+    "title": "Desquamation at this age",
     "points": ["Dry peeling of hands and feet in a baby born late is normal", "Red, sore skin that slips off is not"],
     "sources": ["guide"]
    }
   ],
-  "alsoConsider": "Also consider: yellow skin (jaundice), milia, sucking blisters, subcutaneous fat necrosis, epidermolysis bullosa (blisters at each touch since birth), lupus of the newborn (ring rash, slow heart), zinc deficiency, and infection in the womb (rubella, CMV).",
+  "alsoConsider": "Also consider: yellow skin (jaundice), milia, sucking blisters, subcutaneous fat necrosis, epidermolysis bullosa (blisters at each touch since birth), lupus of the newborn (ring rash, bradycardia), zinc deficiency, and infection in the uterus (rubella, CMV).",
   "moreWords": [
    "nappy rash",
    "diaper rash",
@@ -6302,7 +6307,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["bulging", "lump", "swelling", "mass", "membrane"]
      },
      {
-      "text": "Little urine, swollen belly",
+      "text": "Oliguria, abdominal distension",
       "keywords": ["less urine", "not passing urine", "swollen abdomen", "abdominal distension"]
      }
     ],
@@ -6892,7 +6897,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Belly pain, vomiting",
+      "text": "Abdominal pain, vomiting",
       "keywords": [
        "abdominal pain",
        "pain abdomen",
@@ -6948,7 +6953,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["no pain", "painless", "not painful", "no mark", "no marks", "no bite mark", "no bite marks"]
      },
      {
-      "text": "Drooping eyelids, double vision, weak neck",
+      "text": "Ptosis, diplopia, weak neck",
       "keywords": [
        "ptosis",
        "drooping of both eyelid",
@@ -7243,7 +7248,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Drooping eyelids, slurred speech",
+      "text": "Ptosis, dysarthria",
       "keywords": [
        "ptosis",
        "drooping of both eyelid",
@@ -7468,7 +7473,7 @@ OPD_DATA.add("infantPresentations", {
     ],
     "clues": [
      {
-      "text": "A tight band is or was on",
+      "text": "A tourniquet is or was on",
       "keywords": [
        "tied a",
        "tied around",
@@ -7670,7 +7675,7 @@ OPD_DATA.add("infantPresentations", {
    {
     "id": "reaction",
     "ddx": "antivenom-reaction",
-    "text": "Anaphylaxis from the antivenom: hives, wheeze, vomiting, pale"
+    "text": "Anaphylaxis from the antivenom: urticaria, wheeze, vomiting, pale"
    },
    {"id": "rabies", "ddx": "unknown-biter", "text": "Rabies: a dog, cat, bat or wild animal may have bitten"}
   ],
@@ -7688,7 +7693,7 @@ OPD_DATA.add("infantPresentations", {
    {"text": "Undress the baby: marks, swelling, bleeding, tight cloth or thread", "lead": true},
    {"text": "Same 10 vials as an adult when there is a sign of venom", "lead": true},
    {"text": "Cry, suck, eyelids, grip and breathing every 30 minutes", "lead": true},
-   {"text": "RBS now and every 4 hours; keep warm; breast milk if the suck is strong, else nothing by mouth"},
+   {"text": "RBS now and every 4 hours; keep warm; breast milk if the suck is strong, else nil by mouth"},
    {"text": "Look at the mother too: a snake in the bed may have bitten both"}
   ],
   "avoid": "Antivenom with no sign of venom; a tight band; cuts, paste or herbs; feeding by mouth with a weak suck",
@@ -7697,7 +7702,7 @@ OPD_DATA.add("infantPresentations", {
     "title": "At this age",
     "points": [
      "Rare, and it can go very fast. Transfer early, while still well.",
-     "Drooping eyelids are hard to see: a weak cry, weak suck and a limp neck are the signs.",
+     "Ptosis are hard to see: a weak cry, weak suck and a limp neck are the signs.",
      "Vitamin K given at birth? Without it, a baby can bleed for that reason alone."
     ],
     "sources": ["snakebite-bt2024", "guide"]
@@ -10933,7 +10938,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Weak immunity",
+      "text": "Immunosuppression",
       "keywords": [
        "hiv",
        "plhiv",
@@ -11093,7 +11098,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["cat", "kitten"]
      },
      {
-      "text": "Diabetes, weak immunity, liver disease, no spleen",
+      "text": "Diabetes, immunosuppression, liver disease, no spleen",
       "keywords": [
        "diabetes",
        "diabetic",
@@ -12247,7 +12252,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["raw meat", "carcass", "slaughtered", "butchered", "skinned"]
      },
      {
-      "text": "Weak immunity: RIG too",
+      "text": "Immunosuppression: RIG too",
       "keywords": [
        "hiv",
        "plhiv",
@@ -13056,7 +13061,7 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["cat", "kitten", "hand", "finger", "fingers", "thumb", "knuckle", "knuckles", "wrist", "palm"]
      },
      {
-      "text": "Diabetes, weak immunity, liver disease, no spleen",
+      "text": "Diabetes, immunosuppression, liver disease, no spleen",
       "keywords": [
        "diabetes",
        "diabetic",
@@ -13929,7 +13934,7 @@ OPD_DATA.add("infantPresentations", {
     ],
     "clues": [
      {
-      "text": "Fever, rash or sore joints days later",
+      "text": "Fever, rash or arthralgia days later",
       "keywords": [
        "fever",
        "febrile",
@@ -13980,7 +13985,7 @@ OPD_DATA.add("infantPresentations", {
       ]
      },
      {
-      "text": "Eye, scalp, neck, chest or belly",
+      "text": "Eye, scalp, neck, chest or abdomen",
       "keywords": ["eye injury", "eyeball", "eye torn", "scalp", "neck", "chest", "abdomen", "skull"]
      },
      {
@@ -14105,9 +14110,9 @@ OPD_DATA.add("infantPresentations", {
    {
     "id": "rabies",
     "ddx": "rabies-cat3",
-    "text": "Rabies: any break in the skin, or a lick on the navel, eyes or mouth"
+    "text": "Rabies: any break in the skin, or a lick on the umbilicus, eyes or mouth"
    },
-   {"id": "skull", "ddx": "mauling", "text": "Skull and brain: a small hole over the soft spot or the scalp"},
+   {"id": "skull", "ddx": "mauling", "text": "Skull and brain: a small hole over the fontanelle or the scalp"},
    {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, pus"},
    {"id": "harm", "ddx": "injury-abuse", "text": "Harm: human teeth, bruises, or a story that does not fit"}
   ],
@@ -14115,7 +14120,7 @@ OPD_DATA.add("infantPresentations", {
    {"from": 0, "text": "wash and first vaccine dose now; a wound at this age goes to a hospital the same day"}
   ],
   "do": [
-   {"text": "Undress the baby; look at the scalp, soft spot, face, fingers and toes", "lead": true},
+   {"text": "Undress the baby; look at the scalp, fontanelle, face, fingers and toes", "lead": true},
    {
     "text": "Wash for 15 minutes with soap and lukewarm running water, keeping the rest of the baby warm and dry",
     "lead": true,
@@ -14140,7 +14145,7 @@ OPD_DATA.add("infantPresentations", {
     "title": "At this age",
     "points": [
      "The same vaccine and the same RIG per kilo as anybody else: age is never a reason to leave them out.",
-     "A dog that carried or shook a baby: skull, chest and belly even when the marks are small."
+     "A dog that carried or shook a baby: skull, chest and abdomen even when the marks are small."
     ],
     "sources": ["rabies-bt2024", "guide"]
    }

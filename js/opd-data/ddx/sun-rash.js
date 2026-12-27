@@ -1,17 +1,17 @@
 OPD_DATA.add("ddx", {
  "sun-rash": {
-  "name": "Sunburn and sun rash",
+  "name": "Sunburn or photodermatitis",
   "page": "photodermatoses",
   "ask": [
    "Only face, neck, V of the chest, backs of the hands; clear under the chin and clothes?",
    "New medicine: doxycycline, hydrochlorothiazide, co-trimoxazole, NSAID, griseofulvin?",
-   "Itchy bumps each spring? Plant juice, then sun?",
-   "Cheeks, sore mouth, sore joints, hair loss? Lupus.",
+   "Itchy papules each spring? Plant juice, then sun?",
+   "Cheeks, painful mouth, arthralgia, hair loss? Lupus.",
    "Snow or high places, sore eyes?"
   ],
   "exam": ["rash", "mouth-genitals", "joint"],
   "tests": [
-   {"test": "ana", "supports": "Cheeks, joints, mouth sores", "against": ""},
+   {"test": "ana", "supports": "Cheeks, joints, oral ulcers", "against": ""},
    {"test": "cbc", "supports": "The same", "against": ""},
    {"test": "urine-re", "supports": "The same", "against": ""}
   ],
@@ -104,7 +104,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Wide hat, long sleeves, collar, shade from 10 to 3; sunscreen SPF 30 or more (bought). Cool wet cloths for a burn. Change the medicine if one fits.",
   "sources": ["guide", "murtagh-ch112"],
-  "short": "Sun rash",
+  "short": "Sunburn or photodermatitis",
   "weights": {"rash-itch": 0.7},
   "signs": [
    "sunburn",

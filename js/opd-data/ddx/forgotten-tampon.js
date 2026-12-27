@@ -1,18 +1,18 @@
 OPD_DATA.add("ddx", {
  "forgotten-tampon": {
-  "name": "Forgotten tampon or other object",
+  "name": "Retained vaginal foreign body (tampon or other)",
   "page": "vaginal-discharge-approach",
   "ask": [
    "A tampon, cloth, condom or ring pessary left inside?",
    "A very bad smell, often brown or with blood?",
    "A pack or swab left after a birth or an operation?",
-   "Fever, a red rash, vomiting or a faint? Toxic shock."
+   "Fever, a red rash, vomiting or syncope? Toxic shock."
   ],
   "exam": ["general", "vulva", "speculum", "skin"],
   "tests": [
    {"test": "cbc", "supports": "Fever: toxic shock", "against": ""},
    {"test": "rft", "supports": "Toxic shock hits the kidneys", "against": ""},
-   {"test": "blood-culture", "supports": "Fever or a low BP, before the antibiotic", "against": ""},
+   {"test": "blood-culture", "supports": "Fever or hypotension, before the antibiotic", "against": ""},
    {"test": "pregnancy-test", "supports": "A condom left inside, or a late period", "against": ""}
   ],
   "treatment": [
@@ -62,7 +62,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -70,7 +70,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Take it out with forceps under a good light, into a bag of water: the smell is strong. Look again that nothing is left. Leave a tampon no longer than 8 hours.",
   "sources": ["murtagh-ch97", "guide"],
-  "short": "Forgotten tampon or object",
+  "short": "Retained vaginal foreign body",
   "weights": {"vaginal-discharge": 0.9, "heavy-irregular-periods": 0.3},
   "signs": [
    "tampon stuck",
@@ -163,7 +163,7 @@ OPD_DATA.add("ddx", {
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Something left inside, with fever, a red rash or a low BP: toxic shock. Take it out now, drip and fluids fast, oxygen, antibiotic (see Treatment), refer now",
+   "text": "Something left inside, with fever, a red rash or hypotension: toxic shock. Take it out now, rapid IV fluids, oxygen, antibiotic (see Treatment), refer now",
    "words": ["toxic shock", "toxic shock syndrome"],
    "all": [
     [

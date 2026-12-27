@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "prolapse": {
-  "name": "Prolapse",
+  "name": "Pelvic organ prolapse",
   "page": "prolapse-adult",
   "ask": [
    "Something coming down, worse on standing and at the end of the day, better lying down?",
@@ -14,7 +14,7 @@ OPD_DATA.add("ddx", {
    {"test": "urine-re", "supports": "Infection", "against": ""},
    {
     "test": "ultrasound-abdomen",
-    "supports": "Urine left behind; swollen kidneys; a mass that pushes it down",
+    "supports": "Urine left behind; hydronephrosis; a mass that pushes it down",
     "against": ""
    },
    {"test": "rft", "supports": "Kinked ureters, in a large one", "against": ""},
@@ -23,7 +23,7 @@ OPD_DATA.add("ddx", {
   "treatment": [],
   "noFirstLineVerdict": "Pelvic floor exercises for 4 months or more, lighter loads, treat the cough and constipation. A ring pessary, looked at every 6 months; an operation when it troubles her: refer. A sore on it that stays needs a biopsy. Cannot pass urine: push it back, catheter, refer.",
   "sources": ["guide", "murtagh-ch97"],
-  "short": "Prolapse",
+  "short": "Pelvic organ prolapse",
   "weights": {"vaginal-discharge": 0.3},
   "signs": [
    "uterine prolapse",

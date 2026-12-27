@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "hiv-diarrhoea": {
-  "name": "HIV-related diarrhoea",
+  "name": "HIV-associated diarrhoea",
   "page": "hiv-adult",
   "ask": [
-   "Loose stools for a month, with weight loss, fever or mouth thrush?",
+   "Loose stools for a month, with weight loss, fever or oral candidiasis?",
    "Ever tested for HIV? A partner with HIV? On treatment, and not missing doses?",
-   "TB, shingles or repeated pneumonia?"
+   "TB, herpes zoster or repeated pneumonia?"
   ],
   "exam": ["general", "hydration", "mouth-ears", "nodes", "skin", "abdomen"],
   "tests": [
@@ -21,13 +21,13 @@ OPD_DATA.add("ddx", {
   "treatment": [],
   "noFirstLineVerdict": "Test today. If positive: treat dehydration, look for TB, and start HIV treatment through the national programme.",
   "sources": ["guide", "murtagh-ch34"],
-  "short": "HIV-related diarrhoea",
+  "short": "HIV-associated diarrhoea",
   "weights": {"diarrhoea-vomiting": 0.4, "abdominal-pain": 0.2, "fever": 0.8},
   "signs": [],
   "look": [
-   {"sys": "ent", "text": "Thrush"},
+   {"sys": "ent", "text": "Candidiasis"},
    {"sys": "nodes", "text": "Swollen nodes"},
-   {"sys": "skin", "text": "Shingles scars, itchy rash"},
+   {"sys": "skin", "text": "Herpes zoster scars, itchy rash"},
    {"sys": "general", "text": "Weight loss"}
   ],
   "first": [

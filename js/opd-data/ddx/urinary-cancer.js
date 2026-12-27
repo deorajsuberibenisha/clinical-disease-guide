@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "urinary-cancer": {
-  "name": "Bladder or kidney cancer",
+  "name": "Bladder or renal cancer",
   "page": "bladder-kidney-cancer",
   "ask": [
-   "Blood in the urine without pain, even once?",
+   "Haematuria without pain, even once?",
    "Smoker, or work with dyes, rubber, paint or textiles?",
    "Burning and frequency that antibiotics do not clear?",
    "Weight loss, a lump or dull ache in the loin?",
-   "On a blood thinner? Still look for a cause."
+   "On an anticoagulant? Still look for a cause."
   ],
   "exam": ["general", "abdomen", "loin", "rectal"],
   "tests": [
@@ -25,7 +25,7 @@ OPD_DATA.add("ddx", {
   "treatment": [],
   "noFirstLineVerdict": "No medicine to start: ultrasound, then refer for cystoscopy, even if the bleeding has stopped.",
   "sources": ["guide", "murtagh-ch64"],
-  "short": "Bladder or kidney cancer",
+  "short": "Bladder or renal cancer",
   "weights": {"urine-symptoms": 0.5, "fever": -0.5, "abdominal-pain": 0.3},
   "signs": [],
   "look": [

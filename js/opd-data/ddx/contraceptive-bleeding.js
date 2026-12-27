@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "contraceptive-bleeding": {
-  "name": "Bleeding from a contraceptive",
+  "name": "Contraceptive-related bleeding",
   "page": "contraception-adult",
   "ask": [
    "Which one, since when, and when is the next dose due?",
-   "Pills missed, vomiting, or medicine for TB or fits?",
+   "Pills missed, vomiting, or medicine for TB or seizures?",
    "Pain, fever, discharge? With an IUD think of PID.",
    "Threads of the IUD felt?",
    "Does it trouble her, or does she need to hear that it is harmless?"
@@ -41,7 +41,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -57,7 +57,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day for 10 to 20 days", "calc": null},
-    "note": "Injection or implant. No need to stop the method. First a pregnancy test and the BP. Not with a past clot, a high BP, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some fit medicines weaken it.",
+    "note": "Injection or implant. No need to stop the method. First a pregnancy test and the BP. Not with previous VTE, hypertension, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some antiepileptics weaken it.",
     "link": "#/drug/coc",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Combined pill: NEMF pregnancy category X. Pregnancy test first."},
@@ -65,7 +65,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in kidney disease."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in renal disease."}
     ],
     "sources": ["cdc-spr2024", "neml2025"]
    },
@@ -75,7 +75,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 g (4 tablets) 3 times a day on the heavy days, for up to 4 days", "calc": null},
-    "note": "Copper IUD with heavy periods. Not with a past clot or fits, and not together with the pill (NEMF: care).",
+    "note": "Copper IUD with heavy periods. Not with previous VTE or seizures, and not together with the pill (NEMF: care).",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {
      "pregnancy": {
@@ -89,7 +89,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -100,7 +100,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day, until 3 months after the Hb is normal", "calc": null},
-    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Black stools are normal. Not with tea or milk. A line on food and worms too.",
+    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Melaena are normal. Not with tea or milk. A line on food and worms too.",
     "link": "#/drug/ferrous",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -109,7 +109,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Explain. The injection and the implant change the bleeding; it often gets less with time, and no period at all on the injection is harmless. Offer another method if she wants it.",
   "sources": ["cdc-spr2024", "guide", "murtagh-ch93"],
-  "short": "Bleeding from a contraceptive",
+  "short": "Contraceptive-related bleeding",
   "weights": {"heavy-irregular-periods": 1.4},
   "signs": [],
   "look": [

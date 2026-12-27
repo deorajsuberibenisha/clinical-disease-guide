@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "airway-block": {
-  "name": "Blocked airway (choking, swelling or a growth)",
+  "name": "Upper airway obstruction (foreign body, oedema or tumour)",
   "page": "arrest-adult",
   "ask": [
    "Choked on meat, doma or false teeth? Can they speak or cough?",
    "Noisy on breathing in? Worse lying down?",
-   "A swollen tongue or lips without hives, on enalapril or another -pril?",
+   "A swollen tongue or lips without urticaria, on enalapril or another -pril?",
    "Hoarse for weeks, a smoker, a neck lump or a goitre? A breathing tube or neck operation before?",
    "Fever, drooling, a muffled voice: that is epiglottitis. Do not look in."
   ],
@@ -13,7 +13,7 @@ OPD_DATA.add("ddx", {
   "tests": [
    {
     "test": "cxr",
-    "supports": "Something breathed in; the windpipe pushed over by a goitre or glands",
+    "supports": "Something breathed in; the trachea pushed over by a goitre or lymph nodes",
     "against": "Food and plastic do not show"
    }
   ],
@@ -86,7 +86,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Choking but coughing: let them cough. Cannot cough or speak: 5 blows between the shoulder blades, then 5 thrusts under the ribs (on the chest if pregnant), in turns. Unconscious: CPR. Noisy breathing in: sitting up, and to someone who can open the airway, now. An ACE inhibitor that caused it is stopped for life.",
   "sources": ["stg2024", "guide", "murtagh-ch38"],
-  "short": "Blocked airway",
+  "short": "Upper airway obstruction",
   "weights": {"breathlessness": 0.3},
   "signs": [
    "stridor",
@@ -98,14 +98,14 @@ OPD_DATA.add("ddx", {
    "swelling of the tongue"
   ],
   "look": [
-   {"sys": "general", "text": "Noise on breathing in, drawn-in neck, cannot speak"},
-   {"sys": "nodes", "text": "Goitre, neck glands, scar"},
+   {"sys": "general", "text": "Stridor, drawn-in neck, cannot speak"},
+   {"sys": "nodes", "text": "Goitre, cervical nodes, scar"},
    {"sys": "ent", "text": "Swollen tongue or lips"}
   ],
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Airway at risk. Choking and cannot cough: back blows and thrusts now. Noise on breathing in, or a swollen tongue: sitting up, oxygen, do not look in the throat, transfer now",
+   "text": "Airway at risk. Choking and cannot cough: back blows and thrusts now. Stridor, or a swollen tongue: sitting up, oxygen, do not look in the throat, transfer now",
    "words": [
     "stridor",
     "choking on",

@@ -1521,7 +1521,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Sore joints or red eyes",
+      "text": "Arthralgia or red eyes",
       "keywords": ["joint pain", "red eye", "red eyes", "swollen knee"]
      }
     ],
@@ -1744,7 +1744,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["diabetes", "diabetic", "dm", "t2dm", "high sugar", "family history of diabetes"]
      },
      {
-      "text": "Thrush, boils or slow healing",
+      "text": "Candidiasis, furuncles or slow healing",
       "keywords": ["thrush", "boils", "balanitis", "slow healing", "recurrent infection", "recurrent infections"]
      }
     ],
@@ -1778,7 +1778,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["tea", "coffee", "caffeine", "alcohol", "ara", "beer", "drinks a lot of water"]
      },
      {
-      "text": "Water tablet",
+      "text": "Diuretic",
       "keywords": ["furosemide", "frusemide", "hydrochlorothiazide", "hctz", "diuretic", "water tablet"]
      },
      {
@@ -1811,7 +1811,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Dry, or pain on sex",
+      "text": "Dry, or dyspareunia",
       "keywords": ["vaginal dryness", "dryness", "dry vagina", "pain on sex", "dyspareunia", "painful intercourse"]
      }
     ],
@@ -1914,7 +1914,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Swollen glands in the groin",
+      "text": "Lymphadenopathy in the groin",
       "keywords": ["inguinal nodes", "groin swelling", "groin nodes", "inguinal lymph nodes", "swollen glands"]
      },
      {
@@ -1982,7 +1982,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Weak legs, or numb between the legs",
+      "text": "Weak legs, or saddle anaesthesia",
       "keywords": [
        "weak legs",
        "leg weakness",
@@ -2089,7 +2089,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "After a crush, a fit, heat or a snake bite",
+      "text": "After a crush, a seizure, heat or a snake bite",
       "keywords": [
        "crush",
        "crushed",
@@ -2146,7 +2146,7 @@ OPD_DATA.add("presentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Pain on sex, or bleeding between periods",
+      "text": "Dyspareunia, or intermenstrual bleeding",
       "keywords": ["dyspareunia", "pain on sex", "pain during sex", "painful intercourse", "intermenstrual", "between periods"]
      },
      {
@@ -2154,7 +2154,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["new partner", "iud", "iucd", "copper t", "abortion", "miscarriage", "recent delivery", "sti", "std"]
      },
      {
-      "text": "Pain low in the belly",
+      "text": "Pain low in the abdomen",
       "keywords": ["lower abdominal pain", "pelvic pain", "lower abdomen"]
      },
      {
@@ -2172,7 +2172,7 @@ OPD_DATA.add("presentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Yellow eyes",
+      "text": "Jaundice",
       "keywords": ["jaundice", "jaundiced", "icterus", "icteric", "yellow eyes", "yellowish eyes", "yellow skin"]
      },
      {
@@ -2209,7 +2209,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Puffy face or swollen legs",
+      "text": "Facial puffiness or pedal oedema",
       "keywords": [
        "facial swelling",
        "facial puffiness",
@@ -2249,7 +2249,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["sore throat", "throat infection", "impetigo", "skin infection", "skin sores", "boils"]
      },
      {
-      "text": "High BP, or less urine",
+      "text": "Hypertension, or less urine",
       "keywords": ["high bp", "hypertension", "bp high", "oliguria", "less urine", "reduced urine"]
      }
     ],
@@ -2298,7 +2298,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Lump in the loin or belly",
+      "text": "Lump in the loin or abdomen",
       "keywords": ["loin mass", "flank mass", "loin lump", "abdominal mass", "renal mass"]
      }
     ],
@@ -2372,11 +2372,11 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Diabetes, high BP or known kidney disease",
+      "text": "Diabetes, hypertension or known renal disease",
       "keywords": ["diabetes", "diabetic", "hypertension", "htn", "ckd", "kidney disease", "dialysis", "high creatinine"]
      },
      {
-      "text": "Painkillers or herbal medicine",
+      "text": "Analgesics or herbal medicine",
       "keywords": ["nsaid", "nsaids", "diclofenac", "ibuprofen", "painkillers", "herbal", "traditional medicine"]
      }
     ],
@@ -2465,7 +2465,7 @@ OPD_DATA.add("presentations", {
       "pregnant": true
      },
      {
-      "text": "Pain low in the belly",
+      "text": "Pain low in the abdomen",
       "keywords": ["lower abdominal pain", "lower abdomen", "pelvic pain", "one sided pain"]
      },
      {
@@ -2473,7 +2473,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["bleeding", "spotting", "pv bleed", "pv bleeding", "vaginal bleeding"]
      },
      {
-      "text": "Fainting, or pain at the shoulder tip",
+      "text": "Syncope, or pain at the shoulder tip",
       "keywords": ["fainted", "fainting", "faint", "collapse", "collapsed", "syncope", "passed out", "shoulder tip"]
      }
     ]
@@ -2487,7 +2487,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["rif", "right iliac fossa", "right lower", "mcburney"]
      },
      {
-      "text": "Began at the navel, then moved to the right lower side",
+      "text": "Began at the umbilicus, then moved to the right lower side",
       "keywords": [
        "moved to the right",
        "moved to right",
@@ -2529,7 +2529,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["vomiting", "vomited", "vomits", "vomit"]
      },
      {
-      "text": "Deep, fast breathing",
+      "text": "Deep (Kussmaul) breathing",
       "keywords": ["deep breathing", "fast breathing", "kussmaul", "acidotic breathing", "fruity breath"]
      },
      {
@@ -2604,9 +2604,9 @@ OPD_DATA.add("presentations", {
   "sites": [
    {
     "id": "burn",
-    "label": "Burning",
+    "label": "Dysuria",
     "buttons": [
-     {"label": "Burning", "text": "burning"}
+     {"label": "Dysuria", "text": "dysuria"}
     ],
     "words": [
      "burning",
@@ -2739,9 +2739,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "freq",
-    "label": "Often or urgent",
+    "label": "Frequency or urgency",
     "buttons": [
-     {"label": "Often or urgent", "text": "frequent urine"}
+     {"label": "Frequency or urgency", "text": "frequency"}
     ],
     "words": [
      "frequent urine",
@@ -2982,7 +2982,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "lots",
-    "label": "Passing a lot",
+    "label": "Polyuria",
     "words": [
      "polyuria",
      "polyurea",
@@ -3037,9 +3037,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "blood",
-    "label": "Blood",
+    "label": "Haematuria",
     "buttons": [
-     {"label": "Blood", "text": "blood in urine"}
+     {"label": "Haematuria", "text": "blood in urine"}
     ],
     "words": [
      "red urine",
@@ -3342,7 +3342,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "little",
-    "label": "Little or none",
+    "label": "Oliguria or anuria",
     "words": [
      "cannot pass urine",
      "cannot pass any urine",
@@ -3544,7 +3544,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "sore",
-    "label": "Genital sores",
+    "label": "Genital ulcers",
     "words": [
      "genital ulcer",
      "genital ulcers",
@@ -3925,7 +3925,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "burn-freq",
-    "label": "Burning and often",
+    "label": "Dysuria and frequency",
     "all": ["burn", "freq"],
     "ddx": [
      {"id": "uti", "weight": 3.4},
@@ -3955,7 +3955,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "burn-blood",
-    "label": "Burning, with blood",
+    "label": "Dysuria with haematuria",
     "all": ["burn", "blood"],
     "ddx": [
      {"id": "uti", "weight": 3.3},
@@ -3974,7 +3974,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "burn-discharge",
-    "label": "Burning, with discharge",
+    "label": "Dysuria with discharge",
     "all": ["burn", "discharge"],
     "ddx": [
      {"id": "urethritis", "weight": 3.4},
@@ -4023,11 +4023,11 @@ OPD_DATA.add("presentations", {
   "extraExam": ["general", "abdomen", "loin", "penis", "testes", "rectal", "bimanual"],
   "approach": [
    {
-    "title": "First: bladder, kidney, or neither?",
+    "title": "First: cystitis, pyelonephritis, or neither?",
     "points": [
-     "Burning, frequency and urgency without fever or loin pain, in a woman with no discharge, is a bladder infection. She can be treated without a culture.",
+     "Burning, frequency and urgency without fever or loin pain, in a woman with no discharge, is cystitis. She can be treated without a culture.",
      "Fever, chills, loin pain or vomiting: the kidney. In a man, also the prostate.",
-     "Discharge, itching or burning on the outside: look before treating as a bladder infection.",
+     "Discharge, itching or burning on the outside: look before treating as cystitis.",
      "A man, a pregnant woman, a child, a diabetic, a catheter or a third infection in a year: send a culture and look for a cause."
     ],
     "sources": ["stg2024", "guide", "murtagh-ch16"]
@@ -4035,8 +4035,8 @@ OPD_DATA.add("presentations", {
    {
     "title": "Probability diagnosis",
     "points": [
-     "Burning: bladder infection, vaginitis, urethritis",
-     "Often: bladder infection, tea or alcohol, enlarged prostate, overactive bladder, diabetes, worry",
+     "Burning: cystitis, vaginitis, urethritis",
+     "Often: cystitis, tea or alcohol, enlarged prostate, overactive bladder, diabetes, worry",
      "Blood: infection and stones; after 40, cancer has to be excluded",
      "Poor stream: enlarged prostate; in a younger man, a stricture",
      "In Bhutan, also gonorrhoea and chlamydia, stones in the hot south, and TB"
@@ -4047,9 +4047,9 @@ OPD_DATA.add("presentations", {
     "title": "Serious, not to be missed",
     "points": [
      "Cancer of the bladder, kidney or prostate",
-     "Kidney infection with a blocked ureter, sepsis, acute prostatitis",
+     "Pyelonephritis with a blocked ureter, sepsis, acute prostatitis",
      "Gonorrhoea, chlamydia, syphilis, HIV, genital herpes; PID",
-     "Nephritis, and kidney failure",
+     "Nephritis, and renal failure",
      "Torsion of the testis; ectopic pregnancy",
      "Pressure on the spinal cord, when urine will not pass",
      "TB of the urinary tract; viper bite; leptospirosis and malaria with dark urine"
@@ -4062,8 +4062,8 @@ OPD_DATA.add("presentations", {
      "Dryness after the menopause, treated as infection again and again",
      "Chlamydia with a clean urine test",
      "Foreskin problems, and the diabetes behind them",
-     "Blood blamed on an infection or a blood thinner, and never looked at again",
-     "A full bladder that leaks, taken for incontinence: feel the bladder",
+     "Blood blamed on an infection or an anticoagulant, and never looked at again",
+     "A distended bladder that leaks, taken for incontinence: feel the bladder",
      "Beetroot, rifampicin or the period taken for blood",
      "Bacteria without symptoms in older people or with a catheter, treated for nothing",
      "A lost tampon, soaps and bubble baths; cycling and long rides"
@@ -4074,7 +4074,7 @@ OPD_DATA.add("presentations", {
     "title": "Masquerades to check",
     "points": [
      "Diabetes",
-     "Medicines: water tablets, amitriptyline, cold tablets, opioids, NSAIDs",
+     "Medicines: diuretics, amitriptyline, cold tablets, opioids, NSAIDs",
      "Depression and anxiety",
      "Back trouble with pressure on the nerves"
     ],
@@ -4088,7 +4088,7 @@ OPD_DATA.add("presentations", {
      "Blood: at the start, at the end, or all through? Clots? Any pain?",
      "Discharge, itching, sores; a new partner, condoms, the partner's symptoms. Ask alone, and say why.",
      "The stream: slow to start, thin, stops, dribbles? A catheter or injury before?",
-     "Fever, loin pain, vomiting, weight, thirst; the last period",
+     "Fever, loin pain, vomiting, weight, thirst; the LMP",
      "Work with dyes, rubber, paint; smoking and doma; hot work with little water; TB in the family"
     ],
     "sources": ["murtagh-ch16", "murtagh-ch64", "guide"]
@@ -4098,7 +4098,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "Temperature, pulse and BP; the loins; the bladder above the pubis.",
      "Men: the foreskin, the opening and the testes. From 45, or with fever or a poor stream, the prostate, gently.",
-     "Women: look at the vulva, and do a pelvic examination with discharge, pain on sex or bleeding.",
+     "Women: look at the vulva, and do a pelvic examination with discharge, dyspareunia or bleeding.",
      "Cannot pass urine: leg power, reflexes, and feeling between the legs.",
      "Dark urine: the eyes for jaundice, the face and legs for swelling, the BP."
     ],
@@ -4108,9 +4108,9 @@ OPD_DATA.add("presentations", {
     "title": "Tests that change what you do",
     "points": [
      "Urine RE on a midstream sample. Clean urine: look for another cause.",
-     "Culture: men, pregnancy, kidney infection, diabetes, a catheter, the third in a year, or no better after 2 days.",
-     "Pregnancy test in every woman who could be pregnant. RBS with thirst, thrush, or infections that come back.",
-     "HIV and syphilis tests with any STI. RFT and ultrasound for retention, blood, a kidney infection that does not settle, or infections that come back.",
+     "Culture: men, pregnancy, pyelonephritis, diabetes, a catheter, the third in a year, or no better after 2 days.",
+     "Pregnancy test in every woman who could be pregnant. RBS with thirst, candidiasis, or infections that come back.",
+     "HIV and syphilis tests with any STI. RFT and ultrasound for retention, blood, pyelonephritis that does not settle, or infections that come back.",
      "Pus cells with no growth: chlamydia, then three early-morning samples for TB."
     ],
     "sources": ["stg2024", "guide", "murtagh-ch16"]
@@ -4118,11 +4118,11 @@ OPD_DATA.add("presentations", {
    {
     "title": "When to refer, and practice tips",
     "points": [
-     "Refer now: cannot pass urine and no catheter passes, fever with a blocked kidney, possible torsion, weak legs, little urine with swelling or a high potassium.",
+     "Refer now: cannot pass urine and no catheter passes, fever with an obstructed kidney, possible torsion, weak legs, oliguria with swelling or a high potassium.",
      "Refer soon: blood you can see from 45, or red cells that stay after treatment; a hard prostate; over 250 mL left in the bladder; a stricture; TB.",
      "Pregnant: culture first, 7 days of treatment, culture again a week later. Fever or loin pain means admission.",
      "Drink 2 L or more a day, empty the bladder often and after sex, wipe from front to back.",
-     "No culture after a bladder infection that has settled, except in pregnancy.",
+     "No culture after cystitis that has settled, except in pregnancy.",
      "Treat the partners of anyone with an STI. No sex until 7 days after both are treated."
     ],
     "sources": ["stg2024", "guide", "murtagh-ch16", "murtagh-ch108"]
@@ -4132,7 +4132,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "Amoxicillin works on few of the E. coli in Thimphu (about 70% resist it); nitrofurantoin still works on most.",
      "TB treatment turns the urine orange-red: warn them, and do not stop it.",
-     "In the south: malaria and leptospirosis with dark or little urine; viper bite with blood in the urine; heat, little water and stones.",
+     "In the south: malaria and leptospirosis with dark urine or oliguria; viper bite with haematuria; heat, little water and stones.",
      "Work: dyes, paint, rubber and textiles for the bladder; silica dust for TB; loads carried in the heat.",
      "Border towns and long-distance drivers: gonorrhoea and chlamydia. HIV and syphilis tests are free.",
      "Schistosomiasis is not found here: think of it only in someone who has lived in Africa or the Middle East."
@@ -4140,7 +4140,7 @@ OPD_DATA.add("presentations", {
     "sources": ["guide", "stg2024"]
    }
   ],
-  "alsoConsider": "Also consider: an injury to the kidney or urethra, diabetes insipidus, reactive arthritis, a stone in the bladder, a fistula after a difficult birth, prolapse, endometriosis, a lost tampon, soap or spermicide, cyclophosphamide, radiotherapy, sickle cell disease, polycystic kidneys, kidney damage from long use of painkillers, schistosomiasis after living abroad, anxiety, and sexual violence: ask gently.",
+  "alsoConsider": "Also consider: an injury to the kidney or urethra, diabetes insipidus, reactive arthritis, a stone in the bladder, a fistula after a difficult birth, prolapse, endometriosis, a lost tampon, soap or spermicide, cyclophosphamide, radiotherapy, sickle cell disease, polycystic kidneys, kidney damage from long use of analgesics, schistosomiasis after living abroad, anxiety, and sexual violence: ask gently.",
   "sources": [
    "stg2024",
    "neml2025",
@@ -4164,13 +4164,13 @@ OPD_DATA.add("presentations", {
    {
     "id": "urosepsis",
     "ddx": "pyelonephritis",
-    "text": "Infected blocked kidney or sepsis: fever, shaking, loin pain, low BP, a known stone"
+    "text": "Infected obstructed kidney or sepsis: fever, shaking, loin pain, hypotension, a known stone"
    },
    {
     "id": "retention",
     "ddx": "urine-retention",
     "sites": ["flow", "little", "freq"],
-    "text": "Spinal cord or cauda equina: cannot pass urine, weak legs, numb between the legs"
+    "text": "Spinal cord or cauda equina: cannot pass urine, weak legs, saddle anaesthesia"
    },
    {
     "id": "cancer",
@@ -4192,14 +4192,18 @@ OPD_DATA.add("presentations", {
     "lit": ["pregnant", "pregnancy", "postpartum", "post partum", "postnatal", "delivered", "gestation"],
     "text": "Ectopic pregnancy: late period, lower pain, bleeding"
    },
-   {"id": "pid", "ddx": "pid", "female": true, "text": "PID: lower pain, discharge, fever, pain on sex"},
+   {"id": "pid", "ddx": "pid", "female": true, "text": "PID: lower pain, discharge, fever, dyspareunia"},
    {
     "id": "prostatitis",
     "ddx": "prostatitis",
     "who": "m",
     "text": "Prostatitis: fever, pain between the legs, tender prostate"
    },
-   {"id": "nephritis", "ddx": "glomerulonephritis", "text": "Nephritis: cola urine, puffy face, high BP"},
+   {
+    "id": "nephritis",
+    "ddx": "glomerulonephritis",
+    "text": "Nephritis: cola urine, facial puffiness, hypertension"
+   },
    {
     "id": "tb",
     "ddx": "urinary-tb",
@@ -4216,20 +4220,20 @@ OPD_DATA.add("presentations", {
    {
     "id": "kidney-failure",
     "ddx": "kidney-failure",
-    "text": "Kidney failure: little urine, swelling, itching, breathless"
+    "text": "Renal failure: oliguria, swelling, itching, breathless"
    },
    {
     "id": "muscle",
     "ddx": "coloured-urine",
     "sites": ["dark", "blood", "little"],
-    "text": "Muscle breakdown: dark urine after a crush, a fit, heat or a snake bite"
+    "text": "Rhabdomyolysis: dark urine after a crush, a seizure, heat or a snake bite"
    },
-   {"id": "dka", "ddx": "dka", "text": "DKA: thirst, passing a lot, vomiting, deep breathing"},
+   {"id": "dka", "ddx": "dka", "text": "DKA: thirst, polyuria, vomiting, deep (Kussmaul) breathing"},
    {
     "id": "severe-lepto",
     "ddx": "leptospirosis",
     "sites": ["dark", "blood", "little"],
-    "text": "Leptospirosis or malaria: fever with dark or little urine"
+    "text": "Leptospirosis or malaria: fever with dark urine or oliguria"
    }
   ],
   "course": [
@@ -4238,7 +4242,7 @@ OPD_DATA.add("presentations", {
     "to": 13,
     "sites": ["burn", "burn-freq", "burn-blood", "burn-discharge"],
     "who": "f",
-    "text": "usually a bladder infection; discharge or itching means vaginitis or an STI"
+    "text": "usually cystitis; discharge or itching means vaginitis or an STI"
    },
    {
     "from": 0,
@@ -4251,7 +4255,7 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 13,
     "sites": ["burn", "burn-freq", "burn-blood", "burn-discharge"],
-    "text": "women: a bladder infection, or vaginitis with discharge or itching; men: an STI under 45, the bladder or prostate from 45"
+    "text": "women: cystitis, or vaginitis with discharge or itching; men: an STI under 45, the bladder or prostate from 45"
    },
    {
     "from": 14,
@@ -4268,7 +4272,7 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 13,
     "sites": ["freq", "lots"],
-    "text": "infection, diabetes, tea or alcohol, a water tablet"
+    "text": "infection, diabetes, tea or alcohol, a diuretic"
    },
    {
     "from": 14,
@@ -4322,7 +4326,7 @@ OPD_DATA.add("presentations", {
    {
     "from": 0,
     "sites": ["discharge", "itch"],
-    "text": "an STI until shown otherwise in men; in women look, as thrush and BV are common"
+    "text": "an STI until shown otherwise in men; in women look, as candidiasis and BV are common"
    },
    {
     "from": 0,
@@ -4348,17 +4352,17 @@ OPD_DATA.add("presentations", {
     "untested": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"]
    },
    {
-    "text": "Women: discharge, itching or burning on the outside? Look before treating as a bladder infection",
+    "text": "Women: discharge, itching or burning on the outside? Look before treating as cystitis",
     "who": "f",
     "sites": ["burn", "burn-freq", "burn-blood", "burn-discharge"],
     "notBeside": ["vaginal-discharge"]
    },
    {
-    "text": "Men with a bladder infection: send a urine culture, and treat for 7 days",
+    "text": "Men with cystitis: send a urine culture, and treat for 7 days",
     "who": "m",
     "sites": ["burn", "burn-freq", "burn-blood"],
     "test": "urine-culture",
-    "away": "Men with a bladder infection: treat for 7 days; refer for a culture if no better in 2 days"
+    "away": "Men with cystitis: treat for 7 days; refer for a culture if no better in 2 days"
    },
    {
     "text": "HIV and syphilis tests; treat the partner; no sex until 7 days after both are treated",
@@ -4372,7 +4376,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Thrush and BV: the partner is not usually treated. Anything else: HIV and syphilis tests, and treat the partner",
+    "text": "Candidiasis and BV: the partner is not usually treated. Anything else: HIV and syphilis tests, and treat the partner",
     "who": "f",
     "sites": ["discharge", "burn-discharge", "itch"],
     "named": true
@@ -4413,7 +4417,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Weak legs or numb between the legs: spinal cord or cauda equina, refer now",
+    "text": "Weak legs or saddle anaesthesia: spinal cord or cauda equina, refer now",
     "words": [
      "weak legs",
      "leg weakness",

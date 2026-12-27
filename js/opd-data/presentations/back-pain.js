@@ -568,7 +568,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Blood in the urine",
+      "text": "Haematuria",
       "keywords": ["blood in urine", "blood in the urine", "haematuria", "hematuria", "red urine"]
      },
      {
@@ -839,7 +839,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["fever", "febrile", "rigors", "chills", "shivering", "high temperature"]
      },
      {
-      "text": "Diabetes, HIV, steroids, dialysis or a drip",
+      "text": "Diabetes, HIV, steroids, dialysis or an IV cannula",
       "keywords": [
        "diabetes",
        "diabetic",
@@ -859,7 +859,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "A boil, wound or operation in the last months",
+      "text": "A furuncle, wound or operation in the last months",
       "keywords": [
        "boil",
        "boils",
@@ -893,7 +893,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Drenching sweats or sore joints",
+      "text": "Drenching sweats or arthralgia",
       "keywords": ["sweats", "sweating at night", "night sweats", "joint pain", "joint pains"]
      },
      {
@@ -937,7 +937,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Numb between the legs",
+      "text": "Saddle anaesthesia",
       "keywords": [
        "numb between the legs",
        "numbness between the legs",
@@ -1056,11 +1056,11 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Cramps low in the belly",
+      "text": "Cramps low in the abdomen",
       "keywords": ["cramps", "cramp", "cramping", "lower abdominal pain"]
      },
      {
-      "text": "Pain on sex or on passing stool",
+      "text": "Dyspareunia or pain on passing stool",
       "keywords": ["dyspareunia", "pain on sex", "pain on passing stool", "dyschezia"]
      }
     ],
@@ -1110,7 +1110,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Injections or painkillers for months",
+      "text": "Injections or analgesics for months",
       "keywords": ["repeated injections", "many injections", "painkillers daily", "daily painkillers", "tramadol"]
      }
     ],
@@ -1136,7 +1136,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["exertion", "exertional", "on walking uphill", "on effort", "climbing"]
      },
      {
-      "text": "Diabetes, high BP or smoking",
+      "text": "Diabetes, hypertension or smoking",
       "keywords": ["diabetes", "diabetic", "hypertension", "hypertensive", "htn", "smoker", "smoking", "ihd"]
      }
     ],
@@ -1149,7 +1149,7 @@ OPD_DATA.add("presentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Linked to meals, or burning in the upper belly",
+      "text": "Linked to meals, or burning in the upper abdomen",
       "keywords": [
        "after meals",
        "after food",
@@ -1163,7 +1163,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Painkillers or steroids",
+      "text": "Analgesics or steroids",
       "keywords": [
        "nsaid",
        "nsaids",
@@ -1178,7 +1178,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Black stool or vomiting blood",
+      "text": "Melaena or haematemesis",
       "keywords": [
        "black stool",
        "black stools",
@@ -1220,7 +1220,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["fever", "febrile", "rigors", "chills", "shivering", "high temperature"]
      },
      {
-      "text": "Yellow eyes or dark urine",
+      "text": "Jaundice or dark urine",
       "keywords": [
        "jaundice",
        "jaundiced",
@@ -1379,7 +1379,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["sudden", "suddenly", "severe"]
      },
      {
-      "text": "Smoker or high BP",
+      "text": "Smoker or hypertension",
       "keywords": ["smoker", "smoking", "hypertension", "htn"]
      }
     ],
@@ -1405,7 +1405,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["tearing", "ripping", "tearing pain"]
      },
      {
-      "text": "High BP",
+      "text": "Hypertension",
       "keywords": ["high bp", "hypertension", "hypertensive", "htn", "bp high", "marfan"]
      },
      {
@@ -1444,7 +1444,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Pain in the upper belly, through to the back",
+      "text": "Pain in the upper abdomen, through to the back",
       "keywords": ["epigastric pain", "epigastrium", "upper abdominal pain", "leaning forward"]
      },
      {
@@ -1498,7 +1498,7 @@ OPD_DATA.add("presentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Pain on sex, or bleeding between periods",
+      "text": "Dyspareunia, or intermenstrual bleeding",
       "keywords": ["dyspareunia", "pain on sex", "pain during sex", "painful intercourse", "intermenstrual", "between periods"]
      },
      {
@@ -1506,7 +1506,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["new partner", "iud", "iucd", "copper t", "abortion", "miscarriage", "recent delivery", "sti", "std"]
      },
      {
-      "text": "Pain low in the belly",
+      "text": "Pain low in the abdomen",
       "keywords": ["lower abdominal pain", "pelvic pain", "lower abdomen"]
      },
      {
@@ -1545,7 +1545,7 @@ OPD_DATA.add("presentations", {
       "pregnant": true
      },
      {
-      "text": "Pain low in the belly",
+      "text": "Pain low in the abdomen",
       "keywords": ["lower abdominal pain", "lower abdomen", "pelvic pain", "one sided pain"]
      },
      {
@@ -1553,7 +1553,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["bleeding", "spotting", "pv bleed", "pv bleeding", "vaginal bleeding"]
      },
      {
-      "text": "Fainting, or pain at the shoulder tip",
+      "text": "Syncope, or pain at the shoulder tip",
       "keywords": ["fainted", "fainting", "faint", "collapse", "collapsed", "syncope", "passed out", "shoulder tip"]
      }
     ]
@@ -1728,9 +1728,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "leg",
-    "label": "Into the leg",
+    "label": "Radiating to the leg",
     "buttons": [
-     {"label": "Into the leg", "text": "radiating to leg"}
+     {"label": "Radiating to the leg", "text": "radiating to leg"}
     ],
     "words": [
      "to leg",
@@ -1931,9 +1931,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "tail",
-    "label": "Tailbone or buttock",
+    "label": "Coccyx or buttock",
     "buttons": [
-     {"label": "Tailbone", "text": "tailbone"}
+     {"label": "Coccyx", "text": "coccyx"}
     ],
     "words": [
      "tailbone",
@@ -2033,7 +2033,7 @@ OPD_DATA.add("presentations", {
    {
     "title": "First: is it the back at all, and is the cord safe?",
     "points": [
-     "Ask everyone: can you pass urine, are you numb between the legs, are both legs weak? Any yes is an emergency.",
+     "Ask everyone: can you pass urine, are you saddle anaesthesia, are both legs weak? Any yes is an emergency.",
      "Fever, weight loss, cancer, a steroid, an injury, night pain, under 20 or over 50 for the first time: look for a cause today.",
      "Pain that does not change with moving comes from somewhere else: kidney, aorta, uterus, stomach, heart, or the bone itself.",
      "None of these, and worse on moving: mechanical pain. No test is needed."
@@ -2044,8 +2044,8 @@ OPD_DATA.add("presentations", {
     "title": "Probability diagnosis",
     "points": [
      "Strain of the muscles and small joints of the spine: by far the most common",
-     "Slipped disc with sciatica; wear with age (spondylosis)",
-     "Kidney infection or stone; period pain; pregnancy",
+     "Disc prolapse with sciatica; wear with age (spondylosis)",
+     "Pyelonephritis or stone; dysmenorrhoea; pregnancy",
      "In Bhutan, also loads carried on the back, farm work, falls, and TB of the spine"
     ],
     "sources": ["murtagh-ch27", "stg2024", "guide"]
@@ -2053,13 +2053,13 @@ OPD_DATA.add("presentations", {
    {
     "title": "Serious, not to be missed",
     "points": [
-     "Cauda equina and pressure on the cord",
+     "Cauda equina and cord compression",
      "TB of the spine, discitis, epidural abscess, brucellosis",
      "Spread from breast, prostate, lung, thyroid or kidney; myeloma; pancreas",
      "Fracture: injury, osteoporosis, steroid",
-     "Aortic aneurysm or dissection; bleeding behind the belly on a blood thinner",
+     "Aortic aneurysm or dissection; bleeding behind the abdomen on an anticoagulant",
      "Ectopic pregnancy, labour, abruption, PID",
-     "Upper back: heart attack, pulmonary embolism, pneumothorax, a deep ulcer"
+     "Upper back: MI, pulmonary embolism, pneumothorax, a deep ulcer"
     ],
     "sources": ["murtagh-ch27", "guide"]
    },
@@ -2067,7 +2067,7 @@ OPD_DATA.add("presentations", {
     "title": "Pitfalls (often missed)",
     "points": [
      "Ankylosing spondylitis in a young adult, treated as a strain for years",
-     "Shingles before the blisters",
+     "Herpes zoster before the blisters",
      "Leg pain on walking: the spine (eased by sitting) or the arteries (eased by standing)",
      "Sacroiliac pain, a slipped vertebra, a worn hip",
      "Prostatitis, endometriosis",
@@ -2080,8 +2080,8 @@ OPD_DATA.add("presentations", {
     "title": "Masquerades to check",
     "points": [
      "Depression and stress",
-     "Urine infection",
-     "Medicines: steroids (fracture, infection), blood thinners (bleeding), statins (sore muscles)",
+     "UTI",
+     "Medicines: steroids (fracture, infection), anticoagulants (bleeding), statins (myalgia)",
      "Diabetes and thyroid disease, with nerve or muscle pain"
     ],
     "sources": ["murtagh-ch27"]
@@ -2093,8 +2093,8 @@ OPD_DATA.add("presentations", {
      "What brings it on, and what eases it: moving, sitting, standing, lying?",
      "Does it wake you? Are you stiff in the morning, and for how long?",
      "Bending or sitting worse: the disc. Standing or walking worse, sitting better: a narrow canal or a slip. Resting worse, moving better: inflammation. Never better: infection or cancer.",
-     "Fever, sweats, weight, cancer, TB at home, HIV, steroids, blood thinners, a recent boil or drip",
-     "Women: the last period, pregnancy, discharge. Everyone: urine and stools.",
+     "Fever, sweats, weight, cancer, TB at home, HIV, steroids, anticoagulants, a recent furuncle or IV cannula",
+     "Women: the LMP, pregnancy, discharge. Everyone: urine and stools.",
      "Work: loads, digging, driving, drilling, dust. What does the pain stop you doing? How are sleep and mood?"
     ],
     "sources": ["murtagh-ch27", "guide"]
@@ -2108,7 +2108,7 @@ OPD_DATA.add("presentations", {
      "Leg raise on both sides: pain below the knee under 60 degrees is a root. Pain down the bad leg on raising the good one is a large disc.",
      "L4: knee jerk, inner shin. L5: big toe up, top of the foot. S1: ankle jerk, outer foot. More than one root, or both legs: think of cancer or a big disc.",
      "Feel between the legs and test the anus when urine or stool has changed.",
-     "Temperature, the belly for a pulsating mass, the loins, the foot pulses; both arms' BP for sudden upper back pain."
+     "Temperature, the abdomen for a pulsating mass, the loins, the foot pulses; both arms' BP for sudden upper back pain."
     ],
     "sources": ["murtagh-ch27", "guide"]
    },
@@ -2117,7 +2117,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "Under 6 weeks and nothing worrying: none, except a urine test.",
      "A warning sign, or over 6 weeks: CBC with ESR, X-ray of the spine, urine; calcium and ALP from 50; PSA in older men; chest X-ray and HIV test when TB is possible.",
-     "MRI at JDWNRH: at once for weak legs, retention or numbness between the legs; soon for possible TB, infection or cancer, even with a normal X-ray.",
+     "MRI at JDWNRH: at once for weak legs, retention or saddle anaesthesia; soon for possible TB, infection or cancer, even with a normal X-ray.",
      "Pregnancy test before an X-ray or an NSAID in every woman who could be pregnant.",
      "Upper back from 40, or with sweating or breathlessness: ECG."
     ],
@@ -2126,7 +2126,7 @@ OPD_DATA.add("presentations", {
    {
     "title": "When to refer, and practice tips",
     "points": [
-     "Now: retention, numb between the legs, weak legs, foot drop; fever with a tender spine; a broken vertebra; a possible aorta or ectopic.",
+     "Now: retention, saddle anaesthesia, weak legs, foot drop; fever with a tender spine; a broken vertebra; a possible aorta or ectopic.",
      "Soon: possible TB, cancer or ankylosing spondylitis; sciatica still bad after 6 weeks; walking less and less.",
      "Half are better in 2 weeks and 9 in 10 by 6 weeks. Say so: it helps.",
      "Rest in bed makes it last longer. Walk, change position often, sleep on the side with a pillow between the knees.",
@@ -2149,7 +2149,7 @@ OPD_DATA.add("presentations", {
     "sources": ["guide", "zoonoses2025", "stg2024"]
    }
   ],
-  "alsoConsider": "Also consider: a worn or infected hip, blocked leg arteries, an abscess behind the belly (psoas), a pilonidal or perianal abscess, bleeding on a blood thinner, a pulmonary embolism or pneumothorax (upper back), cancer of the pancreas, a fibroid or prolapse, endometriosis, a kidney torn by an injury, scoliosis and Scheuermann disease in teenagers, diabetic nerve pain, Paget disease, transverse myelitis, pain after a spinal injection, withdrawal from opioids, and violence at home: ask gently.",
+  "alsoConsider": "Also consider: a worn or infected hip, blocked leg arteries, an abscess behind the abdomen (psoas), a pilonidal or perianal abscess, bleeding on an anticoagulant, a pulmonary embolism or pneumothorax (upper back), cancer of the pancreas, a fibroid or prolapse, endometriosis, a kidney torn by an injury, scoliosis and Scheuermann disease in teenagers, diabetic nerve pain, Paget disease, transverse myelitis, pain after a spinal injection, withdrawal from opioids, and violence at home: ask gently.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch27"],
   "updated": "2026-12-23",
   "review": "2027-12-23",
@@ -2158,7 +2158,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "cauda",
     "ddx": "cauda-equina",
-    "text": "Cauda equina or cord: cannot pass urine, numb between the legs, both legs weak"
+    "text": "Cauda equina or cord: cannot pass urine, saddle anaesthesia, both legs weak"
    },
    {
     "id": "spine-injury",
@@ -2174,27 +2174,27 @@ OPD_DATA.add("presentations", {
    {
     "id": "spine-infection",
     "ddx": "spinal-infection",
-    "text": "Spinal infection: fever, constant pain, diabetes, a recent boil or drip, raw milk"
+    "text": "Spinal infection: fever, constant pain, diabetes, a recent furuncle or IV cannula, raw milk"
    },
    {
     "id": "pregnant",
     "ddx": "pelvic-girdle-pain",
     "female": true,
     "words": ["pregnant", "pregnancy", "postpartum", "post partum", "postnatal", "delivered", "gestation"],
-    "text": "Pregnant: labour, abruption, kidney infection"
+    "text": "Pregnant: labour, abruption, pyelonephritis"
    },
    {
     "id": "ectopic",
     "ddx": "ectopic-pregnancy",
     "female": true,
-    "text": "Ectopic pregnancy: late period, lower pain, bleeding, fainting"
+    "text": "Ectopic pregnancy: late period, lower pain, bleeding, syncope"
    },
    {
     "id": "heart-attack",
     "ddx": "heart-attack",
     "minAgeY": 40,
     "sites": ["upper"],
-    "text": "Heart attack: upper back, sweating, breathless, from 40"
+    "text": "MI: upper back, sweating, breathless, from 40"
    },
    {
     "id": "spine-cancer",
@@ -2206,14 +2206,14 @@ OPD_DATA.add("presentations", {
     "id": "aorta",
     "ddx": "aortic-aneurysm",
     "minAgeY": 50,
-    "text": "Aorta: over 50, sudden pain, faint, a pulsating mass"
+    "text": "Aorta: over 50, sudden pain, syncope, a pulsating mass"
    },
    {
     "id": "dissection",
     "ddx": "aortic-dissection",
     "minAgeY": 50,
     "sites": ["upper"],
-    "text": "Torn aorta: sudden, tearing, BP different in the arms"
+    "text": "Aortic dissection: sudden, tearing, BP different in the arms"
    },
    {
     "id": "fracture",
@@ -2224,7 +2224,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "kidney",
     "ddx": "pyelonephritis",
-    "text": "Infected blocked kidney: fever, shaking, loin pain, a known stone"
+    "text": "Infected obstructed kidney: fever, shaking, loin pain, a known stone"
    }
   ],
   "course": [
@@ -2282,7 +2282,7 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 41,
     "sites": ["upper"],
-    "text": "usually a strain; first exclude the heart, lungs, gallbladder, shingles and a fracture",
+    "text": "usually a strain; first exclude the heart, lungs, gallbladder, herpes zoster and a fracture",
     "calm": true,
     "unless": [
      "fever",
@@ -2364,16 +2364,16 @@ OPD_DATA.add("presentations", {
    {"from": 42, "to": 89, "text": "look for a cause: TB, cancer, fracture, ankylosing spondylitis"},
    {
     "from": 90,
-    "text": "chronic: TB and cancer first; ankylosing spondylitis under 45, stenosis over 50, soft bones, low mood"
+    "text": "chronic: TB and cancer first; ankylosing spondylitis under 45, stenosis over 50, osteomalacia, low mood"
    }
   ],
   "do": [
    {
-    "text": "Pregnant: feel the belly for contractions, ask about bleeding and leaking, urine test; pain relief that suits pregnancy",
+    "text": "Pregnant: feel the abdomen for contractions, ask about bleeding and leaking, urine test; pain relief that suits pregnancy",
     "pregnant": true,
     "words": ["pregnant", "pregnancy", "postpartum", "post partum", "postnatal", "delivered", "gestation"]
    },
-   {"text": "Ask about urine, numbness between the legs and weak legs, and tap the spine"},
+   {"text": "Ask about urine, saddle anaesthesia and weak legs, and tap the spine"},
    {
     "text": "Stay active: walk, normal work as soon as possible, no bed rest beyond a day or two",
     "sites": ["low", "leg", "upper", "tail"],
@@ -2421,13 +2421,13 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "ECG: a heart attack can be felt only in the back",
+    "text": "ECG: an MI can be felt only in the back",
     "notBeside": ["chest-pain", "breathlessness", "dizziness"],
     "minAgeY": 40,
     "sites": ["upper"],
     "named": true,
     "test": "ecg",
-    "away": "Heart attack possible: send for an ECG today"
+    "away": "MI possible: send for an ECG today"
    },
    {"text": "Over 6 weeks: CBC with ESR, spine X-ray, and chest X-ray for TB", "from": 42},
    {

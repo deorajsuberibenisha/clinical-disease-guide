@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "hypothyroidism": {
-  "name": "Underactive thyroid",
+  "name": "Hypothyroidism",
   "page": "thyroid-adult",
   "ask": [
    "Cold, tired, constipated, dry skin, weight up?",
@@ -38,13 +38,13 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025", "nice-ng88"],
-  "short": "Underactive thyroid",
+  "short": "Hypothyroidism",
   "weights": {"heavy-irregular-periods": 0.5},
   "signs": ["hypothyroid", "hypothyroidism", "cold intolerance", "tsh high", "high tsh", "tsh raised"],
   "look": [
    {"sys": "nodes", "text": "Goitre"},
    {"sys": "skin", "text": "Dry, cold"},
-   {"sys": "cvs", "text": "Slow pulse"}
+   {"sys": "cvs", "text": "Bradycardia"}
   ],
   "first": [
    {"test": "tsh", "when": "few periods, goitre or cold"}

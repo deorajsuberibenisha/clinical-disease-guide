@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "pcos": {
-  "name": "Cycles without ovulation (PCOS)",
+  "name": "Polycystic ovary syndrome (PCOS)",
   "page": "pcos-adult",
   "ask": [
    "Fewer than 8 periods a year, or gaps over 35 days, for years?",
@@ -13,8 +13,8 @@ OPD_DATA.add("ddx", {
   "tests": [
    {"test": "pregnancy-test", "supports": "Everyone, first, and again before the tablets", "against": ""},
    {"test": "rbs", "supports": "Everyone with PCOS, each year", "against": ""},
-   {"test": "tsh", "supports": "Few or missed periods", "against": ""},
-   {"test": "fsh-prolactin", "supports": "Few or missed periods, or milk from the breasts", "against": ""},
+   {"test": "tsh", "supports": "Oligomenorrhoea or amenorrhoea", "against": ""},
+   {"test": "fsh-prolactin", "supports": "Oligomenorrhoea or amenorrhoea, or galactorrhoea", "against": ""},
    {
     "test": "ultrasound-abdomen",
     "supports": "Many small follicles, or a thick lining",
@@ -29,7 +29,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "1 tablet once a day", "calc": null},
-    "note": "The womb must bleed at least every 3 months, or the lining thickens. It also helps acne and hair. First a pregnancy test and the BP. Not with a past clot, a high BP, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some fit medicines weaken it.",
+    "note": "The uterus must bleed at least every 3 months, or the lining thickens. It also helps acne and hair. First a pregnancy test and the BP. Not with previous VTE, hypertension, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some antiepileptics weaken it.",
     "link": "#/drug/coc",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Combined pill: NEMF pregnancy category X. Pregnancy test first."},
@@ -37,7 +37,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in kidney disease."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in renal disease."}
     ],
     "sources": ["guide", "stg2024", "neml2025"]
    },
@@ -47,7 +47,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "10 mg once a day for 10 to 14 days, at least every 3 months", "calc": null},
-    "note": "When she cannot or will not take the pill. The bleed comes within a week after the last tablet. It is not a contraceptive. Not with liver disease, breast cancer or a past stroke or heart attack (NEMF).",
+    "note": "When she cannot or will not take the pill. The bleed comes within a week after the last tablet. It is not a contraceptive. Not with liver disease, breast cancer or a past stroke or MI (NEMF).",
     "link": null,
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Medroxyprogesterone: NEMF pregnancy category X. Pregnancy test first."},
@@ -82,7 +82,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day, until 3 months after the Hb is normal", "calc": null},
-    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Black stools are normal. Not with tea or milk. A line on food and worms too.",
+    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Melaena are normal. Not with tea or milk. A line on food and worms too.",
     "link": "#/drug/ferrous",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -97,7 +97,7 @@ OPD_DATA.add("ddx", {
      "text": "10 mg/kg (at most 600 mg, 6 mL) IV slowly over 10 minutes, every 8 hours",
      "calc": {"mgPerKg": 10, "maxMg": 600, "per": "dose", "roundTo": 50}
     },
-    "note": "Bleeding that does not stop, and she is not pregnant. At every PHC. Fluids with it, and refer. Not with a past clot or fits, and not together with the pill (NEMF: care).",
+    "note": "Bleeding that does not stop, and she is not pregnant. At every PHC. Fluids with it, and refer. Not with previous VTE or seizures, and not together with the pill (NEMF: care).",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {
      "pregnancy": {
@@ -111,7 +111,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["msf-gynae", "aafp-aub2019", "neml2025"]
@@ -122,7 +122,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "1 tablet 3 times a day for 7 days, then 1 a day for 3 weeks", "calc": null},
-    "note": "Heavy bleeding that goes on, and not pregnant. 45 and over: ring a gynaecologist first. Expect nausea: with food. First a pregnancy test and the BP. Not with a past clot, a high BP, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some fit medicines weaken it.",
+    "note": "Heavy bleeding that goes on, and not pregnant. 45 and over: ring a gynaecologist first. Expect nausea: with food. First a pregnancy test and the BP. Not with previous VTE, hypertension, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some antiepileptics weaken it.",
     "link": "#/drug/coc",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Combined pill: NEMF pregnancy category X. Pregnancy test first."},
@@ -130,14 +130,14 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in kidney disease."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in renal disease."}
     ],
     "sources": ["msf-gynae", "aafp-aub2019", "neml2025"]
    }
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025", "aafp-aub2019", "murtagh-ch93"],
-  "short": "Cycles without ovulation (PCOS)",
+  "short": "Polycystic ovary syndrome (PCOS)",
   "weights": {"heavy-irregular-periods": 0.9},
   "signs": [
    "pcos",

@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "neck-root": {
-  "name": "Pain from the neck",
+  "name": "Cervical radiculopathy or referred neck pain",
   "page": "neckpain-adult",
   "ask": [
    "Pain from the neck into the arm, tingling or numb in some fingers?",
    "Turning or bending the neck brings it on; a hand on the head eases it?",
    "The shoulder itself moves freely?",
    "Clumsy hands, stiff legs, trouble with urine? The cord: refer today.",
-   "Drooping eyelid, wasted hand, a smoker? A tumour at the top of the lung."
+   "Ptosis, wasted hand, a smoker? A tumour at the top of the lung."
   ],
   "exam": ["general", "neck", "joint", "limb", "leg-nerves", "chest"],
   "tests": [
@@ -40,7 +40,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -87,7 +87,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "12.5 mg (half a tablet) at bedtime; 25 mg after a week if needed", "calc": null},
-    "note": "For burning or shooting pain that keeps them awake. Not after a recent heart attack or with a heart rhythm problem, a full bladder that does not empty, or glaucoma. Less in older people: falls.",
+    "note": "For burning or shooting pain that keeps them awake. Not after a recent MI or with a heart rhythm problem, a distended bladder that does not empty, or glaucoma. Less in older people: falls.",
     "link": "#/drug/amitriptyline",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Amitriptyline: NEMF pregnancy category C; only when clearly needed."},
@@ -100,7 +100,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Most settle in 6 to 12 weeks. Keep the neck moving; no collar beyond a few days; no load on the head or neck strap.",
   "sources": ["guide", "murtagh-ch51", "murtagh-ch52"],
-  "short": "Pain from the neck",
+  "short": "Cervical radiculopathy",
   "weights": {"joint-pain": 0.5, "fever": -1, "chest-pain": 0.3},
   "signs": ["radiculopathy", "spurling"],
   "look": [

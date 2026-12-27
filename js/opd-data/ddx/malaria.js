@@ -20,7 +20,7 @@ OPD_DATA.add("ddx", {
     "supports": "Parasites seen; gives species and density",
     "against": "Three negative films, a day apart, make malaria unlikely"
    },
-   {"test": "cbc", "supports": "Low platelets, anaemia", "against": ""},
+   {"test": "cbc", "supports": "Thrombocytopenia, anaemia", "against": ""},
    {"test": "rbs", "supports": "Low glucose is a sign of severe malaria", "against": ""}
   ],
   "treatment": [
@@ -151,7 +151,7 @@ OPD_DATA.add("ddx", {
   "signs": [],
   "look": [
    {"sys": "general", "text": "Pallor"},
-   {"sys": "abdomen", "text": "Large spleen"},
+   {"sys": "abdomen", "text": "Splenomegaly"},
    {"sys": "cns", "text": "Drowsy or confused"},
    {"sys": "eyes", "text": "Jaundice"}
   ],

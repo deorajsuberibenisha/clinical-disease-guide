@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "cellulitis": {
-  "name": "Cellulitis (skin infection)",
+  "name": "Cellulitis",
   "page": "ssti-adult",
   "ask": [
    "Red, warm skin that spreads, with a joint that still moves?",
    "A wound, bite, thorn, or cracks between the toes?",
-   "Pain far worse than the skin looks, blisters, purple or numb skin, very ill? Flesh-eating infection: surgeon now.",
-   "Diabetes, swollen legs, HIV?",
-   "One calf bigger, no fever, after bed rest, surgery, a long journey or a birth? A clot in the leg: scan it today.",
+   "Pain far worse than the skin looks, blisters, purple or numb skin, very ill? Necrotising fasciitis: surgeon now.",
+   "Diabetes, pedal oedema, HIV?",
+   "One calf bigger, no fever, after bed rest, surgery, a long journey or a birth? A DVT: scan it today.",
    "Red over a joint that will not move? The joint is infected.",
    "Hot swollen eyelid: does the eye move without pain, see well and sit level? If not, the infection is behind the eye: refer now."
   ],
@@ -32,7 +32,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["stg2024", "guide", "neml2025"]
@@ -84,7 +84,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["stg2024", "guide", "neml2025"]
@@ -95,7 +95,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {"text": "2 g (2 vials of 1 g) IV once daily", "calc": null},
-    "note": "In place of cloxacillin. Infection behind the eye: 2 g every 12 hours, as for meningitis; first dose before the journey. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
+    "note": "In place of cloxacillin. Orbital cellulitis: 2 g every 12 hours, as for meningitis; first dose before the journey. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -143,7 +143,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Pain far worse than the skin looks: possible flesh-eating infection. Surgeon now, antibiotic at once (see Treatment)",
+   "text": "Pain far worse than the skin looks: possible necrotising fasciitis. Surgeon now, antibiotic at once (see Treatment)",
    "words": [
     "out of proportion",
     "necrotising",
@@ -183,7 +183,7 @@ OPD_DATA.add("ddx", {
    },
    "more": [
     {
-     "text": "Hot swollen eyelid with a bulging eye, pain on moving it or poor sight: infection behind the eye. First antibiotic into the vein now (see Treatment), refer now to the eye and ENT doctors",
+     "text": "Hot swollen eyelid with a bulging eye, pain on moving it or poor vision: orbital cellulitis. IV first antibiotic now (see Treatment), refer now to the eye and ENT doctors",
      "words": ["orbital cellulitis"],
      "only": {
       "complaints": ["rash-itch"]

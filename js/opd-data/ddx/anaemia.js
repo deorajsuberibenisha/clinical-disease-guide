@@ -4,10 +4,10 @@ OPD_DATA.add("ddx", {
   "page": "anaemia-adult",
   "ask": [
    "Tired, breathless on effort, palpitations, a pale face, for weeks?",
-   "Heavy or long periods, many births, black stool, piles, vomited blood?",
+   "Heavy or long periods, many births, melaena, haemorrhoids, vomited blood?",
    "NSAIDs, aspirin, ara? Barefoot in the fields (hookworm)?",
    "Little meat, eggs or greens? Tea or milk with every meal?",
-   "Numb feet and a sore tongue: B12. Yellow eyes and dark urine: blood breaking down. Bruises, fever or bleeding gums: the bone marrow. Refer."
+   "Peripheral neuropathy and a sore tongue: B12. Jaundice and dark urine: haemolysis. Bruises, fever or bleeding gums: the bone marrow. Refer."
   ],
   "exam": ["general", "heart", "abdomen", "nodes"],
   "tests": [
@@ -44,7 +44,7 @@ OPD_DATA.add("ddx", {
      "text": "1 tablet once a day (every other day if it upsets the stomach), until 3 months after the Hb is normal",
      "calc": null
     },
-    "note": "On an empty stomach with fruit, 2 hours away from tea, milk and antacids. Black stool is normal. The Hb should rise by 2 g/dL in 3 to 4 weeks; if not, look again. The NEMF gives 1 tablet twice a day. In pregnancy: 1 or 2 a day.",
+    "note": "On an empty stomach with fruit, 2 hours away from tea, milk and antacids. Melaena is normal. The Hb should rise by 2 g/dL in 3 to 4 weeks; if not, look again. The NEMF gives 1 tablet twice a day. In pregnancy: 1 or 2 a day.",
     "link": "#/drug/ferrous",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -152,8 +152,8 @@ OPD_DATA.add("ddx", {
   ],
   "look": [
    {"sys": "general", "text": "Pale palms, nails and eyelids"},
-   {"sys": "cvs", "text": "Fast pulse, soft murmur"},
-   {"sys": "abdomen", "text": "Spleen; black stool on the glove"}
+   {"sys": "cvs", "text": "Tachycardia, soft murmur"},
+   {"sys": "abdomen", "text": "Spleen; melaena on the glove"}
   ],
   "first": [
    {"test": "cbc", "when": null},

@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "pregnancy-itch": {
-  "name": "Itch of pregnancy (cholestasis, others)",
+  "name": "Pruritus of pregnancy (cholestasis and others)",
   "page": "cholestasis-pregnancy",
   "ask": [
    "Palms and soles, worse at night, no rash, after 28 weeks? Cholestasis: the baby is at risk.",
    "Dark urine, pale stool, the same before, or in a sister?",
-   "Itchy bumps in the stretch marks, not the navel? Harmless.",
-   "Blisters round the navel? Refer.",
+   "Itchy papules in the stretch marks, not the umbilicus? Harmless.",
+   "Periumbilical blisters? Refer.",
    "Does the baby move as usual?"
   ],
   "exam": ["general", "rash", "scabies-places", "abdomen"],
@@ -72,7 +72,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Hydrocortisone 1% cream (15g) tube",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "Twice a day for a week, on itchy bumps", "calc": null},
+    "dose": {"text": "Twice a day for a week, on itchy papules", "calc": null},
     "note": "Thin layer, no bandage over it. Not on a fungal, bacterial or viral infection.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -82,11 +82,11 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Itch without a rash in the second half: liver tests today, bile acids where they can be sent, and speak to the obstetrician the same day; the date of birth may be brought forward. Fewer movements: send now. The medicine for the bile is not on the NEML.",
   "sources": ["guide"],
-  "short": "Itch of pregnancy",
+  "short": "Pruritus of pregnancy",
   "weights": {"rash-itch": 2.4},
   "signs": ["cholestasis", "obstetric cholestasis", "bile acids high", "polymorphic eruption"],
   "look": [
-   {"sys": "skin", "text": "Only scratch marks? Palms and soles; stretch marks; navel"},
+   {"sys": "skin", "text": "Only scratch marks? Palms and soles; stretch marks; umbilicus"},
    {"sys": "eyes", "text": "Yellow"}
   ],
   "first": [

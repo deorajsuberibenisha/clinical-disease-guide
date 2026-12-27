@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "joint-tb": {
-  "name": "TB of a joint",
+  "name": "Tuberculous arthritis",
   "page": "potts-adult",
   "ask": [
    "One joint (hip, knee, ankle, wrist) swollen and stiff for weeks or months, not very hot?",
@@ -24,7 +24,7 @@ OPD_DATA.add("ddx", {
    {"test": "cbc", "supports": "High ESR", "against": ""},
    {"test": "cxr", "supports": "TB in the lungs too", "against": "Normal in half"},
    {"test": "hiv-rapid", "supports": "Test everyone with possible TB", "against": ""},
-   {"test": "xpert", "supports": "On the joint fluid, a biopsy, or sputum if there is a cough", "against": ""}
+   {"test": "xpert", "supports": "On the synovial fluid, a biopsy, or sputum if there is a cough", "against": ""}
   ],
   "treatment": [
    {
@@ -71,9 +71,9 @@ OPD_DATA.add("ddx", {
     "sources": ["guide", "tb2024"]
    }
   ],
-  "noFirstLineVerdict": "Refer for joint fluid or a biopsy; the TB programme starts the treatment (12 months for a joint). Rest the joint, crutches for a hip or knee.",
+  "noFirstLineVerdict": "Refer for synovial fluid or a biopsy; the TB programme starts the treatment (12 months for a joint). Rest the joint, crutches for a hip or knee.",
   "sources": ["tb2024", "guide", "murtagh-ch25"],
-  "short": "TB of a joint",
+  "short": "Tuberculous arthritis",
   "weights": {"joint-pain": 0.7, "fever": 0.8},
   "signs": ["cold abscess"],
   "look": [

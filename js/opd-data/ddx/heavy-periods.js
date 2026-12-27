@@ -1,22 +1,22 @@
 OPD_DATA.add("ddx", {
  "heavy-periods": {
-  "name": "Heavy periods, no cause found yet",
+  "name": "Heavy menstrual bleeding, no cause found yet",
   "page": "aub-adult",
   "ask": [
    "A pad soaked in 1 to 2 hours, large clots, more than 7 days, clothes or bed flooded?",
    "Regular, about every month? Since when?",
    "Tired, breathless, or missing school or work for it?",
    "Late period, or could she be pregnant? Test, whatever she says.",
-   "Copper IUD, warfarin or aspirin? Bruises, or heavy since the first period?"
+   "Copper IUD, warfarin or aspirin? Bruises, or heavy since menarche?"
   ],
   "exam": ["general", "skin", "neck", "abdomen", "speculum", "bimanual"],
   "tests": [
    {"test": "pregnancy-test", "supports": "Everyone, first", "against": ""},
-   {"test": "hb", "supports": "Everyone", "against": "A normal Hb does not rule out low iron"},
-   {"test": "ferritin", "supports": "Low iron with a normal Hb", "against": ""},
+   {"test": "hb", "supports": "Everyone", "against": "A normal Hb does not rule out iron deficiency"},
+   {"test": "ferritin", "supports": "Iron deficiency with a normal Hb", "against": ""},
    {
     "test": "ultrasound-abdomen",
-    "supports": "Womb felt, pain, or not better after 3 months",
+    "supports": "Uterus felt, pain, or not better after 3 months",
     "against": "A normal scan does not rule out a small polyp"
    },
    {"test": "blood-group", "supports": "Bleeding hard", "against": ""},
@@ -29,7 +29,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "1 g (4 tablets) 3 times a day on the heavy days, for up to 4 days each period", "calc": null},
-    "note": "Alone, or with ibuprofen. The STG names only an NSAID and the pill; this one works better, and is stocked from the district hospital up. Not with a past clot or fits, and not together with the pill (NEMF: care).",
+    "note": "Alone, or with ibuprofen. The STG names only an NSAID and the pill; this one works better, and is stocked from the district hospital up. Not with previous VTE or seizures, and not together with the pill (NEMF: care).",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {
      "pregnancy": {
@@ -43,7 +43,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["neml2025", "guide", "nice-ng88"]
@@ -68,7 +68,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -89,7 +89,7 @@ OPD_DATA.add("ddx", {
     "avoidIn": {
      "pregnancy": {
       "action": "warn",
-      "text": "Mefenamic acid: NEMF pregnancy category C, and NSAIDs are avoided in pregnancy, especially from 20 weeks. Period pain with a missed period needs a pregnancy test."
+      "text": "Mefenamic acid: NEMF pregnancy category C, and NSAIDs are avoided in pregnancy, especially from 20 weeks. Dysmenorrhoea with a missed period needs a pregnancy test."
      },
      "breastfeeding": null,
      "minAgeY": null
@@ -98,9 +98,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: use the lowest dose for the shortest time in kidney impairment."
+      "text": "NEMF: use the lowest dose for the shortest time in renal impairment."
      },
-     {"belowCrcl": 30, "action": "hide", "text": "NEMF: avoid mefenamic acid in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: avoid mefenamic acid in severe renal impairment."}
     ],
     "sources": ["guide", "neml2025"]
    },
@@ -110,7 +110,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day", "calc": null},
-    "note": "Lighter, regular periods, and contraception. At 45 and over: only after the womb lining is checked. First a pregnancy test and the BP. Not with a past clot, a high BP, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some fit medicines weaken it.",
+    "note": "Lighter, regular periods, and contraception. At 45 and over: only after the endometrium is checked. First a pregnancy test and the BP. Not with previous VTE, hypertension, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some antiepileptics weaken it.",
     "link": "#/drug/coc",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Combined pill: NEMF pregnancy category X. Pregnancy test first."},
@@ -118,7 +118,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in kidney disease."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in renal disease."}
     ],
     "sources": ["stg2024", "guide", "neml2025"]
    },
@@ -128,7 +128,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day, until 3 months after the Hb is normal", "calc": null},
-    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Black stools are normal. Not with tea or milk. A line on food and worms too.",
+    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Melaena are normal. Not with tea or milk. A line on food and worms too.",
     "link": "#/drug/ferrous",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -143,7 +143,7 @@ OPD_DATA.add("ddx", {
      "text": "10 mg/kg (at most 600 mg, 6 mL) IV slowly over 10 minutes, every 8 hours",
      "calc": {"mgPerKg": 10, "maxMg": 600, "per": "dose", "roundTo": 50}
     },
-    "note": "Bleeding that does not stop, and she is not pregnant. At every PHC. Fluids with it, and refer. Not with a past clot or fits, and not together with the pill (NEMF: care).",
+    "note": "Bleeding that does not stop, and she is not pregnant. At every PHC. Fluids with it, and refer. Not with previous VTE or seizures, and not together with the pill (NEMF: care).",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {
      "pregnancy": {
@@ -157,7 +157,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["msf-gynae", "aafp-aub2019", "neml2025"]
@@ -168,7 +168,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "1 tablet 3 times a day for 7 days, then 1 a day for 3 weeks", "calc": null},
-    "note": "Heavy bleeding that goes on, and not pregnant. 45 and over: ring a gynaecologist first. Expect nausea: with food. First a pregnancy test and the BP. Not with a past clot, a high BP, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some fit medicines weaken it.",
+    "note": "Heavy bleeding that goes on, and not pregnant. 45 and over: ring a gynaecologist first. Expect nausea: with food. First a pregnancy test and the BP. Not with previous VTE, hypertension, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some antiepileptics weaken it.",
     "link": "#/drug/coc",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Combined pill: NEMF pregnancy category X. Pregnancy test first."},
@@ -176,7 +176,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in kidney disease."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in renal disease."}
     ],
     "sources": ["msf-gynae", "aafp-aub2019", "neml2025"]
    },
@@ -186,7 +186,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "20 mg (2 tablets) 3 times a day for 7 days", "calc": null},
-    "note": "In place of the pill when she cannot take it. 45 and over: ring a gynaecologist first. Not with liver disease, breast cancer or a past stroke or heart attack (NEMF).",
+    "note": "In place of the pill when she cannot take it. 45 and over: ring a gynaecologist first. Not with liver disease, breast cancer or a past stroke or MI (NEMF).",
     "link": null,
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Medroxyprogesterone: NEMF pregnancy category X. Pregnancy test first."},
@@ -201,7 +201,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
     "classes": [],
     "role": "severe",
-    "dose": {"text": "Faint or low BP: 20 mL/kg fast, and again until the BP comes up", "calc": null},
+    "dose": {"text": "Syncope or hypotension: 20 mL/kg fast, and again until the BP comes up", "calc": null},
     "note": "Two lines, blood group, and refer with two donors.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -211,20 +211,20 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "nice-ng88", "aafp-aub2019", "murtagh-ch93"],
-  "short": "Heavy periods, no cause found",
+  "short": "Idiopathic heavy menstrual bleeding",
   "weights": {"heavy-irregular-periods": 2.2},
   "signs": [],
   "look": [
    {"sys": "general", "text": "Pulse, BP, pale palms and eyelids"},
-   {"sys": "abdomen", "text": "Womb felt above the pubic bone?"}
+   {"sys": "abdomen", "text": "Uterus felt above the pubic bone?"}
   ],
   "first": [
-   {"test": "ultrasound-abdomen", "when": "womb felt, or no better in 3 months"}
+   {"test": "ultrasound-abdomen", "when": "uterus felt, or no better in 3 months"}
   ],
   "avoid": null,
   "against": ["laterpregnancy"],
   "act": {
-   "text": "Soaking a pad an hour, faint, fast pulse or low BP: two IV lines, fluids fast, Hb and blood group, refer now with two donors",
+   "text": "Soaking a pad an hour, syncope, tachycardia or hypotension: two IV lines, fluids fast, Hb and blood group, refer now with two donors",
    "words": [
     "flooding now",
     "flooding",

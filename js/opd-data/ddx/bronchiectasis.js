@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "bronchiectasis": {
-  "name": "Lung damaged after TB or infection (bronchiectasis)",
+  "name": "Bronchiectasis or post-tuberculous lung disease",
   "page": "bronchiectasis-adult",
   "ask": [
    "Cupfuls of sputum on most days, for months?",
-   "TB, measles, whooping cough or a bad pneumonia before?",
-   "Blood in the sputum? How much?",
+   "TB, measles, pertussis or a bad pneumonia before?",
+   "Haemoptysis? How much?",
    "More sputum, thicker or green, or a fever: a flare.",
    "Treated for TB again without a positive test?"
   ],
@@ -80,7 +80,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Twice a day for 10 minutes: lie with the bad side up, cough it out, then breathe slowly and deeply. Refer every new case (STG 2024). A cupful of blood: lie on the bleeding side, refer now.",
   "sources": ["stg2024", "guide", "neml2025"],
-  "short": "Lung damaged after TB",
+  "short": "Bronchiectasis or post-TB lung",
   "weights": {"breathlessness": 0.5},
   "signs": ["clubbing", "finger clubbing", "clubbed fingers", "bronchiectasis", "tram lines", "signet ring"],
   "look": [

@@ -6,7 +6,7 @@ OPD_DATA.add("ddx", {
    "Hard stools, straining, fewer than 3 a week? Since when?",
    "Little fibre or water; little movement?",
    "Medicines: codeine, tramadol, morphine, iron, amitriptyline, calcium or aluminium antacids?",
-   "New after 50, with blood, weight loss or anaemia? Refer: bowel cancer.",
+   "New after 50, with blood, weight loss or anaemia? Refer: colorectal cancer.",
    "Leaking loose stool in an older person? The rectum may be blocked with hard stool."
   ],
   "exam": ["general", "abdomen", "rectal"],

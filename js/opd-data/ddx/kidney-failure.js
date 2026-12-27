@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "kidney-failure": {
-  "name": "Kidney failure",
+  "name": "Renal failure: acute kidney injury or chronic kidney disease",
   "page": "aki-adult",
   "ask": [
    "Less urine than usual, swelling, itching or breathlessness?",
-   "Diabetes, high BP, stones, or prostate trouble?",
-   "Painkillers, herbal medicine, or days of loose stools and vomiting before it?"
+   "Diabetes, hypertension, stones, or prostate trouble?",
+   "Analgesics, herbal medicine, or days of loose stools and vomiting before it?"
   ],
   "exam": ["general", "hydration", "chest", "jvp-legs", "abdomen"],
   "tests": [
@@ -36,7 +36,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -49,7 +49,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Check the potassium and an ECG first. If dry, 500 mL of fluid at a time; if swollen or breathless, none. Refer.",
   "sources": ["guide", "murtagh-ch49"],
-  "short": "Kidney failure",
+  "short": "Renal failure (AKI or CKD)",
   "weights": {
    "diarrhoea-vomiting": 0.5,
    "abdominal-pain": 0.2,
@@ -60,8 +60,8 @@ OPD_DATA.add("ddx", {
   },
   "signs": [],
   "look": [
-   {"sys": "cvs", "text": "BP, raised JVP, swollen legs"},
-   {"sys": "resp", "text": "Deep breathing, crackles"}
+   {"sys": "cvs", "text": "BP, raised JVP, pedal oedema"},
+   {"sys": "resp", "text": "Deep (Kussmaul) breathing, crackles"}
   ],
   "first": [
    {"test": "rft", "when": null},

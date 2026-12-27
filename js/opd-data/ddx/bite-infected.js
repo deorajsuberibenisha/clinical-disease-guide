@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "bite-infected": {
-  "name": "Infected bite",
+  "name": "Infected bite wound",
   "page": "animal-bite-wounds",
   "ask": [
    "How soon did it start? Within a day after a cat: common.",
-   "Fever, shaking, confused, very ill? No spleen or liver disease: a dog bite can poison the blood.",
-   "Does it hurt far past the redness, or crackle? Flesh-eating infection.",
+   "Fever, shaking, confused, very ill? No spleen or liver disease: a dog bite can cause sepsis (Capnocytophaga).",
+   "Does it hurt far past the redness, or crackle? Necrotising fasciitis.",
    "Can each finger bend and straighten?",
    "Cat scratch 1 to 3 weeks ago and a big sore node: cat-scratch disease.",
    "Were vaccine and RIG given?"
@@ -25,7 +25,7 @@ OPD_DATA.add("ddx", {
     "classes": ["tetracycline"],
     "role": "first-line",
     "dose": {"text": "200 mg (2 capsules) on day 1, then 100 mg once a day, 5 days (7 if slow) in all", "calc": null},
-    "note": "With metronidazole. Co-amoxiclav by mouth is the usual choice elsewhere, but the NEML has it only for the vein.",
+    "note": "With metronidazole. Oral co-amoxiclav is the usual choice elsewhere, but the NEML has it only for the vein.",
     "link": "#/drug/doxycycline",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Doxycycline: NEMF pregnancy category D (affects fetal teeth and bone)."},
@@ -46,7 +46,7 @@ OPD_DATA.add("ddx", {
     "avoidIn": {
      "pregnancy": {
       "action": "warn",
-      "text": "Pregnant: doxycycline is out, and metronidazole alone is not enough. Ask the district hospital for co-amoxiclav into the vein."
+      "text": "Pregnant: doxycycline is out, and metronidazole alone is not enough. Ask the district hospital for IV co-amoxiclav."
      },
      "breastfeeding": {"action": "warn", "text": "Metronidazole: the NEMF advises avoiding it in breastfeeding."},
      "minAgeY": null
@@ -76,7 +76,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {"text": "2 g (8 vials of 250 mg) IV once daily", "calc": null},
-    "note": "With metronidazole into the vein or by mouth. From a PHC: the first dose, then refer. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
+    "note": "With metronidazole IV or orally. From a PHC: the first dose, then refer. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -88,7 +88,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {"text": "2 g (2 vials of 1 g) IV once daily", "calc": null},
-    "note": "With metronidazole into the vein or by mouth. From a PHC: the first dose, then refer. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
+    "note": "With metronidazole IV or orally. From a PHC: the first dose, then refer. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -133,7 +133,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "250 IU IM once, in another limb than the Td", "calc": null},
-    "note": "Under 3 tetanus doses ever, or not known; with HIV or very weak immunity, always. 500 IU (the whole vial) when the wound is over 24 hours old or full of dirt. Stocked from the district hospital up.",
+    "note": "Under 3 tetanus doses ever, or not known; with HIV or very immunosuppression, always. 500 IU (the whole vial) when the wound is over 24 hours old or full of dirt. Stocked from the district hospital up.",
     "link": "#/drug/tetanus_ig",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -156,9 +156,9 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": "Open it, wash it, draw round the redness, raise the limb, and look again tomorrow. Refer a hand, a face or a fever.",
-  "unsuitedVerdict": "The tablets do not suit: refer today for treatment into the vein.",
+  "unsuitedVerdict": "The tablets do not suit: refer today for IV treatment.",
   "sources": ["nice-ng184", "guide", "neml2025", "murtagh-ch122"],
-  "short": "Infected bite",
+  "short": "Infected bite wound",
   "weights": {"animal-bite": 1.0},
   "signs": [],
   "look": [
@@ -242,7 +242,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Infected bite with confusion, fast breathing or a low BP: sepsis. Antibiotic into the vein now (see Treatment), drip, refer",
+   "text": "Infected bite with confusion, tachypnoea or hypotension: sepsis. IV antibiotic now (see Treatment), IV fluids, refer",
    "words": ["sepsis", "septic", "septic shock"],
    "all": [
     [

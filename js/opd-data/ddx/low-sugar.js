@@ -1,9 +1,9 @@
 OPD_DATA.add("ddx", {
  "low-sugar": {
-  "name": "Low blood sugar",
+  "name": "Hypoglycaemia",
   "page": "hypo-adult",
   "ask": [
-   "Glipizide or insulin? A meal missed, more work, a new dose, kidney disease?",
+   "Glipizide or insulin? A meal missed, more work, a new dose, renal disease?",
    "Hungry, sweating, shaking, odd behaviour, then drowsy?",
    "Ara without food? Not eating for days?",
    "Better within minutes of something sweet?",
@@ -16,7 +16,7 @@ OPD_DATA.add("ddx", {
     "supports": "Under 70 mg/dL. Do it before anything else",
     "against": "Normal now: ask if they ate since"
    },
-   {"test": "rft", "supports": "Kidney disease keeps the tablets in the body", "against": ""},
+   {"test": "rft", "supports": "Renal disease keeps the tablets in the body", "against": ""},
    {"test": "lft", "supports": "Liver failure", "against": ""},
    {"test": "malaria-rdt", "supports": "Severe malaria", "against": ""}
   ],
@@ -78,7 +78,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "neml2025"],
-  "short": "Low sugar",
+  "short": "Hypoglycaemia",
   "weights": {"dizziness": 1.2},
   "signs": [
    "rbs 15",
@@ -479,7 +479,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Low sugar: treat now, by mouth if awake, into the vein if drowsy (see Treatment). Check again after 10 to 15 minutes; admit if on diabetes tablets",
+   "text": "Hypoglycaemia: treat now, orally if awake, IV if drowsy (see Treatment). Check again after 10 to 15 minutes; admit if on diabetes tablets",
    "words": [
     "rbs 15",
     "rbs 16",

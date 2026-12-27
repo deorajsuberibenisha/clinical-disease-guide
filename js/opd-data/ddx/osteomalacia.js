@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "osteomalacia": {
-  "name": "Soft bones (osteomalacia, low vitamin D)",
+  "name": "Osteomalacia (vitamin D deficiency)",
   "page": "rickets-child",
   "ask": [
    "Dull pain in many bones: back, hips, thighs, ribs?",
    "Hard to climb stairs or to get up from the floor?",
    "Little sun: indoors, covered, monastery, winter? Little milk or egg? Many pregnancies?",
-   "Kidney or bowel disease, or medicine for fits?"
+   "Kidney or bowel disease, or antiepileptics?"
   ],
   "exam": ["general", "back", "msk", "leg-nerves"],
   "tests": [
@@ -15,7 +15,7 @@ OPD_DATA.add("ddx", {
     "supports": "ALP high; calcium or phosphate low",
     "against": "All normal makes it unlikely"
    },
-   {"test": "rft", "supports": "Kidney disease as the cause", "against": ""},
+   {"test": "rft", "supports": "Renal disease as the cause", "against": ""},
    {"test": "xray-pelvis", "supports": "Thin lines across the bone (Looser zones)", "against": ""}
   ],
   "treatment": [
@@ -25,14 +25,14 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "1 tablet twice daily with food", "calc": null},
-    "note": "A start; it holds too little vitamin D to treat this alone. Sun on the arms and legs for half an hour most days. Stocked at RRH and NRH. Not with a high calcium or kidney stones (NEMF).",
+    "note": "A start; it holds too little vitamin D to treat this alone. Sun on the arms and legs for half an hour most days. Stocked at RRH and NRH. Not with a high calcium or renal calculi (NEMF).",
     "link": "#/drug/calcium_vitd",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: calcium with vitamin D needs care in kidney disease; check the calcium."
+      "text": "NEMF: calcium with vitamin D needs care in renal disease; check the calcium."
      }
     ],
     "sources": ["neml2025", "guide"]
@@ -43,7 +43,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet (500 mg of calcium) twice daily with food", "calc": null},
-    "note": "Where the tablet with vitamin D is not stocked. Not with a high calcium or kidney stones (NEMF).",
+    "note": "Where the tablet with vitamin D is not stocked. Not with a high calcium or renal calculi (NEMF).",
     "link": "#/drug/calcium_carbonate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -67,7 +67,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Refer (STG 2024): the high-dose vitamin D it needs is not on the NEML 2025.",
   "sources": ["stg2024", "guide"],
-  "short": "Soft bones (low vitamin D)",
+  "short": "Osteomalacia (vitamin D deficiency)",
   "weights": {"back-pain": 0.5, "fever": -2, "joint-pain": 0.6},
   "signs": [],
   "look": [

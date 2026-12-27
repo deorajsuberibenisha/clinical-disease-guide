@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "spinal-tb": {
-  "name": "TB of the spine (Pott's disease)",
+  "name": "Spinal tuberculosis (Pott's disease)",
   "page": "potts-adult",
   "ask": [
    "Weeks or months of pain, worse at night, and stiffness?",
@@ -52,7 +52,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Refer for an MRI and a biopsy; the TB programme starts the treatment (12 months for the spine). Weak legs or a hump: a spine surgeon, today.",
   "sources": ["tb2024", "guide", "murtagh-ch27"],
-  "short": "TB of the spine",
+  "short": "Spinal TB (Pott's disease)",
   "weights": {"back-pain": 1.3, "fever": 1.5, "cough": 0.3, "chest-pain": 0.3},
   "signs": ["gibbus", "hump", "potts", "pott s", "psoas abscess", "cold abscess"],
   "look": [

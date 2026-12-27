@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "ectropion-polyp": {
-  "name": "Red cervix (ectropion) or polyp",
+  "name": "Cervical ectropion or polyp",
   "page": "postcoital-bleeding",
   "ask": [
    "Bleeding when touched or after sex, in a woman who is otherwise well?",
@@ -23,7 +23,7 @@ OPD_DATA.add("ddx", {
   "treatment": [],
   "noFirstLineVerdict": "A red cervix is common and normal: no treatment once infection and cancer are ruled out. A polyp is taken off and sent to the laboratory. Bleeding that goes on, above all from 40: refer within 2 weeks.",
   "sources": ["guide", "murtagh-ch97"],
-  "short": "Red cervix (ectropion) or polyp",
+  "short": "Cervical ectropion or polyp",
   "weights": {"vaginal-discharge": 0.65, "heavy-irregular-periods": 0.8},
   "signs": [
    "ectropion",

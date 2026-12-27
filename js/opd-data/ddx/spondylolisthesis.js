@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "spondylolisthesis": {
-  "name": "Slipped vertebra (spondylolisthesis)",
+  "name": "Spondylolisthesis",
   "page": "spondylolisthesis",
   "ask": [
    "Worse on standing, walking or bending back; better on sitting?",
@@ -34,7 +34,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -62,7 +62,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Rest from the sport or the loads that bring it on, and physiotherapy. Refer with weak legs, or a slip of more than half the vertebra.",
   "sources": ["guide", "murtagh-ch27"],
-  "short": "Slipped vertebra",
+  "short": "Spondylolisthesis",
   "weights": {"back-pain": 0.7, "fever": -2},
   "signs": [],
   "look": [

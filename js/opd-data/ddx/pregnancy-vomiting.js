@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "pregnancy-vomiting": {
-  "name": "Vomiting of pregnancy (hyperemesis if severe)",
+  "name": "Nausea and vomiting of pregnancy (hyperemesis gravidarum if severe)",
   "page": "hyperemesis-preg",
   "ask": [
    "Last period? Do a pregnancy test in every woman who could be pregnant.",
    "Can she keep any fluid down? How much urine, how much weight lost?",
-   "Pain, bleeding, fever or burning urine? Then look for another cause: ectopic, kidney infection, appendicitis.",
-   "Twins, or hyperemesis before? A very large womb for the dates: a molar pregnancy."
+   "Pain, bleeding, fever or burning urine? Then look for another cause: ectopic, pyelonephritis, appendicitis.",
+   "Twins, or hyperemesis before? A very large uterus for the dates: a molar pregnancy."
   ],
   "exam": ["general", "hydration", "abdomen"],
   "tests": [
@@ -23,7 +23,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "20 mg (2 tablets) 8-hourly", "calc": null},
-    "note": "This guide's chapter follows RCOG 2024 (25 mg); the tablet here is 10 mg. STG 2024 has no section on it. Causes drowsiness: no driving, no alcohol. Care with asthma, epilepsy, glaucoma, prostate trouble or a blocked stomach outlet (NEMF).",
+    "note": "This guide's chapter follows RCOG 2024 (25 mg); the tablet here is 10 mg. STG 2024 has no section on it. Causes drowsiness: no driving, no alcohol. Care with asthma, epilepsy, glaucoma, prostate trouble or gastric outlet obstruction (NEMF).",
     "link": "#/drug/promethazine",
     "avoidIn": {
      "pregnancy": null,
@@ -62,7 +62,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment avoid metoclopramide or use small doses (more abnormal movements)."
+      "text": "NEMF: in severe renal impairment avoid metoclopramide or use small doses (more abnormal movements)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -127,7 +127,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "25 mg (1 mL) deep IM, 8-hourly", "calc": null},
-    "note": "Causes drowsiness: no driving, no alcohol. Care with asthma, epilepsy, glaucoma, prostate trouble or a blocked stomach outlet (NEMF).",
+    "note": "Causes drowsiness: no driving, no alcohol. Care with asthma, epilepsy, glaucoma, prostate trouble or gastric outlet obstruction (NEMF).",
     "link": "#/drug/promethazine",
     "avoidIn": {
      "pregnancy": null,
@@ -140,7 +140,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Small, frequent, dry meals and ginger. If she cannot keep fluids down, start saline and refer.",
   "sources": ["guide", "neml2025", "murtagh-ch49"],
-  "short": "Vomiting of pregnancy",
+  "short": "Vomiting of pregnancy (hyperemesis)",
   "weights": {"diarrhoea-vomiting": 0.8, "abdominal-pain": 0.2, "fever": -1},
   "signs": [
    "missed period",
@@ -162,8 +162,8 @@ OPD_DATA.add("ddx", {
    "hyperemesis"
   ],
   "look": [
-   {"sys": "general", "text": "Dry mouth, weight, fast pulse"},
-   {"sys": "abdomen", "text": "Womb size for the dates"}
+   {"sys": "general", "text": "Dry mouth, weight, tachycardia"},
+   {"sys": "abdomen", "text": "Uterus size for the dates"}
   ],
   "first": [
    {"test": "urine-re", "when": "ketones, infection"},

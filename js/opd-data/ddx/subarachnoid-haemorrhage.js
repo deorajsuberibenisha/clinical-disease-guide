@@ -5,7 +5,7 @@ OPD_DATA.add("ddx", {
   "ask": [
    "How fast did it start: seconds or minutes from the first pain to the worst? Peaking within 5 minutes (most within a minute) is a thunderclap.",
    "The worst headache ever, often at the back of the head and then all over, with neck pain or stiffness?",
-   "Collapse, a fit, vomiting or confusion at the start?",
+   "Collapse, a seizure, vomiting or confusion at the start?",
    "Started on exertion, straining or during sex? It still needs a scan.",
    "A smaller sudden headache in the past few weeks (a warning bleed)?"
   ],
@@ -80,7 +80,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -131,7 +131,7 @@ OPD_DATA.add("ddx", {
   ],
   "look": [
    {"sys": "cns", "text": "Neck stiffness, GCS, focal signs"},
-   {"sys": "eyes", "text": "Drooping lid with a large pupil"}
+   {"sys": "eyes", "text": "Ptosis with a large pupil"}
   ],
   "first": [],
   "avoid": "Aspirin and NSAIDs if the headache was sudden and severe",

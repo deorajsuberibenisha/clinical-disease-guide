@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "peritonsillar-abscess": {
-  "name": "Quinsy (peritonsillar abscess)",
+  "name": "Peritonsillar abscess (quinsy)",
   "page": "peritonsillar-abscess",
   "ask": [
    "A sore throat that seemed to be settling, then became much worse on one side?",
@@ -20,7 +20,7 @@ OPD_DATA.add("ddx", {
      "text": "4 million units (2.4 g) IV every 4 to 6 hours, with metronidazole; give the first dose and refer for drainage",
      "calc": null
     },
-    "note": "This guide's quinsy chapter dose (the NEMF gives 2 million units 4-hourly for throat infections). Antibiotics alone usually fail: the pus has to be drained (Murtagh; STG 2024: refer).",
+    "note": "This guide's peritonsillar abscess chapter dose (the NEMF gives 2 million units 4-hourly for throat infections). Antibiotics alone usually fail: the pus has to be drained (Murtagh; STG 2024: refer).",
     "link": "#/drug/benzylpenicillin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -64,7 +64,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "400 mg (1 tablet) 8-hourly by mouth once swallowing is possible, to complete 10 to 14 days of antibiotics",
+     "text": "400 mg (1 tablet) 8-hourly orally once swallowing is possible, to complete 10 to 14 days of antibiotics",
      "calc": null
     },
     "note": "With oral penicillin V after drainage (this guide's quinsy chapter).",
@@ -95,9 +95,9 @@ OPD_DATA.add("ddx", {
     "sources": ["guide"]
    }
   ],
-  "noFirstLineVerdict": "Quinsy needs the pus drained: give the first antibiotic dose you have and refer to a hospital with an ENT surgeon.",
+  "noFirstLineVerdict": "Peritonsillar abscess needs the pus drained: give the first antibiotic dose you have and refer to a hospital with an ENT surgeon.",
   "sources": ["stg2024", "guide", "murtagh-ch61"],
-  "short": "Quinsy",
+  "short": "Peritonsillar abscess",
   "weights": {"sore-throat": 2, "fever": 1},
   "signs": ["trismus", "cannot open", "can t open", "unable to open"],
   "look": [
@@ -106,7 +106,7 @@ OPD_DATA.add("ddx", {
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Quinsy: first dose of IV antibiotics (see Treatment), and refer for drainage",
+   "text": "Peritonsillar abscess: first dose of IV antibiotics (see Treatment), and refer for drainage",
    "words": ["trismus", "cannot open", "can t open", "unable to open"]
   },
   "finds": [

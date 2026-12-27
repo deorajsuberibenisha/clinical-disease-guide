@@ -126,14 +126,14 @@ OPD_DATA.add("ddx", {
      "text": "Attack that does not ease, or life in danger: 2 g (two 2 mL ampoules) in 100 mL saline IV over 20 minutes, once",
      "calc": null
     },
-    "note": "Watch the BP. Not with myasthenia or heart block. STG 2024 gives a Deriphyllin drip here; this guide advises against it.",
+    "note": "Watch the BP. Not with myasthenia or heart block. STG 2024 gives a Deriphyllin infusion here; this guide advises against it.",
     "link": "#/drug/magnesium_sulfate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "Magnesium builds up in severe kidney impairment: ask the specialist."
+      "text": "Magnesium builds up in severe renal impairment: ask the specialist."
      }
     ],
     "sources": ["guide"]

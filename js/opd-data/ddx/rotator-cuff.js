@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "rotator-cuff": {
-  "name": "Rotator cuff pain (shoulder tendon)",
+  "name": "Rotator cuff tendinopathy or tear",
   "page": "shoulder-adult",
   "ask": [
    "Sore on lifting the arm sideways, reaching up, or lying on it at night?",
@@ -43,7 +43,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -99,7 +99,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "No sling. Keep it moving below the pain: pendulum swings, walking the fingers up a wall, then strengthening for 6 to 12 weeks. Change the work that brings it on.",
   "sources": ["guide", "murtagh-ch51"],
-  "short": "Rotator cuff pain",
+  "short": "Rotator cuff tendinopathy or tear",
   "weights": {"joint-pain": 1, "fever": -2},
   "signs": [],
   "look": [

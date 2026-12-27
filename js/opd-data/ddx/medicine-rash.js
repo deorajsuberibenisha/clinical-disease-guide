@@ -1,16 +1,16 @@
 OPD_DATA.add("ddx", {
  "medicine-rash": {
-  "name": "Rash from a medicine",
+  "name": "Drug eruption",
   "page": "adverse-drug-reactions",
   "ask": [
-   "Every medicine of the last 8 weeks: tablets, injections, TB and gout medicine, painkillers, shop and traditional ones?",
+   "Every medicine of the last 8 weeks: tablets, injections, TB and gout medicine, analgesics, shop and traditional ones?",
    "Began 4 to 14 days after the start, or within a day or two if taken before?",
    "One round dark patch that comes back at the same place with the same tablet?",
-   "Skin painful, blisters, sore mouth or eyes, fever, swollen face or glands? The severe kind."
+   "Skin painful, blisters, painful mouth or eyes, fever, facial swelling or lymph nodes? The severe kind."
   ],
   "exam": ["general", "rash", "mouth-genitals", "nodes"],
   "tests": [
-   {"test": "cbc", "supports": "Fever, swollen face or wide rash: eosinophils", "against": ""},
+   {"test": "cbc", "supports": "Fever, facial swelling or wide rash: eosinophils", "against": ""},
    {"test": "lft", "supports": "The same", "against": ""},
    {"test": "rft", "supports": "The same", "against": ""}
   ],
@@ -74,9 +74,9 @@ OPD_DATA.add("ddx", {
     "sources": ["stg2024", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Stop the medicine that fits best; if it is for TB, HIV or fits, ring the clinic that gave it first. Write its name on the patient's card and in the notes, and tell them never to take it again. It fades in 1 to 2 weeks. See them again in 2 days. Report it to the national centre (BFDA form).",
+  "noFirstLineVerdict": "Stop the medicine that fits best; if it is for TB, HIV or seizures, ring the clinic that gave it first. Write its name on the patient's card and in the notes, and tell them never to take it again. It fades in 1 to 2 weeks. See them again in 2 days. Report it to the national centre (BFDA form).",
   "sources": ["stg2024", "guide", "murtagh-ch113"],
-  "short": "Medicine rash",
+  "short": "Drug eruption",
   "weights": {"rash-itch": 1.8, "fever": 0.8},
   "signs": [
    "drug rash",
@@ -95,12 +95,12 @@ OPD_DATA.add("ddx", {
   "first": [
    {
     "test": "cbc",
-    "when": "fever or a swollen face",
+    "when": "fever or facial swelling",
     "needs": ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo", "swollen face"]
    },
    {
     "test": "lft",
-    "when": "fever or a swollen face",
+    "when": "fever or facial swelling",
     "needs": ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo", "swollen face"]
    }
   ],

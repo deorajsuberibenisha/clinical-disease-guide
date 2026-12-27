@@ -7,7 +7,7 @@ OPD_DATA.add("ddx", {
    "Nausea or vomiting, or dislike of light and noise during attacks?",
    "An aura first: flashing lights, zigzag lines, a blind spot or tingling that spreads over 5 to 60 minutes?",
    "Family history? Triggers: the STG 2024 lists red wine, chocolate, some cheeses, missed meals, irregular sleep and glare or flashing lights; stress and periods are common too.",
-   "How many headache days a month, and on how many days are painkillers taken? 10 or more points to overuse headache.",
+   "How many headache days a month, and on how many days are analgesics taken? 10 or more points to overuse headache.",
    "Migraine with aura and on the combined pill? Advise another contraceptive (stroke risk)."
   ],
   "exam": ["general", "eyes", "fundi", "cns"],
@@ -22,7 +22,7 @@ OPD_DATA.add("ddx", {
      "text": "400 mg (1 tablet) at the first sign of an attack (aura or headache), with metoclopramide; repeat after 8 hours if needed",
      "calc": null
     },
-    "note": "The STG 2024 attack treatment. Take it early, and rest in a dark, quiet room. Not with a stomach ulcer or bleeding, heart failure, or asthma made worse by NSAIDs (this guide's ibuprofen card); avoid with heart disease, a past stroke, uncontrolled BP or poor leg circulation (NEMF).",
+    "note": "The STG 2024 attack treatment. Take it early, and rest in a dark, quiet room. Not with a peptic ulcer or bleeding, heart failure, or asthma made worse by NSAIDs (this guide's ibuprofen card); avoid with heart disease, a past stroke, uncontrolled BP or poor leg circulation (NEMF).",
     "link": "#/drug/ibuprofen",
     "avoidIn": {
      "pregnancy": {
@@ -36,7 +36,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -52,10 +52,10 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "10 mg (1 tablet) with the painkiller, even without nausea; up to 3 times a day, for no more than 5 days",
+     "text": "10 mg (1 tablet) with the analgesic, even without nausea; up to 3 times a day, for no more than 5 days",
      "calc": null
     },
-    "note": "Helps the painkiller work and settles nausea. Can cause abnormal muscle spasms, especially in young women; caution in epilepsy and Parkinson's disease (NEMF).",
+    "note": "Helps the analgesic work and settles nausea. Can cause abnormal muscle spasms, especially in young women; caution in epilepsy and Parkinson's disease (NEMF).",
     "link": "#/drug/metoclopramide",
     "avoidIn": {
      "pregnancy": null,
@@ -66,7 +66,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment avoid metoclopramide or use small doses (more abnormal movements)."
+      "text": "NEMF: in severe renal impairment avoid metoclopramide or use small doses (more abnormal movements)."
      }
     ],
     "sources": ["stg2024", "guide", "neml2025"]
@@ -95,7 +95,7 @@ OPD_DATA.add("ddx", {
      "text": "900 mg (3 effervescent tablets of 300 mg) dissolved in water at the start of the attack, with metoclopramide",
      "calc": null
     },
-    "note": "Stocked from DH. Not under 16, with a stomach ulcer, or with asthma made worse by aspirin.",
+    "note": "Stocked from DH. Not under 16, with a peptic ulcer, or with asthma made worse by aspirin.",
     "link": "#/drug/aspirin",
     "avoidIn": {
      "pregnancy": {
@@ -128,12 +128,8 @@ OPD_DATA.add("ddx", {
      "minAgeY": 18
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: avoid ergotamine in kidney impairment."},
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "NEMF: ergotamine is contraindicated in severe kidney impairment."
-     }
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: avoid ergotamine in renal impairment."},
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: ergotamine is contraindicated in severe renal impairment."}
     ],
     "sources": ["stg2024", "neml2025", "guide"]
    },
@@ -157,7 +153,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment avoid metoclopramide or use small doses (more abnormal movements)."
+      "text": "NEMF: in severe renal impairment avoid metoclopramide or use small doses (more abnormal movements)."
      }
     ],
     "sources": ["guide", "murtagh-ch45", "neml2025"]
@@ -168,7 +164,7 @@ OPD_DATA.add("ddx", {
     "classes": ["nsaid"],
     "role": "severe",
     "dose": {"text": "75 mg (3 mL) deep IM once, with metoclopramide", "calc": null},
-    "note": "An injected NSAID (this guide's headache chapter); deep IM into the buttock, at most 2 days (NEMF). Not with any history of asthma, heart failure, heart disease or a past stroke, a stomach ulcer or bleeding, or any suspicion of a bleed in the brain (NEMF; this guide's diclofenac card).",
+    "note": "An injected NSAID (this guide's headache chapter); deep IM into the buttock, at most 2 days (NEMF). Not with any history of asthma, heart failure, heart disease or a past stroke, a peptic ulcer or bleeding, or any suspicion of intracranial haemorrhage (NEMF; this guide's diclofenac card).",
     "link": "#/drug/diclofenac",
     "avoidIn": {
      "pregnancy": {
@@ -182,13 +178,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: diclofenac is not recommended in moderate kidney impairment."
+      "text": "NEMF: diclofenac is not recommended in moderate renal impairment."
      },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "NEMF: diclofenac is not recommended in severe kidney impairment."
-     }
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: diclofenac is not recommended in severe renal impairment."}
     ],
     "sources": ["guide", "neml2025"]
    },
@@ -201,7 +193,7 @@ OPD_DATA.add("ddx", {
      "text": "For prevention: 40 mg (1 tablet) twice daily, increased every 3 to 4 weeks as needed up to 160 to 240 mg a day in divided doses; stop if no better after 6 weeks at the full dose",
      "calc": null
     },
-    "note": "For frequent or disabling attacks (as a rule, 2 or more bad attacks a month). Not with asthma, heart block or a slow pulse. Ask about mood: it is dangerous in overdose (this guide's headache chapter). Stocked from DH.",
+    "note": "For frequent or disabling attacks (as a rule, 2 or more bad attacks a month). Not with asthma, heart block or bradycardia. Ask about mood: it is dangerous in overdose (this guide's headache chapter). Stocked from DH.",
     "link": "#/drug/propranolol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -213,7 +205,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "For prevention: 12.5 mg (half a tablet) at night, increased slowly to 25 to 75 mg", "calc": null},
-    "note": "The STG 2024 alternative to propranolol; useful with poor sleep or tension-type headache too. Stocked from DH. Not after a recent heart attack, or with an irregular heart rhythm, heart block, mania or severe liver disease; best avoided in older people (falls, confusion). Drowsiness and a dry mouth are common; it is dangerous in overdose, so ask about mood and give small supplies (this guide's amitriptyline card and headache chapter).",
+    "note": "The STG 2024 alternative to propranolol; useful with poor sleep or tension-type headache too. Stocked from DH. Not after a recent MI, or with an irregular heart rhythm, heart block, mania or severe liver disease; best avoided in older people (falls, confusion). Drowsiness and a dry mouth are common; it is dangerous in overdose, so ask about mood and give small supplies (this guide's amitriptyline card and headache chapter).",
     "link": "#/drug/amitriptyline",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],

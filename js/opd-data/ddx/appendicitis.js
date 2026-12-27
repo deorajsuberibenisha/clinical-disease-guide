@@ -1,9 +1,9 @@
 OPD_DATA.add("ddx", {
  "appendicitis": {
-  "name": "Appendicitis",
+  "name": "Acute appendicitis",
   "page": "appendicitis-adult",
   "ask": [
-   "Began around the navel, then settled in the right lower abdomen?",
+   "Periumbilical at first, then settled in the right iliac fossa?",
    "Lost the appetite; vomiting that came after the pain?",
    "Worse on coughing, walking or bumps in the road?",
    "Suddenly better, then worse all over? Think of a burst appendix.",
@@ -58,7 +58,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -83,13 +83,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: diclofenac is not recommended in moderate kidney impairment."
+      "text": "NEMF: diclofenac is not recommended in moderate renal impairment."
      },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "NEMF: diclofenac is not recommended in severe kidney impairment."
-     }
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: diclofenac is not recommended in severe renal impairment."}
     ],
     "sources": ["neml2025", "stg2024"]
    },
@@ -172,7 +168,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
-  "short": "Appendicitis",
+  "short": "Acute appendicitis",
   "weights": {"abdominal-pain": 2.4, "fever": 1, "diarrhoea-vomiting": 1.3, "urine-symptoms": 0.2},
   "signs": [],
   "look": [

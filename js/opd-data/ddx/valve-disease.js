@@ -1,18 +1,18 @@
 OPD_DATA.add("ddx", {
  "valve-disease": {
-  "name": "Heart valve disease (rheumatic, or a tight aortic valve)",
+  "name": "Valvular heart disease (rheumatic, or aortic stenosis)",
   "page": "valvular-heart-disease",
   "ask": [
-   "Rheumatic fever or sore joints as a child, or told of a murmur?",
-   "Chest pain, a faint or breathlessness on effort: a tight aortic valve?",
+   "Rheumatic fever or arthralgia as a child, or told of a murmur?",
+   "Chest pain, syncope or breathlessness on effort: aortic stenosis?",
    "Pregnant, or planning to be? Refer now.",
    "Fever for days: the valve may be infected. Three blood cultures before any antibiotic.",
-   "An uneven pulse, a weak side, or a stroke before?"
+   "Irregular pulse, hemiparesis, or a stroke before?"
   ],
   "exam": ["general", "heart", "chest", "jvp-legs"],
   "tests": [
    {"test": "echo", "supports": "Which valve, and how bad", "against": "Normal excludes it"},
-   {"test": "ecg", "supports": "Thick heart muscle, AF", "against": ""},
+   {"test": "ecg", "supports": "Hypertrophic cardiomyopathy, AF", "against": ""},
    {"test": "cxr", "supports": "Large heart, fluid", "against": ""},
    {"test": "blood-culture", "supports": "Fever: infected valve", "against": ""}
   ],
@@ -23,7 +23,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "20 to 40 mg (half to 1 tablet) each morning", "calc": null},
-    "note": "For swollen legs or wet lungs. Go gently with a tight aortic valve.",
+    "note": "For pedal oedema or pulmonary oedema. Go gently with aortic stenosis.",
     "link": "#/drug/furosemide",
     "avoidIn": {
      "pregnancy": {
@@ -53,7 +53,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Isosorbide dinitrate 5mg sublingual tablet",
     "classes": [],
     "role": "avoid",
-    "dose": {"text": "No nitrate with a tight aortic valve", "calc": null},
+    "dose": {"text": "No nitrate with aortic stenosis", "calc": null},
     "note": "The BP can fall suddenly.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -61,9 +61,9 @@ OPD_DATA.add("ddx", {
     "sources": ["guide"]
    }
   ],
-  "noFirstLineVerdict": "Refer for an echocardiogram: within 2 weeks; today with a faint, breathlessness at rest, a fever or a pregnancy. No heavy work before it.",
+  "noFirstLineVerdict": "Refer for an echocardiogram: within 2 weeks; today with syncope, breathlessness at rest, a fever or a pregnancy. No heavy work before it.",
   "sources": ["guide", "stg2024", "murtagh-ch30"],
-  "short": "Valve disease",
+  "short": "Valvular heart disease",
   "weights": {"chest-pain": 0.6, "breathlessness": 0.8, "dizziness": 0.4},
   "signs": [
    "murmur",
@@ -80,7 +80,7 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "echo", "when": null}
   ],
-  "avoid": "A nitrate when a murmur suggests a tight aortic valve",
+  "avoid": "A nitrate when a murmur suggests aortic stenosis",
   "avoidOnly": {
    "complaints": ["chest-pain"]
   },

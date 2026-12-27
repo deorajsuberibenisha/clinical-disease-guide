@@ -1,16 +1,16 @@
 OPD_DATA.add("ddx", {
  "bowel-ischaemia": {
-  "name": "Bowel ischaemia",
+  "name": "Acute mesenteric ischaemia",
   "page": "mesenteric-ischaemia",
   "ask": [
    "Sudden severe pain, far worse than the soft abdomen suggests?",
-   "An irregular pulse, a recent heart attack, or heart failure?",
+   "An irregular pulse, a recent MI, or heart failure?",
    "For weeks before: pain after every meal, weight loss, fear of eating?",
    "Blood in the stool, late?"
   ],
   "exam": ["general", "heart", "abdomen", "rectal"],
   "tests": [
-   {"test": "ecg", "supports": "Atrial fibrillation, or a recent heart attack", "against": ""},
+   {"test": "ecg", "supports": "Atrial fibrillation, or a recent MI", "against": ""},
    {
     "test": "ct-abdomen",
     "supports": "CT angiography shows the blocked vessel: refer for it at once",
@@ -49,7 +49,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -102,7 +102,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch24"],
-  "short": "Bowel ischaemia",
+  "short": "Mesenteric ischaemia",
   "weights": {"abdominal-pain": 0.5, "diarrhoea-vomiting": 0.4},
   "signs": [],
   "look": [

@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "glomerulonephritis": {
-  "name": "Nephritis (glomerulonephritis)",
+  "name": "Glomerulonephritis",
   "page": "glomerular-adult",
   "ask": [
    "Cola or tea coloured, foamy urine, and less of it?",
-   "Puffy face in the morning, swollen legs, breathless?",
+   "Facial puffiness in the morning, pedal oedema, breathless?",
    "Sore throat or skin sores 2 to 6 weeks ago?",
-   "Rash, sore joints, coughing blood, hepatitis B?"
+   "Rash, arthralgia, haemoptysis, hepatitis B?"
   ],
   "exam": ["general", "heart", "jvp-legs", "chest", "abdomen", "skin"],
   "tests": [
@@ -29,7 +29,7 @@ OPD_DATA.add("ddx", {
     "avoidIn": {
      "pregnancy": {
       "action": "warn",
-      "text": "Furosemide: NEMF pregnancy category C. Swelling and high BP in pregnancy is pre-eclampsia until it is excluded."
+      "text": "Furosemide: NEMF pregnancy category C. Swelling and hypertension in pregnancy is pre-eclampsia until it is excluded."
      },
      "breastfeeding": null,
      "minAgeY": null
@@ -42,8 +42,8 @@ OPD_DATA.add("ddx", {
     "formulation": "Hydralazine 25mg tablet",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "25 mg twice daily, for high BP", "calc": null},
-    "note": "STG 2024 gives 25 to 50 mg a day. Not with a very fast pulse, cor pulmonale or a dissecting aneurysm; care with angina (NEMF).",
+    "dose": {"text": "25 mg twice daily, for hypertension", "calc": null},
+    "note": "STG 2024 gives 25 to 50 mg a day. Not with marked tachycardia, cor pulmonale or a dissecting aneurysm; care with angina (NEMF).",
     "link": "#/drug/hydralazine",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -69,7 +69,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -82,12 +82,12 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Less salt, fluids of 500 mL plus yesterday's urine, BP and weight every day, and refer.",
   "sources": ["stg2024", "guide", "murtagh-ch64"],
-  "short": "Nephritis",
+  "short": "Glomerulonephritis",
   "weights": {"urine-symptoms": 0.9, "fever": 0, "headache": 0.2, "abdominal-pain": 0.2},
   "signs": [],
   "look": [
-   {"sys": "general", "text": "BP, puffy face"},
-   {"sys": "cvs", "text": "Raised JVP, swollen legs"},
+   {"sys": "general", "text": "BP, facial puffiness"},
+   {"sys": "cvs", "text": "Raised JVP, pedal oedema"},
    {"sys": "skin", "text": "Rash, old skin sores"}
   ],
   "first": [

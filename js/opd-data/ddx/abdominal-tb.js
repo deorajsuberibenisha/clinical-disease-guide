@@ -4,9 +4,9 @@ OPD_DATA.add("ddx", {
   "page": "tb-adult",
   "ask": [
    "Weeks to months of pain on and off, weight loss, evening fever, night sweats?",
-   "Bouts of cramps with a swollen belly that settle by themselves (part-obstruction)?",
+   "Bouts of cramps with abdominal distension that settle by themselves (subacute obstruction)?",
    "TB before, a TB contact, a cough, HIV, diabetes or heavy alcohol?",
-   "A swelling belly (fluid)?"
+   "Increasing abdominal distension (ascites)?"
   ],
   "exam": ["general", "nodes", "abdomen", "chest"],
   "tests": [
@@ -64,7 +64,7 @@ OPD_DATA.add("ddx", {
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Ascites, doughy feel, a mass on the right"},
-   {"sys": "nodes", "text": "Neck or armpit nodes"},
+   {"sys": "nodes", "text": "Neck or axilla nodes"},
    {"sys": "general", "text": "Weight loss"}
   ],
   "first": [

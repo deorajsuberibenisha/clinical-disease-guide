@@ -4,14 +4,14 @@ OPD_DATA.add("ddx", {
   "page": "carpal-tunnel-adult",
   "ask": [
    "Tingling or numb in the thumb and first fingers, waking at night, better on shaking the hand?",
-   "Pregnant, diabetes, slow thyroid, rheumatoid arthritis, much weaving or drilling?",
+   "Pregnant, diabetes, hypothyroidism, rheumatoid arthritis, much weaving or drilling?",
    "Weak grip, dropping things, or a thin thumb pad? Refer.",
    "Both hands numb with patches on the skin? Think of leprosy or diabetes."
   ],
   "exam": ["general", "limb", "joint", "neck", "skin"],
   "tests": [
    {"test": "rbs", "supports": "Diabetes", "against": ""},
-   {"test": "tsh", "supports": "Slow thyroid", "against": ""},
+   {"test": "tsh", "supports": "Hypothyroidism", "against": ""},
    {"test": "pregnancy-test", "supports": "Common in pregnancy, and it settles after", "against": ""}
   ],
   "treatment": [
@@ -52,7 +52,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Splint the wrist straight every night for 6 to 8 weeks. Refer for surgery if it is always numb, weak or wasted.",
   "sources": ["guide", "murtagh-ch52"],
-  "short": "Carpal tunnel",
+  "short": "Carpal tunnel syndrome",
   "weights": {"joint-pain": 0.6, "fever": -2},
   "signs": ["carpal tunnel", "tinel", "phalen"],
   "look": [

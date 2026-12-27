@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "dead-bite": {
-  "name": "Dead or infected skin at the bite",
+  "name": "Local tissue necrosis or secondary infection of the bite",
   "page": "snakebite-adult",
   "ask": [
    "When was the bite, and was it cut, sucked, burnt or covered with paste?",
@@ -101,7 +101,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Clean, dry dressing, and refer to a surgeon. Black skin is cut away only once its edge is clear and the blood clots.",
   "sources": ["snakebite-bt2024", "who-snake2016", "stg2024"],
-  "short": "Dead or infected skin at the bite",
+  "short": "Local necrosis or infection",
   "weights": {"snake-bite": 0.7},
   "signs": [],
   "look": [

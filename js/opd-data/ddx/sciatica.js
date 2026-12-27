@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "sciatica": {
-  "name": "Slipped disc with sciatica",
+  "name": "Lumbar disc prolapse with radiculopathy (sciatica)",
   "page": "sciatica-radiculopathy",
   "ask": [
    "Pain down the leg, below the knee, worse than the back pain? Worse on coughing, sitting or bending?",
    "Numb or tingling: inner shin (L4), big toe (L5), outer foot (S1)?",
    "Foot drop, or getting weaker? Refer now.",
-   "Both legs, numb between the legs, or trouble passing urine? Cauda equina."
+   "Both legs, saddle anaesthesia, or trouble passing urine? Cauda equina."
   ],
   "exam": ["general", "back", "leg-nerves", "abdomen"],
   "tests": [
@@ -38,7 +38,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -99,13 +99,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: diclofenac is not recommended in moderate kidney impairment."
+      "text": "NEMF: diclofenac is not recommended in moderate renal impairment."
      },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "NEMF: diclofenac is not recommended in severe kidney impairment."
-     }
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: diclofenac is not recommended in severe renal impairment."}
     ],
     "sources": ["stg2024", "neml2025"]
    },
@@ -123,7 +119,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": 12
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: avoid codeine, or give less, in kidney impairment."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: avoid codeine, or give less, in renal impairment."}
     ],
     "sources": ["neml2025", "guide"]
    },
@@ -133,7 +129,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "12.5 mg (half a tablet) at bedtime; 25 mg after a week if needed", "calc": null},
-    "note": "Nerve pain that spoils the sleep after some weeks. The evidence in sciatica is weak: stop after 4 weeks if it does not help. Not after a recent heart attack or with a heart rhythm problem, a full bladder that does not empty, or glaucoma. Less in older people: falls.",
+    "note": "Nerve pain that spoils the sleep after some weeks. The evidence in sciatica is weak: stop after 4 weeks if it does not help. Not after a recent MI or with a heart rhythm problem, a distended bladder that does not empty, or glaucoma. Less in older people: falls.",
     "link": "#/drug/amitriptyline",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Amitriptyline: NEMF pregnancy category C; only when clearly needed."},
@@ -158,7 +154,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Keep moving, change position often, physiotherapy. Most settle in 6 to 12 weeks. Refer for weakness, or bad pain after 6 weeks.",
   "sources": ["stg2024", "guide", "murtagh-ch27"],
-  "short": "Slipped disc with sciatica",
+  "short": "Lumbar disc prolapse with sciatica",
   "weights": {"back-pain": 2.2, "fever": -1, "joint-pain": 0.4},
   "signs": [],
   "look": [

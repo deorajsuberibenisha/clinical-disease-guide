@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "slow-heartbeat": {
-  "name": "Slow heartbeat (heart block)",
+  "name": "Bradyarrhythmia (heart block)",
   "page": "arrhythmia-adult",
   "ask": [
-   "A faint with no warning, sitting or lying, with an injury?",
+   "Syncope with no warning, sitting or lying, with an injury?",
    "Pulse under 50? Count for a full minute.",
    "Metoprolol, propranolol, diltiazem, digoxin, or a wild plant or honey?",
-   "Heart attack, heart operation or rheumatic fever before? From 60?",
-   "Kidney disease: high potassium slows the heart."
+   "MI, heart operation or rheumatic fever before? From 60?",
+   "Renal disease: high potassium slows the heart."
   ],
   "exam": ["heart", "general", "standing-bp", "jvp-legs", "chest", "cns"],
   "tests": [
@@ -17,8 +17,8 @@ OPD_DATA.add("ddx", {
     "against": "Normal between attacks: a 24-hour ECG"
    },
    {"test": "rft", "supports": "High potassium", "against": ""},
-   {"test": "troponin", "supports": "A heart attack behind it", "against": ""},
-   {"test": "tsh", "supports": "An underactive thyroid", "against": ""},
+   {"test": "troponin", "supports": "An MI behind it", "against": ""},
+   {"test": "tsh", "supports": "Hypothyroidism", "against": ""},
    {"test": "holter", "supports": "Faints with a normal ECG", "against": ""},
    {"test": "echo", "supports": "The valves and the heart muscle", "against": ""}
   ],
@@ -29,7 +29,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "Low BP, a faint, chest pain or wet lungs with a slow pulse: 0.5 mg (about 0.8 mL) IV fast, again every 3 to 5 minutes, up to 3 mg",
+     "text": "Hypotension, syncope, chest pain or pulmonary oedema with bradycardia: 0.5 mg (about 0.8 mL) IV fast, again every 3 to 5 minutes, up to 3 mg",
      "calc": null
     },
     "note": "It may not work in complete block. Not with angle-closure glaucoma (NEMF), unless the life is at risk.",
@@ -65,7 +65,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025", "murtagh-ch43"],
-  "short": "Slow heartbeat",
+  "short": "Bradyarrhythmia (heart block)",
   "weights": {"dizziness": 0.9},
   "signs": [
    "pulse 24",
@@ -194,7 +194,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Slow heart with a faint or a low BP: lie them flat, ECG, IV line, treat now (see Treatment), stop what slows the heart, refer now",
+   "text": "Bradycardia with syncope or hypotension: lie them flat, ECG, IV line, treat now (see Treatment), stop what slows the heart, refer now",
    "words": ["complete heart block", "third degree heart block", "third degree block"],
    "all": [
     [

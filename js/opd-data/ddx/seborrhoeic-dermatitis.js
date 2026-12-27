@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "seborrhoeic-dermatitis": {
-  "name": "Seborrhoeic dermatitis and dandruff",
+  "name": "Seborrhoeic dermatitis",
   "page": "seb-napkin-dermatitis",
   "ask": [
    "Greasy yellow scales at the eyebrows, beside the nose, behind the ears, scalp, mid-chest?",

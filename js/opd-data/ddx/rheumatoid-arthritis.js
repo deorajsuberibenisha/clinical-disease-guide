@@ -53,7 +53,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -96,12 +96,12 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Methotrexate builds up in kidney impairment: a smaller dose, and the specialist decides."
+      "text": "Methotrexate builds up in renal impairment: a smaller dose, and the specialist decides."
      },
      {
       "belowCrcl": 30,
       "action": "hide",
-      "text": "Methotrexate: not with an eGFR under 30 (this guide's card; the NEMF lists kidney impairment as a contraindication)."
+      "text": "Methotrexate: not with an eGFR under 30 (this guide's card; the NEMF lists renal impairment as a contraindication)."
      }
     ],
     "sources": ["neml2025", "guide"]

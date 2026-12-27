@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "spinal-cancer": {
-  "name": "Cancer in the spine (spread, or myeloma)",
+  "name": "Spinal malignancy (metastases or myeloma)",
   "page": "cord-compression-adult",
   "ask": [
    "Cancer before: breast, prostate, lung, thyroid, kidney?",
@@ -53,7 +53,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["neml2025", "guide"]
@@ -63,7 +63,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Dexamethasone 4mg/mL injection (2mL) vial",
     "classes": [],
     "role": "severe",
-    "dose": {"text": "16 mg (4 mL, 2 vials) IV once, then 16 mg a day by mouth or IV", "calc": null},
+    "dose": {"text": "16 mg (4 mL, 2 vials) IV once, then 16 mg a day orally or IV", "calc": null},
     "note": "Only with weak or numb legs or trouble passing urine: at once, lying flat, and refer. Add omeprazole; check the RBS.",
     "link": "#/drug/dexamethasone",
     "avoidIn": {
@@ -97,7 +97,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -110,7 +110,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Refer: an MRI within a week, within 24 hours if the legs are weak.",
   "sources": ["guide", "murtagh-ch27"],
-  "short": "Cancer in the spine",
+  "short": "Spinal metastases or myeloma",
   "weights": {"back-pain": 0.8, "fever": 0},
   "signs": [
    "known cancer",

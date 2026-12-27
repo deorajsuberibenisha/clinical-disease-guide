@@ -1,19 +1,19 @@
 OPD_DATA.add("ddx", {
  "infection-after-birth": {
-  "name": "Infection after birth or abortion",
+  "name": "Puerperal or post-abortal sepsis",
   "page": "puerperal-preg",
   "ask": [
-   "Within 6 weeks of a birth, or after an abortion: fever, foul discharge, belly pain?",
-   "Caesarean, a long labour, waters gone long before, a birth at home?",
+   "Within 6 weeks of a birth, or after an abortion: fever, foul discharge, abdominal pain?",
+   "Caesarean, a long labour, prolonged rupture of membranes, a birth at home?",
    "After an abortion: where, by whom, what was used?",
-   "Still bleeding? Something left in the womb?",
+   "Still bleeding? Something left in the uterus?",
    "Another cause of the fever: breasts, urine, wound, calf, malaria?"
   ],
   "exam": ["general", "abdomen", "vulva", "speculum", "bimanual", "breasts", "calves"],
   "tests": [
    {"test": "cbc", "supports": "High or very low white cells; anaemia", "against": ""},
    {"test": "blood-culture", "supports": "Before the antibiotic, if there is no delay", "against": ""},
-   {"test": "ultrasound-abdomen", "supports": "Something left in the womb; an abscess", "against": ""},
+   {"test": "ultrasound-abdomen", "supports": "Something left in the uterus; an abscess", "against": ""},
    {"test": "urine-re", "supports": "Infection of the urine instead", "against": ""},
    {"test": "rft", "supports": "Before gentamicin", "against": ""},
    {"test": "malaria-rdt", "supports": "Fever, in the south or after travel", "against": ""}
@@ -99,7 +99,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
     "classes": [],
     "role": "severe",
-    "dose": {"text": "Low BP: 20 mL/kg fast, and again until the BP comes up", "calc": null},
+    "dose": {"text": "Hypotension: 20 mL/kg fast, and again until the BP comes up", "calc": null},
     "note": "Two lines, oxygen, catheter to measure the urine.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -122,13 +122,13 @@ OPD_DATA.add("ddx", {
     "sources": ["stg2024", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Admit. Refer when something is left in the womb, for an abscess, or when no better after 48 hours. None of these fits: ring the hospital for the antibiotic, and send her now.",
+  "noFirstLineVerdict": "Admit. Refer when something is left in the uterus, for an abscess, or when no better after 48 hours. None of these seizures: ring the hospital for the antibiotic, and send her now.",
   "sources": ["stg2024", "guide"],
-  "short": "Infection after birth or abortion",
+  "short": "Puerperal or post-abortal sepsis",
   "weights": {"vaginal-discharge": 0.4, "heavy-irregular-periods": 0.2},
   "signs": [],
   "look": [
-   {"sys": "abdomen", "text": "Womb large, soft and tender; stitches; tissue at the cervix"},
+   {"sys": "abdomen", "text": "Uterus large, soft and tender; stitches; tissue at the cervix"},
    {"sys": "skin", "text": "Caesarean wound, breasts"}
   ],
   "first": [
@@ -144,7 +144,7 @@ OPD_DATA.add("ddx", {
    },
    {
     "test": "ultrasound-abdomen",
-    "when": "something left in the womb",
+    "when": "something left in the uterus",
     "needs": [
      "delivered 1 days",
      "delivered 2 days",
@@ -1273,7 +1273,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Fever or foul discharge within 6 weeks of a birth, or after an abortion: admit. Drip, blood culture, first antibiotics before the journey (see Treatment), refer",
+   "text": "Fever or foul discharge within 6 weeks of a birth, or after an abortion: admit. IV fluids, blood culture, first antibiotics before the journey (see Treatment), refer",
    "words": [
     "foul smelling lochia",
     "foul lochia",

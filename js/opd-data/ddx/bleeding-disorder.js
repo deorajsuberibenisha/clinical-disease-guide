@@ -1,19 +1,19 @@
 OPD_DATA.add("ddx", {
  "bleeding-disorder": {
-  "name": "Bleeding disorder, low platelets or blood thinner",
+  "name": "Coagulopathy, thrombocytopenia or anticoagulant effect",
   "page": "haemophilia-vwd",
   "ask": [
-   "Heavy since the first period?",
+   "Heavy since menarche?",
    "Bled a lot after a tooth, an operation or a birth?",
-   "Bruises larger than 5 cm, nose bleeds over 10 minutes, bleeding gums?",
+   "Bruises larger than 5 cm, epistaxis over 10 minutes, bleeding gums?",
    "Someone in the family who bleeds?",
-   "Warfarin, aspirin, another blood thinner? Fever, dengue season?"
+   "Warfarin, aspirin, another anticoagulant? Fever, dengue season?"
   ],
   "exam": ["general", "skin", "mouth-ears", "nodes", "abdomen"],
   "tests": [
    {
     "test": "cbc",
-    "supports": "Low platelets, or odd white cells (leukaemia)",
+    "supports": "Thrombocytopenia, or odd white cells (leukaemia)",
     "against": "Normal platelets do not rule out von Willebrand disease"
    },
    {"test": "inr", "supports": "Warfarin or liver disease", "against": "Normal in von Willebrand disease"},
@@ -22,9 +22,9 @@ OPD_DATA.add("ddx", {
     "supports": "Haemophilia carrier, von Willebrand disease",
     "against": "Can be normal in both"
    },
-   {"test": "blood-film", "supports": "Low platelets or odd cells", "against": ""},
+   {"test": "blood-film", "supports": "Thrombocytopenia or odd cells", "against": ""},
    {"test": "dengue-rapid", "supports": "Fever with a heavy period", "against": ""},
-   {"test": "lft", "supports": "Yellow eyes, alcohol", "against": ""},
+   {"test": "lft", "supports": "Jaundice, alcohol", "against": ""},
    {"test": "hb", "supports": "Everyone", "against": ""}
   ],
   "treatment": [
@@ -34,7 +34,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "1 g (4 tablets) 3 times a day on the heavy days, for up to 4 days", "calc": null},
-    "note": "Not in dengue, where it is not advised. Not with a past clot or fits, and not together with the pill (NEMF: care).",
+    "note": "Not in dengue, where it is not advised. Not with previous VTE or seizures, and not together with the pill (NEMF: care).",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {
      "pregnancy": {
@@ -48,7 +48,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["guide", "obrien2018", "neml2025"]
@@ -59,7 +59,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day", "calc": null},
-    "note": "Through the specialist. First a pregnancy test and the BP. Not with a past clot, a high BP, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some fit medicines weaken it.",
+    "note": "Through the specialist. First a pregnancy test and the BP. Not with previous VTE, hypertension, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some antiepileptics weaken it.",
     "link": "#/drug/coc",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Combined pill: NEMF pregnancy category X. Pregnancy test first."},
@@ -67,7 +67,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in kidney disease."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in renal disease."}
     ],
     "sources": ["guide", "obrien2018", "neml2025"]
    },
@@ -77,7 +77,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day, until 3 months after the Hb is normal", "calc": null},
-    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Black stools are normal. Not with tea or milk. A line on food and worms too.",
+    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Melaena are normal. Not with tea or milk. A line on food and worms too.",
     "link": "#/drug/ferrous",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -92,7 +92,7 @@ OPD_DATA.add("ddx", {
      "text": "10 mg/kg (at most 600 mg, 6 mL) IV slowly over 10 minutes, every 8 hours",
      "calc": {"mgPerKg": 10, "maxMg": 600, "per": "dose", "roundTo": 50}
     },
-    "note": "Bleeding that does not stop, and she is not pregnant. At every PHC. Fluids with it, and refer. Not with a past clot or fits, and not together with the pill (NEMF: care).",
+    "note": "Bleeding that does not stop, and she is not pregnant. At every PHC. Fluids with it, and refer. Not with previous VTE or seizures, and not together with the pill (NEMF: care).",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {
      "pregnancy": {
@@ -106,7 +106,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["msf-gynae", "aafp-aub2019", "neml2025"]
@@ -126,7 +126,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "aafp-aub2019", "obrien2018"],
-  "short": "Bleeding disorder or blood thinner",
+  "short": "Coagulopathy or anticoagulant",
   "weights": {"heavy-irregular-periods": 0.8},
   "signs": [
    "von willebrand",
@@ -150,12 +150,12 @@ OPD_DATA.add("ddx", {
    {"sys": "abdomen", "text": "Spleen"}
   ],
   "first": [
-   {"test": "cbc", "when": "bruises, or heavy since the first period"},
-   {"test": "inr", "when": "bruises, or heavy since the first period"}
+   {"test": "cbc", "when": "bruises, or heavy since menarche"},
+   {"test": "inr", "when": "bruises, or heavy since menarche"}
   ],
   "avoid": null,
   "act": {
-   "text": "Bruises, bleeding gums or fever with a heavy period: CBC today. Think of dengue, low platelets and leukaemia. No injection into a muscle",
+   "text": "Bruises, bleeding gums or fever with a heavy period: CBC today. Think of dengue, thrombocytopenia and leukaemia. No IM injection",
    "words": [
     "bruises",
     "bruising",

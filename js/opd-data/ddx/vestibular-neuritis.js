@@ -1,18 +1,18 @@
 OPD_DATA.add("ddx", {
  "vestibular-neuritis": {
-  "name": "Vestibular neuritis or labyrinthitis (inflamed balance nerve)",
+  "name": "Vestibular neuritis or labyrinthitis",
   "page": "vestibular-neuritis",
   "ask": [
    "Came over hours, and spins all the time for a day or more, worse on any movement?",
-   "Vomiting; a cold or a fever before it?",
+   "Vomiting; a viral URTI or a fever before it?",
    "Hearing as before? Lost with it: labyrinthitis, ENT within 24 hours.",
    "Can they stand and walk, even if swaying? If not, think of a stroke.",
-   "Over 60, high BP, diabetes, smoking, or a new headache? Think of a stroke."
+   "Over 60, hypertension, diabetes, smoking, or a new headache? Think of a stroke."
   ],
   "exam": ["general", "balance", "ears", "cns", "standing-bp"],
   "tests": [
    {"test": "rbs", "supports": "", "against": "Low or high: another cause"},
-   {"test": "ecg", "supports": "", "against": "An uneven pulse: a clot to the brain"},
+   {"test": "ecg", "supports": "", "against": "Irregular pulse: cardioembolic stroke"},
    {"test": "audiogram", "supports": "Hearing lost: labyrinthitis", "against": ""},
    {
     "test": "ct-head",
@@ -70,7 +70,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment avoid metoclopramide or use small doses (more abnormal movements)."
+      "text": "NEMF: in severe renal impairment avoid metoclopramide or use small doses (more abnormal movements)."
      }
     ],
     "sources": ["neml2025"]

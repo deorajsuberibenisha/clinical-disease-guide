@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "venom-eye": {
-  "name": "Cobra venom in the eye",
+  "name": "Venom ophthalmia (cobra venom in the eye)",
   "page": "snakebite-adult",
   "ask": ["Washed at once? With what, and for how long?", "Can they see? One eye or both?", "Any bite as well?"],
   "exam": ["eyes", "bite-limb", "cns"],
@@ -51,7 +51,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "avoid",
     "dose": {"text": "No steroid drops", "calc": null},
-    "note": "They can make an ulcer of the cornea worse.",
+    "note": "They can make a corneal ulcer worse.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -62,7 +62,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Antisnake venom serum (Viper,cobra and krait) 10g dried powder for injection vial",
     "classes": [],
     "role": "avoid",
-    "dose": {"text": "No antivenom in the eye or by drip", "calc": null},
+    "dose": {"text": "No antivenom in the eye or by infusion", "calc": null},
     "note": "It irritates the eye and does not help. A bite as well is treated as a bite.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -72,7 +72,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Wash, cover the eye, and refer for a slit lamp.",
   "sources": ["who-snake2016", "guide"],
-  "short": "Cobra venom in the eye",
+  "short": "Venom ophthalmia",
   "weights": {"snake-bite": 0.1},
   "signs": [
    "spat by snake",
@@ -136,7 +136,7 @@ OPD_DATA.add("ddx", {
    "hit by venom"
   ],
   "look": [
-   {"sys": "eyes", "text": "Sight in each eye; a grey or green-stained patch on the cornea"},
+   {"sys": "eyes", "text": "Vision in each eye; a grey or green-stained patch on the cornea"},
    {"sys": "skin", "text": "A bite as well?"}
   ],
   "first": [],

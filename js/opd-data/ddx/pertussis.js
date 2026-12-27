@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "pertussis": {
-  "name": "Whooping cough (pertussis)",
+  "name": "Pertussis (whooping cough)",
   "page": "pertussis",
   "ask": [
    "Bouts of coughing, worse at night, ending in a whoop, vomiting or gasping?",
@@ -26,7 +26,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment, maximum 1.5 g a day (risk to hearing)."
+      "text": "NEMF: in severe renal impairment, maximum 1.5 g a day (risk to hearing)."
      }
     ],
     "sources": ["guide"]
@@ -60,7 +60,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch32"],
-  "short": "Whooping cough",
+  "short": "Pertussis",
   "weights": {"cough": 2},
   "signs": ["whoop", "whooping"],
   "look": [

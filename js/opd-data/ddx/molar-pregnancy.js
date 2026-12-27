@@ -3,9 +3,9 @@ OPD_DATA.add("ddx", {
   "name": "Molar pregnancy",
   "page": "gestational-trophoblastic",
   "ask": [
-   "Womb larger than the dates? Very bad vomiting?",
+   "Uterus larger than the dates? Very bad vomiting?",
    "Grape-like tissue passed?",
-   "High BP before 20 weeks, or a fast pulse and shaking?",
+   "Hypertension before 20 weeks, or tachycardia and shaking?",
    "A mole before? Under 16 or over 40?",
    "Still bleeding or test positive weeks after a miscarriage or a birth?"
   ],
@@ -20,7 +20,7 @@ OPD_DATA.add("ddx", {
    {"test": "hb", "supports": "Everyone", "against": ""},
    {"test": "blood-group", "supports": "Everyone", "against": ""},
    {"test": "cxr", "supports": "Before treatment", "against": ""},
-   {"test": "tsh", "supports": "Fast pulse, tremor", "against": ""}
+   {"test": "tsh", "supports": "Tachycardia, tremor", "against": ""}
   ],
   "treatment": [
    {
@@ -28,8 +28,8 @@ OPD_DATA.add("ddx", {
     "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
     "classes": [],
     "role": "severe",
-    "dose": {"text": "Faint or low BP: 20 mL/kg fast, and again until the BP comes up", "calc": null},
-    "note": "Two lines, blood group and donors. Do not empty the womb in a small hospital: it can bleed very hard.",
+    "dose": {"text": "Syncope or hypotension: 20 mL/kg fast, and again until the BP comes up", "calc": null},
+    "note": "Two lines, blood group and donors. Do not evacuate the uterus in a small hospital: it can bleed very hard.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -70,7 +70,7 @@ OPD_DATA.add("ddx", {
    "uterus larger than period of gestation"
   ],
   "look": [
-   {"sys": "abdomen", "text": "Womb bigger than the dates"}
+   {"sys": "abdomen", "text": "Uterus bigger than the dates"}
   ],
   "first": [
    {
@@ -109,7 +109,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Womb too big for the dates, or grape-like tissue: possible molar pregnancy. IV line, blood group, refer now. Do not empty the womb in a small hospital",
+   "text": "Uterus too big for the dates, or grape-like tissue: possible molar pregnancy. IV line, blood group, refer now. Do not evacuate the uterus in a small hospital",
    "words": [
     "molar pregnancy",
     "vesicular mole",

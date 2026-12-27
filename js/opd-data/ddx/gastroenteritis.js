@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "gastroenteritis": {
-  "name": "Gastroenteritis or food poisoning",
+  "name": "Acute gastroenteritis (food poisoning included)",
   "page": "ge-adult",
   "ask": [
    "Loose stools and vomiting, with cramps that ease after a stool? How many times a day?",
    "Others ill after the same meal, outside food, unsafe water, travel?",
-   "Little urine, very thirsty, dizzy on standing?",
+   "Oliguria, very thirsty, dizzy on standing?",
    "Blood in the stool, or a high fever? Then think of dysentery.",
    "Pain before the vomiting, or pain staying in one place? Look for a surgical cause.",
    "Vomiting with no loose stool at all? Look for another cause first."
@@ -17,7 +17,7 @@ OPD_DATA.add("ddx", {
     "supports": "Blood, pus cells, amoebae or Giardia point to another cause",
     "against": "Not needed for ordinary watery diarrhoea"
    },
-   {"test": "rft", "supports": "If very dry, older, or passing little urine", "against": ""},
+   {"test": "rft", "supports": "If very dry, older, or oliguric", "against": ""},
    {"test": "rbs", "supports": "Diabetes, or a low glucose", "against": ""}
   ],
   "treatment": [
@@ -65,7 +65,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment avoid metoclopramide or use small doses (more abnormal movements)."
+      "text": "NEMF: in severe renal impairment avoid metoclopramide or use small doses (more abnormal movements)."
      }
     ],
     "sources": ["neml2025"]
@@ -91,7 +91,7 @@ OPD_DATA.add("ddx", {
      "text": "Severe dehydration: 30 mL/kg in 30 minutes (again if the pulse is still weak), then 70 mL/kg over 2.5 to 3 hours",
      "calc": null
     },
-    "note": "Then ORS as soon as they can drink. Heart failure, kidney disease or frail: 250 to 500 mL at a time. Check the pulse, BP, chest and urine often. 0.9% saline if there is none.",
+    "note": "Then ORS as soon as they can drink. Heart failure, renal disease or frail: 250 to 500 mL at a time. Check the pulse, BP, chest and urine often. 0.9% saline if there is none.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -122,7 +122,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch34"],
-  "short": "Gastroenteritis",
+  "short": "Acute gastroenteritis",
   "weights": {"abdominal-pain": 2.8, "fever": 1, "diarrhoea-vomiting": 3},
   "signs": [],
   "look": [

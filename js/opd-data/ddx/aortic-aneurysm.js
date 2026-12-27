@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "aortic-aneurysm": {
-  "name": "Aortic aneurysm (leaking or ruptured)",
+  "name": "Abdominal aortic aneurysm (leaking or ruptured)",
   "page": "aortic-aneurysm-dissection",
   "ask": [
-   "Over 60, a man, a smoker, or high BP?",
-   "Sudden pain in the abdomen, back or loin, with a faint or collapse?",
-   "A first 'kidney stone' after 60? Look at the aorta first."
+   "Over 60, a man, a smoker, or hypertension?",
+   "Sudden pain in the abdomen, back or loin, with syncope or collapse?",
+   "A first 'renal calculus' after 60? Look at the aorta first."
   ],
   "exam": ["general", "heart", "abdomen", "jvp-legs"],
   "tests": [
@@ -42,7 +42,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -52,7 +52,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Diclofenac sodium 25mg/mL for both IM and IV injection (3mL) ampoule",
     "classes": ["nsaid"],
     "role": "avoid",
-    "dose": {"text": "No diclofenac for a first 'kidney stone' after 60, until the aorta has been seen", "calc": null},
+    "dose": {"text": "No diclofenac for a first 'renal calculus' after 60, until the aorta has been seen", "calc": null},
     "note": "It treats the wrong illness and harms the kidneys.",
     "link": "#/drug/diclofenac",
     "avoidIn": {
@@ -67,24 +67,20 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: diclofenac is not recommended in moderate kidney impairment."
+      "text": "NEMF: diclofenac is not recommended in moderate renal impairment."
      },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "NEMF: diclofenac is not recommended in severe kidney impairment."
-     }
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: diclofenac is not recommended in severe renal impairment."}
     ],
     "sources": ["guide", "neml2025"]
    }
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch24"],
-  "short": "Aortic aneurysm",
+  "short": "Abdominal aortic aneurysm",
   "weights": {"abdominal-pain": 0.5, "back-pain": 0.5},
   "signs": [],
   "look": [
-   {"sys": "abdomen", "text": "Pulsating mass above the navel"},
+   {"sys": "abdomen", "text": "Pulsating mass above the umbilicus"},
    {"sys": "cvs", "text": "Femoral pulses"}
   ],
   "first": [

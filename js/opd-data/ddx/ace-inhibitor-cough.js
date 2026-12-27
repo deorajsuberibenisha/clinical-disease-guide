@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "ace-inhibitor-cough": {
-  "name": "Medicine side effect (usually an ACE inhibitor)",
+  "name": "Drug-induced cough (usually an ACE inhibitor)",
   "page": "chronic-cough-adult",
   "ask": [
    "Taking enalapril, ramipril, lisinopril, captopril or perindopril?",

@@ -1,22 +1,22 @@
 OPD_DATA.add("ddx", {
  "high-bp": {
-  "name": "High BP",
+  "name": "Hypertension",
   "page": "htn-adult",
   "ask": [
    "Measured right: seated 5 minutes, arm at heart level, twice?",
    "Known, and tablets missed? Or taking too many?",
-   "Headache, blurred sight, confusion, chest pain, breathless, a weak side? An emergency.",
+   "Headache, blurred vision, confusion, chest pain, breathless, hemiparesis? An emergency.",
    "Pregnant or just delivered? Pre-eclampsia.",
    "Salt in suja, ezay and pickles; ara, tobacco; NSAIDs, steroids, the pill?",
-   "High BP alone rarely makes anyone dizzy: look for a second cause."
+   "Hypertension alone rarely makes anyone dizzy: look for a second cause."
   ],
   "exam": ["general", "standing-bp", "heart", "fundi", "cns", "jvp-legs"],
   "tests": [
    {"test": "rft", "supports": "Kidneys and potassium", "against": ""},
    {"test": "rbs", "supports": "Diabetes with it", "against": ""},
-   {"test": "ecg", "supports": "A thick heart muscle", "against": ""},
+   {"test": "ecg", "supports": "Hypertrophic cardiomyopathy", "against": ""},
    {"test": "urine-re", "supports": "Protein: kidneys, or pre-eclampsia", "against": ""},
-   {"test": "lipids", "supports": "Risk of a stroke or a heart attack", "against": ""}
+   {"test": "lipids", "supports": "Risk of a stroke or an MI", "against": ""}
   ],
   "treatment": [
    {
@@ -98,7 +98,7 @@ OPD_DATA.add("ddx", {
      "text": "Emergency (180/110 or more with a brain, eye, heart or kidney sign): 20 mg (4 mL) IV over 2 minutes, then 40 mg (8 mL) after 10 minutes if needed; 300 mg at most",
      "calc": null
     },
-    "note": "Bring it down by a quarter in the first hour, no more. A stroke has its own limits. Not with asthma, a slow pulse, heart block or heart failure (NEMF).",
+    "note": "Bring it down by a quarter in the first hour, no more. A stroke has its own limits. Not with asthma, bradycardia, heart block or heart failure (NEMF).",
     "link": "#/drug/labetalol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -113,7 +113,7 @@ OPD_DATA.add("ddx", {
      "text": "Pregnant, 160/110 or more: 5 mg (a quarter of the ampoule, diluted to 10 mL) IV slowly, again every 20 to 30 minutes",
      "calc": null
     },
-    "note": "Stocked at every post. Not with chest pain or a torn aorta.",
+    "note": "Stocked at every post. Not with chest pain or aortic dissection.",
     "link": "#/drug/hydralazine_iv",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -125,7 +125,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "avoid",
     "dose": {"text": "No nifedipine under the tongue, bitten or crushed", "calc": null},
-    "note": "The BP can crash: stroke, heart attack, death.",
+    "note": "The BP can crash: stroke, MI, death.",
     "link": "#/drug/nifedipine",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -134,7 +134,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "stg2024", "neml2025"],
-  "short": "High BP",
+  "short": "Hypertension",
   "weights": {"dizziness": 1.6},
   "signs": [
    "bp 160",
@@ -253,7 +253,7 @@ OPD_DATA.add("ddx", {
   "avoid": null,
   "against": ["bp 80", "bp 90", "low bp"],
   "act": {
-   "text": "Very high BP with a danger sign: an emergency (in pregnancy, pre-eclampsia). Look in the eyes, ECG, RFT, bring it down slowly (see Treatment), refer now",
+   "text": "Severe hypertension with a danger sign: an emergency (in pregnancy, pre-eclampsia). Look in the eyes, ECG, RFT, bring it down slowly (see Treatment), refer now",
    "words": ["hypertensive emergency", "hypertensive encephalopathy", "malignant hypertension"],
    "all": [
     [

@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "tight-limb": {
-  "name": "Tight limb (compartment syndrome), or a tight band",
+  "name": "Compartment syndrome, or a tourniquet left on",
   "page": "compartment-adult",
   "ask": [
    "Is a band still on? Since when?",
@@ -32,7 +32,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["snakebite-bt2024", "neml2025"]
@@ -52,7 +52,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Limb level with the heart, antivenom first when there are signs of venom, and the surgeon now. No cut until the blood clots: most swollen limbs do not need one.",
   "sources": ["snakebite-bt2024", "who-snake2016", "guide"],
-  "short": "Tight limb or tight band",
+  "short": "Compartment syndrome or tourniquet",
   "weights": {"snake-bite": 0.6},
   "signs": ["compartment syndrome"],
   "look": [
@@ -66,7 +66,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "A tight band is on: leave it until a drip and the team are ready for a collapse, then release it. Write down when it was tied",
+   "text": "A tourniquet is on: leave it until IV access and the team are ready for a collapse, then release it. Write down when it was tied",
    "words": [
     "tied a",
     "tied around",

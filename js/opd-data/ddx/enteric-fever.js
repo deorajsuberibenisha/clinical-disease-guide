@@ -17,7 +17,7 @@ OPD_DATA.add("ddx", {
    },
    {
     "test": "cbc",
-    "supports": "Normal or low WBC, sometimes low platelets",
+    "supports": "Normal or low WBC, sometimes thrombocytopenia",
     "against": "Marked neutrophilia points elsewhere"
    },
    {"test": "lft", "supports": "Mildly raised ALT and AST", "against": ""}
@@ -98,7 +98,7 @@ OPD_DATA.add("ddx", {
   "signs": [],
   "look": [
    {"sys": "general", "text": "Pulse slow for the fever"},
-   {"sys": "abdomen", "text": "Tender abdomen, large liver or spleen"},
+   {"sys": "abdomen", "text": "Tender abdomen, hepatosplenomegaly"},
    {"sys": "skin", "text": "Rose spots"}
   ],
   "first": [

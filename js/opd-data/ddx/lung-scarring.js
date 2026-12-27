@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "lung-scarring": {
-  "name": "Scarred lung (interstitial lung disease)",
+  "name": "Interstitial lung disease (pulmonary fibrosis)",
   "page": "ild-adult",
   "ask": [
    "Over 45, a dry cough, and breathless on effort, worse over months?",
    "Birds in the house, mouldy hay, damp wood, dust at work?",
    "Nitrofurantoin, methotrexate, amiodarone, or radiotherapy to the chest?",
-   "Sore joints, tight skin, white fingers, dry eyes?",
+   "Arthralgia, tight skin, white fingers, dry eyes?",
    "Was TB looked for first?"
   ],
   "exam": ["general", "chest", "hands", "jvp-legs", "joint"],
@@ -45,7 +45,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Stop the cause: the birds, the hay, the dust, the medicine, tobacco. Walk them along the corridor: the SpO₂ falls early. Refer for a CT and a chest physician; within days if it got worse in weeks.",
   "sources": ["guide", "murtagh-ch38"],
-  "short": "Scarred lung",
+  "short": "Interstitial lung disease",
   "weights": {"breathlessness": 0.3},
   "signs": [
    "clubbing",

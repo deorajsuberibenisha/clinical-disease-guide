@@ -6,8 +6,8 @@ OPD_DATA.add("ddx", {
    "Paddy field, flood water, mud, drains, or animal (rat, cattle, pig) urine in the last 3 weeks?",
    "Severe calf pain?",
    "Red eyes without discharge?",
-   "Yellow eyes, dark urine, or passing less urine?",
-   "Coughing blood or breathless? (Lung involvement often comes around days 4 to 6.)"
+   "Jaundice, dark urine, or passing less urine?",
+   "Haemoptysis or breathless? (Lung involvement often comes around days 4 to 6.)"
   ],
   "exam": ["eyes", "calves", "abdomen", "nodes", "chest", "general"],
   "tests": [
@@ -23,7 +23,7 @@ OPD_DATA.add("ddx", {
     "against": "Very high ALT and AST favour viral hepatitis"
    },
    {"test": "urine-re", "supports": "Protein, red cells or casts", "against": ""},
-   {"test": "cbc", "supports": "High neutrophils, low platelets", "against": ""}
+   {"test": "cbc", "supports": "High neutrophils, thrombocytopenia", "against": ""}
   ],
   "treatment": [
    {
@@ -122,7 +122,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Jaundice or little urine with a fever: LFT, RFT and a malaria RDT, and refer",
+   "text": "Jaundice or oliguria with a fever: LFT, RFT and a malaria RDT, and refer",
    "words": ["jaundice", "jaundiced", "icterus", "yellow eyes", "oliguria", "anuria", "little urine", "dark urine"],
    "only": {
     "complaints": ["fever", "headache", "abdominal-pain"],

@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "boil": {
-  "name": "Boil, abscess or folliculitis",
+  "name": "Furuncle, abscess or folliculitis",
   "page": "ssti-adult",
   "ask": [
    "Soft in the middle? Then it needs opening, not tablets.",
@@ -11,7 +11,7 @@ OPD_DATA.add("ddx", {
   ],
   "exam": ["general", "rash", "nodes"],
   "tests": [
-   {"test": "rbs", "supports": "Every adult with a boil", "against": ""},
+   {"test": "rbs", "supports": "Every adult with a furuncle", "against": ""},
    {"test": "pus-swab", "supports": "Comes back, or on the face or hand", "against": ""},
    {"test": "hiv-rapid", "supports": "Many, or they keep coming back", "against": ""}
   ],
@@ -22,14 +22,14 @@ OPD_DATA.add("ddx", {
     "classes": ["penicillin"],
     "role": "alternative",
     "dose": {"text": "500 mg (2 capsules) every 6 hours on an empty stomach, for 5 to 7 days", "calc": null},
-    "note": "As well as opening it, and only for: face, nose, hands or genitals, several boils, spreading redness, fever, diabetes, HIV.",
+    "note": "As well as opening it, and only for: face, nose, hands or genitals, several furuncles, spreading redness, fever, diabetes, HIV.",
     "link": "#/drug/cloxacillin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["stg2024", "guide", "neml2025"]
@@ -81,7 +81,10 @@ OPD_DATA.add("ddx", {
     "formulation": "Mupirocin 2% cream (15g) tube",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "Boils that keep coming: inside the nose, armpits and groin twice a day for 5 days", "calc": null},
+    "dose": {
+     "text": "Furuncles that keep coming: inside the nose, axillae and groin twice a day for 5 days",
+     "calc": null
+    },
     "note": "",
     "link": "#/drug/mupirocin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -106,7 +109,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Warm wet cloth 10 minutes, 4 times a day, until it is soft; then open it, let all the pus out, clean and cover. Do not squeeze, above all on the nose and upper lip. A breast, hand, neck or anal abscess goes to the surgeon.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch113"],
-  "short": "Boil or abscess",
+  "short": "Furuncle or abscess",
   "weights": {"rash-itch": 1.0, "fever": 0.3, "vaginal-discharge": 0.15},
   "signs": [
    "boil",
@@ -131,7 +134,7 @@ OPD_DATA.add("ddx", {
     "needs": ["comes back", "recurrent", "again and again", "repeated"]
    }
   ],
-  "avoid": "Tablets in place of opening a boil that is soft",
+  "avoid": "Tablets in place of opening a furuncle that is soft",
   "avoidOnly": {
    "complaints": ["rash-itch"],
    "notSites": ["face"],

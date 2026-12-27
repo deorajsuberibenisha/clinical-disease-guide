@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "spinal-infection": {
-  "name": "Infection of the spine (disc, abscess, brucellosis)",
+  "name": "Spinal infection (discitis, epidural abscess, brucellosis)",
   "page": "spondylodiscitis",
   "ask": [
    "Constant pain, night and day, with fever? Half of them have no fever.",
-   "Diabetes, HIV, steroids, dialysis, a drip, injections, a boil or an operation in the last months?",
+   "Diabetes, HIV, steroids, dialysis, IV fluids, injections, a furuncle or an operation in the last months?",
    "Yaks or cattle, a birth or abortion in the herd, raw milk (brucellosis)?",
    "Weak or numb legs, or trouble passing urine? Abscess: refer now."
   ],
@@ -60,7 +60,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -83,13 +83,13 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Take two sets of blood cultures and refer. If the patient is stable with strong legs, the antibiotic waits for the cultures. Brucellosis: serum to RCDC; a specialist starts the treatment.",
   "sources": ["stg2024", "guide", "zoonoses2025", "murtagh-ch27"],
-  "short": "Spinal infection (disc, abscess, brucellosis)",
+  "short": "Discitis or epidural abscess",
   "weights": {"back-pain": 0.8, "fever": 1.4},
   "signs": [],
   "look": [
    {"sys": "msk", "text": "Very tender spine, kept stiff"},
    {"sys": "cvs", "text": "New murmur"},
-   {"sys": "skin", "text": "Boils, drip and injection sites"}
+   {"sys": "skin", "text": "Furuncles, IV cannula and injection sites"}
   ],
   "first": [
    {"test": "cbc", "when": null},

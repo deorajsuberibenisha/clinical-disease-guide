@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "medicine-gut-upset": {
-  "name": "Medicine side effect, or an antibiotic (C. difficile)",
+  "name": "Drug-induced vomiting or diarrhoea, or C. difficile colitis",
   "page": "adverse-drug-reactions",
   "ask": [
    "Any new medicine, or a higher dose? Metformin, antibiotics, NSAIDs, iron, colchicine, laxatives, antacids with magnesium, antidepressants, HIV medicines, herbal medicine.",
    "Vomiting: also opioids, digoxin, theophylline, chemotherapy, and doxycycline or iron on an empty stomach.",
-   "An antibiotic or a hospital stay in the last 3 months, with watery stools and a tender belly? Think of C. difficile.",
-   "On TB medicines with vomiting, dark urine or yellow eyes? Stop them and check the liver the same day."
+   "An antibiotic or a hospital stay in the last 3 months, with watery stools and a tender abdomen? Think of C. difficile.",
+   "On TB medicines with vomiting, dark urine or jaundice? Stop them and check the liver the same day."
   ],
   "exam": ["general", "hydration", "abdomen"],
   "tests": [
@@ -52,7 +52,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025", "murtagh-ch34", "murtagh-ch49"],
-  "short": "Medicine side effect (C. difficile)",
+  "short": "Drug-induced, or C. difficile colitis",
   "weights": {"diarrhoea-vomiting": 1.5, "abdominal-pain": 0.6, "fever": 0},
   "signs": [
    "amoxicillin",

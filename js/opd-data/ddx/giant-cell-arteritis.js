@@ -6,7 +6,7 @@ OPD_DATA.add("ddx", {
    "Over 50, with a new headache, often over one temple?",
    "Scalp tender when combing the hair or lying on the pillow?",
    "Pain in the jaw or tongue on chewing that eases with rest (jaw claudication)?",
-   "Blurred or double vision, or a brief loss of sight in one eye? This is an emergency.",
+   "Blurred vision, diplopia, or a brief loss of vision in one eye? This is an emergency.",
    "Aching and stiffness of the shoulders and hips in the mornings (polymyalgia), tiredness, weight loss or fever?"
   ],
   "exam": ["general", "head-scalp", "eyes", "fundi"],
@@ -40,7 +40,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "500 mg to 1 g IV once daily for 3 to 5 days, for loss of vision (specialist)", "calc": null},
-    "note": "Then prednisolone by mouth. Stocked at NRH and RRH.",
+    "note": "Then prednisolone orally. Stocked at NRH and RRH.",
     "link": "#/drug/methylprednisolone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -52,7 +52,7 @@ OPD_DATA.add("ddx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {"text": "75 mg once daily, in selected patients (specialist decision)", "calc": null},
-    "note": "Low-dose aspirin may reduce strokes and sight loss (Murtagh; this guide's chapter). Give stomach protection with the steroid.",
+    "note": "Low-dose aspirin may reduce strokes and visual loss (Murtagh; this guide's chapter). Give stomach protection with the steroid.",
     "link": "#/drug/aspirin",
     "avoidIn": {
      "pregnancy": {

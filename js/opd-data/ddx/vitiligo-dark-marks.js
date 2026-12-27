@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "vitiligo-dark-marks": {
-  "name": "Vitiligo, melasma and dark marks",
+  "name": "Vitiligo, melasma or post-inflammatory hyperpigmentation",
   "page": "vitiligo",
   "ask": [
    "Milk white, sharp edge, hands, around the mouth and eyes, white hairs in it? Vitiligo.",
    "Brown on both cheeks and forehead, after pregnancy, the pill or sun? Melasma.",
    "Where a rash, burn or pimple was? Marks that fade over months.",
-   "Thick dark velvet skin on the neck and armpits? Look for diabetes.",
+   "Acanthosis nigricans (dark velvety skin on the neck and axillae)? Look for diabetes.",
    "Fairness cream from the shop? It may hold a steroid or mercury."
   ],
   "exam": ["rash", "skin-nerves"],
@@ -42,7 +42,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Not catching, not dangerous, and not leprosy when it feels normally. Sun hat and sunscreen (bought): white skin burns, and sun darkens the brown marks. No fairness creams. Wide or fast vitiligo: dermatology.",
   "sources": ["stg2024", "guide"],
-  "short": "Vitiligo or dark marks",
+  "short": "Vitiligo or hyperpigmentation",
   "weights": {"rash-itch": 0.6},
   "signs": ["vitiligo", "melasma", "chloasma", "milk white", "milky white", "acanthosis nigricans"],
   "look": [

@@ -174,6 +174,18 @@ class OpdCheckTest(unittest.TestCase):
         self.assertOneError(errors, "exam/skin: unknown system None")
         self.assertOneError(errors, "tests/scrub-igm: no short name")
 
+    def test_a_differential_has_a_medical_name(self):
+        self.scrub()["short"] = "Heart attack"
+        self.assertOneError(self.write(), "a lay word: Heart attack")
+
+    def test_a_differential_is_not_an_action(self):
+        self.scrub()["short"] = "Category III: vaccine and RIG today"
+        self.assertOneError(self.write(), "an action, not a diagnosis: vaccine")
+
+    def test_the_common_name_may_follow_in_brackets(self):
+        self.scrub()["short"] = "Varicella (chickenpox)"
+        self.assertEqual(self.write(), [])
+
     def test_complaint_needs_dangers(self):
         self.fever()["danger"] = []
         self.assertOneError(self.write(), "presentations/fever: no danger")

@@ -1,22 +1,22 @@
 OPD_DATA.add("ddx", {
  "bleeding-rash": {
-  "name": "Bleeding into the skin (low platelets, vasculitis)",
+  "name": "Purpura (thrombocytopenia or vasculitis)",
   "page": "easy-bruising-approach",
   "ask": [
    "Do the spots stay when pressed?",
-   "Nose, gums, heavy periods, black stool, blood in the urine?",
-   "Raised purple spots on the legs, belly pain, sore joints? Vasculitis.",
-   "Blood thinner, NSAID, steroid, ara, liver disease?",
+   "Nose, gums, heavy periods, melaena, haematuria?",
+   "Palpable purpura on the legs, abdominal pain, arthralgia? Vasculitis.",
+   "Anticoagulant, NSAID, steroid, ara, liver disease?",
    "Fever, very ill? Meningococcal infection: treat now."
   ],
   "exam": ["general", "rash", "nodes", "abdomen", "mouth-genitals"],
   "tests": [
    {"test": "cbc", "supports": "Platelets, today", "against": ""},
-   {"test": "blood-film", "supports": "Low platelets, or odd white cells", "against": ""},
-   {"test": "inr", "supports": "Bruises, liver, blood thinner", "against": ""},
+   {"test": "blood-film", "supports": "Thrombocytopenia, or odd white cells", "against": ""},
+   {"test": "inr", "supports": "Bruises, liver, anticoagulant", "against": ""},
    {"test": "urine-re", "supports": "Blood or protein: vasculitis of the kidney", "against": ""},
    {"test": "rft", "supports": "The same", "against": ""},
-   {"test": "hiv-rapid", "supports": "Low platelets", "against": ""},
+   {"test": "hiv-rapid", "supports": "Thrombocytopenia", "against": ""},
    {"test": "dengue-rapid", "supports": "Fever, first 5 days", "against": ""}
   ],
   "treatment": [
@@ -26,10 +26,10 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "Low platelets (under 30) and nothing else wrong, after a call to the specialist: 1 mg/kg (60 mg for 60 kg) once each morning",
+     "text": "Thrombocytopenia (under 30) and nothing else wrong, after a call to the specialist: 1 mg/kg (60 mg for 60 kg) once each morning",
      "calc": null
     },
-    "note": "The blood film is looked at first: a steroid can hide a leukaemia. Not over 6 weeks. Check the sugar.",
+    "note": "The peripheral smear is looked at first: a steroid can hide a leukaemia. Not over 6 weeks. Check the sugar.",
     "link": "#/drug/prednisolone",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Prednisolone: NEMF pregnancy category C; give the lowest dose that works."},
@@ -56,7 +56,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Benzathine benzylpenicillin 44g (2.4 million IU) powder for injection (5mL) vial",
     "classes": ["penicillin"],
     "role": "avoid",
-    "dose": {"text": "No injection into a muscle", "calc": null},
+    "dose": {"text": "No IM injection", "calc": null},
     "note": "It bleeds deep when platelets are low.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -64,9 +64,9 @@ OPD_DATA.add("ddx", {
     "sources": ["guide"]
    }
   ],
-  "noFirstLineVerdict": "Platelets under 20, bleeding from the mouth or bowel, or a headache: refer now. Blood or protein in the urine, or belly pain: refer this week. No heavy work, no injections into a muscle.",
+  "noFirstLineVerdict": "Platelets under 20, bleeding from the mouth or bowel, or a headache: refer now. Blood or protein in the urine, or abdominal pain: refer this week. No heavy work, no IM injections.",
   "sources": ["guide", "murtagh-ch113"],
-  "short": "Bleeding into the skin",
+  "short": "Purpura (thrombocytopenia or vasculitis)",
   "weights": {"rash-itch": 0.4, "fever": 0.3},
   "signs": [
    "petechiae",
@@ -87,7 +87,7 @@ OPD_DATA.add("ddx", {
   ],
   "first": [
    {"test": "cbc", "when": null},
-   {"test": "blood-film", "when": "low platelets"},
+   {"test": "blood-film", "when": "thrombocytopenia"},
    {"test": "urine-re", "when": "raised spots, joints"},
    {"test": "rft", "when": "raised spots, joints"}
   ],

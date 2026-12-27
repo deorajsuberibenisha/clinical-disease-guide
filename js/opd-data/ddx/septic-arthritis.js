@@ -1,20 +1,20 @@
 OPD_DATA.add("ddx", {
  "septic-arthritis": {
-  "name": "Septic arthritis (infected joint)",
+  "name": "Septic arthritis",
   "page": "bonejoint-adult",
   "ask": [
    "One joint hot, swollen, and too sore to move at all?",
    "Fever or shaking? A third have none.",
    "Diabetes, HIV, steroids, rheumatoid arthritis, an artificial joint, over 65?",
-   "A wound, boil, injection or operation near it, or a drip?",
-   "Young, sexually active: sore tendons, pus spots, several joints then one? Gonococcus.",
+   "A wound, furuncle, injection or operation near it, or IV fluids?",
+   "Young, sexually active: sore tendons, pustules, several joints then one? Gonococcus.",
    "Can gout be here too? Crystals do not exclude infection."
   ],
   "exam": ["general", "joint", "skin", "heart", "limb", "msk"],
   "tests": [
    {
     "test": "joint-fluid",
-    "supports": "Cloudy; germs, or over 50,000 cells mostly neutrophils",
+    "supports": "Cloudy; organisms, or over 50,000 cells mostly neutrophils",
     "against": "Clear fluid with few cells makes it unlikely. A negative Gram stain does not"
    },
    {"test": "blood-culture", "supports": "Two sets, before the antibiotic", "against": ""},
@@ -32,14 +32,14 @@ OPD_DATA.add("ddx", {
     "classes": ["penicillin"],
     "role": "severe",
     "dose": {"text": "2 g (8 vials of 250 mg) IV slowly, 6-hourly", "calc": null},
-    "note": "After the joint fluid and blood cultures. Over 5 minutes, or as a drip. STG 2024 gives ampicillin 500 mg 6-hourly, which most staphylococci resist. MRSA possible: vancomycin at the referral hospital.",
+    "note": "After the synovial fluid and blood cultures. Over 5 minutes, or as an infusion. STG 2024 gives ampicillin 500 mg 6-hourly, which most staphylococci resist. MRSA possible: vancomycin at the referral hospital.",
     "link": "#/drug/cloxacillin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -50,7 +50,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {"text": "2 g (2 vials of 1 g) IV once daily", "calc": null},
-    "note": "Add it (or give it alone) when gonococcus or a gut germ is likely: young and sexually active, older, diabetes, HIV. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
+    "note": "Add it (or give it alone) when gonococcus or an enteric organism is likely: young and sexually active, older, diabetes, HIV. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -99,7 +99,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["neml2025", "guide"]
@@ -122,12 +122,12 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "An emergency: the cartilage is lost in days. Fluid and cultures, splint, refer now to have the joint washed out. Antibiotics alone are not enough.",
   "sources": ["stg2024", "guide", "neml2025", "murtagh-ch25"],
-  "short": "Infected joint",
+  "short": "Septic arthritis",
   "weights": {"joint-pain": 1.3, "fever": 1.2},
   "signs": ["septic arthritis", "pus from the joint", "pus in the joint"],
   "look": [
    {"sys": "msk", "text": "Hot, swollen, cannot be moved even gently"},
-   {"sys": "skin", "text": "Boil, wound, pus spots"},
+   {"sys": "skin", "text": "Furuncle, wound, pustules"},
    {"sys": "cvs", "text": "New murmur"}
   ],
   "first": [
@@ -268,9 +268,9 @@ OPD_DATA.add("ddx", {
     ]
    }
   ],
-  "avoid": "An antibiotic before the joint fluid and blood cultures, unless very ill",
+  "avoid": "An antibiotic before the synovial fluid and blood cultures, unless very ill",
   "act": {
-   "text": "Possible infected joint: splint and refer now. Joint fluid and blood cultures before the antibiotic (see Treatment), unless very ill or hours away",
+   "text": "Possible septic arthritis: splint and refer now. Synovial fluid and blood cultures before the antibiotic (see Treatment), unless very ill or hours away",
    "words": ["septic arthritis", "pus from the joint", "pus in the joint"],
    "all": [
     ["fever", "febrile", "rigors", "chills", "shivering"],

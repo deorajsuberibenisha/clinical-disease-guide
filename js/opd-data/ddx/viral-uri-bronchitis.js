@@ -1,9 +1,9 @@
 OPD_DATA.add("ddx", {
  "viral-uri-bronchitis": {
-  "name": "Viral upper respiratory infection or acute bronchitis",
+  "name": "Viral upper respiratory tract infection or acute bronchitis",
   "page": "bronchitis-adult",
   "ask": [
-   "Started with a cold: runny nose, sore throat, sneezing?",
+   "Started with a viral URTI: rhinorrhoea, sore throat, sneezing?",
    "Cough for under 2 weeks, and getting better? At 2 weeks, test sputum for TB.",
    "Sputum clear or yellow, with mild or no fever?",
    "Breathless, chest pain on breathing, or high fever? These point to pneumonia instead."
@@ -59,11 +59,11 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch32"],
-  "short": "Viral URTI or bronchitis",
+  "short": "Viral URTI or acute bronchitis",
   "weights": {"cough": 3, "fever": 1, "sore-throat": 2, "chest-pain": 0.6, "breathlessness": 0.8},
   "signs": [],
   "look": [
-   {"sys": "ent", "text": "Runny nose, red throat"}
+   {"sys": "ent", "text": "Rhinorrhoea, red throat"}
   ],
   "first": [],
   "avoid": null,

@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "tendinopathy": {
-  "name": "Tendon pain (tennis elbow, thumb, trigger finger, heel cord)",
+  "name": "Tendinopathy or tenosynovitis (tennis elbow, De Quervain, trigger finger, Achilles)",
   "page": "hand-elbow-tendinopathy",
   "ask": [
    "Outer elbow, worse on gripping, wringing or lifting with the palm down? Tennis elbow.",
    "Thumb side of the wrist, worse on lifting a baby or a pot? De Quervain.",
    "Finger that clicks or locks, worst in the morning? Trigger finger.",
-   "Back of the heel, stiff at first, sore on pushing off? The heel cord (Achilles).",
-   "A snap behind the ankle, and cannot stand on tiptoe? The heel cord is torn: refer.",
+   "Back of the heel, stiff at first, sore on pushing off? Achilles tendinopathy.",
+   "A snap behind the ankle, and cannot stand on tiptoe? Achilles tendon rupture: refer.",
    "Ciprofloxacin or a steroid lately?"
   ],
   "exam": ["general", "joint", "limb", "msk"],
@@ -36,7 +36,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -67,7 +67,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "20 mg (half a vial) beside the tendon, never into it, once", "calc": null},
-    "note": "Trigger finger and De Quervain do well. In tennis elbow the pain is worse a year later. Never near the heel cord: it can tear. Only by someone trained, and never where infection or TB is possible. It raises the sugar for a week or two in diabetes. Stocked at RRH and NRH.",
+    "note": "Trigger finger and De Quervain do well. In tennis elbow the pain is worse a year later. Never near the Achilles tendon: it can tear. Only by someone trained, and never where infection or TB is possible. It raises the sugar for a week or two in diabetes. Stocked at RRH and NRH.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -76,7 +76,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Rest from the task that causes it, a splint or strap, then slow strengthening for 6 to 12 weeks. Most are well within a year.",
   "sources": ["guide", "murtagh-ch52", "murtagh-ch56"],
-  "short": "Tendon pain",
+  "short": "Tendinopathy or tenosynovitis",
   "weights": {"joint-pain": 1.1, "fever": -2},
   "signs": [
    "tennis elbow",

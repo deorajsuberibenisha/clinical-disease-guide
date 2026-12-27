@@ -1,9 +1,9 @@
 OPD_DATA.add("ddx", {
  "bursitis": {
-  "name": "Bursitis (swollen cushion over a joint)",
+  "name": "Bursitis",
   "page": "bursitis",
   "ask": [
-   "A soft swelling over the point of the elbow or in front of the kneecap, while the joint still bends?",
+   "A soft swelling over the point of the elbow or in front of the patella, while the joint still bends?",
    "Kneels, leans or squats at work, or a knock?",
    "Outer hip: sore to lie on that side or to climb stairs?",
    "Red, hot, tender, a skin break or fever? Infected bursa.",
@@ -13,7 +13,7 @@ OPD_DATA.add("ddx", {
   "tests": [
    {
     "test": "joint-fluid",
-    "supports": "From the bursa, only when it is red or hot: germs or crystals",
+    "supports": "From the bursa, only when it is red or hot: organisms or crystals",
     "against": "Do not put a needle in a cool one: it brings infection"
    },
    {"test": "cbc", "supports": "High in infection", "against": ""},
@@ -41,7 +41,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -64,7 +64,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -98,7 +98,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide", "neml2025"]

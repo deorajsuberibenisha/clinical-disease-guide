@@ -4757,7 +4757,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Pain on sex or burning urine",
+      "text": "Dyspareunia or burning urine",
       "keywords": ["pain on sex", "painful intercourse", "dyspareunia", "burning urine", "dysuria", "burning micturition"]
      },
      {
@@ -4989,7 +4989,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Bleeding after sex or between periods",
+      "text": "Postcoital or intermenstrual bleeding",
       "keywords": ["bleeding after sex", "postcoital bleeding", "bleeding between periods", "intermenstrual bleeding"]
      },
      {
@@ -5014,11 +5014,11 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "Low belly pain, both sides",
+      "text": "Lower abdominal pain, both sides",
       "keywords": ["lower abdominal pain", "low belly pain", "lower belly pain", "pelvic pain", "lower abdomen", "both sides"]
      },
      {
-      "text": "Pain on moving the cervix, or deep pain on sex",
+      "text": "Pain on moving the cervix, or deep dyspareunia",
       "keywords": [
        "pain on moving the cervix",
        "cervical motion tenderness",
@@ -6481,7 +6481,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Dry, or pain on sex",
+      "text": "Dry, or dyspareunia",
       "keywords": ["dryness"]
      }
     ],
@@ -6559,7 +6559,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Swollen glands in the groin",
+      "text": "Lymphadenopathy in the groin",
       "keywords": ["inguinal nodes", "groin swelling", "groin nodes", "inguinal lymph nodes", "swollen glands"]
      },
      {
@@ -6766,7 +6766,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["shaving", "shaved", "waxing", "pus point", "hair follicle"]
      },
      {
-      "text": "Boils before, or diabetes",
+      "text": "Furuncles before, or diabetes",
       "keywords": [
        "boils before",
        "recurrent boils",
@@ -6810,7 +6810,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Treated for thrush again and again",
+      "text": "Treated for candidiasis again and again",
       "keywords": ["treated for thrush", "many creams", "not better with clotrimazole", "not better with candid"]
      },
      {
@@ -6834,7 +6834,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "Bleeding after sex, between periods or after the menopause",
+      "text": "Postcoital, intermenstrual or postmenopausal bleeding",
       "keywords": [
        "bleeding after sex",
        "postcoital bleeding",
@@ -6911,7 +6911,7 @@ OPD_DATA.add("presentations", {
       "pregnant": true
      },
      {
-      "text": "Pain low in the belly",
+      "text": "Pain low in the abdomen",
       "keywords": ["lower abdominal pain", "lower abdomen", "pelvic pain", "one sided pain"]
      },
      {
@@ -6919,7 +6919,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["bleeding", "spotting", "pv bleed", "pv bleeding", "vaginal bleeding"]
      },
      {
-      "text": "Fainting, or pain at the shoulder tip",
+      "text": "Syncope, or pain at the shoulder tip",
       "keywords": ["fainted", "fainting", "faint", "collapse", "collapsed", "syncope", "passed out", "shoulder tip"]
      }
     ],
@@ -8069,7 +8069,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "A tender, large womb",
+      "text": "A tender, large uterus",
       "keywords": ["tender uterus", "uterine tenderness", "uterus tender", "bulky uterus", "subinvolution"]
      },
      {
@@ -8221,7 +8221,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Very ill, low BP",
+      "text": "Very ill, hypotension",
       "keywords": ["low bp", "hypotension", "bp 80", "bp 70", "bp 90", "confused", "very ill", "toxic"]
      },
      {
@@ -8392,9 +8392,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "smell",
-    "label": "Bad or fishy smell",
+    "label": "Fishy or foul smell",
     "buttons": [
-     {"label": "Bad or fishy smell", "text": "fishy smell"}
+     {"label": "Fishy or foul smell", "text": "fishy smell"}
     ],
     "words": [
      "foul",
@@ -8511,9 +8511,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "blood",
-    "label": "Blood-stained, or after sex",
+    "label": "Blood-stained, or postcoital",
     "buttons": [
-     {"label": "Blood-stained, or after sex", "text": "blood stained"}
+     {"label": "Blood-stained, or postcoital", "text": "blood stained"}
     ],
     "words": [
      "blood stained",
@@ -8770,9 +8770,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "pain",
-    "label": "Low belly pain or fever",
+    "label": "Lower abdominal pain or fever",
     "buttons": [
-     {"label": "Low belly pain or fever", "text": "pain low down"}
+     {"label": "Lower abdominal pain or fever", "text": "pain low down"}
     ],
     "words": [
      "pain low down",
@@ -8809,9 +8809,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "lump",
-    "label": "Lump or sore skin",
+    "label": "Lump or vulval soreness",
     "buttons": [
-     {"label": "Lump, sore skin, or coming down", "text": "lump or sore skin"}
+     {"label": "Lump, vulval soreness or prolapse", "text": "lump or sore skin"}
     ],
     "words": [
      "lump or sore skin",
@@ -9636,7 +9636,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "down",
-    "label": "Something coming down",
+    "label": "Prolapse",
     "words": [
      "coming down",
      "comes down",
@@ -10041,7 +10041,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "menopause",
-    "label": "After the menopause",
+    "label": "Postmenopausal",
     "words": [
      "postmenopausal bleeding",
      "postmenopausal bleed",
@@ -11231,7 +11231,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "urine-leak",
-    "label": "Urine or stool through the vagina",
+    "label": "Urine or stool through the vagina (fistula)",
     "words": [
      "urine from vagina",
      "urine from the vagina",
@@ -11589,7 +11589,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "object",
-    "label": "Something left inside",
+    "label": "Retained foreign body",
     "words": [
      "tampon stuck",
      "tampon stuck in vagina",
@@ -11830,9 +11830,9 @@ OPD_DATA.add("presentations", {
     "title": "First: look, then decide",
     "points": [
      "See her alone, with a female attendant for the examination. Say why each question is asked.",
-     "Itch with curds: thrush. A fishy smell without itch: BV. Yellow, smelly and sore: trichomonas. Colour alone misleads.",
-     "Pus at the cervix, or a cervix that bleeds when touched: gonorrhoea and chlamydia. Low belly pain, or pain on moving the cervix: PID.",
-     "Never had sex: no speculum. Waters may be leaking: no fingers.",
+     "Itch with curds: candidiasis. A fishy smell without itch: BV. Yellow, smelly and sore: trichomonas. Colour alone misleads.",
+     "Pus at the cervix, or a cervix that bleeds when touched: gonorrhoea and chlamydia. Lower abdominal pain, or pain on moving the cervix: PID.",
+     "Never had sex: no speculum. Possible rupture of membranes: no fingers.",
      "Clear or white, with no itch, smell, pain or blood: normal. Explain, and give no medicine."
     ],
     "sources": ["stg2024", "who-sti2021", "guide", "murtagh-ch97"]
@@ -11843,16 +11843,16 @@ OPD_DATA.add("presentations", {
      "Smelly, thin or yellow: metronidazole for 7 days covers BV and trichomonas together.",
      "Itch with curds: clotrimazole at night.",
      "Speculum here (pathway 3): treat gonorrhoea and chlamydia as well when the cervix is inflamed, the partner has an STI, or the risk is high.",
-     "No speculum (pathway 4): treat them in every woman with a visible discharge. This screen leaves out plain thrush, which the STG does not: 30 of 400 women in the local study had an infected cervix.",
-     "Low belly pain: PID, 14 days."
+     "No speculum (pathway 4): treat them in every woman with a visible discharge. This screen leaves out plain candidiasis, which the STG does not: 30 of 400 women in the local study had an infected cervix.",
+     "Lower abdominal pain: PID, 14 days."
     ],
     "sources": ["stg2024", "who-sti2021", "phuentsholing2022"]
    },
    {
     "title": "Probability diagnosis",
     "points": [
-     "In Phuentsholing: trichomonas 4 in 10, BV 2 in 10, thrush 1 in 8, normal 1 in 10",
-     "Pregnant: thrush, and more of the normal discharge",
+     "In Phuentsholing: trichomonas 4 in 10, BV 2 in 10, candidiasis 1 in 8, normal 1 in 10",
+     "Pregnant: candidiasis, and more of the normal discharge",
      "After the menopause: dry, thin walls"
     ],
     "sources": ["phuentsholing2022", "murtagh-ch97", "guide"]
@@ -11860,9 +11860,9 @@ OPD_DATA.add("presentations", {
    {
     "title": "Serious, not to be missed",
     "points": [
-     "Cancer of the cervix, womb, vagina or vulva; a fistula",
+     "Cancer of the cervix, uterus, vagina or vulva; a fistula",
      "Gonorrhoea, chlamydia, PID, herpes, syphilis, HIV",
-     "Infection after a birth or abortion; broken waters; ectopic pregnancy",
+     "Infection after a birth or abortion; ruptured membranes; ectopic pregnancy",
      "Toxic shock from a tampon",
      "Sexual assault and abuse"
     ],
@@ -11872,9 +11872,9 @@ OPD_DATA.add("presentations", {
     "title": "Pitfalls (often missed)",
     "points": [
      "Dryness after the menopause",
-     "Soap, pads, latex and creams, among them the creams given for thrush",
+     "Soap, pads, latex and creams, among them the creams given for candidiasis",
      "Something left inside",
-     "White, thin skin treated as thrush for years",
+     "White, thin skin treated as candidiasis for years",
      "Herpes of the cervix; threadworms",
      "A partner who was never treated"
     ],
@@ -11903,10 +11903,10 @@ OPD_DATA.add("presentations", {
    {
     "title": "Examining the patient",
     "points": [
-     "Temperature, pulse, BP; the belly.",
+     "Temperature, pulse, BP; the abdomen.",
      "Vulva and groin: sores, warts, white skin, scratch marks, swelling. Ask her to strain.",
      "Speculum: where does it come from, the walls or the cervix? Pus, growth, a tampon. Touch the cervix with a swab: does it bleed?",
-     "Two fingers: pain on moving the cervix, size of the womb, the sides."
+     "Two fingers: pain on moving the cervix, size of the uterus, the sides."
     ],
     "sources": ["murtagh-ch97", "stg2024", "cdc-discharge2021"]
    },
@@ -11916,7 +11916,7 @@ OPD_DATA.add("presentations", {
      "Pregnancy test in every woman who could be pregnant.",
      "HIV and syphilis tests whenever an STI is possible. Free.",
      "A swab on a slide where there is a laboratory: moving trichomonas, clue cells, yeasts. Do not wait for it.",
-     "Blood sugar and HIV when thrush keeps coming back.",
+     "Blood sugar and HIV when candidiasis keeps coming back.",
      "HPV test from 30 (25 with HIV) if none in the last 5 years. A cervix that looks wrong needs a biopsy, whatever the test says."
     ],
     "sources": ["stg2024", "hss2019", "guide"]
@@ -11924,9 +11924,9 @@ OPD_DATA.add("presentations", {
    {
     "title": "When to refer, and practice tips",
     "points": [
-     "Refer now: infection after a birth or abortion, broken waters, possible ectopic, PID with vomiting, a mass or pregnancy, toxic shock, sexual assault.",
-     "Refer soon: a growth, bleeding after the menopause, bleeding after sex that goes on, a fistula, an abscess that needs an opening, white skin with a lump.",
-     "Partner: treat for trichomonas, gonorrhoea, chlamydia, PID and syphilis. Not for thrush, not for a first BV. No sex until 7 days after both are treated.",
+     "Refer now: infection after a birth or abortion, ruptured membranes, possible ectopic, PID with vomiting, a mass or pregnancy, toxic shock, sexual assault.",
+     "Refer soon: a growth, postmenopausal or postcoital bleeding that goes on, a fistula, an abscess that needs an opening, white skin with a lump.",
+     "Partner: treat for trichomonas, gonorrhoea, chlamydia, PID and syphilis. Not for candidiasis, not for a first BV. No sex until 7 days after both are treated.",
      "Back again: look again, ask about the partner and the tablets, send a swab, then refer.",
      "Water outside, nothing inside; wipe from front to back; cotton underwear; condoms."
     ],
@@ -11937,14 +11937,14 @@ OPD_DATA.add("presentations", {
     "points": [
      "Two in three women in the local study had waited more than a week, and one in six had it back again. Few used condoms (about 5%).",
      "Two of the first 455 women seen had cancer of the cervix, found with the speculum.",
-     "Older women in villages may hide a prolapse or bleeding after the menopause: ask directly.",
+     "Older women in villages may hide a prolapse or postmenopausal bleeding: ask directly.",
      "Tiredness, back pain and dizziness put down to \"white water\": look, explain, and check the Hb and the mood.",
      "The study is from one border town. Other districts have not been studied."
     ],
     "sources": ["phuentsholing2022", "guide"]
    }
   ],
-  "alsoConsider": "Also consider: herpes of the cervix, lichen planus, an allergy to latex or semen, an IUD thread or an infected IUD, chlamydia of the lymph nodes, TB of the womb, a molar pregnancy, cancer of the vagina or tube, Crohn's disease, tampons and menstrual cups, and worry without a disease.",
+  "alsoConsider": "Also consider: herpes of the cervix, lichen planus, an allergy to latex or semen, an IUD thread or an infected IUD, chlamydia of the lymph nodes, TB of the uterus, a molar pregnancy, cancer of the vagina or tube, Crohn's disease, tampons and menstrual cups, and worry without a disease.",
   "sources": [
    "stg2024",
    "neml2025",
@@ -12127,9 +12127,9 @@ OPD_DATA.add("presentations", {
      "waters broke",
      "waters broken"
     ],
-    "text": "Broken waters: pregnant with a gush or a steady leak"
+    "text": "Ruptured membranes: pregnant with a gush or a steady leak"
    },
-   {"id": "pid", "ddx": "pid", "female": true, "text": "PID: lower pain, discharge, fever, pain on sex"},
+   {"id": "pid", "ddx": "pid", "female": true, "text": "PID: lower pain, discharge, fever, dyspareunia"},
    {
     "id": "ectopic",
     "ddx": "ectopic-pregnancy",
@@ -12139,21 +12139,21 @@ OPD_DATA.add("presentations", {
    {
     "id": "cervix-cancer",
     "ddx": "cervix-womb-cancer",
-    "text": "Cancer of the cervix or womb: bleeding after sex or the menopause, a growth, weeks of foul or watery discharge"
+    "text": "Cervical or endometrial cancer: postcoital or postmenopausal bleeding, a growth, weeks of foul or watery discharge"
    },
    {
     "id": "after-birth",
     "ddx": "infection-after-birth",
     "female": true,
     "sites": ["smell", "birth", "pain", "blood", "yellow", "itchy-smell", "smell-yellow"],
-    "text": "Infection after a birth or abortion: fever, foul discharge, tender womb"
+    "text": "Infection after a birth or abortion: fever, foul discharge, tender uterus"
    },
    {
     "id": "toxic-shock",
     "ddx": "forgotten-tampon",
     "female": true,
     "sites": ["smell", "object", "blood", "yellow", "pain", "itchy-smell", "smell-yellow"],
-    "text": "Toxic shock from a forgotten tampon: fever, red rash, low BP"
+    "text": "Toxic shock from a forgotten tampon: fever, red rash, hypotension"
    },
    {"id": "assault", "text": "Sexual assault or violence at home: she may not say it. Ask her alone"},
    {
@@ -12183,7 +12183,7 @@ OPD_DATA.add("presentations", {
     "id": "flesh",
     "ddx": "flesh-eating",
     "sites": ["lump", "sore"],
-    "text": "Flesh-eating infection: pain far worse than the skin looks, blisters"
+    "text": "Necrotising fasciitis: pain far worse than the skin looks, blisters"
    },
    {
     "id": "vulva-cancer",
@@ -12197,7 +12197,7 @@ OPD_DATA.add("presentations", {
    {
     "from": 0,
     "sites": ["menopause"],
-    "text": "bleeding a year or more after the last period, even once: cancer has to be ruled out"
+    "text": "bleeding a year or more after the LMP, even once: cancer has to be ruled out"
    },
    {
     "from": 0,
@@ -12217,7 +12217,7 @@ OPD_DATA.add("presentations", {
    {
     "from": 0,
     "sites": ["watery"],
-    "text": "broken waters first if pregnant; if not, urine or a normal discharge; for weeks, with blood or a smell, think of cancer"
+    "text": "ruptured membranes first if pregnant; if not, urine or a normal discharge; for weeks, with blood or a smell, think of cancer"
    },
    {
     "from": 0,
@@ -12233,7 +12233,7 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 13,
     "sites": ["lump"],
-    "text": "a Bartholin abscess or a boil; look for sores"
+    "text": "a Bartholin abscess or a furuncle; look for sores"
    },
    {
     "from": 14,
@@ -12255,12 +12255,12 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 27,
     "sites": ["itchy", "sore"],
-    "text": "thrush, trichomonas, or something that touched the skin"
+    "text": "candidiasis, trichomonas, or something that touched the skin"
    },
    {
     "from": 28,
     "sites": ["itchy", "sore"],
-    "text": "thrush that comes back (sugar, HIV), scabies, or white thin skin; do not treat again without looking"
+    "text": "candidiasis that comes back (sugar, HIV), scabies, or white thin skin; do not treat again without looking"
    },
    {
     "from": 0,
@@ -12277,14 +12277,18 @@ OPD_DATA.add("presentations", {
     "sites": ["clear"],
     "text": "normal, when the look, the smell and the cervix are healthy"
    },
-   {"from": 0, "to": 27, "text": "trichomonas, BV or thrush, as a rule; pain, fever or blood points higher up"},
+   {
+    "from": 0,
+    "to": 27,
+    "text": "trichomonas, BV or candidiasis, as a rule; pain, fever or blood points higher up"
+   },
    {
     "from": 28,
     "text": "an untreated partner, BV that comes back or a normal discharge; look at the cervix for cancer"
    }
   ],
   "do": [
-   {"text": "See her alone, with a female attendant; temperature, pulse, BP, belly", "lead": true},
+   {"text": "See her alone, with a female attendant; temperature, pulse, BP, abdomen", "lead": true},
    {
     "text": "Pregnancy test in every woman who could be pregnant",
     "untested": ["pregnancy test", "urine pregnancy test", "upt", "hcg", "beta hcg", "urine hcg"]
@@ -12319,7 +12323,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Ultrasound of the womb lining, and a gynaecologist whatever it shows",
+    "text": "Ultrasound of the endometrium, and a gynaecologist whatever it shows",
     "sites": ["menopause"],
     "named": true,
     "notWith": ["cervix-womb-cancer"]
@@ -12350,7 +12354,7 @@ OPD_DATA.add("presentations", {
   ],
   "avoid": [
    {
-    "text": "Fingers inside while the waters may be leaking",
+    "text": "Fingers inside when the membranes may be ruptured",
     "pregnant": true,
     "words": ["pregnant", "gestation"],
     "sites": ["watery", "clear"]
@@ -12361,7 +12365,7 @@ OPD_DATA.add("presentations", {
     "words": ["pregnant", "gestation"]
    },
    {
-    "text": "An antibiotic or thrush medicine for a normal discharge",
+    "text": "An antibiotic or antifungal for a normal discharge",
     "sites": ["clear"],
     "named": true
    },
@@ -12381,7 +12385,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Treating every discharge as thrush, or thrush again and again without looking",
+    "text": "Treating every discharge as candidiasis, or candidiasis again and again without looking",
     "notSites": ["assault", "menopause", "urine-leak", "down", "wart", "object", "lump"]
    },
    {

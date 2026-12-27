@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "liver-abscess": {
-  "name": "Liver abscess (amoebic or bacterial)",
+  "name": "Liver abscess (amoebic or pyogenic)",
   "page": "liverabscess-adult",
   "ask": [
    "Fever with right upper pain, worse on breathing or moving; pain in the right shoulder?",
@@ -18,7 +18,7 @@ OPD_DATA.add("ddx", {
    {"test": "cbc", "supports": "High WBC, mild anaemia", "against": ""},
    {"test": "lft", "supports": "Raised ALP", "against": ""},
    {"test": "cxr", "supports": "A raised right diaphragm, or fluid at the right base", "against": ""},
-   {"test": "blood-culture", "supports": "Grows the germ in a bacterial abscess", "against": ""}
+   {"test": "blood-culture", "supports": "Grows the organism in a bacterial abscess", "against": ""}
   ],
   "treatment": [
    {

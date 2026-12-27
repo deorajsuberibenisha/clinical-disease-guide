@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "mauling": {
-  "name": "Mauled, gored or crushed",
+  "name": "Major trauma from an animal attack (mauling, goring, crush injury)",
   "page": "wild-animal-attacks",
   "ask": [
    "When, and how much blood was lost?",
-   "Face, eye, scalp, neck, chest or belly?",
+   "Face, eye, scalp, neck, chest or abdomen?",
    "Gored: how deep, and which way did the horn go?",
    "Drowsy or knocked out?",
    "Can they see with each eye?"
@@ -15,7 +15,7 @@ OPD_DATA.add("ddx", {
    {"test": "ct-head", "supports": "Scalp or skull wound, drowsy", "against": ""},
    {"test": "xray-joint", "supports": "Fracture", "against": ""},
    {"test": "cxr", "supports": "Chest wound", "against": ""},
-   {"test": "ultrasound-abdomen", "supports": "Blood in the belly", "against": ""}
+   {"test": "ultrasound-abdomen", "supports": "Blood in the abdomen", "against": ""}
   ],
   "treatment": [
    {
@@ -24,7 +24,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "250 to 500 mL IV fast, look again, and repeat", "calc": null},
-    "note": "Only for a weak pulse or a low BP; blood early.",
+    "note": "Only for a weak pulse or hypotension; blood early.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -43,7 +43,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 50,
       "action": "warn",
-      "text": "Tranexamic acid builds up in kidney impairment: less for the second dose (this guide's card)."
+      "text": "Tranexamic acid builds up in renal impairment: less for the second dose (this guide's card)."
      }
     ],
     "sources": ["stg2024", "guide"]
@@ -68,7 +68,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {"text": "2 g (8 vials of 250 mg) IV once daily", "calc": null},
-    "note": "With metronidazole into the vein or by mouth. From a PHC: the first dose, then refer. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
+    "note": "With metronidazole IV or orally. From a PHC: the first dose, then refer. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -80,7 +80,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {"text": "2 g (2 vials of 1 g) IV once daily", "calc": null},
-    "note": "With metronidazole into the vein or by mouth. From a PHC: the first dose, then refer. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
+    "note": "With metronidazole IV or orally. From a PHC: the first dose, then refer. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -120,7 +120,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -130,7 +130,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Purified vero cell rabies vaccine injection (0.5mL) vial",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "0.1 mL into the skin at 2 places (both upper arms) on days 0, 3 and 7", "calc": null},
+    "dose": {"text": "0.1 mL intradermally at 2 places (both upper arms) on days 0, 3 and 7", "calc": null},
     "note": "All wild-animal bites are category III. First dose before the journey. Each dose must raise a pale blister in the skin; if not, give that one again beside it. Never in the buttock. Watch for 15 to 20 minutes.",
     "link": "#/drug/rabies_vaccine",
     "avoidIn": {
@@ -184,7 +184,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "250 IU IM once, in another limb than the Td", "calc": null},
-    "note": "Under 3 tetanus doses ever, or not known; with HIV or very weak immunity, always. 500 IU (the whole vial) when the wound is over 24 hours old or full of dirt. Stocked from the district hospital up.",
+    "note": "Under 3 tetanus doses ever, or not known; with HIV or very immunosuppression, always. 500 IU (the whole vial) when the wound is over 24 hours old or full of dirt. Stocked from the district hospital up.",
     "link": "#/drug/tetanus_ig",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -193,12 +193,12 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Airway, neck, breathing and bleeding first. Cover the wounds, protect the eye, keep warm, and send to a surgeon now.",
   "sources": ["guide", "bear2020", "stg2024", "rabies-bt2024", "nice-ng184"],
-  "short": "Mauled, gored or crushed",
+  "short": "Major trauma from an animal attack",
   "weights": {"animal-bite": 0.5},
   "signs": [],
   "look": [
    {"sys": "general", "text": "Airway, bleeding, how awake"},
-   {"sys": "eyes", "text": "Sight in each eye"},
+   {"sys": "eyes", "text": "Vision in each eye"},
    {"sys": "head", "text": "Scalp, skull and face bones"},
    {"sys": "resp", "text": "Holes in the chest wall"}
   ],
@@ -208,7 +208,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Airway, neck, breathing and bleeding first; then the eyes, skull, chest and belly. Surgeon now",
+   "text": "Airway, neck, breathing and bleeding first; then the eyes, skull, chest and abdomen. Surgeon now",
    "words": [
     "heavy bleeding",
     "profuse bleeding",

@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "uti": {
-  "name": "Bladder infection (cystitis)",
+  "name": "Acute cystitis (lower urinary tract infection)",
   "page": "uti-adult",
   "ask": [
    "Burning, frequent, urgent urine, with pain above the pubis?",
    "Fever, loin pain or vomiting? Then it is the kidney.",
-   "Discharge, or pain on sex? Think of an STI or PID.",
+   "Discharge, or dyspareunia? Think of an STI or PID.",
    "Late or missed period? Do a pregnancy test: an ectopic can cause frequency.",
    "A man, pregnant, a catheter, or a third time this year? Send a culture."
   ],
@@ -94,7 +94,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Nitrofurantoin is stocked from DH. Give one of the others here if it suits this patient, and review in 2 days, because resistance is common. Pregnant, or none suits: refer.",
   "sources": ["stg2024", "guide"],
-  "short": "Bladder infection (UTI)",
+  "short": "Cystitis (lower UTI)",
   "weights": {"abdominal-pain": 2, "fever": 0, "urine-symptoms": 2.8, "back-pain": 0.5, "vaginal-discharge": 0.5},
   "signs": [
    "uti",

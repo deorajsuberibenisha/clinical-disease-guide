@@ -3,10 +3,10 @@ OPD_DATA.add("ddx", {
   "name": "Measles or rubella",
   "page": "measles-child",
   "ask": [
-   "Fever, cough, runny nose, red eyes, then a rash from the face down?",
+   "Fever, cough, rhinorrhoea, red eyes, then a rash from the face down?",
    "White grains inside the cheeks?",
    "Vaccinated twice? Travel, or contact with a case?",
-   "Milder, with glands behind the ears and sore joints? Rubella.",
+   "Milder, with lymph nodes behind the ears and arthralgia? Rubella.",
    "Pregnant, or pregnant women near?"
   ],
   "exam": ["general", "rash", "mouth-genitals", "nodes", "chest"],

@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "genital-warts": {
-  "name": "Genital warts",
+  "name": "Anogenital warts (condylomata acuminata)",
   "page": "sti-adult",
   "ask": [
    "Soft, painless lumps, single or like a small cauliflower?",
@@ -37,7 +37,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Refer to a regional hospital. Small ones can go by themselves. Pregnant: they grow, and are left or frozen; refer. Condoms; the partner looks at himself. HPV vaccine by the national schedule.",
   "sources": ["stg2024", "guide"],
-  "short": "Genital warts",
+  "short": "Anogenital warts",
   "weights": {"vaginal-discharge": 0.35},
   "signs": [
    "wart on vulva",

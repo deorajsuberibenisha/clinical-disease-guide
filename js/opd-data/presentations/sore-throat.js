@@ -29,7 +29,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "airway",
     "text": "Drooling, cannot swallow saliva, muffled voice, noisy breathing (stridor), or sitting forward to breathe",
-    "detail": "Epiglottitis, a deep neck abscess or a large quinsy. In adults with epiglottitis the throat can look almost normal.",
+    "detail": "Epiglottitis, a deep neck abscess or a large peritonsillar abscess. In adults with epiglottitis the throat can look almost normal.",
     "action": "Keep the patient sitting up and calm, with oxygen. Do not lie them down or examine the throat with a spatula. Transfer at once with someone who can manage the airway.",
     "page": "epiglottitis",
     "sources": ["murtagh-ch61", "guide"]
@@ -37,7 +37,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "quinsy",
     "text": "Severe one-sided throat pain with trismus (cannot open the mouth fully), a bulge beside one tonsil, or the uvula pushed to one side",
-    "detail": "Peritonsillar abscess (quinsy).",
+    "detail": "Peritonsillar abscess.",
     "action": "Give the first dose of IV benzylpenicillin with metronidazole, and refer for drainage to a hospital with an ENT surgeon.",
     "page": "peritonsillar-abscess",
     "sources": ["stg2024", "guide", "murtagh-ch61"]
@@ -45,7 +45,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "deep-neck",
     "text": "Neck swelling or a stiff, painful neck; or fever and pain not settling after 2 to 3 days of antibiotics",
-    "detail": "A deep neck infection or abscess, or a quinsy (STG 2024).",
+    "detail": "A deep neck infection or abscess, or a peritonsillar abscess (STG 2024).",
     "action": "Sit the patient up, start IV antibiotics (ceftriaxone with metronidazole), and refer for surgery.",
     "page": "deep-neck-infection",
     "sources": ["stg2024", "guide", "murtagh-ch61"]
@@ -77,7 +77,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "cardiac",
     "text": "Throat or jaw tightness that comes on with exertion, or with sweating, breathlessness or nausea",
-    "detail": "Angina or a heart attack can be felt in the throat (Murtagh).",
+    "detail": "Angina or an MI can be felt in the throat (Murtagh).",
     "action": "ECG now (or refer for one), and manage as a possible acute coronary syndrome (see the ACS chapter).",
     "page": "acs-adult",
     "sources": ["murtagh-ch61", "guide"]
@@ -92,7 +92,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "unexplained-thrush",
-    "text": "Thrush in the mouth or throat with no clear cause (no steroid inhaler, recent antibiotics or dentures)",
+    "text": "Candidiasis in the mouth or throat with no clear cause (no steroid inhaler, recent antibiotics or dentures)",
     "detail": "Diabetes or a weak immune system, including HIV (Murtagh).",
     "action": "Check the blood glucose and offer an HIV test.",
     "page": "oral-candidiasis",
@@ -105,7 +105,7 @@ OPD_DATA.add("presentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Cough, runny nose or hoarse voice",
+      "text": "Cough, rhinorrhoea or hoarse voice",
       "keywords": [
        "cough",
        "runny nose",
@@ -140,7 +140,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["pus", "exudate", "white spots", "follicular"]
      },
      {
-      "text": "Tender glands at the front of the neck",
+      "text": "Tender lymph nodes at the front of the neck",
       "keywords": ["tender glands", "swollen glands", "neck glands", "tender nodes", "lymph nodes", "lymphadenopathy"]
      },
      {
@@ -165,7 +165,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["rash after amoxicillin", "amoxicillin rash", "rash after antibiotic"]
      },
      {
-      "text": "Glands at the back of the neck or all over, or a big spleen",
+      "text": "Lymph nodes at the back of the neck or all over, or splenomegaly",
       "keywords": ["back of the neck", "posterior", "glands all over", "spleen", "splenomegaly"]
      }
     ]
@@ -534,12 +534,12 @@ OPD_DATA.add("presentations", {
   "extraExam": ["general", "nodes", "neck", "nose-sinuses", "mouth-ears", "chest"],
   "approach": [
    {
-    "title": "Viral or strep?",
+    "title": "Viral or streptococcal?",
     "points": [
      "Most sore throats are viral (about 7 in 10) and settle in a few days without antibiotics. Group A strep causes about 1 in 10 in adults (Murtagh).",
-     "A cough, runny nose, hoarse voice, red eyes or a viral rash point to a virus. In a viral sore throat the fever is slight and the throat is red or looks normal (STG 2024).",
+     "A cough, rhinorrhoea, hoarse voice, red eyes or a viral rash point to a virus. In a viral sore throat the fever is slight and the throat is red or looks normal (STG 2024).",
      "Centor score, one point each: fever over 38 °C, swollen tonsils with exudate, tender swollen nodes at the front of the neck, and no cough. 0 to 2: no antibiotic; 3 or 4: consider one (this guide's URTI chapter). Even all four do not prove strep.",
-     "Antibiotics shorten strep throat by only about a day, but a full course prevents rheumatic fever, which still causes heart disease in Bhutan. Always treat strep throat in someone with past rheumatic fever or rheumatic heart disease."
+     "Antibiotics shorten streptococcal pharyngitis by only about a day, but a full course prevents rheumatic fever, which still causes heart disease in Bhutan. Always treat streptococcal pharyngitis in someone with past rheumatic fever or rheumatic heart disease."
     ],
     "sources": ["murtagh-ch61", "stg2024", "guide"]
    },
@@ -549,19 +549,19 @@ OPD_DATA.add("presentations", {
      "Viral pharyngitis",
      "Strep tonsillitis",
      "Postnasal drip from rhinitis or sinusitis (often a rough rather than a sore throat)",
-     "Oral thrush",
-     "Glandular fever"
+     "Oral candidiasis",
+     "Infectious mononucleosis"
     ],
     "sources": ["murtagh-ch61"]
    },
    {
     "title": "Serious, not to be missed",
     "points": [
-     "Angina or a heart attack felt in the throat",
+     "Angina or an MI felt in the throat",
      "Cancer of the throat, tongue base or soft palate",
      "Blood disorders: agranulocytosis, acute leukaemia",
      "Epiglottitis, in adults as well as children",
-     "Quinsy and other throat abscesses",
+     "Peritonsillar abscess and other throat abscesses",
      "Diphtheria",
      "HIV infection, including its first illness",
      "Vincent angina (an ulcerating gum infection)"
@@ -572,8 +572,8 @@ OPD_DATA.add("presentations", {
     "title": "Pitfalls (often missed)",
     "points": [
      "A fish or meat bone stuck in the throat",
-     "Glandular fever treated as strep: amoxicillin then causes a rash",
-     "Thrush, including from steroid inhalers",
+     "Infectious mononucleosis treated as strep: amoxicillin then causes a rash",
+     "Candidiasis, including from steroid inhalers",
      "Sexually transmitted infections of the throat: gonorrhoea, herpes simplex, syphilis",
      "Irritants: tobacco smoke, smoke from the bukhari or an open fire, chemicals",
      "Burns from hot food or drink, acids or alkalis; too much shouting or singing",
@@ -591,7 +591,7 @@ OPD_DATA.add("presentations", {
     "title": "Masquerades to check",
     "points": [
      "Depression",
-     "Diabetes, through thrush",
+     "Diabetes, through candidiasis",
      "Medicines: agranulocytosis from carbimazole and others; NSAIDs can themselves cause a sore throat",
      "Anaemia",
      "Thyroiditis (a tender thyroid)",
@@ -603,7 +603,7 @@ OPD_DATA.add("presentations", {
     "title": "Questions that help",
     "points": [
      "Ask the patient to point to the pain: the throat itself, deep in the neck, or the side of the neck?",
-     "Fever, cough, runny nose, ear pain, or a metallic taste?",
+     "Fever, cough, rhinorrhoea, ear pain, or a metallic taste?",
      "Smoking, doma, a steroid inhaler, smoke or chemicals; diphtheria vaccination?",
      "Brought on by exertion (angina)? Medicines such as carbimazole?",
      "Past rheumatic fever; how many throat infections this year; a sexual history when relevant?"
@@ -615,11 +615,11 @@ OPD_DATA.add("presentations", {
     "points": [
      "Mild redness with prominent lymphoid patches, no pus, and nodes that are not tender: a virus.",
      "Red, swollen tonsils with pus, very tender nodes and bad breath: strep.",
-     "A thick creamy-white coat over both tonsils, a swollen uvula and spots on the palate: glandular fever.",
+     "A thick creamy-white coat over both tonsils, a swollen uvula and spots on the palate: infectious mononucleosis.",
      "A grey membrane spreading beyond the tonsils in a pale, ill patient with a swollen neck: diphtheria.",
-     "Small creamy patches that scrape off to leave a raw, bleeding surface: thrush.",
+     "Small creamy patches that scrape off to leave a raw, bleeding surface: candidiasis.",
      "Small blisters and ulcers on the soft palate: herpangina. Ulcers spreading beyond the tonsils: herpes simplex.",
-     "A tense bulge above one tonsil with the uvula pushed across: quinsy.",
+     "A tense bulge above one tonsil with the uvula pushed across: peritonsillar abscess.",
      "Severe pain and drooling with a near-normal throat in an adult: think of epiglottitis."
     ],
     "sources": ["murtagh-ch61"]
@@ -629,17 +629,17 @@ OPD_DATA.add("presentations", {
     "points": [
      "Paracetamol or ibuprofen, plenty of fluids, and salt-water gargles (1 teaspoon of salt in a glass of warm water) 2 to 3 times a day (STG 2024).",
      "Lozenges and anaesthetic sprays give only brief, modest relief (Murtagh).",
-     "For very severe pain, drooling or trouble swallowing, a single dose of a steroid (dexamethasone 10 mg) helps, given with the antibiotic (Murtagh; this guide's tonsillitis chapter).",
+     "For very severe pain, drooling or dysphagia, a single dose of a steroid (dexamethasone 10 mg) helps, given with the antibiotic (Murtagh; this guide's tonsillitis chapter).",
      "Explain that a viral sore throat lasts a few days, and when to come back: worse after 2 to 3 days, one-sided pain, drooling, or trouble opening the mouth."
     ],
     "sources": ["stg2024", "murtagh-ch61", "guide"]
    },
    {
-    "title": "Treating strep throat",
+    "title": "Treating streptococcal pharyngitis",
     "points": [
      "Penicillin V or amoxicillin for 10 days (STG 2024: amoxicillin for 7 to 10 days). Symptoms settle in a day or two, but the full course clears the streptococcus and protects against rheumatic fever.",
      "One injection of benzathine penicillin when the course is unlikely to be finished.",
-     "Murtagh prefers penicillin V: glandular fever can look the same, and amoxicillin then causes a rash in most patients (penicillin in about half). When glandular fever is likely, check a blood count before any antibiotic.",
+     "Murtagh prefers penicillin V: infectious mononucleosis can look the same, and amoxicillin then causes a rash in most patients (penicillin in about half). When infectious mononucleosis is likely, check a blood count before any antibiotic.",
      "Recurrent tonsillitis: refer for a tonsillectomy opinion after 7 or more episodes in a year, 5 a year for 2 years, or 3 a year for 3 years (STG 2024)."
     ],
     "sources": ["stg2024", "murtagh-ch61", "guide"]
@@ -647,9 +647,9 @@ OPD_DATA.add("presentations", {
    {
     "title": "When to refer, and practice tips",
     "points": [
-     "Refer: epiglottitis, a foreign body you cannot reach, a quinsy or other throat abscess, recurrent tonsillitis for a tonsillectomy opinion, suspected diphtheria or HIV, no response to treatment, or a wider illness not yet diagnosed.",
-     "A creamy membrane coating both tonsils points to glandular fever; a grey one that bleeds, to diphtheria.",
-     "Primary herpes simplex can mimic a severe strep throat in adults: look for ulcers spreading beyond the tonsils.",
+     "Refer: epiglottitis, a foreign body you cannot reach, a peritonsillar abscess or other throat abscess, recurrent tonsillitis for a tonsillectomy opinion, suspected diphtheria or HIV, no response to treatment, or a wider illness not yet diagnosed.",
+     "A creamy membrane coating both tonsils points to infectious mononucleosis; a grey one that bleeds, to diphtheria.",
+     "Primary herpes simplex can mimic a severe streptococcal pharyngitis in adults: look for ulcers spreading beyond the tonsils.",
      "A throat swab is worth taking only when the result changes care: possible diphtheria or TB, or when strep must be proved (an outbreak in a boarding school, for example).",
      "Hoarseness with painful swallowing and ear pain (referred from the throat): look for throat cancer in any adult.",
      "In an older person a sore throat may still be viral, but rule out cancer."
@@ -665,8 +665,8 @@ OPD_DATA.add("presentations", {
      "Drooling, which may mean epiglottitis: leave the throat unexamined",
      "Stridor or laboured breathing",
      "Sudden sharp pain when swallowing, as from a bone",
-     "A large, tense quinsy",
-     "Thrush, which may point to diabetes or a weak immune system"
+     "A large, tense peritonsillar abscess",
+     "Candidiasis, which may point to diabetes or a weak immune system"
     ],
     "sources": ["murtagh-ch61"]
    }
@@ -678,7 +678,11 @@ OPD_DATA.add("presentations", {
   "abbr": ["st", "sorethroat", "soar throat", "throat sore", "throat soreness", "pain throat"],
   "danger": [
    {"id": "airway", "ddx": "epiglottitis", "text": "Epiglottitis: drooling, stridor, muffled voice"},
-   {"id": "quinsy", "ddx": "peritonsillar-abscess", "text": "Quinsy: one-sided pain, cannot open the mouth"},
+   {
+    "id": "quinsy",
+    "ddx": "peritonsillar-abscess",
+    "text": "Peritonsillar abscess: one-sided pain, cannot open the mouth"
+   },
    {"id": "diphtheria", "ddx": "diphtheria", "text": "Diphtheria: grey membrane, swollen neck, not vaccinated"},
    {"id": "agranulocytosis", "text": "Agranulocytosis: on carbimazole or chemotherapy (urgent blood count)"},
    {
@@ -687,7 +691,7 @@ OPD_DATA.add("presentations", {
     "text": "Throat cancer: 3 weeks or more, neck lump, doma or tobacco",
     "minDays": 21
    },
-   {"id": "cardiac", "text": "Heart attack: throat tightness on exertion, sweating"}
+   {"id": "cardiac", "text": "MI: throat tightness on exertion, sweating"}
   ],
   "course": [
    {"from": 4, "to": 20, "text": "a viral sore throat should be settling; think of strep or an abscess"},

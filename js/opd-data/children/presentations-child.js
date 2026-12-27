@@ -69,7 +69,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Began at the navel, then moved to the right lower side",
+      "text": "Began at the umbilicus, then moved to the right lower side",
       "keywords": [
        "moved to the right",
        "moved to right",
@@ -146,7 +146,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "A cold or sore throat before",
+      "text": "A viral URTI or sore throat before",
       "keywords": ["cold", "sore throat", "runny nose", "cough", "recent urti", "urti", "tonsillitis"]
      },
      {
@@ -168,7 +168,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["worm", "worms", "passed worm", "worms in stool"]
      },
      {
-      "text": "On and off, around the navel",
+      "text": "On and off, periumbilical",
       "keywords": ["on and off", "off and on", "comes and goes", "intermittent", "recurrent"]
      },
      {
@@ -304,7 +304,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["pleuritic", "worse on breathing", "worse on deep breath", "worse with breathing"]
      },
      {
-      "text": "Fast or hard breathing",
+      "text": "Tachypnoea or respiratory distress",
       "keywords": [
        "fast breathing",
        "rapid breathing",
@@ -408,7 +408,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Green vomit",
+      "text": "Bilious vomiting",
       "keywords": [
        "green vomit",
        "green vomiting",
@@ -457,7 +457,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["vomiting", "vomited", "vomits", "vomit"]
      },
      {
-      "text": "Swollen belly",
+      "text": "Abdominal distension",
       "keywords": ["distension", "distention", "distended", "bloated abdomen", "swollen belly", "swollen abdomen"]
      },
      {
@@ -485,7 +485,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Green vomit",
+      "text": "Bilious vomiting",
       "keywords": [
        "green vomit",
        "green vomiting",
@@ -542,7 +542,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Purple spots on the legs",
+      "text": "Purpura on the legs",
       "keywords": [
        "purple spots",
        "purpura",
@@ -557,7 +557,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Sore joints",
+      "text": "Arthralgia",
       "keywords": [
        "joint pain",
        "joint pains",
@@ -600,7 +600,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Diabetes, or thirst with much urine",
+      "text": "Diabetes, or thirst with polyuria",
       "keywords": ["diabetes", "diabetic", "dm", "t1dm", "t2dm", "polyuria", "polydipsia", "very thirsty", "thirsty"]
      },
      {
@@ -608,7 +608,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["vomiting", "vomited", "vomits", "vomit"]
      },
      {
-      "text": "Deep, fast breathing",
+      "text": "Deep (Kussmaul) breathing",
       "keywords": ["deep breathing", "fast breathing", "kussmaul", "acidotic breathing", "fruity breath"]
      },
      {
@@ -654,7 +654,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Yellow eyes or dark urine",
+      "text": "Jaundice or dark urine",
       "keywords": [
        "jaundice",
        "jaundiced",
@@ -671,7 +671,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["nausea", "tired", "tiredness", "fatigue", "no appetite", "loss of appetite", "poor appetite"]
      },
      {
-      "text": "Others with yellow eyes",
+      "text": "Others with jaundice",
       "keywords": ["jaundice at school", "contact with jaundice", "others with jaundice", "hepatitis"]
      }
     ]
@@ -810,7 +810,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Painkillers or steroids",
+      "text": "Analgesics or steroids",
       "keywords": [
        "nsaid",
        "nsaids",
@@ -829,7 +829,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["on and off", "off and on", "comes and goes", "intermittent", "recurrent", "for years"]
      },
      {
-      "text": "Black stool or vomiting blood",
+      "text": "Melaena or haematemesis",
       "keywords": [
        "black stool",
        "black stools",
@@ -865,7 +865,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["fever", "febrile", "rigors", "chills", "shivering", "high temperature"]
      },
      {
-      "text": "Swollen belly",
+      "text": "Abdominal distension",
       "keywords": ["distension", "distended", "swollen belly", "swollen abdomen"]
      }
     ],
@@ -974,7 +974,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Swollen face, legs or belly",
+      "text": "Facial swelling, legs or abdomen",
       "keywords": [
        "puffy face",
        "facial puffiness",
@@ -1050,7 +1050,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Drooping eyelids, double vision, or trouble swallowing",
+      "text": "Ptosis, diplopia, or dysphagia",
       "keywords": [
        "drooping eyelids",
        "drooping eyelid",
@@ -1096,7 +1096,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Blood in the urine",
+      "text": "Haematuria",
       "keywords": ["blood in urine", "blood in the urine", "haematuria", "hematuria", "red urine"]
      },
      {
@@ -1146,7 +1146,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "A blow to the belly, or mumps",
+      "text": "A blow to the abdomen, or mumps",
       "keywords": ["handlebar", "handle bar", "kicked", "fell", "injury", "trauma", "mumps"]
      }
     ],
@@ -1169,7 +1169,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["fever", "febrile", "rigors", "chills", "shivering", "high temperature"]
      },
      {
-      "text": "Yellow eyes or dark urine",
+      "text": "Jaundice or dark urine",
       "keywords": [
        "jaundice",
        "jaundiced",
@@ -1275,7 +1275,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["bleeding", "spotting", "pv bleed", "pv bleeding", "vaginal bleeding"]
      },
      {
-      "text": "Fainting, or pain at the shoulder tip",
+      "text": "Syncope, or pain at the shoulder tip",
       "keywords": ["fainted", "fainting", "faint", "collapse", "collapsed", "syncope", "passed out", "shoulder tip"]
      }
     ],
@@ -1331,7 +1331,7 @@ OPD_DATA.add("childPresentations", {
    }
   ],
   "danger": [
-   {"id": "volvulus", "ddx": "volvulus", "text": "Twisted bowel: green vomit, at any age"},
+   {"id": "volvulus", "ddx": "volvulus", "text": "Volvulus: bilious vomiting, at any age"},
    {
     "id": "intussusception",
     "ddx": "intussusception",
@@ -1342,22 +1342,22 @@ OPD_DATA.add("childPresentations", {
     "ddx": "appendicitis",
     "text": "Appendicitis: not eating, hurts to walk; often burst under 5"
    },
-   {"id": "hernia", "ddx": "stuck-hernia", "text": "Stuck hernia: a groin lump that does not go back"},
+   {"id": "hernia", "ddx": "stuck-hernia", "text": "Incarcerated hernia: a groin lump that does not go back"},
    {
     "id": "torsion",
     "ddx": "testicular-torsion",
     "who": "m",
-    "text": "Testicular torsion: he may say only that the belly hurts"
+    "text": "Testicular torsion: he may say only that the abdomen hurts"
    },
    {"id": "peritonitis", "ddx": "peritonitis", "text": "Peritonitis: lies still, rigid, worse on every movement"},
-   {"id": "pneumonia", "ddx": "pneumonia", "text": "Pneumonia: fever, fast breathing, soft abdomen"},
-   {"id": "dka", "ddx": "dka", "text": "DKA: thirst, much urine, vomiting, deep breathing"},
-   {"id": "hsp", "ddx": "hsp", "text": "HSP: purple spots on the legs and buttocks, sore ankles"},
+   {"id": "pneumonia", "ddx": "pneumonia", "text": "Pneumonia: fever, tachypnoea, soft abdomen"},
+   {"id": "dka", "ddx": "dka", "text": "DKA: thirst, polyuria, vomiting, deep (Kussmaul) breathing"},
+   {"id": "hsp", "ddx": "hsp", "text": "HSP: purpura on the legs and buttocks, sore ankles"},
    {"id": "injury", "ddx": "injury-abuse", "text": "Injury or abuse: bruises, or a story that does not fit"},
    {
     "id": "obstruction",
     "ddx": "bowel-obstruction",
-    "text": "Bowel obstruction: vomiting, swollen belly, no stool"
+    "text": "Bowel obstruction: vomiting, abdominal distension, no stool"
    },
    {"id": "battery", "ddx": "swallowed-object", "text": "Swallowed battery or magnets: X-ray at once"},
    {"id": "tumour", "ddx": "abdominal-tumour", "text": "Tumour: a mass; feel it once and refer"}
@@ -1376,7 +1376,7 @@ OPD_DATA.add("childPresentations", {
    {
     "text": "Dip the urine",
     "test": "urine-re",
-    "away": "Send the urine: a child with a UTI may have only belly pain"
+    "away": "Send the urine: a child with a UTI may have only abdominal pain"
    },
    {"text": "RBS when vomiting, drowsy or breathing deeply"},
    {"text": "Give pain relief by weight; it does not hide surgical signs"}
@@ -1388,14 +1388,14 @@ OPD_DATA.add("childPresentations", {
     "points": [
      "Watch before you touch. A child who runs, jumps or climbs on the couch is unlikely to have peritonitis.",
      "Warm hands, the child on the parent's lap, the sore place last. Feel again while the child is distracted.",
-     "A young child cannot say where it hurts, and may point to the navel for a sore throat, a pneumonia or a torsion."
+     "A young child cannot say where it hurts, and may point to the umbilicus for a sore throat, a pneumonia or a torsion."
     ],
     "sources": ["guide", "who-pocket2013"]
    },
    {
     "title": "By age",
     "points": [
-     "2 months to 3 years: intussusception, stuck hernia, volvulus, UTI, gastroenteritis",
+     "2 months to 3 years: intussusception, incarcerated hernia, volvulus, UTI, gastroenteritis",
      "3 to 5 years: gastroenteritis, constipation, UTI, pneumonia, HSP, appendicitis (often late)",
      "6 to 12 years: appendicitis, constipation, functional pain, mesenteric adenitis, torsion, and in girls the ovary and periods"
     ],
@@ -1404,14 +1404,14 @@ OPD_DATA.add("childPresentations", {
    {
     "title": "Signs that it is not functional",
     "points": [
-     "Pain away from the navel, or that wakes the child",
+     "Pain away from the umbilicus, or that wakes the child",
      "Weight loss or falling growth, fever, blood, green or repeated vomiting",
-     "Yellow eyes, a mass, joint pain, a rash, sores at the anus"
+     "Jaundice, a mass, joint pain, a rash, sores at the anus"
     ],
     "sources": ["guide"]
    }
   ],
-  "alsoConsider": "Also consider: malaria or dengue with fever (southern districts), giardiasis with long loose stools, inflammatory bowel disease, lactose intolerance, coeliac disease, sickle cell or thalassaemia, lead, migraine of the abdomen, and an enlarged spleen.",
+  "alsoConsider": "Also consider: malaria or dengue with fever (southern districts), giardiasis with long loose stools, inflammatory bowel disease, lactose intolerance, coeliac disease, sickle cell or thalassaemia, lead, migraine of the abdomen, and splenomegaly.",
   "moreWords": [
    "tummy hurts",
    "stomach hurts",
@@ -1636,7 +1636,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Runny nose, cough or sneezing",
+      "text": "Rhinorrhoea, cough or sneezing",
       "keywords": [
        "runny nose",
        "running nose",
@@ -1651,7 +1651,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Others at home with a cold",
+      "text": "Others at home with a viral URTI",
       "keywords": [
        "others with cold",
        "family has cold",
@@ -1698,7 +1698,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "A cold before",
+      "text": "A viral URTI before",
       "keywords": [
        "runny nose",
        "running nose",
@@ -1763,7 +1763,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "No runny nose or cough",
+      "text": "No rhinorrhoea or cough",
       "keywords": ["no cough", "no cold", "no runny nose", "no focus", "without focus"]
      }
     ],
@@ -1800,7 +1800,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["pleuritic", "chest pain", "pain on breathing"]
      },
      {
-      "text": "Fast or hard breathing",
+      "text": "Tachypnoea or respiratory distress",
       "keywords": [
        "fast breathing",
        "rapid breathing",
@@ -1870,7 +1870,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["sore throat", "throat pain", "pain on swallowing", "painful swallowing", "difficulty swallowing"]
      },
      {
-      "text": "Swollen neck glands",
+      "text": "Cervical lymphadenopathy",
       "keywords": ["neck swelling", "swollen glands", "neck glands", "neck nodes"]
      }
     ],
@@ -2044,7 +2044,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["neck stiffness", "stiff neck", "photophobia", "vomiting", "severe headache"]
      },
      {
-      "text": "Confusion, drowsiness or fits",
+      "text": "Confusion, drowsiness or seizures",
       "keywords": ["confusion", "confused", "drowsy", "drowsiness", "seizure", "fits", "convulsion", "altered"]
      },
      {
@@ -2103,7 +2103,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["cold hands", "cold extremities", "cold hands and feet", "mottled"]
      },
      {
-      "text": "Little urine",
+      "text": "Oliguria",
       "keywords": ["little urine", "less urine", "not passed urine", "not passing urine", "reduced urine", "no urine"]
      }
     ],
@@ -2147,7 +2147,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "A fit with the fever",
+      "text": "A seizure with the fever",
       "keywords": [
        "fits",
        "fit",
@@ -2201,7 +2201,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["red eyes", "red eye", "watery eyes", "conjunctivitis"]
      },
      {
-      "text": "Cough or runny nose",
+      "text": "Cough or rhinorrhoea",
       "keywords": [
        "runny nose",
        "running nose",
@@ -2229,7 +2229,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Mouth sores",
+      "text": "Oral ulcers",
       "keywords": ["mouth ulcer", "mouth ulcers", "mouth sores", "sores in mouth", "sore mouth", "not eating"]
      },
      {
@@ -2278,7 +2278,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["blisters", "blister", "vesicles", "itchy rash", "itchy spots", "fluid filled"]
      },
      {
-      "text": "Contact with chickenpox",
+      "text": "Contact with varicella",
       "keywords": ["contact with chickenpox", "contact with chicken pox", "others with chickenpox", "chickenpox in school"]
      }
     ],
@@ -2391,7 +2391,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Boil, sore or hot red skin",
+      "text": "Furuncle, sore or hot red skin",
       "keywords": ["boil", "boils", "abscess", "sore", "sores", "wound", "red swelling", "pus", "impetigo", "infected bite"]
      }
     ],
@@ -2425,7 +2425,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Yellow eyes or dark urine",
+      "text": "Jaundice or dark urine",
       "keywords": ["jaundice", "yellow eyes", "yellowish eyes", "yellow urine", "dark urine", "icterus"]
      },
      {
@@ -2500,11 +2500,11 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Pain in the right lower belly",
+      "text": "Pain in the right lower abdomen",
       "keywords": ["right lower", "right iliac", "rif", "rlq", "right lower abdominal pain", "pain moved to right"]
      },
      {
-      "text": "Belly pain with vomiting",
+      "text": "Abdominal pain with vomiting",
       "keywords": ["abdominal pain", "stomach pain", "tummy pain", "belly pain"]
      }
     ],
@@ -2983,14 +2983,14 @@ OPD_DATA.add("childPresentations", {
    {
     "id": "meningitis",
     "ddx": "meningitis-encephalitis",
-    "text": "Meningitis: drowsy, irritable, stiff neck, bulging soft spot, spots that do not fade"
+    "text": "Meningitis: drowsy, irritable, stiff neck, bulging fontanelle, non-blanching rash"
    },
-   {"id": "pneumonia", "ddx": "pneumonia", "text": "Pneumonia: fast breathing, chest indrawing, grunting"},
+   {"id": "pneumonia", "ddx": "pneumonia", "text": "Pneumonia: tachypnoea, chest indrawing, grunting"},
    {"id": "malaria", "ddx": "malaria", "text": "Malaria: the south or India in the last months"},
    {
     "id": "severe-dengue",
     "ddx": "dengue",
-    "text": "Severe dengue: belly pain, repeated vomiting, bleeding, drowsy as the fever falls"
+    "text": "Severe dengue: abdominal pain, repeated vomiting, bleeding, drowsy as the fever falls"
    },
    {"id": "joint", "ddx": "septic-arthritis", "text": "Pus in a joint: will not walk or use a limb"},
    {
@@ -3004,7 +3004,12 @@ OPD_DATA.add("childPresentations", {
     "minDays": 5,
     "text": "Kawasaki disease: 5 days or more, red eyes, red cracked lips, rash"
    },
-   {"id": "leukaemia", "ddx": "leukaemia", "minDays": 7, "text": "Leukaemia: pale, bruises, bone pain, glands"},
+   {
+    "id": "leukaemia",
+    "ddx": "leukaemia",
+    "minDays": 7,
+    "text": "Leukaemia: pale, bruises, bone pain, lymph nodes"
+   },
    {
     "id": "tb",
     "ddx": "pulmonary-tb",
@@ -3021,7 +3026,7 @@ OPD_DATA.add("childPresentations", {
    {
     "from": 5,
     "to": 13,
-    "text": "past most viral fevers: test for scrub typhus, dengue, malaria and typhoid; think of Kawasaki disease and a urine infection; 7 days or more needs a hospital look"
+    "text": "past most viral fevers: test for scrub typhus, dengue, malaria and typhoid; think of Kawasaki disease and a UTI; 7 days or more needs a hospital look"
    },
    {
     "from": 14,
@@ -3029,9 +3034,9 @@ OPD_DATA.add("childPresentations", {
    }
   ],
   "do": [
-   {"text": "Danger signs first: drinks? vomits everything? fits? drowsy?", "lead": true},
+   {"text": "Danger signs first: drinks? vomits everything? seizures? drowsy?", "lead": true},
    {"text": "Count the breaths for a full minute; feel the hands and the capillary refill", "lead": true},
-   {"text": "Undress: ears, throat, all the skin, joints, soft spot", "lead": true},
+   {"text": "Undress: ears, throat, all the skin, joints, fontanelle", "lead": true},
    {"text": "Test the urine when no source is found, above all under 2 years"},
    {"text": "Malaria RDT if from a risk area, or after 7 days"}
   ],
@@ -3040,7 +3045,7 @@ OPD_DATA.add("childPresentations", {
    {
     "title": "Ill or not?",
     "points": [
-     "Any one IMNCI danger sign (cannot drink, vomits everything, fits, drowsy or unconscious) with a fever or a stiff neck is very severe febrile disease: first injection of antibiotic, sugar, malaria test if at risk, and refer.",
+     "Any one IMNCI danger sign (cannot drink, vomits everything, seizures, drowsy or unconscious) with a fever or a stiff neck is very severe febrile disease: first injection of antibiotic, sugar, malaria test if at risk, and refer.",
      "How the child looks after the paracetamol tells you more than the height of the fever. One who smiles, drinks and plays is rarely very ill.",
      "2 to 3 months old with 38 °C or more: urine, blood tests and a hospital look, even if well."
     ],
@@ -3049,8 +3054,8 @@ OPD_DATA.add("childPresentations", {
    {
     "title": "Find the source",
     "points": [
-     "Ears, throat, chest, urine, skin, joints, belly, neck and soft spot, in every child.",
-     "No source under 2 years: a urine infection is the most common hidden cause.",
+     "Ears, throat, chest, urine, skin, joints, abdomen, neck and fontanelle, in every child.",
+     "No source under 2 years: a UTI is the most common hidden cause.",
      "Count the breaths before you wake or undress the child: fast is 50 or more from 2 to 11 months, 40 or more from 1 to 5 years."
     ],
     "sources": ["imnci2025", "stg2024"]
@@ -3059,7 +3064,7 @@ OPD_DATA.add("childPresentations", {
     "title": "By the number of days",
     "points": [
      "1 to 4: viral infection, ear, throat, urine, chest, dengue, malaria",
-     "5 to 13: scrub typhus, typhoid, dengue, Kawasaki disease, urine infection",
+     "5 to 13: scrub typhus, typhoid, dengue, Kawasaki disease, UTI",
      "14 or more: TB, typhoid, abscess, bone infection, leukaemia, juvenile arthritis"
     ],
     "sources": ["guide"]
@@ -3099,7 +3104,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Runny nose or sneezing",
+      "text": "Rhinorrhoea or sneezing",
       "keywords": [
        "runny nose",
        "running nose",
@@ -3114,7 +3119,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Others at home with a cold",
+      "text": "Others at home with a viral URTI",
       "keywords": [
        "others with cold",
        "family has cold",
@@ -3157,7 +3162,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Fast or hard breathing",
+      "text": "Tachypnoea or respiratory distress",
       "keywords": [
        "fast breathing",
        "rapid breathing",
@@ -3172,7 +3177,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Pain on breathing, or belly pain",
+      "text": "Pain on breathing, or abdominal pain",
       "keywords": ["chest pain", "pain on breathing", "abdominal pain", "stomach pain"]
      }
     ],
@@ -3202,7 +3207,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "A cold first",
+      "text": "A viral URTI first",
       "keywords": [
        "runny nose",
        "running nose",
@@ -3216,7 +3221,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Fast breathing or wheeze",
+      "text": "Tachypnoea or wheeze",
       "keywords": [
        "fast breathing",
        "rapid breathing",
@@ -3271,7 +3276,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Harsh noise on breathing in",
+      "text": "Harsh stridor",
       "keywords": ["stridor", "noisy breathing", "noise on breathing in", "noisy breathing in", "harsh breathing"]
      },
      {
@@ -3298,7 +3303,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["wheeze", "wheezing", "wheezy", "whistling", "whistling breathing", "chest tightness", "tight chest"]
      },
      {
-      "text": "With a cold",
+      "text": "With a viral URTI",
       "keywords": [
        "runny nose",
        "running nose",
@@ -3472,7 +3477,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Blood in the sputum",
+      "text": "Haemoptysis",
       "keywords": ["haemoptysis", "hemoptysis", "blood in sputum", "coughing blood"]
      }
     ],
@@ -3586,7 +3591,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Known heart trouble, or blue lips",
+      "text": "Known heart trouble, or central cyanosis",
       "keywords": [
        "heart disease",
        "hole in heart",
@@ -3666,20 +3671,20 @@ OPD_DATA.add("childPresentations", {
    {
     "id": "pneumonia",
     "ddx": "pneumonia",
-    "text": "Pneumonia: fast breathing (50 or more under 1 year, 40 from 1 year), indrawing, grunting"
+    "text": "Pneumonia: tachypnoea (50 or more under 1 year, 40 from 1 year), indrawing, grunting"
    },
-   {"id": "croup", "ddx": "croup", "text": "Croup: a harsh noise on breathing in at rest"},
+   {"id": "croup", "ddx": "croup", "text": "Croup: a harsh stridor at rest"},
    {"id": "object", "ddx": "inhaled-object", "text": "Inhaled object: a choking fit, wheeze on one side"},
    {"id": "asthma", "ddx": "asthma", "text": "Severe asthma: cannot talk or drink, silent chest, drowsy"},
    {
     "id": "pertussis",
     "ddx": "pertussis",
-    "text": "Whooping cough: bouts, blue spells, a young or unvaccinated child"
+    "text": "Pertussis: bouts, cyanotic spells, a young or unvaccinated child"
    },
    {
     "id": "heart",
     "ddx": "heart-failure",
-    "text": "Heart failure: sweats with feeds, big liver, poor weight gain"
+    "text": "Heart failure: sweats with feeds, hepatomegaly, poor weight gain"
    },
    {
     "id": "tb",
@@ -3692,12 +3697,12 @@ OPD_DATA.add("childPresentations", {
    {
     "from": 0,
     "to": 13,
-    "text": "most are colds, and last 1 to 2 weeks; fast breathing, indrawing or stridor changes that"
+    "text": "most are colds, and last 1 to 2 weeks; tachypnoea, indrawing or stridor changes that"
    },
    {
     "from": 14,
     "to": 27,
-    "text": "2 weeks or more: test for TB (IMNCI), and think of whooping cough, asthma and an inhaled object"
+    "text": "2 weeks or more: test for TB (IMNCI), and think of pertussis, asthma and an inhaled object"
    },
    {
     "from": 28,
@@ -3716,7 +3721,7 @@ OPD_DATA.add("childPresentations", {
     "title": "Ill or not?",
     "points": [
      "Danger sign, stridor when calm, or SpO₂ below 90% is severe pneumonia or very severe disease: oxygen, first injections, refer.",
-     "Indrawing or fast breathing is pneumonia. Fast is 50 or more from 2 to 11 months, 40 or more from 1 to 5 years.",
+     "Indrawing or tachypnoea is pneumonia. Fast is 50 or more from 2 to 11 months, 40 or more from 1 to 5 years.",
      "None of these: a cough or cold, no antibiotic."
     ],
     "sources": ["imnci2025"]
@@ -3725,7 +3730,7 @@ OPD_DATA.add("childPresentations", {
     "title": "What the cough sounds like",
     "points": [
      "Barking: croup",
-     "Bouts with a whoop or vomiting: whooping cough",
+     "Bouts with a whoop or vomiting: pertussis",
      "At night or on running, with wheeze: asthma",
      "Wet every day for weeks: infected airways",
      "Sudden after choking: an inhaled object"
@@ -3742,7 +3747,7 @@ OPD_DATA.add("childPresentations", {
     "sources": ["imnci2025"]
    }
   ],
-  "alsoConsider": "Also consider: reflux or milk going the wrong way (cough with feeds), a tic or habit cough (stops in sleep), an abscess or fluid in the chest, cystic fibrosis, HIV with pneumocystis pneumonia, large glands pressing on the airway, and stomach worms passing through the lungs.",
+  "alsoConsider": "Also consider: reflux or milk going the wrong way (cough with feeds), a tic or habit cough (stops in sleep), an abscess or fluid in the chest, cystic fibrosis, HIV with pneumocystis pneumonia, lymphadenopathy pressing on the airway, and stomach worms passing through the lungs.",
   "moreWords": ["barking cough", "barky cough", "whooping cough", "coughing at night", "wet cough", "croup"],
   "extraExam": ["general", "growth", "resp-look", "chest", "nose-sinuses", "mouth-ears", "ears", "nodes", "hands", "heart"]
  },
@@ -3754,7 +3759,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Runny nose, cough or hoarse voice",
+      "text": "Rhinorrhoea, cough or hoarse voice",
       "keywords": [
        "runny nose",
        "running nose",
@@ -3811,7 +3816,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["pus", "exudate", "white spots", "follicular", "white patch on tonsil", "pus on tonsils"]
      },
      {
-      "text": "Tender glands in the neck, no cough",
+      "text": "Tender lymph nodes in the neck, no cough",
       "keywords": ["tender glands", "swollen glands", "neck glands", "tender nodes", "lymph nodes", "no cough"]
      },
      {
@@ -3832,7 +3837,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Sores in the mouth",
+      "text": "Oral ulcers",
       "keywords": [
        "mouth ulcer",
        "mouth ulcers",
@@ -4015,7 +4020,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Harsh noise on breathing in",
+      "text": "Harsh stridor",
       "keywords": ["stridor", "noisy breathing", "noise on breathing in", "noisy breathing in", "harsh breathing"]
      }
     ],
@@ -4149,7 +4154,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Harsh noise on breathing in, sits forward",
+      "text": "Harsh stridor, sits forward",
       "keywords": [
        "stridor",
        "noisy breathing",
@@ -4248,7 +4253,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["rash after amoxicillin", "amoxicillin rash", "rash after antibiotic"]
      },
      {
-      "text": "Glands at the back of the neck or all over, or a big spleen",
+      "text": "Lymph nodes at the back of the neck or all over, or splenomegaly",
       "keywords": ["back of the neck", "posterior", "glands all over", "spleen", "splenomegaly"]
      }
     ],
@@ -4266,7 +4271,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["rash", "rashes", "spots", "red spots", "skin rash", "spots on body", "rash on body", "rash all over"]
      },
      {
-      "text": "Red eyes, cough and runny nose",
+      "text": "Red eyes, cough and rhinorrhoea",
       "keywords": ["red eyes", "red eye", "cough", "runny nose"]
      }
     ]
@@ -4626,7 +4631,11 @@ OPD_DATA.add("childPresentations", {
     "ddx": "deep-neck-abscess",
     "text": "Abscess behind the throat: under 5 years, will not turn the neck"
    },
-   {"id": "quinsy", "ddx": "peritonsillar-abscess", "text": "Quinsy: worse on one side, cannot open the mouth"},
+   {
+    "id": "quinsy",
+    "ddx": "peritonsillar-abscess",
+    "text": "Peritonsillar abscess: worse on one side, cannot open the mouth"
+   },
    {"id": "diphtheria", "ddx": "diphtheria", "text": "Diphtheria: grey membrane, swollen neck, vaccines missed"},
    {
     "id": "object",
@@ -4644,11 +4653,11 @@ OPD_DATA.add("childPresentations", {
    {
     "from": 0,
     "to": 6,
-    "text": "most are viral and gone within a week; strep is likely from 5 years with fever, pus or tender glands and no cough"
+    "text": "most are viral and gone within a week; strep is likely from 5 years with fever, pus or tender lymph nodes and no cough"
    },
    {
     "from": 7,
-    "text": "a week or more: think of glandular fever, a neck abscess, Kawasaki disease and a blood disorder"
+    "text": "a week or more: think of infectious mononucleosis, a neck abscess, Kawasaki disease and a blood disorder"
    }
   ],
   "do": [
@@ -4663,10 +4672,10 @@ OPD_DATA.add("childPresentations", {
   "avoid": "Antibiotics for a sore throat with a cold; amoxicillin when glandular fever is likely; aspirin",
   "approach": [
    {
-    "title": "Virus or strep?",
+    "title": "Viral or streptococcal?",
     "points": [
-     "Runny nose, cough, hoarse voice, red eyes, mouth ulcers or under 3 years: a virus.",
-     "Fever, pus on the tonsils, tender glands in front, no cough, 5 to 15 years: treat as strep for the full 10 days. Rheumatic heart disease is still seen in Bhutan.",
+     "Rhinorrhoea, cough, hoarse voice, red eyes, mouth ulcers or under 3 years: a virus.",
+     "Fever, pus on the tonsils, tender lymph nodes in front, no cough, 5 to 15 years: treat as strep for the full 10 days. Rheumatic heart disease is still seen in Bhutan.",
      "IMNCI and the STG do not ask for a swab."
     ],
     "sources": ["stg2024", "guide"]
@@ -4681,7 +4690,7 @@ OPD_DATA.add("childPresentations", {
     "sources": ["stg2024", "imnci2025"]
    }
   ],
-  "alsoConsider": "Also consider: a tooth abscess, herpangina, leukaemia or low white cells (ulcers, pus and an ill child), a severe medicine rash, a burn from a chemical or hot drink, and reflux.",
+  "alsoConsider": "Also consider: a tooth abscess, herpangina, leukaemia or low white cells (ulcers, pus and an ill child), a severe drug eruption, a burn from a chemical or hot drink, and reflux.",
   "moreWords": [
    "not eating due to throat pain",
    "crying on swallowing",
@@ -4859,7 +4868,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["neck stiffness", "stiff neck", "neck pain", "photophobia", "dislike of light"]
      },
      {
-      "text": "Drowsy, confused or fits",
+      "text": "Drowsy, confused or seizures",
       "keywords": [
        "drowsy",
        "confused",
@@ -4916,7 +4925,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "New squint, or sight worse",
+      "text": "New squint, or vision worse",
       "keywords": [
        "squint",
        "new squint",
@@ -5081,7 +5090,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Puffy face, dark or little urine",
+      "text": "Facial puffiness, dark urine or oliguria",
       "keywords": [
        "swelling of face",
        "facial swelling",
@@ -5268,7 +5277,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["5 days", "6 days", "1 week", "7 days", "10 days"]
      },
      {
-      "text": "Black scab, grass or forest",
+      "text": "Eschar, grass or forest",
       "keywords": ["eschar", "black scab", "tick", "grass", "forest", "farm", "cattle"]
      }
     ],
@@ -5316,7 +5325,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Fits, well between",
+      "text": "Seizures, well between",
       "keywords": [
        "fits",
        "fit",
@@ -5390,7 +5399,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Collapse, a fit or vomiting at the start",
+      "text": "Collapse, a seizure or vomiting at the start",
       "keywords": [
        "collapse",
        "collapsed",
@@ -5420,7 +5429,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Painkillers on most days",
+      "text": "Analgesics on most days",
       "keywords": [
        "painkiller",
        "painkillers",
@@ -5459,13 +5468,17 @@ OPD_DATA.add("childPresentations", {
     "text": "Brain tumour: on waking with vomiting, new squint, unsteady, getting worse"
    },
    {"id": "injury", "ddx": "head-injury", "text": "Head injury: ask in every child, and think of harm"},
-   {"id": "bp", "ddx": "glomerulonephritis", "text": "High blood pressure: puffy face, dark urine; measure it"},
+   {"id": "bp", "ddx": "glomerulonephritis", "text": "Hypertension: facial puffiness, dark urine; measure it"},
    {"id": "shunt", "ddx": "hydrocephalus", "text": "Blocked shunt: headache, vomiting or sleepy"},
-   {"id": "bleed", "ddx": "subarachnoid-haemorrhage", "text": "Bleeding in the brain: sudden and the worst ever"}
+   {
+    "id": "bleed",
+    "ddx": "subarachnoid-haemorrhage",
+    "text": "Intracranial haemorrhage: sudden and the worst ever"
+   }
   ],
   "course": [
    {"from": 0, "to": 6, "text": "most are part of a viral fever; look for meningitis and injury"},
-   {"from": 7, "to": 27, "text": "a week or more: sinusitis, migraine, eyesight, BP; look at the fundi"},
+   {"from": 7, "to": 27, "text": "a week or more: sinusitis, migraine, vision, BP; look at the fundi"},
    {
     "from": 28,
     "text": "over 4 weeks: well between attacks points to migraine or tension; steadily worse points to raised pressure"
@@ -5475,7 +5488,7 @@ OPD_DATA.add("childPresentations", {
    {"text": "BP with a child's cuff, and temperature", "lead": true},
    {"text": "Walk heel to toe, finger to nose, eye movements, pupils", "lead": true},
    {"text": "Fundi: swollen discs mean referral today", "lead": true},
-   {"text": "Sight of each eye; head size under 3 years; weight and height"},
+   {"text": "Vision of each eye; head size under 3 years; weight and height"},
    {"text": "A headache diary for 4 weeks when attacks come back"}
   ],
   "avoid": "Aspirin; codeine; painkillers on more than 2 days a week; a scan when everything is normal",
@@ -5501,7 +5514,7 @@ OPD_DATA.add("childPresentations", {
     "sources": ["stg2024", "guide"]
    }
   ],
-  "alsoConsider": "Also consider: anaemia, low sugar from missed meals, enteric fever, leptospirosis, sleep apnoea from large adenoids, idiopathic intracranial hypertension, a brain abscess (ear infection or blue heart disease), lead, and absence of sleep.",
+  "alsoConsider": "Also consider: anaemia, hypoglycaemia from missed meals, enteric fever, leptospirosis, sleep apnoea from large adenoids, idiopathic intracranial hypertension, a brain abscess (ear infection or blue heart disease), lead, and absence of sleep.",
   "moreWords": [
    "holding head",
    "holds his head",
@@ -5939,7 +5952,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Green vomit",
+      "text": "Bilious vomiting",
       "keywords": [
        "green vomit",
        "green vomiting",
@@ -5956,7 +5969,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Severe pain or swollen belly",
+      "text": "Severe pain or abdominal distension",
       "keywords": [
        "abdominal distension",
        "abdominal distention",
@@ -6001,7 +6014,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Green vomit",
+      "text": "Bilious vomiting",
       "keywords": [
        "green vomit",
        "green vomiting",
@@ -6018,7 +6031,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Swollen belly, no stool or wind",
+      "text": "Abdominal distension, no stool or flatus",
       "keywords": [
        "abdominal distension",
        "abdominal distention",
@@ -6121,7 +6134,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Thirst and much urine, or bed-wetting again",
+      "text": "Thirst and polyuria, or bed-wetting again",
       "keywords": [
        "polyuria",
        "passing a lot of urine",
@@ -6151,7 +6164,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Drowsy, or deep fast breathing",
+      "text": "Drowsy, or deep (Kussmaul) breathing",
       "keywords": ["drowsy", "fast breathing", "deep breathing", "sighing"]
      }
     ],
@@ -6195,7 +6208,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["headache", "stiff neck", "neck stiffness", "photophobia"]
      },
      {
-      "text": "Drowsy or fits",
+      "text": "Drowsy or seizures",
       "keywords": [
        "drowsy",
        "confused",
@@ -6393,7 +6406,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Ear pain, or a cold",
+      "text": "Ear pain, or a viral URTI",
       "keywords": ["ear pain", "earache", "ear discharge", "pulling ear", "runny nose"]
      }
     ],
@@ -6406,7 +6419,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Cough or fast breathing",
+      "text": "Cough or tachypnoea",
       "keywords": ["cough", "fast breathing", "difficulty breathing", "chest indrawing", "indrawing"]
      }
     ]
@@ -6450,7 +6463,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Yellow eyes or dark urine",
+      "text": "Jaundice or dark urine",
       "keywords": ["jaundice", "yellow eyes", "yellow urine", "dark urine", "yellowish eyes"]
      },
      {
@@ -6646,7 +6659,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Seasonal",
     "clues": [
      {
-      "text": "Fever, then belly pain or bleeding",
+      "text": "Fever, then abdominal pain or bleeding",
       "keywords": [
        "fever",
        "febrile",
@@ -6672,11 +6685,11 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Burning in the upper belly",
+      "text": "Burning in the upper abdomen",
       "keywords": ["burning", "epigastric", "epigastrium", "upper abdomen", "after spicy", "hunger pain"]
      },
      {
-      "text": "Black stool, blood vomited, or ibuprofen",
+      "text": "Melaena, blood vomited, or ibuprofen",
       "keywords": ["black stool", "vomiting blood", "blood in vomit", "haematemesis", "ibuprofen", "painkillers"]
      }
     ],
@@ -6687,7 +6700,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Pale, little urine or puffy",
+      "text": "Pale, oliguria or puffy",
       "keywords": [
        "pale",
        "pallor",
@@ -6734,11 +6747,11 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Raised purple spots on the legs",
+      "text": "Palpable purpura on the legs",
       "keywords": ["purple spots", "purpura", "rash on legs", "rash on legs and buttocks", "rash on buttocks"]
      },
      {
-      "text": "Sore joints or belly pain",
+      "text": "Arthralgia or abdominal pain",
       "keywords": ["joint pain", "ankle pain", "knee pain", "abdominal pain", "stomach pain"]
      }
     ],
@@ -6759,7 +6772,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["bulky", "pale stools", "greasy", "foul"]
      },
      {
-      "text": "Not growing, swollen belly",
+      "text": "Not growing, abdominal distension",
       "keywords": [
        "weight loss",
        "losing weight",
@@ -6844,7 +6857,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["hiv", "art", "positive mother"]
      },
      {
-      "text": "Thrush, poor growth",
+      "text": "Candidiasis, poor growth",
       "keywords": [
        "thrush",
        "oral thrush",
@@ -6887,7 +6900,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "TB contact, or a swollen belly",
+      "text": "TB contact, or abdominal distension",
       "keywords": [
        "tb contact",
        "contact with tb",
@@ -6923,7 +6936,11 @@ OPD_DATA.add("childPresentations", {
     "ddx": "gastroenteritis",
     "text": "Severe dehydration: drowsy, sunken eyes, skin pinch over 2 seconds, cannot drink"
    },
-   {"id": "green", "ddx": "volvulus", "text": "Blocked or twisted bowel: green vomit, swollen belly"},
+   {
+    "id": "green",
+    "ddx": "volvulus",
+    "text": "Intestinal obstruction or volvulus: bilious vomiting, abdominal distension"
+   },
    {
     "id": "intussusception",
     "ddx": "intussusception",
@@ -6937,14 +6954,14 @@ OPD_DATA.add("childPresentations", {
    {
     "id": "dka",
     "ddx": "dka",
-    "text": "Diabetes: vomiting with thirst, much urine or deep breathing; check the sugar"
+    "text": "Diabetes: vomiting with thirst, polyuria or deep (Kussmaul) breathing; check the sugar"
    },
    {
     "id": "brain",
     "ddx": "space-occupying-lesion",
     "text": "Meningitis or raised pressure: vomiting without loose stools, headache, drowsy"
    },
-   {"id": "hus", "ddx": "hus", "minDays": 3, "text": "HUS: pale with little urine a week after bloody stools"}
+   {"id": "hus", "ddx": "hus", "minDays": 3, "text": "HUS: pale with oliguria a week after bloody stools"}
   ],
   "course": [
    {"from": 0, "to": 13, "text": "most are viral: vomiting stops in 1 to 2 days, loose stools within 7"},
@@ -6960,10 +6977,10 @@ OPD_DATA.add("childPresentations", {
    },
    {"text": "Weigh: fluids and zinc go by weight and age", "lead": true},
    {
-    "text": "Vomiting without loose stools is not gastroenteritis until urine, sugar, ears, chest, neck and belly are clear",
+    "text": "Vomiting without loose stools is not gastroenteritis until urine, sugar, ears, chest, neck and abdomen are clear",
     "lead": true
    },
-   {"text": "Undress: groins, testes, purple spots"},
+   {"text": "Undress: groins, testes, purpura"},
    {"text": "RBS when drowsy or breathing deeply"}
   ],
   "avoid": [
@@ -6973,9 +6990,9 @@ OPD_DATA.add("childPresentations", {
   ],
   "approach": [
    {
-    "title": "How dry? (IMNCI)",
+    "title": "Degree of dehydration (IMNCI)",
     "points": [
-     "Two of these are severe: drowsy, sunken eyes, cannot drink, skin pinch over 2 seconds: plan C, drip now.",
+     "Two of these are severe: drowsy, sunken eyes, cannot drink, skin pinch over 2 seconds: plan C, IV fluids now.",
      "Two of these are some: restless, sunken eyes, drinks eagerly, slow skin pinch: plan B, ORS 75 mL/kg over 4 hours in the clinic.",
      "Neither: plan A, more fluids and food at home, and zinc for 14 days."
     ],
@@ -7000,7 +7017,7 @@ OPD_DATA.add("childPresentations", {
     "sources": ["imnci2025"]
    }
   ],
-  "alsoConsider": "Also consider: rotavirus vaccine reaction, food allergy, kidney failure, an adrenal crisis (weak, dark skin folds), inborn errors in a small child who is ill on fasting, a Meckel pouch or polyp (much painless blood), pregnancy in an older girl, and vomiting brought on by the child or the carer.",
+  "alsoConsider": "Also consider: rotavirus vaccine reaction, food allergy, renal failure, an adrenal crisis (weak, dark skin folds), inborn errors in a small child who is ill on fasting, a Meckel pouch or polyp (much painless blood), pregnancy in an older girl, and vomiting brought on by the child or the carer.",
   "moreWords": [
    "loose motions",
    "vomiting after food",
@@ -7163,7 +7180,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Pain low in the belly, or vomiting",
+      "text": "Pain low in the abdomen, or vomiting",
       "keywords": ["lower abdominal pain", "suprapubic", "abdominal pain", "vomiting", "belly pain"]
      },
      {
@@ -7361,7 +7378,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Vomiting or deep breathing",
+      "text": "Vomiting or deep (Kussmaul) breathing",
       "keywords": ["vomiting", "deep breathing", "fast breathing", "drowsy"]
      }
     ],
@@ -7408,7 +7425,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Puffy face or little urine",
+      "text": "Facial puffiness or oliguria",
       "keywords": [
        "puffy face",
        "facial swelling",
@@ -7459,7 +7476,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Swollen face, belly, legs or scrotum",
+      "text": "Facial swelling, abdomen, legs or scrotum",
       "keywords": [
        "puffy face",
        "puffy eyes",
@@ -7601,7 +7618,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Yellow eyes",
+      "text": "Jaundice",
       "keywords": ["yellow eyes", "jaundice", "yellowish eyes"]
      },
      {
@@ -7622,11 +7639,11 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Purple spots on the legs",
+      "text": "Purpura on the legs",
       "keywords": ["purple spots", "purpura", "rash on legs", "rash on buttocks", "rash on legs and buttocks"]
      },
      {
-      "text": "Sore joints or belly pain",
+      "text": "Arthralgia or abdominal pain",
       "keywords": ["joint pain", "abdominal pain", "knee pain", "ankle pain"]
      }
     ],
@@ -7683,7 +7700,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Little urine, swollen",
+      "text": "Oliguria, swollen",
       "keywords": ["little urine", "less urine", "no urine", "swelling", "puffy face"]
      },
      {
@@ -7691,7 +7708,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["loose stools", "diarrhoea", "snake bite", "after medicine", "ibuprofen", "gentamicin"]
      },
      {
-      "text": "Deep breathing or drowsy",
+      "text": "Deep (Kussmaul) breathing or drowsy",
       "keywords": ["deep breathing", "fast breathing", "drowsy", "fits"]
      }
     ]
@@ -7701,7 +7718,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "A mass, or a growing belly",
+      "text": "A mass, or an enlarging abdomen",
       "keywords": ["abdominal mass", "lump in abdomen", "mass in abdomen", "lump in the abdomen", "growing belly"]
      },
      {
@@ -7722,7 +7739,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Fever, red or yellow eyes",
+      "text": "Fever, red eyes or jaundice",
       "keywords": [
        "red eyes",
        "yellow eyes",
@@ -7941,9 +7958,13 @@ OPD_DATA.add("childPresentations", {
    }
   ],
   "danger": [
-   {"id": "uti", "ddx": "uti", "text": "Kidney infection: fever without a cause under 2 years; test the urine"},
+   {"id": "uti", "ddx": "uti", "text": "Pyelonephritis: fever without a cause under 2 years; test the urine"},
    {"id": "dka", "ddx": "dka", "text": "Diabetes: thirst, or wet again after being dry; RBS now"},
-   {"id": "nephritis", "ddx": "glomerulonephritis", "text": "Nephritis: puffy face, cola urine; measure the BP"},
+   {
+    "id": "nephritis",
+    "ddx": "glomerulonephritis",
+    "text": "Nephritis: facial puffiness, cola urine; measure the BP"
+   },
    {
     "id": "torsion",
     "ddx": "testicular-torsion",
@@ -7962,15 +7983,15 @@ OPD_DATA.add("childPresentations", {
   ],
   "do": [
    {"text": "Clean-catch urine, dipstick and microscopy, before any antibiotic", "lead": true},
-   {"text": "BP with a child's cuff; look for a puffy face and swollen ankles", "lead": true},
-   {"text": "Look at the genitals with the parent there; the belly for stool and bladder", "lead": true},
+   {"text": "BP with a child's cuff; look for facial puffiness and ankle oedema", "lead": true},
+   {"text": "Look at the genitals with the parent there; the abdomen for stool and bladder", "lead": true},
    {"text": "RBS with thirst, weight loss or new wetting"},
    {"text": "Low back and ankle jerks in wetting or retention"}
   ],
   "avoid": "A urine bag sample for culture; ciprofloxacin first; pulling the foreskin back",
   "approach": [
    {
-    "title": "Bladder or kidney?",
+    "title": "Cystitis or pyelonephritis?",
     "points": [
      "Fever of 38 °C or more, vomiting or loin pain: the kidney. Treat for 7 to 14 days, and admit under 3 months or when vomiting.",
      "No fever, over 2 years: the bladder, 3 to 5 days.",
@@ -7981,9 +8002,9 @@ OPD_DATA.add("childPresentations", {
    {
     "title": "Red or dark urine",
     "points": [
-     "Cola colour with a puffy face and high BP: nephritis.",
+     "Cola colour with facial puffiness and hypertension: nephritis.",
      "Red with burning: infection. Red with no pain: feel for a mass, ultrasound.",
-     "Dark with yellow eyes: hepatitis, or red cells breaking down."
+     "Dark with jaundice: hepatitis, or red cells breaking down."
     ],
     "sources": ["guide"]
    }
@@ -8350,7 +8371,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "A boil or skin sore, or raw milk",
+      "text": "A furuncle or skin sore, or raw milk",
       "keywords": ["boil", "boils", "skin infection", "wound", "raw milk", "yak", "cattle"]
      }
     ],
@@ -8391,7 +8412,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "A mass in the belly",
+      "text": "A mass in the abdomen",
       "keywords": ["abdominal mass", "lump in abdomen", "mass in abdomen"]
      }
     ],
@@ -8523,7 +8544,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["loin to groin", "colicky", "in waves", "loin pain", "flank pain"]
      },
      {
-      "text": "Blood in the urine",
+      "text": "Haematuria",
       "keywords": ["blood in urine", "red urine", "haematuria"]
      }
     ],
@@ -8534,7 +8555,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Cough or fast breathing",
+      "text": "Cough or tachypnoea",
       "keywords": ["cough", "fast breathing", "difficulty breathing"]
      },
      {
@@ -8665,7 +8686,7 @@ OPD_DATA.add("childPresentations", {
    }
   ],
   "danger": [
-   {"id": "cord", "ddx": "cauda-equina", "text": "Pressed cord: weak legs, wet or soiled again; today"},
+   {"id": "cord", "ddx": "cauda-equina", "text": "Cord compression: weak legs, wet or soiled again; today"},
    {"id": "infection", "ddx": "spinal-infection", "text": "Infection: fever, will not sit, stand or bend"},
    {"id": "tb", "ddx": "spinal-tb", "text": "TB of the spine: weeks of pain, a hump, weight loss, TB at home"},
    {
@@ -8673,7 +8694,7 @@ OPD_DATA.add("childPresentations", {
     "ddx": "spinal-cancer",
     "text": "Tumour or leukaemia: at night, getting worse, pale, bruises"
    },
-   {"id": "kidney", "ddx": "pyelonephritis", "text": "Kidney infection: fever, vomiting, tender loin"}
+   {"id": "kidney", "ddx": "pyelonephritis", "text": "Pyelonephritis: fever, vomiting, tender loin"}
   ],
   "course": [
    {
@@ -8687,7 +8708,7 @@ OPD_DATA.add("childPresentations", {
    {"text": "Watch the child walk, sit, pick a toy up from the floor", "lead": true},
    {"text": "Tap each vertebra; look for a hump, a curve, hair or a dimple", "lead": true},
    {"text": "Legs: power, reflexes, walk on heels and toes; ask about urine and stool", "lead": true},
-   {"text": "Feel the belly and the loins; test the urine"},
+   {"text": "Feel the abdomen and the loins; test the urine"},
    {"text": "Weight and height on the card"}
   ],
   "avoid": "Putting it down to growing or to the school bag before looking for red flags",
@@ -8711,7 +8732,7 @@ OPD_DATA.add("childPresentations", {
     "sources": ["guide"]
    }
   ],
-  "alsoConsider": "Also consider: a kidney abscess, pancreatitis, sickle cell disease, Scheuermann round back (stiff, teenagers), Guillain-Barré illness (back and leg pain, then weakness), shingles, and a tethered cord.",
+  "alsoConsider": "Also consider: a kidney abscess, pancreatitis, sickle cell disease, Scheuermann round back (stiff, teenagers), Guillain-Barré illness (back and leg pain, then weakness), herpes zoster, and a tethered cord.",
   "moreWords": [
    "will not sit",
    "refuses to sit",
@@ -8791,7 +8812,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "A cold 1 to 2 weeks before",
+      "text": "A viral URTI 1 to 2 weeks before",
       "keywords": [
        "cold last week",
        "after cold",
@@ -9134,11 +9155,11 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Purple spots on legs and buttocks",
+      "text": "Purpura on legs and buttocks",
       "keywords": ["purple spots", "purpura", "rash on legs", "rash on buttocks", "rash on legs and buttocks"]
      },
      {
-      "text": "Belly pain",
+      "text": "Abdominal pain",
       "keywords": ["abdominal pain", "stomach pain", "belly pain"]
      }
     ],
@@ -9294,7 +9315,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Runs and jumps; a bump below the kneecap",
+      "text": "Runs and jumps; a bump below the patella",
       "keywords": [
        "football",
        "running",
@@ -9490,7 +9511,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["red skin", "redness", "spreading", "red"]
      },
      {
-      "text": "A wound, a bite or a boil",
+      "text": "A wound, a bite or a furuncle",
       "keywords": ["wound", "bite", "boil", "insect bite", "thorn"]
      }
     ]
@@ -9596,7 +9617,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Seasonal",
     "clues": [
      {
-      "text": "Fever and a black scab",
+      "text": "Fever and an eschar",
       "keywords": ["eschar", "black scab", "tick"]
      }
     ],
@@ -9613,7 +9634,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Walks bent, right-sided belly pain",
+      "text": "Walks bent, right-sided abdominal pain",
       "keywords": ["right lower", "right iliac", "abdominal pain", "walks bent", "stomach pain"]
      }
     ],
@@ -9637,7 +9658,7 @@ OPD_DATA.add("childPresentations", {
    {
     "id": "septic",
     "ddx": "septic-arthritis",
-    "text": "Infected joint or bone: fever, will not stand, cries when it is moved, one sore spot on a bone"
+    "text": "Septic arthritis or bone: fever, will not stand, cries when it is moved, one sore spot on a bone"
    },
    {"id": "leukaemia", "ddx": "leukaemia", "text": "Leukaemia: pale, bruises, pain at night"},
    {
@@ -9661,7 +9682,7 @@ OPD_DATA.add("childPresentations", {
    {
     "from": 0,
     "to": 13,
-    "text": "fever with one joint is a septic joint until shown otherwise; after a cold and without fever, an irritable hip"
+    "text": "fever with one joint is a septic joint until shown otherwise; after a viral URTI and without fever, an irritable hip"
    },
    {
     "from": 14,
@@ -10164,7 +10185,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["cough"]
      },
      {
-      "text": "Fast or hard breathing",
+      "text": "Tachypnoea or respiratory distress",
       "keywords": [
        "fast breathing",
        "rapid breathing",
@@ -10399,7 +10420,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["sitting forward", "leaning forward", "worse lying", "lying flat", "worse on lying"]
      },
      {
-      "text": "Breathless, pale, very tired, racing heart",
+      "text": "Breathless, pale, very tired, palpitations",
       "keywords": [
        "fast breathing",
        "rapid breathing",
@@ -10505,7 +10526,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Racing heart that starts at once",
+      "text": "Palpitations that starts at once",
       "keywords": [
        "palpitation",
        "palpitations",
@@ -10886,28 +10907,29 @@ OPD_DATA.add("childPresentations", {
    {
     "id": "heart",
     "ddx": "child-heart",
-    "text": "Heart: pain or a faint while running, a murmur, a sudden death in the family"
+    "text": "Heart: pain or syncope while running, a murmur, a sudden death in the family"
    },
    {
     "id": "inflamed",
     "ddx": "pericarditis",
-    "text": "Inflamed heart: after a virus, pale, very tired, racing heart"
+    "text": "Myocarditis: after a virus, pale, very tired, palpitations"
    },
-   {"id": "lung", "ddx": "pneumothorax", "text": "Collapsed lung: sudden, one side, hard to breathe"},
-   {"id": "pus", "ddx": "pleural-effusion", "text": "Pus round the lung: pneumonia not better after 2 days"},
-   {"id": "battery", "ddx": "swallowed-object", "text": "Battery in the gullet: chest pain, drools; X-ray now"}
+   {"id": "lung", "ddx": "pneumothorax", "text": "Pneumothorax: sudden, one side, hard to breathe"},
+   {"id": "pus", "ddx": "pleural-effusion", "text": "Empyema: pneumonia not better after 2 days"},
+   {
+    "id": "battery",
+    "ddx": "swallowed-object",
+    "text": "Battery in the oesophagus: chest pain, drools; X-ray now"
+   }
   ],
   "course": [
    {
     "from": 0,
-    "text": "only about 1 child in 100 with chest pain has a heart cause; the story finds it: running, a faint, a racing heart, the family"
+    "text": "only about 1 child in 100 with chest pain has a heart cause; the story finds it: running, syncope, palpitations, the family"
    }
   ],
   "do": [
-   {
-    "text": "Ask: does it come with running? a faint? a racing heart? a sudden death in the family?",
-    "lead": true
-   },
+   {"text": "Ask: does it come with running? syncope? palpitations? a sudden death in the family?", "lead": true},
    {"text": "Press the chest wall: the same pain?", "lead": true},
    {"text": "Heart rate, murmur, femoral pulses, BP; SpO₂ and breaths for a full minute", "lead": true},
    {"text": "ECG only with one of those answers, or abnormal signs"},
@@ -10918,10 +10940,10 @@ OPD_DATA.add("childPresentations", {
    {
     "title": "When to look at the heart",
     "points": [
-     "Pain on effort, a faint, a racing heart",
+     "Pain on effort, syncope, palpitations",
      "Known heart disease, Kawasaki or rheumatic fever before",
      "Sudden death under 50 in the family",
-     "Murmur, late femoral pulses, big liver, or a fast heart at rest"
+     "Murmur, late femoral pulses, hepatomegaly, or tachycardia at rest"
     ],
     "sources": ["guide"]
    }
@@ -11058,7 +11080,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Wheeze with a cold",
+      "text": "Wheeze with a viral URTI",
       "keywords": ["wheeze", "wheezing", "wheezy", "whistling", "whistling breathing", "chest tightness", "tight chest"]
      },
      {
@@ -11152,7 +11174,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Noise on breathing in, at night",
+      "text": "Stridor, at night",
       "keywords": ["stridor", "noisy breathing", "noise on breathing in", "noisy breathing in", "harsh breathing", "at night"]
      }
     ],
@@ -11250,7 +11272,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Hives or swollen lips",
+      "text": "Urticaria or swollen lips",
       "keywords": [
        "swollen lips",
        "lip swelling",
@@ -11305,7 +11327,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Tires, sweats, swollen legs or face",
+      "text": "Tires, sweats, facial or pedal oedema",
       "keywords": [
        "sweating",
        "tires easily",
@@ -11456,7 +11478,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Sore joints",
+      "text": "Arthralgia",
       "keywords": ["joint pain", "knee pain", "ankle pain", "joint swelling"]
      },
      {
@@ -11489,7 +11511,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Chest pain, racing heart, very tired",
+      "text": "Chest pain, palpitations, very tired",
       "keywords": [
        "chest pain",
        "very tired",
@@ -11526,7 +11548,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Racing heart",
+      "text": "Palpitations",
       "keywords": [
        "palpitation",
        "palpitations",
@@ -11613,7 +11635,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Deep breathing, vomiting, belly pain",
+      "text": "Deep (Kussmaul) breathing, vomiting, abdominal pain",
       "keywords": ["deep breathing", "vomiting", "abdominal pain", "stomach pain"]
      },
      {
@@ -11849,7 +11871,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Drooping eyelids, choking",
+      "text": "Ptosis, choking",
       "keywords": ["drooping eyelids", "ptosis", "choking", "cannot swallow", "double vision"]
      }
     ],
@@ -11880,7 +11902,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["snake", "slept on floor", "sleeping on floor", "snake bite"]
      },
      {
-      "text": "Drooping eyelids, belly pain",
+      "text": "Ptosis, abdominal pain",
       "keywords": ["drooping eyelids", "ptosis", "abdominal pain"]
      }
     ],
@@ -11913,7 +11935,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Blue lips, worse at night",
+      "text": "Central cyanosis, worse at night",
       "keywords": ["blue lips", "worse at night"]
      }
     ],
@@ -11942,7 +11964,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Little urine, swollen",
+      "text": "Oliguria, swollen",
       "keywords": ["little urine", "less urine", "no urine", "puffy face", "swelling"]
      }
     ],
@@ -12095,9 +12117,9 @@ OPD_DATA.add("childPresentations", {
   "danger": [
    {"id": "tired", "ddx": "asthma", "text": "Tiring: quiet chest, drowsy, cannot drink or talk, SpO₂ under 90%"},
    {"id": "object", "ddx": "inhaled-object", "text": "Object in the airway: sudden, choked, one side wheezes"},
-   {"id": "allergy", "ddx": "anaphylaxis", "text": "Severe allergy: hives, swollen lips, vomiting, floppy"},
-   {"id": "heart", "ddx": "heart-failure", "text": "Heart: big liver, sweats on feeds, racing pulse, murmur"},
-   {"id": "acid", "ddx": "dka", "text": "Diabetes: deep breathing with a clear chest; RBS"},
+   {"id": "allergy", "ddx": "anaphylaxis", "text": "Severe allergy: urticaria, swollen lips, vomiting, floppy"},
+   {"id": "heart", "ddx": "heart-failure", "text": "Heart: hepatomegaly, sweats on feeds, tachycardia, murmur"},
+   {"id": "acid", "ddx": "dka", "text": "Diabetes: deep (Kussmaul) breathing with a clear chest; RBS"},
    {"id": "pale", "ddx": "anaemia", "text": "Severe anaemia: white palms"}
   ],
   "course": [
@@ -12126,7 +12148,7 @@ OPD_DATA.add("childPresentations", {
    {
     "title": "What do you hear?",
     "points": [
-     "Noise on breathing in: croup, an object, severe allergy, epiglottitis",
+     "Stridor: croup, an object, severe allergy, epiglottitis",
      "Wheeze: bronchiolitis under 1 year, viral wheeze, asthma; on one side only: an object",
      "Crackles and fever: pneumonia. One side dull: fluid. One side quiet: air",
      "Clear chest: anaemia, diabetes, the heart, poison, kidneys, worry"
@@ -12137,7 +12159,7 @@ OPD_DATA.add("childPresentations", {
     "title": "Refer now",
     "points": [
      "SpO₂ under 90%, chest indrawing under 1 year or with HIV, grunting",
-     "Cannot drink, drowsy, fits, blue",
+     "Cannot drink, drowsy, seizures, blue",
      "Not better after the first hour of treatment"
     ],
     "sources": ["imnci2025", "guide"]
@@ -12229,7 +12251,7 @@ OPD_DATA.add("childPresentations", {
   }
  },
  "dizziness": {
-  "title": "Dizziness, faint or unsteady",
+  "title": "Dizziness, syncope or unsteadiness",
   "ages": ["child"],
   "ddx": [
    {
@@ -12377,7 +12399,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Ear pain, or fever with a cold",
+      "text": "Ear pain, or fever with a viral URTI",
       "keywords": ["ear pain", "earache", "pulling ear", "ear discharge", "fever", "cold"]
      }
     ],
@@ -12493,7 +12515,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "After a cold, hears less",
+      "text": "After a viral URTI, hears less",
       "keywords": ["cold last week", "after cold", "had cold", "hears less", "decreased hearing", "vomiting"]
      }
     ],
@@ -12804,7 +12826,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Racing heart before it",
+      "text": "Palpitations before it",
       "keywords": [
        "palpitation",
        "palpitations",
@@ -12857,7 +12879,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Chickenpox or a virus weeks before",
+      "text": "Varicella or a virus weeks before",
       "keywords": [
        "chickenpox",
        "chicken pox",
@@ -13040,7 +13062,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "New squint, double vision",
+      "text": "New squint, diplopia",
       "keywords": ["squint", "double vision", "head tilt"]
      }
     ],
@@ -13196,7 +13218,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "One side weak, face or speech",
+      "text": "Hemiparesis, face or speech",
       "keywords": [
        "weak on one side",
        "weakness of one side",
@@ -13220,7 +13242,7 @@ OPD_DATA.add("childPresentations", {
       "told": true
      },
      {
-      "text": "Heart disease, chickenpox, neck injury",
+      "text": "Heart disease, varicella, neck injury",
       "keywords": [
        "heart disease since birth",
        "congenital heart",
@@ -13274,7 +13296,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["pork", "pigs", "pig", "worm", "tapeworm"]
      },
      {
-      "text": "A fit or a headache",
+      "text": "A seizure or a headache",
       "keywords": [
        "fits",
        "fit",
@@ -13407,7 +13429,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["snake", "snake bite", "slept on floor", "sleeping on floor"]
      },
      {
-      "text": "Drooping eyelids",
+      "text": "Ptosis",
       "keywords": ["drooping eyelids", "ptosis", "double vision"]
      }
     ],
@@ -13535,8 +13557,8 @@ OPD_DATA.add("childPresentations", {
     "ddx": "space-occupying-lesion",
     "text": "Tumour: unsteady for weeks, vomits in the morning, squint"
    },
-   {"id": "stroke", "ddx": "stroke", "text": "Stroke: one side weak, face or speech"},
-   {"id": "sugar", "ddx": "low-sugar", "text": "Low sugar: not eaten, ill, sweaty, drowsy"}
+   {"id": "stroke", "ddx": "stroke", "text": "Stroke: hemiparesis, face or speech"},
+   {"id": "sugar", "ddx": "low-sugar", "text": "Hypoglycaemia: not eaten, ill, sweaty, drowsy"}
   ],
   "course": [
    {
@@ -13547,7 +13569,10 @@ OPD_DATA.add("childPresentations", {
   "do": [
    {"text": "Ask someone who saw it, or see a video: before, during, after", "lead": true},
    {"text": "RBS now if drowsy, fitting, unsteady or not eating", "lead": true},
-   {"text": "Pulse, murmur, BP lying and after 3 minutes standing; ECG once after any faint", "lead": true},
+   {
+    "text": "Pulse, murmur, BP lying and after 3 minutes standing; ECG once after any syncopal episode",
+    "lead": true
+   },
    {"text": "Walk heel to toe, finger to nose, eyes, ankle jerks; look in both ears", "lead": true},
    {"text": "Hb when pale"}
   ],
@@ -13556,18 +13581,18 @@ OPD_DATA.add("childPresentations", {
    {
     "title": "What does the family mean?",
     "points": [
-     "Went pale and slid down, awake at once: a faint",
-     "Jerked or stared, sleepy after it: a fit",
+     "Went pale and slid down, awake at once: syncope",
+     "Jerked or stared, sleepy after it: a seizure",
      "Room spins, holds on: ear, migraine, benign vertigo",
      "Walks like a drunk: poison, a virus, a tumour",
-     "One side weak: stroke, or after a fit"
+     "Hemiparesis: stroke, or after a seizure"
     ],
     "sources": ["guide"]
    },
    {
-    "title": "Refer after a faint",
+    "title": "Refer after syncope",
     "points": [
-     "On effort, in water, lying down, with no warning or a racing heart",
+     "On effort, in water, lying down, with no warning or palpitations",
      "Family: sudden death under 50",
      "Murmur or an abnormal ECG",
      "Hurt by the fall, or again and again"
@@ -13594,7 +13619,8 @@ OPD_DATA.add("childPresentations", {
    "falls often",
    "weak on one side",
    "one side weak",
-   "blank stare"
+   "blank stare",
+   "dizziness, faint or unsteady"
   ],
   "extraExam": ["general", "standing-bp", "heart", "ears", "balance", "gait", "cns", "hydration", "head-scalp", "fundi"],
   "siteDdx": {
@@ -14027,7 +14053,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["fever before", "after fever", "fever gone", "fever subsided", "rash after fever"]
      },
      {
-      "text": "A cold, others ill",
+      "text": "A viral URTI, others ill",
       "keywords": [
        "runny nose",
        "running nose",
@@ -14175,7 +14201,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Food, a medicine, a sting or a cold before it",
+      "text": "Food, a medicine, a sting or a viral URTI before it",
       "keywords": [
        "after eating",
        "after food",
@@ -14209,7 +14235,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "With a cold or fever",
+      "text": "With a viral URTI or fever",
       "keywords": [
        "runny nose",
        "running nose",
@@ -14234,7 +14260,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Wheals or hives",
+      "text": "Wheals or urticaria",
       "keywords": ["wheals", "wheal", "hives", "urticaria", "welts"]
      }
     ],
@@ -14342,7 +14368,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["palms and soles", "palms", "soles", "hands and feet", "hand and foot", "buttocks"]
      },
      {
-      "text": "Mouth sores",
+      "text": "Oral ulcers",
       "keywords": [
        "mouth ulcer",
        "mouth ulcers",
@@ -14512,7 +14538,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["yellow head", "white head", "fluctuant", "soft in the middle", "painful lump", "tender lump", "hot lump"]
      },
      {
-      "text": "Neck, armpit, buttock, groin, inner thigh",
+      "text": "Neck, axilla, buttock, groin, inner thigh",
       "keywords": ["armpit", "axilla", "buttock", "buttocks", "inner thigh", "neck"]
      },
      {
@@ -14520,7 +14546,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["recurrent", "again and again", "same before", "repeated"]
      },
      {
-      "text": "Boil or abscess",
+      "text": "Furuncle or abscess",
       "keywords": ["boil", "boils", "abscess", "furuncle", "pus"]
      }
     ],
@@ -14818,7 +14844,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Low BP, a faint or vomiting",
+      "text": "Hypotension, syncope or vomiting",
       "keywords": [
        "low bp",
        "hypotension",
@@ -14852,7 +14878,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Hives, swollen lips",
+      "text": "Urticaria, swollen lips",
       "keywords": [
        "swollen lips",
        "lip swelling",
@@ -15040,7 +15066,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["red eyes", "red eye", "eyes red", "conjunctivitis", "watery eyes", "eye discharge"]
      },
      {
-      "text": "Cough or runny nose",
+      "text": "Cough or rhinorrhoea",
       "keywords": ["cough", "runny nose", "coryza"]
      },
      {
@@ -15179,11 +15205,11 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["legs and buttocks", "on legs", "on the legs", "buttocks", "both legs", "raised purple"]
      },
      {
-      "text": "Belly pain, sore joints",
+      "text": "Abdominal pain, arthralgia",
       "keywords": ["abdominal pain", "stomach pain", "joint pain", "ankle swelling", "knee pain", "ankle pain"]
      },
      {
-      "text": "Purple spots",
+      "text": "Purpura",
       "keywords": [
        "purple spots",
        "purple rash",
@@ -15396,7 +15422,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Medicine for fits, co-trimoxazole, a painkiller",
+      "text": "Antiepileptics, co-trimoxazole, an analgesic",
       "keywords": [
        "new medicine",
        "after medicine",
@@ -15415,7 +15441,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Sore mouth, eyes or genitals",
+      "text": "Painful mouth, eyes or genitals",
       "keywords": [
        "mouth ulcer",
        "mouth ulcers",
@@ -15585,7 +15611,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["phuentsholing", "gelephu", "samtse", "sarpang", "samdrup jongkhar", "india", "travel"]
      },
      {
-      "text": "Belly pain, vomiting, bleeding",
+      "text": "Abdominal pain, vomiting, bleeding",
       "keywords": [
        "abdominal pain",
        "vomiting",
@@ -15758,7 +15784,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["milk white", "milky white", "white hair", "both hands", "around the eyes", "around the mouth"]
      },
      {
-      "text": "White marks since birth, fits",
+      "text": "White marks since birth, seizures",
       "keywords": ["since birth", "fits"]
      }
     ],
@@ -15954,7 +15980,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Chickenpox before",
+      "text": "Varicella before",
       "keywords": ["had chickenpox", "chickenpox last year", "chickenpox before"]
      }
     ],
@@ -16096,11 +16122,11 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Yellow eyes, dark urine, pale stools",
+      "text": "Jaundice, dark urine, pale stools",
       "keywords": ["yellow eyes", "jaundice", "dark urine", "pale stool", "pale stools"]
      },
      {
-      "text": "Pale, thin, big glands",
+      "text": "Pale, thin, lymphadenopathy",
       "keywords": [
        "pale",
        "weight loss",
@@ -16131,7 +16157,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Yellow eyes, dark urine",
+      "text": "Jaundice, dark urine",
       "keywords": ["yellow eyes", "jaundice", "dark urine"]
      },
      {
@@ -16156,7 +16182,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["after amoxicillin", "amoxicillin rash", "rash after amoxicillin"]
      },
      {
-      "text": "Sore throat, glands, tired",
+      "text": "Sore throat, lymph nodes, tired",
       "keywords": ["sore throat", "swollen glands", "tired", "neck glands"]
      }
     ],
@@ -16175,7 +16201,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["mouth ulcer", "mouth ulcers", "oral ulcer", "oral ulcers", "hair loss", "hair fall", "alopecia"]
      },
      {
-      "text": "Sore joints, tired",
+      "text": "Arthralgia, tired",
       "keywords": ["joint pain", "tired", "joint swelling"]
      }
     ],
@@ -16293,7 +16319,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Very ill, low BP",
+      "text": "Very ill, hypotension",
       "keywords": ["low bp", "hypotension", "bp 80", "bp 70", "bp 90", "confused", "very ill", "toxic"]
      }
     ],
@@ -16341,22 +16367,22 @@ OPD_DATA.add("childPresentations", {
    {
     "id": "spots",
     "ddx": "meningitis-encephalitis",
-    "text": "Meningococcal: fever and spots that do not fade under a glass"
+    "text": "Meningococcal: fever and non-blanching rash (glass test)"
    },
    {
     "id": "allergy",
     "ddx": "anaphylaxis",
-    "text": "Severe allergy: hives with swollen lips, wheeze, vomiting or floppy"
+    "text": "Severe allergy: urticaria with swollen lips, wheeze, vomiting or floppy"
    },
    {
     "id": "peel",
     "ddx": "scalded-skin",
-    "text": "Scalded skin or SJS: sore red skin that peels; sore mouth or eyes"
+    "text": "Scalded skin or SJS: sore red skin that peels; painful mouth or eyes"
    },
    {
     "id": "blood",
     "ddx": "leukaemia",
-    "text": "Leukaemia: bruises with paleness, bone pain, big glands or spleen"
+    "text": "Leukaemia: bruises with pallor, bone pain, lymphadenopathy or splenomegaly"
    },
    {"id": "kd", "ddx": "kawasaki", "text": "Kawasaki: fever 5 days, red eyes, red lips, swollen hands"},
    {"id": "harm", "ddx": "injury-abuse", "text": "Harm: bruises or burns that do not fit the story or the age"}
@@ -16370,31 +16396,31 @@ OPD_DATA.add("childPresentations", {
    {"text": "Is the child ill? Temperature, breathing, hands warm, plays or drowsy", "lead": true},
    {"text": "Mouth, eyes, scalp, palms, soles, nappy area", "lead": true},
    {"text": "Vaccine card: measles. New medicine in the last 8 weeks? Who else at home itches?"},
-   {"text": "Purple spots: blood count and film today"}
+   {"text": "Purpura: blood count and film today"}
   ],
   "avoid": "A strong or mixed steroid cream before you know what it is",
   "approach": [
    {
     "title": "By age",
     "points": [
-     "Under 1 year: nappy rash, cradle cap, eczema, roseola, scabies on palms and soles",
+     "Under 1 year: nappy rash, seborrhoeic dermatitis, eczema, roseola, scabies on palms and soles",
      "1 to 5 years: viruses, bites, impetigo, hand, foot and mouth",
-     "School age: scabies, ringworm, lice, chickenpox, molluscum"
+     "School age: scabies, tinea, lice, varicella, molluscum"
     ],
     "sources": ["guide"]
    },
    {
     "title": "School",
     "points": [
-     "Chickenpox: until all spots are crusted",
+     "Varicella: until all spots are crusted",
      "Measles: 4 days after the rash begins; tell the health officer the same day",
      "Impetigo: 48 hours of treatment",
-     "Scabies: after the first treatment. Lice, ringworm, molluscum: no need to stay home"
+     "Scabies: after the first treatment. Lice, tinea, molluscum: no need to stay home"
     ],
     "sources": ["guide"]
    }
   ],
-  "alsoConsider": "Also consider: anthrax (painless black sore after a dead animal), skin TB, zinc deficiency (raw skin round mouth and anus with loose stools), HIV, erythema multiforme (target spots after a cold sore), erythema nodosum, drug allergy to herbal pastes, Langerhans cell disease (greasy rash that bleeds), ichthyosis, cat scratch, and mpox.",
+  "alsoConsider": "Also consider: anthrax (painless black sore after a dead animal), skin TB, zinc deficiency (raw skin round mouth and anus with loose stools), HIV, erythema multiforme (target spots after herpes labialis), erythema nodosum, drug allergy to herbal pastes, Langerhans cell disease (greasy rash that bleeds), ichthyosis, cat scratch, and mpox.",
   "moreWords": [
    "nappy rash",
    "diaper rash",
@@ -16860,7 +16886,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Fever, belly or loin pain",
+      "text": "Fever, abdomen or loin pain",
       "keywords": [
        "fever",
        "febrile",
@@ -17068,7 +17094,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Headache, poor sight",
+      "text": "Headache, poor vision",
       "keywords": ["headache", "poor vision", "blurred vision"]
      }
     ],
@@ -17102,7 +17128,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["nappy", "diaper", "antibiotic", "antibiotics", "steroid", "prednisolone"]
      },
      {
-      "text": "Thirst, much urine",
+      "text": "Thirst, polyuria",
       "keywords": ["thirst", "thirsty", "polyuria", "diabetes", "diabetic"]
      },
      {
@@ -17122,7 +17148,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Thirst, much urine, bed wetting",
+      "text": "Thirst, polyuria, bed wetting",
       "keywords": [
        "thirst",
        "thirsty",
@@ -17138,7 +17164,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["weight loss", "losing weight", "lost weight", "tired"]
      },
      {
-      "text": "Thrush that comes back",
+      "text": "Candidiasis that comes back",
       "keywords": ["recurrent", "comes back", "curdy"]
      }
     ],
@@ -17282,12 +17308,12 @@ OPD_DATA.add("childPresentations", {
     "ddx": "early-puberty",
     "text": "Early puberty: bleeding with breasts or hair before 8 years"
    },
-   {"id": "sugar", "ddx": "diabetes", "text": "Diabetes: thrush out of nappies, thirst, losing weight"}
+   {"id": "sugar", "ddx": "diabetes", "text": "Diabetes: candidiasis out of nappies, thirst, losing weight"}
   ],
   "course": [
    {
     "from": 0,
-    "text": "most sore vulvas before puberty come from soap, wiping and tight clothes, not from thrush or an infection"
+    "text": "most sore vulvas before puberty come from soap, wiping and tight clothes, not from candidiasis or an infection"
    },
    {
     "from": 21,
@@ -17304,7 +17330,7 @@ OPD_DATA.add("childPresentations", {
   "avoid": "Antifungal cream or antibiotics by habit; a speculum; soap, bubble bath and antiseptics on the vulva",
   "approach": [
    {
-    "title": "Water-only plan for every sore vulva",
+    "title": "Water-only plan for every vulvitis",
     "points": [
      "Sit in warm plain water 10 minutes a day; no soap or shampoo in it",
      "Wipe front to back; knees apart on the toilet",
@@ -17325,7 +17351,7 @@ OPD_DATA.add("childPresentations", {
     "sources": ["guide"]
    }
   ],
-  "alsoConsider": "Also consider: a tumour of the vagina (a lump like grapes, bleeding, under 5 years: refer this week), an ectopic ureter (always wet), a closed hymen (12 years, monthly belly pain, no period), psoriasis, zinc deficiency, Crohn disease, and a stool infection (Shigella).",
+  "alsoConsider": "Also consider: a tumour of the vagina (a lump like grapes, bleeding, under 5 years: refer this week), an ectopic ureter (always wet), an imperforate hymen (12 years, monthly abdominal pain, no period), psoriasis, zinc deficiency, Crohn disease, and a stool infection (Shigella).",
   "moreWords": [
    "vulval itching",
    "itching of vulva",
@@ -17345,7 +17371,7 @@ OPD_DATA.add("childPresentations", {
   "dropExam": ["speculum", "bimanual"],
   "siteLabels": {
    "blood": "Blood-stained, or bleeds",
-   "pain": "Belly pain or fever",
+   "pain": "Abdominal pain or fever",
    "lump": "A lump, sores, or stuck together"
   },
   "siteDdx": {
@@ -17807,7 +17833,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Belly pain, vomiting",
+      "text": "Abdominal pain, vomiting",
       "keywords": [
        "abdominal pain",
        "pain abdomen",
@@ -17863,7 +17889,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["no pain", "painless", "not painful", "no mark", "no marks", "no bite mark", "no bite marks"]
      },
      {
-      "text": "Drooping eyelids, double vision, weak neck",
+      "text": "Ptosis, diplopia, weak neck",
       "keywords": [
        "ptosis",
        "drooping of both eyelid",
@@ -18128,7 +18154,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Drooping eyelids, slurred speech",
+      "text": "Ptosis, dysarthria",
       "keywords": [
        "ptosis",
        "drooping of both eyelid",
@@ -18310,7 +18336,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Low BP or heavy bleeding first",
+      "text": "Hypotension or heavy bleeding first",
       "keywords": ["low bp", "shock", "fainted", "collapsed", "heavy bleeding"]
      },
      {
@@ -18322,7 +18348,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["puffy", "swollen face", "facial puffiness", "hiccups", "drowsy"]
      },
      {
-      "text": "Kidney disease or diabetes",
+      "text": "Renal disease or diabetes",
       "keywords": ["ckd", "kidney disease", "diabetes", "diabetic"]
      }
     ],
@@ -18407,7 +18433,7 @@ OPD_DATA.add("childPresentations", {
     ],
     "clues": [
      {
-      "text": "A tight band is or was on",
+      "text": "A tourniquet is or was on",
       "keywords": [
        "tied a",
        "tied around",
@@ -18545,7 +18571,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["antivenom", "anti venom", "asv", "anti snake venom", "vials given"]
      },
      {
-      "text": "Sore joints",
+      "text": "Arthralgia",
       "keywords": [
        "joint pain",
        "joint pains",
@@ -18615,7 +18641,7 @@ OPD_DATA.add("childPresentations", {
     "onlyHere": true,
     "clues": [
      {
-      "text": "Frightened, fast breathing, tingling",
+      "text": "Frightened, tachypnoea, tingling",
       "keywords": ["frightened", "scared", "anxious", "panic", "tingling", "hyperventilating", "crying"]
      }
     ]
@@ -18651,7 +18677,7 @@ OPD_DATA.add("childPresentations", {
     "onlyHere": true,
     "clues": [
      {
-      "text": "Pesticide: drooling, small pupils, sweating",
+      "text": "Pesticide: drooling, miosis, sweating",
       "keywords": ["pesticide", "insecticide", "spraying", "sprayed", "small pupils", "sweating a lot"]
      },
      {
@@ -18732,7 +18758,7 @@ OPD_DATA.add("childPresentations", {
     ],
     "clues": [
      {
-      "text": "One side weak, sudden",
+      "text": "Hemiparesis, sudden",
       "keywords": [
        "one side weak",
        "weakness of one side",
@@ -18744,7 +18770,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "High BP, diabetes or an uneven pulse",
+      "text": "Hypertension, diabetes or irregular pulse",
       "keywords": ["high bp", "hypertension", "htn", "atrial fibrillation"]
      }
     ]
@@ -18773,7 +18799,7 @@ OPD_DATA.add("childPresentations", {
     "id": "krait",
     "ddx": "krait-bite",
     "sites": ["none", "swell", "nerve", "shock", "unseen"],
-    "text": "Krait bite: no pain, often no mark; belly pain, then heavy eyelids"
+    "text": "Krait bite: no pain, often no mark; abdominal pain, then ptosis"
    },
    {
     "id": "awake",
@@ -18784,31 +18810,31 @@ OPD_DATA.add("childPresentations", {
     "id": "head-bleed",
     "ddx": "russells-viper-bite",
     "sites": ["bleed", "shock", "swell", "urine"],
-    "text": "Bleeding in the head: bad headache, drowsy, a fit, one side weak"
+    "text": "Intracranial haemorrhage: bad headache, drowsy, a seizure, hemiparesis"
    },
    {
     "id": "reaction",
     "ddx": "antivenom-reaction",
     "words": ["antivenom", "anti venom", "asv", "antisnake venom", "anti snake venom", "antivenin"],
-    "text": "Anaphylaxis from the antivenom: hives, wheeze, vomiting, low BP"
+    "text": "Anaphylaxis from the antivenom: urticaria, wheeze, vomiting, hypotension"
    },
    {
     "id": "band",
     "ddx": "tight-limb",
     "sites": ["none", "swell", "dead", "tight", "unseen"],
-    "text": "Tight band: the limb can die below it, and they can collapse when it comes off"
+    "text": "Tourniquet: the limb can die below it, and they can collapse when it comes off"
    },
    {
     "id": "kidney",
     "ddx": "bite-kidney",
     "sites": ["bleed", "shock", "urine", "dead", "serum", "drip"],
-    "text": "Kidney failure: dark urine, or less every hour"
+    "text": "Renal failure: dark urine, or less every hour"
    },
    {
     "id": "tight-limb",
     "ddx": "tight-limb",
     "sites": ["swell", "dead", "tight"],
-    "text": "Tight limb: tense, far more pain on stretching the fingers or toes"
+    "text": "Compartment syndrome: tense, far more pain on stretching the fingers or toes"
    },
    {
     "id": "keelback",
@@ -18826,7 +18852,7 @@ OPD_DATA.add("childPresentations", {
     "id": "scrub",
     "ddx": "unknown-biter",
     "sites": ["unseen"],
-    "text": "Scrub typhus: a black scab, and a fever days later"
+    "text": "Scrub typhus: an eschar, and a fever days later"
    },
    {
     "id": "flesh",
@@ -18883,7 +18909,7 @@ OPD_DATA.add("childPresentations", {
      "black wound",
      "wound black"
     ],
-    "text": "Flesh-eating infection: pain far past the bite, crackling skin, very ill"
+    "text": "Necrotising fasciitis: pain far past the bite, crackling skin, very ill"
    },
    {
     "id": "cornea",
@@ -18949,7 +18975,7 @@ OPD_DATA.add("childPresentations", {
      "splashed with venom",
      "hit by venom"
     ],
-    "text": "Ulcer of the cornea: pain that stays, blurred sight, cannot open the eye"
+    "text": "Corneal ulcer: pain that stays, blurred vision, cannot open the eye"
    },
    {
     "id": "bite-too",
@@ -19015,7 +19041,7 @@ OPD_DATA.add("childPresentations", {
      "splashed with venom",
      "hit by venom"
     ],
-    "text": "A bite as well: look for marks and heavy eyelids"
+    "text": "A bite as well: look for marks and ptosis"
    }
   ],
   "course": [
@@ -19048,14 +19074,18 @@ OPD_DATA.add("childPresentations", {
    {
     "from": 0,
     "sites": ["dead"],
-    "text": "dead skin shows from day 2 to 5; pus and fever mean infection"
+    "text": "skin necrosis shows from day 2 to 5; pus and fever mean infection"
    },
    {
     "from": 0,
     "to": 1,
     "text": "the first day decides: eyelids, swelling, and whether the blood clots, every 6 hours"
    },
-   {"from": 1.01, "to": 3.99, "text": "bleeding, kidneys and dead skin now; no clotting test yet: do it today"},
+   {
+    "from": 1.01,
+    "to": 3.99,
+    "text": "bleeding, kidneys and skin necrosis now; no clotting test yet: do it today"
+   },
    {"from": 4, "text": "late trouble: dead or infected skin, kidneys, serum sickness after antivenom"}
   ],
   "do": [
@@ -19088,7 +19118,7 @@ OPD_DATA.add("childPresentations", {
     "from": 2.01
    },
    {
-    "text": "Stay beside the drip for 2 hours: skin, breathing, pulse and BP",
+    "text": "Stay beside the infusion for 2 hours: skin, breathing, pulse and BP",
     "lead": true,
     "sites": ["drip", "itch", "reaction"],
     "named": true,
@@ -19166,12 +19196,12 @@ OPD_DATA.add("childPresentations", {
     "named": true
    },
    {
-    "text": "Injections into a muscle while the blood does not clot, unless it is for anaphylaxis",
+    "text": "IM injections while the blood does not clot, unless it is for anaphylaxis",
     "sites": ["bleed"],
     "named": true
    },
    {
-    "text": "Taking the tight band off before the team is ready",
+    "text": "Taking the tourniquet off before the team is ready",
     "words": [
      "tied a",
      "tied around",
@@ -19249,7 +19279,7 @@ OPD_DATA.add("childPresentations", {
     "sites": ["none", "unseen"]
    },
    {
-    "text": "Cutting, sucking, ice, black stone, herbs, or a new tight band",
+    "text": "Cutting, sucking, ice, black stone, herbs, or a new tourniquet",
     "notSites": ["eye", "serum"]
    },
    {
@@ -19267,7 +19297,7 @@ OPD_DATA.add("childPresentations", {
     "points": [
      "The antivenom dose is the same as for an adult: 10 vials. Only the fluid round it is less.",
      "Adrenaline under the skin before it: 0.005 mL/kg, at most 0.25 mL. For anaphylaxis: 0.01 mL/kg into the thigh.",
-     "Belly pain or vomiting at dawn after sleeping on the floor: look at the eyelids before you think of worms.",
+     "Abdominal pain or vomiting at dawn after sleeping on the floor: look at the eyelids before you think of worms.",
      "The child may hide the bite for fear of being scolded, or be too young to tell. Look at feet, hands, between the toes and in the hair.",
      "A normal first clotting test and a playing child do not clear it: 24 hours, tests every 6 hours."
     ],
@@ -19276,21 +19306,21 @@ OPD_DATA.add("childPresentations", {
    {
     "title": "Who gets antivenom (any one of these)",
     "points": [
-     "Drooping eyelids, double vision, trouble swallowing or speaking, a weak neck, weak limbs or weak breathing.",
+     "Ptosis, diplopia, dysphagia or speaking, a weak neck, weak limbs or respiratory muscle weakness.",
      "Blood that does not clot at 20 minutes, INR over 1.2, or platelets under 100,000; bleeding away from the bite.",
-     "Shock, or an uneven pulse.",
-     "Dark urine, little urine, or a rising creatinine.",
-     "Swelling past one large joint in 24 hours, or over half the limb in 48 hours, with no tight band on.",
+     "Shock, or irregular pulse.",
+     "Dark urine, oliguria, or a rising creatinine.",
+     "Swelling past one large joint in 24 hours, or over half the limb in 48 hours, with no tourniquet on.",
      "Not for: a mark alone, mild local swelling, or a tender node alone."
     ],
     "sources": ["snakebite-bt2024", "stg2024", "who-snake2016"]
    },
    {
-    "title": "First aid, and the tight band",
+    "title": "First aid, and the tourniquet",
     "points": [
      "Lie still, splint the limb, carry the patient. Rings, shoes and tight clothes off.",
      "A firm pad over the bite only when a cobra or a krait is possible, someone is trained to do it, and the road is long.",
-     "A tight band already on stays on until a drip, adrenaline and antivenom are ready. Then release it, watching for a sudden collapse. Write down when it was tied, and tell the hospital.",
+     "A tourniquet already on stays on until IV access, adrenaline and antivenom are ready. Then release it, watching for a sudden collapse. Write down when it was tied, and tell the hospital.",
      "Leave the snake alone. A photo is enough; a dead snake can still bite."
     ],
     "sources": ["snakebite-bt2024", "who-snake2016", "murtagh-ch119"]
@@ -19298,16 +19328,16 @@ OPD_DATA.add("childPresentations", {
    {
     "title": "When to refer, and practice tips",
     "points": [
-     "PHC: splint, clotting test, drip, pen mark; ring 112 and the hospital, and refer. Someone with no signs goes too, early, while still well. Stay only if staff are awake all night and transport is ready.",
-     "Hospital, refer up: weak breathing or nerve signs getting worse, bleeding after enough antivenom, falling urine, black skin or a tight limb, heart or kidney disease, near term.",
-     "Journey: on the left side, limb splinted and level with the body, drip in, bag and mask and adrenaline in the vehicle, a health worker who can use them. Note: time of the bite, clotting test, pen marks, vials given.",
+     "PHC: splint, clotting test, IV access, pen mark; ring 112 and the hospital, and refer. Someone with no signs goes too, early, while still well. Stay only if staff are awake all night and transport is ready.",
+     "Hospital, refer up: respiratory muscle weakness or nerve signs getting worse, bleeding after enough antivenom, falling urine, black skin or compartment syndrome, heart or renal disease, near term.",
+     "Journey: on the left side, limb splinted and level with the body, IV line in, bag and mask and adrenaline in the vehicle, a health worker who can use them. Note: time of the bite, clotting test, pen marks, vials given.",
      "Home after 24 hours only if the last clotting test is normal, the swelling has stopped and there are no nerve signs. Viper bites with blood that did not clot stayed 3 to 7 days in Nepal.",
      "Come back for bleeding, heavy eyelids, dark urine, or fever with sore joints. See them at 7 days. Tired for months after a viper bite: think of the pituitary."
     ],
     "sources": ["snakebite-bt2024", "who-snake2016", "bijukchhe2025", "bhatt2020"]
    }
   ],
-  "alsoConsider": "Also consider: a centipede, scorpion or spider, a thorn or a wire scratch, a rat bite at night, a faint from fear, a pesticide or tablets swallowed, tick paralysis, tetanus, and scrub typhus when a black scab and a fever come later.",
+  "alsoConsider": "Also consider: a centipede, scorpion or spider, a thorn or a wire scratch, a rat bite at night, syncope from fear, a pesticide or tablets swallowed, tick paralysis, tetanus, and scrub typhus when an eschar and a fever come later.",
   "extraExam": ["general", "bite-limb", "bleeding-points", "cns", "chest", "heart", "eyes"],
   "dropExam": ["skin", "rash", "mouth-genitals", "neck"],
   "likelyFrom": [0.5, 0.85],
@@ -22568,7 +22598,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Weak immunity",
+      "text": "Immunosuppression",
       "keywords": [
        "hiv",
        "plhiv",
@@ -22728,7 +22758,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["cat", "kitten"]
      },
      {
-      "text": "Diabetes, weak immunity, liver disease, no spleen",
+      "text": "Diabetes, immunosuppression, liver disease, no spleen",
       "keywords": [
        "diabetes",
        "diabetic",
@@ -23896,7 +23926,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["raw meat", "carcass", "slaughtered", "butchered", "skinned"]
      },
      {
-      "text": "Weak immunity: RIG too",
+      "text": "Immunosuppression: RIG too",
       "keywords": [
        "hiv",
        "plhiv",
@@ -25482,7 +25512,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["cat", "kitten", "hand", "finger", "fingers", "thumb", "knuckle", "knuckles", "wrist", "palm"]
      },
      {
-      "text": "Diabetes, weak immunity, liver disease, no spleen",
+      "text": "Diabetes, immunosuppression, liver disease, no spleen",
       "keywords": [
        "diabetes",
        "diabetic",
@@ -28023,7 +28053,7 @@ OPD_DATA.add("childPresentations", {
     ],
     "clues": [
      {
-      "text": "Fever, rash or sore joints days later",
+      "text": "Fever, rash or arthralgia days later",
       "keywords": [
        "fever",
        "febrile",
@@ -28074,7 +28104,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "Eye, scalp, neck, chest or belly",
+      "text": "Eye, scalp, neck, chest or abdomen",
       "keywords": ["eye injury", "eyeball", "eye torn", "scalp", "neck", "chest", "abdomen", "skull"]
      },
      {
@@ -28209,7 +28239,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["agitated", "agitation", "restless", "hallucinations", "talkative"]
      },
      {
-      "text": "Weakness that climbs",
+      "text": "Ascending weakness",
       "keywords": [
        "legs are weak",
        "legs weak",
@@ -28243,7 +28273,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Stiff jaw, or spasms with a clear mind",
+      "text": "Trismus, or spasms with a clear mind",
       "keywords": [
        "stiff jaw",
        "jaw stiff",
@@ -28326,7 +28356,7 @@ OPD_DATA.add("childPresentations", {
     "onlyHere": true,
     "clues": [
      {
-      "text": "Hives, wheeze or faint after RIG or vaccine",
+      "text": "Urticaria, wheeze or faint after RIG or vaccine",
       "keywords": [
        "after rig",
        "after erig",
@@ -28348,7 +28378,7 @@ OPD_DATA.add("childPresentations", {
     "onlyHere": true,
     "clues": [
      {
-      "text": "Fever with confusion, fits or a stiff neck",
+      "text": "Fever with confusion, seizures or a stiff neck",
       "keywords": ["confused", "confusion", "fits", "seizure", "stiff neck", "neck stiffness", "drowsy"]
      }
     ]
@@ -28414,7 +28444,7 @@ OPD_DATA.add("childPresentations", {
     "id": "rabies",
     "ddx": "rabies-cat3",
     "sites": ["nibble", "broken", "mucosa", "infected", "mauled", "monkey", "wild", "before"],
-    "text": "Rabies: tingling at the bite, fear of water, or weakness that climbs, mostly at 2 to 3 months"
+    "text": "Rabies: tingling at the bite, hydrophobia, or ascending weakness, mostly at 2 to 3 months"
    },
    {
     "id": "joint",
@@ -28426,27 +28456,27 @@ OPD_DATA.add("childPresentations", {
     "id": "blood",
     "ddx": "bite-infected",
     "sites": ["broken", "infected", "mucosa", "monkey"],
-    "text": "Infection of the blood: fever, shaking, confused, above all with no spleen or liver disease"
+    "text": "Sepsis: fever, shaking, confused, above all with no spleen or liver disease"
    },
    {
     "id": "tetanus",
     "ddx": "tetanus",
     "sites": ["broken", "infected", "mauled", "nerve", "human", "rat", "wild", "monkey"],
-    "text": "Tetanus: stiff jaw, then spasms, 3 to 21 days after"
+    "text": "Tetanus: trismus, then spasms, 3 to 21 days after"
    },
    {
     "id": "flesh",
     "ddx": "flesh-eating",
     "sites": ["infected"],
     "named": true,
-    "text": "Flesh-eating infection: pain far past the redness, crackling skin, very ill"
+    "text": "Necrotising fasciitis: pain far past the redness, crackling skin, very ill"
    },
    {
     "id": "skull",
     "ddx": "mauling",
     "sites": ["mauled"],
     "named": true,
-    "text": "Skull, eye, chest or belly: a deep hole under a small tear"
+    "text": "Skull, eye, chest or abdomen: a deep hole under a small tear"
    },
    {
     "id": "b-virus",
@@ -28460,14 +28490,14 @@ OPD_DATA.add("childPresentations", {
     "ddx": "rat-bite",
     "sites": ["rat"],
     "named": true,
-    "text": "Rat-bite fever: fever, rash and sore joints 3 days to 3 weeks later"
+    "text": "Rat-bite fever: fever, rash and arthralgia 3 days to 3 weeks later"
    },
    {
     "id": "snake",
     "ddx": "unknown-biter",
     "sites": ["rat"],
     "named": true,
-    "text": "Snake: the biter was not seen; heavy eyelids or belly pain by morning"
+    "text": "Snake: the biter was not seen; ptosis or abdominal pain by morning"
    },
    {
     "id": "blood-borne",
@@ -28488,7 +28518,7 @@ OPD_DATA.add("childPresentations", {
     "ddx": "meningitis-encephalitis",
     "sites": ["nerve"],
     "named": true,
-    "text": "Encephalitis: fever, confused, fits; some causes can be treated"
+    "text": "Encephalitis: fever, confused, seizures; some causes can be treated"
    },
    {
     "id": "reaction",
@@ -28502,7 +28532,7 @@ OPD_DATA.add("childPresentations", {
      "after the vaccine",
      "after arv"
     ],
-    "text": "Anaphylaxis: hives, wheeze or a faint within 30 minutes of RIG"
+    "text": "Anaphylaxis: urticaria, wheeze or syncope within 30 minutes of RIG"
    },
    {
     "id": "harm",
@@ -28731,7 +28761,7 @@ OPD_DATA.add("childPresentations", {
     "notSites": ["nerve", "mauled", "whole"]
    },
    {
-    "text": "Airway, neck, breathing, bleeding; then eyes, skull, chest, belly, limbs. Keep warm, nothing by mouth, surgeon now",
+    "text": "Airway, neck, breathing, bleeding; then eyes, skull, chest, abdomen, limbs. Keep warm, nil by mouth, surgeon now",
     "lead": true,
     "sites": ["mauled"],
     "named": true
@@ -29182,7 +29212,7 @@ OPD_DATA.add("childPresentations", {
     ]
    },
    {
-    "text": "Weak immunity: all 3 vaccine days and RIG, for category II as well, even if vaccinated before",
+    "text": "Immunosuppression: all 3 vaccine days and RIG, for category II as well, even if vaccinated before",
     "words": [
      "hiv",
      "plhiv",
@@ -29283,7 +29313,7 @@ OPD_DATA.add("childPresentations", {
     "named": true
    },
    {
-    "text": "Fever, rash or sore joints within 3 weeks: come back the same day",
+    "text": "Fever, rash or arthralgia within 3 weeks: come back the same day",
     "sites": ["rat"],
     "named": true,
     "unless": [
@@ -29303,7 +29333,7 @@ OPD_DATA.add("childPresentations", {
     ]
    },
    {
-    "text": "Fever, rash or sore joints now: rat-bite fever, leptospirosis or scrub typhus. Blood tests and treatment today",
+    "text": "Fever, rash or arthralgia now: rat-bite fever, leptospirosis or scrub typhus. Blood tests and treatment today",
     "sites": ["rat"],
     "named": true,
     "words": [
@@ -29347,7 +29377,7 @@ OPD_DATA.add("childPresentations", {
     "named": true
    },
    {
-    "text": "Antibiotic for 3 days: hand, foot or face, puncture, cat or human bite, weak immunity. Not for a clean graze",
+    "text": "Antibiotic for 3 days: hand, foot or face, puncture, cat or human bite, immunosuppression. Not for a clean graze",
     "notSites": ["whole", "nibble", "infected", "nerve", "mauled"]
    },
    {
@@ -29766,7 +29796,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Heavy since the first period",
+      "text": "Heavy since menarche",
       "keywords": [
        "since first period",
        "since menarche",
@@ -29879,7 +29909,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["period", "periods", "monthly", "bleeding"]
      },
      {
-      "text": "Headache, poor sight, fits",
+      "text": "Headache, poor vision, seizures",
       "keywords": ["headache", "poor vision", "blurred vision", "fits", "seizure"]
      }
     ],
@@ -30073,7 +30103,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["missed period", "missed periods", "late period", "vomiting", "nausea", "sore breasts"]
      },
      {
-      "text": "Test positive, or belly growing",
+      "text": "Test positive, or abdomen growing",
       "keywords": ["pregnant", "upt positive", "pregnancy test positive", "abdomen growing", "belly growing"]
      }
     ],
@@ -30097,11 +30127,11 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Pain low in the belly, or one-sided",
+      "text": "Pain low in the abdomen, or one-sided",
       "keywords": ["lower abdominal pain", "low abdominal pain", "one sided pain", "pelvic pain", "shoulder pain"]
      },
      {
-      "text": "Faint, after a missed period",
+      "text": "Syncope, after a missed period",
       "keywords": ["faint", "fainted", "pregnant", "upt positive"]
      }
     ],
@@ -30140,7 +30170,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Purple spots or bruises, otherwise well",
+      "text": "Purpura or bruises, otherwise well",
       "keywords": [
        "nose bleed",
        "nose bleeds",
@@ -30154,7 +30184,7 @@ OPD_DATA.add("childPresentations", {
       ]
      },
      {
-      "text": "A cold some weeks before",
+      "text": "A viral URTI some weeks before",
       "keywords": ["cold", "cough", "viral", "weeks back"]
      }
     ],
@@ -30362,7 +30392,7 @@ OPD_DATA.add("childPresentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Burning, blood in the urine taken for a period",
+      "text": "Burning, haematuria taken for a period",
       "keywords": ["burning micturition", "burning urine", "pain on passing urine", "blood in urine", "red urine", "frequency"]
      }
     ],
@@ -30389,17 +30419,17 @@ OPD_DATA.add("childPresentations", {
    {
     "id": "flood",
     "ddx": "first-years-cycles",
-    "text": "Flooding: a pad an hour, faint, fast pulse, Hb under 10"
+    "text": "Flooding: a pad an hour, syncope, tachycardia, Hb under 10"
    },
    {
     "id": "clot",
     "ddx": "bleeding-disorder",
-    "text": "Bleeding disorder, low platelets, leukaemia: heavy since the first period, bruises, nose or gum bleeding"
+    "text": "Bleeding disorder, thrombocytopenia, leukaemia: heavy since menarche, bruises, nose or gum bleeding"
    },
    {
     "id": "preg",
     "ddx": "early-pregnancy",
-    "text": "Pregnancy, also ectopic: late period, sickness, low belly pain. Under 13 it means abuse"
+    "text": "Pregnancy, also ectopic: late period, sickness, lower abdominal pain. Under 13 it means abuse"
    },
    {
     "id": "harm",
@@ -30412,7 +30442,7 @@ OPD_DATA.add("childPresentations", {
   "course": [
    {
     "from": 0,
-    "text": "the first period comes 2 to 3 years after the breast buds, mostly at 11 to 14 years; cycles of 21 to 45 days are normal for the first 3 years"
+    "text": "menarche comes 2 to 3 years after the breast buds, mostly at 11 to 14 years; cycles of 21 to 45 days are normal for the first 3 years"
    }
   ],
   "do": [
@@ -30429,7 +30459,7 @@ OPD_DATA.add("childPresentations", {
   "avoid": "A speculum or a finger inside; hormones before the blood is taken; ibuprofen when she bruises; asking about abuse in front of the family",
   "approach": [
    {
-    "title": "First: have the periods begun?",
+    "title": "First: has she reached menarche?",
     "points": [
      "Yes, within 3 years: mostly cycles that have not settled. Treat the Hb and the heavy days.",
      "Yes, and heavy since the very first one: look for a bleeding disorder, 1 in 5 of those with very heavy periods.",
@@ -30441,7 +30471,7 @@ OPD_DATA.add("childPresentations", {
    {
     "title": "Admit when",
     "points": [
-     "Faint, fast pulse, low BP, a pad an hour, or Hb under 10 g/dL",
+     "Syncope, tachycardia, hypotension, a pad an hour, or Hb under 10 g/dL",
      "Bleeding with a positive pregnancy test",
      "She is not safe at home"
     ],
@@ -30457,7 +30487,7 @@ OPD_DATA.add("childPresentations", {
     "sources": ["guide", "stg2024"]
    }
   ],
-  "alsoConsider": "Also consider: a tumour of the vagina or ovary (a lump like grapes, a growing belly: refer this week), hormone tablets or creams eaten or used at home, cycles without ovulation (PCOS, later), a closed hymen (12 years, monthly belly pain, no period), blood from the rectum, and liver or kidney failure.",
+  "alsoConsider": "Also consider: a tumour of the vagina or ovary (a lump like grapes, an enlarging abdomen: refer this week), hormone tablets or creams eaten or used at home, cycles without ovulation (PCOS, later), an imperforate hymen (12 years, monthly abdominal pain, no period), blood from the rectum, and liver or renal failure.",
   "moreWords": [
    "bleeding before periods",
    "bleeding before first period",

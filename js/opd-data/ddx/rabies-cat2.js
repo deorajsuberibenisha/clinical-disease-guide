@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "rabies-cat2": {
-  "name": "Category II: nibble or scratch, no blood",
+  "name": "Rabies exposure, WHO category II (nibble, scratch or graze without blood)",
   "page": "rabies-adult",
   "ask": [
    "Look in a good light: is the skin truly whole at every mark? If not, category III.",
    "Did it bleed at all, even once?",
    "A wild animal or a bat? Then category III.",
-   "Weak immunity? Then RIG as well.",
+   "Immunosuppression? Then RIG as well.",
    "Ate raw meat, or handled the carcass, of an animal with rabies?"
   ],
   "exam": ["general", "bite-wound", "nodes"],
@@ -17,7 +17,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Purified vero cell rabies vaccine injection (0.5mL) vial",
     "classes": [],
     "role": "first-line",
-    "dose": {"text": "0.1 mL into the skin at 2 places (both upper arms) on days 0, 3 and 7", "calc": null},
+    "dose": {"text": "0.1 mL intradermally at 2 places (both upper arms) on days 0, 3 and 7", "calc": null},
     "note": "Each dose must raise a pale blister in the skin; if not, give that one again beside it. Never in the buttock. Watch for 15 to 20 minutes. Late for a dose: go on from there, do not start again.",
     "link": "#/drug/rabies_vaccine",
     "avoidIn": {
@@ -62,7 +62,7 @@ OPD_DATA.add("ddx", {
      "text": "40 IU/kg at most, once, into and round every wound",
      "calc": {"mgPerKg": 40, "unit": "IU", "perMl": 300, "roundTo": 10, "per": "dose"}
     },
-    "note": "Only with weak immunity (HIV not under control, steroids, cancer treatment). With the first vaccine dose, or up to day 7 after it, not later. Read the label: 300 IU in each mL, 5 mL in a vial. As much as the wounds take, gently in a finger, ear or nose; many wounds: thin it with saline. Do not put the rest into a muscle, unless saliva reached an eye or the mouth, or small wounds may be hidden. Not on an empty stomach, not with the vaccine's syringe or near its place; watch for 30 minutes, adrenaline ready. An infected wound gets it too. The older NEMF stops at 3,000 IU (75 kg). Stocked from the district hospital up. From a PHC: first vaccine dose now, then send the patient the same day.",
+    "note": "Only with immunosuppression (HIV not under control, steroids, cancer treatment). With the first vaccine dose, or up to day 7 after it, not later. Read the label: 300 IU in each mL, 5 mL in a vial. As much as the wounds take, gently in a finger, ear or nose; many wounds: thin it with saline. Do not put the rest into a muscle, unless saliva reached an eye or the mouth, or small wounds may be hidden. Not on an empty stomach, not with the vaccine's syringe or near its place; watch for 30 minutes, adrenaline ready. An infected wound gets it too. The older NEMF stops at 3,000 IU (75 kg). Stocked from the district hospital up. From a PHC: first vaccine dose now, then send the patient the same day.",
     "link": "#/drug/erig",
     "avoidIn": {
      "pregnancy": {
@@ -90,7 +90,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Wash for 15 minutes and send the patient today to where the vaccine is kept.",
   "sources": ["rabies-bt2024", "neml2025", "penjor2020"],
-  "short": "Category II: vaccine, no RIG",
+  "short": "Category II rabies exposure",
   "weights": {"animal-bite": 2.2},
   "signs": [],
   "look": [

@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "viral-pharyngitis": {
-  "name": "Viral sore throat (pharyngitis)",
+  "name": "Viral pharyngitis",
   "page": "urti-adult",
   "ask": [
    "Runny or blocked nose, cough, hoarse voice or red eyes with it? These point to a virus.",
    "Only a mild fever, and the throat red or even normal-looking, with no pus on the tonsils?",
-   "Others at home or work with a cold or flu?",
+   "Others at home or work with a viral URTI or flu?",
    "Not better after 2 to 3 days, or getting worse? Think again of strep or an abscess (STG 2024)."
   ],
   "exam": ["mouth-ears", "nodes", "nose-sinuses", "chest"],
@@ -32,7 +32,7 @@ OPD_DATA.add("ddx", {
     "classes": ["nsaid"],
     "role": "alternative",
     "dose": {"text": "400 mg (1 tablet) three times daily after food, for a few days", "calc": null},
-    "note": "Not with a stomach ulcer or bleeding, heart failure, or asthma made worse by aspirin (this guide's ibuprofen card).",
+    "note": "Not with a peptic ulcer or bleeding, heart failure, or asthma made worse by aspirin (this guide's ibuprofen card).",
     "link": "#/drug/ibuprofen",
     "avoidIn": {
      "pregnancy": {
@@ -46,7 +46,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -59,7 +59,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch61"],
-  "short": "Viral sore throat",
+  "short": "Viral pharyngitis",
   "weights": {"sore-throat": 3, "cough": 2, "fever": 2},
   "signs": [],
   "look": [

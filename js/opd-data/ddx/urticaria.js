@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "urticaria": {
-  "name": "Hives (urticaria)",
+  "name": "Urticaria",
   "page": "urticaria",
   "ask": [
    "Does each wheal go within a day, with no mark?",
@@ -64,7 +64,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 50, "action": "warn", "text": "Hydroxyzine builds up in kidney impairment: half the dose."}
+     {"belowCrcl": 50, "action": "warn", "text": "Hydroxyzine builds up in renal impairment: half the dose."}
     ],
     "sources": ["neml2025", "guide"]
    },
@@ -74,7 +74,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "30 mg (one and a half 20 mg tablets) once each morning for 5 to 7 days, then stop", "calc": null},
-    "note": "Only for a severe attack without trouble in breathing. STG 2024 gives the same 30 mg as 10 mg three times a day. Not with an infection, chickenpox, possible TB or psoriasis. Check the sugar.",
+    "note": "Only for a severe attack without trouble in breathing. STG 2024 gives the same 30 mg as 10 mg three times a day. Not with an infection, varicella, possible TB or psoriasis. Check the sugar.",
     "link": "#/drug/prednisolone",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Prednisolone: NEMF pregnancy category C; give the lowest dose that works."},
@@ -108,17 +108,17 @@ OPD_DATA.add("ddx", {
     "formulation": "Ibuprofen 400mg tablet",
     "classes": ["nsaid"],
     "role": "avoid",
-    "dose": {"text": "No NSAID while the hives last", "calc": null},
-    "note": "NSAIDs start and worsen hives. Paracetamol instead.",
+    "dose": {"text": "No NSAID while the urticaria lasts", "calc": null},
+    "note": "NSAIDs start and worsen urticaria. Paracetamol instead.",
     "link": "#/drug/ibuprofen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
     "sources": ["guide"]
    }
   ],
-  "noFirstLineVerdict": "Most attacks end within days and no cause is found. Stop a new medicine. Go back at once for a swollen tongue or short breath. Wheals that hurt, or stay over a day and leave a bruise: vasculitis, refer.",
+  "noFirstLineVerdict": "Most attacks end within days and no cause is found. Stop a new medicine. Go back at once for a swollen tongue or dyspnoea. Wheals that hurt, or stay over a day and leave a bruise: vasculitis, refer.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch113"],
-  "short": "Hives",
+  "short": "Urticaria",
   "weights": {"rash-itch": 2.1},
   "signs": [
    "hives",
@@ -142,7 +142,7 @@ OPD_DATA.add("ddx", {
    {"sys": "ent", "text": "Lips, tongue, voice"}
   ],
   "first": [],
-  "avoid": "NSAIDs while the hives last",
+  "avoid": "NSAIDs while the urticaria lasts",
   "against": ["painful rash", "rash painful", "burning rash", "scaly", "scaling", "scales", "pus"],
   "avoidOnly": {
    "complaints": ["rash-itch"],

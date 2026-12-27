@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "thrush": {
-  "name": "Thrush (vaginal candidiasis)",
+  "name": "Vulvovaginal candidiasis",
   "page": "vulvovaginal-candidiasis",
   "ask": [
    "Itch and soreness, with thick white curds and no smell?",
@@ -16,7 +16,7 @@ OPD_DATA.add("ddx", {
     "supports": "Yeasts; most useful when it keeps coming back",
     "against": "Yeasts without itch or soreness need no treatment"
    },
-   {"test": "rbs", "supports": "Thrush that keeps coming back", "against": ""},
+   {"test": "rbs", "supports": "Candidiasis that keeps coming back", "against": ""},
    {"test": "hiv-rapid", "supports": "Severe, or keeps coming back", "against": ""},
    {"test": "pregnancy-test", "supports": "Changes the medicine", "against": ""}
   ],
@@ -77,7 +77,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "who-sti2024", "cdc-discharge2021", "murtagh-ch97"],
-  "short": "Thrush",
+  "short": "Vulvovaginal candidiasis",
   "weights": {"vaginal-discharge": 2.7},
   "signs": [
    "vaginal thrush",

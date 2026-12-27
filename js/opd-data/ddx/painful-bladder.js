@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "painful-bladder": {
-  "name": "Painful bladder (interstitial cystitis)",
+  "name": "Interstitial cystitis (bladder pain syndrome)",
   "page": "interstitial-cystitis",
   "ask": [
    "Pain that builds as the bladder fills and eases after passing urine?",
@@ -22,7 +22,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "12.5 to 25 mg (half to 1 tablet) at night", "calc": null},
-    "note": "Start low. Drowsiness, dry mouth, constipation. Not with a poor stream, glaucoma, heart block or a recent heart attack. Dangerous in overdose: small supplies.",
+    "note": "Start low. Drowsiness, dry mouth, constipation. Not with a poor stream, glaucoma, heart block or a recent MI. Dangerous in overdose: small supplies.",
     "link": "#/drug/amitriptyline",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Amitriptyline: NEMF pregnancy category C; only when clearly needed."},
@@ -52,7 +52,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -65,7 +65,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Leave out what sets it off, train the bladder, and refer to exclude cancer. No more antibiotics without a positive culture.",
   "sources": ["guide", "murtagh-ch64"],
-  "short": "Painful bladder",
+  "short": "Interstitial cystitis",
   "weights": {"urine-symptoms": 0.4, "fever": -2, "abdominal-pain": 0.3},
   "signs": [
    "better after passing urine",

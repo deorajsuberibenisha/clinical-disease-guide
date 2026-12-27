@@ -5,7 +5,7 @@ OPD_DATA.add("ddx", {
   "ask": [
    "Field, forest, grass or firewood work, or a picnic or trek, in the last 3 weeks?",
    "Fever for 5 days or more, with headache and body ache?",
-   "Noticed a painless black scab (eschar)?",
+   "Noticed a painless eschar?",
    "Cough or breathlessness?"
   ],
   "exam": ["skin", "nodes", "chest", "abdomen", "cns"],
@@ -17,7 +17,7 @@ OPD_DATA.add("ddx", {
    },
    {
     "test": "cbc",
-    "supports": "Low or normal WBC, low platelets",
+    "supports": "Low or normal WBC, thrombocytopenia",
     "against": "High neutrophils point to a bacterial focus"
    },
    {"test": "lft", "supports": "Raised ALT and AST", "against": ""}
@@ -86,10 +86,10 @@ OPD_DATA.add("ddx", {
   },
   "signs": ["eschar", "black scab"],
   "look": [
-   {"sys": "skin", "text": "Eschar: groin, armpits, waistline, under the breasts"},
+   {"sys": "skin", "text": "Eschar: groin, axillae, waistline, under the breasts"},
    {"sys": "nodes", "text": "Tender nodes near an eschar"},
    {"sys": "resp", "text": "Crackles"},
-   {"sys": "abdomen", "text": "Large liver or spleen"},
+   {"sys": "abdomen", "text": "Hepatosplenomegaly"},
    {"sys": "cns", "text": "Confusion"}
   ],
   "first": [
@@ -98,7 +98,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Fever with a black scab: scrub typhus. Treat today (see Treatment), do not wait for the test",
+   "text": "Fever with an eschar: scrub typhus. Treat today (see Treatment), do not wait for the test",
    "words": ["tsutsugamushi"],
    "all": [
     ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo"],

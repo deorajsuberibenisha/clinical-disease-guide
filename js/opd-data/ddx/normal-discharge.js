@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "normal-discharge": {
-  "name": "Normal discharge",
+  "name": "Physiological discharge (leucorrhoea)",
   "page": "vaginal-discharge-approach",
   "ask": [
    "Clear or white, no itch, no smell, no pain, no blood?",
@@ -25,8 +25,8 @@ OPD_DATA.add("ddx", {
     "formulation": "Metronidazole 400mg tablet",
     "classes": [],
     "role": "avoid",
-    "dose": {"text": "No antibiotic and no thrush tablet for a normal discharge", "calc": null},
-    "note": "It does not help, and it harms the germs that protect the vagina.",
+    "dose": {"text": "No antibiotic and no candidiasis tablet for a normal discharge", "calc": null},
+    "note": "It does not help, and it harms the organisms that protect the vagina.",
     "link": "#/drug/metronidazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -35,7 +35,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Explain that it is healthy: the vagina cleans itself, and the amount changes over the month, in pregnancy and on the pill. Water outside, nothing inside, cotton underwear. Tired or weak: look for the cause. Come back with itch, smell, blood or pain.",
   "sources": ["guide", "murtagh-ch97", "phuentsholing2022"],
-  "short": "Normal discharge",
+  "short": "Physiological discharge",
   "weights": {"vaginal-discharge": 2.0},
   "signs": [],
   "look": [

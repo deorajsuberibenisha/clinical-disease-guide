@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "skin-herpes": {
-  "name": "Herpes simplex (cold sore, herpes on eczema)",
+  "name": "Herpes simplex (labialis, eczema herpeticum)",
   "page": "viral-skin",
   "ask": [
    "Small blisters in a group, with tingling before, back at the same place?",
@@ -19,7 +19,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "First attack: 400 mg 3 times a day for 10 days", "calc": null},
-    "note": "Start within 3 days of the blisters. An ordinary cold sore needs none.",
+    "note": "Start within 3 days of the blisters. An ordinary herpes labialis needs none.",
     "link": "#/drug/aciclovir",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -30,7 +30,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Acyclovir 400mg tablet",
     "classes": [],
     "role": "severe",
-    "dose": {"text": "Herpes on eczema: 400 mg now, then refer today for treatment into the vein", "calc": null},
+    "dose": {"text": "Herpes on eczema: 400 mg now, then refer today for IV treatment", "calc": null},
     "note": "Do not wait for a test.",
     "link": "#/drug/aciclovir",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -77,7 +77,7 @@ OPD_DATA.add("ddx", {
     "sources": ["guide"]
    }
   ],
-  "noFirstLineVerdict": "A cold sore heals in 7 to 10 days. Wash hands, no kissing babies, do not touch the eyes. Herpes that spreads over eczema, near the eye, or with a weak immune system: refer today.",
+  "noFirstLineVerdict": "Herpes labialis heals in 7 to 10 days. Wash hands, no kissing babies, do not touch the eyes. Herpes that spreads over eczema, near the eye, or with a weak immune system: refer today.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch113"],
   "short": "Herpes simplex",
   "weights": {"rash-itch": 0.8, "fever": 0.2},

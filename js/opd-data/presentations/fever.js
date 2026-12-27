@@ -7,7 +7,7 @@ OPD_DATA.add("presentations", {
   "redFlags": [
    {
     "id": "shock",
-    "text": "Low BP, cold hands and feet, capillary refill over 2 seconds",
+    "text": "Hypotension, cold hands and feet, capillary refill over 2 seconds",
     "detail": "Septic shock or dengue shock.",
     "action": "Resuscitate with IV fluid, take a blood culture if you can, give the first antibiotic dose (ceftriaxone with doxycycline; artesunate if the malaria test is positive) and refer.",
     "page": "sepsis-adult",
@@ -23,7 +23,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "altered-consciousness",
-    "text": "Confusion, drowsiness, fits or neck stiffness",
+    "text": "Confusion, drowsiness, seizures or neck stiffness",
     "detail": "With fever: meningitis, encephalitis or cerebral malaria. Without fever, meningitis is still possible (paracetamol can hide a fever); also a bleed, a stroke, a tumour or carbon monoxide.",
     "action": "Check the RBS. If meningitis is possible (any fever, or neck stiffness or confusion without a thunderclap start), give ceftriaxone 2 g IV now. Where there is fever, do a malaria RDT first; add dexamethasone unless the RDT is positive (steroids harm cerebral malaria). Refer urgently; for a CT scan if the start was sudden, or with focal signs or papilloedema.",
     "page": "meningitis-adult",
@@ -47,7 +47,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "jaundice-oliguria",
-    "text": "Jaundice, dark urine, or passing little urine",
+    "text": "Jaundice, dark urine, or oliguria",
     "detail": "Severe leptospirosis, severe malaria, hepatitis or biliary sepsis (fever with rigors, jaundice and right upper abdominal pain).",
     "action": "LFT, RFT and a malaria RDT; refer.",
     "page": "leptospirosis",
@@ -203,7 +203,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["neck stiffness", "stiff neck", "photophobia", "vomiting", "severe headache"]
      },
      {
-      "text": "Confusion, drowsiness or fits",
+      "text": "Confusion, drowsiness or seizures",
       "keywords": ["confusion", "confused", "drowsy", "drowsiness", "seizure", "fits", "convulsion", "altered"]
      },
      {
@@ -577,7 +577,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "True rigors (teeth chattering, bed shaking, cannot be stopped) suggest bacteraemia, pyelonephritis, malaria, biliary sepsis or an abscess, not a simple viral fever.",
      "Dry cough without chest signs: think of malaria, typhoid or amoebic liver abscess.",
-     "Typhoid: step-ladder fever, abdominal pain and a relatively slow pulse.",
+     "Typhoid: step-ladder fever, abdominal pain and relative bradycardia.",
      "Dengue: fever, severe aches (headache, pain behind the eyes) and rash. Myalgia with fever under 39 °C favours dengue over malaria.",
      "Leptospirosis: abrupt fever, headache and red eyes.",
      "Skin: an eschar suggests scrub typhus; rose spots, typhoid; petechiae, dengue, leptospirosis or meningococcus.",
@@ -613,19 +613,23 @@ OPD_DATA.add("presentations", {
   "review": "2027-12-10",
   "abbr": ["fvr", "temp", "high temp", "puo", "fuo"],
   "danger": [
-   {"id": "sepsis", "text": "Sepsis: low BP, cold hands, fast breathing"},
-   {"id": "meningitis", "ddx": "meningitis-encephalitis", "text": "Meningitis: neck stiffness, confusion, fits"},
+   {"id": "sepsis", "text": "Sepsis: hypotension, cold hands, tachypnoea"},
+   {
+    "id": "meningitis",
+    "ddx": "meningitis-encephalitis",
+    "text": "Meningitis: neck stiffness, confusion, seizures"
+   },
    {
     "id": "severe-dengue",
     "ddx": "dengue",
     "text": "Severe dengue: abdominal pain, repeated vomiting, bleeding, drowsiness"
    },
    {"id": "malaria", "ddx": "malaria", "text": "Malaria: risk area or travel, rigors"},
-   {"id": "severe-lepto", "ddx": "leptospirosis", "text": "Severe leptospirosis: jaundice, little urine"},
+   {"id": "severe-lepto", "ddx": "leptospirosis", "text": "Severe leptospirosis: jaundice, oliguria"},
    {
     "id": "tb",
     "ddx": "pulmonary-tb",
-    "text": "TB: 2 weeks or more, night sweats, weight loss, blood in the sputum",
+    "text": "TB: 2 weeks or more, night sweats, weight loss, haemoptysis",
     "minDays": 14
    },
    {

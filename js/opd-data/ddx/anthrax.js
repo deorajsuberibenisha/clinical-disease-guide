@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "anthrax": {
-  "name": "Skin anthrax",
+  "name": "Cutaneous anthrax",
   "page": "anthrax",
   "ask": [
    "Skinned, cut up or ate an animal that was sick or died, or handled hides, in the last 2 weeks?",
    "Began as an itchy bump, then a blister, now a black sore without pain?",
    "Much swelling around it?",
-   "Face or neck, fever, low BP, many blisters? Refer now.",
+   "Face or neck, fever, hypotension, many blisters? Refer now.",
    "Who else handled the animal?"
   ],
   "exam": ["general", "rash", "nodes"],
@@ -90,9 +90,9 @@ OPD_DATA.add("ddx", {
     "sources": ["stg2024", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Do not cut or squeeze it. Cover it, wear gloves, burn the dressings. Notify the DHO and the livestock officer the same day; those who touched the animal need medicine for 7 days. The black sore goes on for 1 to 2 weeks even when the treatment works. Face or neck, fever or a low BP: first dose, then refer now.",
+  "noFirstLineVerdict": "Do not cut or squeeze it. Cover it, wear gloves, burn the dressings. Notify the DHO and the livestock officer the same day; those who touched the animal need medicine for 7 days. The black sore goes on for 1 to 2 weeks even when the treatment works. Face or neck, fever or hypotension: first dose, then refer now.",
   "sources": ["zoonoses2025", "stg2024", "guide"],
-  "short": "Anthrax",
+  "short": "Cutaneous anthrax",
   "weights": {"rash-itch": 0.15, "fever": 0.1},
   "signs": [
    "anthrax",
@@ -148,9 +148,9 @@ OPD_DATA.add("ddx", {
   "first": [
    {"test": "pus-swab", "when": "before treatment, ring the laboratory"}
   ],
-  "avoid": "Cutting or squeezing a black, painless sore",
+  "avoid": "Cutting or squeezing a black, painless ulcer",
   "act": {
-   "text": "Black, painless sore after a sick or dead animal: possible anthrax. Treat now (see Treatment), do not cut it, cover it, notify the district health officer and the livestock officer today",
+   "text": "Black, painless ulcer after a sick or dead animal: possible anthrax. Treat now (see Treatment), do not cut it, cover it, notify the district health officer and the livestock officer today",
    "words": ["anthrax", "malignant pustule"],
    "all": [
     ["black", "painless", "black centre", "black sore", "black scab", "eschar"],

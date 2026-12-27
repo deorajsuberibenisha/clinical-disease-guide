@@ -3,7 +3,7 @@ OPD_DATA.add("exam", {
   "label": "General appearance",
   "system": "general",
   "order": 10,
-  "normal": "Alert, comfortable at rest, not toxic, well nourished, not sweating",
+  "normal": "Alert, comfortable at rest, not toxic, well nourished, no diaphoresis",
   "placeholder": "e.g. toxic, drowsy, lies very still",
   "note": "General",
   "core": true,
@@ -21,7 +21,7 @@ OPD_DATA.add("exam", {
   "label": "Hands",
   "system": "general",
   "order": 15,
-  "normal": "Warm and well perfused, no clubbing, no cyanosis, no flapping tremor",
+  "normal": "Warm and well perfused, no clubbing, no cyanosis, no asterixis",
   "placeholder": "e.g. cold and clammy, finger clubbing",
   "core": true,
   "child": {"normal": "Warm and well perfused, no clubbing, no cyanosis"},
@@ -31,20 +31,20 @@ OPD_DATA.add("exam", {
   "label": "Face, eyes and tongue",
   "system": "general",
   "order": 16,
-  "normal": "Not pale, not jaundiced, no central cyanosis, tongue moist, no swelling of the face",
+  "normal": "No pallor, no icterus, no central cyanosis, tongue moist, no facial oedema",
   "placeholder": "e.g. pale conjunctivae, jaundiced",
   "note": "Face and tongue",
   "core": true,
   "infant": {
    "label": "Face, eyes and mouth",
-   "normal": "Not pale, not jaundiced, no central cyanosis, tongue moist, no swelling of the face"
+   "normal": "No pallor, no icterus, no central cyanosis, tongue moist, no facial oedema"
   }
  },
  "hydration": {
   "label": "Hydration",
   "system": "general",
   "order": 17,
-  "normal": "Eyes not sunken, mouth moist, skin pinch goes back at once, passing urine normally",
+  "normal": "Eyes not sunken, mouth moist, skin turgor normal, urine output normal",
   "placeholder": "e.g. eyes sunken, skin pinch goes back slowly, BP 100/60 lying and 80/50 standing",
   "child": {"core": true},
   "infant": {"core": true}
@@ -53,7 +53,7 @@ OPD_DATA.add("exam", {
   "label": "Growth and nutrition",
   "system": "general",
   "order": 18,
-  "normal": "Weight and height on their usual lines, no visible wasting, no swelling of both feet",
+  "normal": "Weight and height on their centiles, no visible wasting, no bilateral pedal oedema",
   "placeholder": "e.g. weight for height below -2 SD, MUAC 11.8 cm",
   "note": "Growth",
   "child": {"core": true},
@@ -87,7 +87,7 @@ OPD_DATA.add("exam", {
   "label": "BP lying and standing",
   "system": "cvs",
   "order": 59,
-  "normal": "No fall of 20/10 or more on standing, not dizzy on standing",
+  "normal": "No postural drop, no postural dizziness",
   "placeholder": "e.g. lying 130/80, pulse 78; standing 3 minutes 102/64, pulse 104"
  },
  "jvp": {
@@ -114,7 +114,7 @@ OPD_DATA.add("exam", {
   "system": "cvs",
   "order": 53,
   "normal": "Apex beat in the 5th left space, no heave, no thrill",
-  "placeholder": "e.g. apex beat displaced to the armpit line",
+  "placeholder": "e.g. apex beat displaced to the axillary line",
   "note": "Precordium, palpation",
   "core": true,
   "child": {"normal": "Apex beat in the normal place for the age, no heave, no thrill"},
@@ -133,14 +133,14 @@ OPD_DATA.add("exam", {
   "label": "Legs and peripheral pulses",
   "system": "cvs",
   "order": 55,
-  "normal": "No ankle or sacral oedema, calves soft and not tender, foot pulses felt",
+  "normal": "No ankle or sacral oedema, calves soft and not tender, pedal pulses felt",
   "placeholder": "e.g. pitting oedema to mid-shin",
   "note": "Legs",
   "core": true,
   "child": {
    "label": "Femoral pulses and legs",
    "note": "Femoral pulses and legs",
-   "normal": "Femoral pulses felt and equal, no oedema of the legs, calves soft and not tender",
+   "normal": "Femoral pulses felt and equal, no pedal oedema, calves soft and not tender",
    "placeholder": "e.g. femoral pulses weak, both legs swollen"
   },
   "infant": {
@@ -155,7 +155,7 @@ OPD_DATA.add("exam", {
   "system": "resp",
   "order": 60,
   "normal": "Breathing quiet and easy, chest shape normal, both sides move equally, no indrawing",
-  "placeholder": "e.g. fast breathing, using the neck muscles",
+  "placeholder": "e.g. tachypnoea, accessory muscle use",
   "note": "Chest, inspection",
   "core": true,
   "child": {
@@ -222,7 +222,7 @@ OPD_DATA.add("exam", {
   "infant": {
    "label": "Alertness and movement",
    "note": "Alertness",
-   "normal": "Wakes easily, moves all limbs, no fits",
+   "normal": "Wakes easily, moves all limbs, no seizures",
    "placeholder": "e.g. moves only when touched"
   }
  },
@@ -239,7 +239,7 @@ OPD_DATA.add("exam", {
   "label": "Cranial nerves",
   "system": "cns",
   "order": 72,
-  "normal": "Pupils equal and reacting, eye movements full, no drooping lid, face symmetrical, palate and tongue move normally",
+  "normal": "Pupils equal and reacting, eye movements full, no ptosis, face symmetrical, palate and tongue move normally",
   "placeholder": "e.g. right facial weakness, forehead spared",
   "core": true,
   "infant": {"normal": "Pupils equal and reacting, eyes follow a face, face symmetrical"}
@@ -265,7 +265,7 @@ OPD_DATA.add("exam", {
   "system": "cns",
   "order": 74,
   "normal": "Light touch and pinprick normal",
-  "placeholder": "e.g. numb over the outer foot",
+  "placeholder": "e.g. sensory loss over the lateral foot",
   "core": true,
   "infant": {"core": false}
  },
@@ -274,37 +274,37 @@ OPD_DATA.add("exam", {
   "system": "cns",
   "order": 75,
   "normal": "Finger-nose test accurate, gait normal, Romberg sign negative",
-  "placeholder": "e.g. broad-based gait",
+  "placeholder": "e.g. ataxic broad-based gait",
   "core": true,
   "child": {
    "label": "Coordination and gait, for the age",
    "normal": "Walks and reaches normally for the age, steady",
-   "placeholder": "e.g. wide unsteady walk, will not stand"
+   "placeholder": "e.g. ataxic wide-based gait, will not stand"
   },
   "infant": {"core": false}
  },
  "leg-nerves": {
-  "label": "Leg raise and leg nerves",
+  "label": "Straight leg raise and leg nerves",
   "system": "cns",
   "order": 76,
-  "normal": "Straight leg raise free on both sides, walks on heels and toes, knee and ankle jerks equal, feels touch in the feet and between the legs",
-  "placeholder": "e.g. leg raise 40° on the left, big toe weak going up, ankle jerk absent"
+  "normal": "Straight leg raise free on both sides, walks on heels and toes, knee and ankle jerks equal, sensation intact in the feet and perineum",
+  "placeholder": "e.g. leg raise 40° on the left, weak great toe extension, ankle jerk absent"
  },
  "balance": {
-  "label": "Balance and eye movements",
+  "label": "Vestibular and eye movement tests",
   "system": "cns",
   "order": 77,
-  "normal": "No nystagmus, no double vision, stands with eyes closed, heel to toe steady, Dix-Hallpike negative on both sides",
-  "placeholder": "e.g. Dix-Hallpike right: twisting nystagmus after 5 seconds, gone in 30",
+  "normal": "No nystagmus, no diplopia, Romberg negative, tandem gait steady, Dix-Hallpike negative on both sides",
+  "placeholder": "e.g. Dix-Hallpike right: torsional nystagmus after 5 seconds, gone in 30",
   "note": "Balance"
  },
  "skin-nerves": {
-  "label": "Feeling in the patch, and nerves",
+  "label": "Sensation in the patch, and nerves",
   "system": "cns",
   "order": 78,
-  "normal": "Feels cotton wool in every patch, ulnar and common peroneal and ear nerves not thick or tender",
-  "placeholder": "e.g. no feeling in the pale patch on the left forearm, right ulnar nerve thick",
-  "note": "Patch and nerves"
+  "normal": "Light touch intact in every patch, ulnar and common peroneal and great auricular nerves not thickened or tender",
+  "placeholder": "e.g. anaesthetic hypopigmented patch on the left forearm, right ulnar nerve thick",
+  "note": "Patch sensation and nerves"
  },
  "abd-look": {
   "label": "Inspection",
@@ -315,8 +315,8 @@ OPD_DATA.add("exam", {
   "note": "Abdomen, inspection",
   "core": true,
   "infant": {
-   "normal": "Not distended, moves with breathing, no visible peristalsis, navel clean and dry",
-   "placeholder": "e.g. distended, shiny skin, green vomit on the cloth"
+   "normal": "Not distended, moves with breathing, no visible peristalsis, umbilicus clean and dry",
+   "placeholder": "e.g. distended, shiny skin, bilious vomit on the cloth"
   }
  },
  "abdomen": {
@@ -324,7 +324,7 @@ OPD_DATA.add("exam", {
   "system": "abdomen",
   "order": 81,
   "normal": "Soft, not tender, no guarding or rigidity, no rebound tenderness, no mass, liver and spleen not felt",
-  "placeholder": "e.g. tender at McBurney point with guarding, liver 3 cm",
+  "placeholder": "e.g. McBurney point tenderness with guarding, liver 3 cm",
   "note": "Abdomen, palpation",
   "core": true,
   "child": {
@@ -332,7 +332,7 @@ OPD_DATA.add("exam", {
   },
   "infant": {
    "normal": "Soft, not tender, no guarding or rigidity, no mass, liver and spleen not enlarged",
-   "placeholder": "e.g. tight and tender (a liver edge 1 to 2 cm below the ribs is normal)"
+   "placeholder": "e.g. tense and tender (a liver edge 1 to 2 cm below the ribs is normal)"
   }
  },
  "abd-tap": {
@@ -355,20 +355,20 @@ OPD_DATA.add("exam", {
   "core": true
  },
  "hernia-scars": {
-  "label": "Hernia sites",
+  "label": "Hernial orifices",
   "system": "abdomen",
   "order": 84,
-  "normal": "No lump at the groins or navel, none on coughing or standing",
-  "placeholder": "e.g. tender right groin lump that does not go back",
-  "child": {"normal": "No lump at the groins or navel, none on coughing or crying"},
-  "infant": {"normal": "No lump at the groins or navel, none on crying"}
+  "normal": "No groin or umbilical hernia, none on coughing or standing",
+  "placeholder": "e.g. tender irreducible right inguinal hernia",
+  "child": {"normal": "No groin or umbilical hernia, none on coughing or crying"},
+  "infant": {"normal": "No groin or umbilical hernia, none on crying"}
  },
  "loin": {
-  "label": "Kidneys and loins",
+  "label": "Kidneys and renal angles",
   "system": "abdomen",
   "order": 85,
   "normal": "No renal angle tenderness, kidneys not felt",
-  "placeholder": "e.g. right renal angle tender",
+  "placeholder": "e.g. right renal angle tenderness",
   "note": "Loins",
   "infant": {"normal": "Kidneys not felt", "placeholder": "e.g. mass on the left"}
  },
@@ -376,13 +376,13 @@ OPD_DATA.add("exam", {
   "label": "Rectal examination",
   "system": "abdomen",
   "order": 86,
-  "normal": "Not tender, no mass, stool normal, no blood or black stool",
-  "placeholder": "e.g. black stool, hard impacted stool, tender on the right",
+  "normal": "Not tender, no mass, stool normal, no blood or melaena",
+  "placeholder": "e.g. melaena, hard impacted stool, tender on the right",
   "infant": {
    "label": "Anus and stool",
    "note": "Anus and stool",
    "normal": "Anus open and in the right place, stool yellow or green or brown, no blood",
-   "placeholder": "e.g. blood in the nappy; gush of stool after the finger"
+   "placeholder": "e.g. blood in the nappy; explosive stool on withdrawing the finger"
   }
  },
  "testes": {
@@ -399,90 +399,90 @@ OPD_DATA.add("exam", {
   "label": "Penis",
   "system": "repro",
   "order": 91,
-  "normal": "No discharge, no sores, foreskin goes back easily, opening not narrow",
+  "normal": "No discharge, no ulcers, foreskin retractile, meatus not narrow",
   "placeholder": "e.g. thick yellow discharge on milking the urethra",
   "who": "m",
   "child": {
-   "normal": "No discharge, no sores, no redness or swelling, opening not narrow",
-   "placeholder": "e.g. foreskin red and swollen (one that does not go back is normal in a young boy)"
+   "normal": "No discharge, no ulcers, no redness or swelling, meatus not narrow",
+   "placeholder": "e.g. foreskin red and swollen (non-retractile is normal in a young boy)"
   },
   "infant": {
-   "normal": "Opening at the tip, no redness or swelling, no hair or thread wound round it",
-   "placeholder": "e.g. hair round the penis, tip swollen (a foreskin that does not go back is normal)"
+   "normal": "Meatus at the tip, no redness or swelling, no hair or thread wound round it",
+   "placeholder": "e.g. hair round the penis, glans swollen (a non-retractile foreskin is normal)"
   }
  },
  "vulva": {
   "label": "Vulva and groin",
   "system": "repro",
   "order": 92,
-  "normal": "No redness or sores, no swelling, nothing comes down on straining, groin glands not swollen",
+  "normal": "No erythema or ulcers, no swelling, no prolapse on straining, no inguinal lymphadenopathy",
   "placeholder": "e.g. tender swelling on the left at 5 o'clock",
   "note": "Vulva",
   "who": "f",
   "child": {
-   "label": "Vulva: look only",
+   "label": "Vulva: inspection only",
    "note": "Vulva",
-   "normal": "No redness or sores, no swelling, no discharge, no injury",
-   "placeholder": "e.g. red, scratch marks, discharge"
+   "normal": "No erythema or ulcers, no swelling, no discharge, no injury",
+   "placeholder": "e.g. red, excoriations, discharge"
   },
   "infant": {
-   "label": "Vulva: look only",
+   "label": "Vulva: inspection only",
    "note": "Vulva",
-   "normal": "Normal shape, no redness or sores, no swelling",
+   "normal": "Normal shape, no erythema or ulcers, no swelling",
    "placeholder": "e.g. red, bulge at the opening (a little white or blood-stained mucus is normal in the first weeks)"
   }
  },
  "speculum": {
-  "label": "Speculum: discharge, walls and cervix",
+  "label": "Speculum: discharge, vaginal walls and cervix",
   "system": "repro",
   "order": 93,
-  "normal": "Discharge scanty and clear or white, walls not red, cervix smooth, no pus or bleeding on touch, nothing left inside",
+  "normal": "Discharge scanty and clear or white, vaginal walls not inflamed, cervix smooth, no pus or bleeding on touch, no foreign body",
   "placeholder": "e.g. frothy yellow-green discharge, pus at the os; not done: has never had sex",
   "note": "Speculum",
   "who": "f"
  },
  "bimanual": {
-  "label": "Two-finger examination",
+  "label": "Bimanual examination",
   "system": "repro",
   "order": 94,
-  "normal": "No pain on moving the cervix, womb normal in size, womb not tender, no mass or tenderness at the sides",
-  "placeholder": "e.g. pain on moving the cervix, tender on both sides; not done: waters may be leaking",
+  "normal": "No cervical motion tenderness, uterus normal in size, uterus not tender, no adnexal mass or tenderness",
+  "placeholder": "e.g. cervical motion tenderness, bilateral adnexal tenderness; not done: possible rupture of membranes",
   "who": "f"
  },
  "breasts": {
   "label": "Breasts",
   "system": "repro",
   "order": 95,
-  "normal": "No lump, no redness, no dimpling, no nipple discharge, armpit glands not felt",
+  "normal": "No lump, no redness, no dimpling, no nipple discharge, axillary nodes not palpable",
   "placeholder": "e.g. left breast red, hot and hard in the outer upper part",
   "who": "f"
  },
  "msk-look": {
-  "label": "Look",
+  "label": "Inspection",
   "system": "msk",
   "order": 100,
   "normal": "No swelling, no redness, no deformity, no wasting",
   "placeholder": "e.g. right knee swollen",
-  "note": "Joints and limbs, look",
+  "note": "Joints and limbs, inspection",
   "core": true,
   "infant": {"normal": "No swelling, no redness, no deformity"}
  },
  "msk-feel": {
-  "label": "Feel",
+  "label": "Palpation",
   "system": "msk",
   "order": 101,
-  "normal": "Not hot, not tender, no fluid",
+  "normal": "Not hot, not tender, no effusion",
   "placeholder": "e.g. hot and very tender",
-  "note": "Joints and limbs, feel",
+  "note": "Joints and limbs, palpation",
   "core": true
  },
  "msk": {
-  "label": "Move",
+  "label": "Range of movement",
   "system": "msk",
   "order": 102,
-  "normal": "Full active and passive movement, no pain on moving",
-  "placeholder": "e.g. right knee bends to 30° only",
-  "note": "Joints and limbs, move",
+  "normal": "Full active and passive movement, movement painless",
+  "placeholder": "e.g. right knee flexes to 30° only",
+  "note": "Joints and limbs, range of movement",
   "core": true,
   "infant": {
    "normal": "Moves all limbs freely, hips stable on both sides",
@@ -493,17 +493,17 @@ OPD_DATA.add("exam", {
   "label": "Special tests of the painful joint",
   "system": "msk",
   "order": 103,
-  "normal": "Ligaments firm, no locking, joints above and below normal",
+  "normal": "Ligaments stable, no locking, joints above and below normal",
   "placeholder": "e.g. tender at the outer elbow on gripping",
   "note": "Special tests"
  },
  "limb": {
-  "label": "Pulse, feeling and power beyond the joint",
+  "label": "Distal pulse, sensation and power",
   "system": "msk",
   "order": 104,
-  "normal": "Pulses felt, skin warm, colour returns in under 2 seconds, feels light touch, fingers and toes move with full power",
-  "placeholder": "e.g. foot cool, no pulse at the ankle; cannot lift the wrist",
-  "note": "Beyond the injury",
+  "normal": "Pulses felt, skin warm, capillary refill under 2 seconds, light touch intact, full power in the fingers and toes",
+  "placeholder": "e.g. foot cool, no pulse at the ankle; wrist drop",
+  "note": "Distal neurovascular status",
   "infant": {
    "label": "Fingers and toes",
    "note": "Fingers and toes",
@@ -515,38 +515,38 @@ OPD_DATA.add("exam", {
   "label": "Spine",
   "system": "msk",
   "order": 105,
-  "normal": "No hump or swelling, spine not tender on tapping, bends freely, hips and sacroiliac joints not painful",
-  "placeholder": "e.g. tender over T10 with a small hump",
+  "normal": "No gibbus or swelling, no spinal percussion tenderness, full range of movement, hips and sacroiliac joints not painful",
+  "placeholder": "e.g. tender over T10 with a gibbus",
   "infant": {
-   "normal": "No hump or swelling, no pit or tuft of hair over the spine",
-   "placeholder": "e.g. deep pit above the buttocks"
+   "normal": "No gibbus or swelling, no dimple or tuft of hair over the spine",
+   "placeholder": "e.g. deep sacral pit"
   }
  },
  "chest-wall": {
   "label": "Chest wall",
   "system": "msk",
   "order": 106,
-  "normal": "Not tender over the ribs or breastbone, no bruise, no crackling under the skin",
-  "placeholder": "e.g. pressing the 3rd left rib joint gives the same pain"
+  "normal": "No rib or sternal tenderness, no bruise, no subcutaneous crepitus",
+  "placeholder": "e.g. reproducible tenderness of the 3rd left costochondral joint"
  },
  "calves": {
   "label": "Calves and muscles",
   "system": "msk",
   "order": 107,
   "normal": "No calf tenderness, muscles not swollen",
-  "placeholder": "e.g. marked tenderness of both calves",
+  "placeholder": "e.g. marked bilateral calf tenderness",
   "note": "Calves"
  },
  "skin": {
   "label": "Inspection",
   "system": "skin",
   "order": 110,
-  "normal": "No rash, no petechiae or bruises, no scratch marks, no eschar in the armpits or groins or at the waist",
+  "normal": "No rash, no petechiae or ecchymoses, no excoriations, no eschar in the axillae or groins or at the waist",
   "placeholder": "e.g. 6 mm eschar left groin",
   "note": "Skin",
   "core": true,
   "infant": {
-   "normal": "No rash, no petechiae or bruises, no boils or pus spots",
+   "normal": "No rash, no petechiae or ecchymoses, no furuncles or pustules",
    "placeholder": "e.g. more than 10 pus spots, bruise on the back"
   }
  },
@@ -554,29 +554,29 @@ OPD_DATA.add("exam", {
   "label": "Palpation",
   "system": "skin",
   "order": 111,
-  "normal": "Normal temperature, not tender, no swelling under the skin",
-  "placeholder": "e.g. hot and tender over the left shin",
+  "normal": "Normal temperature, not tender, no subcutaneous swelling",
+  "placeholder": "e.g. warm and tender over the left tibia",
   "note": "Skin, palpation",
   "core": true
  },
  "rash": {
-  "label": "Rash: what it looks like",
+  "label": "Rash: morphology",
   "system": "skin",
   "order": 112,
-  "normal": "Spots fade on pressing, skin not painful, no blisters or peeling, no pus, no black scab",
-  "placeholder": "e.g. ring with a scaly edge, 6 cm",
-  "note": "Rash"
+  "normal": "Rash blanches on pressure, skin not painful, no blisters or desquamation, no pus, no eschar",
+  "placeholder": "e.g. annular plaque with a scaly edge, 6 cm",
+  "note": "Rash morphology"
  },
  "rash-where": {
-  "label": "Rash: where, and how much",
+  "label": "Rash: distribution and extent",
   "system": "skin",
   "order": 113,
   "normal": "",
   "placeholder": "e.g. wrists and finger webs, 5% of the skin",
-  "note": "Rash, where"
+  "note": "Rash distribution"
  },
  "scabies-places": {
-  "label": "Scabies places",
+  "label": "Scabies sites",
   "system": "skin",
   "order": 114,
   "normal": "No burrows in the finger webs or wrists, none at the waist or buttocks, none on the genitals or nipples",
@@ -593,21 +593,21 @@ OPD_DATA.add("exam", {
   "label": "Bite and limb",
   "system": "skin",
   "order": 116,
-  "normal": "Marks seen and drawn, no swelling, no blisters or black skin, pulses felt, limb soft, no tight band",
-  "placeholder": "e.g. two marks on the left foot, swelling to the ankle, edge marked at 21:10"
+  "normal": "Marks seen and drawn, no swelling, no blisters or necrosis, pulses felt, limb soft, no tourniquet",
+  "placeholder": "e.g. two puncture marks on the left foot, swelling to the ankle, edge marked at 21:10"
  },
  "bite-wound": {
   "label": "Bite wound",
   "system": "skin",
   "order": 117,
-  "normal": "Small clean wound not over a joint, no pus, no spreading redness, every finger or toe moves fully against a push, feeling and pulses normal",
+  "normal": "Small clean wound not over a joint, no pus, no spreading erythema, tendon function intact in every finger and toe, distal sensation and pulses normal",
   "placeholder": "e.g. three punctures over the right knuckle, 1 cm deep"
  },
  "nodes": {
   "label": "Lymph nodes",
   "system": "nodes",
   "order": 120,
-  "normal": "No enlarged nodes in the neck, none in the armpits or groins",
+  "normal": "No cervical lymphadenopathy, no axillary or inguinal lymphadenopathy",
   "placeholder": "e.g. tender left groin nodes",
   "core": true,
   "infant": {"core": false}
@@ -626,21 +626,23 @@ OPD_DATA.add("exam", {
   "label": "Ears and hearing",
   "system": "ent",
   "order": 130,
-  "normal": "Both canals clear, both drums whole and not red, hears a whisper on each side, no swelling behind the ear",
-  "placeholder": "e.g. foul discharge from a hole high in the right drum",
+  "normal": "Both ear canals clear, both tympanic membranes intact and not red, hears a whisper on each side, no mastoid swelling",
+  "placeholder": "e.g. foul discharge from an attic perforation of the right drum",
   "note": "Ears",
-  "child": {"normal": "Both canals clear, both drums whole and not red, hears normally, no swelling behind the ear"},
+  "child": {
+   "normal": "Both ear canals clear, both tympanic membranes intact and not red, hears normally, no mastoid swelling"
+  },
   "infant": {
    "label": "Ears",
    "note": "Ears",
-   "normal": "Both canals clear, both drums whole and not red, startles or turns to sound, no swelling behind the ear"
+   "normal": "Both ear canals clear, both tympanic membranes intact and not red, startles or turns to sound, no mastoid swelling"
   }
  },
  "nose-sinuses": {
   "label": "Nose and sinuses",
   "system": "ent",
   "order": 131,
-  "normal": "Lining normal, no discharge or polyps, no sinus tenderness",
+  "normal": "Mucosa normal, no discharge or polyps, no sinus tenderness",
   "placeholder": "e.g. pale swollen turbinates, right cheek tender",
   "note": "Nose",
   "infant": {"label": "Nose", "note": "Nose", "normal": "Both nostrils open, no discharge or polyps"}
@@ -649,12 +651,12 @@ OPD_DATA.add("exam", {
   "label": "Mouth and throat",
   "system": "ent",
   "order": 132,
-  "normal": "Opens the mouth fully, throat and tonsils not red, no pus or membrane, uvula central, no ulcers or white patches, teeth and gums healthy",
-  "placeholder": "e.g. both tonsils swollen with white exudate, uvula pushed to the left",
+  "normal": "Mouth opening normal, no pharyngeal or tonsillar erythema, no exudate or membrane, uvula central, no ulcers or white plaques, teeth and gums healthy",
+  "placeholder": "e.g. both tonsils swollen with white exudate, uvula deviated to the left",
   "infant": {
    "label": "Mouth and palate",
    "note": "Mouth",
-   "normal": "Palate whole, no ulcers or white patches",
+   "normal": "Palate whole, no ulcers or white plaques",
    "placeholder": "e.g. white patches that do not wipe off"
   }
  },
@@ -662,8 +664,8 @@ OPD_DATA.add("exam", {
   "label": "Lips, mouth, eyes and genitals",
   "system": "ent",
   "order": 133,
-  "normal": "No sores or blisters, eyes not red, lips and tongue not swollen",
-  "placeholder": "e.g. raw lips and red eyes, painless sore on the penis",
+  "normal": "No ulcers or blisters, eyes not red, lips and tongue not swollen",
+  "placeholder": "e.g. eroded lips and red eyes, painless ulcer on the penis",
   "note": "Lips, mouth, eyes, genitals"
  },
  "bleeding-points": {
@@ -671,17 +673,17 @@ OPD_DATA.add("exam", {
   "system": "ent",
   "order": 134,
   "normal": "No bleeding from the gums or nose, none from the bite or needle sites, urine clear",
-  "placeholder": "e.g. gums ooze, the needle site bled for 15 minutes"
+  "placeholder": "e.g. gums ooze, venepuncture site bled for 15 minutes"
  },
  "eyes": {
   "label": "Eyes and pupils",
   "system": "eyes",
   "order": 140,
-  "normal": "Not red, no conjunctival suffusion, cornea clear, pupils equal and reacting, no swelling of the lids",
+  "normal": "Not red, no conjunctival suffusion, cornea clear, pupils equal and reacting, no eyelid oedema",
   "placeholder": "e.g. right eye red, cornea hazy, pupil mid-dilated and sluggish",
   "note": "Eyes",
   "infant": {
-   "normal": "Not red, no pus, red reflex seen in both eyes, no swelling of the lids",
+   "normal": "Not red, no pus, red reflex seen in both eyes, no eyelid oedema",
    "placeholder": "e.g. pus and swollen lids, white pupil"
   }
  },
@@ -690,40 +692,40 @@ OPD_DATA.add("exam", {
   "system": "eyes",
   "order": 141,
   "normal": "Visual acuity normal, fields full, disc margins sharp, no haemorrhages or exudates",
-  "placeholder": "e.g. acuity 6/18 right, 6/6 left; both discs swollen"
+  "placeholder": "e.g. acuity 6/18 right, 6/6 left; bilateral papilloedema"
  },
  "head-scalp": {
-  "label": "Head, temporal arteries and jaw",
+  "label": "Head, temporal arteries and TMJ",
   "system": "head",
   "order": 150,
-  "normal": "No swelling or wound, temporal arteries pulsate and are not tender, scalp and jaw joints not tender, upper neck not tender",
-  "placeholder": "e.g. left temporal artery thick and tender",
+  "normal": "No swelling or wound, temporal arteries pulsate and are not tender, scalp and temporomandibular joints not tender, no upper cervical tenderness",
+  "placeholder": "e.g. left temporal artery thickened and tender",
   "note": "Head",
   "child": {
    "label": "Head and scalp",
    "note": "Head",
    "normal": "No swelling or wound, scalp not tender",
-   "placeholder": "e.g. boggy swelling over the left side"
+   "placeholder": "e.g. boggy scalp swelling over the left side"
   },
   "infant": {
    "label": "Head",
    "note": "Head",
    "normal": "No swelling or wound, shape normal",
-   "placeholder": "e.g. boggy swelling over the left side"
+   "placeholder": "e.g. boggy scalp swelling over the left side"
   }
  },
  "scalp-nails": {
   "label": "Scalp and nails",
   "system": "head",
   "order": 151,
-  "normal": "No nits or lice, no scales or bald patches, nails smooth and not thick or pitted",
+  "normal": "No nits or lice, no scaling or alopecia, nails smooth and not thick or pitted",
   "placeholder": "e.g. nits behind the ears, pitted nails"
  },
  "fontanelle": {
   "label": "Fontanelle",
   "system": "head",
   "order": 152,
-  "normal": "Flat and soft, head size on its usual line",
+  "normal": "Flat and soft, head circumference on its centile",
   "placeholder": "e.g. sunken; or bulging and tense",
   "child": {"toM": 24}
  }

@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "shingles": {
-  "name": "Shingles (herpes zoster)",
+  "name": "Herpes zoster (shingles)",
   "page": "viral-skin",
   "ask": [
    "Burning or stabbing pain in a band on one side, with skin sore to touch?",
@@ -66,7 +66,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -82,7 +82,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "12.5 mg (half a tablet) at bedtime; 25 mg after a week if needed", "calc": null},
-    "note": "Pain that keeps them awake, or stays after the rash. Not after a recent heart attack or with a heart rhythm problem, a full bladder that does not empty, or glaucoma. Less in older people: falls.",
+    "note": "Pain that keeps them awake, or stays after the rash. Not after a recent MI or with a heart rhythm problem, a distended bladder that does not empty, or glaucoma. Less in older people: falls.",
     "link": "#/drug/amitriptyline",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Amitriptyline: NEMF pregnancy category C; only when clearly needed."},
@@ -95,7 +95,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Keep the blisters clean and covered; away from pregnant women and babies until they are dry.",
   "sources": ["stg2024", "neml2025", "guide"],
-  "short": "Shingles",
+  "short": "Herpes zoster",
   "weights": {"back-pain": 0.5, "abdominal-pain": 0.3, "fever": 0, "joint-pain": 0.1, "chest-pain": 0.6, "rash-itch": 0.9},
   "signs": ["shingles", "herpes zoster", "zoster", "blisters in a band", "band of blisters", "dermatomal"],
   "look": [

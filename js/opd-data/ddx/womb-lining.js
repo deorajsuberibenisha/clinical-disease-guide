@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "womb-lining": {
-  "name": "Polyp or thick womb lining",
+  "name": "Endometrial polyp or hyperplasia",
   "page": "endometrial-hyperplasia",
   "ask": [
    "45 or over, with irregular, long or between-period bleeding?",
    "Overweight, diabetes, PCOS, or months without a period?",
    "Tamoxifen, or oestrogen alone?",
-   "Womb or bowel cancer in the family?",
+   "Endometrial or colorectal cancer in the family?",
    "Not better after 3 months of treatment?"
   ],
   "exam": ["general", "abdomen", "speculum", "bimanual"],
@@ -28,7 +28,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 g (4 tablets) 3 times a day on the heavy days, for up to 4 days", "calc": null},
-    "note": "While she waits. Not with a past clot or fits, and not together with the pill (NEMF: care).",
+    "note": "While she waits. Not with previous VTE or seizures, and not together with the pill (NEMF: care).",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {
      "pregnancy": {
@@ -42,7 +42,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["neml2025", "guide", "nice-ng88"]
@@ -53,7 +53,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "10 mg once a day, only after the sample and as the gynaecologist writes", "calc": null},
-    "note": "Hormones before the sample can hide a cancer. Not with liver disease, breast cancer or a past stroke or heart attack (NEMF).",
+    "note": "Hormones before the sample can hide a cancer. Not with liver disease, breast cancer or a past stroke or MI (NEMF).",
     "link": null,
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Medroxyprogesterone: NEMF pregnancy category X. Pregnancy test first."},
@@ -69,16 +69,16 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day, until 3 months after the Hb is normal", "calc": null},
-    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Black stools are normal. Not with tea or milk. A line on food and worms too.",
+    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Melaena are normal. Not with tea or milk. A line on food and worms too.",
     "link": "#/drug/ferrous",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
     "sources": ["guide", "neml2025", "obrien2018"]
    }
   ],
-  "noFirstLineVerdict": "Refer to a gynaecologist for an ultrasound and a sample of the womb lining. No hormones before it.",
+  "noFirstLineVerdict": "Refer to a gynaecologist for an ultrasound and a sample of the endometrium. No hormones before it.",
   "sources": ["guide", "jdwnrh-aub2024", "nice-ng88", "aafp-aub2019"],
-  "short": "Polyp or thick womb lining",
+  "short": "Endometrial polyp or hyperplasia",
   "weights": {"heavy-irregular-periods": 0.9},
   "signs": [
    "endometrial polyp",

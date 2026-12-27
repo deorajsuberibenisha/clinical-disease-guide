@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "rabies-before": {
-  "name": "Vaccinated against rabies before",
+  "name": "Rabies exposure in a previously vaccinated person",
   "page": "rabies-adult",
   "ask": [
    "Is there a card or a record? At least 2 doses count.",
    "When was the last full course? Under 3 months: only wash the wound.",
    "No proof: treat as never vaccinated, with RIG if category III.",
-   "Weak immunity? Then the full course and RIG."
+   "Immunosuppression? Then the full course and RIG."
   ],
   "exam": ["general", "bite-wound", "nodes"],
   "tests": [],
@@ -16,7 +16,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Purified vero cell rabies vaccine injection (0.5mL) vial",
     "classes": [],
     "role": "first-line",
-    "dose": {"text": "0.1 mL into the skin at 1 place on days 0 and 3", "calc": null},
+    "dose": {"text": "0.1 mL intradermally at 1 place on days 0 and 3", "calc": null},
     "note": "No RIG. Each dose must raise a pale blister in the skin; if not, give that one again beside it. Never in the buttock. Watch for 15 to 20 minutes.",
     "link": "#/drug/rabies_vaccine",
     "avoidIn": {
@@ -48,7 +48,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "250 IU IM once, in another limb than the Td", "calc": null},
-    "note": "Under 3 tetanus doses ever, or not known; with HIV or very weak immunity, always. 500 IU (the whole vial) when the wound is over 24 hours old or full of dirt. Stocked from the district hospital up.",
+    "note": "Under 3 tetanus doses ever, or not known; with HIV or very immunosuppression, always. 500 IU (the whole vial) when the wound is over 24 hours old or full of dirt. Stocked from the district hospital up.",
     "link": "#/drug/tetanus_ig",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -57,7 +57,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Wash for 15 minutes and send the patient today to where the vaccine is kept.",
   "sources": ["rabies-bt2024", "neml2025"],
-  "short": "Vaccinated before: 2 doses, no RIG",
+  "short": "Rabies exposure, previously vaccinated",
   "weights": {"animal-bite": 0.4},
   "signs": [],
   "look": [

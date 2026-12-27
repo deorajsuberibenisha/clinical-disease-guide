@@ -16,13 +16,18 @@ Every content file is exactly one statement:  OPD_DATA.add("<category>", <strict
  7. index.html (between <!-- OPD start --> and <!-- OPD end -->) and tools/opd-tests.html load exactly
     the content files that exist;
  8. the OPD code makes no network calls (patient data stays on the device);
- 9. the short wording of the screen (docs/opd-tools/gen_brief.py) is there and points at things that exist.
+ 9. the short wording of the screen (docs/opd-tools/gen_brief.py) is there and points at things that exist;
+10. a differential is a diagnosis in medical words: no lay name (heart attack, thrush) and no action (vaccine, refer).
 """
 import json
 import pathlib
 import re
 import sys
 
+# what the name of a differential never says; the common name may follow in brackets, as in "Varicella (chickenpox)"
+LAY = re.compile(r"\b(?:heart attack|flesh-eating|hives|thrush|boils?|womb|belly|tummy|fits?|piles|worms|clots?|slipped (?:disc|hip)|lumps?|waters|torn aorta|blocked|collapsed lung|low sugar|kidney stones?"
+                 r"|chickenpox|shingles|ringworm|lice|dry skin|bad smell|period pain|faint(?:ing)?|food pipe|broken|twisted|water infection|glandular fever|sores?|itch(?:ing)?)\b", re.I)
+ACTION = re.compile(r"\b(?:vaccines?|RIG|today|now|refer(?:ral)?|admit|give|start|stop|treat(?:ment)?|inject(?:ion)?s?|watch|observe|wash|day \d+)\b", re.I)
 CATEGORIES = ["sources", "tests", "exam", "findings", "allergyClasses", "alerts", "medicines", "ddx", "presentations", "childDdx", "childPresentations", "infantDdx", "infantPresentations"]
 # what a child's entry never takes from the adult one: the same lists as in js/opd-core.js (dataFor)
 NOT_FOR_CHILD = ["treatment", "noFirstLineVerdict", "unsuitedVerdict", "weights", "act", "avoid", "avoidOnly", "first", "fromAge", "toAge", "ageUp", "against"]
@@ -198,6 +203,8 @@ def check(root):
             continue
         if not f.get("text") or re.search(r"[,;\n]", f["text"]):
             err(f"{w}: needs a text without comma or semicolon")
+        if f.get("plain") is not None and (not f["plain"] or f["plain"] == f.get("text")):
+            err(f"{w}: plain is the everyday wording of the text, or left out")
         who(w, f)
         phrases = {x.strip().lower() for n in [line.get("normal")] + [(line.get(b) or {}).get("normal") for b in ("child", "infant")] for x in (n or "").split(",")}
         for o in f.get("off") or []:
@@ -218,6 +225,11 @@ def check(root):
             sources(w, d)
             if not d.get("short"):
                 err(f"{w}: no short name")
+            for k in ("name", "short"):
+                said = re.sub(r"\([^)]*\)", "", d.get(k) or "")
+                for what, rx in (("a lay word", LAY), ("an action, not a diagnosis", ACTION)):
+                    if rx.search(said):
+                        err(f"{w}: {k} \"{d[k]}\" has {what}: {rx.search(said)[0]}")
             for x in d.get("finds") or []:
                 if not (isinstance(x, list) and len(x) == 2 and x[0] in data["findings"] and x[1] in (1, 2, 3)):
                     err(f"{w}: finds: {x} is not a known finding with 1, 2 or 3 points")

@@ -6,7 +6,7 @@ OPD_DATA.add("ddx", {
    "Wild mushrooms in the last day or two? Late vomiting (6 hours or more after) means the liver is at risk.",
    "Handled, sprayed or drank a pesticide? Ask kindly, and alone, about self-harm.",
    "Work in mining, smelting or battery recycling, or traditional medicines, with colic, constipation and pallor? Think of lead.",
-   "Wild roots, wild honey or a traditional medicine? A tingling mouth with an irregular pulse suggests aconite (Tshendu); a slow pulse with a low BP, mad honey.",
+   "Wild roots, wild honey or a traditional medicine? A tingling mouth with an irregular pulse suggests aconite (Tshendu); bradycardia with hypotension, mad honey.",
    "Others who ate or worked together also ill?"
   ],
   "exam": ["general", "cns", "heart", "chest", "eyes", "abdomen"],
@@ -33,7 +33,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "Pesticide with a wet chest, small pupils or a slow pulse: 2 to 5 mg IV (4 to 8 ampoules), repeated every 5 minutes, doubling, until the chest is dry",
+     "text": "Pesticide with bronchorrhoea, miosis or bradycardia: 2 to 5 mg IV (4 to 8 ampoules), repeated every 5 minutes, doubling, until the chest is dry",
      "calc": null
     },
     "note": "STG 2024. Judge by the chest, not the pupils. Take off the clothes, wash the skin, wear gloves.",
@@ -48,7 +48,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "Aconite or mad honey with a slow pulse and a low BP: 0.5 mg (about 0.8 mL) IV, repeated up to 2 mg in all",
+     "text": "Aconite or mad honey with bradycardia and hypotension: 0.5 mg (about 0.8 mL) IV, repeated up to 2 mg in all",
      "calc": null
     },
     "note": "With 0.9% saline, on a monitor. Aconite can turn into a fast, irregular rhythm: refer.",
@@ -90,7 +90,7 @@ OPD_DATA.add("ddx", {
    "drank poison"
   ],
   "look": [
-   {"sys": "general", "text": "Sweating, drooling, small pupils (pesticide)"},
+   {"sys": "general", "text": "Sweating, drooling, miosis (pesticide)"},
    {"sys": "cvs", "text": "Slow or irregular pulse (aconite, mad honey)"},
    {"sys": "cns", "text": "Drowsy; wrist drop (lead)"}
   ],

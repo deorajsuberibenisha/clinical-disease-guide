@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "bite-deep": {
-  "name": "Bite into a joint, tendon or bone",
+  "name": "Bite with joint, tendon or bone injury",
   "page": "hand-injuries",
   "ask": [
    "Knuckle cut from a tooth in a fight? Look at it with the fist closed.",
@@ -36,7 +36,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {"text": "2 g (8 vials of 250 mg) IV once daily", "calc": null},
-    "note": "With metronidazole into the vein or by mouth. From a PHC: the first dose, then refer. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
+    "note": "With metronidazole IV or orally. From a PHC: the first dose, then refer. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -48,7 +48,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {"text": "2 g (2 vials of 1 g) IV once daily", "calc": null},
-    "note": "With metronidazole into the vein or by mouth. From a PHC: the first dose, then refer. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
+    "note": "With metronidazole IV or orally. From a PHC: the first dose, then refer. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -88,7 +88,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -111,7 +111,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "250 IU IM once, in another limb than the Td", "calc": null},
-    "note": "Under 3 tetanus doses ever, or not known; with HIV or very weak immunity, always. 500 IU (the whole vial) when the wound is over 24 hours old or full of dirt. Stocked from the district hospital up.",
+    "note": "Under 3 tetanus doses ever, or not known; with HIV or very immunosuppression, always. 500 IU (the whole vial) when the wound is over 24 hours old or full of dirt. Stocked from the district hospital up.",
     "link": "#/drug/tetanus_ig",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -133,9 +133,9 @@ OPD_DATA.add("ddx", {
     "sources": ["neml2025", "guide"]
    }
   ],
-  "noFirstLineVerdict": "Splint the hand, hold it high, nothing by mouth, and send to a surgeon today.",
+  "noFirstLineVerdict": "Splint the hand, hold it high, nil by mouth, and send to a surgeon today.",
   "sources": ["nice-ng184", "guide", "murtagh-ch122", "neml2025"],
-  "short": "Bite into a joint, tendon or bone",
+  "short": "Joint, tendon or bone injury",
   "weights": {"animal-bite": 1.2},
   "signs": [],
   "look": [
@@ -926,7 +926,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "A finger that will not move, a hot joint, or tendon or bone in view: splint it, raise it, nothing by mouth, surgeon today",
+   "text": "A finger that will not move, a hot joint, or tendon or bone in view: splint it, raise it, nil by mouth, surgeon today",
    "words": [
     "cannot bend finger",
     "cannot bend fingers",

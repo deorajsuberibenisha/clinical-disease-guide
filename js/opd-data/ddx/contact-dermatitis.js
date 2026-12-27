@@ -93,7 +93,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "30 mg (one and a half 20 mg tablets) once each morning for 5 to 7 days, then stop", "calc": null},
-    "note": "Only when it is wide, or the face and eyes are swollen. STG 2024 gives the same 30 mg as 10 mg three times a day. Not with an infection, chickenpox, possible TB or psoriasis. Check the sugar.",
+    "note": "Only when it is wide, or the face and eyes are swollen. STG 2024 gives the same 30 mg as 10 mg three times a day. Not with an infection, varicella, possible TB or psoriasis. Check the sugar.",
     "link": "#/drug/prednisolone",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Prednisolone: NEMF pregnancy category C; give the lowest dose that works."},

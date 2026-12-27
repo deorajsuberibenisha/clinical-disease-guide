@@ -5,7 +5,7 @@ OPD_DATA.add("ddx", {
   "ask": [
    "Bloody or loose stools for more than 4 to 6 weeks, with urgency, also at night?",
    "\"Dysentery\" that keeps coming back in spite of treatment?",
-   "Six or more bloody stools a day, with fever or a fast pulse? Admit.",
+   "Six or more bloody stools a day, with fever or tachycardia? Admit.",
    "Joint pains, red eyes, mouth ulcers, sore skin lumps, or sores round the anus?"
   ],
   "exam": ["general", "hydration", "abdomen", "rectal", "eyes", "skin"],
@@ -58,7 +58,7 @@ OPD_DATA.add("ddx", {
   "weights": {"diarrhoea-vomiting": 0.3, "abdominal-pain": 0.8, "fever": 0.3},
   "signs": [],
   "look": [
-   {"sys": "general", "text": "Pallor, fast pulse"},
+   {"sys": "general", "text": "Pallor, tachycardia"},
    {"sys": "abdomen", "text": "Tender or a mass; sores round the anus"},
    {"sys": "eyes", "text": "Red eyes"},
    {"sys": "skin", "text": "Tender red lumps on the shins"}

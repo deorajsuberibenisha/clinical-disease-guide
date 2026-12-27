@@ -5,7 +5,7 @@ OPD_DATA.add("ddx", {
   "ask": [
    "Lives in or visited a dengue area (southern districts, India) in the monsoon?",
    "Pain behind the eyes, severe body and joint aches?",
-   "Rash, or bleeding from gums or nose, or black stools?",
+   "Rash, or bleeding from gums or nose, or melaena?",
    "Warning signs: abdominal pain, repeated vomiting, drowsiness or restlessness, passing less urine?",
    "Which day of illness? The critical phase is around the time the fever settles (about days 3 to 7)."
   ],

@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "no-venom": {
-  "name": "No venom so far",
+  "name": "Dry bite, or no envenomation yet",
   "page": "snakebite-adult",
   "ask": [
    "When was the bite, and how do you feel now?",
    "Where was it, and doing what? Asleep on the floor, in the south: krait.",
    "Was the snake seen, or is there a photo? A name does not clear them.",
    "Tight band, cuts or paste on it?",
-   "Warfarin or another blood thinner?",
+   "Warfarin or another anticoagulant?",
    "Pregnant?"
   ],
   "exam": ["general", "bite-limb", "bleeding-points", "cns", "chest", "heart"],
@@ -76,7 +76,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Nothing to give: watch for 24 hours. At a PHC, move early to a hospital with antivenom, while still well.",
   "sources": ["snakebite-bt2024", "who-snake2016", "stg2024", "koirala2018"],
-  "short": "No venom so far: watch 24 hours",
+  "short": "Dry bite, or no envenomation yet",
   "weights": {"snake-bite": 3.0},
   "signs": [],
   "look": [

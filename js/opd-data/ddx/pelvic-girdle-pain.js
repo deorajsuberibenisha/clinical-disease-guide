@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "pelvic-girdle-pain": {
-  "name": "Back or pelvic joint pain of pregnancy",
+  "name": "Low back or pelvic girdle pain of pregnancy",
   "page": "pelvic-girdle-pain-pregnancy",
   "ask": [
    "Pain low at the back or at the front of the pelvis, worse on walking, on stairs or turning in bed?",
-   "Pain that comes and goes in waves, a tight belly, bleeding or leaking? Labour or abruption first.",
-   "Fever, loin pain or burning urine? Kidney infection.",
+   "Pain that comes and goes in waves, a tight abdomen, bleeding or leaking? Labour or abruption first.",
+   "Fever, loin pain or burning urine? Pyelonephritis.",
    "Steep paths, loads or a long day standing?"
   ],
   "exam": ["general", "abdomen", "back", "leg-nerves", "loin"],
@@ -49,7 +49,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -62,12 +62,12 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "A pelvic belt or a firm cloth binder, the knees together when turning in bed, no heavy loads, physiotherapy.",
   "sources": ["guide", "murtagh-ch27"],
-  "short": "Pelvic joint pain of pregnancy",
+  "short": "Pelvic girdle pain of pregnancy",
   "weights": {"back-pain": 0.9, "fever": -2, "joint-pain": 0.4},
   "signs": [],
   "look": [
    {"sys": "msk", "text": "Sacroiliac joints and pubis sore; lifting one straight leg hurts"},
-   {"sys": "abdomen", "text": "Womb soft, not tight or tender"}
+   {"sys": "abdomen", "text": "Uterus soft, not tight or tender"}
   ],
   "first": [],
   "avoid": null,

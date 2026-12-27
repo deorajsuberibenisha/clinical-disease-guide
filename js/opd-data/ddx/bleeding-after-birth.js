@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "bleeding-after-birth": {
-  "name": "Heavy bleeding after a birth",
+  "name": "Postpartum haemorrhage (PPH)",
   "page": "pph-preg",
   "ask": [
    "When was the birth, and where? Placenta complete?",
    "Pads an hour? Clots? Faint?",
    "Fever or foul discharge? Then infection as well.",
-   "Is the womb soft? Is the bladder full?",
+   "Is the uterus soft? Is the bladder full?",
    "Normal lochia: red for 4 days, then brown, then pale, less each day, up to 6 weeks."
   ],
   "exam": ["general", "abdomen", "vulva", "speculum"],
@@ -14,7 +14,7 @@ OPD_DATA.add("ddx", {
    {"test": "hb", "supports": "Everyone", "against": "Normal at first even after a big bleed"},
    {"test": "blood-group", "supports": "Everyone", "against": ""},
    {"test": "cross-match", "supports": "Everyone who bleeds hard", "against": ""},
-   {"test": "ultrasound-abdomen", "supports": "Tissue left in the womb", "against": "Do not wait for it"},
+   {"test": "ultrasound-abdomen", "supports": "Tissue left in the uterus", "against": "Do not wait for it"},
    {"test": "inr", "supports": "Blood that does not clot", "against": ""},
    {"test": "blood-culture", "supports": "Fever", "against": ""},
    {"test": "pregnancy-test", "supports": "Still bleeding after 6 weeks", "against": ""}
@@ -26,7 +26,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "20 IU (4 ampoules) in 500 mL normal saline IV, at 60 drops a minute", "calc": null},
-    "note": "10 IU IM at once if there is no line yet. Rub up the womb, empty the bladder.",
+    "note": "10 IU IM at once if there is no line yet. Rub up the uterus, empty the bladder.",
     "link": "#/drug/oxytocin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -49,7 +49,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["stg2024", "guide", "neml2025"]
@@ -60,7 +60,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "0.2 mg (1 ampoule) IM once", "calc": null},
-    "note": "Never with a high BP, heart disease or sepsis: take the BP first.",
+    "note": "Never with hypertension, heart disease or sepsis: take the BP first.",
     "link": "#/drug/methylergometrine",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -87,7 +87,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
     "classes": [],
     "role": "first-line",
-    "dose": {"text": "Two lines, 1 L fast; low BP: 20 mL/kg, and again until the BP comes up", "calc": null},
+    "dose": {"text": "Two lines, 1 L fast; hypotension: 20 mL/kg, and again until the BP comes up", "calc": null},
     "note": "Then blood. Refer with two donors.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -97,7 +97,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide"],
-  "short": "Heavy bleeding after a birth",
+  "short": "Postpartum haemorrhage (PPH)",
   "weights": {"heavy-irregular-periods": 0.2},
   "signs": [
    "postpartum haemorrhage",
@@ -118,7 +118,7 @@ OPD_DATA.add("ddx", {
    "lochia still coming"
   ],
   "look": [
-   {"sys": "abdomen", "text": "Womb soft and large? Bladder full? Tears"},
+   {"sys": "abdomen", "text": "Uterus soft and large? Bladder full? Tears"},
    {"sys": "general", "text": "Pulse, BP, temperature"}
   ],
   "first": [
@@ -128,7 +128,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Heavy bleeding after a birth: rub up the womb, empty the bladder, two IV lines, blood group, refer now with two donors",
+   "text": "Heavy bleeding after a birth: rub up the uterus, empty the bladder, two IV lines, blood group, refer now with two donors",
    "words": [
     "postpartum haemorrhage",
     "postpartum hemorrhage",

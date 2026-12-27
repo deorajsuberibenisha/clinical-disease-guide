@@ -1,25 +1,25 @@
 OPD_DATA.add("ddx", {
  "later-pregnancy-bleeding": {
-  "name": "Bleeding in later pregnancy (from 20 weeks)",
+  "name": "Antepartum haemorrhage (placenta praevia, abruption)",
   "page": "aph-preg",
   "ask": [
    "How many weeks? How much blood?",
-   "Painless, or with a hard, painful womb?",
+   "Painless, or with a hard, painful uterus?",
    "Is the baby moving?",
    "A caesarean before? A low placenta on the scan?",
-   "A fall or a blow, high BP, waters gone?"
+   "A fall or a blow, hypertension, ruptured membranes?"
   ],
   "exam": ["general", "abdomen"],
   "tests": [
    {
     "test": "ultrasound-abdomen",
     "supports": "Where the placenta lies, and the baby",
-    "against": "A normal scan does not rule out a torn placenta"
+    "against": "A normal scan does not rule out placental abruption"
    },
    {"test": "hb", "supports": "Everyone", "against": ""},
    {"test": "blood-group", "supports": "Everyone", "against": ""},
    {"test": "cross-match", "supports": "Everyone who bleeds more than spots", "against": ""},
-   {"test": "urine-re", "supports": "High BP: protein", "against": ""}
+   {"test": "urine-re", "supports": "Hypertension: protein", "against": ""}
   ],
   "treatment": [
    {
@@ -27,7 +27,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
     "classes": [],
     "role": "first-line",
-    "dose": {"text": "Two lines, 1 L; low BP: 20 mL/kg fast", "calc": null},
+    "dose": {"text": "Two lines, 1 L; hypotension: 20 mL/kg fast", "calc": null},
     "note": "Left side down, oxygen, urine catheter, two donors and an escort. Nothing inside the vagina.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -40,7 +40,7 @@ OPD_DATA.add("ddx", {
     "classes": ["penicillin"],
     "role": "severe",
     "dose": {"text": "1 g (2 vials of 500 mg) IV once, before the journey", "calc": null},
-    "note": "Only when the placenta or the womb may have torn (Midwifery Standards): first dose before the journey.",
+    "note": "Only when the placenta or the uterus may have torn (Midwifery Standards): first dose before the journey.",
     "link": "#/drug/ampicillin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -67,7 +67,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "stg2024"],
-  "short": "Low or torn placenta",
+  "short": "Antepartum haemorrhage (APH)",
   "weights": {"heavy-irregular-periods": 0.2},
   "signs": [
    "antepartum haemorrhage",
@@ -85,7 +85,7 @@ OPD_DATA.add("ddx", {
    "laterpregnancy"
   ],
   "look": [
-   {"sys": "abdomen", "text": "Womb hard or soft; the baby's heartbeat"},
+   {"sys": "abdomen", "text": "Uterus hard or soft; fetal heart"},
    {"sys": "general", "text": "BP, pulse"}
   ],
   "first": [

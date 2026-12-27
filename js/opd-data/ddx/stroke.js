@@ -4,14 +4,14 @@ OPD_DATA.add("ddx", {
   "page": "stroke-adult",
   "ask": [
    "Sudden? When were they last seen well? Write the time.",
-   "Face, arm, leg or speech? Double vision, one-sided numbness, trouble swallowing?",
+   "Face, arm, leg or speech? Diplopia, one-sided numbness, dysphagia?",
    "Cannot stand or sit up without help, with or without spinning?",
    "All gone within minutes or hours: a TIA, the warning before a stroke.",
-   "High BP, diabetes, smoking, an uneven pulse, a stroke before?"
+   "Hypertension, diabetes, smoking, irregular pulse, a stroke before?"
   ],
   "exam": ["general", "cns", "balance", "heart", "standing-bp", "fundi"],
   "tests": [
-   {"test": "rbs", "supports": "", "against": "Low sugar looks the same: treat it first"},
+   {"test": "rbs", "supports": "", "against": "Hypoglycaemia looks the same: treat it first"},
    {
     "test": "ct-head",
     "supports": "Now: bleeding or not",
@@ -29,7 +29,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "500 mL IV slowly, while nil by mouth", "calc": null},
-    "note": "Nothing by mouth, tablets included, until they swallow water safely.",
+    "note": "Nil by mouth, tablets included, until they swallow water safely.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -68,7 +68,7 @@ OPD_DATA.add("ddx", {
      "text": "Only if the BP is over 220/110: 10 to 20 mg (2 to 4 mL) IV over 2 minutes, once more after 10 minutes",
      "calc": null
     },
-    "note": "A lower BP starves the brain. Not with asthma, a slow pulse, heart block or heart failure (NEMF).",
+    "note": "A lower BP starves the brain. Not with asthma, bradycardia, heart block or heart failure (NEMF).",
     "link": "#/drug/labetalol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -83,7 +83,7 @@ OPD_DATA.add("ddx", {
      "text": "Only after a CT shows no bleeding: 300 mg once, when they swallow safely; then 75 mg once a day",
      "calc": null
     },
-    "note": "Before the CT it can kill: a bleed looks the same. Not within 24 hours of a clot-buster.",
+    "note": "Before the CT it can kill: a bleed looks the same. Not within 24 hours of a thrombolytic.",
     "link": "#/drug/aspirin",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Aspirin: the NEMF lists pregnancy as a caution; ask the specialist."},
@@ -110,7 +110,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: use clopidogrel with caution in kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: use clopidogrel with caution in renal impairment."}
     ],
     "sources": ["guide", "neml2025"]
    },
@@ -123,7 +123,7 @@ OPD_DATA.add("ddx", {
      "text": "At a stroke centre, within 4.5 hours and after a CT without bleeding: 0.25 mg/kg in one IV push, 25 mg at most",
      "calc": {"mgPerKg": 0.25, "maxMg": 25, "per": "dose", "roundTo": 1}
     },
-    "note": "Never the heart attack dose: it is twice as much. BP under 185/110 first. Not with a past brain bleed, bleeding, a stroke in 3 months, or a head injury or major surgery in 3 weeks (NEMF).",
+    "note": "Never the MI dose: it is twice as much. BP under 185/110 first. Not with a past intracranial haemorrhage, bleeding, a stroke in 3 months, or a head injury or major surgery in 3 weeks (NEMF).",
     "link": "#/drug/tenecteplase",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Tenecteplase in pregnancy: only with the stroke team and the obstetrician."},
@@ -234,15 +234,15 @@ OPD_DATA.add("ddx", {
   ],
   "look": [
    {"sys": "cns", "text": "Face, arms, speech, finger to nose; stands without help?"},
-   {"sys": "cvs", "text": "Uneven pulse; BP"},
-   {"sys": "eyes", "text": "Eyes that jerk both ways or up; double vision"}
+   {"sys": "cvs", "text": "Irregular pulse; BP"},
+   {"sys": "eyes", "text": "Eyes that jerk both ways or up; diplopia"}
   ],
   "first": [
    {"test": "ct-head", "when": null}
   ],
   "avoid": "In a possible stroke: aspirin before a CT shows no bleeding",
   "act": {
-   "text": "Possible stroke: write the time they were last well, RBS now, head up, nothing by mouth, ring the nearest CT and refer now",
+   "text": "Possible stroke: write the time they were last well, RBS now, head up, nil by mouth, ring the nearest CT and refer now",
    "words": [
     "weakness of one side",
     "weakness on one side",

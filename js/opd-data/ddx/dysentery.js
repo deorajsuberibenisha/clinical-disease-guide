@@ -26,7 +26,7 @@ OPD_DATA.add("ddx", {
     "supports": "High WBC. Falling Hb and platelets days later: haemolytic uraemic syndrome",
     "against": ""
    },
-   {"test": "rft", "supports": "If very dry, or passing little urine", "against": ""}
+   {"test": "rft", "supports": "If very dry, or oliguric", "against": ""}
   ],
   "treatment": [
    {
@@ -35,7 +35,7 @@ OPD_DATA.add("ddx", {
     "classes": ["fluoroquinolone"],
     "role": "first-line",
     "dose": {"text": "500 mg twice daily for 3 days", "calc": null},
-    "note": "STG 2024 gives 7 days; MSF and this guide's chapter give 3. See them again after 2 days: no better means a resistant germ or amoebae. Not while TB is possible.",
+    "note": "STG 2024 gives 7 days; MSF and this guide's chapter give 3. See them again after 2 days: no better means a resistant organism or amoebae. Not while TB is possible.",
     "link": "#/drug/ciprofloxacin",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Ciprofloxacin: fluoroquinolones are avoided in pregnancy (NEMF category C)."},

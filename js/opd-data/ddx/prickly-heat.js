@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "prickly-heat": {
-  "name": "Prickly heat",
+  "name": "Miliaria (prickly heat)",
   "page": "miliaria",
   "ask": [
    "Tiny prickling bumps in the folds, on the back or under tight clothes?",
@@ -71,7 +71,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Cool and dry: fan, shade, cool baths, loose cotton, change wet clothes. It goes within days once the sweating stops.",
   "sources": ["guide", "murtagh-ch112"],
-  "short": "Prickly heat",
+  "short": "Miliaria",
   "weights": {"rash-itch": 1.1},
   "signs": ["prickly heat", "miliaria", "heat rash", "sweat rash"],
   "look": [

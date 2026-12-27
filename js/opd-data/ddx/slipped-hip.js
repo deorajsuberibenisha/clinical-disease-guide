@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "slipped-hip": {
-  "name": "Slipped hip in a teenager (SCFE)",
+  "name": "Slipped capital femoral epiphysis (SCFE)",
   "page": "hip-child",
   "ask": [
    "10 to 16 years with a limp, and pain in the hip, thigh or only the knee?",
@@ -36,7 +36,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "No more steps: a wheelchair or stretcher. X-ray both hips and refer to the orthopaedic surgeon the same day.",
   "sources": ["guide", "murtagh-ch53"],
-  "short": "Slipped hip (teenager)",
+  "short": "Slipped femoral epiphysis (SCFE)",
   "weights": {"joint-pain": 0.3, "fever": -1},
   "signs": ["scfe", "sufe", "slipped epiphysis"],
   "look": [

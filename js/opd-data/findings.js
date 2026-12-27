@@ -31,18 +31,21 @@ OPD_DATA.add("findings", {
  },
  "leans-forward": {
   "line": "general",
-  "text": "sits leaning forward for relief",
+  "text": "leans forward for relief",
+  "plain": "sits leaning forward for relief",
   "off": ["comfortable at rest", "plays or is easily consoled"],
   "fromM": 12
  },
  "clammy": {
   "line": "general",
-  "text": "cold and sweating",
-  "off": ["comfortable at rest", "not sweating", "plays or is easily consoled"]
+  "text": "cold and diaphoretic",
+  "plain": "cold and sweating",
+  "off": ["comfortable at rest", "no diaphoresis", "plays or is easily consoled"]
  },
  "wasted": {
   "line": "general",
-  "text": "wasted",
+  "text": "cachectic",
+  "plain": "wasted",
   "off": ["well nourished"]
  },
  "overweight": {
@@ -64,7 +67,7 @@ OPD_DATA.add("findings", {
  "sweat-drool": {
   "line": "general",
   "text": "sweating and drooling",
-  "off": ["comfortable at rest", "not sweating", "plays or is easily consoled"]
+  "off": ["comfortable at rest", "no diaphoresis", "plays or is easily consoled"]
  },
  "no-sentences": {
   "line": "general",
@@ -73,12 +76,14 @@ OPD_DATA.add("findings", {
  },
  "washerwoman": {
   "line": "general",
-  "text": "wrinkled fingers and cramps",
+  "text": "washerwoman fingers and muscle cramps",
+  "plain": "wrinkled fingers and cramps",
   "off": ["comfortable at rest", "plays or is easily consoled"]
  },
  "odd": {
   "line": "general",
-  "text": "odd behaviour or slurred speech",
+  "text": "altered behaviour or dysarthria",
+  "plain": "odd behaviour or slurred speech",
   "off": ["alert", "alert and active"]
  },
  "clear-between": {
@@ -105,8 +110,9 @@ OPD_DATA.add("findings", {
  },
  "ill-no-drink": {
   "line": "general",
-  "text": "refuses to drink",
-  "off": ["comfortable at rest", "not sweating", "plays or is easily consoled", "drinks well"]
+  "text": "refuses oral fluids",
+  "plain": "refuses to drink",
+  "off": ["comfortable at rest", "no diaphoresis", "plays or is easily consoled", "drinks well"]
  },
  "draws-knees": {
   "line": "general",
@@ -126,7 +132,7 @@ OPD_DATA.add("findings", {
  "sucks-badly": {
   "line": "general",
   "text": "sucks poorly or stops sucking",
-  "off": ["well nourished", "not sweating", "sucks well"]
+  "off": ["well nourished", "no diaphoresis", "sucks well"]
  },
  "low-temp": {"line": "general", "text": "cold to touch"},
  "well-between": {"line": "general", "text": "well and smiling between the bouts"},
@@ -143,20 +149,22 @@ OPD_DATA.add("findings", {
  },
  "blue-nails": {
   "line": "hands",
-  "text": "blue nails",
+  "text": "peripheral cyanosis",
+  "plain": "blue nails",
   "off": ["no cyanosis"]
  },
  "flap": {
   "line": "hands",
-  "text": "flapping tremor",
-  "off": ["no flapping tremor"]
+  "text": "asterixis (flapping tremor)",
+  "plain": "flapping tremor",
+  "off": ["no asterixis"]
  },
  "fine-tremor": {"line": "hands", "text": "fine tremor"},
  "warm-sweaty": {"line": "hands", "text": "warm and sweaty"},
- "pale-palms": {"line": "hands", "text": "pale palms"},
- "spoon-nails": {"line": "hands", "text": "spoon-shaped nails"},
- "palmar-red": {"line": "hands", "text": "red palms"},
- "tar": {"line": "hands", "text": "nicotine stains"},
+ "pale-palms": {"line": "hands", "text": "palmar pallor", "plain": "pale palms"},
+ "spoon-nails": {"line": "hands", "text": "koilonychia", "plain": "spoon-shaped nails"},
+ "palmar-red": {"line": "hands", "text": "palmar erythema", "plain": "red palms"},
+ "tar": {"line": "hands", "text": "nicotine staining", "plain": "nicotine stains"},
  "splinters": {"line": "hands", "text": "splinter haemorrhages"},
  "crt-slow": {
   "line": "hands",
@@ -165,17 +173,19 @@ OPD_DATA.add("findings", {
  },
  "pallor": {
   "line": "face",
-  "text": "pale conjunctivae",
-  "off": ["not pale"]
+  "text": "conjunctival pallor",
+  "plain": "pale conjunctivae",
+  "off": ["no pallor"]
  },
  "jaundice": {
   "line": "face",
   "text": "jaundiced",
-  "off": ["not jaundiced"]
+  "off": ["no icterus"]
  },
  "blue-lips": {
   "line": "face",
-  "text": "blue lips and tongue",
+  "text": "central cyanosis",
+  "plain": "blue lips and tongue",
   "off": ["no central cyanosis"]
  },
  "dry-tongue": {
@@ -185,27 +195,31 @@ OPD_DATA.add("findings", {
  },
  "puffy": {
   "line": "face",
-  "text": "puffy face",
-  "off": ["no swelling of the face"]
+  "text": "facial puffiness",
+  "plain": "puffy face",
+  "off": ["no facial oedema"]
  },
  "swollen-lips": {
   "line": "face",
-  "text": "swollen face or lips",
-  "off": ["no swelling of the face"]
+  "text": "angioedema of the face or lips",
+  "plain": "swollen face or lips",
+  "off": ["no facial oedema"]
  },
- "plethora": {"line": "face", "text": "dark red face"},
- "smooth-tongue": {"line": "face", "text": "sore smooth tongue"},
- "fruity": {"line": "face", "text": "fruity smell on the breath"},
+ "plethora": {"line": "face", "text": "plethoric face", "plain": "dark red face"},
+ "smooth-tongue": {"line": "face", "text": "glossitis", "plain": "sore smooth tongue"},
+ "fruity": {"line": "face", "text": "ketotic breath", "plain": "fruity smell on the breath"},
  "alcohol-breath": {"line": "face", "text": "smell of alcohol"},
  "garlic": {"line": "face", "text": "smell of pesticide or garlic"},
  "moon": {
   "line": "face",
-  "text": "round face with wasting of the limbs",
-  "off": ["no swelling of the face"]
+  "text": "Cushingoid face with limb wasting",
+  "plain": "round face with wasting of the limbs",
+  "off": ["no facial oedema"]
  },
  "strawberry": {
   "line": "face",
-  "text": "red cracked lips and strawberry tongue",
+  "text": "fissured red lips and strawberry tongue",
+  "plain": "red cracked lips and strawberry tongue",
   "off": ["tongue moist"]
  },
  "sunken": {
@@ -221,24 +235,26 @@ OPD_DATA.add("findings", {
  "pinch-slow": {
   "line": "hydration",
   "text": "skin pinch goes back slowly",
-  "off": ["skin pinch goes back at once"]
+  "off": ["skin turgor normal"]
  },
  "pinch-very-slow": {
   "line": "hydration",
   "text": "skin pinch takes over 2 seconds",
-  "off": ["skin pinch goes back at once"]
+  "off": ["skin turgor normal"]
  },
  "little-urine": {
   "line": "hydration",
-  "text": "little urine",
-  "off": ["passing urine normally"]
+  "text": "oliguria",
+  "plain": "little urine",
+  "off": ["urine output normal"]
  },
  "no-tears": {"line": "hydration", "text": "no tears on crying"},
  "thirsty": {"line": "hydration", "text": "drinks eagerly"},
  "falling": {
   "line": "growth",
-  "text": "weight falling across the lines",
-  "off": ["weight and height on their usual lines", "gaining weight as expected"]
+  "text": "weight crossing centiles downward",
+  "plain": "weight falling across the lines",
+  "off": ["weight and height on their centiles", "gaining weight as expected"]
  },
  "wasting": {
   "line": "growth",
@@ -247,33 +263,38 @@ OPD_DATA.add("findings", {
  },
  "both-feet": {
   "line": "growth",
-  "text": "swelling of both feet",
-  "off": ["no swelling of both feet"]
+  "text": "bilateral pedal oedema",
+  "plain": "swelling of both feet",
+  "off": ["no bilateral pedal oedema"]
  },
  "short": {
   "line": "growth",
-  "text": "short for the age",
-  "off": ["weight and height on their usual lines"]
+  "text": "stunted",
+  "plain": "short for the age",
+  "off": ["weight and height on their centiles"]
  },
  "gaining": {"line": "growth", "text": "gaining weight well"},
  "no-gain": {
   "line": "growth",
   "text": "not gaining weight",
-  "off": ["weight and height on their usual lines", "gaining weight as expected", "birth weight regained by two weeks"]
+  "off": ["weight and height on their centiles", "gaining weight as expected", "birth weight regained by two weeks"]
  },
  "fast": {
   "line": "pulse",
-  "text": "fast",
+  "text": "tachycardia",
+  "plain": "fast",
   "off": ["normal rate and volume", "normal rate for the age", "normal volume"]
  },
  "weak-fast": {
   "line": "pulse",
-  "text": "weak and fast",
+  "text": "rapid and thready",
+  "plain": "weak and fast",
   "off": ["normal rate and volume", "normal rate for the age", "normal volume"]
  },
  "slow": {
   "line": "pulse",
-  "text": "slow",
+  "text": "bradycardia",
+  "plain": "slow",
   "off": ["normal rate and volume", "normal rate for the age", "normal volume"]
  },
  "very-slow": {
@@ -293,7 +314,8 @@ OPD_DATA.add("findings", {
  },
  "slow-for-fever": {
   "line": "pulse",
-  "text": "slow for the height of the fever",
+  "text": "relative bradycardia",
+  "plain": "slow for the height of the fever",
   "off": ["normal rate and volume", "normal rate for the age", "normal volume"]
  },
  "slow-rising": {
@@ -308,12 +330,14 @@ OPD_DATA.add("findings", {
  },
  "rf-delay": {
   "line": "pulse",
-  "text": "femoral pulse late or weak",
+  "text": "radio-femoral delay",
+  "plain": "femoral pulse late or weak",
   "off": ["no radio-femoral delay"]
  },
  "paradox": {
   "line": "pulse",
-  "text": "weaker on breathing in",
+  "text": "pulsus paradoxus",
+  "plain": "weaker on breathing in",
   "off": ["normal rate and volume", "normal rate for the age", "normal volume"]
  },
  "arm-diff": {
@@ -328,14 +352,20 @@ OPD_DATA.add("findings", {
  },
  "bp-drop": {
   "line": "standing-bp",
-  "text": "BP falls by 20/10 or more on standing",
-  "off": ["no fall of 20/10 or more on standing"]
+  "text": "postural drop of 20/10 or more",
+  "plain": "BP falls by 20/10 or more on standing",
+  "off": ["no postural drop"]
  },
- "pulse-jump": {"line": "standing-bp", "text": "pulse rises by 30 or more on standing"},
+ "pulse-jump": {
+  "line": "standing-bp",
+  "text": "postural tachycardia of 30 or more",
+  "plain": "pulse rises by 30 or more on standing"
+ },
  "dizzy-stand": {
   "line": "standing-bp",
-  "text": "dizzy on standing",
-  "off": ["not dizzy on standing"]
+  "text": "postural dizziness",
+  "plain": "dizzy on standing",
+  "off": ["no postural dizziness"]
  },
  "raised": {
   "line": "jvp",
@@ -344,22 +374,26 @@ OPD_DATA.add("findings", {
  },
  "kussmaul": {
   "line": "jvp",
-  "text": "rises on breathing in",
+  "text": "Kussmaul sign positive",
+  "plain": "rises on breathing in",
   "off": ["not raised"]
  },
  "cannon": {
   "line": "jvp",
-  "text": "large irregular waves",
+  "text": "cannon waves",
+  "plain": "large irregular waves",
   "off": ["not raised"]
  },
  "flat": {
   "line": "jvp",
-  "text": "flat neck veins",
+  "text": "neck veins flat",
+  "plain": "flat neck veins",
   "off": ["not raised"]
  },
  "chest-scar": {
   "line": "cvs-look",
-  "text": "midline chest scar",
+  "text": "median sternotomy scar",
+  "plain": "midline chest scar",
   "off": ["no scars"]
  },
  "pulsation": {
@@ -369,7 +403,8 @@ OPD_DATA.add("findings", {
  },
  "apex-out": {
   "line": "cvs-feel",
-  "text": "apex beat displaced outward",
+  "text": "apex beat displaced laterally",
+  "plain": "apex beat displaced outward",
   "off": ["apex beat in the 5th left space", "apex beat in the normal place for the age", "apex beat on the left"]
  },
  "apex-heave": {
@@ -379,7 +414,8 @@ OPD_DATA.add("findings", {
  },
  "rv-heave": {
   "line": "cvs-feel",
-  "text": "heave at the left sternal edge",
+  "text": "left parasternal heave",
+  "plain": "heave at the left sternal edge",
   "off": ["no heave"]
  },
  "thrill": {
@@ -389,22 +425,26 @@ OPD_DATA.add("findings", {
  },
  "s3": {
   "line": "heart",
-  "text": "third heart sound",
+  "text": "third heart sound (S3)",
+  "plain": "third heart sound",
   "off": ["no added sounds"]
  },
  "loud-p2": {
   "line": "heart",
-  "text": "loud second sound in the pulmonary area",
+  "text": "loud P2",
+  "plain": "loud second sound in the pulmonary area",
   "off": ["S1 and S2 normal"]
  },
  "muffled": {
   "line": "heart",
-  "text": "quiet heart sounds",
+  "text": "muffled heart sounds",
+  "plain": "quiet heart sounds",
   "off": ["S1 and S2 normal"]
  },
  "murmur-as": {
   "line": "heart",
-  "text": "ejection systolic murmur that goes to the neck",
+  "text": "ejection systolic murmur radiating to the neck",
+  "plain": "ejection systolic murmur that goes to the neck",
   "off": ["no murmur"]
  },
  "murmur-mr": {
@@ -434,7 +474,8 @@ OPD_DATA.add("findings", {
  },
  "rub": {
   "line": "heart",
-  "text": "rub on sitting forward",
+  "text": "pericardial rub",
+  "plain": "rub on sitting forward",
   "off": ["no rub"]
  },
  "gallop": {
@@ -444,48 +485,56 @@ OPD_DATA.add("findings", {
  },
  "oedema": {
   "line": "jvp-legs",
-  "text": "pitting oedema of both legs",
-  "off": ["no ankle or sacral oedema", "no oedema of the legs"]
+  "text": "bilateral pitting pedal oedema",
+  "plain": "pitting oedema of both legs",
+  "off": ["no ankle or sacral oedema", "no pedal oedema"]
  },
  "one-calf": {
   "line": "jvp-legs",
-  "text": "one calf swollen and tender",
+  "text": "unilateral calf swelling and tenderness",
+  "plain": "one calf swollen and tender",
   "off": ["calves soft and not tender"]
  },
  "no-foot-pulses": {
   "line": "jvp-legs",
-  "text": "foot pulses not felt",
-  "off": ["foot pulses felt"]
+  "text": "pedal pulses absent",
+  "plain": "foot pulses not felt",
+  "off": ["pedal pulses felt"]
  },
  "weak-femorals": {
   "line": "jvp-legs",
   "text": "femoral pulses weak or unequal",
-  "off": ["foot pulses felt", "femoral pulses felt and equal"]
+  "off": ["pedal pulses felt", "femoral pulses felt and equal"]
  },
  "cold-leg": {
   "line": "jvp-legs",
-  "text": "cold pale leg",
-  "off": ["foot pulses felt"]
+  "text": "cold pale leg (ischaemia)",
+  "plain": "cold pale leg",
+  "off": ["pedal pulses felt"]
  },
  "varicose": {"line": "jvp-legs", "text": "varicose veins"},
  "fast-breathing": {
   "line": "resp-look",
-  "text": "fast breathing",
+  "text": "tachypnoea",
+  "plain": "fast breathing",
   "off": ["breathing quiet and easy"]
  },
  "deep-breathing": {
   "line": "resp-look",
-  "text": "deep sighing breathing",
+  "text": "Kussmaul breathing",
+  "plain": "deep sighing breathing",
   "off": ["breathing quiet and easy"]
  },
  "rest-breathless": {
   "line": "resp-look",
-  "text": "breathless at rest",
+  "text": "dyspnoea at rest",
+  "plain": "breathless at rest",
   "off": ["breathing quiet and easy"]
  },
  "neck-muscles": {
   "line": "resp-look",
-  "text": "using the neck muscles",
+  "text": "accessory muscle use",
+  "plain": "using the neck muscles",
   "off": ["breathing quiet and easy"]
  },
  "indrawing": {
@@ -525,44 +574,52 @@ OPD_DATA.add("findings", {
  },
  "one-side-less": {
   "line": "resp-look",
-  "text": "one side moves less",
+  "text": "reduced chest movement on one side",
+  "plain": "one side moves less",
   "off": ["both sides move equally"]
  },
  "flail": {
   "line": "resp-look",
-  "text": "a segment moves inward on breathing in",
+  "text": "flail segment",
+  "plain": "a segment moves inward on breathing in",
   "off": ["both sides move equally"]
  },
  "chest-hole": {"line": "resp-look", "text": "open wound of the chest wall"},
  "pain-breath": {
   "line": "resp-look",
-  "text": "pain stops a deep breath",
+  "text": "inspiration limited by pain",
+  "plain": "pain stops a deep breath",
   "off": ["breathing quiet and easy"]
  },
  "whoop": {
   "line": "resp-look",
-  "text": "bouts of coughing that end in a whoop or vomiting",
+  "text": "paroxysmal cough with whoop or vomiting",
+  "plain": "bouts of coughing that end in a whoop or vomiting",
   "off": ["breathing quiet and easy"]
  },
  "sighs": {"line": "resp-look", "text": "sighs often but breathes easily when distracted"},
  "pursed": {
   "line": "resp-look",
-  "text": "breathes out through pursed lips",
+  "text": "pursed-lip breathing",
+  "plain": "breathes out through pursed lips",
   "off": ["breathing quiet and easy"]
  },
  "trachea-away": {
   "line": "resp-feel",
-  "text": "trachea pushed to the other side",
+  "text": "trachea deviated to the opposite side",
+  "plain": "trachea pushed to the other side",
   "off": ["trachea central"]
  },
  "trachea-to": {
   "line": "resp-feel",
-  "text": "trachea pulled to the affected side",
+  "text": "trachea deviated to the affected side",
+  "plain": "trachea pulled to the affected side",
   "off": ["trachea central"]
  },
  "exp-less": {
   "line": "resp-feel",
-  "text": "expansion less on one side",
+  "text": "expansion reduced on one side",
+  "plain": "expansion less on one side",
   "off": ["expansion equal"]
  },
  "stony": {
@@ -572,7 +629,8 @@ OPD_DATA.add("findings", {
  },
  "dull": {
   "line": "resp-tap",
-  "text": "dull over one area",
+  "text": "focal dullness",
+  "plain": "dull over one area",
   "off": ["resonant on both sides"]
  },
  "dull-right": {
@@ -582,27 +640,32 @@ OPD_DATA.add("findings", {
  },
  "hyper": {
   "line": "resp-tap",
-  "text": "drum-like on one side",
+  "text": "hyperresonant on one side",
+  "plain": "drum-like on one side",
   "off": ["resonant on both sides"]
  },
  "hyper-both": {
   "line": "resp-tap",
-  "text": "drum-like on both sides",
+  "text": "hyperresonant on both sides",
+  "plain": "drum-like on both sides",
   "off": ["resonant on both sides"]
  },
  "crackles-one": {
   "line": "chest",
-  "text": "crackles over one area",
+  "text": "focal crackles",
+  "plain": "crackles over one area",
   "off": ["no crackles"]
  },
  "crackles-bases": {
   "line": "chest",
-  "text": "fine crackles at both bases",
+  "text": "fine bibasal crackles",
+  "plain": "fine crackles at both bases",
   "off": ["no crackles"]
  },
  "crackles-late": {
   "line": "chest",
-  "text": "fine late crackles at both bases that do not clear on coughing",
+  "text": "fine late inspiratory bibasal crackles",
+  "plain": "fine late crackles at both bases that do not clear on coughing",
   "off": ["no crackles"]
  },
  "crackles-coarse": {
@@ -612,7 +675,8 @@ OPD_DATA.add("findings", {
  },
  "crackles-upper": {
   "line": "chest",
-  "text": "crackles at the top of one lung",
+  "text": "apical crackles",
+  "plain": "crackles at the top of one lung",
   "off": ["no crackles"]
  },
  "bronchial": {
@@ -622,17 +686,20 @@ OPD_DATA.add("findings", {
  },
  "wheeze": {
   "line": "chest",
-  "text": "wheeze on both sides",
+  "text": "bilateral wheeze",
+  "plain": "wheeze on both sides",
   "off": ["no wheeze"]
  },
  "wheeze-one": {
   "line": "chest",
-  "text": "wheeze on one side only",
+  "text": "unilateral wheeze",
+  "plain": "wheeze on one side only",
   "off": ["no wheeze"]
  },
  "quiet-chest": {
   "line": "chest",
-  "text": "very quiet chest",
+  "text": "silent chest",
+  "plain": "very quiet chest",
   "off": ["breath sounds vesicular and equal", "air entry equal on both sides"]
  },
  "less-one": {
@@ -642,7 +709,8 @@ OPD_DATA.add("findings", {
  },
  "none-base": {
   "line": "chest",
-  "text": "no breath sounds at one base",
+  "text": "absent breath sounds at one base",
+  "plain": "no breath sounds at one base",
   "off": ["breath sounds vesicular and equal", "air entry equal on both sides"]
  },
  "pleural-rub": {
@@ -662,7 +730,8 @@ OPD_DATA.add("findings", {
  },
  "poor-entry": {
   "line": "chest",
-  "text": "poor air entry on both sides",
+  "text": "poor air entry bilaterally",
+  "plain": "poor air entry on both sides",
   "off": ["breath sounds vesicular and equal", "air entry equal on both sides"]
  },
  "clear-breathless": {"line": "chest", "text": "clear in spite of breathlessness"},
@@ -689,12 +758,14 @@ OPD_DATA.add("findings", {
  },
  "dysphasia": {
   "line": "cns",
-  "text": "cannot find words or understand",
+  "text": "dysphasia",
+  "plain": "cannot find words or understand",
   "off": ["speech normal", "speech normal for the age"]
  },
  "slurred": {
   "line": "cns",
-  "text": "slurred speech",
+  "text": "dysarthria",
+  "plain": "slurred speech",
   "off": ["speech normal", "speech normal for the age"]
  },
  "no-voice": {
@@ -709,12 +780,14 @@ OPD_DATA.add("findings", {
  },
  "fits-now": {
   "line": "cns",
-  "text": "fits",
-  "off": ["speech normal", "speech normal for the age", "no fits"]
+  "text": "seizures",
+  "plain": "fits",
+  "off": ["speech normal", "speech normal for the age", "no seizures"]
  },
  "stiff-neck": {
   "line": "neck-stiff",
-  "text": "neck stiff",
+  "text": "neck stiffness",
+  "plain": "neck stiff",
   "off": ["neck supple", "Kernig sign negative"]
  },
  "kernig": {
@@ -727,31 +800,36 @@ OPD_DATA.add("findings", {
   "text": "Brudzinski sign positive",
   "off": ["Brudzinski sign negative"]
  },
- "weak-neck": {"line": "neck-stiff", "text": "cannot lift the head off the pillow"},
+ "weak-neck": {"line": "neck-stiff", "text": "neck flexion weakness", "plain": "cannot lift the head off the pillow"},
  "font-bulge": {
   "line": "neck-stiff",
-  "text": "fontanelle bulging",
+  "text": "bulging fontanelle",
+  "plain": "fontanelle bulging",
   "off": ["neck supple", "fontanelle flat"]
  },
  "ptosis": {
   "line": "cranial",
-  "text": "both eyelids droop",
-  "off": ["no drooping lid"]
+  "text": "bilateral ptosis",
+  "plain": "both eyelids droop",
+  "off": ["no ptosis"]
  },
  "ptosis-one": {
   "line": "cranial",
-  "text": "one eyelid droops",
-  "off": ["no drooping lid"]
+  "text": "unilateral ptosis",
+  "plain": "one eyelid droops",
+  "off": ["no ptosis"]
  },
  "third": {
   "line": "cranial",
-  "text": "drooping lid with a large pupil",
-  "off": ["pupils equal and reacting", "no drooping lid"]
+  "text": "ptosis with a dilated pupil",
+  "plain": "drooping lid with a large pupil",
+  "off": ["pupils equal and reacting", "no ptosis"]
  },
  "horner": {
   "line": "cranial",
-  "text": "drooping lid with a small pupil",
-  "off": ["pupils equal and reacting", "no drooping lid"]
+  "text": "ptosis with miosis (Horner)",
+  "plain": "drooping lid with a small pupil",
+  "off": ["pupils equal and reacting", "no ptosis"]
  },
  "pupils-pin": {
   "line": "cranial",
@@ -760,63 +838,79 @@ OPD_DATA.add("findings", {
  },
  "pupils-wide": {
   "line": "cranial",
-  "text": "wide pupils",
+  "text": "dilated pupils",
+  "plain": "wide pupils",
   "off": ["pupils equal and reacting"]
  },
  "pupil-one": {
   "line": "cranial",
-  "text": "one pupil larger and slow",
+  "text": "unilateral dilated sluggish pupil",
+  "plain": "one pupil larger and slow",
   "off": ["pupils equal and reacting"]
  },
  "sixth": {
   "line": "cranial",
-  "text": "one eye does not turn outward",
+  "text": "abducens (sixth nerve) palsy",
+  "plain": "one eye does not turn outward",
   "off": ["eye movements full"]
  },
  "eyes-limited": {
   "line": "cranial",
-  "text": "eye movements limited",
+  "text": "ophthalmoplegia",
+  "plain": "eye movements limited",
   "off": ["eye movements full"]
  },
  "face-umn": {
   "line": "cranial",
-  "text": "facial weakness with the forehead spared",
+  "text": "facial weakness with the forehead spared (UMN)",
+  "plain": "facial weakness with the forehead spared",
   "off": ["face symmetrical"]
  },
  "face-lmn": {
   "line": "cranial",
-  "text": "facial weakness including the forehead",
+  "text": "facial weakness including the forehead (LMN)",
+  "plain": "facial weakness including the forehead",
   "off": ["face symmetrical"]
  },
  "bulbar": {
   "line": "cranial",
-  "text": "trouble swallowing and pooled saliva",
+  "text": "dysphagia with pooled saliva",
+  "plain": "trouble swallowing and pooled saliva",
   "off": ["palate and tongue move normally", "eyes follow a face"]
  },
- "face-numb": {"line": "cranial", "text": "numb face or lost blink on touching the cornea"},
+ "face-numb": {
+  "line": "cranial",
+  "text": "facial numbness or absent corneal reflex",
+  "plain": "numb face or lost blink on touching the cornea"
+ },
  "hydrophobia": {
   "line": "cranial",
-  "text": "throat spasm with water or a draught of air",
+  "text": "hydrophobia or aerophobia",
+  "plain": "throat spasm with water or a draught of air",
   "off": ["palate and tongue move normally"]
  },
  "hemiparesis": {
   "line": "motor",
-  "text": "weak on one side",
+  "text": "hemiparesis",
+  "plain": "weak on one side",
   "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
  },
  "legs-weak": {
   "line": "motor",
-  "text": "both legs weak",
+  "text": "paraparesis",
+  "plain": "both legs weak",
   "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
  },
  "arm-root": {
   "line": "motor",
-  "text": "arm weak in one root pattern",
+  "text": "arm weakness in one myotome",
+  "plain": "arm weak in one root pattern",
   "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
  },
  "climbing": {
   "line": "motor",
-  "text": "weakness that climbs from the legs",
+  "text": "ascending weakness",
+  "plain": "weakness that climbs from the legs",
   "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
  },
  "wrist-drop": {
@@ -826,17 +920,20 @@ OPD_DATA.add("findings", {
  },
  "proximal": {
   "line": "motor",
-  "text": "weak thighs and shoulders",
+  "text": "proximal muscle weakness",
+  "plain": "weak thighs and shoulders",
   "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
  },
  "reflex-lost": {
   "line": "motor",
-  "text": "reflexes lost",
+  "text": "areflexia",
+  "plain": "reflexes lost",
   "off": ["reflexes equal"]
  },
  "reflex-brisk": {
   "line": "motor",
-  "text": "brisk reflexes",
+  "text": "hyperreflexia",
+  "plain": "brisk reflexes",
   "off": ["reflexes equal"]
  },
  "plantar-up": {
@@ -846,17 +943,20 @@ OPD_DATA.add("findings", {
  },
  "thenar": {
   "line": "motor",
-  "text": "thin thumb pad with weak thumb lift",
+  "text": "thenar wasting with weak thumb abduction",
+  "plain": "thin thumb pad with weak thumb lift",
   "off": ["no wasting", "power 5/5 in all limbs", "moves all limbs with full power"]
  },
  "rigid-tone": {
   "line": "motor",
-  "text": "stiff muscles between spasms",
+  "text": "muscle rigidity between spasms",
+  "plain": "stiff muscles between spasms",
   "off": ["tone normal"]
  },
  "cogwheel": {
   "line": "motor",
-  "text": "slow and stiff with a tremor at rest",
+  "text": "bradykinesia and rigidity with a rest tremor",
+  "plain": "slow and stiff with a tremor at rest",
   "off": ["tone normal"]
  },
  "wasting-limb": {
@@ -866,58 +966,69 @@ OPD_DATA.add("findings", {
  },
  "jerky": {
   "line": "motor",
-  "text": "jerky movements and milkmaid grip",
+  "text": "chorea with milkmaid grip",
+  "plain": "jerky movements and milkmaid grip",
   "off": ["tone normal"]
  },
- "fasciculation": {"line": "motor", "text": "muscle twitching"},
+ "fasciculation": {"line": "motor", "text": "fasciculations", "plain": "muscle twitching"},
  "floppy": {
   "line": "motor",
-  "text": "floppy",
+  "text": "hypotonia",
+  "plain": "floppy",
   "off": ["no wasting", "good suck and grasp"]
  },
  "glove": {
   "line": "sensory",
-  "text": "reduced in the feet and hands",
+  "text": "glove and stocking loss",
+  "plain": "reduced in the feet and hands",
   "off": ["light touch and pinprick normal"]
  },
  "numb-side": {
   "line": "sensory",
-  "text": "reduced on one side of the body",
+  "text": "hemisensory loss",
+  "plain": "reduced on one side of the body",
   "off": ["light touch and pinprick normal"]
  },
  "numb-root": {
   "line": "sensory",
-  "text": "reduced in one root area",
+  "text": "reduced in one dermatome",
+  "plain": "reduced in one root area",
   "off": ["light touch and pinprick normal"]
  },
  "numb-level": {
   "line": "sensory",
-  "text": "lost below a level on the trunk",
+  "text": "sensory level on the trunk",
+  "plain": "lost below a level on the trunk",
   "off": ["light touch and pinprick normal"]
  },
  "numb-seat": {
   "line": "sensory",
-  "text": "numb between the legs",
+  "text": "saddle anaesthesia",
+  "plain": "numb between the legs",
   "off": ["light touch and pinprick normal"]
  },
  "numb-median": {
   "line": "sensory",
-  "text": "reduced in the thumb and next two fingers",
+  "text": "reduced in the median nerve distribution",
+  "plain": "reduced in the thumb and next two fingers",
   "off": ["light touch and pinprick normal"]
  },
  "unsteady": {
   "line": "gait",
-  "text": "unsteady and broad-based",
+  "text": "ataxic broad-based gait",
+  "plain": "unsteady and broad-based",
   "off": ["gait normal", "walks and reaches normally for the age", "steady"]
  },
  "heel-toe": {
   "line": "gait",
-  "text": "cannot walk heel to toe",
+  "text": "impaired tandem gait",
+  "plain": "cannot walk heel to toe",
   "off": ["gait normal", "walks and reaches normally for the age", "steady"]
  },
  "past-point": {
   "line": "gait",
-  "text": "finger-nose test inaccurate on one side",
+  "text": "unilateral dysmetria (finger-nose test)",
+  "plain": "finger-nose test inaccurate on one side",
   "off": ["finger-nose test accurate", "walks and reaches normally for the age", "steady"]
  },
  "romberg": {
@@ -927,7 +1038,8 @@ OPD_DATA.add("findings", {
  },
  "shuffling": {
   "line": "gait",
-  "text": "small shuffling steps",
+  "text": "shuffling gait",
+  "plain": "small shuffling steps",
   "off": ["gait normal", "walks and reaches normally for the age", "steady"]
  },
  "waddling": {
@@ -937,7 +1049,8 @@ OPD_DATA.add("findings", {
  },
  "limp": {
   "line": "gait",
-  "text": "limp",
+  "text": "antalgic gait (limp)",
+  "plain": "limp",
   "off": ["gait normal", "walks and reaches normally for the age", "steady"]
  },
  "foot-drop": {
@@ -952,22 +1065,26 @@ OPD_DATA.add("findings", {
  },
  "slr": {
   "line": "leg-nerves",
-  "text": "straight leg raise limited on one side by pain below the knee",
+  "text": "straight leg raise positive on one side",
+  "plain": "straight leg raise limited on one side by pain below the knee",
   "off": ["straight leg raise free on both sides"]
  },
  "slr-cross": {
   "line": "leg-nerves",
-  "text": "raising the good leg hurts the bad one",
+  "text": "crossed straight leg raise positive",
+  "plain": "raising the good leg hurts the bad one",
   "off": ["straight leg raise free on both sides"]
  },
  "toe-weak": {
   "line": "leg-nerves",
-  "text": "big toe weak going up",
+  "text": "weak great toe extension (L5)",
+  "plain": "big toe weak going up",
   "off": ["walks on heels and toes"]
  },
  "heel-weak": {
   "line": "leg-nerves",
-  "text": "cannot stand on the toes of one foot",
+  "text": "weak plantar flexion (S1)",
+  "plain": "cannot stand on the toes of one foot",
   "off": ["walks on heels and toes"]
  },
  "ankle-jerk": {
@@ -982,51 +1099,59 @@ OPD_DATA.add("findings", {
  },
  "saddle": {
   "line": "leg-nerves",
-  "text": "numb between the legs",
-  "off": ["feels touch in the feet and between the legs"]
+  "text": "saddle anaesthesia",
+  "plain": "numb between the legs",
+  "off": ["sensation intact in the feet and perineum"]
  },
  "both-weak": {
   "line": "leg-nerves",
-  "text": "both legs weak",
+  "text": "paraparesis",
+  "plain": "both legs weak",
   "off": ["walks on heels and toes"]
  },
  "dix": {
   "line": "balance",
-  "text": "Dix-Hallpike: twisting nystagmus after a delay and gone within a minute",
+  "text": "Dix-Hallpike positive with transient torsional nystagmus",
+  "plain": "Dix-Hallpike: twisting nystagmus after a delay and gone within a minute",
   "off": ["Dix-Hallpike negative on both sides"]
  },
  "nyst-one": {
   "line": "balance",
-  "text": "nystagmus that always beats to the same side",
+  "text": "unidirectional nystagmus",
+  "plain": "nystagmus that always beats to the same side",
   "off": ["no nystagmus"]
  },
  "nyst-central": {
   "line": "balance",
-  "text": "nystagmus that changes direction or beats up or down",
+  "text": "direction-changing or vertical nystagmus",
+  "plain": "nystagmus that changes direction or beats up or down",
   "off": ["no nystagmus"]
  },
- "head-thrust": {"line": "balance", "text": "eyes lag when the head is turned fast"},
+ "head-thrust": {"line": "balance", "text": "head impulse test positive", "plain": "eyes lag when the head is turned fast"},
  "double": {
   "line": "balance",
-  "text": "double vision",
-  "off": ["no double vision"]
+  "text": "diplopia",
+  "plain": "double vision",
+  "off": ["no diplopia"]
  },
  "no-stand-b": {
   "line": "balance",
   "text": "cannot stand without help",
-  "off": ["stands with eyes closed"]
+  "off": ["Romberg negative"]
  },
  "patch-numb": {
   "line": "skin-nerves",
-  "text": "no feeling in the patch",
-  "off": ["feels cotton wool in every patch"]
+  "text": "anaesthetic patch",
+  "plain": "no feeling in the patch",
+  "off": ["light touch intact in every patch"]
  },
  "nerve-thick": {
   "line": "skin-nerves",
-  "text": "thick or tender nerve",
-  "off": ["ulnar and common peroneal and ear nerves not thick or tender"]
+  "text": "thickened or tender nerve",
+  "plain": "thick or tender nerve",
+  "off": ["ulnar and common peroneal and great auricular nerves not thickened or tender"]
  },
- "patch-feels": {"line": "skin-nerves", "text": "feels normally in the patch"},
+ "patch-feels": {"line": "skin-nerves", "text": "sensation intact in the patch", "plain": "feels normally in the patch"},
  "distended": {
   "line": "abd-look",
   "text": "distended",
@@ -1054,30 +1179,39 @@ OPD_DATA.add("findings", {
  },
  "flanks-full": {
   "line": "abd-look",
-  "text": "full flanks",
+  "text": "flank fullness",
+  "plain": "full flanks",
   "off": ["not distended"]
  },
- "flank-bruise": {"line": "abd-look", "text": "bruising round the navel or in the flanks"},
- "band-blisters": {"line": "abd-look", "text": "blisters in a band on one side"},
+ "flank-bruise": {
+  "line": "abd-look",
+  "text": "periumbilical or flank ecchymosis",
+  "plain": "bruising round the navel or in the flanks"
+ },
+ "band-blisters": {"line": "abd-look", "text": "unilateral dermatomal vesicles", "plain": "blisters in a band on one side"},
  "navel-red": {
   "line": "abd-look",
-  "text": "red or draining navel",
-  "off": ["no visible veins", "navel clean and dry"]
+  "text": "umbilical erythema or discharge",
+  "plain": "red or draining navel",
+  "off": ["no visible veins", "umbilicus clean and dry"]
  },
  "shiny-red": {
   "line": "abd-look",
-  "text": "shiny red skin over a tight abdomen",
+  "text": "shiny erythematous skin over a tense abdomen",
+  "plain": "shiny red skin over a tight abdomen",
   "off": ["not distended"]
  },
- "belt-bruise": {"line": "abd-look", "text": "bruise on the abdominal wall"},
+ "belt-bruise": {"line": "abd-look", "text": "abdominal wall bruising", "plain": "bruise on the abdominal wall"},
  "epi-tender": {
   "line": "abdomen",
-  "text": "tender in the epigastrium",
+  "text": "epigastric tenderness",
+  "plain": "tender in the epigastrium",
   "off": ["not tender"]
  },
  "ruq-tender": {
   "line": "abdomen",
-  "text": "tender below the right ribs",
+  "text": "right hypochondrial tenderness",
+  "plain": "tender below the right ribs",
   "off": ["not tender"]
  },
  "murphy": {
@@ -1087,17 +1221,20 @@ OPD_DATA.add("findings", {
  },
  "gb-mass": {
   "line": "abdomen",
-  "text": "tender round mass below the right ribs",
+  "text": "palpable tender gallbladder",
+  "plain": "tender round mass below the right ribs",
   "off": ["not tender", "no mass"]
  },
  "rif-tender": {
   "line": "abdomen",
-  "text": "tender at McBurney point",
+  "text": "McBurney point tenderness",
+  "plain": "tender at McBurney point",
   "off": ["not tender"]
  },
  "rif-guard": {
   "line": "abdomen",
-  "text": "guarding in the right lower part",
+  "text": "guarding in the right iliac fossa",
+  "plain": "guarding in the right lower part",
   "off": ["no guarding or rigidity"]
  },
  "rovsing": {
@@ -1105,50 +1242,59 @@ OPD_DATA.add("findings", {
   "text": "Rovsing sign positive",
   "off": ["not tender"]
  },
- "psoas": {"line": "abdomen", "text": "pain on stretching the right hip backward"},
+ "psoas": {"line": "abdomen", "text": "positive psoas sign", "plain": "pain on stretching the right hip backward"},
  "rif-mass": {
   "line": "abdomen",
-  "text": "mass in the right lower part",
+  "text": "right iliac fossa mass",
+  "plain": "mass in the right lower part",
   "off": ["no mass"]
  },
  "lif-tender": {
   "line": "abdomen",
-  "text": "tender in the left lower part",
+  "text": "left iliac fossa tenderness",
+  "plain": "tender in the left lower part",
   "off": ["not tender"]
  },
  "one-side-low": {
   "line": "abdomen",
-  "text": "tender low down on one side",
+  "text": "unilateral lower abdominal tenderness",
+  "plain": "tender low down on one side",
   "off": ["not tender"]
  },
  "both-sides-low": {
   "line": "abdomen",
-  "text": "tender on both lower sides",
+  "text": "bilateral lower abdominal tenderness",
+  "plain": "tender on both lower sides",
   "off": ["not tender"]
  },
  "low-mass": {
   "line": "abdomen",
-  "text": "mass low down on one side",
+  "text": "unilateral lower abdominal mass",
+  "plain": "mass low down on one side",
   "off": ["no mass"]
  },
  "suprapubic": {
   "line": "abdomen",
-  "text": "tender above the pubis",
+  "text": "suprapubic tenderness",
+  "plain": "tender above the pubis",
   "off": ["not tender"]
  },
  "all-over": {
   "line": "abdomen",
-  "text": "tender all over",
+  "text": "generalised tenderness",
+  "plain": "tender all over",
   "off": ["not tender"]
  },
  "no-point": {
   "line": "abdomen",
-  "text": "mild tenderness with no single point",
+  "text": "mild diffuse tenderness",
+  "plain": "mild tenderness with no single point",
   "off": ["not tender"]
  },
  "navel-tender": {
   "line": "abdomen",
-  "text": "mild tenderness round the navel",
+  "text": "mild periumbilical tenderness",
+  "plain": "mild tenderness round the navel",
   "off": ["not tender"]
  },
  "rigid": {
@@ -1168,37 +1314,44 @@ OPD_DATA.add("findings", {
  },
  "epi-mass": {
   "line": "abdomen",
-  "text": "hard mass in the epigastrium",
+  "text": "hard epigastric mass",
+  "plain": "hard mass in the epigastrium",
   "off": ["no mass"]
  },
  "pulsatile": {
   "line": "abdomen",
-  "text": "pulsating mass above the navel",
+  "text": "pulsatile epigastric mass",
+  "plain": "pulsating mass above the navel",
   "off": ["no mass"]
  },
  "liver-tender": {
   "line": "abdomen",
-  "text": "tender enlarged liver",
+  "text": "tender hepatomegaly",
+  "plain": "tender enlarged liver",
   "off": ["not tender", "liver and spleen not felt", "liver and spleen not enlarged"]
  },
  "liver-big": {
   "line": "abdomen",
-  "text": "enlarged liver",
+  "text": "hepatomegaly",
+  "plain": "enlarged liver",
   "off": ["liver and spleen not felt", "liver and spleen not enlarged"]
  },
  "liver-hard": {
   "line": "abdomen",
-  "text": "hard irregular liver",
+  "text": "hard irregular hepatomegaly",
+  "plain": "hard irregular liver",
   "off": ["liver and spleen not felt", "liver and spleen not enlarged"]
  },
  "spleen": {
   "line": "abdomen",
-  "text": "enlarged spleen",
+  "text": "splenomegaly",
+  "plain": "enlarged spleen",
   "off": ["liver and spleen not felt", "liver and spleen not enlarged"]
  },
  "ribs-right": {
   "line": "abdomen",
-  "text": "tender between the lower right ribs",
+  "text": "right lower intercostal tenderness",
+  "plain": "tender between the lower right ribs",
   "off": ["not tender"]
  },
  "doughy": {
@@ -1213,12 +1366,14 @@ OPD_DATA.add("findings", {
  },
  "stool-left": {
   "line": "abdomen",
-  "text": "hard stool felt on the left",
+  "text": "palpable faecal loading on the left",
+  "plain": "hard stool felt on the left",
   "off": ["no mass"]
  },
  "worm-mass": {
   "line": "abdomen",
-  "text": "mass like a bundle of cords",
+  "text": "palpable mass of worms",
+  "plain": "mass like a bundle of cords",
   "off": ["no mass"]
  },
  "sausage": {
@@ -1226,55 +1381,65 @@ OPD_DATA.add("findings", {
   "text": "sausage-shaped mass",
   "off": ["no mass"]
  },
- "rif-empty": {"line": "abdomen", "text": "right lower part feels empty"},
+ "rif-empty": {"line": "abdomen", "text": "empty right iliac fossa", "plain": "right lower part feels empty"},
  "olive": {
   "line": "abdomen",
-  "text": "firm olive-sized lump to the right of the navel after a feed",
+  "text": "olive-sized pyloric mass after a feed",
+  "plain": "firm olive-sized lump to the right of the navel after a feed",
   "off": ["no mass"]
  },
  "big-mass": {
   "line": "abdomen",
-  "text": "mass in the abdomen",
+  "text": "abdominal mass",
+  "plain": "mass in the abdomen",
   "off": ["no mass"]
  },
  "bladder": {
   "line": "abdomen",
-  "text": "bladder felt above the pubis",
+  "text": "palpable bladder",
+  "plain": "bladder felt above the pubis",
   "off": ["no mass"]
  },
  "womb-up": {
   "line": "abdomen",
-  "text": "womb felt above the pubis",
+  "text": "uterus palpable above the pubis",
+  "plain": "womb felt above the pubis",
   "off": ["no mass"]
  },
  "womb-uneven": {
   "line": "abdomen",
-  "text": "firm uneven womb felt from above",
+  "text": "firm irregular uterus palpable abdominally",
+  "plain": "firm uneven womb felt from above",
   "off": ["no mass"]
  },
  "womb-tender": {
   "line": "abdomen",
-  "text": "large soft tender womb",
+  "text": "large soft tender uterus",
+  "plain": "large soft tender womb",
   "off": ["not tender", "no mass"]
  },
  "womb-hard": {
   "line": "abdomen",
-  "text": "womb hard and tender",
+  "text": "uterus hard and tender",
+  "plain": "womb hard and tender",
   "off": ["soft", "not tender"]
  },
  "wall-pain": {
   "line": "abdomen",
-  "text": "pain worse on tensing the abdominal muscles",
+  "text": "positive Carnett sign",
+  "plain": "pain worse on tensing the abdominal muscles",
   "off": ["not tender"]
  },
  "tight": {
   "line": "abdomen",
-  "text": "tight and tender",
+  "text": "tense and tender",
+  "plain": "tight and tender",
   "off": ["soft", "not tender"]
  },
  "organ-tender": {
   "line": "abdomen",
-  "text": "tender over the spleen or liver after an injury",
+  "text": "splenic or hepatic tenderness after trauma",
+  "plain": "tender over the spleen or liver after an injury",
   "off": ["not tender"]
  },
  "shifting": {
@@ -1284,12 +1449,14 @@ OPD_DATA.add("findings", {
  },
  "drum": {
   "line": "abd-tap",
-  "text": "tight and drum-like",
+  "text": "tense and hyperresonant",
+  "plain": "tight and drum-like",
   "off": ["tympanic"]
  },
  "liver-dull-lost": {
   "line": "abd-tap",
-  "text": "liver dullness lost",
+  "text": "loss of liver dullness",
+  "plain": "liver dullness lost",
   "off": ["liver span normal"]
  },
  "liver-span": {
@@ -1299,10 +1466,11 @@ OPD_DATA.add("findings", {
  },
  "pubis-dull": {
   "line": "abd-tap",
-  "text": "dull above the pubis",
+  "text": "suprapubic dullness",
+  "plain": "dull above the pubis",
   "off": ["tympanic"]
  },
- "tap-pain": {"line": "abd-tap", "text": "pain on light tapping"},
+ "tap-pain": {"line": "abd-tap", "text": "percussion tenderness", "plain": "pain on light tapping"},
  "tinkling": {
   "line": "abd-hear",
   "text": "high-pitched tinkling bowel sounds",
@@ -1310,30 +1478,35 @@ OPD_DATA.add("findings", {
  },
  "silent": {
   "line": "abd-hear",
-  "text": "no bowel sounds",
+  "text": "absent bowel sounds",
+  "plain": "no bowel sounds",
   "off": ["bowel sounds normal"]
  },
  "loud": {
   "line": "abd-hear",
-  "text": "loud frequent bowel sounds",
+  "text": "hyperactive bowel sounds",
+  "plain": "loud frequent bowel sounds",
   "off": ["bowel sounds normal"]
  },
  "bruit": {
   "line": "abd-hear",
-  "text": "bruit above the navel",
+  "text": "epigastric bruit",
+  "plain": "bruit above the navel",
   "off": ["no bruit"]
  },
- "splash": {"line": "abd-hear", "text": "splash on shaking the abdomen"},
+ "splash": {"line": "abd-hear", "text": "succussion splash", "plain": "splash on shaking the abdomen"},
  "hernia-stuck": {
   "line": "hernia-scars",
-  "text": "tender lump that does not go back",
-  "off": ["no lump at the groins or navel"]
+  "text": "tender irreducible hernia",
+  "plain": "tender lump that does not go back",
+  "off": ["no groin or umbilical hernia"]
  },
  "hernia-free": {
   "line": "hernia-scars",
-  "text": "lump that goes back on lying down",
+  "text": "reducible hernia",
+  "plain": "lump that goes back on lying down",
   "off": [
-   "no lump at the groins or navel",
+   "no groin or umbilical hernia",
    "none on coughing or standing",
    "none on coughing or crying",
    "none on crying"
@@ -1341,42 +1514,48 @@ OPD_DATA.add("findings", {
  },
  "scar-lump": {
   "line": "hernia-scars",
-  "text": "tender lump in a scar",
-  "off": ["no lump at the groins or navel"]
+  "text": "tender incisional hernia",
+  "plain": "tender lump in a scar",
+  "off": ["no groin or umbilical hernia"]
  },
  "loin-tender": {
   "line": "loin",
-  "text": "renal angle tender",
+  "text": "renal angle tenderness",
+  "plain": "renal angle tender",
   "off": ["no renal angle tenderness"]
  },
  "loin-mass": {
   "line": "loin",
-  "text": "mass in the loin",
+  "text": "palpable loin mass",
+  "plain": "mass in the loin",
   "off": ["kidneys not felt"]
  },
  "black-stool": {
   "line": "rectal",
-  "text": "black stool on the glove",
-  "off": ["stool normal", "no blood or black stool"]
+  "text": "melaena on the glove",
+  "plain": "black stool on the glove",
+  "off": ["stool normal", "no blood or melaena"]
  },
  "red-blood": {
   "line": "rectal",
   "text": "fresh blood on the glove",
-  "off": ["stool normal", "no blood or black stool", "no blood"]
+  "off": ["stool normal", "no blood or melaena", "no blood"]
  },
  "blood-mucus": {
   "line": "rectal",
   "text": "blood and mucus on the glove",
-  "off": ["stool normal", "no blood or black stool", "no blood"]
+  "off": ["stool normal", "no blood or melaena", "no blood"]
  },
  "jelly": {
   "line": "rectal",
-  "text": "blood and mucus like red jelly",
-  "off": ["stool normal", "no blood or black stool", "no blood"]
+  "text": "redcurrant jelly stool",
+  "plain": "blood and mucus like red jelly",
+  "off": ["stool normal", "no blood or melaena", "no blood"]
  },
  "hard-stool": {
   "line": "rectal",
-  "text": "hard stool in the rectum",
+  "text": "hard faeces in the rectum",
+  "plain": "hard stool in the rectum",
   "off": ["stool normal"]
  },
  "empty-rectum": {
@@ -1391,47 +1570,59 @@ OPD_DATA.add("findings", {
  },
  "rectal-mass": {
   "line": "rectal",
-  "text": "mass in the rectum",
+  "text": "rectal mass",
+  "plain": "mass in the rectum",
   "off": ["no mass"]
  },
  "prostate-large": {
   "line": "rectal",
-  "text": "prostate large and smooth",
+  "text": "smooth enlarged prostate",
+  "plain": "prostate large and smooth",
   "off": ["no mass"]
  },
  "prostate-hard": {
   "line": "rectal",
-  "text": "prostate hard and uneven",
+  "text": "hard nodular prostate",
+  "plain": "prostate hard and uneven",
   "off": ["no mass"]
  },
  "prostate-hot": {
   "line": "rectal",
-  "text": "prostate hot and tender",
+  "text": "tender boggy prostate",
+  "plain": "prostate hot and tender",
   "off": ["not tender"]
  },
  "fissure": {
   "line": "rectal",
-  "text": "split at the edge of the anus",
+  "text": "anal fissure",
+  "plain": "split at the edge of the anus",
   "off": ["not tender"]
  },
- "piles": {"line": "rectal", "text": "piles"},
- "anal-tone": {"line": "rectal", "text": "anal tone weak"},
- "anal-sores": {"line": "rectal", "text": "sores or openings round the anus"},
- "threadworm": {"line": "rectal", "text": "small white threads round the anus"},
- "gush": {"line": "rectal", "text": "gush of stool and air after the finger"},
+ "piles": {"line": "rectal", "text": "haemorrhoids", "plain": "piles"},
+ "anal-tone": {"line": "rectal", "text": "reduced anal tone", "plain": "anal tone weak"},
+ "anal-sores": {"line": "rectal", "text": "perianal ulcers or fistulae", "plain": "sores or openings round the anus"},
+ "threadworm": {"line": "rectal", "text": "perianal threadworms", "plain": "small white threads round the anus"},
+ "gush": {
+  "line": "rectal",
+  "text": "explosive stool on withdrawing the finger",
+  "plain": "gush of stool and air after the finger"
+ },
  "anus-closed": {
   "line": "rectal",
-  "text": "anus closed or in the wrong place",
+  "text": "imperforate or ectopic anus",
+  "plain": "anus closed or in the wrong place",
   "off": ["not tender", "anus open and in the right place"]
  },
  "pale-stool": {
   "line": "rectal",
-  "text": "pale or white stool",
+  "text": "acholic (pale) stool",
+  "plain": "pale or white stool",
   "off": ["stool normal", "no mass", "stool yellow or green or brown"]
  },
  "high-testis": {
   "line": "testes",
-  "text": "testis high and lying across",
+  "text": "high-riding transverse testis",
+  "plain": "testis high and lying across",
   "off": ["both testes in the normal position", "both testes in the scrotum"]
  },
  "hot-testis": {
@@ -1439,13 +1630,14 @@ OPD_DATA.add("findings", {
   "text": "whole testis swollen and very tender",
   "off": ["not tender", "no scrotal swelling"]
  },
- "no-cremaster": {"line": "testes", "text": "no cremasteric reflex"},
+ "no-cremaster": {"line": "testes", "text": "absent cremasteric reflex", "plain": "no cremasteric reflex"},
  "behind-testis": {
   "line": "testes",
-  "text": "tender swelling behind the testis",
+  "text": "tender epididymal swelling",
+  "plain": "tender swelling behind the testis",
   "off": ["not tender", "no scrotal swelling"]
  },
- "eases-lifted": {"line": "testes", "text": "pain eases when the testis is lifted"},
+ "eases-lifted": {"line": "testes", "text": "positive Prehn sign", "plain": "pain eases when the testis is lifted"},
  "testis-lump": {
   "line": "testes",
   "text": "hard painless lump in the testis",
@@ -1453,113 +1645,133 @@ OPD_DATA.add("findings", {
  },
  "behind-hard": {
   "line": "testes",
-  "text": "hard lump behind the testis",
+  "text": "hard epididymal nodule",
+  "plain": "hard lump behind the testis",
   "off": ["no scrotal swelling"]
  },
  "scrotum-black": {
   "line": "testes",
-  "text": "purple or black skin of the scrotum",
+  "text": "dusky or necrotic scrotal skin",
+  "plain": "purple or black skin of the scrotum",
   "off": ["no scrotal swelling"]
  },
  "groin-lump": {
   "line": "testes",
-  "text": "tender lump in the groin that does not go back",
+  "text": "tender irreducible inguinal hernia",
+  "plain": "tender lump in the groin that does not go back",
   "off": ["no scrotal swelling"]
  },
  "urethral-pus": {
   "line": "penis",
-  "text": "discharge from the urethra",
+  "text": "urethral discharge",
+  "plain": "discharge from the urethra",
   "off": ["no discharge"]
  },
  "sores-many": {
   "line": "penis",
-  "text": "several painful shallow ulcers",
-  "off": ["no sores"]
+  "text": "multiple painful shallow ulcers",
+  "plain": "several painful shallow ulcers",
+  "off": ["no ulcers"]
  },
  "sore-one": {
   "line": "penis",
-  "text": "one painless firm ulcer",
-  "off": ["no sores"]
+  "text": "single painless indurated ulcer",
+  "plain": "one painless firm ulcer",
+  "off": ["no ulcers"]
  },
- "glans-red": {"line": "penis", "text": "red glans with white patches"},
+ "glans-red": {"line": "penis", "text": "balanitis with white plaques", "plain": "red glans with white patches"},
  "tight-foreskin": {
   "line": "penis",
-  "text": "foreskin does not go back",
-  "off": ["foreskin goes back easily"]
+  "text": "non-retractile foreskin",
+  "plain": "foreskin does not go back",
+  "off": ["foreskin retractile"]
  },
  "narrow": {
   "line": "penis",
-  "text": "opening narrow",
-  "off": ["opening not narrow", "opening at the tip"]
+  "text": "meatal stenosis",
+  "plain": "opening narrow",
+  "off": ["meatus not narrow", "meatus at the tip"]
  },
- "cord": {"line": "penis", "text": "hard cord along the urethra"},
+ "cord": {"line": "penis", "text": "indurated urethra", "plain": "hard cord along the urethra"},
  "warts-m": {"line": "penis", "text": "warts"},
  "vulva-red": {
   "line": "vulva",
-  "text": "red and scratched",
-  "off": ["no redness or sores"]
+  "text": "erythema with excoriation",
+  "plain": "red and scratched",
+  "off": ["no erythema or ulcers"]
  },
  "vulva-split": {
   "line": "vulva",
-  "text": "red with small splits",
-  "off": ["no redness or sores"]
+  "text": "erythema with fissures",
+  "plain": "red with small splits",
+  "off": ["no erythema or ulcers"]
  },
  "vulva-ulcers": {
   "line": "vulva",
-  "text": "several painful shallow ulcers",
-  "off": ["no redness or sores"]
+  "text": "multiple painful shallow ulcers",
+  "plain": "several painful shallow ulcers",
+  "off": ["no erythema or ulcers"]
  },
  "vulva-ulcer": {
   "line": "vulva",
-  "text": "one painless firm ulcer",
-  "off": ["no redness or sores"]
+  "text": "single painless indurated ulcer",
+  "plain": "one painless firm ulcer",
+  "off": ["no erythema or ulcers"]
  },
  "vulva-warts": {"line": "vulva", "text": "warts"},
- "flat-lumps": {"line": "vulva", "text": "flat wet lumps"},
+ "flat-lumps": {"line": "vulva", "text": "condylomata lata", "plain": "flat wet lumps"},
  "white-skin": {
   "line": "vulva",
-  "text": "white crinkled skin",
-  "off": ["no redness or sores"]
+  "text": "white atrophic skin",
+  "plain": "white crinkled skin",
+  "off": ["no erythema or ulcers"]
  },
  "bartholin-hot": {
   "line": "vulva",
-  "text": "hot tender swelling at the side of the opening",
+  "text": "tender inflamed Bartholin swelling",
+  "plain": "hot tender swelling at the side of the opening",
   "off": ["no swelling"]
  },
  "bartholin-soft": {
   "line": "vulva",
-  "text": "soft swelling at the side of the opening",
+  "text": "soft Bartholin swelling",
+  "plain": "soft swelling at the side of the opening",
   "off": ["no swelling"]
  },
  "comes-down": {
   "line": "vulva",
-  "text": "something comes down on straining",
-  "off": ["nothing comes down on straining"]
+  "text": "prolapse on straining",
+  "plain": "something comes down on straining",
+  "off": ["no prolapse on straining"]
  },
  "urine-skin": {
   "line": "vulva",
-  "text": "sore skin wet with urine or stool",
-  "off": ["no redness or sores"]
+  "text": "skin excoriated by urine or stool",
+  "plain": "sore skin wet with urine or stool",
+  "off": ["no erythema or ulcers"]
  },
- "pale-dry": {"line": "vulva", "text": "pale and dry"},
+ "pale-dry": {"line": "vulva", "text": "pale atrophic mucosa", "plain": "pale and dry"},
  "fbs-smell": {
   "line": "vulva",
   "text": "foul or blood-stained discharge",
-  "off": ["no redness or sores"]
+  "off": ["no erythema or ulcers"]
  },
  "hymen-blue": {
   "line": "vulva",
-  "text": "bulging blue membrane at the opening",
+  "text": "bulging blue membrane at the introitus",
+  "plain": "bulging blue membrane at the opening",
   "off": ["no swelling"]
  },
  "vulva-injury": {
   "line": "vulva",
-  "text": "bruise or tear",
-  "off": ["no redness or sores"]
+  "text": "bruise or laceration",
+  "plain": "bruise or tear",
+  "off": ["no erythema or ulcers"]
  },
  "curds": {
   "line": "speculum",
-  "text": "white curds stuck to the walls",
+  "text": "curdy white adherent discharge",
+  "plain": "white curds stuck to the walls",
   "off": ["discharge scanty and clear or white"]
  },
  "frothy": {
@@ -1569,23 +1781,27 @@ OPD_DATA.add("findings", {
  },
  "grey-coat": {
   "line": "speculum",
-  "text": "thin grey-white discharge that smells of fish",
+  "text": "thin grey-white fishy discharge",
+  "plain": "thin grey-white discharge that smells of fish",
   "off": ["discharge scanty and clear or white"]
  },
  "walls-red": {
   "line": "speculum",
-  "text": "red sore walls",
-  "off": ["walls not red"]
+  "text": "inflamed vaginal walls",
+  "plain": "red sore walls",
+  "off": ["vaginal walls not inflamed"]
  },
- "walls-pale": {"line": "speculum", "text": "pale dry walls"},
+ "walls-pale": {"line": "speculum", "text": "atrophic vaginal walls", "plain": "pale dry walls"},
  "cervix-pus": {
   "line": "speculum",
-  "text": "pus at the cervix",
+  "text": "mucopurulent cervical discharge",
+  "plain": "pus at the cervix",
   "off": ["no pus or bleeding on touch"]
  },
  "cervix-bleeds": {
   "line": "speculum",
-  "text": "cervix bleeds on touch",
+  "text": "contact bleeding of the cervix",
+  "plain": "cervix bleeds on touch",
   "off": ["no pus or bleeding on touch"]
  },
  "cervix-growth": {
@@ -1595,29 +1811,34 @@ OPD_DATA.add("findings", {
  },
  "ectropion": {
   "line": "speculum",
-  "text": "smooth red ring round the opening of the cervix",
+  "text": "cervical ectropion",
+  "plain": "smooth red ring round the opening of the cervix",
   "off": ["cervix smooth"]
  },
  "polyp": {
   "line": "speculum",
-  "text": "red polyp at the cervix",
+  "text": "cervical polyp",
+  "plain": "red polyp at the cervix",
   "off": ["cervix smooth"]
  },
  "left-inside": {
   "line": "speculum",
-  "text": "something left inside",
-  "off": ["nothing left inside"]
+  "text": "retained foreign body",
+  "plain": "something left inside",
+  "off": ["no foreign body"]
  },
- "os-open": {"line": "speculum", "text": "opening of the cervix open"},
+ "os-open": {"line": "speculum", "text": "cervical os open", "plain": "opening of the cervix open"},
  "os-tissue": {
   "line": "speculum",
-  "text": "tissue in the opening of the cervix",
+  "text": "products of conception at the os",
+  "plain": "tissue in the opening of the cervix",
   "off": ["cervix smooth"]
  },
- "os-closed": {"line": "speculum", "text": "opening of the cervix closed"},
+ "os-closed": {"line": "speculum", "text": "cervical os closed", "plain": "opening of the cervix closed"},
  "fluid-pool": {
   "line": "speculum",
-  "text": "clear fluid pools on coughing",
+  "text": "liquor pooling on coughing",
+  "plain": "clear fluid pools on coughing",
   "off": ["discharge scanty and clear or white"]
  },
  "fistula": {
@@ -1628,76 +1849,90 @@ OPD_DATA.add("findings", {
  "threads": {"line": "speculum", "text": "IUD threads seen"},
  "bleeding-os": {
   "line": "speculum",
-  "text": "blood coming from the cervix",
+  "text": "bleeding from the cervical os",
+  "plain": "blood coming from the cervix",
   "off": ["discharge scanty and clear or white"]
  },
- "healthy": {"line": "speculum", "text": "healthy walls and cervix"},
+ "healthy": {"line": "speculum", "text": "healthy vagina and cervix", "plain": "healthy walls and cervix"},
  "cmt": {
   "line": "bimanual",
-  "text": "pain on moving the cervix",
-  "off": ["no pain on moving the cervix"]
+  "text": "cervical motion tenderness",
+  "plain": "pain on moving the cervix",
+  "off": ["no cervical motion tenderness"]
  },
  "sides-tender": {
   "line": "bimanual",
-  "text": "tender on both sides",
-  "off": ["no mass or tenderness at the sides"]
+  "text": "bilateral adnexal tenderness",
+  "plain": "tender on both sides",
+  "off": ["no adnexal mass or tenderness"]
  },
  "side-tender": {
   "line": "bimanual",
-  "text": "tender on one side",
-  "off": ["no mass or tenderness at the sides"]
+  "text": "unilateral adnexal tenderness",
+  "plain": "tender on one side",
+  "off": ["no adnexal mass or tenderness"]
  },
  "side-mass": {
   "line": "bimanual",
-  "text": "tender mass on one side",
-  "off": ["no mass or tenderness at the sides"]
+  "text": "tender adnexal mass",
+  "plain": "tender mass on one side",
+  "off": ["no adnexal mass or tenderness"]
  },
  "womb-large": {
   "line": "bimanual",
-  "text": "womb larger than normal",
-  "off": ["womb normal in size"]
+  "text": "bulky uterus",
+  "plain": "womb larger than normal",
+  "off": ["uterus normal in size"]
  },
  "womb-dates": {
   "line": "bimanual",
-  "text": "womb bigger than the dates",
-  "off": ["womb normal in size"]
+  "text": "uterus larger than dates",
+  "plain": "womb bigger than the dates",
+  "off": ["uterus normal in size"]
  },
- "womb-fits": {"line": "bimanual", "text": "womb fits the dates"},
+ "womb-fits": {"line": "bimanual", "text": "uterus corresponds to dates", "plain": "womb fits the dates"},
  "womb-even": {
   "line": "bimanual",
-  "text": "womb evenly large and soft",
-  "off": ["womb normal in size"]
+  "text": "uniformly enlarged soft uterus",
+  "plain": "womb evenly large and soft",
+  "off": ["uterus normal in size"]
  },
  "womb-irreg": {
   "line": "bimanual",
-  "text": "womb large and uneven",
-  "off": ["womb normal in size"]
+  "text": "irregularly enlarged uterus",
+  "plain": "womb large and uneven",
+  "off": ["uterus normal in size"]
  },
  "womb-sore": {
   "line": "bimanual",
-  "text": "womb tender",
-  "off": ["womb not tender"]
+  "text": "uterine tenderness",
+  "plain": "womb tender",
+  "off": ["uterus not tender"]
  },
  "lump-hard": {
   "line": "breasts",
-  "text": "hard uneven lump",
+  "text": "hard irregular breast lump",
+  "plain": "hard uneven lump",
   "off": ["no lump"]
  },
  "breast-hot": {
   "line": "breasts",
-  "text": "red hot hard area",
+  "text": "inflamed indurated area",
+  "plain": "red hot hard area",
   "off": ["no redness"]
  },
- "nipple-crack": {"line": "breasts", "text": "cracked nipple"},
+ "nipple-crack": {"line": "breasts", "text": "nipple fissure", "plain": "cracked nipple"},
  "milk": {
   "line": "breasts",
-  "text": "milk from the nipples outside breastfeeding",
+  "text": "galactorrhoea",
+  "plain": "milk from the nipples outside breastfeeding",
   "off": ["no nipple discharge"]
  },
  "armpit": {
   "line": "breasts",
-  "text": "enlarged armpit gland",
-  "off": ["armpit glands not felt"]
+  "text": "axillary lymphadenopathy",
+  "plain": "enlarged armpit gland",
+  "off": ["axillary nodes not palpable"]
  },
  "breast-bud": {
   "line": "breasts",
@@ -1706,27 +1941,32 @@ OPD_DATA.add("findings", {
  },
  "swollen-one": {
   "line": "msk-look",
-  "text": "one joint swollen",
+  "text": "monoarticular swelling",
+  "plain": "one joint swollen",
   "off": ["no swelling"]
  },
  "swollen-many": {
   "line": "msk-look",
-  "text": "several joints swollen",
+  "text": "polyarticular swelling",
+  "plain": "several joints swollen",
   "off": ["no swelling"]
  },
  "swollen-small": {
   "line": "msk-look",
-  "text": "small joints of both hands swollen",
+  "text": "symmetrical small joint swelling of the hands",
+  "plain": "small joints of both hands swollen",
   "off": ["no swelling"]
  },
  "red-shiny": {
   "line": "msk-look",
-  "text": "red and shiny over the joint",
+  "text": "erythema over the joint",
+  "plain": "red and shiny over the joint",
   "off": ["no redness"]
  },
  "deformity": {
   "line": "msk-look",
-  "text": "bent or short limb",
+  "text": "limb deformity or shortening",
+  "plain": "bent or short limb",
   "off": ["no deformity"]
  },
  "bony": {
@@ -1741,26 +1981,34 @@ OPD_DATA.add("findings", {
  },
  "dactylitis": {
   "line": "msk-look",
-  "text": "sausage finger or toe",
+  "text": "dactylitis",
+  "plain": "sausage finger or toe",
   "off": ["no swelling"]
  },
  "wasted-muscle": {
   "line": "msk-look",
-  "text": "thin muscles above the joint",
+  "text": "periarticular muscle wasting",
+  "plain": "thin muscles above the joint",
   "off": ["no wasting"]
  },
  "foot-out": {
   "line": "msk-look",
-  "text": "leg lies turned out",
+  "text": "leg externally rotated",
+  "plain": "leg lies turned out",
   "off": ["no deformity"]
  },
  "shin-lump": {
   "line": "msk-look",
-  "text": "hard lump on a bone",
+  "text": "hard bony mass",
+  "plain": "hard lump on a bone",
   "off": ["no swelling"]
  },
- "tophi": {"line": "msk-look", "text": "chalky lumps at the ears or fingers or elbows"},
- "neck-tilt": {"line": "msk-look", "text": "head held to one side"},
+ "tophi": {
+  "line": "msk-look",
+  "text": "tophi at the ears or fingers or elbows",
+  "plain": "chalky lumps at the ears or fingers or elbows"
+ },
+ "neck-tilt": {"line": "msk-look", "text": "torticollis", "plain": "head held to one side"},
  "hot-joint": {
   "line": "msk-feel",
   "text": "hot",
@@ -1773,68 +2021,81 @@ OPD_DATA.add("findings", {
  },
  "very-tender": {
   "line": "msk-feel",
-  "text": "too tender to touch",
+  "text": "exquisitely tender",
+  "plain": "too tender to touch",
   "off": ["not tender"]
  },
  "effusion": {
   "line": "msk-feel",
-  "text": "fluid in the joint",
-  "off": ["no fluid"]
+  "text": "joint effusion",
+  "plain": "fluid in the joint",
+  "off": ["no effusion"]
  },
  "tense-blood": {
   "line": "msk-feel",
-  "text": "tight swelling that came within hours",
-  "off": ["no fluid"]
+  "text": "tense effusion within hours",
+  "plain": "tight swelling that came within hours",
+  "off": ["no effusion"]
  },
  "bone-tender": {
   "line": "msk-feel",
-  "text": "tender over one point of a bone",
+  "text": "point bony tenderness",
+  "plain": "tender over one point of a bone",
   "off": ["not tender"]
  },
  "tendon-tender": {
   "line": "msk-feel",
-  "text": "tender at one spot over a tendon",
+  "text": "localised tendon tenderness",
+  "plain": "tender at one spot over a tendon",
   "off": ["not tender"]
  },
  "squeeze": {
   "line": "msk-feel",
-  "text": "squeezing the knuckles or toes hurts",
+  "text": "MCP or MTP squeeze test positive",
+  "plain": "squeezing the knuckles or toes hurts",
   "off": ["not tender"]
  },
  "muscle-hard": {
   "line": "msk-feel",
-  "text": "hard sore muscle",
+  "text": "tender indurated muscle",
+  "plain": "hard sore muscle",
   "off": ["not tender"]
  },
  "heel-tender": {
   "line": "msk-feel",
-  "text": "tender under the inner heel",
+  "text": "medial calcaneal tenderness",
+  "plain": "tender under the inner heel",
   "off": ["not tender"]
  },
- "crepitus": {"line": "msk-feel", "text": "creaking"},
+ "crepitus": {"line": "msk-feel", "text": "crepitus", "plain": "creaking"},
  "cannot-move": {
   "line": "msk",
-  "text": "cannot be moved even gently",
-  "off": ["full active and passive movement", "no pain on moving", "moves all limbs freely"]
+  "text": "passive movement not tolerated",
+  "plain": "cannot be moved even gently",
+  "off": ["full active and passive movement", "movement painless", "moves all limbs freely"]
  },
  "passive-full": {
   "line": "msk",
-  "text": "full when the examiner moves it but not by the patient",
+  "text": "active range reduced and passive range full",
+  "plain": "full when the examiner moves it but not by the patient",
   "off": ["full active and passive movement", "moves all limbs freely"]
  },
  "passive-less": {
   "line": "msk",
-  "text": "limited also when the examiner moves it",
+  "text": "active and passive range both reduced",
+  "plain": "limited also when the examiner moves it",
   "off": ["full active and passive movement", "moves all limbs freely"]
  },
  "hip-in": {
   "line": "msk",
-  "text": "hip does not turn in",
-  "off": ["full active and passive movement", "no pain on moving", "moves all limbs freely"]
+  "text": "hip internal rotation lost",
+  "plain": "hip does not turn in",
+  "off": ["full active and passive movement", "movement painless", "moves all limbs freely"]
  },
  "arms-lift": {
   "line": "msk",
-  "text": "cannot lift both arms for stiffness",
+  "text": "bilateral shoulder stiffness",
+  "plain": "cannot lift both arms for stiffness",
   "off": ["full active and passive movement", "moves all limbs freely"]
  },
  "fist": {
@@ -1842,122 +2103,166 @@ OPD_DATA.add("findings", {
   "text": "cannot make a fist",
   "off": ["full active and passive movement", "moves all limbs freely"]
  },
- "still-bends": {"line": "msk", "text": "joint still bends without much pain"},
+ "still-bends": {"line": "msk", "text": "joint movement preserved", "plain": "joint still bends without much pain"},
  "moves-pain": {
   "line": "msk",
-  "text": "pain at the end of movement",
-  "off": ["no pain on moving"]
+  "text": "pain at the end of range",
+  "plain": "pain at the end of movement",
+  "off": ["movement painless"]
  },
  "ligament": {
   "line": "joint",
-  "text": "loose on stressing the ligament",
-  "off": ["ligaments firm"]
+  "text": "ligament laxity on stress",
+  "plain": "loose on stressing the ligament",
+  "off": ["ligaments stable"]
  },
  "locks": {
   "line": "joint",
-  "text": "locks or gives way",
+  "text": "locking or giving way",
+  "plain": "locks or gives way",
   "off": ["no locking"]
  },
- "painful-arc": {"line": "joint", "text": "pain between 60 and 120° of lifting the arm"},
- "grip-pain": {"line": "joint", "text": "gripping brings on the pain"},
- "finkelstein": {"line": "joint", "text": "fist round the thumb bent outward brings on the pain"},
- "phalen": {"line": "joint", "text": "bending the wrist for a minute brings on tingling"},
- "kneecap": {"line": "joint", "text": "pressing the kneecap or squatting brings on the pain"},
- "hip-out": {"line": "joint", "text": "hip turns outward as it bends"},
- "finger-tendon": {"line": "joint", "text": "finger does not bend or straighten against a push"},
+ "painful-arc": {"line": "joint", "text": "painful arc 60 to 120°", "plain": "pain between 60 and 120° of lifting the arm"},
+ "grip-pain": {"line": "joint", "text": "pain on resisted grip", "plain": "gripping brings on the pain"},
+ "finkelstein": {
+  "line": "joint",
+  "text": "positive Finkelstein test",
+  "plain": "fist round the thumb bent outward brings on the pain"
+ },
+ "phalen": {
+  "line": "joint",
+  "text": "Phalen test positive",
+  "plain": "bending the wrist for a minute brings on tingling"
+ },
+ "kneecap": {
+  "line": "joint",
+  "text": "pain on patellar compression or squatting",
+  "plain": "pressing the kneecap or squatting brings on the pain"
+ },
+ "hip-out": {
+  "line": "joint",
+  "text": "obligate external rotation on hip flexion",
+  "plain": "hip turns outward as it bends"
+ },
+ "finger-tendon": {
+  "line": "joint",
+  "text": "resisted finger flexion or extension lost",
+  "plain": "finger does not bend or straighten against a push"
+ },
  "no-pulse": {
   "line": "limb",
-  "text": "pulse not felt beyond the injury",
+  "text": "distal pulse absent",
+  "plain": "pulse not felt beyond the injury",
   "off": ["pulses felt"]
  },
  "cold-limb": {
   "line": "limb",
   "text": "cold and pale",
-  "off": ["skin warm", "colour returns in under 2 seconds"]
+  "off": ["skin warm", "capillary refill under 2 seconds"]
  },
  "numb-beyond": {
   "line": "limb",
-  "text": "numb beyond the injury",
-  "off": ["feels light touch"]
+  "text": "distal sensory loss",
+  "plain": "numb beyond the injury",
+  "off": ["light touch intact"]
  },
  "weak-beyond": {
   "line": "limb",
-  "text": "weak beyond the injury",
-  "off": ["fingers and toes move with full power"]
+  "text": "distal weakness",
+  "plain": "weak beyond the injury",
+  "off": ["full power in the fingers and toes"]
  },
  "stretch-pain": {
   "line": "limb",
-  "text": "stretching the fingers or toes gives far more pain",
-  "off": ["fingers and toes move with full power"]
+  "text": "pain on passive stretch",
+  "plain": "stretching the fingers or toes gives far more pain",
+  "off": ["full power in the fingers and toes"]
  },
- "tense-limb": {"line": "limb", "text": "tight and hard"},
+ "tense-limb": {"line": "limb", "text": "tense compartment", "plain": "tight and hard"},
  "gibbus": {
   "line": "back",
-  "text": "small sharp hump",
-  "off": ["no hump or swelling"]
+  "text": "gibbus",
+  "plain": "small sharp hump",
+  "off": ["no gibbus or swelling"]
  },
  "one-vertebra": {
   "line": "back",
-  "text": "one vertebra very tender on tapping",
-  "off": ["spine not tender on tapping"]
+  "text": "vertebral percussion tenderness",
+  "plain": "one vertebra very tender on tapping",
+  "off": ["no spinal percussion tenderness"]
  },
  "stiff-back": {
   "line": "back",
-  "text": "back held stiff",
-  "off": ["bends freely"]
+  "text": "rigid back",
+  "plain": "back held stiff",
+  "off": ["full range of movement"]
  },
  "spasm": {
   "line": "back",
-  "text": "muscle spasm on one or both sides",
-  "off": ["bends freely"]
+  "text": "paraspinal muscle spasm",
+  "plain": "muscle spasm on one or both sides",
+  "off": ["full range of movement"]
  },
  "bend-limited": {
   "line": "back",
-  "text": "bending forward limited",
-  "off": ["bends freely"]
+  "text": "lumbar flexion limited",
+  "plain": "bending forward limited",
+  "off": ["full range of movement"]
  },
  "si-tender": {
   "line": "back",
-  "text": "sacroiliac joints tender",
+  "text": "sacroiliac joint tenderness",
+  "plain": "sacroiliac joints tender",
   "off": ["hips and sacroiliac joints not painful"]
  },
  "step": {
   "line": "back",
-  "text": "step felt in the low spine",
-  "off": ["no hump or swelling"]
+  "text": "palpable lumbar step",
+  "plain": "step felt in the low spine",
+  "off": ["no gibbus or swelling"]
  },
  "new-curve": {
   "line": "back",
-  "text": "new curve and lost height",
-  "off": ["no hump or swelling"]
+  "text": "new kyphosis with height loss",
+  "plain": "new curve and lost height",
+  "off": ["no gibbus or swelling"]
  },
- "coccyx": {"line": "back", "text": "tip of the tailbone tender"},
+ "coccyx": {"line": "back", "text": "coccygeal tenderness", "plain": "tip of the tailbone tender"},
  "extension": {
   "line": "back",
-  "text": "bending backward brings on the pain and forward eases it",
-  "off": ["bends freely"]
+  "text": "pain on extension and relief on flexion",
+  "plain": "bending backward brings on the pain and forward eases it",
+  "off": ["full range of movement"]
  },
  "pelvis-tender": {
   "line": "back",
-  "text": "pubic joint tender and leg raise hurts in front",
+  "text": "pubic symphysis tenderness",
+  "plain": "pubic joint tender and leg raise hurts in front",
   "off": ["hips and sacroiliac joints not painful"]
  },
- "neck-move": {"line": "back", "text": "neck movement brings on the arm pain"},
+ "neck-move": {
+  "line": "back",
+  "text": "neck movement reproduces the arm pain",
+  "plain": "neck movement brings on the arm pain"
+ },
  "spine-bruise": {
   "line": "back",
-  "text": "bruise or swelling over the spine",
-  "off": ["no hump or swelling"]
+  "text": "spinal bruising or swelling",
+  "plain": "bruise or swelling over the spine",
+  "off": ["no gibbus or swelling"]
  },
- "ribs-spine": {"line": "back", "text": "tender ribs and shins"},
+ "ribs-spine": {"line": "back", "text": "rib and tibial tenderness", "plain": "tender ribs and shins"},
  "wall-spot": {
   "line": "chest-wall",
-  "text": "pressing one spot gives the same pain",
-  "off": ["not tender over the ribs or breastbone"]
+  "text": "reproducible point tenderness",
+  "plain": "pressing one spot gives the same pain",
+  "off": ["no rib or sternal tenderness"]
  },
  "rib-fracture": {
   "line": "chest-wall",
-  "text": "sore over a rib with grating",
-  "off": ["not tender over the ribs or breastbone"]
+  "text": "rib tenderness with crepitus",
+  "plain": "sore over a rib with grating",
+  "off": ["no rib or sternal tenderness"]
  },
  "wall-bruise": {
   "line": "chest-wall",
@@ -1966,12 +2271,14 @@ OPD_DATA.add("findings", {
  },
  "crackling": {
   "line": "chest-wall",
-  "text": "crackling under the skin",
-  "off": ["no crackling under the skin"]
+  "text": "subcutaneous crepitus",
+  "plain": "crackling under the skin",
+  "off": ["no subcutaneous crepitus"]
  },
  "calf-both": {
   "line": "calves",
-  "text": "both calves very tender",
+  "text": "marked bilateral calf tenderness",
+  "plain": "both calves very tender",
   "off": ["no calf tenderness"]
  },
  "muscles-tense": {
@@ -1981,80 +2288,97 @@ OPD_DATA.add("findings", {
  },
  "eschar": {
   "line": "skin",
-  "text": "black scab like a cigarette burn",
-  "off": ["no eschar in the armpits or groins or at the waist"]
+  "text": "eschar (black scab)",
+  "plain": "black scab like a cigarette burn",
+  "off": ["no eschar in the axillae or groins or at the waist"]
  },
  "petechiae": {
   "line": "skin",
-  "text": "small red spots that do not fade",
-  "off": ["no petechiae or bruises"]
+  "text": "petechiae (non-blanching)",
+  "plain": "small red spots that do not fade",
+  "off": ["no petechiae or ecchymoses"]
  },
  "bruises": {
   "line": "skin",
-  "text": "bruises",
-  "off": ["no petechiae or bruises"]
+  "text": "ecchymoses",
+  "plain": "bruises",
+  "off": ["no petechiae or ecchymoses"]
  },
  "rose-spots": {
   "line": "skin",
-  "text": "a few pink spots on the trunk",
+  "text": "rose spots on the trunk",
+  "plain": "a few pink spots on the trunk",
   "off": ["no rash"]
  },
  "dengue-rash": {
   "line": "skin",
-  "text": "red skin with pale islands",
+  "text": "erythema with islands of sparing",
+  "plain": "red skin with pale islands",
   "off": ["no rash"]
  },
  "maculopap": {
   "line": "skin",
-  "text": "flat and raised red rash",
+  "text": "maculopapular rash",
+  "plain": "flat and raised red rash",
   "off": ["no rash"]
  },
  "scratch": {
   "line": "skin",
-  "text": "scratch marks",
-  "off": ["no scratch marks"]
+  "text": "excoriations",
+  "plain": "scratch marks",
+  "off": ["no excoriations"]
  },
  "spider": {"line": "skin", "text": "spider naevi"},
  "hives": {
   "line": "skin",
-  "text": "hives",
+  "text": "urticaria",
+  "plain": "hives",
   "off": ["no rash"]
  },
  "purpura": {
   "line": "skin",
-  "text": "raised purple spots on the legs and buttocks",
-  "off": ["no rash", "no petechiae or bruises"]
+  "text": "palpable purpura on the legs and buttocks",
+  "plain": "raised purple spots on the legs and buttocks",
+  "off": ["no rash", "no petechiae or ecchymoses"]
  },
- "dark-folds": {"line": "skin", "text": "dark creases or folds"},
- "striae": {"line": "skin", "text": "purple stretch marks"},
+ "dark-folds": {"line": "skin", "text": "hyperpigmented creases or folds", "plain": "dark creases or folds"},
+ "striae": {"line": "skin", "text": "purple striae", "plain": "purple stretch marks"},
  "bite-mark": {"line": "skin", "text": "bite mark"},
  "tick": {"line": "skin", "text": "tick attached"},
- "boils": {"line": "skin", "text": "boil or pus spots"},
- "wound": {"line": "skin", "text": "wound or sore that could let infection in"},
+ "boils": {"line": "skin", "text": "furuncle or pustules", "plain": "boil or pus spots"},
+ "wound": {
+  "line": "skin",
+  "text": "portal of entry (wound or ulcer)",
+  "plain": "wound or sore that could let infection in"
+ },
  "dry-cold": {"line": "skin", "text": "dry cold skin"},
  "nodules-shin": {
   "line": "skin",
-  "text": "tender red lumps on the shins",
+  "text": "erythema nodosum on the shins",
+  "plain": "tender red lumps on the shins",
   "off": ["no rash"]
  },
  "pink-rings": {
   "line": "skin",
-  "text": "pink rings on the trunk",
+  "text": "erythema marginatum",
+  "plain": "pink rings on the trunk",
   "off": ["no rash"]
  },
- "nodules-elbow": {"line": "skin", "text": "firm lumps at the elbows"},
+ "nodules-elbow": {"line": "skin", "text": "subcutaneous nodules at the elbows", "plain": "firm lumps at the elbows"},
  "butterfly": {
   "line": "skin",
-  "text": "rash over both cheeks and the nose",
+  "text": "malar rash",
+  "plain": "rash over both cheeks and the nose",
   "off": ["no rash"]
  },
- "acne": {"line": "skin", "text": "acne or hair on the chin and chest"},
- "hair-loss": {"line": "skin", "text": "patchy hair loss"},
- "drip-site": {"line": "skin", "text": "red drip or injection site"},
+ "acne": {"line": "skin", "text": "acne or hirsutism", "plain": "acne or hair on the chin and chest"},
+ "hair-loss": {"line": "skin", "text": "patchy alopecia", "plain": "patchy hair loss"},
+ "drip-site": {"line": "skin", "text": "phlebitis at the cannula or injection site", "plain": "red drip or injection site"},
  "burn-cig": {
   "line": "skin",
-  "text": "burns or bruises of different ages",
-  "off": ["no petechiae or bruises"]
+  "text": "burns or bruises of differing ages",
+  "plain": "burns or bruises of different ages",
+  "off": ["no petechiae or ecchymoses"]
  },
  "bcg": {"line": "skin", "text": "red BCG scar"},
  "hot-skin": {
@@ -2069,12 +2393,14 @@ OPD_DATA.add("findings", {
  },
  "crepitus-skin": {
   "line": "skin-feel",
-  "text": "crackling under the skin",
-  "off": ["no swelling under the skin"]
+  "text": "subcutaneous crepitus",
+  "plain": "crackling under the skin",
+  "off": ["no subcutaneous swelling"]
  },
  "numb-skin": {
   "line": "skin-feel",
-  "text": "numb or painful beyond the red edge",
+  "text": "pain or numbness beyond the erythema",
+  "plain": "numb or painful beyond the red edge",
   "off": ["not tender"]
  },
  "cold-skin": {
@@ -2084,27 +2410,34 @@ OPD_DATA.add("findings", {
  },
  "abscess": {
   "line": "skin-feel",
-  "text": "soft in the middle",
-  "off": ["no swelling under the skin"]
+  "text": "fluctuant",
+  "plain": "soft in the middle",
+  "off": ["no subcutaneous swelling"]
  },
- "nodes-line": {"line": "skin-feel", "text": "red streak toward the groin or armpit"},
+ "nodes-line": {"line": "skin-feel", "text": "lymphangitic streak", "plain": "red streak toward the groin or armpit"},
  "no-fade": {
   "line": "rash",
-  "text": "spots do not fade on pressing",
-  "off": ["spots fade on pressing"]
+  "text": "non-blanching petechiae or purpura",
+  "plain": "spots do not fade on pressing",
+  "off": ["rash blanches on pressure"]
  },
  "raised-purple": {
   "line": "rash",
-  "text": "raised purple spots",
-  "off": ["spots fade on pressing"]
+  "text": "palpable purpura",
+  "plain": "raised purple spots",
+  "off": ["rash blanches on pressure"]
  },
- "burrow": {"line": "rash", "text": "small bumps with burrows"},
- "wheals": {"line": "rash", "text": "raised itchy wheals with pale middles"},
- "ring": {"line": "rash", "text": "ring with a scaly raised edge"},
- "silver": {"line": "rash", "text": "thick red patches with silver scale"},
+ "burrow": {"line": "rash", "text": "papules with burrows", "plain": "small bumps with burrows"},
+ "wheals": {"line": "rash", "text": "wheals with central pallor", "plain": "raised itchy wheals with pale middles"},
+ "ring": {"line": "rash", "text": "annular plaque with a scaly raised edge", "plain": "ring with a scaly raised edge"},
+ "silver": {
+  "line": "rash",
+  "text": "erythematous plaques with silvery scale",
+  "plain": "thick red patches with silver scale"
+ },
  "greasy": {"line": "rash", "text": "greasy yellow scale"},
- "weepy": {"line": "rash", "text": "red and wet with crusts"},
- "thick-dry": {"line": "rash", "text": "dry thick skin with scratch marks"},
+ "weepy": {"line": "rash", "text": "weeping crusted erythema", "plain": "red and wet with crusts"},
+ "thick-dry": {"line": "rash", "text": "lichenified excoriated skin", "plain": "dry thick skin with scratch marks"},
  "golden": {
   "line": "rash",
   "text": "honey-coloured crusts",
@@ -2112,28 +2445,33 @@ OPD_DATA.add("findings", {
  },
  "vesicles-group": {
   "line": "rash",
-  "text": "small blisters in a group",
-  "off": ["no blisters or peeling"]
+  "text": "grouped vesicles",
+  "plain": "small blisters in a group",
+  "off": ["no blisters or desquamation"]
  },
  "vesicles-band": {
   "line": "rash",
-  "text": "blisters in a band on one side",
-  "off": ["no blisters or peeling"]
+  "text": "unilateral dermatomal vesicles",
+  "plain": "blisters in a band on one side",
+  "off": ["no blisters or desquamation"]
  },
  "crops": {
   "line": "rash",
-  "text": "spots and blisters and crusts together",
-  "off": ["no blisters or peeling"]
+  "text": "papules and vesicles and crusts together",
+  "plain": "spots and blisters and crusts together",
+  "off": ["no blisters or desquamation"]
  },
  "tense-blisters": {
   "line": "rash",
-  "text": "large tight blisters",
-  "off": ["no blisters or peeling"]
+  "text": "tense bullae",
+  "plain": "large tight blisters",
+  "off": ["no blisters or desquamation"]
  },
  "loose-blisters": {
   "line": "rash",
-  "text": "loose blisters and raw skin",
-  "off": ["skin not painful", "no blisters or peeling"]
+  "text": "flaccid bullae with erosions",
+  "plain": "loose blisters and raw skin",
+  "off": ["skin not painful", "no blisters or desquamation"]
  },
  "dusky": {
   "line": "rash",
@@ -2142,80 +2480,131 @@ OPD_DATA.add("findings", {
  },
  "peels": {
   "line": "rash",
-  "text": "skin peels on rubbing",
-  "off": ["skin not painful", "no blisters or peeling"]
+  "text": "Nikolsky sign positive",
+  "plain": "skin peels on rubbing",
+  "off": ["skin not painful", "no blisters or desquamation"]
  },
  "eschar-swelling": {
   "line": "rash",
-  "text": "painless black centre with much swelling",
-  "off": ["no black scab"]
+  "text": "painless eschar with marked oedema",
+  "plain": "painless black centre with much swelling",
+  "off": ["no eschar"]
  },
  "black-scab": {
   "line": "rash",
-  "text": "black scab like a cigarette burn",
-  "off": ["no black scab"]
+  "text": "eschar (black scab)",
+  "plain": "black scab like a cigarette burn",
+  "off": ["no eschar"]
  },
- "morbilli": {"line": "rash", "text": "flat red spots that run together"},
- "herald": {"line": "rash", "text": "one larger oval patch with a scaly edge"},
- "fine-scale": {"line": "rash", "text": "pale or brown patches with fine scale on stretching"},
- "milk-white": {"line": "rash", "text": "milk-white patch with a sharp edge"},
- "brown-cheek": {"line": "rash", "text": "even brown patches"},
- "pale-numb": {"line": "rash", "text": "pale or coppery dry patch without hair"},
- "coppery": {"line": "rash", "text": "coppery spots"},
- "umbil-ulcer": {"line": "rash", "text": "painless sore with a raised edge"},
- "rolled": {"line": "rash", "text": "pearly or hard edge"},
- "comedones": {"line": "rash", "text": "blackheads and pus spots"},
- "flush": {"line": "rash", "text": "red cheeks and small bumps without blackheads"},
- "tiny-bumps": {"line": "rash", "text": "tiny clear or red bumps"},
- "punctum": {"line": "rash", "text": "central point or marks in a line"},
- "drug-patch": {"line": "rash", "text": "one round dark patch that comes back at the same place"},
+ "morbilli": {"line": "rash", "text": "confluent erythematous macules", "plain": "flat red spots that run together"},
+ "herald": {"line": "rash", "text": "herald patch", "plain": "one larger oval patch with a scaly edge"},
+ "fine-scale": {
+  "line": "rash",
+  "text": "hypopigmented or brown patches with fine scale",
+  "plain": "pale or brown patches with fine scale on stretching"
+ },
+ "milk-white": {"line": "rash", "text": "depigmented patch with a sharp edge", "plain": "milk-white patch with a sharp edge"},
+ "brown-cheek": {"line": "rash", "text": "uniform hyperpigmented patches", "plain": "even brown patches"},
+ "pale-numb": {
+  "line": "rash",
+  "text": "hypopigmented or coppery hairless patch",
+  "plain": "pale or coppery dry patch without hair"
+ },
+ "coppery": {"line": "rash", "text": "coppery macules", "plain": "coppery spots"},
+ "umbil-ulcer": {"line": "rash", "text": "painless ulcer with a raised edge", "plain": "painless sore with a raised edge"},
+ "rolled": {"line": "rash", "text": "pearly or indurated edge", "plain": "pearly or hard edge"},
+ "comedones": {"line": "rash", "text": "comedones and pustules", "plain": "blackheads and pus spots"},
+ "flush": {
+  "line": "rash",
+  "text": "malar erythema and papules without comedones",
+  "plain": "red cheeks and small bumps without blackheads"
+ },
+ "tiny-bumps": {"line": "rash", "text": "tiny clear or red papules", "plain": "tiny clear or red bumps"},
+ "punctum": {"line": "rash", "text": "central punctum or linear lesions", "plain": "central point or marks in a line"},
+ "drug-patch": {
+  "line": "rash",
+  "text": "recurrent fixed round dusky patch",
+  "plain": "one round dark patch that comes back at the same place"
+ },
  "pus-spots": {
   "line": "rash",
-  "text": "pus spots",
+  "text": "pustules",
+  "plain": "pus spots",
   "off": ["no pus"]
  },
  "fluctuant": {
   "line": "rash",
-  "text": "soft swelling full of pus",
+  "text": "fluctuant abscess",
+  "plain": "soft swelling full of pus",
   "off": ["no pus"]
  },
  "spread-red": {
   "line": "rash",
-  "text": "spreading redness with a raised hot edge",
+  "text": "spreading erythema with a raised warm edge",
+  "plain": "spreading redness with a raised hot edge",
   "off": ["skin not painful"]
  },
  "flesh-pain": {
   "line": "rash",
-  "text": "pain far beyond the red edge",
+  "text": "pain far beyond the erythema",
+  "plain": "pain far beyond the red edge",
   "off": ["skin not painful"]
  },
- "all-red": {"line": "rash", "text": "over nine tenths of the skin red and scaling"},
- "lines-scratch": {"line": "rash", "text": "only scratch marks"},
- "shape": {"line": "rash", "text": "shape of what touched the skin"},
- "sandpaper": {"line": "rash", "text": "rough like sandpaper"},
- "white-in-mouth": {"line": "rash", "text": "rash follows white grains inside the cheeks"},
- "tears-target": {"line": "rash", "text": "target-like rings"},
- "napkin": {"line": "rash", "text": "red with small spots at the edge"},
- "bruise-ages": {"line": "rash", "text": "bruises of different ages"},
+ "all-red": {
+  "line": "rash",
+  "text": "erythema and scaling of over 90% of the skin",
+  "plain": "over nine tenths of the skin red and scaling"
+ },
+ "lines-scratch": {"line": "rash", "text": "excoriations only", "plain": "only scratch marks"},
+ "shape": {"line": "rash", "text": "shape of the contactant", "plain": "shape of what touched the skin"},
+ "sandpaper": {"line": "rash", "text": "sandpaper texture", "plain": "rough like sandpaper"},
+ "white-in-mouth": {"line": "rash", "text": "rash after Koplik spots", "plain": "rash follows white grains inside the cheeks"},
+ "tears-target": {"line": "rash", "text": "target lesions", "plain": "target-like rings"},
+ "napkin": {"line": "rash", "text": "erythema with satellite lesions", "plain": "red with small spots at the edge"},
+ "bruise-ages": {"line": "rash", "text": "bruises of differing ages", "plain": "bruises of different ages"},
  "webs": {"line": "rash-where", "text": "finger webs and wrists and waist and genitals"},
- "flexures": {"line": "rash-where", "text": "elbow and knee folds"},
- "extensor": {"line": "rash-where", "text": "elbows and knees and lower back"},
- "face-down": {"line": "rash-where", "text": "from behind the ears and the face downward"},
- "trunk-out": {"line": "rash-where", "text": "trunk first and then the limbs"},
+ "flexures": {"line": "rash-where", "text": "elbow and knee flexures", "plain": "elbow and knee folds"},
+ "extensor": {"line": "rash-where", "text": "extensor surfaces and lower back", "plain": "elbows and knees and lower back"},
+ "face-down": {
+  "line": "rash-where",
+  "text": "cephalocaudal from the ears and face",
+  "plain": "from behind the ears and the face downward"
+ },
+ "trunk-out": {
+  "line": "rash-where",
+  "text": "trunk first then the limbs (centrifugal)",
+  "plain": "trunk first and then the limbs"
+ },
  "palms": {"line": "rash-where", "text": "palms and soles"},
- "light": {"line": "rash-where", "text": "face and neck and hands and stops at the collar and cuffs"},
- "covered": {"line": "rash-where", "text": "neck and back and folds under clothes"},
- "seb": {"line": "rash-where", "text": "eyebrows and beside the nose and behind the ears"},
- "groin-toes": {"line": "rash-where", "text": "groin or between the toes"},
- "ribs": {"line": "rash-where", "text": "along the ribs like a fir tree"},
+ "light": {
+  "line": "rash-where",
+  "text": "photodistributed (face and neck and hands)",
+  "plain": "face and neck and hands and stops at the collar and cuffs"
+ },
+ "covered": {
+  "line": "rash-where",
+  "text": "neck and back and covered flexures",
+  "plain": "neck and back and folds under clothes"
+ },
+ "seb": {
+  "line": "rash-where",
+  "text": "eyebrows and nasolabial folds and behind the ears",
+  "plain": "eyebrows and beside the nose and behind the ears"
+ },
+ "groin-toes": {"line": "rash-where", "text": "groin or toe webs", "plain": "groin or between the toes"},
+ "ribs": {
+  "line": "rash-where",
+  "text": "Christmas-tree pattern on the trunk",
+  "plain": "along the ribs like a fir tree"
+ },
  "legs-buttocks": {"line": "rash-where", "text": "legs and buttocks"},
- "one-side-band": {"line": "rash-where", "text": "one side in a band"},
+ "one-side-band": {"line": "rash-where", "text": "unilateral dermatomal", "plain": "one side in a band"},
  "cheeks": {"line": "rash-where", "text": "both cheeks"},
- "belly-marks": {"line": "rash-where", "text": "in the stretch marks of the belly"},
+ "belly-marks": {"line": "rash-where", "text": "in the abdominal striae", "plain": "in the stretch marks of the belly"},
  "one-limb": {"line": "rash-where", "text": "one limb"},
- "over-10": {"line": "rash-where", "text": "over a tenth of the skin"},
- "nappy": {"line": "rash-where", "text": "nappy area"},
- "nappy-folds": {"line": "rash-where", "text": "nappy area with the folds"},
+ "over-10": {"line": "rash-where", "text": "over 10% of the body surface", "plain": "over a tenth of the skin"},
+ "nappy": {"line": "rash-where", "text": "napkin area", "plain": "nappy area"},
+ "nappy-folds": {"line": "rash-where", "text": "napkin area with the flexures", "plain": "nappy area with the folds"},
  "mouth-hands-feet": {"line": "rash-where", "text": "mouth and hands and feet"},
  "beard": {"line": "rash-where", "text": "scalp or beard"},
  "burrows": {
@@ -2225,15 +2614,17 @@ OPD_DATA.add("findings", {
  },
  "waist-bumps": {
   "line": "scabies-places",
-  "text": "bumps at the waist or buttocks",
+  "text": "papules at the waist or buttocks",
+  "plain": "bumps at the waist or buttocks",
   "off": ["none at the waist or buttocks"]
  },
  "genital-bumps": {
   "line": "scabies-places",
-  "text": "bumps on the genitals or nipples",
+  "text": "papules on the genitals or nipples",
+  "plain": "bumps on the genitals or nipples",
   "off": ["none on the genitals or nipples"]
  },
- "infant-soles": {"line": "scabies-places", "text": "bumps on the palms and soles"},
+ "infant-soles": {"line": "scabies-places", "text": "papules on the palms and soles", "plain": "bumps on the palms and soles"},
  "tq-pos": {
   "line": "tourniquet",
   "text": "positive",
@@ -2241,54 +2632,64 @@ OPD_DATA.add("findings", {
  },
  "two-marks": {
   "line": "bite-limb",
-  "text": "two marks",
+  "text": "two puncture marks",
+  "plain": "two marks",
   "off": ["marks seen and drawn"]
  },
  "no-marks": {
   "line": "bite-limb",
-  "text": "no mark found",
+  "text": "no bite mark found",
+  "plain": "no mark found",
   "off": ["marks seen and drawn"]
  },
  "swell-local": {
   "line": "bite-limb",
-  "text": "swelling round the bite only",
+  "text": "local swelling only",
+  "plain": "swelling round the bite only",
   "off": ["no swelling"]
  },
  "swell-spread": {
   "line": "bite-limb",
-  "text": "swelling that spreads up the limb",
+  "text": "swelling progressing up the limb",
+  "plain": "swelling that spreads up the limb",
   "off": ["no swelling"]
  },
  "bite-black": {
   "line": "bite-limb",
-  "text": "blisters or black skin",
-  "off": ["no blisters or black skin"]
+  "text": "blisters or necrosis",
+  "plain": "blisters or black skin",
+  "off": ["no blisters or necrosis"]
  },
  "band": {
   "line": "bite-limb",
-  "text": "tight band still on",
-  "off": ["no tight band"]
+  "text": "tourniquet still on",
+  "plain": "tight band still on",
+  "off": ["no tourniquet"]
  },
  "tense": {
   "line": "bite-limb",
-  "text": "limb tight and hard",
+  "text": "limb tense and hard",
+  "plain": "limb tight and hard",
   "off": ["limb soft"]
  },
  "no-pulse-bite": {
   "line": "bite-limb",
-  "text": "no pulse beyond the bite",
+  "text": "distal pulse absent",
+  "plain": "no pulse beyond the bite",
   "off": ["pulses felt"]
  },
- "node-bite": {"line": "bite-limb", "text": "tender nodes above the bite"},
- "bruise-bite": {"line": "bite-limb", "text": "bruising round the bite"},
+ "node-bite": {"line": "bite-limb", "text": "tender regional lymph nodes", "plain": "tender nodes above the bite"},
+ "bruise-bite": {"line": "bite-limb", "text": "ecchymosis round the bite", "plain": "bruising round the bite"},
  "row-marks": {
   "line": "bite-limb",
-  "text": "a line of marks or many",
+  "text": "linear or multiple marks",
+  "plain": "a line of marks or many",
   "off": ["marks seen and drawn"]
  },
  "scratch-only": {
   "line": "bite-wound",
-  "text": "graze or scratch without blood",
+  "text": "abrasion or scratch without bleeding",
+  "plain": "graze or scratch without blood",
   "off": ["small clean wound not over a joint"]
  },
  "blood-bite": {
@@ -2298,346 +2699,414 @@ OPD_DATA.add("findings", {
  },
  "deep": {
   "line": "bite-wound",
-  "text": "deep puncture or torn flesh",
+  "text": "deep puncture or laceration",
+  "plain": "deep puncture or torn flesh",
   "off": ["small clean wound not over a joint"]
  },
  "knuckle": {
   "line": "bite-wound",
-  "text": "cut over a knuckle",
+  "text": "laceration over a knuckle",
+  "plain": "cut over a knuckle",
   "off": ["small clean wound not over a joint"]
  },
  "head-bite": {
   "line": "bite-wound",
-  "text": "bite on the head or face or neck or hands or genitals",
+  "text": "bite on the head or face or neck or hands or genitals (high risk)",
+  "plain": "bite on the head or face or neck or hands or genitals",
   "off": ["small clean wound not over a joint"]
  },
  "pus-bite": {
   "line": "bite-wound",
-  "text": "pus",
+  "text": "purulent discharge",
+  "plain": "pus",
   "off": ["no pus"]
  },
  "red-bite": {
   "line": "bite-wound",
-  "text": "spreading redness",
-  "off": ["no spreading redness"]
+  "text": "spreading erythema",
+  "plain": "spreading redness",
+  "off": ["no spreading erythema"]
  },
  "tendon-bite": {
   "line": "bite-wound",
-  "text": "finger or toe does not move fully against a push",
-  "off": ["every finger or toe moves fully against a push"]
+  "text": "tendon function impaired",
+  "plain": "finger or toe does not move fully against a push",
+  "off": ["tendon function intact in every finger and toe"]
  },
  "nerve-bite": {
   "line": "bite-wound",
-  "text": "numb or no pulse beyond the wound",
-  "off": ["feeling and pulses normal"]
+  "text": "distal neurovascular deficit",
+  "plain": "numb or no pulse beyond the wound",
+  "off": ["distal sensation and pulses normal"]
  },
  "tooth": {
   "line": "bite-wound",
-  "text": "tooth or dirt left inside",
+  "text": "retained tooth or dirt",
+  "plain": "tooth or dirt left inside",
   "off": ["small clean wound not over a joint"]
  },
  "whole-skin": {
   "line": "bite-wound",
-  "text": "licked on whole skin only",
+  "text": "lick on intact skin only",
+  "plain": "licked on whole skin only",
   "off": ["small clean wound not over a joint"]
  },
  "crush": {
   "line": "bite-wound",
-  "text": "crushed or dead flesh",
+  "text": "crushed or devitalised tissue",
+  "plain": "crushed or dead flesh",
   "off": ["small clean wound not over a joint"]
  },
  "vesicle-bite": {"line": "bite-wound", "text": "blisters at the bite"},
  "virchow": {
   "line": "nodes",
-  "text": "hard node above the left collarbone",
-  "off": ["no enlarged nodes in the neck"]
+  "text": "hard left supraclavicular node",
+  "plain": "hard node above the left collarbone",
+  "off": ["no cervical lymphadenopathy"]
  },
  "matted": {
   "line": "nodes",
-  "text": "matted nodes in the neck",
-  "off": ["no enlarged nodes in the neck"]
+  "text": "matted cervical nodes",
+  "plain": "matted nodes in the neck",
+  "off": ["no cervical lymphadenopathy"]
  },
  "front-tender": {
   "line": "nodes",
-  "text": "tender nodes at the front of the neck",
-  "off": ["no enlarged nodes in the neck"]
+  "text": "tender anterior cervical nodes",
+  "plain": "tender nodes at the front of the neck",
+  "off": ["no cervical lymphadenopathy"]
  },
  "back-neck": {
   "line": "nodes",
-  "text": "nodes at the back of the neck",
-  "off": ["no enlarged nodes in the neck"]
+  "text": "posterior cervical nodes",
+  "plain": "nodes at the back of the neck",
+  "off": ["no cervical lymphadenopathy"]
  },
  "behind-ears": {
   "line": "nodes",
-  "text": "nodes behind the ears",
-  "off": ["no enlarged nodes in the neck"]
+  "text": "postauricular nodes",
+  "plain": "nodes behind the ears",
+  "off": ["no cervical lymphadenopathy"]
  },
  "all-nodes": {
   "line": "nodes",
-  "text": "nodes in the neck and armpits and groins",
-  "off": ["no enlarged nodes in the neck", "none in the armpits or groins"]
+  "text": "generalised lymphadenopathy",
+  "plain": "nodes in the neck and armpits and groins",
+  "off": ["no cervical lymphadenopathy", "no axillary or inguinal lymphadenopathy"]
  },
  "axilla-hard": {
   "line": "nodes",
-  "text": "hard node in the armpit",
-  "off": ["none in the armpits or groins"]
+  "text": "hard axillary node",
+  "plain": "hard node in the armpit",
+  "off": ["no axillary or inguinal lymphadenopathy"]
  },
  "groin-tender": {
   "line": "nodes",
-  "text": "tender nodes in the groin",
-  "off": ["none in the armpits or groins"]
+  "text": "tender inguinal nodes",
+  "plain": "tender nodes in the groin",
+  "off": ["no axillary or inguinal lymphadenopathy"]
  },
  "near-eschar": {
   "line": "nodes",
-  "text": "tender nodes near a black scab",
-  "off": ["none in the armpits or groins"]
+  "text": "tender nodes near an eschar",
+  "plain": "tender nodes near a black scab",
+  "off": ["no axillary or inguinal lymphadenopathy"]
  },
  "hard-neck": {
   "line": "nodes",
-  "text": "hard node in the neck",
-  "off": ["no enlarged nodes in the neck"]
+  "text": "hard cervical node",
+  "plain": "hard node in the neck",
+  "off": ["no cervical lymphadenopathy"]
  },
- "big-hot": {"line": "nodes", "text": "large hot tender node"},
+ "big-hot": {"line": "nodes", "text": "large inflamed tender node", "plain": "large hot tender node"},
  "small-shotty": {
   "line": "nodes",
   "text": "small firm nodes under 1 cm",
-  "off": ["no enlarged nodes in the neck"]
+  "off": ["no cervical lymphadenopathy"]
  },
  "goitre": {
   "line": "neck",
-  "text": "enlarged thyroid",
+  "text": "goitre",
+  "plain": "enlarged thyroid",
   "off": ["thyroid not enlarged"]
  },
  "bull": {
   "line": "neck",
-  "text": "swollen bull neck",
+  "text": "bull neck",
+  "plain": "swollen bull neck",
   "off": ["no swelling"]
  },
  "neck-crackle": {
   "line": "neck",
-  "text": "crackling under the skin",
+  "text": "subcutaneous crepitus",
+  "plain": "crackling under the skin",
   "off": ["no swelling"]
  },
  "neck-stiff-pain": {
   "line": "neck",
-  "text": "tender upper neck joints",
+  "text": "upper cervical joint tenderness",
+  "plain": "tender upper neck joints",
   "off": ["not tender"]
  },
  "neck-lump": {
   "line": "neck",
-  "text": "lump in the neck",
+  "text": "neck mass",
+  "plain": "lump in the neck",
   "off": ["no swelling"]
  },
  "airway-lump": {
   "line": "neck",
-  "text": "swelling that presses on the windpipe",
+  "text": "neck swelling compressing the trachea",
+  "plain": "swelling that presses on the windpipe",
   "off": ["no swelling"]
  },
  "wax": {
   "line": "ears",
-  "text": "wax filling the canal",
-  "off": ["both canals clear"]
+  "text": "impacted cerumen",
+  "plain": "wax filling the canal",
+  "off": ["both ear canals clear"]
  },
  "pus-ear": {
   "line": "ears",
-  "text": "pus from a hole in the drum",
-  "off": ["both canals clear", "both drums whole and not red"]
+  "text": "perforated drum with otorrhoea",
+  "plain": "pus from a hole in the drum",
+  "off": ["both ear canals clear", "both tympanic membranes intact and not red"]
  },
  "drum-red": {
   "line": "ears",
-  "text": "red bulging drum",
-  "off": ["both drums whole and not red"]
+  "text": "red bulging tympanic membrane",
+  "plain": "red bulging drum",
+  "off": ["both tympanic membranes intact and not red"]
  },
  "attic": {
   "line": "ears",
-  "text": "pearly lump high in the drum",
-  "off": ["both drums whole and not red"]
+  "text": "attic cholesteatoma",
+  "plain": "pearly lump high in the drum",
+  "off": ["both tympanic membranes intact and not red"]
  },
  "mastoid": {
   "line": "ears",
-  "text": "tender swelling behind the ear",
-  "off": ["no swelling behind the ear"]
+  "text": "tender mastoid swelling",
+  "plain": "tender swelling behind the ear",
+  "off": ["no mastoid swelling"]
  },
  "hear-less": {
   "line": "ears",
-  "text": "hears less on one side",
+  "text": "unilateral hearing loss",
+  "plain": "hears less on one side",
   "off": ["hears a whisper on each side", "hears normally", "startles or turns to sound"]
  },
  "canal-sore": {
   "line": "ears",
-  "text": "swollen canal that hurts on moving the ear",
-  "off": ["both canals clear"]
+  "text": "swollen canal with tragal tenderness",
+  "plain": "swollen canal that hurts on moving the ear",
+  "off": ["both ear canals clear"]
  },
  "ear-blisters": {
   "line": "ears",
-  "text": "blisters on the ear",
-  "off": ["both canals clear"]
+  "text": "vesicles on the ear",
+  "plain": "blisters on the ear",
+  "off": ["both ear canals clear"]
  },
- "ear-normal": {"line": "ears", "text": "drums and hearing normal"},
+ "ear-normal": {"line": "ears", "text": "tympanic membranes and hearing normal", "plain": "drums and hearing normal"},
  "battle": {
   "line": "ears",
-  "text": "bruise behind the ear or blood in the canal",
-  "off": ["both canals clear", "no swelling behind the ear"]
+  "text": "mastoid bruising or haemotympanum",
+  "plain": "bruise behind the ear or blood in the canal",
+  "off": ["both ear canals clear", "no mastoid swelling"]
  },
  "clear-nose": {
   "line": "nose-sinuses",
-  "text": "clear runny nose",
+  "text": "clear rhinorrhoea",
+  "plain": "clear runny nose",
   "off": ["no discharge or polyps"]
  },
  "thick-nose": {
   "line": "nose-sinuses",
-  "text": "thick yellow discharge on one or both sides",
+  "text": "mucopurulent nasal discharge",
+  "plain": "thick yellow discharge on one or both sides",
   "off": ["no discharge or polyps"]
  },
  "turbinates": {
   "line": "nose-sinuses",
-  "text": "pale swollen lining",
-  "off": ["lining normal", "both nostrils open"]
+  "text": "pale swollen turbinates",
+  "plain": "pale swollen lining",
+  "off": ["mucosa normal", "both nostrils open"]
  },
  "sinus-tender": {
   "line": "nose-sinuses",
-  "text": "cheek or forehead tender",
+  "text": "sinus tenderness",
+  "plain": "cheek or forehead tender",
   "off": ["no sinus tenderness"]
  },
- "postnasal": {"line": "nose-sinuses", "text": "mucus at the back of the throat"},
+ "postnasal": {"line": "nose-sinuses", "text": "postnasal mucus", "plain": "mucus at the back of the throat"},
  "one-nostril": {
   "line": "nose-sinuses",
-  "text": "foul discharge from one nostril",
+  "text": "unilateral foul nasal discharge",
+  "plain": "foul discharge from one nostril",
   "off": ["no discharge or polyps"]
  },
  "nose-bleed": {
   "line": "nose-sinuses",
-  "text": "nose bleeding",
+  "text": "epistaxis",
+  "plain": "nose bleeding",
   "off": ["no discharge or polyps"]
  },
  "throat-red": {
   "line": "mouth-ears",
-  "text": "red throat without pus",
-  "off": ["throat and tonsils not red"]
+  "text": "pharyngeal erythema without exudate",
+  "plain": "red throat without pus",
+  "off": ["no pharyngeal or tonsillar erythema"]
  },
  "tonsil-pus": {
   "line": "mouth-ears",
-  "text": "swollen tonsils with pus",
-  "off": ["throat and tonsils not red", "no pus or membrane"]
+  "text": "swollen tonsils with exudate",
+  "plain": "swollen tonsils with pus",
+  "off": ["no pharyngeal or tonsillar erythema", "no exudate or membrane"]
  },
  "creamy": {
   "line": "mouth-ears",
-  "text": "creamy coat over both tonsils",
-  "off": ["throat and tonsils not red", "no pus or membrane"]
+  "text": "confluent creamy tonsillar exudate",
+  "plain": "creamy coat over both tonsils",
+  "off": ["no pharyngeal or tonsillar erythema", "no exudate or membrane"]
  },
  "membrane": {
   "line": "mouth-ears",
-  "text": "grey membrane that bleeds when lifted",
-  "off": ["no pus or membrane"]
+  "text": "adherent grey membrane",
+  "plain": "grey membrane that bleeds when lifted",
+  "off": ["no exudate or membrane"]
  },
  "trismus": {
   "line": "mouth-ears",
-  "text": "cannot open the mouth fully",
-  "off": ["opens the mouth fully"]
+  "text": "trismus",
+  "plain": "cannot open the mouth fully",
+  "off": ["mouth opening normal"]
  },
  "bulge": {
   "line": "mouth-ears",
-  "text": "bulge beside one tonsil with the uvula pushed across",
+  "text": "peritonsillar bulge with uvular deviation",
+  "plain": "bulge beside one tonsil with the uvula pushed across",
   "off": ["uvula central"]
  },
  "white-patches": {
   "line": "mouth-ears",
-  "text": "white patches that wipe off to a raw surface",
-  "off": ["no ulcers or white patches"]
+  "text": "white plaques that wipe off",
+  "plain": "white patches that wipe off to a raw surface",
+  "off": ["no ulcers or white plaques"]
  },
  "mouth-ulcers": {
   "line": "mouth-ears",
   "text": "mouth ulcers",
-  "off": ["no ulcers or white patches"]
+  "off": ["no ulcers or white plaques"]
  },
  "koplik": {
   "line": "mouth-ears",
-  "text": "white grains inside the cheeks",
-  "off": ["no ulcers or white patches"]
+  "text": "Koplik spots",
+  "plain": "white grains inside the cheeks",
+  "off": ["no ulcers or white plaques"]
  },
  "mouth-tumour": {
   "line": "mouth-ears",
-  "text": "hard lump or ulcer that does not heal",
-  "off": ["no ulcers or white patches"]
+  "text": "indurated non-healing ulcer or mass",
+  "plain": "hard lump or ulcer that does not heal",
+  "off": ["no ulcers or white plaques"]
  },
  "gum-bleed": {
   "line": "mouth-ears",
   "text": "bleeding gums",
   "off": ["teeth and gums healthy"]
  },
- "tongue-bite": {"line": "mouth-ears", "text": "bite on the side of the tongue"},
- "gum-black": {"line": "mouth-ears", "text": "dark patches on the gums"},
+ "tongue-bite": {"line": "mouth-ears", "text": "lateral tongue bite", "plain": "bite on the side of the tongue"},
+ "gum-black": {"line": "mouth-ears", "text": "gum hyperpigmentation", "plain": "dark patches on the gums"},
  "tongue-swollen": {"line": "mouth-ears", "text": "swollen tongue"},
  "grey-patches": {
   "line": "mouth-ears",
-  "text": "grey patches",
-  "off": ["no ulcers or white patches"]
+  "text": "mucous patches",
+  "plain": "grey patches",
+  "off": ["no ulcers or white plaques"]
  },
  "hfmd": {
   "line": "mouth-ears",
-  "text": "small blisters or ulcers at the back of the throat",
-  "off": ["no ulcers or white patches"]
+  "text": "vesicles or ulcers of the posterior pharynx",
+  "plain": "small blisters or ulcers at the back of the throat",
+  "off": ["no ulcers or white plaques"]
  },
- "palate-spots": {"line": "mouth-ears", "text": "red spots on the palate"},
+ "palate-spots": {"line": "mouth-ears", "text": "palatal petechiae", "plain": "red spots on the palate"},
  "tooth-abscess": {
   "line": "mouth-ears",
-  "text": "decayed tender tooth or swollen gum",
+  "text": "dental caries or gum abscess",
+  "plain": "decayed tender tooth or swollen gum",
   "off": ["teeth and gums healthy"]
  },
  "raw": {
   "line": "mouth-genitals",
-  "text": "raw lips and mouth and genitals",
-  "off": ["no sores or blisters"]
+  "text": "oral and genital mucosal erosions",
+  "plain": "raw lips and mouth and genitals",
+  "off": ["no ulcers or blisters"]
  },
  "eyes-red-sore": {
   "line": "mouth-genitals",
-  "text": "red sore eyes",
+  "text": "red painful eyes (conjunctivitis)",
+  "plain": "red sore eyes",
   "off": ["eyes not red"]
  },
  "lips-swollen": {
   "line": "mouth-genitals",
-  "text": "swollen lips or tongue",
+  "text": "angioedema of the lips or tongue",
+  "plain": "swollen lips or tongue",
   "off": ["lips and tongue not swollen"]
  },
  "sore-gen": {
   "line": "mouth-genitals",
-  "text": "painless sore on the genitals",
-  "off": ["no sores or blisters"]
+  "text": "painless genital ulcer",
+  "plain": "painless sore on the genitals",
+  "off": ["no ulcers or blisters"]
  },
  "genital-lumps": {
   "line": "mouth-genitals",
-  "text": "flat wet lumps at the anus or genitals",
-  "off": ["no sores or blisters"]
+  "text": "condylomata lata at the anus or genitals",
+  "plain": "flat wet lumps at the anus or genitals",
+  "off": ["no ulcers or blisters"]
  },
  "kd-lips": {
   "line": "mouth-genitals",
-  "text": "red cracked lips",
-  "off": ["no sores or blisters"]
+  "text": "fissured red lips",
+  "plain": "red cracked lips",
+  "off": ["no ulcers or blisters"]
  },
  "gums": {
   "line": "bleeding-points",
-  "text": "gums or nose ooze",
+  "text": "gingival bleeding or epistaxis",
+  "plain": "gums or nose ooze",
   "off": ["no bleeding from the gums or nose"]
  },
  "needle": {
   "line": "bleeding-points",
-  "text": "needle site or bite keeps bleeding",
+  "text": "persistent bleeding from the bite or needle site",
+  "plain": "needle site or bite keeps bleeding",
   "off": ["none from the bite or needle sites"]
  },
  "urine-dark": {
   "line": "bleeding-points",
-  "text": "red or dark urine",
+  "text": "haematuria or dark urine",
+  "plain": "red or dark urine",
   "off": ["urine clear"]
  },
- "clot-20": {"line": "bleeding-points", "text": "blood does not clot in 20 minutes"},
+ "clot-20": {
+  "line": "bleeding-points",
+  "text": "20WBCT positive (blood unclotted)",
+  "plain": "blood does not clot in 20 minutes"
+ },
  "suffusion": {
   "line": "eyes",
-  "text": "red eyes without discharge",
+  "text": "conjunctival suffusion without discharge",
+  "plain": "red eyes without discharge",
   "off": ["not red", "no conjunctival suffusion"]
  },
  "red-both": {
   "line": "eyes",
-  "text": "both eyes red and watering",
+  "text": "bilateral red watering eyes",
+  "plain": "both eyes red and watering",
   "off": ["not red"]
  },
  "red-one": {
@@ -2647,39 +3116,46 @@ OPD_DATA.add("findings", {
  },
  "hazy": {
   "line": "eyes",
-  "text": "hazy cornea with a mid-sized slow pupil",
+  "text": "hazy cornea with a mid-dilated pupil",
+  "plain": "hazy cornea with a mid-sized slow pupil",
   "off": ["cornea clear", "pupils equal and reacting", "red reflex seen in both eyes"]
  },
  "stain": {
   "line": "eyes",
-  "text": "grey or green-stained patch on the cornea",
+  "text": "corneal ulcer or fluorescein staining",
+  "plain": "grey or green-stained patch on the cornea",
   "off": ["cornea clear", "red reflex seen in both eyes"]
  },
  "lid-swollen": {
   "line": "eyes",
-  "text": "swollen lid",
-  "off": ["no swelling of the lids"]
+  "text": "eyelid oedema",
+  "plain": "swollen lid",
+  "off": ["no eyelid oedema"]
  },
  "proptosis": {
   "line": "eyes",
-  "text": "eye pushed forward or painful to move",
-  "off": ["no swelling of the lids"]
+  "text": "proptosis or painful eye movement",
+  "plain": "eye pushed forward or painful to move",
+  "off": ["no eyelid oedema"]
  },
- "stare": {"line": "eyes", "text": "staring eyes with lid lag"},
+ "stare": {"line": "eyes", "text": "lid retraction with lid lag", "plain": "staring eyes with lid lag"},
  "droop-water": {
   "line": "eyes",
-  "text": "red watering eye with a drooping lid",
+  "text": "red watering eye with ptosis",
+  "plain": "red watering eye with a drooping lid",
   "off": ["not red"]
  },
  "tiny-pupils": {
   "line": "eyes",
-  "text": "small pupils",
+  "text": "miosis",
+  "plain": "small pupils",
   "off": ["pupils equal and reacting"]
  },
  "raccoon": {
   "line": "eyes",
-  "text": "bruising round both eyes",
-  "off": ["no swelling of the lids"]
+  "text": "bilateral periorbital ecchymosis",
+  "plain": "bruising round both eyes",
+  "off": ["no eyelid oedema"]
  },
  "uveitis": {
   "line": "eyes",
@@ -2688,7 +3164,8 @@ OPD_DATA.add("findings", {
  },
  "papilloedema": {
   "line": "fundi",
-  "text": "both discs swollen",
+  "text": "bilateral papilloedema",
+  "plain": "both discs swollen",
   "off": ["disc margins sharp"]
  },
  "haemorrhage": {
@@ -2698,43 +3175,50 @@ OPD_DATA.add("findings", {
  },
  "acuity": {
   "line": "fundi",
-  "text": "sight reduced in one eye",
+  "text": "reduced acuity in one eye",
+  "plain": "sight reduced in one eye",
   "off": ["visual acuity normal"]
  },
  "fields": {
   "line": "fundi",
-  "text": "sight lost at both outer sides",
+  "text": "bitemporal hemianopia",
+  "plain": "sight lost at both outer sides",
   "off": ["fields full"]
  },
  "artery": {
   "line": "head-scalp",
-  "text": "temporal artery thick and tender with a weak pulse",
+  "text": "thickened tender temporal artery",
+  "plain": "temporal artery thick and tender with a weak pulse",
   "off": ["temporal arteries pulsate and are not tender"]
  },
  "scalp-sore": {
   "line": "head-scalp",
   "text": "scalp tender",
-  "off": ["scalp and jaw joints not tender", "scalp not tender"]
+  "off": ["scalp and temporomandibular joints not tender", "scalp not tender"]
  },
  "wound-head": {
   "line": "head-scalp",
-  "text": "swelling or wound of the scalp",
+  "text": "scalp haematoma or laceration",
+  "plain": "swelling or wound of the scalp",
   "off": ["no swelling or wound"]
  },
  "dent": {
   "line": "head-scalp",
-  "text": "dent or step in the skull",
+  "text": "palpable skull fracture (step)",
+  "plain": "dent or step in the skull",
   "off": ["no swelling or wound"]
  },
  "jaw-sore": {
   "line": "head-scalp",
-  "text": "jaw joint or teeth tender",
-  "off": ["scalp and jaw joints not tender", "scalp not tender"]
+  "text": "temporomandibular or dental tenderness",
+  "plain": "jaw joint or teeth tender",
+  "off": ["scalp and temporomandibular joints not tender", "scalp not tender"]
  },
  "neck-c2": {
   "line": "head-scalp",
-  "text": "upper neck tender",
-  "off": ["upper neck not tender"]
+  "text": "upper cervical tenderness",
+  "plain": "upper neck tender",
+  "off": ["no upper cervical tenderness"]
  },
  "nits": {
   "line": "scalp-nails",
@@ -2743,37 +3227,43 @@ OPD_DATA.add("findings", {
  },
  "bald-scaly": {
   "line": "scalp-nails",
-  "text": "bald scaly patch",
-  "off": ["no scales or bald patches"]
+  "text": "scaly patch of alopecia",
+  "plain": "bald scaly patch",
+  "off": ["no scaling or alopecia"]
  },
  "scalp-scale": {
   "line": "scalp-nails",
   "text": "thick scale on the scalp",
-  "off": ["no scales or bald patches"]
+  "off": ["no scaling or alopecia"]
  },
  "nails-thick": {
   "line": "scalp-nails",
-  "text": "thick yellow nails",
+  "text": "thickened yellow nails (onychomycosis)",
+  "plain": "thick yellow nails",
   "off": ["nails smooth and not thick or pitted"]
  },
  "nails-pit": {
   "line": "scalp-nails",
-  "text": "pitted nails",
+  "text": "nail pitting",
+  "plain": "pitted nails",
   "off": ["nails smooth and not thick or pitted"]
  },
  "font-sunken": {
   "line": "fontanelle",
-  "text": "soft spot sunken",
+  "text": "sunken fontanelle",
+  "plain": "soft spot sunken",
   "off": ["flat and soft"]
  },
  "font-tense": {
   "line": "fontanelle",
-  "text": "soft spot bulging and tense",
+  "text": "bulging tense fontanelle",
+  "plain": "soft spot bulging and tense",
   "off": ["flat and soft"]
  },
  "head-large": {
   "line": "fontanelle",
-  "text": "head size crossing the lines upward",
-  "off": ["head size on its usual line"]
+  "text": "head circumference crossing centiles upward",
+  "plain": "head size crossing the lines upward",
+  "off": ["head circumference on its centile"]
  }
 });

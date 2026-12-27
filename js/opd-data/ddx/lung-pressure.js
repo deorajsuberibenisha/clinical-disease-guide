@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "lung-pressure": {
-  "name": "High pressure in the lungs, or chronic mountain sickness",
+  "name": "Pulmonary hypertension or chronic mountain sickness",
   "page": "pulmonary-hypertension",
   "ask": [
    "Breathless on effort for months, with a clear chest and X-ray?",
-   "A faint or chest pain on climbing? Swollen legs?",
-   "Years at a high village, with headache, poor sleep, a dark red face and blue lips?",
+   "Syncope or chest pain on climbing? Pedal oedema?",
+   "Years at a high village, with headache, poor sleep, a plethoric face and central cyanosis?",
    "COPD, old TB, a clot, a heart valve, loud snoring?"
   ],
   "exam": ["heart", "jvp-legs", "general", "chest", "hands"],
@@ -26,7 +26,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "20 to 40 mg (half to 1 tablet) each morning", "calc": null},
-    "note": "For swollen legs. Check potassium and kidneys after 1 to 2 weeks.",
+    "note": "For pedal oedema. Check potassium and kidneys after 1 to 2 weeks.",
     "link": "#/drug/furosemide",
     "avoidIn": {
      "pregnancy": {
@@ -52,14 +52,14 @@ OPD_DATA.add("ddx", {
     "sources": ["guide"]
    }
   ],
-  "noFirstLineVerdict": "Refer for an echocardiogram: now with a faint, this week with swollen legs. Treat what lies behind it. Mountain sickness of years: assess and live lower down if it can be done. Pregnancy is dangerous: talk about contraception.",
+  "noFirstLineVerdict": "Refer for an echocardiogram: now with syncope, this week with pedal oedema. Treat what lies behind it. Mountain sickness of years: assess and live lower down if it can be done. Pregnancy is dangerous: talk about contraception.",
   "sources": ["guide", "murtagh-ch38"],
-  "short": "High pressure in the lungs",
+  "short": "Pulmonary hypertension",
   "weights": {"breathlessness": 0.2, "dizziness": 0.2},
   "signs": ["dark red face", "plethoric", "plethora", "loud p2", "pulmonary hypertension", "chronic mountain sickness"],
   "look": [
-   {"sys": "cvs", "text": "Loud second sound, full neck veins, swollen legs"},
-   {"sys": "general", "text": "Blue lips, dark red face"}
+   {"sys": "cvs", "text": "Loud second sound, raised JVP, pedal oedema"},
+   {"sys": "general", "text": "Central cyanosis, plethoric face"}
   ],
   "first": [
    {"test": "ecg", "when": null},

@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "biliary": {
-  "name": "Biliary colic or cholecystitis (gallstones)",
+  "name": "Biliary colic or acute cholecystitis (gallstones)",
   "page": "gallstones-adult",
   "ask": [
    "Steady pain in the right upper or upper middle abdomen, often after a fatty meal, going to the right shoulder or back?",
    "Gone within about 6 hours (colic), or lasting longer with fever (cholecystitis)?",
-   "Yellow eyes, dark urine or shaking chills? Think of cholangitis.",
+   "Jaundice, dark urine or shaking chills? Think of cholangitis.",
    "Known gallstones, or the same pain before?"
   ],
   "exam": ["general", "eyes", "abdomen"],
@@ -40,13 +40,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: diclofenac is not recommended in moderate kidney impairment."
+      "text": "NEMF: diclofenac is not recommended in moderate renal impairment."
      },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "NEMF: diclofenac is not recommended in severe kidney impairment."
-     }
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: diclofenac is not recommended in severe renal impairment."}
     ],
     "sources": ["guide", "neml2025"]
    },
@@ -78,7 +74,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -149,7 +145,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
-  "short": "Gallstones or cholecystitis",
+  "short": "Biliary colic or cholecystitis",
   "weights": {
    "abdominal-pain": 2.6,
    "fever": 1.2,

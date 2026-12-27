@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "bone-tumour": {
-  "name": "Bone tumour or cancer in the bone",
+  "name": "Primary bone tumour or bone metastases",
   "page": "bone-tumours",
   "ask": [
    "Deep pain, worse at night, growing over weeks, not from moving?",
@@ -52,7 +52,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": 12
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: avoid codeine, or give less, in kidney impairment."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: avoid codeine, or give less, in renal impairment."}
     ],
     "sources": ["neml2025", "guide"]
    },
@@ -62,14 +62,14 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "2.5 to 5 mg IV slowly, repeated every 5 to 15 minutes until comfortable", "calc": null},
-    "note": "For severe pain, or a broken bone.",
+    "note": "For severe pain, or a fracture.",
     "link": "#/drug/morphine",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["neml2025"]
@@ -77,7 +77,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "X-ray within days, and refer. No needle or biopsy before talking to the orthopaedic surgeon. Crutches: the bone can break.",
   "sources": ["guide", "murtagh-ch25"],
-  "short": "Bone tumour",
+  "short": "Bone tumour or metastases",
   "weights": {"joint-pain": 0.4, "fever": 0, "chest-pain": 0.2},
   "signs": [
    "osteosarcoma",

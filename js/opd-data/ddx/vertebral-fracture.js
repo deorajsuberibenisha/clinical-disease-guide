@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "vertebral-fracture": {
-  "name": "Osteoporotic fracture of a vertebra",
+  "name": "Osteoporotic vertebral compression fracture",
   "page": "osteoporosis-adult",
   "ask": [
    "Sudden pain after a small fall, bending or lifting, or for no reason?",
@@ -12,7 +12,7 @@ OPD_DATA.add("ddx", {
   "tests": [
    {"test": "xray-spine", "supports": "A wedge or a flat vertebra", "against": "Can be normal in the first days"},
    {"test": "cbc", "supports": "Anaemia or a very high ESR: myeloma, TB", "against": ""},
-   {"test": "calcium", "supports": "High: cancer. Low: soft bones", "against": "Normal in osteoporosis"},
+   {"test": "calcium", "supports": "High: cancer. Low: osteomalacia", "against": "Normal in osteoporosis"},
    {"test": "rft", "supports": "Before treating the bone", "against": ""},
    {"test": "dxa", "supports": "Bone density", "against": ""}
   ],
@@ -46,7 +46,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": 12
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: avoid codeine, or give less, in kidney impairment."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: avoid codeine, or give less, in renal impairment."}
     ],
     "sources": ["neml2025", "guide"]
    },
@@ -56,14 +56,14 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "1 tablet twice daily with food", "calc": null},
-    "note": "Every day. Stocked at RRH and NRH. Not with a high calcium or kidney stones (NEMF).",
+    "note": "Every day. Stocked at RRH and NRH. Not with a high calcium or renal calculi (NEMF).",
     "link": "#/drug/calcium_vitd",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: calcium with vitamin D needs care in kidney disease; check the calcium."
+      "text": "NEMF: calcium with vitamin D needs care in renal disease; check the calcium."
      }
     ],
     "sources": ["neml2025", "guide"]
@@ -74,7 +74,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet (500 mg of calcium) twice daily with food", "calc": null},
-    "note": "Where the tablet with vitamin D is not stocked. Not with a high calcium or kidney stones (NEMF).",
+    "note": "Where the tablet with vitamin D is not stocked. Not with a high calcium or renal calculi (NEMF).",
     "link": "#/drug/calcium_carbonate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -86,7 +86,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "70 mg once a week, on the same day", "calc": null},
-    "note": "Once the calcium and kidneys are normal; STG 2024 refers for it. On waking, with a full glass of water, then upright and no food for 30 minutes. Not for someone who cannot sit up, or with trouble swallowing. Stocked at RRH and NRH.",
+    "note": "Once the calcium and kidneys are normal; STG 2024 refers for it. On waking, with a full glass of water, then upright and no food for 30 minutes. Not for someone who cannot sit up, or with dysphagia. Stocked at RRH and NRH.",
     "link": "#/drug/alendronate",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Alendronate: NEMF pregnancy category C, and it stays in the bone for years."},
@@ -101,7 +101,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Short rest, then up and walking within days. Refer with weak legs, or pain that stays bad after 6 weeks.",
   "sources": ["stg2024", "guide", "murtagh-ch27"],
-  "short": "Osteoporotic fracture",
+  "short": "Osteoporotic vertebral fracture",
   "weights": {"back-pain": 0.9, "fever": -1, "chest-pain": 0.3},
   "signs": ["lost height", "loss of height", "wedge", "compression fracture", "vertebral fracture"],
   "look": [

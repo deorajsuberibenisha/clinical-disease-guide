@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "strep-pharyngitis": {
-  "name": "Strep throat (group A streptococcal tonsillitis)",
+  "name": "Streptococcal tonsillopharyngitis (group A)",
   "page": "tonsillopharyngitis",
   "ask": [
-   "Fever, pus on swollen tonsils, and tender swollen glands at the front of the neck?",
-   "No cough and no runny nose? Score it with Centor (see the approach).",
-   "Rheumatic fever or rheumatic heart disease before? Then treat every strep throat fully.",
-   "Could it be glandular fever instead: a teenager or young adult, very tired, with glands at the back of the neck? Then avoid amoxicillin.",
+   "Fever, tonsillar exudate, and tender anterior cervical nodes?",
+   "No cough and no rhinorrhoea? Use the Centor score (see the approach).",
+   "Rheumatic fever or rheumatic heart disease before? Then treat every streptococcal pharyngitis fully.",
+   "Could it be infectious mononucleosis instead: a teenager or young adult, very tired, with lymph nodes at the back of the neck? Then avoid amoxicillin.",
    "How many throat infections this year? Frequent ones may need an ENT opinion on tonsillectomy."
   ],
   "exam": ["general", "mouth-ears", "nodes", "skin", "heart"],
@@ -19,7 +19,7 @@ OPD_DATA.add("ddx", {
    {
     "test": "cbc",
     "supports": "Raised neutrophils fit a bacterial infection",
-    "against": "Many lymphocytes, some atypical, point to glandular fever"
+    "against": "Many lymphocytes, some atypical, point to infectious mononucleosis"
    }
   ],
   "treatment": [
@@ -29,7 +29,7 @@ OPD_DATA.add("ddx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {"text": "500 mg (2 capsules) three times daily for 10 days (STG 2024: 7 to 10 days)", "calc": null},
-    "note": "The STG 2024 choice. Finish the course: it prevents rheumatic fever. Murtagh prefers penicillin V for tonsillitis, because if the illness is really glandular fever most patients get a widespread rash with amoxicillin (about half with penicillin). When glandular fever is likely, check a blood count before giving any antibiotic.",
+    "note": "The STG 2024 choice. Finish the course: it prevents rheumatic fever. Murtagh prefers penicillin V for tonsillitis, because if the illness is really infectious mononucleosis most patients get a widespread rash with amoxicillin (about half with penicillin). When infectious mononucleosis is likely, check a blood count before giving any antibiotic.",
     "link": "#/drug/amoxicillin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -102,8 +102,8 @@ OPD_DATA.add("ddx", {
     "formulation": "Dexamethasone 4mg/mL injection (2mL) vial",
     "classes": [],
     "role": "severe",
-    "dose": {"text": "10 mg (2.5 mL) IM once, for very severe pain or trouble swallowing", "calc": null},
-    "note": "Optional, alongside the antibiotic. Look for a quinsy first.",
+    "dose": {"text": "10 mg (2.5 mL) IM once, for very severe pain or dysphagia", "calc": null},
+    "note": "Optional, alongside the antibiotic. Look for a peritonsillar abscess first.",
     "link": "#/drug/dexamethasone",
     "avoidIn": {
      "pregnancy": null,
@@ -119,7 +119,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch61"],
-  "short": "Strep throat",
+  "short": "Streptococcal pharyngitis",
   "weights": {"sore-throat": 2, "fever": 2, "cough": -1, "rash-itch": 0.2},
   "signs": [],
   "look": [

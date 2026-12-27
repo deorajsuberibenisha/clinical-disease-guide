@@ -14,7 +14,7 @@ OPD_DATA.add("ddx", {
    {"test": "rbs", "supports": "An abscess", "against": ""},
    {"test": "pus-swab", "supports": "Comes back, or an STI is possible", "against": ""},
    {"test": "cervix-biopsy", "supports": "Hard, fixed, or from 40", "against": ""},
-   {"test": "hiv-rapid", "supports": "An STI is possible: with a syphilis test", "against": ""}
+   {"test": "hiv-rapid", "supports": "An STI is possible: with syphilis serology", "against": ""}
   ],
   "treatment": [
    {
@@ -52,7 +52,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,

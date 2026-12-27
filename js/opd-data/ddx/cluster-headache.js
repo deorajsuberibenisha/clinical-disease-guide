@@ -5,7 +5,7 @@ OPD_DATA.add("ddx", {
   "ask": [
    "Attacks of severe pain around or behind one eye, always the same side, lasting 15 minutes to 3 hours?",
    "Restless, pacing or rocking during the attack, rather than lying still?",
-   "On the same side: a red, watering eye, a blocked or runny nostril, or a drooping eyelid?",
+   "On the same side: a red, watering eye, a blocked or runny nostril, or ptosis?",
    "Attacks at the same time each day, often 1 to 2 hours after falling asleep, every day for weeks, then gone for months?",
    "Mostly men. Alcohol sets off attacks during a bout."
   ],
@@ -51,7 +51,7 @@ OPD_DATA.add("ddx", {
      "text": "Prevention during a bout, started by a specialist: 240 to 960 mg a day, every 6 to 8 hours (NEMF), starting low (for example 80 mg, 2 tablets, every 8 hours) with an ECG before each increase",
      "calc": null
     },
-    "note": "The first-choice preventive (this guide's chapter). Not with heart block, a slow pulse or heart failure (NEMF). Stocked at NRH and RRH.",
+    "note": "The first-choice preventive (this guide's chapter). Not with heart block, bradycardia or heart failure (NEMF). Stocked at NRH and RRH.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -63,7 +63,7 @@ OPD_DATA.add("ddx", {
     "classes": ["nsaid"],
     "role": "avoid",
     "dose": {"text": "Tablets for pain do not help cluster attacks", "calc": null},
-    "note": "Paracetamol, NSAIDs, opioids and ergots by mouth work too slowly for attacks this short (this guide's cluster headache chapter).",
+    "note": "Paracetamol, Oral NSAIDs, opioids and ergots work too slowly for attacks this short (this guide's cluster headache chapter).",
     "link": "#/drug/ibuprofen",
     "avoidIn": {
      "pregnancy": {
@@ -77,7 +77,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -94,7 +94,7 @@ OPD_DATA.add("ddx", {
   "weights": {"headache": 2, "fever": -1},
   "signs": [],
   "look": [
-   {"sys": "eyes", "text": "Red watering eye, drooping lid on the painful side"}
+   {"sys": "eyes", "text": "Red watering eye, ptosis on the painful side"}
   ],
   "first": [],
   "avoid": null,

@@ -2649,7 +2649,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Food, a medicine, a sting or a cold before it",
+      "text": "Food, a medicine, a sting or a viral URTI before it",
       "keywords": [
        "after eating",
        "after food",
@@ -2889,7 +2889,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["winter", "bukhari", "hot bath", "hot baths", "hot stone bath", "dotsho", "heater", "worse after bath"]
      },
      {
-      "text": "Much soap, or water tablets",
+      "text": "Much soap, or diuretics",
       "keywords": ["much soap", "water tablet", "water tablets", "furosemide", "hydrochlorothiazide"]
      }
     ],
@@ -2955,7 +2955,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Flat, purple, itchy bumps on the wrists; white lines in the mouth",
+      "text": "Flat, purple, itchy papules on the wrists; white lines in the mouth",
       "keywords": ["flat purple", "purple bumps", "violaceous", "white lines in the mouth", "lacy", "lichen planus"]
      }
     ],
@@ -2973,7 +2973,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "A cold, sore throat or loose stool with it",
+      "text": "A viral URTI, sore throat or loose stool with it",
       "keywords": ["runny nose", "sore throat", "cold", "loose stool", "loose stools", "body ache", "bodyache"]
      },
      {
@@ -3092,7 +3092,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["yellow head", "white head", "fluctuant", "soft in the middle", "painful lump", "tender lump", "hot lump"]
      },
      {
-      "text": "Neck, armpit, buttock, groin, inner thigh",
+      "text": "Neck, axilla, buttock, groin, inner thigh",
       "keywords": ["armpit", "axilla", "buttock", "buttocks", "inner thigh", "neck"]
      },
      {
@@ -3142,7 +3142,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["fever", "febrile", "rigors", "chills", "shivering", "high temperature"]
      },
      {
-      "text": "Diabetes or swollen legs",
+      "text": "Diabetes or pedal oedema",
       "keywords": ["diabetes", "diabetic", "dm", "t2dm", "lymphoedema", "swollen leg", "swollen legs"]
      },
      {
@@ -3391,7 +3391,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["punched out sores", "painful sores", "known eczema"]
      },
      {
-      "text": "With a cold, the sun or a period",
+      "text": "With a viral URTI, the sun or a period",
       "keywords": ["with a cold", "with fever each time", "after sun", "with periods"]
      }
     ],
@@ -3422,7 +3422,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["red eyes", "red eye", "eyes red", "conjunctivitis", "watery eyes", "eye discharge"]
      },
      {
-      "text": "Cough or runny nose",
+      "text": "Cough or rhinorrhoea",
       "keywords": ["cough", "runny nose", "coryza"]
      },
      {
@@ -3454,7 +3454,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Glands behind the ears, sore joints",
+      "text": "Lymph nodes behind the ears, arthralgia",
       "keywords": ["glands behind the ears", "behind the ears glands", "glands at the back of the neck"]
      },
      {
@@ -3552,7 +3552,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Doxycycline, a water tablet, co-trimoxazole or an NSAID",
+      "text": "Doxycycline, a diuretic, co-trimoxazole or an NSAID",
       "keywords": [
        "doxycycline",
        "hydrochlorothiazide",
@@ -3695,7 +3695,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Low BP, a faint or vomiting",
+      "text": "Hypotension, syncope or vomiting",
       "keywords": [
        "low bp",
        "hypotension",
@@ -3758,7 +3758,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Sore mouth, lips, eyes or genitals",
+      "text": "Painful mouth, lips, eyes or genitals",
       "keywords": [
        "mouth sores",
        "sores in the mouth",
@@ -3800,7 +3800,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Fever, swollen face or glands",
+      "text": "Fever, facial swelling or lymph nodes",
       "keywords": [
        "swollen face",
        "facial swelling",
@@ -3979,7 +3979,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "Gums or nose bleed",
+      "text": "Gums or epistaxis",
       "keywords": ["bleeding gums", "gum bleeding", "gums bleeding", "nose bleed", "nosebleed", "nose bleeds", "epistaxis"]
      },
      {
@@ -3987,11 +3987,11 @@ OPD_DATA.add("presentations", {
       "keywords": ["heavy periods", "heavy menstrual bleeding", "black stool", "blood in stool", "blood in the stool"]
      },
      {
-      "text": "Raised, on the legs, with sore joints or belly pain",
+      "text": "Raised, on the legs, with arthralgia or abdominal pain",
       "keywords": ["raised spots", "raised spots on the legs", "raised purple", "joint pain", "abdominal pain"]
      },
      {
-      "text": "Blood in the urine",
+      "text": "Haematuria",
       "keywords": ["blood in urine", "blood in the urine", "haematuria", "hematuria", "dark urine"]
      },
      {
@@ -3999,7 +3999,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["warfarin", "aspirin", "blood thinner", "clopidogrel", "liver disease", "cirrhosis", "ara"]
      },
      {
-      "text": "Known low platelets",
+      "text": "Known thrombocytopenia",
       "keywords": ["low platelets", "platelets low", "itp", "platelet count"]
      }
     ],
@@ -4019,7 +4019,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["palms and soles", "palms", "soles", "palms soles"]
      },
      {
-      "text": "A painless sore on the genitals or mouth before",
+      "text": "A painless ulcer on the genitals or mouth before",
       "keywords": [
        "painless sore",
        "painless ulcer",
@@ -4046,7 +4046,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Does not itch, patchy hair loss, glands",
+      "text": "Does not itch, patchy hair loss, lymph nodes",
       "keywords": ["does not itch", "not itchy", "no itching", "no itch", "patchy hair loss", "hair loss", "glands all over"]
      }
     ],
@@ -4135,7 +4135,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Very ill, low BP",
+      "text": "Very ill, hypotension",
       "keywords": ["low bp", "hypotension", "bp 80", "bp 70", "bp 90", "confused", "very ill", "toxic"]
      },
      {
@@ -4179,7 +4179,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Draining neck glands, TB contact, weight loss",
+      "text": "Draining cervical nodes, TB contact, weight loss",
       "keywords": [
        "neck glands",
        "discharging glands",
@@ -4347,7 +4347,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["whole body", "all over", "entire body", "from head to toe", "90%"]
      },
      {
-      "text": "Shivering, swollen legs, weak",
+      "text": "Shivering, pedal oedema, weak",
       "keywords": ["shivering", "feels cold", "swollen legs", "weak"]
      },
      {
@@ -4423,7 +4423,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Sores in the mouth for weeks",
+      "text": "Oral ulcers for weeks",
       "keywords": ["mouth sores", "mouth ulcers", "sores in the mouth", "oral ulcers"]
      },
      {
@@ -4492,7 +4492,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["after a burn", "after burn", "after a rash", "after pimples", "after pimple", "after injury", "after wound"]
      },
      {
-      "text": "Dark velvet neck or armpits",
+      "text": "Dark velvet neck or axillae",
       "keywords": ["velvety", "neck and armpits", "dark neck", "acanthosis"]
      },
      {
@@ -4520,7 +4520,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "Yellow eyes, dark urine or pale stool",
+      "text": "Jaundice, dark urine or pale stool",
       "keywords": [
        "yellow eyes",
        "jaundice",
@@ -4533,7 +4533,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Kidney disease, swollen legs, little urine",
+      "text": "Renal disease, pedal oedema, oliguria",
       "keywords": ["ckd", "kidney disease", "kidney failure", "dialysis", "high creatinine", "swollen legs", "little urine"]
      },
      {
@@ -4601,7 +4601,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "In the stretch marks, not the navel",
+      "text": "In the stretch marks, not the umbilicus",
       "keywords": ["stretch marks", "striae", "abdomen", "belly"]
      },
      {
@@ -4682,7 +4682,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["rash after amoxicillin", "amoxicillin rash", "rash after antibiotic"]
      },
      {
-      "text": "Glands at the back of the neck or all over, or a big spleen",
+      "text": "Lymph nodes at the back of the neck or all over, or splenomegaly",
       "keywords": ["back of the neck", "posterior", "glands all over", "spleen", "splenomegaly"]
      }
     ],
@@ -4713,7 +4713,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["exudate", "white spots", "follicular"]
      },
      {
-      "text": "Tender glands at the front of the neck",
+      "text": "Tender lymph nodes at the front of the neck",
       "keywords": ["tender glands", "swollen glands", "neck glands", "tender nodes", "lymph nodes", "lymphadenopathy"]
      },
      {
@@ -4757,7 +4757,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["raynaud", "raynauds", "fingers turn white", "fingers turn blue", "white fingers"]
      },
      {
-      "text": "Miscarriages, a clot, swollen legs or foamy urine",
+      "text": "Miscarriages, VTE, pedal oedema or foamy urine",
       "keywords": [
        "miscarriage",
        "miscarriages",
@@ -4796,7 +4796,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Swollen glands in the groin",
+      "text": "Lymphadenopathy in the groin",
       "keywords": ["inguinal nodes", "groin swelling", "groin nodes", "inguinal lymph nodes", "swollen glands"]
      },
      {
@@ -4947,7 +4947,7 @@ OPD_DATA.add("presentations", {
     "onlyHere": true,
     "clues": [
      {
-      "text": "Thirst, much urine or weight loss",
+      "text": "Thirst, polyuria or weight loss",
       "keywords": [
        "thirst",
        "thirsty",
@@ -4983,7 +4983,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Boils, thrush or slow healing",
+      "text": "Furuncles, candidiasis or slow healing",
       "keywords": ["thrush", "slow healing", "recurrent infection", "recurrent infections", "recurrent boils"]
      }
     ],
@@ -4997,7 +4997,7 @@ OPD_DATA.add("presentations", {
     "onlyHere": true,
     "clues": [
      {
-      "text": "Little urine, or swelling",
+      "text": "Oliguria, or swelling",
       "keywords": [
        "little urine",
        "less urine",
@@ -5013,7 +5013,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Diabetes, high BP or known kidney disease",
+      "text": "Diabetes, hypertension or known renal disease",
       "keywords": ["diabetes", "diabetic", "hypertension", "htn", "ckd", "kidney disease", "dialysis", "high creatinine"]
      },
      {
@@ -5021,7 +5021,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["hiccup", "hiccups"]
      },
      {
-      "text": "Painkillers or herbal medicine",
+      "text": "Analgesics or herbal medicine",
       "keywords": ["nsaid", "nsaids", "diclofenac", "ibuprofen", "painkillers", "herbal", "traditional medicine"]
      }
     ]
@@ -5032,7 +5032,7 @@ OPD_DATA.add("presentations", {
     "onlyHere": true,
     "clues": [
      {
-      "text": "Yellow eyes",
+      "text": "Jaundice",
       "keywords": ["jaundice", "jaundiced", "icterus", "icteric", "yellow eyes", "yellowish eyes", "yellow skin"]
      },
      {
@@ -5085,7 +5085,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["fever", "febrile", "rigors", "chills", "shivering", "high temperature"]
      },
      {
-      "text": "Yellow eyes or dark urine",
+      "text": "Jaundice or dark urine",
       "keywords": [
        "jaundice",
        "jaundiced",
@@ -5159,7 +5159,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["pale", "pallor", "tired", "tiredness", "fatigue", "easy fatigability", "weak and tired", "palpitations"]
      },
      {
-      "text": "Heavy periods, births, piles or black stool",
+      "text": "Heavy periods, births, haemorrhoids or melaena",
       "keywords": [
        "heavy periods",
        "heavy menstrual bleeding",
@@ -5292,7 +5292,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Ara or beer, meat, a water tablet",
+      "text": "Ara or beer, meat, a diuretic",
       "keywords": [
        "ara",
        "alcohol",
@@ -5317,9 +5317,9 @@ OPD_DATA.add("presentations", {
   "sites": [
    {
     "id": "bumps",
-    "label": "Itchy bumps",
+    "label": "Itchy papules",
     "buttons": [
-     {"label": "Itchy bumps", "text": "itchy bumps"}
+     {"label": "Itchy papules", "text": "itchy bumps"}
     ],
     "words": [
      "itchy bumps",
@@ -5388,9 +5388,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "scaly",
-    "label": "Dry, scaly or ring patches",
+    "label": "Scaly or annular patches",
     "buttons": [
-     {"label": "Dry, scaly or ring patches", "text": "dry scaly or ring patches"}
+     {"label": "Scaly or annular patches", "text": "dry scaly or ring patches"}
     ],
     "words": [
      "scaly",
@@ -5480,9 +5480,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "wheals",
-    "label": "Wheals that come and go",
+    "label": "Transient wheals",
     "buttons": [
-     {"label": "Wheals that come and go", "text": "wheals that come and go"}
+     {"label": "Transient wheals", "text": "wheals that come and go"}
     ],
     "words": [
      "hives",
@@ -5530,9 +5530,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "blisters",
-    "label": "Blisters or raw skin",
+    "label": "Vesicles, bullae or erosions",
     "buttons": [
-     {"label": "Blisters or raw skin", "text": "blisters or raw skin"}
+     {"label": "Vesicles, bullae or erosions", "text": "blisters or raw skin"}
     ],
     "words": [
      "blister",
@@ -5600,9 +5600,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "pus",
-    "label": "Pus, hot skin or a sore",
+    "label": "Pustules, hot skin or an ulcer",
     "buttons": [
-     {"label": "Pus, hot skin or a sore", "text": "pus hot skin or a sore"}
+     {"label": "Pustules, hot skin or an ulcer", "text": "pus hot skin or a sore"}
     ],
     "words": [
      "pus",
@@ -7352,9 +7352,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "spots",
-    "label": "Sudden red or purple spots",
+    "label": "Sudden red or purpuric rash",
     "buttons": [
-     {"label": "Sudden red or purple spots", "text": "sudden spots red or purple"}
+     {"label": "Sudden red or purpuric rash", "text": "sudden spots red or purple"}
     ],
     "words": [
      "red spots",
@@ -7536,7 +7536,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "purple",
-    "label": "Purple spots or bruises",
+    "label": "Purpura or bruises",
     "words": [
      "purple spots",
      "purple spot",
@@ -7582,9 +7582,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "pale",
-    "label": "Pale or dark patches",
+    "label": "Hypo- or hyperpigmented patches",
     "buttons": [
-     {"label": "Pale or dark patches", "text": "patches pale or dark"}
+     {"label": "Hypo- or hyperpigmented patches", "text": "patches pale or dark"}
     ],
     "words": [
      "pale patch",
@@ -7639,7 +7639,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "dark",
-    "label": "Dark patches",
+    "label": "Hyperpigmented patches",
     "words": [
      "dark patch",
      "dark patches",
@@ -7681,9 +7681,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "itch-only",
-    "label": "Itch, nothing to see",
+    "label": "Itch without a rash",
     "buttons": [
-     {"label": "Itch, nothing to see", "text": "itch nothing to see"}
+     {"label": "Itch without a rash", "text": "itch nothing to see"}
     ],
     "words": [
      "itch nothing to see",
@@ -7971,7 +7971,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "anus",
-    "label": "Round the anus",
+    "label": "Perianal",
     "words": [
      "itching anus",
      "itching around the anus",
@@ -8003,7 +8003,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "sun",
-    "label": "Where the sun reaches",
+    "label": "Sun-exposed skin",
     "words": [
      "sunburn",
      "sun burn",
@@ -8110,9 +8110,9 @@ OPD_DATA.add("presentations", {
    {
     "title": "First: is this patient ill?",
     "points": [
-     "Fever, low BP, fast breathing, drowsy: treat as an emergency, then name the rash.",
-     "Skin that hurts more than it itches, blisters or peeling with a sore mouth or red eyes: a severe medicine rash.",
-     "Purple spots that stay when pressed, with a fever: antibiotic now, transfer now.",
+     "Fever, hypotension, tachypnoea, drowsy: treat as an emergency, then name the rash.",
+     "Skin that hurts more than it itches, blisters or peeling with a painful mouth or red eyes: a severe drug eruption.",
+     "Non-blanching purpura, with a fever: antibiotic now, transfer now.",
      "Pain far worse than the skin looks: a surgeon now."
     ],
     "sources": ["murtagh-ch113", "guide"]
@@ -8122,7 +8122,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "Look at it all, in good light, undressed. The patient shows one spot; the answer is often somewhere else.",
      "What is one single spot like: flat, raised, blister, pus, wheal, ring? Scratched skin misleads: find a fresh one.",
-     "Where: webs and wrists (scabies), folds (eczema, fungus), elbows and knees (psoriasis), sun places, one side in a band (shingles), palms and soles (syphilis, hand, foot and mouth disease, a medicine).",
+     "Where: webs and wrists (scabies), folds (eczema, fungus), elbows and knees (psoriasis), sun places, one side in a band (herpes zoster), palms and soles (syphilis, hand, foot and mouth disease, a medicine).",
      "Does it itch? No itch at all: think of syphilis, leprosy, a virus, or a growth."
     ],
     "sources": ["murtagh-ch110", "guide"]
@@ -8133,8 +8133,8 @@ OPD_DATA.add("presentations", {
      "Scabies",
      "Eczema and contact dermatitis",
      "Fungal infection of body, groin, feet",
-     "Bites and hives",
-     "Impetigo and boils",
+     "Bites and urticaria",
+     "Impetigo and furuncles",
      "Dry skin, above all in old people",
      "A virus, or a medicine",
      "Acne; seborrhoeic dermatitis; psoriasis"
@@ -8144,11 +8144,11 @@ OPD_DATA.add("presentations", {
    {
     "title": "Serious, not to be missed",
     "points": [
-     "Meningococcal infection; flesh-eating infection",
-     "Severe medicine rash (SJS, TEN, DRESS)",
+     "Meningococcal infection; necrotising fasciitis",
+     "Severe drug eruption (SJS, TEN, DRESS)",
      "Scrub typhus and dengue; measles and rubella",
      "Syphilis and early HIV",
-     "Low platelets, leukaemia, vasculitis",
+     "Thrombocytopenia, leukaemia, vasculitis",
      "Lymphoma, kidney or liver failure behind an itch",
      "Skin cancer, TB of the skin, leprosy",
      "Cholestasis in late pregnancy"
@@ -8173,9 +8173,9 @@ OPD_DATA.add("presentations", {
     "title": "Masquerades to check",
     "points": [
      "Medicines: the commonest one here",
-     "Diabetes: boils, candida, slow healing",
+     "Diabetes: furuncles, candida, slow healing",
      "Thyroid, too much or too little",
-     "Low iron",
+     "Iron deficiency",
      "Low mood and worry: skin picked and scratched",
      "A trapped nerve at the back: itch beside one shoulder blade"
     ],
@@ -8185,12 +8185,12 @@ OPD_DATA.add("presentations", {
     "title": "Examining the patient",
     "points": [
      "Temperature, pulse, BP, breathing.",
-     "Press the spots with a clear glass. Those that stay are blood.",
-     "Webs, wrists, armpits, waist, groin, feet; scalp, nails, palms, soles, mouth, eyes, genitals.",
-     "A black scab in the armpits, groin, under the bra or belt.",
-     "Pale patch: cotton wool with the eyes shut, then feel the ulnar, common peroneal and great auricular nerves.",
+     "Press the spots with a clear glass. Non-blanching means purpura.",
+     "Webs, wrists, axillae, waist, groin, feet; scalp, nails, palms, soles, mouth, eyes, genitals.",
+     "An eschar in the axillae, groin, under the bra or belt.",
+     "Hypopigmented patch: test light touch with cotton wool, eyes shut, then feel the ulnar, common peroneal and great auricular nerves.",
      "Stretch the skin and scratch: fine scale is a yeast; silver flakes and small bleeding points are psoriasis.",
-     "Glands, liver and spleen when there is a fever, or an itch without a rash."
+     "Lymph nodes, liver and spleen when there is a fever, or an itch without a rash."
     ],
     "sources": ["murtagh-ch110", "guide"]
    },
@@ -8273,19 +8273,19 @@ OPD_DATA.add("presentations", {
     "id": "medicine-rash",
     "ddx": "severe-medicine-rash",
     "sites": ["blisters", "spots", "purple", "scaly", "wheals"],
-    "text": "Severe medicine rash: painful skin, blisters, sore mouth or eyes, swollen face"
+    "text": "Severe drug eruption: painful skin, blisters, painful mouth or eyes, facial swelling"
    },
    {
     "id": "purple-spots",
     "ddx": "meningitis-encephalitis",
     "sites": ["spots", "purple"],
-    "text": "Meningococcal infection: fever with purple spots that stay when pressed"
+    "text": "Meningococcal infection: fever with non-blanching purpura"
    },
    {
     "id": "scrub",
     "ddx": "scrub-typhus",
     "sites": ["spots", "purple", "bite", "pus"],
-    "text": "Scrub typhus: fever, a black scab in the armpits, groin or waistline"
+    "text": "Scrub typhus: fever, an eschar in the axillae, groin or waistline"
    },
    {
     "id": "measles",
@@ -8297,25 +8297,25 @@ OPD_DATA.add("presentations", {
     "id": "severe-dengue",
     "ddx": "dengue",
     "sites": ["spots", "purple"],
-    "text": "Severe dengue: fever, belly pain, vomiting, bleeding"
+    "text": "Severe dengue: fever, abdominal pain, vomiting, bleeding"
    },
    {
     "id": "anaphylaxis",
     "ddx": "anaphylaxis",
     "sites": ["wheals", "bite"],
-    "text": "Anaphylaxis: hives or a sting with short breath, a swollen tongue, a faint"
+    "text": "Anaphylaxis: urticaria or a sting with dyspnoea, a swollen tongue, syncope"
    },
    {
     "id": "flesh",
     "ddx": "flesh-eating",
     "sites": ["pus", "blisters"],
-    "text": "Flesh-eating infection: pain far worse than the skin looks, blisters"
+    "text": "Necrotising fasciitis: pain far worse than the skin looks, blisters"
    },
    {
     "id": "leg-clot",
     "ddx": "cellulitis",
     "sites": ["limb"],
-    "text": "Clot in the leg: one swollen calf, no fever, after bed rest, surgery, travel or a birth"
+    "text": "DVT: one swollen calf, no fever, after bed rest, surgery, travel or a birth"
    },
    {
     "id": "late-pregnancy",
@@ -8340,20 +8340,20 @@ OPD_DATA.add("presentations", {
     "id": "leprosy",
     "ddx": "leprosy",
     "sites": ["pale", "scaly", "face"],
-    "text": "Leprosy: a patch that cannot feel cotton wool, thick nerves"
+    "text": "Leprosy: an anaesthetic patch, thickened nerves"
    },
    {
     "id": "chickenpox-pregnant",
     "ddx": "chickenpox",
     "female": true,
     "sites": ["blisters"],
-    "text": "Chickenpox in pregnancy: refer today"
+    "text": "Varicella in pregnancy: refer today"
    },
    {
     "id": "chickenpox",
     "ddx": "chickenpox",
     "sites": ["blisters"],
-    "text": "Severe chickenpox: short breath, drowsy, HIV, on steroid tablets"
+    "text": "Severe varicella: dyspnoea, drowsy, HIV, on steroid tablets"
    },
    {
     "id": "syphilis",
@@ -8365,13 +8365,13 @@ OPD_DATA.add("presentations", {
     "id": "all-red",
     "ddx": "erythroderma",
     "sites": ["scaly", "spots"],
-    "text": "Red skin all over: shivering, swollen legs, weak"
+    "text": "Red skin all over: shivering, pedal oedema, weak"
    },
    {
     "id": "anthrax",
     "ddx": "anthrax",
     "sites": ["pus"],
-    "text": "Anthrax: black painless sore, a sick or dead animal"
+    "text": "Anthrax: black painless ulcer, a sick or dead animal"
    },
    {
     "id": "skin-cancer",
@@ -8384,14 +8384,14 @@ OPD_DATA.add("presentations", {
     "id": "low-platelets",
     "ddx": "bleeding-rash",
     "sites": ["spots", "purple"],
-    "text": "Low platelets or leukaemia: purple spots, bleeding gums or nose, pale"
+    "text": "Thrombocytopenia or leukaemia: purpura, bleeding gums or nose, pale"
    },
    {
     "id": "illness-inside",
     "ddx": "inside-itch",
     "minDays": 14,
     "sites": ["itch-only"],
-    "text": "Lymphoma, liver or kidney failure: itch for weeks, nothing to see, losing weight"
+    "text": "Lymphoma, liver or renal failure: itch for weeks, nothing to see, losing weight"
    }
   ],
   "course": [
@@ -8404,7 +8404,7 @@ OPD_DATA.add("presentations", {
    {
     "from": 42,
     "sites": ["wheals"],
-    "text": "hives for over 6 weeks: now CBC, ESR and CRP; a cause is seldom found"
+    "text": "urticaria for over 6 weeks: now CBC, ESR and CRP; a cause is seldom found"
    },
    {
     "from": 0,
@@ -8431,7 +8431,7 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 6,
     "sites": ["bumps"],
-    "text": "bites, hives or prickly heat; the first scabies takes weeks to itch, a second one days"
+    "text": "bites, urticaria or prickly heat; the first scabies takes weeks to itch, a second one days"
    },
    {
     "from": 7,
@@ -8453,7 +8453,7 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 13,
     "sites": ["blisters"],
-    "text": "one side in a band is shingles, all over with a fever is chickenpox, with a sore mouth it is a medicine"
+    "text": "one side in a band is herpes zoster, all over with a fever is varicella, with a painful mouth it is a medicine"
    },
    {
     "from": 14,
@@ -8506,7 +8506,7 @@ OPD_DATA.add("presentations", {
    {
     "from": 0,
     "sites": ["face"],
-    "text": "acne, greasy scale, contact or sun; red cheeks with sore joints: lupus"
+    "text": "acne, greasy scale, contact or sun; red cheeks with arthralgia: lupus"
    },
    {
     "from": 0,
@@ -8516,7 +8516,7 @@ OPD_DATA.add("presentations", {
    {
     "from": 0,
     "sites": ["anus"],
-    "text": "piles, worms or fungus; look before treating"
+    "text": "haemorrhoids, worms or fungus; look before treating"
    },
    {
     "from": 0,
@@ -8526,7 +8526,7 @@ OPD_DATA.add("presentations", {
    {
     "from": 0,
     "to": 6,
-    "text": "with a fever: an infection or a medicine first; without: bites, hives, contact or a virus"
+    "text": "with a fever: an infection or a medicine first; without: bites, urticaria, contact or a virus"
    },
    {"from": 7, "to": 41, "text": "scabies, eczema and fungus are the usual ones; ask who else itches"},
    {"from": 42, "text": "eczema, fungus or psoriasis; a pale patch or a sore that stays: leprosy, TB, cancer"}
@@ -8534,16 +8534,16 @@ OPD_DATA.add("presentations", {
   "do": [
    {"text": "Temperature, BP, pulse; then the whole skin, undressed, in good light", "lead": true},
    {
-    "text": "Press the spots with a clear glass: those that stay are blood",
+    "text": "Press the spots with a clear glass: non-blanching means purpura",
     "sites": ["spots", "purple"]
    },
    {
-    "text": "Black scab: armpits, groin, waistline, under the breasts",
+    "text": "Eschar: axillae, groin, waistline, under the breasts",
     "sites": ["spots", "bite"],
     "named": true
    },
    {
-    "text": "Black scab: armpits, groin, waistline, under the breasts",
+    "text": "Eschar: axillae, groin, waistline, under the breasts",
     "words": ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo"]
    },
    {
@@ -8562,12 +8562,12 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Draw round one wheal: gone by tomorrow means hives",
+    "text": "Draw round one wheal: gone by tomorrow means urticaria",
     "sites": ["wheals"],
     "named": true
    },
    {
-    "text": "A band on one side? Sore mouth or eyes? Does the skin peel when rubbed?",
+    "text": "A band on one side? Painful mouth or eyes? Does the skin peel when rubbed?",
     "sites": ["blisters"],
     "named": true
    },
@@ -8579,7 +8579,7 @@ OPD_DATA.add("presentations", {
     "notWith": ["anthrax", "cellulitis", "flesh-eating"]
    },
    {
-    "text": "Hot swollen eyelid: sight, does the eye move without pain, does it bulge?",
+    "text": "Hot swollen eyelid: vision, does the eye move without pain, does it bulge?",
     "sites": ["pus", "face"],
     "named": true,
     "words": [
@@ -8601,7 +8601,7 @@ OPD_DATA.add("presentations", {
     "from": 28
    },
    {
-    "text": "Cotton wool on every patch with the eyes shut, then feel the nerves at the elbow, knee and neck",
+    "text": "Test light touch on every patch (cotton wool, eyes shut), then palpate the ulnar, common peroneal and great auricular nerves",
     "sites": ["pale"],
     "named": true
    },
@@ -8666,7 +8666,7 @@ OPD_DATA.add("presentations", {
     "notWith": ["pregnancy-itch"]
    },
    {
-    "text": "Hives for over 6 weeks: CBC with ESR, CRP",
+    "text": "Urticaria for over 6 weeks: CBC with ESR, CRP",
     "sites": ["wheals"],
     "named": true,
     "from": 42
@@ -8701,7 +8701,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Mixed creams from the shop: a steroid, a fungus and a germ medicine in one tube",
+    "text": "Mixed creams from the shop: a steroid, an antifungal and an antibacterial in one tube",
     "sites": ["scaly", "groin", "face"]
    },
    {

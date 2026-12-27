@@ -1,25 +1,25 @@
 OPD_DATA.add("ddx", {
  "simple-faint": {
-  "name": "Simple faint (vasovagal)",
+  "name": "Vasovagal syncope",
   "page": "syncope-adult",
   "ask": [
    "Standing long, heat, a crowd, pain, blood, a needle, a hot bath, straining, coughing or passing urine?",
-   "Warm, sweating, sick, sight going dark, then down?",
+   "Warm, sweating, nauseated, vision going dark, then collapse?",
    "Pale, awake within a minute, clear at once, tired after?",
    "The same before, when young?",
-   "On effort, lying down, with palpitations or no warning, or a young death in the family? That is not a simple faint."
+   "On effort, lying down, with palpitations or no warning, or a young death in the family? That is not vasovagal syncope."
   ],
   "exam": ["general", "standing-bp", "heart", "cns", "balance"],
   "tests": [
-   {"test": "ecg", "supports": "Every faint, once", "against": "Any change: the heart"},
-   {"test": "rbs", "supports": "", "against": "Low sugar"},
+   {"test": "ecg", "supports": "Every syncopal episode, once", "against": "Any change: the heart"},
+   {"test": "rbs", "supports": "", "against": "Hypoglycaemia"},
    {"test": "hb", "supports": "", "against": "Anaemia"},
    {"test": "pregnancy-test", "supports": "Common in early pregnancy", "against": ""}
   ],
   "treatment": [],
   "noFirstLineVerdict": "Lie them flat, legs up, until the colour is back. Say it only with a clear trigger, a normal ECG, and a normal heart, BP and sugar. Then: drink 2 to 3 L a day, eat breakfast, stand up slowly; at the first sign sit or lie down, cross the legs and clench the fists. Two faints without a cause: refer.",
   "sources": ["guide", "murtagh-ch43"],
-  "short": "Simple faint",
+  "short": "Vasovagal syncope",
   "weights": {"dizziness": 1.6},
   "signs": [],
   "look": [

@@ -5,17 +5,13 @@ OPD_DATA.add("ddx", {
   "ask": [
    "Discharge from the penis, or burning at the start of the stream? Thick and yellow suggests gonorrhoea; thin or clear, chlamydia.",
    "A new partner, or more than one, in the last 3 months? A partner with symptoms?",
-   "Swollen or painful testis, sores, sore joints or red eyes?",
-   "Treated already, and back again? Think of an untreated partner, trichomonas or a resistant germ, and refer.",
+   "Swollen or painful testis, sores, arthralgia or red eyes?",
+   "Treated already, and back again? Think of an untreated partner, trichomonas or a resistant organism, and refer.",
    "A woman with burning, but a clean urine test? Think of chlamydia."
   ],
   "exam": ["general", "penis", "testes", "nodes", "bimanual"],
   "tests": [
-   {
-    "test": "urine-re",
-    "supports": "Pus cells without bacteria",
-    "against": "Bacteria point to a bladder infection"
-   },
+   {"test": "urine-re", "supports": "Pus cells without bacteria", "against": "Bacteria point to cystitis"},
    {
     "test": "urethral-swab",
     "supports": "Gonorrhoea on the Gram stain",
@@ -32,7 +28,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "first-line",
     "dose": {"text": "1 g (4 vials of 250 mg) deep IM once", "calc": null},
-    "note": "For gonorrhoea, and doxycycline with it for chlamydia: treat both the same day. WHO 2024 and this guide give 1 g; STG 2024 gives 250 mg. Mix with lignocaine 1%, never into a vein with it. No sex until 7 days after both are treated.",
+    "note": "For gonorrhoea, and doxycycline with it for chlamydia: treat both the same day. WHO 2024 and this guide give 1 g; STG 2024 gives 250 mg. Mix with lignocaine 1%, never IV with it. No sex until 7 days after both are treated.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -94,7 +90,7 @@ OPD_DATA.add("ddx", {
     "link": "#/drug/cefixime",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: smaller doses in poor kidney function; ask first."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: smaller doses in poor renal function; ask first."}
     ],
     "sources": ["guide", "neml2025"]
    },

@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "kidney-stone": {
-  "name": "Kidney or ureter stone",
+  "name": "Renal or ureteric colic (urolithiasis)",
   "page": "stones-adult",
   "ask": [
    "Sudden severe loin pain going to the groin, testis or labia; cannot keep still?",
-   "Blood in the urine, or stones before?",
-   "Fever or shaking chills? An infected blocked kidney kills within hours.",
+   "Haematuria, or stones before?",
+   "Fever or shaking chills? An infected obstructed kidney kills within hours.",
    "One kidney, pregnant, or passing no urine?",
    "Over 60 and the first attack? Look at the aorta."
   ],
@@ -47,13 +47,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: diclofenac is not recommended in moderate kidney impairment."
+      "text": "NEMF: diclofenac is not recommended in moderate renal impairment."
      },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "NEMF: diclofenac is not recommended in severe kidney impairment."
-     }
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: diclofenac is not recommended in severe renal impairment."}
     ],
     "sources": ["neml2025", "guide"]
    },
@@ -77,7 +73,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -115,7 +111,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -138,7 +134,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {"text": "2 g (2 vials of 1 g) IV once daily", "calc": null},
-    "note": "Fever with a blocked kidney: after cultures, then urgent drainage at a referral hospital (this guide's stones chapter). Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
+    "note": "Fever with an obstructed kidney: after cultures, then urgent drainage at a referral hospital (this guide's stones chapter). Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -159,7 +155,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
-  "short": "Kidney stone",
+  "short": "Renal colic (urolithiasis)",
   "weights": {"abdominal-pain": 2.2, "urine-symptoms": 1.5, "back-pain": 1.4, "joint-pain": 0.1},
   "signs": [],
   "look": [
@@ -172,7 +168,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Possible infected blocked kidney: IV antibiotics (see Treatment), ultrasound, refer now",
+   "text": "Possible infected obstructed kidney: IV antibiotics (see Treatment), ultrasound, refer now",
    "words": ["pyonephrosis", "infected hydronephrosis"],
    "all": [
     ["fever", "febrile", "rigors", "chills", "shivering"],

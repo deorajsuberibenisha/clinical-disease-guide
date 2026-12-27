@@ -3422,7 +3422,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "A firm, uneven womb felt in the belly",
+      "text": "A firm, uneven uterus felt in the abdomen",
       "keywords": [
        "womb felt",
        "uterus felt",
@@ -3681,7 +3681,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Pills missed, or medicine for TB or fits",
+      "text": "Pills missed, or medicine for TB or seizures",
       "keywords": [
        "missed pill",
        "missed pills",
@@ -3708,7 +3708,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "A soft, tender, evenly large womb",
+      "text": "A soft, tender, evenly large uterus",
       "keywords": [
        "bulky uterus",
        "uterus bulky",
@@ -3822,7 +3822,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Milk from the breasts, headache, poor sight",
+      "text": "Galactorrhoea, headache, poor vision",
       "keywords": [
        "milk from breasts",
        "milk from breast",
@@ -5156,7 +5156,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Bleeding after sex",
+      "text": "Postcoital bleeding",
       "keywords": ["bleeding after sex", "postcoital bleeding", "post coital bleeding", "bleeds after sex"]
      }
     ],
@@ -5175,11 +5175,11 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "Low belly pain, both sides",
+      "text": "Lower abdominal pain, both sides",
       "keywords": ["lower abdominal pain", "low belly pain", "lower belly pain", "pelvic pain", "lower abdomen", "both sides"]
      },
      {
-      "text": "Pain on moving the cervix, or deep pain on sex",
+      "text": "Pain on moving the cervix, or deep dyspareunia",
       "keywords": [
        "pain on moving the cervix",
        "cervical motion tenderness",
@@ -5239,7 +5239,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["cramps", "crampy", "first day of the period", "first two days", "colicky"]
      },
      {
-      "text": "Pain on sex or on passing stool, or cannot conceive",
+      "text": "Dyspareunia or pain on passing stool, or cannot conceive",
       "keywords": ["pain on sex", "dyspareunia", "pain on passing stool", "pain on defecation", "infertility", "endometriosis"]
      }
     ]
@@ -5327,7 +5327,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["menopause", "menopausal", "postmenopausal", "post menopausal", "hot flushes", "hot flashes"]
      },
      {
-      "text": "Dry, or pain on sex",
+      "text": "Dry, or dyspareunia",
       "keywords": ["dryness"]
      }
     ]
@@ -5391,7 +5391,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "Pain low in the belly, or one-sided",
+      "text": "Pain low in the abdomen, or one-sided",
       "keywords": [
        "lower abdominal pain",
        "lower abdomen",
@@ -5409,7 +5409,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Faint, dizzy or shoulder pain",
+      "text": "Syncope, dizzy or shoulder pain",
       "keywords": [
        "fainted",
        "faint",
@@ -5560,7 +5560,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Faint, fast pulse or low BP",
+      "text": "Syncope, tachycardia or hypotension",
       "keywords": [
        "fainted",
        "fainting",
@@ -5805,7 +5805,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "Womb too big for the dates",
+      "text": "Uterus too big for the dates",
       "keywords": [
        "uterus larger than dates",
        "womb larger than dates",
@@ -5851,7 +5851,7 @@ OPD_DATA.add("presentations", {
     "who": "fertile",
     "clues": [
      {
-      "text": "Hard, painful womb, or none of the baby's movements",
+      "text": "Hard, painful uterus, or none of the baby's movements",
       "keywords": [
        "hard uterus",
        "tense uterus",
@@ -5867,7 +5867,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Low placenta, caesarean before, a fall or high BP",
+      "text": "Low placenta, caesarean before, a fall or hypertension",
       "keywords": [
        "low lying placenta",
        "placenta praevia",
@@ -5881,7 +5881,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Faint, fast pulse or low BP",
+      "text": "Syncope, tachycardia or hypotension",
       "keywords": [
        "fainted",
        "fainting",
@@ -7092,7 +7092,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Faint, fast pulse or low BP",
+      "text": "Syncope, tachycardia or hypotension",
       "keywords": [
        "fainted",
        "fainting",
@@ -8453,7 +8453,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "A tender, large womb",
+      "text": "A tender, large uterus",
       "keywords": ["tender uterus", "uterine tenderness", "uterus tender", "bulky uterus", "subinvolution"]
      },
      {
@@ -8534,7 +8534,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Bleeding after sex",
+      "text": "Postcoital bleeding",
       "keywords": ["bleeding after sex", "postcoital bleeding", "post coital bleeding"]
      },
      {
@@ -8598,7 +8598,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "Bruises, gum or nose bleeding",
+      "text": "Bruises, gum or epistaxis",
       "keywords": [
        "bruises",
        "bruising",
@@ -8626,7 +8626,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Heavy since the first period",
+      "text": "Heavy since menarche",
       "keywords": [
        "since menarche",
        "since first period",
@@ -8662,7 +8662,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Warfarin or another blood thinner",
+      "text": "Warfarin or another anticoagulant",
       "keywords": [
        "warfarin",
        "aspirin",
@@ -8778,9 +8778,9 @@ OPD_DATA.add("presentations", {
   "sites": [
    {
     "id": "heavy",
-    "label": "Heavy or long, but regular",
+    "label": "Heavy or prolonged, but regular",
     "buttons": [
-     {"label": "Heavy or long, but regular", "text": "heavy or long"}
+     {"label": "Heavy or prolonged, but regular", "text": "heavy or long"}
     ],
     "words": [
      "heavy periods",
@@ -10441,9 +10441,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "between",
-    "label": "Between periods, or spotting",
+    "label": "Intermenstrual, or spotting",
     "buttons": [
-     {"label": "Between periods, or spotting", "text": "between periods"}
+     {"label": "Intermenstrual, or spotting", "text": "between periods"}
     ],
     "words": [
      "bleeding between periods",
@@ -10550,9 +10550,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "missed",
-    "label": "Late, few or missed",
+    "label": "Late, infrequent or absent",
     "buttons": [
-     {"label": "Late, few or missed", "text": "late or few"}
+     {"label": "Late, infrequent or absent", "text": "late or few"}
     ],
     "words": [
      "missed period",
@@ -11323,9 +11323,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "painful",
-    "label": "Heavy and very painful",
+    "label": "Heavy with severe dysmenorrhoea",
     "buttons": [
-     {"label": "Heavy and very painful", "text": "heavy and very painful"}
+     {"label": "Heavy with severe dysmenorrhoea", "text": "heavy and very painful"}
     ],
     "words": [
      "heavy painful periods",
@@ -11390,9 +11390,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "flooding",
-    "label": "Flooding now, or faint",
+    "label": "Flooding now, or syncope",
     "buttons": [
-     {"label": "Flooding now, or faint", "text": "flooding now"}
+     {"label": "Flooding now, or syncope", "text": "flooding now"}
     ],
     "words": [
      "flooding",
@@ -16706,7 +16706,7 @@ OPD_DATA.add("presentations", {
     "title": "First: pregnant or not, then how much",
     "points": [
      "See her alone. Pregnancy test for everyone, whatever she says about her last period or contraception. Then the Hb.",
-     "Pulse and BP: faint, fast pulse, or a pad an hour means two lines and refer, before any other question.",
+     "Pulse and BP: syncope, tachycardia, or a pad an hour means two lines and refer, before any other question.",
      "Heavy is what she tells you: a pad soaked in 1 to 2 hours, large clots, more than 7 days, clothes or bed flooded, tired or a low Hb.",
      "Then the pattern: heavy but regular; irregular; between periods; late or missed. Age, contraception and medicines change the list.",
      "20 weeks pregnant or more: nothing inside the vagina, not even a speculum."
@@ -16718,7 +16718,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "Heavy and regular: tranexamic acid on the heavy days, or ibuprofen. In a PHC ibuprofen or the combined pill.",
      "Irregular and heavy under 45: the combined pill after its checks, or medroxyprogesterone 10 to 14 days each month.",
-     "45 and over, or at risk (obesity, diabetes, long gaps, tamoxifen): womb lining checked first. Tranexamic acid or ibuprofen meanwhile.",
+     "45 and over, or at risk (obesity, diabetes, long gaps, tamoxifen): endometrium checked first. Tranexamic acid or ibuprofen meanwhile.",
      "Will not stop: fluids, tranexamic acid IV, refer. Then the pill 3 times a day, or medroxyprogesterone, for 7 days.",
      "Tranexamic acid and the pill are not given together in the OPD.",
      "Iron once a day for a low Hb. See her again after 3 months."
@@ -16740,7 +16740,7 @@ OPD_DATA.add("presentations", {
     "points": [
      "Ectopic pregnancy; miscarriage with heavy bleeding or infection; a mole",
      "Bleeding from 20 weeks; bleeding after a birth",
-     "Cancer of the cervix or the womb",
+     "Cancer of the cervix or the uterus",
      "Bleeding disorder, leukaemia, dengue",
      "Severe anaemia; violence or abuse"
     ],
@@ -16751,9 +16751,9 @@ OPD_DATA.add("presentations", {
     "points": [
      "\"I had my period\" can be bleeding in a pregnancy: ask if it was a normal one",
      "Von Willebrand disease in a girl with a normal CBC",
-     "Blood from the cervix, the bladder or the back passage called a period",
-     "Rifampicin or a fit medicine with the pill or implant",
-     "Low iron with a normal Hb",
+     "Blood from the cervix, the bladder or the rectum called a period",
+     "Rifampicin or antiepileptics with the pill or implant",
+     "Iron deficiency with a normal Hb",
      "Months of tablets at 45 and over without a look or a scan"
     ],
     "sources": ["murtagh-ch93", "obrien2018", "guide"]
@@ -16770,11 +16770,11 @@ OPD_DATA.add("presentations", {
    {
     "title": "Questions that help",
     "points": [
-     "First day of the last normal period? How many days, how many pads, clots, how often?",
-     "Bleeding between periods or after sex? Pain?",
+     "First day of the LMP? How many days, how many pads, clots, how often?",
+     "Intermenstrual or postcoital bleeding? Pain?",
      "Contraception, and when the next dose is due? Trying for a baby?",
      "Births, miscarriages, operations? Did she bleed a lot?",
-     "Bruises, nose bleeds, a family that bleeds?",
+     "Bruises, epistaxis, a family that bleeds?",
      "Once, alone, without blame: \"Any tablets or anything else to bring the period on?\""
     ],
     "sources": ["murtagh-ch93", "aafp-aub2019", "guide"]
@@ -16783,9 +16783,9 @@ OPD_DATA.add("presentations", {
     "title": "Examining the patient",
     "points": [
      "Pulse, BP, temperature; pale? Bruises, gums, acne, extra hair, goitre, weight.",
-     "Belly: womb felt above the pubic bone? Tender on one side?",
-     "Speculum for bleeding between periods or after sex, in early pregnancy, or not better with treatment. Never in someone who has not had sex.",
-     "Heavy regular periods with a normal belly can be treated first and looked at later."
+     "Abdomen: uterus felt above the pubic bone? Tender on one side?",
+     "Speculum for intermenstrual or postcoital bleeding, in early pregnancy, or not better with treatment. Never in someone who has not had sex.",
+     "Heavy regular periods with a normal abdomen can be treated first and looked at later."
     ],
     "sources": ["nice-ng88", "stg2024", "murtagh-ch93"]
    },
@@ -16793,10 +16793,10 @@ OPD_DATA.add("presentations", {
     "title": "Tests that change what you do",
     "points": [
      "Pregnancy test and Hb at every level.",
-     "CBC and INR: heavy since the first period, bruises, bled after a tooth, or a family that bleeds. APTT only at JDWNRH.",
+     "CBC and INR: heavy since menarche, bruises, bled after a tooth, or a family that bleeds. APTT only at JDWNRH.",
      "TSH only with signs, or when periods are few or missed. Regional hospitals and JDWNRH.",
-     "Ultrasound: pregnant with bleeding, womb felt, pain, 45 and over, or not better after 3 months.",
-     "Sample of the womb lining: 45 and over with irregular, between-period or long bleeding; younger with risk.",
+     "Ultrasound: pregnant with bleeding, uterus felt, pain, 45 and over, or not better after 3 months.",
+     "Sample of the endometrium: 45 and over with irregular, between-period or long bleeding; younger with risk.",
      "The cause list of the STG (PALM-COEIN): polyp, adenomyosis, fibroid, cancer or thick lining; clotting, ovulation, lining, medicines."
     ],
     "sources": ["stg2024", "nice-ng88", "hss2019", "aafp-aub2019"]
@@ -16804,8 +16804,8 @@ OPD_DATA.add("presentations", {
    {
     "title": "When to refer, and practice tips",
     "points": [
-     "Refer now: flooding or faint, possible ectopic, incomplete or infected miscarriage, a mole, bleeding from 20 weeks or after a birth, Hb under 7, bruises with low platelets.",
-     "Refer soon: a growth on the cervix, 45 and over with irregular or between-period bleeding, a womb felt in the belly, not better after 3 months, no period for 6 months.",
+     "Refer now: flooding or syncope, possible ectopic, incomplete or infected miscarriage, a mole, bleeding from 20 weeks or after a birth, Hb under 7, bruises with thrombocytopenia.",
+     "Refer soon: a growth on the cervix, 45 and over with irregular or between-period bleeding, a uterus felt in the abdomen, not better after 3 months, no period for 6 months.",
      "Rh-negative and pregnant with bleeding: ask the referral hospital the same day. Not on the NEML 2025: norethisterone, the hormone coil (levonorgestrel IUD), anti-D.",
      "Every woman after an abortion gets the same care, in private. The note holds only what you type.",
      "A period diary: days, pads, pain."
@@ -16816,7 +16816,7 @@ OPD_DATA.add("presentations", {
     "title": "Seen often in Bhutan",
     "points": [
      "10,065 cases of abnormal bleeding in 2025; 1,141 in girls of 10 to 19. Ectopic pregnancy 203 times.",
-     "At JDWNRH 27 of 89 good womb-lining samples showed thickening (women of about 46, one hospital).",
+     "At JDWNRH 27 of 89 good endometrium samples showed thickening (women of about 46, one hospital).",
      "One in three women was anaemic before she bled (survey of 2015). Hookworm adds to it in the south.",
      "A sudden heavy period with fever in the south: dengue. After a snake bite: venom in the blood.",
      "The injection is the most used method, and often the cause.",
@@ -16826,7 +16826,7 @@ OPD_DATA.add("presentations", {
     "sources": ["ahb2026", "jdwnrh-aub2024", "nns2015", "guide"]
    }
   ],
-  "alsoConsider": "Also consider: a tear or sore of the vagina, warts, blood in the urine or from the rectum taken for a period, a womb scar after a caesarean, a vessel malformation, liver or kidney failure, Cushing's syndrome, an adrenal or ovarian tumour that makes hormones, a blocked hymen or vagina (never a period, pain each month), Asherman's syndrome after an evacuation, Sheehan's syndrome after a big bleed at birth.",
+  "alsoConsider": "Also consider: a tear or sore of the vagina, warts, haematuria or from the rectum taken for a period, a uterine scar after a caesarean, a vessel malformation, liver or renal failure, Cushing's syndrome, an adrenal or ovarian tumour that makes hormones, a blocked hymen or vagina (never a period, pain each month), Asherman's syndrome after an evacuation, Sheehan's syndrome after a big bleed at birth.",
   "sources": [
    "stg2024",
    "neml2025",
@@ -16851,7 +16851,7 @@ OPD_DATA.add("presentations", {
     "id": "ectopic",
     "ddx": "ectopic-pregnancy",
     "female": true,
-    "text": "Ectopic pregnancy: late period or positive test, low belly or shoulder pain, a faint"
+    "text": "Ectopic pregnancy: late period or positive test, lower abdominal or shoulder pain, syncope"
    },
    {
     "id": "miscarriage",
@@ -16872,21 +16872,21 @@ OPD_DATA.add("presentations", {
     "ddx": "later-pregnancy-bleeding",
     "sites": ["later"],
     "atSite": true,
-    "text": "A torn placenta: hard, painful womb, the baby moves less, little blood seen"
+    "text": "Placental abruption: hard, painful uterus, the baby moves less, little blood seen"
    },
    {
     "id": "torn-womb",
     "ddx": "later-pregnancy-bleeding",
     "sites": ["later"],
     "atSite": true,
-    "text": "A torn womb: caesarean before, pain, a faint"
+    "text": "Uterine rupture: caesarean before, pain, syncope"
    },
    {
     "id": "pph",
     "ddx": "bleeding-after-birth",
     "sites": ["birth"],
     "atSite": true,
-    "text": "Heavy bleeding after a birth: soft womb, tissue left behind, a tear"
+    "text": "Heavy bleeding after a birth: soft uterus, tissue left behind, a tear"
    },
    {
     "id": "after-birth",
@@ -16894,26 +16894,26 @@ OPD_DATA.add("presentations", {
     "female": true,
     "sites": ["birth", "loss"],
     "atSite": true,
-    "text": "Infection after a birth or abortion: fever, foul discharge, tender womb"
+    "text": "Infection after a birth or abortion: fever, foul discharge, tender uterus"
    },
    {"id": "anaemia", "ddx": "anaemia", "text": "Severe anaemia: breathless, very pale, Hb under 7"},
    {
     "id": "bleeder",
     "ddx": "bleeding-disorder",
-    "text": "Bleeding disorder or low platelets: heavy since the first period, bruises, gum bleeding"
+    "text": "Bleeding disorder or thrombocytopenia: heavy since menarche, bruises, gum bleeding"
    },
    {
     "id": "cancer",
     "ddx": "cervix-womb-cancer",
     "minAgeY": 25,
-    "text": "Cancer of the cervix or womb: bleeding between periods or after sex, 45 and over, a growth"
+    "text": "Cervical or endometrial cancer: intermenstrual or postcoital bleeding, 45 and over, a growth"
    },
    {
     "id": "pid",
     "ddx": "pid",
     "female": true,
     "sites": ["between", "contraceptive", "painful"],
-    "text": "PID: low belly pain, fever, discharge"
+    "text": "PID: lower abdominal pain, fever, discharge"
    },
    {
     "id": "mole",
@@ -16921,14 +16921,14 @@ OPD_DATA.add("presentations", {
     "female": true,
     "sites": ["pregnant", "late-bleed", "loss"],
     "atSite": true,
-    "text": "Molar pregnancy: womb too big for the dates, very bad vomiting"
+    "text": "Molar pregnancy: uterus too big for the dates, very bad vomiting"
    },
    {
     "id": "pituitary",
     "ddx": "missed-periods",
     "sites": ["missed"],
     "atSite": true,
-    "text": "A growth in the brain's hormone gland: milk from the breasts, headache, poor sight at the sides"
+    "text": "A growth in the pituitary: galactorrhoea, headache, poor vision at the sides"
    },
    {
     "id": "dengue",
@@ -17002,7 +17002,7 @@ OPD_DATA.add("presentations", {
    {
     "from": 181,
     "sites": ["contraceptive"],
-    "text": "after 6 months look again: infection, the cervix, the womb lining"
+    "text": "after 6 months look again: infection, the cervix, the endometrium"
    },
    {
     "from": 0,
@@ -17017,7 +17017,7 @@ OPD_DATA.add("presentations", {
    {
     "from": 60,
     "sites": ["irregular"],
-    "text": "for months: cycles without ovulation, as a rule. The womb should bleed at least every 3 months, or its lining thickens; 45 and over, have it checked"
+    "text": "for months: cycles without ovulation, as a rule. The uterus should bleed at least every 3 months, or its lining thickens; 45 and over, have it checked"
    },
    {"from": 0, "to": 7, "text": "a normal period lasts up to 7 days; the test says if it is a pregnancy"},
    {
@@ -17027,7 +17027,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "from": 90,
-    "text": "for months: expect low iron. 45 and over, or no better after 3 months of treatment: the womb lining"
+    "text": "for months: expect iron deficiency. 45 and over, or no better after 3 months of treatment: the endometrium"
    }
   ],
   "do": [
@@ -17040,7 +17040,7 @@ OPD_DATA.add("presentations", {
    },
    {"text": "Hb, and blood group if she is pregnant or bleeds hard", "lead": true},
    {
-    "text": "First day of the last normal period, how many days, how many pads, clots; medicines and contraception",
+    "text": "First day of the LMP, how many days, how many pads, clots; medicines and contraception",
     "notSites": ["later", "birth"]
    },
    {
@@ -17048,14 +17048,14 @@ OPD_DATA.add("presentations", {
     "notSites": ["later", "heavy", "irregular", "missed", "heavy-irregular", "painful"]
    },
    {
-    "text": "Heavy and regular, belly normal: treat now, look inside if it is no better",
+    "text": "Heavy and regular, abdomen normal: treat now, look inside if it is no better",
     "sites": ["heavy"],
     "named": true
    },
    {
     "test": "ultrasound-abdomen",
-    "text": "Ultrasound today: is it in the womb, and is there a heartbeat?",
-    "away": "Refer for an ultrasound: is it in the womb, and is there a heartbeat?",
+    "text": "Ultrasound today: is it in the uterus, and is there a heartbeat?",
+    "away": "Refer for an ultrasound: is it in the uterus, and is there a heartbeat?",
     "sites": ["pregnant", "late-bleed"],
     "named": true,
     "unless": ["intrauterine pregnancy", "heartbeat seen"]
@@ -17071,7 +17071,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Feel the womb: hard or soft? The baby's heartbeat, waters, BP, protein in the urine",
+    "text": "Feel the uterus: hard or soft? Fetal heart, liquor, BP, protein in the urine",
     "sites": ["later"],
     "named": true
    },
@@ -17081,7 +17081,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Placenta complete? Womb soft? Tears? Rub it up and empty the bladder",
+    "text": "Placenta complete? Uterus soft? Tears? Rub it up and empty the bladder",
     "sites": ["birth"],
     "named": true
    },
@@ -17096,7 +17096,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Weight, stress, milk from the breasts, hot flushes; refer at 6 months, or with no first period by 16",
+    "text": "Weight, stress, galactorrhoea, hot flushes; refer at 6 months, or with no menarche by 16",
     "sites": ["missed"],
     "named": true
    },
@@ -17110,13 +17110,13 @@ OPD_DATA.add("presentations", {
     "onlyWith": ["sexual-assault"]
    },
    {
-    "text": "Within 3 years of the first period, every 21 to 45 days, up to 7 days, Hb normal: explain, no medicine",
+    "text": "Within 3 years of menarche, every 21 to 45 days, up to 7 days, Hb normal: explain, no medicine",
     "maxAgeY": 17,
     "notWith": ["sexual-assault", "bleeding-disorder"],
     "notSites": ["pregnant", "later", "birth", "loss", "late-bleed", "flooding", "contraceptive"]
    },
    {
-    "text": "45 and over: ultrasound, and refer for a sample of the womb lining if it is irregular, long or between periods",
+    "text": "45 and over: ultrasound, and refer for a sample of the endometrium if it is irregular, long or between periods",
     "minAgeY": 45,
     "notSites": ["pregnant", "later", "birth", "loss", "late-bleed", "missed"],
     "notWith": ["cervix-womb-cancer"]
@@ -17140,7 +17140,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Ibuprofen, aspirin or an injection into a muscle, with bruises or fever",
+    "text": "Ibuprofen, aspirin or an IM injection, with bruises or fever",
     "words": [
      "bruises",
      "bruising",
@@ -17368,7 +17368,7 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "Hormones at 45 and over before the womb lining is checked",
+    "text": "Hormones at 45 and over before the endometrium is checked",
     "minAgeY": 45,
     "notSites": ["pregnant", "later", "birth", "loss", "late-bleed"]
    },
@@ -17378,11 +17378,11 @@ OPD_DATA.add("presentations", {
     "notSites": ["pregnant", "later", "birth", "loss"]
    },
    {
-    "text": "The combined pill with high BP, migraine with aura, a past clot, or smoking at 35 and over",
+    "text": "The combined pill with hypertension, migraine with aura, previous VTE, or smoking at 35 and over",
     "notSites": ["pregnant", "later", "birth", "loss", "late-bleed", "missed"]
    },
    {
-    "text": "Tranexamic acid with a past clot or fits, or together with the pill",
+    "text": "Tranexamic acid with previous VTE or seizures, or together with the pill",
     "notSites": ["pregnant", "later", "birth", "loss", "late-bleed", "missed", "irregular", "between"]
    }
   ],

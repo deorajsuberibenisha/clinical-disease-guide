@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "human-bite": {
-  "name": "Human bite, or a fight bite",
+  "name": "Human bite (clenched-fist injury included)",
   "page": "animal-bite-wounds",
   "ask": [
    "Did it draw blood, and from whom?",
@@ -22,7 +22,7 @@ OPD_DATA.add("ddx", {
     "classes": ["tetracycline"],
     "role": "first-line",
     "dose": {"text": "200 mg (2 capsules) on day 1, then 100 mg once a day, 3 days in all", "calc": null},
-    "note": "With metronidazole. Co-amoxiclav by mouth is the usual choice elsewhere, but the NEML has it only for the vein.",
+    "note": "With metronidazole. Oral co-amoxiclav is the usual choice elsewhere, but the NEML has it only for the vein.",
     "link": "#/drug/doxycycline",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Doxycycline: NEMF pregnancy category D (affects fetal teeth and bone)."},
@@ -43,7 +43,7 @@ OPD_DATA.add("ddx", {
     "avoidIn": {
      "pregnancy": {
       "action": "warn",
-      "text": "Pregnant: doxycycline is out, and metronidazole alone is not enough. Ask the district hospital for co-amoxiclav into the vein."
+      "text": "Pregnant: doxycycline is out, and metronidazole alone is not enough. Ask the district hospital for IV co-amoxiclav."
      },
      "breastfeeding": {"action": "warn", "text": "Metronidazole: the NEMF advises avoiding it in breastfeeding."},
      "minAgeY": null
@@ -111,7 +111,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "250 IU IM once, in another limb than the Td", "calc": null},
-    "note": "Under 3 tetanus doses ever, or not known; with HIV or very weak immunity, always. 500 IU (the whole vial) when the wound is over 24 hours old or full of dirt. Stocked from the district hospital up.",
+    "note": "Under 3 tetanus doses ever, or not known; with HIV or very immunosuppression, always. 500 IU (the whole vial) when the wound is over 24 hours old or full of dirt. Stocked from the district hospital up.",
     "link": "#/drug/tetanus_ig",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -136,7 +136,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Wash, leave it open, and look again in 1 to 2 days.",
   "unsuitedVerdict": "The tablets do not suit: wash well, look again tomorrow, and ask the district hospital about the vein.",
   "sources": ["nice-ng184", "guide", "neml2025", "murtagh-ch122"],
-  "short": "Human or fight bite",
+  "short": "Human or clenched-fist bite",
   "weights": {"animal-bite": 0.1},
   "signs": [],
   "look": [

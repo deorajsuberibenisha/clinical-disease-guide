@@ -1428,7 +1428,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Painkillers or steroids",
+      "text": "Analgesics or steroids",
       "keywords": [
        "nsaid",
        "nsaids",
@@ -1447,7 +1447,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["on and off", "off and on", "comes and goes", "intermittent", "recurrent", "for years"]
      },
      {
-      "text": "Black stool or vomiting blood",
+      "text": "Melaena or haematemesis",
       "keywords": [
        "black stool",
        "black stools",
@@ -1578,7 +1578,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["fever", "febrile", "rigors", "chills", "shivering", "high temperature"]
      },
      {
-      "text": "Yellow eyes or dark urine",
+      "text": "Jaundice or dark urine",
       "keywords": [
        "jaundice",
        "jaundiced",
@@ -1615,7 +1615,7 @@ OPD_DATA.add("presentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Began at the navel, then moved to the right lower side",
+      "text": "Began at the umbilicus, then moved to the right lower side",
       "keywords": [
        "moved to the right",
        "moved to right",
@@ -1673,7 +1673,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Blood in the urine",
+      "text": "Haematuria",
       "keywords": ["blood in urine", "blood in the urine", "haematuria", "hematuria", "red urine"]
      },
      {
@@ -1731,7 +1731,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["worm", "worms", "passed worm", "worms in stool"]
      },
      {
-      "text": "On and off, around the navel",
+      "text": "On and off, periumbilical",
       "keywords": ["on and off", "off and on", "comes and goes", "intermittent", "recurrent"]
      },
      {
@@ -1787,7 +1787,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["vomiting", "vomited", "vomits", "vomit"]
      },
      {
-      "text": "Swollen belly",
+      "text": "Abdominal distension",
       "keywords": ["distension", "distention", "distended", "bloated abdomen", "swollen belly", "swollen abdomen"]
      },
      {
@@ -1870,7 +1870,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["bleeding", "spotting", "pv bleed", "pv bleeding", "vaginal bleeding"]
      },
      {
-      "text": "Fainting, or pain at the shoulder tip",
+      "text": "Syncope, or pain at the shoulder tip",
       "keywords": ["fainted", "fainting", "faint", "collapse", "collapsed", "syncope", "passed out", "shoulder tip"]
      }
     ],
@@ -1887,7 +1887,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["discharge", "vaginal discharge", "pv discharge", "white discharge"]
      },
      {
-      "text": "Pain on sex, or bleeding between periods",
+      "text": "Dyspareunia, or intermenstrual bleeding",
       "keywords": ["dyspareunia", "pain on sex", "pain during sex", "painful intercourse", "intermenstrual", "between periods"]
      },
      {
@@ -1946,7 +1946,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Pain on sex or on passing stool",
+      "text": "Dyspareunia or pain on passing stool",
       "keywords": ["dyspareunia", "pain on sex", "pain on passing stool", "dyschezia"]
      }
     ]
@@ -1956,7 +1956,7 @@ OPD_DATA.add("presentations", {
     "tag": "Common",
     "clues": [
      {
-      "text": "Yellow eyes or dark urine",
+      "text": "Jaundice or dark urine",
       "keywords": [
        "jaundice",
        "jaundiced",
@@ -2157,11 +2157,11 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Trouble swallowing, or vomiting old food",
+      "text": "Dysphagia, or vomiting old food",
       "keywords": ["dysphagia", "difficulty swallowing", "trouble swallowing", "vomiting old food", "persistent vomiting"]
      },
      {
-      "text": "Anaemia or black stool",
+      "text": "Anaemia or melaena",
       "keywords": ["anaemia", "anemia", "pallor", "pale", "black stool", "melaena", "melena"]
      },
      {
@@ -2190,7 +2190,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["exertion", "exertional", "on walking uphill", "climbing"]
      },
      {
-      "text": "Diabetes, high BP or smoking",
+      "text": "Diabetes, hypertension or smoking",
       "keywords": ["diabetes", "diabetic", "hypertension", "hypertensive", "htn", "smoker", "smoking", "ihd"]
      }
     ],
@@ -2211,7 +2211,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["lying still", "lies still", "worse on movement", "worse with movement", "worse on coughing"]
      },
      {
-      "text": "Ulcer, painkillers or steroids",
+      "text": "Ulcer, analgesics or steroids",
       "keywords": ["peptic ulcer", "ulcer", "nsaid", "nsaids", "diclofenac", "steroid", "steroids"]
      },
      {
@@ -2268,7 +2268,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Diabetes, or thirst with much urine",
+      "text": "Diabetes, or thirst with polyuria",
       "keywords": ["diabetes", "diabetic", "dm", "t1dm", "t2dm", "polyuria", "polydipsia", "very thirsty", "thirsty"]
      },
      {
@@ -2276,7 +2276,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["vomiting", "vomited", "vomits", "vomit"]
      },
      {
-      "text": "Deep, fast breathing",
+      "text": "Deep (Kussmaul) breathing",
       "keywords": ["deep breathing", "fast breathing", "kussmaul", "acidotic breathing", "fruity breath"]
      },
      {
@@ -2334,7 +2334,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["to the back", "back pain"]
      },
      {
-      "text": "Smoker or high BP",
+      "text": "Smoker or hypertension",
       "keywords": ["smoker", "smoking", "hypertension", "htn"]
      }
     ]
@@ -2344,7 +2344,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Irregular pulse, or a recent heart attack",
+      "text": "Irregular pulse, or a recent MI",
       "keywords": ["atrial fibrillation", "irregular pulse", "af", "irregularly irregular", "recent heart attack", "recent mi"]
      },
      {
@@ -2362,7 +2362,7 @@ OPD_DATA.add("presentations", {
     "tag": "Don't miss",
     "clues": [
      {
-      "text": "Drooping eyelids, double vision, or trouble swallowing",
+      "text": "Ptosis, diplopia, or dysphagia",
       "keywords": [
        "drooping eyelids",
        "drooping eyelid",
@@ -2442,9 +2442,9 @@ OPD_DATA.add("presentations", {
   "sites": [
    {
     "id": "upper",
-    "label": "Upper middle",
+    "label": "Epigastric",
     "buttons": [
-     {"label": "Upper middle", "text": "upper middle"}
+     {"label": "Epigastric", "text": "epigastric"}
     ],
     "words": [
      "epigastric",
@@ -2498,9 +2498,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "ruq",
-    "label": "Right upper",
+    "label": "Right hypochondrium",
     "buttons": [
-     {"label": "Right upper", "text": "right upper"}
+     {"label": "Right hypochondrium", "text": "right hypochondrium"}
     ],
     "words": [
      "ruq",
@@ -2580,9 +2580,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "luq",
-    "label": "Left upper",
+    "label": "Left hypochondrium",
     "buttons": [
-     {"label": "Left upper", "text": "left upper"}
+     {"label": "Left hypochondrium", "text": "left hypochondrium"}
     ],
     "words": [
      "luq",
@@ -2661,10 +2661,10 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "navel",
-    "label": "Navel or all over",
+    "label": "Periumbilical or diffuse",
     "buttons": [
-     {"label": "Navel", "text": "around the navel"},
-     {"label": "All over", "text": "all over"}
+     {"label": "Periumbilical", "text": "periumbilical"},
+     {"label": "Diffuse", "text": "diffuse"}
     ],
     "words": [
      "periumbilical",
@@ -2738,9 +2738,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "rlq",
-    "label": "Right lower",
+    "label": "Right iliac fossa",
     "buttons": [
-     {"label": "Right lower", "text": "right lower"}
+     {"label": "Right iliac fossa", "text": "right iliac fossa"}
     ],
     "words": [
      "rif",
@@ -2825,9 +2825,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "llq",
-    "label": "Left lower",
+    "label": "Left iliac fossa",
     "buttons": [
-     {"label": "Left lower", "text": "left lower"}
+     {"label": "Left iliac fossa", "text": "left iliac fossa"}
     ],
     "words": [
      "lif",
@@ -2908,9 +2908,9 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "lower",
-    "label": "Lower middle",
+    "label": "Suprapubic",
     "buttons": [
-     {"label": "Lower middle", "text": "lower middle"}
+     {"label": "Suprapubic", "text": "suprapubic"}
     ],
     "words": [
      "lower middle",
@@ -3162,8 +3162,8 @@ OPD_DATA.add("presentations", {
    {
     "title": "Probability diagnosis",
     "points": [
-     "Acute: gastroenteritis, appendicitis, gallstone or kidney stone pain, period or ovulation pain, a flare of IBS",
-     "Chronic or recurrent: often no cause is found; IBS, gastritis or ulcer, muscle strain, period pain, endometriosis",
+     "Acute: gastroenteritis, appendicitis, gallstone or renal colic, period or ovulation pain, a flare of IBS",
+     "Chronic or recurrent: often no cause is found; IBS, gastritis or ulcer, muscle strain, dysmenorrhoea, endometriosis",
      "In Bhutan, also gastritis with H. pylori, alcohol, and worms"
     ],
     "sources": ["murtagh-ch24", "stg2024", "guide"]
@@ -3171,7 +3171,7 @@ OPD_DATA.add("presentations", {
    {
     "title": "Serious, not to be missed",
     "points": [
-     "Heart and vessels: heart attack, a leaking aortic aneurysm, a blocked bowel artery",
+     "Heart and vessels: MI, a leaking aortic aneurysm, mesenteric artery occlusion",
      "Ectopic pregnancy; torsion of an ovary or testis",
      "Perforation, bowel obstruction, strangulated hernia, sigmoid volvulus",
      "Infection: peritonitis, cholangitis, an abscess, PID, abdominal TB",
@@ -3189,7 +3189,7 @@ OPD_DATA.add("presentations", {
      "An ectopic in a woman using contraception, or whose bleeding was taken for a period",
      "Appendicitis with loose stools called gastroenteritis",
      "Older, pregnant or steroid-treated patients, whose signs can be slight",
-     "Pneumonia, shingles before the rash, pain from the spine, and hard stool filling the rectum in the elderly",
+     "Pneumonia, herpes zoster before the rash, pain from the spine, and hard stool filling the rectum in the elderly",
      "Rare: lead poisoning, porphyria, Addison disease"
     ],
     "sources": ["murtagh-ch24", "murtagh-ch94"]
@@ -3212,9 +3212,9 @@ OPD_DATA.add("presentations", {
      "Show me with one finger where it hurts, and where it goes. Where was it when it began?",
      "When and how did it start? Is it steady, or does it come in waves? Have you had it before?",
      "What makes it better or worse: food, milk, antacids, moving, passing stool or urine?",
-     "Vomiting, stools, flatus, urine, fever, weight; any blood or black stool?",
-     "For women: the last period, was it normal, bleeding between periods, discharge, contraception, could you be pregnant?",
-     "Painkillers, alcohol, operations, hernia; what work do you do (mining, smelting, batteries, pesticides); mushrooms eaten; slept on the floor?"
+     "Vomiting, stools, flatus, urine, fever, weight; any blood or melaena?",
+     "For women: the LMP, was it normal, intermenstrual bleeding, discharge, contraception, could you be pregnant?",
+     "Analgesics, alcohol, operations, hernia; what work do you do (mining, smelting, batteries, pesticides); mushrooms eaten; slept on the floor?"
     ],
     "sources": ["murtagh-ch24", "murtagh-ch94", "guide"]
    },
@@ -3226,7 +3226,7 @@ OPD_DATA.add("presentations", {
      "Murphy (right upper), McBurney and Rovsing (right lower), renal angles, liver and spleen, bladder.",
      "Every time: the hernia sites and the scars; the testes in men.",
      "Rectal examination for bleeding, blockage or a mass; pelvic examination in women with lower pain.",
-     "Chest and heart for upper pain, above all when the abdomen is soft. An irregular pulse with severe pain suggests a blocked bowel artery."
+     "Chest and heart for upper pain, above all when the abdomen is soft. An irregular pulse with severe pain suggests mesenteric artery occlusion."
     ],
     "sources": ["murtagh-ch24", "stg2024"]
    },
@@ -3245,7 +3245,7 @@ OPD_DATA.add("presentations", {
     "title": "Lower abdominal pain in women",
     "points": [
      "Ectopic pregnancy until the pregnancy test is negative.",
-     "Then: PID, ovarian cyst or torsion, UTI, appendicitis, period pain, endometriosis.",
+     "Then: PID, ovarian cyst or torsion, UTI, appendicitis, dysmenorrhoea, endometriosis.",
      "Treat PID on suspicion: waiting for tests risks infertility.",
      "Sudden one-sided pain with vomiting is torsion until shown otherwise.",
      "Mid-cycle pain for a day or two is often ovulation."
@@ -3266,17 +3266,17 @@ OPD_DATA.add("presentations", {
    {
     "title": "Seen often in Bhutan",
     "points": [
-     "H. pylori was found in about two in three people with dyspepsia, and stomach cancer is the leading cancer death: test, treat and refer early (this guide's ulcer and stomach cancer chapters).",
+     "H. pylori was found in about two in three people with dyspepsia, and gastric cancer is the leading cancer death: test, treat and refer early (this guide's ulcer and stomach cancer chapters).",
      "Alcohol: gastritis, pancreatitis, hepatitis and bleeding varices.",
      "Sigmoid volvulus is common in highland people; hernias strangulate in men who do heavy work.",
      "Abdominal TB: cramps and swelling that come and go, with weight loss.",
-     "In the south: enteric fever (perforation in the second or third week), malaria, dengue (abdominal pain is a warning sign), and krait bite with belly pain and no visible mark.",
+     "In the south: enteric fever (perforation in the second or third week), malaria, dengue (abdominal pain is a warning sign), and krait bite with abdominal pain and no visible mark.",
      "Work: lead from mining, smelting or battery recycling gives colic, constipation and anaemia. Wild mushrooms in the monsoon."
     ],
     "sources": ["stg2024", "guide"]
    }
   ],
-  "alsoConsider": "Also consider: diverticulitis (left lower, older), shingles before the rash, inflammatory bowel disease, lactose intolerance, coeliac disease, bowel or ovarian cancer, chronic pancreatitis, swollen mesenteric nodes after a sore throat (young people), an enlarged spleen or liver, sickle cell disease, high calcium, uraemia, acute porphyria, Addison disease, aconite (Tshendu) and methanol poisoning, and distress or violence at home.",
+  "alsoConsider": "Also consider: diverticulitis (left lower, older), herpes zoster before the rash, inflammatory bowel disease, lactose intolerance, coeliac disease, bowel or ovarian cancer, chronic pancreatitis, swollen mesenteric nodes after a sore throat (young people), hepatosplenomegaly, sickle cell disease, high calcium, uraemia, acute porphyria, Addison disease, aconite (Tshendu) and methanol poisoning, and distress or violence at home.",
   "sources": ["stg2024", "neml2025", "murtagh-ch24", "murtagh-ch94", "guide"],
   "updated": "2026-12-22",
   "review": "2027-12-22",
@@ -3287,7 +3287,7 @@ OPD_DATA.add("presentations", {
     "ddx": "ectopic-pregnancy",
     "female": true,
     "lit": ["pregnant", "pregnancy", "postpartum", "post partum", "postnatal", "delivered", "gestation"],
-    "text": "Ectopic pregnancy: late period, bleeding, fainting"
+    "text": "Ectopic pregnancy: late period, bleeding, syncope"
    },
    {
     "id": "pre-eclampsia",
@@ -3301,12 +3301,7 @@ OPD_DATA.add("presentations", {
     "ddx": "bowel-obstruction",
     "text": "Bowel obstruction: vomiting, distension, no stool or flatus; check the groins"
    },
-   {
-    "id": "heart-attack",
-    "ddx": "heart-attack",
-    "minAgeY": 40,
-    "text": "Heart attack: sweating, breathless, over 40"
-   },
+   {"id": "heart-attack", "ddx": "heart-attack", "minAgeY": 40, "text": "MI: sweating, breathless, over 40"},
    {
     "id": "vascular",
     "ddx": "aortic-aneurysm",
@@ -3314,25 +3309,21 @@ OPD_DATA.add("presentations", {
     "text": "Bowel ischaemia or aneurysm: over 50, severe pain, soft abdomen, faint"
    },
    {"id": "cholangitis", "ddx": "biliary", "text": "Cholangitis: fever, jaundice, right upper pain"},
-   {"id": "gi-bleed", "ddx": "gastritis-ulcer", "text": "Bleeding ulcer: black stool, vomiting blood"},
+   {"id": "gi-bleed", "ddx": "gastritis-ulcer", "text": "Bleeding ulcer: melaena, haematemesis"},
    {
     "id": "stomach-cancer",
     "ddx": "stomach-cancer",
     "minAgeY": 40,
-    "text": "Stomach cancer: over 40, weight loss, vomiting, anaemia"
+    "text": "Gastric cancer: over 40, weight loss, vomiting, anaemia"
    },
-   {"id": "dka", "ddx": "dka", "text": "DKA: diabetes, vomiting, deep breathing"},
+   {"id": "dka", "ddx": "dka", "text": "DKA: diabetes, vomiting, deep (Kussmaul) breathing"},
    {
     "id": "torsion",
     "ddx": "testicular-torsion",
     "who": "m",
     "text": "Testicular torsion: sudden, vomiting; look at the testes"
    },
-   {
-    "id": "krait",
-    "ddx": "krait-bite",
-    "text": "Krait bite: woke with pain, drooping eyelids, slept on the floor"
-   },
+   {"id": "krait", "ddx": "krait-bite", "text": "Krait bite: woke with pain, ptosis, slept on the floor"},
    {"id": "poisoning", "ddx": "poisoning", "text": "Poisoning: wild mushrooms, pesticide, lead at work"}
   ],
   "course": [

@@ -7,7 +7,7 @@ OPD_DATA.add("ddx", {
    "Pitted or lifting nails, stiff or swollen fingers?",
    "Others in the family? Sore throat 2 weeks before many small spots?",
    "Beta-blocker, lithium, antimalarial, or steroid tablets just stopped?",
-   "Flat purple itchy bumps on the wrists, white lines in the mouth? Lichen planus: refer."
+   "Flat purple itchy papules on the wrists, white lines in the mouth? Lichen planus: refer."
   ],
   "exam": ["rash", "scalp-nails", "joint"],
   "tests": [
@@ -70,7 +70,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "avoid",
     "dose": {"text": "No steroid tablets or injections", "calc": null},
-    "note": "When they stop, it can come back as pus spots or red skin all over.",
+    "note": "When they stop, it can come back as pustules or red skin all over.",
     "link": "#/drug/prednisolone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],

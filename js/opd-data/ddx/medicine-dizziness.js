@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "medicine-dizziness": {
-  "name": "Side effect of a medicine",
+  "name": "Drug-induced dizziness",
   "page": "vertigo-adult",
   "ask": [
    "Which tablets, tonics, injections and traditional medicines? See the packets.",
@@ -14,10 +14,10 @@ OPD_DATA.add("ddx", {
    {"test": "rbs", "supports": "Diabetes tablets", "against": ""},
    {
     "test": "rft",
-    "supports": "Kidneys failing: the medicine builds up; low sodium from water tablets",
+    "supports": "Kidneys failing: the medicine builds up; low sodium from diuretics",
     "against": ""
    },
-   {"test": "ecg", "supports": "A slow or uneven pulse", "against": ""},
+   {"test": "ecg", "supports": "A slow or irregular pulse", "against": ""},
    {"test": "audiogram", "supports": "During TB injections", "against": ""}
   ],
   "treatment": [
@@ -46,9 +46,9 @@ OPD_DATA.add("ddx", {
     "sources": ["guide"]
    }
   ],
-  "noFirstLineVerdict": "Stop or lower the most likely one, one at a time, and see them again in 1 to 2 weeks. Lower slowly, and ask first: fits tablets, steroids, heart tablets, and sleeping tablets taken for long. Common causes: BP, water and prostate tablets; sleeping, allergy, pain and mood tablets; fits tablets; heart tablets under the tongue; TB injections.",
+  "noFirstLineVerdict": "Stop or lower the most likely one, one at a time, and see them again in 1 to 2 weeks. Lower slowly, and ask first: antiepileptics, steroids, heart tablets, and sleeping tablets taken for long. Common causes: BP, water and prostate tablets; sleeping, allergy, pain and mood tablets; antiepileptics; heart tablets under the tongue; TB injections.",
   "sources": ["guide", "neml2025", "murtagh-ch35"],
-  "short": "Medicine side effect",
+  "short": "Drug-induced dizziness",
   "weights": {"dizziness": 1.5},
   "signs": [
    "streptomycin",
@@ -67,7 +67,7 @@ OPD_DATA.add("ddx", {
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Dizzy on an injection that harms the ear (TB, or for sepsis): no more doses until a specialist has been asked; hearing test",
+   "text": "Dizzy on an injection that harms the ear (TB, or for sepsis): no more doses until a specialist has been asked; audiometry",
    "words": ["streptomycin", "amikacin", "kanamycin", "gentamicin", "tb injection", "tb injections"]
   },
   "finds": [

@@ -1,17 +1,17 @@
 OPD_DATA.add("ddx", {
  "impetigo": {
-  "name": "Impetigo, infected skin sores",
+  "name": "Impetigo or ecthyma",
   "page": "ssti-adult",
   "ask": [
    "Honey-coloured crusts, face, hands or legs?",
    "Deep crusted sores on the shins?",
    "On top of scabies, eczema, bites or lice? Treat that too.",
-   "Puffy face or dark urine in the weeks after? Kidneys."
+   "Facial puffiness or dark urine in the weeks after? Kidneys."
   ],
   "exam": ["general", "rash", "nodes", "scabies-places"],
   "tests": [
    {"test": "pus-swab", "supports": "Comes back, or no better after 5 days", "against": ""},
-   {"test": "urine-re", "supports": "Puffy face or dark urine", "against": ""},
+   {"test": "urine-re", "supports": "Facial puffiness or dark urine", "against": ""},
    {"test": "rbs", "supports": "Many sores, or they keep coming back", "against": ""}
   ],
   "treatment": [
@@ -40,7 +40,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["stg2024", "guide", "neml2025"]
@@ -76,7 +76,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment, maximum 1.5 g a day (risk to hearing)."
+      "text": "NEMF: in severe renal impairment, maximum 1.5 g a day (risk to hearing)."
      }
     ],
     "sources": ["stg2024", "neml2025"]

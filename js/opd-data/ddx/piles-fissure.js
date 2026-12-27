@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "piles-fissure": {
-  "name": "Piles or anal fissure",
+  "name": "Haemorrhoids or anal fissure",
   "page": "haemorrhoids-adult",
   "ask": [
    "Bright red blood on the paper or dripping after the stool, not mixed in?",
    "Sharp pain on passing stool, lasting an hour or more? Then a fissure.",
    "Hard stools, straining, pregnancy, long sitting?",
-   "Over 40, a change in bowel habit, weight loss, anaemia, or blood mixed in the stool? Refer for colonoscopy, even if piles are seen."
+   "Over 40, a change in bowel habit, weight loss, anaemia, or blood mixed in the stool? Refer for colonoscopy, even if haemorrhoids are seen."
   ],
   "exam": ["general", "abdomen", "rectal"],
   "tests": [
@@ -31,7 +31,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Anti-haemorrhoidal ointment with applicator (15g) tube (beclomethasone 0.025% W/W, Phenylephrine 0.1% w/w & Lidocaine 2.5% W/W)",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "Piles: apply twice daily and after each stool, for up to 7 days", "calc": null},
+    "dose": {"text": "Haemorrhoids: apply twice daily and after each stool, for up to 7 days", "calc": null},
     "note": "Stocked from PHC.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -65,11 +65,11 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Fibre, plenty of fluids and warm sitz baths come first; most settle with these.",
   "sources": ["stg2024", "guide"],
-  "short": "Piles or fissure",
+  "short": "Haemorrhoids or anal fissure",
   "weights": {"diarrhoea-vomiting": 0.3, "abdominal-pain": 0.2, "fever": -1, "rash-itch": 0.2},
   "signs": [],
   "look": [
-   {"sys": "abdomen", "text": "Part the buttocks: split, piles, lump"}
+   {"sys": "abdomen", "text": "Part the buttocks: split, haemorrhoids, lump"}
   ],
   "first": [],
   "avoid": null,

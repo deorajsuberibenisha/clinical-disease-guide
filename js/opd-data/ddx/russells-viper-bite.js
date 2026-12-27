@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "russells-viper-bite": {
-  "name": "Russell's viper bite",
+  "name": "Russell's viper envenomation",
   "page": "snakebite-adult",
   "ask": [
    "Thick snake, chains of brown spots, a loud hiss, in a paddy field?",
    "Fainted, vomited or bled soon after the bite?",
    "How much urine since the bite, and what colour?",
-   "Bad headache, drowsy or one side weak?",
-   "Drooping eyelids as well?"
+   "Bad headache, drowsy or hemiparesis?",
+   "Ptosis as well?"
   ],
   "exam": ["general", "bite-limb", "bleeding-points", "cns", "chest", "heart"],
   "tests": [
@@ -20,8 +20,8 @@ OPD_DATA.add("ddx", {
    {"test": "rft", "supports": "Creatinine and potassium, every day", "against": ""},
    {"test": "cbc", "supports": "Platelets", "against": ""},
    {"test": "inr", "supports": "Over 1.2", "against": ""},
-   {"test": "ecg", "supports": "Uneven pulse", "against": ""},
-   {"test": "ct-head", "supports": "Drowsy, bad headache, one side weak", "against": ""}
+   {"test": "ecg", "supports": "Irregular pulse", "against": ""},
+   {"test": "ct-head", "supports": "Drowsy, bad headache, hemiparesis", "against": ""}
   ],
   "treatment": [
    {
@@ -71,7 +71,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "250 to 500 mL IV fast, look again, and repeat", "calc": null},
-    "note": "For shock. Slower with heart or kidney disease.",
+    "note": "For shock. Slower with heart or renal disease.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -117,7 +117,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["snakebite-bt2024", "neml2025"]
@@ -159,9 +159,9 @@ OPD_DATA.add("ddx", {
     "sources": ["snakebite-bt2024"]
    }
   ],
-  "noFirstLineVerdict": "Without antivenom here: treat the shock with a drip and fluids, and transfer now to a hospital that has it. Kidneys failing: one with dialysis.",
+  "noFirstLineVerdict": "Without antivenom here: treat the shock with IV fluids, and transfer now to a hospital that has it. Kidneys failing: one with dialysis.",
   "sources": ["snakebite-bt2024", "stg2024", "who-snake2016"],
-  "short": "Russell's viper bite",
+  "short": "Russell's viper envenomation",
   "weights": {"snake-bite": 1.8},
   "signs": [
    "russells viper",
@@ -175,7 +175,7 @@ OPD_DATA.add("ddx", {
   "look": [
    {"sys": "cvs", "text": "BP, pulse"},
    {"sys": "general", "text": "Bleeding; the colour and amount of urine"},
-   {"sys": "cns", "text": "Eyelids; drowsy, one side weak"}
+   {"sys": "cns", "text": "Eyelids; drowsy, hemiparesis"}
   ],
   "first": [
    {"test": "clotting-20", "when": null},
@@ -184,7 +184,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "A faint, a low BP or an uneven pulse after a bite: lie them flat, drip, treat the shock, antivenom centre now",
+   "text": "Syncope, hypotension or irregular pulse after a bite: lie them flat, IV fluids, treat the shock, antivenom centre now",
    "words": [
     "bp 40",
     "bp 41",

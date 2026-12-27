@@ -7,13 +7,13 @@ OPD_DATA.add("ddx", {
    "Washing inside the vagina, a new partner, an IUD?",
    "Back again within months?",
    "Pregnant, and does it trouble her?",
-   "Low belly pain or fever? Then think of PID."
+   "Lower abdominal pain or fever? Then think of PID."
   ],
   "exam": ["general", "vulva", "speculum", "bimanual"],
   "tests": [
    {"test": "vaginal-swab", "supports": "Clue cells on the slide", "against": "Do not wait for it"},
    {"test": "pregnancy-test", "supports": "Changes the treatment", "against": ""},
-   {"test": "hiv-rapid", "supports": "Offer it, with a syphilis test, when the partner is new", "against": ""}
+   {"test": "hiv-rapid", "supports": "Offer it, with syphilis serology, when the partner is new", "against": ""}
   ],
   "treatment": [
    {

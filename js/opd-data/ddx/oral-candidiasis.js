@@ -1,16 +1,16 @@
 OPD_DATA.add("ddx", {
  "oral-candidiasis": {
-  "name": "Oral thrush (candida)",
+  "name": "Oral candidiasis",
   "page": "oral-candidiasis",
   "ask": [
    "White patches on the tongue, cheeks or palate that wipe off and leave a raw surface?",
-   "A bad or metallic taste, or a burning, sore mouth?",
+   "A bad or metallic taste, or a burning, painful mouth?",
    "Using a steroid inhaler, recently on antibiotics or steroids, or wearing dentures?",
-   "Diabetes or HIV? Thrush with none of these causes needs both tests (Murtagh)."
+   "Diabetes or HIV? Candidiasis with none of these causes needs both tests (Murtagh)."
   ],
   "exam": ["mouth-ears", "nodes"],
   "tests": [
-   {"test": "rbs", "supports": "High glucose: thrush can be the first sign of diabetes", "against": ""},
+   {"test": "rbs", "supports": "High glucose: candidiasis can be the first sign of diabetes", "against": ""},
    {"test": "hiv-rapid", "supports": "Test when there is no other cause", "against": ""}
   ],
   "treatment": [
@@ -35,7 +35,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "150 mg (1½ tablets) once daily for 7 days, for severe thrush or a weak immune system (STG 2024)",
+     "text": "150 mg (1½ tablets) once daily for 7 days, for severe candidiasis or a weak immune system (STG 2024)",
      "calc": null
     },
     "note": "Stocked from DH. Many medicines interact with it, and the NEMF warns against combining it with others that prolong the QT interval: check the drug list.",
@@ -57,7 +57,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch61"],
-  "short": "Oral thrush",
+  "short": "Oral candidiasis",
   "weights": {"sore-throat": 2, "fever": -1},
   "signs": ["thrush", "white patches"],
   "look": [

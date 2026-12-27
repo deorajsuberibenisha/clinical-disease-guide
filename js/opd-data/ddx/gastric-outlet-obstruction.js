@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "gastric-outlet-obstruction": {
-  "name": "Blocked stomach outlet",
+  "name": "Gastric outlet obstruction",
   "page": "gastric-outlet-obstruction",
   "ask": [
    "Large vomits of food eaten hours before, without bile?",
-   "An ulcer for years, or painkillers?",
+   "An ulcer for years, or analgesics?",
    "Full after a few mouthfuls, weight loss?"
   ],
   "exam": ["general", "hydration", "abdomen", "nodes"],
@@ -19,7 +19,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Sodium chloride 0.9% solution for injection (500mL) plastic bottle",
     "classes": [],
     "role": "severe",
-    "dose": {"text": "Nil by mouth, stomach tube on free drainage, and 0.9% saline by how dry they are", "calc": null},
+    "dose": {"text": "Nil by mouth, nasogastric tube on free drainage, and 0.9% saline by how dry they are", "calc": null},
     "note": "With potassium chloride once urine is passed and the potassium is known not to be high. Refer.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -59,15 +59,15 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment avoid metoclopramide or use small doses (more abnormal movements)."
+      "text": "NEMF: in severe renal impairment avoid metoclopramide or use small doses (more abnormal movements)."
      }
     ],
     "sources": ["guide", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Nil by mouth, stomach tube, IV fluids, and refer for endoscopy.",
+  "noFirstLineVerdict": "Nil by mouth, nasogastric tube, IV fluids, and refer for endoscopy.",
   "sources": ["guide", "murtagh-ch49"],
-  "short": "Blocked stomach outlet",
+  "short": "Gastric outlet obstruction",
   "weights": {"diarrhoea-vomiting": 0.4, "abdominal-pain": 0.6, "fever": -1},
   "signs": [
    "succussion splash",

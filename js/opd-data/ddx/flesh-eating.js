@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "flesh-eating": {
-  "name": "Flesh-eating infection (necrotising fasciitis)",
+  "name": "Necrotising fasciitis",
   "page": "necfasc-fournier",
   "ask": [
    "Pain far worse than the skin looks?",
    "Spreading by the hour, purple, black, blistered, numb, or crackling?",
-   "Low BP, fast pulse, confused?",
+   "Hypotension, tachycardia, confused?",
    "Diabetes, a wound, an injection, a birth; scrotum or groin?"
   ],
   "exam": ["general", "rash", "limb"],
@@ -77,7 +77,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 50,
       "action": "warn",
-      "text": "Vancomycin builds up in kidney impairment: longer gaps, by the blood level (this guide's vancomycin card)."
+      "text": "Vancomycin builds up in renal impairment: longer gaps, by the blood level (this guide's vancomycin card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -100,22 +100,22 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "2.5 to 5 mg IV slowly, repeated every 5 to 15 minutes until comfortable", "calc": null},
-    "note": "For the pain. Not with a low BP.",
+    "note": "For the pain. Not with hypotension.",
     "link": "#/drug/morphine",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "The knife saves them: a surgeon today, within hours. Until then a drip, oxygen, the first antibiotics, the edge marked with a pen, and the time written down.",
+  "noFirstLineVerdict": "The knife saves them: a surgeon today, within hours. Until then IV fluids, oxygen, the first antibiotics, the edge marked with a pen, and the time written down.",
   "sources": ["guide", "stg2024"],
-  "short": "Flesh-eating infection",
+  "short": "Necrotising fasciitis",
   "weights": {"rash-itch": 0.2, "fever": 0.6, "vaginal-discharge": 0.1, "snake-bite": 0.2, "animal-bite": 0.2},
   "signs": [
    "necrotising",
@@ -150,7 +150,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Pain far worse than the skin looks, or skin that is black, numb or crackling: possible flesh-eating infection. Surgeon now, antibiotic at once (see Treatment)",
+   "text": "Pain far worse than the skin looks, or skin that is black, numb or crackling: possible necrotising fasciitis. Surgeon now, antibiotic at once (see Treatment)",
    "words": [
     "necrotising",
     "necrotizing",

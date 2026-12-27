@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "balance-loss": {
-  "name": "Balance lost slowly (Parkinson, cerebellum, numb feet)",
+  "name": "Chronic imbalance (parkinsonism, cerebellar ataxia, peripheral neuropathy)",
   "page": "parkinsons-adult",
   "ask": [
    "Over months or years? Falls?",
    "Slow, stiff, small steps, a tremor at rest, small handwriting: Parkinson.",
-   "Drunken walk, clumsy hands, slurred speech: the cerebellum. Ara, phenytoin, thyroid, or in the family?",
-   "Worse in the dark, numb feet: diabetes, B12, ara, leprosy, syphilis.",
+   "Ataxic gait, clumsy hands, dysarthria: the cerebellum. Ara, phenytoin, thyroid, or in the family?",
+   "Worse in the dark, peripheral neuropathy: diabetes, B12, ara, leprosy, syphilis.",
    "Forgetful, and wet by urine as well? Refer for a CT.",
    "Metoclopramide, haloperidol or cinnarizine for long? They cause it too."
   ],
@@ -14,9 +14,9 @@ OPD_DATA.add("ddx", {
   "tests": [
    {"test": "rbs", "supports": "Diabetes", "against": ""},
    {"test": "cbc", "supports": "Large cells: B12, ara", "against": ""},
-   {"test": "tsh", "supports": "An underactive thyroid", "against": ""},
+   {"test": "tsh", "supports": "Hypothyroidism", "against": ""},
    {"test": "syphilis", "supports": "Late syphilis", "against": ""},
-   {"test": "ct-head", "supports": "Subdural bleed, water on the brain, old strokes", "against": ""},
+   {"test": "ct-head", "supports": "Subdural bleed, hydrocephalus, old strokes", "against": ""},
    {"test": "mri-brain", "supports": "Cerebellum, MS", "against": ""}
   ],
   "treatment": [
@@ -47,7 +47,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Refer for the diagnosis; within days if it is getting worse in weeks. Until then: review every medicine, a stick, light at night, no loose mats, a rail in the toilet, and exercises for balance.",
   "sources": ["guide", "neml2025", "murtagh-ch35", "murtagh-ch43"],
-  "short": "Slow loss of balance",
+  "short": "Parkinsonism, ataxia or neuropathy",
   "weights": {"dizziness": 0.7},
   "signs": [
    "shuffling gait",

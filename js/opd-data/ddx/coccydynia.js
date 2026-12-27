@@ -1,9 +1,9 @@
 OPD_DATA.add("ddx", {
  "coccydynia": {
-  "name": "Tailbone pain (coccydynia)",
+  "name": "Coccydynia",
   "page": "coccydynia",
   "ask": [
-   "Hurts on sitting and on getting up, right at the tailbone?",
+   "Hurts on sitting and on getting up, right at the coccyx?",
    "A fall on the buttocks, a birth, or long sitting before it?",
    "A lump, pus or fever? An abscess in the cleft.",
    "Weight loss, night pain or bleeding from the rectum? Look further."
@@ -33,7 +33,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -61,11 +61,11 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "A cushion with the back cut out, warm baths, soft stools. Most settle in weeks to months.",
   "sources": ["guide", "murtagh-ch27"],
-  "short": "Tailbone pain",
+  "short": "Coccydynia",
   "weights": {"back-pain": 0.3, "fever": -2},
   "signs": [],
   "look": [
-   {"sys": "msk", "text": "Tender tip of the tailbone"},
+   {"sys": "msk", "text": "Tender tip of the coccyx"},
    {"sys": "skin", "text": "Abscess in the cleft"}
   ],
   "first": [],

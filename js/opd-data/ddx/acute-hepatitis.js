@@ -1,9 +1,9 @@
 OPD_DATA.add("ddx", {
  "acute-hepatitis": {
-  "name": "Hepatitis (viral or alcohol)",
+  "name": "Acute hepatitis (viral or alcoholic)",
   "page": "hepatitis-adult",
   "ask": [
-   "Yellow eyes, dark urine, tiredness, nausea, no appetite?",
+   "Jaundice, dark urine, tiredness, nausea, no appetite?",
    "Others ill, or unsafe water (hepatitis A and E)? Injections, tattoos, a partner or mother with hepatitis B?",
    "How much alcohol, for how long, and when was the last drink?",
    "Medicines or herbal remedies: TB treatment, paracetamol overdose, traditional medicine?",
@@ -52,7 +52,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment avoid metoclopramide or use small doses (more abnormal movements)."
+      "text": "NEMF: in severe renal impairment avoid metoclopramide or use small doses (more abnormal movements)."
      }
     ],
     "sources": ["neml2025"]
@@ -63,7 +63,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "Heavy alcohol use: 100 mg IV, before any glucose", "calc": null},
-    "note": "Then by mouth. Refer alcoholic hepatitis with jaundice: a specialist decides about steroids (this guide's alcoholic hepatitis chapter).",
+    "note": "Then orally. Refer alcoholic hepatitis with jaundice: a specialist decides about steroids (this guide's alcoholic hepatitis chapter).",
     "link": "#/drug/thiamine",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -89,7 +89,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -102,7 +102,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
-  "short": "Hepatitis",
+  "short": "Acute hepatitis",
   "weights": {"abdominal-pain": 1.2, "fever": 1, "diarrhoea-vomiting": 1, "urine-symptoms": 0.2, "rash-itch": 0.3},
   "signs": [],
   "look": [

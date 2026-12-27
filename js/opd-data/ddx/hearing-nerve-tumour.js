@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "hearing-nerve-tumour": {
-  "name": "Tumour on the hearing nerve (acoustic neuroma)",
+  "name": "Vestibular schwannoma (acoustic neuroma)",
   "page": "vestibular-schwannoma",
   "ask": [
    "Hearing slowly worse in one ear, or ringing in one ear only?",
@@ -15,9 +15,9 @@ OPD_DATA.add("ddx", {
    {"test": "ct-head", "supports": "", "against": "Misses the small ones"}
   ],
   "treatment": [],
-  "noFirstLineVerdict": "Ears clear, and hearing worse on one side: refer to ENT for a hearing test, then an MRI. No tablet helps. Do not call it age or wax without looking.",
+  "noFirstLineVerdict": "Ears clear, and hearing worse on one side: refer to ENT for audiometry, then an MRI. No tablet helps. Do not call it age or wax without looking.",
   "sources": ["guide", "murtagh-ch35"],
-  "short": "Hearing nerve tumour",
+  "short": "Vestibular schwannoma",
   "weights": {"dizziness": 0.3},
   "signs": [],
   "look": [

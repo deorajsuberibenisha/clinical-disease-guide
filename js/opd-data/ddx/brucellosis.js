@@ -5,7 +5,7 @@ OPD_DATA.add("ddx", {
   "ask": [
    "Fever that comes and goes, drenching sweats, tired, joints or back sore for weeks?",
    "Yaks, cattle or goats, a birth or abortion in the herd, slaughter, raw milk or fresh cheese?",
-   "Swollen testis, big spleen, low mood?",
+   "Swollen testis, splenomegaly, low mood?",
    "Weak legs, headache or a new murmur? Spine, brain or heart: refer now."
   ],
   "exam": ["general", "joint", "back", "abdomen", "testes", "heart", "nodes"],
@@ -13,7 +13,7 @@ OPD_DATA.add("ddx", {
    {
     "test": "brucella-serology",
     "supports": "SAT 1:160 or more",
-    "against": "Repeat after 2 weeks if it still fits"
+    "against": "Repeat after 2 weeks if it still seizures"
    },
    {"test": "blood-culture", "supports": "2 to 3 sets; warn the laboratory", "against": ""},
    {"test": "cbc", "supports": "Normal or low white cells", "against": ""},

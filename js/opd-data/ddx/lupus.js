@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "lupus": {
-  "name": "Lupus (SLE)",
+  "name": "Systemic lupus erythematosus (SLE)",
   "page": "sle-adult",
   "ask": [
-   "Woman of 15 to 45, joints sore more than swollen?",
+   "Woman of 15 to 45, joints more painful than swollen?",
    "Rash on the cheeks, worse in the sun? Mouth ulcers, hair falling out?",
    "Fingers that turn white, then blue in the cold?",
-   "Miscarriages, a clot, fits, chest pain on breathing?",
-   "Swollen legs, high BP or foamy urine? The kidneys: refer today."
+   "Miscarriages, VTE, seizures, chest pain on breathing?",
+   "Pedal oedema, hypertension or foamy urine? The kidneys: refer today."
   ],
   "exam": ["general", "skin", "mouth-ears", "joint", "heart", "chest", "jvp-legs"],
   "tests": [
@@ -38,7 +38,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -83,20 +83,20 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: hydroxychloroquine needs care in kidney impairment."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: hydroxychloroquine needs care in renal impairment."}
     ],
     "sources": ["guide", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Refer; the same day with protein in the urine, fits, breathlessness or a low blood count. Hat, long sleeves and shade.",
+  "noFirstLineVerdict": "Refer; the same day with protein in the urine, seizures, breathlessness or a low blood count. Hat, long sleeves and shade.",
   "sources": ["guide", "murtagh-ch25"],
-  "short": "Lupus",
+  "short": "SLE",
   "weights": {"joint-pain": 0.8, "fever": 0.5, "chest-pain": 0.2, "rash-itch": 0.3},
   "signs": ["malar rash", "butterfly rash", "rash on the cheeks", "rash on cheeks", "discoid"],
   "look": [
    {"sys": "skin", "text": "Rash on the cheeks, hair loss"},
    {"sys": "ent", "text": "Mouth ulcers"},
-   {"sys": "general", "text": "BP, swollen legs"}
+   {"sys": "general", "text": "BP, pedal oedema"}
   ],
   "first": [
    {"test": "urine-re", "when": null},

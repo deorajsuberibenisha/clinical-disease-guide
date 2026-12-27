@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "genital-ulcer": {
-  "name": "Genital sores (herpes or syphilis)",
+  "name": "Genital ulcer disease (herpes or syphilis)",
   "page": "sti-adult",
   "ask": [
    "Small painful blisters or shallow sores that sting as the urine runs over them (herpes)?",
    "One firm sore that does not hurt (syphilis)?",
    "The first time, or coming back?",
    "Pregnant? Near the due date with herpes, refer.",
-   "A new partner? Swollen glands in the groin?"
+   "A new partner? Lymphadenopathy in the groin?"
   ],
   "exam": ["general", "penis", "nodes", "skin", "bimanual"],
   "tests": [
@@ -36,7 +36,7 @@ OPD_DATA.add("ddx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {"text": "2.4 million units (1 vial) deep IM once", "calc": null},
-    "note": "Syphilis. Test dose first (STG 2024). Never into a vein; watch them for 30 minutes. Treat the partners.",
+    "note": "Syphilis. Test dose first (STG 2024). Never IV; watch them for 30 minutes. Treat the partners.",
     "link": "#/drug/benzathine_pen",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -76,7 +76,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch108"],
-  "short": "Herpes or syphilis",
+  "short": "Genital herpes or syphilis",
   "weights": {"urine-symptoms": 0.8, "fever": 0, "rash-itch": 0.2, "vaginal-discharge": 0.5},
   "signs": [
    "genital ulcer",

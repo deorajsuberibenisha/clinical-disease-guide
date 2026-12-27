@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "bite-kidney": {
-  "name": "Kidney injury after a bite",
+  "name": "Acute kidney injury after envenomation",
   "page": "aki-adult",
   "ask": [
    "How much urine since the bite, and what colour?",
-   "Low BP, bleeding or vomiting on the way?",
+   "Hypotension, bleeding or vomiting on the way?",
    "Ibuprofen, diclofenac or herbs?",
    "Many hornet stings?"
   ],
@@ -64,7 +64,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Refer now to a hospital with dialysis. Antivenom is still needed while there are signs of venom.",
   "sources": ["snakebite-bt2024", "who-snake2016", "stg2024"],
-  "short": "Kidney injury after a bite",
+  "short": "AKI after envenomation",
   "weights": {"snake-bite": 0.8},
   "signs": [],
   "look": [

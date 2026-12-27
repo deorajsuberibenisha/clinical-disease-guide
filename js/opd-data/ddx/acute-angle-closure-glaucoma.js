@@ -42,7 +42,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "1 drop in the affected eye, repeated once after 30 minutes", "calc": null},
-    "note": "Not with asthma, COPD, a slow pulse or heart block: the drops are absorbed (NEMF). Stocked from DH.",
+    "note": "Not with asthma, COPD, bradycardia or heart block: the drops are absorbed (NEMF). Stocked from DH.",
     "link": "#/drug/timolol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -77,15 +77,15 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment avoid metoclopramide or use small doses (more abnormal movements)."
+      "text": "NEMF: in severe renal impairment avoid metoclopramide or use small doses (more abnormal movements)."
      }
     ],
     "sources": ["guide", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Acetazolamide and timolol are stocked from DH. Give pain relief and an anti-emetic, and send the patient to the eye team today (STG 2024: refer). Sight can be lost within hours.",
+  "noFirstLineVerdict": "Acetazolamide and timolol are stocked from DH. Give pain relief and an anti-emetic, and send the patient to the eye team today (STG 2024: refer). Vision can be lost within hours.",
   "sources": ["stg2024", "guide"],
-  "short": "Acute glaucoma",
+  "short": "Acute angle-closure glaucoma",
   "weights": {"headache": 2, "diarrhoea-vomiting": 0.2},
   "signs": ["haloes", "halos"],
   "look": [

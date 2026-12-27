@@ -3,7 +3,7 @@ OPD_DATA.add("infantDdx", {
   "ask": [
    "Cries for hours, mostly in the evening, and well between?",
    "Began in the first weeks, worst at about 6 weeks?",
-   "Sucking and gaining well? No fever, green vomit or blood?",
+   "Sucking and gaining well? No fever, bilious vomiting or blood?",
    "How are the parents coping? Never shake a baby."
   ],
   "weights": {"abdominal-pain": 2.4, "headache": 0.8},
@@ -12,7 +12,7 @@ OPD_DATA.add("infantDdx", {
  "newborn-sepsis": {
   "page": "neosepsis-child",
   "look": [
-   {"sys": "general", "text": "Sucks poorly, moves little, hot or cold, fast breathing, red navel"}
+   {"sys": "general", "text": "Sucks poorly, moves little, hot or cold, tachypnoea, red umbilicus"}
   ],
   "signs": [
    "not feeding",
@@ -40,13 +40,13 @@ OPD_DATA.add("infantDdx", {
    "convulsions",
    "fits"
   ],
-  "name": "Serious infection in a young baby",
-  "short": "Newborn sepsis",
+  "name": "Neonatal or young-infant sepsis",
+  "short": "Neonatal sepsis",
   "ask": [
    "Feeding less than before, or stopped?",
    "Fever, or cold to touch?",
-   "Moves less? Fits? Fast breathing?",
-   "Waters broken for long, or fever in labour?"
+   "Moves less? Seizures? Tachypnoea?",
+   "Prolonged rupture of membranes, or fever in labour?"
   ],
   "tests": [
    {"test": "rbs", "supports": "Under 45 mg/dL: treat now", "against": ""},
@@ -173,10 +173,10 @@ OPD_DATA.add("infantDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a sugar drip; check again in 30 minutes",
+     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a dextrose infusion; check again in 30 minutes",
      "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
     },
-    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by stomach tube.",
+    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by nasogastric tube.",
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -236,9 +236,9 @@ OPD_DATA.add("infantDdx", {
    "volvulus",
    "malrotation"
   ],
-  "ask": ["Green vomit? Even once?", "Fed well for days, then suddenly ill?", "Blood in the stool (late)?"],
+  "ask": ["Bilious vomiting? Even once?", "Fed well for days, then suddenly ill?", "Blood in the stool (late)?"],
   "act": {
-   "text": "Green vomit in a young baby: a twisted bowel until shown otherwise. No feeds, stomach tube, drip, and a surgeon now",
+   "text": "Bilious vomiting in a young baby: volvulus until shown otherwise. No feeds, nasogastric tube, IV fluids, and a surgeon now",
    "words": [
     "green vomit",
     "green vomiting",
@@ -359,7 +359,7 @@ OPD_DATA.add("infantDdx", {
  "newborn-obstruction": {
   "page": "acute-abdomen-child",
   "look": [
-   {"sys": "abdomen", "text": "Belly swollen, loops visible; look for the opening of the anus"}
+   {"sys": "abdomen", "text": "Abdominal distension, loops visible; look for the opening of the anus"}
   ],
   "signs": [
    "no meconium",
@@ -371,13 +371,13 @@ OPD_DATA.add("infantDdx", {
    "no stool since birth",
    "not passed stool since birth"
   ],
-  "name": "Blocked bowel from birth",
-  "short": "Newborn obstruction",
+  "name": "Neonatal intestinal obstruction",
+  "short": "Neonatal intestinal obstruction",
   "ask": [
-   "Green vomit or a swollen belly in the first days?",
+   "Bilious vomiting or abdominal distension in the first days?",
    "First stool within 24 to 48 hours of birth?",
    "Much fluid round the baby on the scan in pregnancy?",
-   "Choking and froth at the first feeds? The gullet may be closed."
+   "Choking and froth at the first feeds? The oesophagus may be closed."
   ],
   "tests": [
    {"test": "xray-abdomen", "supports": "Double bubble, or many wide loops", "against": ""},
@@ -398,7 +398,7 @@ OPD_DATA.add("infantDdx", {
    {"test": "xray-abdomen", "when": null}
   ],
   "act": {
-   "text": "No stool with a swollen belly or vomiting: no feeds, stomach tube, drip, keep warm, refer now",
+   "text": "No stool with abdominal distension or vomiting: no feeds, nasogastric tube, IV fluids, keep warm, refer now",
    "words": [
     "no meconium",
     "not passed meconium",
@@ -497,15 +497,15 @@ OPD_DATA.add("infantDdx", {
   ],
   "signs": ["necrotising enterocolitis", "necrotizing enterocolitis", "nec"],
   "name": "Necrotising enterocolitis (NEC)",
-  "short": "NEC",
+  "short": "Necrotising enterocolitis (NEC)",
   "ask": [
    "Born early or small?",
-   "Belly fuller, feeds not tolerated, blood in the stool?",
+   "Abdomen fuller, feeds not tolerated, blood in the stool?",
    "Pauses in breathing, floppy?"
   ],
   "tests": [
    {"test": "xray-abdomen", "supports": "Gas in the bowel wall, or free air", "against": ""},
-   {"test": "cbc", "supports": "Low platelets", "against": ""},
+   {"test": "cbc", "supports": "Thrombocytopenia", "against": ""},
    {"test": "blood-culture", "supports": "", "against": ""},
    {"test": "rbs", "supports": "", "against": ""}
   ],
@@ -524,7 +524,7 @@ OPD_DATA.add("infantDdx", {
    {"test": "xray-abdomen", "when": null}
   ],
   "act": {
-   "text": "Preterm or ill baby with a swollen belly or blood in the stool: stop feeds, stomach tube, drip, first antibiotics, refer now",
+   "text": "Preterm or ill baby with abdominal distension or blood in the stool: stop feeds, nasogastric tube, IV fluids, first antibiotics, refer now",
    "words": ["necrotising enterocolitis", "necrotizing enterocolitis"],
    "all": [
     ["preterm", "premature", "born early", "low birth weight"],
@@ -633,7 +633,7 @@ OPD_DATA.add("infantDdx", {
  "pyloric-stenosis": {
   "page": "pyloric-stenosis",
   "look": [
-   {"sys": "abdomen", "text": "Waves across the upper belly; olive-sized lump after a feed"}
+   {"sys": "abdomen", "text": "Waves across the upper abdomen; olive-sized lump after a feed"}
   ],
   "signs": [
    "projectile",
@@ -675,7 +675,7 @@ OPD_DATA.add("infantDdx", {
   ],
   "often": "feel for the lump during a feed, or just after a vomit",
   "act": {
-   "text": "Possible pyloric stenosis: stop feeds, stomach tube, salts and fluids first, then refer",
+   "text": "Possible pyloric stenosis: stop feeds, nasogastric tube, salts and fluids first, then refer",
    "words": [
     "projectile vomiting",
     "projectile vomit",
@@ -728,7 +728,7 @@ OPD_DATA.add("infantDdx", {
   "look": [
    {"sys": "general", "text": "Happy and gaining weight"}
   ],
-  "name": "Reflux or overfeeding",
+  "name": "Gastro-oesophageal reflux or overfeeding",
   "ask": [
    "Milk comes up without effort, in a happy baby who gains?",
    "Bottle: how much a day? Over 150 mL/kg is too much.",
@@ -743,7 +743,7 @@ OPD_DATA.add("infantDdx", {
   "often": "a normal examination and good weight gain support it",
   "sources": ["guide"],
   "noFirstLineVerdict": "No medicine. Check the position at the breast, smaller feeds more often if bottle-fed, hold upright after feeds, sleep on the back. No acid medicine for spitting up alone.",
-  "short": "Reflux or overfeeding",
+  "short": "Gastro-oesophageal reflux or overfeeding",
   "weights": {"abdominal-pain": 1.7, "cough": 0.8, "diarrhoea-vomiting": 1.6, "breathlessness": 0.4, "dizziness": 0.6}
  },
  "hirschsprung": {
@@ -763,7 +763,7 @@ OPD_DATA.add("infantDdx", {
   "name": "Hirschsprung disease",
   "ask": [
    "First stool later than 24 to 48 hours after birth?",
-   "Swollen belly, few stools since birth?",
+   "Abdominal distension, few stools since birth?",
    "Now explosive foul stools and fever? The bowel is infected (enterocolitis): refer now."
   ],
   "tests": [
@@ -777,7 +777,7 @@ OPD_DATA.add("infantDdx", {
    ["no-gain", 1]
   ],
   "act": {
-   "text": "Swollen belly with explosive stools or fever: possible enterocolitis. No feeds, drip, antibiotics, refer now",
+   "text": "Abdominal distension with explosive stools or fever: possible enterocolitis. No feeds, IV fluids, antibiotics, refer now",
    "words": ["explosive stool", "explosive stools", "explosive foul stools", "explosive diarrhoea"]
   },
   "sources": ["guide"],
@@ -861,7 +861,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["who-pocket2013"]
    }
   ],
-  "noFirstLineVerdict": "No feeds if blown up; drip, stomach tube, and refer for washouts and a biopsy.",
+  "noFirstLineVerdict": "No feeds if blown up; IV fluids, nasogastric tube, and refer for washouts and a biopsy.",
   "short": "Hirschsprung disease",
   "weights": {"abdominal-pain": 0.9, "diarrhoea-vomiting": 0.5}
  },
@@ -880,7 +880,7 @@ OPD_DATA.add("infantDdx", {
   ],
   "ask": [
    "A lump in the groin or scrotum? Now it stays?",
-   "Crying, vomiting, swollen belly?",
+   "Crying, vomiting, abdominal distension?",
    "Born early? It sticks more often."
   ],
   "act": {
@@ -924,7 +924,7 @@ OPD_DATA.add("infantDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "10 mg/kg by mouth every 6 to 8 hours, for pain",
+     "text": "10 mg/kg orally every 6 to 8 hours, for pain",
      "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5, "perMl": 50}
     },
     "note": "Never for a fever alone at this age: a fever here is an infection until shown otherwise. The syrup holds 250 mg in 5 mL.",
@@ -975,7 +975,7 @@ OPD_DATA.add("infantDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "10 mg/kg by mouth every 6 to 8 hours, for pain",
+     "text": "10 mg/kg orally every 6 to 8 hours, for pain",
      "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5, "perMl": 50}
     },
     "note": "Never for a fever alone at this age: a fever here is an infection until shown otherwise. The syrup holds 250 mg in 5 mL.",
@@ -990,7 +990,7 @@ OPD_DATA.add("infantDdx", {
   "page": "acute-scrotum-child"
  },
  "uti": {
-  "name": "Urine infection",
+  "name": "Urinary tract infection (UTI)",
   "short": "UTI",
   "ask": [
    "Fever, poor feeding, vomiting, or yellow for long?",
@@ -1000,7 +1000,7 @@ OPD_DATA.add("infantDdx", {
    {"test": "urine-re", "supports": "Clean catch or catheter, not a bag", "against": ""},
    {"test": "urine-culture", "supports": "Before the antibiotic", "against": ""},
    {"test": "blood-culture", "supports": "", "against": ""},
-   {"test": "ultrasound-abdomen", "supports": "Wide kidneys", "against": ""}
+   {"test": "ultrasound-abdomen", "supports": "Hydronephrosis", "against": ""}
   ],
   "finds": [
    ["bladder", 2],
@@ -1055,7 +1055,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "noFirstLineVerdict": "At this age a urine infection is treated as sepsis: injections, and refer.",
+  "noFirstLineVerdict": "At this age a UTI is treated as sepsis: injections, and refer.",
   "weights": {
    "abdominal-pain": 1,
    "fever": 2,
@@ -1080,8 +1080,8 @@ OPD_DATA.add("infantDdx", {
   "look": [
    {"sys": "skin", "text": "Any bruise; full fontanelle; the mouth and behind the ears"}
   ],
-  "name": "Injury or shaking",
-  "short": "Injury or shaking",
+  "name": "Trauma or abusive head injury (shaken baby)",
+  "short": "Trauma or abusive head injury",
   "ask": [
    "A fall? A baby this young does not roll or crawl.",
    "Any bruise at this age needs an explanation.",
@@ -1128,18 +1128,18 @@ OPD_DATA.add("infantDdx", {
   "short": "Meningitis",
   "ask": [
    "Irritable when picked up, quiet when left alone?",
-   "A high-pitched cry, fits, staring, or stops breathing?",
+   "A high-pitched cry, seizures, staring, or stops breathing?",
    "Feeding poorly?",
-   "Mother with fever, or waters broken for over 18 hours?"
+   "Maternal fever, or membranes ruptured for over 18 hours?"
   ],
   "tests": [
    {
     "test": "csf",
-    "supports": "White cells, low sugar, germs",
+    "supports": "White cells, low glucose, organisms",
     "against": "Done at the hospital, after the first dose if the baby is ill"
    },
    {"test": "blood-culture", "supports": "", "against": ""},
-   {"test": "rbs", "supports": "Low sugar causes fits", "against": ""}
+   {"test": "rbs", "supports": "Hypoglycaemia causes seizures", "against": ""}
   ],
   "exam": ["general", "cns", "neck-stiff", "fontanelle", "motor"],
   "finds": [
@@ -1154,11 +1154,11 @@ OPD_DATA.add("infantDdx", {
    ["drowsy", 2]
   ],
   "look": [
-   {"sys": "cns", "text": "Bulging soft spot, high-pitched cry, floppy or stiff; the neck is usually soft"}
+   {"sys": "cns", "text": "Bulging fontanelle, high-pitched cry, floppy or stiff; the neck is usually soft"}
   ],
-  "often": "the neck is soft: go by the cry, the feeding and the soft spot",
+  "often": "the neck is soft: go by the cry, the feeding and the fontanelle",
   "act": {
-   "text": "Possible meningitis in a baby: first injections now, check the sugar, treat fits, keep warm, refer now",
+   "text": "Possible meningitis in a baby: first injections now, check the sugar, treat seizures, keep warm, refer now",
    "words": [
     "bulging fontanelle",
     "bulging fontanel",
@@ -1240,10 +1240,10 @@ OPD_DATA.add("infantDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a sugar drip; check again in 30 minutes",
+     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a dextrose infusion; check again in 30 minutes",
      "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
     },
-    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by stomach tube.",
+    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by nasogastric tube.",
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -1255,17 +1255,17 @@ OPD_DATA.add("infantDdx", {
  },
  "newborn-local-infection": {
   "page": "neolocal-child",
-  "name": "Navel, skin or eye infection",
-  "short": "Navel, skin or eye",
+  "name": "Omphalitis, skin pustules or neonatal conjunctivitis",
+  "short": "Omphalitis, skin or eye infection",
   "ask": [
-   "Navel red, or draining pus? Redness spreading to the belly?",
-   "Pus spots: how many? More than 10 is serious.",
+   "Umbilicus red, or draining pus? Redness spreading to the abdomen?",
+   "Pustules: how many? More than 10 is serious.",
    "Sticky, swollen eyes in the first month?",
    "Anything put on the cord?",
    "Still feeds well?"
   ],
   "tests": [
-   {"test": "pus-swab", "supports": "The germ", "against": ""},
+   {"test": "pus-swab", "supports": "The organism", "against": ""},
    {"test": "blood-culture", "supports": "If any danger sign", "against": ""}
   ],
   "exam": ["abd-look", "skin", "eyes", "mouth-ears"],
@@ -1277,7 +1277,7 @@ OPD_DATA.add("infantDdx", {
    ["golden", 2]
   ],
   "look": [
-   {"sys": "skin", "text": "Navel, folds, scalp and eyelids"}
+   {"sys": "skin", "text": "Umbilicus, folds, scalp and eyelids"}
   ],
   "signs": [
    "pus from navel",
@@ -1301,7 +1301,7 @@ OPD_DATA.add("infantDdx", {
     "classes": ["penicillin"],
     "role": "first-line",
     "dose": {
-     "text": "25 mg/kg by mouth twice daily for 5 days",
+     "text": "25 mg/kg orally twice daily for 5 days",
      "calc": {"mgPerKg": 25, "maxMg": 150, "per": "dose", "roundTo": 5, "perMl": 25}
     },
     "note": "Only a baby who feeds well and has no danger sign. See again in 2 days.",
@@ -1314,12 +1314,12 @@ OPD_DATA.add("infantDdx", {
   "weights": {"fever": 1.4, "back-pain": 0.8, "rash-itch": 1.6}
  },
  "viral-uri-bronchitis": {
-  "name": "Cold (blocked nose)",
-  "short": "Cold",
+  "name": "Viral upper respiratory tract infection (nasal obstruction)",
+  "short": "Viral URTI",
   "ask": [
    "Blocked nose and noisy feeds, but still feeds?",
-   "Others at home with a cold?",
-   "Breaths 60 or more, or stops breathing? That is not a cold."
+   "Others at home with a viral URTI?",
+   "Breaths 60 or more, or stops breathing? That is not a viral URTI."
   ],
   "finds": [
    ["crackles-coarse", 1]
@@ -1336,8 +1336,8 @@ OPD_DATA.add("infantDdx", {
  },
  "too-warm": {
   "page": "febinfant-child",
-  "name": "Wrapped too warmly",
-  "short": "Too warm",
+  "name": "Environmental overheating (overwrapping)",
+  "short": "Environmental overheating",
   "ask": [
    "How many layers? Beside a heater or bukhari?",
    "Feeds well, and wakes for feeds?",
@@ -1372,7 +1372,7 @@ OPD_DATA.add("infantDdx", {
   "ask": [
    "Mother with fever in the last days of pregnancy, or at the birth?",
    "South, or dengue nearby?",
-   "Bleeding, spots, swollen belly?"
+   "Bleeding, spots, abdominal distension?"
   ],
   "sources": ["guide"],
   "noFirstLineVerdict": "Always in hospital: at this age it looks like newborn sepsis, and is treated as both.",
@@ -1383,7 +1383,7 @@ OPD_DATA.add("infantDdx", {
   "ask": [
    "Does not move one arm or leg?",
    "Cries on nappy change?",
-   "A drip, a vein cut, or a skin or navel infection before?"
+   "IV fluids, a venous cut-down, or a skin or umbilical infection before?"
   ],
   "finds": [
    ["cannot-move", 3],
@@ -1543,7 +1543,7 @@ OPD_DATA.add("infantDdx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide"]
@@ -1575,13 +1575,13 @@ OPD_DATA.add("infantDdx", {
   "page": "bonejoint-child"
  },
  "pneumonia": {
-  "name": "Pneumonia in a young baby",
+  "name": "Pneumonia of the young infant",
   "short": "Pneumonia",
   "ask": [
    "Breaths in one full minute: 60 or more, counted twice?",
    "Feeds less, or stopped?",
-   "Any pause in the breathing, or blue lips?",
-   "Waters broken early, or fever in labour? Was the baby born through green water?"
+   "Any pause in the breathing, or central cyanosis?",
+   "Early rupture of membranes, or fever in labour? Meconium-stained liquor?"
   ],
   "tests": [
    {"test": "cxr", "supports": "White patches", "against": "Early on it can be normal"},
@@ -1602,7 +1602,7 @@ OPD_DATA.add("infantDdx", {
    {"sys": "resp", "text": "60 breaths or more, severe indrawing, grunting, flaring"}
   ],
   "act": {
-   "text": "Fast or hard breathing in a baby under 2 months: oxygen, first injections now, keep warm, refer",
+   "text": "Tachypnoea or respiratory distress in a baby under 2 months: oxygen, first injections now, keep warm, refer",
    "words": [
     "fast breathing",
     "rapid breathing",
@@ -1682,10 +1682,10 @@ OPD_DATA.add("infantDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a sugar drip; check again in 30 minutes",
+     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a dextrose infusion; check again in 30 minutes",
      "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
     },
-    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by stomach tube.",
+    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by nasogastric tube.",
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -1697,10 +1697,10 @@ OPD_DATA.add("infantDdx", {
  },
  "bronchiolitis": {
   "ask": [
-   "A cold first, then cough and fast breathing?",
+   "A viral URTI first, then cough and tachypnoea?",
    "Any pause in the breathing? It can be the only sign at this age.",
    "How much of the usual feeds?",
-   "Others at home with a cold?"
+   "Others at home with a viral URTI?"
   ],
   "tests": [
    {"test": "cxr", "supports": "If very ill", "against": ""}
@@ -1771,7 +1771,7 @@ OPD_DATA.add("infantDdx", {
    "First vaccines at 6 weeks given?"
   ],
   "act": {
-   "text": "Possible whooping cough in a baby: admit, watch the breathing, and tell the health officer today",
+   "text": "Possible pertussis in a baby: admit, watch the breathing, and tell the health officer today",
    "words": [
     "whoop",
     "whooping",
@@ -1831,22 +1831,22 @@ OPD_DATA.add("infantDdx", {
  },
  "heart-failure": {
   "page": "chd-child",
-  "name": "Heart defect or heart failure",
-  "short": "Heart defect",
+  "name": "Congenital heart disease or heart failure",
+  "short": "Congenital heart disease",
   "ask": [
    "Sweats, tires or stops while feeding?",
-   "Blue lips or tongue, also at rest, and oxygen does not help?",
+   "Central cyanosis, also at rest, and oxygen does not help?",
    "Day 3 to 14: suddenly grey, cold, weak leg pulses?",
    "Not back to birth weight by 2 weeks?"
   ],
   "look": [
    {
     "sys": "cvs",
-    "text": "Murmur, big liver, weak femoral pulses, blue tongue; SpO₂ of the right hand and a foot"
+    "text": "Murmur, hepatomegaly, weak femoral pulses, central cyanosis; SpO₂ of the right hand and a foot"
    }
   ],
   "act": {
-   "text": "Blue tongue, grey, or too breathless to feed: possible heart defect. Warmth, sugar, a little oxygen (aim for 75 to 85% if it does not rise), refer now; ring first, so that the medicine that keeps the duct open is ready",
+   "text": "Central cyanosis, grey, or too breathless to feed: possible heart defect. Warmth, sugar, a little oxygen (aim for 75 to 85% if it does not rise), refer now; ring first, so that the medicine that keeps the duct open is ready",
    "words": [
     "sweating with feeds",
     "sweats with feeds",
@@ -1876,7 +1876,7 @@ OPD_DATA.add("infantDdx", {
    ],
    "unless": ["now normal", "now well", "in sleep only", "blue with cough"]
   },
-  "avoid": "Large or fast drips",
+  "avoid": "Large or fast infusions",
   "sources": ["guide"],
   "treatment": [
    {
@@ -1900,12 +1900,12 @@ OPD_DATA.add("infantDdx", {
  },
  "laryngomalacia": {
   "page": "laryngomalacia",
-  "name": "Soft voice box (laryngomalacia)",
+  "name": "Laryngomalacia",
   "short": "Laryngomalacia",
   "ask": [
-   "A crowing noise on breathing in since the first weeks?",
+   "A crowing stridor since the first weeks?",
    "Worse on the back, on crying and on feeding, better on the tummy?",
-   "Gains weight? No blue spells?"
+   "Gains weight? No cyanotic spells?"
   ],
   "tests": [
    {"test": "cxr", "supports": "Only if unsure", "against": ""}
@@ -1916,10 +1916,10 @@ OPD_DATA.add("infantDdx", {
    ["gaining", 1]
   ],
   "look": [
-   {"sys": "resp", "text": "Noise on breathing in that changes with the position; well and gaining"}
+   {"sys": "resp", "text": "Stridor that changes with the position; well and gaining"}
   ],
   "sources": ["guide"],
-  "noFirstLineVerdict": "If the baby feeds, grows and stays pink: explain, feed upright, and see again each month; it goes by 1 to 2 years. Blue spells, poor weight or hard breathing: refer to ENT.",
+  "noFirstLineVerdict": "If the baby feeds, grows and stays pink: explain, feed upright, and see again each month; it goes by 1 to 2 years. Cyanotic spells, poor weight or respiratory distress: refer to ENT.",
   "weights": {"cough": 0.9, "breathlessness": 0.7}
  },
  "oral-candidiasis": {
@@ -1956,12 +1956,12 @@ OPD_DATA.add("infantDdx", {
   "page": "oral-candidiasis"
  },
  "mouth-ulcers": {
-  "name": "Herpes infection of the newborn",
-  "short": "Newborn herpes",
+  "name": "Neonatal herpes simplex",
+  "short": "Neonatal herpes simplex",
   "ask": [
    "Blisters on the mouth, skin or eyes in the first 4 weeks?",
-   "Mother with sores at the birth, or a cold sore on someone who kisses the baby?",
-   "Fits, fever, bleeding, drowsy?"
+   "Mother with sores at the birth, or herpes labialis on someone who kisses the baby?",
+   "Seizures, fever, bleeding, drowsy?"
   ],
   "tests": [
    {"test": "csf", "supports": "In hospital", "against": ""}
@@ -1970,27 +1970,27 @@ OPD_DATA.add("infantDdx", {
    {"sys": "skin", "text": "Small grouped blisters on the mouth, eyes, scalp or skin"}
   ],
   "act": {
-   "text": "Blisters in or round the mouth of a newborn: possible herpes. Refer today for treatment through a vein, even if the baby looks well",
+   "text": "Blisters in or round the mouth of a newborn: possible herpes. Refer today for IV treatment, even if the baby looks well",
    "words": ["blisters", "blister", "vesicles", "herpes", "cold sore"]
   },
   "avoid": "Ointment and waiting",
   "sources": ["guide"],
   "treatment": [],
-  "noFirstLineVerdict": "Refer today: the treatment is an antiviral through a vein for 2 to 3 weeks.",
+  "noFirstLineVerdict": "Refer today: the treatment is an IV antiviral for 2 to 3 weeks.",
   "weights": {"sore-throat": 0.5},
   "page": "stomatitis"
  },
  "tetanus": {
   "page": "tetanus-child",
-  "name": "Tetanus of the newborn",
-  "short": "Newborn tetanus",
+  "name": "Neonatal tetanus",
+  "short": "Neonatal tetanus",
   "ask": [
    "Sucked well for 2 days or more, then could not open the mouth?",
    "Stiff body, spasms on touch, light or noise?",
    "Cord cut or dressed with something unclean? Mother vaccinated?"
   ],
   "tests": [
-   {"test": "rbs", "supports": "Low sugar", "against": ""},
+   {"test": "rbs", "supports": "Hypoglycaemia", "against": ""},
    {"test": "csf", "supports": "Meningitis looks similar", "against": ""}
   ],
   "finds": [
@@ -2001,10 +2001,10 @@ OPD_DATA.add("infantDdx", {
    ["navel-red", 2]
   ],
   "look": [
-   {"sys": "cns", "text": "Jaw shut, stiff body, spasms when touched; look at the navel"}
+   {"sys": "cns", "text": "Jaw shut, stiff body, spasms when touched; look at the umbilicus"}
   ],
   "act": {
-   "text": "A newborn who sucked and now cannot open the mouth, or goes stiff on touch: tetanus. Quiet dark room, no feeds by mouth, refer now, notify",
+   "text": "A newborn who sucked and now cannot open the mouth, or goes stiff on touch: tetanus. Quiet dark room, no oral feeds, refer now, notify",
    "words": [
     "cannot open mouth",
     "unable to open mouth",
@@ -2047,11 +2047,11 @@ OPD_DATA.add("infantDdx", {
   "ask": [
    "Head growing fast? Clothes over the head tight?",
    "Eyes that look down, vomiting, sleepy?",
-   "Born early, bleeding in the brain, meningitis, or a lump on the back?"
+   "Born early, intracranial haemorrhage, meningitis, or a lump on the back?"
   ],
   "tests": [],
   "act": {
-   "text": "Bulging soft spot or a fast-growing head: with fever or poor feeding treat as meningitis now; without, refer today for a scan of the head",
+   "text": "Bulging fontanelle or a fast-growing head: with fever or poor feeding treat as meningitis now; without, refer today for a scan of the head",
    "words": [
     "large head",
     "big head",
@@ -2069,7 +2069,7 @@ OPD_DATA.add("infantDdx", {
   },
   "sources": ["guide"],
   "treatment": [],
-  "noFirstLineVerdict": "Refer today: a scan through the soft spot, then the neurosurgeon.",
+  "noFirstLineVerdict": "Refer today: a scan through the fontanelle, then the neurosurgeon.",
   "weights": {"headache": 1.2},
   "page": "hydrocephalus-child"
  },
@@ -2085,7 +2085,7 @@ OPD_DATA.add("infantDdx", {
   ],
   "exam": ["general", "hydration", "fontanelle", "abdomen", "growth"],
   "look": [
-   {"sys": "abdomen", "text": "Eyes, skin pinch, soft spot, weight against the last one"}
+   {"sys": "abdomen", "text": "Eyes, skin pinch, fontanelle, weight against the last one"}
   ],
   "act": {
    "text": "Loose stools in a baby under 2 months with sunken eyes, slow skin pinch, blood, or poor feeding: fluids now, and refer today with ORS on the way",
@@ -2190,8 +2190,8 @@ OPD_DATA.add("infantDdx", {
  },
  "normal-stools": {
   "page": "breastfeeding",
-  "name": "Normal breast-milk stools",
-  "short": "Normal stools",
+  "name": "Physiological breast-milk stools",
+  "short": "Physiological breast-milk stools",
   "ask": [
    "Only the breast, yellow seedy stools after most feeds, from the first weeks?",
    "Feeds well, gains weight, passes urine 6 or more times a day?"
@@ -2213,11 +2213,11 @@ OPD_DATA.add("infantDdx", {
  "urethral-valves": {
   "ask": [
    "A boy: weak stream or dribbling?",
-   "Swollen kidneys on the scan before birth?",
+   "Hydronephrosis on the scan before birth?",
    "Feeds poorly, vomits, does not grow?"
   ],
   "act": {
-   "text": "A baby boy with a weak stream, dribbling or a bladder you can feel: valves until shown otherwise. Kidney function and ultrasound now, refer today",
+   "text": "A baby boy with a weak stream, dribbling or a bladder you can feel: valves until shown otherwise. Renal function and ultrasound now, refer today",
    "words": [
     "weak stream",
     "poor stream",
@@ -2238,8 +2238,8 @@ OPD_DATA.add("infantDdx", {
  },
  "urate-stain": {
   "page": "newborn-examination",
-  "name": "Pink stain in the nappy (urate crystals)",
-  "short": "Pink nappy stain",
+  "name": "Urate crystals in the urine (pink nappy stain)",
+  "short": "Urate crystals in the urine",
   "ask": ["Orange-pink powder in the first week?", "Feeds 8 or more times a day? Weight loss under 10%?"],
   "tests": [
    {"test": "urine-re", "supports": "No red cells", "against": ""}
@@ -2260,8 +2260,8 @@ OPD_DATA.add("infantDdx", {
  },
  "dry-baby": {
   "page": "feeding-difficulties-child",
-  "name": "Too little milk (dry baby)",
-  "short": "Too little milk",
+  "name": "Dehydration from inadequate milk intake",
+  "short": "Inadequate milk intake",
   "ask": [
    "Wet nappies: fewer than 6 a day after day 5?",
    "How often at the breast? Swallows heard?",
@@ -2280,7 +2280,7 @@ OPD_DATA.add("infantDdx", {
    ["sucks-badly", 2]
   ],
   "look": [
-   {"sys": "general", "text": "Weight, mouth, soft spot; watch a feed"}
+   {"sys": "general", "text": "Weight, mouth, fontanelle; watch a feed"}
   ],
   "act": {
    "text": "No wet nappy for 12 hours, or over 10% lighter than at birth: check sugar and sodium, and admit",
@@ -2294,8 +2294,8 @@ OPD_DATA.add("infantDdx", {
  },
  "spina-bifida": {
   "page": "sacral-dimple",
-  "name": "Open or hidden spine defect (spina bifida)",
-  "short": "Spine defect",
+  "name": "Spinal dysraphism (open or occult spina bifida)",
+  "short": "Spina bifida (open or occult)",
   "ask": [
    "Swelling or sac in the middle line? Skin over it, or does it leak?",
    "Moves both legs? Passes urine in a stream, or dribbles?",
@@ -2339,8 +2339,8 @@ OPD_DATA.add("infantDdx", {
  },
  "simple-dimple": {
   "page": "sacral-dimple",
-  "name": "Simple dimple",
-  "short": "Simple dimple",
+  "name": "Simple sacral dimple",
+  "short": "Simple sacral dimple",
   "ask": [
    "Within 2.5 cm of the anus, less than 5 mm wide, you can see its floor?",
    "No hair, red mark or lump beside it?"
@@ -2359,11 +2359,11 @@ OPD_DATA.add("infantDdx", {
  },
  "limb-fracture": {
   "page": "birth-injury",
-  "name": "Broken bone from birth",
+  "name": "Birth fracture",
   "short": "Birth fracture",
   "ask": ["Hard birth, breech, a big baby, stuck shoulders?", "Not from birth, or no story? Think of harm."],
   "tests": [
-   {"test": "xray-joint", "supports": "Collar bone, arm or thigh", "against": ""}
+   {"test": "xray-joint", "supports": "Clavicle, arm or thigh", "against": ""}
   ],
   "exam": ["general", "limb", "motor"],
   "finds": [
@@ -2383,7 +2383,7 @@ OPD_DATA.add("infantDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "10 mg/kg by mouth every 6 to 8 hours, for pain",
+     "text": "10 mg/kg orally every 6 to 8 hours, for pain",
      "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5, "perMl": 50}
     },
     "note": "Never for a fever alone at this age: a fever here is an infection until shown otherwise. The syrup holds 250 mg in 5 mL.",
@@ -2393,16 +2393,16 @@ OPD_DATA.add("infantDdx", {
     "sources": ["neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Collar bone: pin the sleeve to the vest for 2 weeks. Arm or thigh: splint, and the bone surgeon.",
+  "noFirstLineVerdict": "Clavicle: pin the sleeve to the vest for 2 weeks. Arm or thigh: splint, and the bone surgeon.",
   "weights": {"joint-pain": 1.2}
  },
  "birth-nerve": {
   "page": "neonatal-brachial-plexus-palsy",
-  "name": "Weak arm from birth (nerve injury)",
-  "short": "Birth nerve injury",
+  "name": "Brachial plexus birth palsy",
+  "short": "Brachial plexus birth palsy",
   "ask": ["Arm hangs still, turned in, since the birth?", "Hand grips? Eyelid droops on that side?"],
   "tests": [
-   {"test": "xray-joint", "supports": "Collar bone or arm broken too", "against": ""}
+   {"test": "xray-joint", "supports": "Clavicle or arm broken too", "against": ""}
   ],
   "exam": ["general", "motor", "limb", "cranial"],
   "finds": [
@@ -2421,8 +2421,8 @@ OPD_DATA.add("infantDdx", {
  },
  "hip-dysplasia": {
   "page": "hip-child",
-  "name": "Loose or dislocated hip (hip dysplasia)",
-  "short": "Hip dysplasia",
+  "name": "Developmental dysplasia of the hip (DDH)",
+  "short": "Developmental dysplasia of the hip (DDH)",
   "ask": ["Breech, a girl, first baby, or a relative with it?", "Legs wrapped straight and tight?"],
   "tests": [
    {"test": "ultrasound-abdomen", "supports": "Ultrasound of the hips at 6 weeks", "against": ""}
@@ -2443,9 +2443,12 @@ OPD_DATA.add("infantDdx", {
  },
  "congenital-syphilis": {
   "page": "syphilis",
-  "name": "Syphilis from the mother",
-  "short": "Syphilis",
-  "ask": ["Mother's syphilis test in pregnancy? Treated?", "Snuffles, a rash on palms and soles, swollen belly?"],
+  "name": "Congenital syphilis",
+  "short": "Congenital syphilis",
+  "ask": [
+   "Mother's syphilis serology in pregnancy? Treated?",
+   "Snuffles, a rash on palms and soles, abdominal distension?"
+  ],
   "tests": [
    {"test": "syphilis", "supports": "Mother and baby", "against": ""},
    {"test": "xray-joint", "supports": "Changes at the bone ends", "against": ""}
@@ -2456,13 +2459,13 @@ OPD_DATA.add("infantDdx", {
   ],
   "sources": ["guide"],
   "treatment": [],
-  "noFirstLineVerdict": "Refer today: 10 days of injections through a vein; test and treat the parents.",
+  "noFirstLineVerdict": "Refer today: 10 days of IV injections; test and treat the parents.",
   "weights": {"joint-pain": 0.4, "rash-itch": 0.4}
  },
  "newborn-breast": {
   "page": "newborn-examination",
-  "name": "Normal swollen breasts of a newborn",
-  "short": "Swollen breasts, normal",
+  "name": "Physiological breast enlargement of the newborn",
+  "short": "Physiological breast enlargement",
   "ask": ["Both sides, soft, not red, perhaps a drop of milk?", "Boy or girl, first weeks?"],
   "tests": [],
   "exam": ["general", "breasts", "skin"],
@@ -2478,8 +2481,8 @@ OPD_DATA.add("infantDdx", {
  },
  "breast-infection": {
   "page": "neolocal-child",
-  "name": "Infected breast of a newborn",
-  "short": "Infected breast",
+  "name": "Neonatal mastitis",
+  "short": "Neonatal mastitis",
   "ask": ["One side, red, hot, hard?", "Was it squeezed? Fever, feeds less?"],
   "tests": [
    {"test": "blood-culture", "supports": "", "against": ""},
@@ -2494,7 +2497,7 @@ OPD_DATA.add("infantDdx", {
    {"sys": "skin", "text": "Red, hot, soft in the middle"}
   ],
   "act": {
-   "text": "A red, hot breast in a baby under 2 months: antibiotics through a vein, refer today",
+   "text": "A red, hot breast in a baby under 2 months: IV antibiotics, refer today",
    "words": ["red breast", "hot breast", "pus from breast", "breast red", "breast abscess", "abscess", "redness"]
   },
   "avoid": "Squeezing or cutting here",
@@ -2517,7 +2520,7 @@ OPD_DATA.add("infantDdx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide"]
@@ -2549,11 +2552,11 @@ OPD_DATA.add("infantDdx", {
  },
  "wet-lung": {
   "page": "transient-tachypnoea-newborn",
-  "name": "Wet lungs or unripe lungs of the first days",
-  "short": "Wet or unripe lungs",
+  "name": "Transient tachypnoea of the newborn or respiratory distress syndrome",
+  "short": "TTN or respiratory distress syndrome",
   "ask": [
    "First hours to 3 days, operation birth, or born early?",
-   "Waters broken over 18 hours, fever of the mother? Then infection."
+   "Membranes ruptured over 18 hours, or maternal fever? Then infection."
   ],
   "tests": [
    {"test": "cxr", "supports": "Fluid in the lung clefts, or ground glass", "against": ""},
@@ -2570,7 +2573,7 @@ OPD_DATA.add("infantDdx", {
    {"sys": "resp", "text": "Breaths a minute, grunt, SpO₂ of hand and foot"}
   ],
   "act": {
-   "text": "Fast breathing or grunting in the first days: warm, oxygen to 90 to 94%, sugar, no feeds by mouth over 60 breaths a minute, first injections, refer to a unit with CPAP",
+   "text": "Tachypnoea or grunting in the first days: warm, oxygen to 90 to 94%, sugar, no oral feeds over 60 breaths a minute, first injections, refer to a unit with CPAP",
    "words": ["grunting", "born early", "preterm", "premature"],
    "toAge": 0,
    "only": {
@@ -2630,10 +2633,10 @@ OPD_DATA.add("infantDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a sugar drip; check again in 30 minutes",
+     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a dextrose infusion; check again in 30 minutes",
      "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
     },
-    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by stomach tube.",
+    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by nasogastric tube.",
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -2644,8 +2647,8 @@ OPD_DATA.add("infantDdx", {
  },
  "fast-heartbeat": {
   "page": "arrhythmias-child",
-  "name": "Racing heart (SVT)",
-  "short": "Racing heart",
+  "name": "Supraventricular tachycardia (SVT)",
+  "short": "Supraventricular tachycardia (SVT)",
   "ask": ["Heart too fast to count, over 220 and always the same?", "Pale, sweats, feeds less for a day?"],
   "act": {
    "text": "Heart over 220 and regular: ice water cloth on the face for 10 seconds, ECG; grey or drowsy: shock 1 J/kg; refer now",
@@ -2691,8 +2694,8 @@ OPD_DATA.add("infantDdx", {
   "weights": {"breathlessness": 0.4, "dizziness": 0.4}
  },
  "pneumothorax": {
-  "name": "Air round the lung",
-  "short": "Air round the lung",
+  "name": "Pneumothorax",
+  "short": "Pneumothorax",
   "ask": ["Sudden, after help with breathing at birth?"],
   "sources": ["guide"],
   "treatment": [],
@@ -2702,8 +2705,8 @@ OPD_DATA.add("infantDdx", {
  },
  "apnoea-early": {
   "page": "apnoea-child",
-  "name": "Breathing stops in a baby born early",
-  "short": "Stops breathing (early baby)",
+  "name": "Apnoea of prematurity",
+  "short": "Apnoea of prematurity",
   "ask": [
    "Born before 34 to 37 weeks?",
    "Stops over 20 seconds, or turns blue or limp?",
@@ -2769,8 +2772,8 @@ OPD_DATA.add("infantDdx", {
  },
  "normal-breathing": {
   "page": "newborn-examination",
-  "name": "Normal uneven breathing",
-  "short": "Normal uneven breathing",
+  "name": "Periodic breathing (normal)",
+  "short": "Periodic breathing (normal)",
   "ask": [
    "Fast for some breaths, then a pause under 10 seconds, pink, asleep?",
    "Under 60 a minute when counted for a full minute?"
@@ -2788,8 +2791,8 @@ OPD_DATA.add("infantDdx", {
  },
  "newborn-fits": {
   "page": "neoseizure-child",
-  "name": "Fits of a newborn",
-  "short": "Newborn fits",
+  "name": "Neonatal seizures",
+  "short": "Neonatal seizures",
   "ask": [
    "Jerks or stiffens that you cannot stop by holding the limb?",
    "Lip smacking, cycling legs, staring, with blue or a stop in breathing?",
@@ -2809,10 +2812,10 @@ OPD_DATA.add("infantDdx", {
    ["floppy", 2]
   ],
   "look": [
-   {"sys": "cns", "text": "Hold the limb: a fit goes on, a jitter stops; soft spot"}
+   {"sys": "cns", "text": "Hold the limb: a seizure goes on, a jitter stops; fontanelle"}
   ],
   "act": {
-   "text": "Fits in a baby under 2 months: airway, oxygen, sugar now, stop the fit (see Treatment), first injections for meningitis, refer now",
+   "text": "Seizures in a baby under 2 months: airway, oxygen, sugar now, stop the seizure (see Treatment), first injections for meningitis, refer now",
    "words": [
     "fits",
     "fit",
@@ -2845,10 +2848,10 @@ OPD_DATA.add("infantDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a sugar drip; check again in 30 minutes",
+     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a dextrose infusion; check again in 30 minutes",
      "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
     },
-    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by stomach tube.",
+    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by nasogastric tube.",
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -2861,7 +2864,7 @@ OPD_DATA.add("infantDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "Fits, after the sugar is treated: 20 mg/kg IV over 20 minutes; still fitting: 10 mg/kg more, once or twice",
+     "text": "Seizures, after the sugar is treated: 20 mg/kg IV over 20 minutes; still fitting: 10 mg/kg more, once or twice",
      "calc": {"mgPerKg": 20, "maxMg": 120, "per": "dose", "roundTo": 1}
     },
     "note": "200 mg in each mL: dilute with saline to measure it. At most 40 mg/kg in a day. Watch the breathing. No diazepam in the first 4 weeks.",
@@ -2877,7 +2880,7 @@ OPD_DATA.add("infantDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "Fits with a low calcium: 2 mL/kg of 10% IV slowly, over 10 minutes, with the heart watched",
+     "text": "Seizures with a low calcium: 2 mL/kg of 10% IV slowly, over 10 minutes, with the heart watched",
      "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 0.5, "unit": "mL"}
     },
     "note": "Stop if the heart slows. It burns the skin if it leaks.",
@@ -2935,8 +2938,8 @@ OPD_DATA.add("infantDdx", {
  },
  "low-sugar": {
   "page": "neonatal-hypoglycaemia",
-  "name": "Low blood sugar",
-  "short": "Low sugar",
+  "name": "Neonatal hypoglycaemia",
+  "short": "Neonatal hypoglycaemia",
   "ask": [
    "Small, early, a big baby of a diabetic mother, cold, not fed for 3 hours?",
    "Jittery, floppy, blue, weak cry?"
@@ -2959,10 +2962,10 @@ OPD_DATA.add("infantDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a sugar drip; check again in 30 minutes",
+     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a dextrose infusion; check again in 30 minutes",
      "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
     },
-    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by stomach tube.",
+    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by nasogastric tube.",
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -2973,8 +2976,8 @@ OPD_DATA.add("infantDdx", {
  },
  "brief-spell": {
   "page": "brue-sids",
-  "name": "Short unexplained spell (BRUE)",
-  "short": "Short unexplained spell",
+  "name": "Brief resolved unexplained event (BRUE)",
+  "short": "Brief resolved unexplained event (BRUE)",
   "ask": [
    "Under a minute: blue or pale, limp or stiff, less aware; now fully normal?",
    "Born at term, over 2 months? Below that age no baby is called low risk."
@@ -2996,13 +2999,13 @@ OPD_DATA.add("infantDdx", {
   "avoid": "Sending home the same hour",
   "sources": ["guide"],
   "treatment": [],
-  "noFirstLineVerdict": "Under 2 months: admit and watch SpO₂ and heart for 24 hours; look for infection, reflux, a fit, the heart and harm.",
+  "noFirstLineVerdict": "Under 2 months: admit and watch SpO₂ and heart for 24 hours; look for infection, reflux, a seizure, the heart and harm.",
   "weights": {"dizziness": 0.9}
  },
  "normal-startle": {
   "page": "newborn-examination",
-  "name": "Normal startles and sleep jerks",
-  "short": "Normal startles",
+  "name": "Moro reflex or benign sleep myoclonus",
+  "short": "Benign sleep myoclonus or startle",
   "ask": ["Only in sleep, stops on waking or on holding the limb?", "Feeds well, pink?"],
   "tests": [
    {"test": "rbs", "supports": "Once, if jittery", "against": "Normal"}
@@ -3014,13 +3017,13 @@ OPD_DATA.add("infantDdx", {
   "often": "the baby is well",
   "sources": ["guide"],
   "treatment": [],
-  "noFirstLineVerdict": "Harmless; gone by 3 months. A video helps. Awake, with the eyes moving, or blue: a fit.",
+  "noFirstLineVerdict": "Harmless; gone by 3 months. A video helps. Awake, with the eyes moving, or blue: a seizure.",
   "weights": {"dizziness": 0.9}
  },
  "newborn-rash": {
   "page": "neonatal-rashes",
-  "name": "Normal newborn rash",
-  "short": "Normal newborn rash",
+  "name": "Benign neonatal rash (erythema toxicum, milia, neonatal acne)",
+  "short": "Erythema toxicum or milia",
   "ask": [
    "Day 1 to 4: red blotches with a small yellow or white dot, moving about? Normal.",
    "Tiny white dots on the nose, or pimples on the cheeks from 2 weeks? Normal.",
@@ -3126,12 +3129,12 @@ OPD_DATA.add("infantDdx", {
  },
  "newborn-herpes": {
   "page": "neonatal-rashes",
-  "name": "Herpes in a newborn",
-  "short": "Newborn herpes",
+  "name": "Neonatal herpes simplex",
+  "short": "Neonatal herpes simplex",
   "ask": [
    "Small blisters or raw spots in a group, scalp, mouth or eyes, day 5 to 21?",
-   "Mother with sores, or someone with a cold sore who kissed the baby?",
-   "Fits, feeds less, sleepy, fever? Most have no known contact."
+   "Mother with sores, or someone with herpes labialis who kissed the baby?",
+   "Seizures, feeds less, sleepy, fever? Most have no known contact."
   ],
   "tests": [
    {"test": "lft", "supports": "", "against": ""},
@@ -3145,7 +3148,7 @@ OPD_DATA.add("infantDdx", {
    ["drowsy", 2]
   ],
   "act": {
-   "text": "Blisters in a baby under 2 months: herpes until shown otherwise. Aciclovir and antibiotics through a vein, refer today",
+   "text": "Blisters in a baby under 2 months: herpes until shown otherwise. IV aciclovir and antibiotics, refer today",
    "words": [
     "blisters",
     "blister",
@@ -3226,7 +3229,7 @@ OPD_DATA.add("infantDdx", {
  },
  "scalded-skin": {
   "act": {
-   "text": "Red, sore skin that peels: staph scalded skin. Antibiotic through a vein, warmth, fluids, refer now",
+   "text": "Red, sore skin that peels: staph scalded skin. IV antibiotic, warmth, fluids, refer now",
    "words": [
     "skin peeling",
     "peeling skin",
@@ -3260,7 +3263,7 @@ OPD_DATA.add("infantDdx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide"]
@@ -3293,13 +3296,13 @@ OPD_DATA.add("infantDdx", {
  },
  "newborn-bleeding": {
   "page": "neonatal-thrombocytopenia",
-  "name": "Bleeding spots in a newborn",
-  "short": "Bleeding spots",
+  "name": "Neonatal purpura or bleeding",
+  "short": "Neonatal purpura",
   "ask": [
    "Vitamin K given at birth?",
    "Only on the face after a hard birth, well? Often from pressure.",
    "Bleeding from the cord, gut or nose?",
-   "Mother with low platelets, lupus, or fever and rash in pregnancy?",
+   "Mother with thrombocytopenia, lupus, or fever and rash in pregnancy?",
    "Ill? Infection first."
   ],
   "tests": [
@@ -3314,7 +3317,7 @@ OPD_DATA.add("infantDdx", {
    ["bruises", 2]
   ],
   "act": {
-   "text": "Purple spots or bruises in a baby under 2 months: serious infection, low platelets, no vitamin K, or an injury. Vitamin K and first antibiotics, blood count, refer now",
+   "text": "Purpura or bruises in a baby under 2 months: serious infection, thrombocytopenia, no vitamin K, or an injury. Vitamin K and first antibiotics, blood count, refer now",
    "words": [
     "purple spots",
     "purple rash",
@@ -3335,7 +3338,7 @@ OPD_DATA.add("infantDdx", {
     "blue spots purple"
    ]
   },
-  "avoid": "Injections into a muscle once bleeding has begun (vitamin K then goes into a vein)",
+  "avoid": "IM injections once bleeding has begun (vitamin K then goes IV)",
   "sources": ["guide"],
   "treatment": [
    {
@@ -3344,10 +3347,7 @@ OPD_DATA.add("infantDdx", {
     "formulation": "Phytomenadione (Vit. K) 10mg/mL injection (1mL) ampoule",
     "classes": [],
     "role": "first-line",
-    "dose": {
-     "text": "1 mg once (born early: 0.4 mg/kg, at most 1 mg); slowly into a vein if already bleeding",
-     "calc": null
-    },
+    "dose": {"text": "1 mg once (born early: 0.4 mg/kg, at most 1 mg); slowly IV if already bleeding", "calc": null},
     "note": "This ampoule holds 10 mg in 1 mL: 1 mg is only 0.1 mL. Use a 1 mL syringe, and let a second person check it.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -3402,7 +3402,7 @@ OPD_DATA.add("infantDdx", {
   "weights": {"rash-itch": 0.6, "vaginal-discharge": 0.5, "heavy-irregular-periods": 0.8}
  },
  "scabies": {
-  "ask": ["Others at home itch at night?", "Bumps on palms, soles, face, belly; cries, feeds badly?"],
+  "ask": ["Others at home itch at night?", "Bumps on palms, soles, face, abdomen; cries, feeds badly?"],
   "avoid": "Permethrin under 2 months; steroid creams",
   "sources": ["stg2024", "guide"],
   "treatment": [
@@ -3454,11 +3454,11 @@ OPD_DATA.add("infantDdx", {
  },
  "chickenpox": {
   "ask": [
-   "Mother with chickenpox from 5 days before to 2 days after the birth? The dangerous window.",
+   "Mother with varicella from 5 days before to 2 days after the birth? The dangerous window.",
    "Someone at home with it now?"
   ],
   "act": {
-   "text": "Chickenpox in a newborn, or a mother with it round the birth: refer today for treatment through a vein",
+   "text": "Varicella in a newborn, or a mother with it round the birth: refer today for IV treatment",
    "words": ["mother chickenpox", "mother has chickenpox", "mother had chickenpox", "chickenpox"]
   },
   "avoid": "Aspirin",
@@ -3486,8 +3486,8 @@ OPD_DATA.add("infantDdx", {
   "page": "chickenpox-child"
  },
  "normal-discharge": {
-  "name": "Normal newborn discharge or small bleed",
-  "short": "Normal in a newborn",
+  "name": "Physiological neonatal discharge or withdrawal bleed",
+  "short": "Physiological neonatal discharge",
   "ask": [
    "White mucus, or a few drops of blood, in the first 2 weeks?",
    "Vitamin K given? No bleeding elsewhere?",
@@ -3510,8 +3510,8 @@ OPD_DATA.add("infantDdx", {
   "page": "vulvovaginitis-child"
  },
  "vaginitis": {
-  "name": "Sore vulva from the nappy or yeast",
-  "short": "Sore vulva",
+  "name": "Vulvitis (napkin dermatitis or candidiasis)",
+  "short": "Vulvitis (napkin dermatitis or candidiasis)",
   "ask": ["Red under the nappy, folds too?", "How often is it changed?"],
   "tests": [],
   "exam": ["general", "vulva", "rash"],
@@ -3550,9 +3550,9 @@ OPD_DATA.add("infantDdx", {
  },
  "blocked-vagina": {
   "page": "newborn-examination",
-  "name": "Closed hymen with mucus behind it",
-  "short": "Closed hymen",
-  "ask": ["A bulging pale membrane when she cries?", "Swollen belly, passes little urine?"],
+  "name": "Imperforate hymen with mucocolpos",
+  "short": "Imperforate hymen",
+  "ask": ["A bulging pale membrane when she cries?", "Abdominal distension, oliguria?"],
   "tests": [
    {"test": "ultrasound-abdomen", "supports": "Fluid behind it", "against": ""}
   ],
@@ -3563,7 +3563,7 @@ OPD_DATA.add("infantDdx", {
   "avoid": "Cutting it here",
   "sources": ["guide"],
   "treatment": [],
-  "noFirstLineVerdict": "Refer: today if she passes little urine or the belly is swollen.",
+  "noFirstLineVerdict": "Refer: today if she is oliguric or the abdomen is swollen.",
   "weights": {"vaginal-discharge": 0.3}
  },
  "no-venom": {
@@ -3581,7 +3581,7 @@ OPD_DATA.add("infantDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "10 mg/kg by mouth every 6 to 8 hours, for pain",
+     "text": "10 mg/kg orally every 6 to 8 hours, for pain",
      "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5, "perMl": 50}
     },
     "note": "Never for a fever alone at this age: a fever here is an infection until shown otherwise. The syrup holds 250 mg in 5 mL.",
@@ -3611,7 +3611,7 @@ OPD_DATA.add("infantDdx", {
  "pit-viper-bite": {
   "sources": ["snakebite-bt2024", "stg2024", "who-snake2016", "bijukchhe2025", "bhatt2020", "tshokey2025"],
   "act": {
-   "text": "Blood that does not clot, or bleeding away from the bite: the venom is in the blood. Drip, no injection into a muscle, antivenom centre now",
+   "text": "Blood that does not clot, or bleeding away from the bite: the venom is in the blood. IV fluids, no IM injection, antivenom centre now",
    "words": [
     "blood remains liquid",
     "blood remained liquid",
@@ -4189,7 +4189,7 @@ OPD_DATA.add("infantDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "10 mg/kg by mouth every 6 to 8 hours, for pain",
+     "text": "10 mg/kg orally every 6 to 8 hours, for pain",
      "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5, "perMl": 50}
     },
     "note": "Never for a fever alone at this age: a fever here is an infection until shown otherwise. The syrup holds 250 mg in 5 mL.",
@@ -4199,14 +4199,14 @@ OPD_DATA.add("infantDdx", {
     "sources": ["neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Without antivenom here: splint, drip, mark the swelling, and transfer now to a hospital that has it if the blood does not clot, there is bleeding, or the swelling runs.",
+  "noFirstLineVerdict": "Without antivenom here: splint, IV access, mark the swelling, and transfer now to a hospital that has it if the blood does not clot, there is bleeding, or the swelling runs.",
   "weights": {"snake-bite": 2.8},
   "page": "snakebite-adult"
  },
  "russells-viper-bite": {
   "sources": ["snakebite-bt2024", "stg2024", "who-snake2016"],
   "act": {
-   "text": "A faint, a low BP or an uneven pulse after a bite: lie them flat, drip, treat the shock, antivenom centre now",
+   "text": "Syncope, hypotension or irregular pulse after a bite: lie them flat, IV fluids, treat the shock, antivenom centre now",
    "words": [
     "bp 40",
     "bp 41",
@@ -4369,7 +4369,7 @@ OPD_DATA.add("infantDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "10 mg/kg by mouth every 6 to 8 hours, for pain",
+     "text": "10 mg/kg orally every 6 to 8 hours, for pain",
      "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5, "perMl": 50}
     },
     "note": "Never for a fever alone at this age: a fever here is an infection until shown otherwise. The syrup holds 250 mg in 5 mL.",
@@ -4379,18 +4379,18 @@ OPD_DATA.add("infantDdx", {
     "sources": ["neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Without antivenom here: treat the shock with a drip and fluids, and transfer now to a hospital that has it. Kidneys failing: one with dialysis.",
+  "noFirstLineVerdict": "Without antivenom here: treat the shock with IV fluids, and transfer now to a hospital that has it. Kidneys failing: one with dialysis.",
   "weights": {"snake-bite": 1.8},
   "page": "snakebite-adult"
  },
  "krait-bite": {
   "sources": ["snakebite-bt2024", "stg2024", "who-snake2016", "guide"],
   "ask": [
-   "Slept on the floor, with the mother? Is she well: heavy eyelids, belly pain?",
+   "Slept on the floor, with the mother? Is she well: ptosis, abdominal pain?",
    "Weak cry, weak suck, eyes half closed, floppy?"
   ],
   "act": {
-   "text": "Heavy eyelids, trouble swallowing, a weak neck or weak breathing after a bite: nerve venom. Support the breathing, nothing by mouth, antivenom centre now",
+   "text": "Ptosis, dysphagia, a weak neck or respiratory muscle weakness after a bite: nerve venom. Support the breathing, nil by mouth, antivenom centre now",
    "words": [
     "ptosis",
     "drooping of both eyelid",
@@ -4708,7 +4708,7 @@ OPD_DATA.add("infantDdx", {
    ],
    "more": [
     {
-     "text": "A night on the floor or in bed, then belly pain, vomiting or heavy eyelids: a krait bite, even with no mark. Watch the breathing, antivenom centre now",
+     "text": "A night on the floor or in bed, then abdominal pain, vomiting or ptosis: a krait bite, even with no mark. Watch the breathing, antivenom centre now",
      "only": {
       "complaints": ["snake-bite"]
      },
@@ -5480,7 +5480,7 @@ OPD_DATA.add("infantDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "10 mg/kg by mouth every 6 to 8 hours, for pain",
+     "text": "10 mg/kg orally every 6 to 8 hours, for pain",
      "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5, "perMl": 50}
     },
     "note": "Never for a fever alone at this age: a fever here is an infection until shown otherwise. The syrup holds 250 mg in 5 mL.",
@@ -5490,7 +5490,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Without antivenom here: support the breathing with a bag and mask, nothing by mouth, and transfer now to a hospital that has it.",
+  "noFirstLineVerdict": "Without antivenom here: support the breathing with a bag and mask, nil by mouth, and transfer now to a hospital that has it.",
   "weights": {"snake-bite": 2.1},
   "page": "snakebite-adult"
  },
@@ -5502,7 +5502,7 @@ OPD_DATA.add("infantDdx", {
    "Could somebody have hurt the baby?"
   ],
   "act": {
-   "text": "A bad headache, drowsy, a fit or one weak side after a bite: bleeding in the head until shown otherwise. Airway, clotting test, antivenom centre now",
+   "text": "A bad headache, drowsy, a seizure or hemiparesis after a bite: intracranial haemorrhage until shown otherwise. Airway, clotting test, antivenom centre now",
    "words": [
     "gcs 3",
     "gcs 4",
@@ -5598,7 +5598,7 @@ OPD_DATA.add("infantDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "10 mg/kg by mouth every 6 to 8 hours, for pain",
+     "text": "10 mg/kg orally every 6 to 8 hours, for pain",
      "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5, "perMl": 50}
     },
     "note": "Never for a fever alone at this age: a fever here is an infection until shown otherwise. The syrup holds 250 mg in 5 mL.",
@@ -5614,7 +5614,7 @@ OPD_DATA.add("infantDdx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "0.1 mL into the skin at 2 places on days 0, 3 and 7",
+     "text": "0.1 mL intradermally at 2 places on days 0, 3 and 7",
      "calc": {
       "ageBands": [
        {"to": 24, "text": "front outer side of both thighs"},
@@ -5649,7 +5649,7 @@ OPD_DATA.add("infantDdx", {
  "antivenom-reaction": {
   "sources": ["snakebite-bt2024", "stg2024", "who-snake2016"],
   "act": {
-   "text": "Hives, wheeze, vomiting or a low BP while antivenom runs: stop the drip and treat as anaphylaxis (see Treatment). Start again slowly once it has settled",
+   "text": "Urticaria, wheeze, vomiting or hypotension while antivenom runs: stop the infusion and treat as anaphylaxis (see Treatment). Start again slowly once it has settled",
    "words": ["antivenom reaction", "asv reaction", "anaphylaxis to antivenom", "anaphylaxis to asv"],
    "all": [
     [
@@ -6231,7 +6231,7 @@ OPD_DATA.add("infantDdx", {
  "tight-limb": {
   "sources": ["snakebite-bt2024", "who-snake2016", "guide"],
   "act": {
-   "text": "A tight band is on: leave it until a drip and the team are ready for a collapse, then release it. Write down when it was tied",
+   "text": "A tourniquet is on: leave it until IV access and the team are ready for a collapse, then release it. Write down when it was tied",
    "words": [
     "tied a",
     "tied around",
@@ -6391,7 +6391,7 @@ OPD_DATA.add("infantDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "10 mg/kg by mouth every 6 to 8 hours, for pain",
+     "text": "10 mg/kg orally every 6 to 8 hours, for pain",
      "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5, "perMl": 50}
     },
     "note": "Never for a fever alone at this age: a fever here is an infection until shown otherwise. The syrup holds 250 mg in 5 mL.",
@@ -6410,7 +6410,7 @@ OPD_DATA.add("infantDdx", {
   "ask": [
    "Any break in the skin or any blood? Undress the baby and look everywhere.",
    "Which animal, and who saw it?",
-   "Licked on the navel, the eyes or the mouth?"
+   "Licked on the umbilicus, the eyes or the mouth?"
   ],
   "act": {
    "text": "High risk of rabies: first vaccine dose now and RIG into the wounds today. No RIG here: give the vaccine, then send today",
@@ -9443,7 +9443,7 @@ OPD_DATA.add("infantDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "0.1 mL into the skin at 2 places on days 0, 3 and 7",
+     "text": "0.1 mL intradermally at 2 places on days 0, 3 and 7",
      "calc": {
       "ageBands": [
        {"to": 24, "text": "front outer side of both thighs"},
@@ -9502,7 +9502,7 @@ OPD_DATA.add("infantDdx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "0.1 mL into the skin at 2 places on days 0, 3 and 7",
+     "text": "0.1 mL intradermally at 2 places on days 0, 3 and 7",
      "calc": {
       "ageBands": [
        {"to": 24, "text": "front outer side of both thighs"},
@@ -9536,7 +9536,7 @@ OPD_DATA.add("infantDdx", {
  },
  "rabies-cat1": {
   "sources": ["rabies-bt2024"],
-  "ask": ["Who saw it, and is the skin whole? Look at the navel, eyes and mouth: a lick there is category III."],
+  "ask": ["Who saw it, and is the skin whole? Look at the umbilicus, eyes and mouth: a lick there is category III."],
   "treatment": [],
   "noFirstLineVerdict": "No vaccine. Wash with soap, explain why, and say when to come back: any break in the skin that was missed.",
   "weights": {"animal-bite": 1.2},
@@ -9545,7 +9545,7 @@ OPD_DATA.add("infantDdx", {
  "bite-wound": {
   "sources": ["nice-ng184", "guide", "neml2025", "murtagh-ch122"],
   "ask": [
-   "Where, how deep? The skull is thin and the soft spot is open.",
+   "Where, how deep? The skull is thin and the fontanelle is open.",
    "Rat, cat, dog or human teeth?",
    "Was the mother vaccinated against tetanus (Td)?"
   ],
@@ -9588,7 +9588,7 @@ OPD_DATA.add("infantDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "10 mg/kg by mouth every 6 to 8 hours, for pain",
+     "text": "10 mg/kg orally every 6 to 8 hours, for pain",
      "calc": {"mgPerKg": 10, "maxMg": 60, "per": "dose", "roundTo": 5, "perMl": 50}
     },
     "note": "Never for a fever alone at this age: a fever here is an infection until shown otherwise. The syrup holds 250 mg in 5 mL.",
@@ -9605,7 +9605,7 @@ OPD_DATA.add("infantDdx", {
  "bite-infected": {
   "sources": ["nice-ng184", "guide", "neml2025", "murtagh-ch122"],
   "act": {
-   "text": "Infected bite with confusion, fast breathing or a low BP: sepsis. Antibiotic into the vein now (see Treatment), drip, refer",
+   "text": "Infected bite with confusion, tachypnoea or hypotension: sepsis. IV antibiotic now (see Treatment), IV fluids, refer",
    "words": ["sepsis", "septic", "septic shock"],
    "all": [
     [
@@ -9915,7 +9915,7 @@ OPD_DATA.add("infantDdx", {
  "mauling": {
   "sources": ["guide", "bear2020", "stg2024", "rabies-bt2024", "nice-ng184"],
   "act": {
-   "text": "Airway, neck, breathing and bleeding first; then the eyes, skull, chest and belly. Surgeon now",
+   "text": "Airway, neck, breathing and bleeding first; then the eyes, skull, chest and abdomen. Surgeon now",
    "words": [
     "heavy bleeding",
     "profuse bleeding",
@@ -10187,7 +10187,7 @@ OPD_DATA.add("infantDdx", {
     "classes": [],
     "role": "alternative",
     "dose": {
-     "text": "0.1 mL into the skin at 2 places on days 0, 3 and 7",
+     "text": "0.1 mL intradermally at 2 places on days 0, 3 and 7",
      "calc": {
       "ageBands": [
        {"to": 24, "text": "front outer side of both thighs"},

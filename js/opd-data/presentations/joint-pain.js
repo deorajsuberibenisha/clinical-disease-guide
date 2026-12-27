@@ -419,7 +419,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Ara or beer, meat, a water tablet",
+      "text": "Ara or beer, meat, a diuretic",
       "keywords": [
        "ara",
        "alcohol",
@@ -706,7 +706,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["raynaud", "raynauds", "fingers turn white", "fingers turn blue", "white fingers"]
      },
      {
-      "text": "Miscarriages, a clot, swollen legs or foamy urine",
+      "text": "Miscarriages, VTE, pedal oedema or foamy urine",
       "keywords": [
        "miscarriage",
        "miscarriages",
@@ -777,7 +777,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "A wound, boil, drip or injection",
+      "text": "A wound, furuncle, IV cannula or injection",
       "keywords": [
        "boil",
        "boils",
@@ -994,7 +994,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["fever", "febrile", "rigors", "chills", "shivering", "high temperature"]
      },
      {
-      "text": "Diabetes or swollen legs",
+      "text": "Diabetes or pedal oedema",
       "keywords": ["diabetes", "diabetic", "dm", "t2dm", "lymphoedema", "swollen leg", "swollen legs"]
      }
     ],
@@ -1275,7 +1275,7 @@ OPD_DATA.add("presentations", {
     ],
     "clues": [
      {
-      "text": "Soft swelling at the point of the elbow or over the kneecap",
+      "text": "Soft swelling at the point of the elbow or over the patella",
       "keywords": [
        "tip of the elbow",
        "point of the elbow",
@@ -1342,7 +1342,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["trigger", "clicking", "clicks", "finger locks", "locked finger", "locks in the morning"]
      },
      {
-      "text": "Tennis elbow, thumb side of the wrist, or heel cord",
+      "text": "Tennis elbow, thumb side of the wrist, or Achilles tendon",
       "keywords": [
        "tennis elbow",
        "lateral epicondyle",
@@ -1427,7 +1427,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Lump below the kneecap in a teenager",
+      "text": "Lump below the patella in a teenager",
       "keywords": ["below the kneecap", "tibial tuberosity", "tibial tubercle", "osgood"]
      }
     ]
@@ -1545,7 +1545,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Blood thinner",
+      "text": "Anticoagulant",
       "keywords": ["warfarin", "anticoagulant", "blood thinner", "rivaroxaban", "apixaban", "heparin"]
      },
      {
@@ -1795,7 +1795,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Injections or painkillers for months",
+      "text": "Injections or analgesics for months",
       "keywords": ["repeated injections", "many injections", "painkillers daily", "daily painkillers", "tramadol"]
      }
     ],
@@ -1896,7 +1896,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["exertion", "exertional", "on walking uphill", "on effort", "climbing"]
      },
      {
-      "text": "Diabetes, high BP or smoking",
+      "text": "Diabetes, hypertension or smoking",
       "keywords": ["diabetes", "diabetic", "hypertension", "hypertensive", "htn", "smoker", "smoking", "ihd"]
      }
     ],
@@ -1935,7 +1935,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["fever", "febrile", "rigors", "chills", "shivering", "high temperature"]
      },
      {
-      "text": "Yellow eyes or dark urine",
+      "text": "Jaundice or dark urine",
       "keywords": [
        "jaundice",
        "jaundiced",
@@ -1989,7 +1989,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Pain low in the belly",
+      "text": "Pain low in the abdomen",
       "keywords": ["lower abdominal pain", "lower abdomen", "pelvic pain", "one sided pain"]
      },
      {
@@ -1997,7 +1997,7 @@ OPD_DATA.add("presentations", {
       "keywords": ["bleeding", "spotting", "pv bleed", "pv bleeding", "vaginal bleeding"]
      },
      {
-      "text": "Fainting, or pain at the shoulder tip",
+      "text": "Syncope, or pain at the shoulder tip",
       "keywords": ["fainted", "fainting", "faint", "collapse", "collapsed", "syncope", "passed out", "shoulder tip"]
      }
     ]
@@ -2039,7 +2039,7 @@ OPD_DATA.add("presentations", {
       ]
      },
      {
-      "text": "Blood in the urine",
+      "text": "Haematuria",
       "keywords": ["blood in urine", "blood in the urine", "haematuria", "hematuria", "red urine"]
      },
      {
@@ -2424,7 +2424,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "id": "toe",
-    "label": "Big toe",
+    "label": "Great toe",
     "words": ["big toe", "great toe", "big toes", "great toes", "first toe", "hallux", "first mtp", "1st mtp", "podagra"],
     "ddx": [
      {"id": "gout", "weight": 3.2},
@@ -2913,7 +2913,7 @@ OPD_DATA.add("presentations", {
      "Rheumatoid arthritis: weeks matter; lupus and vasculitis",
      "Tumour in the bone; leukaemia; myeloma",
      "Bleeding into the joint",
-     "Fracture, slipped hip in a teenager, dead bone in the hip"
+     "Fracture, slipped hip in a teenager, avascular necrosis of the hip"
     ],
     "sources": ["murtagh-ch25", "guide"]
    },
@@ -2922,8 +2922,8 @@ OPD_DATA.add("presentations", {
     "points": [
      "Pseudogout, taken for infection, or the other way round",
      "Polymyalgia, called old age",
-     "Ankylosing spondylitis and psoriatic arthritis: look at the back, nails, scalp and navel",
-     "Hepatitis B or C, and joint pain from medicines: water tablets, some antibiotics, isoniazid and pyrazinamide",
+     "Ankylosing spondylitis and psoriatic arthritis: look at the back, nails, scalp and umbilicus",
+     "Hepatitis B or C, and joint pain from medicines: diuretics, some antibiotics, isoniazid and pyrazinamide",
      "Chronic widespread pain",
      "A normal uric acid during gout, and a high one without it",
      "Rare: sarcoidosis, haemochromatosis, bowel disease, a hidden cancer"
@@ -2950,7 +2950,7 @@ OPD_DATA.add("presentations", {
      "How long are you stiff in the morning? Better on moving, or on resting?",
      "Fever, rash, red eyes, mouth ulcers, psoriasis, loose stools, burning urine or discharge, a new partner",
      "Sore throat in the last month, a tick or insect bite, travel to the south, raw milk or herds, TB at home",
-     "Ara, water tablets, steroids, blood thinners; bleeding in the family",
+     "Ara, diuretics, steroids, anticoagulants; bleeding in the family",
      "Work: loads, kneeling, drilling and vibration, weaving, digging. What can you no longer do?"
     ],
     "sources": ["murtagh-ch25", "guide"]
@@ -2959,13 +2959,13 @@ OPD_DATA.add("presentations", {
     "title": "Examining the patient",
     "points": [
      "Look at both sides, feel for heat, fluid and the exact sore spot, then move: first the patient, then you.",
-     "Knee: press the bone at the top of the fibula and the kneecap; bend to 90 degrees; test the ligaments. Then turn the hip.",
+     "Knee: press the bone at the top of the fibula and the patella; bend to 90 degrees; test the ligaments. Then turn the hip.",
      "Shoulder: a stiff joint that you cannot turn out is frozen; a painful arc with full movement is the cuff. Then the neck.",
      "Hand: squeeze across the knuckles; look at the end joints, nails and thumb pads.",
      "Hip: turning in is lost first. A teenager's foot turned out means a slipped hip.",
-     "Ankle: press the back edge of both ankle bones, the base of the little toe and the navicular; squeeze the calf (heel cord).",
+     "Ankle: press the back edge of both ankle bones, the base of the little toe and the navicular; squeeze the calf (Achilles tendon).",
      "After any injury: pulse, feeling and power beyond it, before and after a splint.",
-     "Then the rest: temperature, heart for a murmur, skin, elbows, ears (tophi), eyes, mouth, glands, spleen."
+     "Then the rest: temperature, heart for a murmur, skin, elbows, ears (tophi), eyes, mouth, lymph nodes, spleen."
     ],
     "sources": ["murtagh-ch25", "murtagh-ch51", "murtagh-ch53", "murtagh-ch55", "murtagh-ch56", "guide"]
    },
@@ -2973,10 +2973,10 @@ OPD_DATA.add("presentations", {
     "title": "Tests that change what you do",
     "points": [
      "Typical wear, a tendon, or a sprain that passes the rules: none.",
-     "One hot joint: joint fluid and blood cultures before the antibiotic; CBC, CRP, sugar.",
+     "One hot joint: synovial fluid and blood cultures before the antibiotic; CBC, CRP, sugar.",
      "Many joints over 2 weeks: CBC with ESR, CRP, kidney and liver tests, urine; rheumatoid factor; hepatitis B and C; ANA only when lupus fits.",
      "Under 25, or a sore throat before: ASO, ECG, echo.",
-     "X-ray after an injury by the Ottawa rules, for one joint sore over 6 weeks, or for night pain. Both hips in a teenager.",
+     "X-ray after an injury by the Ottawa rules, for monoarthralgia over 6 weeks, or for night pain. Both hips in a teenager.",
      "Fever from the south: dengue and malaria tests first."
     ],
     "sources": ["guide", "stg2024", "hss2019", "murtagh-ch25"]
@@ -2984,8 +2984,8 @@ OPD_DATA.add("presentations", {
    {
     "title": "When to refer, and practice tips",
     "points": [
-     "Now: a possible infected joint; an open, crooked or cold limb; a slipped hip; a hip that cannot be lifted; bleeding into a joint; rheumatic fever with a heart sign.",
-     "Soon, within 2 weeks: soft swollen joints over 6 weeks, TB, tumour, dead bone in the hip, lupus.",
+     "Now: possible septic arthritis; an open, crooked or cold limb; a slipped hip; a hip that cannot be lifted; bleeding into a joint; rheumatic fever with a heart sign.",
+     "Soon, within 2 weeks: soft swollen joints over 6 weeks, TB, tumour, avascular necrosis of the hip, lupus.",
      "Treat pain early, but do not hide a moving arthritis with aspirin or ibuprofen before the diagnosis is made.",
      "Never inject a steroid into a joint that could be infected or have TB.",
      "An NSAID for days, not months, and check BP, kidneys, stomach and heart first.",
@@ -3008,7 +3008,7 @@ OPD_DATA.add("presentations", {
     "sources": ["guide", "zoonoses2025", "stg2024"]
    }
   ],
-  "alsoConsider": "Also consider: swollen legs from the heart, kidneys or liver (both ankles, pits on pressing), snake or insect bite, psoriatic arthritis, bowel disease arthritis, sarcoidosis, vasculitis (purpura on the legs), scurvy, leprosy with nerve pain, sickle cell disease, thyroid or parathyroid disease, haemochromatosis, a Charcot foot in diabetes, blocked leg arteries, a clot in the calf or a burst Baker cyst, an ingrown toenail, bunion, Morton neuroma, a ganglion, a hernia or swollen testis (groin), an abscess in the psoas, complex regional pain after an injury, transient synovitis and Perthes disease in children, joint pain from medicines, and injury at the hands of someone else: ask gently, alone.",
+  "alsoConsider": "Also consider: pedal oedema from the heart, kidneys or liver (both ankles, pits on pressing), snake or insect bite, psoriatic arthritis, bowel disease arthritis, sarcoidosis, vasculitis (purpura on the legs), scurvy, leprosy with nerve pain, sickle cell disease, thyroid or parathyroid disease, haemochromatosis, a Charcot foot in diabetes, blocked leg arteries, a clot in the calf or a burst Baker cyst, an ingrown toenail, bunion, Morton neuroma, a ganglion, a hernia or swollen testis (groin), an abscess in the psoas, complex regional pain after an injury, transient synovitis and Perthes disease in children, joint pain from medicines, and injury at the hands of someone else: ask gently, alone.",
   "sources": [
    "stg2024",
    "neml2025",
@@ -3027,7 +3027,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "infected-joint",
     "ddx": "septic-arthritis",
-    "text": "Infected joint: one hot, swollen joint, too sore to move, with or without a fever"
+    "text": "Septic arthritis: one hot, swollen joint, too sore to move, with or without a fever"
    },
    {
     "id": "fracture",
@@ -3040,7 +3040,7 @@ OPD_DATA.add("presentations", {
     "ddx": "heart-attack",
     "minAgeY": 40,
     "sites": ["shoulder", "shoulder-hand", "knee-shoulder"],
-    "text": "Heart attack: shoulder pain with sweating or breathlessness, from 40"
+    "text": "MI: shoulder pain with sweating or breathlessness, from 40"
    },
    {"id": "slipped-hip", "ddx": "slipped-hip", "text": "Slipped hip: 10 to 16 years, a limp, hip or knee pain"},
    {
@@ -3052,14 +3052,14 @@ OPD_DATA.add("presentations", {
     "id": "dengue",
     "ddx": "dengue",
     "sites": ["many", "hot", "knee-hand", "knee-foot", "hand-foot", "shoulder-hand", "knee-shoulder", "knee-elbow"],
-    "text": "Dengue: fever, bleeding, belly pain, vomiting"
+    "text": "Dengue: fever, bleeding, abdominal pain, vomiting"
    },
    {
     "id": "ectopic",
     "ddx": "ectopic-pregnancy",
     "female": true,
     "sites": ["shoulder"],
-    "text": "Ectopic pregnancy: pain at the shoulder tip, late period, fainting"
+    "text": "Ectopic pregnancy: pain at the shoulder tip, late period, syncope"
    },
    {
     "id": "joint-tb",
@@ -3081,12 +3081,12 @@ OPD_DATA.add("presentations", {
    {
     "id": "flesh",
     "ddx": "cellulitis",
-    "text": "Flesh-eating infection: pain far worse than the skin looks, blisters"
+    "text": "Necrotising fasciitis: pain far worse than the skin looks, blisters"
    },
    {
     "id": "bleed",
     "ddx": "haemarthrosis",
-    "text": "Bleeding into the joint: haemophilia, a blood thinner, swollen within hours"
+    "text": "Bleeding into the joint: haemophilia, an anticoagulant, swollen within hours"
    }
   ],
   "course": [
@@ -3094,12 +3094,12 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 13,
     "sites": ["hot"],
-    "text": "infected until the joint fluid says no; gout settles in 1 to 2 weeks"
+    "text": "infected until the synovial fluid says no; gout settles in 1 to 2 weeks"
    },
    {
     "from": 14,
     "sites": ["hot"],
-    "text": "think of TB, brucellosis, rheumatoid arthritis or a tumour: joint fluid and an X-ray"
+    "text": "think of TB, brucellosis, rheumatoid arthritis or a tumour: synovial fluid and an X-ray"
    },
    {
     "from": 0,
@@ -3172,7 +3172,7 @@ OPD_DATA.add("presentations", {
     "from": 0,
     "to": 13,
     "sites": ["toe"],
-    "text": "gout is the usual cause and settles in 1 to 2 weeks; with a fever, a wound or any doubt, joint fluid",
+    "text": "gout is the usual cause and settles in 1 to 2 weeks; with a fever, a wound or any doubt, synovial fluid",
     "calm": true,
     "unless": [
      "fever",
@@ -3306,12 +3306,12 @@ OPD_DATA.add("presentations", {
    {"from": 0, "to": 41, "text": "there is a warning sign: find the cause today, do not treat it as a strain"},
    {
     "from": 42,
-    "text": "wear is the usual cause from 45; swollen or sore at night: X-ray and joint fluid for TB, rheumatoid arthritis or a tumour"
+    "text": "wear is the usual cause from 45; swollen or sore at night: X-ray and synovial fluid for TB, rheumatoid arthritis or a tumour"
    }
   ],
   "do": [
    {
-    "text": "Swollen with no injury and no known cause: joint fluid",
+    "text": "Swollen with no injury and no known cause: synovial fluid",
     "words": ["swollen", "swelling", "effusion"],
     "unless": [
      "hot joint",
@@ -3336,21 +3336,21 @@ OPD_DATA.add("presentations", {
     "sites": ["knee"],
     "named": true,
     "test": "joint-fluid",
-    "away": "Swollen with no injury and no known cause: refer for joint fluid"
+    "away": "Swollen with no injury and no known cause: refer for synovial fluid"
    },
    {
-    "text": "Joint fluid before any antibiotic",
+    "text": "Synovial fluid before any antibiotic",
     "sites": ["hot"],
     "named": true,
     "test": "joint-fluid",
-    "away": "Infected joint possible: refer today for joint fluid, before any antibiotic if they are not very ill"
+    "away": "Septic arthritis possible: refer today for synovial fluid, before any antibiotic if they are not very ill"
    },
    {
-    "text": "X-ray the knee if: 55 or over, the kneecap or the top of the fibula is sore, it will not bend to 90 degrees, or they cannot take 4 steps",
+    "text": "X-ray the knee if: 55 or over, the patella or the top of the fibula is sore, it will not bend to 90 degrees, or they cannot take 4 steps",
     "sites": ["knee-injury"],
     "named": true,
     "test": "xray-joint",
-    "away": "Splint, and send for an X-ray if: 55 or over, the kneecap or the top of the fibula is sore, it will not bend to 90 degrees, or they cannot take 4 steps"
+    "away": "Splint, and send for an X-ray if: 55 or over, the patella or the top of the fibula is sore, it will not bend to 90 degrees, or they cannot take 4 steps"
    },
    {
     "text": "X-ray if the back edge of an ankle bone, the base of the little toe bone or the navicular is sore, or they cannot take 4 steps",
@@ -3395,13 +3395,13 @@ OPD_DATA.add("presentations", {
     "named": true
    },
    {
-    "text": "ECG: a heart attack can be felt only in the shoulder",
+    "text": "ECG: an MI can be felt only in the shoulder",
     "notBeside": ["chest-pain", "breathlessness", "dizziness"],
     "minAgeY": 40,
     "sites": ["shoulder"],
     "named": true,
     "test": "ecg",
-    "away": "Heart attack possible: send for an ECG today"
+    "away": "MI possible: send for an ECG today"
    },
    {"text": "Swollen or sore at night for over 6 weeks: CBC with ESR and an X-ray", "from": 42},
    {

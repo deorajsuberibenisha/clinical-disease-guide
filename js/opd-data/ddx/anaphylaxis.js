@@ -1,16 +1,16 @@
 OPD_DATA.add("ddx", {
  "anaphylaxis": {
-  "name": "Anaphylaxis (severe allergy)",
+  "name": "Anaphylaxis",
   "page": "anaphylaxis-adult",
   "ask": [
    "Within minutes to 2 hours of a medicine, an injection, antivenom, food or a sting?",
-   "Hives, itching, a swollen face or tongue, vomiting, a faint? The skin can look normal.",
+   "Urticaria, itching, angioedema, vomiting, syncope? The skin can look normal.",
    "Asthma, a beta-blocker or an ACE inhibitor? The attack is worse.",
    "Had one before?"
   ],
   "exam": ["general", "skin", "neck", "chest"],
   "tests": [
-   {"test": "ecg", "supports": "A heart attack can come with it, or from it", "against": ""}
+   {"test": "ecg", "supports": "An MI can come with it, or from it", "against": ""}
   ],
   "treatment": [
    {
@@ -19,7 +19,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "0.5 mg (0.5 mL) into the outer thigh now, again every 5 minutes until better", "calc": null},
-    "note": "Through the clothes if need be. This strength never goes into a vein. The NEMF repeats every 10 minutes.",
+    "note": "Through the clothes if need be. This strength never goes IV. The NEMF repeats every 10 minutes.",
     "link": "#/drug/adrenaline_im",
     "avoidIn": {
      "pregnancy": {
@@ -152,9 +152,9 @@ OPD_DATA.add("ddx", {
    "swelling of the lips"
   ],
   "look": [
-   {"sys": "skin", "text": "Hives, swollen face, lips, tongue"},
-   {"sys": "general", "text": "Low BP, fast pulse"},
-   {"sys": "resp", "text": "Wheeze, or noise on breathing in"}
+   {"sys": "skin", "text": "Urticaria, facial swelling, lips, tongue"},
+   {"sys": "general", "text": "Hypotension, tachycardia"},
+   {"sys": "resp", "text": "Wheeze, or stridor"}
   ],
   "first": [],
   "avoid": null,
@@ -218,7 +218,7 @@ OPD_DATA.add("ddx", {
    },
    "more": [
     {
-     "text": "Swollen tongue or throat, or a hoarse voice, with hives or a sting: anaphylaxis. The injection into the outer thigh now (see Treatment), again after 5 minutes; sit them up if that helps the breathing; oxygen, refer now",
+     "text": "Swollen tongue or throat, or a hoarse voice, with urticaria or a sting: anaphylaxis. The injection into the outer thigh now (see Treatment), again after 5 minutes; sit them up if that helps the breathing; oxygen, refer now",
      "words": ["anaphylactic shock"],
      "only": {
       "complaints": ["rash-itch"]

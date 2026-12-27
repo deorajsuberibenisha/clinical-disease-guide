@@ -1,27 +1,23 @@
 OPD_DATA.add("ddx", {
  "pulmonary-embolism": {
-  "name": "Clot in the lung (pulmonary embolism)",
+  "name": "Pulmonary embolism (PE)",
   "page": "vte-adult",
   "ask": [
-   "Sudden breathlessness, pain on breathing in, blood in the sputum, or a faint?",
-   "One leg swollen or sore? A clot before?",
+   "Sudden breathlessness, pain on breathing in, haemoptysis, or syncope?",
+   "One leg swollen or sore? Previous VTE?",
    "In the last 4 weeks: an operation, a plaster, days in bed, a very long drive or flight?",
    "Pregnant, or a birth in the last 6 weeks? The pill? Cancer?",
-   "A low SpO₂ or a fast pulse with a clear chest and a clear X-ray? Think of it.",
-   "Before a blood thinner: bleeding, a stroke, surgery in the last days?"
+   "A low SpO₂ or tachycardia with a clear chest and a clear X-ray? Think of it.",
+   "Before an anticoagulant: bleeding, a stroke, surgery in the last days?"
   ],
   "exam": ["general", "chest", "heart", "jvp-legs", "calves"],
   "tests": [
-   {"test": "ecg", "supports": "Fast pulse; strain of the right heart", "against": "Normal does not exclude it"},
+   {"test": "ecg", "supports": "Tachycardia; strain of the right heart", "against": "Normal does not exclude it"},
    {"test": "cxr", "supports": "Often clear", "against": "Shows another cause"},
-   {
-    "test": "leg-ultrasound",
-    "supports": "A clot in the leg: treat",
-    "against": "A normal leg does not exclude it"
-   },
+   {"test": "leg-ultrasound", "supports": "A DVT: treat", "against": "A normal leg does not exclude it"},
    {"test": "d-dimer", "supports": "", "against": "Normal excludes it only when it was unlikely"},
    {"test": "ct-lungs", "supports": "Shows it", "against": "Normal makes it very unlikely"},
-   {"test": "rft", "supports": "Before the blood thinner", "against": ""}
+   {"test": "rft", "supports": "Before the anticoagulant", "against": ""}
   ],
   "treatment": [
    {
@@ -66,7 +62,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "Apixaban builds up in poor kidney function: ask the specialist."},
+     {"belowCrcl": 30, "action": "warn", "text": "Apixaban builds up in poor renal function: ask the specialist."},
      {"belowCrcl": 15, "action": "hide", "text": "Apixaban: not with a CrCl under 15."}
     ],
     "sources": ["neml2025", "guide"]
@@ -92,7 +88,7 @@ OPD_DATA.add("ddx", {
      "text": "15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg",
      "calc": {"mgPerKg": 15, "maxMg": 1000, "maxFromKg": 50, "per": "dose", "roundTo": 50}
     },
-    "note": "For the pain. No NSAID with a blood thinner.",
+    "note": "For the pain. No NSAID with an anticoagulant.",
     "link": "#/drug/paracetamol",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -116,7 +112,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "100 mg (2 vials) IV over 2 hours", "calc": null},
-    "note": "Only in shock from the clot, by the specialist. Not with a recent stroke, head injury or bleeding. Stocked at RRH and NRH.",
+    "note": "Only in shock from the embolism, by the specialist. Not with a recent stroke, head injury or bleeding. Stocked at RRH and NRH.",
     "link": "#/drug/alteplase",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Alteplase: NEMF pregnancy category C; only to save the mother's life."},
@@ -127,9 +123,9 @@ OPD_DATA.add("ddx", {
     "sources": ["guide", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "No blood thinner is stocked here: oxygen, an IV line, no walking about, and refer now.",
+  "noFirstLineVerdict": "No anticoagulant is stocked here: oxygen, an IV line, no walking about, and refer now.",
   "sources": ["guide", "neml2025", "murtagh-ch30"],
-  "short": "Clot in the lung",
+  "short": "Pulmonary embolism",
   "weights": {"chest-pain": 0.9, "breathlessness": 1.1, "dizziness": 0.3},
   "signs": [
    "pulmonary embolism",
@@ -151,7 +147,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Possible clot in the lung: oxygen if low, IV line, no walking about, thin the blood now if the scan is hours away (see Treatment), refer now",
+   "text": "Possible pulmonary embolism: oxygen if low, IV line, no walking about, start the anticoagulant now if the scan is hours away (see Treatment), refer now",
    "words": ["pulmonary embolism"],
    "all": [
     [

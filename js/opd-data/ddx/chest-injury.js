@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "chest-injury": {
-  "name": "Broken rib or chest injury",
+  "name": "Rib fracture or chest trauma",
   "page": "rib-fractures",
   "ask": [
    "How, how hard, and when? A fall, a wheel, a rock, a horn, a handlebar?",
-   "Breathless, coughing blood, faint? Air or blood round the lung.",
+   "Breathless, haemoptysis, faint? Pneumothorax or haemothorax.",
    "How many ribs are sore? Does a piece of the chest move the wrong way? Admit with 3 or more ribs, or from 65.",
    "Low ribs: the spleen on the left, the liver on the right.",
-   "Hit on the breastbone (steering wheel): ECG for a bruised heart.",
+   "Hit on the sternum (steering wheel): ECG for cardiac contusion.",
    "Only a cough or a small knock? Weak bones, TB or a tumour in the rib."
   ],
   "exam": ["general", "chest-wall", "chest", "heart", "abdomen", "back"],
@@ -15,10 +15,10 @@ OPD_DATA.add("ddx", {
    {
     "test": "cxr",
     "supports": "Air, blood, a wide middle",
-    "against": "Misses many broken ribs: treat the pain all the same"
+    "against": "Misses many rib fractures: treat the pain all the same"
    },
    {"test": "ultrasound-chest", "supports": "Blood, air, blood round the heart", "against": ""},
-   {"test": "ultrasound-abdomen", "supports": "Low ribs: blood in the belly", "against": ""},
+   {"test": "ultrasound-abdomen", "supports": "Low ribs: blood in the abdomen", "against": ""},
    {"test": "ecg", "supports": "Bruised heart", "against": ""}
   ],
   "treatment": [
@@ -57,7 +57,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -81,7 +81,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": 12
     },
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: avoid tramadol, or give less, in kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: avoid tramadol, or give less, in renal impairment."}
     ],
     "sources": ["neml2025", "guide"]
    },
@@ -103,14 +103,14 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "2.5 to 5 mg IV slowly, repeated every 5 to 15 minutes until comfortable", "calc": null},
-    "note": "Several ribs, or a loose piece of chest: with oxygen, and watch the breathing.",
+    "note": "Several ribs, or a flail segment: with oxygen, and watch the breathing.",
     "link": "#/drug/morphine",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -118,7 +118,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Never strap the chest. Deep breaths and coughing every hour with a pillow held to the ribs. Refer with breathlessness, 3 or more ribs, or from 65.",
   "sources": ["guide", "stg2024", "murtagh-ch30"],
-  "short": "Broken rib or chest injury",
+  "short": "Rib fracture or chest trauma",
   "weights": {"chest-pain": 0.5, "breathlessness": 0.1},
   "signs": [
    "flail",
@@ -140,7 +140,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Serious chest injury: oxygen, IV line, look for air and blood round the lung (needle first if the BP falls), feel the belly, refer now",
+   "text": "Serious chest injury: oxygen, IV line, look for pneumothorax and haemothorax (needle first if the BP falls), feel the abdomen, refer now",
    "words": ["flail", "flail chest", "stab wound", "gunshot", "stabbed"],
    "all": [
     [

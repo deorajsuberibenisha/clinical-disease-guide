@@ -4,7 +4,7 @@ OPD_DATA.add("ddx", {
   "page": "snakebite-adult",
   "ask": [
    "Antivenom in the last 2 weeks? On which day?",
-   "Fever, sore joints, an itchy rash, swollen glands?",
+   "Fever, arthralgia, an itchy rash, lymphadenopathy?",
    "Urine less, or red?"
   ],
   "exam": ["general", "skin", "msk", "nodes"],
@@ -67,9 +67,9 @@ OPD_DATA.add("ddx", {
   "weights": {"snake-bite": 0.3},
   "signs": ["serum sickness"],
   "look": [
-   {"sys": "skin", "text": "Itchy rash or hives"},
+   {"sys": "skin", "text": "Itchy rash or urticaria"},
    {"sys": "msk", "text": "Sore, swollen joints"},
-   {"sys": "nodes", "text": "Swollen glands"}
+   {"sys": "nodes", "text": "Lymphadenopathy"}
   ],
   "first": [
    {"test": "urine-re", "when": null}

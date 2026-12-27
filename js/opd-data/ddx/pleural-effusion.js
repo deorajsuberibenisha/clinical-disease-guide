@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "pleural-effusion": {
-  "name": "Fluid round the lung (TB, pus, other)",
+  "name": "Pleural effusion (TB, empyema, other)",
   "page": "pleural-effusion-adult",
   "ask": [
    "Sharp pain on breathing in, which eased as the breathlessness grew?",
    "Evening fever, sweats, weight loss, TB at home? One side in a young adult is TB until shown otherwise.",
    "Pneumonia lately, and the fever is back? That is pus.",
-   "Swollen legs, liver or kidney disease? Then usually both sides: treat the cause, no tap first.",
+   "Pedal oedema, liver or renal disease? Then usually both sides: treat the cause, no tap first.",
    "Over 40, a smoker, or cancer before?"
   ],
   "exam": ["general", "chest", "nodes", "heart", "jvp-legs"],
@@ -62,7 +62,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -78,7 +78,7 @@ OPD_DATA.add("ddx", {
     "classes": ["cephalosporin"],
     "role": "severe",
     "dose": {"text": "2 g (2 vials of 1 g) IV once daily", "calc": null},
-    "note": "Pus, or fluid with pneumonia: with metronidazole, and a chest drain. For 3 to 6 weeks in all, by mouth later. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
+    "note": "Pus, or fluid with pneumonia: with metronidazole, and a chest drain. For 3 to 6 weeks in all, orally later. Not in the same line as Ringer's lactate, which holds calcium (NEMF): use another line, or flush with saline first.",
     "link": "#/drug/ceftriaxone",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -120,7 +120,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Chest X-ray, then a tap guided by ultrasound, before any TB treatment. No more than 1.5 L at a time. Refer: TB through the TB programme, pus for a chest drain.",
   "sources": ["stg2024", "guide", "tb2024", "murtagh-ch30"],
-  "short": "Fluid round the lung",
+  "short": "Pleural effusion or empyema",
   "weights": {"chest-pain": 1.3, "breathlessness": 1},
   "signs": [
    "stony dull",

@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "diabetes": {
-  "name": "Diabetes",
+  "name": "Diabetes mellitus",
   "page": "dm-adult",
   "ask": [
-   "Thirst, passing a lot day and night, and losing weight?",
-   "Thrush, balanitis, boils, or infections that keep coming back?",
+   "Thirst, polyuria day and night, and losing weight?",
+   "Candidiasis, balanitis, furuncles, or infections that keep coming back?",
    "Family history, overweight, or diabetes in a pregnancy?",
-   "Vomiting, belly pain or deep breathing? Check ketones now."
+   "Vomiting, abdominal pain or deep (Kussmaul) breathing? Check ketones now."
   ],
   "exam": ["general", "hydration", "heart", "skin", "cns"],
   "tests": [
@@ -46,7 +46,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Food advice and walking for everyone; refer for a medicine that suits this patient.",
   "sources": ["stg2024", "guide"],
-  "short": "Diabetes",
+  "short": "Diabetes mellitus",
   "weights": {
    "urine-symptoms": 1.4,
    "fever": 0,
@@ -58,7 +58,7 @@ OPD_DATA.add("ddx", {
   "signs": [],
   "look": [
    {"sys": "general", "text": "Weight, dry mouth"},
-   {"sys": "skin", "text": "Boils, thrush in the folds"},
+   {"sys": "skin", "text": "Furuncles, candidiasis in the folds"},
    {"sys": "cns", "text": "Feeling in the feet"}
   ],
   "first": [

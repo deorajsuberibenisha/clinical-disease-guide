@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "chest-wall-pain": {
-  "name": "Chest wall pain (muscle, rib joint)",
+  "name": "Musculoskeletal chest pain (costochondritis, muscle strain)",
   "page": "chest-wall-pain",
   "ask": [
    "Can they point to it with one finger, and does pressing there give the same pain?",
@@ -54,7 +54,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -67,12 +67,12 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Warmth, lighter work for a week or two, and come back at once if it comes on effort or with sweating or breathlessness.",
   "sources": ["guide", "murtagh-ch30"],
-  "short": "Chest wall pain",
+  "short": "Musculoskeletal chest pain",
   "weights": {"chest-pain": 2.4},
   "signs": ["costochondritis", "tietze"],
   "look": [
    {"sys": "msk", "text": "Pressing one spot gives the very same pain"},
-   {"sys": "skin", "text": "Blisters in a band (shingles)"}
+   {"sys": "skin", "text": "Blisters in a band (herpes zoster)"}
   ],
   "first": [],
   "avoid": null,

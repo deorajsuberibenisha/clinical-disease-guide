@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "cholera": {
-  "name": "Cholera or severe watery diarrhoea",
+  "name": "Cholera, or another severe acute watery diarrhoea",
   "page": "cholera",
   "ask": [
    "Sudden, painless, very large watery stools like rice water?",
@@ -70,7 +70,7 @@ OPD_DATA.add("ddx", {
     "classes": ["fluoroquinolone"],
     "role": "alternative",
     "dose": {"text": "1 g (2 tablets) once", "calc": null},
-    "note": "When the first antibiotic does not suit, or the germ resists it.",
+    "note": "When the first antibiotic does not suit, or the organism resists it.",
     "link": "#/drug/ciprofloxacin",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Ciprofloxacin: fluoroquinolones are avoided in pregnancy (NEMF category C)."},

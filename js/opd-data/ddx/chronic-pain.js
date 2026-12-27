@@ -1,17 +1,17 @@
 OPD_DATA.add("ddx", {
  "chronic-pain": {
-  "name": "Chronic pain, stress or low mood",
+  "name": "Chronic primary pain, often with stress or depression",
   "page": "chronic-pain",
   "ask": [
    "Over 3 months, with pain in other places too?",
    "Poor sleep, low mood, worry, trouble at home or at work? Ask about thoughts of ending life.",
    "What do they fear it is, and what has it stopped them doing?",
-   "Injections or strong painkillers again and again?"
+   "Injections or strong analgesics again and again?"
   ],
   "exam": ["general", "back", "leg-nerves"],
   "tests": [
    {"test": "cbc", "supports": "Once, to look for infection, cancer or inflammation", "against": ""},
-   {"test": "calcium", "supports": "Once: soft bones, cancer", "against": ""},
+   {"test": "calcium", "supports": "Once: osteomalacia, cancer", "against": ""},
    {"test": "tsh", "supports": "Tired, slow, aching all over", "against": ""}
   ],
   "treatment": [
@@ -21,7 +21,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "12.5 mg (half a tablet) at bedtime; 25 mg after a week if needed", "calc": null},
-    "note": "Helps the sleep and the pain. Look again after 4 to 6 weeks. Not after a recent heart attack or with a heart rhythm problem, a full bladder that does not empty, or glaucoma. Less in older people: falls.",
+    "note": "Helps the sleep and the pain. Look again after 4 to 6 weeks. Not after a recent MI or with a heart rhythm problem, a distended bladder that does not empty, or glaucoma. Less in older people: falls.",
     "link": "#/drug/amitriptyline",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Amitriptyline: NEMF pregnancy category C; only when clearly needed."},
@@ -61,7 +61,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Explain that the body is strong and that movement is safe. A little more exercise each week, better sleep, work changed rather than stopped, help for the mood.",
   "sources": ["guide", "murtagh-ch27"],
-  "short": "Chronic pain, stress",
+  "short": "Chronic primary pain",
   "weights": {"back-pain": 0.9, "fever": -1, "headache": 0.3, "joint-pain": 1},
   "signs": [],
   "look": [

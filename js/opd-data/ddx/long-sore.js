@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "long-sore": {
-  "name": "Sore for over 4 weeks (TB, cancer, leg ulcer)",
+  "name": "Chronic ulcer over 4 weeks (TB, malignancy, venous)",
   "page": "leg-ulcer-approach",
   "ask": [
    "How long? Growing? Bleeds easily?",
    "A lump with a pearly or hard edge, sun-exposed skin, an old burn or a changing mole? Cancer.",
-   "Neck glands that drain, a warty patch for years, TB before or at home? TB of the skin.",
+   "Cervical nodes that drain, a warty patch for years, TB before or at home? TB of the skin.",
    "Inside of the ankle, brown skin, veins? Over the toes, cold foot, smoker? Under the foot, numb, diabetes?",
    "Tender red lumps on both shins? Erythema nodosum: TB, strep, a medicine."
   ],
@@ -38,7 +38,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -90,7 +90,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Clean with salt water, cover, and take or send a sample. Vein ulcer: raise the leg and bandage it firmly, once the foot pulses are felt. TB of the skin: the TB programme. A mole that grows, bleeds or has several colours: refer this week.",
   "sources": ["stg2024", "guide", "murtagh-ch114", "murtagh-ch116"],
-  "short": "Long-standing sore: TB, cancer",
+  "short": "Chronic ulcer (TB, malignancy)",
   "weights": {"rash-itch": 0.1},
   "signs": [
    "skin tb",
@@ -112,7 +112,7 @@ OPD_DATA.add("ddx", {
   ],
   "look": [
    {"sys": "skin", "text": "Edge, floor, size; hard or pearly?"},
-   {"sys": "nodes", "text": "Glands that drain to it"},
+   {"sys": "nodes", "text": "Lymph nodes that drain to it"},
    {"sys": "msk", "text": "Foot pulses, veins; feeling in the foot"}
   ],
   "first": [

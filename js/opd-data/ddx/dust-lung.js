@@ -1,11 +1,11 @@
 OPD_DATA.add("ddx", {
  "dust-lung": {
-  "name": "Dust lung (silicosis), often with TB",
+  "name": "Silicosis (pneumoconiosis), often with TB",
   "page": "occupational-health",
   "ask": [
    "Which work, and for how many years: mine, quarry, tunnel, crusher, stone cutting or carving, sandblasting?",
    "A mask? Water on the dust? Others at work with the same?",
-   "Fever, sweats, weight loss or blood in the sputum: TB on top.",
+   "Fever, sweats, weight loss or haemoptysis: TB on top.",
    "A smoker as well?"
   ],
   "exam": ["general", "chest", "hands", "nodes"],
@@ -43,12 +43,12 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "No medicine removes the scars. Stop the dust, test for TB now and once a year, and refer: for the X-ray report and for treatment of sleeping TB. Stop smoking; flu and pneumonia vaccines. Write down the job and the years, and report it as a work disease.",
   "sources": ["guide", "hss2019", "murtagh-ch38"],
-  "short": "Dust lung (silicosis)",
+  "short": "Silicosis (pneumoconiosis)",
   "weights": {"breathlessness": 0.3},
   "signs": ["silicosis", "egg shell calcification"],
   "look": [
    {"sys": "resp", "text": "Clear chest, or a wheeze"},
-   {"sys": "nodes", "text": "Neck glands (TB)"}
+   {"sys": "nodes", "text": "Cervical nodes (TB)"}
   ],
   "first": [
    {"test": "cxr", "when": null},

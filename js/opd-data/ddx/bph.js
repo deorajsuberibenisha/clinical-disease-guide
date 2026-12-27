@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "bph": {
-  "name": "Enlarged prostate (BPH)",
+  "name": "Benign prostatic hyperplasia (BPH)",
   "page": "bph-adult",
   "ask": [
    "Slow to start, weak stream, dribbling, or never feeling empty?",
@@ -14,7 +14,7 @@ OPD_DATA.add("ddx", {
    {"test": "urine-re", "supports": "Infection, blood, glucose", "against": ""},
    {
     "test": "ultrasound-abdomen",
-    "supports": "How much urine is left after passing it, prostate size, wide kidneys",
+    "supports": "How much urine is left after passing it, prostate size, hydronephrosis",
     "against": ""
    },
    {"test": "rft", "supports": "Back pressure on the kidneys", "against": ""},
@@ -64,7 +64,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Less to drink in the evening, less tea and alcohol, and time to empty twice. Refer if it troubles him, over 250 mL is left, or there is blood, infection or a raised creatinine.",
   "sources": ["stg2024", "guide", "murtagh-ch105"],
-  "short": "Enlarged prostate",
+  "short": "Benign prostatic hyperplasia (BPH)",
   "weights": {"urine-symptoms": 2, "fever": -1, "abdominal-pain": 0.2},
   "signs": [],
   "look": [

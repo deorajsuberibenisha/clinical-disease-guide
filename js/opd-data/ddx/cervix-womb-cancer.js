@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "cervix-womb-cancer": {
-  "name": "Cancer of the cervix or womb",
+  "name": "Cervical or endometrial cancer",
   "page": "cervical-cancer-adult",
   "ask": [
-   "Bleeding after sex, between periods, or after the menopause?",
+   "Postcoital, intermenstrual or postmenopausal bleeding?",
    "A watery, bloody or foul discharge for weeks that treatment did not clear?",
    "When was her last HPV test or Pap smear?",
    "HIV, first sex young, many births, smoking or doma?",
-   "Weight loss, back pain, a swollen leg, little urine?"
+   "Weight loss, back pain, a swollen leg, oliguria?"
   ],
   "exam": ["general", "abdomen", "vulva", "speculum", "bimanual", "nodes"],
   "tests": [
@@ -23,7 +23,7 @@ OPD_DATA.add("ddx", {
    },
    {
     "test": "ultrasound-abdomen",
-    "supports": "A thick womb lining after the menopause; swollen kidneys",
+    "supports": "A thick endometrium after the menopause; hydronephrosis",
     "against": ""
    },
    {"test": "cbc", "supports": "How much blood is lost", "against": ""},
@@ -37,7 +37,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 g (4 tablets) every 8 hours while it bleeds, for up to 5 days", "calc": null},
-    "note": "For bleeding on the way to the hospital. Not with a clot now or before. Bleeding hard: pack the vagina, IV line, refer now.",
+    "note": "For bleeding on the way to the hospital. Not with current or previous VTE. Bleeding hard: pack the vagina, IV line, refer now.",
     "link": null,
     "avoidIn": {
      "pregnancy": null,
@@ -48,15 +48,15 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["neml2025", "guide"]
    }
   ],
-  "noFirstLineVerdict": "Refer for a biopsy: within 2 weeks, today if she bleeds hard. No antibiotic trial when the cervix looks wrong. Bleeding after the menopause: ultrasound and a gynaecologist, always.",
+  "noFirstLineVerdict": "Refer for a biopsy: within 2 weeks, today if she bleeds hard. No antibiotic trial when the cervix looks wrong. Postmenopausal bleeding: ultrasound and a gynaecologist, always.",
   "sources": ["guide", "murtagh-ch97"],
-  "short": "Cancer of the cervix or womb",
+  "short": "Cervical or endometrial cancer",
   "weights": {"vaginal-discharge": 0.8, "heavy-irregular-periods": 0.8},
   "signs": [
    "growth on the cervix",
@@ -103,7 +103,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "A growth on the cervix, or bleeding after the menopause: refer for a biopsy and ultrasound within 2 weeks, today if she bleeds hard. Not an infection until that is done",
+   "text": "A growth on the cervix, or postmenopausal bleeding: refer for a biopsy and ultrasound within 2 weeks, today if she bleeds hard. Not an infection until that is done",
    "words": [
     "growth on the cervix",
     "growth on cervix",
@@ -340,7 +340,7 @@ OPD_DATA.add("ddx", {
      ]
     },
     {
-     "text": "A growth on the cervix, or bleeding after the menopause: refer for a biopsy and ultrasound within 2 weeks, today if she bleeds hard. Not an infection until that is done",
+     "text": "A growth on the cervix, or postmenopausal bleeding: refer for a biopsy and ultrasound within 2 weeks, today if she bleeds hard. Not an infection until that is done",
      "only": {
       "complaints": ["vaginal-discharge"]
      },
@@ -485,7 +485,7 @@ OPD_DATA.add("ddx", {
      ]
     },
     {
-     "text": "Bleeding between periods at 45 and over: refer for ultrasound and a biopsy of the womb lining within 2 weeks. No hormones before it",
+     "text": "Intermenstrual bleeding at 45 and over: refer for ultrasound and a biopsy of the endometrium within 2 weeks. No hormones before it",
      "only": {
       "complaints": ["heavy-irregular-periods"]
      },

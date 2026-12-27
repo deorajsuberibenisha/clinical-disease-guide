@@ -3,11 +3,11 @@ OPD_DATA.add("ddx", {
   "name": "Pregnancy",
   "page": "antenatal-care",
   "ask": [
-   "First day of the last normal period? Was it like the others?",
+   "First day of the LMP? Was it like the others?",
    "Sick, breasts sore, passing urine often?",
    "See her alone: is it wanted? Is she safe?",
-   "Pain on one side, shoulder pain, faint, or any bleeding? Then ectopic.",
-   "Medicines: for fits, warfarin, acne, BP?"
+   "Unilateral pain, shoulder pain, syncope, or any bleeding? Then ectopic.",
+   "Medicines: for seizures, warfarin, acne, BP?"
   ],
   "exam": ["general", "abdomen"],
   "tests": [
@@ -41,7 +41,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "5 mg once a day until week 12", "calc": null},
-    "note": "In place of the small dose when she takes fit medicine, or a baby before had an open spine (NEMF).",
+    "note": "In place of the small dose when she takes antiepileptics, or a baby before had an open spine (NEMF).",
     "link": "#/drug/folic_acid",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -54,7 +54,7 @@ OPD_DATA.add("ddx", {
   "weights": {"heavy-irregular-periods": 0.3},
   "signs": [],
   "look": [
-   {"sys": "abdomen", "text": "Womb felt from 12 weeks"}
+   {"sys": "abdomen", "text": "Uterus felt from 12 weeks"}
   ],
   "first": [],
   "avoid": null,

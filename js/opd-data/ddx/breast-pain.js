@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "breast-pain": {
-  "name": "Breast pain or infection",
+  "name": "Mastalgia, mastitis or breast abscess",
   "page": "benign-breast",
   "ask": [
    "Both breasts, worse before the period? Common, and not cancer.",
@@ -54,7 +54,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -77,7 +77,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: cloxacillin is cleared more slowly in kidney impairment: use with care."
+      "text": "NEMF: cloxacillin is cleared more slowly in renal impairment: use with care."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -103,12 +103,12 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "A firm bra, cold packs, and go on feeding. Refer the same week for any lump, dimple or discharge with blood.",
   "sources": ["guide", "neml2025"],
-  "short": "Breast pain or infection",
+  "short": "Mastalgia or mastitis",
   "weights": {"chest-pain": 0.4},
   "signs": ["mastitis", "breast abscess", "breast lump", "lump in breast", "lump in the breast"],
   "look": [
    {"sys": "skin", "text": "Breast: lump, redness, dimpling, cracked nipple"},
-   {"sys": "nodes", "text": "Armpit"}
+   {"sys": "nodes", "text": "Axilla"}
   ],
   "first": [
    {"test": "ultrasound-breast", "when": null}

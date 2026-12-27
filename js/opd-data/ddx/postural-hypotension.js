@@ -1,20 +1,20 @@
 OPD_DATA.add("ddx", {
  "postural-hypotension": {
-  "name": "BP that falls on standing (dry, or from tablets)",
+  "name": "Orthostatic hypotension (volume depletion or drugs)",
   "page": "orthostatic-hypotension-pots",
   "ask": [
    "When they get up from bed or from squatting, gone when they sit?",
    "Loose stools, vomiting, fever, heat, not drinking?",
    "BP, water, prostate or sleeping tablets? New, doubled, or taken twice?",
-   "Black stool, heavy periods, a late period: bleeding?",
+   "Melaena, heavy periods, a late period: bleeding?",
    "Diabetes for years, Parkinson, prednisolone stopped?"
   ],
   "exam": ["standing-bp", "general", "hydration", "heart", "abdomen", "leg-nerves"],
   "tests": [
-   {"test": "rbs", "supports": "High sugar dries them out; long diabetes harms the nerves", "against": ""},
+   {"test": "rbs", "supports": "Hyperglycaemia dries them out; long diabetes harms the nerves", "against": ""},
    {"test": "cbc", "supports": "Bleeding or anaemia", "against": ""},
-   {"test": "ecg", "supports": "", "against": "A slow or uneven pulse"},
-   {"test": "rft", "supports": "Dry; low sodium from water tablets", "against": ""},
+   {"test": "ecg", "supports": "", "against": "A slow or irregular pulse"},
+   {"test": "rft", "supports": "Dry; low sodium from diuretics", "against": ""},
    {"test": "pregnancy-test", "supports": "Early pregnancy lowers the BP", "against": ""}
   ],
   "treatment": [
@@ -57,13 +57,13 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025", "stg2024", "murtagh-ch35"],
-  "short": "BP falls on standing",
+  "short": "Orthostatic hypotension",
   "weights": {"dizziness": 2.3},
   "signs": [],
   "look": [
    {"sys": "cvs", "text": "A fall of 20/10 or more after 1 or 3 minutes standing"},
    {"sys": "general", "text": "Dry mouth, pallor"},
-   {"sys": "abdomen", "text": "Black stool on the glove"}
+   {"sys": "abdomen", "text": "Melaena on the glove"}
   ],
   "first": [],
   "avoid": null,

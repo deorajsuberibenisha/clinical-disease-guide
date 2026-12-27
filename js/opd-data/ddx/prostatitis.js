@@ -5,7 +5,7 @@ OPD_DATA.add("ddx", {
   "ask": [
    "Fever and chills, with pain between the legs, low in the back or on passing stool?",
    "Poor stream, or cannot pass urine?",
-   "A catheter, a biopsy, or a urine infection before it?",
+   "A catheter, a biopsy, or a UTI before it?",
    "Months of dull pain and no fever? Often not an infection: culture first."
   ],
   "exam": ["general", "abdomen", "loin", "testes", "rectal"],
@@ -70,7 +70,7 @@ OPD_DATA.add("ddx", {
      "text": "5 mg/kg IV once daily",
      "calc": {"mgPerKg": 5, "per": "day", "roundTo": 20}
     },
-    "note": "With ampicillin, only if the kidney function is normal.",
+    "note": "With ampicillin, only if the renal function is normal.",
     "link": "#/drug/gentamicin",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Gentamicin: NEMF pregnancy category D."},
@@ -106,7 +106,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,

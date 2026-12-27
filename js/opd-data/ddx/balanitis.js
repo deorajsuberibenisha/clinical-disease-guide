@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "balanitis": {
-  "name": "Balanitis (sore foreskin)",
+  "name": "Balanitis or balanoposthitis",
   "page": "balanitis",
   "ask": [
    "Red, itchy or sore under the foreskin, with a smell or white patches?",
-   "Diabetes, or thirst and passing a lot? Often the first sign.",
+   "Diabetes, or thirst and polyuria? Often the first sign.",
    "Can the foreskin be drawn back, and does it go forward again?",
    "A new partner? A sore or lump that does not heal (cancer)?"
   ],

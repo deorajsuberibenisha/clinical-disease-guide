@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "fast-heartbeat": {
-  "name": "Fast or irregular heartbeat (SVT, AF, VT)",
+  "name": "Tachyarrhythmia (SVT, AF, VT)",
   "page": "arrhythmia-adult",
   "ask": [
    "Starts and stops like a switch? How fast, and regular or not? Let them tap it out.",
-   "A faint, low BP, breathless or chest pain now? That is unstable: a shock, not tablets.",
+   "Syncope, hypotension, breathless or chest pain now? That is unstable: a shock, not tablets.",
    "Heart or valve disease, thyroid, alcohol, salbutamol, strong tea or coffee?",
-   "A sudden death under 40 in the family, or a faint on effort? Refer now."
+   "A sudden death under 40 in the family, or syncope on effort? Refer now."
   ],
   "exam": ["general", "heart", "chest", "jvp-legs", "neck"],
   "tests": [
@@ -73,9 +73,9 @@ OPD_DATA.add("ddx", {
     "sources": ["guide", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Lying back, blow hard into a syringe for 15 seconds, then flat with the legs up. Record an ECG and refer. With a faint or a low BP: a synchronised shock, now.",
+  "noFirstLineVerdict": "Lying back, blow hard into a syringe for 15 seconds, then flat with the legs up. Record an ECG and refer. With syncope or hypotension: a synchronised shock, now.",
   "sources": ["guide", "neml2025"],
-  "short": "Fast heart rhythm",
+  "short": "Tachyarrhythmia (SVT, AF, VT)",
   "weights": {"chest-pain": 0.6, "breathlessness": 0.6, "dizziness": 0.8},
   "signs": ["svt", "supraventricular tachycardia", "atrial fibrillation", "sudden palpitations"],
   "look": [
@@ -87,7 +87,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Fast heart with a faint, a low BP or a wet chest: ECG running, synchronised shock now, refer",
+   "text": "Tachycardia with syncope, hypotension or pulmonary oedema: ECG running, synchronised shock now, refer",
    "words": ["ventricular tachycardia"],
    "all": [
     ["palpitation", "palpitations", "racing heart", "heart racing", "fast heart", "svt", "atrial fibrillation"],

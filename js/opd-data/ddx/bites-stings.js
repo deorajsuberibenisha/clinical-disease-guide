@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "bites-stings": {
-  "name": "Insect bites and stings",
+  "name": "Insect bites or stings",
   "page": "insect-stings",
   "ask": [
    "What was it, when, how many? Not seen, at night or in the field: a snake is possible. Type \"snake bite\".",
-   "Hives all over, short of breath, a tight throat, faint? Anaphylaxis: treat now.",
+   "Urticaria all over, short of breath, a tight throat, faint? Anaphylaxis: treat now.",
    "Bumps in a line or a group, new each morning, a guest house or a new mattress? Bed bugs.",
    "A thin winding line that moves each day, after barefoot on wet soil or sand? Creeping worm.",
    "Many hornet or bee stings: how much urine, and what colour?"
@@ -94,7 +94,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -152,9 +152,9 @@ OPD_DATA.add("ddx", {
     "sources": ["guide"]
    }
   ],
-  "noFirstLineVerdict": "Cold cloth, wash, do not scratch. Leech: slide a nail under the thin end, then press for 10 to 15 minutes. Bed bugs: hot wash (60 °C or more) and sun for the bedding, seal the cracks. A black scab with a fever is scrub typhus.",
+  "noFirstLineVerdict": "Cold cloth, wash, do not scratch. Leech: slide a nail under the thin end, then press for 10 to 15 minutes. Bed bugs: hot wash (60 °C or more) and sun for the bedding, seal the cracks. An eschar with a fever is scrub typhus.",
   "sources": ["stg2024", "guide", "cdc-creeping"],
-  "short": "Bites and stings",
+  "short": "Insect bites or stings",
   "weights": {"rash-itch": 2.0, "snake-bite": 1.0},
   "signs": [
    "insect bite",
@@ -190,7 +190,7 @@ OPD_DATA.add("ddx", {
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Many stings: admit. Drip, urine colour and amount, kidneys, potassium and CK now, and again the next day",
+   "text": "Many stings: admit. IV fluids, urine colour and amount, kidneys, potassium and CK now, and again the next day",
    "words": [
     "20 stings",
     "21 stings",

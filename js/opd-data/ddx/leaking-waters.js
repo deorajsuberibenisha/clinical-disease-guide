@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "leaking-waters": {
-  "name": "Leaking waters (broken waters)",
+  "name": "Prelabour rupture of membranes (PROM)",
   "page": "pretermlabour-preg",
   "ask": [
    "A gush, then a steady leak that she cannot hold?",
@@ -27,7 +27,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "6 mg (1.5 mL) IM every 12 hours, 4 doses", "calc": null},
-    "note": "Between 24 and 34 weeks, for the baby's lungs. Ring the obstetric unit, give the first dose, refer. Not when the waters are infected.",
+    "note": "Between 24 and 34 weeks, for the baby's lungs. Ring the obstetric unit, give the first dose, refer. Not in chorioamnionitis.",
     "link": "#/drug/dexamethasone",
     "avoidIn": {
      "pregnancy": null,
@@ -71,19 +71,19 @@ OPD_DATA.add("ddx", {
     "sources": ["guide", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "No fingers inside. A clean pad, temperature, the baby's heartbeat; ring the obstetric unit and refer. From 37 weeks: to the hospital where she will give birth, today.",
+  "noFirstLineVerdict": "No fingers inside. A clean pad, temperature, fetal heart; ring the obstetric unit and refer. From 37 weeks: to the hospital where she will give birth, today.",
   "sources": ["guide"],
-  "short": "Leaking waters",
+  "short": "Rupture of membranes (PROM)",
   "weights": {"vaginal-discharge": 0.5},
   "signs": [],
   "look": [
-   {"sys": "abdomen", "text": "Fluid in the vagina when she coughs; the baby's heartbeat; the cord"}
+   {"sys": "abdomen", "text": "Fluid in the vagina when she coughs; fetal heart; the cord"}
   ],
   "first": [],
   "avoid": null,
   "against": ["on coughing", "when coughing", "on laughing", "on sneezing", "curdy", "itching", "itchy"],
   "act": {
-   "text": "Pregnant and leaking: broken waters until shown otherwise. No fingers inside, clean pad, temperature, the baby's heartbeat; ring the obstetric unit and refer today",
+   "text": "Pregnant and leaking: ruptured membranes until shown otherwise. No fingers inside, clean pad, temperature, fetal heart; ring the obstetric unit and refer today",
    "words": [
     "leaking pv",
     "leaking p v",

@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "pneumocystis": {
-  "name": "PCP (Pneumocystis pneumonia), with HIV or a steroid",
+  "name": "Pneumocystis pneumonia (PCP), with HIV or a steroid",
   "page": "pneumocystis-pneumonia",
   "ask": [
    "HIV, or never tested? Not on HIV medicines, or stopped them?",
@@ -72,11 +72,11 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Treat on suspicion and refer today. HIV medicines start within 2 weeks, through the HIV programme. Afterwards prevention tablets go on until the CD4 count is over 200.",
   "sources": ["guide", "neml2025"],
-  "short": "PCP (HIV)",
+  "short": "Pneumocystis pneumonia (PCP)",
   "weights": {"breathlessness": 0.3},
   "signs": ["pcp", "pneumocystis"],
   "look": [
-   {"sys": "ent", "text": "Thrush"},
+   {"sys": "ent", "text": "Candidiasis"},
    {"sys": "resp", "text": "Nearly clear chest, low SpO₂ after walking"}
   ],
   "first": [

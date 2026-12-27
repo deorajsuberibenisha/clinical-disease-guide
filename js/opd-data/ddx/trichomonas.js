@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "trichomonas": {
-  "name": "Trichomonas",
+  "name": "Trichomoniasis",
   "page": "sti-adult",
   "ask": [
    "Yellow-green, frothy or smelly discharge, with soreness or itch?",
-   "Pain on sex, or burning urine?",
+   "Dyspareunia, or burning urine?",
    "A partner with burning or a discharge? Most men feel nothing.",
    "Back after treatment? Was the partner treated?",
    "Pregnant?"
@@ -46,7 +46,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Treat the partner too, or it comes back. No better after a full course by both: swab, and refer.",
   "unsuitedVerdict": "The usual medicine does not suit her, and nothing else on the NEML 2025 cures this. Refer to a gynaecologist. The partner is still treated; no sex until both are.",
   "sources": ["stg2024", "guide", "who-sti2024", "phuentsholing2022", "murtagh-ch97"],
-  "short": "Trichomonas",
+  "short": "Trichomoniasis",
   "weights": {"vaginal-discharge": 3.0},
   "signs": ["trichomonas", "trichomoniasis", "strawberry cervix"],
   "look": [

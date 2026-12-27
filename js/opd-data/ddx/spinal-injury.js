@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "spinal-injury": {
-  "name": "Injury of the spine",
+  "name": "Spinal trauma",
   "page": "spinal-injury-adult",
   "ask": [
    "How far did they fall, and on what? A tree, a roof, a cliff, a vehicle, falling rock?",
    "Landed on the feet or buttocks? Look at the heels too.",
    "Weak, numb or tingling legs? Can they pass urine?",
    "Over 65, a stiff spine, or a steroid? A small fall is enough.",
-   "Belly, chest, pelvis and head: what else is hurt?"
+   "Abdomen, chest, pelvis and head: what else is hurt?"
   ],
   "exam": ["general", "back", "leg-nerves", "cns", "chest", "abdomen", "msk"],
   "tests": [
@@ -17,7 +17,7 @@ OPD_DATA.add("ddx", {
     "against": "A normal film with weak legs or bad pain still needs a CT or MRI"
    },
    {"test": "mri-spine", "supports": "Weak or numb legs", "against": ""},
-   {"test": "ultrasound-abdomen", "supports": "Blood in the belly", "against": ""},
+   {"test": "ultrasound-abdomen", "supports": "Blood in the abdomen", "against": ""},
    {"test": "cbc", "supports": "Blood loss", "against": ""},
    {"test": "urine-re", "supports": "Blood: the kidney", "against": ""}
   ],
@@ -35,7 +35,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["neml2025", "stg2024", "guide"]
@@ -61,7 +61,7 @@ OPD_DATA.add("ddx", {
     "classes": ["nsaid"],
     "role": "avoid",
     "dose": {"text": "No diclofenac or ibuprofen until bleeding has been excluded", "calc": null},
-    "note": "Think of the belly, the chest and the pelvis first.",
+    "note": "Think of the abdomen, the chest and the pelvis first.",
     "link": "#/drug/diclofenac",
     "avoidIn": {
      "pregnancy": {
@@ -75,13 +75,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: diclofenac is not recommended in moderate kidney impairment."
+      "text": "NEMF: diclofenac is not recommended in moderate renal impairment."
      },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "NEMF: diclofenac is not recommended in severe kidney impairment."
-     }
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: diclofenac is not recommended in severe renal impairment."}
     ],
     "sources": ["guide"]
    },
@@ -107,7 +103,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Collar if the neck may be hurt, a firm board for moving only, log roll. Refer with weak legs, a broken vertebra, or pain that stops them walking.",
   "sources": ["stg2024", "guide"],
-  "short": "Spine injury",
+  "short": "Spinal trauma",
   "weights": {"back-pain": 0.3, "fever": -2, "chest-pain": 0.2},
   "signs": [],
   "look": [

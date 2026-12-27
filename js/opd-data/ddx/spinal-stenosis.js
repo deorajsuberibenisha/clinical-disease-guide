@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "spinal-stenosis": {
-  "name": "Spinal stenosis (narrow canal)",
+  "name": "Lumbar spinal stenosis",
   "page": "lumbar-spinal-stenosis",
   "ask": [
    "Over 50, with legs that turn heavy, numb or sore on walking or standing?",
@@ -50,7 +50,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,

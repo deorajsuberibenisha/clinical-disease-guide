@@ -5,7 +5,7 @@ OPD_DATA.add("ddx", {
   "ask": [
    "Worse on moving, bending or lifting, and easier lying still?",
    "Heavy work, a load on the back, a long drive, or a hard cough before it?",
-   "Goes below the knee, with tingling? Sciatica. In a band round one side? Look for the blisters of shingles.",
+   "Goes below the knee, with tingling? Sciatica. In a band round one side? Look for the blisters of herpes zoster.",
    "Fever, weight loss, night pain, weak legs, or cannot pass urine? Then it is not this."
   ],
   "exam": ["general", "back", "leg-nerves", "abdomen", "loin", "skin"],
@@ -38,7 +38,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -99,13 +99,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: diclofenac is not recommended in moderate kidney impairment."
+      "text": "NEMF: diclofenac is not recommended in moderate renal impairment."
      },
-     {
-      "belowCrcl": 30,
-      "action": "hide",
-      "text": "NEMF: diclofenac is not recommended in severe kidney impairment."
-     }
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: diclofenac is not recommended in severe renal impairment."}
     ],
     "sources": ["stg2024", "neml2025"]
    },
@@ -123,7 +119,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": 12
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: avoid codeine, or give less, in kidney impairment."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: avoid codeine, or give less, in renal impairment."}
     ],
     "sources": ["neml2025", "guide"]
    }
@@ -135,7 +131,7 @@ OPD_DATA.add("ddx", {
   "signs": [],
   "look": [
    {"sys": "msk", "text": "Spine: tender on one bone? Muscle spasm"},
-   {"sys": "skin", "text": "Blisters in a band (shingles)"}
+   {"sys": "skin", "text": "Blisters in a band (herpes zoster)"}
   ],
   "first": [],
   "avoid": null,

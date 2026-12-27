@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "pneumothorax": {
-  "name": "Collapsed lung (pneumothorax)",
+  "name": "Pneumothorax",
   "page": "pneumothorax-adult",
   "ask": [
    "Sudden pain on one side and breathless, at rest or after an injury?",
    "Tall, thin, young, a smoker? Or COPD, old TB, asthma?",
    "Happened before?",
-   "Very breathless, sweating, BP falling, windpipe pushed over, no breath sounds on one side? Needle now, no X-ray.",
+   "Very breathless, sweating, BP falling, trachea deviated, no breath sounds on one side? Needle now, no X-ray.",
    "Any flight, or a climb to a high pass, planned? Not until the X-ray is clear."
   ],
   "exam": ["general", "chest", "chest-wall", "heart", "jvp-legs"],
@@ -66,7 +66,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -89,15 +89,15 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Morphine builds up in poor kidney function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
+      "text": "Morphine builds up in poor renal function: use smaller doses, for example 1 to 2 mg, further apart (this guide's morphine card)."
      }
     ],
     "sources": ["guide", "neml2025"]
    }
   ],
-  "noFirstLineVerdict": "Tension: a large cannula in the 4th or 5th space just in front of the mid-armpit line, or the 2nd space in the mid-collarbone line, then a chest drain. All others: oxygen, pain relief, a chest X-ray, and refer for a drain (STG 2024). The hospital may only watch a young person with few symptoms.",
+  "noFirstLineVerdict": "Tension: a large cannula in the 4th or 5th space just in front of the mid-axillary line, or the 2nd space in the mid-clavicular line, then a chest drain. All others: oxygen, pain relief, a chest X-ray, and refer for a drain (STG 2024). The hospital may only watch a young person with few symptoms.",
   "sources": ["stg2024", "guide", "murtagh-ch30"],
-  "short": "Collapsed lung",
+  "short": "Pneumothorax",
   "weights": {"chest-pain": 0.9, "breathlessness": 0.8},
   "signs": [
    "pneumothorax",
@@ -112,14 +112,14 @@ OPD_DATA.add("ddx", {
    "trachea shifted"
   ],
   "look": [
-   {"sys": "resp", "text": "One side quiet and drum-like; windpipe pushed over"}
+   {"sys": "resp", "text": "One side quiet and drum-like; trachea pushed over"}
   ],
   "first": [
    {"test": "cxr", "when": null}
   ],
   "avoid": null,
   "act": {
-   "text": "Tension (air pressing on the heart): needle into that side now, before any X-ray, then a drain and refer",
+   "text": "Tension pneumothorax: needle into that side now, before any X-ray, then a drain and refer",
    "words": [
     "tension pneumothorax",
     "trachea pushed",

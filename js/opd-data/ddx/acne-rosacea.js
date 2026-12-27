@@ -1,9 +1,9 @@
 OPD_DATA.add("ddx", {
  "acne-rosacea": {
-  "name": "Acne, rosacea",
+  "name": "Acne vulgaris or rosacea",
   "page": "acne-rosacea",
   "ask": [
-   "Blackheads, pus spots, lumps, scars; face, chest, back?",
+   "Blackheads, pustules, lumps, scars; face, chest, back?",
    "Fairness or steroid cream, oils, steroid tablets, TB medicine?",
    "Irregular periods, more hair on the face?",
    "Over 30, flushing, red cheeks, no blackheads? Rosacea.",
@@ -49,7 +49,7 @@ OPD_DATA.add("ddx", {
   "weights": {"rash-itch": 0.7},
   "signs": ["acne", "pimples", "pimple", "rosacea", "blackheads", "comedones"],
   "look": [
-   {"sys": "skin", "text": "Blackheads, pus spots, lumps, scars; or red cheeks without blackheads"}
+   {"sys": "skin", "text": "Blackheads, pustules, lumps, scars; or red cheeks without blackheads"}
   ],
   "first": [],
   "avoid": null,

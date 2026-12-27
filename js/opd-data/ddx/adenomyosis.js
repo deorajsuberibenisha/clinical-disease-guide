@@ -14,7 +14,7 @@ OPD_DATA.add("ddx", {
    {"test": "hb", "supports": "Everyone", "against": ""},
    {
     "test": "ultrasound-abdomen",
-    "supports": "A bulky womb with a thick back wall",
+    "supports": "A bulky uterus with a thick back wall",
     "against": "A normal scan does not rule it out"
    }
   ],
@@ -39,7 +39,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -60,7 +60,7 @@ OPD_DATA.add("ddx", {
     "avoidIn": {
      "pregnancy": {
       "action": "warn",
-      "text": "Mefenamic acid: NEMF pregnancy category C, and NSAIDs are avoided in pregnancy, especially from 20 weeks. Period pain with a missed period needs a pregnancy test."
+      "text": "Mefenamic acid: NEMF pregnancy category C, and NSAIDs are avoided in pregnancy, especially from 20 weeks. Dysmenorrhoea with a missed period needs a pregnancy test."
      },
      "breastfeeding": null,
      "minAgeY": null
@@ -69,9 +69,9 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: use the lowest dose for the shortest time in kidney impairment."
+      "text": "NEMF: use the lowest dose for the shortest time in renal impairment."
      },
-     {"belowCrcl": 30, "action": "hide", "text": "NEMF: avoid mefenamic acid in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "hide", "text": "NEMF: avoid mefenamic acid in severe renal impairment."}
     ],
     "sources": ["guide", "neml2025"]
    },
@@ -81,7 +81,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "1 g (4 tablets) 3 times a day on the heavy days, for up to 4 days", "calc": null},
-    "note": "With the pain tablet. Not with a past clot or fits, and not together with the pill (NEMF: care).",
+    "note": "With the pain tablet. Not with previous VTE or seizures, and not together with the pill (NEMF: care).",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {
      "pregnancy": {
@@ -95,7 +95,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor kidney function: give less."
+      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
      }
     ],
     "sources": ["neml2025", "guide", "nice-ng88"]
@@ -106,7 +106,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day", "calc": null},
-    "note": "45 and over: only after the womb lining is checked. First a pregnancy test and the BP. Not with a past clot, a high BP, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some fit medicines weaken it.",
+    "note": "45 and over: only after the endometrium is checked. First a pregnancy test and the BP. Not with previous VTE, hypertension, migraine with aura, smoking at 35 or over, liver disease or breast cancer. TB medicine (rifampicin) and some antiepileptics weaken it.",
     "link": "#/drug/coc",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Combined pill: NEMF pregnancy category X. Pregnancy test first."},
@@ -114,7 +114,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in kidney disease."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: a medicine without hormones is advised in renal disease."}
     ],
     "sources": ["stg2024", "guide", "neml2025"]
    },
@@ -124,7 +124,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet once a day, until 3 months after the Hb is normal", "calc": null},
-    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Black stools are normal. Not with tea or milk. A line on food and worms too.",
+    "note": "When the Hb or ferritin is low. NEMF: twice a day in severe anaemia. Melaena are normal. Not with tea or milk. A line on food and worms too.",
     "link": "#/drug/ferrous",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -137,10 +137,10 @@ OPD_DATA.add("ddx", {
   "weights": {"heavy-irregular-periods": 0.8},
   "signs": ["adenomyosis", "boggy uterus", "globular uterus"],
   "look": [
-   {"sys": "abdomen", "text": "Womb evenly large, soft and tender"}
+   {"sys": "abdomen", "text": "Uterus evenly large, soft and tender"}
   ],
   "first": [
-   {"test": "ultrasound-abdomen", "when": "womb felt, or no better in 3 months"}
+   {"test": "ultrasound-abdomen", "when": "uterus felt, or no better in 3 months"}
   ],
   "avoid": null,
   "who": "f",

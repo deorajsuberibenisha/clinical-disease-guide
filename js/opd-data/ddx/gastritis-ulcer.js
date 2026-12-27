@@ -1,12 +1,12 @@
 OPD_DATA.add("ddx", {
  "gastritis-ulcer": {
-  "name": "Gastritis or peptic ulcer",
+  "name": "Gastritis or peptic ulcer disease",
   "page": "apd-adult",
   "ask": [
    "Burning or gnawing pain in the upper middle, linked to meals, or waking them at night?",
-   "Painkillers (diclofenac, ibuprofen, aspirin) or steroids? Alcohol, smoking, doma?",
-   "Black stool, or vomiting blood or coffee grounds?",
-   "Weight loss, trouble swallowing, vomiting after food, early fullness, or a new start after 40? Refer for endoscopy.",
+   "Analgesics (diclofenac, ibuprofen, aspirin) or steroids? Alcohol, smoking, doma?",
+   "Melaena, or haematemesis or coffee grounds?",
+   "Weight loss, dysphagia, vomiting after food, early fullness, or a new start after 40? Refer for endoscopy.",
    "Tested or treated for H. pylori before?"
   ],
   "exam": ["general", "abdomen", "rectal"],
@@ -29,7 +29,7 @@ OPD_DATA.add("ddx", {
    },
    {
     "test": "ecg",
-    "supports": "From 40, or with sweating or breathlessness: a heart attack can feel like this",
+    "supports": "From 40, or with sweating or breathlessness: an MI can feel like this",
     "against": ""
    }
   ],
@@ -78,7 +78,7 @@ OPD_DATA.add("ddx", {
     "link": "#/drug/antacid",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
-     {"belowCrcl": 30, "action": "warn", "text": "NEMF: avoid in severe kidney impairment."}
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: avoid in severe renal impairment."}
     ],
     "sources": ["stg2024", "neml2025"]
    },
@@ -99,7 +99,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "NEMF: in severe kidney impairment avoid metoclopramide or use small doses (more abnormal movements)."
+      "text": "NEMF: in severe renal impairment avoid metoclopramide or use small doses (more abnormal movements)."
      }
     ],
     "sources": ["stg2024", "neml2025"]
@@ -210,7 +210,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -223,7 +223,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch24"],
-  "short": "Gastritis or ulcer",
+  "short": "Gastritis or peptic ulcer",
   "weights": {
    "abdominal-pain": 3,
    "fever": -1,
@@ -257,7 +257,7 @@ OPD_DATA.add("ddx", {
    "black loose stools"
   ],
   "look": [
-   {"sys": "abdomen", "text": "Epigastric tenderness; black stool on the glove"},
+   {"sys": "abdomen", "text": "Epigastric tenderness; melaena on the glove"},
    {"sys": "general", "text": "Pallor"}
   ],
   "first": [
@@ -296,6 +296,6 @@ OPD_DATA.add("ddx", {
    ["black-stool", 3],
    ["pallor", 1]
   ],
-  "often": "mild epigastric tenderness at most; ask about black stool"
+  "often": "mild epigastric tenderness at most; ask about melaena"
  }
 });

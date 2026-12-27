@@ -4,7 +4,7 @@ OPD_DATA.add("ddx", {
   "page": "scabies-adult",
   "ask": [
    "Worse at night, and others itching at home, in the hostel, barracks or monastery?",
-   "Finger webs, wrists, armpits, waist, buttocks, nipples, genitals?",
+   "Finger webs, wrists, axillae, waist, buttocks, nipples, genitals?",
    "Treated before? With what, how, and was everyone treated the same night?",
    "Yellow crusts or pus on top?",
    "Thick crusts, HIV, steroids, very old or bed-bound? Crusted scabies: refer."
@@ -12,7 +12,7 @@ OPD_DATA.add("ddx", {
   "exam": ["general", "rash", "scabies-places"],
   "tests": [
    {"test": "hiv-rapid", "supports": "Thick crusts, or it keeps coming back", "against": ""},
-   {"test": "urine-re", "supports": "Sores with pus and a puffy face or dark urine", "against": ""}
+   {"test": "urine-re", "supports": "Sores with pus and facial puffiness or dark urine", "against": ""}
   ],
   "treatment": [
    {
@@ -24,7 +24,7 @@ OPD_DATA.add("ddx", {
      "text": "Whole body in the evening, also scalp, face and ears (not eyes or mouth); leave on overnight (8 to 14 hours), wash off; again after 1 week",
      "calc": null
     },
-    "note": "The whole household on the same night, itching or not. Also between fingers and toes, under the nails, the navel, buttocks and genitals. Put it on again after washing the hands. Wash clothes and bedding hot, or shut them in a bag for 3 days. The itch can go on for 2 to 4 weeks after a cure. It can be used in pregnancy (NEMF category B).",
+    "note": "The whole household on the same night, itching or not. Also between fingers and toes, under the nails, the umbilicus, buttocks and genitals. Put it on again after washing the hands. Wash clothes and bedding hot, or shut them in a bag for 3 days. The itch can go on for 2 to 4 weeks after a cure. It can be used in pregnancy (NEMF category B).",
     "link": "#/drug/permethrin",
     "avoidIn": {
      "pregnancy": null,
@@ -43,7 +43,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "10% ointment, whole body once a day for 3 days; again after 1 week", "calc": null},
-    "note": "The pharmacy mixes it into soft paraffin. When there is no permethrin, or the itch and burrows are back after two proper treatments. Fits pregnancy.",
+    "note": "The pharmacy mixes it into soft paraffin. When there is no permethrin, or the itch and burrows are back after two proper treatments. Seizures pregnancy.",
     "link": "#/drug/sulphur_oint",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],

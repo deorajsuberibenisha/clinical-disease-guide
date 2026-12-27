@@ -108,7 +108,7 @@ OPD_DATA.add("ddx", {
     "classes": ["aminoglycoside"],
     "role": "severe",
     "dose": {"text": "80 mg (one 2 mL vial) IV once daily, with ampicillin", "calc": null},
-    "note": "STG 2024 dose. This guide's pneumonia chapter doses gentamicin at 5 to 7 mg/kg once daily. Check kidney function.",
+    "note": "STG 2024 dose. This guide's pneumonia chapter doses gentamicin at 5 to 7 mg/kg once daily. Check renal function.",
     "link": "#/drug/gentamicin",
     "avoidIn": {
      "pregnancy": {"action": "hide", "text": "Gentamicin: NEMF pregnancy category D."},
@@ -167,7 +167,7 @@ OPD_DATA.add("ddx", {
   "weights": {"fever": 2, "cough": 2, "abdominal-pain": 0.5, "back-pain": 0.4, "chest-pain": 1.6, "breathlessness": 1.9},
   "signs": [],
   "look": [
-   {"sys": "resp", "text": "Crackles, fast breathing, low SpO₂"},
+   {"sys": "resp", "text": "Crackles, tachypnoea, low SpO₂"},
    {"sys": "general", "text": "New confusion"}
   ],
   "first": [

@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "polymyalgia": {
-  "name": "Polymyalgia (stiff shoulders and hips)",
+  "name": "Polymyalgia rheumatica",
   "page": "pmr-gca-adult",
   "ask": [
    "Over 50, both shoulders, often the hips and neck?",
@@ -14,7 +14,7 @@ OPD_DATA.add("ddx", {
    {"test": "crp", "supports": "High", "against": ""},
    {"test": "ck", "supports": "", "against": "High: a muscle disease"},
    {"test": "tsh", "supports": "", "against": "Thyroid disease can feel the same"},
-   {"test": "calcium", "supports": "", "against": "Abnormal: soft bones or cancer"},
+   {"test": "calcium", "supports": "", "against": "Abnormal: osteomalacia or cancer"},
    {"test": "protein-electrophoresis", "supports": "", "against": "Myeloma"}
   ],
   "treatment": [
@@ -59,7 +59,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "alternative",
     "dose": {"text": "1 tablet (500 mg of calcium) twice daily with food", "calc": null},
-    "note": "For the bones, while on the steroid. Not with a high calcium or kidney stones (NEMF).",
+    "note": "For the bones, while on the steroid. Not with a high calcium or renal calculi (NEMF).",
     "link": "#/drug/calcium_carbonate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -83,7 +83,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Send the ESR and CRP first. Refer if the answer to treatment is slow, or with a headache or eye trouble: today.",
   "sources": ["guide", "murtagh-ch51", "murtagh-ch25"],
-  "short": "Polymyalgia",
+  "short": "Polymyalgia rheumatica",
   "weights": {"joint-pain": 0.5, "fever": 0},
   "signs": ["polymyalgia"],
   "look": [

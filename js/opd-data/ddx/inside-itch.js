@@ -1,23 +1,23 @@
 OPD_DATA.add("ddx", {
  "inside-itch": {
-  "name": "Itch from an illness inside",
+  "name": "Pruritus of systemic disease",
   "page": "generalised-pruritus",
   "ask": [
    "Itch before any marks, weeks, all over, awake at night?",
-   "Yellow eyes, dark urine, pale stool? Liver or bile.",
-   "Known kidney disease, swollen legs?",
+   "Jaundice, dark urine, pale stool? Liver or bile.",
+   "Known renal disease, pedal oedema?",
    "Thirst; weight loss; night sweats; lumps in the neck? Diabetes, thyroid, lymphoma, HIV.",
-   "Pale, or worse after a hot bath? Low iron, thick blood."
+   "Pale, or worse after a hot bath? Iron deficiency, polycythaemia."
   ],
   "exam": ["general", "rash", "scabies-places", "nodes", "abdomen", "neck"],
   "tests": [
-   {"test": "cbc", "supports": "Low iron, eosinophils, lymphoma, thick blood", "against": ""},
+   {"test": "cbc", "supports": "Iron deficiency, eosinophils, lymphoma, polycythaemia", "against": ""},
    {"test": "lft", "supports": "Bile held back", "against": ""},
-   {"test": "rft", "supports": "Kidney failure", "against": ""},
+   {"test": "rft", "supports": "Renal failure", "against": ""},
    {"test": "rbs", "supports": "Diabetes", "against": ""},
    {"test": "tsh", "supports": "Thyroid", "against": ""},
    {"test": "hiv-rapid", "supports": "HIV", "against": ""},
-   {"test": "ferritin", "supports": "Low iron without anaemia", "against": ""},
+   {"test": "ferritin", "supports": "Iron deficiency without anaemia", "against": ""},
    {"test": "cxr", "supports": "Lymphoma, TB", "against": ""}
   ],
   "treatment": [
@@ -69,7 +69,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [
-     {"belowCrcl": 50, "action": "warn", "text": "Hydroxyzine builds up in kidney impairment: half the dose."}
+     {"belowCrcl": 50, "action": "warn", "text": "Hydroxyzine builds up in renal impairment: half the dose."}
     ],
     "sources": ["neml2025", "guide"]
    },
@@ -88,12 +88,12 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Look again for scabies first. Then the blood tests, and treat what they show. All normal: grease, short nails, cool room, see them again in 4 weeks. Losing weight, or lumps: refer now.",
   "sources": ["guide", "murtagh-ch111"],
-  "short": "Itch from inside",
+  "short": "Pruritus of systemic disease",
   "weights": {"rash-itch": 0.8},
   "signs": ["yellow eyes", "jaundice", "jaundiced", "icterus", "ckd", "dialysis", "kidney failure", "lymphoma"],
   "look": [
    {"sys": "eyes", "text": "Yellow, or pale"},
-   {"sys": "nodes", "text": "Glands, goitre"},
+   {"sys": "nodes", "text": "Lymph nodes, goitre"},
    {"sys": "abdomen", "text": "Liver, spleen"},
    {"sys": "skin", "text": "Only scratch marks; the mid-back is clear"}
   ],

@@ -1084,7 +1084,11 @@
   // picked: the findings of that line, kept whatever their words ("soft abdomen in spite of severe pain")
   OPD.findingText = (value, normal, picked) => {
     const cut = t => String(t || "").split(/[,;.\n]+/).map(x => x.trim()).filter(Boolean), ready = new Set(cut(normal).map(OPD.normalise));
-    return cut(value).filter(x => !ready.has(OPD.normalise(x)) && (!NORMAL_WORDS.test(x) || (picked && !!findingIn(x, picked)))).join(". ");
+    return cut(value).filter(x => !ready.has(OPD.normalise(x)) && (!NORMAL_WORDS.test(x) || (picked && !!findingIn(x, picked)))).map(x => {
+      // the box and the note say "asterixis"; the clues listen for the plain words it stands for, and for what was added to it
+      const f = picked && findingIn(x, picked);
+      return f && f.plain && f.n === OPD.normalise(f.text) ? [f.plain, ...x.split(/\s+/).slice(f.text.split(/\s+/).length)].join(" ") : x;
+    }).join(". ");
   };
   OPD.foundText = (exam, id, data) => OPD.findingText(exam[id], data.exam[id].normal, findingsOf(data)[id]);
   // what was written by hand: a picked finding counts by its points, for its own causes, and not once more by its words ("cold and sweating" is not a clue to malaria)
@@ -1094,10 +1098,11 @@
      A line's normal text is a list of short phrases; a finding names the phrases it contradicts (off). Picking a finding puts
      it first and takes those phrases out; picking it again puts them back. What is picked is read from the text itself, so
      a finding the doctor typed, or added to ("epigastric mass 4 cm"), counts too, and nothing else has to be saved. */
-  const PROPER = /^(?:[A-Z][A-Z0-9]|[A-Z]\d|(?:Kernig|Brudzinski|Murphy|McBurney|Rovsing|Dix|Romberg|Babinski|Koplik|Bitot|Trousseau|Nikolsky|Kussmaul|Virchow|Phalen|Tinel|Lasegue|Janeway|Osler|Roth|Gottron|Cullen|Harrison|Straight)\b)/;
+  const PROPER = /^(?:[A-Z][A-Z0-9]|[A-Z]\d|(?:Kernig|Brudzinski|Murphy|McBurney|Rovsing|Dix|Romberg|Babinski|Koplik|Bitot|Trousseau|Nikolsky|Kussmaul|Virchow|Phalen|Tinel|Lasegue|Janeway|Osler|Roth|Gottron|Cullen|Harrison|Straight|Cushingoid|Christmas)\b)/;
   const upper1 = t => t.charAt(0).toUpperCase() + t.slice(1), lower1 = t => (PROPER.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
   const cutBox = t => String(t || "").split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
-  const findingsOf = once(data => { const m = {}; Object.entries(data.findings || {}).forEach(([id, f]) => (m[f.line] = m[f.line] || []).push({ id, ...f, n: OPD.normalise(f.text) })); Object.values(m).forEach(l => l.sort((a, b) => b.n.length - a.n.length)); return m; });
+  // plain: the same finding in plain words ("blue nails"); typed or saved that way, it counts as well
+  const findingsOf = once(data => { const m = {}; Object.entries(data.findings || {}).forEach(([id, f]) => [f.text, f.plain].filter(Boolean).forEach(t => (m[f.line] = m[f.line] || []).push({ id, ...f, n: OPD.normalise(t) }))); Object.values(m).forEach(l => l.sort((a, b) => b.n.length - a.n.length)); return m; });
   const findingIn = (part, list) => { const n = OPD.normalise(part); return (list || []).find(f => n === f.n || n.startsWith(f.n + " ")); };
   // the findings picked or typed in one box, or in all of them
   OPD.pickedIn = (text, lineId, data) => cutBox(text).map(x => findingIn(x, findingsOf(data)[lineId])).filter(Boolean).map(f => f.id);

@@ -1,6 +1,6 @@
 OPD_DATA.add("ddx", {
  "sexual-assault": {
-  "name": "After a sexual assault",
+  "name": "Sexual assault",
   "page": "assault-medicolegal",
   "ask": [
    "Is she safe now? Who came with her?",

@@ -1,13 +1,13 @@
 OPD_DATA.add("ddx", {
  "space-occupying-lesion": {
-  "name": "Raised pressure in the skull (tumour, abscess, subdural)",
+  "name": "Raised intracranial pressure (tumour, abscess, subdural haematoma)",
   "page": "brain-tumour-adult",
   "ask": [
    "Getting steadily worse over days to weeks?",
    "Worst on waking, or waking the patient, with vomiting (sometimes without nausea first)?",
    "Worse on coughing, sneezing, straining or bending?",
-   "New fits, weakness, unsteadiness, a change in personality, or confusion?",
-   "HIV, cancer, TB, a recent ear or sinus infection, a head injury or blood thinners? Or a young overweight woman with brief greying-out of vision (idiopathic intracranial hypertension)?"
+   "New seizures, weakness, unsteadiness, a change in personality, or confusion?",
+   "HIV, cancer, TB, a recent ear or sinus infection, a head injury or anticoagulants? Or a young overweight woman with brief greying-out of vision (idiopathic intracranial hypertension)?"
   ],
   "exam": ["general", "cns", "fundi", "eyes", "mouth-ears"],
   "tests": [

@@ -33,7 +33,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "1 L in the first hour, then as needed", "calc": null},
-    "note": "Smaller amounts, looked at again each time, in heart or kidney failure.",
+    "note": "Smaller amounts, looked at again each time, in heart or renal failure.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],

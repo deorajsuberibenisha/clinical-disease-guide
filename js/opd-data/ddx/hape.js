@@ -1,10 +1,10 @@
 OPD_DATA.add("ddx", {
  "hape": {
-  "name": "Water in the lungs from altitude (HAPE)",
+  "name": "High-altitude pulmonary oedema (HAPE)",
   "page": "altitude-adult",
   "ask": [
    "Up above 2,500 m in the last 1 to 5 days, or back home to a high village after weeks in the plains?",
-   "Tight chest, dry cough, breathless at rest, worse at night? Then froth or pink sputum.",
+   "Chest tightness, dry cough, breathless at rest, worse at night? Then froth or pink sputum.",
    "Much slower than the others on the climb?",
    "A headache, unsteady or confused: the brain is swelling too.",
    "Had it before?"
@@ -12,7 +12,7 @@ OPD_DATA.add("ddx", {
   "exam": ["general", "chest", "heart", "cns"],
   "tests": [
    {"test": "cxr", "supports": "Patchy shadows, normal heart size", "against": "Do not wait for it"},
-   {"test": "ecg", "supports": "", "against": "A heart attack also comes at altitude"}
+   {"test": "ecg", "supports": "", "against": "An MI also comes at altitude"}
   ],
   "treatment": [
    {
@@ -33,7 +33,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {"text": "20 mg (1 sustained-release tablet) every 8 hours", "calc": null},
-    "note": "When descent or oxygen is delayed. Swallow whole. Not with a low BP.",
+    "note": "When descent or oxygen is delayed. Swallow whole. Not with hypotension.",
     "link": "#/drug/nifedipine",
     "avoidIn": {
      "pregnancy": {"action": "warn", "text": "Nifedipine: NEMF pregnancy category C."},
@@ -67,7 +67,7 @@ OPD_DATA.add("ddx", {
     "formulation": "Furosemide 40mg tablet",
     "classes": [],
     "role": "avoid",
-    "dose": {"text": "No water tablet or injection", "calc": null},
+    "dose": {"text": "No diuretic or injection", "calc": null},
     "note": "They are already dry; this is not heart failure.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -77,7 +77,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": "Go down 300 to 1,000 m now, carried if possible, and refer.",
   "sources": ["stg2024", "guide"],
-  "short": "Altitude: water in the lungs",
+  "short": "High-altitude pulmonary oedema (HAPE)",
   "weights": {"chest-pain": 0.3, "breathlessness": 0.3},
   "signs": ["hape"],
   "look": [
@@ -87,7 +87,7 @@ OPD_DATA.add("ddx", {
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Water in the lungs from altitude: oxygen, keep them warm, and go down 300 to 1,000 m now, carried if possible",
+   "text": "High-altitude pulmonary oedema: oxygen, keep them warm, and go down 300 to 1,000 m now, carried if possible",
    "words": ["hape"],
    "all": [
     [

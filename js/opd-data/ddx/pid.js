@@ -3,7 +3,7 @@ OPD_DATA.add("ddx", {
   "name": "Pelvic inflammatory disease (PID)",
   "page": "pid-adult",
   "ask": [
-   "Lower pain on both sides, with discharge, pain on sex, or bleeding between periods?",
+   "Lower pain on both sides, with discharge, dyspareunia, or intermenstrual bleeding?",
    "A new partner, or a partner with discharge or burning urine?",
    "Recent delivery, abortion or IUD insertion?",
    "Fever, vomiting, or one-sided severe pain (an abscess)?",
@@ -19,7 +19,7 @@ OPD_DATA.add("ddx", {
    },
    {"test": "cbc", "supports": "High WBC", "against": "Normal does not exclude it"},
    {"test": "urine-re", "supports": "Excludes a UTI", "against": ""},
-   {"test": "hiv-rapid", "supports": "Offer it, with a syphilis test", "against": ""}
+   {"test": "hiv-rapid", "supports": "Offer it, with syphilis serology", "against": ""}
   ],
   "treatment": [
    {
@@ -91,7 +91,7 @@ OPD_DATA.add("ddx", {
      {
       "belowCrcl": 60,
       "action": "warn",
-      "text": "Ibuprofen: avoid in moderate kidney disease (this guide's ibuprofen card)."
+      "text": "Ibuprofen: avoid in moderate renal disease (this guide's ibuprofen card)."
      },
      {
       "belowCrcl": 30,
@@ -104,7 +104,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025", "murtagh-ch94"],
-  "short": "PID",
+  "short": "Pelvic inflammatory disease (PID)",
   "weights": {
    "abdominal-pain": 1.2,
    "fever": 1,
@@ -120,7 +120,7 @@ OPD_DATA.add("ddx", {
   "first": [],
   "avoid": null,
   "act": {
-   "text": "Low belly pain with fever, vomiting, a mass or pregnancy: possible severe PID or an abscess. Admit: drip, IV antibiotics, ultrasound, gynaecologist",
+   "text": "Lower abdominal pain with fever, vomiting, a mass or pregnancy: possible severe PID or an abscess. Admit: IV fluids, IV antibiotics, ultrasound, gynaecologist",
    "words": ["severe pid", "tubo ovarian abscess"],
    "all": [
     [

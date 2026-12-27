@@ -4,8 +4,8 @@ OPD_DATA.add("ddx", {
   "page": "headinjury-adult",
   "ask": [
    "When, how, and from what height? Did they faint first?",
-   "Knocked out, cannot remember, vomited twice, a fit, drowsy or confused?",
-   "On a blood thinner, over 65, or drunk?",
+   "Knocked out, cannot remember, vomited twice, a seizure, drowsy or confused?",
+   "On an anticoagulant, over 65, or drunk?",
    "Clear fluid or blood from the ear or nose, black eyes, bruise behind the ear?",
    "Neck pain, weak or numb arms?"
   ],
@@ -13,10 +13,10 @@ OPD_DATA.add("ddx", {
   "tests": [
    {
     "test": "ct-head",
-    "supports": "Within an hour with a danger sign, on a blood thinner, or from 65",
+    "supports": "Within an hour with a danger sign, on an anticoagulant, or from 65",
     "against": ""
    },
-   {"test": "rbs", "supports": "", "against": "Low sugar may have caused the fall"},
+   {"test": "rbs", "supports": "", "against": "Hypoglycaemia may have caused the fall"},
    {"test": "xray-spine", "supports": "Neck pain or weak arms: the neck", "against": ""},
    {"test": "ecg", "supports": "They fainted first", "against": ""},
    {"test": "inr", "supports": "On warfarin", "against": ""}
@@ -43,7 +43,7 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {"text": "Systolic BP under 100: 500 mL IV fast, and look for bleeding elsewhere", "calc": null},
-    "note": "Low BP and low oxygen kill the injured brain. No dextrose drip unless the sugar is low.",
+    "note": "Hypotension and low oxygen kill the injured brain. No dextrose infusion unless the sugar is low.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
@@ -70,14 +70,14 @@ OPD_DATA.add("ddx", {
      "text": "GCS under 15 or bleeding on the CT, within 3 hours of the injury: 1 g (2 ampoules, 10 mL) IV over 10 minutes, then 1 g over 8 hours",
      "calc": null
     },
-    "note": "Not after 3 hours, nor with a clot now or fits before (NEMF).",
+    "note": "Not after 3 hours, nor with current VTE or previous seizures (NEMF).",
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
      {
       "belowCrcl": 50,
       "action": "warn",
-      "text": "Tranexamic acid builds up in kidney impairment: less for the second dose (this guide's card)."
+      "text": "Tranexamic acid builds up in renal impairment: less for the second dose (this guide's card)."
      }
     ],
     "sources": ["guide", "neml2025"]
@@ -109,7 +109,7 @@ OPD_DATA.add("ddx", {
   ],
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "neml2025"],
-  "short": "Head injury",
+  "short": "Head injury or concussion",
   "weights": {"dizziness": 0.3},
   "signs": [],
   "look": [
@@ -117,7 +117,7 @@ OPD_DATA.add("ddx", {
    {"sys": "cns", "text": "GCS, pupils, limbs; neck"}
   ],
   "first": [
-   {"test": "ct-head", "when": "with a danger sign, a blood thinner, or from 65"}
+   {"test": "ct-head", "when": "with a danger sign, an anticoagulant, or from 65"}
   ],
   "avoid": null,
   "act": {

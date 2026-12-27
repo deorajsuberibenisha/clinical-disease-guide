@@ -6,8 +6,8 @@ OPD_DATA.add("ddx", {
    "Over 40, with a cough for over 3 weeks, blood, weight loss or a hoarse voice?",
    "Smoker, bukhari smoke, or years in a mine, quarry or tunnel?",
    "Treated for TB with a negative test, and no better?",
-   "A dull ache day and night, shoulder pain with a weak hand, or a swollen face and neck?",
-   "A neck gland, or fingers that have become clubbed?"
+   "A dull ache day and night, shoulder pain with a weak hand, or swelling of the face and neck?",
+   "A cervical node, or new finger clubbing?"
   ],
   "exam": ["general", "chest", "nodes", "hands", "abdomen"],
   "tests": [
@@ -51,7 +51,7 @@ OPD_DATA.add("ddx", {
      "minAgeY": 12
     },
     "renal": [
-     {"belowCrcl": 60, "action": "warn", "text": "NEMF: avoid codeine, or give less, in kidney impairment."}
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: avoid codeine, or give less, in renal impairment."}
     ],
     "sources": ["neml2025", "guide"]
    }
@@ -63,7 +63,7 @@ OPD_DATA.add("ddx", {
   "signs": ["hoarse", "hoarseness", "hoarse voice", "lung mass", "clubbing", "finger clubbing"],
   "look": [
    {"sys": "general", "text": "Clubbed fingers, wasting"},
-   {"sys": "nodes", "text": "Gland above the collarbone"}
+   {"sys": "nodes", "text": "Node above the clavicle"}
   ],
   "first": [
    {"test": "cxr", "when": null},
