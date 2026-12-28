@@ -1,0 +1,17 @@
+1 General services, anaesthesia
+2 Intensive care, community health
+3 Dental, skin, emergency
+4 Ear nose throat, forensic, obstetrics
+5 Laboratory (short), medicine
+6 Eye, orthopaedics
+7 Children, pharmacy, physiotherapy
+8 Psychiatry, radiology
+9 Surgery, oncology, blood
+10 Clinical laboratory
+  10 Biochemistry
+  11 Haematology, pathology
+  12 Microbiology
+  13 Blood bank
+14 Public Health Laboratory
+16 Traditional medicine
+17 Lists of named centres
