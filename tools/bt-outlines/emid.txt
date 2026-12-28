@@ -1,0 +1,37 @@
+2 Cover
+4 Contents
+6 Abbreviations
+8 Preface
+10 Introduction
+12 Viral diseases
+  14 1 Avian influenza
+  18 2 Chikungunya
+  21 3 Crimean-Congo haemorrhagic fever
+  24 4 Dengue
+  27 5 Ebola
+  32 6 Hantavirus
+  35 7 Hand, foot and mouth disease
+  38 8 Japanese encephalitis
+  40 9 Nipah
+  42 10 Coronavirus: SARS, MERS
+  46 11 Rabies
+  49 12 Rift Valley fever
+  52 13 Viral hepatitis
+58 Bacterial diseases
+  60 14 Anthrax
+  63 15 Botulism
+  66 16 Brucellosis
+  69 17 Leptospirosis
+  72 18 Listeriosis
+  75 19 Melioidosis
+  78 20 Plague
+  82 21 Salmonellosis
+  85 22 Scrub typhus
+  88 23 Tularaemia
+92 Parasitic diseases
+  94 24 Taeniasis, cysticercosis
+  97 25 Toxoplasmosis
+  100 26 Trichinellosis
+104 Glossary
+107 Annex: vector control
+109 References
