@@ -2,9 +2,12 @@
    Page content is not changed.  python3 tools/bt-pdf.py original.pdf pdf/bt/name.pdf outline.txt
    outline.txt: one entry a line, "PDFpage<space>Title"; two leading spaces make it a sub-entry."""
 import sys, pikepdf
-src, out, ol = sys.argv[1:4]
+src, out, ol = sys.argv[1:4]   # optional 4th: pages printed sideways, e.g. 10-66,74,75 (turned upright)
+turn = {p for r in (sys.argv[4].split(",") if len(sys.argv) > 4 else []) for p in range(int(r.split("-")[0]), int(r.split("-")[-1]) + 1)}
 with pikepdf.open(src) as pdf:
     n = len(pdf.pages)
+    for p in turn: pdf.pages[p - 1].Rotate = 270
+    for r in sys.argv[5:]: pdf.pages[int(r) - 1].Rotate = 90   # further arguments: pages turned the other way
     with pdf.open_outline() as o:
         o.root.clear(); top = None
         for line in open(ol, encoding="utf-8"):

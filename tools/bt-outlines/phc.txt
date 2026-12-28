@@ -1,0 +1,62 @@
+10 1. Sick child, 2 months to 5 years
+  10 Danger signs
+  11 Cough or difficult breathing
+  12 Diarrhoea
+  13 Fever
+  14 Measles
+  15 Ear problem
+  16 Acute malnutrition
+  17 Anaemia
+  18 Possible tuberculosis
+  19 Vaccines, vitamin A, deworming
+20 2. Treat the child
+  20 Antibiotics by mouth
+  21 Vitamin A, albendazole, paracetamol, iron
+  22 Inhaled salbutamol
+  23 Local infections at home
+  24 Ampicillin and gentamicin
+  25 Convulsion and low blood sugar
+  26 Plan A
+  27 Plan B
+  28 Plan C
+  29 Malaria: vivax, falciparum, mixed
+  30 Malaria: second line and severe
+32 3. Follow-up of the child
+37 4. Feeding
+  38 Breastfed child
+  40 Child without breast milk
+  42 Stopping breastfeeding, persistent diarrhoea
+  43 Fluids and the mother's health
+44 5. When to return
+45 6. Sick young infant, up to 2 months
+  46 Serious bacterial infection
+  47 Jaundice
+  48 Diarrhoea
+  49 Feeding, breastfed
+  50 Feeding, not breastfed
+  51 Vaccines and the mother
+  52 Injections, convulsion, sugar
+  53 Oxygen and warmth
+  54 Local infection and conjunctivitis
+  55 Bilirubin limits
+56 7. Counsel the mother
+  56 Attachment and warmth
+  57 Expressing milk and cup feeding
+  58 Storing milk, amounts
+  59 Home care
+  60 Local infection, thrush, eyes
+61 8. Follow-up of the young infant
+63 9. Skin problems
+  63 Itching
+  64 Blisters
+  65 No itch, eczema
+  67 Reactions to medicines
+68 10. Annexes
+  68 Growth charts, boys
+  71 Growth charts, girls
+  74 When to return: picture page
+  75 IMNCI principles
+  76 Form: child
+  78 Form: young infant
+  80 Missed vaccines
+82 References
