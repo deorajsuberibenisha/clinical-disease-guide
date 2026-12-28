@@ -15,7 +15,7 @@
      html may hold <!--cmp-->, replaced by the comparison cards. GUIDE.byId makes it known to page() and leaves it out of the disease lists. */
   const CH = {};
   // topics written in the short format can fill a chapter: p.topics = [...]; a section {id, title, top: topic id, pre, post} is drawn from it, and its comparisons join p.cmp
-  const topHtml = (p, t, s) => `<div class="btg bt-in">${t.pg ? `<p><a class="pg" href="${p.pdf}#page=${t.pdf}" target="_blank" rel="noopener">original, ${pgs(t.pg)}</a></p>` : ""}<div class="bt-line">${t.one.map(x => `<p>${h(x)}</p>`).join("")}</div>${s.pre || ""}${t.b.map(x => BL[x[0]](x)).join("")}${s.post || ""}${t.flag ? `<div class="bt-warn"><h3>Unclear or possibly wrong in the original</h3>${ul(t.flag)}</div>` : ""}</div>`;
+  const topHtml = (p, t, s) => `<div class="btg bt-in">${t.pg ? `<p><a class="pg" href="${(p.src && p.src[t.c]) || p.pdf}#page=${t.pdf}" target="_blank" rel="noopener">original, ${t.c ? "chapter " + esc(t.c) + ", " : ""}${pgs(t.pg)}</a></p>` : ""}<div class="bt-line">${t.one.map(x => `<p>${h(x)}</p>`).join("")}</div>${s.pre || ""}${t.b.map(x => BL[x[0]](x)).join("")}${s.post || ""}${t.flag ? `<div class="bt-warn"><h3>Unclear or possibly wrong in the original</h3>${ul(t.flag)}</div>` : ""}</div>`;
   const chapter = p => { if (p.topics) { const by = Object.fromEntries(p.topics.map(t => [t.id, t]));
       p.cmp = p.topics.flatMap(t => t.cmp || []).concat(p.cmp || []);
       p.sections.forEach(s => { if (s.top) { s.title = s.title || by[s.top].t; s.id = s.id || s.top; s.html = topHtml(p, by[s.top], s); } }); }
@@ -25,7 +25,15 @@
   const isCh = hash => { const m = /^#\/bt\/([^/]+)/.exec(hash || ""); return !!(m && CH[m[1]]); };
   const secOf = (g, id) => { const p = CH[g]; return !p || p.sections.some(s => s.id === id) ? id : (p.old || {})[id] || id; };   // links to the earlier short topics still work
   const CHT = () => Object.values(CH).map(p => ({ g: p.g, id: "compare", t: book(p.g).s, cmp: p.cmp }));
-  const wire = view => { wireFilters(view); slide(view); };
+  const wire = view => { wireFilters(view); slide(view); remember(); };
+  // the last guidelines opened on this device, for the list on the start page
+  const RK = "cdg-bt-recent", recent = () => { try { return JSON.parse(localStorage.getItem(RK) || "[]").filter(g => CH[g]); } catch (_) { return []; } };
+  const remember = () => { const m = /^#\/bt\/([^/]+)/.exec(location.hash), g = m && m[1]; if (g && CH[g]) try { localStorage.setItem(RK, JSON.stringify([g].concat(recent().filter(x => x !== g)).slice(0, 5))); } catch (_) {} };
+  // quick tools of the start page: [name, what for, guideline, section id or calculator id]
+  const TOOLS = [["Medicines together", "Interactions, kidney, liver, pregnancy", "nemf", "check"], ["Is it supplied here?", "Medicines by level, 2025", "neml", "search"], ["What is in front of me?", "Emergency by problem", "emb", "glance"], ["Call 112", "Ambulance and helicopter", "emb", "move"],
+    ["Dengue fluid", "Drip rate by weight", "dengue", "=denguefluid"], ["Malaria tablets", "Dose by weight", "malaria", "=malariadose"], ["Rabies", "Vaccine dates, RIG dose", "rabies", "=rabiespep"], ["Snakebite", "Antivenom plan", "snake", "=snakeplan"],
+    ["Sepsis score", "NEWS2", "sepsis", "=news2"], ["Drip for pressure", "Noradrenaline and others", "sepsis", "=vasoinf"], ["Burn fluid", "First 24 hours", "stg1", "=burnfluid"], ["TB tablets", "By weight", "tb", "=tbwband"]];
+  const toolAt = ([, , g, k]) => { const p = CH[g], x = p && (k[0] === "=" ? p.sections.find(s => s.html && s.html.includes(`data-calc="${k.slice(1)}"`)) : p.sections.find(s => s.id === k)); return x ? `#/bt/${g}/${x.id}` : ""; };
   // a table wider than the screen says so: a hidden column can hold a dose
   const slide = v => { const f = () => v.querySelectorAll(".bt-tw").forEach(x => x.previousElementSibling.classList.toggle("on", x.scrollWidth > x.clientWidth + 2)); f(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(f); };
   const pgs = p => (/[–,]/.test(p) ? "pages " : "page ") + esc(p);
@@ -151,6 +159,8 @@
       ${finder("For example dengue fluids, ceftriaxone, TB")}<div id="btrest">
       <a class="bt-main" href="#/bt/stg"><span><b>${esc(S.t)}</b><small>${esc(S.ed)}, ${S.pages} pages, all ${L.stg.length} chapters written here in full.</small></span></a>
       <a class="bt-main bt-main2" href="#/bt/diff"><span><b>Where Bhutan differs</b><small>${cnt(nd, "difference", "differences")} from international guidance, in one list</small></span></a>
+      ${recent().length ? `<section class="bt-cat"><h2>Opened last</h2><div class="bt-rec">${recent().map(g => `<a href="#/bt/${g}">${esc(book(g).s)}</a>`).join("")}</div></section>` : ""}
+      <section class="bt-cat"><h2>Quick tools</h2><div class="bt-tools">${TOOLS.map(x => [x, toolAt(x)]).filter(x => x[1]).map(([x, u]) => `<a href="${u}"><b>${x[0]}</b><small>${x[1]}</small></a>`).join("")}</div></section>
       ${L.cats.map(([k, t]) => `<section class="bt-cat"><h2>${t}</h2><div class="bt-bks">${L.books.filter(b => b.c === k && b !== S).map(card).join("")}</div></section>`).join("")}
       <p class="bt-note">Summaries are written in our own words from the Ministry of Health documents. If a summary and the original differ, follow the original.</p></div></div>`;
     const box = wireFinder(view); if (focus) box.focus();
