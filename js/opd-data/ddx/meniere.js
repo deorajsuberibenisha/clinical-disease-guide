@@ -95,7 +95,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025", "stg2024", "murtagh-ch35"],
   "short": "Ménière disease",
-  "weights": {"dizziness": 0.9},
+  "weights": {"dizziness": 0.9, "ear": 0.6},
   "signs": ["meniere", "menieres"],
   "look": [
    {"sys": "ent", "text": "Hears less on one side; tuning fork"}

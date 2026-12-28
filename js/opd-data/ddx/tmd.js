@@ -77,7 +77,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Soft food, no gum, no wide yawning, warm cloth for 10 minutes, jaw exercises. Dentist for a night splint.",
   "sources": ["stg2024", "guide"],
   "short": "Temporomandibular disorder",
-  "weights": {"mouth": 1.1, "headache": 0.1},
+  "weights": {"mouth": 1.1, "headache": 0.1, "ear": 0.7},
   "signs": ["temporomandibular", "tmj click", "tmj tenderness", "tender tmj"],
   "look": [
    {"sys": "head", "text": "Joint and chewing muscles tender, click, chin swings"}

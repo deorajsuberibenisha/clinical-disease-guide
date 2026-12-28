@@ -1293,7 +1293,8 @@ OPD_DATA.add("presentations", {
    "injury",
    "animal-bite",
    "snake-bite",
-   "joint-pain"
+   "joint-pain",
+   "ear"
   ],
   "takes": [
    "fall",

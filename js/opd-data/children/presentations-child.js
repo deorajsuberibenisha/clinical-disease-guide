@@ -13811,6 +13811,7 @@ OPD_DATA.add("childPresentations", {
       "keywords": ["ear discharge", "discharge from ear", "pus from ear", "hears less", "decreased hearing", "hearing loss"]
      }
     ],
+    "notBeside": ["ear"],
     "fromM": 12,
     "said": [
      {
@@ -51248,6 +51249,161 @@ OPD_DATA.add("childPresentations", {
     ]
    },
    {
+    "id": "eardrum-perforation",
+    "tag": "Often missed",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "slapped on ear",
+       "slapped on the ear",
+       "slapped on right ear",
+       "slapped on left ear",
+       "slap on ear",
+       "slap on the ear",
+       "slap on right ear",
+       "slap on left ear",
+       "slap to ear",
+       "slap to the ear",
+       "slapped over ear",
+       "slapped over left ear",
+       "slapped over right ear",
+       "slapped on his ear",
+       "slapped on her ear",
+       "hit on ear",
+       "hit on the ear",
+       "hit on right ear",
+       "hit on left ear",
+       "punched on ear",
+       "blow to ear",
+       "blow to the ear",
+       "blow on ear",
+       "ball hit ear",
+       "hit by ball on ear",
+       "injury to ear",
+       "ear injury",
+       "ear trauma",
+       "trauma to ear",
+       "injury of ear",
+       "injury ear",
+       "perforated eardrum",
+       "perforated ear drum",
+       "eardrum perforation",
+       "ear drum perforation",
+       "ruptured eardrum",
+       "ruptured ear drum",
+       "burst eardrum",
+       "burst ear drum",
+       "torn eardrum",
+       "torn ear drum",
+       "hole in eardrum",
+       "hole in ear drum",
+       "hole in the eardrum",
+       "hole in the ear drum",
+       "tympanic membrane perforation",
+       "tm perforation",
+       "perforated tympanic membrane",
+       "eardrum burst",
+       "ear drum burst",
+       "tympanic perforation",
+       "blast",
+       "blasting",
+       "explosion",
+       "firecracker",
+       "cracker",
+       "gunshot",
+       "gun fire",
+       "dynamite",
+       "bomb",
+       "loud blast",
+       "bleeding from ear",
+       "bleeding from ears",
+       "bleeding from the ear",
+       "bleeding from right ear",
+       "bleeding from left ear",
+       "bleeding from both ears",
+       "bleeding in ear",
+       "bleeding in ears",
+       "cannot hear",
+       "hearing loss",
+       "ringing in ear"
+      ],
+      "add": 1.6
+     }
+    ],
+    "clues": [
+     {
+      "text": "Slap or blast on the ear: pain, blood, dull hearing",
+      "keywords": [
+       "slapped on ear",
+       "slapped on the ear",
+       "slapped on right ear",
+       "slapped on left ear",
+       "slap on ear",
+       "slap on the ear",
+       "slap on right ear",
+       "slap on left ear",
+       "slap to ear",
+       "slap to the ear",
+       "slapped over ear",
+       "slapped over left ear",
+       "slapped over right ear",
+       "slapped on his ear",
+       "slapped on her ear",
+       "hit on ear",
+       "hit on the ear",
+       "hit on right ear",
+       "hit on left ear",
+       "punched on ear",
+       "blow to ear",
+       "blow to the ear",
+       "blow on ear",
+       "ball hit ear",
+       "hit by ball on ear",
+       "injury to ear",
+       "ear injury",
+       "ear trauma",
+       "trauma to ear",
+       "injury of ear",
+       "injury ear",
+       "bleeding from ear",
+       "bleeding from ears",
+       "bleeding from the ear",
+       "bleeding from right ear",
+       "bleeding from left ear",
+       "bleeding from both ears",
+       "bleeding in ear",
+       "bleeding in ears",
+       "perforated eardrum",
+       "perforated ear drum",
+       "eardrum perforation",
+       "ear drum perforation",
+       "ruptured eardrum",
+       "ruptured ear drum",
+       "burst eardrum",
+       "burst ear drum",
+       "torn eardrum",
+       "torn ear drum",
+       "hole in eardrum",
+       "hole in ear drum",
+       "hole in the eardrum",
+       "hole in the ear drum",
+       "tympanic membrane perforation",
+       "tm perforation",
+       "perforated tympanic membrane",
+       "eardrum burst",
+       "ear drum burst",
+       "tympanic perforation",
+       "hearing less",
+       "cannot hear",
+       "hearing loss",
+       "ringing in ear",
+       "ear pain"
+      ]
+     }
+    ]
+   },
+   {
     "id": "near-hanging",
     "tag": "Don't miss",
     "clues": [
@@ -51803,7 +51959,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "deep-injury", "weight": 0.5},
     {"id": "pneumothorax", "weight": 0.5},
     {"id": "jaw-fracture", "weight": 0.2},
-    {"id": "tooth-avulsion", "weight": 0.2}
+    {"id": "tooth-avulsion", "weight": 0.2},
+    {"id": "eardrum-perforation", "weight": 0.2}
    ],
    "blow": [
     {"id": "contusion", "weight": 3.5},
@@ -51815,7 +51972,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "chest-injury", "weight": 0.9},
     {"id": "abrasion", "weight": 0.6},
     {"id": "jaw-fracture", "weight": 0.2},
-    {"id": "tooth-avulsion", "weight": 0.2}
+    {"id": "tooth-avulsion", "weight": 0.2},
+    {"id": "eardrum-perforation", "weight": 0.2}
    ],
    "assault": [
     {"id": "physical-assault", "weight": 4.3},
@@ -51827,7 +51985,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "chest-injury", "weight": 1.1},
     {"id": "human-bite", "weight": 0.7},
     {"id": "jaw-fracture", "weight": 0.2},
-    {"id": "tooth-avulsion", "weight": 0.2}
+    {"id": "tooth-avulsion", "weight": 0.2},
+    {"id": "eardrum-perforation", "weight": 0.2}
    ],
    "infected": [
     {"id": "wound-infection", "weight": 4.4},
@@ -57549,6 +57708,2665 @@ OPD_DATA.add("childPresentations", {
     {"id": "corrosive-ingestion", "weight": 0.5},
     {"id": "poisoning", "weight": 1.4},
     {"id": "physical-assault", "weight": 0.3}
+   ]
+  }
+ },
+ "ear": {
+  "title": "Ear problems, in a child",
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "ear-infection",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pain, fever, a viral URTI; pulls the ear, cries at night",
+      "keywords": [
+       "ear pain",
+       "earache",
+       "pulls ear",
+       "pulling ear",
+       "pulling ears",
+       "pulls ears",
+       "pulls the ear",
+       "rubs ear",
+       "rubbing ear",
+       "tugging ear",
+       "cries at night",
+       "crying at night",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold",
+       "runny nose",
+       "blocked nose",
+       "nose block",
+       "nasal discharge",
+       "common cold",
+       "cough",
+       "urti",
+       "after cold",
+       "after a cold",
+       "sneezing",
+       "sore throat"
+      ]
+     },
+     {
+      "text": "Pus for under 14 days",
+      "keywords": [
+       "discharge from ear",
+       "discharge from ears",
+       "discharge from the ear",
+       "discharge from right ear",
+       "discharge from left ear",
+       "discharge from both ears",
+       "discharge in ear",
+       "discharge in ears",
+       "discharge in the ear",
+       "discharge in right ear",
+       "discharge in left ear",
+       "discharge in both ears",
+       "pus from ear",
+       "pus from ears",
+       "pus from the ear",
+       "pus from right ear",
+       "pus from left ear",
+       "pus from both ears",
+       "pus in ear",
+       "pus in ears"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold",
+       "runny nose",
+       "blocked nose",
+       "nose block",
+       "nasal discharge",
+       "common cold",
+       "pulls ear",
+       "pulling ear",
+       "pulling ears",
+       "pulls ears",
+       "pulls the ear",
+       "rubs ear",
+       "rubbing ear",
+       "tugging ear",
+       "cries at night",
+       "crying at night"
+      ],
+      "add": 1
+     },
+     {
+      "words": [
+       "for years",
+       "since childhood",
+       "many years",
+       "for months",
+       "since months",
+       "recurrent",
+       "again and again",
+       "on and off",
+       "off and on",
+       "comes and goes",
+       "repeated",
+       "chronic",
+       "every year",
+       "several years",
+       "since many years"
+      ],
+      "add": -1
+     },
+     {
+      "words": [
+       "pain on touching ear",
+       "pain on touching the ear",
+       "pain on touching",
+       "hurts to touch",
+       "pain on pulling ear",
+       "pain on pulling the ear",
+       "pain on moving ear",
+       "tender tragus",
+       "tragal tenderness"
+      ],
+      "add": -1.2
+     },
+     {
+      "words": [
+       "mastoiditis",
+       "acute mastoiditis",
+       "mastoid abscess",
+       "mastoid tenderness",
+       "tender mastoid",
+       "mastoid swelling",
+       "swelling over mastoid",
+       "postauricular abscess",
+       "post auricular abscess",
+       "ear pushed forward",
+       "ear pushed forwards",
+       "ear pushed out",
+       "ear is pushed forward",
+       "ear pushed down",
+       "ear sticks out",
+       "ear sticking out",
+       "pinna pushed forward",
+       "pinna pushed down",
+       "protruding ear",
+       "ear displaced",
+       "pinna displaced",
+       "ear pushed outward",
+       "swelling behind ear",
+       "swelling behind the ear",
+       "swelling behind ears",
+       "swelling behind right ear",
+       "swelling behind left ear",
+       "swollen behind ear",
+       "swollen behind the ear",
+       "swollen behind ears",
+       "swollen behind right ear",
+       "swollen behind left ear",
+       "lump behind ear",
+       "lump behind the ear",
+       "lump behind ears",
+       "lump behind right ear",
+       "lump behind left ear",
+       "pain behind ear",
+       "pain behind the ear",
+       "pain behind ears",
+       "pain behind right ear",
+       "pain behind left ear",
+       "tenderness behind ear",
+       "tenderness behind the ear",
+       "tenderness behind ears",
+       "tenderness behind right ear",
+       "tenderness behind left ear",
+       "tender swelling behind ear",
+       "tender swelling behind the ear",
+       "tender swelling behind ears",
+       "tender swelling behind right ear",
+       "tender swelling behind left ear",
+       "painful swelling behind ear",
+       "painful swelling behind the ear",
+       "painful swelling behind ears",
+       "painful swelling behind right ear",
+       "painful swelling behind left ear",
+       "red swelling behind ear",
+       "red swelling behind the ear",
+       "red swelling behind ears",
+       "red swelling behind right ear",
+       "red swelling behind left ear",
+       "tender lump behind ear",
+       "tender lump behind the ear",
+       "tender lump behind ears",
+       "tender lump behind right ear",
+       "tender lump behind left ear",
+       "redness behind ear",
+       "redness behind the ear",
+       "redness behind ears",
+       "redness behind right ear",
+       "redness behind left ear",
+       "abscess behind ear",
+       "abscess behind the ear",
+       "abscess behind ears",
+       "abscess behind right ear",
+       "abscess behind left ear",
+       "boil behind ear",
+       "boil behind the ear",
+       "boil behind ears",
+       "boil behind right ear",
+       "boil behind left ear",
+       "pain and swelling behind ear",
+       "pain and swelling behind the ear",
+       "pain and swelling behind ears",
+       "pain and swelling behind right ear",
+       "pain and swelling behind left ear",
+       "bump behind ear",
+       "bump behind the ear",
+       "bump behind ears",
+       "bump behind right ear",
+       "bump behind left ear",
+       "node behind ear",
+       "node behind the ear",
+       "node behind ears",
+       "node behind right ear",
+       "node behind left ear",
+       "nodes behind ear",
+       "nodes behind the ear",
+       "nodes behind ears",
+       "nodes behind right ear",
+       "nodes behind left ear",
+       "painful lump behind ear",
+       "painful lump behind the ear",
+       "painful lump behind ears",
+       "painful lump behind right ear",
+       "painful lump behind left ear",
+       "mastoid pain",
+       "swelling of mastoid",
+       "postauricular swelling",
+       "post auricular swelling",
+       "retroauricular swelling",
+       "retro auricular swelling"
+      ],
+      "add": -4.5
+     }
+    ],
+    "people": [
+     {"fromM": 6, "toM": 36, "add": 0.5},
+     {"fromM": 96, "add": -0.4}
+    ],
+    "days": [
+     {"to": 13.9, "add": 0.3},
+     {"from": 14, "add": -2.2}
+    ]
+   },
+   {
+    "id": "chronic-otitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pus for 14 days or more, no pain",
+      "keywords": [
+       "for years",
+       "since childhood",
+       "many years",
+       "for months",
+       "since months",
+       "recurrent",
+       "again and again",
+       "on and off",
+       "off and on",
+       "comes and goes",
+       "repeated",
+       "chronic",
+       "every year",
+       "several years",
+       "since many years",
+       "no pain",
+       "painless",
+       "hears less"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "for years",
+       "since childhood",
+       "many years",
+       "for months",
+       "since months",
+       "recurrent",
+       "again and again",
+       "on and off",
+       "off and on",
+       "comes and goes",
+       "repeated",
+       "chronic",
+       "every year",
+       "several years",
+       "since many years",
+       "no pain",
+       "painless",
+       "csom"
+      ],
+      "add": 1.2
+     },
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": -0.6
+     }
+    ],
+    "days": [
+     {"to": 13.9, "add": -1.4},
+     {"from": 14, "add": 2}
+    ]
+   },
+   {
+    "id": "glue-ear",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Turns up the sound, asks again; snores",
+      "keywords": [
+       "tv loud",
+       "tv too loud",
+       "turns tv loud",
+       "asks to repeat",
+       "snoring",
+       "snores",
+       "mouth breathing",
+       "mouth breather",
+       "poor at school",
+       "poor school performance",
+       "inattentive",
+       "not attentive",
+       "after a cold",
+       "after cold"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "tv loud",
+       "tv too loud",
+       "asks to repeat",
+       "snoring",
+       "snores",
+       "mouth breathing",
+       "poor at school",
+       "poor school performance",
+       "inattentive"
+      ],
+      "add": 1.2
+     }
+    ],
+    "people": [
+     {"toM": 11, "add": -0.6},
+     {"fromM": 24, "toM": 84, "add": 0.4}
+    ],
+    "days": [
+     {"to": 5, "add": -0.4},
+     {"from": 14, "add": 0.5}
+    ]
+   },
+   {
+    "id": "otitis-externa",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Hurts when the ear is touched; water, cotton buds",
+      "keywords": [
+       "pain on touching ear",
+       "pain on touching the ear",
+       "pain on touching",
+       "hurts to touch",
+       "pain on pulling ear",
+       "pain on pulling the ear",
+       "pain on moving ear",
+       "tender tragus",
+       "tragal tenderness",
+       "pain on pressing tragus",
+       "pain on chewing",
+       "worse on chewing",
+       "touching",
+       "swimming",
+       "after swimming",
+       "bathing",
+       "after bath",
+       "after bathing",
+       "hot stone bath",
+       "menchu",
+       "tshachu",
+       "tsachu",
+       "river",
+       "pond",
+       "water entered ear",
+       "water went into ear",
+       "water in ear",
+       "wet",
+       "humid",
+       "headphones",
+       "earphones",
+       "earbuds",
+       "earplugs"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "pain on touching ear",
+       "pain on touching the ear",
+       "pain on touching",
+       "hurts to touch",
+       "pain on pulling ear",
+       "pain on pulling the ear",
+       "pain on moving ear",
+       "tender tragus",
+       "tragal tenderness"
+      ],
+      "add": 1.6
+     },
+     {
+      "words": [
+       "swimming",
+       "after swimming",
+       "bathing",
+       "after bath",
+       "after bathing",
+       "hot stone bath",
+       "menchu",
+       "tshachu",
+       "tsachu",
+       "river",
+       "pond",
+       "water entered ear"
+      ],
+      "add": 0.8
+     }
+    ],
+    "people": [
+     {"toM": 23, "add": -1}
+    ],
+    "days": [
+     {"from": 42, "add": -0.8}
+    ]
+   },
+   {
+    "id": "ear-wax",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Dull, no pain; brown plug",
+      "keywords": [
+       "ear wax",
+       "earwax",
+       "wax",
+       "wax in ear",
+       "wax in ears",
+       "wax in the ear",
+       "wax in both ears",
+       "wax removal",
+       "ear wax removal",
+       "ear cleaning",
+       "ear syringing",
+       "ear wash",
+       "impacted wax",
+       "impacted cerumen",
+       "cerumen",
+       "wax impaction",
+       "hard wax",
+       "after bath",
+       "no pain"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "ear wax",
+       "earwax",
+       "wax",
+       "wax in ear",
+       "wax in ears",
+       "wax in the ear",
+       "wax in both ears",
+       "wax removal",
+       "ear wax removal",
+       "ear cleaning",
+       "ear syringing",
+       "ear wash",
+       "impacted wax",
+       "impacted cerumen",
+       "cerumen",
+       "wax impaction",
+       "hard wax"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "ear-foreign-body",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Seen putting something in; bead, seed, battery",
+      "keywords": [
+       "battery in ear",
+       "battery in the ear",
+       "battery in right ear",
+       "battery in left ear",
+       "button battery in ear",
+       "button battery in the ear",
+       "button battery in right ear",
+       "button battery in left ear",
+       "button cell in ear",
+       "button cell in the ear",
+       "button cell in right ear",
+       "button cell in left ear",
+       "button battery",
+       "disc battery",
+       "coin battery",
+       "battery ear",
+       "ear battery",
+       "put battery in ear",
+       "put button battery in ear",
+       "foreign body in ear",
+       "foreign body in the ear",
+       "foreign body in right ear",
+       "foreign body in left ear",
+       "fb in ear",
+       "fb in the ear",
+       "fb in right ear",
+       "fb in left ear",
+       "bead in ear",
+       "bead in the ear",
+       "bead in right ear",
+       "bead in left ear",
+       "seed in ear",
+       "seed in the ear",
+       "seed in right ear",
+       "seed in left ear",
+       "maize in ear",
+       "maize in the ear",
+       "maize in right ear",
+       "maize in left ear",
+       "maize seed in ear",
+       "maize seed in the ear",
+       "maize seed in right ear",
+       "maize seed in left ear",
+       "bead",
+       "seed",
+       "maize",
+       "bean",
+       "battery",
+       "stone"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "battery in ear",
+       "battery in the ear",
+       "battery in right ear",
+       "battery in left ear",
+       "button battery in ear",
+       "button battery in the ear",
+       "button battery in right ear",
+       "button battery in left ear",
+       "button cell in ear",
+       "button cell in the ear",
+       "button cell in right ear",
+       "button cell in left ear",
+       "button battery",
+       "disc battery",
+       "coin battery",
+       "battery ear",
+       "ear battery",
+       "put battery in ear",
+       "put button battery in ear"
+      ],
+      "add": 2.5
+     }
+    ],
+    "people": [
+     {"toM": 11, "add": -1},
+     {"fromM": 18, "toM": 84, "add": 0.4}
+    ]
+   },
+   {
+    "id": "ear-insect",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Sudden screaming, something moves",
+      "keywords": [
+       "insect in ear",
+       "insect in the ear",
+       "insect in right ear",
+       "insect in left ear",
+       "cockroach in ear",
+       "cockroach in the ear",
+       "cockroach in right ear",
+       "cockroach in left ear",
+       "ant in ear",
+       "ant in the ear",
+       "ant in right ear",
+       "ant in left ear",
+       "fly in ear",
+       "fly in the ear",
+       "fly in right ear",
+       "fly in left ear",
+       "tick in ear",
+       "tick in the ear",
+       "tick in right ear",
+       "tick in left ear",
+       "leech in ear",
+       "leech in the ear",
+       "leech in right ear",
+       "leech in left ear",
+       "maggots in ear",
+       "maggots in the ear",
+       "maggots in right ear",
+       "maggots in left ear",
+       "worm in ear",
+       "worm in the ear",
+       "worm in right ear",
+       "worm in left ear",
+       "worms in ear",
+       "worms in the ear",
+       "worms in right ear",
+       "worms in left ear",
+       "spider in ear",
+       "spider in the ear",
+       "spider in right ear",
+       "spider in left ear",
+       "bee in ear",
+       "bee in the ear",
+       "bee in right ear",
+       "bee in left ear",
+       "mosquito in ear",
+       "mosquito in the ear",
+       "mosquito in right ear",
+       "mosquito in left ear",
+       "moth in ear",
+       "moth in the ear",
+       "moth in right ear",
+       "moth in left ear",
+       "bug in ear",
+       "bug in the ear",
+       "bug in right ear",
+       "bug in left ear",
+       "insect entered ear",
+       "insect entered the ear",
+       "insect went into ear",
+       "insect went into the ear",
+       "insect went inside ear",
+       "cockroach entered ear",
+       "cockroach entered the ear",
+       "cockroach went into ear",
+       "cockroach went into the ear",
+       "cockroach went inside ear",
+       "ant entered ear",
+       "ant entered the ear",
+       "ant went into ear",
+       "ant went into the ear",
+       "ant went inside ear",
+       "fly entered ear",
+       "fly entered the ear",
+       "fly went into ear",
+       "fly went into the ear",
+       "fly went inside ear",
+       "cockroach",
+       "maggots",
+       "live insect",
+       "ear insect",
+       "ear leech",
+       "something moving in ear",
+       "something moving in the ear",
+       "something crawling in ear",
+       "fluttering in ear",
+       "moving in ear",
+       "screaming",
+       "moving",
+       "buzzing",
+       "crawling"
+      ]
+     }
+    ],
+    "days": [
+     {"from": 5, "add": -1.5}
+    ]
+   },
+   {
+    "id": "otomycosis",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Itch, fluff, after drops or oil",
+      "keywords": ["itching", "itchy", "itch", "black dots", "fungus", "after ear drops", "oil in ear"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["black dots", "fungus", "otomycosis"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "ear-furuncle",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "One very sore spot at the opening",
+      "keywords": [
+       "boil in ear",
+       "boil in the ear",
+       "boil inside ear",
+       "boil in right ear",
+       "boil in left ear",
+       "pimple in ear",
+       "pimple in the ear",
+       "pimple inside ear",
+       "ear boil",
+       "furuncle ear",
+       "furuncle in ear",
+       "furunculosis of ear",
+       "abscess in ear",
+       "abscess in the ear"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ear-barotrauma",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A flight or a pass with a viral URTI",
+      "keywords": [
+       "flight",
+       "after flight",
+       "after a flight",
+       "during flight",
+       "flying",
+       "aeroplane",
+       "airplane",
+       "plane",
+       "landing",
+       "diving",
+       "dive",
+       "after diving",
+       "going down",
+       "coming down",
+       "driving down",
+       "descending",
+       "descent",
+       "going downhill",
+       "altitude",
+       "high altitude",
+       "mountain road",
+       "pass",
+       "ear popping",
+       "ears popping"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "flight",
+       "after flight",
+       "after a flight",
+       "during flight",
+       "flying",
+       "aeroplane",
+       "airplane",
+       "plane",
+       "landing",
+       "diving",
+       "dive",
+       "after diving",
+       "going down",
+       "coming down",
+       "driving down",
+       "descending",
+       "descent",
+       "going downhill",
+       "altitude",
+       "high altitude",
+       "mountain road",
+       "pass",
+       "ear popping",
+       "ears popping"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "toothache",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A bad tooth on that side",
+      "keywords": [
+       "toothache",
+       "tooth pain",
+       "tooth ache",
+       "tooth",
+       "teeth",
+       "molar",
+       "decayed tooth",
+       "carious tooth",
+       "caries",
+       "gum swelling",
+       "wisdom tooth",
+       "cavity"
+      ]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": [
+       "toothache",
+       "tooth pain",
+       "tooth ache",
+       "tooth",
+       "teeth",
+       "molar",
+       "decayed tooth",
+       "carious tooth",
+       "caries",
+       "gum swelling",
+       "wisdom tooth",
+       "cavity"
+      ],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "strep-pharyngitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Worse on swallowing",
+      "keywords": ["sore throat", "throat pain", "pain on swallowing", "tonsillitis"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": ["sore throat", "throat pain", "pain on swallowing", "tonsillitis"],
+      "add": 1.9
+     }
+    ],
+    "days": [
+     {"from": 14, "add": -1.4}
+    ]
+   },
+   {
+    "id": "teething",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "5 months to 3 years, chews and dribbles, no fever",
+      "keywords": ["teething", "drooling", "dribbling", "chewing"]
+     }
+    ],
+    "fromM": 5,
+    "toM": 36,
+    "said": [
+     {
+      "words": ["teething", "drooling", "dribbling"],
+      "add": 1.6
+     }
+    ],
+    "days": [
+     {"from": 30, "add": -0.4}
+    ]
+   },
+   {
+    "id": "eczema",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Dry, itchy skin behind the ear and in the folds",
+      "keywords": ["eczema", "dry skin", "crack behind ear", "flaky", "itchy skin"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["eczema", "dry skin", "flaky"],
+      "add": 1.3
+     }
+    ]
+   },
+   {
+    "id": "mastoiditis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Tender swelling behind the ear, ear pushed forward",
+      "keywords": [
+       "mastoiditis",
+       "acute mastoiditis",
+       "mastoid abscess",
+       "mastoid tenderness",
+       "tender mastoid",
+       "mastoid swelling",
+       "swelling over mastoid",
+       "postauricular abscess",
+       "post auricular abscess",
+       "ear pushed forward",
+       "ear pushed forwards",
+       "ear pushed out",
+       "ear is pushed forward",
+       "ear pushed down",
+       "ear sticks out",
+       "ear sticking out",
+       "pinna pushed forward",
+       "pinna pushed down",
+       "protruding ear",
+       "ear displaced",
+       "pinna displaced",
+       "ear pushed outward",
+       "swelling behind ear",
+       "swelling behind the ear",
+       "swelling behind ears",
+       "swelling behind right ear",
+       "swelling behind left ear",
+       "swollen behind ear",
+       "swollen behind the ear",
+       "swollen behind ears",
+       "swollen behind right ear",
+       "swollen behind left ear",
+       "lump behind ear",
+       "lump behind the ear",
+       "lump behind ears",
+       "lump behind right ear",
+       "lump behind left ear",
+       "pain behind ear",
+       "pain behind the ear",
+       "pain behind ears",
+       "pain behind right ear",
+       "pain behind left ear",
+       "tenderness behind ear",
+       "tenderness behind the ear",
+       "tenderness behind ears",
+       "tenderness behind right ear",
+       "tenderness behind left ear",
+       "tender swelling behind ear",
+       "tender swelling behind the ear",
+       "tender swelling behind ears",
+       "tender swelling behind right ear",
+       "tender swelling behind left ear",
+       "painful swelling behind ear",
+       "painful swelling behind the ear",
+       "painful swelling behind ears",
+       "painful swelling behind right ear",
+       "painful swelling behind left ear",
+       "red swelling behind ear",
+       "red swelling behind the ear",
+       "red swelling behind ears",
+       "red swelling behind right ear",
+       "red swelling behind left ear",
+       "tender lump behind ear",
+       "tender lump behind the ear",
+       "tender lump behind ears",
+       "tender lump behind right ear",
+       "tender lump behind left ear",
+       "redness behind ear",
+       "redness behind the ear",
+       "redness behind ears",
+       "redness behind right ear",
+       "redness behind left ear",
+       "abscess behind ear",
+       "abscess behind the ear",
+       "abscess behind ears",
+       "abscess behind right ear",
+       "abscess behind left ear",
+       "boil behind ear",
+       "boil behind the ear",
+       "boil behind ears",
+       "boil behind right ear",
+       "boil behind left ear",
+       "pain and swelling behind ear",
+       "pain and swelling behind the ear",
+       "pain and swelling behind ears",
+       "pain and swelling behind right ear",
+       "pain and swelling behind left ear",
+       "bump behind ear",
+       "bump behind the ear",
+       "bump behind ears",
+       "bump behind right ear",
+       "bump behind left ear",
+       "node behind ear",
+       "node behind the ear",
+       "node behind ears",
+       "node behind right ear",
+       "node behind left ear",
+       "nodes behind ear",
+       "nodes behind the ear",
+       "nodes behind ears",
+       "nodes behind right ear",
+       "nodes behind left ear",
+       "painful lump behind ear",
+       "painful lump behind the ear",
+       "painful lump behind ears",
+       "painful lump behind right ear",
+       "painful lump behind left ear",
+       "mastoid pain",
+       "swelling of mastoid",
+       "postauricular swelling",
+       "post auricular swelling",
+       "retroauricular swelling",
+       "retro auricular swelling"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "mastoiditis",
+       "acute mastoiditis",
+       "mastoid abscess",
+       "mastoid tenderness",
+       "tender mastoid",
+       "mastoid swelling",
+       "swelling over mastoid",
+       "postauricular abscess",
+       "post auricular abscess",
+       "ear pushed forward",
+       "ear pushed forwards",
+       "ear pushed out",
+       "ear is pushed forward",
+       "ear pushed down",
+       "ear sticks out",
+       "ear sticking out",
+       "pinna pushed forward",
+       "pinna pushed down",
+       "protruding ear",
+       "ear displaced",
+       "pinna displaced",
+       "ear pushed outward",
+       "swelling behind ear",
+       "swelling behind the ear",
+       "swelling behind ears",
+       "swelling behind right ear",
+       "swelling behind left ear",
+       "swollen behind ear",
+       "swollen behind the ear",
+       "swollen behind ears",
+       "swollen behind right ear",
+       "swollen behind left ear",
+       "lump behind ear",
+       "lump behind the ear",
+       "lump behind ears",
+       "lump behind right ear",
+       "lump behind left ear",
+       "pain behind ear",
+       "pain behind the ear",
+       "pain behind ears",
+       "pain behind right ear",
+       "pain behind left ear",
+       "tenderness behind ear",
+       "tenderness behind the ear",
+       "tenderness behind ears",
+       "tenderness behind right ear",
+       "tenderness behind left ear",
+       "tender swelling behind ear",
+       "tender swelling behind the ear",
+       "tender swelling behind ears",
+       "tender swelling behind right ear",
+       "tender swelling behind left ear",
+       "painful swelling behind ear",
+       "painful swelling behind the ear",
+       "painful swelling behind ears",
+       "painful swelling behind right ear",
+       "painful swelling behind left ear",
+       "red swelling behind ear",
+       "red swelling behind the ear",
+       "red swelling behind ears",
+       "red swelling behind right ear",
+       "red swelling behind left ear",
+       "tender lump behind ear",
+       "tender lump behind the ear",
+       "tender lump behind ears",
+       "tender lump behind right ear",
+       "tender lump behind left ear",
+       "redness behind ear",
+       "redness behind the ear",
+       "redness behind ears",
+       "redness behind right ear",
+       "redness behind left ear",
+       "abscess behind ear",
+       "abscess behind the ear",
+       "abscess behind ears",
+       "abscess behind right ear",
+       "abscess behind left ear",
+       "boil behind ear",
+       "boil behind the ear",
+       "boil behind ears",
+       "boil behind right ear",
+       "boil behind left ear",
+       "pain and swelling behind ear",
+       "pain and swelling behind the ear",
+       "pain and swelling behind ears",
+       "pain and swelling behind right ear",
+       "pain and swelling behind left ear",
+       "bump behind ear",
+       "bump behind the ear",
+       "bump behind ears",
+       "bump behind right ear",
+       "bump behind left ear",
+       "node behind ear",
+       "node behind the ear",
+       "node behind ears",
+       "node behind right ear",
+       "node behind left ear",
+       "nodes behind ear",
+       "nodes behind the ear",
+       "nodes behind ears",
+       "nodes behind right ear",
+       "nodes behind left ear",
+       "painful lump behind ear",
+       "painful lump behind the ear",
+       "painful lump behind ears",
+       "painful lump behind right ear",
+       "painful lump behind left ear",
+       "mastoid pain",
+       "swelling of mastoid",
+       "postauricular swelling",
+       "post auricular swelling",
+       "retroauricular swelling",
+       "retro auricular swelling"
+      ],
+      "add": 4.4
+     },
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 0.4
+     }
+    ],
+    "days": [
+     {"from": 45, "add": -0.7}
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Drowsy, stiff neck, seizure, vomits, severe headache",
+      "keywords": [
+       "severe headache",
+       "worst headache",
+       "stiff neck",
+       "neck stiffness",
+       "neck stiff",
+       "neck rigidity",
+       "drowsy",
+       "drowsiness",
+       "sleepy",
+       "lethargic",
+       "confused",
+       "confusion",
+       "altered sensorium",
+       "altered mental status",
+       "unconscious",
+       "unresponsive",
+       "not waking",
+       "seizure",
+       "seizures",
+       "fits",
+       "fit",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "photophobia",
+       "double vision",
+       "projectile vomiting",
+       "repeated vomiting",
+       "vomiting again and again",
+       "cannot walk",
+       "unsteady gait",
+       "slurred speech",
+       "weakness of one side",
+       "one sided weakness",
+       "abnormal behaviour",
+       "bulging fontanelle"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "severe headache",
+       "worst headache",
+       "stiff neck",
+       "neck stiffness",
+       "neck stiff",
+       "neck rigidity",
+       "drowsy",
+       "drowsiness",
+       "sleepy",
+       "lethargic",
+       "confused",
+       "confusion",
+       "altered sensorium",
+       "altered mental status",
+       "unconscious",
+       "unresponsive",
+       "not waking",
+       "seizure",
+       "seizures",
+       "fits",
+       "fit",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "photophobia",
+       "double vision",
+       "projectile vomiting",
+       "repeated vomiting",
+       "vomiting again and again",
+       "cannot walk",
+       "unsteady gait",
+       "slurred speech",
+       "weakness of one side",
+       "one sided weakness",
+       "abnormal behaviour",
+       "bulging fontanelle"
+      ],
+      "add": 2.6
+     }
+    ],
+    "days": [
+     {"from": 30, "add": -0.5}
+    ]
+   },
+   {
+    "id": "cholesteatoma",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Foul, scanty, comes back",
+      "keywords": [
+       "foul smelling",
+       "foul",
+       "smelly",
+       "bad smell",
+       "foul smell",
+       "bad smelling",
+       "offensive",
+       "stinking",
+       "foul discharge",
+       "scanty",
+       "cholesteatoma"
+      ]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": [
+       "foul smelling",
+       "foul",
+       "smelly",
+       "bad smell",
+       "foul smell",
+       "bad smelling",
+       "offensive",
+       "stinking",
+       "foul discharge"
+      ],
+      "add": 1.2
+     },
+     {
+      "words": ["cholesteatoma"],
+      "add": 5
+     },
+     {
+      "words": [
+       "facial weakness",
+       "facial palsy",
+       "facial paralysis",
+       "face weakness",
+       "weakness of face",
+       "weak face",
+       "weakness of the face",
+       "face is deviated",
+       "face deviated",
+       "facial deviation",
+       "deviation of face",
+       "deviation of mouth",
+       "mouth deviated",
+       "mouth deviation",
+       "mouth is deviated",
+       "deviation of angle of mouth",
+       "angle of mouth deviated",
+       "face pulled to one side",
+       "mouth pulled to one side",
+       "mouth pulled to the side",
+       "crooked face",
+       "crooked mouth",
+       "face drooping",
+       "facial droop",
+       "drooping face",
+       "face droop",
+       "droopy face",
+       "face drooping on one side",
+       "cannot close eye",
+       "cannot close the eye",
+       "cannot close one eye",
+       "unable to close eye",
+       "unable to close the eye",
+       "cannot close right eye",
+       "cannot close left eye",
+       "bells palsy",
+       "bell s palsy",
+       "ramsay hunt",
+       "lmn facial palsy",
+       "facial nerve palsy",
+       "seventh nerve palsy"
+      ],
+      "add": 2.2
+     },
+     {
+      "words": [
+       "vertigo",
+       "spinning",
+       "dizzy",
+       "dizziness",
+       "giddy",
+       "giddiness",
+       "head spinning",
+       "reeling",
+       "unsteady",
+       "imbalance",
+       "loss of balance"
+      ],
+      "add": 1.2
+     }
+    ],
+    "days": [
+     {"to": 10, "add": -0.6},
+     {"from": 30, "add": 0.5}
+    ]
+   },
+   {
+    "id": "congenital-deafness",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Never answered to sound; late speech",
+      "keywords": [
+       "does not respond to sound",
+       "does not respond to sounds",
+       "not responding to sound",
+       "not responding to sounds",
+       "no response to sound",
+       "does not turn to sound",
+       "not turning to sound",
+       "does not startle",
+       "does not startle to sound",
+       "not startling",
+       "not startling to sound",
+       "does not startle to loud sound",
+       "no startle",
+       "no startle to sound",
+       "does not wake to sound",
+       "does not hear",
+       "failed hearing screening",
+       "failed hearing screen",
+       "failed newborn hearing screening",
+       "failed hearing test",
+       "hearing screening",
+       "hearing screening failed",
+       "failed oae",
+       "not responding to name",
+       "does not respond to name",
+       "does not respond when called",
+       "does not respond to voice",
+       "not responding to voice",
+       "speech delay",
+       "delayed speech",
+       "delay in speech",
+       "delay speech",
+       "late speech",
+       "late talking",
+       "late to talk",
+       "not talking yet",
+       "not yet talking",
+       "does not talk yet",
+       "not speaking yet",
+       "not talking at 2 years",
+       "not talking at 3 years",
+       "speech problem",
+       "poor speech",
+       "unclear speech",
+       "speech not clear",
+       "deaf",
+       "deafness",
+       "hard of hearing"
+      ]
+     },
+     {
+      "text": "Intensive care, gentamicin, jaundice, meningitis, a deaf parent",
+      "keywords": [
+       "nicu",
+       "in nicu",
+       "admitted in nicu",
+       "premature",
+       "preterm",
+       "born early",
+       "gentamicin",
+       "exchange transfusion",
+       "jaundice",
+       "meningitis",
+       "after meningitis",
+       "mumps",
+       "rubella",
+       "cmv",
+       "family history of deafness",
+       "deaf parents",
+       "deaf brother",
+       "deaf sister",
+       "parents deaf",
+       "birth asphyxia",
+       "low birth weight",
+       "born small"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "does not respond to sound",
+       "does not respond to sounds",
+       "not responding to sound",
+       "not responding to sounds",
+       "no response to sound",
+       "does not turn to sound",
+       "not turning to sound",
+       "does not startle",
+       "does not startle to sound",
+       "not startling",
+       "not startling to sound",
+       "does not startle to loud sound",
+       "no startle",
+       "no startle to sound",
+       "does not wake to sound",
+       "does not hear",
+       "failed hearing screening",
+       "failed hearing screen",
+       "failed newborn hearing screening",
+       "failed hearing test",
+       "hearing screening",
+       "hearing screening failed",
+       "failed oae",
+       "not responding to name",
+       "does not respond to name",
+       "does not respond when called",
+       "does not respond to voice",
+       "not responding to voice",
+       "speech delay",
+       "delayed speech",
+       "delay in speech",
+       "delay speech",
+       "late speech",
+       "late talking",
+       "late to talk",
+       "not talking yet",
+       "not yet talking",
+       "does not talk yet",
+       "not speaking yet",
+       "not talking at 2 years",
+       "not talking at 3 years",
+       "speech problem",
+       "poor speech",
+       "unclear speech",
+       "speech not clear",
+       "deaf",
+       "deafness",
+       "hard of hearing",
+       "since birth",
+       "deaf"
+      ],
+      "add": 1.6
+     },
+     {
+      "words": [
+       "nicu",
+       "in nicu",
+       "admitted in nicu",
+       "premature",
+       "preterm",
+       "born early",
+       "gentamicin",
+       "exchange transfusion",
+       "jaundice",
+       "meningitis",
+       "after meningitis",
+       "mumps",
+       "rubella",
+       "cmv",
+       "family history of deafness",
+       "deaf parents",
+       "deaf brother",
+       "deaf sister",
+       "parents deaf",
+       "birth asphyxia",
+       "low birth weight",
+       "born small"
+      ],
+      "add": 1
+     }
+    ],
+    "days": [
+     {"to": 14, "add": -0.7},
+     {"from": 60, "add": 0.8}
+    ]
+   },
+   {
+    "id": "language-delay",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Hears, but no words; does not point or look",
+      "keywords": [
+       "autism",
+       "autistic",
+       "does not point",
+       "no eye contact",
+       "poor eye contact",
+       "lost words",
+       "plays alone",
+       "screen",
+       "mobile phone"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["autism", "autistic", "does not point", "no eye contact", "poor eye contact", "lost words", "plays alone"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "eardrum-perforation",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Cotton bud, stick, slap; blood",
+      "keywords": [
+       "slapped on ear",
+       "slapped on the ear",
+       "slapped on right ear",
+       "slapped on left ear",
+       "slap on ear",
+       "slap on the ear",
+       "slap on right ear",
+       "slap on left ear",
+       "slap to ear",
+       "slap to the ear",
+       "slapped over ear",
+       "slapped over left ear",
+       "slapped over right ear",
+       "slapped on his ear",
+       "slapped on her ear",
+       "hit on ear",
+       "hit on the ear",
+       "hit on right ear",
+       "hit on left ear",
+       "punched on ear",
+       "blow to ear",
+       "blow to the ear",
+       "blow on ear",
+       "ball hit ear",
+       "hit by ball on ear",
+       "injury to ear",
+       "ear injury",
+       "ear trauma",
+       "trauma to ear",
+       "injury of ear",
+       "injury ear",
+       "cotton bud injury",
+       "cotton bud",
+       "cotton buds",
+       "matchstick",
+       "match stick",
+       "stick",
+       "hair pin",
+       "hairpin",
+       "pin",
+       "poked",
+       "poked ear",
+       "scratched ear",
+       "cleaning ear",
+       "cleaned ear",
+       "after cleaning ear",
+       "after ear cleaning",
+       "while cleaning ear",
+       "pencil",
+       "perforated eardrum",
+       "perforated ear drum",
+       "eardrum perforation",
+       "ear drum perforation",
+       "ruptured eardrum",
+       "ruptured ear drum",
+       "burst eardrum",
+       "burst ear drum",
+       "torn eardrum",
+       "torn ear drum",
+       "hole in eardrum",
+       "hole in ear drum",
+       "hole in the eardrum",
+       "hole in the ear drum",
+       "tympanic membrane perforation",
+       "tm perforation",
+       "perforated tympanic membrane",
+       "eardrum burst",
+       "ear drum burst",
+       "tympanic perforation",
+       "slap",
+       "slapped"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "slapped on ear",
+       "slapped on the ear",
+       "slapped on right ear",
+       "slapped on left ear",
+       "slap on ear",
+       "slap on the ear",
+       "slap on right ear",
+       "slap on left ear",
+       "slap to ear",
+       "slap to the ear",
+       "slapped over ear",
+       "slapped over left ear",
+       "slapped over right ear",
+       "slapped on his ear",
+       "slapped on her ear",
+       "hit on ear",
+       "hit on the ear",
+       "hit on right ear",
+       "hit on left ear",
+       "punched on ear",
+       "blow to ear",
+       "blow to the ear",
+       "blow on ear",
+       "ball hit ear",
+       "hit by ball on ear",
+       "injury to ear",
+       "ear injury",
+       "ear trauma",
+       "trauma to ear",
+       "injury of ear",
+       "injury ear",
+       "cotton bud injury",
+       "perforated eardrum",
+       "perforated ear drum",
+       "eardrum perforation",
+       "ear drum perforation",
+       "ruptured eardrum",
+       "ruptured ear drum",
+       "burst eardrum",
+       "burst ear drum",
+       "torn eardrum",
+       "torn ear drum",
+       "hole in eardrum",
+       "hole in ear drum",
+       "hole in the eardrum",
+       "hole in the ear drum",
+       "tympanic membrane perforation",
+       "tm perforation",
+       "perforated tympanic membrane",
+       "eardrum burst",
+       "ear drum burst",
+       "tympanic perforation",
+       "slap",
+       "slapped",
+       "poked"
+      ],
+      "add": 1.6
+     }
+    ],
+    "days": [
+     {"from": 60, "add": -1}
+    ]
+   },
+   {
+    "id": "head-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fall; blood or clear fluid, vomiting, drowsy",
+      "keywords": [
+       "clear fluid from ear",
+       "clear fluid from ears",
+       "clear fluid from the ear",
+       "clear fluid from right ear",
+       "clear fluid from left ear",
+       "clear fluid from both ears",
+       "clear fluid coming from ear",
+       "clear fluid coming from ears",
+       "clear fluid coming from the ear",
+       "clear fluid coming from right ear",
+       "clear fluid coming from left ear",
+       "clear fluid coming from both ears",
+       "watery fluid from ear",
+       "watery fluid from ears",
+       "watery fluid from the ear",
+       "watery fluid from right ear",
+       "watery fluid from left ear",
+       "watery fluid from both ears",
+       "csf from ear",
+       "csf from ears",
+       "csf from the ear",
+       "csf from right ear",
+       "csf from left ear",
+       "csf from both ears",
+       "clear water from ear",
+       "clear water from ears",
+       "clear water from the ear",
+       "clear water from right ear",
+       "clear water from left ear",
+       "clear water from both ears",
+       "csf otorrhoea",
+       "csf otorrhea",
+       "csf leak from ear",
+       "fell",
+       "fall",
+       "vomiting",
+       "drowsy",
+       "unconscious",
+       "battle sign"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "clear fluid from ear",
+       "clear fluid from ears",
+       "clear fluid from the ear",
+       "clear fluid from right ear",
+       "clear fluid from left ear",
+       "clear fluid from both ears",
+       "clear fluid coming from ear",
+       "clear fluid coming from ears",
+       "clear fluid coming from the ear",
+       "clear fluid coming from right ear",
+       "clear fluid coming from left ear",
+       "clear fluid coming from both ears",
+       "watery fluid from ear",
+       "watery fluid from ears",
+       "watery fluid from the ear",
+       "watery fluid from right ear",
+       "watery fluid from left ear",
+       "watery fluid from both ears",
+       "csf from ear",
+       "csf from ears",
+       "csf from the ear",
+       "csf from right ear",
+       "csf from left ear",
+       "csf from both ears",
+       "clear water from ear",
+       "clear water from ears",
+       "clear water from the ear",
+       "clear water from right ear",
+       "clear water from left ear",
+       "clear water from both ears",
+       "csf otorrhoea",
+       "csf otorrhea",
+       "csf leak from ear",
+       "loss of consciousness",
+       "unconscious",
+       "vomiting",
+       "drowsy"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "physical-assault",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bruised ear, slapped, a story that does not fit",
+      "keywords": [
+       "bruised ear",
+       "bruise on ear",
+       "bruises on ear",
+       "bruise on the ear",
+       "bruise behind ear",
+       "slapped",
+       "beaten",
+       "does not fit",
+       "story changes",
+       "old bruises",
+       "many bruises"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "bruised ear",
+       "bruise on ear",
+       "bruises on ear",
+       "bruise on the ear",
+       "bruise behind ear",
+       "slapped",
+       "beaten",
+       "does not fit",
+       "story changes",
+       "old bruises",
+       "many bruises"
+      ],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "ear-haematoma",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Soft swelling of the pinna after a blow",
+      "keywords": ["haematoma", "cauliflower ear", "soft swelling", "swollen after slap", "swelling after a blow"]
+     }
+    ]
+   },
+   {
+    "id": "perichondritis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Red hot pinna after a piercing, bite or burn",
+      "keywords": ["piercing", "ear piercing", "earring", "burn"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["piercing", "ear piercing", "ear piercing infection"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "cellulitis",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Red hot skin with the lobe, spreads",
+      "keywords": ["red and hot", "spreading", "redness", "insect bite", "scratch"]
+     }
+    ]
+   },
+   {
+    "id": "boil",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Furuncle on the lobe or behind the ear",
+      "keywords": ["boil", "abscess", "pimple"]
+     }
+    ]
+   },
+   {
+    "id": "mumps",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "In front of and below the ear, lobe pushed up; contact",
+      "keywords": ["mumps", "both sides", "contact with mumps", "swelling in front of ear", "swelling below ear"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["mumps", "contact with mumps", "swelling below ear", "swelling in front of ear"],
+      "add": 1.6
+     }
+    ],
+    "days": [
+     {"from": 15, "add": -1.6}
+    ]
+   },
+   {
+    "id": "measles-rubella",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Measles in the last weeks: ear, chest, eyes, vitamin A",
+      "keywords": ["measles", "after measles", "measles last week", "measles last month", "recent measles", "rash and fever"]
+     }
+    ],
+    "onlySaid": true,
+    "noSigns": true,
+    "said": [
+     {
+      "words": ["measles", "after measles", "measles last week", "measles last month", "recent measles", "rash and fever"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "deep-neck-abscess",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Drools, will not open the mouth or turn the head",
+      "keywords": [
+       "drooling",
+       "muffled voice",
+       "cannot open mouth",
+       "stiff neck",
+       "will not turn head",
+       "cannot swallow saliva",
+       "unable to swallow saliva"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "drooling",
+       "muffled voice",
+       "cannot open mouth",
+       "unable to open mouth",
+       "cannot swallow saliva",
+       "unable to swallow saliva"
+      ],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "tetanus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Trismus, neck or body, spasms; an ear that runs, vaccines missed",
+      "keywords": ["stiff jaw", "jaw stiff", "locked jaw", "lockjaw", "spasms", "stiff body", "unvaccinated"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["stiff jaw", "jaw stiff", "locked jaw", "lockjaw", "spasms", "stiff body"],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "ramsay-hunt",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Facial palsy, blisters on the ear",
+      "keywords": [
+       "facial weakness",
+       "facial palsy",
+       "facial paralysis",
+       "face weakness",
+       "weakness of face",
+       "weak face",
+       "weakness of the face",
+       "face is deviated",
+       "face deviated",
+       "facial deviation",
+       "deviation of face",
+       "deviation of mouth",
+       "mouth deviated",
+       "mouth deviation",
+       "mouth is deviated",
+       "deviation of angle of mouth",
+       "angle of mouth deviated",
+       "face pulled to one side",
+       "mouth pulled to one side",
+       "mouth pulled to the side",
+       "crooked face",
+       "crooked mouth",
+       "face drooping",
+       "facial droop",
+       "drooping face",
+       "face droop",
+       "droopy face",
+       "face drooping on one side",
+       "cannot close eye",
+       "cannot close the eye",
+       "cannot close one eye",
+       "unable to close eye",
+       "unable to close the eye",
+       "cannot close right eye",
+       "cannot close left eye",
+       "bells palsy",
+       "bell s palsy",
+       "ramsay hunt",
+       "lmn facial palsy",
+       "facial nerve palsy",
+       "seventh nerve palsy",
+       "blisters",
+       "blister",
+       "vesicles",
+       "blisters on ear",
+       "blisters in ear",
+       "blisters on the ear",
+       "blisters in the ear",
+       "blisters around ear",
+       "vesicles on ear",
+       "vesicles in ear",
+       "vesicles in ear canal",
+       "vesicles on pinna",
+       "rash on ear",
+       "shingles",
+       "zoster"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "facial weakness",
+       "facial palsy",
+       "facial paralysis",
+       "face weakness",
+       "weakness of face",
+       "weak face",
+       "weakness of the face",
+       "face is deviated",
+       "face deviated",
+       "facial deviation",
+       "deviation of face",
+       "deviation of mouth",
+       "mouth deviated",
+       "mouth deviation",
+       "mouth is deviated",
+       "deviation of angle of mouth",
+       "angle of mouth deviated",
+       "face pulled to one side",
+       "mouth pulled to one side",
+       "mouth pulled to the side",
+       "crooked face",
+       "crooked mouth",
+       "face drooping",
+       "facial droop",
+       "drooping face",
+       "face droop",
+       "droopy face",
+       "face drooping on one side",
+       "cannot close eye",
+       "cannot close the eye",
+       "cannot close one eye",
+       "unable to close eye",
+       "unable to close the eye",
+       "cannot close right eye",
+       "cannot close left eye",
+       "bells palsy",
+       "bell s palsy",
+       "ramsay hunt",
+       "lmn facial palsy",
+       "facial nerve palsy",
+       "seventh nerve palsy"
+      ],
+      "add": 3
+     },
+     {
+      "words": [
+       "blisters",
+       "blister",
+       "vesicles",
+       "blisters on ear",
+       "blisters in ear",
+       "blisters on the ear",
+       "blisters in the ear",
+       "blisters around ear",
+       "vesicles on ear",
+       "vesicles in ear",
+       "vesicles in ear canal",
+       "vesicles on pinna",
+       "rash on ear",
+       "ramsay hunt",
+       "shingles",
+       "zoster"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "sudden-deafness",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Stopped hearing within days, ear normal",
+      "keywords": [
+       "sudden hearing loss",
+       "sudden loss of hearing",
+       "sudden deafness",
+       "suddenly deaf",
+       "suddenly became deaf",
+       "became deaf suddenly",
+       "suddenly cannot hear",
+       "suddenly could not hear",
+       "suddenly lost hearing",
+       "hearing lost suddenly",
+       "lost hearing suddenly",
+       "hearing went suddenly",
+       "sudden decrease in hearing",
+       "sudden reduced hearing",
+       "sudden decreased hearing",
+       "sudden hearing impairment",
+       "sudden sensorineural hearing loss",
+       "ssnhl",
+       "woke up deaf",
+       "woke up with hearing loss",
+       "woke up unable to hear",
+       "lost hearing",
+       "sudden right hearing loss",
+       "sudden left hearing loss",
+       "sudden unilateral hearing loss",
+       "sudden right sided hearing loss",
+       "sudden left sided hearing loss",
+       "sudden hearing loss in right ear",
+       "sudden hearing loss in left ear",
+       "sudden hearing loss in one ear",
+       "sudden hearing loss in both ears",
+       "sudden loss of hearing in right ear",
+       "sudden loss of hearing in left ear",
+       "sudden loss of hearing in one ear",
+       "sudden loss of hearing in both ears",
+       "sudden deafness in right ear",
+       "sudden deafness in left ear",
+       "sudden deafness in one ear",
+       "sudden deafness in both ears",
+       "sudden deafness right ear",
+       "sudden deafness left ear",
+       "sudden deafness one ear",
+       "sudden deafness both ears",
+       "suddenly deaf in right ear",
+       "suddenly deaf in left ear",
+       "suddenly deaf in one ear",
+       "suddenly deaf in both ears",
+       "suddenly cannot hear from right ear",
+       "suddenly cannot hear from left ear",
+       "suddenly cannot hear from one ear",
+       "suddenly cannot hear from both ears",
+       "suddenly lost hearing in right ear",
+       "suddenly lost hearing in left ear",
+       "suddenly lost hearing in one ear",
+       "suddenly lost hearing in both ears"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "sudden hearing loss",
+       "sudden loss of hearing",
+       "sudden deafness",
+       "suddenly deaf",
+       "suddenly became deaf",
+       "became deaf suddenly",
+       "suddenly cannot hear",
+       "suddenly could not hear",
+       "suddenly lost hearing",
+       "hearing lost suddenly",
+       "lost hearing suddenly",
+       "hearing went suddenly",
+       "sudden decrease in hearing",
+       "sudden reduced hearing",
+       "sudden decreased hearing",
+       "sudden hearing impairment",
+       "sudden sensorineural hearing loss",
+       "ssnhl",
+       "woke up deaf",
+       "woke up with hearing loss",
+       "woke up unable to hear",
+       "lost hearing",
+       "sudden right hearing loss",
+       "sudden left hearing loss",
+       "sudden unilateral hearing loss",
+       "sudden right sided hearing loss",
+       "sudden left sided hearing loss",
+       "sudden hearing loss in right ear",
+       "sudden hearing loss in left ear",
+       "sudden hearing loss in one ear",
+       "sudden hearing loss in both ears",
+       "sudden loss of hearing in right ear",
+       "sudden loss of hearing in left ear",
+       "sudden loss of hearing in one ear",
+       "sudden loss of hearing in both ears",
+       "sudden deafness in right ear",
+       "sudden deafness in left ear",
+       "sudden deafness in one ear",
+       "sudden deafness in both ears",
+       "sudden deafness right ear",
+       "sudden deafness left ear",
+       "sudden deafness one ear",
+       "sudden deafness both ears",
+       "suddenly deaf in right ear",
+       "suddenly deaf in left ear",
+       "suddenly deaf in one ear",
+       "suddenly deaf in both ears",
+       "suddenly cannot hear from right ear",
+       "suddenly cannot hear from left ear",
+       "suddenly cannot hear from one ear",
+       "suddenly cannot hear from both ears",
+       "suddenly lost hearing in right ear",
+       "suddenly lost hearing in left ear",
+       "suddenly lost hearing in one ear",
+       "suddenly lost hearing in both ears"
+      ],
+      "add": 2
+     }
+    ],
+    "days": [
+     {"to": 14, "add": 0.6},
+     {"from": 42, "add": -1.5}
+    ]
+   },
+   {
+    "id": "ototoxicity",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Gentamicin, amikacin, TB injections, chemotherapy",
+      "keywords": [
+       "gentamicin",
+       "amikacin",
+       "streptomycin",
+       "kanamycin",
+       "capreomycin",
+       "injection for tb",
+       "tb injection",
+       "tb injections",
+       "mdr tb",
+       "dr tb",
+       "tb treatment",
+       "on att",
+       "cisplatin",
+       "chemotherapy",
+       "furosemide",
+       "frusemide",
+       "quinine",
+       "chloroquine",
+       "aspirin",
+       "vancomycin",
+       "long hospital stay",
+       "icu",
+       "after injections"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "gentamicin",
+       "amikacin",
+       "streptomycin",
+       "kanamycin",
+       "capreomycin",
+       "injection for tb",
+       "tb injection",
+       "tb injections",
+       "mdr tb",
+       "dr tb",
+       "tb treatment",
+       "on att",
+       "cisplatin",
+       "chemotherapy",
+       "furosemide",
+       "frusemide",
+       "quinine",
+       "chloroquine",
+       "aspirin",
+       "vancomycin",
+       "long hospital stay",
+       "icu",
+       "after injections"
+      ],
+      "add": 2.4
+     }
+    ]
+   }
+  ],
+  "testsFrom": [
+   {"from": 0, "score": 3}
+  ],
+  "danger": [
+   {
+    "id": "mastoid",
+    "ddx": "mastoiditis",
+    "sites": ["pain", "discharge", "swelling", "boil", "deaf"],
+    "text": "Mastoiditis: tender swelling behind the ear, ear pushed forward"
+   },
+   {
+    "id": "brain",
+    "ddx": "meningitis-encephalitis",
+    "sites": ["pain", "discharge", "swelling"],
+    "text": "Meningitis, brain abscess: drowsy, stiff neck, seizure, vomits everything"
+   },
+   {
+    "id": "chole",
+    "ddx": "cholesteatoma",
+    "sites": ["discharge", "deaf"],
+    "text": "Cholesteatoma: foul, scanty, comes back"
+   },
+   {
+    "id": "cell",
+    "ddx": "ear-foreign-body",
+    "sites": ["object"],
+    "atSite": true,
+    "text": "Button battery: out within the hour"
+   },
+   {
+    "id": "silent",
+    "ddx": "congenital-deafness",
+    "sites": ["deaf", "speech"],
+    "text": "Permanent hearing loss: no answer to sound, late speech"
+   },
+   {
+    "id": "skull",
+    "ddx": "head-injury",
+    "sites": ["blood", "hit"],
+    "atSite": true,
+    "text": "Fracture of the skull base: blood or clear fluid after an injury"
+   },
+   {
+    "id": "abuse",
+    "ddx": "physical-assault",
+    "sites": ["blood", "hit", "swelling"],
+    "atSite": true,
+    "text": "Non-accidental injury: a bruised ear, a story that does not fit"
+   },
+   {
+    "id": "face",
+    "ddx": "ramsay-hunt",
+    "sites": ["pain", "discharge", "swelling"],
+    "text": "Facial palsy: spread of an ear infection, Ramsay Hunt syndrome"
+   },
+   {
+    "id": "nerve",
+    "ddx": "sudden-deafness",
+    "sites": ["deaf", "blocked", "sudden"],
+    "text": "Sudden hearing loss: ENT within 24 hours"
+   }
+  ],
+  "course": [
+   {
+    "from": 0,
+    "to": 3,
+    "sites": ["pain"],
+    "text": "acute otitis media: better within 2 to 3 days; if not, look again"
+   },
+   {
+    "from": 0,
+    "to": 13.9,
+    "sites": ["discharge"],
+    "text": "under 14 days: acute ear infection (IMNCI)"
+   },
+   {
+    "from": 14,
+    "sites": ["discharge"],
+    "text": "14 days or more: chronic ear infection (IMNCI): wick, drops, audiometry"
+   },
+   {
+    "from": 90,
+    "sites": ["deaf", "blocked"],
+    "text": "over 3 months: audiometry at ENT"
+   }
+  ],
+  "do": [
+   {"text": "Danger signs first: drinks? vomits everything? seizures? drowsy?", "lead": true},
+   {"text": "Behind both ears: tender, swollen? Then look inside, on the lap, head held", "lead": true},
+   {
+    "text": "Teach the wick: 3 times a day or more until dry. See again in 5 days",
+    "sites": ["discharge"],
+    "named": true
+   },
+   {
+    "text": "Fever, pus, or under 2 years with both ears: antibiotic now. Else pain relief, and back if no better in 2 to 3 days",
+    "sites": ["pain"],
+    "named": true
+   },
+   {
+    "text": "Voice from behind, out of vision: turns? Count the words; audiometry for every late talker",
+    "sites": ["deaf", "speech"],
+    "named": true
+   },
+   {
+    "text": "What is it? Battery: now. Seed: no water. One try, then refer",
+    "sites": ["object", "insect"],
+    "named": true
+   },
+   {
+    "text": "Undress: other bruises? Who saw it, does the story fit?",
+    "sites": ["hit", "blood", "swelling"],
+    "named": true
+   },
+   {
+    "text": "Vaccine card: measles, pneumococcus. Smoke at home?",
+    "sites": ["pain", "discharge"],
+    "named": true
+   },
+   {
+    "text": "Back at once: swelling behind the ear, drowsy, seizures, vomits everything, facial palsy",
+    "notSites": ["object", "insect", "speech"]
+   }
+  ],
+  "avoid": [
+   {
+    "text": "Anything poured into a draining ear: oil, milk, urine, herbs",
+    "sites": ["discharge", "pain"],
+    "named": true
+   },
+   {
+    "text": "Syringing with pus, a hole, a battery or a seed",
+    "notSites": ["speech"]
+   },
+   {
+    "text": "Gentamicin drops; repeated oral antibiotics for a chronic ear",
+    "sites": ["discharge"],
+    "named": true
+   },
+   {
+    "text": "Forceps on a round thing; a second and third try",
+    "sites": ["object"],
+    "named": true
+   },
+   {
+    "text": "Antihistamine or decongestant for the ear",
+    "sites": ["pain", "blocked", "deaf"],
+    "named": true
+   }
+  ],
+  "approach": [
+   {
+    "title": "IMNCI ear box",
+    "points": [
+     "Tender swelling behind the ear: mastoiditis. First dose, paracetamol, refer now.",
+     "Pus under 14 days, or ear pain: acute. Amoxicillin 5 days, paracetamol, wick.",
+     "Pus for 14 days or more: chronic. Wick, then drops for 14 days.",
+     "See again in 5 days. Swelling behind the ear or 38.5 °C or more: refer now."
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "title": "Hears and speaks at the right age?",
+    "points": [
+     "Newborn: startles. 12 months: mama or dada, knows the name.",
+     "18 months: about 10 words. 2 years: 2 to 3 words together. 3 years: talks with you.",
+     "Misses one, or loses words: audiometry first."
+    ],
+    "sources": ["guide", "murtagh-ch33"]
+   },
+   {
+    "title": "Fever without a cause",
+    "points": [
+     "Look at both drums in every feverish child: a small one cannot say it hurts.",
+     "A red drum in a crying child with a mobile drum is not otitis media."
+    ],
+    "sources": ["guide", "murtagh-ch39"]
+   }
+  ],
+  "alsoConsider": "Also consider: adenoids, bullous myringitis, a preauricular sinus or abscess, a lymph node behind the ear (scalp lice, infected scalp, rubella), Langerhans cell disease (discharge, rash, lumps on the skull), TB of the ear, cleft palate, Down syndrome, an epileptic language loss.",
+  "extraExam": ["general", "ears", "mouth-ears", "nodes", "nose-sinuses", "skin"],
+  "noButton": ["ringing"],
+  "siteDdx": {
+   "pain": [
+    {"id": "tetanus", "weight": 0.2},
+    {"id": "deep-neck-abscess", "weight": 0.3},
+    {"id": "ear-infection", "weight": 4.2},
+    {"id": "otitis-externa", "weight": 1.7},
+    {"id": "ear-foreign-body", "weight": 0.9},
+    {"id": "ear-insect", "weight": 0.7},
+    {"id": "toothache", "weight": 0.9},
+    {"id": "strep-pharyngitis", "weight": 0.9},
+    {"id": "teething", "weight": 0.8},
+    {"id": "ear-furuncle", "weight": 0.7},
+    {"id": "chronic-otitis", "weight": 0.6},
+    {"id": "mastoiditis", "weight": 0.8},
+    {"id": "ear-wax", "weight": 0.5},
+    {"id": "mumps", "weight": 0.6},
+    {"id": "meningitis-encephalitis", "weight": 0.4},
+    {"id": "eardrum-perforation", "weight": 0.5},
+    {"id": "ear-barotrauma", "weight": 0.5},
+    {"id": "ramsay-hunt", "weight": 0.3},
+    {"id": "measles-rubella", "weight": 0.2}
+   ],
+   "discharge": [
+    {"id": "tetanus", "weight": 0.2},
+    {"id": "ear-infection", "weight": 3.6},
+    {"id": "chronic-otitis", "weight": 3.0},
+    {"id": "otitis-externa", "weight": 1.4},
+    {"id": "ear-foreign-body", "weight": 1.1},
+    {"id": "cholesteatoma", "weight": 0.9},
+    {"id": "mastoiditis", "weight": 0.8},
+    {"id": "otomycosis", "weight": 0.6},
+    {"id": "eardrum-perforation", "weight": 0.5},
+    {"id": "meningitis-encephalitis", "weight": 0.4},
+    {"id": "eczema", "weight": 0.4},
+    {"id": "measles-rubella", "weight": 0.3},
+    {"id": "head-injury", "weight": 0.2},
+    {"id": "ear-furuncle", "weight": 0.4}
+   ],
+   "deaf": [
+    {"id": "glue-ear", "weight": 3.2},
+    {"id": "ear-wax", "weight": 2.0},
+    {"id": "congenital-deafness", "weight": 1.8},
+    {"id": "chronic-otitis", "weight": 1.4},
+    {"id": "ear-infection", "weight": 1.0},
+    {"id": "sudden-deafness", "weight": 0.5},
+    {"id": "language-delay", "weight": 0.4},
+    {"id": "ototoxicity", "weight": 0.3},
+    {"id": "cholesteatoma", "weight": 0.5},
+    {"id": "ear-foreign-body", "weight": 0.5}
+   ],
+   "speech": [
+    {"id": "congenital-deafness", "weight": 3.4},
+    {"id": "language-delay", "weight": 2.4},
+    {"id": "glue-ear", "weight": 2.3},
+    {"id": "ear-wax", "weight": 0.5},
+    {"id": "chronic-otitis", "weight": 0.7}
+   ],
+   "blocked": [
+    {"id": "ear-wax", "weight": 3.2},
+    {"id": "glue-ear", "weight": 2.6},
+    {"id": "ear-barotrauma", "weight": 1.4},
+    {"id": "ear-infection", "weight": 1.2},
+    {"id": "ear-foreign-body", "weight": 1.0},
+    {"id": "otomycosis", "weight": 0.6},
+    {"id": "sudden-deafness", "weight": 0.3}
+   ],
+   "itch": [
+    {"id": "otomycosis", "weight": 2.0},
+    {"id": "eczema", "weight": 2.2},
+    {"id": "otitis-externa", "weight": 1.8},
+    {"id": "ear-wax", "weight": 1.3},
+    {"id": "ear-insect", "weight": 0.6},
+    {"id": "chronic-otitis", "weight": 0.5}
+   ],
+   "ringing": [
+    {"id": "glue-ear", "weight": 1.6},
+    {"id": "ear-wax", "weight": 1.6},
+    {"id": "ear-infection", "weight": 1.3},
+    {"id": "ear-insect", "weight": 0.8},
+    {"id": "ototoxicity", "weight": 0.4},
+    {"id": "sudden-deafness", "weight": 0.6}
+   ],
+   "object": [
+    {"id": "ear-foreign-body", "weight": 4.4},
+    {"id": "ear-insect", "weight": 2.4},
+    {"id": "ear-wax", "weight": 0.8},
+    {"id": "eardrum-perforation", "weight": 0.4}
+   ],
+   "insect": [
+    {"id": "ear-insect", "weight": 5.0},
+    {"id": "ear-foreign-body", "weight": 1.0},
+    {"id": "eardrum-perforation", "weight": 0.3}
+   ],
+   "swelling": [
+    {"id": "mastoiditis", "weight": 3.0},
+    {"id": "cellulitis", "weight": 1.6},
+    {"id": "boil", "weight": 1.4},
+    {"id": "mumps", "weight": 1.3},
+    {"id": "otitis-externa", "weight": 1.1},
+    {"id": "perichondritis", "weight": 1.0},
+    {"id": "ear-haematoma", "weight": 0.9},
+    {"id": "physical-assault", "weight": 0.7},
+    {"id": "ear-infection", "weight": 0.8},
+    {"id": "eczema", "weight": 0.4}
+   ],
+   "boil": [
+    {"id": "ear-furuncle", "weight": 4.0},
+    {"id": "boil", "weight": 1.8},
+    {"id": "otitis-externa", "weight": 1.4},
+    {"id": "mastoiditis", "weight": 0.8},
+    {"id": "cellulitis", "weight": 0.7}
+   ],
+   "blood": [
+    {"id": "eardrum-perforation", "weight": 2.6},
+    {"id": "ear-infection", "weight": 1.8},
+    {"id": "otitis-externa", "weight": 1.2},
+    {"id": "ear-foreign-body", "weight": 1.4},
+    {"id": "head-injury", "weight": 1.4},
+    {"id": "physical-assault", "weight": 0.9},
+    {"id": "chronic-otitis", "weight": 0.7}
+   ],
+   "hit": [
+    {"id": "eardrum-perforation", "weight": 3.8},
+    {"id": "physical-assault", "weight": 2.0},
+    {"id": "head-injury", "weight": 1.8},
+    {"id": "ear-haematoma", "weight": 1.6},
+    {"id": "ear-foreign-body", "weight": 0.3}
+   ],
+   "sudden": [
+    {"id": "sudden-deafness", "weight": 3.0},
+    {"id": "ear-wax", "weight": 2.2},
+    {"id": "glue-ear", "weight": 1.8},
+    {"id": "ear-infection", "weight": 1.3},
+    {"id": "ear-foreign-body", "weight": 0.7},
+    {"id": "ototoxicity", "weight": 0.5},
+    {"id": "meningitis-encephalitis", "weight": 0.3}
    ]
   }
  }

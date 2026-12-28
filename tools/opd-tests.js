@@ -174,7 +174,7 @@ test("fix: co-trimoxazole is halved below CrCl 30 and hidden below 15", () => {
   const s = c => coughOpt(coughT(["pneumonia"], "PHC", { crcl: c }), COT).safety;
   eq([s(40).status, s(20).status, s(10).status], ["ok", "warn", "hide"]); ok(/half|480/i.test(s(20).reasons.join(" ")), s(20).reasons.join(" "));
 });
-test("fix: one box naming two complaints matches both", () => { const P = window.OPD_DATA.presentations; eq(opens("fever with cough", P).map(m => m.id), ["fever", "cough"]); eq(opens("cough and fever", P).map(m => m.id), ["fever", "cough"]); eq(opens("itchy ear", P), []); eq(opens("feverr", P).map(m => m.id), ["fever"]); });
+test("fix: one box naming two complaints matches both", () => { const P = window.OPD_DATA.presentations; eq(opens("fever with cough", P).map(m => m.id), ["fever", "cough"]); eq(opens("cough and fever", P).map(m => m.id), ["fever", "cough"]); eq(opens("itchy ear", P).map(m => m.id), ["ear"]); eq(opens("feverr", P).map(m => m.id), ["fever"]); });
 test("fix: the shared breathing flag reads the same whichever complaint comes first", () => { const a = flagsOf(["fever", "cough"]).find(f => f.id === "breathing"), b = flagsOf(["cough", "fever"]).find(f => f.id === "breathing"); eq([a.text, a.detail, a.action], [b.text, b.detail, b.action]); ok(/88 to 92/.test(a.action), a.action); ok(/scrub typhus/.test(a.detail) && /COPD/.test(a.detail), a.detail); });
 test("fix: severe pneumonia in pregnancy keeps a macrolide at DH", () => { const o = coughOpt(coughT(["pneumonia"], "DH", { pregnant: true }), "AZITHROMYCIN"); ok(o, "no azithromycin option"); ok(o.avail.here, "not stocked at DH"); eq(o.safety.status, "ok"); eq(o.option.role, "severe"); });
 test("fix: the severe pneumonia flag does not need a fever and uses CRB-65", () => { const f = coughFlag("severe-pneumonia"); ok(!/fever/i.test(f.text), f.text); ok(/60/.test(f.text) && /65/.test(f.text + f.detail), f.text); });
@@ -194,7 +194,7 @@ test("sore throat complaints match", () => {
   ["sore throat", "throat pain", "painful throat", "tonsillitis", "pharyngitis", "pain on swallowing"].forEach(t => eq(open1(t, P).id, "sore-throat", t));
   eq(opens("sore throat with fever", P).map(m => m.id), ["fever", "sore-throat"]);
   eq(open1("swollen tonsils", P), { status: "covered", id: "sore-throat", title: "Sore throat" });
-  eq(opens("itchy ear", P), []);
+  eq(opens("itchy ear", P).map(m => m.id), ["ear"]);
 });
 test("sore throat carries Murtagh's diagnostic strategy", () => { const t = OPD.assemble(["sore-throat"], window.OPD_DATA).approach.map(b => b.title); ["Probability diagnosis", "Serious, not to be missed", "Pitfalls (often missed)", "Masquerades to check"].forEach(x => ok(t.includes(x), x)); });
 test("content: sore throat carries Murtagh's referral points and practice tips", () => { const b = stPres().approach.find(x => /refer/i.test(x.title)); ok(b, "no referral block"); const t = b.points.join(" "); ok(/tonsillectomy/i.test(t) && /diphtheria/i.test(t) && /herpes/i.test(t) && /ear pain/i.test(t), t); ok(b.sources.includes("murtagh-ch61")); });
@@ -2261,3 +2261,54 @@ test("poison: a corrosive that was swallowed comes before the skin", () => {
   each(["acid splashed on face", "acid burn on hand", "toilet cleaner spilled on skin"], [M55, KID3, null], (r, t) => { eq([t, r.ids[0]], [t, "chemical-burn"]); ok(/^Chemical on the skin/.test(r.act), t + ": " + r.act); }); });
 test("baby, poison: a dose error or a remedy, always seen and referred", () => {
   ["given wrong dose of medicine", "given 5 ml instead of 1 ml, overdose", "swallowed kerosene", "camphor given, fits"].forEach(t => { const r = danger(t, BABY); ok(POIS.test(r.open) && r.act, t + ": " + r.open + " / " + r.act); }); });
+
+/* ---------- complaint 23: ear problems (28 Dec 2026) ---------- */
+const EAR = /(^|\+)ear(\+|$)/, earFirst = (list, who) => list.forEach(([t, id, re]) => who.forEach(pt => { const r = danger(t, pt), n = t + " (" + (pt ? pt.ageY + pt.sex : "no patient") + ")"; ok(EAR.test(r.open), n + ": " + r.open); if (id) ok(r.ids.slice(0, 1).includes(id), n + ": " + r.ids.slice(0, 4) + ", not " + id); if (re) ok(re.test(r.act), n + ": " + r.act); }));
+test("ear: what opens it, in any word order", () => {
+  each(["ear pain", "earache", "pain in right ear", "right ear pain x 3 days", "ear pian", "otalgia", "ear discharge", "discharge from left ear 2 weeks", "pus from ear", "pus coming from right ear", "foul smelling discharge from ear", "hearing loss", "reduced hearing in right ear", "hard of hearing", "cannot hear", "sudden deafness right ear", "ringing in ears", "tinnitus", "blocked ear", "ear fullness", "ear wax", "itching in ear", "itching of both ears", "something in the ear", "insect in ear",
+    "cockroach entered ear", "foreign body in ear", "fb ear", "bead in ear", "leech in ear", "boil in ear", "swelling behind the ear", "ear is swollen", "perforated eardrum", "csom", "ear infection", "ear problem", "water in ear", "ear popping", "ear pain after flight", "bleeding from ear"], [M33, KID3, null], (r, t) => eq([t, r.open], [t, "ear"]));
+  each(["does not respond to sound", "pulling ears", "speech delay", "not talking yet"], [KID3], (r, t) => eq([t, r.open], [t, "ear"]));
+  each(["does not startle to sound", "failed hearing screening", "ear discharge", "pus from ear"], [BABY], (r, t) => eq([t, r.open], [t, "ear"])); });
+test("ear: beside another complaint, one answer", () => {
+  each(["fever, ear pain", "ear pain and fever", "cough, runny nose, ear pain", "sore throat and ear pain", "headache and ear pain"], [M33, KID3, null], (r, t) => ok(EAR.test(r.open) && r.open.includes("+"), t + ": " + r.open));
+  each(["toothache and earache"], [M33, null], (r, t) => ok(EAR.test(r.open) && /mouth/.test(r.open), t + ": " + r.open));
+  each(["ear pain and jaw pain"], [M33, null], (r, t) => eq([t, r.open], [t, "ear"]));
+  each(["vertigo and hearing loss", "dizziness and ringing in ears"], [M33, null], (r, t) => eq([t, r.open], [t, "dizziness"])); });
+test("ear: what must not open it", () => {
+  each(["rash behind ears", "itching behind ears", "scabs behind ears", "swelling in front of ear", "swelling below ear", "parotid swelling", "cut on ear", "torn ear lobe", "dog bite on ear", "insect bite on ear", "burn on ear", "hearing voices", "hears voices", "hard of hearing for years, cough 3 days", "known deaf, fever 2 days", "fever, no ear pain", "cough for 3 days, old ear discharge",
+    "took 20 aspirin tablets, ringing in ears", "toothache radiating to ear", "sore throat radiating to the ear", "fell from roof, bleeding from ear", "clear fluid from ear after head injury"], [M33, null], (r, t) => ok(!EAR.test(r.open), t + ": " + r.open)); });
+test("ear: the cause that leads", () => {
+  earFirst([["ear wax", "ear-wax"], ["insect in ear", "ear-insect"], ["bead in ear", "ear-foreign-body"], ["itching in ear", "otomycosis"], ["ear discharge for 3 months", "chronic-otitis"], ["ear pain after flight", "ear-barotrauma"], ["slapped on ear, ear pain", "eardrum-perforation"], ["sudden hearing loss 1 day", "sudden-deafness"], ["ear pain, fever, cold", "ear-infection"], ["ear pain, pain on touching ear", "otitis-externa"], ["swelling behind the ear, fever, ear discharge", "mastoiditis"]], [M33, null]);
+  earFirst([["hearing loss for 5 years", "age-deafness"]], [{ ageY: 72, ageM: 864, sex: "m" }]); earFirst([["hearing loss for 5 years, works in quarry", "noise-deafness"], ["ringing in ears, drilling work", "noise-deafness"]], [M33]);
+  earFirst([["ear pain, fever", "ear-infection"], ["ear discharge 5 days", "ear-infection"], ["ear discharge for 1 month", "chronic-otitis"], ["bead in ear", "ear-foreign-body"], ["swelling behind ear, fever, ear pain", "mastoiditis"]], [KID3]);
+  earFirst([["does not startle to sound", "congenital-deafness"], ["ear discharge, fever, not feeding", "newborn-sepsis"], ["ear discharge | feeding less, feels hot", "newborn-sepsis"]], [BABY]);
+  earFirst([["ear discharge, vertigo, facial weakness", "cholesteatoma"]], [M33, null]); });
+test("ear: a real word one letter away is not an ear word", () => {
+  ["wound not healing", "sore on leg, not healing", "took drugs from shop", "works in field, back pain", "blood drugs", "not healed"].forEach(t => ok(!EAR.test(danger(t, M33).open), t + ": " + danger(t, M33).open)); });
+test("ear: the red lines, in any word order", () => {
+  each(["ear discharge | feeding less", "ear discharge, feels hot", "ear pain | baby turned blue", "ear discharge | not breathing", "ear discharge | moving less"], [BABY], (r, t) => ok(/under 2 months/i.test(r.act), t + ": " + r.act));
+  each(["ear pain | cannot open mouth, drooling", "earache, muffled voice, fever"], [M33, KID3, null], (r, t) => ok(/abscess/i.test(r.act), t + ": " + r.act));
+  each(["ear discharge | stiff jaw, spasms", "ear pain, stiff body and spasms"], [M33, KID3, null], (r, t) => ok(/tetanus/i.test(r.act), t + ": " + r.act));
+  each(["hearing loss | fever, drowsy", "ear pain | fever, purple spots", "fever 3 days | ear discharge, vomiting"], [M33, KID3, null], (r, t) => ok(/mening|brain/i.test(r.act), t + ": " + r.act));
+  each(["ear pain, swelling behind the ear", "swelling behind ear, fever, ear discharge", "ear discharge | tender swelling behind the ear", "ear pushed forward, fever", "mastoiditis"], [M33, KID3, null], (r, t) => ok(/mastoiditis/i.test(r.act), t + ": " + r.act));
+  each(["ear discharge, severe headache, vomiting", "ear pain, stiff neck", "drowsy, ear discharge", "ear discharge | seizure this morning", "headache, neck stiffness | ear discharge for years", "fever, confused | pus from the ear"], [M33, KID3, null], (r, t) => ok(/mening|brain/i.test(r.act), t + ": " + r.act));
+  each(["ear pain, facial weakness", "face is deviated, ear discharge", "blisters on ear, facial palsy", "ear pain | mouth pulled to one side", "cannot close eye, ear pain"], [M33, KID11, null], (r, t) => ok(/facial/i.test(r.act), t + ": " + r.act));
+  each(["severe ear pain, diabetic", "diabetes, ear pain at night", "ear pain 3 weeks | on chemotherapy", "ear pain | known diabetic"], [M55, null], (r, t) => ok(/necroti/i.test(r.act), t + ": " + r.act));
+  each(["sudden hearing loss", "suddenly deaf in left ear since morning", "sudden loss of hearing in one ear"], [M33, null], (r, t) => ok(/24 hours/.test(r.act), t + ": " + r.act));
+  each(["battery in ear", "button battery in ear", "put a battery in his ear", "ear pain | button battery missing from toy"], [M33, KID3, null], (r, t) => ok(/battery/i.test(r.act), t + ": " + r.act));
+  each(["swelling of ear after a blow", "ear swollen after slap", "boxing injury, ear swollen and soft"], [M33, KID11, null], (r, t) => ok(/haematoma/i.test(r.act), t + ": " + r.act)); });
+test("ear: quiet when there is no danger", () => {
+  each(["ear pain 2 days", "ear wax", "itching in ear", "blocked ear", "ringing in ears for 2 years", "insect in ear", "bead in ear", "ear discharge 3 days", "ear pain, cold", "hearing loss for 5 years", "ear pain after swimming", "ear pain, no headache, no swelling behind the ear", "water in ear"], [M33, KID11, null], (r, t) => eq([t, r.act], [t, ""])); });
+test("ear: after a blow to the head the head injury stays on top", () => {
+  each(["fell from roof, bleeding from ear", "blood from ear after fall", "clear fluid from ear after head injury", "ear pain | fell from roof, blood from the ear, vomiting"], [M33, KID11, null], (r, t) => ok(/injury/.test(r.open) && /^[^.]*head injury|^Head|^[^.]*blow to the head/i.test(r.act), t + ": " + r.open + " / " + r.act));
+  each(["slapped on ear, bleeding from ear", "slapped by husband, bleeding from ear"], [M33, null], (r, t) => ok(r.ids.slice(0, 6).includes("eardrum-perforation"), t + ": " + r.ids.slice(0, 7))); });
+test("ear: never what harms", () => {
+  const all = ["adult", "child", "infant"].map(b => b === "adult" ? D : OPD.dataFor(D, b));
+  all.forEach(d => ((d.presentations.ear || {}).ddx || []).forEach(x => (d.ddx[x.id].treatment || []).filter(o => o.role !== "avoid").forEach(o => ok(!/NEOMYCIN|RANITIDINE|POLYMYXIN/.test(o.formulary) && !(/GENTAMICIN/.test(o.formulary) && !/IV|IM/.test(o.dose.text)), x.id + ": " + o.formulary))));
+  ["chronic-otitis", "cholesteatoma", "eardrum-perforation", "ear-foreign-body"].forEach(id => all.slice(0, 2).forEach(d => ok(/syringe|water/i.test(JSON.stringify([d.ddx[id].noFirstLineVerdict, d.ddx[id].avoid, d.ddx[id].treatment])), id + " has no word on syringing")));
+  ok(D.presentations.ear && D.presentations.ear.ddx.length > 25, "no screen"); });
+test("ear: the doses", () => {
+  const of = (d, id, re) => ((d.ddx[id] || {}).treatment || []).filter(o => re.test(o.formulary) && o.role !== "avoid"), C = OPD.dataFor(D, "child"), B = OPD.dataFor(D, "infant"), kg = (o, wt, m) => OPD.doseText(o, { wt, ageY: Math.floor((m || 36) / 12), ageM: m || 36 });
+  ok(/4 drops/.test(of(D, "chronic-otitis", /CIPRO/)[0].dose.text)); ok(/500 mg/.test(of(D, "ear-infection", /^AMOXICILLIN$/)[0].dose.text)); ok(/2 g/.test(of(D, "mastoiditis", /CEFTRIAXONE/)[0].dose.text)); ok(/800 mg/.test(of(D, "ramsay-hunt", /ACYCLOVIR/)[0].dose.text));
+  ok(/1 to 2 drops/.test(of(C, "chronic-otitis", /CIPRO/)[0].dose.text)); ok(/300 mg/.test(kg(of(C, "ear-infection", /^AMOXICILLIN$/)[0], 12))); ok(/600 mg/.test(kg(of(C, "mastoiditis", /^AMPICILLIN$/)[0], 12)));
+  const p = of(D, "sudden-deafness", /PREDNISOLONE/)[0]; ok(/60 mg/.test(OPD.doseText(p, { wt: 90, ageY: 40 })), OPD.doseText(p, { wt: 90, ageY: 40 })); ok(of(B, "newborn-sepsis", /AMPICILLIN/).length, "baby without ampicillin"); });

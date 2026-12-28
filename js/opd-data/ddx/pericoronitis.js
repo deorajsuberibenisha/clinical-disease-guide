@@ -101,7 +101,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Syringe warm saline under the flap, clean it out. Hot salt water 3 to 4 times a day. Dentist this week; today with trismus or a swollen floor of the mouth.",
   "sources": ["guide", "murtagh-ch41"],
   "short": "Pericoronitis",
-  "weights": {"mouth": 1.1},
+  "weights": {"mouth": 1.1, "ear": 0.25},
   "signs": ["pericoronitis", "impacted wisdom tooth", "impacted third molar"],
   "look": [
    {"sys": "ent", "text": "Red flap over the last lower molar, pus; fingers between the teeth"}

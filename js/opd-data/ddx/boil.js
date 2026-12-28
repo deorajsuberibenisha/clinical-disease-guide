@@ -110,7 +110,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Warm wet cloth 10 minutes, 4 times a day, until it is soft; then open it, let all the pus out, clean and cover. Do not squeeze, above all on the nose and upper lip. A breast, hand, neck or anal abscess goes to the surgeon.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch113"],
   "short": "Furuncle or abscess",
-  "weights": {"rash-itch": 1.0, "fever": 0.3, "vaginal-discharge": 0.15},
+  "weights": {"rash-itch": 1.0, "fever": 0.3, "vaginal-discharge": 0.15, "ear": 0.5},
   "signs": [
    "boil",
    "boils",

@@ -59,7 +59,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Home for 5 days from the swelling. Fluids, soft food, nothing sour. No antibiotic. Orchitis: support and pain relief. Report it.",
   "sources": ["stg2024", "guide"],
   "short": "Mumps",
-  "weights": {"mouth": 0.6, "fever": 0.1},
+  "weights": {"mouth": 0.6, "fever": 0.1, "ear": 0.3},
   "signs": ["mumps", "parotitis", "bilateral parotid swelling"],
   "look": [
    {"sys": "ent", "text": "Earlobe pushed up, red duct opening"},

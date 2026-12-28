@@ -83,7 +83,8 @@ OPD_DATA.add("ddx", {
    "chest-pain": 0.6,
    "breathlessness": 0.8,
    "nose": 3.2,
-   "headache": 1
+   "headache": 1,
+   "ear": 0.3
   },
   "signs": [],
   "look": [

@@ -640,8 +640,8 @@ OPD_DATA.add("exam", {
  "ears": {
   "label": "Ears and hearing",
   "system": "ent",
-  "order": 130,
-  "normal": "Both ear canals clear, both tympanic membranes intact and not red, hears a whisper on each side, no mastoid swelling",
+  "order": 129,
+  "normal": "Both ear canals clear, both tympanic membranes intact and not red, hears a whisper on each side, no mastoid swelling, pinna not red or swollen",
   "placeholder": "e.g. foul discharge from an attic perforation of the right drum",
   "note": "Ears",
   "child": {
@@ -652,6 +652,14 @@ OPD_DATA.add("exam", {
    "note": "Ears",
    "normal": "Both ear canals clear, both tympanic membranes intact and not red, startles or turns to sound, no mastoid swelling"
   }
+ },
+ "hearing": {
+  "label": "Tuning fork (512 Hz)",
+  "system": "ent",
+  "order": 130,
+  "normal": "Weber central, rinne: air louder than bone on both sides",
+  "placeholder": "e.g. Weber to the right, right ear: bone louder than air (conductive)",
+  "note": "Tuning fork"
  },
  "nose-sinuses": {
   "label": "Nose and sinuses",

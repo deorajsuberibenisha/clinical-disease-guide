@@ -137,7 +137,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "neml2025", "murtagh-ch35"],
   "short": "Stroke or TIA",
-  "weights": {"dizziness": 1.4, "snake-bite": 0.1, "eye": 0.2},
+  "weights": {"dizziness": 1.4, "snake-bite": 0.1, "eye": 0.2, "ear": 0.15},
   "signs": [
    "weakness of one side",
    "weakness on one side",

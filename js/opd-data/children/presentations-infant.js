@@ -20229,5 +20229,656 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-fits", "weight": 0.4}
    ]
   }
+ },
+ "ear": {
+  "title": "Ear problems, in a young baby",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "ear-infection",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pus from the ear, feeds well, no fever",
+      "keywords": [
+       "discharge from ear",
+       "discharge from ears",
+       "discharge from the ear",
+       "discharge from right ear",
+       "discharge from left ear",
+       "discharge from both ears",
+       "discharge in ear",
+       "discharge in ears",
+       "discharge in the ear",
+       "discharge in right ear",
+       "discharge in left ear",
+       "discharge in both ears",
+       "pus from ear",
+       "pus from ears",
+       "pus from the ear",
+       "pus from right ear",
+       "pus from left ear",
+       "pus from both ears",
+       "pus in ear",
+       "pus in ears",
+       "feeding well",
+       "feeds well"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["feeding well", "feeds well", "no fever", "playful"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever or cold, feeds less, moves less, seizures",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "feeding less",
+       "less feeding",
+       "sucks less",
+       "sucking less",
+       "drinks less",
+       "feels hot",
+       "feeling hot",
+       "feels cold",
+       "body cold",
+       "cold body",
+       "moving less",
+       "moves less",
+       "not moving",
+       "not active",
+       "less active",
+       "inactive",
+       "floppy",
+       "limp",
+       "not waking for feeds",
+       "not waking to feed",
+       "not waking",
+       "very sleepy",
+       "lethargic",
+       "drowsy",
+       "weak cry",
+       "convulsions",
+       "jerking",
+       "cold to touch",
+       "sleepy",
+       "fits",
+       "convulsion",
+       "fast breathing",
+       "jaundice"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "feeding less",
+       "less feeding",
+       "sucks less",
+       "sucking less",
+       "drinks less",
+       "feels hot",
+       "feeling hot",
+       "feels cold",
+       "body cold",
+       "cold body",
+       "moving less",
+       "moves less",
+       "not moving",
+       "not active",
+       "less active",
+       "inactive",
+       "floppy",
+       "limp",
+       "not waking for feeds",
+       "not waking to feed",
+       "not waking",
+       "very sleepy",
+       "lethargic",
+       "drowsy",
+       "weak cry",
+       "convulsions",
+       "jerking",
+       "cold to touch",
+       "sleepy",
+       "fits",
+       "convulsion",
+       "fast breathing",
+       "jaundice"
+      ],
+      "add": 2.8
+     }
+    ]
+   },
+   {
+    "id": "congenital-deafness",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Does not startle or wake to sound",
+      "keywords": [
+       "does not respond to sound",
+       "does not respond to sounds",
+       "not responding to sound",
+       "not responding to sounds",
+       "no response to sound",
+       "does not turn to sound",
+       "not turning to sound",
+       "does not startle",
+       "does not startle to sound",
+       "not startling",
+       "not startling to sound",
+       "does not startle to loud sound",
+       "no startle",
+       "no startle to sound",
+       "does not wake to sound",
+       "does not hear",
+       "failed hearing screening",
+       "failed hearing screen",
+       "failed newborn hearing screening",
+       "failed hearing test",
+       "hearing screening",
+       "hearing screening failed",
+       "failed oae",
+       "not responding to name",
+       "does not respond to name",
+       "does not respond when called",
+       "does not respond to voice",
+       "not responding to voice",
+       "speech delay",
+       "delayed speech",
+       "delay in speech",
+       "delay speech",
+       "late speech",
+       "late talking",
+       "late to talk",
+       "not talking yet",
+       "not yet talking",
+       "does not talk yet",
+       "not speaking yet",
+       "not talking at 2 years",
+       "not talking at 3 years",
+       "speech problem",
+       "poor speech",
+       "unclear speech",
+       "speech not clear",
+       "deaf",
+       "deafness",
+       "hard of hearing"
+      ]
+     },
+     {
+      "text": "Intensive care, gentamicin, jaundice, a deaf parent",
+      "keywords": [
+       "nicu",
+       "in nicu",
+       "admitted in nicu",
+       "premature",
+       "preterm",
+       "born early",
+       "gentamicin",
+       "exchange transfusion",
+       "jaundice",
+       "meningitis",
+       "after meningitis",
+       "mumps",
+       "rubella",
+       "cmv",
+       "family history of deafness",
+       "deaf parents",
+       "deaf brother",
+       "deaf sister",
+       "parents deaf",
+       "birth asphyxia",
+       "low birth weight",
+       "born small"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "does not respond to sound",
+       "does not respond to sounds",
+       "not responding to sound",
+       "not responding to sounds",
+       "no response to sound",
+       "does not turn to sound",
+       "not turning to sound",
+       "does not startle",
+       "does not startle to sound",
+       "not startling",
+       "not startling to sound",
+       "does not startle to loud sound",
+       "no startle",
+       "no startle to sound",
+       "does not wake to sound",
+       "does not hear",
+       "failed hearing screening",
+       "failed hearing screen",
+       "failed newborn hearing screening",
+       "failed hearing test",
+       "hearing screening",
+       "hearing screening failed",
+       "failed oae",
+       "not responding to name",
+       "does not respond to name",
+       "does not respond when called",
+       "does not respond to voice",
+       "not responding to voice",
+       "speech delay",
+       "delayed speech",
+       "delay in speech",
+       "delay speech",
+       "late speech",
+       "late talking",
+       "late to talk",
+       "not talking yet",
+       "not yet talking",
+       "does not talk yet",
+       "not speaking yet",
+       "not talking at 2 years",
+       "not talking at 3 years",
+       "speech problem",
+       "poor speech",
+       "unclear speech",
+       "speech not clear",
+       "deaf",
+       "deafness",
+       "hard of hearing"
+      ],
+      "add": 1.8
+     },
+     {
+      "words": [
+       "nicu",
+       "in nicu",
+       "admitted in nicu",
+       "premature",
+       "preterm",
+       "born early",
+       "gentamicin",
+       "exchange transfusion",
+       "jaundice",
+       "meningitis",
+       "after meningitis",
+       "mumps",
+       "rubella",
+       "cmv",
+       "family history of deafness",
+       "deaf parents",
+       "deaf brother",
+       "deaf sister",
+       "parents deaf",
+       "birth asphyxia",
+       "low birth weight",
+       "born small"
+      ],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "newborn-local-infection",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Pustules, red skin behind the ear",
+      "keywords": ["red", "boil", "pus spots", "pustules", "abscess", "redness"]
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bruise of the ear, blood, no clear story",
+      "keywords": [
+       "bruised ear",
+       "bruise on ear",
+       "bruises on ear",
+       "bruise on the ear",
+       "bruise behind ear",
+       "slapped",
+       "beaten",
+       "does not fit",
+       "story changes",
+       "old bruises",
+       "many bruises",
+       "bleeding from ear",
+       "bleeding from ears",
+       "bleeding from the ear",
+       "bleeding from right ear",
+       "bleeding from left ear",
+       "bleeding from both ears",
+       "bleeding in ear",
+       "bleeding in ears",
+       "bleeding in the ear",
+       "bleeding in right ear",
+       "bleeding in left ear",
+       "bleeding in both ears",
+       "bruise",
+       "bruises",
+       "fell",
+       "dropped"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "bruised ear",
+       "bruise on ear",
+       "bruises on ear",
+       "bruise on the ear",
+       "bruise behind ear",
+       "slapped",
+       "beaten",
+       "does not fit",
+       "story changes",
+       "old bruises",
+       "many bruises",
+       "bruise",
+       "bruises",
+       "fell",
+       "dropped"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "tetanus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sucked well, then cannot open the mouth; stiff, spasms",
+      "keywords": ["cannot open mouth", "stiff jaw", "jaw stiff", "spasms", "stiff body", "cannot suck"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["cannot open mouth", "stiff jaw", "jaw stiff", "spasms", "stiff body"],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "ear-foreign-body",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Put in by another child",
+      "keywords": [
+       "foreign body in ear",
+       "foreign body in the ear",
+       "foreign body in right ear",
+       "foreign body in left ear",
+       "fb in ear",
+       "fb in the ear",
+       "fb in right ear",
+       "fb in left ear",
+       "bead in ear",
+       "bead in the ear",
+       "bead in right ear",
+       "bead in left ear",
+       "seed in ear",
+       "seed in the ear",
+       "seed in right ear",
+       "seed in left ear",
+       "maize in ear",
+       "maize in the ear",
+       "maize in right ear",
+       "maize in left ear",
+       "brother",
+       "sister"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ear-insect",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Sudden screaming; an insect seen",
+      "keywords": [
+       "insect in ear",
+       "insect in the ear",
+       "insect in right ear",
+       "insect in left ear",
+       "cockroach in ear",
+       "cockroach in the ear",
+       "cockroach in right ear",
+       "cockroach in left ear",
+       "ant in ear",
+       "ant in the ear",
+       "ant in right ear",
+       "ant in left ear",
+       "fly in ear",
+       "fly in the ear",
+       "fly in right ear",
+       "fly in left ear",
+       "tick in ear",
+       "tick in the ear",
+       "tick in right ear",
+       "tick in left ear",
+       "leech in ear",
+       "leech in the ear",
+       "leech in right ear",
+       "leech in left ear",
+       "maggots in ear",
+       "maggots in the ear",
+       "maggots in right ear",
+       "maggots in left ear",
+       "worm in ear",
+       "worm in the ear"
+      ]
+     }
+    ]
+   }
+  ],
+  "testsFrom": [
+   {"from": 0, "score": 1.5}
+  ],
+  "danger": [
+   {
+    "id": "sepsis",
+    "ddx": "newborn-sepsis",
+    "text": "Serious infection: fever or cold, feeds less, moves less, seizures"
+   },
+   {
+    "id": "harm",
+    "ddx": "injury-abuse",
+    "sites": ["blood", "hit", "swelling"],
+    "text": "Non-accidental injury: a bruised or bleeding ear"
+   },
+   {
+    "id": "silent",
+    "ddx": "congenital-deafness",
+    "sites": ["deaf", "speech", "sudden"],
+    "text": "Permanent hearing loss: does not startle to sound"
+   }
+  ],
+  "course": [
+   {
+    "from": 0,
+    "sites": ["discharge", "pain"],
+    "text": "see again after 2 days; feeds less or has a fever: serious infection, first doses and refer (IMNCI)"
+   }
+  ],
+  "do": [
+   {"text": "Watch a feed; temperature, breaths for a full minute, moves on his own?", "lead": true},
+   {"text": "Both ears and behind them; undress: umbilicus, skin, bruises", "lead": true},
+   {
+    "text": "Dry the ear with a clean wick 3 times a day, nothing dropped in",
+    "sites": ["discharge", "pain"],
+    "named": true
+   },
+   {
+    "text": "Clap out of vision: startles? In doubt, refer for audiometry",
+    "sites": ["deaf", "speech", "sudden"],
+    "named": true
+   }
+  ],
+  "avoid": "Oil, breast milk or drops in the ear; cotton buds",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "Pus from the ear and nothing else: local bacterial infection, amoxicillin for 5 days, see again after 2 days (IMNCI).",
+     "With any danger sign or fever: first doses of ampicillin and gentamicin IM, refer now.",
+     "Every baby: a hearing screen by 1 month; intensive care or gentamicin over 5 days needs one most."
+    ],
+    "sources": ["imnci2025", "guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: a preauricular pit or tag (audiometry), a folded ear, seborrhoeic dermatitis behind the ears, bleeding from a missing vitamin K dose, congenital syphilis, choanal atresia or a cleft palate.",
+  "extraExam": ["general", "ears", "growth", "skin", "motor"],
+  "noButton": ["itch", "ringing", "blocked"],
+  "siteDdx": {
+   "pain": [
+    {"id": "tetanus", "weight": 0.3},
+    {"id": "newborn-sepsis", "weight": 2.6},
+    {"id": "ear-infection", "weight": 2.6},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "discharge": [
+    {"id": "tetanus", "weight": 0.3},
+    {"id": "newborn-sepsis", "weight": 2.6},
+    {"id": "ear-infection", "weight": 2.6},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "deaf": [
+    {"id": "congenital-deafness", "weight": 4.0},
+    {"id": "newborn-sepsis", "weight": 0.6},
+    {"id": "ear-infection", "weight": 0.4}
+   ],
+   "speech": [
+    {"id": "congenital-deafness", "weight": 4.0},
+    {"id": "newborn-sepsis", "weight": 0.6},
+    {"id": "ear-infection", "weight": 0.4}
+   ],
+   "sudden": [
+    {"id": "congenital-deafness", "weight": 4.0},
+    {"id": "newborn-sepsis", "weight": 0.6},
+    {"id": "ear-infection", "weight": 0.4}
+   ],
+   "ringing": [
+    {"id": "congenital-deafness", "weight": 4.0},
+    {"id": "newborn-sepsis", "weight": 0.6},
+    {"id": "ear-infection", "weight": 0.4}
+   ],
+   "swelling": [
+    {"id": "newborn-sepsis", "weight": 2.2},
+    {"id": "injury-abuse", "weight": 1.8},
+    {"id": "ear-infection", "weight": 1.4},
+    {"id": "newborn-local-infection", "weight": 1.6}
+   ],
+   "boil": [
+    {"id": "newborn-sepsis", "weight": 2.2},
+    {"id": "injury-abuse", "weight": 1.8},
+    {"id": "ear-infection", "weight": 1.4},
+    {"id": "newborn-local-infection", "weight": 1.6}
+   ],
+   "blood": [
+    {"id": "injury-abuse", "weight": 3.0},
+    {"id": "newborn-sepsis", "weight": 1.2},
+    {"id": "ear-infection", "weight": 1.2}
+   ],
+   "hit": [
+    {"id": "injury-abuse", "weight": 3.0},
+    {"id": "newborn-sepsis", "weight": 1.2},
+    {"id": "ear-infection", "weight": 1.2}
+   ],
+   "blocked": [
+    {"id": "ear-infection", "weight": 1.6},
+    {"id": "congenital-deafness", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 0.8}
+   ],
+   "itch": [
+    {"id": "newborn-local-infection", "weight": 1.6},
+    {"id": "ear-infection", "weight": 1.2},
+    {"id": "newborn-sepsis", "weight": 0.6}
+   ],
+   "object": [
+    {"id": "ear-foreign-body", "weight": 4.0},
+    {"id": "ear-insect", "weight": 1.6},
+    {"id": "injury-abuse", "weight": 0.6}
+   ],
+   "insect": [
+    {"id": "ear-insect", "weight": 4.4},
+    {"id": "ear-foreign-body", "weight": 1.0}
+   ]
+  }
  }
 });

@@ -288,5 +288,27 @@ OPD_DATA.add("sources", {
  "msd-poisons": {
   "cite": "MSD Manual, Professional version. Symptoms and treatment of specific poisons.",
   "url": "https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/specific-poisons"
- }
+ },
+ "murtagh-ch39": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 39: The painful ear."},
+ "murtagh-ch33": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 33: Deafness and hearing loss."},
+ "msf-otitis-externa": {
+  "cite": "Médecins Sans Frontières. Clinical guidelines: diagnosis and treatment manual. Acute otitis externa.",
+  "url": "https://medicalguidelines.msf.org/en/viewport/CG/english/acute-otitis-externa-16689232.html"
+ },
+ "msf-aom": {
+  "cite": "Médecins Sans Frontières. Clinical guidelines: diagnosis and treatment manual. Acute otitis media (AOM).",
+  "url": "https://medicalguidelines.msf.org/en/viewport/CG/english/acute-otitis-media-aom-16689234.html"
+ },
+ "msf-csom": {
+  "cite": "Médecins Sans Frontières. Clinical guidelines: diagnosis and treatment manual. Chronic suppurative otitis media (CSOM).",
+  "url": "https://medicalguidelines.msf.org/en/viewport/CG/english/chronic-suppurative-otitis-media-csom-16689236.html"
+ },
+ "msf-ear-drops": {
+  "cite": "Médecins Sans Frontières. Essential drugs. Ciprofloxacin ear drops.",
+  "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/ciprofloxacin-ear-drops-16688744.html"
+ },
+ "roberts-ch64": {
+  "cite": "Roberts and Hedges' Clinical Procedures in Emergency Medicine and Acute Care. 7th ed. Chapter 64: Otolaryngologic procedures."
+ },
+ "macleod-ch9": {"cite": "Macleod's Clinical Examination. 15th ed. Chapter 9: The ear, nose and throat."}
 });

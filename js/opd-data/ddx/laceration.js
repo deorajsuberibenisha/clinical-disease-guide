@@ -105,7 +105,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "msf-wound", "murtagh-ch122", "neml2025"],
   "short": "Laceration",
-  "weights": {"injury": 2.4, "mouth": 0.3},
+  "weights": {"injury": 2.4, "mouth": 0.3, "ear": 0.3},
   "signs": [],
   "look": [
    {"sys": "skin", "text": "Depth, dirt, edges; floor of the wound while the joint moves"},

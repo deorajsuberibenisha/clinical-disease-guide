@@ -226,6 +226,13 @@ OPD_DATA.add("ddx", {
        "arching"
       ]
      ]
+    },
+    {
+     "text": "Trismus, a stiff body or spasms with an ear complaint: tetanus, which can start from a discharging ear. Dark quiet room, airway ready, refer now to a hospital with an ICU",
+     "only": {
+      "complaints": ["ear"]
+     },
+     "words": ["stiff jaw", "jaw stiff", "locked jaw", "lockjaw", "spasms", "spasm", "stiff body", "body stiff", "tetanus"]
     }
    ],
    "notIn": ["mouth"]

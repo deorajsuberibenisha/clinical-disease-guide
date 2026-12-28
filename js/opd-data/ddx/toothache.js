@@ -75,7 +75,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Dentist: at every hospital, not at a PHC or THC (HSS 2019). Filling, root treatment or extraction is the cure.",
   "sources": ["stg2024", "guide", "murtagh-ch41", "msf-dental"],
   "short": "Dental caries or pulpitis",
-  "weights": {"mouth": 2.4, "headache": 0.1},
+  "weights": {"mouth": 2.4, "headache": 0.1, "ear": 0.5},
   "signs": ["dental caries", "pulpitis", "deep cavity", "carious tooth"],
   "look": [
    {"sys": "ent", "text": "Cavity, black tooth; tap each one; gum beside it"}

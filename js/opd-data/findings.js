@@ -3049,6 +3049,81 @@ OPD_DATA.add("findings", {
   "plain": "bruise behind the ear or blood in the canal",
   "off": ["both ear canals clear", "no mastoid swelling"]
  },
+ "fungus": {
+  "line": "ears",
+  "text": "white or grey fluff with black dots in the canal",
+  "off": ["both ear canals clear"]
+ },
+ "canal-boil": {
+  "line": "ears",
+  "text": "one red tender lump at the opening of the canal",
+  "off": ["both ear canals clear"]
+ },
+ "canal-granulation": {
+  "line": "ears",
+  "text": "red granulation on the floor of the canal",
+  "off": ["both ear canals clear"]
+ },
+ "ear-object": {
+  "line": "ears",
+  "text": "object seen in the canal",
+  "off": ["both ear canals clear"]
+ },
+ "ear-live": {
+  "line": "ears",
+  "text": "insect or leech seen in the canal",
+  "off": ["both ear canals clear"]
+ },
+ "drum-torn": {
+  "line": "ears",
+  "text": "ragged hole in the drum with blood",
+  "off": ["both ear canals clear", "both tympanic membranes intact and not red"]
+ },
+ "drum-dull": {
+  "line": "ears",
+  "text": "dull drum with fluid or bubbles behind it",
+  "off": ["both tympanic membranes intact and not red"]
+ },
+ "drum-in": {
+  "line": "ears",
+  "text": "drum drawn in",
+  "off": ["both tympanic membranes intact and not red"]
+ },
+ "hole-dry": {
+  "line": "ears",
+  "text": "dry hole in the drum",
+  "off": ["both tympanic membranes intact and not red"]
+ },
+ "ear-forward": {
+  "line": "ears",
+  "text": "ear pushed forward and down",
+  "off": ["no mastoid swelling", "pinna not red or swollen"]
+ },
+ "pinna-red": {
+  "line": "ears",
+  "text": "red hot pinna with the lobe spared",
+  "off": ["pinna not red or swollen"]
+ },
+ "pinna-soft": {
+  "line": "ears",
+  "text": "soft bluish swelling of the pinna",
+  "off": ["pinna not red or swollen"]
+ },
+ "hear-both": {
+  "line": "ears",
+  "text": "whisper not heard on either side",
+  "off": ["hears a whisper on each side", "hears normally", "startles or turns to sound"]
+ },
+ "fork-conductive": {
+  "line": "hearing",
+  "text": "Weber to the bad ear and bone louder than air there: conductive",
+  "off": ["weber central", "rinne: air louder than bone on both sides"]
+ },
+ "fork-nerve": {
+  "line": "hearing",
+  "text": "Weber to the good ear and air louder than bone: sensorineural",
+  "off": ["weber central"]
+ },
  "clear-nose": {
   "line": "nose-sinuses",
   "text": "clear rhinorrhoea",

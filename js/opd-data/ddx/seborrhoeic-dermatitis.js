@@ -56,7 +56,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "It comes and goes for life: treat the flares. A medicated shampoo from the shop for the scalp. Test for HIV when it is severe.",
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch112"],
   "short": "Seborrhoeic dermatitis",
-  "weights": {"rash-itch": 1.2},
+  "weights": {"rash-itch": 1.2, "ear": 0.7},
   "signs": ["seborrhoeic", "seborrheic", "dandruff", "greasy scales", "greasy scale"],
   "look": [
    {"sys": "skin", "text": "Eyebrows, beside the nose, behind the ears, mid-chest: greasy scale"}

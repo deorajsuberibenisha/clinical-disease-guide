@@ -18,7 +18,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Ears clear, and hearing worse on one side: refer to ENT for audiometry, then an MRI. No tablet helps. Do not call it age or wax without looking.",
   "sources": ["guide", "murtagh-ch35"],
   "short": "Vestibular schwannoma",
-  "weights": {"dizziness": 0.3},
+  "weights": {"dizziness": 0.3, "ear": 0.35},
   "signs": [],
   "look": [
    {"sys": "ent", "text": "Hears less on one side, ear clear"},

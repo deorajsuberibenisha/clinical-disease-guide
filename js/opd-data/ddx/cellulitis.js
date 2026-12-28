@@ -139,7 +139,8 @@ OPD_DATA.add("ddx", {
    "snake-bite": 0.45,
    "animal-bite": 0.3,
    "injury": 0.4,
-   "mouth": 0.3
+   "mouth": 0.3,
+   "ear": 0.5
   },
   "signs": ["cellulitis", "erysipelas", "out of proportion", "necrotising", "necrotizing"],
   "look": [

@@ -82,7 +82,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Fluids, massage towards the duct, something sour to suck. Pus that points, or no better in 2 days: refer. Stone, or a lump over 3 weeks: ENT or dental surgeon.",
   "sources": ["guide"],
   "short": "Sialadenitis or sialolithiasis",
-  "weights": {"mouth": 0.6},
+  "weights": {"mouth": 0.6, "ear": 0.2},
   "signs": ["sialadenitis", "salivary stone", "saliva stone", "sialolithiasis", "pus from the duct", "pus from duct"],
   "look": [
    {"sys": "ent", "text": "Press the node: pus from the duct? Feel for a stone under the tongue"}

@@ -366,7 +366,7 @@
     return s.slice(i) === l.slice(i + 1);
   }
   // a spelling slip keeps the first letter ("never" is not "fever"); these are real words one letter away
-  const REAL_WORDS = new Set(["confusion", "contusion", "fewer", "fiver", "couch", "conch", "chilli", "chilly", "waist", "waists", "wrist", "wrists", "saying", "wheel", "wheels", "wheat", "wells", "wets", "scald", "scalds", "scalp", "scale", "loose", "lose", "louise", "hides", "bull", "bully", "vehicle", "tinel", "waking", "want", "wants", "wanted"]);
+  const REAL_WORDS = new Set(["confusion", "contusion", "fewer", "fiver", "couch", "conch", "chilli", "chilly", "waist", "waists", "wrist", "wrists", "saying", "wheel", "wheels", "wheat", "wells", "wets", "scald", "scalds", "scalp", "scale", "loose", "lose", "louise", "hides", "bull", "bully", "vehicle", "tinel", "waking", "want", "wants", "wanted", "healing", "healed", "heals", "heads", "heading", "heard", "hearts", "drugs", "works", "words", "notes", "starting", "rinsing", "clearing", "flares", "median"]);
   const slip = (w, target) => target.length >= 5 && w.length >= 4 && !REAL_WORDS.has(w) && w[0] === target[0] && oneEdit(w, target);
 
   // the answer for each word is worked out once
@@ -389,6 +389,7 @@
     "no period pain", "no period pains", "no period problem", "no period problems", "no menstrual problem", "no menstrual problems", "no menstrual complaint", "no menstrual complaints",
     "nappy rash", "rash driving", "spots before the eyes", "spots in front of eyes", "spots in front of the eyes", "black spots in front of eyes", "dark spots in front of eyes", "black spots before the eyes",
     ...["peritonsillar", "tonsillar", "liver", "lung", "brain", "psoas"].map(a => `${a} abscess`),
+    ...["old", "past", "previous", "past history of"].flatMap(a => ["discharge", "infection", "infections", "pain", "surgery", "disease"].map(b => `${a} ear ${b}`)),     // the ear in passing
     ...["penicillin", "amoxicillin", "sulfa", "sulpha", "nsaid", "aspirin", "diclofenac", "ibuprofen", "ceftriaxone"].flatMap(a => [`${a} allergy`, `allergy to ${a}`, `allergic to ${a}`]),     // the allergy box, not a rash
     ...["measles", "chickenpox", "scabies"].flatMap(a => [`${a} contact`, `contact with ${a}`, `${a} vaccine`]),
     ...["pain back of", "pain in back of", "pain in the back of", "pain over back of", "pain over the back of", "pain on the back of", "pain at the back of"]     // "pain in the back of the neck" is not back pain
@@ -1008,6 +1009,7 @@
     injury: ["cut injury", "burn injury", "fall", "road traffic accident", "nail prick", "head injury", "crush injury", "assault", "electric shock", "infected wound", "wound dressing", "suture removal", "laceration", "abrasion", "fracture"],
     mouth: ["toothache", "bleeding gums", "mouth ulcers", "swollen cheek", "jaw pain", "white patch in mouth", "tooth knocked out", "bleeding after tooth extraction", "cannot open mouth", "lump in mouth", "sore tongue"],
     poison: ["poisoning", "pesticide poisoning", "organophosphate poisoning", "drug overdose", "paracetamol overdose", "alcohol intoxication", "mushroom poisoning", "swallowed foreign body", "fish bone in throat", "kerosene ingestion", "corrosive ingestion"],
+    ear: ["ear pain", "ear discharge", "decreased hearing", "blocked ear", "ear wax", "itching in ear", "ringing in ears", "insect in ear", "foreign body in ear", "swelling behind ear", "sudden hearing loss", "speech delay"],
     eye: ["red eye", "eye pain", "watering of eyes", "itchy eyes", "eye discharge", "foreign body in eye", "eye injury", "swollen eyelid", "blurred vision", "loss of vision", "stye"]
   };
   // short forms, written out
