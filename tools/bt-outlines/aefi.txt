@@ -1,0 +1,42 @@
+12 1. Introduction
+  14 Scope and objectives
+16 2. Adverse events following immunization
+  17 Vaccine reactions
+  18 Table: mild reactions
+  19 Table: serious reactions
+  20 Preventing reactions
+  21 Immunization errors
+  23 Coincidence and anxiety
+  24 Serious events, clusters
+26 3. Surveillance system
+  28 Case definitions
+  31 Roles and responsibilities
+  36 BFDA and national committee
+38 4. Reporting
+  40 Reporting ways (charts)
+  41 Table: reportable events and times
+44 5. Investigation
+  46 Table: causes of errors
+  47 Which cases, when
+  48 Team and planning
+  49 Death investigation
+  50 Clusters
+52 6. Laboratory
+  53 Vaccine samples
+  56 Samples from the patient
+57 7. Analysis of data
+  58 Rates, example
+60 8. Causality assessment
+  63 Criteria
+  64 Four steps
+  68 Algorithm and classes
+  69 Action afterwards
+71 9. Follow-up
+  72 Corrective actions
+  73 Communication and media
+77 References
+78 Annex I: reporting form
+80 Annex II: investigation form
+85 Annex III: death investigation
+88 Annex IV: laboratory request
+90 Annex V: causality worksheet
