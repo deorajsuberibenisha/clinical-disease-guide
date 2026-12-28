@@ -1,6 +1,7 @@
-/* Bhutan guidelines: Standard Treatment Guidelines 2024, chapter 1 (Emergency conditions). Our own summary; format in js/bt.js */
-CDG_BT.add("stg", [
-{ id: "1-1", ch: 1, n: "1.1", pg: "1–6", pdf: 24, t: "Check a very sick patient: ABCDE",
+/* Bhutan Standard Treatment Guidelines, 5th edition 2024, chapter 1 (Emergencies), pages 1 to 47. Our own summary; PDF page = printed + 23 */
+(function () {
+const topics = [
+{ id: "abcde", pg: "1–6", pdf: 24, t: "Check a very sick patient: ABCDE",
   one: ["Go through **A, B, C, D, E** in that order, within 5 minutes. **Treat each danger as soon as you find it**, before you move on. Start again whenever the patient changes."],
   b: [
     ["tb", "The five checks", ["Check", "Look for", "Do at once"], [
@@ -25,7 +26,7 @@ CDG_BT.add("stg", [
   flag: ["Dextrose 25% has **no volume or weight-based dose** here, and diazepam has no child dose. Use the hypoglycaemia and epilepsy chapters for doses."],
   rel: [["hypoglycaemia-adult", "Hypoglycaemia, adults"], ["trauma-adult", "Major trauma, adults"]] },
 
-{ id: "1-2", ch: 1, n: "1.2", pg: "6", pdf: 29, t: "Choking",
+{ id: "choke", pg: "6", pdf: 29, t: "Choking",
   one: ["If the person can cough hard, **let them cough**. If they cannot, use back blows, abdominal thrusts or chest thrusts that suit the age. If they pass out, **start CPR**."],
   b: [
     ["s", "Recognise it", ["Sudden trouble breathing while eating or drinking", "Cannot speak; may still cough", "Hands to the throat: the universal sign"]],
@@ -33,7 +34,7 @@ CDG_BT.add("stg", [
   cmp: [["Sequence", "Lists back blows, abdominal thrusts and chest thrusts, with no order or number", "Up to **5 back blows, then up to 5 abdominal thrusts**, and repeat", "Use 5 and 5. In a baby under 1 year never give abdominal thrusts: use chest thrusts", "adds", ["erc25b", "aha25b"]]],
   rel: [["arrest-adult", "Cardiac arrest and choking, adults"], ["foreign-body-aspiration", "Object in the airway"]] },
 
-{ id: "1-3", ch: 1, n: "1.3", pg: "7–9", pdf: 30, t: "Cardiac arrest in adults",
+{ id: "arrest", pg: "7–9", pdf: 30, t: "Cardiac arrest in adults",
   one: ["**No pulse in the neck or groin means cardiac arrest.** Start CPR at once: 30 compressions to 2 breaths. Shock early if the rhythm is shockable. Give adrenaline 1 mg every 3 to 5 minutes."],
   b: [
     ["do", "Basic life support", ["Make sure the place is safe. Check response, shout for help, send for the defibrillator.", "Look for breathing and feel for a pulse at the same time, for no more than 10 seconds.", "Pulse but no normal breathing: 1 breath every 6 seconds. Check the pulse every 2 minutes. Give naloxone if you suspect an opioid.", "No pulse: 30 compressions, 2 breaths. At least 5 cm deep, 100 to 120 a minute, full recoil.", "Attach the AED as soon as it comes. Shock if advised, and go straight back to compressions for 2 minutes."]],
@@ -55,7 +56,7 @@ CDG_BT.add("stg", [
   flag: ["The charts are the American Heart Association’s **2020** charts. New ones came out in October 2025.", "There is no chart for children here. Use the Emergency medicine booklet, chapter 3C, or the child chapters."],
   rel: [["arrest-adult", "Cardiac arrest, adults"], ["post-cardiac-arrest-care", "Care after cardiac arrest"], ["postarrest-child", "Care after arrest, children"]] },
 
-{ id: "1-4", ch: 1, n: "1.4", pg: "10–17", pdf: 33, t: "Any poisoning: first steps and the toxic patterns",
+{ id: "poison", pg: "10–17", pdf: 33, t: "Any poisoning: first steps and the toxic patterns",
   one: ["Treat the **patient before the poison**: ABCDE first. Then remove the poison, and ask if there is an antidote. The pattern of pupils, skin and pulse often tells you the drug group."],
   b: [
     ["s", "Ask", ["What, how much and when", "Every medicine in the house, alcohol, herbal and traditional medicine", "Empty strips or bottles, unusual smell"]],
@@ -78,7 +79,7 @@ CDG_BT.add("stg", [
     ["Stomach washout", "May be considered when charcoal does not bind the poison", "Rarely done: early, possibly fatal dose, no other treatment. No proven benefit and a risk of aspiration", "Do not do it routinely", "diff", ["msdgen"]]],
   rel: [["poisoning-adult", "Poisoning, adults"], ["poisoning-child", "Poisoning, children"]] },
 
-{ id: "1-4-1", ch: 1, n: "1.4.1 and 1.4.2", pg: "12–13", pdf: 35, t: "Stimulant and anticholinergic poisoning",
+{ id: "stim", pg: "12–13", pdf: 35, t: "Stimulant and anticholinergic poisoning",
   one: ["Both make the patient **agitated, hot and fast, with large pupils**. Touch the skin: **wet means a stimulant, dry means anticholinergic**. Treatment is supportive, with diazepam."],
   b: [
     ["tb", "Tell them apart", ["", "Stimulant", "Anticholinergic"], [
@@ -91,7 +92,7 @@ CDG_BT.add("stg", [
     ["High temperature", "Not mentioned", "Cool from outside, for example an ice bath or wet skin with a fan", "Measure the temperature and cool early", "adds", ["msdamp"]]],
   rel: [["stimulant-toxicity", "Stimulant poisoning"], ["anticholinergic-toxidrome", "Anticholinergic poisoning"]] },
 
-{ id: "1-4-3", ch: 1, n: "1.4.3", pg: "13–14", pdf: 36, t: "Pesticide poisoning (organophosphate, carbamate)",
+{ id: "op", pg: "13–14", pdf: 36, t: "Pesticide poisoning (organophosphate, carbamate)",
   one: ["**Wet, small pupils, slow pulse, wheeze** after contact with farm chemicals. Give **atropine and repeat every 5 minutes until the chest is dry**. Remove soaked clothes."],
   b: [
     ["s", "Recognise it", ["Tears, sweat, saliva, vomiting, diarrhoea, urine loss", "Pinpoint pupils and slow pulse", "Wheeze and wet lungs"]],
@@ -105,7 +106,7 @@ CDG_BT.add("stg", [
     ["Pralidoxime infusion, adult", "0.5 to 1 g an hour", "8 mg/kg an hour, which is about 0.5 g an hour at 60 kg", "Use the lower end. It helps weakness and never replaces atropine", "same", ["msdop"]]],
   rel: [["pesticide-poisoning", "Pesticide and rat poison"], ["poisoning-adult", "Poisoning, adults"]] },
 
-{ id: "1-4-4", ch: 1, n: "1.4.4 and 1.4.5", pg: "14–16", pdf: 37, t: "Opioid and sedative overdose",
+{ id: "opioid", pg: "14–16", pdf: 37, t: "Opioid and sedative overdose",
   one: ["**Pinpoint pupils and slow breathing: opioid.** Breathe for the patient, then give naloxone. **Normal pupils and drowsy: sedative.** Support breathing. Flumazenil only if health staff gave the drug."],
   b: [
     ["s", "Both can show", ["Drowsiness to coma, slow breathing", "Low pressure, slow pulse, low temperature"]],
@@ -119,7 +120,7 @@ CDG_BT.add("stg", [
   flag: ["No naloxone dose for children is given.", "Naloxone wears off sooner than most opioids. The guideline does not give an observation time; see the opioid chapter."],
   rel: [["opioid-overdose", "Opioid overdose"], ["benzodiazepine-overdose", "Benzodiazepine overdose"]] },
 
-{ id: "1-4-6", ch: 1, n: "1.4.6", pg: "17–18", pdf: 40, t: "Paracetamol poisoning",
+{ id: "apap", pg: "17–18", pdf: 40, t: "Paracetamol poisoning",
   one: ["**150 mg/kg or more is a toxic dose.** The patient can look well for a day or two while the liver is being damaged. **Start acetylcysteine early.** If you do not have it, refer now."],
   b: [
     ["tb", "What happens over time", ["Time", "What you see"], [["0 to 24 hours", "Nausea, vomiting, no appetite"], ["24 to 48 hours", "Feels well, but AST and ALT rise"], ["72 to 96 hours", "Liver damage: jaundice, bleeding, confusion"], ["4 to 14 days", "Recovery or death"]]],
@@ -135,7 +136,7 @@ CDG_BT.add("stg", [
   flag: ["The bag volumes are for adults. The guideline gives **no smaller volumes for children**; full volumes can overload a small child."],
   rel: [["paracetamol-poisoning", "Paracetamol poisoning"]] },
 
-{ id: "1-4-7", ch: 1, n: "1.4.7", pg: "18–19", pdf: 41, t: "Aspirin (salicylate) poisoning",
+{ id: "aspirin", pg: "18–19", pdf: 41, t: "Aspirin (salicylate) poisoning",
   one: ["**Over 150 mg/kg is toxic.** Ringing ears, fast breathing and vomiting are the clue. Make the **urine** alkaline with bicarbonate; severe cases need dialysis, so refer early."],
   b: [
     ["s", "Recognise it", ["Ringing in the ears, hearing loss, dizziness", "Nausea, vomiting, unsteady walking", "Fast breathing, sweating, anxiety", "Late: fits, low pressure"]],
@@ -147,7 +148,7 @@ CDG_BT.add("stg", [
   flag: ["The target “serum pH above 7.5” looks like a mix-up with urine pH."],
   rel: [["salicylate-poisoning", "Salicylate poisoning"]] },
 
-{ id: "1-4-8", ch: 1, n: "1.4.8", pg: "19", pdf: 42, t: "Tricyclic overdose (amitriptyline)",
+{ id: "tca", pg: "19", pdf: 42, t: "Tricyclic overdose (amitriptyline)",
   one: ["**Over 10 mg/kg is toxic.** Do an ECG at once. A **wide QRS** or a tall R wave in aVR means the heart is poisoned: give **sodium bicarbonate** and refer."],
   b: [
     ["s", "Recognise it", ["Drowsy or confused, fits", "Fast pulse, low pressure", "ECG: fast rate, wide QRS, R wave at the end of the QRS in aVR"]],
@@ -158,7 +159,7 @@ CDG_BT.add("stg", [
     ["Pressure stays low", "Not described", "Noradrenaline; lipid emulsion considered in severe poisoning", "Discuss with the referral hospital", "adds", ["msdspec"]]],
   rel: [["tricyclic-overdose", "Tricyclic overdose"]] },
 
-{ id: "1-4-9", ch: 1, n: "1.4.9", pg: "19–20", pdf: 42, t: "Carbon monoxide poisoning",
+{ id: "co", pg: "19–20", pdf: 42, t: "Carbon monoxide poisoning",
   one: ["Headache and vomiting in a **closed room with a charcoal fire or bukhari**. Take them out and give **100% oxygen**."],
   b: [
     ["s", "Recognise it", ["Headache, nausea, vomiting", "Confusion, agitation, visual trouble", "Weakness on one side, coma", "Others in the same house are ill too"]],
@@ -169,7 +170,7 @@ CDG_BT.add("stg", [
   flag: ["The guideline does not warn that a **normal SpO₂ reading does not exclude** carbon monoxide: most pulse oximeters cannot tell the difference."],
   rel: [["carbon-monoxide", "Carbon monoxide poisoning"]] },
 
-{ id: "1-4-10", ch: 1, n: "1.4.10 and 1.4.11", pg: "20–21", pdf: 43, t: "Methanol and antifreeze (ethylene glycol)",
+{ id: "methanol", pg: "20–21", pdf: 43, t: "Methanol and antifreeze (ethylene glycol)",
   one: ["**Blurred vision, fast breathing and confusion after home-made or industrial alcohol: think methanol.** Block it with fomepizole or ethanol, correct the acid, and refer for dialysis."],
   b: [
     ["tb", "Tell them apart", ["", "Methanol", "Ethylene glycol"], [
@@ -184,7 +185,7 @@ CDG_BT.add("stg", [
     ["Ethanol", "By mouth, **no dose given**", "10% ethanol IV: 10 mL/kg over 1 hour, then 1 to 2 mL/kg an hour, to keep the blood level near 100 mg/dL", "Take expert advice; watch glucose, above all in children", "adds", ["msdspec"]]],
   rel: [["toxic-alcohol-poisoning", "Toxic alcohol poisoning"]] },
 
-{ id: "1-4-12", ch: 1, n: "1.4.12", pg: "22", pdf: 45, t: "Swallowed or splashed acid and alkali",
+{ id: "acid", pg: "22", pdf: 45, t: "Swallowed or splashed acid and alkali",
   one: ["**Do not make them vomit. No charcoal. No washout. Do not neutralise.** Flush the eyes, protect the airway, and refer if the patient drools or cannot swallow."],
   b: [
     ["tb", "Where it is found", ["Acid", "Alkali"], [["Car batteries, rust remover, metal cleaner, disinfectant", "Drain opener, bleach, detergent, industrial cleaner"]]],
@@ -195,7 +196,7 @@ CDG_BT.add("stg", [
     ["Looking inside", "Not mentioned", "Endoscopy when more than a trivial amount was swallowed. **A clean mouth does not rule out a burnt gullet**", "Refer on the history, not on the look of the mouth", "adds", ["msdcaus"]]],
   rel: [["caustic-ingestion", "Acid or alkali ingestion"]] },
 
-{ id: "1-4-13", ch: 1, n: "1.4.13", pg: "22–23", pdf: 45, t: "Mushroom poisoning",
+{ id: "mushroom", pg: "22–23", pdf: 45, t: "Mushroom poisoning",
   one: ["**Ask when it started.** Sick within 2 hours: usually mild. **Sick after 6 hours: possible liver failure**, so refer even if the patient feels better."],
   b: [
     ["tb", "Time tells the danger", ["Start of illness", "Meaning"], [["Within 2 hours", "Usually mild"], ["After 6 hours", "More serious"]]],
@@ -208,7 +209,7 @@ CDG_BT.add("stg", [
   flag: ["No dose of acetylcysteine is given for mushrooms. The mushroom chapter uses the paracetamol regimen.", "Between 2 and 6 hours the guideline gives no advice."],
   rel: [["mushroom-poisoning", "Mushroom poisoning"]] },
 
-{ id: "1-4-14", ch: 1, n: "1.4.14 and 1.4.15", pg: "23–24", pdf: 46, t: "Aconite (tshendu) and cannabis",
+{ id: "aconite", pg: "23–24", pdf: 46, t: "Aconite (tshendu) and cannabis",
   one: ["**Tingling lips after a wild plant or traditional medicine: aconite.** It kills by heart rhythm, so do an ECG and refer. Cannabis needs calm, supportive care."],
   b: [
     ["s", "Aconite: recognise it", ["Tingling around the mouth and tongue, saliva", "Vomiting, diarrhoea", "Fast pulse, low pressure, irregular rhythm"]],
@@ -217,7 +218,7 @@ CDG_BT.add("stg", [
   flag: ["For aconite, no observation time and no drug of choice are given. The evidence is only case reports; the aconite chapter lists it.", "No international guideline for aconite was found to compare with."],
   rel: [["aconite-poisoning", "Aconite poisoning"], ["cannabis-use", "Cannabis"]] },
 
-{ id: "1-4-16", ch: 1, n: "1.4.16", pg: "25", pdf: 48, t: "Rat poison",
+{ id: "rat", pg: "25", pdf: 48, t: "Rat poison",
   one: ["**Two different dangers.** Blood thinners cause bleeding days later: check INR. **Zinc or aluminium phosphide** attacks the heart and lungs within hours and has no antidote: refer at once."],
   b: [
     ["s", "Signs", ["Bleeding", "Nausea and vomiting", "Tight chest, breathless, fast pulse"]],
@@ -226,7 +227,7 @@ CDG_BT.add("stg", [
   flag: ["The two types are listed together. Ask for the packet: phosphide needs urgent referral even with a normal INR."],
   rel: [["pesticide-poisoning", "Pesticide and rat poison"], ["warfarin-inr-management", "High INR"]] },
 
-{ id: "1-4-17", ch: 1, n: "1.4.17", pg: "25–26", pdf: 48, t: "Snakebite (short version)",
+{ id: "snake", pg: "25–26", pdf: 48, t: "Snakebite (short version)",
   one: ["Keep the limb still, do the **20-minute clotting test**, and give **10 vials** of antivenom over 1 hour if there is bleeding, weakness, shock or fast swelling. Use the national snakebite guideline for the full steps."],
   b: [
     ["tb", "Two main patterns", ["Vipers", "Cobra and krait"], [["Bleeding, pain and swelling at the bite", "Drooping eyelids, weakness, trouble breathing"]]],
@@ -236,7 +237,7 @@ CDG_BT.add("stg", [
   flag: ["This section says to **remove any tourniquet**. The national snakebite guideline says **not** to release it until antivenom and resuscitation are ready. Follow the snakebite guideline.", "It does not say that children get the same dose; the snakebite guideline does."],
   rel: [["snakebite-adult", "Snakebite"]] },
 
-{ id: "1-4-18", ch: 1, n: "1.4.18", pg: "26–28", pdf: 49, t: "Anaphylaxis",
+{ id: "ana", pg: "26–28", pdf: 49, t: "Anaphylaxis",
   one: ["Sudden breathing trouble or low pressure after a sting, food or drug, **even without a rash**. Give **adrenaline 0.5 mL of 1 in 1000 into the outer thigh now**. Repeat every 5 minutes if needed."],
   b: [
     ["s", "Diagnose it when", ["Skin signs come on fast **with** breathing trouble, low pressure or severe gut symptoms, or", "Low pressure, wheeze or throat swelling follows a likely trigger, even with no skin signs"]],
@@ -255,7 +256,7 @@ CDG_BT.add("stg", [
   flag: ["The two diagnostic boxes are pictures with spelling errors in the original. The wording above follows the World Allergy Organization 2020 source it cites."],
   rel: [["anaphylaxis-adult", "Anaphylaxis, adults"], ["anaphylaxis-child", "Anaphylaxis, children"]] },
 
-{ id: "1-5", ch: 1, n: "1.5", pg: "28–33", pdf: 51, t: "Major injury: the first survey",
+{ id: "trauma", pg: "28–33", pdf: 51, t: "Major injury: the first survey",
   one: ["Find and fix what kills first, **within 5 minutes**: airway with the neck held still, breathing, bleeding, brain, then expose and keep warm. **Tranexamic acid 1 g within 3 hours** if bleeding."],
   b: [
     ["tb", "Survey and act", ["Step", "Find", "Do"], [
@@ -275,7 +276,7 @@ CDG_BT.add("stg", [
   flag: ["It lists “**decreased** capillary refill time” as a sign of shock. It should say **prolonged**: over 3 seconds in its own ABCDE section.", "The table of coma scores is wrongly titled “Features suggestive of shock”."],
   rel: [["trauma-adult", "Major trauma, adults"], ["trauma-child", "Major trauma, children"]] },
 
-{ id: "1-5b", ch: 1, n: "1.5 (secondary survey)", pg: "33–35", pdf: 56, t: "Major injury: head-to-toe check",
+{ id: "second", pg: "33–35", pdf: 56, t: "Major injury: head-to-toe check",
   one: ["Only **after** the first survey is safe. Go from the scalp to the toes, front and back, and match each finding to a test."],
   b: [["tb", "Head to toe", ["Area", "Look for", "Tests if available"], [
       ["Skull and brain", "Wounds, dents, GCS, pupils", "CT head"],
@@ -289,7 +290,7 @@ CDG_BT.add("stg", [
   flag: ["It advises feeling the pelvis for stability. Do it **once and gently** at most, because repeated pressing can restart bleeding; if you suspect a fracture, put the binder on first."],
   rel: [["trauma-adult", "Major trauma, adults"]] },
 
-{ id: "1-5-1", ch: 1, n: "1.5.1", pg: "35–36", pdf: 58, t: "Head injury",
+{ id: "head", pg: "35–36", pdf: 58, t: "Head injury",
   one: ["The second hit is what you can prevent: **no low oxygen, no low pressure**. Head up 30°. **GCS 12 or less: refer** for a scan."],
   b: [
     ["red", "Danger signs", ["Getting sleepier, vomiting, a fit", "Unequal pupils", "Bleeding from ear or nose, bruises around the eyes or behind the ear", "Loss of consciousness"]],
@@ -303,7 +304,7 @@ CDG_BT.add("stg", [
   flag: ["Severe is written as “below 8” and moderate as 9 to 12, so **8 falls in no group**. GCS 8 is severe."],
   rel: [["headinjury-adult", "Head injury, adults"], ["headinjury-child", "Head injury, children"]] },
 
-{ id: "1-5-2", ch: 1, n: "1.5.2", pg: "37–38", pdf: 60, t: "Chest injury",
+{ id: "chest", pg: "37–38", pdf: 60, t: "Chest injury",
   one: ["**Tension pneumothorax is a bedside diagnosis: decompress before any X-ray.** Refer every chest injury to a centre with airway and ventilator support."],
   b: [
     ["red", "Danger signs", ["Quiet lung on one side with low pressure and full neck veins", "Sucking wound", "Part of the chest moving the wrong way (flail)", "Air under the skin"]],
@@ -311,14 +312,14 @@ CDG_BT.add("stg", [
   cmp: [["Tension pneumothorax", "Needle", "If you are trained, open with a finger (thoracostomy). Needle otherwise", "Needle at the 4th or 5th space, front of the mid-armpit line, or the 2nd space in the mid-collarbone line; then a chest drain", "adds", ["nice39", "atls11"]]],
   rel: [["thoracic-trauma", "Chest trauma"], ["rib-fractures", "Rib fractures"]] },
 
-{ id: "1-5-3", ch: 1, n: "1.5.3", pg: "38–40", pdf: 61, t: "Belly and pelvic injury",
+{ id: "belly", pg: "38–40", pdf: 61, t: "Belly and pelvic injury",
   one: ["Nothing by mouth, IV fluid, eFAST. **Never pull out an object and never push bowel back in.** Think of a broken pelvis in every case."],
   b: [
     ["do", "What to do", ["ABCDE. Nothing by mouth. Pain relief.", "IV fluid if the pressure is low. Cross-match.", "eFAST; CT if indicated.", "**Bowel outside:** cover with gauze wet with saline. Do not push it in.", "**Object in place:** leave it, hold it still, give tetanus toxoid.", "**Pelvis:** X-ray if available, and a binder at the level of the hip bones (greater trochanters)."]],
     ["ref", "Refer to a place that can operate", ["Blunt injury and unstable, or free fluid on eFAST", "**Every** stab or gunshot wound of the belly"]]],
   rel: [["abdominal-trauma", "Abdominal trauma"]] },
 
-{ id: "1-6", ch: 1, n: "1.6 and 1.7", pg: "40–41", pdf: 63, t: "Injury in children and in pregnancy",
+{ id: "special", pg: "40–41", pdf: 63, t: "Injury in children and in pregnancy",
   one: ["The steps are the same as in adults. **Children crash late and fast.** In late pregnancy, **move the womb to the left** and treat the mother first."],
   b: [
     ["s", "Children", ["Large head and small airway: head injury is common, and the airway is harder", "Little blood volume: small losses cause shock", "May not be able to tell you what hurts", "Call a surgeon, a children’s surgeon if possible, from the start"]],
@@ -329,7 +330,7 @@ CDG_BT.add("stg", [
   flag: ["Nothing is said about **anti-D** for a Rh-negative mother, or about watching the baby’s heart after a blow to the belly. Ask the obstetric team about both."],
   rel: [["trauma-child", "Major trauma, children"]] },
 
-{ id: "1-8", ch: 1, n: "1.8", pg: "41–42", pdf: 64, t: "High altitude illness",
+{ id: "altitude", pg: "41–42", pdf: 64, t: "High altitude illness",
   one: ["Above 2400 m, **headache plus feeling ill is mountain sickness until proven otherwise**: stop going up. **Confused, unsteady, or breathless at rest: go down now.**"],
   b: [
     ["tb", "Three illnesses", ["Illness", "Recognise it", "Treat (adult)"], [
@@ -344,7 +345,7 @@ CDG_BT.add("stg", [
   flag: ["No doses for children. The altitude chapter gives them."],
   rel: [["altitude-adult", "High altitude illness"]] },
 
-{ id: "1-9", ch: 1, n: "1.9", pg: "43–47", pdf: 66, t: "Burns",
+{ id: "burns", pg: "43–47", pdf: 66, t: "Burns",
   one: ["Cool with running water, cover, treat pain. Work out the **burnt area**. Deep burns need Ringer’s lactate: **4 mL × kg × % burn in 24 hours, half in the first 8 hours**. Know who to refer."],
   b: [
     ["tb", "How deep?", ["Depth", "Looks like"], [["Top layer only", "Red, dry, painful, no blisters"], ["Part of the lower layer", "Red, moist, blisters, **very painful**"], ["Whole skin", "White, waxy or black, dry"], ["Below the skin", "Reaches muscle or bone"]]],
@@ -369,4 +370,92 @@ CDG_BT.add("stg", [
     "**Cloxacillin for children is printed as “50–100 mg/kg, 6 hourly”**, unclear if per dose or per day. Bhutan’s formulary (2022) gives 50 mg/kg every 6 hours for severe staphylococcal infection.",
     "The depth table calls a burn through the **whole** skin “deep partial thickness”, and keeps “full thickness” for burns into muscle. Most guidelines call both full thickness. The referral rule applies to both."],
   rel: [["burns-adult", "Burns, adults"], ["burns-child", "Burns, children"]] }
-]);
+];
+// comparisons added when the chapter became one page
+const more = (id, l) => { const t = topics.find(x => x.id === id); t.cmp = (t.cmp || []).concat(l); };
+more("aconite", [["Heart rhythm", "By the American Heart Association charts", "Case reports: **amiodarone or flecainide**; shocks often fail; keep up CPR for long, heart-lung machine where it exists", "Watch the ECG for at least 24 hours. Raw or badly boiled root is the usual reason", "adds", []]]);
+more("second", [["When to look again", "Once, after the first survey", "A **third look within 24 hours**, awake and calm: hands, feet and spine are missed most", "Write it as a task in the notes", "adds", ["atls11"]]]);
+more("belly", [["Pelvic binder", "At the greater trochanters", "The same; do not roll the patient before it is on", "Too high (at the waist) it does not close the pelvis", "same", ["nice39"]], ["Stab wound of the belly", "Refer all", "Stable, no pain, no bowel outside: a CT and repeated examination can save an operation", "Only where a surgeon can operate at any hour", "diff", ["atls11"]], ["Free fluid and shock", "Refer", "**Straight to the operating room, no CT**", "Phone while the patient is still being treated", "adds", ["nice39"]]]);
+more("snake", [["Test does not clot after antivenom", "Not in this short version", "Test again **after 6 hours**; still no clot: a second dose", "The snakebite chapter gives every step", "adds", []]]);
+const { P, L, O, s, e, d, ok, a, b, chart, refs } = CDG_BT.kit("pdf/bt/stg.pdf", 23);
+const calc = (id, t) => `<h4>${t}</h4><div class="calc" data-calc="${id}"></div>`;
+const drugs = (...l) => `<p>Medicines: ${l.map(x => dr(x[0], x[1])).join(", ")}.</p>`;
+const top = (id, pre, post) => ({ top: id, pre: pre || "", post: post || "" });
+CDG_BT.chapter({ g: "stg1", title: "Emergencies: STG 2024, chapter 1", pdf: "pdf/bt/stg.pdf", topics, old: { "1-1": "abcde", "1-2": "choke", "1-3": "arrest", "1-4": "poison", "1-4-1": "stim", "1-4-3": "op", "1-4-4": "opioid", "1-4-6": "apap", "1-4-7": "aspirin", "1-4-8": "tca", "1-4-9": "co", "1-4-10": "methanol", "1-4-12": "acid", "1-4-13": "mushroom", "1-4-14": "aconite", "1-4-16": "rat", "1-4-17": "snake", "1-4-18": "ana", "1-5": "trauma", "1-5b": "second", "1-5-1": "head", "1-5-2": "chest", "1-5-3": "belly", "1-6": "special", "1-8": "altitude", "1-9": "burns" },
+subtitle: "ABCDE, cardiac arrest, poisoning, anaphylaxis, injury, high altitude and burns, compared with the 2025 resuscitation, trauma and poison guidance",
+updated: "28 December 2026", review: "December 2027", evidenceTo: "December 2026", related: ["arrest-adult", "anaphylaxis-adult", "poisoning-adult", "trauma-adult", "burns-adult", "altitude-adult"],
+sections: [
+{ id: "glance", title: "At a glance", html: `
+<div class="glance">
+<div><h4>No pulse</h4><p>30 to 2, defibrillator, adrenaline 1 mg.</p></div>
+<div><h4>Bad breathing after a sting or drug</h4><p>Adrenaline 0.5 mg into the thigh.</p></div>
+<div><h4>Spurting limb</h4><p>Tourniquet before everything.</p></div>
+<div><h4>Wet, small pupils, slow pulse</h4><p>Pesticide: atropine until the chest is dry.</p></div>
+<div><h4>Small pupils, slow breathing</h4><p>Opioid: breathe for them, naloxone.</p></div>
+<div><h4>Paracetamol 150 mg/kg or more</h4><p>Acetylcysteine early.</p></div>
+<div><h4>High up and unsteady or confused</h4><p>Go down now.</p></div>
+<div><h4>Burn</h4><p>Cool water, area, Ringer’s lactate by the hour.</p></div>
+</div>
+${chart("Any very sick patient", [e("Safe? Call for help. Spurting blood: tourniquet"), a, d("Answers? Breathes normally? Pulse?"), a, b([
+ ["No pulse", e("CPR 30 to 2, defibrillator")],
+ ["Pulse, not breathing well", e("Bag and mask, 1 breath every 6 seconds; small pupils: naloxone")],
+ ["Pulse and breathing", s("A: talks? suction, jaw thrust"), a, s("B: rate, both sides, saturation: oxygen, wheeze: salbutamol, tension: needle"), a, s("C: pulse, pressure, capillary refill: 2 lines, fluid, blood"), a, s("D: AVPU, pupils, sugar"), a, s("E: undress, temperature, skin; keep warm")]]), a, d("What was found?"), a, b([["Sting, food, drug + breath or pressure", e("Anaphylaxis: adrenaline")], ["Injury", e("Trauma survey")], ["Poison", s("Which pattern?")], ["Fever", e("Sepsis chapter")]]), a, s("Every change: start again at A")])}` },
+top("abcde", "", calc("news2calc", "Tool: NEWS2")),
+top("choke"),
+top("arrest", chart("Cardiac arrest, adult", [e("CPR 30 to 2 at once, at least 5 cm, 100 to 120 a minute"), a, d("Rhythm?"), a, b([
+ ["VF or VT without pulse", e("Shock, CPR 2 minutes"), a, e("Shock, CPR 2 minutes, adrenaline 1 mg every 3 to 5 minutes"), a, e("Shock, amiodarone 300 mg, later 150 mg")],
+ ["Flat line or PEA", e("Adrenaline 1 mg at once, every 3 to 5 minutes"), a, s("CPR 2 minutes, look at the rhythm")]]), a, d("A cause you can treat? 5 H, 5 T"), a, b([["Pulse back", ok("Oxygen 94 to 98%, mean pressure 65 or more, no fever, ECG, transfer")], ["No pulse", s("Go on, change the person who presses every 2 minutes")]])]), drugs(["adrenaline_im", "adrenaline"]) + calc("arrestadult", "Calculator: cardiac arrest, adults")),
+top("poison", chart("Poisoning: which pattern?", [e("ABCDE, sugar, ECG. Ask: what, how much, when?"), a, d("Pupils?"), a, b([
+ ["Very small", d("Skin?"), b([["Wet, wheeze, slow pulse", e("Pesticide: atropine")], ["Dry, slow breathing", e("Opioid: bag and mask, naloxone")]])],
+ ["Large", d("Skin?"), b([["Wet", s("Stimulant: diazepam, cool")], ["Dry", d("QRS wide?"), b([["Wide", e("Tricyclic: bicarbonate")], ["Normal", s("Anticholinergic: diazepam, cool, catheter")]])]])],
+ ["Normal", d("Drowsy?"), b([["Drowsy", s("Sedative or alcohol: airway, sugar")], ["Awake", s("Paracetamol? Aspirin (ears ring, fast breath)? Iron? Take levels")]])]]), a, d("Swallowed within 1 hour, awake, no acid, alkali, petrol or alcohol?"), a, b([["Yes", s("Charcoal 1 g/kg")], ["No", s("No charcoal")]]), a, s("Self-harm? Do not leave alone; see the mental health chapter")]), drugs(["activated_charcoal", "charcoal"], ["naloxone", "naloxone"], ["atropine", "atropine"], ["acetylcysteine", "acetylcysteine"])),
+top("stim", "", drugs(["diazepam", "diazepam"])),
+top("op", "", drugs(["atropine", "atropine"], ["pralidoxime", "pralidoxime"]) + calc("opatropine", "Calculator: atropine in pesticide poisoning")),
+top("opioid", "", drugs(["naloxone", "naloxone"]) + calc("naloxonecalc", "Calculator: naloxone")),
+top("apap", "", drugs(["acetylcysteine", "acetylcysteine"], ["activated_charcoal", "charcoal"]) + calc("paracetamolcalc", "Calculator: paracetamol poisoning")),
+top("aspirin", "", drugs(["sodium_bicarbonate", "sodium bicarbonate"])),
+top("tca", "", drugs(["sodium_bicarbonate", "sodium bicarbonate"], ["diazepam", "diazepam"]) + calc("tcacalc", "Calculator: tricyclic overdose")),
+top("co"),
+top("methanol"),
+top("acid", "", calc("caustictri", "Calculator: acid or alkali")),
+top("mushroom", "", drugs(["acetylcysteine", "acetylcysteine"], ["atropine", "atropine"], ["metoclopramide", "metoclopramide"])),
+top("aconite"),
+top("rat", "", drugs(["vitamin_k", "vitamin K"], ["blood_products", "plasma"])),
+top("snake", "", `<p><a class="btn primary" href="#/bt/snake">Open the full snakebite chapter</a></p>`),
+top("ana", chart("Anaphylaxis", [e("Sudden: airway, breathing or pressure bad, with or without rash"), a, e("Adrenaline 0.5 mg IM, outer thigh (child 0.01 mg/kg). Lie flat, legs up; breathless: sit"), a, s("Stop the trigger, oxygen, line, fluid 500 to 1000 mL (child 10 mL/kg)"), a, d("After 5 minutes?"), a, b([["Better", s("Watch 6 to 12 hours, tablet against itch, explain, plan")], ["Not better", e("Adrenaline again + fluid"), a, d("Still not after 2 doses?"), b([["Still bad", e("Adrenaline infusion, airway expert, intensive care")], ["Better", s("Watch at least 12 hours")]])]])]), drugs(["adrenaline_im", "adrenaline"], ["salbutamol", "salbutamol"], ["hydrocortisone_iv", "hydrocortisone"], ["promethazine", "promethazine"])),
+top("trauma", chart("Major injury, the first 5 minutes", [d("Massive bleeding outside?"), a, b([["Yes", e("Press, tourniquet, pack")], ["No", s("Go on")]]), a, s("A: airway with the neck held still"), a, d("B: one side quiet and shock?"), a, b([["Yes", e("Tension: decompress now")], ["No", s("Oxygen, close a sucking wound on 3 sides")]]), a, d("C: shock?"), a, b([["Yes", e("Find it: outside, chest, belly, pelvis, thigh. Binder, blood, tranexamic acid 1 g, surgeon")], ["No", s("2 lines, cross-match")]]), a, s("D: GCS, pupils, sugar. 8 or less: airway"), a, s("E: undress, roll, keep warm"), a, d("Can you operate here?"), a, b([["Cannot", e("Call and transfer now, not after every test")], ["Can", s("Head-to-toe check, scans")]])]), drugs(["tranexamic_acid", "tranexamic acid"], ["blood_products", "blood products"]) + calc("traumableed", "Calculator: bleeding after an injury")),
+top("second"),
+top("head", "", drugs(["tranexamic_acid", "tranexamic acid"], ["mannitol", "mannitol"]) + calc("gcs", "Calculator: Glasgow Coma Scale") + calc("pecarn", "Calculator: head injury in children (PECARN)")),
+top("chest", "", calc("chesttrauma", "Calculator: chest injury")),
+top("belly", "", calc("abdtrauma", "Calculator: belly injury")),
+top("special"),
+top("altitude", chart("Ill above 2400 m", [d("Confused, unsteady, or breathless at rest?"), a, b([
+ ["Confused or unsteady", e("HACE: down now, oxygen, dexamethasone 8 mg, then 4 mg 4 times a day")],
+ ["Breathless at rest, cough", e("HAPE: down now, oxygen, keep warm, no effort; nifedipine when neither is possible")],
+ ["None", d("Headache and feels ill?"), b([["Yes", s("Mountain sickness: do not go higher, rest, paracetamol, acetazolamide 250 mg twice a day"), a, d("Better in 24 hours?"), b([["Better", ok("Go on slowly")], ["Not better", e("Go down")]])], ["No", s("Look for another reason")]])]]), a, e("Cannot go down: pressure bag, oxygen, dexamethasone, nifedipine")]), drugs(["acetazolamide", "acetazolamide"], ["dexamethasone", "dexamethasone"], ["nifedipine", "nifedipine"]) + calc("lakelouise", "Calculator: Lake Louise score")),
+top("burns", chart("Burn, first hours", [s("Stop the burning. Running water 20 minutes, useful up to 3 hours; keep the person warm"), a, d("Soot, hoarse, burnt nose hair, closed room?"), a, b([["Yes", e("Airway now, 100% oxygen: it swells shut")], ["No", s("Go on")]]), a, s("Area by the rule of nines, without plain redness"), a, d("Over 10% (child) or 15% (adult)?"), a, b([["Yes", e("Ringer’s lactate, first half within 8 hours of the burn; catheter, urine 0.5 mL/kg an hour (child 1)")], ["No", s("Drink, pain relief, dressing")]]), a, d("All the way round a limb or chest?"), a, b([["Yes", e("Cut the crust: surgeon")], ["No", s("Tetanus, clean dressing, refer by the list")]])]), drugs(["paracetamol", "paracetamol"], ["ibuprofen", "ibuprofen"], ["morphine", "morphine"], ["diclofenac", "diclofenac"], ["tetanus_ig", "tetanus immunoglobulin"]) + calc("burnfluid", "Calculator: fluid for burns")),
+{ id: "compare", title: "Bhutan compared with international guidelines", html: `<p>Each card names its source. Cards without a source rest on general teaching or case reports.</p><!--cmp-->` },
+{ id: "qa", title: "Questions and answers", html: `
+${qa("Student", "The order in every emergency?", "A, B, C, D, E. In a badly bleeding injury, stop the bleeding first (xABCDE).")}
+${qa("Student", "The 4 H and 4 T, here 5 and 5?", "Low volume, oxygen, acid, potassium, cold; tension, tamponade, toxins, clot in lung, clot in heart.")}
+${qa("Student", "Agitated, hot, large pupils: stimulant or anticholinergic?", "Touch the skin. Wet: stimulant. Dry: anticholinergic.")}
+${qa("Student", "Oral or nasal airway?", "Oral only without a gag reflex. Nasal also half awake; not with a suspected break of the skull base.")}
+${qa("Student", "How is mountain sickness different from HACE?", "HACE: also confused or unsteady. Test: walk heel to toe.")}
+${qa("Intern", "Anaphylaxis with no rash?", "It exists. Low pressure or closed airway after a trigger is enough: adrenaline.")}
+${qa("Intern", "Atropine: when is it enough?", "Chest dry, pulse over 80, systolic over 80. Not by the pupils.")}
+${qa("Intern", "Naloxone worked, the patient wants to go home?", "Watch on: naloxone wears off sooner than most opioids.")}
+${qa("Intern", "Paracetamol 12 g yesterday, feels well?", "The quiet phase. Acetylcysteine now, INR, liver test.")}
+${qa("Intern", "Bukhari in the room, headache, saturation 99%?", "Does not exclude carbon monoxide. 100% oxygen; look at the others in the house.")}
+${qa("Doctor", "Amitriptyline, QRS 140 ms, pressure 75?", "Bicarbonate 1 to 2 mEq/kg, again until the QRS is narrow; fluid, noradrenaline. No flumazenil.")}
+${qa("Doctor", "GCS 7 after a fall, systolic 92?", "Both are dangerous. Airway, pressure up to at least 110, find the bleeding: a head injury alone rarely causes shock.")}
+${qa("Doctor", "Drank home-made alcohol, sees “snow”, breathes deep?", "Methanol. Fomepizole or ethanol now, bicarbonate, folate, dialysis; who else drank?")}
+${qa("Doctor", "Rat poison packet says aluminium phosphide, patient still well?", "Transfer to intensive care at once. No antidote; staff need fresh air and gloves.")}
+${qa("Case", "Farmer of 34, found in the field, wet, pupils like pins, pulse 44, wheeze.", O(["Gloves, gown; oxygen, suction.", "Atropine 2 to 3 mg IV, double every 5 minutes until the chest is dry.", "Clothes off, soap and water.", "Pralidoxime; diazepam when seizing.", "Atropine infusion, watch the neck and breathing muscles on days 1 to 4.", "Accident or self-harm? Ask."]))}
+${qa("Case", "Woman of 60 kg, burn of 30%, happened 2 hours ago.", O(["Airway: soot, voice?", "4 × 60 × 30 = 7200 mL in 24 hours (American start: 2 mL = 3600 mL).", "First half 3600 mL in the 6 hours that remain: 600 mL an hour; adjust each hour to 30 mL urine.", "Morphine 0.1 mg/kg IV in small steps.", "Clean dry cover, warm, tetanus.", "Refer: over 15%."]))}
+${qa("Case", "Trekker of 27 at 4200 m, headache since yesterday, now stumbles and talks nonsense.", O(["HACE: descend now, also at night, at least 1000 m; carry.", "Dexamethasone 8 mg, then 4 mg 4 times a day.", "Oxygen or pressure bag.", "Look for HAPE too: breath, saturation.", "Sugar, temperature, head injury.", "Not up again on this trip."]))}
+${qa("Case", "Driver of 41, 86/50, pulse 134, belly tight, pelvis hurts, shin bent.", O(["Bleeding outside: press.", "Airway with neck still, oxygen.", "Binder at the trochanters before rolling.", "Tranexamic acid 1 g, blood early, little clear fluid.", "eFAST: free fluid and shock = operating room.", "Call the surgeon and the transfer in the first 10 minutes; keep warm."]))}
+${qa("Case", "Child of 4 (16 kg), peanut, lips swell, wheeze, pale.", O(["Adrenaline 0.16 mg IM (0.16 mL of 1 in 1000).", "Lay down, or on the lap when breathing is hard.", "Oxygen, salbutamol for wheeze.", "After 5 minutes again if needed, fluid 160 mL.", "Watch 6 to 12 hours; plan and referral."]))}` },
+refs("stg1", ["atls11", "msdhypo", "erc25b", "aha25b", "erc25", "aha25", "msdgen", "msdamp", "edd08", "msdop", "msdopi", "msdspec", "anz20", "msdapap", "snap14", "msdsal", "msdco", "msdcaus", "msdmush", "nepal17", "wao20", "rcuk21", "eaaci21", "nice39", "eutr23", "rcpchtxa", "nice232", "btf16", "pecarn", "crash3", "wms24", "msdburn", "isbi16"])
+]});
+
+})();
