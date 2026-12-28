@@ -1,0 +1,270 @@
+24 1. Emergency conditions
+  24 1.1 Patient assessment via the ABCDE approach
+  29 1.2 Choking
+  30 1.3 Cardiac arrest algorithm
+  33 1.4 Poisoning and overdose
+  35 1.4.1 Sympathomimetic toxidrome
+  36 1.4.2 Anticholinergic toxidrome
+  36 1.4.3 Cholinergic toxidrome
+  37 1.4.4 Opioid toxidrome
+  38 1.4.5 Sedative - hypnotic toxidrome
+  40 1.4.6 Paracetamol poisoning
+  41 1.4.7 Aspirin (salicylate) poisoning
+  42 1.4.9 Carbon monoxide poisoning
+  43 1.4.10 Methanol toxicity
+  45 1.4.12 Acids and alkaline ingestion
+  45 1.4.13 Mushroom poisoning
+  46 1.4.14 Aconite poisoning
+  47 1.4.15 Cannabis
+  48 1.4.16 Rodenticides
+  48 1.4.17 Snake bites
+  49 1.4.18 Anaphylaxis
+  51 1.5 Trauma
+  58 1.5.1 Head injury
+  60 1.5.2 Chest injury
+  61 1.5.3 Abdominal injury
+  63 1.6 Trauma in paediatrics
+  64 1.7 Trauma in pregnancy
+  64 1.8 High altitude illnesses
+  64 1.8.1 Acute mountain sickness
+  65 1.8.2 High altitude pulmonary edema (HAPE)
+  65 1.8.3 High altitude cerebral edema (HACE)
+  66 1.9 Burns
+71 2. Heart and circulation
+  73 2.1 Ischemic heart disease or coronary artery diseases
+  74 2.2 Congestive cardiac failure
+  76 2.3 Hypertension
+  78 2.4 Acute rheumatic fever
+81 3. Lungs and breathing
+  83 3.1 Pneumonia
+  84 3.2 Lung abscess
+  86 3.3 Pleural effusion
+  87 3.4 Pneumothorax
+  88 3.5 Acute bronchitis
+  89 3.6 Chronic bronchitis
+  91 3.7 Bronchiectasis
+  93 3.8 Bronchial asthma
+  96 3.9 Emphysema
+  98 3.10 Bronchogenic carcinoma
+  100 3.11 Chronic obstructive pulmonary airway disease (COPD)
+106 4. Stomach, bowel and liver
+  108 4.1 Disease of the stomach and duodenum
+  108 4.1.1 Gastroesophageal reflux disease
+  109 4.1.2 Gastritis
+  110 4.1.3 Peptic ulcer disease
+  112 4.1.4 Carcinoma of the stomach
+  114 4.1.5 Gastrointestinal bleeding
+  115 4.1.6 Acute abdominal pain
+  116 4.1.7 Acute appendicitis
+  117 4.1.8 Peritonitis
+  118 4.1.9 Acute cholecystitis
+  119 4.1.10 Acute pancreatitis
+  120 4.2 Ano-rectal disorders
+  120 4.2.1 Hemorrhoid
+  121 4.2.2 Anal fissure
+  121 4.3 Anaemia
+  123 4.4 Cirrhosis
+  126 4.6 Lymphadenopathy
+  127 4.7 Hepatic encephalopathy
+129 5. Hormones and diabetes
+  130 5.1 Hyperthyroidism
+  131 5.2 Hypothyroidism
+  133 5.3 Diabetes mellitus
+  135 5.4 Diabetic ketoacidosis (DKA)
+  136 5.5 Hypoglycemia
+138 6. Kidney and urine
+  139 6.1 Urinary tract infection (UTI)
+  141 6.2 Acute glomerulonephritis
+  143 6.3 Nephrotic syndrome
+  144 6.4 Urinary tract calculi/urolithiasis/urinary stone
+  146 6.5 Urethral stricture
+  147 6.6 Acute kidney injury (AKI)
+  148 6.7 Chronic kidney disease (CKD)
+  149 6.8 Benign prostatic hyperplasia (BPH)
+151 7. Brain and nerves
+  153 7.1 Coma
+  154 7.2 Headache
+  155 7.3 Migraine
+  156 7.4 Bacterial meningitis
+  158 7.5 Bell’s palsy
+  159 7.6 Stroke
+  162 7.7 Seizure and epilepsy
+167 8. Infectious diseases
+  167 8.1 Bacterial infections
+  167 8.1.1 Enteric or typhoid fever
+  169 8.1.2 Bacillary dysentery (Shigellosis)
+  170 8.1.3 Scrub typhus
+  171 8.1.4 Leptospirosis
+  172 8.1.5 Diphtheria
+  174 8.1.6 Pertussis or whooping cough
+  175 8.1.7 Tetanus
+  176 8.1.8 Anthrax
+  177 8.1.9 Pulmonary tuberculosis
+  180 8.2 Protozoa infections
+  180 8.2.1 Amoebiasis (amoebic dysentery)
+  181 8.2.2 Giardiasis
+  182 8.3 Parasitic diseases
+  182 8.3.1 Malaria
+  184 8.3.2 Kala azar or leishmaniasis
+  185 8.4 Helminth infestations
+  185 8.4.1 Echinococcosis or hydatid disease
+  187 8.4.2 Hookworm infection (ancylostomiasis)
+  188 8.4.3 Roundworm infestation (ascariasis)
+  189 8.4.4 Tapeworms (taeniasis)
+  190 8.5 Viral infections
+  190 8.5.1 Coronavirus disease (COVID-19)
+  192 8.5.2 Influenza or seasonal flu
+  193 8.5.3 Ebola
+  195 8.5.4 Japanese encephalitis
+  196 8.5.5 Rubella
+  198 8.5.6 Measles
+  199 8.5.7 Mumps
+  200 8.5.8 Dengue
+  202 8.5.9 Rabies
+  203 8.5.10 Poliomyelitis
+  205 8.5.11 Viral gastroenteritis
+207 9. Sexually transmitted infections
+  207 9.1 Vaginal discharge
+  210 9.2 Urethral discharge
+  212 9.3 Genital ulcer syndrome
+  216 9.4 STI related lymphadenopathy (inguinal buboes)
+218 10. Mental health
+  218 10.1 Mental health and mental illness
+  222 10.2 Psychiatric disorders
+  222 10.2.1 Substance use disorders
+  229 10.2.2 Alcohol use disorder
+  234 10.2.3 Anxiety disorders
+  236 10.2.4 Mood disorders
+  240 10.2.5 Psychosomatic disorders
+  242 10.2.6 Trauma and stress related disorders
+  244 10.2.7 Psychotic disorders
+  247 10.3 Psychiatric emergency
+253 11. Women’s health and pregnancy
+  254 11.1 Anaemia in pregnancy
+  255 11.2 Abortion
+  258 11.3 Ectopic pregnancy and ruptured ectopic pregnancy
+  259 11.4 Molar pregnancy
+  261 11.5 Hypertensive disorders in pregnancy
+  265 11.6 Prolonged labour
+  267 11.7 Puerperal sepsis
+  269 11.8 Gestational diabetes
+  271 11.9 Ovarian tumour or cyst
+  272 11.10 Abnormal uterine bleeding (AUB)
+  273 11.11 Postpartum haemorrhage (PPH)
+  274 11.12 Common birth trauma
+277 12. Children
+  277 12.1 Central nervous system
+  277 12.1.1 Febrile convulsion
+  278 12.1.2 Meningitis
+  280 12.1.3 Headache
+  282 12.1.4 Acute brain injury
+  284 12.1.5 Meningomyelocele (spina bifida)
+  284 12.2 Respiratory system
+  284 12.2.1 Pneumonia
+  286 12.2.2 Bronchial asthma
+  288 12.2.3 Tuberculosis in children
+  288 12.3 Cardiovascular system
+  288 12.3.1 Congestive heart failure
+  290 12.4 Gastrointestinal system
+  290 12.4.1 Diarrhoea
+  292 12.4.2 Constipation
+  293 12.4.3 Intestinal obstruction
+  294 12.4.4 Intussusception
+  295 12.4.5 Hypertrophic pyloric stenosis
+  296 12.4.6 Esophageal atresia
+  297 12.4.7 Abdominal wall problem
+  298 12.4.8 Anorectal anomalies
+  298 12.4.9 Cleft lip and cleft palate
+  299 12.4.10 Viral hepatitis
+  300 12.5 Renal system
+  300 12.5.1 Acute glomerulonephritis
+  302 12.5.2 Nephrotic syndrome
+  303 12.5.3 Urinary tract infection (UTI)
+  305 12.6 Henoch-Schonlein purpura (HSP)
+308 13. Bones, joints and muscles
+  308 13.1 Sprains and strains (closed soft tissue injuries)
+  310 13.2 Fractures and dislocations
+  313 13.3 Open soft tissue injuries
+  316 13.4 Spine fractures and spinal cord injuries
+  321 13.5 Osteomyelitis
+  322 13.6 Septic Arthritis
+  323 13.7 Pyomyositis
+  324 13.8 Gout
+  325 13.9 Rheumatoid arthritis (RA)
+  326 13.10 Osteoarthritis
+  327 13.11 Low back pain
+  329 13.12 Prolapsed intervertebral disc (PIVD)
+  330 13.13 Rickets
+  331 13.14 Osteomalacia
+  332 13.15 Osteoporosis
+  334 13.16 Musculoskeletal tumour or neoplasm
+336 14. Ear, nose and throat
+  339 14.1 Acute otitis externa
+  340 14.2 Impacted cerumen (Wax)
+  341 14.3 Acute otitis media
+  342 14.4 Foreign body in the ear
+  343 14.5 Epistaxis (bleeding from nose)
+  345 14.6 Foreign body in the nose
+  346 14.7 Acute viral pharyngitis
+  347 14.8 Acute bacterial pharyngitis
+349 15. Eyes
+  353 15.1 Ophthalmia neonatorum
+  355 15.2 Bacterial conjunctivitis
+  357 15.3 Viral conjunctivitis
+  358 15.4 Corneal ulcer
+  360 15.5 Corneal opacity
+  361 15.6 Iritis and glaucoma
+  362 15.7 Glaucoma
+  363 15.8 Cataract
+  364 15.9 Ocular trauma
+  364 15.9.1 Corneal laceration
+  366 15.9.2 Ruptured globe
+  368 15.9.3 Corneal and conjunctival foreign bodies
+  370 15.9.4 Traumatic iritis
+  371 15.9.5 Hyphema
+  372 15.9.6 Orbital blow-out fracture
+  374 15.10 Eyelid disorder and eyelid laceration
+  374 15.10.1 Stye
+  375 15.10.2 Chalazion
+  376 15.10.3 Pterygium
+  377 15.10.4 Eyelid laceration
+  378 15.11 Chemical injuries
+  379 15.12 Corneal abrasion
+  380 15.13 Subconjunctival haemorrhage
+383 16. Skin
+  383 16.1 Skin infection
+  383 16.1.1 Superficial fungal infections
+  390 16.1.2 Bacterial infection
+  401 16.1.3 Viral infection
+  411 16.1.4 Parasitic infection
+  413 16.2 Inflammatory
+  413 16.2.1 Eczema
+  418 16.2.2 Seborrheic dermatitis
+  420 16.2.3 Napkin dermatitis
+  421 16.2.4 Psoriasis
+  423 16.2.5 Pityriasis rosea
+  425 16.2.6 Urticaria
+  427 16.2.7 Acne
+  428 16.2.8 Rosacea
+  430 16.2.9 Papular Urticaria (insect bite reaction)
+  431 16.3 Adverse drug reaction
+  432 16.3.1 Fixed drug eruption
+  435 16.4 Pigmentary disorders
+  435 16.4.1 Vitiligo
+437 17. Teeth and mouth
+  437 17.1 Toothache
+  438 17.2 Teething
+  440 17.3 Bleeding after extraction
+  441 17.4 Infections
+  441 17.4.1 Oral candidiasis/thrush
+  443 17.5 Aphthous ulceration
+  445 17.6 Premalignant lesions
+  446 17.7 Oral submucous fibrosis
+  448 17.8 Oral cancer
+  449 17.9 Trauma
+  450 17.9.1 Jaw fracture
+  450 17.9.2 Avulsion
+  452 17.10 Temporomandibular disorders (TMD)
+  453 17.11 Oral health during pregnancy
+  453 17.12 Oral hygiene practices for children and adults
+455 18. Palliative care

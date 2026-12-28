@@ -29,7 +29,9 @@
   // a table wider than the screen says so: a hidden column can hold a dose
   const slide = v => { const f = () => v.querySelectorAll(".bt-tw").forEach(x => x.previousElementSibling.classList.toggle("on", x.scrollWidth > x.clientWidth + 2)); f(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(f); };
   const pgs = p => (/[–,]/.test(p) ? "pages " : "page ") + esc(p);
-  const LIB = () => window.CDG_BTL, book = id => LIB().books.find(b => b.id === id);
+  const LIB = () => window.CDG_BTL, stgCh = id => { const m = /^stg(\d+)$/.exec(id || ""); return m && LIB().stg.find(c => c[0] === +m[1]); },
+    // each chapter of the Standard Treatment Guidelines is its own page: stg3 = chapter 3
+    book = id => { const c = stgCh(id), b = LIB().books.find(x => x.id === (c ? "stg" : id)); return c ? { ...b, id, s: "STG 2024, chapter " + c[0], t: "Standard Treatment Guidelines, chapter " + c[0] + ": " + c[1], k: "stg " + c[1] } : b; };
   const VERD = { same: ["Same", "bt-v-s"], adds: ["International adds", "bt-v-a"], diff: ["Differs", "bt-v-d"] };
   const pdfAt = (b, t) => b.url ? b.url + (t && t.pdf ? "#page=" + t.pdf : "") : "";
   const ofBook = id => T.filter(t => t.g === id);
@@ -41,7 +43,7 @@
 
   /* ---------- parts of a topic ---------- */
   const ul = a => `<ul>${a.map(x => `<li>${h(x)}</li>`).join("")}</ul>`;
-  const outline = (g, pdf) => { const o = (window.CDG_BTO || {})[g]; return o ? `<h3 id="pdf-outline">Outline of the original PDF</h3><p>Tap a heading to open the PDF there. If your phone opens page 1 instead, go to the page number shown.</p><ul class="pdfol">${o.map(([n, t, l]) => `<li class="l${l}"><a href="${pdf}#page=${n}" target="_blank" rel="noopener"><span>${esc(t)}</span><b>${n}</b></a></li>`).join("")}</ul><h3>References</h3>` : ""; };
+  const outline = (g, pdf) => { const c = stgCh(g), nx = c && LIB().stg.find(x => x[0] === c[0] + 1), o = c ? ((window.CDG_BTO || {}).stg || []).filter(x => x[0] >= c[2] + 23 && (!nx || x[0] < nx[2] + 23)) : (window.CDG_BTO || {})[g]; return o ? `<h3 id="pdf-outline">Outline of the original PDF</h3><p>Tap a heading to open the PDF there. If your phone opens page 1 instead, go to the page number shown.</p><ul class="pdfol">${o.map(([n, t, l]) => `<li class="l${l}"><a href="${pdf}#page=${n}" target="_blank" rel="noopener"><span>${esc(t)}</span><b>${n}</b></a></li>`).join("")}</ul><h3>References</h3>` : ""; };
   const DRUG = [["enoxaparin", "enoxaparin"], ["oxytocin", "oxytocin"], ["hydrochlorothiazide", "hydrochlorothiazide"], ["losartan", "losartan"], ["metformin", "metformin"], ["amlodipine", "amlodipine"], ["enalapril", "enalapril"], ["adrenaline", "adrenaline_im"], ["artemether ?[+] ?lumefantrine|coartem", "artemether_lumefantrine"], ["heat-stable carbetocin|carbetocin", "carbetocin"], ["methylergometrine|ergometrine", "methylergometrine"], ["tranexamic acid", "tranexamic_acid"], ["calcium gluconate", "calcium_gluconate"], ["vitamin k", "vitamin_k"], ["piperacillin-tazobactam", "piptazo"], ["co-amoxiclav", "coamoxiclav"], ["hydrocortisone", "hydrocortisone_iv"], ["fresh frozen plasma|cryoprecipitate|red cells|platelets", "blood_products"]].concat("meropenem vancomycin cefazolin ceftriaxone cloxacillin azithromycin doxycycline ciprofloxacin linezolid vasopressin dobutamine noradrenaline dopamine thiamine furosemide benzylpenicillin cefotaxime oxytocin misoprostol carboprost ampicillin gentamicin metronidazole pethidine amoxicillin diazepam paracetamol chloroquine primaquine artesunate quinine".split(" ").map(x => [x, x])).map(([r, k]) => [new RegExp("\\b(" + r + ")\\b", "i"), k]);
   const drug = s => { const x = h(s), m = DRUG.find(([r]) => r.test(x)); return m && typeof dr === "function" ? x.replace(m[0], w => dr(m[1], w)) : x; };
   const BL = {
@@ -71,7 +73,7 @@
     T.map(t => { const b = book(t.g); return { k: "Topic", t: plain(t.t), s: b.s + (t.pg && /^\d/.test(t.pg) ? ", " + (/[–,]/.test(t.pg) ? "pages " : "page ") + t.pg : ""), u: "#/bt/" + t.g + "/" + t.id, x: plain([t.one, t.b.map(z => z.slice(1)), (t.cmp || []).map(c => c.slice(0, 4)), t.flag || []]), w: 3, a: plain([t.h, b.s, b.k]) }; }),
     Object.values(CH).flatMap(p => p.sections.filter(s => !/^(refs|qc|images)$/.test(s.id)).map(s => { const b = book(p.g); return { k: "Chapter", t: plain(s.title), s: b.s, u: p.hash + "/" + s.id, x: plain(s.html.replace(/<\/(p|li|td|th|h3|h4|div|summary)>/g, " ")), w: 3, a: plain([b.s, b.k]) }; })),
     LIB().books.map(b => ({ k: ofBook(b.id).length || CH[b.id] ? "Guideline" : "Original PDF", t: b.t, s: b.ed || "", u: "#/bt/" + b.id, x: plain([b.d]), w: 2, a: plain([b.s, b.k]) })),
-    LIB().stg.flatMap(c => T.some(t => t.g === "stg" && t.ch === c[0]) ? [] : c[3].map(x => ({ k: "Original PDF", t: x[1], s: "STG 2024, " + (x[0] ? "section " + x[0] + ", " : "") + "page " + x[2], u: book("stg").url + "#page=" + (x[2] + 23), out: 1, x: "", w: 1, a: c[1] })))
+    LIB().stg.flatMap(c => CH["stg" + c[0]] || T.some(t => t.g === "stg" && t.ch === c[0]) ? [] : c[3].map(x => ({ k: "Original PDF", t: x[1], s: "STG 2024, " + (x[0] ? "section " + x[0] + ", " : "") + "page " + x[2], u: book("stg").url + "#page=" + (x[2] + 23), out: 1, x: "", w: 1, a: c[1] })))
   ).map(e => { e.tl = e.t.toLowerCase(); e.al = e.a.toLowerCase(); e.xl = e.x.toLowerCase(); return e; }));
   const find = q => { const ws = q.toLowerCase().split(/\s+/).filter(Boolean); if (!ws.length) return [];
     const st = (hay, w) => hay.startsWith(w) || hay.includes(" " + w) || hay.includes("(" + w);
@@ -113,10 +115,11 @@
   function stg(view, b) {
     document.title = b.s + " · Bhutan guidelines";
     const done = ofBook("stg");
-    view.innerHTML = `<div class="wrap btg"><header class="bt-head">${crumb([["Bhutan guidelines", "#/bt"]])}<h1>${esc(b.t)}</h1><p class="bt-sub">${esc(b.ed)}, ${b.pages} pages. ${cnt(done.length, "topic", "topics")} written here so far. A section that is not written yet opens the original at its page.</p>${toSearch}</header>
+    view.innerHTML = `<div class="wrap btg"><header class="bt-head">${crumb([["Bhutan guidelines", "#/bt"]])}<h1>${esc(b.t)}</h1><p class="bt-sub">${esc(b.ed)}, ${b.pages} pages. ${cnt(done.length, "topic", "topics")} and ${cnt(LIB().stg.filter(c => CH["stg" + c[0]]).length, "full chapter", "full chapters")} written here so far. A section that is not written yet opens the original at its page.</p>${toSearch}</header>
       <div class="bt-chs">${LIB().stg.map(c => { const mine = done.filter(t => t.ch === c[0]);
-        return `<details class="bt-ch"${mine.length ? " open" : ""}><summary><span class="bt-n">${c[0]}</span><b>${esc(c[1])}</b><em>${mine.length ? cnt(mine.length, "topic", "topics") : "Original only"}</em></summary>
-        ${mine.length ? `<div class="bt-tl">${mine.map(t => `<a href="#/bt/stg/${t.id}"><b>${h(t.t)}</b><small>${esc(t.n)}, ${pgs(t.pg)}</small></a>`).join("")}</div>` : `<div class="bt-tl bt-out">${c[3].map(x => `<a href="${b.url}#page=${x[2] + 23}" target="_blank" rel="noopener"><b>${esc(x[1])}</b><small>${x[0] ? esc(x[0]) + ", " : ""}page ${x[2]} of the original</small></a>`).join("")}</div>`}</details>`; }).join("")}</div></div>`;
+        const full = CH["stg" + c[0]];
+        return `<details class="bt-ch"${mine.length || full ? " open" : ""}><summary><span class="bt-n">${c[0]}</span><b>${esc(c[1])}</b><em>${full ? "Full chapter" : mine.length ? cnt(mine.length, "topic", "topics") : "Original only"}</em></summary>
+        ${full ? `<div class="bt-tl"><a href="${full.hash}"><b>Open the whole chapter on one page</b><small>Flowcharts, comparison, questions and answers</small></a>${full.sections.filter(s => s.top).map(s => `<a href="${full.hash}/${s.id}"><b>${h(s.title)}</b></a>`).join("")}</div>` : mine.length ? `<div class="bt-tl">${mine.map(t => `<a href="#/bt/stg/${t.id}"><b>${h(t.t)}</b><small>${esc(t.n)}, ${pgs(t.pg)}</small></a>`).join("")}</div>` : `<div class="bt-tl bt-out">${c[3].map(x => `<a href="${b.url}#page=${x[2] + 23}" target="_blank" rel="noopener"><b>${esc(x[1])}</b><small>${x[0] ? esc(x[0]) + ", " : ""}page ${x[2]} of the original</small></a>`).join("")}</div>`}</details>`; }).join("")}</div></div>`;
   }
   function stub(view, b) {
     const list = ofBook(b.id);
