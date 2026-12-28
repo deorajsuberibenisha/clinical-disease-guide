@@ -1,5 +1,6 @@
 /* Bhutan guidelines: National Guideline for Clinical Management of Dengue in Bhutan, version 1, 2020. Our own summary; pages are PDF pages (the original has no page numbers) */
-CDG_BT.add("dengue", [
+(function () {
+const topics = [
 { id: "recognise", pg: "8–11", pdf: 8, t: "Recognise dengue: phases and warning signs",
   one: ["Dengue has three phases: fever, critical, recovery. **The danger starts when the fever falls**, usually day 3 to 7. Look for warning signs every day, and notify every suspected case."],
   b: [
@@ -162,4 +163,90 @@ CDG_BT.add("dengue", [
     ["s", "Spraying", ["Indoor spraying in the season, fogging in an outbreak, larvicide"]]],
   cmp: [["Patient under a net", "Net or repellent for every patient", "The same advice", "No change", "same", ["msddengue"]]],
   rel: [["dengue-adult", "Dengue, adults"]] }
-]);
+];
+const { PDF, P, L, O, s, e, d, ok, a, b, chart, refs } = CDG_BT.kit("pdf/bt/dengue.pdf", 0);
+const pcm = dr("paracetamol", "Paracetamol");
+CDG_BT.chapter({
+g: "dengue", title: "Dengue: Bhutan national guideline 2020", pdf: PDF, topics,
+subtitle: "The whole guideline, checked against WHO 2025 and the WHO handbook, with every flowchart, fluid tables, calculators and questions",
+updated: "28 December 2026", review: "December 2027", evidenceTo: "December 2026",
+related: ["dengue-adult", "dengue-child"],
+sections: [
+{ id: "glance", title: "At a glance", html: `
+<p class="lead">No drug kills the dengue virus. <b>The right fluid, at the right hour, saves lives.</b> With good care fewer than 1 in 100 die.</p>
+<div class="glance">
+<div><h4>Think of it</h4><p>Fever, pain behind the eyes, body ache, rash, after a stay in an endemic area.</p></div>
+<div><h4>Test</h4><p>NS1 to day 5, IgM from day 5. Blood count every day.</p></div>
+<div><h4>Danger time</h4><p><b>When the fever falls</b>, day 3 to 7.</p></div>
+<div><h4>Fever</h4><p>${pcm} only. No NSAID, no aspirin, no IM injection.</p></div>
+<div><h4>Warning sign</h4><p>Admit. Drip 5–7 mL/kg/hour, then step down.</p></div>
+<div><h4>Shock</h4><p>Pressure low: <b>20 mL/kg in 30 minutes</b>.</p></div>
+<div><h4>Haematocrit falls, no better</h4><p>Bleeding. Blood.</p></div>
+<div><h4>48 hours</h4><p>Stop the drip. Then the lungs flood.</p></div>
+<div><h4>Report</h4><p>Suspected and confirmed cases, at once.</p></div>
+</div>
+${chart("Dengue: who goes where?", [d("Stay in an endemic area within 14 days, fever, and 2 of: nausea or no appetite, rash, aches, warning sign, low white cells, tourniquet test positive?"), a, s("Suspected dengue. Report. Blood count"), a, d("Shock, severe bleeding, failing organ, or breathless from fluid?"), a, b([["Any of these", e("Group C: treat now, refer")], ["None", d("Warning sign?"), b([["Warning sign", e("Group B2: admit, drip, watch every hour")], ["No warning sign", d("Special patient?"), b([["Special", s("Group B1: admit, fluids by mouth")], ["Not special", ok("Group A: home, seen every day")]])]])]])])}
+<p>From the original flowchart, ${P(15)}. The chart says to see Group A again in 24–48 hours; the text says every day. <b>Use every day.</b></p>` },
+{ id: "calc", title: "Calculators", html: `<h3>Which group?</h3><div class="calc" data-calc="denguegroup"></div><h3>Fluid by weight</h3><div class="calc" data-calc="denguefluid"></div><p>A calculator never replaces looking at the patient after each step.</p>` },
+{ id: "bhutan", title: "Dengue in Bhutan", html: `
+<p>${P(2)}, ${P(7)}</p>${tbl(["Year", "Cases", "Deaths"], [["2004, first outbreak", "2651", "–"], ["2006, Phuentsholing", "Fewer", "2"], ["2019", "5480 in 19 of 20 districts; 77% in Phuentsholing", "6, two of them pregnant"]])}
+${L(["Types 1, 2 and 3 have been found; type 1 is the commonest.", "One attack protects for life against that type only. A second attack with another type can be worse.", "Two mosquitoes carry it. <b>Aedes aegypti</b> lives in and near houses. <b>Aedes albopictus</b> lives in villages and at the edge of towns.", "The mosquito flies only about 100 metres: the source is close to the patient.", "A mother can pass it to her baby."])}
+<h3>Places at risk</h3>${tbl(["Risk", "Places"], [["Had an outbreak", "Phuentsholing and Pasakha, Samtse, Gomtu, Dagapela, Gelephu, Samdrup Jongkhar, Doksum"], ["Mosquito found, no outbreak by 2020", "Lhamoizingkha; Punatsangchhu valley from Taksha to Punakha; Gyelposhing, Lingmethang and Thridangbi"], ["Possible, no data", "Jomotsangkha, Dewathang, Samdrupcholing, Samrang; lower Phuentsholing hills; rest of Sarpang; Arekha, Gedu, Chhukha; Sunkosh; Tingtibi to Pangbang; lower Trongsa; Autsho and Tangmachu; Trashigang, Rangjung, Pam"]])}` },
+{ top: "recognise", pre: chart("Where is the patient in the illness?", [d("Which day of fever?"), a, b([["Day 1–3, hot", s("Fever phase. Drink, paracetamol, baseline haematocrit")], ["Day 3–7, fever falls", e("Critical phase, 24–48 hours. Check signs, haematocrit, urine")], ["After it, hungry, itchy rash", ok("Recovery. Stop the drip. Watch the lungs")]]), a, e("Some patients leak while the fever is still high")]), post: `<h3>What makes it severe?</h3><p>${P(10)}</p>${tbl(["Group", "Signs"], [["Leak", "Shock, or fluid in the chest or belly with trouble breathing"], ["Bleeding", "Severe, in the judgement of the doctor"], ["Organs", "AST or ALT 1000 or more, clouded mind, heart or another organ"]])}
+<p>The liver, brain or heart can fail <b>without</b> leak or shock.</p>
+<h3>Who counts as a case?</h3>${tbl(["Name", "Meaning"], [["Suspected", "Stay in an endemic area within 14 days, fever and 2 signs"], ["Confirmed", "Suspected, and NS1 or IgM positive"], ["Probable", "Signs fit, only IgG positive: treat as dengue, repeat IgM after 5–7 days"], ["Proved by IgG", "IgG newly positive, or up 4 times in samples more than 2 weeks apart"]])}
+<h3>Not only dengue</h3><p>Forest or waterfall: leptospirosis, scrub typhus, malaria. Recent unsafe sex or injected drugs: early HIV.</p>` },
+{ top: "tests", post: `<h3>What to look for in the blood count</h3>${O(["White cells fall first, often under 5000.", "Then platelets fall, under 150,000.", "Then haematocrit rises: <b>plasma is leaking</b>.", "In severe bleeding white cells can rise and haematocrit can fall."])}
+<h3>Has haematocrit risen by 20%?</h3><p>(Now − baseline) ÷ baseline × 100. Baseline 40, now 48: 8 ÷ 40 = <b>20%</b>.</p>` },
+{ top: "groups", post: `<h3>Examine every patient for</h3>${L(["Mind: clear, restless or drowsy", "Hands, pulse, capillary refill, pressure lying and standing", "Fast or deep breathing, fluid in the chest", "Tender belly, big liver, fluid", "Rash, spots, bleeding"])}
+<h3>How often to check</h3><p>${P(28, 31)}</p>${tbl(["State", "Signs", "Haematocrit, platelets, white cells"], [["Fever phase", "Every 3–6 hours", "Once a day"], ["Warning signs", "Every 2 hours by the chart; every hour in the flowchart", "Every 6 hours by the chart; every 8 in the text"], ["Compensated shock", "Every 1–2 hours", "Every 2 hours"], ["Low-pressure shock", "Every 15 minutes", "Every 2 hours"]])}<p>Where the original gives two times, use the shorter one.</p>` },
+{ top: "warning-fluids", pre: chart("Warning signs, no shock", [s("Weigh. Haematocrit. Drip of saline or Ringer’s lactate"), a, s("5–7 mL/kg/hour for 1–2 hours"), a, s("3–5 mL/kg/hour for 2–4 hours"), a, s("2–3 mL/kg/hour for 2–4 hours. Haematocrit again"), a, b([["Same or barely up", ok("Stay at 2–3 for 2–4 hours more")], ["Rising fast, or signs worse", e("5–10 mL/kg/hour for 1–2 hours, look again")], ["Cold hands, narrow pulse pressure", e("Shock steps")]]), a, ok("Most can stop at 24–48 hours")]), post: `<h3>Example</h3><p>Woman of 50 kg. First hours 5–7 mL/kg: <b>250–350 mL an hour</b>. Then 150–250, then 100–150. Urine wanted: 0.5 × 50 = 25 mL an hour or more.</p>
+<h3>Special patient who cannot drink</h3><p>Drip at the maintenance rate. For 50 kg: 40 + 20 + 30 = <b>90 mL an hour</b>.</p>
+<h3>Ideal weight for a heavy adult</h3>${tbl(["Height cm", "Man kg", "Woman kg"], [["150", "50", "45.5"], ["160", "57", "52"], ["170", "66", "61.5"], ["180", "75", "70"]])}` },
+{ top: "shock", pre: chart("Compensated shock: pressure normal, hands cold", [e("Haematocrit, blood group, cross-match"), a, s("Adult 5–10, child 10–20 mL/kg over 1 hour"), a, d("Warm hands, better pulse, urine?"), a, b([["Better", s("Adult: 5–7 for 1–2 h, 3–5 for 2–4 h, 2–3 for 2–4 h"), s("Child: 10 for 1–2 h, 7 for 2 h, 5 for 4 h, then 3"), ok("Stop at 48 hours")], ["Not better", d("Haematocrit?"), b([["High or rising", s("Second bolus 10–20 mL/kg over 1 hour. Better: 7–10 for 1–2 h, then step down")], ["Falling, bleeding seen", e("Blood now")], ["Falling, no bleeding seen", e("Colloid 10–20 mL/kg over 1 hour. Hidden bleeding? Blood")]])]])]) + chart("Low-pressure shock, all ages", [e("Call for help. Haematocrit, blood group, cross-match, glucose"), a, e("20 mL/kg over 30 minutes"), a, d("Better?"), a, b([["Better", s("10 mL/kg/hour for 1 hour"), s("Step down as above"), ok("Stop at 48 hours")], ["Not better", d("Haematocrit?"), b([["High or rising", s("Second bolus 10 mL/kg over 30–60 minutes. Better: 7–10 for 1–2 h")], ["Falling, bleeding seen", e("Blood now")], ["Falling, no bleeding seen", e("Colloid 10–20 mL/kg over 1 hour. Think of blood")]])]]), a, e("After each step, look again. Refer to a hospital with blood")]), post: `<p>Rates are mL/kg/hour. From Figures 5, 6 and 7, ${P(20, 21)}.</p>
+<h3>What is low pressure in an adult?</h3><p>Systolic under 90, mean under 70, or a fall of more than 40 mmHg (${P(32)}). Children: see the table under babies and children.</p>
+<h3>Profound shock</h3><p>Organs fail: clotting, lungs, liver, kidneys, heart, brain, or massive bleeding. Intensive care.</p>
+<h3>Not better after two boluses? Think of</h3>${L(["Hidden bleeding: gut, womb", "Low glucose, low calcium, acidosis", "A weak heart", "Another infection"])}
+<h3>Example</h3><p>Boy of 20 kg, pressure 70/55, cold hands. 20 × 20 = <b>400 mL in 30 minutes</b>. Better: 200 mL an hour for 1 hour, then step down.</p>` },
+{ top: "stop-discharge", pre: chart("Breathless on day 6: too much or too little fluid?", [d("Pulse, hands, haematocrit?"), a, b([["Warm hands, good pulse, haematocrit falling, urine good", e("Overload. Stop the drip. Sit up, oxygen, furosemide by a senior")], ["Cold hands, weak pulse, haematocrit high", e("Still leaking. Shock steps")], ["Cold hands, haematocrit falling", e("Bleeding. Blood")]])]) + `<p>This chart is our addition, built from the recovery and shock rules.</p>`, post: `<p>Fresh frozen plasma, cryoprecipitate or whole blood: for bleeding with bad clotting, on the doctor’s advice (${P(22)}).</p>` },
+{ top: "other-illness" },
+{ top: "children", post: `<h3>Why babies are different</h3>${L(["They need more water for each kilogram", "They have less reserve inside the cells", "Their small vessels leak more easily"])}<p>In children this book calls white cells of 2000 or less, and platelets under 100,000, low (${P(32)}).</p>` },
+{ top: "pregnancy", pre: chart("Pregnant with dengue", [s("Admit, any month. Baseline haematocrit. Physician and obstetrician"), a, d("Critical phase?"), a, b([["Critical phase", d("Labour, or the mother’s life in danger?"), b([["Either one", e("Deliver. Blood ready. Platelets if under 50,000. Oxytocin IV, no IM")], ["Neither", s("Wait. No induction, no planned caesarean")]])], ["Not critical", s("Watch. Plan the birth after recovery")]]), a, ok("Watch the newborn closely")]), post: `<h3>What dengue can do in pregnancy</h3>${L(["Miscarriage, early birth, small baby", "Pre-eclampsia and caesarean are more common", "Severe bleeding at birth", "Dengue in the newborn"])}` },
+{ top: "prevent" },
+{ id: "patient", title: "What to tell the patient at home", html: `${L(["Rest. Drink ORS, juice, soup, rice water. Count the cups. Pale urine at least every 6 hours is good.", "Paracetamol only. No ibuprofen, diclofenac, aspirin or injection.", "Come every day for a blood test, also when the fever has gone.", "Sleep under a net by day too, so mosquitoes cannot take it to your family.", "Empty all standing water at home today."])}${box("red", "Come back at once, day or night", L(["Belly pain, or vomiting again and again", "Bleeding from nose or gums, black stool, heavy period", "Very sleepy, restless or confused", "Cold hands and feet, fainting on standing", "No urine for 6 hours", "Trouble breathing"]))}` },
+{ id: "compare", title: "Bhutan compared with WHO", html: `<p>Compared with the WHO guideline on arboviral diseases (2025) and the WHO dengue handbook (2012), on which the Bhutan book was built.</p><!--cmp-->` },
+{ id: "qa", title: "Questions and answers", html: `
+<h3>Basics</h3>
+${qa("Student", "Name the three phases.", "Fever, critical, recovery.")}
+${qa("Student", "When does the critical phase begin?", "Around day 3 to 7, usually as the fever falls. It lasts 24–48 hours.")}
+${qa("Student", "Name five warning signs.", "Belly pain, vomiting that goes on, fluid, mucosal bleeding, drowsy or restless. Also postural drop, big liver, haematocrit up with platelets down fast.")}
+${qa("Student", "Fever day 2. NS1 or IgM?", "NS1. IgM comes at about day 5.")}
+${qa("Student", "Which changes first: white cells, platelets or haematocrit?", "White cells, then platelets, then haematocrit.")}
+${qa("Student", "Why no diclofenac injection?", "NSAIDs promote bleeding and an IM needle can cause a haematoma.")}
+${qa("Student", "Are platelets given for a count of 25,000 without bleeding?", "No.")}
+<h3>Ward</h3>
+${qa("Intern", "Baseline haematocrit 38, now 47. How much did it rise?", "9 ÷ 38 = 24%. A clear leak.")}
+${qa("Intern", "BP 110/92, cold hands, pulse 124. Shock?", "Yes, compensated. Pulse pressure is 18.")}
+${qa("Intern", "He weighs 60 kg. First fluid?", "5–10 mL/kg = 300–600 mL over 1 hour.")}
+${qa("Intern", "Pressure 78/60 in a 50 kg woman. First fluid?", "20 mL/kg = 1000 mL over 30 minutes. Then look and repeat haematocrit.")}
+${qa("Doctor", "After the bolus haematocrit goes from 50 to 36 and she is worse. Why?", "She is bleeding. Give blood; look for gut or womb bleeding.")}
+${qa("Doctor", "Haematocrit goes from 50 to 40 and she is warm, pulse 88, urine good. Why?", "Leak has stopped or fluid is enough. Reduce the drip.")}
+${qa("Doctor", "A child of 15 kg at 6 mL/kg/hour. What rate?", "90 mL an hour. The table in the original prints 60: that is wrong.")}
+${qa("Doctor", "Obese man, 110 kg, 170 cm. Which weight?", "Ideal weight, 66 kg.")}
+${qa("Doctor", "How much packed cells?", "5 mL/kg. Whole blood 10 mL/kg.")}
+${qa("Intern", "When may she go home?", "No fever for 48 hours, eating, urine good, breathing well, platelets rising, haematocrit steady without a drip.")}
+<h3>Special patients</h3>
+${qa("Doctor", "Baby with haematocrit 40, usual 30. Worried?", "Yes. That is a rise of a third.")}
+${qa("Doctor", "Pregnant, 38 weeks, critical phase, planned caesarean tomorrow. What now?", "Postpone until recovery, unless labour starts or her life is in danger.")}
+${qa("Doctor", "Oxytocin after birth: IM 10 units?", "No IM in dengue. 5 units slowly IV, then an infusion.")}
+${qa("Doctor", "Patient with a stent 2 months ago, on aspirin and clopidogrel. Stop both?", "Not by yourself. The guideline says stop for a few days, but a new stent can block. Call the cardiologist.")}
+${qa("Doctor", "Kidney failure patient, day 8, breathless. What is most likely?", "Fluid overload, the main killer in this group. Stop fluids, call for dialysis.")}
+<h3>Public health</h3>
+${qa("Student", "How many cases make an outbreak?", "5 or more confirmed in a cluster within 7 days. Where there is no dengue, one.")}
+${qa("Student", "Why scrub a drum and not only empty it?", "The eggs stick to the sides.")}
+<h3>Cases</h3>
+${qa("Case", "Shopkeeper of 28 in Phuentsholing. Fever for 4 days, better today. Now belly pain, vomited 4 times. BP 112/80, warm hands. Haematocrit 46, was 41. Platelets 88,000. What do you do?", O(["The fever is gone, so this is the danger time. Warning signs: belly pain and vomiting. Group B2.", "Admit. Report.", "Drip 5–7 mL/kg/hour for 1–2 hours, then step down.", "Signs every hour or two, haematocrit every 6 hours, urine chart.", "No platelets: he is not bleeding."]))}
+${qa("Case", "Girl of 8, 26 kg, day 5: restless, cold, pulse hard to feel, BP 74/60, haematocrit 49. What do you do?", O(["Low-pressure shock: under 90 is low at her age.", "20 mL/kg = 520 mL over 30 minutes. Oxygen, glucose, cross-match.", "Better: 10 mL/kg/hour for 1 hour, then the child steps 10, 7, 5, 3.", "Not better: haematocrit decides. High: second bolus 10 mL/kg. Falling: blood.", "Call the higher hospital now, not later."]))}` },
+refs("dengue", ["whoarbo25", "whoden12", "msddengue"])
+]});
+})();
