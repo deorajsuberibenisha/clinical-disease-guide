@@ -17,6 +17,12 @@
 .bt-find{display:block;margin:18px 0 6px}
 .bt-find span{display:block;margin-bottom:5px;font:600 .92rem/1.3 var(--ui);color:var(--ink2)}
 .bt-find input{width:100%;box-sizing:border-box;min-height:46px;padding:9px 13px;border:1px solid var(--muted);border-radius:var(--r);background:var(--panel);color:var(--ink);font:500 1rem/1.3 var(--ui)}
+.bt-res{margin:12px 0 0}.bt-res .bt-tl{border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.bt-n0{margin:0 0 8px;font:600 .92rem/1.4 var(--ui);color:var(--ink2)}
+.bt-sn{display:block;margin-top:3px;font:400 .92rem/1.45 var(--ui);color:var(--ink2)}
+.bt-res mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.btg a.bt-sl{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;font:600 .95rem/1.2 var(--ui);color:var(--link);text-decoration:none}
+.btg #btrest{margin-top:16px}
 .bt-cat{margin:24px 0 0}
 .bt-bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
 .bt-bk{display:flex;flex-direction:column;gap:3px;padding:13px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);text-decoration:none}

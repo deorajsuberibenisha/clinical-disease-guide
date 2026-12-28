@@ -18,11 +18,12 @@
   let opdP = null;
   const ensureOpd = () => opdP || (opdP = loadPack("opd", OPDL).catch(e => { opdP = null; throw e; }));
   // Interactive learning: its files sit in <template id="lazylearn"> and load when the section is opened
-  // Bhutan guidelines (js/bt*.js), listed in <template id="lazybt">, loaded when #/bt is opened
+  // Bhutan guidelines (js/bt*.js), listed in <template id="lazybt">, loaded when #/bt is opened. A section of its own: it has its own search,
+  // and it is kept out of the general search and off the disease pages
   const BTPL = document.getElementById("lazybt"), BTL = BTPL ? [...BTPL.content.querySelectorAll("script[src]")].map(x => x.getAttribute("src")) : [], BTC = BTPL ? [...BTPL.content.querySelectorAll("link[href]")].map(x => x.getAttribute("href")) : [];
   let btP = null;
   const ensureBt = () => btP || (btP = Promise.all(BTC.map(u => new Promise((ok, no) => { const k = document.createElement("link"); k.rel = "stylesheet"; k.href = u; k.onload = ok; k.onerror = no; document.head.appendChild(k); })))
-    .then(() => loadAll(BTL.filter(x => !/bt-map/.test(x)))).catch(e => { btP = null; throw e; }));
+    .then(() => loadAll(BTL)).catch(e => { btP = null; throw e; }));
   const NTPL = document.getElementById("lazylearn"), LRNL = NTPL ? [...NTPL.content.querySelectorAll("script[src]")].map(x => x.getAttribute("src")) : [];
   let lrnP = null;
   const ensureLearn = () => lrnP || (lrnP = new Promise(ok => { const c = NTPL.content.querySelector("link[href]"); if (!c) return ok(); const el = document.createElement("link"); el.rel = "stylesheet"; el.href = c.getAttribute("href"); el.onload = el.onerror = ok; document.head.appendChild(el); })
@@ -109,12 +110,6 @@
   let lmP = null;
   const LSECN = { ecg: "ECG", echo: "Echo", usg: "Ultrasound", xray: "X-ray", ct: "CT", mri: "MRI", gas: "Blood gas", lab: "Lab test" }, LMAP = LRNL.find(x => /learn-map/.test(x));
   const ensureLmap = () => lmP || (lmP = !LMAP ? Promise.resolve([]) : loadJs(LMAP, true).then(() => { const m = window.CDG_LMAP || []; m.forEach(l => INDEX.push({ kind: "Lesson", title: l[2], sub: "Interactive learning, " + LSECN[l[0]], text: l[2] + " " + (l[4] || "") + " " + LSECN[l[0]] + " live interactive learning", href: `#/learn/${l[0]}/${l[1]}`, w: 1 })); return m; }).catch(() => { lmP = null; return []; }));
-  // names of the Bhutan guideline topics (js/bt-map.js): for search, and for the row on a disease page
-  let bmP = null;
-  const BMAP = BTL.find(x => /bt-map/.test(x));
-  const ensureBmap = () => bmP || (bmP = !BMAP ? Promise.resolve([]) : loadJs(BMAP, true).then(() => { const m = window.CDG_BTMAP || { b: [], t: [] };
-    m.t.forEach(t => INDEX.push({ kind: "Guideline", title: t[2], sub: "Bhutan guideline" + (t[4] ? ", " + t[4] : ""), text: t[2] + " Bhutan guideline " + t[4], href: `#/bt/${t[0]}/${t[1]}`, w: 1 }));
-    m.b.forEach(b => INDEX.push({ kind: "Guideline", title: b[1], sub: "Bhutan guideline: " + b[2], text: b.slice(1).join(" ") + " Bhutan guideline", href: "#/bt/" + b[0], w: 1 })); return m.t; }).catch(() => { bmP = null; return []; }));
   // full section text for search arrives with js/search-text.js, fetched the first time someone uses the search box
   let txtP = null;
   const ensureText = () => txtP || (txtP = !(CAT && TPL) ? Promise.resolve() : loadJs(withV("js/search-text.js"), true).then(() => {
@@ -254,7 +249,7 @@
   const queueResults = () => { clearTimeout(searchTimer); searchTimer = setTimeout(showResults, 50); };
   qEl.addEventListener("input", queueResults);
   qEl.addEventListener("focus", showResults);
-  const warmSearch = () => { ensureLmap(); ensureBmap(); ensureUses().then(warmCalcs).catch(() => {}); ensureCore().then(() => setTimeout(words1, 60)).catch(() => {}); ensureText().then(() => { if (qEl.value.trim() && document.activeElement === qEl) showResults(); }); };
+  const warmSearch = () => { ensureLmap(); ensureUses().then(warmCalcs).catch(() => {}); ensureCore().then(() => setTimeout(words1, 60)).catch(() => {}); ensureText().then(() => { if (qEl.value.trim() && document.activeElement === qEl) showResults(); }); };
   qEl.addEventListener("focus", warmSearch, { once: true });
   qEl.addEventListener("input", warmSearch, { once: true });
   qEl.addEventListener("keydown", e => {
@@ -385,16 +380,16 @@
     IC2.bt = IC2.bt || SV('<path d="M12 2.500l-5.500 4h11z"/><path d="M7.800 6.500v3.500h8.400V6.500"/><path d="M2.800 13.800 5.500 10h13l2.700 3.800z"/><path d="M4.800 13.800v7h14.400v-7"/><path d="M10 20.800v-3.600h4v3.600M7.500 17h.01M16.500 17h.01"/>');
     IC2.opd = IC2.opd || SV('<rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9 4V3h6v1"/><path d="M9 2.8h6v2.4H9z"/><path d="M12 9.5v5M9.5 12h5"/><path d="M9 17.5h6"/>');
   }
-  const QUICK = [["#/bt", "bt", 330, "Bhutan guidelines", () => "Each national guideline in detail, compared with international"],
-    ["#/drugs", "drugs", 355, "Drug library", () => ((window.FORMULARY || []).length || 355) + " medicines · Bhutan levels"],
+  const QUICK = [["#/drugs", "drugs", 355, "Drug library", () => ((window.FORMULARY || []).length || 355) + " medicines · Bhutan levels"],
     ["#/fdb", "mono", 32, "Drugs", () => fdbShownCount().toLocaleString() + " medicines"],
     ["#/calcs", "calc", 150, "Calculators", () => (CIDX ? CIDX.length : CAT && CAT.nCalc ? CAT.nCalc : calcIndex().length) + " scores and dose tools"],
     ["#/az", "guide", 215, "Diseases", () => groupsFor(PAGES).length + " diseases"],
+    ["#/bt", "bt", 330, "Bhutan guidelines", () => "National guidelines, with their own search"],
+    ["#/game", "game", 250, "Clinical Quest", () => (window.CDG_GAME ? CDG_GAME.count : 0).toLocaleString() + " patients to treat"],
     ["#/learn", "learn", 190, "Interactive learning", () => "ECG, echo, X-ray, CT, MRI, gases, lab tests"],
     ["#/spec/emerg", "ambul", 8, "Emergency", () => "Resuscitation and acute care"],
-    ["#/opd", "opd", 280, "OPD consult", () => "History, approach, tests, medicines"],
-    ["#/game", "game", 250, "Clinical Quest", () => (window.CDG_GAME ? CDG_GAME.count : 0).toLocaleString() + " patients to treat"]];
-  QUICK.forEach(x => INDEX.push({ kind: "Open", title: x[3], sub: x[0] === "#/opd" ? "Clinic screen" : "Main screen", text: x[3] + (x[0] === "#/calcs" ? " calculator score dose" : x[0] === "#/game" ? " game cases" : x[0] === "#/opd" ? " outpatient clinic" : x[0] === "#/learn" ? " ecg ekg echo echocardiogram xray x-ray radiograph usg ultrasound ct scan mri computed tomography magnetic resonance abg vbg blood gas live simulator lab laboratory blood test investigation cbc lft tft rft urine stool report normal range" : ""), href: x[0] }));
+    ["#/opd", "opd", 280, "OPD consult", () => "History, approach, tests, medicines"]];
+  QUICK.filter(x => x[0] !== "#/bt").forEach(x => INDEX.push({ kind: "Open", title: x[3], sub: x[0] === "#/opd" ? "Clinic screen" : "Main screen", text: x[3] + (x[0] === "#/calcs" ? " calculator score dose" : x[0] === "#/game" ? " game cases" : x[0] === "#/opd" ? " outpatient clinic" : x[0] === "#/learn" ? " ecg ekg echo echocardiogram xray x-ray radiograph usg ultrasound ct scan mri computed tomography magnetic resonance abg vbg blood gas live simulator lab laboratory blood test investigation cbc lft tft rft urine stool report normal range" : ""), href: x[0] }));
   SPECS.forEach(s => INDEX.push({ kind: "Open", title: s[1], sub: "Specialty", text: s[1], href: "#/spec/" + s[0] }));
   /* ----- home layout: tiles can be dragged into any order (saved on this device) ----- */
   const LAY_KEY = "cdg-layout-v1";
@@ -700,7 +695,6 @@
         ${(() => { const meds = [...new Set(usesOf(p).d.map(cardFk).filter(f => f && FL[f]))];
           return meds.length ? `<section class="conn chap-meds no-print" aria-label="Medicines in this chapter"><div class="conn-row"><h3>Medicines in this chapter</h3><div class="conn-pills">${moreCap(meds.map(f => `<a class="cpill" href="#/fdb/${f}">${esc(FL[f].inn || f)}</a>`), 16)}</div></div></section>` : ""; })()}
         <section class="conn no-print" id="seelive" aria-label="See it live" hidden></section>
-        <section class="conn no-print" id="seebt" aria-label="Bhutan guideline" hidden></section>
         ${window.CDG_GAME ? `<section class="no-print" id="practise" aria-label="Clinical Quest"></section>` : ""}
         <p class="foot">${p.title} · Clinical Disease Guide · Reviewed ${p.updated}. For qualified health professionals. Verify doses against your current local formulary before prescribing.</p>
       </article></div>`;
@@ -712,7 +706,6 @@
     $$("article .sec-tg").forEach(b => b.onclick = () => { const x = b.closest(".fold-sec"); setFold(x, x.classList.contains("shut"), true); foldSave(p); });
     initCalcs();
     { const el = $("#seelive"); ensureLmap().then(m => { const a = m.filter(l => l[3].includes(p.id)); if (!el || !el.isConnected || !a.length) return; el.innerHTML = `<div class="conn-row"><h3>See it live</h3><div class="conn-pills">${a.map(l => `<a class="cpill" href="#/learn/${l[0]}/${l[1]}">${LSECN[l[0]]}: ${esc(l[2])}</a>`).join("")}</div></div>`; el.hidden = false; }); }
-    { const el = $("#seebt"); ensureBmap().then(m => { const a = m.filter(t => t[3].includes(p.id)); if (!el || !el.isConnected || !a.length) return; el.innerHTML = `<div class="conn-row"><h3>Bhutan guideline, compared</h3><div class="conn-pills">${a.map(t => `<a class="cpill" href="#/bt/${t[0]}/${t[1]}">${esc(t[2])}</a>`).join("")}</div></div>`; el.hidden = false; }); }
     if (window.CDG_GAME) CDG_GAME.chapterBlock($("#practise"), p);   // patients to treat with this disease
     setupToc(p);
     if (/[?&]pdf=1/.test(location.search)) $$("article details").forEach(d => d.open = true);   // used for automated PDF checks

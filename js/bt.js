@@ -1,6 +1,7 @@
 /* Clinical Disease Guide: Bhutan guidelines (route #/bt)
    #/bt = library, #/bt/<guideline> = its contents, #/bt/<guideline>/<topic> = one topic, #/bt/diff = every difference in one list.
-   Data: js/bt-lib.js (library, STG contents, references), js/bt-map.js (names for the search), js/bt-*.js (topics, CDG_BT.add). Styles: css/bt.css.
+   #/bt/search = the same as #/bt, with the search box ready. This section stands alone: its own search, no links to or from the disease chapters.
+   Data: js/bt-lib.js (library, STG contents, references), js/bt-*.js (topics, CDG_BT.add). Styles: css/bt.css.
    Topics are our own summary; each one names the section and page of the original. */
 (function () {
   "use strict";
@@ -42,13 +43,38 @@
     f.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     document.getElementById(f.dataset.for).querySelectorAll(".bt-cmp").forEach(c => { c.hidden = !!b.dataset.k && c.dataset.v !== b.dataset.k; }); }));
 
+  /* ---------- the search of this section: every written topic in full, every guideline, every section of the STG ---------- */
+  let IDX = null;
+  const flat = x => Array.isArray(x) ? x.map(flat).join(" ") : x && typeof x === "object" ? Object.values(x).map(flat).join(" ") : String(x == null ? "" : x);
+  const plain = s => flat(s).replace(/<br>/g, ", ").replace(/<[^>]*>|\*\*/g, "").replace(/\s+/g, " ").trim();
+  const index = () => IDX || (IDX = [].concat(
+    T.map(t => { const b = book(t.g); return { k: "Topic", t: plain(t.t), s: b.s + (t.pg && /^\d/.test(t.pg) ? ", " + (/[–,]/.test(t.pg) ? "pages " : "page ") + t.pg : ""), u: "#/bt/" + t.g + "/" + t.id, x: plain([t.one, t.b.map(z => z.slice(1)), (t.cmp || []).map(c => c.slice(0, 4)), t.flag || []]), w: 3, a: plain([t.h, b.s, b.k]) }; }),
+    LIB().books.map(b => ({ k: ofBook(b.id).length ? "Guideline" : "Original PDF", t: b.t, s: b.ed || "", u: "#/bt/" + b.id, x: plain([b.d]), w: 2, a: plain([b.s, b.k]) })),
+    LIB().stg.flatMap(c => T.some(t => t.g === "stg" && t.ch === c[0]) ? [] : c[3].map(x => ({ k: "Original PDF", t: x[1], s: "STG 2024, " + (x[0] ? "section " + x[0] + ", " : "") + "page " + x[2], u: book("stg").url + "#page=" + (x[2] + 23), out: 1, x: "", w: 1, a: c[1] })))
+  ).map(e => { e.tl = e.t.toLowerCase(); e.al = e.a.toLowerCase(); e.xl = e.x.toLowerCase(); return e; }));
+  const find = q => { const ws = q.toLowerCase().split(/\s+/).filter(Boolean); if (!ws.length) return [];
+    const st = (hay, w) => hay.startsWith(w) || hay.includes(" " + w) || hay.includes("(" + w);
+    return index().map(e => { let n = 0; for (const w of ws) { const v = st(e.tl, w) ? 12 : st(e.al, w) ? 6 : e.tl.includes(w) ? 4 : w.length > 2 && e.xl.includes(w) ? Math.min(4, 1 + e.xl.split(w).length / 4) : 0; if (!v) return null; n += v; } return [n + e.w, e]; })
+      .filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1]); };
+  const mark = (s, ws) => esc(s).replace(new RegExp("(" + ws.map(w => esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi"), "<mark>$1</mark>");
+  const snip = (e, ws) => { const p = ws.map(w => e.xl.indexOf(w)).filter(i => i >= 0).sort((a, b) => a - b)[0]; if (p == null) return ""; const a = p < 50 ? 0 : e.x.indexOf(" ", p - 45) + 1;
+    return (a ? "… " : "") + mark(e.x.slice(a, a + 130), ws) + (e.x.length > a + 130 ? " …" : ""); };
+  const finder = (ph) => `<div class="bt-search no-print"><label class="bt-find"><span>Search the Bhutan guidelines</span><input type="search" id="btq" autocomplete="off" placeholder="${ph}"></label><div id="btr" class="bt-res" aria-live="polite" hidden></div></div>`;
+  const wireFinder = view => { const box = view.querySelector("#btq"), out = view.querySelector("#btr"), rest = view.querySelector("#btrest");
+    const run = () => { const q = box.value.trim(), ws = q.toLowerCase().split(/\s+/).filter(Boolean); rest.hidden = !!q; out.hidden = !q; if (!q) { out.innerHTML = ""; return; }
+      const l = find(q);
+      out.innerHTML = l.length ? `<p class="bt-n0">${l.length > 40 ? "First 40 of " + l.length : cnt(l.length, "result", "results")}</p><div class="bt-tl">${l.slice(0, 40).map(e => { const m = snip(e, ws); return `<a href="${e.u}"${e.out ? ' target="_blank" rel="noopener"' : ""}><b>${mark(e.t, ws)}</b><small>${esc([e.k, e.s].filter(Boolean).join(", "))}</small>${m ? `<span class="bt-sn">${m}</span>` : ""}</a>`; }).join("")}</div>`
+        : `<p class="bt-n0">Nothing in the Bhutan guidelines matches. Try another word, or one word only.</p>`; };
+    box.addEventListener("input", run); return box; };
+  const toSearch = `<a class="bt-sl no-print" href="#/bt/search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>Search the Bhutan guidelines</a>`;
+
   /* ---------- screens ---------- */
   function topic(view, t) {
     const b = book(t.g), all = ofBook(t.g), i = all.indexOf(t), one = b.one;
     document.title = t.t + " · Bhutan guidelines";
     const jumps = [["bt-care", "What to do"], t.cmp && ["bt-comp", "Compare"], t.flag && ["bt-flag", "Check the source"], ["bt-src", "Sources"]].filter(Boolean);
     view.innerHTML = `<div class="wrap btg"><header class="bt-head">${crumb([["Bhutan guidelines", "#/bt"], one ? null : [b.s, "#/bt/" + b.id]].filter(Boolean))}
-      <h1>${h(t.t)}</h1><p class="bt-sub">${esc(b.s)}${t.n ? ", section " + esc(t.n) : ""}${t.pg ? ", " + pgs(t.pg) : ""}</p></header>
+      <h1>${h(t.t)}</h1><p class="bt-sub">${esc(b.s)}${t.n ? ", section " + esc(t.n) : ""}${t.pg ? ", " + pgs(t.pg) : ""}</p>${toSearch}</header>
       <div class="bt-line">${t.one.map(x => `<p>${h(x)}</p>`).join("")}</div>
       <div class="bt-jump no-print">${jumps.map(([k, x]) => `<button type="button" data-j="${k}">${x}</button>`).join("")}</div>
       <section id="bt-care" class="bt-sec"><h2>${esc(t.h || "What the Bhutan guideline says")}</h2>${t.b.map(x => BL[x[0]](x)).join("")}</section>
@@ -57,7 +83,6 @@
       <section id="bt-src" class="bt-sec"><h2>Sources and more</h2>
         <p><b>Original:</b> ${esc(b.t)}${b.ed ? " (" + esc(b.ed) + ")" : ""}${t.n ? ", section " + esc(t.n) : ""}${t.pg ? ", " + pgs(t.pg) : ""}. Ministry of Health, Bhutan.${b.url ? ` <a href="${pdfAt(b, t)}" target="_blank" rel="noopener">Open the original PDF</a>` : ""}</p>
         ${t.cmp ? `<ul class="bt-refs">${[...new Set(t.cmp.flatMap(c => c[5] || []))].map(k => LIB().refs[k]).filter(Boolean).map(r => `<li>${esc(r[2] || r[0])} <a href="${r[1]}" target="_blank" rel="noopener">Open</a></li>`).join("")}</ul>` : ""}
-        ${t.rel ? `<h3>Full chapters in this guide</h3><div class="bt-rel">${t.rel.map(([id, x]) => `<a href="#/d/${id}">${esc(x)}</a>`).join("")}</div>` : ""}
         <p class="bt-note">This is a summary in our own words, checked against the original on ${esc(t.on || LIB().on)}. If the two differ, follow the original.</p></section>
       ${one ? "" : `<nav class="bt-pn no-print" aria-label="Other topics">${all[i - 1] ? `<a href="#/bt/${t.g}/${all[i - 1].id}"><small>Before</small><b>${h(all[i - 1].t)}</b></a>` : "<span></span>"}${all[i + 1] ? `<a class="nx" href="#/bt/${t.g}/${all[i + 1].id}"><small>Next</small><b>${h(all[i + 1].t)}</b></a>` : ""}</nav>`}</div>`;
     slide(view);
@@ -67,7 +92,7 @@
   function stg(view, b) {
     document.title = b.s + " · Bhutan guidelines";
     const done = ofBook("stg");
-    view.innerHTML = `<div class="wrap btg"><header class="bt-head">${crumb([["Bhutan guidelines", "#/bt"]])}<h1>${esc(b.t)}</h1><p class="bt-sub">${esc(b.ed)}, ${b.pages} pages. ${cnt(done.length, "topic", "topics")} written here so far. A section that is not written yet opens the original at its page.</p></header>
+    view.innerHTML = `<div class="wrap btg"><header class="bt-head">${crumb([["Bhutan guidelines", "#/bt"]])}<h1>${esc(b.t)}</h1><p class="bt-sub">${esc(b.ed)}, ${b.pages} pages. ${cnt(done.length, "topic", "topics")} written here so far. A section that is not written yet opens the original at its page.</p>${toSearch}</header>
       <div class="bt-chs">${LIB().stg.map(c => { const mine = done.filter(t => t.ch === c[0]);
         return `<details class="bt-ch"${mine.length ? " open" : ""}><summary><span class="bt-n">${c[0]}</span><b>${esc(c[1])}</b><em>${mine.length ? cnt(mine.length, "topic", "topics") : "Original only"}</em></summary>
         ${mine.length ? `<div class="bt-tl">${mine.map(t => `<a href="#/bt/stg/${t.id}"><b>${h(t.t)}</b><small>${esc(t.n)}, ${pgs(t.pg)}</small></a>`).join("")}</div>` : `<div class="bt-tl bt-out">${c[3].map(x => `<a href="${b.url}#page=${x[2] + 23}" target="_blank" rel="noopener"><b>${esc(x[1])}</b><small>${x[0] ? esc(x[0]) + ", " : ""}page ${x[2]} of the original</small></a>`).join("")}</div>`}</details>`; }).join("")}</div></div>`;
@@ -75,9 +100,9 @@
   function stub(view, b) {
     const list = ofBook(b.id);
     document.title = b.s + " · Bhutan guidelines";
-    view.innerHTML = `<div class="wrap btg"><header class="bt-head">${crumb([["Bhutan guidelines", "#/bt"]])}<h1>${esc(b.t)}</h1><p class="bt-sub">${esc([b.ed, b.pages && b.pages + (b.pages === 1 ? " page" : " pages")].filter(Boolean).join(", "))}</p></header>
+    view.innerHTML = `<div class="wrap btg"><header class="bt-head">${crumb([["Bhutan guidelines", "#/bt"]])}<h1>${esc(b.t)}</h1><p class="bt-sub">${esc([b.ed, b.pages && b.pages + (b.pages === 1 ? " page" : " pages")].filter(Boolean).join(", "))}</p>${toSearch}</header>
       ${b.old ? `<div class="bt-warn"><p>${h(b.old)}</p></div>` : ""}<p class="bt-lead">${h(b.d)}</p>
-      ${list.length ? `<div class="bt-tl">${list.map(t => `<a href="#/bt/${b.id}/${t.id}"><b>${h(t.t)}</b><small>${pgs(t.pg)}</small></a>`).join("")}</div>` : `<div class="bt-soon"><h2>Our summary is not written yet</h2><p>Use the original for now.${b.rel ? " These chapters in this guide already use it:" : ""}</p>${b.rel ? `<div class="bt-rel">${b.rel.map(([id, x]) => `<a href="#/d/${id}">${esc(x)}</a>`).join("")}</div>` : ""}</div>`}
+      ${list.length ? `<div class="bt-tl">${list.map(t => `<a href="#/bt/${b.id}/${t.id}"><b>${h(t.t)}</b><small>${pgs(t.pg)}</small></a>`).join("")}</div>` : `<div class="bt-soon"><h2>Our summary is not written yet</h2><p>Use the original for now.</p></div>`}
       ${b.url ? `<p><a class="bt-btn" href="${b.url}" target="_blank" rel="noopener">Open the original PDF</a></p>` : ""}</div>`;
   }
   function diff(view) {
@@ -93,28 +118,27 @@
     box.addEventListener("input", run);
     f.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; f.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); run(); });
   }
-  function home(view) {
+  function home(view, focus) {
     document.title = "Bhutan guidelines · Clinical Disease Guide";
     const L = LIB(), nd = T.reduce((n, t) => n + (t.cmp || []).filter(c => c[4] === "diff").length, 0), S = book("stg");
     const card = b => { const n = ofBook(b.id).length, u = b.one && n ? `#/bt/${b.id}/${ofBook(b.id)[0].id}` : "#/bt/" + b.id;
-      return `<a class="bt-bk${b.old ? " bt-oldb" : ""}" href="${u}" data-q="${esc((b.t + " " + b.d + " " + (b.k || "")).toLowerCase())}"><b>${esc(b.s)}</b><small>${esc([b.ed, b.pages && b.pages + (b.pages === 1 ? " page" : " pages")].filter(Boolean).join(", "))}</small><span class="bt-tag ${n ? "bt-ok" : ""}">${b.old ? "Older edition" : n ? "Summary ready" : "Original only"}</span></a>`; };
+      return `<a class="bt-bk${b.old ? " bt-oldb" : ""}" href="${u}"><b>${esc(b.s)}</b><small>${esc([b.ed, b.pages && b.pages + (b.pages === 1 ? " page" : " pages")].filter(Boolean).join(", "))}</small><span class="bt-tag ${n ? "bt-ok" : ""}">${b.old ? "Older edition" : n ? "Summary ready" : "Original only"}</span></a>`; };
     view.innerHTML = `<div class="wrap btg"><header class="bt-head bt-hero"><h1>Bhutan guidelines</h1><p class="bt-sub">What the Ministry of Health tells you to do, in clear steps, and where international guidance agrees or differs.</p></header>
+      ${finder("For example dengue fluids, ceftriaxone, TB")}<div id="btrest">
       <a class="bt-main" href="#/bt/stg"><span><b>${esc(S.t)}</b><small>${esc(S.ed)}, ${S.pages} pages, ${L.stg.length} chapters. ${cnt(ofBook("stg").length, "topic", "topics")} written so far.</small></span></a>
       <a class="bt-main bt-main2" href="#/bt/diff"><span><b>Where Bhutan differs</b><small>${cnt(nd, "difference", "differences")} from international guidance, in one list</small></span></a>
-      <label class="bt-find"><span>Find a guideline</span><input type="search" id="btq" autocomplete="off" placeholder="For example TB, dengue, caesarean"></label>
       ${L.cats.map(([k, t]) => `<section class="bt-cat"><h2>${t}</h2><div class="bt-bks">${L.books.filter(b => b.c === k && b !== S).map(card).join("")}</div></section>`).join("")}
-      <p class="bt-none" hidden>No guideline matches. Try another word.</p>
-      <p class="bt-note">Summaries are written in our own words from the Ministry of Health documents. If a summary and the original differ, follow the original.</p></div>`;
-    const box = view.querySelector("#btq"); box.addEventListener("input", () => { const q = box.value.trim().toLowerCase().split(/\s+/); let n = 0;
-      view.querySelectorAll(".bt-cat").forEach(s => { let m = 0; s.querySelectorAll(".bt-bk").forEach(a => { const ok = q.every(w => a.dataset.q.includes(w)); a.hidden = !ok; m += ok; }); s.hidden = !m; n += m; }); view.querySelector(".bt-none").hidden = !!n; });
+      <p class="bt-note">Summaries are written in our own words from the Ministry of Health documents. If a summary and the original differ, follow the original.</p></div></div>`;
+    const box = wireFinder(view); if (focus) box.focus();
   }
   function render(view, g, id) {
     if (g === "diff") return diff(view);
+    if (g === "search") return home(view, true);
     const b = g && book(g);
     if (!b) return home(view);
     const t = id && byKey[g + "/" + id]; if (t) return topic(view, t);
     if (g === "stg") return stg(view, b);
     const l = ofBook(g); return b.one && l.length ? topic(view, l[0]) : stub(view, b);
   }
-  window.CDG_BT = { add, render, topics: T };
+  window.CDG_BT = { add, render, topics: T, find };
 })();
