@@ -1,5 +1,6 @@
 /* Bhutan guidelines: National Antibiotic Guideline, 3rd edition 2018. Our own summary; pg = printed page, pdf = page in the PDF (printed + 2) */
-CDG_BT.add("nag", [
+(function () {
+const topics = [
 { id: "rules", pg: "3–10", pdf: 6, t: "Before you write an antibiotic",
   one: ["Ask first: **is this really a bacterial infection?** Then give the narrowest drug that works, in the full dose, for the shortest time that cures."],
   b: [
@@ -420,4 +421,143 @@ CDG_BT.add("nag", [
     ["s", "What this means at the bedside", ["Bladder infection: nitrofurantoin is still best", "A sick patient with kidney infection: ceftriaxone alone may fail; think of gentamicin or amikacin", "Never treat staphylococcus with penicillin or amoxicillin: penicillin worked against 1%"]]],
   cmp: [
     ["Change over 10 years", "Gentamicin 93% (Thimphu, 2016)", "81% in the eastern hospital (2026). Different places, so this is a hint, not proof", "Send a culture before treating", "adds", ["bturine26"]]] }
-]);
+];
+const { PDF, P, L, O, s, e, d, ok, a, b, chart, refs } = CDG_BT.kit("pdf/bt/nag.pdf", 2);
+CDG_BT.chapter({
+g: "nag", title: "Antibiotics: Bhutan national guideline 2018", pdf: PDF, topics,
+subtitle: "The whole 3rd edition for adults, children and newborns, checked against WHO and Bhutan’s newer guides, with flowcharts and questions",
+updated: "28 December 2026", review: "December 2027", evidenceTo: "December 2026",
+related: ["amr-stewardship", "sepsis-adult", "pneumonia-adult", "pneumonia-child", "meningitis-adult", "infective-endocarditis", "ssti-necrotising", "mdr-gram-negative-infections", "mrsa-infection", "sepsis-newborn"],
+sections: [
+{ id: "glance", title: "At a glance", html: `
+<p class="lead">This is Bhutan’s main antibiotic book. It is from 2018, so some doses are out of date and a few are printed wrongly. <b>Each section shows the Bhutan choice, what newer guides say, and the mistakes to avoid.</b></p>
+<div class="glance">
+<div><h4>Before the drug</h4><p>Is it bacterial? Allergy? Culture first if it is serious.</p></div>
+<div><h4>Sore throat, cough, cold</h4><p>Mostly viral. <b>No antibiotic.</b></p></div>
+<div><h4>Pneumonia at home</h4><p>${dr("doxycycline", "Doxycycline")} 100 mg every 12 h, 5 days.</p></div>
+<div><h4>Meningitis</h4><p>${dr("ceftriaxone", "Ceftriaxone")} <b>2 g every 12 h</b> + dexamethasone.</p></div>
+<div><h4>Belly</h4><p>Ampicillin + gentamicin + metronidazole. Surgeon.</p></div>
+<div><h4>Bladder</h4><p>${dr("nitrofurantoin", "Nitrofurantoin")}. Not for the kidney.</p></div>
+<div><h4>Skin</h4><p>${dr("cloxacillin", "Cloxacillin")} 500 mg every 6 h.</p></div>
+<div><h4>Surgery</h4><p>${dr("cefazolin", "Cefazolin")} 2 g once, before the cut.</p></div>
+<div><h4>48–72 hours</h4><p>Stop, narrow or change to tablets.</p></div>
+</div>
+${box("red", "Printed doses that can harm: do not copy them", tbl(["Original", "Printed", "Use"], [
+["Open fracture, page 13", "Gentamicin 5 mg/kg every <b>8</b> h", "5 mg/kg <b>once a day</b>"],
+["Adult meningitis, page 17", "Ceftriaxone <b>1 g</b> every 12 h", "<b>2 g</b> every 12 h"],
+["Child urine, page 51", "Nitrofurantoin 5–7 mg/kg every 6 h", "<b>1 mg/kg</b> every 6 h (WHO)"],
+["Child urine, page 51", "Co-trimoxazole 8–12 mg/kg every 12 h", "<b>4 mg/kg</b> trimethoprim every 12 h (WHO)"],
+["Child cellulitis, page 46", "Cefalexin 50 mg/kg every 6 h", "25 mg/kg every 12 h (WHO)"],
+["Newborn table, pages 68–70", "Headed mg/kg/<b>day</b>", "Read each number as one <b>dose</b>"]]))}` },
+{ top: "rules", pre: chart("Does this patient need an antibiotic?", [d("Are bacteria likely?"), a, b([["Unlikely", ok("No antibiotic. Say why, and when to come back")], ["Likely", d("Very ill?"), b([["Very ill", e("Culture, then IV antibiotic within the hour")], ["Not very ill", s("Narrowest tablet, shortest course")]])]]), a, s("48–72 hours: how is the patient? What did the culture grow?"), a, b([["Not an infection", ok("Stop")], ["Germ known", ok("Change to the narrowest drug")], ["No germ, better", s("Tablets. Keep the stop date")], ["No better", e("Look for pus, another cause, a resistant germ")]])]), post: chart("“I am allergic to penicillin”", [d("What happened, and how soon?"), a, b([["Within 1 hour: hives, swelling, wheeze, collapse", e("No penicillin. Senior before any cephalosporin")], ["Late mild rash", s("Relative only. A cephalosporin is usually possible")], ["Severe peeling or organ damage", e("Never again")], ["Only sick stomach", ok("Not an allergy. Remove the label")]])]) + `<p>The last two answers are our addition. The guideline speaks of immediate and late reactions only.</p>
+<h3>By mouth or by drip?</h3><p>${P(3)}. Tablets are the first choice. Use a drip if the patient cannot swallow or keeps vomiting, is very ill, or has an infection that needs high levels: endocarditis, meningitis, bone, joint, deep abscess. Newborns get injections.</p>
+<h3>Two antibiotics together only for</h3>${L(["Mixed infection, such as pelvic infection", "Stronger killing, such as enterococcal endocarditis", "Preventing resistance, as in tuberculosis", "A critically ill patient"])}
+<h3>Signs that it is working</h3><p>Fever gone, eating again, white count and CRP falling.</p>` },
+{ id: "drugs", title: "Know the drugs", html: `
+<p>${P(6, 11)}</p>
+${tbl(["Drug", "Good for", "Does not cover, or beware"], [
+[dr("benzylpenicillin", "Benzylpenicillin") + ", penicillin V", "Streptococcus, syphilis, meningococcus", "Most staphylococcus"],
+[dr("cloxacillin", "Cloxacillin"), "Staphylococcus", "MRSA, Gram-negative"],
+[dr("amoxicillin", "Amoxicillin") + ", " + dr("ampicillin", "ampicillin"), "Streptococcus, enterococcus, Listeria, some Gram-negative", "Germs that make beta-lactamase, Pseudomonas"],
+[dr("piptazo", "Piperacillin-tazobactam"), "Gram-negative, Pseudomonas, anaerobes", "MRSA. No need to add metronidazole"],
+[dr("cefazolin", "Cefazolin") + ", cefalexin", "Staphylococcus, streptococcus, some E. coli", "Enterococcus, Listeria, Haemophilus, anaerobes"],
+[dr("ceftriaxone", "Ceftriaxone") + ", " + dr("cefotaxime", "cefotaxime"), "Most Gram-negative from home; enters the brain", "MRSA, enterococcus, Listeria, ESBL, Pseudomonas"],
+["Ceftazidime", "Pseudomonas", "Weak on staphylococcus"],
+[dr("gentamicin", "Gentamicin"), "Gram-negative, still works well in Bhutan", "Anaerobes. Kidney and ear"],
+["Amikacin", "Gram-negative resistant to gentamicin", "The same harm. Keep it back"],
+[dr("vancomycin", "Vancomycin"), "MRSA, resistant enterococcus. By mouth for C. difficile", "Gram-negative. Slow drip"],
+[dr("azithromycin", "Azithromycin") + ", erythromycin", "Chest germs, chlamydia, whooping cough", "Gut Gram-negative rods. Poor in the brain"],
+[dr("doxycycline", "Doxycycline"), "Scrub typhus, chlamydia, chest, cholera", "Not under 8 years, not after 18 weeks of pregnancy"],
+[dr("ciprofloxacin", "Ciprofloxacin"), "Gram-negative, Pseudomonas; tablets work like IV", "Streptococcus, anaerobes. Tendons"],
+[dr("metronidazole", "Metronidazole"), "Anaerobes, amoeba, giardia, trichomonas", "Everything that needs air"],
+["Co-trimoxazole", "Pneumocystis, Nocardia, some MRSA", "Rash is common"],
+["Chloramphenicol", "Wide, enters the brain", "Bone marrow; never in newborns"],
+[dr("meropenem", "Meropenem"), "Widest, with ESBL and Pseudomonas", "MRSA. Culture first"],
+["Polymyxin B", "Resistant Gram-negative, last resort", "Kidney and nerves"]])}
+<h3>Fungus, virus, parasite</h3>${tbl(["Drug", "Use"], [["Clotrimazole, nystatin", "Thrush, skin fungus. Nystatin is not absorbed"], ["Fluconazole", "Candida, cryptococcus; enters the brain"], ["Amphotericin B", "Severe fungus, leishmaniasis. Kidney harm; less with the liposomal form"], ["Aciclovir", "Herpes; weaker on chickenpox and shingles"], ["Albendazole", "Worms, tapeworm cysts, hydatid. Not in pregnancy or under 6 months"], ["Niclosamide", "Tapeworm"], ["Metronidazole", "Amoeba, giardia, trichomonas"]])}` },
+{ top: "a-brain", pre: chart("Suspected meningitis, adult", [e("Fever with stiff neck, confusion or severe headache"), a, d("Can the lumbar puncture be done at once and safely?"), a, b([["Safe", s("Blood culture, lumbar puncture")], ["Not safe or slow", s("Blood culture only. CT first")]]), a, e("Dexamethasone 10 mg, then ceftriaxone 2 g IV"), a, d("Over 50, pregnant or weak immunity?"), a, s("If so, add ampicillin 2 g every 4 h"), a, s("Result: choose the drug and the days from the table"), a, ok("Meningococcus: protect close contacts")]), post: `<p>For Haemophilus, the guideline also gives rifampicin to close contacts and to children under 2 years: 20 mg/kg a day for 4 days (${P(44)}).</p>` },
+{ top: "a-heart", post: `<h3>Rare causes</h3>${tbl(["Germ", "Drug", "How long"], [["Legionella", "Levofloxacin 500 mg every 12 h + rifampicin 300–1200 mg a day", "6 weeks or more"], ["Mycoplasma", "Levofloxacin 500 mg every 12 h", "6 months"], ["Whipple", "Doxycycline 200 mg every 12 h, as printed, + hydroxychloroquine 200–600 mg a day", "18 months or more"], ["Q fever", "Doxycycline 200 mg a day + hydroxychloroquine 200–600 mg a day", "Over 18 months"]])}` },
+{ top: "a-chest", pre: chart("Pneumonia, adult", [d("Did it begin in hospital?"), a, b([["At home", d("How ill?"), b([["Can go home", s("Doxycycline. Other illness: amoxicillin + doxycycline")], ["Needs a bed", s("Ampicillin + doxycycline")], ["Intensive care", e("Ceftriaxone + macrolide")]])], ["In hospital", d("Very ill, ventilator, or IV antibiotic in 90 days?"), b([["Low risk", s("Ceftriaxone + gentamicin")], ["High risk", e("Piperacillin-tazobactam + gentamicin")]]), s("MRSA likely: add vancomycin")]]), a, s("Day 3: better? Tablets"), a, ok("Stop at 5 to 7 days"), a, s("No better: X-ray, fluid or pus, tuberculosis, scrub typhus")]), post: `<p>COPD flare, first choice in full: amoxicillin 500 mg every 8 h + doxycycline. No antibiotic in the last 3 months and otherwise well: amoxicillin + erythromycin 500 mg every 6 h, or doxycycline alone; 5 days (${P(33)}).</p>` },
+{ top: "a-ent", pre: chart("Sore throat", [d("Cough, runny nose, hoarse voice?"), a, b([["Yes, these", ok("Virus. Pain relief, fluids. No antibiotic")], ["No: fever, pus, tender neck glands", s("Amoxicillin or penicillin V, 10 days")]]), a, d("Drooling, noisy breathing, cannot open the mouth, grey skin in the throat?"), a, e("If so: hospital now")]), post: `<h3>Also in the guideline</h3>${L(["Long sinusitis, over 12 weeks: amoxicillin or co-amoxiclav for 3–10 weeks", "Long ear discharge: by culture", "Jaw bone infection: amoxicillin 500 mg every 6 h, or ampicillin 1 g IV every 6 h, each with cloxacillin 1 g IV every 6 h; 7–10 days"])}` },
+{ top: "a-belly", pre: chart("Diarrhoea, adult", [s("Fluid first: ORS, or a drip in shock"), a, d("Blood, high fever, or rice-water stool?"), a, b([["None", ok("No antibiotic")], ["Blood or high fever", s("Stool culture. Antibiotic by the table")], ["Rice-water, very dry", e("Cholera: fast fluid + doxycycline 300 mg once. Report")]]), a, d("Antibiotics in the last weeks?"), a, s("If so, think of C. difficile. Stop the old antibiotic")]), post: `<h3>To prevent infected ascites</h3><p>${P(20, 21)}. After one attack: norfloxacin 400 mg every 12 h, or co-trimoxazole 960 mg once a day, for life.</p>` },
+{ top: "a-urine", pre: chart("Burning urine", [d("Fever, loin pain, vomiting?"), a, b([["Yes: kidney", e("Urine culture. Ciprofloxacin or ceftriaxone. Not nitrofurantoin"), s("No better in 48–72 hours: ultrasound")], ["No: bladder", d("Who?"), b([["Woman", s("Nitrofurantoin")], ["Pregnant", s("Culture. Nitrofurantoin or amoxicillin. Culture again")], ["Man", s("Culture. 7 days; prostate 14")]])]]), a, d("Discharge or sore?"), a, s("Treat as a sexual infection. Treat the partner")]) },
+{ top: "a-obs" },
+{ top: "a-skin", pre: chart("Red, painful skin", [d("Pain far worse than it looks, blisters, dead skin, gas, shock?"), a, b([["Any of these", e("Flesh-eating infection: surgeon and IV antibiotics now")], ["None", d("Pus?"), b([["Pus", s("Open it. Antibiotic only if it spreads")], ["No pus", s("Cloxacillin 500 mg every 6 h, 7 days. Raise the limb")]])]]), a, s("Mark the edge. Check again in 48 hours")]), post: `<h3>Also in the guideline</h3>${tbl(["Illness", "First choice", "Other choice", "Days"], [["Infected nail fold", "Cloxacillin 500 mg every 6 h", "Erythromycin 500 mg every 6 h", "7"], ["Infected eczema", "Cloxacillin 500 mg every 6 h, or cefalexin 500 mg every 8 h", "–", "5–7"], ["Erythrasma", "Erythromycin 500 mg every 6 h", "–", "5"], ["Cellulitis of the face, or after a difficult operation", "Cloxacillin 500 mg every 6 h + metronidazole 500 mg every 8 h", "Cefalexin 500 mg every 6 h + metronidazole", "7"], ["Deep skin infection", "Ampicillin 25 mg/kg IV every 6 h + metronidazole 7.5 mg/kg IV every 8 h + gentamicin 7.5 mg/kg IV once a day", "By culture", "5–7"]])}` },
+{ top: "a-blood", post: `<h3>What this guideline calls sepsis</h3><p>${P(61)}. A new organ problem from infection: SOFA score up by 2 or more. About 1 in 10 die. Septic shock: a vasopressor is needed for a mean pressure of 65 and lactate is above 2 after enough fluid. More than 4 in 10 die.</p><p><a href="#/bt/sepsis">Open the 2025 sepsis guide</a>.</p>` },
+{ top: "c-chest", pre: chart("Child with cough", [d("Fast breathing or chest indrawing?"), a, b([["Neither", ok("Cough or cold. No antibiotic")], ["Present", d("Cannot drink, drowsy, blue, SpO₂ under 90%?"), b([["Danger signs", e("Oxygen. Ampicillin + gentamicin, or ceftriaxone")], ["No danger signs", s("Amoxicillin at home. See again on day 3")]])]])]) },
+{ top: "c-brain", post: `<h3>Children: more endocarditis doses</h3><p>${P(41, 43)}. Vancomycin 15 mg/kg every 6 h, with gentamicin 3 mg/kg once a day for 2 weeks, if penicillin and ceftriaxone cannot be used. Take at least 3 blood cultures, 30 minutes apart. Check hearing and kidneys on gentamicin or vancomycin.</p>` },
+{ top: "c-belly" },
+{ top: "newborn", pre: chart("Sick newborn", [e("Not feeding, floppy, fits, fast breathing, too hot or too cold"), a, s("Glucose. Blood culture. Lumbar puncture if stable"), a, e("Ampicillin + gentamicin within the hour"), a, d("Meningitis possible?"), a, s("If so: ampicillin 100 mg/kg per dose; cefotaxime in place of gentamicin"), a, b([["Culture clean, well", ok("Ask the paediatrician when to stop")], ["Sepsis", s("7 to 10 days")], ["Meningitis", s("14 to 21 days")]])]), post: `<h3>Babies of 2 kg or less: mg/kg for EACH dose</h3><p>${P(68, 70)}</p>${tbl(["Drug", "Day 0–7", "Day 8–28"], [["Ampicillin, not meningitis", "50 every 12 h", "75 every 12 h"], ["Cloxacillin", "25 every 12 h", "25 every 8 h"], ["Cefazolin", "25 every 12 h", "25 every 8 h"], ["Cefotaxime, ceftazidime", "50 every 12 h", "50 every 8 h"], ["Meropenem, sepsis", "20 every 12 h", "20 every 8 h"], ["Meropenem, meningitis", "40 every 8 h", "40 every 8 h"], ["Ciprofloxacin", "10 every 12 h", "10 every 12 h"], ["Erythromycin", "10 every 12 h", "10 every 8 h"], ["Clindamycin", "5 every 8 h", "5 every 8 h"], ["Metronidazole, after a loading dose", "7.5 every 12 h", "Printed as “see foot note”, but the note is missing"], ["Piperacillin-tazobactam", "100 every 8 h", "80 every 6 h"]])}
+<h3>Any weight</h3><p>Azithromycin 10, rifampicin 10 and amphotericin B 1 mg/kg, each once a day.</p>
+<h3>Vancomycin: by weeks of pregnancy and creatinine</h3>${tbl(["Creatinine mg/dL, 28 weeks or less", "Creatinine, over 28 weeks", "Each dose"], [["Under 0.5", "Under 0.7", "15 mg/kg every 12 h"], ["0.5–0.7", "0.7–0.9", "20 mg/kg once a day"], ["0.8–1", "1–1.2", "15 mg/kg once a day"], ["1.1–1.4", "1.3–1.6", "10 mg/kg once a day"], ["Over 1.4", "Over 1.6", "15 mg/kg every 48 h"]])}
+<h3>Example</h3><p>Baby of 3 kg, day 2, born at term. Ampicillin 50 mg/kg × 3 = <b>150 mg every 12 hours</b>. Gentamicin 4 mg/kg × 3 = <b>12 mg once a day</b>.</p>
+<h3>More illnesses</h3>${tbl(["Illness", "Drug"], [["Breast abscess", "Cloxacillin; MRSA vancomycin + cefotaxime; Gram-negative gentamicin"], ["Impetigo", "Cloxacillin 5 days"], ["Urine infection", "Ampicillin + gentamicin: bladder 7 days, kidney 10–14. Comes back: look for a cause"], ["Middle ear", "Cloxacillin + gentamicin"], ["Salmonella in the gut", "Ampicillin 7–10 days. Look for meningitis and joint infection"]])}` },
+{ top: "surgery", pre: chart("One dose before the operation", [d("Clean operation without an implant?"), a, b([["Yes, clean", ok("Often none. Check the table")], ["Bowel, bile, birth, implant, bone", s("Cefazolin 2 g IV, 15 to 30 minutes before the cut"), s("Bowel, head and neck: add metronidazole")]]), a, d("Over 3 hours, or 1500 mL lost?"), a, s("If so, a second dose"), a, ok("No more after the operation")]), post: `<h3>Heart valve at risk</h3><p>${P(66, 67)}. The old rule in this book for throat, gut and urinary operations is ampicillin 1 g IV, then 500 mg 6 hours later; with a prosthetic valve, also gentamicin 120 mg once. Penicillin allergy: vancomycin 1 g + gentamicin 120 mg. Ask the heart doctor: newer practice limits this to dental work in high-risk hearts.</p>` },
+{ top: "kidney" },
+{ id: "harm", title: "Side effects and drug clashes", html: `
+<p>${P(75, 79)}</p>
+${tbl(["Drug", "Harm", "Clashes and care"], [
+["Gentamicin, amikacin", "Kidney, more after 7–10 days. Hearing or balance in 2–4%, permanent in half of those with hearing loss", "Furosemide: ears. Ciclosporin: kidney"],
+["Penicillins", "Rash, diarrhoea; anaphylaxis is rare", "Very high doses: salt load, fits"],
+["Cephalosporins", "Diarrhoea, rash. Fits in kidney failure", "Raise the effect of warfarin"],
+["Meropenem, imipenem", "Liver tests, fits (imipenem more)", "<b>Valproate stops working</b>: do not combine"],
+["Vancomycin", "Flushing if fast, vein pain", "With gentamicin: kidney and ear"],
+["Erythromycin", "Nausea, cramps", "Warfarin, theophylline, ciclosporin and epilepsy drugs rise. Rhythm risk with amiodarone"],
+["Metronidazole", "Metal taste; nerve pain in long use", "Alcohol. Warfarin and phenytoin rise"],
+["Ciprofloxacin", "Tendon, nausea", "Theophylline and NSAIDs: fits. Warfarin rises. Care in epilepsy, myasthenia, G6PD deficiency"],
+["Co-trimoxazole", "Rash, high potassium, low blood count", "Warfarin, diabetes tablets and epilepsy drugs rise. Amiodarone: rhythm"],
+["Doxycycline", "Gullet ulcer, sun rash, stained teeth", "Water, stay upright. Not with acne retinoids by mouth"],
+["Chloramphenicol", "Bone marrow", "Warfarin, phenytoin and diabetes tablets rise"],
+["Rifampicin", "Orange urine, liver", "<b>The contraceptive pill fails.</b> Many drugs fall"],
+["Nitrofurantoin", "Nausea, dizziness", "Not in newborns; care in G6PD deficiency and weak kidneys"],
+["Aciclovir", "Kidney, confusion", "Slow drip with fluid"],
+["Griseofulvin", "Headache", "Not in pregnancy. The pill fails. Men: no fathering for 6 months"]])}` },
+{ top: "resistance" },
+{ id: "patient", title: "What to tell the patient", html: L(["This medicine kills bacteria. It does nothing for a cold or flu.", "Take each dose on time, until the day the doctor wrote.", "Do not share it, keep the rest or buy it again by yourself.", "Rash, swelling, wheeze or yellow eyes: stop and come at once.", "Not better in 2 to 3 days, or worse: come back.", "Metronidazole: no alcohol. Doxycycline: full glass of water, do not lie down for 30 minutes.", "Rifampicin: urine turns orange, and the contraceptive pill may fail."]) },
+{ id: "compare", title: "Bhutan 2018 compared with newer guidelines", html: `<p>Compared with WHO AWaRe 2022 and with Bhutan’s own newer books: the sepsis guide 2025 and the standard treatment guideline 2024. Where Bhutan’s newer book differs, follow the newer one.</p><!--cmp-->` },
+{ id: "qa", title: "Questions and answers", html: `
+<h3>Rules</h3>
+${qa("Student", "Name the three WHO groups.", "Access, Watch, Reserve. Use Access first.")}
+${qa("Student", "When do you review a first-guess antibiotic?", "At 48–72 hours.")}
+${qa("Student", "Which two drugs work as well by mouth as by drip?", "Ciprofloxacin and metronidazole.")}
+${qa("Student", "Why may gentamicin be given once a day?", "It works as well and harms the kidney less.")}
+${qa("Student", "Does cefazolin kill enterococcus?", "No. No cephalosporin in common use here does.")}
+${qa("Intern", "Hives and wheeze 10 minutes after ampicillin, 3 years ago. Give amoxicillin?", "No. It is an immediate allergy.")}
+${qa("Intern", "Vancomycin runs in 15 minutes; the face turns red and BP falls. What is it?", "An infusion reaction, not a true allergy. Stop, treat, then run it over at least 1 hour.")}
+${qa("Student", "Doxycycline is not for whom?", "Children under 8, and women after 18 weeks of pregnancy.")}
+<h3>Adults</h3>
+${qa("Intern", "Ceftriaxone dose in meningitis?", "2 g every 12 hours. The 1 g in this book is too low.")}
+${qa("Intern", "When does dexamethasone go in?", "Just before the first antibiotic. The book says 20 minutes before.")}
+${qa("Doctor", "Why add ampicillin over 50 years?", "Listeria. Ceftriaxone does not kill it.")}
+${qa("Intern", "How many blood cultures before treating endocarditis?", "Three or more.")}
+${qa("Doctor", "Staphylococcal endocarditis on the left side: drug and time?", "Cloxacillin 2 g every 4 hours for 6 weeks.")}
+${qa("Student", "Healthy adult with pneumonia at home?", "Doxycycline 100 mg every 12 hours, 5 days.")}
+${qa("Doctor", "Why not ciprofloxacin for pneumonia?", "It is weak against pneumococcus.")}
+${qa("Intern", "Woman with burning urine, no fever?", "Nitrofurantoin. WHO: 50 mg every 6 hours, or 100 mg slow-release every 12 hours, for 5 days.")}
+${qa("Intern", "She has fever and loin pain. Same drug?", "No. Nitrofurantoin does not reach the kidney. Culture, then ciprofloxacin or ceftriaxone.")}
+${qa("Doctor", "Gonorrhoea: ciprofloxacin or ceftriaxone?", "Ceftriaxone 250 mg IM with azithromycin 1 g. Ciprofloxacin worked against only 15% in Thimphu in 2016.")}
+${qa("Doctor", "Early syphilis?", "Benzathine penicillin 2.4 MU IM once.")}
+${qa("Intern", "Septic abortion?", "Ampicillin + metronidazole IV, and early surgery. Think of adding gentamicin in sepsis.")}
+${qa("Intern", "A boil of 2 cm in a well person?", "Open it. An antibiotic is needed only if it spreads.")}
+${qa("Doctor", "Open fracture type III, 60 kg. Gentamicin?", "5 mg/kg = 300 mg <b>once a day</b>. Never every 8 hours.")}
+${qa("Doctor", "Diabetic foot with a bone in the wound. First step?", "Tissue culture, surgeon, then a drug by culture. If very ill, treat as sepsis at once.")}
+${qa("Doctor", "Fever and neutrophils 200. What do you give?", "Culture, then piperacillin-tazobactam within the hour.")}
+<h3>Children and newborns</h3>
+${qa("Intern", "Child of 12 kg, simple pneumonia. Amoxicillin?", "25–40 mg/kg every 12 h = 300–480 mg every 12 hours. See again on day 3.")}
+${qa("Doctor", "Child of 15 kg with bladder infection. Nitrofurantoin?", "1 mg/kg = 15 mg every 6 hours. The printed dose would give 75–105 mg each time.")}
+${qa("Doctor", "Child with meningitis, 10 kg. Ceftriaxone?", "50 mg/kg = 500 mg every 12 hours.")}
+${qa("Intern", "Child drools and sits forward. Look in the throat?", "No. Call for airway help.")}
+${qa("Doctor", "Jaundiced newborn with sepsis. Which cephalosporin do you avoid?", "Ceftriaxone. Use cefotaxime.")}
+${qa("Doctor", "Preterm of 30 weeks, day 3. Gentamicin?", "5 mg/kg every 48 hours.")}
+<h3>Surgery and kidneys</h3>
+${qa("Student", "When do you give cefazolin before an operation?", "Within 60 minutes before the cut, best 15–30.")}
+${qa("Intern", "The surgeon asks for 5 days of antibiotic after a clean hernia mesh. Your answer?", "One dose before the cut is enough. More days do not help and raise resistance.")}
+${qa("Doctor", "Co-trimoxazole with CrCl 12?", "Do not use.")}
+${qa("Doctor", "Patient on valproate needs a wide antibiotic. Which one do you avoid?", "Meropenem. The valproate level falls and fits return.")}
+<h3>Cases</h3>
+${qa("Case", "Farmer of 35, fever for 6 days, headache, dry cough, black scab in the armpit. What do you give?", O(["Scrub typhus until proved otherwise.", "Doxycycline 100 mg every 12 hours. If vomiting or pregnant: azithromycin.", "Amoxicillin and ceftriaxone do not work.", "Fast breathing, low pressure or confusion: treat as sepsis and refer."]))}
+${qa("Case", "Woman of 70: shaking chills, yellow eyes, pain under the right ribs. What do you do?", O(["Bile duct infection.", "Blood cultures. Ampicillin + gentamicin, or ceftriaxone, with metronidazole if long blocked.", "Check creatinine before the second gentamicin dose.", "Ultrasound and drainage: antibiotics alone fail."]))}
+${qa("Case", "Urine culture grows E. coli in a well man of 80 with a catheter. No fever. Treat?", "No. This is a carrier state. Remove the catheter if you can.")}` },
+refs("nag", ["aware22", "btstg24", "btsep25", "msdie", "msdmening", "bturine26"])
+]});
+})();
