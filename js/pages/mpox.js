@@ -31,7 +31,7 @@ sections: [
 <div><h4>Treat</h4><p>Most recover in 2–4 weeks with supportive care: pain control, skin care, fluids. Antivirals (tecovirimat) only for severe disease or high-risk patients ${r(1)} ${r(2)}.</p></div>
 <div><h4>Protect</h4><p>Isolate until every crust has fallen off and new skin has formed; contacts watch for 21 days; MVA-BN vaccine within 4 days of exposure (up to 14) ${r(1)} ${r(2)}.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Bhutan has no STG section on mpox; the 2024 HIV guideline mentions it only in passing ${r(3)}. Report any suspected case to the district health officer and the national surveillance unit at once ${LB.exp("BHUTAN MPOX NOTIFICATION ROUTE")}. PCR is done at the national reference laboratory ${LB.exp("RCDC / NATIONAL LAB MPOX PCR")}. Tecovirimat and MVA-BN are not on the NEML ${LB.loc()}.</p>`)}
+${box("bt", "Bhutan note", `<p>Bhutan has its own mpox guideline (2nd edition, September 2024): <a href="#/bt/mpox">read the full chapter</a>. There is no STG section; the 2024 HIV guideline mentions it only in passing ${r(3)}. Report any suspected case to the district health officer and the national surveillance unit at once ${LB.exp("BHUTAN MPOX NOTIFICATION ROUTE")}. PCR is done at the national reference laboratory ${LB.exp("RCDC / NATIONAL LAB MPOX PCR")}. Tecovirimat and MVA-BN are not on the NEML ${LB.loc()}.</p>`)}
 ` },
 
 { id: "overview", title: "Overview", html: `
