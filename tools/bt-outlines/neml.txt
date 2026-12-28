@@ -1,0 +1,41 @@
+1 Changes in 2025
+  1 Added
+  2 Sent to lower levels
+  4 Changed strength or pack
+  6 Taken off
+7 List by class
+  7 1 Anaesthetics, gases
+  9 2 Pain, palliative care
+  10 3 Allergy
+  10 4 Antidotes
+  11 5 Epilepsy
+  12 6 Infections
+  18 7 Migraine
+  18 8 Immune system, cancer
+  20 9 Parkinson
+  20 10 Blood
+  21 11 Blood products
+  21 12 Heart
+  25 13 Skin
+  26 14 Diagnostics
+  27 15 Diuretics
+  27 16 Stomach and bowel
+  29 17 Hormones, diabetes
+  30 18 Sera and vaccines
+  31 19 Muscle relaxants
+  32 20 Eye
+  33 21 Reproductive health, newborn, urine
+  35 22 Mental health
+  36 23 Lung
+  37 24 Fluids
+  38 25 Vitamins and minerals
+  38 26 Feeding by vein
+  39 27 Ear, nose, throat
+  39 28 Joints
+  40 29 Osteoporosis
+  40 30 Soft tissue
+  40 31 Haemodialysis
+  40 32 Chemotherapy fluids
+  41 33 Chemicals for mixing
+42 Alphabetical list
+66 Totals
