@@ -1,0 +1,24 @@
+9 Introduction
+11 1. Epidemiology
+  12 Outbreaks by country
+  18 Antibody studies
+23 2. Virology
+  26 Receptors, reservoir, spread
+29 3. Laboratory diagnosis
+  29 Samples
+  30 Methods
+36 4. How EV71 harms the body
+43 5. Clinical features and care
+  43 Case definitions
+  45 Course of the illness (figure)
+  46 Table of definitions
+  47 Look-alikes
+  47 Assessment and care
+  49 IVIG, seizures, autonomic storm
+  50 Heart and lung failure; mistakes to avoid
+  51 Management flowchart
+54 6. Prevention and control
+  55 Outbreak definition, surveillance
+  57 Schools and day care
+62 Appendix 1. Surveillance findings
+70 Appendix 2. Benefits and limits of measures

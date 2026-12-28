@@ -16,7 +16,7 @@ sections: [
 <div><h4>Danger</h4><p>Lethargy, vomiting, jerks, ataxia, weakness, fast breathing.</p></div>
 <div><h4>Prevent</h4><p>Hand washing, stay home while unwell.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>STG 16.1.3.4: supportive care. The MoH hosts the WHO WPRO HFMD clinical guide for staging and outbreak response; notify clusters to the district health office. ${LB.bt()}</p>`)}
+${box("bt", "Bhutan note", `<p>STG 16.1.3.4: supportive care. The MoH hosts the WHO WPRO HFMD clinical guide for staging and outbreak response; notify clusters to the district health office. <a href="#/bt/hfmd">Read the full chapter</a>. ${LB.bt()}</p>`)}
 ` },
 { id: "overview", title: "Overview", html: `<p>Coxsackievirus A16 and A6 (mild), EV71 (severe); faecal-oral and droplet spread; incubation 3–7 days.${r(1, 2)}</p>` },
 { id: "patho", title: "Pathophysiology", html: `${F.chart("EV71", [F.s("Viraemia"), F.a, F.s("Brainstem invasion"), F.e("Autonomic storm → neurogenic pulmonary oedema, shock")])}` },
