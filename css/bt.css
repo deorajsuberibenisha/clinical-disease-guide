@@ -111,3 +111,14 @@
 .bt-slide.on{display:block}
 @media(max-width:640px){.btg .bt-tw th,.btg .bt-tw td{padding:9px 8px;min-width:66px}.btg .bt-tw :is(th,td):first-child{padding-left:12px}}
 @media print{.bt-slide.on{display:none}}
+/* inside a guideline written as a chapter */
+.bt-in{max-width:none;padding:0}
+.bt-in .bt-filt{margin-top:0}
+.pg{font:500 .84em var(--ui);color:var(--muted);white-space:nowrap}
+/* flowcharts: a branch inside a branch gets its own frame, so on a phone it is clear which question an answer belongs to */
+.nat .fb .yn{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--navy);color:var(--on-navy);letter-spacing:.02em;text-transform:none;font-size:12.5px;margin:0 0 7px}
+.nat .fb .fb{margin-top:0;padding-left:0;gap:8px}
+.nat .fb .fb .yn{background:var(--accent-soft);color:var(--head)}
+.nat .fb>div{padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.nat .fb .fb>div{padding:7px;border-style:dashed;background:none;border-color:var(--muted)}
+.nat .flow{padding:16px 8px}

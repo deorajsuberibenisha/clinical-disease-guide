@@ -1,6 +1,7 @@
 /* Clinical Disease Guide: Bhutan guidelines (route #/bt)
    #/bt = library, #/bt/<guideline> = its contents, #/bt/<guideline>/<topic> = one topic, #/bt/diff = every difference in one list.
-   #/bt/search = the same as #/bt, with the search box ready. This section stands alone: its own search, no links to or from the disease chapters.
+   #/bt/search = the same as #/bt, with the search box ready. This section has its own search.
+   A guideline can also be a full chapter (CDG_BT.chapter): same layout as the disease chapters, drawn by page() in js/app.js, with drug cards, calculators and links.
    Data: js/bt-lib.js (library, STG contents, references), js/bt-*.js (topics, CDG_BT.add). Styles: css/bt.css.
    Topics are our own summary; each one names the section and page of the original. */
 (function () {
@@ -9,6 +10,17 @@
   const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const h = s => String(s == null ? "" : s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");   // topic text: **bold** and plain HTML entities only
   const add = (g, list) => list.forEach(t => { t.g = g; const k = g + "/" + t.id; if (!byKey[k]) T.push(t); byKey[k] = t; });
+  /* ---------- a guideline written as one full chapter ----------
+     {g, title, subtitle, pdf, related, updated, review, evidenceTo, keywords, old: {earlier topic id: section id}, cmp: [as in topics], sections: [{id, title, html}]}
+     html may hold <!--cmp-->, replaced by the comparison cards. GUIDE.byId makes it known to page() and leaves it out of the disease lists. */
+  const CH = {};
+  const chapter = p => { p.id = "bt-" + p.g; p.hash = "#/bt/" + p.g; p.specs = []; p.age = p.age || "Adults and children"; CH[p.g] = p;
+    p.sections.forEach(s => { s.html = s.html.replace("<!--cmp-->", () => `<div class="btg bt-in">${filters("bt-cl", p.cmp)}<div id="bt-cl">${p.cmp.map(c => cmpCard(c)).join("")}</div></div>`); });
+    (GUIDE.byId = GUIDE.byId || {})[p.id] = p; };
+  const isCh = hash => { const m = /^#\/bt\/([^/]+)/.exec(hash || ""); return !!(m && CH[m[1]]); };
+  const secOf = (g, id) => { const p = CH[g]; return !p || p.sections.some(s => s.id === id) ? id : (p.old || {})[id] || id; };   // links to the earlier short topics still work
+  const CHT = () => Object.values(CH).map(p => ({ g: p.g, id: "compare", t: book(p.g).s, cmp: p.cmp }));
+  const wire = view => wireFilters(view);
   // a table wider than the screen says so: a hidden column can hold a dose
   const slide = v => { const f = () => v.querySelectorAll(".bt-tw").forEach(x => x.previousElementSibling.classList.toggle("on", x.scrollWidth > x.clientWidth + 2)); f(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(f); };
   const pgs = p => (/[–,]/.test(p) ? "pages " : "page ") + esc(p);
@@ -49,7 +61,8 @@
   const plain = s => flat(s).replace(/<br>/g, ", ").replace(/<[^>]*>|\*\*/g, "").replace(/\s+/g, " ").trim();
   const index = () => IDX || (IDX = [].concat(
     T.map(t => { const b = book(t.g); return { k: "Topic", t: plain(t.t), s: b.s + (t.pg && /^\d/.test(t.pg) ? ", " + (/[–,]/.test(t.pg) ? "pages " : "page ") + t.pg : ""), u: "#/bt/" + t.g + "/" + t.id, x: plain([t.one, t.b.map(z => z.slice(1)), (t.cmp || []).map(c => c.slice(0, 4)), t.flag || []]), w: 3, a: plain([t.h, b.s, b.k]) }; }),
-    LIB().books.map(b => ({ k: ofBook(b.id).length ? "Guideline" : "Original PDF", t: b.t, s: b.ed || "", u: "#/bt/" + b.id, x: plain([b.d]), w: 2, a: plain([b.s, b.k]) })),
+    Object.values(CH).flatMap(p => p.sections.filter(s => !/^(refs|qc|images)$/.test(s.id)).map(s => { const b = book(p.g); return { k: "Chapter", t: plain(s.title), s: b.s, u: p.hash + "/" + s.id, x: plain(s.html.replace(/<\/(p|li|td|th|h3|h4|div|summary)>/g, " ")), w: 3, a: plain([b.s, b.k]) }; })),
+    LIB().books.map(b => ({ k: ofBook(b.id).length || CH[b.id] ? "Guideline" : "Original PDF", t: b.t, s: b.ed || "", u: "#/bt/" + b.id, x: plain([b.d]), w: 2, a: plain([b.s, b.k]) })),
     LIB().stg.flatMap(c => T.some(t => t.g === "stg" && t.ch === c[0]) ? [] : c[3].map(x => ({ k: "Original PDF", t: x[1], s: "STG 2024, " + (x[0] ? "section " + x[0] + ", " : "") + "page " + x[2], u: book("stg").url + "#page=" + (x[2] + 23), out: 1, x: "", w: 1, a: c[1] })))
   ).map(e => { e.tl = e.t.toLowerCase(); e.al = e.a.toLowerCase(); e.xl = e.x.toLowerCase(); return e; }));
   const find = q => { const ws = q.toLowerCase().split(/\s+/).filter(Boolean); if (!ws.length) return [];
@@ -107,7 +120,7 @@
   }
   function diff(view) {
     document.title = "Where Bhutan differs · Bhutan guidelines";
-    const all = T.flatMap(t => (t.cmp || []).map(c => [c, t]));
+    const all = T.concat(CHT()).flatMap(t => (t.cmp || []).map(c => [c, t]));
     view.innerHTML = `<div class="wrap btg"><header class="bt-head">${crumb([["Bhutan guidelines", "#/bt"]])}<h1>Bhutan and international guidance, side by side</h1><p class="bt-sub">Every comparison written so far, in one list.</p></header>
       <label class="bt-find"><span>Find a topic or drug</span><input type="search" id="btq" autocomplete="off" placeholder="For example adrenaline, burns, losartan"></label>
       ${filters("bt-all", all.map(x => x[0]))}<div id="bt-all">${all.map(([c, t]) => cmpCard(c, `<a class="bt-from" href="#/bt/${t.g}/${t.id}">${h(t.t)}</a>`)).join("")}</div><p class="bt-none" hidden>Nothing matches. Try another word.</p></div>`;
@@ -120,9 +133,9 @@
   }
   function home(view, focus) {
     document.title = "Bhutan guidelines · Clinical Disease Guide";
-    const L = LIB(), nd = T.reduce((n, t) => n + (t.cmp || []).filter(c => c[4] === "diff").length, 0), S = book("stg");
-    const card = b => { const n = ofBook(b.id).length, u = b.one && n ? `#/bt/${b.id}/${ofBook(b.id)[0].id}` : "#/bt/" + b.id;
-      return `<a class="bt-bk${b.old ? " bt-oldb" : ""}" href="${u}"><b>${esc(b.s)}</b><small>${esc([b.ed, b.pages && b.pages + (b.pages === 1 ? " page" : " pages")].filter(Boolean).join(", "))}</small><span class="bt-tag ${n ? "bt-ok" : ""}">${b.old ? "Older edition" : n ? "Summary ready" : "Original only"}</span></a>`; };
+    const L = LIB(), nd = T.concat(CHT()).reduce((n, t) => n + (t.cmp || []).filter(c => c[4] === "diff").length, 0), S = book("stg");
+    const card = b => { const full = !!CH[b.id], n = ofBook(b.id).length, u = b.one && n ? `#/bt/${b.id}/${ofBook(b.id)[0].id}` : "#/bt/" + b.id;
+      return `<a class="bt-bk${b.old ? " bt-oldb" : ""}" href="${u}"><b>${esc(b.s)}</b><small>${esc([b.ed, b.pages && b.pages + (b.pages === 1 ? " page" : " pages")].filter(Boolean).join(", "))}</small><span class="bt-tag ${n || full ? "bt-ok" : ""}">${b.old ? "Older edition" : full ? "Full chapter" : n ? "Summary ready" : "Original only"}</span></a>`; };
     view.innerHTML = `<div class="wrap btg"><header class="bt-head bt-hero"><h1>Bhutan guidelines</h1><p class="bt-sub">What the Ministry of Health tells you to do, in clear steps, and where international guidance agrees or differs.</p></header>
       ${finder("For example dengue fluids, ceftriaxone, TB")}<div id="btrest">
       <a class="bt-main" href="#/bt/stg"><span><b>${esc(S.t)}</b><small>${esc(S.ed)}, ${S.pages} pages, ${L.stg.length} chapters. ${cnt(ofBook("stg").length, "topic", "topics")} written so far.</small></span></a>
@@ -140,5 +153,5 @@
     if (g === "stg") return stg(view, b);
     const l = ofBook(g); return b.one && l.length ? topic(view, l[0]) : stub(view, b);
   }
-  window.CDG_BT = { add, render, topics: T, find };
+  window.CDG_BT = { add, chapter, isCh, secOf, wire, render, topics: T, chapters: CH, find };
 })();

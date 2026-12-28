@@ -19,7 +19,7 @@
   const ensureOpd = () => opdP || (opdP = loadPack("opd", OPDL).catch(e => { opdP = null; throw e; }));
   // Interactive learning: its files sit in <template id="lazylearn"> and load when the section is opened
   // Bhutan guidelines (js/bt*.js), listed in <template id="lazybt">, loaded when #/bt is opened. A section of its own: it has its own search,
-  // and it is kept out of the general search and off the disease pages
+  // and it is kept out of the general search. Guidelines written as chapters link to drug cards, calculators and disease chapters
   const BTPL = document.getElementById("lazybt"), BTL = BTPL ? [...BTPL.content.querySelectorAll("script[src]")].map(x => x.getAttribute("src")) : [], BTC = BTPL ? [...BTPL.content.querySelectorAll("link[href]")].map(x => x.getAttribute("href")) : [];
   let btP = null;
   const ensureBt = () => btP || (btP = Promise.all(BTC.map(u => new Promise((ok, no) => { const k = document.createElement("link"); k.rel = "stylesheet"; k.href = u; k.onload = ok; k.onerror = no; document.head.appendChild(k); })))
@@ -643,7 +643,7 @@
   const CHEV = '<svg class="sec-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   const FOLD_KEY = id => "cdg-fold:" + id;
   const foldGet = id => { try { return JSON.parse(sessionStorage.getItem(FOLD_KEY(id)) || "null"); } catch (e) { return null; } };
-  const foldOpen = (p, sid, i) => { const st = foldGet(p.id); return st ? st.includes(sid) : i === 0; };
+  const foldOpen = (p, sid, i) => { const st = foldGet(p.id); return st ? st.includes(sid) : i === 0 || !!p.hash; };   // a national guideline opens in full, to be read by scrolling
   const foldSave = p => { try { sessionStorage.setItem(FOLD_KEY(p.id), JSON.stringify($$("article .fold-sec:not(.shut)").map(x => x.id))); } catch (e) {} };
   function setFold(sec, open, anim) {
     if (!sec || sec.classList.contains("shut") === !open) return;
@@ -654,38 +654,40 @@
     sec.classList.toggle("shut", !open); if (b) b.setAttribute("aria-expanded", String(open));
   }
   // anything that jumps to an element inside a folded section opens that section first
+  const inCh = () => location.hash.startsWith("#/d/") || !!(window.CDG_BT && CDG_BT.isCh(location.hash));   // a page laid out as a chapter
   const revealEl = t => { const sec = t && t.closest && t.closest("article .fold-sec"); if (sec && sec.classList.contains("shut")) { setFold(sec, true, false); const p = BY[current]; if (p) foldSave(p); } return t; };
   function page(id, anchor, restoreY) {
     const p = BY[id]; if (!p) return home();
-    document.title = p.title + " · Clinical Disease Guide";
+    const U = p.hash || "#/d/" + p.id, nat = !!p.hash;   // nat: a national guideline written as a chapter (js/bt-*.js, CDG_BT.chapter); same page, its own address
+    document.title = p.title + (nat ? " · Bhutan guidelines" : " · Clinical Disease Guide");
     const secs = p.sections, leads = (window.LEADS && LEADS[p.id]) || {};
-    const tocList = secs.map(s => `<li><a href="#/d/${p.id}/${s.id}" data-sec="${s.id}">${s.title}</a></li>`).join("") + (window.CDG_GAME ? `<li class="toc-quest"><a href="#/d/${p.id}/practise" data-sec="practise">Treat a patient</a></li>` : "");
+    const tocList = secs.map(s => `<li><a href="${U}/${s.id}" data-sec="${s.id}">${s.title}</a></li>`).join("") + (window.CDG_GAME && !nat ? `<li class="toc-quest"><a href="${U}/practise" data-sec="practise">Treat a patient</a></li>` : "");
     const rel = (p.related || []).filter(x => BY[x]).map(x => `<a href="#/d/${x}">${BY[x].title}</a>`).join("");
-    const specLinks = p.specs.map(x => `<a href="#/spec/${x}">${esc(SPEC_BY[x][1])}</a>`).join(" · ");
+    const specLinks = nat ? `<a href="#/bt">Bhutan guidelines</a>` : p.specs.map(x => `<a href="#/spec/${x}">${esc(SPEC_BY[x][1])}</a>`).join(" · ");
     const nav = i => {
       const prev = secs[i - 1], next = secs[i + 1];
-      return `<nav class="sec-nav" aria-label="Section navigation">${prev ? `<a href="#/d/${p.id}/${prev.id}"><small>← Previous</small>${prev.title}</a>` : ""}${next ? `<a class="next" href="#/d/${p.id}/${next.id}"><small>Next →</small>${next.title}</a>` : ""}</nav>`;
+      return `<nav class="sec-nav" aria-label="Section navigation">${prev ? `<a href="${U}/${prev.id}"><small>← Previous</small>${prev.title}</a>` : ""}${next ? `<a class="next" href="${U}/${next.id}"><small>Next →</small>${next.title}</a>` : ""}</nav>`;
     };
     // the chapter's first licensed image goes to the top, so readers see it first (owner, 10 Dec 2026)
     const imgSec = secs.find(s => s.id === "images") || secs.find(s => /<figure class="img"/.test(s.html));
     const heroFig = imgSec ? (imgSec.html.match(/<figure class="img">[\s\S]*?<\/figure>/) || [])[0] : "";
     const nImg = imgSec ? (imgSec.html.match(/<figure class="img">/g) || []).length : 0;
     const mins = Math.max(5, Math.round(secs.reduce((n, s) => n + strip(s.html).split(" ").length, 0) / 230));
-    view.innerHTML = `<div class="page">
+    view.innerHTML = `<div class="page${nat ? " nat" : ""}">
       <nav class="toc" aria-label="Contents"><div class="toc-head"><h4>In this chapter</h4><button type="button" class="toc-x" id="tocHide" title="Hide contents" aria-label="Hide contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button></div><ol>${tocList}</ol><p class="toc-progress" id="tocProg"></p></nav>
       <button type="button" class="toc-tab" id="tocShow" title="Show contents" aria-label="Show contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="tocTabN">1/${secs.length}</span></button>
       <article>
         <div class="crumb no-print"><a href="#/">Home</a> › ${specLinks}</div>
         <header class="art-head">
-          <div class="eyebrow">${esc(p.age)} · Disease chapter</div>
+          <div class="eyebrow">${esc(p.age)} · ${nat ? "National guideline" : "Disease chapter"}</div>
           <h1>${p.title}</h1>
-          ${vtabs(p)}
+          ${nat ? "" : vtabs(p)}
           <p class="sub">${p.subtitle}</p>
-          ${heroFig ? `<div class="hero-fig no-print">${heroFig}${nImg > 1 ? `<a class="hero-more" href="#/d/${p.id}/${imgSec.id}">See all ${nImg} images ›</a>` : ""}</div>` : ""}
+          ${heroFig ? `<div class="hero-fig no-print">${heroFig}${nImg > 1 ? `<a class="hero-more" href="${U}/${imgSec.id}">See all ${nImg} images ›</a>` : ""}</div>` : ""}
           <div class="meta"><span class="chip ok">Reviewed ${p.updated}</span><span class="chip">Evidence to ${p.evidenceTo}</span><span class="chip">Next review ${p.review}</span><span class="chip no-print">≈ ${mins} min read</span></div>
           <div class="art-actions">
             <button class="btn primary" id="pdfBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Save as PDF</button>
-            <button class="btn" id="openAll" type="button">Expand all</button>
+            ${p.pdf ? `<a class="btn" href="${p.pdf}" target="_blank" rel="noopener">Original PDF</a>` : ""}<button class="btn" id="openAll" type="button">Expand all</button>
             <button class="btn" id="closeAll" type="button">Collapse all</button>
           </div>
           ${rel ? `<div class="related">Related chapters ${rel}</div>` : ""}
@@ -695,7 +697,7 @@
         ${(() => { const meds = [...new Set(usesOf(p).d.map(cardFk).filter(f => f && FL[f]))];
           return meds.length ? `<section class="conn chap-meds no-print" aria-label="Medicines in this chapter"><div class="conn-row"><h3>Medicines in this chapter</h3><div class="conn-pills">${moreCap(meds.map(f => `<a class="cpill" href="#/fdb/${f}">${esc(FL[f].inn || f)}</a>`), 16)}</div></div></section>` : ""; })()}
         <section class="conn no-print" id="seelive" aria-label="See it live" hidden></section>
-        ${window.CDG_GAME ? `<section class="no-print" id="practise" aria-label="Clinical Quest"></section>` : ""}
+        ${window.CDG_GAME && !nat ? `<section class="no-print" id="practise" aria-label="Clinical Quest"></section>` : ""}
         <p class="foot">${p.title} · Clinical Disease Guide · Reviewed ${p.updated}. For qualified health professionals. Verify doses against your current local formulary before prescribing.</p>
       </article></div>`;
     $("#tocHide").onclick = () => { prefs.toc = "closed"; applyPrefs(); };
@@ -706,7 +708,7 @@
     $$("article .sec-tg").forEach(b => b.onclick = () => { const x = b.closest(".fold-sec"); setFold(x, x.classList.contains("shut"), true); foldSave(p); });
     initCalcs();
     { const el = $("#seelive"); ensureLmap().then(m => { const a = m.filter(l => l[3].includes(p.id)); if (!el || !el.isConnected || !a.length) return; el.innerHTML = `<div class="conn-row"><h3>See it live</h3><div class="conn-pills">${a.map(l => `<a class="cpill" href="#/learn/${l[0]}/${l[1]}">${LSECN[l[0]]}: ${esc(l[2])}</a>`).join("")}</div></div>`; el.hidden = false; }); }
-    if (window.CDG_GAME) CDG_GAME.chapterBlock($("#practise"), p);   // patients to treat with this disease
+    if (window.CDG_GAME && !nat) CDG_GAME.chapterBlock($("#practise"), p);   // patients to treat with this disease
     setupToc(p);
     if (/[?&]pdf=1/.test(location.search)) $$("article details").forEach(d => d.open = true);   // used for automated PDF checks
     spy?.disconnect();
@@ -734,8 +736,8 @@
   let lastY = 0;
   addEventListener("scroll", () => {
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
-    progEl.style.width = location.hash.startsWith("#/d/") && h > 0 ? (y / h * 100).toFixed(1) + "%" : "0";
-    if (root.dataset.style === "focus" && location.hash.startsWith("#/d/")) bar.classList.toggle("away", y > lastY && y > 200);
+    progEl.style.width = inCh() && h > 0 ? (y / h * 100).toFixed(1) + "%" : "0";
+    if (root.dataset.style === "focus" && inCh()) bar.classList.toggle("away", y > lastY && y > 200);
     else bar.classList.remove("away");
     lastY = y;
   }, { passive: true });
@@ -1302,8 +1304,8 @@
   function route() {
     const tok = ++navTok;
     if (arranging) setArrange(false);
-    closeToc(); dock.hidden = !location.hash.startsWith("#/d/");
-    if (!location.hash.startsWith("#/d/")) { $("#brandSub").textContent = "Evidence-based · Bhutan & South Asia"; $("#progress").style.width = "0"; }
+    closeToc(); dock.hidden = !inCh();
+    if (!inCh()) { $("#brandSub").textContent = "Evidence-based · Bhutan & South Asia"; $("#progress").style.width = "0"; }
     if (history.state && history.state.ov && !openOv()) { ovSkip = true; history.back(); return; }   // a stale pop-up entry: step over it
     if (curKey && !navBusy) { SCR[curKey] = Math.round(scrollY); if (!current) POS[curKey] = placeNow(); }   // where the reader was on the screen being left
     const st = stampEntry(), y = st.fresh ? null : SCR[st.k];
@@ -1338,7 +1340,10 @@
     else if (a === "game" && window.CDG_GAME) { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? CDG_GAME.ensure(id) : CDG_GAME.ready(), () => CDG_GAME.render(view, id)); }   // Clinical Quest game
     else if (a === "opd" && (window.OPD || OPDL.length)) { current = ""; show(Promise.all([ensureMeds(), ensureOpd()]), () => { document.title = "OPD consult · Clinical Disease Guide"; OPD.render(view); }); }
     else if (a === "learn" && LRNL.length) { current = ""; show(ensureLearn(), () => CDG_LEARN.render(view, b, c)); }
-    else if (a === "bt" && BTL.length) { current = ""; show(ensureBt(), () => CDG_BT.render(view, b, c)); }
+    else if (a === "bt" && BTL.length) { current = ""; const ch = b && "bt-" + b;
+      if (current === ch && c && st.fresh) { const t = document.getElementById(CDG_BT.secOf(b, c)); if (t) { revealEl(t).scrollIntoView({ behavior: "smooth", block: "start" }); finish(); return; } }
+      show(ensureBt().then(() => CDG_BT.isCh("#/bt/" + b) && ensureCore().catch(() => {})), () => {   // a guideline written as a chapter uses the drug cards and calculators of the core files
+        if (CDG_BT.isCh("#/bt/" + b)) { current = ch; page(ch, c && CDG_BT.secOf(b, c), y); CDG_BT.wire(view); } else CDG_BT.render(view, b, c); }, !(ch && window.CDG_BT && CDG_BT.isCh("#/bt/" + b))); }
     else { current = ""; show(null, home); }
   }
   // start fetching a page the moment a link is touched or pointed at, so it is ready when the tap ends
