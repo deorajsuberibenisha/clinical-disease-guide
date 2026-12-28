@@ -22,6 +22,7 @@ Completed symptoms
 20. Injury, wound or burn
 21. Toothache, mouth or gums
 22. Poisoning or overdose
+23. Ear problems
 
 For children and babies under 2 months too:
 - Abdominal pain
@@ -46,3 +47,4 @@ For children and babies under 2 months too:
 - Injury, wound or burn
 - Toothache, mouth or gums
 - Poisoning or overdose
+- Ear problems
