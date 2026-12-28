@@ -101,3 +101,7 @@
 .btg a:focus-visible,.btg button:focus-visible,.btg input:focus-visible,.btg summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(min-width:640px){.bt-two{grid-template-columns:1fr 1fr}}
 @media print{.bt-find,.bt-filt{display:none}.bt-cmp,.bt-dose,.bt-tw{break-inside:avoid}}
+.bt-slide{display:none;margin:0 0 6px;color:var(--ink2);font:600 .92rem/1.4 var(--ui)}
+.bt-slide.on{display:block}
+@media(max-width:640px){.btg .bt-tw th,.btg .bt-tw td{padding:9px 8px;min-width:66px}.btg .bt-tw :is(th,td):first-child{padding-left:12px}}
+@media print{.bt-slide.on{display:none}}

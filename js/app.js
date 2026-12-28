@@ -382,15 +382,15 @@
     IC2.mono = IC2.mono || SV('<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H18v-3"/><rect x="9" y="6.5" width="5" height="8.5" rx="2.5" transform="rotate(35 11.5 10.75)"/><path d="m10.2 11.9 2.6-1.8"/>');
     IC2.game = IC2.game || SV('<path d="M7 7.5h10a4.5 4.5 0 0 1 4.4 5.4l-.9 4.5a2.4 2.4 0 0 1-4.1 1.2L14 16h-4l-2.4 2.6a2.4 2.4 0 0 1-4.1-1.2l-.9-4.5A4.5 4.5 0 0 1 7 7.5z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="17" cy="13" r=".6" fill="currentColor"/>');
     IC2.learn = IC2.learn || SV('<rect x="2.8" y="4" width="18.4" height="12.6" rx="2"/><path d="M5.5 10.8h3l1.4-3.4 2.4 6.2 1.6-2.8h4.6"/><path d="M9 20.4h6M12 16.6v3.8"/>');
-    IC2.bt = IC2.bt || SV('<path d="M5 3.5h11.5L20 7v13.5H5z"/><path d="M16 3.5V7.5h4"/><path d="M8.5 11h7.5M8.5 14.2h7.5M8.5 17.4h4.5"/>');
+    IC2.bt = IC2.bt || SV('<path d="M12 2.500l-5.500 4h11z"/><path d="M7.800 6.500v3.500h8.400V6.500"/><path d="M2.800 13.800 5.500 10h13l2.700 3.800z"/><path d="M4.800 13.800v7h14.400v-7"/><path d="M10 20.800v-3.600h4v3.600M7.500 17h.01M16.500 17h.01"/>');
     IC2.opd = IC2.opd || SV('<rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9 4V3h6v1"/><path d="M9 2.8h6v2.4H9z"/><path d="M12 9.5v5M9.5 12h5"/><path d="M9 17.5h6"/>');
   }
-  const QUICK = [["#/drugs", "drugs", 355, "Drug library", () => ((window.FORMULARY || []).length || 355) + " medicines · Bhutan levels"],
+  const QUICK = [["#/bt", "bt", 330, "Bhutan guidelines", () => "Each national guideline in detail, compared with international"],
+    ["#/drugs", "drugs", 355, "Drug library", () => ((window.FORMULARY || []).length || 355) + " medicines · Bhutan levels"],
     ["#/fdb", "mono", 32, "Drugs", () => fdbShownCount().toLocaleString() + " medicines"],
     ["#/calcs", "calc", 150, "Calculators", () => (CIDX ? CIDX.length : CAT && CAT.nCalc ? CAT.nCalc : calcIndex().length) + " scores and dose tools"],
     ["#/az", "guide", 215, "Diseases", () => groupsFor(PAGES).length + " diseases"],
     ["#/learn", "learn", 190, "Interactive learning", () => "ECG, echo, X-ray, CT, MRI, gases, lab tests"],
-    ["#/bt", "bt", 28, "Bhutan guidelines", () => "National guidelines in clear steps, compared with international"],
     ["#/spec/emerg", "ambul", 8, "Emergency", () => "Resuscitation and acute care"],
     ["#/opd", "opd", 280, "OPD consult", () => "History, approach, tests, medicines"],
     ["#/game", "game", 250, "Clinical Quest", () => (window.CDG_GAME ? CDG_GAME.count : 0).toLocaleString() + " patients to treat"]];

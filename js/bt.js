@@ -8,6 +8,9 @@
   const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const h = s => String(s == null ? "" : s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");   // topic text: **bold** and plain HTML entities only
   const add = (g, list) => list.forEach(t => { t.g = g; const k = g + "/" + t.id; if (!byKey[k]) T.push(t); byKey[k] = t; });
+  // a table wider than the screen says so: a hidden column can hold a dose
+  const slide = v => { const f = () => v.querySelectorAll(".bt-tw").forEach(x => x.previousElementSibling.classList.toggle("on", x.scrollWidth > x.clientWidth + 2)); f(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(f); };
+  const pgs = p => (/[–,]/.test(p) ? "pages " : "page ") + esc(p);
   const LIB = () => window.CDG_BTL, book = id => LIB().books.find(b => b.id === id);
   const VERD = { same: ["Same", "bt-v-s"], adds: ["International adds", "bt-v-a"], diff: ["Differs", "bt-v-d"] };
   const pdfAt = (b, t) => b.url ? b.url + (t && t.pdf ? "#page=" + t.pdf : "") : "";
@@ -15,6 +18,8 @@
   const cnt = (n, a, b) => n + " " + (n === 1 ? a : b);
   const crumb = a => `<nav class="bt-crumb" aria-label="Where you are">${a.map(([t, u]) => u ? `<a href="${u}">${esc(t)}</a>` : `<span>${esc(t)}</span>`).join('<i aria-hidden="true">/</i>')}</nav>`;
   const refLinks = ks => (ks || []).map(k => { const r = LIB().refs[k]; return r ? `<a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a>` : ""; }).filter(Boolean).join(", ");
+
+  window.addEventListener("resize", () => { const v = document.querySelector(".btg"); if (v) slide(v); });
 
   /* ---------- parts of a topic ---------- */
   const ul = a => `<ul>${a.map(x => `<li>${h(x)}</li>`).join("")}</ul>`;
@@ -25,7 +30,7 @@
     red: b => `<div class="bt-red"><h3>${h(b[1])}</h3>${ul(b[2])}</div>`,
     ref: b => `<div class="bt-go"><h3>${h(b[1] || "Refer")}</h3>${ul(b[2])}</div>`,
     dose: b => `<h3>${h(b[1])}</h3><div class="bt-doses">${b[2].map(d => `<div class="bt-dose"><b class="bt-drug">${h(d[0])}</b><dl>${d[1].map(x => `<div><dt>${h(x[0])}</dt><dd>${h(x[1])}</dd></div>`).join("")}</dl>${d[2] ? `<p>${h(d[2])}</p>` : ""}</div>`).join("")}</div>`,
-    tb: b => `<h3>${h(b[1])}</h3><div class="bt-tw"><table><thead><tr>${b[2].map(x => `<th scope="col">${h(x)}</th>`).join("")}</tr></thead><tbody>${b[3].map(r => `<tr>${r.map((x, i) => i ? `<td>${h(x)}</td>` : `<th scope="row">${h(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`
+    tb: b => `<h3>${h(b[1])}</h3><p class="bt-slide">Slide the table sideways: more columns.</p><div class="bt-tw"><table><thead><tr>${b[2].map(x => `<th scope="col">${h(x)}</th>`).join("")}</tr></thead><tbody>${b[3].map(r => `<tr>${r.map((x, i) => i ? `<td>${h(x)}</td>` : `<th scope="row">${h(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`
   };
   const cmpCard = (c, where) => { const v = VERD[c[4]] || VERD.diff;
     return `<article class="bt-cmp" data-v="${c[4]}"><header><h4>${h(c[0])}</h4><span class="bt-v ${v[1]}">${v[0]}</span></header>${where || ""}
@@ -43,18 +48,19 @@
     document.title = t.t + " · Bhutan guidelines";
     const jumps = [["bt-care", "What to do"], t.cmp && ["bt-comp", "Compare"], t.flag && ["bt-flag", "Check the source"], ["bt-src", "Sources"]].filter(Boolean);
     view.innerHTML = `<div class="wrap btg"><header class="bt-head">${crumb([["Bhutan guidelines", "#/bt"], one ? null : [b.s, "#/bt/" + b.id]].filter(Boolean))}
-      <h1>${h(t.t)}</h1><p class="bt-sub">${esc(b.s)}${t.n ? ", section " + esc(t.n) : ""}${t.pg ? ", page " + esc(t.pg) : ""}</p></header>
+      <h1>${h(t.t)}</h1><p class="bt-sub">${esc(b.s)}${t.n ? ", section " + esc(t.n) : ""}${t.pg ? ", " + pgs(t.pg) : ""}</p></header>
       <div class="bt-line">${t.one.map(x => `<p>${h(x)}</p>`).join("")}</div>
       <div class="bt-jump no-print">${jumps.map(([k, x]) => `<button type="button" data-j="${k}">${x}</button>`).join("")}</div>
       <section id="bt-care" class="bt-sec"><h2>${esc(t.h || "What the Bhutan guideline says")}</h2>${t.b.map(x => BL[x[0]](x)).join("")}</section>
       ${t.cmp ? `<section id="bt-comp" class="bt-sec"><h2>Compared with international guidelines</h2>${t.cmp.length > 2 ? filters("bt-cl", t.cmp) : ""}<div id="bt-cl">${t.cmp.map(c => cmpCard(c)).join("")}</div></section>` : ""}
       ${t.flag ? `<section id="bt-flag" class="bt-sec"><h2>Unclear or possibly wrong in the original</h2><div class="bt-warn">${ul(t.flag)}</div></section>` : ""}
       <section id="bt-src" class="bt-sec"><h2>Sources and more</h2>
-        <p><b>Original:</b> ${esc(b.t)}${b.ed ? " (" + esc(b.ed) + ")" : ""}${t.n ? ", section " + esc(t.n) : ""}${t.pg ? ", page " + esc(t.pg) : ""}. Ministry of Health, Bhutan.${b.url ? ` <a href="${pdfAt(b, t)}" target="_blank" rel="noopener">Open the original PDF</a>` : ""}</p>
+        <p><b>Original:</b> ${esc(b.t)}${b.ed ? " (" + esc(b.ed) + ")" : ""}${t.n ? ", section " + esc(t.n) : ""}${t.pg ? ", " + pgs(t.pg) : ""}. Ministry of Health, Bhutan.${b.url ? ` <a href="${pdfAt(b, t)}" target="_blank" rel="noopener">Open the original PDF</a>` : ""}</p>
         ${t.cmp ? `<ul class="bt-refs">${[...new Set(t.cmp.flatMap(c => c[5] || []))].map(k => LIB().refs[k]).filter(Boolean).map(r => `<li>${esc(r[2] || r[0])} <a href="${r[1]}" target="_blank" rel="noopener">Open</a></li>`).join("")}</ul>` : ""}
         ${t.rel ? `<h3>Full chapters in this guide</h3><div class="bt-rel">${t.rel.map(([id, x]) => `<a href="#/d/${id}">${esc(x)}</a>`).join("")}</div>` : ""}
         <p class="bt-note">This is a summary in our own words, checked against the original on ${esc(t.on || LIB().on)}. If the two differ, follow the original.</p></section>
       ${one ? "" : `<nav class="bt-pn no-print" aria-label="Other topics">${all[i - 1] ? `<a href="#/bt/${t.g}/${all[i - 1].id}"><small>Before</small><b>${h(all[i - 1].t)}</b></a>` : "<span></span>"}${all[i + 1] ? `<a class="nx" href="#/bt/${t.g}/${all[i + 1].id}"><small>Next</small><b>${h(all[i + 1].t)}</b></a>` : ""}</nav>`}</div>`;
+    slide(view);
     view.querySelector(".bt-jump").addEventListener("click", e => { const x = e.target.closest("[data-j]"); if (x) document.getElementById(x.dataset.j).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
     wireFilters(view);
   }
@@ -64,14 +70,14 @@
     view.innerHTML = `<div class="wrap btg"><header class="bt-head">${crumb([["Bhutan guidelines", "#/bt"]])}<h1>${esc(b.t)}</h1><p class="bt-sub">${esc(b.ed)}, ${b.pages} pages. ${cnt(done.length, "topic", "topics")} written here so far. A section that is not written yet opens the original at its page.</p></header>
       <div class="bt-chs">${LIB().stg.map(c => { const mine = done.filter(t => t.ch === c[0]);
         return `<details class="bt-ch"${mine.length ? " open" : ""}><summary><span class="bt-n">${c[0]}</span><b>${esc(c[1])}</b><em>${mine.length ? cnt(mine.length, "topic", "topics") : "Original only"}</em></summary>
-        ${mine.length ? `<div class="bt-tl">${mine.map(t => `<a href="#/bt/stg/${t.id}"><b>${h(t.t)}</b><small>${esc(t.n)}, page ${esc(t.pg)}</small></a>`).join("")}</div>` : `<div class="bt-tl bt-out">${c[3].map(x => `<a href="${b.url}#page=${x[2] + 23}" target="_blank" rel="noopener"><b>${esc(x[1])}</b><small>${x[0] ? esc(x[0]) + ", " : ""}page ${x[2]} of the original</small></a>`).join("")}</div>`}</details>`; }).join("")}</div></div>`;
+        ${mine.length ? `<div class="bt-tl">${mine.map(t => `<a href="#/bt/stg/${t.id}"><b>${h(t.t)}</b><small>${esc(t.n)}, ${pgs(t.pg)}</small></a>`).join("")}</div>` : `<div class="bt-tl bt-out">${c[3].map(x => `<a href="${b.url}#page=${x[2] + 23}" target="_blank" rel="noopener"><b>${esc(x[1])}</b><small>${x[0] ? esc(x[0]) + ", " : ""}page ${x[2]} of the original</small></a>`).join("")}</div>`}</details>`; }).join("")}</div></div>`;
   }
   function stub(view, b) {
     const list = ofBook(b.id);
     document.title = b.s + " · Bhutan guidelines";
     view.innerHTML = `<div class="wrap btg"><header class="bt-head">${crumb([["Bhutan guidelines", "#/bt"]])}<h1>${esc(b.t)}</h1><p class="bt-sub">${esc([b.ed, b.pages && b.pages + (b.pages === 1 ? " page" : " pages")].filter(Boolean).join(", "))}</p></header>
       ${b.old ? `<div class="bt-warn"><p>${h(b.old)}</p></div>` : ""}<p class="bt-lead">${h(b.d)}</p>
-      ${list.length ? `<div class="bt-tl">${list.map(t => `<a href="#/bt/${b.id}/${t.id}"><b>${h(t.t)}</b><small>page ${esc(t.pg)}</small></a>`).join("")}</div>` : `<div class="bt-soon"><h2>Our summary is not written yet</h2><p>Use the original for now.${b.rel ? " These chapters in this guide already use it:" : ""}</p>${b.rel ? `<div class="bt-rel">${b.rel.map(([id, x]) => `<a href="#/d/${id}">${esc(x)}</a>`).join("")}</div>` : ""}</div>`}
+      ${list.length ? `<div class="bt-tl">${list.map(t => `<a href="#/bt/${b.id}/${t.id}"><b>${h(t.t)}</b><small>${pgs(t.pg)}</small></a>`).join("")}</div>` : `<div class="bt-soon"><h2>Our summary is not written yet</h2><p>Use the original for now.${b.rel ? " These chapters in this guide already use it:" : ""}</p>${b.rel ? `<div class="bt-rel">${b.rel.map(([id, x]) => `<a href="#/d/${id}">${esc(x)}</a>`).join("")}</div>` : ""}</div>`}
       ${b.url ? `<p><a class="bt-btn" href="${b.url}" target="_blank" rel="noopener">Open the original PDF</a></p>` : ""}</div>`;
   }
   function diff(view) {

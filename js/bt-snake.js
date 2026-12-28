@@ -51,8 +51,8 @@ CDG_BT.add("snake", [
     ["p", "Pregnancy and breastfeeding", "Antivenom is given. Watch the baby’s heart, contractions and bleeding. Breastfeeding goes on."]],
   cmp: [
     ["Child’s dose", "The same as an adult", "The same", "Never reduce it by weight", "same", ["msdsnake"]],
-    ["First dose for paralysis", "10 vials", "Nepal trial, 154 patients: 2 or 10 vials gave similar results", "Follow Bhutan’s 10 vials. If you have fewer, start what you have and refer", "diff", ["nepal17"]],
-    ["Medicine before antivenom", "Low-dose adrenaline under the skin for all", "H1 and H2 blockers for patients with allergy or asthma (American products)", "Follow Bhutan for the Indian antivenom", "diff", ["msdsnake"]]],
+    ["First dose for paralysis", "10 vials", "WHO 2016: 10 to 20 vials for krait or cobra (Indian antivenom). Nepal trial, 154 patients: 2 or 10 vials gave similar results", "Follow Bhutan’s 10 vials, which WHO supports. If you have fewer, start what you have and refer", "diff", ["nepal17", "whosnake16"]],
+    ["Medicine before antivenom", "Low-dose adrenaline under the skin for all", "WHO 2016: adrenaline 0.25 mg under the skin (child 0.005 mg/kg) where reactions are common. Antihistamine and steroid do **not** prevent them", "Follow Bhutan for the Indian antivenom", "same", ["whosnake16"]]],
   flag: [
     "The antivenom is made against four **Indian** snakes: cobra, common krait, Russell’s viper and saw-scaled viper. It may work poorly for **pit vipers** and other kraits found in Bhutan.",
     "The liquid volume (up to 400 mL) is not reduced for small children in the text. Use the smaller end, 100 mL."],
@@ -69,7 +69,7 @@ CDG_BT.add("snake", [
       ["Under 12 months", [["Dose", "0.05 mL"]]], ["1 to under 6 years", [["Dose", "0.1 mL"]]], ["6 to under 12 years", [["Dose", "0.2 mL"]]], ["12 years and over", [["Dose", "0.5 mL"]], "Repeat after 5 minutes, up to 2 more times. Give oxygen, and call for help."]]],
     ["do", "Still in shock", ["Lie flat, legs up.", "Saline 1 to 2 L fast (adult).", "Adrenaline drip: 1 mg in 250 mL, 1 to 4 micrograms a minute, at most 10.", "With a microdrip set (60 drops a mL), 1 microgram a minute is 15 drops a minute."]],
     ["do", "Start the antivenom again", ["Ask first: is it still needed?", "Slowly for 10 to 15 minutes, with someone watching.", "Then back to the normal rate until the dose is finished."]]],
-  cmp: [["Adrenaline for children", "0.1 mL at 1 to 5 years; 0.2 mL at 6 to 11 years", "0.01 mg/kg. UK bands: **0.15 mL** from 6 months to 6 years; **0.3 mL** from 6 to 12 years", "The Bhutan table gives less than its own 0.01 mL/kg in most children. **Weigh the child and use 0.01 mL/kg**, at most 0.5 mL", "diff", ["rcuk21", "wao20"]]],
+  cmp: [["Adrenaline for children", "0.1 mL at 1 to 5 years; 0.2 mL at 6 to 11 years", "WHO 2016: 0.01 mg/kg. UK bands: **0.15 mL** from 6 months to 6 years; **0.3 mL** from 6 to 12 years", "The Bhutan table gives less than its own 0.01 mL/kg in most children. **Weigh the child and use 0.01 mL/kg**, at most 0.5 mL", "diff", ["whosnake16", "rcuk21", "wao20"]]],
   flag: [
     "**DANGER: do not use the dopamine drip chart (Annexure 3, pages 41–42).** It prints drops per **hour** as drops per **minute**. Set by that chart, the drip runs about **60 times too fast**. The safe table is on the page “Dopamine drip: the corrected table”.",
     "Paracetamol for a child is printed as up to 100 mg/kg a day. We found no other source for so high a limit. Check the paracetamol monograph in the Drug library.",
@@ -96,8 +96,8 @@ CDG_BT.add("snake", [
       ["Neostigmine, next", [["Adult", "0.01 mg/kg, at most 0.5 mg, IV or IM"], ["Child", "0.025 to 0.04 mg/kg, at most 0.5 mg, IV or IM"]], "Look at the eyelids and breathing over 30 to 60 minutes."]]],
     ["dose", "If it helps: continue, with atropine", [["Neostigmine", [["Adult", "0.5 to 2.5 mg every 1 to 3 hours; at most 10 mg in 24 hours"], ["Child", "0.01 to 0.04 mg/kg every 2 to 4 hours"]]]]],
     ["s", "Stop when", ["The patient has fully recovered; keep watching, because weakness can return", "Muscle twitching or a slow pulse appears", "**No change after 3 doses:** probably a krait. Go on with ventilation"]]],
-  cmp: [["Support", "Airway, ventilation, neostigmine test", "Breathing support is the base of care", "Paralysis passes if the patient is ventilated. Do not give up", "same", ["msdsnake"]]],
-  flag: ["We could not open an international guideline on neostigmine doses, so these doses are compared with nothing."],
+  cmp: [["Support", "Airway, ventilation, neostigmine test", "Breathing support is the base of care", "Paralysis passes if the patient is ventilated. Do not give up", "same", ["msdsnake"]],
+    ["Neostigmine to continue", "Adult 0.5 to 2.5 mg every 1 to 3 hours, at most 10 mg in 24 hours. Child 0.01 to 0.04 mg/kg every 2 to 4 hours", "The same doses, always with atropine", "Swallows well: WHO allows tablets, neostigmine 15 mg four times a day with atropine 0.6 mg twice a day (adult)", "same", ["whosnake16"]]],
   rel: [["snakebite-adult", "Snakebite"]] },
 
 { id: "bleeding-kidney", pg: "26–29", pdf: 35, t: "Bleeding and kidney failure",

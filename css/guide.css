@@ -1300,7 +1300,7 @@ article .sec-in table{max-width:100%}
 .tbl.cardwrap{position:relative}
 @media screen and (max-width:600px){table.cards thead,table.cards thead tr,table.cards thead th{display:block;width:1px;height:1px;overflow:hidden;padding:0;border:0}}
 .calc label.chk{white-space:normal;overflow-wrap:anywhere}.calc .checks{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}.calc .checks>*{min-width:0}
-@media (max-width:640px){.topbar a.aa[href="#/drugs"],.topbar a.aa[href="#/opd"]{display:none}}
+@media (max-width:640px){.topbar a.aa[href="#/drugs"],.topbar a.aa[href="#/opd"],.topbar a.aa[href="#/bt"]{display:none}}
 
 /* ===== Bubble layer (14 Dec 2026): glossy cards, springy touch, pinned lists, linked pages ===== */
 :root{--gloss:rgba(255,255,255,.72);--gloss-edge:rgba(255,255,255,.9);--bub-r:18px}

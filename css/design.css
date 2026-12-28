@@ -397,8 +397,8 @@
 @media screen and (max-width:900px){
 .dz-nav{position:fixed;left:0;right:0;bottom:0;z-index:29;justify-content:space-around;background:var(--panel);border-top:1px solid var(--line);padding:7px max(6px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
 .dz-nav a{flex:1;flex-direction:column;gap:3px;min-width:0;min-height:50px;justify-content:center;border-radius:12px}
-.dz-nav a:nth-child(n+6){display:none}
-.dz-nav i{width:54px;height:30px;border-radius:999px}
+.dz-nav a:nth-child(n+7){display:none}
+.dz-nav i{width:46px;height:30px;border-radius:999px}
 .dz-nav a[aria-current]{color:var(--link);font-weight:700}.dz-nav a[aria-current] i{background:var(--accent-soft)}
 :root[data-dznav] body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 :root[data-dznav] :is(.toc-dock,.totop,.ori-pill,.arr-bar,.upd-toast){bottom:calc(80px + env(safe-area-inset-bottom))}
@@ -414,7 +414,7 @@
 .dz-nav svg{width:20px;height:20px}
 .dz-nav a:hover{background:var(--dz-top2)}.dz-nav a[aria-current]{background:#fff;color:var(--dz-deep)}
 .dz-nav a:focus-visible{outline:3px solid #ffd257}
-:root[data-dznav] .topbar a.aa[href="#/drugs"],:root[data-dznav] .topbar a.aa[href="#/opd"]{display:none}
+:root[data-dznav] .topbar a.aa[href="#/drugs"],:root[data-dznav] .topbar a.aa[href="#/opd"],:root[data-dznav] .topbar a.aa[href="#/bt"]{display:none}
 :root[data-dznav] :is(.toc,.toc-tab){top:134px;max-height:calc(100vh - 154px)}
 :root[data-dznav] .toc-tab{max-height:none}
 }
