@@ -121,7 +121,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch49"],
   "short": "Alcoholic gastritis or withdrawal",
-  "weights": {"diarrhoea-vomiting": 1, "abdominal-pain": 0.6, "fever": -1, "dizziness": 1},
+  "weights": {"diarrhoea-vomiting": 1, "abdominal-pain": 0.6, "fever": -1, "dizziness": 1, "poison": 0.2},
   "signs": [],
   "look": [
    {"sys": "cns", "text": "Tremor, confusion, jerking eyes, unsteady"},

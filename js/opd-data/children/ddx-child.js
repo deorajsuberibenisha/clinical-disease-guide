@@ -202,7 +202,14 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 3, "fever": 1.8, "diarrhoea-vomiting": 3.4, "urine-symptoms": 0.7, "dizziness": 0.8},
+  "weights": {
+   "abdominal-pain": 3,
+   "fever": 1.8,
+   "diarrhoea-vomiting": 3.4,
+   "urine-symptoms": 0.7,
+   "dizziness": 0.8,
+   "poison": 0.1
+  },
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "dysentery": {
@@ -4894,6 +4901,389 @@ OPD_DATA.add("childDdx", {
     "bleach",
     "drank acid",
     "detergent"
+   ],
+   "notIn": ["poison"],
+   "more": [
+    {
+     "text": "Poison or overdose in a child: airway, breathing, SpO₂, pupils, AVPU, RBS, ECG. What, how much per kg, when? Bring the bottle or strip. Never make the child vomit. Looks well does not mean safe: watch 6 hours at least",
+     "only": {
+      "complaints": ["poison"]
+     },
+     "words": [
+      "poisontaken",
+      "pillstaken",
+      "poisoning",
+      "poison",
+      "poisoned",
+      "poison ingestion",
+      "overdose",
+      "over dose",
+      "overdosed",
+      "drug overdose",
+      "medicine overdose",
+      "drug overdosage",
+      "toxic ingestion",
+      "suspected poisoning",
+      "self poisoning",
+      "double dose",
+      "wrong medicine",
+      "wrong tablet",
+      "wrong dose",
+      "extra dose",
+      "excess dose",
+      "excess medicine",
+      "dosing error",
+      "dose error",
+      "medication error",
+      "too much medicine",
+      "given too much medicine",
+      "op poisoning",
+      "op poison",
+      "pesticide ingestion",
+      "pesticide exposure",
+      "acid ingestion",
+      "corrosive ingestion",
+      "caustic ingestion",
+      "kerosene ingestion",
+      "mushroom ingestion",
+      "aconite",
+      "tshendu",
+      "datura",
+      "mad honey",
+      "alcohol intoxication",
+      "intoxicated",
+      "alcohol poisoning",
+      "alcohol overdose",
+      "ethanol poisoning",
+      "heavily drunk",
+      "dead drunk",
+      "very drunk",
+      "drank too much alcohol",
+      "drank too much ara",
+      "too much alcohol",
+      "too much ara",
+      "binge drinking",
+      "smells of alcohol",
+      "smelling of alcohol",
+      "smell of alcohol",
+      "under the influence of alcohol",
+      "methanol",
+      "carbon monoxide",
+      "co poisoning",
+      "gas poisoning",
+      "gas leak",
+      "gas leakage",
+      "inhaled gas",
+      "gas inhalation",
+      "toxic gas",
+      "inhaled fumes",
+      "chlorine gas",
+      "gas exposure",
+      "exposure to gas",
+      "ml instead of",
+      "glue sniffing",
+      "sniffing glue",
+      "aspirin",
+      "wintergreen",
+      "methyl salicylate",
+      "phenytoin",
+      "carbamazepine",
+      "valproate",
+      "isoniazid",
+      "inh",
+      "tb tablets",
+      "ibuprofen",
+      "diclofenac",
+      "chloroquine",
+      "hydroxychloroquine",
+      "quinine",
+      "metformin",
+      "colchicine",
+      "chlorpheniramine",
+      "promethazine",
+      "cetirizine",
+      "fluoxetine",
+      "sertraline",
+      "risperidone",
+      "olanzapine",
+      "haloperidol",
+      "lithium",
+      "theophylline",
+      "clonidine",
+      "camphor",
+      "antidepressant",
+      "antidepressants",
+      "antibiotics",
+      "empty strips",
+      "empty strip",
+      "found with tablets",
+      "found next to tablets",
+      "tablets beside",
+      "bottle beside",
+      "smell of pesticide",
+      "smell of poison"
+     ],
+     "unless": [
+      "pesticide",
+      "pesticides",
+      "insecticide",
+      "insecticides",
+      "organophosphate",
+      "organophosphates",
+      "organophosphorus",
+      "organophosphorous",
+      "op poisoning",
+      "op compound",
+      "op poison",
+      "carbamate",
+      "carbofuran",
+      "furadan",
+      "chlorpyrifos",
+      "chlorpyriphos",
+      "dimethoate",
+      "malathion",
+      "dichlorvos",
+      "profenofos",
+      "cypermethrin",
+      "pyrethroid",
+      "paraquat",
+      "gramoxone",
+      "glyphosate",
+      "roundup",
+      "round up",
+      "weedicide",
+      "weedicides",
+      "herbicide",
+      "herbicides",
+      "weed killer",
+      "weedkiller",
+      "rat poison",
+      "rats poison",
+      "rat killer",
+      "rat kill",
+      "ratkill",
+      "rat bait",
+      "rat cake",
+      "rat medicine",
+      "mouse poison",
+      "mouse killer",
+      "rodenticide",
+      "bromadiolone",
+      "brodifacoum",
+      "zinc phosphide",
+      "aluminium phosphide",
+      "aluminum phosphide",
+      "phosphide",
+      "celphos",
+      "paracetamol",
+      "pcm",
+      "acetaminophen",
+      "panadol",
+      "crocin",
+      "calpol",
+      "amitriptyline",
+      "amitryptiline",
+      "amitriptylline",
+      "imipramine",
+      "nortriptyline",
+      "tricyclic",
+      "tca",
+      "tramadol",
+      "codeine",
+      "morphine",
+      "heroin",
+      "opioid",
+      "opium",
+      "methadone",
+      "pethidine",
+      "fentanyl",
+      "sp capsule",
+      "sp capsules",
+      "spasmoproxyvon",
+      "relipen",
+      "cough syrup",
+      "corex",
+      "brown sugar",
+      "diazepam",
+      "nitrazepam",
+      "alprazolam",
+      "lorazepam",
+      "clonazepam",
+      "clobazam",
+      "midazolam",
+      "zolpidem",
+      "benzodiazepine",
+      "benzodiazepines",
+      "sleeping tablet",
+      "sleeping tablets",
+      "sleeping pill",
+      "sleeping pills",
+      "sedative",
+      "sedatives",
+      "n10",
+      "phenobarbitone",
+      "phenobarbital",
+      "amlodipine",
+      "nifedipine",
+      "diltiazem",
+      "verapamil",
+      "atenolol",
+      "propranolol",
+      "metoprolol",
+      "bisoprolol",
+      "carvedilol",
+      "digoxin",
+      "bp tablets",
+      "bp tablet",
+      "blood pressure tablets",
+      "bp medicine",
+      "bp medicines",
+      "heart tablets",
+      "pressure tablets",
+      "iron tablet",
+      "iron tablets",
+      "iron pills",
+      "iron",
+      "ferrous",
+      "ferrous sulphate",
+      "ferrous sulfate",
+      "ifa tablets",
+      "iron folate",
+      "iron syrup",
+      "mushroom",
+      "mushrooms",
+      "shamu",
+      "toadstool",
+      "amanita",
+      "death cap",
+      "honey",
+      "wild honey",
+      "mad honey",
+      "cliff honey",
+      "aconite",
+      "tshendu",
+      "datura",
+      "alcohol intoxication",
+      "intoxicated",
+      "alcohol poisoning",
+      "alcohol overdose",
+      "ethanol poisoning",
+      "heavily drunk",
+      "dead drunk",
+      "very drunk",
+      "drunk and",
+      "drank too much alcohol",
+      "drank too much ara",
+      "too much alcohol",
+      "too much ara",
+      "binge drinking",
+      "smells of alcohol",
+      "smelling of alcohol",
+      "smell of alcohol",
+      "under the influence of alcohol",
+      "alcohol",
+      "methanol",
+      "methylated spirit",
+      "industrial spirit",
+      "surgical spirit",
+      "denatured spirit",
+      "industrial alcohol",
+      "adulterated alcohol",
+      "illicit alcohol",
+      "spurious liquor",
+      "spurious alcohol",
+      "sanitizer",
+      "sanitiser",
+      "hand rub",
+      "antifreeze",
+      "ethylene glycol",
+      "home brewed alcohol",
+      "homemade alcohol",
+      "home made alcohol",
+      "unknown alcohol",
+      "bad ara",
+      "kerosene",
+      "petrol",
+      "diesel",
+      "thinner",
+      "paint thinner",
+      "turpentine",
+      "lamp oil",
+      "lighter fluid",
+      "paraffin",
+      "glue sniffing",
+      "sniffing glue",
+      "solvent",
+      "acid",
+      "battery acid",
+      "battery water",
+      "toilet cleaner",
+      "harpic",
+      "drain cleaner",
+      "floor cleaner",
+      "caustic soda",
+      "caustic",
+      "corrosive",
+      "alkali",
+      "bleach",
+      "phenol",
+      "phenyl",
+      "phenyle",
+      "lysol",
+      "detergent",
+      "dettol",
+      "formalin",
+      "carbon monoxide",
+      "bukhari",
+      "gas leak",
+      "button battery",
+      "button batteries",
+      "button cell",
+      "battery",
+      "batteries",
+      "disc battery",
+      "magnet",
+      "magnets",
+      "coin",
+      "coins",
+      "marble",
+      "button",
+      "ring",
+      "toy",
+      "toy part",
+      "bead",
+      "stone",
+      "seed",
+      "plastic piece",
+      "bottle cap",
+      "foreign body",
+      "fb",
+      "object",
+      "metal piece",
+      "key",
+      "meat bolus",
+      "food bolus",
+      "pin",
+      "pins",
+      "safety pin",
+      "needle",
+      "needles",
+      "nail",
+      "screw",
+      "blade",
+      "razor blade",
+      "glass",
+      "piece of glass",
+      "fish bone",
+      "fishbone",
+      "chicken bone",
+      "meat bone",
+      "bone",
+      "toothpick",
+      "denture",
+      "wire"
+     ]
+    }
    ]
   },
   "sources": ["guide"],
@@ -4906,18 +5296,31 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "Pesticide, with bronchorrhoea: 0.02 to 0.05 mg/kg IV, doubled every 5 minutes until the chest is clear; the sum is for 0.02",
-     "calc": {"mgPerKg": 0.02, "maxMg": 2, "per": "dose", "roundTo": 0.06, "perMl": 0.6}
+     "text": "Pesticide, with bronchorrhoea: 0.02 to 0.05 mg/kg IV, doubled every 5 minutes until the chest is clear",
+     "calc": {
+      "parts": [
+       {"say": "0.02 mg/kg is", "mgPerKg": 0.02, "maxMg": 2, "roundTo": 0.06},
+       {"say": "0.05 mg/kg is", "mgPerKg": 0.05, "maxMg": 2, "roundTo": 0.06}
+      ],
+      "unit": "mg"
+     }
     },
-    "note": "The chest is the target, not the pupils. No top dose here: go on until the chest is dry.",
+    "note": "0.6 mg in each mL. The STG starts at 0.05. The chest is the target, not the pupils. No top dose here: go on until the chest is dry.",
     "link": "#/drug/atropine",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["guide", "who-pocket2013"]
+    "sources": ["stg2024", "guide", "who-pocket2013"]
    }
   ],
   "noFirstLineVerdict": "Airway, breathing and sugar first. Ring the hospital with the name on the packet. No forced vomiting.",
-  "weights": {"abdominal-pain": 0.7, "diarrhoea-vomiting": 0.6, "breathlessness": 0.5, "dizziness": 0.7, "snake-bite": 0.1}
+  "weights": {
+   "abdominal-pain": 0.7,
+   "diarrhoea-vomiting": 0.6,
+   "breathlessness": 0.5,
+   "dizziness": 0.7,
+   "snake-bite": 0.1,
+   "poison": 1.6
+  }
  },
  "krait-bite": {
   "page": "snakebite-adult",
@@ -5757,6 +6160,340 @@ OPD_DATA.add("childDdx", {
   ],
   "act": {
    "text": "Button battery, magnets or something sharp swallowed: X-ray and refer now, nil by mouth",
+   "unless": ["battery acid", "battery water", "battery recycling", "car battery"],
+   "notIn": ["poison"],
+   "more": [
+    {
+     "text": "Battery, magnets or something sharp swallowed: X-ray from neck to abdomen now, refer. A battery in the oesophagus burns through it within 2 hours. From 1 year: honey on the way (see What to do), nothing else orally",
+     "only": {
+      "complaints": ["poison"]
+     },
+     "words": [
+      "button battery",
+      "button batteries",
+      "button cell",
+      "battery",
+      "batteries",
+      "disc battery",
+      "magnet",
+      "magnets",
+      "swallowed pin",
+      "swallowed pins",
+      "swallowed safety pin",
+      "swallowed needle",
+      "swallowed needles",
+      "swallowed nail",
+      "swallowed screw",
+      "swallowed blade",
+      "swallowed razor blade",
+      "swallowed glass",
+      "swallowed piece of glass",
+      "swallowed toothpick",
+      "swallowed denture",
+      "swallowed wire",
+      "swallowed a pin",
+      "swallowed a pins",
+      "swallowed a safety pin",
+      "swallowed a needle",
+      "swallowed a needles",
+      "swallowed a nail",
+      "swallowed a screw",
+      "swallowed a blade",
+      "swallowed a razor blade",
+      "swallowed a glass",
+      "swallowed a piece of glass",
+      "swallowed a toothpick",
+      "swallowed a denture",
+      "swallowed a wire",
+      "ingested pin",
+      "ingested pins",
+      "ingested safety pin",
+      "ingested needle",
+      "ingested needles",
+      "ingested nail",
+      "ingested screw",
+      "ingested blade",
+      "ingested razor blade",
+      "ingested glass",
+      "ingested piece of glass",
+      "ingested toothpick",
+      "ingested denture",
+      "ingested wire",
+      "pin swallowed",
+      "pins swallowed",
+      "safety pin swallowed",
+      "needle swallowed",
+      "needles swallowed",
+      "nail swallowed",
+      "screw swallowed",
+      "blade swallowed",
+      "razor blade swallowed",
+      "glass swallowed",
+      "piece of glass swallowed",
+      "toothpick swallowed",
+      "denture swallowed",
+      "wire swallowed"
+     ],
+     "unless": ["battery acid", "battery water", "battery recycling", "car battery"]
+    },
+    {
+     "text": "Something stuck in the throat or oesophagus, with drooling, pain, not eating or noisy breathing: sit up, nil by mouth, X-ray, refer now. Cannot breathe or cough: 5 back blows, then 5 thrusts",
+     "only": {
+      "complaints": ["poison"]
+     },
+     "all": [
+      [
+       "swallowed button battery",
+       "swallowed button batteries",
+       "swallowed button cell",
+       "swallowed battery",
+       "swallowed batteries",
+       "swallowed disc battery",
+       "swallowed magnet",
+       "swallowed magnets",
+       "swallowed pin",
+       "swallowed pins",
+       "swallowed safety pin",
+       "swallowed needle",
+       "swallowed needles",
+       "swallowed nail",
+       "swallowed screw",
+       "swallowed blade",
+       "swallowed razor blade",
+       "swallowed glass",
+       "swallowed piece of glass",
+       "swallowed fish bone",
+       "swallowed fishbone",
+       "swallowed chicken bone",
+       "swallowed meat bone",
+       "swallowed bone",
+       "swallowed toothpick",
+       "swallowed denture",
+       "swallowed wire",
+       "swallowed coin",
+       "swallowed coins",
+       "swallowed marble",
+       "swallowed button",
+       "swallowed ring",
+       "swallowed toy",
+       "swallowed toy part",
+       "swallowed bead",
+       "swallowed stone",
+       "swallowed seed",
+       "swallowed plastic piece",
+       "swallowed bottle cap",
+       "swallowed foreign body",
+       "swallowed fb",
+       "swallowed object",
+       "swallowed metal piece",
+       "swallowed key",
+       "swallowed meat bolus",
+       "swallowed food bolus",
+       "swallowed a button battery",
+       "swallowed a button batteries",
+       "swallowed a button cell",
+       "swallowed a battery",
+       "swallowed a batteries",
+       "swallowed a disc battery",
+       "swallowed a magnet",
+       "swallowed a magnets",
+       "swallowed a pin",
+       "swallowed a pins",
+       "swallowed a safety pin",
+       "swallowed a needle",
+       "swallowed a needles",
+       "swallowed a nail",
+       "swallowed a screw",
+       "swallowed a blade",
+       "swallowed a razor blade",
+       "swallowed a glass",
+       "swallowed a piece of glass",
+       "swallowed a fish bone",
+       "swallowed a fishbone",
+       "swallowed a chicken bone",
+       "swallowed a meat bone",
+       "swallowed a bone",
+       "swallowed a toothpick",
+       "swallowed a denture",
+       "swallowed a wire",
+       "swallowed a coin",
+       "swallowed a coins",
+       "swallowed a marble",
+       "swallowed a button",
+       "swallowed a ring",
+       "swallowed a toy",
+       "swallowed a toy part",
+       "swallowed a bead",
+       "swallowed a stone",
+       "swallowed a seed",
+       "swallowed a plastic piece",
+       "swallowed a bottle cap",
+       "swallowed a foreign body",
+       "swallowed a fb",
+       "swallowed a object",
+       "swallowed a metal piece",
+       "swallowed a key",
+       "swallowed a meat bolus",
+       "swallowed a food bolus",
+       "ingested button battery",
+       "ingested button batteries",
+       "ingested button cell",
+       "ingested battery",
+       "ingested batteries",
+       "ingested disc battery",
+       "ingested magnet",
+       "ingested magnets",
+       "ingested pin",
+       "ingested pins",
+       "ingested safety pin",
+       "ingested needle",
+       "ingested needles",
+       "ingested nail",
+       "ingested screw",
+       "ingested blade",
+       "ingested razor blade",
+       "ingested glass",
+       "ingested piece of glass",
+       "ingested fish bone",
+       "ingested fishbone",
+       "ingested chicken bone",
+       "ingested meat bone",
+       "ingested bone",
+       "ingested toothpick",
+       "ingested denture",
+       "ingested wire",
+       "ingested coin",
+       "ingested coins",
+       "ingested marble",
+       "ingested button",
+       "ingested ring",
+       "ingested toy",
+       "ingested toy part",
+       "ingested bead",
+       "ingested stone",
+       "ingested seed",
+       "ingested plastic piece",
+       "ingested bottle cap",
+       "ingested foreign body",
+       "ingested fb",
+       "ingested object",
+       "ingested metal piece",
+       "ingested key",
+       "ingested meat bolus",
+       "ingested food bolus",
+       "button battery swallowed",
+       "button batteries swallowed",
+       "button cell swallowed",
+       "battery swallowed",
+       "batteries swallowed",
+       "disc battery swallowed",
+       "magnet swallowed",
+       "magnets swallowed",
+       "pin swallowed",
+       "pins swallowed",
+       "safety pin swallowed",
+       "needle swallowed",
+       "needles swallowed",
+       "nail swallowed",
+       "screw swallowed",
+       "blade swallowed",
+       "razor blade swallowed",
+       "glass swallowed",
+       "piece of glass swallowed",
+       "fish bone swallowed",
+       "fishbone swallowed",
+       "chicken bone swallowed",
+       "meat bone swallowed",
+       "bone swallowed",
+       "toothpick swallowed",
+       "denture swallowed",
+       "wire swallowed",
+       "coin swallowed",
+       "coins swallowed",
+       "marble swallowed",
+       "button swallowed",
+       "ring swallowed",
+       "toy swallowed",
+       "toy part swallowed",
+       "bead swallowed",
+       "stone swallowed",
+       "seed swallowed",
+       "plastic piece swallowed",
+       "bottle cap swallowed",
+       "foreign body swallowed",
+       "fb swallowed",
+       "object swallowed",
+       "metal piece swallowed",
+       "key swallowed",
+       "meat bolus swallowed",
+       "food bolus swallowed",
+       "fish bone in throat",
+       "fish bone stuck",
+       "bone stuck in throat",
+       "food stuck in throat",
+       "meat stuck in throat",
+       "food bolus",
+       "foreign body throat",
+       "foreign body in throat",
+       "foreign body ingestion",
+       "swallowed foreign body",
+       "foreign body ingested",
+       "foreign body oesophagus",
+       "swallowed an object",
+       "swallowed object",
+       "coin in throat",
+       "coin in the throat",
+       "coin stuck in throat",
+       "coin stuck in the throat",
+       "battery in throat",
+       "battery in the throat",
+       "battery stuck in throat",
+       "battery stuck in the throat",
+       "button in throat",
+       "button in the throat",
+       "button stuck in throat",
+       "button stuck in the throat",
+       "denture in throat",
+       "denture in the throat",
+       "denture stuck in throat",
+       "denture stuck in the throat",
+       "chicken bone in throat",
+       "chicken bone in the throat",
+       "chicken bone stuck in throat",
+       "chicken bone stuck in the throat",
+       "needle in throat",
+       "needle in the throat",
+       "needle stuck in throat",
+       "needle stuck in the throat",
+       "pin in throat",
+       "pin in the throat",
+       "pin stuck in throat",
+       "pin stuck in the throat"
+      ],
+      [
+       "drooling",
+       "cannot swallow",
+       "can not swallow",
+       "unable to swallow",
+       "not able to swallow",
+       "saliva",
+       "noisy breathing",
+       "stridor",
+       "breathless",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "choking",
+       "chest pain",
+       "neck pain",
+       "vomiting blood",
+       "not eating",
+       "will not eat",
+       "refuses to eat",
+       "refusing food"
+      ]
+     ]
+    }
+   ],
    "words": [
     "button battery",
     "battery swallowed",
@@ -5875,7 +6612,7 @@ OPD_DATA.add("childDdx", {
   "treatment": [],
   "noFirstLineVerdict": "No medicine. A coin in the stomach usually passes: watch the stools, X-ray again if not seen. A battery, magnets, or something sharp or stuck in the oesophagus: refer now.",
   "short": "Foreign body ingestion",
-  "weights": {"abdominal-pain": 0.8, "sore-throat": 0.4, "diarrhoea-vomiting": 0.3, "chest-pain": 0.5}
+  "weights": {"abdominal-pain": 0.8, "sore-throat": 0.4, "diarrhoea-vomiting": 0.3, "chest-pain": 0.5, "poison": 2.2}
  },
  "abdominal-tumour": {
   "page": "childhood-solid-tumours",
@@ -9714,7 +10451,7 @@ OPD_DATA.add("childDdx", {
   "avoid": "A finger in the mouth without seeing the object; waiting for it to be coughed out",
   "sources": ["guide"],
   "noFirstLineVerdict": "Refer to the national hospital for a rigid bronchoscopy, with oxygen, sitting as the child likes.",
-  "weights": {"cough": 1.1, "chest-pain": 0.4, "breathlessness": 1.0}
+  "weights": {"cough": 1.1, "chest-pain": 0.4, "breathlessness": 1.0, "poison": 0.4}
  },
  "pertussis": {
   "page": "pertussis",
@@ -11393,7 +12130,8 @@ OPD_DATA.add("childDdx", {
    "nose": 0.1,
    "eye": 0.1,
    "injury": 1.1,
-   "mouth": 0.2
+   "mouth": 0.2,
+   "poison": 0.3
   }
  },
  "glomerulonephritis": {
@@ -11589,7 +12327,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Out of the room, high-flow oxygen by mask, and talk to the hospital. A normal SpO₂ does not exclude it.",
-  "weights": {"headache": 0.5, "breathlessness": 0.3, "dizziness": 0.4, "injury": 0.1}
+  "weights": {"headache": 0.5, "breathlessness": 0.3, "dizziness": 0.4, "injury": 0.1, "poison": 1.2}
  },
  "acute-mountain-sickness": {
   "page": "altitude-adult",
@@ -15626,6 +16364,26 @@ OPD_DATA.add("childDdx", {
      "trembling",
      "fits"
     ]
+   ],
+   "more": [
+    {
+     "text": "One diabetes tablet can kill a small child: RBS now and every hour, also when normal now. Low or drowsy: sugar at once (see Treatment). Admit 24 hours, refer",
+     "only": {
+      "complaints": ["poison"]
+     },
+     "words": [
+      "glipizide",
+      "glibenclamide",
+      "gliclazide",
+      "glimepiride",
+      "insulin",
+      "diabetes tablets",
+      "diabetes tablet",
+      "diabetic tablets",
+      "sugar tablets",
+      "diabetes medicine"
+     ]
+    }
    ]
   },
   "avoid": "Insulin until the sugar is known",
@@ -15648,7 +16406,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"dizziness": 0.9}
+  "weights": {"dizziness": 0.9, "poison": 0.9}
  },
  "epileptic-fit": {
   "page": "epilepsy-child",
@@ -16063,6 +16821,82 @@ OPD_DATA.add("childDdx", {
      ]
     },
     {
+     "text": "Seizure today: awake now? RBS, temperature, a look for a head injury or a stiff neck. Still fitting: on the side, oxygen, stop it (see Treatment). 5 minutes or longer, one-sided, or first seizure without fever: refer today",
+     "words": [
+      "seizure today",
+      "seizure now",
+      "seizure this morning",
+      "seizure just now",
+      "seizure last night",
+      "seizure yesterday",
+      "seizure lasted",
+      "seizure lasting",
+      "seizure since morning",
+      "seizure 1 hour",
+      "seizure at home today",
+      "seizures today",
+      "seizures now",
+      "seizures this morning",
+      "seizures just now",
+      "seizures last night",
+      "seizures yesterday",
+      "seizures lasted",
+      "seizures lasting",
+      "seizures since morning",
+      "seizures 1 hour",
+      "seizures at home today",
+      "fit today",
+      "fit now",
+      "fit this morning",
+      "fit just now",
+      "fit last night",
+      "fit yesterday",
+      "fit lasted",
+      "fit lasting",
+      "fit since morning",
+      "fit 1 hour",
+      "fit at home today",
+      "fits today",
+      "fits now",
+      "fits this morning",
+      "fits just now",
+      "fits last night",
+      "fits yesterday",
+      "fits lasted",
+      "fits lasting",
+      "fits since morning",
+      "fits 1 hour",
+      "fits at home today",
+      "convulsion today",
+      "convulsion now",
+      "convulsion this morning",
+      "convulsion just now",
+      "convulsion last night",
+      "convulsion yesterday",
+      "convulsion lasted",
+      "convulsion lasting",
+      "convulsion since morning",
+      "convulsion 1 hour",
+      "convulsion at home today",
+      "convulsions today",
+      "convulsions now",
+      "convulsions this morning",
+      "convulsions just now",
+      "convulsions last night",
+      "convulsions yesterday",
+      "convulsions lasted",
+      "convulsions lasting",
+      "convulsions since morning",
+      "convulsions 1 hour",
+      "convulsions at home today",
+      "fitting now",
+      "still fitting",
+      "convulsing now",
+      "had a fit today"
+     ],
+     "unless": ["known epilepsy", "no seizure", "no fits"]
+    },
+    {
      "text": "Unconscious, cause not known: airway, breathing, oxygen, neck still, RBS now, GCS and pupils. Think of a seizure, head injury, hypoglycaemia, poison, meningitis or malaria, harm by someone. Refer now",
      "words": [
       "found unconscious",
@@ -16433,14 +17267,20 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "Pesticide, with bronchorrhoea: 0.02 to 0.05 mg/kg IV, doubled every 5 minutes until the chest is clear; the sum is for 0.02",
-     "calc": {"mgPerKg": 0.02, "maxMg": 2, "per": "dose", "roundTo": 0.06, "perMl": 0.6}
+     "text": "Pesticide, with bronchorrhoea: 0.02 to 0.05 mg/kg IV, doubled every 5 minutes until the chest is clear",
+     "calc": {
+      "parts": [
+       {"say": "0.02 mg/kg is", "mgPerKg": 0.02, "maxMg": 2, "roundTo": 0.06},
+       {"say": "0.05 mg/kg is", "mgPerKg": 0.05, "maxMg": 2, "roundTo": 0.06}
+      ],
+      "unit": "mg"
+     }
     },
-    "note": "The chest is the target, not the pupils. No top dose here: go on until the chest is dry.",
+    "note": "0.6 mg in each mL. The STG starts at 0.05. The chest is the target, not the pupils. No top dose here: go on until the chest is dry.",
     "link": "#/drug/atropine",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["guide", "who-pocket2013"]
+    "sources": ["stg2024", "guide", "who-pocket2013"]
    }
   ],
   "weights": {"dizziness": 0.3}
@@ -50814,9 +51654,7 @@ OPD_DATA.add("childDdx", {
       "hands around neck",
       "held by the neck",
       "squeezed neck",
-      "ligature mark",
-      "hanging attempt",
-      "attempted hanging"
+      "ligature mark"
      ],
      "all": [
       [
@@ -50876,6 +51714,40 @@ OPD_DATA.add("childDdx", {
      "only": {
       "complaints": ["injury"]
      },
+     "unless": [
+      "attempted hanging",
+      "hanging attempt",
+      "attempt to hang",
+      "attempted to hang",
+      "tried to hang",
+      "tried hanging",
+      "found hanging",
+      "was hanging",
+      "hanged himself",
+      "hanged herself",
+      "hung himself",
+      "hung herself",
+      "hanging himself",
+      "hanging herself",
+      "hang himself",
+      "hang herself",
+      "near hanging",
+      "partial hanging",
+      "hanging by rope",
+      "hanging with rope",
+      "hanging from",
+      "suicidal hanging",
+      "hanging today",
+      "case of hanging",
+      "alleged hanging",
+      "h o hanging",
+      "after hanging",
+      "post hanging",
+      "complete hanging",
+      "suicide by hanging",
+      "hanging by neck",
+      "hanging by the neck"
+     ],
      "more": [
       {
        "text": "Broken teeth or jaw from another person: alone with them, \"Who did this? Are you safe at home?\" Their words, a drawing of each injury, a certificate",
@@ -51051,7 +51923,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Treat the injury, admit, and do not question like the police: note, protect, report.",
-  "weights": {"injury": 0.9, "mouth": 0.3}
+  "weights": {"injury": 0.9, "mouth": 0.3, "poison": 0.2}
  },
  "small-burn": {
   "page": "burns-child",
@@ -51658,7 +52530,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Sit up, 100% oxygen, and someone who can intubate now: the airway swells over hours.",
-  "weights": {"injury": 0.2}
+  "weights": {"injury": 0.2, "poison": 0.2}
  },
  "chemical-burn": {
   "page": "burns-adult",
@@ -52106,6 +52978,79 @@ OPD_DATA.add("childDdx", {
   ],
   "noFirstLineVerdict": "Wash with soap and water, no squeezing. Report it today.",
   "weights": {"injury": 0.2}
+ },
+ "near-hanging": {
+  "page": "near-hanging",
+  "sources": ["guide"],
+  "ask": [
+   "Caught in a cord, a cot, a swing or a scarf, or from about 8 years on purpose?",
+   "How long, passed out?",
+   "Voice changed, drooling, noisy breathing?",
+   "Alone, kindly: was it meant? Does the story fit?"
+  ],
+  "tests": [
+   {"test": "cxr", "supports": "Lung oedema, also hours later", "against": ""},
+   {"test": "ct-head", "supports": "AVPU below A; with the neck and its vessels", "against": ""},
+   {"test": "rbs", "supports": "", "against": ""}
+  ],
+  "act": {
+   "text": "After hanging: airway, voice and neck first. Collar on, oxygen; the throat can swell shut and the lungs can fill within hours, also when well now. Admit 24 hours, refer for CT of the head and neck",
+   "words": [
+    "attempted hanging",
+    "hanging attempt",
+    "attempt to hang",
+    "attempted to hang",
+    "tried to hang",
+    "tried hanging",
+    "found hanging",
+    "was hanging",
+    "hanged himself",
+    "hanged herself",
+    "hung himself",
+    "hung herself",
+    "hanging himself",
+    "hanging herself",
+    "hang himself",
+    "hang herself",
+    "near hanging",
+    "partial hanging",
+    "hanging by rope",
+    "hanging with rope",
+    "hanging from",
+    "suicidal hanging",
+    "hanging today",
+    "case of hanging",
+    "alleged hanging",
+    "h o hanging",
+    "after hanging",
+    "post hanging",
+    "complete hanging",
+    "suicide by hanging",
+    "hanging by neck",
+    "hanging by the neck"
+   ],
+   "only": {
+    "complaints": ["injury"]
+   },
+   "unless": ["years ago", "last year", "months ago", "in childhood"]
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "By mask or nasal prongs; bag and mask when the breathing weakens", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["snakebite-bt2024", "stg2024"]
+   }
+  ],
+  "noFirstLineVerdict": "Collar, oxygen. Hoarse, stridor or GCS 8 or less: intubate early, the throat swells. Everyone, also the well: admit 24 hours, refer for CT of the head, neck and vessels. Then the talk about suicide; never alone.",
+  "weights": {"injury": 0.1}
  },
  "frostbite": {
   "page": "hypothermia-frostbite",
@@ -54528,5 +55473,1914 @@ OPD_DATA.add("childDdx", {
   "weights": {"mouth": 0.3},
   "name": "Jaw tumour (Burkitt lymphoma, sarcoma) or cyst",
   "short": "Jaw tumour or cyst"
+ },
+ "pesticide-poisoning": {
+  "page": "pesticide-poisoning",
+  "sources": ["stg2024", "neml2025", "guide"],
+  "ask": [
+   "What does the bottle say, how much, when?",
+   "Drank it, or played where it was sprayed? Wet clothes?",
+   "Drooling, vomiting, loose stools, noisy chest, limp?",
+   "From about 8 years, alone: was it meant?",
+   "Who was at home? Does the story fit the child's age?"
+  ],
+  "act": {
+   "text": "Pesticide: gloves on, clothes off, wash the skin and hair. Airway, suction, oxygen. Pulmonary oedema, drooling or bradycardia: the antidote now, doubled every 5 minutes until the chest is clear (see Treatment). Refer; watch 72 hours",
+   "words": [
+    "smell of pesticide",
+    "pesticide smell",
+    "garlic smell",
+    "fasciculations",
+    "pesticide",
+    "pesticides",
+    "insecticide",
+    "insecticides",
+    "organophosphate",
+    "organophosphates",
+    "organophosphorus",
+    "organophosphorous",
+    "op poisoning",
+    "op compound",
+    "op poison",
+    "carbamate",
+    "carbofuran",
+    "furadan",
+    "chlorpyrifos",
+    "chlorpyriphos",
+    "dimethoate",
+    "malathion",
+    "dichlorvos",
+    "profenofos",
+    "cypermethrin",
+    "pyrethroid"
+   ],
+   "only": {
+    "complaints": ["poison"]
+   },
+   "unless": ["years ago", "last year", "months ago", "in childhood"]
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ATROPINE SULPHATE",
+    "formulation": "Atropine sulphate 0.6mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Pesticide, with bronchorrhoea: 0.02 to 0.05 mg/kg IV, doubled every 5 minutes until the chest is clear",
+     "calc": {
+      "parts": [
+       {"say": "0.02 mg/kg is", "mgPerKg": 0.02, "maxMg": 2, "roundTo": 0.06},
+       {"say": "0.05 mg/kg is", "mgPerKg": 0.05, "maxMg": 2, "roundTo": 0.06}
+      ],
+      "unit": "mg"
+     }
+    },
+    "note": "0.6 mg in each mL. The STG starts at 0.05. The chest is the target, not the pupils. No top dose here: go on until the chest is dry.",
+    "link": "#/drug/atropine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "who-pocket2013"]
+   },
+   {
+    "child": true,
+    "formulary": "PRALIDOXIME",
+    "formulation": "Pralidoxime 25mg/mL injection (20mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Weak or twitching muscles, organophosphate: 30 mg/kg IV over 20 to 30 minutes, then 8 mg/kg an hour",
+     "calc": {"mgPerKg": 30, "maxMg": 2000, "per": "first dose", "roundTo": 5, "perMl": 25}
+    },
+    "note": "Only after atropine. Not for a carbamate. The STG gives 20 to 50 mg/kg, then 10 to 20 mg/kg an hour.",
+    "link": "#/drug/pralidoxime",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "By mask or nasal prongs; bag and mask when the breathing weakens", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["snakebite-bt2024", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "DIAZEPAM",
+    "formulation": "Diazepam 5mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Only while fitting: 0.5 mg/kg by the rectum, or 0.3 mg/kg IV very slowly; once more after 10 minutes if still fitting",
+     "calc": {
+      "parts": [
+       {"say": "by the rectum", "mgPerKg": 0.5, "maxMg": 10, "roundTo": 0.5},
+       {"say": "or IV", "mgPerKg": 0.3, "maxMg": 10, "roundTo": 0.5}
+      ],
+      "unit": "mg"
+     }
+    },
+    "note": "5 mg in each mL. Watch the breathing, with a bag and mask ready.",
+    "link": "#/drug/diazepam",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
+    ],
+    "sources": ["imnci2025", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "avoid",
+    "dose": {"text": "No charcoal", "calc": null},
+    "note": "It does not bind it, and it can be breathed in.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Staff: gloves and apron. Clothes off, wash skin and hair with soap and water. On the left side, suction, oxygen. The antidote until the chest is clear, then refer with the infusion running. Watch at least 72 hours.",
+  "weights": {"poison": 2.4}
+ },
+ "weedkiller-poisoning": {
+  "page": "pesticide-poisoning",
+  "sources": ["guide", "msd-poisons"],
+  "ask": [
+   "Paraquat (Gramoxone) or glyphosate (Roundup)?",
+   "One mouthful of paraquat can kill.",
+   "Burning mouth, vomiting?",
+   "From about 8 years, alone: was it meant?",
+   "Who was at home? Does the story fit the child's age?"
+  ],
+  "act": {
+   "text": "Weed killer swallowed: paraquat kills days later, also when well today. Act within the hour (see Treatment), oxygen only when SpO₂ is below 88%, wash skin and eyes, refer now",
+   "words": [
+    "paraquat",
+    "gramoxone",
+    "glyphosate",
+    "roundup",
+    "round up",
+    "weedicide",
+    "weedicides",
+    "herbicide",
+    "herbicides",
+    "weed killer",
+    "weedkiller"
+   ],
+   "only": {
+    "complaints": ["poison"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "1 g/kg (at most 50 g) in water or juice, orally, once, and only within 1 hour of swallowing",
+     "calc": {"mgPerKg": 1, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "g"}
+    },
+    "note": "Paraquat: at once, also on the way. Awake and swallowing well.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "Paraquat: only when SpO₂ is below 88%", "calc": null},
+    "note": "Oxygen feeds the lung damage of paraquat. Glyphosate: oxygen as usual.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["snakebite-bt2024", "stg2024"]
+   }
+  ],
+  "noFirstLineVerdict": "No antidote. Paraquat: well today, organ failure in days; refer everyone now, even without symptoms. Clothes off, wash skin and eyes 20 minutes.",
+  "weights": {"poison": 1.4}
+ },
+ "rat-poison": {
+  "page": "pesticide-poisoning",
+  "sources": ["stg2024", "neml2025", "guide"],
+  "ask": [
+   "Bring the packet: phosphide (grain tablets, powder) or bait that thins the blood?",
+   "Phosphide: vomiting, cold, sleepy within hours?",
+   "Bait: bruises, bleeding gums after 1 to 2 days?",
+   "From about 8 years, alone: was it meant?",
+   "Who was at home? Does the story fit the child's age?"
+  ],
+  "act": {
+   "text": "Rat poison: grain tablets or powder (phosphide) can kill within a day: open the windows, gloves, ECG, refer now. Bait that thins the blood: INR today and again after 2 days",
+   "words": [
+    "rat poison",
+    "rats poison",
+    "rat killer",
+    "rat kill",
+    "ratkill",
+    "rat bait",
+    "rat cake",
+    "rat medicine",
+    "mouse poison",
+    "mouse killer",
+    "rodenticide",
+    "bromadiolone",
+    "brodifacoum",
+    "zinc phosphide",
+    "aluminium phosphide",
+    "aluminum phosphide",
+    "phosphide",
+    "celphos"
+   ],
+   "only": {
+    "complaints": ["poison"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "1 g/kg (at most 50 g) in water or juice, orally, once, and only within 1 hour of swallowing",
+     "calc": {"mgPerKg": 1, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "g"}
+    },
+    "note": "Awake, sitting up and swallowing well. Never by force, never into a drowsy or fitting child.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Phosphide: no antidote, death within a day. Open the windows, gloves, refer now. Bait: INR on day 1 and day 2; high or bleeding: vitamin K at the hospital, the dose from the specialist.",
+  "weights": {"poison": 1.5}
+ },
+ "paracetamol-overdose": {
+  "page": "paracetamol-poisoning",
+  "sources": ["stg2024", "neml2025", "guide"],
+  "ask": [
+   "Weight? 150 mg/kg or more harms: 10 kg, 3 tablets of 500 mg or 60 mL of syrup (125 mg in 5 mL).",
+   "Once, or too much again and again for a fever? That harms at a lower dose.",
+   "Two products with paracetamol?",
+   "From about 8 years, alone: was it meant?"
+  ],
+  "act": {
+   "text": "Paracetamol overdose: well today, liver failure in 2 to 4 days. 150 mg/kg or more, or amount or time not known: start the antidote now (see Treatment), or refer today where there is none",
+   "words": ["paracetamol", "pcm", "acetaminophen", "panadol", "crocin", "calpol"],
+   "only": {
+    "complaints": ["poison"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ACETYLCYSTEINE",
+    "formulation": "Acetylcysteine 200mg/mL injection (2ml) Vial",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In 5% dextrose IV: 150 mg/kg over 1 hour, then 50 mg/kg over 4 hours, then 100 mg/kg over 16 hours",
+     "calc": {
+      "parts": [
+       {"say": "first bag", "mgPerKg": 150, "maxMg": 16500, "roundTo": 10},
+       {"say": "second", "mgPerKg": 50, "maxMg": 5500, "roundTo": 10},
+       {"say": "third", "mgPerKg": 100, "maxMg": 11000, "roundTo": 10}
+      ],
+      "unit": "mg"
+     }
+    },
+    "note": "Fluid under 20 kg: 3, then 7, then 14 mL/kg; 20 to 39 kg: 100, 250 and 500 mL; from 40 kg: 200, 500 mL and 1 L. Flushing, itch or wheeze: stop, antihistamine, restart slower.",
+    "link": "#/drug/acetylcysteine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "1 g/kg (at most 50 g) in water or juice, orally, once, and only within 1 hour of swallowing",
+     "calc": {"mgPerKg": 1, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "g"}
+    },
+    "note": "Awake, sitting up and swallowing well. Never by force, never into a drowsy or fitting child.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Well on day 1, liver failure on day 2 to 4. 150 mg/kg or more, amount or time not known, taken over hours, or over 8 hours ago: start the antidote now, without a level. No antidote here: refer today; it works best within 8 hours.",
+  "weights": {"poison": 2.2}
+ },
+ "tricyclic-overdose": {
+  "page": "tricyclic-overdose",
+  "sources": ["stg2024", "guide"],
+  "ask": [
+   "Whose tablets? How many are missing?",
+   "One or two can kill a small child.",
+   "Drowsy, seizures, tachycardia, wide pupils?",
+   "From about 8 years, alone: was it meant?"
+  ],
+  "act": {
+   "text": "Amitriptyline: one or two adult tablets can kill a small child. ECG now and every hour, admit 24 hours also when well. QRS over 100 ms or a seizure: treat at once (see Treatment), refer",
+   "words": [
+    "wide qrs",
+    "qrs wide",
+    "amitriptyline",
+    "amitryptiline",
+    "amitriptylline",
+    "imipramine",
+    "nortriptyline",
+    "tricyclic",
+    "tca"
+   ],
+   "only": {
+    "complaints": ["poison"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "SODIUM BICARBONATE",
+    "formulation": "Sodium bicarbonate 7.5 % injection (25mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Wide QRS, or fast deep (Kussmaul) breathing: 1 to 2 mEq/kg IV slowly; the sum is for 1",
+     "calc": {"mgPerKg": 1, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "mEq", "perMl": 0.9}
+    },
+    "note": "Then refer: it needs blood gases.",
+    "link": "#/drug/sodium_bicarbonate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DIAZEPAM",
+    "formulation": "Diazepam 5mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Only while fitting: 0.5 mg/kg by the rectum, or 0.3 mg/kg IV very slowly; once more after 10 minutes if still fitting",
+     "calc": {
+      "parts": [
+       {"say": "by the rectum", "mgPerKg": 0.5, "maxMg": 10, "roundTo": 0.5},
+       {"say": "or IV", "mgPerKg": 0.3, "maxMg": 10, "roundTo": 0.5}
+      ],
+      "unit": "mg"
+     }
+    },
+    "note": "5 mg in each mL. Watch the breathing, with a bag and mask ready.",
+    "link": "#/drug/diazepam",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
+    ],
+    "sources": ["imnci2025", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "1 g/kg (at most 50 g) in water or juice, orally, once, and only within 1 hour of swallowing",
+     "calc": {"mgPerKg": 1, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "g"}
+    },
+    "note": "Awake, sitting up and swallowing well. Never by force, never into a drowsy or fitting child.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "By mask or nasal prongs; bag and mask when the breathing weakens", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["snakebite-bt2024", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "FLUMAZENIL",
+    "formulation": "Flumazenil 0.1mg/mL injection (5mL) ampoule",
+    "classes": [],
+    "role": "avoid",
+    "dose": {"text": "No flumazenil", "calc": null},
+    "note": "It brings on seizures after a mixed overdose. Only for a sedative given in the hospital itself.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "ECG now and every hour, on a monitor for 24 hours. Awake now can mean coma in an hour: do not leave alone. Refer when drowsy, or with any ECG change.",
+  "weights": {"poison": 1.7}
+ },
+ "opioid-overdose": {
+  "page": "opioid-overdose",
+  "sources": ["stg2024", "neml2025", "guide"],
+  "ask": [
+   "Tramadol, codeine or cough syrup, a patch?",
+   "One tablet can stop a small child's breathing.",
+   "Sleepy, miosis, slow breathing?",
+   "From about 8 years, alone: was it meant?"
+  ],
+  "act": {
+   "text": "Opioid: one tablet can stop a small child's breathing. Slow or shallow: bag and mask, then the antidote (see Treatment). Admit 24 hours also when well, refer",
+   "words": [
+    "pinpoint pupils",
+    "pin point pupils",
+    "tramadol",
+    "codeine",
+    "morphine",
+    "heroin",
+    "opioid",
+    "opium",
+    "methadone",
+    "pethidine",
+    "fentanyl",
+    "sp capsule",
+    "sp capsules",
+    "spasmoproxyvon",
+    "relipen",
+    "corex",
+    "brown sugar"
+   ],
+   "only": {
+    "complaints": ["poison"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "Bag and mask first, before the antidote", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["snakebite-bt2024", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "NALOXONE",
+    "formulation": "Naloxone 0.4mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.1 mg/kg IV or IM (at most 2 mg a dose), again every 3 minutes if the breathing stays slow",
+     "calc": {"mgPerKg": 0.1, "maxMg": 2, "per": "dose", "roundTo": 0.04, "perMl": 0.4}
+    },
+    "note": "The aim is good breathing. It wears off before the opioid does: watch 24 hours.",
+    "link": "#/drug/naloxone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "stg2024"]
+   }
+  ],
+  "noFirstLineVerdict": "Miosis, slow breathing, drowsy: bag and mask, then refer with someone who can ventilate.",
+  "weights": {"poison": 1.6}
+ },
+ "sedative-overdose": {
+  "page": "benzodiazepine-overdose",
+  "sources": ["stg2024", "guide"],
+  "ask": [
+   "Whose tablets, how many missing?",
+   "Unsteady, sleepy, floppy?",
+   "Antihistamine or cough medicine too?",
+   "From about 8 years, alone: was it meant?"
+  ],
+  "act": {
+   "text": "Sedative overdose: airway open, on the side, SpO₂ and breathing rate every 15 minutes. Slow breathing: bag and mask, refer. Ask about alcohol, an opioid and other tablets",
+   "words": [
+    "diazepam",
+    "nitrazepam",
+    "alprazolam",
+    "lorazepam",
+    "clonazepam",
+    "clobazam",
+    "midazolam",
+    "zolpidem",
+    "benzodiazepine",
+    "benzodiazepines",
+    "sleeping tablet",
+    "sleeping tablets",
+    "sleeping pill",
+    "sleeping pills",
+    "sedative",
+    "sedatives",
+    "n10",
+    "phenobarbitone",
+    "phenobarbital"
+   ],
+   "only": {
+    "complaints": ["poison"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "By mask or nasal prongs; bag and mask when the breathing weakens", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["snakebite-bt2024", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "1 g/kg (at most 50 g) in water or juice, orally, once, and only within 1 hour of swallowing",
+     "calc": {"mgPerKg": 1, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "g"}
+    },
+    "note": "Awake, sitting up and swallowing well. Never by force, never into a drowsy or fitting child.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "FLUMAZENIL",
+    "formulation": "Flumazenil 0.1mg/mL injection (5mL) ampoule",
+    "classes": [],
+    "role": "avoid",
+    "dose": {"text": "No flumazenil", "calc": null},
+    "note": "It brings on seizures after a mixed overdose. Only for a sedative given in the hospital itself.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "On the side, airway open, SpO₂ and breathing every 15 minutes until awake. Alone it rarely kills. Slow breathing or GCS 8 or less: bag and mask, refer.",
+  "weights": {"poison": 1.9}
+ },
+ "heart-medicine-overdose": {
+  "page": "beta-blocker-ccb-overdose",
+  "sources": ["guide", "neml2025"],
+  "ask": [
+   "Grandparent's BP tablets? How many missing?",
+   "One or two amlodipine, nifedipine or propranolol are dangerous for a small child.",
+   "Pale, sleepy, bradycardia?"
+  ],
+  "act": {
+   "text": "BP or heart tablets: one or two can kill a small child. ECG, BP and RBS now and every 30 minutes, IV fluids in, admit 24 hours also when well. Hypotension: treat (see Treatment), refer now",
+   "words": [
+    "amlodipine",
+    "nifedipine",
+    "diltiazem",
+    "verapamil",
+    "atenolol",
+    "propranolol",
+    "metoprolol",
+    "bisoprolol",
+    "carvedilol",
+    "digoxin",
+    "bp tablets",
+    "bp tablet",
+    "blood pressure tablets",
+    "bp medicine",
+    "bp medicines",
+    "heart tablets",
+    "pressure tablets"
+   ],
+   "only": {
+    "complaints": ["poison"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CALCIUM GLUCONATE",
+    "formulation": "Calcium gluconate 100mg/mL injection (10mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Hypotension after amlodipine or nifedipine: 60 mg/kg (0.6 mL/kg) IV slowly, on the ECG, at most 3 g",
+     "calc": {"mgPerKg": 60, "maxMg": 3000, "per": "dose", "roundTo": 10, "perMl": 100}
+    },
+    "note": "The NEMF child dose of calcium. Not with digoxin.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ATROPINE SULPHATE",
+    "formulation": "Atropine sulphate 0.6mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Bradycardia with hypotension: 0.02 mg/kg IV, at least 0.1 mg, again after 5 minutes if needed",
+     "calc": {"mgPerKg": 0.02, "maxMg": 0.6, "per": "dose", "roundTo": 0.02, "perMl": 0.6}
+    },
+    "note": "The STG dose for bradycardia after mushrooms.",
+    "link": "#/drug/atropine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "Then feed, or go on with dextrose in the infusion.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "1 g/kg (at most 50 g) in water or juice, orally, once, and only within 1 hour of swallowing",
+     "calc": {"mgPerKg": 1, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "g"}
+    },
+    "note": "Awake, sitting up and swallowing well. Never by force, never into a drowsy or fitting child.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Looks well at first. Refer now, with IV fluids and someone who can bag the child: the next steps need an ICU.",
+  "weights": {"poison": 1.5}
+ },
+ "iron-overdose": {
+  "page": "iron-poisoning",
+  "sources": ["guide", "msd-poisons"],
+  "ask": [
+   "The mother's iron tablets: how many missing? Each holds 60 to 65 mg of iron.",
+   "10 kg: over 3 tablets needs a hospital, 10 can kill.",
+   "Vomiting, black or bloody stool? Better, then worse on day 1 to 2?"
+  ],
+  "act": {
+   "text": "Iron tablets swallowed: count them, 60 mg of iron in each. Vomiting, drowsy, or 40 mg per kg or more: IV fluids and refer now, also when better after some hours",
+   "words": [
+    "iron tablet",
+    "iron tablets",
+    "iron pills",
+    "iron",
+    "ferrous",
+    "ferrous sulphate",
+    "ferrous sulfate",
+    "ifa tablets",
+    "iron folate",
+    "iron syrup"
+   ],
+   "only": {
+    "complaints": ["poison"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "avoid",
+    "dose": {"text": "No charcoal", "calc": null},
+    "note": "It does not bind it, and it can be breathed in.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "No symptoms after 6 hours: severe poisoning is unlikely. Vomiting, drowsy, or 40 mg/kg or more: IV fluids and refer now. 20 to 40 mg/kg: X-ray and watch. The antidote is not on the national list: ask JDWNRH.",
+  "weights": {"poison": 1.2}
+ },
+ "other-overdose": {
+  "page": "poisoning-adult",
+  "sources": ["stg2024", "guide"],
+  "ask": [
+   "Bring every strip and bottle from the house.",
+   "Camphor or wintergreen oil: a mouthful brings seizures.",
+   "Aspirin: tachypnoea? Isoniazid: seizures that do not stop?",
+   "Seizure medicine: unsteady, jerking eyes?",
+   "From about 8 years, alone: was it meant?"
+  ],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "1 g/kg (at most 50 g) in water or juice, orally, once, and only within 1 hour of swallowing",
+     "calc": {"mgPerKg": 1, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "g"}
+    },
+    "note": "Awake, sitting up and swallowing well. Never by force, never into a drowsy or fitting child.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DIAZEPAM",
+    "formulation": "Diazepam 5mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Only while fitting: 0.5 mg/kg by the rectum, or 0.3 mg/kg IV very slowly; once more after 10 minutes if still fitting",
+     "calc": {
+      "parts": [
+       {"say": "by the rectum", "mgPerKg": 0.5, "maxMg": 10, "roundTo": 0.5},
+       {"say": "or IV", "mgPerKg": 0.3, "maxMg": 10, "roundTo": 0.5}
+      ],
+      "unit": "mg"
+     }
+    },
+    "note": "5 mg in each mL. Watch the breathing, with a bag and mask ready.",
+    "link": "#/drug/diazepam",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
+    ],
+    "sources": ["imnci2025", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "SODIUM BICARBONATE",
+    "formulation": "Sodium bicarbonate 7.5 % injection (25mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Wide QRS, or fast deep (Kussmaul) breathing: 1 to 2 mEq/kg IV slowly; the sum is for 1",
+     "calc": {"mgPerKg": 1, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "mEq", "perMl": 0.9}
+    },
+    "note": "Then refer: it needs blood gases.",
+    "link": "#/drug/sodium_bicarbonate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Watch 12 to 24 hours, also when well: for some, one tablet is enough. Seizures, wide QRS, hypotension or drowsy: refer now. More than one medicine is often gone: count every strip.",
+  "weights": {"poison": 1.4}
+ },
+ "mushroom-poisoning": {
+  "page": "mushroom-poisoning",
+  "sources": ["stg2024", "neml2025", "guide"],
+  "act": {
+   "text": "Wild mushrooms: vomiting that began 6 hours or more after the meal means a death cap. Liver tests, treat now (see Treatment), refer today, also when better. Call in everyone who ate them",
+   "words": ["amanita", "death cap", "mushroom", "mushrooms", "shamu", "toadstool", "amanita", "death cap"],
+   "only": {
+    "complaints": ["poison"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "1 g/kg (at most 50 g) in water or juice, orally, once, and only within 1 hour of swallowing",
+     "calc": {"mgPerKg": 1, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "g"}
+    },
+    "note": "Awake, sitting up and swallowing well. Never by force, never into a drowsy or fitting child.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "Then feed, or go on with dextrose in the infusion.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "ATROPINE SULPHATE",
+    "formulation": "Atropine sulphate 0.6mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Drooling, sweating, bradycardia: 0.02 mg/kg IV, again if they come back",
+     "calc": {"mgPerKg": 0.02, "maxMg": 0.6, "per": "dose", "roundTo": 0.02, "perMl": 0.6}
+    },
+    "note": "STG 2024.",
+    "link": "#/drug/atropine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "ACETYLCYSTEINE",
+    "formulation": "Acetylcysteine 200mg/mL injection (2ml) Vial",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Began 6 hours or more after the meal: in 5% dextrose IV, 150 mg/kg over 1 hour, then 50 mg/kg over 4 hours, then 100 mg/kg over 16 hours",
+     "calc": {
+      "parts": [
+       {"say": "first bag", "mgPerKg": 150, "maxMg": 16500, "roundTo": 10},
+       {"say": "second", "mgPerKg": 50, "maxMg": 5500, "roundTo": 10},
+       {"say": "third", "mgPerKg": 100, "maxMg": 11000, "roundTo": 10}
+      ],
+      "unit": "mg"
+     }
+    },
+    "note": "Fluid under 20 kg: 3, then 7, then 14 mL/kg; 20 to 39 kg: 100, 250 and 500 mL; from 40 kg: 200, 500 mL and 1 L. Flushing, itch or wheeze: stop, antihistamine, restart slower.",
+    "link": "#/drug/acetylcysteine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "stg2024", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Vomiting 6 hours or more after the meal: refer today, also when better. Within 2 hours: mostly mild; fluids, watch 6 hours.",
+  "weights": {"poison": 1.9}
+ },
+ "mad-honey-poisoning": {
+  "page": "mad-honey-poisoning",
+  "sources": ["guide"],
+  "act": {
+   "text": "Wild honey, then dizzy, syncope, vomiting or bradycardia: mad honey poisoning. Lie flat, BP, ECG, IV fluids; bradycardia with hypotension: treat now (see Treatment). Watch 24 hours",
+   "words": ["honey", "wild honey", "mad honey", "cliff honey"],
+   "only": {
+    "complaints": ["poison"]
+   },
+   "more": [
+    {
+     "text": "Wild honey, then dizzy, syncope, vomiting or bradycardia: mad honey poisoning. Lie flat, BP, ECG, IV fluids; bradycardia with hypotension: treat now (see Treatment). Watch 24 hours",
+     "only": {
+      "complaints": ["dizziness", "diarrhoea-vomiting"]
+     },
+     "all": [
+      ["honey", "wild honey", "mad honey", "cliff honey"],
+      [
+       "dizzy",
+       "dizziness",
+       "giddiness",
+       "giddy",
+       "faint",
+       "fainted",
+       "syncope",
+       "collapsed",
+       "vomiting",
+       "vomited",
+       "sweating",
+       "blurred vision",
+       "weakness",
+       "slow pulse",
+       "bradycardia",
+       "low bp",
+       "hypotension",
+       "low pulse",
+       "pulse 28",
+       "pulse 29",
+       "pulse 30",
+       "pulse 31",
+       "pulse 32",
+       "pulse 33",
+       "pulse 34",
+       "pulse 35",
+       "pulse 36",
+       "pulse 37",
+       "pulse 38",
+       "pulse 39",
+       "pulse 40",
+       "pulse 41",
+       "pulse 42",
+       "pulse 43",
+       "pulse 44",
+       "pulse 45",
+       "pulse 46",
+       "pulse 47",
+       "pulse 48",
+       "pulse 49"
+      ]
+     ],
+     "unless": ["allergy to honey"]
+    }
+   ]
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "10 mL/kg IV fast, and look again",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "ATROPINE SULPHATE",
+    "formulation": "Atropine sulphate 0.6mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Bradycardia with hypotension: 0.02 mg/kg IV, at least 0.1 mg, again after 5 minutes if needed",
+     "calc": {"mgPerKg": 0.02, "maxMg": 0.6, "per": "dose", "roundTo": 0.02, "perMl": 0.6}
+    },
+    "note": "The STG dose for bradycardia after mushrooms.",
+    "link": "#/drug/atropine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024"]
+   }
+  ],
+  "noFirstLineVerdict": "Lie flat, ECG, IV fluids. Watch 24 hours. Almost everyone is well the next day. Pulse stays slow after treatment: refer for pacing.",
+  "weights": {"poison": 1.5}
+ },
+ "aconite-poisoning": {
+  "page": "aconite-poisoning",
+  "sources": ["stg2024", "guide"],
+  "act": {
+   "text": "Aconite or a wild root: ECG now and a monitor for 24 hours; the rhythm can turn deadly within hours. Bradycardia with hypotension, or VT: treat now (see Treatment). Refer",
+   "words": [
+    "aconite",
+    "tshendu",
+    "aconite",
+    "aconitum",
+    "tshendu",
+    "tsendu",
+    "monkshood",
+    "wild root",
+    "wild roots",
+    "medicinal root"
+   ],
+   "only": {
+    "complaints": ["poison"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "1 g/kg (at most 50 g) in water or juice, orally, once, and only within 1 hour of swallowing",
+     "calc": {"mgPerKg": 1, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "g"}
+    },
+    "note": "Awake, sitting up and swallowing well. Never by force, never into a drowsy or fitting child.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "ATROPINE SULPHATE",
+    "formulation": "Atropine sulphate 0.6mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Bradycardia with hypotension: 0.02 mg/kg IV, at least 0.1 mg, again after 5 minutes if needed",
+     "calc": {"mgPerKg": 0.02, "maxMg": 0.6, "per": "dose", "roundTo": 0.02, "perMl": 0.6}
+    },
+    "note": "The STG dose for bradycardia after mushrooms.",
+    "link": "#/drug/atropine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "ECG now, on a monitor for 24 hours. Refer every child. Unstable VT: shock. Cardiac arrest: long CPR, the heart can recover.",
+  "weights": {"poison": 1.5}
+ },
+ "datura-poisoning": {
+  "page": "datura-poisoning",
+  "sources": ["stg2024", "guide"],
+  "ask": [
+   "Played with or ate seeds, flowers or berries? 30 to 60 minutes later: confused?",
+   "Hot, dry, red, wide pupils, sees things, no urine?",
+   "Antihistamine or cough syrup instead?"
+  ],
+  "act": {
+   "text": "Datura: hot, dry, confused, wide pupils for 1 to 2 days. Someone beside the bed, quiet room, cool; RBS and ECG. Seizures: treat now (see Treatment). Very hot, or seizures: refer",
+   "words": ["datura", "dhatura", "datura", "dhatura", "thorn apple", "jimsonweed"],
+   "only": {
+    "complaints": ["poison"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DIAZEPAM",
+    "formulation": "Diazepam 5mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Only while fitting: 0.5 mg/kg by the rectum, or 0.3 mg/kg IV very slowly; once more after 10 minutes if still fitting",
+     "calc": {
+      "parts": [
+       {"say": "by the rectum", "mgPerKg": 0.5, "maxMg": 10, "roundTo": 0.5},
+       {"say": "or IV", "mgPerKg": 0.3, "maxMg": 10, "roundTo": 0.5}
+      ],
+      "unit": "mg"
+     }
+    },
+    "note": "Seizures or wild agitation. Watch the breathing, with a bag and mask ready.",
+    "link": "#/drug/diazepam",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
+    ],
+    "sources": ["imnci2025", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "1 g/kg (at most 50 g) in water or juice, orally, once, and only within 1 hour of swallowing",
+     "calc": {"mgPerKg": 1, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "g"}
+    },
+    "note": "Awake, sitting up and swallowing well. Never by force, never into a drowsy or fitting child.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide", "neml2025"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Quiet dark room, someone beside the bed, cool with wet cloths, catheter when the bladder is full. It lasts 24 to 48 hours. Very hot, or seizures: refer.",
+  "weights": {"poison": 1.3}
+ },
+ "alcohol-intoxication": {
+  "page": "alcohol-intoxication",
+  "sources": ["guide", "stg2024"],
+  "ask": [
+   "Ara, spirit, hand sanitiser: what, how much?",
+   "Sleepy, cold, fitting? Hypoglycaemia.",
+   "A fall? Head injury.",
+   "Who gave it? Does the story fit?"
+  ],
+  "act": {
+   "text": "Alcohol in a child: RBS now and every hour (hypoglycaemia brings seizures), on the side, warm, breathing. Admit. A head wound or not waking up: refer",
+   "words": [
+    "alcohol intoxication",
+    "intoxicated",
+    "alcohol poisoning",
+    "alcohol overdose",
+    "ethanol poisoning",
+    "heavily drunk",
+    "dead drunk",
+    "very drunk",
+    "drunk and",
+    "drank too much alcohol",
+    "drank too much ara",
+    "too much alcohol",
+    "too much ara",
+    "binge drinking",
+    "smells of alcohol",
+    "smelling of alcohol",
+    "smell of alcohol",
+    "under the influence of alcohol",
+    "alcohol",
+    "drunk",
+    "found drunk"
+   ],
+   "only": {
+    "complaints": ["poison"]
+   },
+   "unless": [
+    "methanol",
+    "methylated spirit",
+    "industrial spirit",
+    "surgical spirit",
+    "denatured spirit",
+    "industrial alcohol",
+    "adulterated alcohol",
+    "illicit alcohol",
+    "spurious liquor",
+    "spurious alcohol",
+    "sanitizer",
+    "sanitiser",
+    "hand rub",
+    "antifreeze",
+    "ethylene glycol",
+    "home brewed alcohol",
+    "homemade alcohol",
+    "home made alcohol",
+    "unknown alcohol",
+    "bad ara",
+    "blurred vision",
+    "blurring of vision",
+    "blurry vision",
+    "dim vision",
+    "vision dim",
+    "vision blurred",
+    "loss of vision",
+    "vision loss",
+    "reduced vision",
+    "poor vision",
+    "cannot see",
+    "can not see",
+    "unable to see",
+    "not able to see",
+    "snowfield vision",
+    "snow field",
+    "vision is blurred",
+    "vision is dim",
+    "blindness",
+    "blind",
+    "bov",
+    "dov"
+   ],
+   "more": [
+    {
+     "text": "Alcohol in a child: RBS now and every hour (hypoglycaemia brings seizures), on the side, warm, breathing, a look at the head. Admit or refer",
+     "only": {
+      "complaints": ["dizziness", "diarrhoea-vomiting"]
+     },
+     "words": [
+      "after drinking alcohol",
+      "after alcohol",
+      "after drinking ara",
+      "after ara",
+      "after drinking",
+      "drank alcohol",
+      "drank ara",
+      "drinking alcohol today",
+      "smell of alcohol",
+      "alcohol smell",
+      "under alcohol",
+      "under influence of alcohol",
+      "under the influence of alcohol",
+      "alcohol intoxication",
+      "intoxicated",
+      "alcohol poisoning",
+      "alcohol overdose",
+      "ethanol poisoning",
+      "heavily drunk",
+      "dead drunk",
+      "very drunk",
+      "drunk and",
+      "drank too much alcohol",
+      "drank too much ara",
+      "too much alcohol",
+      "too much ara",
+      "binge drinking",
+      "smells of alcohol",
+      "smelling of alcohol",
+      "smell of alcohol",
+      "under the influence of alcohol",
+      "drunk"
+     ],
+     "unless": [
+      "blurred vision",
+      "blurring of vision",
+      "blurry vision",
+      "dim vision",
+      "vision dim",
+      "vision blurred",
+      "loss of vision",
+      "vision loss",
+      "reduced vision",
+      "poor vision",
+      "cannot see",
+      "can not see",
+      "unable to see",
+      "not able to see",
+      "snowfield vision",
+      "snow field",
+      "vision is blurred",
+      "vision is dim",
+      "blindness",
+      "blind",
+      "bov",
+      "dov"
+     ]
+    }
+   ]
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "Then feed, or go on with dextrose in the infusion.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "By mask or nasal prongs; bag and mask when the breathing weakens", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["snakebite-bt2024", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "avoid",
+    "dose": {"text": "No charcoal", "calc": null},
+    "note": "It does not bind it, and it can be breathed in.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "RBS now and every hour until awake and eating. On the side, warm. Admit, and ask how the child came to it.",
+  "weights": {"poison": 2}
+ },
+ "methanol-poisoning": {
+  "page": "toxic-alcohol-poisoning",
+  "sources": ["stg2024", "guide", "msd-poisons"],
+  "act": {
+   "text": "Blurred vision after alcohol, or methanol (spirit, sanitiser, unknown alcohol) taken: methanol poisoning until shown otherwise. RBS, breathing rate; treat now (see Treatment); ring JDWNRH and refer now for dialysis",
+   "words": [
+    "methanol",
+    "methylated spirit",
+    "industrial spirit",
+    "surgical spirit",
+    "denatured spirit",
+    "industrial alcohol",
+    "adulterated alcohol",
+    "illicit alcohol",
+    "spurious liquor",
+    "spurious alcohol",
+    "sanitizer",
+    "sanitiser",
+    "hand rub",
+    "antifreeze",
+    "ethylene glycol",
+    "home brewed alcohol",
+    "homemade alcohol",
+    "home made alcohol",
+    "unknown alcohol",
+    "bad ara"
+   ],
+   "only": {
+    "complaints": ["poison"]
+   },
+   "more": [
+    {
+     "text": "Blurred vision after alcohol, or methanol (spirit, sanitiser, unknown alcohol) taken: methanol poisoning until shown otherwise. RBS, breathing rate; treat now (see Treatment); ring JDWNRH and refer now for dialysis",
+     "only": {
+      "complaints": ["poison", "eye", "diarrhoea-vomiting", "headache", "dizziness", "abdominal-pain"]
+     },
+     "words": [],
+     "all": [
+      [
+       "alcohol",
+       "ara",
+       "spirit",
+       "liquor",
+       "whisky",
+       "rum",
+       "vodka",
+       "drinking alcohol",
+       "drank alcohol",
+       "home brew",
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ],
+      [
+       "blurred vision",
+       "blurring of vision",
+       "blurry vision",
+       "dim vision",
+       "vision dim",
+       "vision blurred",
+       "loss of vision",
+       "vision loss",
+       "reduced vision",
+       "poor vision",
+       "cannot see",
+       "can not see",
+       "unable to see",
+       "not able to see",
+       "snowfield vision",
+       "snow field",
+       "vision is blurred",
+       "vision is dim",
+       "blindness",
+       "blind",
+       "bov",
+       "dov"
+      ]
+     ],
+     "settled": [
+      "alcohol",
+      "ara",
+      "spirit",
+      "liquor",
+      "whisky",
+      "rum",
+      "vodka",
+      "drinking alcohol",
+      "drank alcohol",
+      "home brew",
+      "methanol",
+      "methylated spirit",
+      "industrial spirit",
+      "surgical spirit",
+      "denatured spirit",
+      "industrial alcohol",
+      "adulterated alcohol",
+      "illicit alcohol",
+      "spurious liquor",
+      "spurious alcohol",
+      "sanitizer",
+      "sanitiser",
+      "hand rub",
+      "antifreeze",
+      "ethylene glycol",
+      "home brewed alcohol",
+      "homemade alcohol",
+      "home made alcohol",
+      "unknown alcohol",
+      "bad ara"
+     ],
+     "unless": [
+      "alcohol daily",
+      "daily alcohol",
+      "drinks daily",
+      "drinking daily",
+      "drinks alcohol daily",
+      "alcohol every day",
+      "chronic alcohol",
+      "chronic alcoholic",
+      "alcohol for years",
+      "alcoholic for years",
+      "night blindness",
+      "blind at night",
+      "cannot see at night",
+      "can not see at night",
+      "poor vision at night"
+     ]
+    }
+   ]
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "SODIUM BICARBONATE",
+    "formulation": "Sodium bicarbonate 7.5 % injection (25mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Wide QRS, or fast deep (Kussmaul) breathing: 1 to 2 mEq/kg IV slowly; the sum is for 1",
+     "calc": {"mgPerKg": 1, "maxMg": 50, "per": "dose", "roundTo": 1, "unit": "mEq", "perMl": 0.9}
+    },
+    "note": "Then refer: it needs blood gases.",
+    "link": "#/drug/sodium_bicarbonate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "Then feed, or go on with dextrose in the infusion.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "avoid",
+    "dose": {"text": "No charcoal", "calc": null},
+    "note": "It does not bind it, and it can be breathed in.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "A mouthful is dangerous for a small child, also when well. Refer now to JDWNRH for dialysis; ring first and ask about ethanol on the way. Antidotes are not at the district hospital.",
+  "weights": {"poison": 1.4}
+ },
+ "kerosene-poisoning": {
+  "page": "hydrocarbon-poisoning",
+  "sources": ["guide", "msd-poisons"],
+  "ask": [
+   "Drank from a drink bottle? A mouthful is about 5 mL.",
+   "Coughed or choked at that moment? It is in the lungs.",
+   "Tachypnoea, sleepy, fever?",
+   "Who was at home? Does the story fit the child's age?"
+  ],
+  "act": {
+   "text": "Kerosene or petrol swallowed: never make them vomit, no washout. SpO₂ and breathing rate for 6 hours. Cough, tachypnoea or drowsy: oxygen, chest X-ray, admit or refer",
+   "words": [
+    "kerosene",
+    "petrol",
+    "diesel",
+    "thinner",
+    "paint thinner",
+    "turpentine",
+    "lamp oil",
+    "lighter fluid",
+    "paraffin",
+    "glue sniffing",
+    "sniffing glue",
+    "solvent"
+   ],
+   "only": {
+    "complaints": ["poison"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "SpO₂ under 94%: by mask or nasal prongs", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["snakebite-bt2024", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "avoid",
+    "dose": {"text": "No charcoal", "calc": null},
+    "note": "It does not bind it, and it can be breathed in.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "No vomiting, no charcoal, no washout. Clothes off, wash the skin. Well and SpO₂ normal after 6 hours: home. Cough, fever or breathless: admit. No antibiotic or steroid for the first fever.",
+  "weights": {"poison": 1.8}
+ },
+ "corrosive-ingestion": {
+  "page": "caustic-ingestion",
+  "sources": ["stg2024", "guide"],
+  "ask": [
+   "What, how much? Battery acid, toilet or drain cleaner, bleach?",
+   "Drooling, will not drink, hoarse, noisy breathing?",
+   "Burns on the lips, hands, chest, eyes?",
+   "Who was at home? Does the story fit the child's age?"
+  ],
+  "act": {
+   "text": "Acid, alkali or a cleaner swallowed: nil by mouth, never make them vomit. Drooling, hoarse or noisy breathing: airway now. Refer for endoscopy, also when the mouth looks normal",
+   "words": [
+    "acid",
+    "battery acid",
+    "battery water",
+    "toilet cleaner",
+    "harpic",
+    "drain cleaner",
+    "floor cleaner",
+    "caustic soda",
+    "caustic",
+    "corrosive",
+    "alkali",
+    "bleach",
+    "phenol",
+    "phenyl",
+    "phenyle",
+    "lysol",
+    "detergent",
+    "dettol",
+    "formalin"
+   ],
+   "only": {
+    "complaints": ["poison"]
+   }
+  },
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "By mask or nasal prongs; bag and mask when the breathing weakens", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["snakebite-bt2024", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "COMPOUND SODIUM LACTATE SOLUTION",
+    "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "In shock: 10 to 20 mL/kg IV fast, look again, and repeat if still in shock",
+     "calc": {
+      "parts": [
+       {"say": "10 mL/kg is", "mgPerKg": 10, "maxMg": 500, "roundTo": 5},
+       {"say": "20 mL/kg is", "mgPerKg": 20, "maxMg": 1000, "roundTo": 10}
+      ],
+      "unit": "mL"
+     }
+    },
+    "note": "Stop if the liver grows, or crackles or tachypnoea appear.",
+    "link": "#/drug/ringer_lactate",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "CHARCOAL",
+    "formulation": "Charcoal activated powder (450g) packet",
+    "classes": [],
+    "role": "avoid",
+    "dose": {"text": "No charcoal", "calc": null},
+    "note": "It does not bind it, and it can be breathed in.",
+    "link": "#/drug/activated_charcoal",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Nil by mouth. No vomiting, no charcoal, no washout, no acid against alkali. Rinse the mouth; eyes and skin under water 20 minutes. Hoarse or stridor: airway first. Refer for endoscopy (JDWNRH, regional hospitals).",
+  "weights": {"poison": 1.7}
  }
 });

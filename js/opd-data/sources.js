@@ -280,5 +280,13 @@ OPD_DATA.add("sources", {
  "who-noma": {
   "cite": "World Health Organization. Noma: fact sheet.",
   "url": "https://www.who.int/news-room/fact-sheets/detail/noma"
+ },
+ "npds-battery": {
+  "cite": "National Capital Poison Center. Button battery ingestion triage and treatment guideline.",
+  "url": "https://www.poison.org/battery/guideline"
+ },
+ "msd-poisons": {
+  "cite": "MSD Manual, Professional version. Symptoms and treatment of specific poisons.",
+  "url": "https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/specific-poisons"
  }
 });

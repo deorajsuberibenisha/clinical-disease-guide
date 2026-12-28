@@ -285,7 +285,18 @@
   };
 
   // the ways of writing no, with and history that the splitting into words would lose
+  // "drank some pesticide", "rat poison eaten": poisontaken; "took 20 tablets", "a whole strip swallowed", "tablets, all at once": pillstaken. One word each, that a file can ask for.
+  // Not "2 tablets", "10 tablets over 5 days", "500 mg tablets", "folic acid"
+  const TOOK = "(?:drank|drunk|drinks?|drinking|swallow(?:ed|ing)|ate|eaten|eating|took|taken|taking|ingest(?:ed|ing|ion of)|consum(?:ed|ing|ption of)|licked|sipped|gulped)", TAKEN = "(?:drank|drunk|swallowed|ate|eaten|taken|intake|ingested|ingestion|consumed|consumption)",
+    POISONS = "(?:poison(?:s|ous)?|pesticides?|insecticides?|weed ?(?:i?cides?|killers?)|herbicides?|fungicides?|rodenticides?|(?:rat|rats|mouse|ant|cockroach|bug) ?(?:poison|killer|kill|bait|medicine|cake)|organo ?phosph\\w*|op (?:compound|poison)|paraquat|gramoxone|glyphosate|round ?up|chlorpyri\\w+|cypermethrin|malathion|dimethoate|carbofuran|furadan|(?:zinc |alumini?um )?phosphide|celphos|keros[ei]ne?|petrol|diesel|thinner|turpentine|(?<!(?:folic|tranexamic|mefenamic|valproic|ascorbic|salicylic|nalidixic|fusidic|amino|citric|uric|clavulanic|nicotinic|stomach|gastric) )acid(?! (?:reflux|peptic|suppress|tablet|medicine|syrup))|alkali|caustic soda|bleach|harpic|(?:toilet|floor|drain|bathroom) (?:cleaner|cleaning)|phenyle?|phenol|lysol|detergent|dettol|saniti[sz]er|hand rub|methanol|(?:surgical|methylated|denatured|rectified|industrial) spirit|formalin|antifreeze|hair dye|chemicals?|(?:wild |unknown )?mushrooms?|aconite|tshendu|datura|mad honey|wild (?:honey|plants?|roots?|berry|berries|fruits?|leaves|vegetables?|tubers?|seeds?)|unknown (?:plants?|tablets?|medicines?|substances?|liquids?|roots?|seeds?|berries))",
+    W = "(?!(?:no|not|after|for|while|when|from|near|since|because|before|with|without)\\b)(?:\\d+ ?(?:mg|ml|mcg)|[\\p{L}\\d'-]+)", MANY = "(?:(?:[89]|[1-9]\\d{1,2})(?!\\d|\\.|\\s*-?\\s*(?:mg|mcg|g|gm|gms|ml|iu|units?|%|hourly|hrs?|hours?|mins?|minutes?|am|pm|days?|weeks?|months?|years?|yrs?|times|x)\\b)|ten|twelve|fifteen|twenty|thirty|forty|fifty|hundred|(?:too )?many|handfuls?|fistfuls?|excess(?:ive)?|(?:whole|full|entire|complete) (?:strips?|packets?|bottles?)|(?:\\d+ |two |three |four )?strips)",
+    PILLS = "(?:tablets?|tabs?|pills?|capsules?|caps|strips?|paracetamol|pcm|amitriptyline|glipizide|metformin|amlodipine|atenolol|propranolol|metoprolol|diltiazem|digoxin|diazepam|nitrazepam|alprazolam|lorazepam|clonazepam|tramadol|codeine|iron|aspirin|ibuprofen|diclofenac|phenytoin|phenobarb\\w*|carbamazepine|valpro\\w*|isoniazid|chlorpheniramine|promethazine|cetirizine|chloroquine|fluoxetine|sertraline|risperidone|olanzapine|haloperidol|glibenclamide|gliclazide|glimepiride|nifedipine|theophylline|warfarin|lithium|losartan|enalapril)",
+    COURSE = "(?![^,.;\\n]{0,40}\\b(?:daily|a day|per day|every day|each day|course|(?:for|over|in|x) (?:the )?(?:last |past )?(?:\\d+|one|two|three|a) ?(?:days?|weeks?|months?|d|w)|(?:\\d+|one|two|three|a) ?(?:days?|weeks?|months?) course)\\b)", ONCE = "(?:at once|together(?! with)|at one (?:time|go)|at the same time|all at a time|to die|to end)";
+  const rx = t => new RegExp(t, "giu");
+  const NEVER = "(?<!\\b(?:no|not|nil|denies|denied|without|never)(?: any| the| history of)? )", POISONED = [[rx(`\\b${NEVER}(${TOOK}(?: ${W}){0,6}? ${POISONS}|${POISONS}(?: ${W}){0,3}? ${TAKEN})\\b`), "$1 poisontaken "],
+    [rx(`\\b${NEVER}(${TOOK}(?: ${W}){0,5}? ${MANY}(?: ${W}){0,4}? ${PILLS}|${MANY}(?: ${W}){0,4}? ${PILLS}(?: ${W}){0,4}? (?:${TAKEN}|${ONCE})|${TOOK}(?: ${W}){0,5}? ${PILLS},?(?: ${W}){0,3}? ${ONCE}|${TOOK}(?: ${W}){0,3}? ${PILLS},? (?:x|about|around|nearly|almost) ?${MANY}|(?:swallowed|chewed)(?: ${W}){0,4}? ${PILLS}|${TOOK}(?: ${W}){0,3}? (?:[89]|\\d{2}) ?(?:g|gm|gms|grams)|${TOOK}(?: ${W}){0,3}? (?:(?:grand ?)?(?:mother|father|ma|pa)|parent|wife|husband|brother|sister|uncle|aunt|aunty|neighbour|friend|someone(?: else)?|somebody)['’]?s?(?: ${W}){0,3}? (?:${PILLS}|medicines?)|(?:suicide|suicidal|self ?-?harm|parasuicide|kill (?:him|her)self)(?: ${W}){0,3}? (?:with|by)(?: ${W}){0,2}? ${PILLS})\\b${COURSE}`), "$1 pillstaken "]];
   const TIDY = [
+    [/\bkerosine?\b/gi, "kerosene"], [/\bblood[- ]poisoning\b/gi, "septicaemia"],     // an infection, not a poison
     // "Hb: 5", "SpO₂ is 82%", "BP = 80/50": the figure stays with its name
     [/₂/g, "2"], [/\b(hb|haemoglobin|hemoglobin|spo2|sats?|saturation|bp|rr|pr|hr|pulse|temp|rbs|grbs)\s*(?:[:=]|\b(?:is|of|at|only)\b)\s*(?=\d)/gi, "$1 "],
     // the area of a burn: "TBSA 18%", "16% burn", "scald of both legs, 16%" are all "n tbsa"; a SpO₂ or an HbA1c beside a burn is not
@@ -297,7 +308,7 @@
     [/\b(?:k\/c\/o|c\/o|h\/o|s\/o|p\/w)\b/gi, " "], [/\bw\/o(?:ut)?\b/gi, " without "], [/\bw\/(?=\s|\p{L})/giu, " with "],
     [/\(\s*[-–]\s*\)|[-–]\s*ve\b/gi, " absent "], [/\(\s*\+\s*\)|\+\s*ve\b/gi, " positive "],
     [/(?:\s|(?<=\p{L}))[-–]\s*(?=[,;.\n]|$)/gu, " absent "],                                         // "cough -", "LOC-, vomiting-"
-    [/[:=]\s*(?=(?:absent|nil|no|none|negative|not\s+\p{L}+)\s*(?:[,;.\n]|$))/giu, " "]];      // "Eschar: absent"
+    [/[:=]\s*(?=(?:absent|nil|no|none|negative|not\s+\p{L}+)\s*(?:[,;.\n]|$))/giu, " "], ...POISONED];      // "Eschar: absent"
   const tidy = s => TIDY.reduce((t, [re, to]) => t.replace(re, to), String(s ?? ""));
   const deniedAfter = (w, i) => {
     while (["is", "was", "are", "were"].includes(w[i])) i++;
@@ -597,8 +608,8 @@
     const written = new Set(Object.values(presentations || {}).map(p => p.title));
     Object.entries(planned || {}).filter(([t]) => !written.has(t)).forEach(([title, ps]) => ps.forEach(t => push(t, { title, status: "planned" })));
     NOT_COMPLAINTS.forEach(t => push(t, { status: "ignore" })); OEDEMA.forEach(t => push(t, { status: "ignore" }));
-    list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.accident || p.takes || p.takesNew || p.takesFrom || p.aloneUnless || p.behind || p.firm || p.bare).map(([id, p]) => [id,
-      { bare: p.bare && { said: p.bare.said, unless: new Set(p.bare.unless) }, notBefore: longFirst(p.notBefore), accident: p.accident, takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), takesNew: new Set((p.takesNew || []).map(t => wordsOf(t).join(" "))), takesFrom: new Set(p.takesFrom || []), aloneUnless: p.aloneUnless && new Set(p.aloneUnless), behind: p.behind && new Set(p.behind),
+    list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.accident || p.takes || p.takesNew || p.takesFrom || p.aloneUnless || p.behind || p.firm || p.bare || p.told).map(([id, p]) => [id,
+      { told: p.told, bare: p.bare && { said: p.bare.said, unless: new Set(p.bare.unless) }, notBefore: longFirst(p.notBefore), accident: p.accident, takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), takesNew: new Set((p.takesNew || []).map(t => wordsOf(t).join(" "))), takesFrom: new Set(p.takesFrom || []), aloneUnless: p.aloneUnless && new Set(p.aloneUnless), behind: p.behind && new Set(p.behind),
         firm: p.firm && { said: p.firm.words, words: new Set(p.firm.words.map(t => wordsOf(t).join(" "))), behind: new Set(p.firm.behind), free: p.firm.free || [] } }]));
     list.vocab = new Set(list.flatMap(e => e.words).concat(list.patterns.flatMap(p => [...p.before, ...p.at, ...p.after].flat())));
     return list.sort((a, b) => b.words.length - a.words.length || (b.status === "aged") - (a.status === "aged"));
@@ -652,6 +663,7 @@
      ownDays: words with a time of their own ("no periods for 3 months"): it is not that of another complaint, nor of the
        rest of this one ("bleeding PV 2 days") when that is written too
      who: "f": not read in a man
+     told: words that open it beside the complaint typed, also when only the history has them, unless told of long ago; not beside its firm.behind
      afterAge: words that open it only from an age, or once one of its said words is written, and the site they stand for ("bleeding PV" at 60); before it they are the complaint that has the same words, if any
      takes: words of another complaint that are part of this one when both are written ("white discharge with itching")
      takesNew: the same, unless they have lasted longer than it has ("hot tea spilled 1 hour, blisters")
@@ -805,6 +817,11 @@
       if (how === "body" && !had && found.some(f => (presentations[f.id].ddx || []).some(d => r.accident.own.includes(d.id)))) return;     // that screen has the injury already
       const site = how === "body" ? null : r.accident.site;
       if (had) Object.assign(had, { status: "match", accident: how, site: had.site || site }); else found.push({ id, title: presentations[id].title, status: "match", days: null, accident: how, site });
+    });
+    // "vomiting", and only the history has "drank pesticide" or "seizure today"
+    list.rules.forEach((r, id) => {
+      if (!r.told || !more || !/\p{L}/u.test(text) || found.some(f => f.id === id) || OPD.clueState(lately(more), r.told) !== "yes" || (r.firm && found.some(f => r.firm.behind.has(f.id)))) return;
+      added.add(id); found.push({ id, title: presentations[id].title, status: "match", days: null });
     });
     const sure = found.filter(f => f.status !== "alone" && !added.has(f.id)), beside = f => { const r = list.rules.get(f.id) || {}, b = r.behind || (r.firm && named.some(e => e.p.id === f.id && r.firm.words.has(e.p.words.join(" "))) && OPD.clueState(lately(text), r.firm.said) === "yes" && (OPD.clueState(text, r.firm.free) === "yes" ? new Set() : r.firm.behind)); return !!b && !sure.some(x => b.has(x.id)); };
     // also: a cold that stands behind a fever; the fever then knows of it (a "beside" rule of a differential)
@@ -978,6 +995,7 @@
     nose: ["common cold", "runny nose", "blocked nose", "sneezing", "epistaxis", "nose bleed", "foreign body in nose", "injury to nose", "sinusitis"],
     injury: ["cut injury", "burn injury", "fall", "road traffic accident", "nail prick", "head injury", "crush injury", "assault", "electric shock", "infected wound", "wound dressing", "suture removal", "laceration", "abrasion", "fracture"],
     mouth: ["toothache", "bleeding gums", "mouth ulcers", "swollen cheek", "jaw pain", "white patch in mouth", "tooth knocked out", "bleeding after tooth extraction", "cannot open mouth", "lump in mouth", "sore tongue"],
+    poison: ["poisoning", "pesticide poisoning", "organophosphate poisoning", "drug overdose", "paracetamol overdose", "alcohol intoxication", "mushroom poisoning", "swallowed foreign body", "fish bone in throat", "kerosene ingestion", "corrosive ingestion"],
     eye: ["red eye", "eye pain", "watering of eyes", "itchy eyes", "eye discharge", "foreign body in eye", "eye injury", "swollen eyelid", "blurred vision", "loss of vision", "stye"]
   };
   // short forms, written out

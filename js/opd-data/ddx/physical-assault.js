@@ -101,9 +101,7 @@ OPD_DATA.add("ddx", {
     "hands around neck",
     "held by the neck",
     "squeezed neck",
-    "ligature mark",
-    "hanging attempt",
-    "attempted hanging"
+    "ligature mark"
    ],
    "all": [
     [
@@ -163,6 +161,40 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["injury"]
    },
+   "unless": [
+    "attempted hanging",
+    "hanging attempt",
+    "attempt to hang",
+    "attempted to hang",
+    "tried to hang",
+    "tried hanging",
+    "found hanging",
+    "was hanging",
+    "hanged himself",
+    "hanged herself",
+    "hung himself",
+    "hung herself",
+    "hanging himself",
+    "hanging herself",
+    "hang himself",
+    "hang herself",
+    "near hanging",
+    "partial hanging",
+    "hanging by rope",
+    "hanging with rope",
+    "hanging from",
+    "suicidal hanging",
+    "hanging today",
+    "case of hanging",
+    "alleged hanging",
+    "h o hanging",
+    "after hanging",
+    "post hanging",
+    "complete hanging",
+    "suicide by hanging",
+    "hanging by neck",
+    "hanging by the neck"
+   ],
    "more": [
     {
      "text": "Broken teeth or jaw from another person: alone with them, \"Who did this? Are you safe at home?\" Their words, a drawing of each injury, a certificate",

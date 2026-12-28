@@ -79,7 +79,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "neml2025"],
   "short": "Hypoglycaemia",
-  "weights": {"dizziness": 1.2},
+  "weights": {"dizziness": 1.2, "poison": 0.8},
   "signs": [
    "rbs 15",
    "rbs 16",
@@ -870,6 +870,26 @@ OPD_DATA.add("ddx", {
     "hypoglycemia",
     "low sugar",
     "low blood sugar"
+   ],
+   "more": [
+    {
+     "text": "Diabetes tablets or insulin taken: RBS now and every hour, also when normal now; it can fall for 24 hours. Low or drowsy: sugar at once (see Treatment). Admit or refer",
+     "only": {
+      "complaints": ["poison"]
+     },
+     "words": [
+      "glipizide",
+      "glibenclamide",
+      "gliclazide",
+      "glimepiride",
+      "insulin",
+      "diabetes tablets",
+      "diabetes tablet",
+      "diabetic tablets",
+      "sugar tablets",
+      "diabetes medicine"
+     ]
+    }
    ]
   },
   "finds": [

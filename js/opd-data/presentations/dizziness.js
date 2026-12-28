@@ -3602,6 +3602,275 @@ OPD_DATA.add("presentations", {
       "keywords": ["snake", "snake bite", "snakebite", "bitten", "bite mark"]
      }
     ]
+   },
+   {
+    "id": "methanol-poisoning",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "blurred vision",
+       "blurring of vision",
+       "blurry vision",
+       "dim vision",
+       "vision dim",
+       "vision blurred",
+       "loss of vision",
+       "vision loss",
+       "reduced vision",
+       "poor vision",
+       "cannot see",
+       "can not see",
+       "unable to see",
+       "not able to see",
+       "snowfield vision",
+       "snow field",
+       "vision is blurred",
+       "vision is dim",
+       "blindness",
+       "blind",
+       "bov",
+       "dov"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": [
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ],
+      "add": 2
+     },
+     {
+      "words": [
+       "alcohol daily",
+       "daily alcohol",
+       "drinks daily",
+       "drinking daily",
+       "drinks alcohol daily",
+       "alcohol every day",
+       "chronic alcohol",
+       "chronic alcoholic",
+       "alcohol for years",
+       "alcoholic for years"
+      ],
+      "add": -2
+     },
+     {
+      "words": ["night blindness", "blind at night", "cannot see at night", "can not see at night", "poor vision at night"],
+      "add": -5
+     }
+    ],
+    "clues": [
+     {
+      "text": "Alcohol or spirit in the last 2 days",
+      "keywords": [
+       "alcohol",
+       "ara",
+       "spirit",
+       "liquor",
+       "whisky",
+       "rum",
+       "vodka",
+       "drinking alcohol",
+       "drank alcohol",
+       "home brew",
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mad-honey-poisoning",
+    "tag": "Often missed",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["honey", "wild honey", "mad honey", "cliff honey"],
+      "add": 3
+     },
+     {
+      "words": [
+       "slow pulse",
+       "bradycardia",
+       "low bp",
+       "hypotension",
+       "low pulse",
+       "pulse 28",
+       "pulse 29",
+       "pulse 30",
+       "pulse 31",
+       "pulse 32",
+       "pulse 33",
+       "pulse 34",
+       "pulse 35",
+       "pulse 36",
+       "pulse 37",
+       "pulse 38",
+       "pulse 39",
+       "pulse 40",
+       "pulse 41",
+       "pulse 42",
+       "pulse 43",
+       "pulse 44",
+       "pulse 45",
+       "pulse 46",
+       "pulse 47",
+       "pulse 48",
+       "pulse 49"
+      ],
+      "add": 1.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Honey eaten in the last hours",
+      "keywords": ["honey", "wild honey", "mad honey", "cliff honey"]
+     }
+    ]
+   },
+   {
+    "id": "alcohol-intoxication",
+    "tag": "Common",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "alcohol intoxication",
+       "intoxicated",
+       "alcohol poisoning",
+       "alcohol overdose",
+       "ethanol poisoning",
+       "heavily drunk",
+       "dead drunk",
+       "very drunk",
+       "drunk and",
+       "drank too much alcohol",
+       "drank too much ara",
+       "too much alcohol",
+       "too much ara",
+       "binge drinking",
+       "smells of alcohol",
+       "smelling of alcohol",
+       "smell of alcohol",
+       "under the influence of alcohol",
+       "drunk"
+      ],
+      "add": 2
+     },
+     {
+      "words": [
+       "after drinking alcohol",
+       "after alcohol",
+       "after drinking ara",
+       "after ara",
+       "after drinking",
+       "drank alcohol",
+       "drank ara",
+       "drinking alcohol today",
+       "smell of alcohol",
+       "alcohol smell",
+       "under alcohol",
+       "under influence of alcohol",
+       "under the influence of alcohol"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": [
+       "alcohol daily",
+       "daily alcohol",
+       "drinks daily",
+       "drinking daily",
+       "drinks alcohol daily",
+       "alcohol every day",
+       "chronic alcohol",
+       "chronic alcoholic",
+       "alcohol for years",
+       "alcoholic for years"
+      ],
+      "add": -1
+     }
+    ],
+    "clues": [
+     {
+      "text": "Alcohol now",
+      "keywords": [
+       "alcohol intoxication",
+       "intoxicated",
+       "alcohol poisoning",
+       "alcohol overdose",
+       "ethanol poisoning",
+       "heavily drunk",
+       "dead drunk",
+       "very drunk",
+       "drunk and",
+       "drank too much alcohol",
+       "drank too much ara",
+       "too much alcohol",
+       "too much ara",
+       "binge drinking",
+       "smells of alcohol",
+       "smelling of alcohol",
+       "smell of alcohol",
+       "under the influence of alcohol",
+       "alcohol",
+       "drunk",
+       "ara",
+       "after drinking alcohol",
+       "after alcohol",
+       "after drinking ara",
+       "after ara",
+       "after drinking",
+       "drank alcohol",
+       "drank ara",
+       "drinking alcohol today",
+       "smell of alcohol",
+       "alcohol smell",
+       "under alcohol",
+       "under influence of alcohol",
+       "under the influence of alcohol"
+      ]
+     }
+    ]
    }
   ],
   "sitesAsk": {"label": "What is it like?", "aria": "What is the dizziness like?"},
@@ -4040,7 +4309,8 @@ OPD_DATA.add("presentations", {
      {"id": "poisoning", "weight": 0.3},
      {"id": "lung-pressure", "weight": 0.2},
      {"id": "aortic-dissection", "weight": 0.2},
-     {"id": "epileptic-fit", "weight": 0.2}
+     {"id": "epileptic-fit", "weight": 0.2},
+     {"id": "mad-honey-poisoning", "weight": 0.3}
     ]
    },
    {
@@ -4225,7 +4495,9 @@ OPD_DATA.add("presentations", {
      {"id": "migraine", "weight": 0.3},
      {"id": "krait-bite", "weight": 0.2},
      {"id": "high-bp", "weight": 0.2},
-     {"id": "bppv", "weight": 0.2}
+     {"id": "bppv", "weight": 0.2},
+     {"id": "mad-honey-poisoning", "weight": 0.3},
+     {"id": "alcohol-intoxication", "weight": 0.3}
     ]
    },
    {
@@ -4317,7 +4589,9 @@ OPD_DATA.add("presentations", {
      {"id": "carbon-monoxide", "weight": 0.3},
      {"id": "poisoning", "weight": 0.3},
      {"id": "krait-bite", "weight": 0.3},
-     {"id": "diabetes", "weight": 0.3}
+     {"id": "diabetes", "weight": 0.3},
+     {"id": "methanol-poisoning", "weight": 0.3},
+     {"id": "alcohol-intoxication", "weight": 0.3}
     ]
    },
    {
@@ -4649,6 +4923,78 @@ OPD_DATA.add("presentations", {
   "sources": ["stg2024", "neml2025", "guide", "murtagh-ch35", "murtagh-ch43"],
   "updated": "2026-12-23",
   "review": "2027-12-23",
+  "told": [
+   "seizure today",
+   "seizure now",
+   "seizure this morning",
+   "seizure just now",
+   "seizure last night",
+   "seizure yesterday",
+   "seizure lasted",
+   "seizure lasting",
+   "seizure since morning",
+   "seizure 1 hour",
+   "seizure at home today",
+   "seizures today",
+   "seizures now",
+   "seizures this morning",
+   "seizures just now",
+   "seizures last night",
+   "seizures yesterday",
+   "seizures lasted",
+   "seizures lasting",
+   "seizures since morning",
+   "seizures 1 hour",
+   "seizures at home today",
+   "fit today",
+   "fit now",
+   "fit this morning",
+   "fit just now",
+   "fit last night",
+   "fit yesterday",
+   "fit lasted",
+   "fit lasting",
+   "fit since morning",
+   "fit 1 hour",
+   "fit at home today",
+   "fits today",
+   "fits now",
+   "fits this morning",
+   "fits just now",
+   "fits last night",
+   "fits yesterday",
+   "fits lasted",
+   "fits lasting",
+   "fits since morning",
+   "fits 1 hour",
+   "fits at home today",
+   "convulsion today",
+   "convulsion now",
+   "convulsion this morning",
+   "convulsion just now",
+   "convulsion last night",
+   "convulsion yesterday",
+   "convulsion lasted",
+   "convulsion lasting",
+   "convulsion since morning",
+   "convulsion 1 hour",
+   "convulsion at home today",
+   "convulsions today",
+   "convulsions now",
+   "convulsions this morning",
+   "convulsions just now",
+   "convulsions last night",
+   "convulsions yesterday",
+   "convulsions lasted",
+   "convulsions lasting",
+   "convulsions since morning",
+   "convulsions 1 hour",
+   "convulsions at home today",
+   "fitting now",
+   "still fitting",
+   "convulsing now",
+   "had a fit today"
+  ],
   "abbr": ["dizz", "dizines", "gidd", "vertgo", "vertigous", "sincope", "syncopy"],
   "danger": [
    {

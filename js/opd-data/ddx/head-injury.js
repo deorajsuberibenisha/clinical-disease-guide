@@ -110,7 +110,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "neml2025"],
   "short": "Head injury or concussion",
-  "weights": {"dizziness": 0.3, "nose": 0.1, "eye": 0.1, "injury": 1.1, "mouth": 0.3},
+  "weights": {"dizziness": 0.3, "nose": 0.1, "eye": 0.1, "injury": 1.1, "mouth": 0.3, "poison": 0.3},
   "signs": [],
   "look": [
    {"sys": "head", "text": "Swelling, wound, a dent; blood behind the ear or round the eyes"},

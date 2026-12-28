@@ -123,7 +123,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch34"],
   "short": "Acute gastroenteritis",
-  "weights": {"abdominal-pain": 2.8, "fever": 1, "diarrhoea-vomiting": 3},
+  "weights": {"abdominal-pain": 2.8, "fever": 1, "diarrhoea-vomiting": 3, "poison": 0.1},
   "signs": [],
   "look": [
    {"sys": "general", "text": "Dry mouth, sunken eyes, slow skin pinch"},

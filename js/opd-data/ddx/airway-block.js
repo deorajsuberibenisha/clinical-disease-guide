@@ -87,7 +87,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Choking but coughing: let them cough. Cannot cough or speak: 5 blows between the shoulder blades, then 5 thrusts under the ribs (on the chest if pregnant), in turns. Unconscious: CPR. Noisy breathing in: sitting up, and to someone who can open the airway, now. An ACE inhibitor that caused it is stopped for life.",
   "sources": ["stg2024", "guide", "murtagh-ch38"],
   "short": "Upper airway obstruction",
-  "weights": {"breathlessness": 0.3},
+  "weights": {"breathlessness": 0.3, "poison": 0.2},
   "signs": [
    "stridor",
    "choking on",

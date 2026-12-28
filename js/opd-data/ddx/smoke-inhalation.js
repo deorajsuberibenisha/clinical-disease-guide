@@ -42,7 +42,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Sit up, 100% oxygen, and someone who can intubate now: the airway swells over hours.",
   "sources": ["guide", "stg2024", "msf-burns"],
   "short": "Smoke inhalation injury",
-  "weights": {"injury": 0.2},
+  "weights": {"injury": 0.2, "poison": 0.2},
   "signs": ["smoke inhalation", "inhalation injury", "soot in nose", "soot in mouth", "singed nose hairs"],
   "look": [
    {"sys": "ent", "text": "Voice, stridor, soot, singed nose hairs"}

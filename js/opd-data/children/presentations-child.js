@@ -1328,6 +1328,121 @@ OPD_DATA.add("childPresentations", {
      {"fromM": 2, "toM": 12, "add": 0.6}
     ],
     "toM": 24
+   },
+   {
+    "id": "methanol-poisoning",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "blurred vision",
+       "blurring of vision",
+       "blurry vision",
+       "dim vision",
+       "vision dim",
+       "vision blurred",
+       "loss of vision",
+       "vision loss",
+       "reduced vision",
+       "poor vision",
+       "cannot see",
+       "can not see",
+       "unable to see",
+       "not able to see",
+       "snowfield vision",
+       "snow field",
+       "vision is blurred",
+       "vision is dim",
+       "blindness",
+       "blind",
+       "bov",
+       "dov"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": [
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ],
+      "add": 2
+     },
+     {
+      "words": [
+       "alcohol daily",
+       "daily alcohol",
+       "drinks daily",
+       "drinking daily",
+       "drinks alcohol daily",
+       "alcohol every day",
+       "chronic alcohol",
+       "chronic alcoholic",
+       "alcohol for years",
+       "alcoholic for years"
+      ],
+      "add": -2
+     },
+     {
+      "words": ["night blindness", "blind at night", "cannot see at night", "can not see at night", "poor vision at night"],
+      "add": -5
+     }
+    ],
+    "clues": [
+     {
+      "text": "Alcohol or spirit in the last 2 days",
+      "keywords": [
+       "alcohol",
+       "ara",
+       "spirit",
+       "liquor",
+       "whisky",
+       "rum",
+       "vodka",
+       "drinking alcohol",
+       "drank alcohol",
+       "home brew",
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ]
+     }
+    ]
    }
   ],
   "danger": [
@@ -1492,7 +1607,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "bowel-obstruction", "weight": 0.4},
     {"id": "milk-allergy", "weight": 0.4},
     {"id": "infant-colic", "weight": 0.4},
-    {"id": "strep-pharyngitis", "weight": 0.5}
+    {"id": "strep-pharyngitis", "weight": 0.5},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "ruq": [
     {"id": "acute-hepatitis", "weight": 3.0},
@@ -1510,7 +1626,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "kidney-stone", "weight": 0.5},
     {"id": "functional-pain", "weight": 0.6},
     {"id": "nephrotic", "weight": 0.4},
-    {"id": "abdominal-tb", "weight": 0.4}
+    {"id": "abdominal-tb", "weight": 0.4},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "luq": [
     {"id": "constipation", "weight": 2.4},
@@ -1522,7 +1639,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "abdominal-tumour", "weight": 1.0},
     {"id": "functional-pain", "weight": 1.0},
     {"id": "pancreatitis", "weight": 1.2},
-    {"id": "enteric-fever", "weight": 0.4}
+    {"id": "enteric-fever", "weight": 0.4},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "navel": [
     {"id": "gastroenteritis", "weight": 3.0},
@@ -1554,7 +1672,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "milk-allergy", "weight": 0.5},
     {"id": "amoebic-dysentery", "weight": 0.4},
     {"id": "abdominal-tumour", "weight": 0.5},
-    {"id": "acute-hepatitis", "weight": 0.5}
+    {"id": "acute-hepatitis", "weight": 0.5},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "rlq": [
     {"id": "appendicitis", "weight": 3.2},
@@ -1578,7 +1697,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "pyelonephritis", "weight": 0.6},
     {"id": "amoebic-dysentery", "weight": 0.4},
     {"id": "peritonitis", "weight": 0.7},
-    {"id": "injury-abuse", "weight": 0.4}
+    {"id": "injury-abuse", "weight": 0.4},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "llq": [
     {"id": "constipation", "weight": 3.0},
@@ -1595,7 +1715,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "pyelonephritis", "weight": 0.6},
     {"id": "hsp", "weight": 0.6},
     {"id": "amoebic-dysentery", "weight": 0.5},
-    {"id": "appendicitis", "weight": 0.5}
+    {"id": "appendicitis", "weight": 0.5},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "lower": [
     {"id": "uti", "weight": 3.0},
@@ -1613,7 +1734,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "kidney-stone", "weight": 0.5},
     {"id": "peritonitis", "weight": 0.6},
     {"id": "injury-abuse", "weight": 0.5},
-    {"id": "abdominal-tumour", "weight": 0.4}
+    {"id": "abdominal-tumour", "weight": 0.4},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "loin": [
     {"id": "pyelonephritis", "weight": 3.0},
@@ -1624,7 +1746,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "constipation", "weight": 0.8},
     {"id": "pneumonia", "weight": 0.9},
     {"id": "appendicitis", "weight": 0.6},
-    {"id": "testicular-torsion", "weight": 0.5}
+    {"id": "testicular-torsion", "weight": 0.5},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ]
   }
  },
@@ -5506,6 +5629,121 @@ OPD_DATA.add("childPresentations", {
      {"from": 28, "add": 0.8},
      {"to": 14, "add": -0.8}
     ]
+   },
+   {
+    "id": "methanol-poisoning",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "blurred vision",
+       "blurring of vision",
+       "blurry vision",
+       "dim vision",
+       "vision dim",
+       "vision blurred",
+       "loss of vision",
+       "vision loss",
+       "reduced vision",
+       "poor vision",
+       "cannot see",
+       "can not see",
+       "unable to see",
+       "not able to see",
+       "snowfield vision",
+       "snow field",
+       "vision is blurred",
+       "vision is dim",
+       "blindness",
+       "blind",
+       "bov",
+       "dov"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": [
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ],
+      "add": 2
+     },
+     {
+      "words": [
+       "alcohol daily",
+       "daily alcohol",
+       "drinks daily",
+       "drinking daily",
+       "drinks alcohol daily",
+       "alcohol every day",
+       "chronic alcohol",
+       "chronic alcoholic",
+       "alcohol for years",
+       "alcoholic for years"
+      ],
+      "add": -2
+     },
+     {
+      "words": ["night blindness", "blind at night", "cannot see at night", "can not see at night", "poor vision at night"],
+      "add": -5
+     }
+    ],
+    "clues": [
+     {
+      "text": "Alcohol or spirit in the last 2 days",
+      "keywords": [
+       "alcohol",
+       "ara",
+       "spirit",
+       "liquor",
+       "whisky",
+       "rum",
+       "vodka",
+       "drinking alcohol",
+       "drank alcohol",
+       "home brew",
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ]
+     }
+    ]
    }
   ],
   "danger": [
@@ -6970,6 +7208,275 @@ OPD_DATA.add("childPresentations", {
      {"from": 14, "add": 0.8},
      {"to": 7, "add": -0.3}
     ]
+   },
+   {
+    "id": "methanol-poisoning",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "blurred vision",
+       "blurring of vision",
+       "blurry vision",
+       "dim vision",
+       "vision dim",
+       "vision blurred",
+       "loss of vision",
+       "vision loss",
+       "reduced vision",
+       "poor vision",
+       "cannot see",
+       "can not see",
+       "unable to see",
+       "not able to see",
+       "snowfield vision",
+       "snow field",
+       "vision is blurred",
+       "vision is dim",
+       "blindness",
+       "blind",
+       "bov",
+       "dov"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": [
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ],
+      "add": 2
+     },
+     {
+      "words": [
+       "alcohol daily",
+       "daily alcohol",
+       "drinks daily",
+       "drinking daily",
+       "drinks alcohol daily",
+       "alcohol every day",
+       "chronic alcohol",
+       "chronic alcoholic",
+       "alcohol for years",
+       "alcoholic for years"
+      ],
+      "add": -2
+     },
+     {
+      "words": ["night blindness", "blind at night", "cannot see at night", "can not see at night", "poor vision at night"],
+      "add": -5
+     }
+    ],
+    "clues": [
+     {
+      "text": "Alcohol or spirit in the last 2 days",
+      "keywords": [
+       "alcohol",
+       "ara",
+       "spirit",
+       "liquor",
+       "whisky",
+       "rum",
+       "vodka",
+       "drinking alcohol",
+       "drank alcohol",
+       "home brew",
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mad-honey-poisoning",
+    "tag": "Often missed",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["honey", "wild honey", "mad honey", "cliff honey"],
+      "add": 3
+     },
+     {
+      "words": [
+       "slow pulse",
+       "bradycardia",
+       "low bp",
+       "hypotension",
+       "low pulse",
+       "pulse 28",
+       "pulse 29",
+       "pulse 30",
+       "pulse 31",
+       "pulse 32",
+       "pulse 33",
+       "pulse 34",
+       "pulse 35",
+       "pulse 36",
+       "pulse 37",
+       "pulse 38",
+       "pulse 39",
+       "pulse 40",
+       "pulse 41",
+       "pulse 42",
+       "pulse 43",
+       "pulse 44",
+       "pulse 45",
+       "pulse 46",
+       "pulse 47",
+       "pulse 48",
+       "pulse 49"
+      ],
+      "add": 1.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Honey eaten in the last hours",
+      "keywords": ["honey", "wild honey", "mad honey", "cliff honey"]
+     }
+    ]
+   },
+   {
+    "id": "alcohol-intoxication",
+    "tag": "Common",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "alcohol intoxication",
+       "intoxicated",
+       "alcohol poisoning",
+       "alcohol overdose",
+       "ethanol poisoning",
+       "heavily drunk",
+       "dead drunk",
+       "very drunk",
+       "drunk and",
+       "drank too much alcohol",
+       "drank too much ara",
+       "too much alcohol",
+       "too much ara",
+       "binge drinking",
+       "smells of alcohol",
+       "smelling of alcohol",
+       "smell of alcohol",
+       "under the influence of alcohol",
+       "drunk"
+      ],
+      "add": 2
+     },
+     {
+      "words": [
+       "after drinking alcohol",
+       "after alcohol",
+       "after drinking ara",
+       "after ara",
+       "after drinking",
+       "drank alcohol",
+       "drank ara",
+       "drinking alcohol today",
+       "smell of alcohol",
+       "alcohol smell",
+       "under alcohol",
+       "under influence of alcohol",
+       "under the influence of alcohol"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": [
+       "alcohol daily",
+       "daily alcohol",
+       "drinks daily",
+       "drinking daily",
+       "drinks alcohol daily",
+       "alcohol every day",
+       "chronic alcohol",
+       "chronic alcoholic",
+       "alcohol for years",
+       "alcoholic for years"
+      ],
+      "add": -1
+     }
+    ],
+    "clues": [
+     {
+      "text": "Alcohol now",
+      "keywords": [
+       "alcohol intoxication",
+       "intoxicated",
+       "alcohol poisoning",
+       "alcohol overdose",
+       "ethanol poisoning",
+       "heavily drunk",
+       "dead drunk",
+       "very drunk",
+       "drunk and",
+       "drank too much alcohol",
+       "drank too much ara",
+       "too much alcohol",
+       "too much ara",
+       "binge drinking",
+       "smells of alcohol",
+       "smelling of alcohol",
+       "smell of alcohol",
+       "under the influence of alcohol",
+       "alcohol",
+       "drunk",
+       "ara",
+       "after drinking alcohol",
+       "after alcohol",
+       "after drinking ara",
+       "after ara",
+       "after drinking",
+       "drank alcohol",
+       "drank ara",
+       "drinking alcohol today",
+       "smell of alcohol",
+       "alcohol smell",
+       "under alcohol",
+       "under influence of alcohol",
+       "under the influence of alcohol"
+      ]
+     }
+    ]
    }
   ],
   "danger": [
@@ -7112,7 +7619,10 @@ OPD_DATA.add("childPresentations", {
     {"id": "dengue", "weight": 0.4},
     {"id": "poisoning", "weight": 0.3},
     {"id": "hus", "weight": 0.3},
-    {"id": "pneumonia", "weight": 0.4}
+    {"id": "pneumonia", "weight": 0.4},
+    {"id": "methanol-poisoning", "weight": 0.3},
+    {"id": "mad-honey-poisoning", "weight": 0.3},
+    {"id": "alcohol-intoxication", "weight": 0.3}
    ],
    "vomit": [
     {"id": "gastroenteritis", "weight": 2.4},
@@ -7142,7 +7652,10 @@ OPD_DATA.add("childPresentations", {
     {"id": "constipation", "weight": 0.6},
     {"id": "dengue", "weight": 0.5},
     {"id": "malaria", "weight": 0.5},
-    {"id": "enteric-fever", "weight": 0.4}
+    {"id": "enteric-fever", "weight": 0.4},
+    {"id": "methanol-poisoning", "weight": 0.3},
+    {"id": "mad-honey-poisoning", "weight": 0.3},
+    {"id": "alcohol-intoxication", "weight": 0.3}
    ],
    "both": [
     {"id": "gastroenteritis", "weight": 3.8},
@@ -7166,7 +7679,10 @@ OPD_DATA.add("childPresentations", {
     {"id": "giardiasis", "weight": 0.5},
     {"id": "acute-hepatitis", "weight": 0.4},
     {"id": "bowel-obstruction", "weight": 0.4},
-    {"id": "hus", "weight": 0.3}
+    {"id": "hus", "weight": 0.3},
+    {"id": "methanol-poisoning", "weight": 0.3},
+    {"id": "mad-honey-poisoning", "weight": 0.3},
+    {"id": "alcohol-intoxication", "weight": 0.3}
    ],
    "loose-blood": [
     {"id": "dysentery", "weight": 3.4},
@@ -7181,7 +7697,10 @@ OPD_DATA.add("childPresentations", {
     {"id": "medicine-gut-upset", "weight": 0.4},
     {"id": "worms", "weight": 0.4},
     {"id": "abdominal-tb", "weight": 0.3},
-    {"id": "volvulus", "weight": 0.4}
+    {"id": "volvulus", "weight": 0.4},
+    {"id": "methanol-poisoning", "weight": 0.3},
+    {"id": "mad-honey-poisoning", "weight": 0.3},
+    {"id": "alcohol-intoxication", "weight": 0.3}
    ],
    "blood": [
     {"id": "piles-fissure", "weight": 2.6},
@@ -7195,7 +7714,10 @@ OPD_DATA.add("childPresentations", {
     {"id": "hus", "weight": 0.6},
     {"id": "worms", "weight": 0.4},
     {"id": "gastritis-ulcer", "weight": 0.5},
-    {"id": "volvulus", "weight": 0.5}
+    {"id": "volvulus", "weight": 0.5},
+    {"id": "methanol-poisoning", "weight": 0.3},
+    {"id": "mad-honey-poisoning", "weight": 0.3},
+    {"id": "alcohol-intoxication", "weight": 0.3}
    ]
   }
  },
@@ -14632,6 +15154,275 @@ OPD_DATA.add("childPresentations", {
     "people": [
      {"toM": 24, "add": 0.3}
     ]
+   },
+   {
+    "id": "methanol-poisoning",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "blurred vision",
+       "blurring of vision",
+       "blurry vision",
+       "dim vision",
+       "vision dim",
+       "vision blurred",
+       "loss of vision",
+       "vision loss",
+       "reduced vision",
+       "poor vision",
+       "cannot see",
+       "can not see",
+       "unable to see",
+       "not able to see",
+       "snowfield vision",
+       "snow field",
+       "vision is blurred",
+       "vision is dim",
+       "blindness",
+       "blind",
+       "bov",
+       "dov"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": [
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ],
+      "add": 2
+     },
+     {
+      "words": [
+       "alcohol daily",
+       "daily alcohol",
+       "drinks daily",
+       "drinking daily",
+       "drinks alcohol daily",
+       "alcohol every day",
+       "chronic alcohol",
+       "chronic alcoholic",
+       "alcohol for years",
+       "alcoholic for years"
+      ],
+      "add": -2
+     },
+     {
+      "words": ["night blindness", "blind at night", "cannot see at night", "can not see at night", "poor vision at night"],
+      "add": -5
+     }
+    ],
+    "clues": [
+     {
+      "text": "Alcohol or spirit in the last 2 days",
+      "keywords": [
+       "alcohol",
+       "ara",
+       "spirit",
+       "liquor",
+       "whisky",
+       "rum",
+       "vodka",
+       "drinking alcohol",
+       "drank alcohol",
+       "home brew",
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mad-honey-poisoning",
+    "tag": "Often missed",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["honey", "wild honey", "mad honey", "cliff honey"],
+      "add": 3
+     },
+     {
+      "words": [
+       "slow pulse",
+       "bradycardia",
+       "low bp",
+       "hypotension",
+       "low pulse",
+       "pulse 28",
+       "pulse 29",
+       "pulse 30",
+       "pulse 31",
+       "pulse 32",
+       "pulse 33",
+       "pulse 34",
+       "pulse 35",
+       "pulse 36",
+       "pulse 37",
+       "pulse 38",
+       "pulse 39",
+       "pulse 40",
+       "pulse 41",
+       "pulse 42",
+       "pulse 43",
+       "pulse 44",
+       "pulse 45",
+       "pulse 46",
+       "pulse 47",
+       "pulse 48",
+       "pulse 49"
+      ],
+      "add": 1.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Honey eaten in the last hours",
+      "keywords": ["honey", "wild honey", "mad honey", "cliff honey"]
+     }
+    ]
+   },
+   {
+    "id": "alcohol-intoxication",
+    "tag": "Common",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "alcohol intoxication",
+       "intoxicated",
+       "alcohol poisoning",
+       "alcohol overdose",
+       "ethanol poisoning",
+       "heavily drunk",
+       "dead drunk",
+       "very drunk",
+       "drunk and",
+       "drank too much alcohol",
+       "drank too much ara",
+       "too much alcohol",
+       "too much ara",
+       "binge drinking",
+       "smells of alcohol",
+       "smelling of alcohol",
+       "smell of alcohol",
+       "under the influence of alcohol",
+       "drunk"
+      ],
+      "add": 2
+     },
+     {
+      "words": [
+       "after drinking alcohol",
+       "after alcohol",
+       "after drinking ara",
+       "after ara",
+       "after drinking",
+       "drank alcohol",
+       "drank ara",
+       "drinking alcohol today",
+       "smell of alcohol",
+       "alcohol smell",
+       "under alcohol",
+       "under influence of alcohol",
+       "under the influence of alcohol"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": [
+       "alcohol daily",
+       "daily alcohol",
+       "drinks daily",
+       "drinking daily",
+       "drinks alcohol daily",
+       "alcohol every day",
+       "chronic alcohol",
+       "chronic alcoholic",
+       "alcohol for years",
+       "alcoholic for years"
+      ],
+      "add": -1
+     }
+    ],
+    "clues": [
+     {
+      "text": "Alcohol now",
+      "keywords": [
+       "alcohol intoxication",
+       "intoxicated",
+       "alcohol poisoning",
+       "alcohol overdose",
+       "ethanol poisoning",
+       "heavily drunk",
+       "dead drunk",
+       "very drunk",
+       "drunk and",
+       "drank too much alcohol",
+       "drank too much ara",
+       "too much alcohol",
+       "too much ara",
+       "binge drinking",
+       "smells of alcohol",
+       "smelling of alcohol",
+       "smell of alcohol",
+       "under the influence of alcohol",
+       "alcohol",
+       "drunk",
+       "ara",
+       "after drinking alcohol",
+       "after alcohol",
+       "after drinking ara",
+       "after ara",
+       "after drinking",
+       "drank alcohol",
+       "drank ara",
+       "drinking alcohol today",
+       "smell of alcohol",
+       "alcohol smell",
+       "under alcohol",
+       "under influence of alcohol",
+       "under the influence of alcohol"
+      ]
+     }
+    ]
    }
   ],
   "danger": [
@@ -14728,7 +15519,10 @@ OPD_DATA.add("childPresentations", {
     {"id": "ear-disease", "weight": 1.0},
     {"id": "space-occupying-lesion", "weight": 0.7},
     {"id": "postural-hypotension", "weight": 0.8},
-    {"id": "motion-sickness", "weight": 0.4}
+    {"id": "motion-sickness", "weight": 0.4},
+    {"id": "methanol-poisoning", "weight": 0.3},
+    {"id": "mad-honey-poisoning", "weight": 0.3},
+    {"id": "alcohol-intoxication", "weight": 0.3}
    ],
    "spinning": [
     {"id": "benign-vertigo", "weight": 1.9},
@@ -14743,7 +15537,10 @@ OPD_DATA.add("childPresentations", {
     {"id": "bppv", "weight": 0.4},
     {"id": "anxiety-panic", "weight": 0.5},
     {"id": "epileptic-fit", "weight": 0.4},
-    {"id": "head-injury", "weight": 0.4}
+    {"id": "head-injury", "weight": 0.4},
+    {"id": "methanol-poisoning", "weight": 0.3},
+    {"id": "mad-honey-poisoning", "weight": 0.3},
+    {"id": "alcohol-intoxication", "weight": 0.3}
    ],
    "standing": [
     {"id": "simple-faint", "weight": 2.2},
@@ -14758,7 +15555,10 @@ OPD_DATA.add("childPresentations", {
     {"id": "dka", "weight": 0.4},
     {"id": "adrenal-crisis", "weight": 0.1},
     {"id": "heat-illness", "weight": 0.5},
-    {"id": "acute-mountain-sickness", "weight": 0.4}
+    {"id": "acute-mountain-sickness", "weight": 0.4},
+    {"id": "methanol-poisoning", "weight": 0.3},
+    {"id": "mad-honey-poisoning", "weight": 0.3},
+    {"id": "alcohol-intoxication", "weight": 0.3}
    ],
    "faint": [
     {"id": "simple-faint", "weight": 2.4},
@@ -14774,7 +15574,10 @@ OPD_DATA.add("childPresentations", {
     {"id": "head-injury", "weight": 0.4},
     {"id": "poisoning", "weight": 0.5},
     {"id": "carbon-monoxide", "weight": 0.3},
-    {"id": "anxiety-panic", "weight": 0.4}
+    {"id": "anxiety-panic", "weight": 0.4},
+    {"id": "methanol-poisoning", "weight": 0.3},
+    {"id": "mad-honey-poisoning", "weight": 0.3},
+    {"id": "alcohol-intoxication", "weight": 0.3}
    ],
    "unsteady": [
     {"id": "after-virus-ataxia", "weight": 1.8},
@@ -14790,14 +15593,20 @@ OPD_DATA.add("childPresentations", {
     {"id": "krait-bite", "weight": 0.4},
     {"id": "epileptic-fit", "weight": 0.5},
     {"id": "vestibular-neuritis", "weight": 0.8},
-    {"id": "migraine", "weight": 0.6}
+    {"id": "migraine", "weight": 0.6},
+    {"id": "methanol-poisoning", "weight": 0.3},
+    {"id": "mad-honey-poisoning", "weight": 0.3},
+    {"id": "alcohol-intoxication", "weight": 0.3}
    ],
    "injury": [
     {"id": "head-injury", "weight": 3.0},
     {"id": "epileptic-fit", "weight": 0.8},
     {"id": "bppv", "weight": 0.7},
     {"id": "migraine", "weight": 0.5},
-    {"id": "injury-abuse", "weight": 0.9}
+    {"id": "injury-abuse", "weight": 0.9},
+    {"id": "methanol-poisoning", "weight": 0.3},
+    {"id": "mad-honey-poisoning", "weight": 0.3},
+    {"id": "alcohol-intoxication", "weight": 0.3}
    ],
    "stroke": [
     {"id": "stroke", "weight": 3.0},
@@ -14807,7 +15616,10 @@ OPD_DATA.add("childPresentations", {
     {"id": "meningitis-encephalitis", "weight": 0.9},
     {"id": "low-sugar", "weight": 0.8},
     {"id": "head-injury", "weight": 0.7},
-    {"id": "neurocysticercosis", "weight": 0.7}
+    {"id": "neurocysticercosis", "weight": 0.7},
+    {"id": "methanol-poisoning", "weight": 0.3},
+    {"id": "mad-honey-poisoning", "weight": 0.3},
+    {"id": "alcohol-intoxication", "weight": 0.3}
    ]
   }
  },
@@ -46044,6 +46856,121 @@ OPD_DATA.add("childPresentations", {
       "add": 1.2
      }
     ]
+   },
+   {
+    "id": "methanol-poisoning",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "blurred vision",
+       "blurring of vision",
+       "blurry vision",
+       "dim vision",
+       "vision dim",
+       "vision blurred",
+       "loss of vision",
+       "vision loss",
+       "reduced vision",
+       "poor vision",
+       "cannot see",
+       "can not see",
+       "unable to see",
+       "not able to see",
+       "snowfield vision",
+       "snow field",
+       "vision is blurred",
+       "vision is dim",
+       "blindness",
+       "blind",
+       "bov",
+       "dov"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": [
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ],
+      "add": 2
+     },
+     {
+      "words": [
+       "alcohol daily",
+       "daily alcohol",
+       "drinks daily",
+       "drinking daily",
+       "drinks alcohol daily",
+       "alcohol every day",
+       "chronic alcohol",
+       "chronic alcoholic",
+       "alcohol for years",
+       "alcoholic for years"
+      ],
+      "add": -2
+     },
+     {
+      "words": ["night blindness", "blind at night", "cannot see at night", "can not see at night", "poor vision at night"],
+      "add": -5
+     }
+    ],
+    "clues": [
+     {
+      "text": "Alcohol or spirit in the last 2 days",
+      "keywords": [
+       "alcohol",
+       "ara",
+       "spirit",
+       "liquor",
+       "whisky",
+       "rum",
+       "vodka",
+       "drinking alcohol",
+       "drank alcohol",
+       "home brew",
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ]
+     }
+    ]
    }
   ],
   "testsFrom": [
@@ -46395,7 +47322,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "measles-rubella", "weight": 0.7},
     {"id": "corneal-foreign-body", "weight": 0.8},
     {"id": "preseptal-cellulitis", "weight": 0.6},
-    {"id": "vitamin-a-deficiency", "weight": 0.5}
+    {"id": "vitamin-a-deficiency", "weight": 0.5},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "itch": [
     {"id": "conjunctivitis-allergic", "weight": 4.0},
@@ -46403,7 +47331,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "conjunctivitis-viral", "weight": 1.4},
     {"id": "blepharitis", "weight": 1.4},
     {"id": "allergic-rhinitis", "weight": 1.4},
-    {"id": "eyesight", "weight": 0.6}
+    {"id": "eyesight", "weight": 0.6},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "pain": [
     {"id": "corneal-foreign-body", "weight": 3.0},
@@ -46419,7 +47348,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "vitamin-a-deficiency", "weight": 0.7},
     {"id": "stye-chalazion", "weight": 0.8},
     {"id": "zoster-eye", "weight": 0.5},
-    {"id": "eyesight", "weight": 0.6}
+    {"id": "eyesight", "weight": 0.6},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "injury": [
     {"id": "corneal-abrasion", "weight": 3.0},
@@ -46431,13 +47361,15 @@ OPD_DATA.add("childPresentations", {
     {"id": "lid-laceration", "weight": 1.6},
     {"id": "head-injury", "weight": 1.6},
     {"id": "injury-abuse", "weight": 1.6},
-    {"id": "corneal-ulcer", "weight": 1.0}
+    {"id": "corneal-ulcer", "weight": 1.0},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "chemical": [
     {"id": "chemical-eye", "weight": 4.6},
     {"id": "corneal-abrasion", "weight": 0.6},
     {"id": "corneal-ulcer", "weight": 0.5},
-    {"id": "injury-abuse", "weight": 0.4}
+    {"id": "injury-abuse", "weight": 0.4},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "lid": [
     {"id": "stye-chalazion", "weight": 3.4},
@@ -46449,7 +47381,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "conjunctivitis-bacterial", "weight": 1.2},
     {"id": "corneal-foreign-body", "weight": 0.6},
     {"id": "kawasaki", "weight": 0.2},
-    {"id": "zoster-eye", "weight": 0.3}
+    {"id": "zoster-eye", "weight": 0.3},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "water": [
     {"id": "tear-duct-block", "weight": 2.2},
@@ -46462,7 +47395,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "allergic-rhinitis", "weight": 0.9},
     {"id": "corneal-ulcer", "weight": 0.8},
     {"id": "eyesight", "weight": 0.6},
-    {"id": "vitamin-a-deficiency", "weight": 0.4}
+    {"id": "vitamin-a-deficiency", "weight": 0.4},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "blur": [
     {"id": "eyesight", "weight": 3.4},
@@ -46474,7 +47408,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "corneal-ulcer", "weight": 0.9},
     {"id": "optic-neuritis", "weight": 0.8},
     {"id": "vernal-conjunctivitis", "weight": 0.7},
-    {"id": "congenital-glaucoma", "weight": 0.5}
+    {"id": "congenital-glaucoma", "weight": 0.5},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "sudden": [
     {"id": "optic-neuritis", "weight": 2.4},
@@ -46483,7 +47418,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "open-globe", "weight": 1.0},
     {"id": "uveitis", "weight": 1.4},
     {"id": "eyesight", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0}
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "red": [
     {"id": "conjunctivitis-viral", "weight": 3.1},
@@ -46499,14 +47435,16 @@ OPD_DATA.add("childPresentations", {
     {"id": "vernal-conjunctivitis", "weight": 0.9},
     {"id": "sinusitis-spread", "weight": 0.5},
     {"id": "tear-duct-block", "weight": 0.6},
-    {"id": "herpes-keratitis", "weight": 0.5}
+    {"id": "herpes-keratitis", "weight": 0.5},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "object": [
     {"id": "corneal-foreign-body", "weight": 4.0},
     {"id": "corneal-abrasion", "weight": 2.4},
     {"id": "corneal-ulcer", "weight": 1.5},
     {"id": "open-globe", "weight": 1.2},
-    {"id": "conjunctivitis-viral", "weight": 0.5}
+    {"id": "conjunctivitis-viral", "weight": 0.5},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "ulcer": [
     {"id": "corneal-ulcer", "weight": 4.2},
@@ -46514,46 +47452,53 @@ OPD_DATA.add("childPresentations", {
     {"id": "herpes-keratitis", "weight": 2.0},
     {"id": "leukocoria", "weight": 1.6},
     {"id": "corneal-foreign-body", "weight": 1.4},
-    {"id": "vernal-conjunctivitis", "weight": 1.2}
+    {"id": "vernal-conjunctivitis", "weight": 1.2},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "blood": [
     {"id": "subconjunctival-haemorrhage", "weight": 4.0},
     {"id": "leukaemia", "weight": 0.5},
     {"id": "hyphaema", "weight": 1.6},
     {"id": "conjunctivitis-viral", "weight": 1.0},
-    {"id": "injury-abuse", "weight": 0.8}
+    {"id": "injury-abuse", "weight": 0.8},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "growth": [
     {"id": "stye-chalazion", "weight": 1.8},
     {"id": "leukocoria", "weight": 1.6},
     {"id": "conjunctivitis-allergic", "weight": 1.0},
     {"id": "vitamin-a-deficiency", "weight": 1.2},
-    {"id": "corneal-ulcer", "weight": 1.0}
+    {"id": "corneal-ulcer", "weight": 1.0},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "arc": [
     {"id": "photokeratitis", "weight": 4.4},
     {"id": "corneal-foreign-body", "weight": 1.6},
-    {"id": "conjunctivitis-viral", "weight": 0.8}
+    {"id": "conjunctivitis-viral", "weight": 0.8},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "lash": [
     {"id": "blepharitis", "weight": 2.4},
     {"id": "corneal-abrasion", "weight": 1.4},
     {"id": "conjunctivitis-allergic", "weight": 1.2},
     {"id": "corneal-ulcer", "weight": 1.0},
-    {"id": "tear-duct-block", "weight": 0.8}
+    {"id": "tear-duct-block", "weight": 0.8},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "zoster": [
     {"id": "zoster-eye", "weight": 4.4},
     {"id": "herpes-keratitis", "weight": 2.0},
     {"id": "sinusitis-spread", "weight": 0.5},
-    {"id": "preseptal-cellulitis", "weight": 0.8}
+    {"id": "preseptal-cellulitis", "weight": 0.8},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "floaters": [
     {"id": "uveitis", "weight": 2.0},
     {"id": "eyesight", "weight": 1.6},
     {"id": "optic-neuritis", "weight": 1.0},
     {"id": "leukocoria", "weight": 1.0},
-    {"id": "space-occupying-lesion", "weight": 0.8}
+    {"id": "space-occupying-lesion", "weight": 0.8},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "double": [
     {"id": "squint", "weight": 3.6},
@@ -46562,7 +47507,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "eyesight", "weight": 1.6},
     {"id": "leukocoria", "weight": 1.6},
     {"id": "orbital-fracture", "weight": 0.5},
-    {"id": "sinusitis-spread", "weight": 0.5}
+    {"id": "sinusitis-spread", "weight": 0.5},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "bulge": [
     {"id": "sinusitis-spread", "weight": 3.4},
@@ -46570,30 +47516,37 @@ OPD_DATA.add("childPresentations", {
     {"id": "leukaemia", "weight": 1.4},
     {"id": "congenital-glaucoma", "weight": 1.4},
     {"id": "space-occupying-lesion", "weight": 0.8},
-    {"id": "preseptal-cellulitis", "weight": 1.0}
+    {"id": "preseptal-cellulitis", "weight": 1.0},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "night": [
     {"id": "vitamin-a-deficiency", "weight": 4.0},
     {"id": "eyesight", "weight": 2.0},
-    {"id": "leukocoria", "weight": 0.6}
+    {"id": "leukocoria", "weight": 0.6},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "whitepupil": [
     {"id": "leukocoria", "weight": 5.0},
     {"id": "corneal-ulcer", "weight": 1.2},
     {"id": "vitamin-a-deficiency", "weight": 0.6},
-    {"id": "uveitis", "weight": 0.6}
+    {"id": "uveitis", "weight": 0.6},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "operated": [
-    {"id": "corneal-ulcer", "weight": 1.0}
+    {"id": "corneal-ulcer", "weight": 1.0},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "suddenly": [
-    {"id": "optic-neuritis", "weight": 1.0}
+    {"id": "optic-neuritis", "weight": 1.0},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "hit": [
-    {"id": "corneal-abrasion", "weight": 1.0}
+    {"id": "corneal-abrasion", "weight": 1.0},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "fever": [
-    {"id": "preseptal-cellulitis", "weight": 1.0}
+    {"id": "preseptal-cellulitis", "weight": 1.0},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "sudden-blur": [
     {"id": "optic-neuritis", "weight": 2.4},
@@ -46601,7 +47554,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "uveitis", "weight": 1.4},
     {"id": "eyesight", "weight": 1.4},
     {"id": "leukocoria", "weight": 1.4},
-    {"id": "head-injury", "weight": 0.8}
+    {"id": "head-injury", "weight": 0.8},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "red-pain": [
     {"id": "corneal-foreign-body", "weight": 2.8},
@@ -46613,7 +47567,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "herpes-keratitis", "weight": 1.5},
     {"id": "sinusitis-spread", "weight": 0.9},
     {"id": "vitamin-a-deficiency", "weight": 0.8},
-    {"id": "photokeratitis", "weight": 0.7}
+    {"id": "photokeratitis", "weight": 0.7},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "red-water": [
     {"id": "conjunctivitis-viral", "weight": 3.6},
@@ -46624,40 +47579,47 @@ OPD_DATA.add("childPresentations", {
     {"id": "corneal-ulcer", "weight": 1.0},
     {"id": "tear-duct-block", "weight": 0.8},
     {"id": "kawasaki", "weight": 0.6},
-    {"id": "congenital-glaucoma", "weight": 0.6}
+    {"id": "congenital-glaucoma", "weight": 0.6},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "red-itch": [
     {"id": "conjunctivitis-allergic", "weight": 4.0},
     {"id": "vernal-conjunctivitis", "weight": 2.4},
     {"id": "conjunctivitis-viral", "weight": 1.9},
-    {"id": "blepharitis", "weight": 1.2}
+    {"id": "blepharitis", "weight": 1.2},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "itch-water": [
     {"id": "conjunctivitis-allergic", "weight": 4.0},
     {"id": "vernal-conjunctivitis", "weight": 2.0},
     {"id": "conjunctivitis-viral", "weight": 1.8},
-    {"id": "allergic-rhinitis", "weight": 1.2}
+    {"id": "allergic-rhinitis", "weight": 1.2},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "operated-red": [
     {"id": "corneal-ulcer", "weight": 2.4},
     {"id": "uveitis", "weight": 2.2},
-    {"id": "conjunctivitis-bacterial", "weight": 1.4}
+    {"id": "conjunctivitis-bacterial", "weight": 1.4},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "operated-pain": [
     {"id": "corneal-ulcer", "weight": 2.4},
     {"id": "uveitis", "weight": 2.2},
-    {"id": "corneal-abrasion", "weight": 1.2}
+    {"id": "corneal-abrasion", "weight": 1.2},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "operated-blur": [
     {"id": "uveitis", "weight": 2.0},
     {"id": "corneal-ulcer", "weight": 1.6},
     {"id": "eyesight", "weight": 1.4},
-    {"id": "leukocoria", "weight": 1.0}
+    {"id": "leukocoria", "weight": 1.0},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "operated-sudden": [
     {"id": "uveitis", "weight": 2.2},
     {"id": "optic-neuritis", "weight": 1.4},
-    {"id": "corneal-ulcer", "weight": 1.4}
+    {"id": "corneal-ulcer", "weight": 1.4},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "lid-fever": [
     {"id": "preseptal-cellulitis", "weight": 3.7},
@@ -46666,7 +47628,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "conjunctivitis-bacterial", "weight": 1.2},
     {"id": "kawasaki", "weight": 0.6},
     {"id": "measles-rubella", "weight": 0.5},
-    {"id": "nephrotic", "weight": 0.5}
+    {"id": "nephrotic", "weight": 0.5},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "injury-blood": [
     {"id": "hyphaema", "weight": 3.0},
@@ -46675,7 +47638,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "corneal-abrasion", "weight": 1.8},
     {"id": "orbital-fracture", "weight": 1.5},
     {"id": "injury-abuse", "weight": 1.6},
-    {"id": "head-injury", "weight": 1.4}
+    {"id": "head-injury", "weight": 1.4},
+    {"id": "methanol-poisoning", "weight": 0.3}
    ]
   }
  },
@@ -50075,6 +51039,49 @@ OPD_DATA.add("childPresentations", {
     ]
    },
    {
+    "id": "near-hanging",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Hanging",
+      "keywords": [
+       "attempted hanging",
+       "hanging attempt",
+       "attempt to hang",
+       "attempted to hang",
+       "tried to hang",
+       "tried hanging",
+       "found hanging",
+       "was hanging",
+       "hanged himself",
+       "hanged herself",
+       "hung himself",
+       "hung herself",
+       "hanging himself",
+       "hanging herself",
+       "hang himself",
+       "hang herself",
+       "near hanging",
+       "partial hanging",
+       "hanging by rope",
+       "hanging with rope",
+       "hanging from",
+       "suicidal hanging",
+       "hanging today",
+       "case of hanging",
+       "alleged hanging",
+       "h o hanging",
+       "after hanging",
+       "post hanging",
+       "complete hanging",
+       "suicide by hanging",
+       "hanging by neck",
+       "hanging by the neck"
+      ]
+     }
+    ]
+   },
+   {
     "id": "septic-arthritis",
     "tag": "Often missed",
     "clues": [
@@ -50713,6 +51720,12 @@ OPD_DATA.add("childPresentations", {
     {"id": "jaw-fracture", "weight": 0.2},
     {"id": "tooth-avulsion", "weight": 0.2},
     {"id": "septic-arthritis", "weight": 0.5}
+   ],
+   "hanging": [
+    {"id": "near-hanging", "weight": 4.6},
+    {"id": "spinal-injury", "weight": 2.0},
+    {"id": "physical-assault", "weight": 1.4},
+    {"id": "head-injury", "weight": 1.0}
    ]
   }
  },
@@ -53878,6 +54891,2189 @@ OPD_DATA.add("childPresentations", {
    ],
    "mumps": [
     {"from": 15, "add": -2}
+   ]
+  }
+ },
+ "poison": {
+  "title": "Poisoning, overdose or something swallowed, in a child",
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "pesticide-poisoning",
+    "tag": "Don't miss",
+    "said": [
+     {
+      "words": [
+       "pesticide",
+       "pesticides",
+       "insecticide",
+       "insecticides",
+       "organophosphate",
+       "organophosphates",
+       "organophosphorus",
+       "organophosphorous",
+       "op poisoning",
+       "op compound",
+       "op poison",
+       "carbamate",
+       "carbofuran",
+       "furadan",
+       "chlorpyrifos",
+       "chlorpyriphos",
+       "dimethoate",
+       "malathion",
+       "dichlorvos",
+       "profenofos",
+       "cypermethrin",
+       "pyrethroid"
+      ],
+      "add": 3.4
+     },
+     {
+      "words": [
+       "paraquat",
+       "gramoxone",
+       "glyphosate",
+       "roundup",
+       "round up",
+       "weedicide",
+       "weedicides",
+       "herbicide",
+       "herbicides",
+       "weed killer",
+       "weedkiller",
+       "rat poison",
+       "rats poison",
+       "rat killer",
+       "rat kill",
+       "ratkill",
+       "rat bait",
+       "rat cake",
+       "rat medicine",
+       "mouse poison",
+       "mouse killer",
+       "rodenticide",
+       "bromadiolone",
+       "brodifacoum",
+       "zinc phosphide",
+       "aluminium phosphide",
+       "aluminum phosphide",
+       "phosphide",
+       "celphos"
+      ],
+      "unless": [
+       "pesticide",
+       "pesticides",
+       "insecticide",
+       "insecticides",
+       "organophosphate",
+       "organophosphates",
+       "organophosphorus",
+       "organophosphorous",
+       "op poisoning",
+       "op compound",
+       "op poison",
+       "carbamate",
+       "carbofuran",
+       "furadan",
+       "chlorpyrifos",
+       "chlorpyriphos",
+       "dimethoate",
+       "malathion",
+       "dichlorvos",
+       "profenofos",
+       "cypermethrin",
+       "pyrethroid"
+      ],
+      "add": -1
+     },
+     {
+      "words": [
+       "drooling",
+       "salivation",
+       "excess salivation",
+       "frothing",
+       "froth",
+       "froth from mouth",
+       "sweating",
+       "wet chest",
+       "small pupils",
+       "pinpoint pupils",
+       "pin point pupils",
+       "constricted pupils",
+       "smell of pesticide",
+       "garlic smell",
+       "twitching",
+       "fasciculations",
+       "fasciculation"
+      ],
+      "add": 1.2
+     }
+    ],
+    "clues": [
+     {
+      "text": "Pesticide or insecticide",
+      "keywords": [
+       "pesticide",
+       "pesticides",
+       "insecticide",
+       "insecticides",
+       "organophosphate",
+       "organophosphates",
+       "organophosphorus",
+       "organophosphorous",
+       "op poisoning",
+       "op compound",
+       "op poison",
+       "carbamate",
+       "carbofuran",
+       "furadan",
+       "chlorpyrifos",
+       "chlorpyriphos",
+       "dimethoate",
+       "malathion",
+       "dichlorvos",
+       "profenofos",
+       "cypermethrin",
+       "pyrethroid"
+      ]
+     },
+     {
+      "text": "Drooling, sweating, miosis, twitching",
+      "keywords": [
+       "drooling",
+       "salivation",
+       "excess salivation",
+       "frothing",
+       "froth",
+       "froth from mouth",
+       "sweating",
+       "wet chest",
+       "small pupils",
+       "pinpoint pupils",
+       "pin point pupils",
+       "constricted pupils",
+       "smell of pesticide",
+       "garlic smell",
+       "twitching",
+       "fasciculations",
+       "fasciculation"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "paracetamol-overdose",
+    "tag": "Common",
+    "said": [
+     {
+      "words": ["paracetamol", "pcm", "acetaminophen", "panadol", "crocin", "calpol"],
+      "add": 3.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Paracetamol",
+      "keywords": ["paracetamol", "pcm", "acetaminophen", "panadol", "crocin", "calpol"]
+     }
+    ]
+   },
+   {
+    "id": "sedative-overdose",
+    "tag": "Common",
+    "said": [
+     {
+      "words": [
+       "diazepam",
+       "nitrazepam",
+       "alprazolam",
+       "lorazepam",
+       "clonazepam",
+       "clobazam",
+       "midazolam",
+       "zolpidem",
+       "benzodiazepine",
+       "benzodiazepines",
+       "sleeping tablet",
+       "sleeping tablets",
+       "sleeping pill",
+       "sleeping pills",
+       "sedative",
+       "sedatives",
+       "n10",
+       "phenobarbitone",
+       "phenobarbital"
+      ],
+      "add": 3.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Sleeping tablets or another sedative",
+      "keywords": [
+       "diazepam",
+       "nitrazepam",
+       "alprazolam",
+       "lorazepam",
+       "clonazepam",
+       "clobazam",
+       "midazolam",
+       "zolpidem",
+       "benzodiazepine",
+       "benzodiazepines",
+       "sleeping tablet",
+       "sleeping tablets",
+       "sleeping pill",
+       "sleeping pills",
+       "sedative",
+       "sedatives",
+       "n10",
+       "phenobarbitone",
+       "phenobarbital"
+      ]
+     },
+     {
+      "text": "Drowsy, dysarthria",
+      "keywords": ["drowsy", "sleepy", "slurred speech", "slurring"]
+     }
+    ]
+   },
+   {
+    "id": "alcohol-intoxication",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Alcohol",
+      "keywords": [
+       "alcohol intoxication",
+       "intoxicated",
+       "alcohol poisoning",
+       "alcohol overdose",
+       "ethanol poisoning",
+       "heavily drunk",
+       "dead drunk",
+       "very drunk",
+       "drunk and",
+       "drank too much alcohol",
+       "drank too much ara",
+       "too much alcohol",
+       "too much ara",
+       "binge drinking",
+       "smells of alcohol",
+       "smelling of alcohol",
+       "smell of alcohol",
+       "under the influence of alcohol",
+       "alcohol",
+       "drunk",
+       "ara"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mushroom-poisoning",
+    "tag": "Don't miss",
+    "said": [
+     {
+      "words": ["mushroom", "mushrooms", "shamu", "toadstool", "amanita", "death cap"],
+      "add": 3.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Mushroom",
+      "keywords": ["mushroom", "mushrooms", "shamu", "toadstool", "amanita", "death cap"]
+     },
+     {
+      "text": "Vomiting or loose stools",
+      "keywords": ["vomiting", "vomited", "loose stools", "loose motion", "diarrhoea"]
+     }
+    ]
+   },
+   {
+    "id": "opioid-overdose",
+    "tag": "Don't miss",
+    "said": [
+     {
+      "words": [
+       "tramadol",
+       "codeine",
+       "morphine",
+       "heroin",
+       "opioid",
+       "opium",
+       "methadone",
+       "pethidine",
+       "fentanyl",
+       "sp capsule",
+       "sp capsules",
+       "spasmoproxyvon",
+       "relipen",
+       "cough syrup",
+       "corex",
+       "brown sugar"
+      ],
+      "add": 3.4
+     },
+     {
+      "words": ["pinpoint pupils", "pin point pupils"],
+      "add": 1.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Opioid, codeine syrup or SP capsules",
+      "keywords": [
+       "tramadol",
+       "codeine",
+       "morphine",
+       "heroin",
+       "opioid",
+       "opium",
+       "methadone",
+       "pethidine",
+       "fentanyl",
+       "sp capsule",
+       "sp capsules",
+       "spasmoproxyvon",
+       "relipen",
+       "cough syrup",
+       "corex",
+       "brown sugar"
+      ]
+     },
+     {
+      "text": "Miosis, slow breathing",
+      "keywords": ["pinpoint pupils", "pin point pupils", "slow breathing", "small pupils", "injected drugs"]
+     }
+    ]
+   },
+   {
+    "id": "tricyclic-overdose",
+    "tag": "Don't miss",
+    "said": [
+     {
+      "words": ["amitriptyline", "amitryptiline", "amitriptylline", "imipramine", "nortriptyline", "tricyclic", "tca"],
+      "add": 3.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Amitriptyline",
+      "keywords": ["amitriptyline", "amitryptiline", "amitriptylline", "imipramine", "nortriptyline", "tricyclic", "tca"]
+     },
+     {
+      "text": "A seizure, tachycardia or dry mouth",
+      "keywords": ["seizure", "fits", "fit", "tachycardia", "palpitations", "dry mouth", "wide qrs"]
+     }
+    ]
+   },
+   {
+    "id": "heart-medicine-overdose",
+    "tag": "Don't miss",
+    "said": [
+     {
+      "words": [
+       "amlodipine",
+       "nifedipine",
+       "diltiazem",
+       "verapamil",
+       "atenolol",
+       "propranolol",
+       "metoprolol",
+       "bisoprolol",
+       "carvedilol",
+       "digoxin",
+       "bp tablets",
+       "bp tablet",
+       "blood pressure tablets",
+       "bp medicine",
+       "bp medicines",
+       "heart tablets",
+       "pressure tablets"
+      ],
+      "add": 3.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "BP or heart tablets",
+      "keywords": [
+       "amlodipine",
+       "nifedipine",
+       "diltiazem",
+       "verapamil",
+       "atenolol",
+       "propranolol",
+       "metoprolol",
+       "bisoprolol",
+       "carvedilol",
+       "digoxin",
+       "bp tablets",
+       "bp tablet",
+       "blood pressure tablets",
+       "bp medicine",
+       "bp medicines",
+       "heart tablets",
+       "pressure tablets"
+      ]
+     },
+     {
+      "text": "Bradycardia or hypotension",
+      "keywords": [
+       "slow pulse",
+       "bradycardia",
+       "low bp",
+       "hypotension",
+       "low pulse",
+       "pulse 28",
+       "pulse 29",
+       "pulse 30",
+       "pulse 31",
+       "pulse 32",
+       "pulse 33",
+       "pulse 34",
+       "pulse 35",
+       "pulse 36",
+       "pulse 37",
+       "pulse 38",
+       "pulse 39",
+       "pulse 40",
+       "pulse 41",
+       "pulse 42",
+       "pulse 43",
+       "pulse 44",
+       "pulse 45",
+       "pulse 46",
+       "pulse 47",
+       "pulse 48",
+       "pulse 49"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "weedkiller-poisoning",
+    "tag": "Don't miss",
+    "said": [
+     {
+      "words": [
+       "paraquat",
+       "gramoxone",
+       "glyphosate",
+       "roundup",
+       "round up",
+       "weedicide",
+       "weedicides",
+       "herbicide",
+       "herbicides",
+       "weed killer",
+       "weedkiller"
+      ],
+      "add": 3.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Weed killer",
+      "keywords": [
+       "paraquat",
+       "gramoxone",
+       "glyphosate",
+       "roundup",
+       "round up",
+       "weedicide",
+       "weedicides",
+       "herbicide",
+       "herbicides",
+       "weed killer",
+       "weedkiller"
+      ]
+     },
+     {
+      "text": "Burning mouth",
+      "keywords": ["burning mouth", "mouth burning", "mouth ulcers", "burning throat"]
+     }
+    ]
+   },
+   {
+    "id": "rat-poison",
+    "tag": "Don't miss",
+    "said": [
+     {
+      "words": [
+       "rat poison",
+       "rats poison",
+       "rat killer",
+       "rat kill",
+       "ratkill",
+       "rat bait",
+       "rat cake",
+       "rat medicine",
+       "mouse poison",
+       "mouse killer",
+       "rodenticide",
+       "bromadiolone",
+       "brodifacoum",
+       "zinc phosphide",
+       "aluminium phosphide",
+       "aluminum phosphide",
+       "phosphide",
+       "celphos"
+      ],
+      "add": 3.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Rat poison",
+      "keywords": [
+       "rat poison",
+       "rats poison",
+       "rat killer",
+       "rat kill",
+       "ratkill",
+       "rat bait",
+       "rat cake",
+       "rat medicine",
+       "mouse poison",
+       "mouse killer",
+       "rodenticide",
+       "bromadiolone",
+       "brodifacoum",
+       "zinc phosphide",
+       "aluminium phosphide",
+       "aluminum phosphide",
+       "phosphide",
+       "celphos"
+      ]
+     },
+     {
+      "text": "Bleeding",
+      "keywords": ["bleeding", "bruises", "haematuria", "blood in urine"]
+     }
+    ]
+   },
+   {
+    "id": "mad-honey-poisoning",
+    "tag": "Often missed",
+    "said": [
+     {
+      "words": ["honey", "wild honey", "mad honey", "cliff honey"],
+      "add": 4.2
+     }
+    ],
+    "clues": [
+     {
+      "text": "Honey",
+      "keywords": ["honey", "wild honey", "mad honey", "cliff honey"]
+     },
+     {
+      "text": "Bradycardia, hypotension, faint",
+      "keywords": [
+       "slow pulse",
+       "bradycardia",
+       "low bp",
+       "hypotension",
+       "low pulse",
+       "pulse 28",
+       "pulse 29",
+       "pulse 30",
+       "pulse 31",
+       "pulse 32",
+       "pulse 33",
+       "pulse 34",
+       "pulse 35",
+       "pulse 36",
+       "pulse 37",
+       "pulse 38",
+       "pulse 39",
+       "pulse 40",
+       "pulse 41",
+       "pulse 42",
+       "pulse 43",
+       "pulse 44",
+       "pulse 45",
+       "pulse 46",
+       "pulse 47",
+       "pulse 48",
+       "pulse 49",
+       "fainted",
+       "faint",
+       "syncope",
+       "dizzy",
+       "dizziness"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "aconite-poisoning",
+    "tag": "Don't miss",
+    "said": [
+     {
+      "words": [
+       "aconite",
+       "aconitum",
+       "tshendu",
+       "tsendu",
+       "monkshood",
+       "wild root",
+       "wild roots",
+       "medicinal root",
+       "traditional medicine",
+       "herbal medicine"
+      ],
+      "add": 4
+     }
+    ],
+    "clues": [
+     {
+      "text": "A wild root or herbal medicine",
+      "keywords": [
+       "aconite",
+       "aconitum",
+       "tshendu",
+       "tsendu",
+       "monkshood",
+       "wild root",
+       "wild roots",
+       "medicinal root",
+       "traditional medicine",
+       "herbal medicine"
+      ]
+     },
+     {
+      "text": "Tingling mouth, irregular pulse",
+      "keywords": ["tingling", "tingling mouth", "numb mouth", "numb tongue", "palpitations", "irregular pulse"]
+     }
+    ]
+   },
+   {
+    "id": "datura-poisoning",
+    "tag": "Often missed",
+    "said": [
+     {
+      "words": ["datura", "dhatura", "thorn apple", "jimsonweed"],
+      "add": 4.2
+     }
+    ],
+    "clues": [
+     {
+      "text": "Datura",
+      "keywords": ["datura", "dhatura", "thorn apple", "jimsonweed"]
+     },
+     {
+      "text": "Confused, dry, wide pupils",
+      "keywords": [
+       "confused",
+       "confusion",
+       "dry mouth",
+       "dilated pupils",
+       "wide pupils",
+       "hallucination",
+       "hallucinations",
+       "seeing things",
+       "agitated",
+       "flushed"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "methanol-poisoning",
+    "tag": "Don't miss",
+    "said": [
+     {
+      "words": [
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ],
+      "add": 3.6
+     },
+     {
+      "words": [
+       "blurred vision",
+       "blurring of vision",
+       "blurry vision",
+       "dim vision",
+       "vision dim",
+       "vision blurred",
+       "loss of vision",
+       "vision loss",
+       "reduced vision",
+       "poor vision",
+       "cannot see",
+       "can not see",
+       "unable to see",
+       "not able to see",
+       "snowfield vision",
+       "snow field",
+       "vision is blurred",
+       "vision is dim",
+       "blindness",
+       "blind",
+       "bov",
+       "dov"
+      ],
+      "add": 2.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Spirit, sanitiser or unknown alcohol",
+      "keywords": [
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ]
+     },
+     {
+      "text": "Blurred vision",
+      "keywords": [
+       "blurred vision",
+       "blurring of vision",
+       "blurry vision",
+       "dim vision",
+       "vision dim",
+       "vision blurred",
+       "loss of vision",
+       "vision loss",
+       "reduced vision",
+       "poor vision",
+       "cannot see",
+       "can not see",
+       "unable to see",
+       "not able to see",
+       "snowfield vision",
+       "snow field",
+       "vision is blurred",
+       "vision is dim",
+       "blindness",
+       "blind",
+       "bov",
+       "dov"
+      ]
+     },
+     {
+      "text": "Fast deep (Kussmaul) breathing",
+      "keywords": ["deep breathing", "fast breathing", "kussmaul"]
+     }
+    ]
+   },
+   {
+    "id": "kerosene-poisoning",
+    "tag": "Common",
+    "said": [
+     {
+      "words": [
+       "kerosene",
+       "petrol",
+       "diesel",
+       "thinner",
+       "paint thinner",
+       "turpentine",
+       "lamp oil",
+       "lighter fluid",
+       "paraffin",
+       "glue sniffing",
+       "sniffing glue",
+       "solvent"
+      ],
+      "add": 3.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Kerosene or petrol",
+      "keywords": [
+       "kerosene",
+       "petrol",
+       "diesel",
+       "thinner",
+       "paint thinner",
+       "turpentine",
+       "lamp oil",
+       "lighter fluid",
+       "paraffin",
+       "glue sniffing",
+       "sniffing glue",
+       "solvent"
+      ]
+     },
+     {
+      "text": "Cough or breathless",
+      "keywords": ["cough", "coughing", "choked", "breathless", "difficulty breathing"]
+     }
+    ]
+   },
+   {
+    "id": "corrosive-ingestion",
+    "tag": "Don't miss",
+    "said": [
+     {
+      "words": [
+       "acid",
+       "battery acid",
+       "battery water",
+       "toilet cleaner",
+       "harpic",
+       "drain cleaner",
+       "floor cleaner",
+       "caustic soda",
+       "caustic",
+       "corrosive",
+       "alkali",
+       "bleach",
+       "phenol",
+       "phenyl",
+       "phenyle",
+       "lysol",
+       "detergent",
+       "dettol",
+       "formalin"
+      ],
+      "add": 3.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Acid, bleach or a cleaner",
+      "keywords": [
+       "acid",
+       "battery acid",
+       "battery water",
+       "toilet cleaner",
+       "harpic",
+       "drain cleaner",
+       "floor cleaner",
+       "caustic soda",
+       "caustic",
+       "corrosive",
+       "alkali",
+       "bleach",
+       "phenol",
+       "phenyl",
+       "phenyle",
+       "lysol",
+       "detergent",
+       "dettol",
+       "formalin"
+      ]
+     },
+     {
+      "text": "Drooling, cannot swallow, hoarse",
+      "keywords": [
+       "drooling",
+       "cannot swallow",
+       "unable to swallow",
+       "difficulty swallowing",
+       "hoarse",
+       "stridor",
+       "burning mouth",
+       "mouth burning"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "carbon-monoxide",
+    "tag": "Don't miss",
+    "said": [
+     {
+      "words": ["carbon monoxide", "co poisoning", "bukhari", "charcoal burning"],
+      "add": 1
+     }
+    ],
+    "clues": [
+     {
+      "text": "Bukhari, charcoal or a gas heater in a closed room",
+      "keywords": [
+       "carbon monoxide",
+       "co poisoning",
+       "gas poisoning",
+       "gas inhalation",
+       "inhaled gas",
+       "gas leak",
+       "gas leakage",
+       "toxic gas",
+       "chlorine gas",
+       "bukhari",
+       "charcoal fire",
+       "coal fire",
+       "charcoal burning",
+       "coal burning",
+       "generator in the room",
+       "fumes"
+      ]
+     },
+     {
+      "text": "Others at home ill too",
+      "keywords": ["family also ill", "others also ill", "whole family", "all family members"]
+     }
+    ]
+   },
+   {
+    "id": "swallowed-object",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Something swallowed",
+      "keywords": [
+       "swallowed button battery",
+       "swallowed button batteries",
+       "swallowed button cell",
+       "swallowed battery",
+       "swallowed batteries",
+       "swallowed disc battery",
+       "swallowed magnet",
+       "swallowed magnets",
+       "swallowed pin",
+       "swallowed pins",
+       "swallowed safety pin",
+       "swallowed needle",
+       "swallowed needles",
+       "swallowed nail",
+       "swallowed screw",
+       "swallowed blade",
+       "swallowed razor blade",
+       "swallowed glass",
+       "swallowed piece of glass",
+       "swallowed fish bone",
+       "swallowed fishbone",
+       "swallowed chicken bone",
+       "swallowed meat bone",
+       "swallowed bone",
+       "swallowed toothpick",
+       "swallowed denture",
+       "swallowed wire",
+       "swallowed coin",
+       "swallowed coins",
+       "swallowed marble",
+       "swallowed button",
+       "swallowed ring",
+       "swallowed toy",
+       "swallowed toy part",
+       "swallowed bead",
+       "swallowed stone",
+       "swallowed seed",
+       "swallowed plastic piece",
+       "swallowed bottle cap",
+       "swallowed foreign body",
+       "swallowed fb",
+       "swallowed object",
+       "swallowed metal piece",
+       "swallowed key",
+       "swallowed meat bolus",
+       "swallowed food bolus",
+       "swallowed a button battery",
+       "swallowed a button batteries",
+       "swallowed a button cell",
+       "swallowed a battery",
+       "swallowed a batteries",
+       "swallowed a disc battery",
+       "swallowed a magnet",
+       "swallowed a magnets",
+       "swallowed a pin",
+       "swallowed a pins",
+       "swallowed a safety pin",
+       "swallowed a needle",
+       "swallowed a needles",
+       "swallowed a nail",
+       "swallowed a screw",
+       "swallowed a blade",
+       "swallowed a razor blade",
+       "swallowed a glass",
+       "swallowed a piece of glass",
+       "swallowed a fish bone",
+       "swallowed a fishbone",
+       "swallowed a chicken bone",
+       "swallowed a meat bone",
+       "swallowed a bone",
+       "swallowed a toothpick",
+       "swallowed a denture",
+       "swallowed a wire",
+       "swallowed a coin",
+       "swallowed a coins",
+       "swallowed a marble",
+       "swallowed a button",
+       "swallowed a ring",
+       "swallowed a toy",
+       "swallowed a toy part",
+       "swallowed a bead",
+       "swallowed a stone",
+       "swallowed a seed",
+       "swallowed a plastic piece",
+       "swallowed a bottle cap",
+       "swallowed a foreign body",
+       "swallowed a fb",
+       "swallowed a object",
+       "swallowed a metal piece",
+       "swallowed a key",
+       "swallowed a meat bolus",
+       "swallowed a food bolus",
+       "ingested button battery",
+       "ingested button batteries",
+       "ingested button cell",
+       "ingested battery",
+       "ingested batteries",
+       "ingested disc battery",
+       "ingested magnet",
+       "ingested magnets",
+       "ingested pin",
+       "ingested pins",
+       "ingested safety pin",
+       "ingested needle",
+       "ingested needles",
+       "ingested nail",
+       "ingested screw",
+       "ingested blade",
+       "ingested razor blade",
+       "ingested glass",
+       "ingested piece of glass",
+       "ingested fish bone",
+       "ingested fishbone",
+       "ingested chicken bone",
+       "ingested meat bone",
+       "ingested bone",
+       "ingested toothpick",
+       "ingested denture",
+       "ingested wire",
+       "ingested coin",
+       "ingested coins",
+       "ingested marble",
+       "ingested button",
+       "ingested ring",
+       "ingested toy",
+       "ingested toy part",
+       "ingested bead",
+       "ingested stone",
+       "ingested seed",
+       "ingested plastic piece",
+       "ingested bottle cap",
+       "ingested foreign body",
+       "ingested fb",
+       "ingested object",
+       "ingested metal piece",
+       "ingested key",
+       "ingested meat bolus",
+       "ingested food bolus",
+       "button battery swallowed",
+       "button batteries swallowed",
+       "button cell swallowed",
+       "battery swallowed",
+       "batteries swallowed",
+       "disc battery swallowed",
+       "magnet swallowed",
+       "magnets swallowed",
+       "pin swallowed",
+       "pins swallowed",
+       "safety pin swallowed",
+       "needle swallowed",
+       "needles swallowed",
+       "nail swallowed",
+       "screw swallowed",
+       "blade swallowed",
+       "razor blade swallowed",
+       "glass swallowed",
+       "piece of glass swallowed",
+       "fish bone swallowed",
+       "fishbone swallowed",
+       "chicken bone swallowed",
+       "meat bone swallowed",
+       "bone swallowed",
+       "toothpick swallowed",
+       "denture swallowed",
+       "wire swallowed",
+       "coin swallowed",
+       "coins swallowed",
+       "marble swallowed",
+       "button swallowed",
+       "ring swallowed",
+       "toy swallowed",
+       "toy part swallowed",
+       "bead swallowed",
+       "stone swallowed",
+       "seed swallowed",
+       "plastic piece swallowed",
+       "bottle cap swallowed",
+       "foreign body swallowed",
+       "fb swallowed",
+       "object swallowed",
+       "metal piece swallowed",
+       "key swallowed",
+       "meat bolus swallowed",
+       "food bolus swallowed",
+       "fish bone in throat",
+       "fish bone stuck",
+       "bone stuck in throat",
+       "food stuck in throat",
+       "meat stuck in throat",
+       "food bolus",
+       "foreign body throat",
+       "foreign body in throat",
+       "foreign body ingestion",
+       "swallowed foreign body",
+       "foreign body ingested",
+       "foreign body oesophagus",
+       "swallowed an object",
+       "swallowed object",
+       "coin in throat",
+       "coin in the throat",
+       "coin stuck in throat",
+       "coin stuck in the throat",
+       "battery in throat",
+       "battery in the throat",
+       "battery stuck in throat",
+       "battery stuck in the throat",
+       "button in throat",
+       "button in the throat",
+       "button stuck in throat",
+       "button stuck in the throat",
+       "denture in throat",
+       "denture in the throat",
+       "denture stuck in throat",
+       "denture stuck in the throat",
+       "chicken bone in throat",
+       "chicken bone in the throat",
+       "chicken bone stuck in throat",
+       "chicken bone stuck in the throat",
+       "needle in throat",
+       "needle in the throat",
+       "needle stuck in throat",
+       "needle stuck in the throat",
+       "pin in throat",
+       "pin in the throat",
+       "pin stuck in throat",
+       "pin stuck in the throat"
+      ]
+     },
+     {
+      "text": "Drooling, cannot swallow",
+      "keywords": ["drooling", "cannot swallow", "unable to swallow", "pain on swallowing"]
+     }
+    ]
+   },
+   {
+    "id": "other-overdose",
+    "tag": "Common",
+    "said": [
+     {
+      "words": [
+       "aspirin",
+       "wintergreen",
+       "methyl salicylate",
+       "phenytoin",
+       "carbamazepine",
+       "valproate",
+       "isoniazid",
+       "inh",
+       "tb tablets",
+       "ibuprofen",
+       "diclofenac",
+       "chloroquine",
+       "hydroxychloroquine",
+       "quinine",
+       "metformin",
+       "colchicine",
+       "chlorpheniramine",
+       "promethazine",
+       "cetirizine",
+       "fluoxetine",
+       "sertraline",
+       "risperidone",
+       "olanzapine",
+       "haloperidol",
+       "lithium",
+       "theophylline",
+       "clonidine",
+       "camphor",
+       "antidepressant",
+       "antidepressants",
+       "antibiotics"
+      ],
+      "add": 3.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Another medicine",
+      "keywords": [
+       "aspirin",
+       "wintergreen",
+       "methyl salicylate",
+       "phenytoin",
+       "carbamazepine",
+       "valproate",
+       "isoniazid",
+       "inh",
+       "tb tablets",
+       "ibuprofen",
+       "diclofenac",
+       "chloroquine",
+       "hydroxychloroquine",
+       "quinine",
+       "metformin",
+       "colchicine",
+       "chlorpheniramine",
+       "promethazine",
+       "cetirizine",
+       "fluoxetine",
+       "sertraline",
+       "risperidone",
+       "olanzapine",
+       "haloperidol",
+       "lithium",
+       "theophylline",
+       "clonidine",
+       "camphor",
+       "antidepressant",
+       "antidepressants",
+       "antibiotics",
+       "double dose",
+       "wrong medicine",
+       "wrong tablet",
+       "wrong dose",
+       "extra dose",
+       "excess dose",
+       "excess medicine",
+       "dosing error",
+       "dose error",
+       "medication error",
+       "too much medicine",
+       "given too much medicine"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "iron-overdose",
+    "tag": "Don't miss",
+    "said": [
+     {
+      "words": [
+       "iron tablet",
+       "iron tablets",
+       "iron pills",
+       "iron",
+       "ferrous",
+       "ferrous sulphate",
+       "ferrous sulfate",
+       "ifa tablets",
+       "iron folate",
+       "iron syrup"
+      ],
+      "add": 3.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Iron tablets",
+      "keywords": [
+       "iron tablet",
+       "iron tablets",
+       "iron pills",
+       "iron",
+       "ferrous",
+       "ferrous sulphate",
+       "ferrous sulfate",
+       "ifa tablets",
+       "iron folate",
+       "iron syrup"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "low-sugar",
+    "tag": "Don't miss",
+    "noSigns": true,
+    "said": [
+     {
+      "words": [
+       "glipizide",
+       "glibenclamide",
+       "gliclazide",
+       "glimepiride",
+       "insulin",
+       "diabetes tablets",
+       "diabetes tablet",
+       "diabetic tablets",
+       "sugar tablets",
+       "diabetes medicine"
+      ],
+      "add": 4.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Diabetes tablets or insulin",
+      "keywords": [
+       "glipizide",
+       "glibenclamide",
+       "gliclazide",
+       "glimepiride",
+       "insulin",
+       "diabetes tablets",
+       "diabetes tablet",
+       "diabetic tablets",
+       "sugar tablets",
+       "diabetes medicine"
+      ]
+     },
+     {
+      "text": "Sweating, shaking, drowsy",
+      "keywords": ["sweating", "shaking", "tremor", "drowsy", "low sugar", "rbs low"]
+     }
+    ]
+   },
+   {
+    "id": "head-injury",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["head injury", "head wound", "scalp wound"],
+      "add": 2
+     }
+    ],
+    "clues": [
+     {
+      "text": "A fall, a fight or a head wound",
+      "keywords": ["fell", "fall", "fallen", "fight", "beaten", "head injury", "scalp wound", "head wound"]
+     }
+    ]
+   },
+   {
+    "id": "smoke-inhalation",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["house fire", "soot", "smoke inhalation"],
+      "add": 3
+     }
+    ],
+    "clues": [
+     {
+      "text": "Fire, smoke",
+      "keywords": ["smoke inhalation", "inhaled smoke", "smoke in the house", "smoke filled room", "house fire", "soot", "fire"]
+     }
+    ]
+   },
+   {
+    "id": "gastroenteritis",
+    "tag": "Common",
+    "onlySaid": true,
+    "noSigns": true,
+    "clues": [
+     {
+      "text": "Vomiting or loose stools",
+      "keywords": ["vomiting", "vomited", "loose stools", "loose motion", "diarrhoea"]
+     }
+    ]
+   },
+   {
+    "id": "poisoning",
+    "tag": "Don't miss",
+    "noSigns": true,
+    "said": [
+     {
+      "words": ["lead", "lead poisoning"],
+      "add": 3
+     },
+     {
+      "words": [
+       "pesticide",
+       "pesticides",
+       "insecticide",
+       "insecticides",
+       "organophosphate",
+       "organophosphates",
+       "organophosphorus",
+       "organophosphorous",
+       "op poisoning",
+       "op compound",
+       "op poison",
+       "carbamate",
+       "carbofuran",
+       "furadan",
+       "chlorpyrifos",
+       "chlorpyriphos",
+       "dimethoate",
+       "malathion",
+       "dichlorvos",
+       "profenofos",
+       "cypermethrin",
+       "pyrethroid",
+       "paraquat",
+       "gramoxone",
+       "glyphosate",
+       "roundup",
+       "round up",
+       "weedicide",
+       "weedicides",
+       "herbicide",
+       "herbicides",
+       "weed killer",
+       "weedkiller",
+       "rat poison",
+       "rats poison",
+       "rat killer",
+       "rat kill",
+       "ratkill",
+       "rat bait",
+       "rat cake",
+       "rat medicine",
+       "mouse poison",
+       "mouse killer",
+       "rodenticide",
+       "bromadiolone",
+       "brodifacoum",
+       "zinc phosphide",
+       "aluminium phosphide",
+       "aluminum phosphide",
+       "phosphide",
+       "celphos",
+       "paracetamol",
+       "pcm",
+       "acetaminophen",
+       "panadol",
+       "crocin",
+       "calpol",
+       "amitriptyline",
+       "amitryptiline",
+       "amitriptylline",
+       "imipramine",
+       "nortriptyline",
+       "tricyclic",
+       "tca",
+       "tramadol",
+       "codeine",
+       "morphine",
+       "heroin",
+       "opioid",
+       "opium",
+       "methadone",
+       "pethidine",
+       "fentanyl",
+       "sp capsule",
+       "sp capsules",
+       "spasmoproxyvon",
+       "relipen",
+       "cough syrup",
+       "corex",
+       "brown sugar",
+       "diazepam",
+       "nitrazepam",
+       "alprazolam",
+       "lorazepam",
+       "clonazepam",
+       "clobazam",
+       "midazolam",
+       "zolpidem",
+       "benzodiazepine",
+       "benzodiazepines",
+       "sleeping tablet",
+       "sleeping tablets",
+       "sleeping pill",
+       "sleeping pills",
+       "sedative",
+       "sedatives",
+       "n10",
+       "phenobarbitone",
+       "phenobarbital",
+       "amlodipine",
+       "nifedipine",
+       "diltiazem",
+       "verapamil",
+       "atenolol",
+       "propranolol",
+       "metoprolol",
+       "bisoprolol",
+       "carvedilol",
+       "digoxin",
+       "bp tablets",
+       "bp tablet",
+       "blood pressure tablets",
+       "bp medicine",
+       "bp medicines",
+       "heart tablets",
+       "pressure tablets",
+       "iron tablet",
+       "iron tablets",
+       "iron pills",
+       "iron",
+       "ferrous",
+       "ferrous sulphate",
+       "ferrous sulfate",
+       "ifa tablets",
+       "iron folate",
+       "iron syrup",
+       "mushroom",
+       "mushrooms",
+       "shamu",
+       "toadstool",
+       "amanita",
+       "death cap",
+       "honey",
+       "wild honey",
+       "mad honey",
+       "cliff honey",
+       "aconite",
+       "tshendu",
+       "datura",
+       "alcohol intoxication",
+       "intoxicated",
+       "alcohol poisoning",
+       "alcohol overdose",
+       "ethanol poisoning",
+       "heavily drunk",
+       "dead drunk",
+       "very drunk",
+       "drunk and",
+       "drank too much alcohol",
+       "drank too much ara",
+       "too much alcohol",
+       "too much ara",
+       "binge drinking",
+       "smells of alcohol",
+       "smelling of alcohol",
+       "smell of alcohol",
+       "under the influence of alcohol",
+       "alcohol",
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara",
+       "kerosene",
+       "petrol",
+       "diesel",
+       "thinner",
+       "paint thinner",
+       "turpentine",
+       "lamp oil",
+       "lighter fluid",
+       "paraffin",
+       "glue sniffing",
+       "sniffing glue",
+       "solvent",
+       "acid",
+       "battery acid",
+       "battery water",
+       "toilet cleaner",
+       "harpic",
+       "drain cleaner",
+       "floor cleaner",
+       "caustic soda",
+       "caustic",
+       "corrosive",
+       "alkali",
+       "bleach",
+       "phenol",
+       "phenyl",
+       "phenyle",
+       "lysol",
+       "detergent",
+       "dettol",
+       "formalin",
+       "carbon monoxide",
+       "bukhari",
+       "gas leak",
+       "button battery",
+       "button batteries",
+       "button cell",
+       "battery",
+       "batteries",
+       "disc battery",
+       "magnet",
+       "magnets",
+       "coin",
+       "coins",
+       "marble",
+       "button",
+       "ring",
+       "toy",
+       "toy part",
+       "bead",
+       "stone",
+       "seed",
+       "plastic piece",
+       "bottle cap",
+       "foreign body",
+       "fb",
+       "object",
+       "metal piece",
+       "key",
+       "meat bolus",
+       "food bolus",
+       "pin",
+       "pins",
+       "safety pin",
+       "needle",
+       "needles",
+       "nail",
+       "screw",
+       "blade",
+       "razor blade",
+       "glass",
+       "piece of glass",
+       "fish bone",
+       "fishbone",
+       "chicken bone",
+       "meat bone",
+       "bone",
+       "toothpick",
+       "denture",
+       "wire"
+      ],
+      "add": -4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Nobody knows what",
+      "keywords": [
+       "unknown",
+       "unknown substance",
+       "unknown tablets",
+       "unknown medicine",
+       "unknown poison",
+       "not known",
+       "empty bottle",
+       "lead",
+       "lead poisoning"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "inhaled-object",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Choked, then a cough, wheeze or noisy breathing",
+      "keywords": [
+       "choked",
+       "choking",
+       "coughing",
+       "cough",
+       "wheeze",
+       "wheezing",
+       "stridor",
+       "noisy breathing",
+       "difficulty breathing",
+       "cannot breathe",
+       "turned blue"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["choked", "choking", "stridor", "noisy breathing", "cannot breathe", "turned blue", "wheeze"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "physical-assault",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A story that does not fit, given by someone, or not the first time",
+      "keywords": [
+       "does not fit",
+       "story does not fit",
+       "story changes",
+       "changing story",
+       "different stories",
+       "bruises of different ages",
+       "old bruises",
+       "many bruises",
+       "bruise on ear",
+       "bruises on ear",
+       "bruise on cheek",
+       "bruise on back",
+       "bruise on buttocks",
+       "belt marks",
+       "marks of stick",
+       "stick marks",
+       "hand mark",
+       "slap mark",
+       "cigarette burn",
+       "cigarette burns",
+       "burn on buttocks",
+       "burns on buttocks",
+       "both feet burnt",
+       "both hands burnt",
+       "glove",
+       "stocking",
+       "clear edges",
+       "came late",
+       "brought late",
+       "not brought",
+       "alone at home",
+       "beaten",
+       "beaten by",
+       "hit by father",
+       "hit by mother",
+       "hit by parent",
+       "hit by teacher",
+       "slapped",
+       "shaken",
+       "cannot walk yet",
+       "not yet walking",
+       "not crawling",
+       "given by",
+       "gave poison",
+       "second time",
+       "again poisoned"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "noSigns": true
+   }
+  ],
+  "danger": [
+   {
+    "id": "op",
+    "ddx": "pesticide-poisoning",
+    "sites": ["pesticide"],
+    "text": "Organophosphate: bronchorrhoea, miosis, bradycardia"
+   },
+   {
+    "id": "paraquat",
+    "ddx": "weedkiller-poisoning",
+    "sites": ["pesticide"],
+    "text": "Paraquat, phosphide: any amount can kill, no antidote"
+   },
+   {
+    "id": "liver",
+    "ddx": "paracetamol-overdose",
+    "sites": ["medicine"],
+    "text": "Paracetamol: well on day 1"
+   },
+   {
+    "id": "sugar",
+    "ddx": "low-sugar",
+    "sites": ["medicine", "alcohol"],
+    "text": "Hypoglycaemia: diabetes tablets, alcohol"
+   },
+   {
+    "id": "deathcap",
+    "ddx": "mushroom-poisoning",
+    "sites": ["plant"],
+    "text": "Death cap: vomiting 6 hours or more after the meal"
+   },
+   {
+    "id": "rhythm",
+    "ddx": "aconite-poisoning",
+    "sites": ["plant"],
+    "text": "Aconite, mad honey: slow or irregular pulse"
+   },
+   {
+    "id": "methanol",
+    "ddx": "methanol-poisoning",
+    "sites": ["alcohol", "household"],
+    "text": "Methanol: alcohol, then blurred vision"
+   },
+   {
+    "id": "burnt",
+    "ddx": "corrosive-ingestion",
+    "sites": ["household"],
+    "text": "Acid or alkali: drooling, hoarse, chest or abdominal pain"
+   },
+   {
+    "id": "lungs",
+    "ddx": "kerosene-poisoning",
+    "sites": ["household"],
+    "text": "Kerosene in the lungs: cough, tachypnoea"
+   },
+   {
+    "id": "co",
+    "ddx": "carbon-monoxide",
+    "sites": ["gas"],
+    "text": "Carbon monoxide: SpO₂ reads normal; others ill too"
+   },
+   {
+    "id": "onepill",
+    "ddx": "heart-medicine-overdose",
+    "sites": ["medicine"],
+    "text": "One tablet can kill: BP, heart, diabetes, amitriptyline, opioid, chloroquine; camphor or wintergreen oil"
+   },
+   {
+    "id": "iron",
+    "ddx": "iron-overdose",
+    "sites": ["medicine"],
+    "text": "Iron tablets: vomiting, then a quiet phase"
+   },
+   {
+    "id": "battery",
+    "ddx": "swallowed-object",
+    "sites": ["object"],
+    "text": "Button battery, magnet, sharp object: drooling, will not eat"
+   },
+   {
+    "id": "airway",
+    "ddx": "inhaled-object",
+    "sites": ["object"],
+    "text": "In the airway: choked, then coughs or wheezes"
+   }
+  ],
+  "course": [
+   {
+    "from": 0,
+    "to": 0.0417,
+    "sites": ["medicine", "plant"],
+    "text": "within the hour: the only time that charcoal helps, awake and swallowing"
+   },
+   {
+    "from": 0,
+    "to": 1,
+    "sites": ["medicine"],
+    "text": "paracetamol: the antidote works best within 8 hours, and still helps later"
+   },
+   {
+    "from": 0,
+    "to": 4,
+    "sites": ["pesticide"],
+    "text": "organophosphate: a weak neck or respiratory muscle weakness can come on day 1 to 4"
+   },
+   {
+    "from": 0,
+    "to": 5,
+    "sites": ["plant"],
+    "text": "mushroom: better on day 2, liver failure on day 3 to 5"
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "sites": ["object"],
+    "text": "most things past the stomach come out within days; X-ray again if not seen"
+   }
+  ],
+  "do": [
+   {
+    "text": "Gloves. Airway, breathing, SpO₂, pulse, refill, AVPU, pupils, temperature, RBS. Weigh the child",
+    "lead": true
+   },
+   {
+    "text": "What, how much is missing, when, who else? Send for the bottle, the strip or the plant",
+    "lead": true
+   },
+   {
+    "text": "Pesticide: clothes off, soap and water on skin and hair; staff in gloves and apron, windows open",
+    "sites": ["pesticide"],
+    "named": true,
+    "lead": true
+   },
+   {
+    "text": "ECG now: QRS, QT, rate. Again after 1 and 6 hours",
+    "test": "ecg",
+    "away": "No ECG here: heart tablets, amitriptyline, aconite and mad honey go to a hospital",
+    "sites": ["pesticide", "medicine", "plant", "gas"]
+   },
+   {
+    "text": "Count the strips: mg per kg of each. Always ask about paracetamol",
+    "sites": ["medicine"],
+    "named": true
+   },
+   {
+    "text": "Began within 2 hours, or 6 hours or more after the meal? See everyone who ate it",
+    "sites": ["plant"],
+    "named": true
+   },
+   {
+    "text": "Mouth, voice, saliva; eyes and skin under running water 20 minutes",
+    "sites": ["household"],
+    "named": true
+   },
+   {
+    "text": "Out into fresh air, oxygen by mask; fetch the others from the room",
+    "sites": ["gas"],
+    "named": true
+   },
+   {
+    "text": "X-ray neck, chest and abdomen",
+    "test": "cxr",
+    "away": "No X-ray here: refer now with a battery, magnet, sharp object, drooling or pain; else to the nearest X-ray today",
+    "sites": ["object"],
+    "named": true
+   },
+   {
+    "text": "Button battery, from 1 year, within 12 hours, swallows well: honey 10 mL every 10 minutes, at most 6 times, on the way to the hospital; it never delays the journey",
+    "sites": ["object"],
+    "named": true
+   },
+   {
+    "text": "From about 8 years: alone, kindly, \"Did you want to die?\" Younger: who was at home, does the story fit?",
+    "notSites": ["object", "gas"]
+   },
+   {
+    "text": "Looks well: watch 6 hours; 24 hours for BP, heart, diabetes or opioid tablets, amitriptyline, aconite; 72 hours for organophosphate",
+    "notSites": ["object"]
+   }
+  ],
+  "avoid": [
+   {
+    "text": "Making them vomit: no salt water, no finger, no milk or oil",
+    "notSites": ["gas"]
+   },
+   {
+    "text": "Charcoal when drowsy, after 1 hour, or for kerosene, acid, alkali, alcohol, iron or a liquid organophosphate",
+    "sites": ["medicine", "household", "plant", "pesticide", "alcohol"]
+   },
+   {
+    "text": "Stomach washout as a routine",
+    "notSites": ["gas", "object"]
+   },
+   {
+    "text": "Home because they look well, before the time is over",
+    "sites": ["medicine", "plant", "pesticide"],
+    "named": true
+   },
+   {
+    "text": "Pushing it down with food, or pulling blindly",
+    "sites": ["object"],
+    "named": true
+   },
+   {
+    "text": "Honey under 1 year",
+    "sites": ["object"],
+    "named": true
+   }
+  ],
+  "approach": [
+   {
+    "title": "First: airway, breathing, circulation, sugar",
+    "points": [
+     "Pesticide: gloves; clothes off, wash skin and hair, then keep warm.",
+     "RBS for every drowsy child. ECG for tablets, aconite, honey.",
+     "Dose everything by weight."
+    ],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "title": "One or two can kill a small child",
+    "points": [
+     "Amitriptyline, amlodipine, nifedipine, propranolol, glibenclamide, tramadol, codeine, chloroquine, clonidine.",
+     "Camphor or wintergreen oil: one mouthful.",
+     "Admit 12 to 24 hours, also when well."
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "title": "How much is too much?",
+    "points": [
+     "Paracetamol 150 mg/kg: 10 kg, 3 tablets of 500 mg.",
+     "Iron over 20 mg/kg: 10 kg, over 3 tablets; over 60 mg/kg can kill.",
+     "Not known: count what is missing, and take the worst case."
+    ],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "title": "Mostly harmless in a small amount",
+    "points": [
+     "Crayons, silica gel, toothpaste, soap, one contraceptive tablet.",
+     "Then home with advice, and back if vomiting, sleepy or coughing."
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "title": "Coin, battery, magnet",
+    "points": [
+     "X-ray neck to abdomen for every battery, magnet or coin with drooling or pain.",
+     "Battery in the oesophagus: out within 2 hours. One in the stomach, well: ring the surgeon the same day.",
+     "Past the stomach: over 80% pass. Normal food, look in the stool."
+    ],
+    "sources": ["npds-battery", "guide"]
+   },
+   {
+    "title": "The picture tells the poison",
+    "points": [
+     "Wet, miosis, bradycardia, twitching: organophosphate.",
+     "Dry, hot, wide pupils, confused, tachycardia: datura, amitriptyline, antihistamine.",
+     "Slow breathing, miosis: opioid.",
+     "Sleepy, normal pupils and pulse: sedative, alcohol.",
+     "Bradycardia, hypotension: mad honey, aconite, heart medicines, organophosphate.",
+     "Fast deep (Kussmaul) breathing: methanol, aspirin, late iron.",
+     "Seizures: amitriptyline, tramadol, isoniazid, organophosphate, hypoglycaemia."
+    ],
+    "sources": ["stg2024", "guide"]
+   },
+   {
+    "title": "What not to do",
+    "points": [
+     "Never make a child vomit: no salt water, no finger.",
+     "No charcoal when drowsy, after 1 hour, or for kerosene, acid, alkali, alcohol, iron.",
+     "No stomach washout as a routine."
+    ],
+    "sources": ["guide", "stg2024", "neml2025"]
+   },
+   {
+    "title": "Was it an accident?",
+    "points": [
+     "1 to 4 years: mostly yes. Before a child can walk: another person gave it.",
+     "Second time, late to come, or the story changes: admit, tell the child welfare officer, helpline 1098.",
+     "From about 8 years: ask about self-harm, alone; exams, quarrels, bullying."
+    ],
+    "sources": ["guide"]
+   },
+   {
+    "title": "When to refer",
+    "points": [
+     "Now: pesticide, paraquat, phosphide, BP or heart tablets, amitriptyline, opioid, iron with vomiting, acid or alkali, battery, magnet, drowsy, seizures.",
+     "Antidotes from the district hospital up: acetylcysteine, pralidoxime, naloxone. At every PHC: atropine, charcoal, vitamin K, diazepam."
+    ],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "title": "Before going home",
+    "points": [
+     "Medicines, iron tablets and pesticide in a locked box, up high.",
+     "Never kerosene or cleaner in a drink bottle.",
+     "Batteries taped in; small toys away under 3 years."
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: meningitis or encephalitis, sepsis, a seizure, hypoglycaemia without a poison, head injury (also inflicted), diabetic ketoacidosis, intussusception in a sleepy baby with vomiting, an inborn error of metabolism, lead (pica, pallor, abdominal pain), and krait bite.",
+  "moreWords": [
+   "drank alcohol",
+   "drank ara",
+   "given ara",
+   "took alcohol",
+   "given alcohol",
+   "alcohol intake",
+   "ate tablets",
+   "ate some tablets",
+   "eaten tablets",
+   "ate iron tablets",
+   "ate pills",
+   "ate medicine",
+   "drank medicine",
+   "drank syrup",
+   "swallowed medicine",
+   "swallowed tablets",
+   "ate mothers tablets",
+   "ate soap",
+   "drank detergent",
+   "drank sanitizer",
+   "ate seeds",
+   "ate berries"
+  ],
+  "extraExam": ["general", "growth", "pulse", "eyes", "resp-look", "chest", "cns", "mouth-ears", "skin", "abdomen"],
+  "testsFrom": [
+   {"from": 0, "score": 3}
+  ],
+  "siteDdx": {
+   "pesticide": [
+    {"id": "pesticide-poisoning", "weight": 3.6},
+    {"id": "rat-poison", "weight": 2.6},
+    {"id": "weedkiller-poisoning", "weight": 2.2},
+    {"id": "poisoning", "weight": 1.4},
+    {"id": "physical-assault", "weight": 0.3}
+   ],
+   "medicine": [
+    {"id": "paracetamol-overdose", "weight": 2.6},
+    {"id": "iron-overdose", "weight": 2.4},
+    {"id": "other-overdose", "weight": 2.2},
+    {"id": "heart-medicine-overdose", "weight": 2.2},
+    {"id": "tricyclic-overdose", "weight": 2.2},
+    {"id": "low-sugar", "weight": 2.1},
+    {"id": "opioid-overdose", "weight": 2.1},
+    {"id": "sedative-overdose", "weight": 2.0},
+    {"id": "poisoning", "weight": 1.4},
+    {"id": "physical-assault", "weight": 0.3}
+   ],
+   "plant": [
+    {"id": "mushroom-poisoning", "weight": 3.0},
+    {"id": "datura-poisoning", "weight": 2.5},
+    {"id": "mad-honey-poisoning", "weight": 2.0},
+    {"id": "aconite-poisoning", "weight": 2.0},
+    {"id": "gastroenteritis", "weight": 1.2},
+    {"id": "poisoning", "weight": 1.4},
+    {"id": "physical-assault", "weight": 0.3}
+   ],
+   "alcohol": [
+    {"id": "alcohol-intoxication", "weight": 3.6},
+    {"id": "low-sugar", "weight": 2.8},
+    {"id": "methanol-poisoning", "weight": 2.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "poisoning", "weight": 1.4},
+    {"id": "physical-assault", "weight": 0.3}
+   ],
+   "household": [
+    {"id": "kerosene-poisoning", "weight": 3.2},
+    {"id": "corrosive-ingestion", "weight": 3.0},
+    {"id": "poisoning", "weight": 1.4},
+    {"id": "physical-assault", "weight": 0.3}
+   ],
+   "gas": [
+    {"id": "carbon-monoxide", "weight": 3.8},
+    {"id": "smoke-inhalation", "weight": 2.2},
+    {"id": "pesticide-poisoning", "weight": 0.4},
+    {"id": "poisoning", "weight": 1.4},
+    {"id": "physical-assault", "weight": 0.3}
+   ],
+   "object": [
+    {"id": "swallowed-object", "weight": 4.2},
+    {"id": "inhaled-object", "weight": 2.0},
+    {"id": "corrosive-ingestion", "weight": 0.5},
+    {"id": "poisoning", "weight": 1.4},
+    {"id": "physical-assault", "weight": 0.3}
    ]
   }
  }

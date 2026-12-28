@@ -2217,6 +2217,170 @@ OPD_DATA.add("presentations", {
     "days": [
      {"from": 10, "add": -1}
     ]
+   },
+   {
+    "id": "methanol-poisoning",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "blurred vision",
+       "blurring of vision",
+       "blurry vision",
+       "dim vision",
+       "vision dim",
+       "vision blurred",
+       "loss of vision",
+       "vision loss",
+       "reduced vision",
+       "poor vision",
+       "cannot see",
+       "can not see",
+       "unable to see",
+       "not able to see",
+       "snowfield vision",
+       "snow field",
+       "vision is blurred",
+       "vision is dim",
+       "blindness",
+       "blind",
+       "bov",
+       "dov"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": [
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ],
+      "add": 2
+     },
+     {
+      "words": [
+       "alcohol daily",
+       "daily alcohol",
+       "drinks daily",
+       "drinking daily",
+       "drinks alcohol daily",
+       "alcohol every day",
+       "chronic alcohol",
+       "chronic alcoholic",
+       "alcohol for years",
+       "alcoholic for years"
+      ],
+      "add": -2
+     },
+     {
+      "words": ["night blindness", "blind at night", "cannot see at night", "can not see at night", "poor vision at night"],
+      "add": -5
+     }
+    ],
+    "clues": [
+     {
+      "text": "Alcohol or spirit in the last 2 days",
+      "keywords": [
+       "alcohol",
+       "ara",
+       "spirit",
+       "liquor",
+       "whisky",
+       "rum",
+       "vodka",
+       "drinking alcohol",
+       "drank alcohol",
+       "home brew",
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mad-honey-poisoning",
+    "tag": "Often missed",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["honey", "wild honey", "mad honey", "cliff honey"],
+      "add": 3
+     },
+     {
+      "words": [
+       "slow pulse",
+       "bradycardia",
+       "low bp",
+       "hypotension",
+       "low pulse",
+       "pulse 28",
+       "pulse 29",
+       "pulse 30",
+       "pulse 31",
+       "pulse 32",
+       "pulse 33",
+       "pulse 34",
+       "pulse 35",
+       "pulse 36",
+       "pulse 37",
+       "pulse 38",
+       "pulse 39",
+       "pulse 40",
+       "pulse 41",
+       "pulse 42",
+       "pulse 43",
+       "pulse 44",
+       "pulse 45",
+       "pulse 46",
+       "pulse 47",
+       "pulse 48",
+       "pulse 49"
+      ],
+      "add": 1.4
+     }
+    ],
+    "clues": [
+     {
+      "text": "Honey eaten in the last hours",
+      "keywords": ["honey", "wild honey", "mad honey", "cliff honey"]
+     }
+    ]
    }
   ],
   "sitesAsk": {"label": "Which?", "aria": "Loose stools, vomiting, or both?"},
@@ -2619,7 +2783,9 @@ OPD_DATA.add("presentations", {
      {"id": "adrenal-crisis", "weight": 0.6},
      {"id": "peritonitis", "weight": 0.6},
      {"id": "acute-angle-closure-glaucoma", "weight": 0.5},
-     {"id": "bowel-ischaemia", "weight": 0.3}
+     {"id": "bowel-ischaemia", "weight": 0.3},
+     {"id": "methanol-poisoning", "weight": 0.3},
+     {"id": "mad-honey-poisoning", "weight": 0.3}
     ]
    },
    {
