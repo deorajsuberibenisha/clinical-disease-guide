@@ -18,6 +18,11 @@
   let opdP = null;
   const ensureOpd = () => opdP || (opdP = loadPack("opd", OPDL).catch(e => { opdP = null; throw e; }));
   // Interactive learning: its files sit in <template id="lazylearn"> and load when the section is opened
+  // Bhutan guidelines (js/bt*.js), listed in <template id="lazybt">, loaded when #/bt is opened
+  const BTPL = document.getElementById("lazybt"), BTL = BTPL ? [...BTPL.content.querySelectorAll("script[src]")].map(x => x.getAttribute("src")) : [], BTC = BTPL ? [...BTPL.content.querySelectorAll("link[href]")].map(x => x.getAttribute("href")) : [];
+  let btP = null;
+  const ensureBt = () => btP || (btP = Promise.all(BTC.map(u => new Promise((ok, no) => { const k = document.createElement("link"); k.rel = "stylesheet"; k.href = u; k.onload = ok; k.onerror = no; document.head.appendChild(k); })))
+    .then(() => loadAll(BTL.filter(x => !/bt-map/.test(x)))).catch(e => { btP = null; throw e; }));
   const NTPL = document.getElementById("lazylearn"), LRNL = NTPL ? [...NTPL.content.querySelectorAll("script[src]")].map(x => x.getAttribute("src")) : [];
   let lrnP = null;
   const ensureLearn = () => lrnP || (lrnP = new Promise(ok => { const c = NTPL.content.querySelector("link[href]"); if (!c) return ok(); const el = document.createElement("link"); el.rel = "stylesheet"; el.href = c.getAttribute("href"); el.onload = el.onerror = ok; document.head.appendChild(el); })
@@ -104,6 +109,12 @@
   let lmP = null;
   const LSECN = { ecg: "ECG", echo: "Echo", usg: "Ultrasound", xray: "X-ray", ct: "CT", mri: "MRI", gas: "Blood gas", lab: "Lab test" }, LMAP = LRNL.find(x => /learn-map/.test(x));
   const ensureLmap = () => lmP || (lmP = !LMAP ? Promise.resolve([]) : loadJs(LMAP, true).then(() => { const m = window.CDG_LMAP || []; m.forEach(l => INDEX.push({ kind: "Lesson", title: l[2], sub: "Interactive learning, " + LSECN[l[0]], text: l[2] + " " + (l[4] || "") + " " + LSECN[l[0]] + " live interactive learning", href: `#/learn/${l[0]}/${l[1]}`, w: 1 })); return m; }).catch(() => { lmP = null; return []; }));
+  // names of the Bhutan guideline topics (js/bt-map.js): for search, and for the row on a disease page
+  let bmP = null;
+  const BMAP = BTL.find(x => /bt-map/.test(x));
+  const ensureBmap = () => bmP || (bmP = !BMAP ? Promise.resolve([]) : loadJs(BMAP, true).then(() => { const m = window.CDG_BTMAP || { b: [], t: [] };
+    m.t.forEach(t => INDEX.push({ kind: "Guideline", title: t[2], sub: "Bhutan guideline" + (t[4] ? ", " + t[4] : ""), text: t[2] + " Bhutan guideline " + t[4], href: `#/bt/${t[0]}/${t[1]}`, w: 1 }));
+    m.b.forEach(b => INDEX.push({ kind: "Guideline", title: b[1], sub: "Bhutan guideline: " + b[2], text: b.slice(1).join(" ") + " Bhutan guideline", href: "#/bt/" + b[0], w: 1 })); return m.t; }).catch(() => { bmP = null; return []; }));
   // full section text for search arrives with js/search-text.js, fetched the first time someone uses the search box
   let txtP = null;
   const ensureText = () => txtP || (txtP = !(CAT && TPL) ? Promise.resolve() : loadJs(withV("js/search-text.js"), true).then(() => {
@@ -243,7 +254,7 @@
   const queueResults = () => { clearTimeout(searchTimer); searchTimer = setTimeout(showResults, 50); };
   qEl.addEventListener("input", queueResults);
   qEl.addEventListener("focus", showResults);
-  const warmSearch = () => { ensureLmap(); ensureUses().then(warmCalcs).catch(() => {}); ensureCore().then(() => setTimeout(words1, 60)).catch(() => {}); ensureText().then(() => { if (qEl.value.trim() && document.activeElement === qEl) showResults(); }); };
+  const warmSearch = () => { ensureLmap(); ensureBmap(); ensureUses().then(warmCalcs).catch(() => {}); ensureCore().then(() => setTimeout(words1, 60)).catch(() => {}); ensureText().then(() => { if (qEl.value.trim() && document.activeElement === qEl) showResults(); }); };
   qEl.addEventListener("focus", warmSearch, { once: true });
   qEl.addEventListener("input", warmSearch, { once: true });
   qEl.addEventListener("keydown", e => {
@@ -371,6 +382,7 @@
     IC2.mono = IC2.mono || SV('<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H18v-3"/><rect x="9" y="6.5" width="5" height="8.5" rx="2.5" transform="rotate(35 11.5 10.75)"/><path d="m10.2 11.9 2.6-1.8"/>');
     IC2.game = IC2.game || SV('<path d="M7 7.5h10a4.5 4.5 0 0 1 4.4 5.4l-.9 4.5a2.4 2.4 0 0 1-4.1 1.2L14 16h-4l-2.4 2.6a2.4 2.4 0 0 1-4.1-1.2l-.9-4.5A4.5 4.5 0 0 1 7 7.5z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="17" cy="13" r=".6" fill="currentColor"/>');
     IC2.learn = IC2.learn || SV('<rect x="2.8" y="4" width="18.4" height="12.6" rx="2"/><path d="M5.5 10.8h3l1.4-3.4 2.4 6.2 1.6-2.8h4.6"/><path d="M9 20.4h6M12 16.6v3.8"/>');
+    IC2.bt = IC2.bt || SV('<path d="M5 3.5h11.5L20 7v13.5H5z"/><path d="M16 3.5V7.5h4"/><path d="M8.5 11h7.5M8.5 14.2h7.5M8.5 17.4h4.5"/>');
     IC2.opd = IC2.opd || SV('<rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9 4V3h6v1"/><path d="M9 2.8h6v2.4H9z"/><path d="M12 9.5v5M9.5 12h5"/><path d="M9 17.5h6"/>');
   }
   const QUICK = [["#/drugs", "drugs", 355, "Drug library", () => ((window.FORMULARY || []).length || 355) + " medicines · Bhutan levels"],
@@ -378,6 +390,7 @@
     ["#/calcs", "calc", 150, "Calculators", () => (CIDX ? CIDX.length : CAT && CAT.nCalc ? CAT.nCalc : calcIndex().length) + " scores and dose tools"],
     ["#/az", "guide", 215, "Diseases", () => groupsFor(PAGES).length + " diseases"],
     ["#/learn", "learn", 190, "Interactive learning", () => "ECG, echo, X-ray, CT, MRI, gases, lab tests"],
+    ["#/bt", "bt", 28, "Bhutan guidelines", () => "National guidelines in clear steps, compared with international"],
     ["#/spec/emerg", "ambul", 8, "Emergency", () => "Resuscitation and acute care"],
     ["#/opd", "opd", 280, "OPD consult", () => "History, approach, tests, medicines"],
     ["#/game", "game", 250, "Clinical Quest", () => (window.CDG_GAME ? CDG_GAME.count : 0).toLocaleString() + " patients to treat"]];
@@ -687,6 +700,7 @@
         ${(() => { const meds = [...new Set(usesOf(p).d.map(cardFk).filter(f => f && FL[f]))];
           return meds.length ? `<section class="conn chap-meds no-print" aria-label="Medicines in this chapter"><div class="conn-row"><h3>Medicines in this chapter</h3><div class="conn-pills">${moreCap(meds.map(f => `<a class="cpill" href="#/fdb/${f}">${esc(FL[f].inn || f)}</a>`), 16)}</div></div></section>` : ""; })()}
         <section class="conn no-print" id="seelive" aria-label="See it live" hidden></section>
+        <section class="conn no-print" id="seebt" aria-label="Bhutan guideline" hidden></section>
         ${window.CDG_GAME ? `<section class="no-print" id="practise" aria-label="Clinical Quest"></section>` : ""}
         <p class="foot">${p.title} · Clinical Disease Guide · Reviewed ${p.updated}. For qualified health professionals. Verify doses against your current local formulary before prescribing.</p>
       </article></div>`;
@@ -698,6 +712,7 @@
     $$("article .sec-tg").forEach(b => b.onclick = () => { const x = b.closest(".fold-sec"); setFold(x, x.classList.contains("shut"), true); foldSave(p); });
     initCalcs();
     { const el = $("#seelive"); ensureLmap().then(m => { const a = m.filter(l => l[3].includes(p.id)); if (!el || !el.isConnected || !a.length) return; el.innerHTML = `<div class="conn-row"><h3>See it live</h3><div class="conn-pills">${a.map(l => `<a class="cpill" href="#/learn/${l[0]}/${l[1]}">${LSECN[l[0]]}: ${esc(l[2])}</a>`).join("")}</div></div>`; el.hidden = false; }); }
+    { const el = $("#seebt"); ensureBmap().then(m => { const a = m.filter(t => t[3].includes(p.id)); if (!el || !el.isConnected || !a.length) return; el.innerHTML = `<div class="conn-row"><h3>Bhutan guideline, compared</h3><div class="conn-pills">${a.map(t => `<a class="cpill" href="#/bt/${t[0]}/${t[1]}">${esc(t[2])}</a>`).join("")}</div></div>`; el.hidden = false; }); }
     if (window.CDG_GAME) CDG_GAME.chapterBlock($("#practise"), p);   // patients to treat with this disease
     setupToc(p);
     if (/[?&]pdf=1/.test(location.search)) $$("article details").forEach(d => d.open = true);   // used for automated PDF checks
@@ -1330,12 +1345,13 @@
     else if (a === "game" && window.CDG_GAME) { current = ""; const id = b ? decodeURIComponent(b) : null; show(id ? CDG_GAME.ensure(id) : CDG_GAME.ready(), () => CDG_GAME.render(view, id)); }   // Clinical Quest game
     else if (a === "opd" && (window.OPD || OPDL.length)) { current = ""; show(Promise.all([ensureMeds(), ensureOpd()]), () => { document.title = "OPD consult · Clinical Disease Guide"; OPD.render(view); }); }
     else if (a === "learn" && LRNL.length) { current = ""; show(ensureLearn(), () => CDG_LEARN.render(view, b, c)); }
+    else if (a === "bt" && BTL.length) { current = ""; show(ensureBt(), () => CDG_BT.render(view, b, c)); }
     else { current = ""; show(null, home); }
   }
   // start fetching a page the moment a link is touched or pointed at, so it is ready when the tap ends
   const warmLink = e => { const l = e.target.closest && e.target.closest('a[href^="#/"]'); if (!l) return;
     const [k, id] = l.getAttribute("href").slice(2).split("/"), go = p => p && p.catch && p.catch(() => {});
-    if (k === "d" && id) go(ensurePage(id)); else if (k === "fdb" && id) go(ensureFdb(decodeURIComponent(id))); else if (k === "opd") { go(ensureMeds()); go(ensureOpd()); } else if (k === "learn" && LRNL.length) go(ensureLearn()); else if (k === "drugs" || k === "calcs") go(ensureCore()); };
+    if (k === "d" && id) go(ensurePage(id)); else if (k === "fdb" && id) go(ensureFdb(decodeURIComponent(id))); else if (k === "opd") { go(ensureMeds()); go(ensureOpd()); } else if (k === "learn" && LRNL.length) go(ensureLearn()); else if (k === "bt" && BTL.length) go(ensureBt()); else if (k === "drugs" || k === "calcs") go(ensureCore()); };
   document.addEventListener("pointerdown", warmLink, { passive: true });
   document.addEventListener("pointerover", e => { if (e.pointerType === "mouse") warmLink(e); }, { passive: true });
   addEventListener("hashchange", () => { resEl.hidden = true; qEl.blur(); route(); });
@@ -1383,7 +1399,7 @@
     // offline copy of every chapter and monograph, fetched by the service worker in the background (not run)
     setTimeout(() => { const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
       const inPack = new Set(), packs = []; [["core", CORE], ["opd", OPDL]].forEach(([n, l]) => { const u = packUrl(n, l); if (u) { packs.push(u); l.forEach(x => inPack.add(x)); } });
-      if (sw && LZ.length && !(navigator.connection && navigator.connection.saveData)) sw.postMessage({ type: "precache", urls: [...LZ, ...(window.CDG_GAME ? CDG_GAME.files() : []), withV("js/catalog-uses.js"), withV("js/search-text.js"), ...OPDL, ...LRNL, ...(NTPL ? [...NTPL.content.querySelectorAll("link[href]")].map(x => x.getAttribute("href")) : []), ...PDF_LIBS.map(withV)].filter(u => !inPack.has(u)).concat(packs, MEDS) }); }, 6000);
+      if (sw && LZ.length && !(navigator.connection && navigator.connection.saveData)) sw.postMessage({ type: "precache", urls: [...LZ, ...(window.CDG_GAME ? CDG_GAME.files() : []), withV("js/catalog-uses.js"), withV("js/search-text.js"), ...OPDL, ...BTL, ...BTC, ...LRNL, ...(NTPL ? [...NTPL.content.querySelectorAll("link[href]")].map(x => x.getAttribute("href")) : []), ...PDF_LIBS.map(withV)].filter(u => !inPack.has(u)).concat(packs, MEDS) }); }, 6000);
   }
 
   const tt = $("#toTop");
