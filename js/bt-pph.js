@@ -1,5 +1,6 @@
-/* Bhutan guidelines: Standard Guideline for Management of Postpartum Haemorrhage, 2nd edition 2016. Our own summary; pg = printed page, pdf = page in the PDF (printed + 6) */
-CDG_BT.add("pph", [
+/* Bhutan guidelines: Standard Guideline for Management of Postpartum Haemorrhage, 2nd edition 2016. Our own summary; pg = printed page, pdf = page in the PDF (printed + 6). Drawn as one full chapter: the topics below fill the sections that name them (top) */
+(function () {
+const topics = [
 { id: "prevent", pg: "3–6, 17–18", pdf: 10, t: "Preventing bleeding: the third stage of labour",
   one: ["**Oxytocin 10 units IM for every mother**, as soon as the baby is born and you are sure there is no second twin. Active management of this stage halves the risk of heavy bleeding."],
   b: [
@@ -246,4 +247,174 @@ CDG_BT.add("pph", [
     ["Iron after birth", "Not covered", "WHO 2025: iron by mouth, with or without folic acid, for 6–12 weeks where anaemia is common", "Check haemoglobin before she goes home, and give iron", "adds", ["whopph25"]],
     ["IV iron", "Not covered", "WHO 2025: if tablets cannot be used, or severe anaemia must be corrected fast. Staff must be able to treat anaphylaxis", "Watch her for 30 minutes after it", "adds", ["whopph25"]]],
   flag: ["Page 73 links Sheehan syndrome with Cushing disease and new type 1 diabetes. This is **not right**: the pituitary makes too little hormone, so cortisol is low, and she tends towards **low** glucose.", "The advice to give the steroid before thyroid hormone is ours; it is standard care but is not in the guideline."] }
-]);
+];
+const PDF = "pdf/bt/pph.pdf";
+const P = (n, to) => `<a class="pg" href="${PDF}#page=${n + 6}" target="_blank" rel="noopener">original, page ${n}${to ? "–" + to : ""}</a>`;
+const L = a => `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>`, O = a => `<ol>${a.map(x => `<li>${x}</li>`).join("")}</ol>`;
+const { s, e, d, ok, a, b, chart } = F;
+const oxy = dr("oxytocin", "oxytocin"), txa = dr("tranexamic_acid", "tranexamic acid"), miso = dr("misoprostol", "misoprostol"), carbo = dr("carboprost", "carboprost"), ergo = dr("methylergometrine", "ergometrine"), blood = dr("blood_products", "blood");
+CDG_BT.chapter({
+g: "pph", title: "Bleeding after birth (PPH): Bhutan national guideline 2016", pdf: PDF, topics, age: "Women after birth",
+subtitle: "The whole Ministry of Health guideline in clear steps, compared point by point with WHO 2025, with flowcharts and questions",
+updated: "28 December 2026", review: "December 2027", evidenceTo: "December 2026",
+related: ["pph-preg", "retained-placenta", "placenta-accreta-spectrum", "postpartum-anaemia", "transfusion-adult", "transfusion-reactions", "dic-adult", "shock-adult", "puerperal-preg", "hypopituitarism"],
+cmp: [
+  ["Does treating early, as a bundle, work?", "Active prevention, then steps by cause", "E-MOTIVE trial, 210,132 vaginal births: marked drapes and one bundle cut severe bleeding, operation for bleeding or death from bleeding from 4.3% to 1.6%. Heavy bleeding was noticed in 93% of cases, against 51%", "Measuring and acting together saves more than any single drug", "adds", ["emotive"]],
+  ["Fibrinogen during bleeding (United Kingdom)", "Target 1.5–2 g/L; 2.5 g/L in the chart", "RCOG 2016: keep it above 2 g/L, with cryoprecipitate", "Aim above 2 g/L", "diff", ["rcog52"]]
+],
+sections: [
+{ id: "glance", title: "At a glance", html: `
+<p class="lead">A healthy mother can bleed to death in 2 to 3 hours. <b>Call for help, rub the uterus, give ${oxy}, put in two large drips and find the cause, all at the same time.</b></p>
+<div class="glance">
+<div><h4>Prevent</h4><p>${oxy} <b>10 units IM</b> for every mother, after the baby is born and a second twin is excluded.</p></div>
+<div><h4>PPH means</h4><p><b>500 mL or more</b>. Major: over 1000 mL and still bleeding, or shock.</p></div>
+<div><h4>Four causes</h4><p><b>Tone</b> (soft uterus), <b>Tissue</b> (placenta), <b>Trauma</b> (tear), <b>Thrombin</b> (no clots).</p></div>
+<div><h4>First drug</h4><p>${oxy} <b>10 units IM</b> and <b>40 units in 500 mL</b> saline, 40 drops a minute.</p></div>
+<div><h4>Tranexamic acid</h4><p><b>1 g IV over 10 minutes</b>, within 3 hours of birth. Again after 30 minutes if still bleeding.</p></div>
+<div><h4>Next drugs</h4><p>${ergo} <b>0.25 to 0.5 mg</b> IV slowly; ${carbo} <b>250 micrograms</b> IM; ${miso} if there is no carboprost.</p></div>
+<div><h4>Use your hands</h4><p>Press on the aorta or squeeze the uterus. Then condom tamponade, 250 to 500 mL.</p></div>
+<div><h4>Placenta not out</h4><p>30 minutes without bleeding, or <b>at once</b> if she bleeds.</p></div>
+<div><h4>Blood</h4><p>Usually over 1500 mL lost. Four units in and still bleeding: massive transfusion protocol.</p></div>
+</div>
+${box("red", "Three dangers in the original", L([`<b>Carboprost in the hospital flowchart (page 23) is four times too strong:</b> 1 mg a dose. The right dose is <b>250 micrograms</b>, at most 2 mg in all.`, `<b>Undiluted ${oxy} pushed into a vein</b> can stop the heart in a mother with low pressure. Dilute it and give it slowly.`, `<b>${ergo} never</b> in high blood pressure, pre-eclampsia or heart disease. <b>Carboprost never</b> in asthma.`]))}` },
+{ id: "burden", title: "Why it matters in Bhutan", html: `
+<p>${P(1, 2)}. Bleeding after birth is the first cause of death of mothers in Bhutan. The guideline counts 234 deaths from 2001 to 2015.</p>
+${tbl(["Cause of death", "Share"], [["<b>Bleeding after birth</b>", "<b>44%</b>"], ["Medical illness", "24%"], ["Sepsis", "13%"], ["High blood pressure of pregnancy", "8%"], ["Unknown, obstructed labour and other", "5%, 4% and 3%"]])}
+<p>The numbers on the original chart add up to 101% because of rounding. We matched numbers and causes by the order of the chart legend.</p>
+${L(["Most deaths were from a preventable kind of bleeding, and most happened after birth at <b>home</b>.", "The death reviews found that junior doctors treated too late, or called a senior too late.", "A healthy woman can die in <b>2 to 3 hours</b>. Survivors may be left with anaemia, infection, poor milk and tiredness."])}` },
+{ id: "causes", title: "Causes and risk factors", html: `
+<p>${P(8, 12)}</p>
+${tbl(["Cause", "Who is at risk"], [
+["<b>Tone</b><br>most cases, most deaths", "Many births, twins, too much fluid, a large baby, fibroids, long or very fast labour, infection, anaemia, general anaesthesia"],
+["<b>Tissue</b>", "Placenta or membranes left inside. An earlier caesarean raises the risk of a placenta grown into the wall"],
+["<b>Trauma</b>", "Forceps, vacuum or caesarean; very fast birth; large baby; episiotomy not closed at its top"],
+["<b>Thrombin</b>", "Pre-eclampsia, HELLP, placental abruption, baby dead in the womb over 4 weeks, amniotic fluid embolism, sepsis, bleeding disorder, aspirin or heparin, dengue haemorrhagic fever, massive transfusion"]])}
+<h3>Why the uterus stays soft</h3>
+${L(["<b>Overstretched</b> muscle squeezes slowly and weakly.", "<b>After many births</b>, scar tissue replaces muscle.", "<b>Anaemia:</b> the muscle has too little oxygen to work.", "<b>PPH before:</b> it returns in 15 to 30%.", "<b>Placenta praevia:</b> the lower part of the uterus has little muscle.", "<b>Fibroid or left-over tissue</b> keeps the wall from closing."])}
+<h3>What staff can change</h3>
+${L(["Do not let labour go on and on. Treat dehydration.", "Caesarean loses about 600 to 1000 mL. Prefer spinal to general anaesthesia, which relaxes the uterus.", "<b>Never pull the cord while the uterus is soft.</b> It can tear the placenta, or turn the uterus inside out."])}
+<h3>Rupture of the uterus</h3>
+<p>About 1 in 400 to 1 in 4000 births. Risk 0.5% with a scar in the lower segment and 2.2% with an old classical scar. Higher after more than one caesarean, a T-shaped or vertical cut, infection after caesarean, or removal of fibroids. Without a scar: many births, or a baby too large for the pelvis.</p>
+<h3>Uterus turned inside out (inversion)</h3>
+<p>Rare and easy to miss. Usually from pulling on the cord before the uterus is firm, or a placenta at the top of the uterus. The guideline describes it but gives <b>no treatment steps</b>. Think of it when shock is worse than the visible bleeding or the uterus cannot be felt; push it back at once and call a senior.</p>` },
+{ id: "physiology", title: "How the placenta separates", html: `
+<p>${P(3)}</p>
+${chart("Normal third stage", [s("Baby is born"), a, s("Uterus contracts and becomes smaller"), a, s("Placenta cannot shrink with it, so it peels off"), a, s("A clot behind the placenta helps to push it off"), a, s("Placenta and membranes come out"), a, ok("Muscle squeezes the open vessels shut. This, not clotting, is the main brake on bleeding")])}` },
+{ top: "prevent", post: chart("Third stage: what to do for every birth", [s("Baby born. Dry the baby; put on the mother"), a, d("Second twin?"), a, b([["Yes", e("No oxytocin yet. Deliver the second baby first")], ["No", ok("Oxytocin 10 units IM")]]), a, s("Wait at least 1 minute, then clamp the cord (WHO)"), a, d("Uterus firm?"), a, b([["Firm", s("Controlled cord traction, other hand holds the uterus back")], ["Soft", e("Do not pull. Wait or rub")]]), a, s("Check placenta, uterus, tears and blood loss"), a, d("Bleeding too much?"), a, b([["Yes", e("Red alert. PPH steps")], ["No", ok("Watch closely, above all for 2 hours")]])]) },
+{ top: "recognise", post: `<h3>Bedside tool</h3><div class="calc" data-calc="pphcheck"></div>` },
+{ top: "first-steps", pre: chart("Bleeding after birth: hospital pathway", [
+e("Red alert. Rub the uterus. Oxygen. Two drips. Bloods. Catheter"), a, e("Oxytocin 10 units IM, then 40 units in 500 mL. Tranexamic acid 1 g IV"), a, d("Is the placenta out and complete?"), a, b([["No", e("Tissue: cord traction, then manual removal")], ["Yes", s("Go on")]]), a, d("Is the uterus soft or hard?"), a, b([
+["Soft", s("Tone: rub, ergometrine, carboprost or misoprostol"), s("Squeeze the uterus or press on the aorta"), s("Condom tamponade")],
+["Hard", s("Trauma: look at cervix, vagina and perineum"), ok("Sew the tear"), e("No tear seen and shock: think of rupture")]]), a, d("Does the blood clot?"), a, b([["No", e("Thrombin: cryoprecipitate, plasma, platelets")], ["Yes", s("Go on")]]), a, d("Still bleeding, or over 1000 mL?"), a, b([["Yes", e("Theatre: stitch, tie vessels, hysterectomy"), s("No theatre: refer now, with compression")], ["No", ok("Oxytocin drip. Watch closely for at least 6 hours")]])]) },
+{ id: "drugs", title: "The four drugs side by side", html: `
+<p>${P(47, 48)}</p>
+${tbl(["", "Oxytocin", "Ergometrine", "Misoprostol", "Carboprost"], [
+["Choice", "First, always", "If oxytocin fails", "If carboprost is missing", "Referral hospitals"],
+["Works in", "2 to 3 minutes IM", "6 to 7 minutes IM; 45 seconds IV", "Peak 13 to 42 minutes", "Not given"],
+["Lasts", "Short: needs a drip", "2 to 4 hours", "Not given", "Not given"],
+["Route", "IM, IV", "IM, IV", "Tablet or rectum", "IM; into the uterus by an obstetrician"],
+["Dose to treat", "10 units IM + 40 units in 500 mL", "0.25 to 0.5 mg", "600 to 800 micrograms", "250 micrograms, every 15 minutes, most 2 mg"],
+["Side effects", "Few", "Nausea, vomiting, headache, high pressure", "Shivering, fever", "Not given. Label: vomiting, diarrhoea, wheeze"],
+["Never in", "—", "High blood pressure, heart disease", "—", "Asthma (label)"],
+["Keep", "Fridge, 2 to 8 °C, dark", "Cold and dark", "Room temperature, dry", "Fridge"]])}
+${box("amber", "Storage", "The table on page 48 says that oxytocin keeps 3 months at 30 °C. Page 4 says 2 to 8 °C. <b>Use the fridge</b>: warm oxytocin may not work.")}
+<p>For the obstetrician, page 47 also allows 0.5 mg carboprost into the muscle of the uterus. It counts towards the limit of 2 mg.</p>` },
+{ top: "fluids", post: `<h3>Setting up a drip safely</h3><p>${P(59, 61)}</p>${L(["Use a 16 or 18 G cannula. Run fluid through the tube first: no air.", "Clean the skin, tourniquet on, cannula in, <b>tourniquet off</b>, tape it well.", "Blood flows back: you are in the vein. Swelling: stop at once and use another site.", "Never use fluid that is cloudy, coloured, leaking or out of date. Use the oldest stock first.", "Store bottles cool, dry and out of the sun, not in the fridge."])}<h3>Cut-down pack</h3><p>2 small curved artery forceps, 1 dissecting forceps, scissors, scalpel and blade, needle holder, silk. Keep it sterile and ready. Take care of the nerve beside the vein at the ankle.</p>` },
+{ top: "placenta", pre: chart("Placenta not out", [d("Is she bleeding or in shock?"), a, b([["Yes", e("Do not wait. Resuscitate and remove it now")], ["No", s("Up to 30 minutes: catheter, oxytocin, cord traction")]]), a, d("Out?"), a, b([["Yes", ok("Check that it is complete")], ["No", s("Drip, cross-match, antibiotic, pain relief"), s("Manual removal by an experienced person")]]), a, d("Does it peel off?"), a, b([["Peels off", ok("Remove. Feel for pieces. Oxytocin drip 4 to 6 hours")], ["Does not peel off", e("Stop. It may be grown in. Leave it and refer to a surgical hospital")]])]), post: `<h3>When manual removal goes wrong</h3><p>${P(36, 37)}</p>${tbl(["Problem", "Do"], [["Bleeding goes on", "Find out why: tear, piece left, soft uterus, rupture. Piece left: remove it, then squeeze the uterus for <b>10 to 20 minutes</b>. Oxytocin 10 units, or ergometrine 0.5 mg if her pressure is normal"], ["Fever or chills", "High vaginal swab, then the three antibiotics above"], ["Uterus torn", "Treat shock and operate at once. No theatre: urgent referral with a senior escort"], ["Sudden faint or cardiac arrest", "Stop, call for help, resuscitate"]])}` },
+{ top: "tears", pre: chart("Hard uterus, still bleeding", [s("Light, assistant, lithotomy, empty bladder"), a, s("Look at the whole cervix, vagina and perineum. Finger in the anus"), a, b([["Cervix", s("Sew from above the top of the tear")], ["First or second degree", ok("Sew here")], ["Third or fourth degree", e("Theatre. Health centre: pack and refer")], ["Swelling and strong pain", s("Haematoma: open, tie the vessel, close")], ["Nothing seen, in shock", e("Think of rupture: operate")]])]), post: `<h3>Tears beside the urethra</h3><p>${P(45)}. They happen when the head is born looking up, and can bleed a lot. Put in a catheter first, then sew with 2/0 catgut under local anaesthetic.</p><h3>Problems later</h3><p>${P(45, 46)}</p>${tbl(["Problem", "Do"], [["Bleeding", "Tie bleeding points as you sew. Check that the uterus is not the source"], ["Cannot pass urine", "Third or fourth degree: catheter for a few days. Others: pass urine often"], ["Infection", "Take out stitches and let it heal open. Swab. Antibiotic for 5 to 7 days"], ["Late", "Narrow vagina, pain with sex, stiff cervix in the next labour, fistula to bladder or bowel"]])}` },
+{ top: "squeeze", pre: chart("Drugs do not stop it", [e("Press on the aorta with a fist at the navel"), a, d("Femoral pulse gone?"), a, b([["Yes", ok("Pressure is right. Keep on")], ["No", s("Press harder, or move the fist")]]), a, s("Exclude tears and placenta left inside"), a, e("Condom tamponade 250 to 500 mL, with oxytocin drip"), a, d("Bleeding stopped?"), a, b([["Stopped", s("Leave 24 to 48 hours, antibiotics"), s("Small centre: refer anyway (WHO)")], ["Not stopped", e("Theatre or transfer now. Leave the condom in")]])]) },
+{ top: "surgery", pre: chart("In theatre", [s("Keep resuscitating. Examine under anaesthesia"), a, d("Tear, tissue or rupture?"), a, b([["Yes", s("Repair or remove")], ["No, soft uterus", d("Squeeze it with both hands. Does bleeding stop?"), b([["Stops", ok("B-Lynch or other stitch; tie uterine arteries")], ["Does not stop", e("Tie vessels fast, or subtotal hysterectomy")]])]]), a, d("Still bleeding or getting worse?"), a, b([["Yes", e("Hysterectomy, without delay")], ["No", ok("ICU or high-dependency unit")]])]), post: `<h3>For the surgeon</h3><p>${P(53, 56)}</p>${L(["<b>Uterine arteries:</b> stitch below the uterine cut, taking 2 to 3 cm of muscle. No need to open the side wall.", "<b>Internal iliac artery:</b> open the peritoneum, move it inwards with the ureter, free the artery with a blunt right-angle clamp, tie twice with non-absorbable thread or Vicryl 1. Do not cut it.", "<b>Modified B-Lynch:</b> start about 3 cm below and 2 cm inside the edge of the lower segment, through to the back wall. Take the brace over the top 3 to 4 cm inside the corner. Hold the cervix open with forceps. Vicryl 1 below, chromic 2 above, straight needle.", "<b>Square stitches:</b> 7 to 8 around bleeding areas, chromic 1.", "<b>Bladder stuck to the scar:</b> deliver the baby and stop the bleeding first. The bladder can be opened and repaired."])}` },
+{ top: "massive", pre: chart("Massive transfusion protocol", [d("4 units in under 4 hours and still unstable, about 2 L lost, or no clotting?"), a, e("Senior starts the protocol. One person phones the blood bank"), a, s("Bloods. Warm her. Warm all fluids"), a, e("Cycle: 6 red cells + 4 plasma + 5 platelets"), a, s("Fibrinogen low: 10 cryoprecipitate. Calcium low: calcium gluconate"), a, s("Repeat tests in 30 to 60 minutes"), a, d("Bleeding controlled?"), a, b([["No", e("Next cycle. Surgery at the same time")], ["Yes", ok("Stop. Tell the blood bank. Tests again after 2 hours")]])]), post: `<h3>When each product is needed</h3><p>${P(68, 69)}</p>${tbl(["Product", "Give when", "Dose", "Aim"], [["Plasma", "PT or aPTT over 1.5 times normal, or bleeding out of control", "15 mL/kg, about 4 units", "Under 1.5 times normal"], ["Platelets", "Under 50 × 10⁹/L", "5 units", "75 × 10⁹/L"], ["Cryoprecipitate", "Fibrinogen under 1 g/L after plasma. <b>WHO: under 2 g/L</b>", "1 pack for each 7.5 kg, about 10", "WHO: 2 g/L or more"]])}<p>Check again 30 to 60 minutes after each. Example: 60 kg needs about 900 mL of plasma or 8 packs of cryoprecipitate.</p><h3>Calculator</h3><div class="calc" data-calc="mtpcalc"></div>` },
+{ top: "health-centre", pre: chart("Health centre or home", [e("Call the emergency team and transport first"), a, e("Rub the uterus. Oxytocin 10 units IM. Drip. Catheter"), a, d("What do you find?"), a, b([["Soft uterus", s("Oxytocin again. Press on the aorta"), s("Condom tamponade")], ["Placenta inside", s("In the vagina: lift it out"), e("Stuck: leave it in")], ["Tear", ok("First or second degree: sew"), e("Deeper: pack")]]), a, d("Bleeding stopped and she is stable?"), a, b([["No", e("Leave now. Treat on the road")], ["Yes", s("Call the hospital; refer if there is any doubt")]])]) },
+{ top: "transfer", post: `<h3>What the transfer form asks</h3><p>${P(76)}</p>${L(["Name, age, address, husband or guardian, number of pregnancies and births", "Start of labour; date, time, place and type of birth; trained helper or not", "Retained placenta or operation on the uterus before", "Third stage managed actively or not; placenta out or not, time, complete or not", "Tears, and whether they were repaired", "Blood loss, blood group, haemoglobin", "Every drug <b>with its time</b>", "Reason for referral, escort, name, signature, date and time"])}` },
+{ top: "secondary", pre: chart("Bleeding from 24 hours to 6 weeks", [s("Admit. Resuscitate. Cultures"), a, e("Start IV antibiotics"), a, s("Ultrasound"), a, d("Heavy bleeding?"), a, b([["Yes", e("Resuscitate, then empty the uterus now")], ["No", d("Tissue left?"), b([["Tissue left", s("Empty after 6 to 8 hours of antibiotics")], ["No tissue", ok("Go on with antibiotics; look for another cause")]])]]), a, ok("IV until no fever, then 5 days by mouth")]) },
+{ top: "ready" },
+{ top: "after" },
+{ id: "medicines", title: "All medicines and doses", html: `
+<p>Tap a name to open its drug card. Doses are for adults.</p>
+${tbl(["Medicine", "For", "Dose", "Remember"], [
+[dr("oxytocin", "Oxytocin"), "Prevent", "10 units IM", "After the last baby"],
+[dr("oxytocin", "Oxytocin"), "Treat", "10 units IM + 40 units in 500 mL at 40 drops a minute", "No undiluted fast push"],
+[dr("tranexamic_acid", "Tranexamic acid"), "Treat", "1 g IV over 10 minutes; once more after 30 minutes", "Within 3 hours of birth"],
+[dr("methylergometrine", "Ergometrine"), "Treat", "0.25 to 0.5 mg IV slowly", "Never in high blood pressure or heart disease"],
+[dr("metoclopramide", "Metoclopramide"), "With ergometrine", "10 mg IV", "Stops vomiting"],
+[dr("carboprost", "Carboprost"), "Treat", "250 micrograms IM, every 15 minutes, most 2 mg", "Never in asthma, never IV"],
+[dr("misoprostol", "Misoprostol"), "Prevent", "600 micrograms under the tongue", "WHO: 400 or 600 by mouth, instead of oxytocin"],
+[dr("misoprostol", "Misoprostol"), "Treat", "600 to 800 micrograms by rectum", "WHO: 800 under the tongue"],
+[dr("pethidine", "Pethidine"), "Pain", "1 mg/kg IM", "Watch breathing"],
+["Lignocaine 0.5%", "Sewing", "About 10 mL", "Pull back before you inject"],
+[dr("ampicillin", "Ampicillin") + " + " + dr("metronidazole", "metronidazole"), "Before manual removal", "1 g IV + 500 mg IV", "Ask about allergy"],
+[dr("ampicillin", "Ampicillin") + " + " + dr("gentamicin", "gentamicin") + " + " + dr("metronidazole", "metronidazole"), "Infection", "2 g every 6 h + 5 mg/kg every 24 h + 500 mg every 8 h", "Until 48 hours without fever"],
+[dr("amoxicillin", "Amoxicillin") + " + " + dr("metronidazole", "metronidazole"), "Fourth degree tear", "500 mg + 400 mg, 3 times a day, 5 days", "By mouth"],
+[dr("calcium_gluconate", "Calcium gluconate 10%"), "Massive transfusion", "10 mL IV slowly", "Calcium under 1.1 mmol/L"],
+[dr("vitamin_k", "Vitamin K"), "Severe bleeding", "10 mg", "No route given"]])}` },
+{ id: "compare", title: "Bhutan compared with WHO 2025 and others", html: `
+<p>The Bhutan guideline is from 2016 and was built on WHO 2012. WHO, FIGO and ICM changed much of their advice in 2025. Use the buttons to show only the differences.</p>
+${box("amber", "Five changes that matter most", O(["<b>Act at 300 mL</b> if pulse or pressure is abnormal.", "<b>Tranexamic acid with the first drugs</b>, not after they fail.", "<b>Everything together</b>, as a bundle.", "<b>No gauze packing</b> of the uterus.", "<b>Do not clamp the cord</b> before 1 minute."]))}
+<!--cmp-->` },
+{ id: "flows", title: "The clock and the team", html: `
+${tbl(["Time", "Do"], [["0 minutes", "Red alert. Rub the uterus. Oxytocin 10 units IM. Lay her flat, oxygen"], ["First minutes", "Two drips, bloods, fast warm fluid, tranexamic acid, catheter. Placenta? Tears?"], ["5 to 10 minutes", "Uterus still soft: ergometrine or the next drug. Squeeze"], ["15 minutes", "Carboprost again if needed. Call theatre"], ["30 minutes", "Second tranexamic acid. Condom tamponade in place, or theatre, or on the road"], ["Every 10 minutes", "Vital signs during massive transfusion"], ["After control", "Oxytocin drip, watch closely for 6 hours, haemoglobin"], ["3 hours after birth", "Tranexamic acid no longer advised after this"]])}
+<p>The times up to 30 minutes are our own arrangement of the steps, to show the pace. The guideline gives no clock.</p>
+${tbl(["Person", "Job"], [["Leader", "Stands at the foot of the bed, decides, thinks of the four Ts"], ["Hands on uterus", "Rubs or squeezes and does not let go"], ["Drips", "Two cannulas, bloods, fluids, blood"], ["Drugs", "Draws up, says the dose aloud, gives"], ["Writer", "Times, doses, blood loss, vital signs"], ["Runner", "Blood bank, theatre, family"]])}
+<p>The jobs are our suggestion; the guideline asks for a named team.</p>` },
+{ id: "images", title: "Images", html: `
+${fig({ title: "Uterine balloon tamponade device", src: "images/uterine-balloon.png", mod: "Diagram of device", ctx: "Treatment of PPH from a soft uterus", loc: "Balloon inside the uterus", find: "A filled balloon presses on the wall", interp: "A condom filled with saline works in the same way", by: "AnwarSunrise", page: "https://commons.wikimedia.org/wiki/File:Balloon_medical_device_for_Tamponade_Treatment_of_uterine_postpartum_hemorrhage.png", lic: "CC0" })}
+${tbl(["Picture in the original", "Page"], [["Blood loss by eye", P(15)], ["Hand removal of the placenta", P(33, 35)], ["Tears and stitches", P(38, 45)], ["Pressing on the aorta", P(49)], ["Squeezing the uterus", P(50)], ["Condom tamponade", P(51)], ["B-Lynch stitch", P(55)], ["Cut-down", P(62, 63)]])}` },
+{ id: "qa", title: "Questions and answers", html: `
+<h3>Prevention and recognition</h3>
+${qa("Student", "Define primary and secondary PPH.", "Primary: 500 mL or more within 24 hours of birth. Secondary: abnormal bleeding from 24 hours to 6 weeks.")}
+${qa("Student", "Name the four Ts.", "Tone, tissue, trauma and thrombin.")}
+${qa("Student", "Which one is most common?", "Tone: a soft uterus.")}
+${qa("Student", "What is the drug and dose to prevent PPH?", "Oxytocin 10 units IM, after the baby is born and a second twin is excluded.")}
+${qa("Student", "Name the parts of active management of the third stage.", "Oxytocin, controlled cord traction with a firm uterus, and checks of the uterus, placenta, tears and blood loss.")}
+${qa("Intern", "Why must you not pull the cord while the uterus is soft?", "It can tear the placenta or turn the uterus inside out.")}
+${qa("Intern", "A mother has high blood pressure and there is no oxytocin. May she have ergometrine?", "No. Use misoprostol. WHO no longer advises ergometrine to prevent bleeding in anyone.")}
+${qa("Intern", "Why is a normal blood pressure no comfort?", "A healthy mother keeps her pressure until she has lost about 1000 mL. The pulse rises earlier.")}
+${qa("Doctor", "Loss 350 mL, pulse 112, pressure 105/70. Start treatment?", "Yes, by WHO 2025: 300 mL with a pulse over 100. The shock index is also over 1 (112 ÷ 105 = 1.07).")}
+${qa("Student", "Dry cloths weigh 200 g and after use 950 g. How much blood?", "950 − 200 = 750 g, about 750 mL.")}
+<h3>Treatment</h3>
+${qa("Student", "What are the first actions?", "Call for help, rub the uterus, oxytocin, two large drips with bloods, oxygen, catheter, and look for the cause.")}
+${qa("Intern", "What does a hard uterus with bleeding mean?", "A tear, until proved otherwise. Look at the cervix, vagina and perineum.")}
+${qa("Intern", "What is the oxytocin drip?", "40 units in 500 mL normal saline at 40 drops a minute, after 10 units IM.")}
+${qa("Doctor", "What is wrong with a fast IV push of oxytocin in shock?", "It drops the pressure and can cause arrhythmia or cardiac arrest.")}
+${qa("Intern", "When is tranexamic acid given?", "WHO: with the first treatment, within 3 hours of birth. 1 g IV over 10 minutes, once more after 30 minutes if bleeding goes on.")}
+${qa("Doctor", "Which drug is avoided in asthma, and which in pre-eclampsia?", "Carboprost in asthma. Ergometrine in pre-eclampsia.")}
+${qa("Doctor", "The hospital chart says carboprost 1 mL of 1 mg/mL. Do you follow it?", "No. That is 1 mg, four times the dose. Give 250 micrograms IM; at most 8 doses, 2 mg.")}
+${qa("Intern", "How do you know that you press hard enough on the aorta?", "The femoral pulse disappears.")}
+${qa("Intern", "How much saline goes into the condom?", "250 to 500 mL. Stop when bleeding almost stops.")}
+${qa("Doctor", "The condom is in and bleeding stops at a small centre. May she stay?", "The Bhutan guideline allows it. WHO wants surgery and blood quickly available, so refer her.")}
+${qa("Doctor", "Which test in theatre tells you that a B-Lynch stitch may work?", "Squeeze the uterus with both hands. If bleeding stops, the stitch will probably work.")}
+${qa("Doctor", "When is hysterectomy done?", "When other steps fail, when she is getting worse, or for a rupture that cannot be repaired. Decide early.")}
+<h3>Placenta and tears</h3>
+${qa("Student", "When is a placenta called retained?", "Not out 30 minutes after birth.")}
+${qa("Intern", "What do you give before manual removal?", "Drip, cross-matched blood, oxytocin, ampicillin 1 g and metronidazole 500 mg IV, and pain relief or anaesthesia.")}
+${qa("Doctor", "The placenta will not peel off. What now?", "Stop. It may have grown into the uterus. Leave it and refer to a hospital that can operate.")}
+${qa("Student", "Name the four degrees of tear.", "First: vaginal lining. Second: muscle, not the sphincter. Third: anal sphincter. Fourth: into the rectum.")}
+${qa("Intern", "Why start the stitch above the top of the tear?", "The cut vessel shrinks back above the visible end and goes on bleeding.")}
+${qa("Intern", "How do you make 0.5% lignocaine from 2%?", "2.5 mL of 2% with 7.5 mL distilled water gives 10 mL.")}
+${qa("Intern", "Care after a fourth degree repair?", "Amoxicillin 500 mg and metronidazole 400 mg three times a day for 5 days, liquid then soft food, no enema or rectal examination for 2 weeks.")}
+<h3>Fluid and blood</h3>
+${qa("Student", "Which fluids are used, and which are not?", "Normal saline or Ringer lactate. No dextrose and no colloid.")}
+${qa("Intern", "No matched blood is ready. What do you give?", "Blood of her own group, or O RhD negative, whichever comes first.")}
+${qa("Doctor", "What is in one cycle of the massive transfusion protocol?", "6 red cells, 4 plasma, 5 platelets; 10 cryoprecipitate if fibrinogen is low.")}
+${qa("Doctor", "Name the lethal triad.", "Acidosis, cold and failed clotting.")}
+${qa("Doctor", "Which fibrinogen level needs treatment?", "WHO: under 2 g/L. The Bhutan text waits until 1 g/L. Use 2.")}
+${qa("Doctor", "Many units have been given and the ECG changes. Which salt do you check?", "Calcium, and potassium. Stored blood lowers calcium.")}
+<h3>Cases</h3>
+${qa("Case", "Health centre. Second baby, 20 minutes ago. Soft uterus, 700 mL lost, pulse 120, pressure 90/60. Your plan?", O(["Call transport and the hospital first.", "Rub the uterus. Oxytocin 10 units IM, again if needed.", "Two drips, 500 mL fast within 30 minutes. Catheter.", "Placenta complete? Tears?", "Press on the aorta. Condom tamponade if bleeding goes on.", "Refer with escort, form, drip and compression. Ask about tranexamic acid: the limit is 3 hours from birth."]))}
+${qa("Case", "Forceps birth. The uterus is hard, but bright blood keeps coming. Your plan?", O(["Think of a tear.", "Light, assistant, lithotomy, catheter.", "Hold the cervix with ring forceps and look all the way round.", "Sew from above the top of the tear.", "Nothing found and shock: think of rupture. Theatre."]))}
+${qa("Case", "Placenta still in after 35 minutes. No bleeding. One earlier caesarean. Your plan?", "Do not try at a small centre. The placenta may be grown into the scar. Drip, catheter, blood group, and send her to a hospital with a specialist and anaesthetist. If she bleeds heavily, resuscitate and try to save her life.")}
+${qa("Case", "Day 9: fever 38.8 °C, foul discharge, moderate bleeding. Your plan?", "Secondary PPH with infection. Admit, cultures, IV antibiotics, ultrasound. Empty the uterus after 6 to 8 hours of antibiotics, sooner if bleeding is heavy.")}
+${qa("Case", "Four months after a massive bleed: never had milk, no periods, very tired, low pressure. What is it?", "Sheehan syndrome. Check glucose, sodium, cortisol, thyroid tests, FSH, LH and prolactin. Give steroid before thyroid hormone.")}` },
+{ id: "refs", title: "References and original PDF", html: `
+<p><a class="btn primary" href="${PDF}" target="_blank" rel="noopener">Open the original guideline (PDF)</a></p>
+<ol>
+<li id="ref-1">Ministry of Health, Bhutan. Standard Guideline for Management of Postpartum Haemorrhage, 2nd edition. 2016. 87 pages. <a href="${PDF}" target="_blank" rel="noopener">PDF in this app, with outline</a>. <a href="https://moh.gov.bt/wp-content/uploads/2025/01/PPH-Guideline-2015.pdf" target="_blank" rel="noopener">Ministry website</a></li>
+<li id="ref-2">WHO, FIGO, ICM. Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage. 2025. <a href="https://iris.who.int/server/api/core/bitstreams/88bf11a5-93b6-4d6b-bdaa-856b46c8ed3c/content" target="_blank" rel="noopener">PDF</a></li>
+<li id="ref-3">Gallos I, et al. Early detection and treatment of postpartum hemorrhage (E-MOTIVE). N Engl J Med 2023;389:11–21. <a href="https://doi.org/10.1056/NEJMoa2303966" target="_blank" rel="noopener">Open</a></li>
+<li id="ref-4">Royal College of Obstetricians and Gynaecologists. Green-top Guideline 52: postpartum haemorrhage. 2016. Read only in part. <a href="https://ranzcog.edu.au/RANZCOG_SITE/media/RANZCOG-MEDIA/Women%27s%20Health/Statement%20and%20guidelines/Clinical-Obstetrics/RCOG-Prevention-and-Management-of-Postpartum-Haemorrhage-2016.pdf?ext=.pdf" target="_blank" rel="noopener">PDF</a></li>
+<li id="ref-5">Carboprost (Hemabate). US prescribing information. <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d282998-ff0c-480a-bd80-155606ef0a65" target="_blank" rel="noopener">Open</a></li>
+</ol>
+<p class="foot">This is a summary in our own words. If it differs from the original, follow the original, except for the errors marked in each section.</p>` }
+]});
+})();

@@ -14,13 +14,18 @@
      {g, title, subtitle, pdf, related, updated, review, evidenceTo, keywords, old: {earlier topic id: section id}, cmp: [as in topics], sections: [{id, title, html}]}
      html may hold <!--cmp-->, replaced by the comparison cards. GUIDE.byId makes it known to page() and leaves it out of the disease lists. */
   const CH = {};
-  const chapter = p => { p.id = "bt-" + p.g; p.hash = "#/bt/" + p.g; p.specs = []; p.age = p.age || "Adults and children"; CH[p.g] = p;
+  // topics written in the short format can fill a chapter: p.topics = [...]; a section {id, title, top: topic id, pre, post} is drawn from it, and its comparisons join p.cmp
+  const topHtml = (p, t, s) => `<div class="btg bt-in">${t.pg ? `<p><a class="pg" href="${p.pdf}#page=${t.pdf}" target="_blank" rel="noopener">original, ${pgs(t.pg)}</a></p>` : ""}<div class="bt-line">${t.one.map(x => `<p>${h(x)}</p>`).join("")}</div>${s.pre || ""}${t.b.map(x => BL[x[0]](x)).join("")}${s.post || ""}${t.flag ? `<div class="bt-warn"><h3>Unclear or possibly wrong in the original</h3>${ul(t.flag)}</div>` : ""}</div>`;
+  const chapter = p => { if (p.topics) { const by = Object.fromEntries(p.topics.map(t => [t.id, t]));
+      p.cmp = p.topics.flatMap(t => t.cmp || []).concat(p.cmp || []);
+      p.sections.forEach(s => { if (s.top) { s.title = s.title || by[s.top].t; s.id = s.id || s.top; s.html = topHtml(p, by[s.top], s); } }); }
+    p.id = "bt-" + p.g; p.hash = "#/bt/" + p.g; p.specs = []; p.age = p.age || "Adults and children"; CH[p.g] = p;
     p.sections.forEach(s => { s.html = s.html.replace("<!--cmp-->", () => `<div class="btg bt-in">${filters("bt-cl", p.cmp)}<div id="bt-cl">${p.cmp.map(c => cmpCard(c)).join("")}</div></div>`); });
     (GUIDE.byId = GUIDE.byId || {})[p.id] = p; };
   const isCh = hash => { const m = /^#\/bt\/([^/]+)/.exec(hash || ""); return !!(m && CH[m[1]]); };
   const secOf = (g, id) => { const p = CH[g]; return !p || p.sections.some(s => s.id === id) ? id : (p.old || {})[id] || id; };   // links to the earlier short topics still work
   const CHT = () => Object.values(CH).map(p => ({ g: p.g, id: "compare", t: book(p.g).s, cmp: p.cmp }));
-  const wire = view => wireFilters(view);
+  const wire = view => { wireFilters(view); slide(view); };
   // a table wider than the screen says so: a hidden column can hold a dose
   const slide = v => { const f = () => v.querySelectorAll(".bt-tw").forEach(x => x.previousElementSibling.classList.toggle("on", x.scrollWidth > x.clientWidth + 2)); f(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(f); };
   const pgs = p => (/[–,]/.test(p) ? "pages " : "page ") + esc(p);
@@ -36,13 +41,15 @@
 
   /* ---------- parts of a topic ---------- */
   const ul = a => `<ul>${a.map(x => `<li>${h(x)}</li>`).join("")}</ul>`;
+  const DRUG = [["heat-stable carbetocin|carbetocin", "carbetocin"], ["methylergometrine|ergometrine", "methylergometrine"], ["tranexamic acid", "tranexamic_acid"], ["calcium gluconate", "calcium_gluconate"], ["vitamin k", "vitamin_k"], ["fresh frozen plasma|cryoprecipitate|red cells|platelets", "blood_products"]].concat("oxytocin misoprostol carboprost ampicillin gentamicin metronidazole pethidine amoxicillin diazepam paracetamol".split(" ").map(x => [x, x])).map(([r, k]) => [new RegExp("\\b(" + r + ")\\b", "i"), k]);
+  const drug = s => { const x = h(s), m = DRUG.find(([r]) => r.test(x)); return m && typeof dr === "function" ? x.replace(m[0], w => dr(m[1], w)) : x; };
   const BL = {
     s: b => `<h3>${h(b[1])}</h3>${ul(b[2])}`,
     p: b => `<h3>${h(b[1])}</h3><p>${h(b[2])}</p>`,
     do: b => `<h3>${h(b[1])}</h3><ol class="bt-steps">${b[2].map(x => `<li><div>${h(x)}</div></li>`).join("")}</ol>`,
     red: b => `<div class="bt-red"><h3>${h(b[1])}</h3>${ul(b[2])}</div>`,
     ref: b => `<div class="bt-go"><h3>${h(b[1] || "Refer")}</h3>${ul(b[2])}</div>`,
-    dose: b => `<h3>${h(b[1])}</h3><div class="bt-doses">${b[2].map(d => `<div class="bt-dose"><b class="bt-drug">${h(d[0])}</b><dl>${d[1].map(x => `<div><dt>${h(x[0])}</dt><dd>${h(x[1])}</dd></div>`).join("")}</dl>${d[2] ? `<p>${h(d[2])}</p>` : ""}</div>`).join("")}</div>`,
+    dose: b => `<h3>${h(b[1])}</h3><div class="bt-doses">${b[2].map(d => `<div class="bt-dose"><b class="bt-drug">${drug(d[0])}</b><dl>${d[1].map(x => `<div><dt>${h(x[0])}</dt><dd>${h(x[1])}</dd></div>`).join("")}</dl>${d[2] ? `<p>${h(d[2])}</p>` : ""}</div>`).join("")}</div>`,
     tb: b => `<h3>${h(b[1])}</h3><p class="bt-slide">Slide the table sideways: more columns.</p><div class="bt-tw"><table><thead><tr>${b[2].map(x => `<th scope="col">${h(x)}</th>`).join("")}</tr></thead><tbody>${b[3].map(r => `<tr>${r.map((x, i) => i ? `<td>${h(x)}</td>` : `<th scope="row">${h(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`
   };
   const cmpCard = (c, where) => { const v = VERD[c[4]] || VERD.diff;
