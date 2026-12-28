@@ -430,6 +430,9 @@ def check(root):
             b = p.get("bare")
             if b is not None and not (set(b) == {"words", "said", "unless"} and all(words(x) for x in b.values())):
                 err(f"{w}: bare needs words, said and unless")
+            tg = p.get("together")
+            if tg is not None and not (tg and all(set(x) <= {"all", "unless", "site"} and len(x.get("all") or []) > 1 and all(words(y) for y in x["all"]) and words(x.get("unless")) and x.get("site") in [None, *[s["id"] for s in p.get("sites") or []]] for x in tg)):
+                err(f"{w}: together needs two word lists or more, unless, and a known site")
             if p.get("ownDays") is not None and not words(p["ownDays"]):
                 err(f"{w}: ownDays must be words")
             dw = p.get("dropExamWhen")

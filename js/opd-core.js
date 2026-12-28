@@ -292,11 +292,16 @@
     W = "(?!(?:no|not|after|for|while|when|from|near|since|because|before|with|without)\\b)(?:\\d+ ?(?:mg|ml|mcg)|[\\p{L}\\d'-]+)", MANY = "(?:(?:[89]|[1-9]\\d{1,2})(?!\\d|\\.|\\s*-?\\s*(?:mg|mcg|g|gm|gms|ml|iu|units?|%|hourly|hrs?|hours?|mins?|minutes?|am|pm|days?|weeks?|months?|years?|yrs?|times|x)\\b)|ten|twelve|fifteen|twenty|thirty|forty|fifty|hundred|(?:too )?many|handfuls?|fistfuls?|excess(?:ive)?|(?:whole|full|entire|complete) (?:strips?|packets?|bottles?)|(?:\\d+ |two |three |four )?strips)",
     PILLS = "(?:tablets?|tabs?|pills?|capsules?|caps|strips?|paracetamol|pcm|amitriptyline|glipizide|metformin|amlodipine|atenolol|propranolol|metoprolol|diltiazem|digoxin|diazepam|nitrazepam|alprazolam|lorazepam|clonazepam|tramadol|codeine|iron|aspirin|ibuprofen|diclofenac|phenytoin|phenobarb\\w*|carbamazepine|valpro\\w*|isoniazid|chlorpheniramine|promethazine|cetirizine|chloroquine|fluoxetine|sertraline|risperidone|olanzapine|haloperidol|glibenclamide|gliclazide|glimepiride|nifedipine|theophylline|warfarin|lithium|losartan|enalapril)",
     COURSE = "(?![^,.;\\n]{0,40}\\b(?:daily|a day|per day|every day|each day|course|(?:for|over|in|x) (?:the )?(?:last |past )?(?:\\d+|one|two|three|a) ?(?:days?|weeks?|months?|d|w)|(?:\\d+|one|two|three|a) ?(?:days?|weeks?|months?) course)\\b)", ONCE = "(?:at once|together(?! with)|at one (?:time|go)|at the same time|all at a time|to die|to end)";
+  const GIVEN = "(?:given|gave|fed|administered)", KIN = "(?:(?:grand ?)?(?:mother|father|ma|pa)|mom|mum|dad|parent|wife|husband|brother|sister|uncle|aunt|aunty|neighbour|friend|someone(?: else)?|somebody)['’]?s?",
+    DRUG = `(?:${PILLS}|medicines?|syrups?|drops|injections?)`, ERROR = "(?:by (?:mistake|accident)|mistakenly|accidentally|wrongly|in error)",
+    NOT_MEANT = `(?:${TOOK}|${GIVEN})(?: ${W}){0,4}? ${DRUG}(?: ${W})?? (?:of|belonging to) (?:(?:his|her|the|their|my) )?${KIN}(?!['’]?s? (?:advice|suggestion|shop|clinic|pharmacy))|${GIVEN}(?: (?:his|her|the|a|one|some|half|\\d+))?? ${KIN}(?: (?!(?:gave|by)\\b)${W}){0,3}? ${DRUG}|(?:${TOOK}|${GIVEN})(?: ${W}){0,3}? adults?['’]?s? (?:dose|${DRUG})|(?:${TOOK}|${GIVEN})(?: ${W}){0,5}? ${DRUG} ${ERROR}|${ERROR} (?:${TOOK}|${GIVEN})(?: ${W}){0,5}? ${DRUG}`;
   const rx = t => new RegExp(t, "giu");
   const NEVER = "(?<!\\b(?:no|not|nil|denies|denied|without|never)(?: any| the| history of)? )", POISONED = [[rx(`\\b${NEVER}(${TOOK}(?: ${W}){0,6}? ${POISONS}|${POISONS}(?: ${W}){0,3}? ${TAKEN})\\b`), "$1 poisontaken "],
-    [rx(`\\b${NEVER}(${TOOK}(?: ${W}){0,5}? ${MANY}(?: ${W}){0,4}? ${PILLS}|${MANY}(?: ${W}){0,4}? ${PILLS}(?: ${W}){0,4}? (?:${TAKEN}|${ONCE})|${TOOK}(?: ${W}){0,5}? ${PILLS},?(?: ${W}){0,3}? ${ONCE}|${TOOK}(?: ${W}){0,3}? ${PILLS},? (?:x|about|around|nearly|almost) ?${MANY}|(?:swallowed|chewed)(?: ${W}){0,4}? ${PILLS}|${TOOK}(?: ${W}){0,3}? (?:[89]|\\d{2}) ?(?:g|gm|gms|grams)|${TOOK}(?: ${W}){0,3}? (?:(?:grand ?)?(?:mother|father|ma|pa)|parent|wife|husband|brother|sister|uncle|aunt|aunty|neighbour|friend|someone(?: else)?|somebody)['’]?s?(?: ${W}){0,3}? (?:${PILLS}|medicines?)|(?:suicide|suicidal|self ?-?harm|parasuicide|kill (?:him|her)self)(?: ${W}){0,3}? (?:with|by)(?: ${W}){0,2}? ${PILLS})\\b${COURSE}`), "$1 pillstaken "]];
+    [rx(`\\b${NEVER}(${TOOK}(?: ${W}){0,5}? ${MANY}(?: ${W}){0,4}? ${PILLS}|${MANY}(?: ${W}){0,4}? ${PILLS}(?: ${W}){0,4}? (?:${TAKEN}|${ONCE})|${TOOK}(?: ${W}){0,5}? ${PILLS},?(?: ${W}){0,3}? ${ONCE}|${TOOK}(?: ${W}){0,3}? ${PILLS},? (?:x|about|around|nearly|almost) ?${MANY}|(?:swallowed|chewed)(?: ${W}){0,4}? ${PILLS}|${TOOK}(?: ${W}){0,3}? (?:[89]|\\d{2}) ?(?:g|gm|gms|grams)|${TOOK}(?: ${W}){0,3}? (?:(?:grand ?)?(?:mother|father|ma|pa)|parent|wife|husband|brother|sister|uncle|aunt|aunty|neighbour|friend|someone(?: else)?|somebody)['’]?s?(?: ${W}){0,3}? (?:${PILLS}|medicines?)|${NOT_MEANT}|(?:suicide|suicidal|self ?-?harm|parasuicide|kill (?:him|her)self)(?: ${W}){0,3}? (?:with|by)(?: ${W}){0,2}? ${PILLS})\\b${COURSE}`), "$1 pillstaken "]];
   const TIDY = [
     [/\bkerosine?\b/gi, "kerosene"], [/\bblood[- ]poisoning\b/gi, "septicaemia"],     // an infection, not a poison
+    // "works with glyphosate": the job, not a poisoning, unless something was swallowed, breathed in or spilled
+    [/\b(works? with|worked with|uses|sells|keeps|stores) (?:paraquat|gramoxone|glyphosate|round ?up|weedicides?|herbicides?|weed ?killers?|organophosph\w+|chlorpyri(?:f|ph)os|dimethoate|dichlorvos|profenofos|(?:zinc |alumini?um )?phosphide|celphos)\b(?![^]*\b(?:drank|drunk|swallowed|ate|eaten|took|taken|ingested|splashed|spilled|spilt|inhaled|breathed|sprayed|spraying|today|now)\b)/gi, "$1 farm chemicals"],
     // "Hb: 5", "SpO₂ is 82%", "BP = 80/50": the figure stays with its name
     [/₂/g, "2"], [/\b(hb|haemoglobin|hemoglobin|spo2|sats?|saturation|bp|rr|pr|hr|pulse|temp|rbs|grbs)\s*(?:[:=]|\b(?:is|of|at|only)\b)\s*(?=\d)/gi, "$1 "],
     // the area of a burn: "TBSA 18%", "16% burn", "scald of both legs, 16%" are all "n tbsa"; a SpO₂ or an HbA1c beside a burn is not
@@ -608,8 +613,8 @@
     const written = new Set(Object.values(presentations || {}).map(p => p.title));
     Object.entries(planned || {}).filter(([t]) => !written.has(t)).forEach(([title, ps]) => ps.forEach(t => push(t, { title, status: "planned" })));
     NOT_COMPLAINTS.forEach(t => push(t, { status: "ignore" })); OEDEMA.forEach(t => push(t, { status: "ignore" }));
-    list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.accident || p.takes || p.takesNew || p.takesFrom || p.aloneUnless || p.behind || p.firm || p.bare || p.told).map(([id, p]) => [id,
-      { told: p.told, bare: p.bare && { said: p.bare.said, unless: new Set(p.bare.unless) }, notBefore: longFirst(p.notBefore), accident: p.accident, takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), takesNew: new Set((p.takesNew || []).map(t => wordsOf(t).join(" "))), takesFrom: new Set(p.takesFrom || []), aloneUnless: p.aloneUnless && new Set(p.aloneUnless), behind: p.behind && new Set(p.behind),
+    list.rules = new Map(Object.entries(presentations || {}).filter(([, p]) => p.notBefore || p.accident || p.takes || p.takesNew || p.takesFrom || p.aloneUnless || p.behind || p.firm || p.bare || p.told || p.together).map(([id, p]) => [id,
+      { told: p.told, together: p.together, bare: p.bare && { said: p.bare.said, unless: new Set(p.bare.unless) }, notBefore: longFirst(p.notBefore), accident: p.accident, takes: new Set((p.takes || []).map(t => wordsOf(t).join(" "))), takesNew: new Set((p.takesNew || []).map(t => wordsOf(t).join(" "))), takesFrom: new Set(p.takesFrom || []), aloneUnless: p.aloneUnless && new Set(p.aloneUnless), behind: p.behind && new Set(p.behind),
         firm: p.firm && { said: p.firm.words, words: new Set(p.firm.words.map(t => wordsOf(t).join(" "))), behind: new Set(p.firm.behind), free: p.firm.free || [] } }]));
     list.vocab = new Set(list.flatMap(e => e.words).concat(list.patterns.flatMap(p => [...p.before, ...p.at, ...p.after].flat())));
     return list.sort((a, b) => b.words.length - a.words.length || (b.status === "aged") - (a.status === "aged"));
@@ -664,6 +669,7 @@
        rest of this one ("bleeding PV 2 days") when that is written too
      who: "f": not read in a man
      told: words that open it beside the complaint typed, also when only the history has them, unless told of long ago; not beside its firm.behind
+     together: [{ all: [words, words], unless, site }]: signs that open it only when one of each list is written, in the complaint or the history ("sprayed" + "sweating")
      afterAge: words that open it only from an age, or once one of its said words is written, and the site they stand for ("bleeding PV" at 60); before it they are the complaint that has the same words, if any
      takes: words of another complaint that are part of this one when both are written ("white discharge with itching")
      takesNew: the same, unless they have lasted longer than it has ("hot tea spilled 1 hour, blisters")
@@ -799,6 +805,12 @@
     list.rules.forEach((r, id) => {
       const clue = r.firm && more && !named.some(e => e.p.id === id) && named.find(e => r.takes.has(e.p.words.join(" ")));
       if (clue && OPD.clueState(more, r.firm.said) === "yes") named.push({ p: { id, title: presentations[id].title, status: "alone", words: [] }, days: clue.days });
+    });
+    // "sprayed the field, now sweating and drooling": nobody has named the poison
+    list.rules.forEach((r, id) => {
+      if (!r.together || !/\p{L}/u.test(text) || named.some(e => e.p.id === id && e.p.status !== "alone")) return;
+      const now = lately(text + "\n" + more), all = t => OPD.clueState(now, t) === "yes", t = r.together.find(x => x.all.every(all) && !all(x.unless));
+      if (t) named.push({ p: { id, title: presentations[id].title, status: "match", words: [], site: t.site }, days: null });
     });
     const ownTime = new Set();     // the complaints whose days are so far those of an ownDays word
     named.forEach(({ p, days }) => {

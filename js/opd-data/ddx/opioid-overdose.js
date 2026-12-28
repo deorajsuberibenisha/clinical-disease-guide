@@ -59,8 +59,6 @@ OPD_DATA.add("ddx", {
   "act": {
    "text": "Opioid overdose: breathing first. Slow or shallow: bag and mask, then the antidote (see Treatment). It wears off before the opioid does: watch 6 hours, refer",
    "words": [
-    "pinpoint pupils",
-    "pin point pupils",
     "tramadol",
     "codeine",
     "morphine",
@@ -79,7 +77,69 @@ OPD_DATA.add("ddx", {
    ],
    "only": {
     "complaints": ["poison"]
-   }
+   },
+   "more": [
+    {
+     "text": "Opioid overdose: breathing first. Slow or shallow: bag and mask, then the antidote (see Treatment). It wears off before the opioid does: watch 6 hours, refer",
+     "only": {
+      "complaints": ["poison"]
+     },
+     "words": ["pinpoint pupils", "pin point pupils"],
+     "unless": [
+      "tramadol",
+      "codeine",
+      "morphine",
+      "heroin",
+      "opioid",
+      "opium",
+      "methadone",
+      "pethidine",
+      "fentanyl",
+      "sp capsule",
+      "sp capsules",
+      "spasmoproxyvon",
+      "relipen",
+      "cough syrup",
+      "corex",
+      "brown sugar",
+      "drooling",
+      "salivation",
+      "excess salivation",
+      "excessive salivation",
+      "salivating",
+      "frothing",
+      "froth",
+      "froth from mouth",
+      "frothing from mouth",
+      "sweating",
+      "sweaty",
+      "profuse sweating",
+      "twitching",
+      "muscle twitching",
+      "fasciculations",
+      "fasciculation",
+      "slow pulse",
+      "bradycardia",
+      "low pulse",
+      "wet chest",
+      "bronchorrhoea",
+      "secretions",
+      "sprayed",
+      "spraying",
+      "after spray",
+      "field spray",
+      "orchard spray",
+      "red eye",
+      "eye pain",
+      "painful eye",
+      "photophobia",
+      "uveitis",
+      "iritis",
+      "eye drops",
+      "pilocarpine"
+     ]
+    }
+   ]
   },
   "finds": [
    ["pupils-pin", 3],

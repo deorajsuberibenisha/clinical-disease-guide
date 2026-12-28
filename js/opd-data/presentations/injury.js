@@ -4919,6 +4919,35 @@ OPD_DATA.add("presentations", {
        "paraquat"
       ],
       "add": 1
+     },
+     {
+      "words": ["poisontaken"],
+      "unless": [
+       "skin",
+       "face",
+       "hand",
+       "hands",
+       "arm",
+       "arms",
+       "leg",
+       "legs",
+       "foot",
+       "feet",
+       "fingers",
+       "on chest",
+       "on the chest",
+       "on neck",
+       "on the neck",
+       "on body",
+       "on the body",
+       "eye",
+       "eyes",
+       "splashed",
+       "splash",
+       "spilled",
+       "spilt"
+      ],
+      "add": -3.5
      }
     ],
     "clues": [

@@ -703,6 +703,42 @@ OPD_DATA.add("presentations", {
      {
       "words": ["night blindness", "blind at night", "cannot see at night", "can not see at night", "poor vision at night"],
       "add": -5
+     },
+     {
+      "words": ["sprayed", "spraying", "after spray", "field spray", "orchard spray"],
+      "unless": [
+       "alcohol",
+       "ara",
+       "spirit",
+       "liquor",
+       "whisky",
+       "rum",
+       "vodka",
+       "drinking alcohol",
+       "drank alcohol",
+       "home brew",
+       "methanol",
+       "methylated spirit",
+       "industrial spirit",
+       "surgical spirit",
+       "denatured spirit",
+       "industrial alcohol",
+       "adulterated alcohol",
+       "illicit alcohol",
+       "spurious liquor",
+       "spurious alcohol",
+       "sanitizer",
+       "sanitiser",
+       "hand rub",
+       "antifreeze",
+       "ethylene glycol",
+       "home brewed alcohol",
+       "homemade alcohol",
+       "home made alcohol",
+       "unknown alcohol",
+       "bad ara"
+      ],
+      "add": -4
      }
     ],
     "clues": [

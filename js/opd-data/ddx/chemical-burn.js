@@ -148,7 +148,78 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["injury"]
    },
-   "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed"]
+   "unless": [
+    "years ago",
+    "last year",
+    "months ago",
+    "old scar",
+    "scar",
+    "old burn",
+    "old fracture",
+    "healed",
+    "poisontaken"
+   ],
+   "more": [
+    {
+     "text": "Chemical on the skin: wash it now. Gloves, brush off powder, clothes off, running water for at least 30 minutes, no neutralising; eyes too; then refer",
+     "only": {
+      "complaints": ["injury"]
+     },
+     "all": [
+      ["poisontaken"],
+      [
+       "skin",
+       "face",
+       "hand",
+       "hands",
+       "arm",
+       "arms",
+       "leg",
+       "legs",
+       "foot",
+       "feet",
+       "fingers",
+       "on chest",
+       "on the chest",
+       "on neck",
+       "on the neck",
+       "on body",
+       "on the body",
+       "eye",
+       "eyes",
+       "splashed",
+       "splash",
+       "spilled",
+       "spilt"
+      ],
+      [
+       "battery acid",
+       "acid splash on",
+       "acid splashed on",
+       "chemical burn",
+       "chemical burns",
+       "acid burn",
+       "acid burns",
+       "acid attack",
+       "battery acid",
+       "sulphuric acid",
+       "alkali burn",
+       "caustic soda",
+       "cement burn",
+       "toilet cleaner",
+       "harpic",
+       "chemical splash",
+       "chemical injury",
+       "hydrofluoric acid",
+       "paraquat",
+       "acid",
+       "alkali",
+       "bleach",
+       "chemical"
+      ]
+     ]
+    }
+   ]
   },
   "finds": [
    ["burn-chemical", 3],
