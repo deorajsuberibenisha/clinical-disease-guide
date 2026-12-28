@@ -112,8 +112,9 @@ const topics = [
     ["s", "Signs", ["Jaw, ear, temple; also head, face, neck; moves less, stiff muscles, clicks, bad sleep"]],
     ["s", "Do", ["Reassure; warm towel, night guard, exercises, massage", "**Amitriptyline 25 mg at night for 1 month**; helps: 2–4 months more. Otherwise refer"]]],
   cmp: [
-    ["First medicine", "Amitriptyline", "NSAID for 1–2 weeks first; amitriptyline later, start **10 mg**", "Not in old people with heart disease, glaucoma, large prostate", "diff", ["bmjtmd"]],
-    ["Bite grinding, operation", "Not mentioned", "**Not advised**: no benefit and cannot be undone", "", "adds", ["bmjtmd"]],
+    ["First medicine", "Amitriptyline", "Often an NSAID for 1–2 weeks first; amitriptyline start **10 mg**", "Not in old people with heart disease, glaucoma, large prostate", "diff", []],
+    ["Night guard", "Yes", "BMJ panel: rather **not**; best are **cognitive behavioural therapy, exercises, and jaw treatment by a therapist**", "For pain over 3 months. A guard still protects teeth that are ground down", "diff", ["bmjtmd"]],
+    ["Splints that change the bite for ever, disc operation", "Not mentioned", "**Strongly against**; also no NSAID together with an opioid", "", "adds", ["bmjtmd"]],
     ["Mouth stays open", "Not mentioned", "Dislocated: thumbs on the lower back teeth, down and back", "", "adds", []]],
   rel: [["tmj-joint-disorders", "Jaw joint"]] },
 { id: "care", pg: "430–431", pdf: 453, t: "Pregnancy, children, daily care",
