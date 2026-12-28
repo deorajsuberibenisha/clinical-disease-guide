@@ -1,0 +1,50 @@
+3 Contents
+7 Abbreviations
+9 Groups of second-line medicines (2016)
+13 Summary
+18 1. Background
+  20 Resistant TB in Bhutan
+  21 Causes
+  23 Prevention
+  26 Chart: cases and outcomes in Bhutan
+27 2. Case finding
+  29 Reading the Xpert result
+  32 Children
+  33 Flow chart: Xpert
+  34 Names and registration groups
+36 3. Laboratory
+  42 Times for each test
+44 4. Starting treatment
+  46 Regimens (old)
+  49 Mono- and poly-resistant TB
+50 5. Care of the patient
+  54 End of life
+55 6. Monitoring
+  57 Table: follow-up plan
+  58 Side effects and medicines for them
+  62 Outcomes
+65 7. Special situations
+  66 Children, pregnancy, breastfeeding
+  68 Liver, diabetes, kidney
+  69 Table: doses in kidney disease
+  70 Seizures, dependence
+72 8. Contacts
+74 9. Infection control
+76 10. Medicines supply
+  80 Calculations and QuanTB printouts
+112 11. Supervision, targets, reports
+115 12. Ethics
+117 13. Community
+120 Annex 1: doses, short regimen
+121 Annex 2: doses, long regimen
+123 Annex 3: doses, children
+124 Annex 4: managing side effects
+  130 Nerves
+  131 Blood
+  132 QT time
+  134 Hearing, sight
+  135 Liver
+  136 Kidney, potassium
+  137 Thyroid
+138 Annex 5: checklist of side effects
+140 Annex 6: forms
