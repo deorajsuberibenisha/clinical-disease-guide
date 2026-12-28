@@ -1,0 +1,31 @@
+1 Cover
+4 Foreword and acknowledgement
+7 Abbreviations
+9 Contents
+14 1. Introduction and definitions
+20 2. Screening and identification
+  22 NEWS score
+23 3. Resuscitation: the first hour
+  25 Fluids
+  27 Vasopressors
+31 4. Antibiotics
+  32 Tables by source
+  36 Infusion times
+  37 Kidney doses
+39 5. Fluid management
+  40 Flowchart: fluid in septic shock
+  42 Will fluid help? Tests
+49 6. Roles of nurses
+  51 Noradrenaline mixing
+  54 SBAR and care after sepsis
+58 7. Laboratory
+64 8. Source control
+72 9. Refractory septic shock
+78 Annexes
+  78 Noradrenaline rate chart
+  80 Leak of a vasopressor
+  81 SBAR form
+  82 Flowchart: health centre
+  83 Flowchart: district hospital
+  84 Flowchart: regional hospital
+  85 Blood culture procedure

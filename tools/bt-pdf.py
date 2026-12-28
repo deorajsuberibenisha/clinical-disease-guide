@@ -1,0 +1,18 @@
+"""Make the in-app copy of a Bhutan guideline PDF: adds an outline (bookmarks) that is open on start, and saves it for fast web view.
+   Page content is not changed.  python3 tools/bt-pdf.py original.pdf pdf/bt/name.pdf outline.txt
+   outline.txt: one entry a line, "PDFpage<space>Title"; two leading spaces make it a sub-entry."""
+import sys, pikepdf
+src, out, ol = sys.argv[1:4]
+with pikepdf.open(src) as pdf:
+    n = len(pdf.pages)
+    with pdf.open_outline() as o:
+        o.root.clear(); top = None
+        for line in open(ol, encoding="utf-8"):
+            if not line.strip(): continue
+            pg, title = line.strip().split(" ", 1); pg = int(pg); assert 1 <= pg <= n, line
+            it = pikepdf.OutlineItem(title, pg - 1)
+            if line.startswith("  ") and top is not None: top.children.append(it)
+            else: top = it; it.is_closed = False; o.root.append(it)
+    pdf.Root.PageMode = pikepdf.Name.UseOutlines
+    pdf.save(out, linearize=True, object_stream_mode=pikepdf.ObjectStreamMode.generate)
+print(out, n, "pages")

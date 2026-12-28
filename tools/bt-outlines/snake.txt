@@ -1,0 +1,55 @@
+1 Cover
+4 Contents
+6 Foreword
+7 Acknowledgements
+8 Abbreviations
+10 Introduction
+  11 Map and yearly cases
+12 Classification of snakes
+13 Common snakes in Bhutan
+  14 Pictures: venomous snakes
+  15 Pictures: non-venomous snakes, identification
+16 Clinical aspects
+  16 History taking
+  16 Signs and symptoms
+  18 Systemic signs table
+  18 Clinical syndromes
+19 Investigations
+  19 20-minute clotting test
+  20 Other tests
+23 Management
+  23 First aid and transport
+  24 At the health centre or hospital
+  25 Diagnostic algorithm
+26 Antivenom
+  27 Indications
+  27 Premedication
+  29 Route and dose
+  30 Response to treatment
+31 Antivenom reactions
+  31 Anaphylaxis
+  33 Pyrogenic reaction
+  33 Late serum sickness
+  33 Contraindications
+33 Management of complications
+  33 Neurotoxic envenoming
+  34 Neostigmine and atropine
+  35 Bleeding and clotting
+  35 Kidney injury
+  36 Forced alkaline diuresis
+  37 Hyperkalaemia and dialysis
+  37 The bitten part
+  38 Compartment syndrome
+  38 Tetanus and antibiotics
+39 Care at each level
+  39 Community
+  39 Primary health care centre
+  40 Hospital without specialised care
+  41 Referral
+  41 Referral hospital
+41 Long-term complications
+42 Rehabilitation, follow-up, prevention
+44 References
+46 Annexure 1: ABCDE
+50 Annexure 2: Adrenaline infusion
+50 Annexure 3: Dopamine chart (contains an error)
