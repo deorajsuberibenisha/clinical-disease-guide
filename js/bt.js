@@ -115,7 +115,7 @@
   function stg(view, b) {
     document.title = b.s + " · Bhutan guidelines";
     const done = ofBook("stg");
-    view.innerHTML = `<div class="wrap btg"><header class="bt-head">${crumb([["Bhutan guidelines", "#/bt"]])}<h1>${esc(b.t)}</h1><p class="bt-sub">${esc(b.ed)}, ${b.pages} pages. ${cnt(done.length, "topic", "topics")} and ${cnt(LIB().stg.filter(c => CH["stg" + c[0]]).length, "full chapter", "full chapters")} written here so far. A section that is not written yet opens the original at its page.</p>${toSearch}</header>
+    view.innerHTML = `<div class="wrap btg"><header class="bt-head">${crumb([["Bhutan guidelines", "#/bt"]])}<h1>${esc(b.t)}</h1><p class="bt-sub">${esc(b.ed)}, ${b.pages} pages. ${cnt(LIB().stg.filter(c => CH["stg" + c[0]]).length, "full chapter", "full chapters")} written here, each on one page with flowcharts, comparison, questions and answers.</p>${toSearch}</header>
       <div class="bt-chs">${LIB().stg.map(c => { const mine = done.filter(t => t.ch === c[0]);
         const full = CH["stg" + c[0]];
         return `<details class="bt-ch"${mine.length || full ? " open" : ""}><summary><span class="bt-n">${c[0]}</span><b>${esc(c[1])}</b><em>${full ? "Full chapter" : mine.length ? cnt(mine.length, "topic", "topics") : "Original only"}</em></summary>
@@ -149,7 +149,7 @@
       return `<a class="bt-bk${b.old ? " bt-oldb" : ""}" href="${u}"><b>${esc(b.s)}</b><small>${esc([b.ed, b.pages && b.pages + (b.pages === 1 ? " page" : " pages")].filter(Boolean).join(", "))}</small><span class="bt-tag ${n || full ? "bt-ok" : ""}">${b.old ? "Older edition" : full ? "Full chapter" : n ? "Summary ready" : "Original only"}</span></a>`; };
     view.innerHTML = `<div class="wrap btg"><header class="bt-head bt-hero"><h1>Bhutan guidelines</h1><p class="bt-sub">What the Ministry of Health tells you to do, in clear steps, and where international guidance agrees or differs.</p></header>
       ${finder("For example dengue fluids, ceftriaxone, TB")}<div id="btrest">
-      <a class="bt-main" href="#/bt/stg"><span><b>${esc(S.t)}</b><small>${esc(S.ed)}, ${S.pages} pages, ${L.stg.length} chapters. ${cnt(ofBook("stg").length, "topic", "topics")} written so far.</small></span></a>
+      <a class="bt-main" href="#/bt/stg"><span><b>${esc(S.t)}</b><small>${esc(S.ed)}, ${S.pages} pages, all ${L.stg.length} chapters written here in full.</small></span></a>
       <a class="bt-main bt-main2" href="#/bt/diff"><span><b>Where Bhutan differs</b><small>${cnt(nd, "difference", "differences")} from international guidance, in one list</small></span></a>
       ${L.cats.map(([k, t]) => `<section class="bt-cat"><h2>${t}</h2><div class="bt-bks">${L.books.filter(b => b.c === k && b !== S).map(card).join("")}</div></section>`).join("")}
       <p class="bt-note">Summaries are written in our own words from the Ministry of Health documents. If a summary and the original differ, follow the original.</p></div></div>`;
@@ -161,6 +161,8 @@
     const b = g && book(g);
     if (!b) return home(view);
     const t = id && byKey[g + "/" + id]; if (t) return topic(view, t);
+    const om = g === "stg" && /^(\d+)-/.exec(id || ""), oc = om && CH["stg" + om[1]];   // links to the earlier one-topic pages of chapters 1 and 2
+    if (oc) return location.replace(oc.hash + "/" + ((oc.old || {})[id] || "glance"));
     if (g === "stg") return stg(view, b);
     const l = ofBook(g); return b.one && l.length ? topic(view, l[0]) : stub(view, b);
   }
