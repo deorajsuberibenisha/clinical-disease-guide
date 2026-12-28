@@ -1,0 +1,36 @@
+11 1. Introduction
+13 2. TB in children
+  14 Clinical picture and the four signs
+  15 Lung TB
+  17 TB outside the lung
+  21 TB meningitis
+  23 Miliary TB
+26 3. Tests
+  27 Stool and chest X-ray
+  30 Skin test
+  33 Culture
+  34 Xpert sites
+  35 Approach to diagnosis
+  38 Diagnostic algorithm
+39 4. Treatment
+  40 Regimens
+  42 Steroids and doses
+  43 Tablets by weight
+  45 Hepatitis
+  47 Follow-up
+  49 When to refer
+50 5. Resistant TB
+  53 Regimens
+  61 Second-line doses by weight
+  66 Doses per kg
+  67 Isoniazid resistance
+  68 Monitoring
+74 6. TB and HIV
+  78 Newborns
+83 7. Prevention
+  84 Contacts
+  86 Preventive treatment
+  88 Preventive doses
+  90 Algorithms
+93 8. Infection control
+94 References
