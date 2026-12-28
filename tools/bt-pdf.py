@@ -16,3 +16,9 @@ with pikepdf.open(src) as pdf:
     pdf.Root.PageMode = pikepdf.Name.UseOutlines
     pdf.save(out, linearize=True, object_stream_mode=pikepdf.ObjectStreamMode.generate)
 print(out, n, "pages")
+# the same outlines for the app: js/bt-outlines.js
+import glob, json, os
+o = {}
+for f in sorted(glob.glob("tools/bt-outlines/*.txt")):
+    o[os.path.basename(f)[:-4]] = [[int(l.strip().split(" ", 1)[0]), l.strip().split(" ", 1)[1], 1 if l.startswith("  ") else 0] for l in open(f, encoding="utf-8") if l.strip()]
+open("js/bt-outlines.js", "w", encoding="utf-8").write("/* made by tools/bt-pdf.py: outline of each original PDF [page, title, level] */\nwindow.CDG_BTO = " + json.dumps(o, ensure_ascii=False, separators=(",", ":")) + ";\n")
