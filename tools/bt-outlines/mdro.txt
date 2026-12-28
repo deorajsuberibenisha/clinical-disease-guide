@@ -1,0 +1,29 @@
+1 Cover
+4 Contents
+8 Foreword and abbreviations
+12 Introduction
+13 1. General information
+15 2. Identification and screening
+  15 Flowchart: known or suspected case
+  17 Flowchart: laboratory
+17 3. Roles and responsibility
+21 4. Infection prevention and control
+  21 Patient placement
+  22 ICU and HDU
+  23 Hand hygiene
+  24 Protective equipment, linen, moving
+25 5. Cleaning and disinfection
+27 6. Patient education
+28 7. Clearance
+28 8. Stewardship and treatment
+  29 Enterobacterales (CRE, CPE)
+  30 Acinetobacter
+  31 Pseudomonas
+  32 Doses and infusion times
+  33 Kidney doses
+  34 Side effects
+36 9. Training
+37 10. Annexures
+  37 Sign and sticker
+  38 Hand hygiene steps
+  39 Five moments

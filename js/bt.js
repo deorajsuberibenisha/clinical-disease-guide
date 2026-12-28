@@ -41,7 +41,7 @@
 
   /* ---------- parts of a topic ---------- */
   const ul = a => `<ul>${a.map(x => `<li>${h(x)}</li>`).join("")}</ul>`;
-  const DRUG = [["heat-stable carbetocin|carbetocin", "carbetocin"], ["methylergometrine|ergometrine", "methylergometrine"], ["tranexamic acid", "tranexamic_acid"], ["calcium gluconate", "calcium_gluconate"], ["vitamin k", "vitamin_k"], ["fresh frozen plasma|cryoprecipitate|red cells|platelets", "blood_products"]].concat("oxytocin misoprostol carboprost ampicillin gentamicin metronidazole pethidine amoxicillin diazepam paracetamol".split(" ").map(x => [x, x])).map(([r, k]) => [new RegExp("\\b(" + r + ")\\b", "i"), k]);
+  const DRUG = [["heat-stable carbetocin|carbetocin", "carbetocin"], ["methylergometrine|ergometrine", "methylergometrine"], ["tranexamic acid", "tranexamic_acid"], ["calcium gluconate", "calcium_gluconate"], ["vitamin k", "vitamin_k"], ["piperacillin-tazobactam", "piptazo"], ["co-amoxiclav", "coamoxiclav"], ["hydrocortisone", "hydrocortisone_iv"], ["fresh frozen plasma|cryoprecipitate|red cells|platelets", "blood_products"]].concat("meropenem vancomycin cefazolin ceftriaxone cloxacillin azithromycin doxycycline ciprofloxacin linezolid vasopressin dobutamine noradrenaline dopamine thiamine furosemide benzylpenicillin cefotaxime oxytocin misoprostol carboprost ampicillin gentamicin metronidazole pethidine amoxicillin diazepam paracetamol".split(" ").map(x => [x, x])).map(([r, k]) => [new RegExp("\\b(" + r + ")\\b", "i"), k]);
   const drug = s => { const x = h(s), m = DRUG.find(([r]) => r.test(x)); return m && typeof dr === "function" ? x.replace(m[0], w => dr(m[1], w)) : x; };
   const BL = {
     s: b => `<h3>${h(b[1])}</h3>${ul(b[2])}`,
@@ -50,7 +50,7 @@
     red: b => `<div class="bt-red"><h3>${h(b[1])}</h3>${ul(b[2])}</div>`,
     ref: b => `<div class="bt-go"><h3>${h(b[1] || "Refer")}</h3>${ul(b[2])}</div>`,
     dose: b => `<h3>${h(b[1])}</h3><div class="bt-doses">${b[2].map(d => `<div class="bt-dose"><b class="bt-drug">${drug(d[0])}</b><dl>${d[1].map(x => `<div><dt>${h(x[0])}</dt><dd>${h(x[1])}</dd></div>`).join("")}</dl>${d[2] ? `<p>${h(d[2])}</p>` : ""}</div>`).join("")}</div>`,
-    tb: b => `<h3>${h(b[1])}</h3><p class="bt-slide">Slide the table sideways: more columns.</p><div class="bt-tw"><table><thead><tr>${b[2].map(x => `<th scope="col">${h(x)}</th>`).join("")}</tr></thead><tbody>${b[3].map(r => `<tr>${r.map((x, i) => i ? `<td>${h(x)}</td>` : `<th scope="row">${h(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`
+    tb: b => `<h3>${h(b[1])}</h3><p class="bt-slide">Slide the table sideways: more columns.</p><div class="bt-tw"><table><thead><tr>${b[2].map(x => `<th scope="col">${h(x)}</th>`).join("")}</tr></thead><tbody>${b[3].map(r => `<tr>${r.map((x, i) => i ? `<td>${h(x)}</td>` : `<th scope="row">${/drug|medicine/i.test(b[2][0]) ? drug(x) : h(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`
   };
   const cmpCard = (c, where) => { const v = VERD[c[4]] || VERD.diff;
     return `<article class="bt-cmp" data-v="${c[4]}"><header><h4>${h(c[0])}</h4><span class="bt-v ${v[1]}">${v[0]}</span></header>${where || ""}
@@ -160,5 +160,9 @@
     if (g === "stg") return stg(view, b);
     const l = ofBook(g); return b.one && l.length ? topic(view, l[0]) : stub(view, b);
   }
-  window.CDG_BT = { add, chapter, isCh, secOf, wire, render, topics: T, chapters: CH, find };
+  // short helpers for a chapter file: P(page, to) links to the printed page in the PDF; ref([...]) is the references section, the original first
+  const kit = (pdf, off) => ({ PDF: pdf, P: (n, to) => `<a class="pg" href="${pdf}#page=${n + off}" target="_blank" rel="noopener">original, page ${n}${to ? "–" + to : ""}</a>`,
+    L: a => `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>`, O: a => `<ol>${a.map(x => `<li>${x}</li>`).join("")}</ol>`, ...F,
+    refs: (g, keys, more) => { const b = book(g); return { id: "refs", title: "References and original PDF", html: `<p><a class="btn primary" href="${pdf}" target="_blank" rel="noopener">Open the original guideline (PDF)</a></p><ol><li id="ref-1">Ministry of Health, Bhutan. ${esc(b.t)}. ${esc(b.ed)}. ${b.pages} pages. <a href="${pdf}" target="_blank" rel="noopener">PDF in this app, with outline</a>. <a href="${b.url}" target="_blank" rel="noopener">Ministry website</a></li>${keys.map((k, i) => { const r = LIB().refs[k]; return `<li id="ref-${i + 2}">${esc(r[2] || r[0])} <a href="${r[1]}" target="_blank" rel="noopener">Open</a></li>`; }).join("")}${(more || []).map(x => `<li>${x}</li>`).join("")}</ol><p class="foot">This is a summary in our own words. If it differs from the original, follow the original, except for the errors marked in each section.</p>` }; } });
+  window.CDG_BT = { kit, add, chapter, isCh, secOf, wire, render, topics: T, chapters: CH, find };
 })();

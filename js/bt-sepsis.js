@@ -1,5 +1,6 @@
 /* Bhutan guidelines: Quick Guide to Sepsis Management, 1st edition 2025. Our own summary; pg = printed page, pdf = page in the PDF (printed + 13) */
-CDG_BT.add("sepsis", [
+(function () {
+const topics = [
 { id: "recognise", pg: "7–9, 36–37", pdf: 20, t: "Who has sepsis? The NEWS score",
   one: ["Suspect infection? **Count the NEWS score at once.** A score of 5 or more starts the sepsis pathway. The guide is for **adults**; children have their own page here."],
   b: [
@@ -214,4 +215,86 @@ CDG_BT.add("sepsis", [
     ["Child antibiotics in Bhutan", "The 2018 antibiotic guideline covers children by illness, but has no page for child sepsis of unknown source", "WHO AWaRe 2022 doses above", "Use the WHO doses, then change by source", "adds", ["aware22"]],
     ["Fluids and steroids", "Adults only", "WHO 2026 has separate child advice", "Do not use the adult pages for a child", "adds", ["whosep26"]]],
   rel: [["sepsis-child", "Sepsis, children"], ["sepsis-newborn", "Newborn sepsis"]] }
-]);
+];
+const { PDF, P, L, O, s, e, d, ok, a, b, chart, refs } = CDG_BT.kit("pdf/bt/sepsis.pdf", 13);
+const WT = [40, 50, 60, 70, 80, 90, 100, 110, 120];
+CDG_BT.chapter({
+g: "sepsis", title: "Sepsis in adults: Bhutan quick guide 2025", pdf: PDF, topics,
+subtitle: "The whole Ministry of Health guide, compared with Surviving Sepsis and WHO 2026, with flowcharts and questions",
+updated: "28 December 2026", review: "December 2027", evidenceTo: "December 2026",
+related: ["sepsis-adult", "sepsis-child", "sepsis-newborn", "pneumonia-adult", "meningitis-adult", "ssti-necrotising", "aki-adult", "amr-stewardship", "central-venous-catheter"],
+sections: [
+{ id: "glance", title: "At a glance", html: `
+<p class="lead">Sepsis is an infection that is damaging the organs. It kills up to 4 in 10. <b>Every hour without the right antibiotic costs lives, so treat on suspicion.</b></p>
+<div class="glance">
+<div><h4>Find</h4><p>Infection suspected: count NEWS. <b>5 or more: start.</b></p></div>
+<div><h4>Within 1 hour</h4><p>Lactate, cultures, antibiotic, fluid, noradrenaline if needed.</p></div>
+<div><h4>Source unknown</h4><p>${dr("ceftriaxone", "Ceftriaxone")} <b>2 g IV</b>.</p></div>
+<div><h4>Fluid</h4><p><b>300–500 mL over 15–30 minutes</b>, look again. Up to 30 mL/kg in 3 hours.</p></div>
+<div><h4>Pressure low</h4><p>${dr("noradrenaline", "Noradrenaline")} <b>0.1 microgram/kg/min</b>. A good arm vein is enough.</p></div>
+<div><h4>Target</h4><p>Mean pressure 65. Urine 0.5 mL/kg/hour. Refill under 3 seconds.</p></div>
+<div><h4>Source</h4><p>Drain it as soon as you can, within 6–12 hours.</p></div>
+<div><h4>Health centre</h4><p>Treat first, then send within 1–2 hours.</p></div>
+</div>
+${box("red", "Do not", L(["Do not wait for blood results, a scan or a central line.", "Do not send a patient away from a health centre without fluid and the first antibiotic.", "Do not lower the first day’s antibiotic dose because the kidneys are weak.", "Do not use the doses here for children."]))}` },
+{ id: "what", title: "What sepsis is", html: `
+<p>${P(1, 6)}</p>
+${tbl(["Word", "Meaning"], [["Sepsis", "Life-threatening organ damage, because the body’s reaction to an infection is out of control"], ["Septic shock", "Even after enough fluid: a vasopressor is needed to keep mean pressure at 65, <b>and</b> lactate is above 2 mmol/L (18 mg/dL)"], ["Refractory shock", "Pressure stays low and organs fail on more than 0.5 microgram/kg/min of noradrenaline. Up to 60% die"]])}
+<p>If lactate cannot be measured, do not wait for it. A slow capillary refill is a useful sign of poor flow.</p>
+<h3>What happens in the body</h3>${chart("From infection to organ failure", [s("Germ enters"), a, s("Too much inflammation: fever, leaking and wide vessels"), a, e("Low pressure, poor flow in small vessels, organ failure"), a, s("Later the defence is exhausted"), a, e("New infections, for example candida")])}
+<h3>How big is the problem</h3>${L(["World: 49 million cases and 11 million deaths a year, 1 in 5 of all deaths", "Bhutan: patients often come late, with several organs failing. This is the first national sepsis guide.", "Delay happens because sepsis is recognised less well than a heart attack or stroke."])}` },
+{ top: "recognise", pre: chart("Infection suspected", [s("Fever, cough, loose stools, painful urine, wound, rash, confusion, or looks ill"), a, s("Count NEWS now"), a, b([["0–4", ok("Treat the infection. Repeat NEWS in 4 to 6 hours (12 if 0)")], ["5–6", e("Doctor now. Start the first hour. NEWS every hour")], ["7 or more", e("Doctor at the bedside. First hour now. NEWS every 15 to 30 minutes")]]), a, d("Looks very ill with a low score?"), a, e("Act as if the score were high")]), post: `<h3>Count the score</h3><p>This calculator is NEWS2. It is the same score, and also gives 3 points for new confusion.</p><div class="calc" data-calc="news2"></div>` },
+{ top: "hour-one", pre: chart("The first hour", [e("NEWS 5 or more, or shock"), a, s("Two cannulas 18–20 G. Oxygen to 94% or more"), a, s("Lactate. Cultures from two sites. Bloods and glucose"), a, e("Antibiotic: full first dose"), a, s("300–500 mL balanced fluid over 15–30 minutes"), a, d("Mean pressure under 65?"), a, b([["Under 65", e("Noradrenaline 0.1 microgram/kg/min, and more fluid if it helps")], ["65 or more", ok("Watch refill, urine, NEWS")]]), a, s("Look for the source. Call senior, surgeon or referral hospital")]), post: `${chart("How fast is the antibiotic?", [d("Is the patient in shock?"), a, b([["Shock", e("Now, within 1 hour")], ["No shock", d("How sure is sepsis?"), b([["Sure or likely", e("Now, within 1 hour")], ["Only possible", s("Check for other causes fast"), s("Still worried: within 3 hours")]])]])])}<h3>Mean arterial pressure without a machine</h3><p>Lower number + one third of the gap. Example: 90/48. The gap is 42, one third is 14, so the mean is 48 + 14 = <b>62</b>. That is too low.</p>` },
+{ top: "levels", pre: chart("Health centre", [d("NEWS?"), a, b([["0–4", ok("Treat. Review within 24 hours")], ["5 or more", s("Two large cannulas"), s("Saline or Ringer lactate 300–500 mL over 15–30 minutes"), e("Ceftriaxone 2 g IV"), s("Oxygen to 94%"), e("Call and refer within 1–2 hours")]])]), post: chart("District hospital and above", [e("NEWS 5 or more: tell the doctor"), a, b([["Nurse", s("Two cannulas, bloods, two sets of cultures"), s("300–500 mL fluid, oxygen"), s("NEWS: hourly for 5–6; every 15–30 minutes for 7 or more")], ["Doctor", s("Find the source. Start or widen the antibiotic"), s("Does fluid still help?"), e("Noradrenaline, then vasopressin")]]), a, d("Second vasopressor, ventilator, dialysis or surgery needed?"), a, b([["Not available here", e("Refer. Keep treatment running in the ambulance")], ["Available here", ok("Intensive care and source control")]])]) },
+{ top: "antibiotics", pre: chart("Which antibiotic?", [d("Do you know the source?"), a, b([["Unknown", e("Ceftriaxone 2 g IV"), s("Shock or resistance likely: piperacillin-tazobactam or meropenem")], ["Known", d("Did it begin in hospital?"), b([["At home", s("First table")], ["In hospital", s("Second table")]])]]), a, d("Dead or crackling skin, pain out of proportion?"), a, e("If so: three drugs and surgery now"), a, s("48–72 hours: narrow, switch to tablets, or stop")]), post: `${box("amber", "Tropical fever", "In Bhutan think of scrub typhus: look for a black scab in the groin, armpit and under the breast. Ceftriaxone does not treat it. Add doxycycline or azithromycin.")}` },
+{ top: "infusion-kidney" },
+{ top: "fluids", pre: chart("Fluid step by step", [d("Clearly dry, or the first hours of shock?"), a, b([["Clearly dry", s("500–1000 mL over 30–60 minutes. No test needed")], ["Not clear", s("Test bolus: 300–500 mL over 15–30 minutes")]]), a, d("Better? Lungs clear?"), a, b([["Better, lungs clear", s("Still needs it? Give 200–500 mL more. Test again")], ["Better, lungs filling", e("Weigh the risk. Usually noradrenaline instead")], ["No better", e("Stop fluid. Noradrenaline")]]), a, s("Limit: about 30 mL/kg in the first 3 hours, then review")]), post: `<h3>More bedside numbers</h3>${tbl(["Test", "Fluid will probably help if"], [["Fluid bolus", "Cardiac output up by 10–15%, or mean pressure up by 10%"], ["Leg raise", "Cardiac output up by 10%, stroke volume or pulse pressure up by 10–15%, or pulse pressure variation down by 30%"], ["Holding the breath out on the ventilator", "Cardiac output up by 5%"], ["Tidal volume 6 to 8 mL/kg", "Stroke volume variation up by 2.5"], ["Vena cava width", "Under 1.0 cm: likely. Over 2.5 cm: unlikely"], ["Vena cava variability", "Over 12%"]])}<p>A single central venous pressure does not tell you if fluid will help. Pulse pressure variation = (largest − smallest) ÷ average × 100.</p><h3>Example, 60 kg</h3><p>30 mL/kg is <b>1800 mL</b> in 3 hours: four boluses of 450 mL, with a check after each.</p>` },
+{ top: "vasopressors", pre: chart("Raising the pressure", [e("Mean pressure under 65 after the first fluid"), a, s("Noradrenaline 0.1 microgram/kg/min, large arm vein or central line"), a, s("Raise in small steps to a mean of 65"), a, d("Reached 0.25 for 4 hours or more?"), a, s("If so, add hydrocortisone 50 mg every 6 hours"), a, d("Reached 0.5?"), a, b([["Vasopressin in stock", e("Add 0.03 units/min")], ["None", e("Adrenaline 0.1 microgram/kg/min, or dopamine 5–10")]]), a, d("Weak heart, still cold?"), a, s("If so, add dobutamine or change to adrenaline")]), post: `<h3>The full rate chart, single strength (80 microgram in 1 mL)</h3><p>${P(65)}. Read down from the weight. The number is the dose in microgram/kg/min.</p>${tbl(["mL an hour"].concat(WT.map(w => w + " kg")), Array.from({ length: 20 }, (_, i) => ["" + (i + 1)].concat(WT.map(w => { const v = (i + 1) * 80 / 60 / w; return v >= 0.4999 ? `<b>${v.toFixed(2)}</b>` : v.toFixed(2); }))))}<p>Bold: 0.5 or more. Add the second drug and ask for a central line.</p><div class="calc" data-calc="vasoinf"></div>${chart("Leak from the arm vein", [s("Check every 30–60 minutes"), a, d("Swelling, pain, white or cold skin?"), a, e("Stop. Leave the cannula in"), a, s("Restart the drug in another vein, central line or bone needle"), a, s("Suck back, then remove the cannula"), a, s("Phentolamine under the skin"), a, s("Surgeon. Watch 48–72 hours")])}` },
+{ top: "source", pre: chart("When to drain", [d("Is the source something you can drain, cut or remove?"), a, b([["No", s("Antibiotic. Look again if no better in 48 hours")], ["Yes", d("How fast is the patient failing?"), b([["Fast, or flesh-eating", e("Now, while you resuscitate")], ["Steady", s("As soon as fit, within 6–12 hours")], ["Stable, infected pancreas", s("Wait until it walls off")]])]])]), post: `<h3>Why it fails</h3>${L(["Part of the source was left behind", "Leak goes on", "Wrong antibiotic"])}<p>Look with repeated examination and scans. A needle drain can buy time, but do not delay the definite operation once the patient is stable. Do not leave drains routinely after belly surgery, except for the pancreas. Skin germs from a drain can be ignored.</p>` },
+{ top: "refractory", pre: chart("Still in shock", [e("Noradrenaline over 0.5 microgram/kg/min"), a, d("Missed cause?"), a, b([["Source not drained", e("Surgeon now")], ["Wrong antibiotic", s("Widen. Add amikacin if the kidneys allow")], ["Heart, clot, chest", s("Ultrasound of heart and lungs")], ["Acid or low calcium", s("Blood gas. Correct")]]), a, s("Hydrocortisone and vasopressin, if not yet given"), a, s("Arterial line, ventilator, dialysis"), a, ok("Talk with the family about goals of care")]), post: `<h3>What else the guide says</h3>${L(["<b>Albumin</b> 5% or 20% if fluid is still needed; aim for blood albumin above 30 g/L early in severe shock. WHO 2026 advises against routine albumin.", "<b>Sedation:</b> as little as possible. It lowers the pressure. Combine an opioid with another drug to use less of each.", "<b>Breathing support:</b> mask ventilation or a ventilator.", "<b>Dialysis:</b> the continuous type is preferred in shock. Starting early or late gives the same survival.", "<b>Bicarbonate:</b> check the blood gas every 2 hours for 6 hours, then every 4 hours."])}` },
+{ top: "cultures", post: `<h3>The label and the form</h3>${L(["Name, age, sex, CID and phone number; ward; date and time; which arm for each bottle", "On the form also: clinical findings, <b>travel in the last 12 months</b>, antibiotics now and recently, your name and signature"])}<h3>What a blood film shows in sepsis</h3>${tbl(["Cells", "Signs"], [["White", "Too many or too few, young forms (bands), holes and dark grains in the cells"], ["Red", "Broken pieces (schistocytes): think of DIC. Odd sizes and shapes"], ["Platelets", "Low"]])}<h3>Nurse’s first hour</h3><p>${P(36, 41)}</p>${O(["Open two large veins, 18–20 G", "Two sets of blood cultures, and other cultures", "Antibiotic within 1 hour", "Fluid 300–500 mL, then check again", "Oxygen to 94% or more", "Lactate, as the doctor advises", "Blood count, CRP, kidney, liver, electrolytes, glucose"])}<p>Give long antibiotic infusions through a separate line, not the vasopressor line.</p>` },
+{ id: "after", title: "After sepsis: what to tell the family", html: `
+<p>${P(41)}</p>${L(["Tiredness, weak muscles, worry, low mood and poor memory are common for months. This is called post-sepsis syndrome.", "Plan together: what matters to the patient now and later.", "Arrange physiotherapy and occupational therapy.", "Finish the antibiotic as told. Keep the wound clean.", "<b>Come back at once</b> for fever, confusion, fast breathing, little urine, or cold blotchy skin."])}` },
+{ top: "children" },
+{ id: "compare", title: "Bhutan compared with the world", html: `<p>Main comparisons: Surviving Sepsis Campaign 2021, its 2026 update, WHO 2026 and WHO AWaRe 2022.</p><!--cmp-->` },
+{ id: "qa", title: "Questions and answers", html: `
+<h3>Recognise</h3>
+${qa("Student", "Define sepsis in one line.", "Life-threatening organ damage caused by an uncontrolled reaction of the body to infection.")}
+${qa("Student", "What is septic shock?", "After enough fluid, a vasopressor is still needed for a mean pressure of 65, and lactate is above 2.")}
+${qa("Student", "Which score does Bhutan use, and what number starts treatment?", "NEWS, 5 or more.")}
+${qa("Student", "Name the seven items in NEWS.", "Breathing rate, SpO₂, oxygen use, temperature, systolic pressure, pulse, alertness.")}
+${qa("Intern", "Breaths 26, SpO₂ 93% in air, temperature 38.6, BP 98/60, pulse 118, alert. NEWS?", "3 + 2 + 0 + 1 + 2 + 2 + 0 = <b>10</b>. High risk. Start now.")}
+${qa("Intern", "The white count is normal. Is sepsis excluded?", "No.")}
+<h3>First hour</h3>
+${qa("Student", "Name the five parts of the first hour.", "Lactate, cultures, antibiotic, fluid, vasopressor.")}
+${qa("Intern", "Cultures will take 40 minutes. The patient is in shock. Wait?", "No. Give the antibiotic.")}
+${qa("Intern", "When may you take up to 3 hours before the antibiotic?", "Sepsis is only possible and there is no shock.")}
+${qa("Intern", "Creatinine is 4 mg/dL. Do you halve the first meropenem dose?", "No. Full dose for 24 hours, then adjust.")}
+${qa("Intern", "Mean pressure of 84/45?", "45 + 39 ÷ 3 = 58. Too low.")}
+<h3>Fluid and pressure</h3>
+${qa("Doctor", "Must you finish 30 mL/kg before noradrenaline?", "No.")}
+${qa("Doctor", "Heart failure with sepsis and low pressure. Fluid?", "Yes, 200–500 mL over 15 minutes to 1 hour, with an early check of the lungs.")}
+${qa("Doctor", "Leg raise: pulse pressure goes from 30 to 36. What does it mean?", "Up by 20%. Fluid will probably help.")}
+${qa("Doctor", "And from 30 to 31?", "Fluid will not help. Use noradrenaline.")}
+${qa("Doctor", "How do you mix noradrenaline for an arm vein?", "4 mg (4 mL) with 46 mL saline or 5% dextrose: 80 microgram in 1 mL.")}
+${qa("Doctor", "60 kg, 0.1 microgram/kg/min, single strength. Pump rate?", "0.1 × 60 × 60 ÷ 80 = <b>4.5 mL an hour</b>.")}
+${qa("Doctor", "When does Bhutan add vasopressin, and how much?", "At noradrenaline 0.5 microgram/kg/min: 0.03 units/min.")}
+${qa("Doctor", "When do you add hydrocortisone?", "Noradrenaline or adrenaline 0.25 or more for at least 4 hours. Give 50 mg IV every 6 hours.")}
+${qa("Doctor", "The skin around the drip turns white. First step?", "Stop the pump and leave the cannula in. Restart in another place.")}
+<h3>Antibiotic and source</h3>
+${qa("Intern", "Unknown source in a health centre?", "Ceftriaxone 2 g IV. If there is none: ampicillin 2 g with gentamicin 5 mg/kg.")}
+${qa("Intern", "Pneumonia from home: what must you always add?", "Azithromycin or doxycycline.")}
+${qa("Doctor", "Three drugs for flesh-eating infection?", "Piperacillin-tazobactam or meropenem, with vancomycin and clindamycin. And surgery now.")}
+${qa("Doctor", "Meropenem in hospital-acquired meningitis?", "2 g every 8 hours, twice the usual later dose.")}
+${qa("Doctor", "Amikacin with CrCl 25?", "Do not use.")}
+${qa("Doctor", "Perforated appendix, fully controlled. How long do antibiotics go on?", "4 days.")}
+${qa("Doctor", "Why not culture an old drain?", "It grows germs that live on the drain, not the germs that cause the illness.")}
+${qa("Doctor", "Should you give vitamin C?", "The guide allows it. WHO 2026 and SSC 2021 advise against it. Do not give it.")}
+${qa("Doctor", "Can procalcitonin tell you to start antibiotics?", "No. It helps you stop.")}
+<h3>Cases</h3>
+${qa("Case", "Health centre: a farmer of 45, fever for 3 days, breaths 24, SpO₂ 95%, BP 96/60, pulse 112, 38.8 °C, alert. What do you do?", O(["NEWS: 2 + 1 + 0 + 2 + 2 + 1 = 8. High.", "Two cannulas. 500 mL Ringer lactate over 15–30 minutes. Oxygen if below 94%.", "Ceftriaxone 2 g IV.", "Look for a black scab. Add doxycycline 100 mg.", "Call with SBAR. Send within 1–2 hours. Check NEWS every 15–30 minutes on the way."]))}
+${qa("Case", "District hospital: woman of 60, 50 kg, urine infection. After 1.5 L her mean pressure is 58 and her lungs crackle. What now?", O(["No more fluid.", "Noradrenaline in a large arm vein: 0.1 microgram/kg/min is 3.8 mL an hour, single strength.", "Ultrasound: a blocked, infected kidney must be drained urgently.", "Check the site every 30–60 minutes. Refer for intensive care."]))}
+${qa("Case", "Diabetic man: painful swollen thigh, purple blisters, BP 80/40. What do you do first?", O(["Think of flesh-eating infection. Do not wait for a scan.", "Fluid, noradrenaline, three antibiotics.", "Surgeon at once: operate while you resuscitate."]))}` },
+refs("sepsis", ["ssc21", "ssc26u", "whosep26", "aware22", "delphi25", "btcro26", "bturine26"])
+]});
+})();
