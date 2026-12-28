@@ -1,0 +1,71 @@
+10 Module 1. Emergency triage (ETAT)
+12 1. Principles of care
+16 2. Triage
+23 3. Airway and breathing
+  29 Choking
+  30 Oxygen
+  31 Circulation and shock
+  34 Chart 6: fluid in shock
+  36 Chart 7: shock in malnutrition
+  38 Coma and convulsions
+  45 Severe dehydration
+  46 Causes of shock and coma
+  49 Case recording form
+52 Module 2. Sick young infant
+55 4. Care at birth
+  59 Newborn resuscitation
+  75 Transfer criteria
+76 5. Postnatal ward
+79 6. Management of the sick young infant
+  79 Hypothermia
+  81 Fluid therapy
+  82 Low glucose
+  85 Perinatal asphyxia
+  86 Neonatal sepsis
+  89 Diarrhoea
+  91 Neonatal tetanus
+  92 Jaundice
+  95 Convulsions
+  98 Congenital anomalies
+  103 Monitoring
+107 7. Low-birth-weight babies
+115 8. Neonatal transport
+121 Breastfeeding assessment
+123 Breast milk expression
+125 Newborn clinical skills
+132 Newborn equipment
+139 Forms for the sick newborn
+144 Module 3. Sick child
+146 9. Cough or difficult breathing
+  149 Pneumonia
+  153 Effusion, wheeze and asthma
+  160 Bronchiolitis
+  162 Stridor and croup
+  163 Chronic cough
+166 10. Diarrhoea
+  167 Dysentery
+  169 Persistent diarrhoea
+172 11. Fever
+  176 Malaria
+  179 Meningitis
+  181 Dengue
+  187 Urinary tract infection
+  188 Sepsis
+  189 Typhoid
+  190 Rickettsial fevers
+  191 Fever over 7 days
+194 12. Severe acute malnutrition
+  198 Low glucose, warmth, dehydration
+  204 Feeding
+  209 Discharge and follow-up
+216 13. Anaemia
+219 14. Poisoning
+223 15. Developmental delay
+224 Diets for persistent diarrhoea
+226 Fluids and food chart
+228 Common drug doses
+230 Growth charts
+235 Procedures and skills
+243 F-75 and F-100 volumes
+246 Blood transfusion
+249 Child development and milestones
