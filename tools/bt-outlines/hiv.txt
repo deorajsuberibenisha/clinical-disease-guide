@@ -1,0 +1,71 @@
+3 Contents
+5 Abbreviations
+9 I. Counselling and testing
+  10 Pre-test and post-test; who tests where
+  12 Testing algorithm (figure 1)
+  12 Babies: table 2
+  14 Self-testing
+15 II. Antiretroviral therapy
+  16 WHO stages (table 4)
+  17 Laboratory tests
+  18 When and what to start (table 6)
+  19 Doses for adults and children (table 7)
+  22 Second line (table 8)
+23 III. Monitoring
+  24 Tests by phase
+  25 Definitions of failure
+  27 Viral load flowcharts
+29 IV. The medicines
+  29 Lamivudine
+  31 Zidovudine
+  32 Tenofovir
+  33 Abacavir
+  34 Nevirapine
+  36 Efavirenz
+  38 Lopinavir/ritonavir
+  40 Dolutegravir and interactions
+  42 Medicines for opportunistic infections
+  44 Side effects: what to do (table 11)
+48 V. Mother to child
+  50 Testing and care in pregnancy
+  51 Birth
+  52 Newborn: risk and medicine
+  53 Newborn doses
+  54 Feeding and after birth
+56 VI. Children
+  58 Infant diagnosis flowchart
+  59 Signs of HIV in a child
+  61 First and second line
+  63 Opportunistic infections in children
+  71 Co-trimoxazole
+  72 TB prevention, vaccines, feeding
+76 VII. PrEP
+  79 Event-driven PrEP
+  81 Before the start, follow-up
+84 VIII. IRIS
+88 IX. PEP
+  92 PEP flowchart
+94 X. Prevention in adults
+97 XI. Hepatitis B and C
+98 XII. Opportunistic infections
+  99 Advanced HIV package
+  101 Advanced HIV flowchart
+  102 TB and HIV
+  104 MAC
+  106 CMV
+  108 Herpes and shingles
+  110 Pneumocystis
+  111 Candida
+  112 Cryptococcus
+  115 Histoplasmosis
+  116 Talaromycosis, toxoplasmosis
+  118 Brain, gut, skin
+  121 Cancers
+122 XIII. Adherence
+124 XIV. Levels of care
+128 References
+129 Annexes
+  130 WHO clinical stages
+  134 Care and follow-up form
+  143 CD4 and viral load request
+  145 Index patient and partner forms
