@@ -1,0 +1,57 @@
+12 1. Introduction and TB in Bhutan
+15 2. Types of TB, definitions, outcomes
+  18 TB outside the lung, site by site
+  22 New and previously treated
+  23 Kinds of resistance and outcomes
+26 3. Case finding
+  27 Screening algorithm
+  29 Xpert first
+  30 Diagnostic algorithm (figure 3.2)
+31 4. Diagnostics
+  33 Tests and waiting times
+  35 Xpert sites
+  36 Drug tests and TB outside the lung
+42 5. Drug-susceptible TB
+  44 Combination tablets
+  44 The 4-month regimen
+  45 TB meningitis
+  46 Bone and joint; tablets by weight
+  46 Drug interactions
+48 6. Drug-resistant TB
+  50 First tests
+  51 BPaLM and BPaL
+  54 9-month regimen
+  61 Longer regimens
+  65 Pre-XDR, XDR and isoniazid resistance
+  66 Bedaquiline, pretomanid, delamanid, linezolid
+71 7. Special situations
+  71 HIV
+  78 Pregnancy and breastfeeding
+  79 Liver
+  81 Kidney
+  82 Diabetes
+  82 Resistant TB: special people
+85 8. Monitoring treatment
+  86 Interrupted treatment
+  88 Schedule for resistant TB
+90 9. Drug safety (aDSM)
+  95 Side effects of first-line drugs
+96 10. Care and support
+  99 Food
+105 11. Preventive treatment
+  108 Algorithm
+  109 Skin test and regimens
+  110 Contacts of resistant TB
+111 12. Contact investigation
+120 13. Infection control
+126 14. Recording and reporting
+130 15. Supervision and indicators
+139 16. Medicines and stock
+142 17. Advocacy
+144 Annex 1. Doses, first line
+145 Annex 2. Doses, second line
+152 Annex 3. Side effects, second line
+166 Annex 5. Checklist for resistant TB
+167 Annex 6. Doses in kidney disease
+168 Annex 7. Contact report
+169 Annex 8. Roles
