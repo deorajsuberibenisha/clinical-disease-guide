@@ -122,3 +122,11 @@
 .nat .fb>div{padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
 .nat .fb .fb>div{padding:7px;border-style:dashed;background:none;border-color:var(--muted)}
 .nat .flow{padding:16px 8px}
+
+/* outline of the original PDF */
+.pdfol{list-style:none;margin:.5rem 0 1.25rem;padding:0;border-top:1px solid var(--line,#dcd7ca)}
+.pdfol li{margin:0;padding:0;border-bottom:1px solid var(--line,#dcd7ca)}
+.pdfol a{display:flex;justify-content:space-between;gap:1rem;padding:.6rem .25rem;min-height:44px;align-items:center;text-decoration:none}
+.pdfol .l0 span{font-weight:600}
+.pdfol .l1 a{padding-left:1.4rem}
+.pdfol b{font-weight:400;opacity:.75;font-variant-numeric:tabular-nums}

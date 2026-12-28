@@ -1,5 +1,6 @@
 /* Bhutan guidelines: National Guideline for Diagnosis and Treatment of Malaria in Bhutan, 6th edition, 2024. Our own summary; PDF page = printed page + 7 */
-CDG_BT.add("malaria", [
+(function () {
+const topics = [
 { id: "suspect", pg: "1–6, 20", pdf: 11, t: "Who to test, and how",
   one: ["Fever, or fever in the past days, **plus a stay in an endemic area** (Bhutan’s south, India, abroad): test the same day. Report within 1 hour. **A negative rapid test does not rule it out.** Test again if the fever goes on."],
   b: [
@@ -123,4 +124,102 @@ CDG_BT.add("malaria", [
   cmp: [],
   flag: ["The guideline does not say how to prevent malaria for travel **abroad**. Check the advice for that country."],
   rel: [["malaria-adult", "Malaria, adults"], ["malaria-child", "Malaria, children"]] }
-]);
+];
+const { PDF, P, L, O, s, e, d, ok, a, b, chart, refs } = CDG_BT.kit("pdf/bt/malaria.pdf", 7);
+const al = t => dr("artemether_lumefantrine", t || "Coartem"), pq = t => dr("primaquine", t || "Primaquine"), cq = t => dr("chloroquine", t || "Chloroquine"), as = t => dr("artesunate", t || "Artesunate"), qn = t => dr("quinine", t || "Quinine");
+CDG_BT.chapter({
+g: "malaria", title: "Malaria: Bhutan national guideline 2024", pdf: PDF, topics,
+subtitle: "The whole 6th edition, checked against the WHO malaria guidelines, with flowcharts, dose tables, a weight calculator and questions",
+updated: "28 December 2026", review: "December 2027", evidenceTo: "December 2026",
+related: ["malaria-adult", "malaria-child", "malaria-pregnancy"],
+sections: [
+{ id: "glance", title: "At a glance", html: `
+<p class="lead">Fever and a stay in a malaria area: <b>test the same day</b>. Vivax can come back from the liver. Falciparum can kill within hours.</p>
+<div class="glance">
+<div><h4>Test</h4><p>Thick and thin film. Result in 1 hour. Rapid test if no microscopist.</p></div>
+<div><h4>Admit</h4><p>Every patient, 3 days. Watch each dose.</p></div>
+<div><h4>Vivax</h4><p>${cq()} 3 days + ${pq("primaquine")} 0.5 mg/kg a day for 7 days.</p></div>
+<div><h4>Falciparum</h4><p>${al()} 6 doses in 3 days + primaquine once.</p></div>
+<div><h4>Mixed</h4><p>${al()} 3 days + primaquine 7 days.</p></div>
+<div><h4>Severe</h4><p>${as()} <b>2.4 mg/kg</b>; under 20 kg <b>3 mg/kg</b>. At once.</p></div>
+<div><h4>Pregnant</h4><p><b>No primaquine.</b> Vivax: chloroquine, then weekly.</p></div>
+<div><h4>Before primaquine</h4><p>G6PD test. Dark urine: stop.</p></div>
+<div><h4>Film again</h4><p>Falciparum: day 0, 1, 2, 28. Vivax: also day 7, 3 months, up to 1 year.</p></div>
+</div>
+${chart("Malaria: the whole path", [d("Fever over 37.5 °C or recent fever, and a stay in a malaria area?"), a, d("Any danger sign?"), a, b([["Danger sign", e("Film or rapid test at once. Positive: artesunate now"), s("Send urgently to a higher hospital")], ["No danger sign", s("Film or rapid test within the hour")]]), a, b([["Negative", s("Look for another cause. Still ill: test again")], ["Positive", s("Admit 3 days. Which type?"), b([["Vivax", s("Chloroquine 3 days + primaquine 7 days")], ["Falciparum", s("Coartem 3 days + primaquine once")], ["Mixed", s("Coartem 3 days + primaquine 7 days")]])]]), a, s("Films on the follow-up days"), a, b([["Well, film clear", ok("Cured. Finish the follow-up")], ["Fever or parasites again", e("Film with count. Positive: second-line drug. Refer")]])])}
+<p>Drawn from the original algorithm, ${P(20)}.</p>` },
+{ id: "calc", title: "Dose calculator", html: `<div class="calc" data-calc="malariadose"></div><p>Enter weight and type. Check the answer against the tables below before you prescribe.</p>` },
+{ id: "bhutan", title: "Malaria in Bhutan", html: `
+<p>${P(1, 3)}</p>
+${tbl(["Year", "Cases", "Deaths"], [["1993–94, the peak", "39,852", "62"], ["2010", "436", "–"], ["2017 and 2018", "–", "1 each year"], ["2023", "18", "0"]])}
+${L(["Last case caught inside Bhutan, at the time of writing: November 2021.", "Seven southern districts are low risk, eight have potential risk, five have none.", "Spread is possible below 1700 m, mostly April to September, with a peak before the monsoon and one after.", "From 2019 to 2023 all active spots were in Sarpang, and 45% of cases were imported.", "In 2023, 56% were falciparum and 44% vivax. Over the years vivax is the commoner one."])}
+<h3>How it spreads</h3>${O(["An infected female Anopheles mosquito bites and injects the parasite.", "It hides and grows in the liver. <b>Vivax can leave sleeping forms there</b>, which wake weeks or months later.", "It then breaks red cells: fever, chills, anaemia.", "Another mosquito bites, takes up the sexual forms, and carries them on."])}
+<p>Rarely it comes by blood transfusion, by a dirty needle or from mother to baby.</p>
+<h3>Who does what</h3>${tbl(["Place", "Work"], [["Village", "Community groups find fever and send people for a test"], ["PHC", "Test. Treat malaria that is not severe. First dose, then refer, in severe malaria"], ["Hospital", "Treat all malaria"]])}
+<h3>Four rules of treatment</h3>${L(["Test early and treat within 24 hours", "Drugs only for proved malaria, each dose watched", "Two drugs that work in different ways", "Dose by weight or age, with good-quality drugs"])}` },
+{ top: "suspect", post: `<h3>Is it malaria or something else?</h3><p>${P(20)}. Look for sore throat, ear pain, rash, swollen glands, belly pain, burning urine, boil, infected wound or joint pain. <b>Even then, in an endemic area every fever is tested</b> (${P(4)}). Think also of dengue, scrub typhus and typhoid.</p>
+<h3>Other clues</h3><p>Pallor, big spleen, low platelets, low glucose.</p>
+<h3>Which test for what?</h3>${tbl(["Test", "Best for", "Weak point"], [["Thick film", "Finding and counting parasites; following treatment", "Needs skill"], ["Thin film", "Naming the type", "Misses low counts"], ["Rapid test", "Answer within 20 minutes, no laboratory", "Misses under 200 per µL; stays positive after cure"], ["PCR", "Very low counts; new infection or the old one", "Slow, sent to RCDC"]])}` },
+{ id: "g6pd", title: "G6PD test before primaquine", html: `
+<p>${P(9)}, ${P(24)}, ${P(32)}. G6PD protects the red cell. People born with little of it lose red cells on ${pq("primaquine")}.</p>
+${chart("Vivax: primaquine by G6PD result", [d("Pregnant, breastfeeding a baby under 6 months, or a baby under 6 months?"), a, b([["Yes to one", e("No primaquine now"), s("When the baby is 6 months: G6PD test, then treat by the result")], ["None of these", s("G6PD test"), b([["Normal", ok("0.5 mg/kg a day for 7 days")], ["Intermediate", s("0.5 mg/kg a day for 7 days, watched closely"), s("Dark urine, pale, breathless, yellow: stop, treat, then change to the weekly dose")], ["Deficient", e("0.75 mg/kg once a week for 8 weeks, watched closely")]])]])])}
+<p>This is the original flowchart. <b>No test available:</b> weigh risk and benefit for that patient, and watch closely.</p>
+<h3>What to say before the test</h3>${L(["This blood test is a routine part of malaria care. The answer takes a few minutes.", "The condition comes from your parents. If you have it, some foods and medicines can harm you.", "Has your urine ever turned dark, or have you needed blood?", "Look at your urine every day. Dark: stop the tablet and come at once.", "Back pain, fever, breathlessness, yellow eyes, dizziness or pallor: come at once."])}` },
+{ top: "vivax", pre: chart("Vivax, day by day", [s("Day 0: film, G6PD, pregnancy test, weight"), a, s("Days 0, 1, 2: chloroquine, watched, in hospital"), a, s("Primaquine from day 0 for 7 days, if allowed"), a, d("Vomits within 1 hour?"), a, s("If so, repeat the dose"), a, s("Home after day 2 with a named treatment watcher"), a, ok("Films: day 7, day 28, 3 months, up to 1 year")]), post: `<h3>Example</h3><p>Man of 60 kg, G6PD normal. Chloroquine 4, 4 and 2 tablets on days 0, 1 and 2. Primaquine 0.5 × 60 = <b>30 mg, 4 tablets, once a day for 7 days</b>.</p>` },
+{ top: "falciparum", pre: chart("Falciparum, not severe", [d("Any danger sign?"), a, b([["Danger sign", e("Go to severe malaria: artesunate")], ["None", s("Admit. Coartem by weight at 0 and 8 hours"), s("Then 24, 36, 48 and 60 hours, with fatty food or milk"), s("Primaquine once on day 0, unless pregnant or under 6 months")]]), a, d("Day 2: better, film clearing?"), a, b([["Better", ok("Home. Film on day 28")], ["Worse", e("Look for danger signs. Artesunate. Refer")]])]), post: `<p>Milk or fatty food helps lumefantrine to be absorbed. This is general practice; the guideline does not mention it.</p><h3>Example</h3><p>Girl of 22 kg: 2 tablets each time, 12 tablets in all. First dose at 10 am, second at 6 pm, then 10 am and 10 pm on the next two days.</p>` },
+{ top: "mixed-second" },
+{ top: "pregnancy", pre: chart("Pregnant with malaria", [d("Danger sign?"), a, b([["Danger sign", e("Artesunate now, any trimester. Refer")], ["None", d("Which type?"), b([["Vivax", s("Chloroquine 4, 4, 2 tablets"), s("2 tablets a week until the baby is 6 months"), s("Then G6PD test and primaquine 7 days")], ["Falciparum", s("Coartem 4 tablets, 6 doses. No primaquine")]])]])]), post: `<p>New in this edition: Coartem replaces quinine with clindamycin in the first trimester.</p>` },
+{ top: "severe", pre: chart("Severe malaria: the first hour", [e("Positive test and one danger sign"), a, e("Airway, oxygen, glucose, IV line"), a, e("Weigh. Artesunate 2.4 mg/kg; under 20 kg 3 mg/kg"), a, d("Where are you?"), a, b([["PHC", e("One dose, then send at once")], ["Hospital", s("Again at 12 and 24 hours, then once a day"), s("Urine output, haemoglobin, kidney, blood culture")]]), a, d("At least 24 hours of injections, and can swallow?"), a, b([["Both", ok("Coartem for 3 full days")], ["Not yet", s("Artesunate once a day")]])]), post: `<h3>Ask</h3>${L(["Where do you live, and where have you been?", "Any fits now or before?", "How much urine in the last 8 to 12 hours?"])}
+<h3>How dangerous?</h3><p>Untreated, severe malaria kills almost everyone. With treatment 10–20% die (${P(13)}).</p>
+<h3>Vials of artesunate</h3><p>One vial holds 60 mg. Man of 60 kg: 2.4 × 60 = <b>144 mg, 3 vials</b>. Child of 12 kg: 3 × 12 = <b>36 mg, 1 vial</b>.</p>
+<p>With 1 mL bicarbonate and 5 mL saline, one vial makes 6 mL of 10 mg/mL for IV. With 2 mL saline it makes 3 mL of 20 mg/mL for IM. So the man gets 14.4 mL IV or 7.2 mL IM.</p>
+<h3>More on ${qn("quinine")}, the last choice</h3>${L(["Most: 2000 mg a day in adults. Children 600 mg a dose, 1800 mg a day.", "No vein: the same dose IM, thinned with saline to 60–100 mg/mL, half into the front of each thigh. Never the buttock.", "Keep the patient lying down. Standing up on quinine has killed.", "Pulse and blood pressure at least every 2 hours."])}
+<h3>After discharge</h3><p>Artesunate can break red cells late. WHO’s product advice is to check haemoglobin again in the weeks after. Tell the patient to come back for dark urine or pallor.</p>` },
+{ top: "complications" },
+{ top: "followup", pre: chart("Dark urine on primaquine", [e("Stop primaquine"), a, s("Drinks. Haemoglobin, creatinine or urea. Think of admission"), a, d("Haemoglobin?"), a, b([["Under 7", e("Transfuse")], ["7 to 9 and still breaking", e("Transfuse")], ["7 to 9, steady", s("Careful fluids. Watch the urine colour")], ["9 or more", ok("Drinks and watch")]])]), post: `<p>For 9 or more the original gives no line of its own.</p>
+<h3>Who watches the tablets?</h3><p>${P(16, 17)}. A health worker, village health worker, teacher, colleague or family member.</p>${tbl(["Person", "Task"], [["Doctor, clinical officer, health assistant", "Explain the visits. Tell the malaria or laboratory focal person"], ["Malaria technician or laboratory", "Find the watcher, hand over the tablets, do the follow-up films, send the form to VDCP"], ["Watcher", "Give each dose. Report if the patient moves away. Send back for dark urine, pallor, tiredness, breathlessness, yellow eyes"], ["District health officer", "Teach village health workers each year"], ["Chief medical officer or in-charge", "Check that the forms are complete"]])}` },
+{ id: "programme", title: "Reporting, drug checks, stock and deaths", html: `
+<h3>Is the drug still working? (iDES)</h3><p>${P(6, 7)}. With so few cases, Bhutan follows <b>every</b> patient to be sure of cure.</p>
+${tbl(["Step", "What is needed"], [["Class", "Imported, local, from blood, relapse or true failure"], ["Day 0", "Symptoms, type, film with count; blood for PCR <b>before</b> treatment"], ["Follow-up", "Film on each day. Positive: send blood to the national malaria laboratory"], ["Failure", "Second-line drug, then the full follow-up again"]])}
+<h3>What must be in stock</h3><p>${P(18)}</p>${tbl(["Item", "PHC", "Hospital"], [["Rapid tests", "Yes", "Yes"], ["Microscope", "In endemic areas", "Yes"], ["Chloroquine, primaquine, Coartem", "Yes", "Yes"], ["Artesunate or artemether injection", "Yes", "Yes"], ["Quinine injection", "Yes", "Yes"], ["Dihydroartemisinin + piperaquine", "–", "National and regional referral"], ["G6PD tests", "–", "Endemic areas and referral hospitals"]])}
+<h3>A death from malaria</h3><p>${P(16)}, ${P(27, 31)}. Every one is investigated by the VDCP officer (leader), a medical officer from another centre, the district health officer and a laboratory officer. They ask about delay, distance, awareness, drug failure and complications.</p>
+<h3>Serious side effect</h3><p>Report it to the drug authority (${P(26)}).</p>` },
+{ id: "patient", title: "What to tell the patient", html: L(["You must finish every tablet, even when you feel well. Vivax sleeps in the liver and comes back.", "Take the tablets with food.", "Vomited within 1 hour? Tell us. You need the dose again.", "Dark urine, yellow eyes, pale or breathless: stop primaquine and come at once.", "Fever in the next year: say “I had malaria” and ask for a test.", "Sleep under a treated net. Wear long sleeves at dusk. Use repellent.", "Going to India, Africa or South-East Asia? Ask about preventive tablets before you leave."]) },
+{ id: "compare", title: "Bhutan compared with WHO", html: `<p>Compared with the WHO guidelines for malaria, 2026. The main difference is the total dose of primaquine for vivax.</p><!--cmp-->` },
+{ id: "qa", title: "Questions and answers", html: `
+<h3>Basics</h3>
+${qa("Student", "Which two types are found in Bhutan?", "Vivax and falciparum.")}
+${qa("Student", "Which one kills most, and which one comes back?", "Falciparum kills. Vivax comes back from the liver.")}
+${qa("Student", "Up to what height can malaria spread in Bhutan?", "1700 metres.")}
+${qa("Student", "Thick or thin film to name the type?", "Thin. Thick finds and counts.")}
+${qa("Student", "Why not follow treatment with a rapid test?", "It stays positive after the parasites are dead.")}
+${qa("Student", "What does chloroquine not do in vivax?", "It does not kill the sleeping liver forms. Primaquine does.")}
+${qa("Student", "What does the single primaquine dose do in falciparum?", "It kills the sexual forms, so mosquitoes cannot pass it on.")}
+<h3>Treatment</h3>
+${qa("Intern", "Vivax, 60 kg, G6PD normal. Primaquine?", "0.5 mg/kg = 30 mg, 4 tablets, once a day for 7 days.")}
+${qa("Intern", "Falciparum, 34 kg. How many Coartem tablets a dose?", "3 by the WHO limit, 4 from 35 kg. The original prints 34 kg in both rows.")}
+${qa("Intern", "At which hours is Coartem given?", "0, 8, 24, 36, 48 and 60.")}
+${qa("Intern", "Vomits 40 minutes after the dose. What now?", "Repeat it.")}
+${qa("Doctor", "G6PD deficient with vivax. Primaquine?", "0.75 mg/kg once a week for 8 weeks, closely watched.")}
+${qa("Doctor", "Falciparum in a patient with G6PD deficiency. Can they have the single dose of primaquine?", "Yes. One dose needs no G6PD test. WHO’s 0.25 mg/kg is the safer amount.")}
+${qa("Doctor", "Fever and parasites on day 20 after Coartem. What next?", "Film with a count, blood to RCDC, then dihydroartemisinin + piperaquine once a day for 3 days. Refer.")}
+${qa("Doctor", "Mixed infection?", "Coartem 3 days and primaquine 0.5 mg/kg a day for 7 days, after a G6PD test.")}
+<h3>Pregnancy and babies</h3>
+${qa("Intern", "Pregnant, 9 weeks, falciparum. Which drug?", "Coartem. Quinine with clindamycin is the old choice.")}
+${qa("Doctor", "Why weekly chloroquine in a pregnant woman with vivax?", "She cannot have primaquine, so chloroquine holds back relapse until the baby is 6 months old.")}
+${qa("Intern", "Baby of 4 months with vivax?", "Chloroquine only. No primaquine under 6 months.")}
+<h3>Severe malaria</h3>
+${qa("Student", "Name the danger signs.", "Coma or drowsiness, fits, too weak to sit, deep breathing, shock, bleeding, dark or little urine, yellow eyes, haemoglobin under 7, low glucose.")}
+${qa("Intern", "Child of 14 kg. Artesunate dose?", "3 mg/kg = 42 mg, at 0, 12 and 24 hours, then daily.")}
+${qa("Intern", "Woman of 50 kg. How many vials?", "2.4 × 50 = 120 mg: 2 vials.")}
+${qa("Intern", "She can swallow after 10 hours. Change to tablets?", "Not yet. Give injections for at least 24 hours, then Coartem for 3 full days.")}
+${qa("Doctor", "Shock in falciparum malaria. A fast litre of saline?", "No. WHO warns against rapid boluses: lung oedema. Small amounts, culture, antibiotics.")}
+${qa("Doctor", "On quinine the patient becomes sweaty and confused. First thought?", "Low glucose. Check and correct.")}
+${qa("Doctor", "Why is quinine never pushed?", "The pressure can crash and the heart can stop.")}
+<h3>Cases</h3>
+${qa("Case", "Driver of 32, back from Assam 10 days ago. Fever, headache, platelets 70,000. Rapid test negative. What do you do?", O(["Do a thick and thin film today.", "Test for dengue and think of scrub typhus.", "Still feverish and no cause: repeat the film.", "Do not give malaria drugs without a positive test, unless he becomes gravely ill: then call the specialist."]))}
+${qa("Case", "PHC in Sarpang. Child of 10 kg, fits, drowsy, rapid test positive for falciparum. Steps?", O(["Airway, on the side. Glucose. Diazepam if the fit goes on.", "Artesunate 3 mg/kg = 30 mg IM or IV now.", "Send at once with a health worker. Write the time of the dose.", "Do not wait for the ambulance before the injection."]))}
+${qa("Case", "Woman on day 4 of primaquine: urine like cola, tired, haemoglobin 8.2, was 11. What do you do?", O(["Stop primaquine.", "Admit. Drinks, creatinine, haemoglobin again in some hours.", "Still falling under 9: transfuse. Under 7: transfuse.", "Later, with the specialist, think of the weekly dose."]))}` },
+refs("malaria", ["whomal26"])
+]});
+})();
