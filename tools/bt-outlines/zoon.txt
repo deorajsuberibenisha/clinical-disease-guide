@@ -1,0 +1,69 @@
+1 Cover
+12 Background: diseases from animals in Bhutan
+14 1. Bird flu
+  17 Signs
+  18 Tests
+  22 Case definitions
+  23 Treatment
+  25 Preventive medicine
+  28 Protection of staff
+  31 Prevention and control
+33 2. Leptospirosis
+  37 Signs
+  40 Lung bleeding
+  42 Case definitions and tests
+  45 Test flowchart
+  49 Treatment
+  51 Preventive medicine
+55 3. Brucellosis
+  58 Signs
+  61 Complications
+  64 Case definitions and tests
+  73 Test flowchart
+  74 Treatment without complication
+  75 Treatment with complication
+  79 Follow-up
+  80 After contact
+  81 Prevention
+84 4. Scrub typhus
+  86 Signs
+  88 Case definitions and tests
+  90 Test flowchart and treatment
+  92 Prevention
+96 5. TB from cattle
+  99 Tests
+  103 Treatment
+106 6. Anthrax
+  110 Signs: skin
+  111 Signs: lung
+  113 Signs: bowel and throat
+  115 Meningitis
+  116 Tests
+  120 Treatment
+  125 After contact
+  127 Prevention and outbreak
+131 Rabies: see the rabies guideline
+132 7. E. coli with Shiga toxin
+  135 Signs and HUS
+  137 Treatment
+  139 Dehydration flowchart and HUS
+142 8. Salmonella
+  145 Signs
+  147 Tests
+  150 Treatment: bowel
+  151 Treatment: blood and organs
+  154 Carriers and prevention
+157 9. Hydatid cyst
+  160 Signs
+  161 Diagnosis and stages
+  165 Treatment by stage
+  166 Albendazole
+  168 Treatment flowchart
+173 10. Ebola
+  176 Signs
+  178 Case definitions and tests
+  181 Treatment
+  182 Isolation
+  184 Safe burial
+  186 Protective clothing
+  191 Vaccine and control
