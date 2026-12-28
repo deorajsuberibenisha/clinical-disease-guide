@@ -11,7 +11,7 @@ const topics = [
     ["s", "Donor", ["Free will, no pay, no pressure; knows the risks and signs", "Donor and patient never learn each other’s names", "Must tell the truth: infected blood harms somebody"]],
     ["s", "Patient and doctor", ["Blood only for a clear need, only the component that is needed", "Explain benefit, risk and other ways; **the patient may refuse**", "Cannot decide, or a child: talk with the family, act for the good of the patient"]],
     ["s", "Goals of the National Blood Policy 2007", ["Enough, in time, safe, everywhere; nobody makes profit with blood"]]],
-  flag: ["This is a plan from 2013. The <a href=\"#/bt/hss\">Health Service Standard 2019</a> still lets hospitals of every size collect and test donors’ blood, and names five blood centres: Thimphu, Mongar, Gelephu, Phuentsholing, Trongsa."] },
+  flag: ["This is a plan from 2013. The <a href=\"#/bt/hss\">Health Service Standard 2019</a> still lets hospitals of every size collect and test donors’ blood, and names six blood centres: Thimphu, Mongar, Gelephu, Phuentsholing, Trongsa, Samdrup Jongkhar."] },
 
 { id: "donor", pg: "16–17, 23, 44–45", pdf: 18, t: "Who may donate?",
   one: ["**16–60 years, at least 45 kg, haemoglobin at least 12, last donation 3 months ago, healthy today.**"],
