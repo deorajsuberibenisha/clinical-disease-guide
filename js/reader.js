@@ -391,8 +391,31 @@
     sub.appendChild(more);
   }
 
+  /* ---------- Share: system share sheet where available, otherwise copy the link ---------- */
+  function addShare() {
+    if ($("#rdShareBtn")) return;
+    var mode = $("#modeBtn"); if (!mode) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "aa"; b.id = "rdShareBtn";
+    b.title = "Share this guide or the page you are reading"; b.setAttribute("aria-label", "Share");
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></svg><span class="aa-txt">Share</span>';
+    b.addEventListener("click", sharePage);
+    mode.parentNode.insertBefore(b, mode);
+  }
+  function sharePage() {
+    var home = !location.hash || location.hash === "#/" || location.hash === "#";
+    var h = $("#view h1"), page = chapterTitle() || (h ? h.textContent.trim() : "");
+    var url = location.href.split("?")[0];
+    var title = home || !page ? "Clinical Disease Guide" : page + " — Clinical Disease Guide";
+    var text = home || !page ? "Clinical Disease Guide: evidence-based diseases, drugs, doses and calculators for Bhutan and South Asia." : page + " in the Clinical Disease Guide.";
+    if (navigator.share && /^https?:/.test(location.protocol)) {
+      navigator.share({ title: title, text: text, url: url }).catch(function (e) { if (e && e.name !== "AbortError") copyLink(url); });
+    } else copyLink(url);
+  }
+  function copyLink(url) { copyText(url).then(function () { toast("Link copied — paste it into a message to share."); }); }
+
   /* ---------- wire up once the page exists ---------- */
   function start() {
+    addShare();
     var view = $("#view"); if (!view) return;
     new MutationObserver(function () { printStyle(); tidySub(); if (P.rb) buildBar(); if (P.one) { var open = $$("article section.fold-sec:not(.shut)"); if (open.length > 1) oneOpen(open[0]); } }).observe(view, { childList: true });
     var pb = $("#prefsBody");
