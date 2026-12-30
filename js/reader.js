@@ -482,7 +482,7 @@
 
 
   /* ---------- Bhutan guidelines ⇄ disease chapters and drug monographs (links built into js/bt-links.js by _work/btlink/build.js) ---------- */
-  var BTX_V = "7c6fca4319", btxP = null;
+  var BTX_V = "5e078a851c", btxP = null;
   function btx() {
     if (window.CDG_BTX) return Promise.resolve(window.CDG_BTX);
     return btxP || (btxP = new Promise(function (ok, no) { var sc = document.createElement("script"); sc.src = "js/bt-links.js?v=" + BTX_V; sc.onload = function () { ok(window.CDG_BTX); }; sc.onerror = function () { btxP = null; no(); }; document.head.appendChild(sc); }));
