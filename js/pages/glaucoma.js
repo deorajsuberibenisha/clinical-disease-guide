@@ -19,7 +19,7 @@ id: "glaucoma",
 title: "Glaucoma — Open-Angle and Acute Angle-Closure",
 subtitle: "Open-angle glaucoma silently steals side vision — find it by looking at the optic disc and measuring pressure; acute angle closure (painful red eye, halos, vomiting, mid-dilated pupil) is an emergency",
 age: "Adult", specs: ["eye"],
-keywords: ["glaucoma", "open-angle glaucoma", "POAG", "angle-closure glaucoma", "acute angle closure", "intraocular pressure", "IOP", "ocular hypertension", "normal-tension glaucoma", "optic disc cupping", "cup-to-disc ratio", "visual field loss", "timolol", "latanoprost", "pilocarpine", "acetazolamide", "laser iridotomy", "halos around lights"],
+keywords: ["glaucoma", "open-angle glaucoma", "POAG", "angle-closure glaucoma", "acute angle closure", "intraocular pressure", "IOP", "ocular hypertension", "normal-tension glaucoma", "optic disc cupping", "cup-to-disc ratio", "visual field loss", "timolol", "latanoprost", "pilocarpine", "acetazolamide", "laser iridotomy", "halos around lights", "kala motia", "raised eye pressure"],
 related: ["redeye-adult", "sudden-vision-loss", "cataract", "diabetic-retinopathy", "uveitis", "headache-adult", "refractive-error", "older-people-health", "eye-injury"],
 updated: "4 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [

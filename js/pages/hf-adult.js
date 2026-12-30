@@ -4,7 +4,7 @@ id: "hf-adult",
 title: "Heart Failure — Adults",
 subtitle: "Classification by ejection fraction, the four pillars of treatment, and managing the decompensated patient",
 age: "Adults", specs: ["cardio", "medicine", "emerg", "resp"],
-keywords: ["heart failure", "congestive cardiac failure", "HFrEF", "HFmrEF", "HFpEF", "ejection fraction", "four pillars", "sacubitril", "valsartan", "ARNI", "bisoprolol", "spironolactone", "dapagliflozin", "SGLT2 inhibitor", "furosemide", "digoxin", "pulmonary edema", "pulmonary oedema", "acute heart failure", "cardiogenic shock", "BNP", "NT-proBNP", "NYHA", "orthopnoea", "paroxysmal nocturnal dyspnoea", "pitting oedema"],
+keywords: ["heart failure", "congestive cardiac failure", "HFrEF", "HFmrEF", "HFpEF", "ejection fraction", "four pillars", "sacubitril", "valsartan", "ARNI", "bisoprolol", "spironolactone", "dapagliflozin", "SGLT2 inhibitor", "furosemide", "digoxin", "pulmonary edema", "pulmonary oedema", "acute heart failure", "cardiogenic shock", "BNP", "NT-proBNP", "NYHA", "orthopnoea", "paroxysmal nocturnal dyspnoea", "pitting oedema", "CCF", "CHF", "congestive heart failure", "weak heart"],
 related: ["hf-child", "ckd-adult", "dm-adult"],
 updated: "22 Nov 2026", review: "Nov 2027 (or sooner if ESC releases its next full HF guideline)", evidenceTo: "Nov 2026",
 sections: [

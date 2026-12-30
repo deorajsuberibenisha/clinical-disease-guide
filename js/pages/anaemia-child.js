@@ -4,7 +4,7 @@ id: "anaemia-child",
 title: "Anaemia — Children & Adolescents",
 subtitle: "Four in ten Bhutanese young children are anaemic: altitude-adjusted cutoffs, iron by weight, worms and cow's milk, when to suspect thalassaemia or haemolysis, and when a child needs blood",
 age: "Children & adolescents", specs: ["paeds", "onc", "ph"],
-keywords: ["anaemia child", "anemia child", "iron deficiency child", "pallor child", "cow's milk anaemia", "hookworm", "thalassaemia", "HbE", "G6PD", "haemolytic anaemia child", "transfusion child", "iron supplementation infants", "adolescent girls anaemia", "WIFS", "severe anaemia child"],
+keywords: ["anaemia child", "anemia child", "iron deficiency child", "pallor child", "cow's milk anaemia", "hookworm", "thalassaemia", "HbE", "G6PD", "haemolytic anaemia child", "transfusion child", "iron supplementation infants", "adolescent girls anaemia", "WIFS", "severe anaemia child", "pica"],
 related: ["anaemia-adult", "anaemia-preg", "ge-child", "ckd-child"],
 updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

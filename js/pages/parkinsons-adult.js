@@ -22,7 +22,7 @@ id: "parkinsons-adult",
 title: "Parkinson's Disease — Adults",
 subtitle: "Slowness with rest tremor or stiffness, usually starting on one side: confirm it is not drug-induced, start levodopa when symptoms affect daily life, never stop it suddenly, and manage falls, mood, sleep, constipation, low blood pressure and hallucinations",
 age: "Adults (mostly over 50)", specs: ["neuro", "medicine", "rehab", "psych"],
-keywords: ["Parkinson's disease", "parkinsonism", "tremor", "rest tremor", "pill-rolling", "bradykinesia", "rigidity", "cogwheel", "shuffling gait", "levodopa", "carbidopa", "trihexyphenidyl", "drug-induced parkinsonism", "essential tremor", "dyskinesia", "wearing off", "falls elderly", "hallucinations Parkinson", "neuroleptic malignant syndrome"],
+keywords: ["Parkinson's disease", "parkinsonism", "tremor", "rest tremor", "pill-rolling", "bradykinesia", "rigidity", "cogwheel", "shuffling gait", "levodopa", "carbidopa", "trihexyphenidyl", "drug-induced parkinsonism", "essential tremor", "dyskinesia", "wearing off", "falls elderly", "hallucinations Parkinson", "neuroleptic malignant syndrome", "shaking palsy", "paralysis agitans"],
 related: ["depression-adult", "psychosis-adult", "stroke-adult", "palliative-care", "syncope-adult"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

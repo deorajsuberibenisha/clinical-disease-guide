@@ -6,7 +6,7 @@ id: "malaria-adult",
 title: "Malaria — Adults",
 subtitle: "WHO certified Bhutan malaria-free on 16 December 2026; imported cases continue, so every case counts: test every fever in the south or after travel, confirm before treating, give the 2024 national regimens under DOT (chloroquine plus 7-day primaquine for vivax; artemether–lumefantrine plus single-dose primaquine for falciparum), recognise severe malaria early and give artesunate without delay",
 age: "Adults", specs: ["id", "medicine", "emerg", "ph"],
-keywords: ["malaria", "Plasmodium vivax", "Plasmodium falciparum", "mixed malaria", "severe malaria", "cerebral malaria", "artesunate", "artemether-lumefantrine", "Coartem", "chloroquine", "primaquine", "G6PD", "radical cure", "relapse", "imported malaria", "DOT", "elimination", "RDT", "blood film", "Sarpang"],
+keywords: ["malaria", "Plasmodium vivax", "Plasmodium falciparum", "mixed malaria", "severe malaria", "cerebral malaria", "artesunate", "artemether-lumefantrine", "Coartem", "chloroquine", "primaquine", "G6PD", "radical cure", "relapse", "imported malaria", "DOT", "elimination", "RDT", "blood film", "Sarpang", "fever with chills", "plasmodium"],
 related: ["malaria-child", "dengue-adult", "scrub-adult", "enteric-adult", "sepsis-adult", "afi-adult", "anaemia-adult", "aki-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

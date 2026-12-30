@@ -4,7 +4,7 @@ id: "hernia-adult",
 title: "Inguinal & Other Hernias",
 subtitle: "Repair symptomatic adult hernias with mesh, operate early on infants and femoral hernias, and treat any irreducible, painful hernia as strangulated until proven otherwise",
 age: "Adults & children", specs: ["surg", "paeds", "emerg"],
-keywords: ["inguinal hernia", "femoral hernia", "umbilical hernia", "incisional hernia", "strangulated hernia", "incarcerated hernia", "Lichtenstein repair", "herniotomy", "hydrocele"],
+keywords: ["inguinal hernia", "femoral hernia", "umbilical hernia", "incisional hernia", "strangulated hernia", "incarcerated hernia", "Lichtenstein repair", "herniotomy", "hydrocele", "rupture", "groin swelling"],
 related: ["acute-abdomen-adult", "acute-abdomen-child", "bph-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

@@ -415,7 +415,9 @@
 
   /* ---------- wire up once the page exists ---------- */
   function start() {
-    addShare();
+    addShare(); btLinks();
+    var bv = $("#view"); if (bv) new MutationObserver(function () { btLinks(); }).observe(bv, { childList: true });
+    var rs = $("#results"); if (rs) new MutationObserver(function () { kwFirst(rs); }).observe(rs, { childList: true });
     var view = $("#view"); if (!view) return;
     new MutationObserver(function () { printStyle(); tidySub(); if (P.rb) buildBar(); if (P.one) { var open = $$("article section.fold-sec:not(.shut)"); if (open.length > 1) oneOpen(open[0]); } }).observe(view, { childList: true });
     var pb = $("#prefsBody");
@@ -447,6 +449,86 @@
     if (open) { $$(".conn-rest", row).forEach(function (r) { r.hidden = false; }); $$(".conn-more", row).forEach(function (m) { m.remove(); }); }
   });
   new MutationObserver(function () { tidyDrugPage(); }).observe(document.documentElement, { childList: true, subtree: true });
+
+  /* ---------- Search: a disease whose common name is exactly what was typed ("flu", "piles", "lou gehrig disease") comes first ---------- */
+  var KWX = null, KWP = null, KWN = 0;
+  function kwNorm(x) { return String(x).toLowerCase().replace(/[\u2019'`]/g, "").replace(/[^a-z0-9+]+/g, " ").trim(); }
+  function kwIndex() {
+    var P = window.CDG_CAT && CDG_CAT.pages; if (!P) return null;
+    if (KWX && KWP === P && KWN > 0) return KWX;   // the catalog may arrive in parts; build again until it has keywords
+    KWX = {}; KWP = P; KWN = 0;
+    P.forEach(function (p) { if (p.keywords && p.keywords.length) KWN++; (p.keywords || []).forEach(function (k) { var n = kwNorm(k); if (n.length < 2) return; var l = KWX[n] || (KWX[n] = []); if (l.indexOf(p) < 0) l.push(p); }); });
+    return KWX;
+  }
+  function kwFirst(res) {
+    var q = $("#topbar input[type=search], input[type=search]"), X = kwIndex(); if (!q || !X) return;
+    var n = kwNorm(q.value); if (n.length < 2) return; var hit = X[n]; if (!hit) return;
+    var qw = n.split(" "), w = function (p) { var t = " " + kwNorm(p.title) + " "; return qw.every(function (x) { return t.indexOf(" " + x + " ") > -1 || t.indexOf(" " + x + "s ") > -1; }) ? 0 : 1; };
+    if (hit.length > 3) hit = hit.filter(function (p) { return !w(p); });   // a common word: only the pages that carry it in their name
+    if (!hit.length || hit.length > 3) return;
+    hit = hit.slice().sort(function (a, b) { return w(a) - w(b); });   // a page that also has the words in its name first
+    var links = $$("a.res", res); if (!links.length) return;
+    var tag = n + "|" + links.length + "|" + (links[0].getAttribute("href") || ""); if (res.__kw === tag) return; res.__kw = tag;   // never act twice on the same list
+    if (hit.every(function (p, i) { return links[i] && links[i].getAttribute("href") === "#/d/" + p.id; })) return;   // already first (also stops this observer looping)
+    if (links.slice(0, 3).some(function (a) { return kwNorm($("b", a) ? $("b", a).textContent : "") === n; })) return;   // something named exactly that is already near the top
+    hit.slice().reverse().forEach(function (p) {
+      var href = "#/d/" + p.id, a = links.filter(function (l) { return l.getAttribute("href") === href; })[0];
+      if (!a) { a = document.createElement("a"); a.className = "res"; a.href = href; a.innerHTML = '<span class="kind">Disease</span><b>' + esc(p.title) + "</b><small>" + esc(q.value.trim()) + " is another name</small>"; }
+      res.insertBefore(a, res.querySelector("a.res"));
+    });
+    links = $$("a.res", res); links.forEach(function (a, i) { a.setAttribute("data-i", i); });
+    res.__kw = n + "|" + links.length + "|" + (links[0].getAttribute("href") || "");
+  }
+
+
+  /* ---------- Bhutan guidelines ⇄ disease chapters and drug monographs (links built into js/bt-links.js by _work/btlink/build.js) ---------- */
+  var BTX_V = "7c6fca4319", btxP = null;
+  function btx() {
+    if (window.CDG_BTX) return Promise.resolve(window.CDG_BTX);
+    return btxP || (btxP = new Promise(function (ok, no) { var sc = document.createElement("script"); sc.src = "js/bt-links.js?v=" + BTX_V; sc.onload = function () { ok(window.CDG_BTX); }; sc.onerror = function () { btxP = null; no(); }; document.head.appendChild(sc); }));
+  }
+  function btCase(n) { return n.replace(/(^|[\s-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+  function btPills(list) { return list.map(function (x) { return '<a class="cpill rd-bt-pill" href="' + esc(x[0]) + '">' + esc(x[1]) + '</a>'; }).join(""); }
+  function btLinks() {
+    var h = location.hash, m;
+    if ((m = h.match(/^#\/fdb\/([^/?]+)/))) {
+      var conn = $("#view section.conn"); if (!conn || $(".rd-btx", conn)) return;
+      var id = decodeURIComponent(m[1]);
+      btx().then(function (X) {
+        var L = (X.drug[id] || []).map(function (i) { return X.S[i]; }); if (!L.length || !conn.isConnected || $(".rd-btx", conn)) return;
+        var row = document.createElement("div"); row.className = "conn-row rd-btx";
+        row.innerHTML = "<h3>Bhutan guidelines</h3><div class=\"conn-pills\">" + btPills(L) + "</div>";
+        conn.appendChild(row); tidyDrugPage();
+      }).catch(function () {});
+    } else if ((m = h.match(/^#\/d\/([^/?]+)/))) {
+      var head = $("#view .art-head"); if (!head || $(".rd-btx", head)) return;
+      var did = decodeURIComponent(m[1]);
+      btx().then(function (X) {
+        var L = X.dis[did] || []; if (!L.length || !head.isConnected || $(".rd-btx", head)) return;
+        var d = document.createElement("div"); d.className = "related rd-btx";
+        d.innerHTML = "Bhutan guidelines " + btPills(L).replace(/cpill rd-bt-pill/g, "rd-bt-pill");
+        var rel = $(".related", head); rel ? rel.after(d) : head.appendChild(d);
+      }).catch(function () {});
+    } else if ((m = h.match(/^#\/bt\/([^/?]+)/)) && window.CDG_BT && CDG_BT.isCh("#/bt/" + m[1])) {
+      var bh = $("#view .art-head"); if (!bh || $(".rd-btx", bh)) return;
+      var pre = "#/bt/" + m[1];
+      btx().then(function (X) {
+        if (!bh.isConnected || $(".rd-btx", bh)) return;
+        var dis = [], seen = {};
+        Object.keys(X.dis).forEach(function (id) { if (X.dis[id].some(function (x) { return x[0] === pre || x[0].indexOf(pre + "/") === 0; })) dis.push(id); });
+        var cat = (window.CDG_CAT && CDG_CAT.pages) || [], tt = {}; cat.forEach(function (p) { tt[p.id] = p.title; });
+        var dl = dis.filter(function (id) { return tt[id]; }).map(function (id) { return ["#/d/" + id, tt[id]]; });
+        var dr = [];
+        (X.C[pre] || []).forEach(function (id) { if (!seen[id]) { seen[id] = 1; dr.push(["#/fdb/" + id, btCase(X.N[id] || id)]); } });
+        if (!dl.length && !dr.length) return;
+        var box = document.createElement("section"); box.className = "conn rd-btx no-print";
+        box.innerHTML = (dl.length ? '<div class="conn-row"><h3>Disease chapters in this app</h3><div class="conn-pills">' + btPills(dl) + "</div></div>" : "") +
+          (dr.length ? '<div class="conn-row"><h3>Medicines in this guideline</h3><div class="conn-pills">' + btPills(dr) + "</div></div>" : "");
+        bh.appendChild(box); tidyDrugPage();
+      }).catch(function () {});
+    }
+  }
+  addEventListener("hashchange", function () { setTimeout(btLinks, 60); });
 
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
 })();

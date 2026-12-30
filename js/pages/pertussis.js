@@ -9,7 +9,7 @@ id: "pertussis",
 title: "Pertussis (Whooping Cough)",
 subtitle: "Think of it in any long cough with spasms, whoop or vomiting — and in any young baby with apnoea. Treat early with a macrolide, protect the household, and notify the same day",
 age: "All ages — most dangerous under 6 months", specs: ["paeds", "id", "medicine", "ph"],
-keywords: ["pertussis", "whooping cough", "Bordetella pertussis", "paroxysmal cough", "whoop", "post-tussive vomiting", "apnoea", "100-day cough", "azithromycin", "erythromycin", "pyloric stenosis", "post-exposure prophylaxis", "Tdap", "DTP"],
+keywords: ["pertussis", "whooping cough", "Bordetella pertussis", "paroxysmal cough", "whoop", "post-tussive vomiting", "apnoea", "100-day cough", "azithromycin", "erythromycin", "pyloric stenosis", "post-exposure prophylaxis", "Tdap", "DTP", "100 day cough"],
 related: ["immunisation-schedule", "bronchiolitis-child", "pneumonia-child", "croup-child"],
 updated: "26 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

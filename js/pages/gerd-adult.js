@@ -4,7 +4,7 @@ id: "gerd-adult",
 title: "Gastro-oesophageal Reflux Disease — Adults",
 subtitle: "Heartburn and regurgitation: an 8-week PPI trial with lifestyle changes for most, endoscopy for alarm features, and stepping down once symptoms settle",
 age: "Adults", specs: ["gi", "medicine"],
-keywords: ["GERD", "GORD", "reflux", "heartburn", "acid reflux", "regurgitation", "oesophagitis", "Barrett's", "PPI", "omeprazole", "famotidine"],
+keywords: ["GERD", "GORD", "reflux", "heartburn", "acid reflux", "regurgitation", "oesophagitis", "Barrett's", "PPI", "omeprazole", "famotidine", "acidity", "gastric"],
 related: ["apd-adult", "acs-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

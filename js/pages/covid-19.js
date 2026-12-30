@@ -14,7 +14,7 @@ id: "covid-19",
 title: "COVID-19 and influenza — all ages",
 subtitle: "Two respiratory viruses that look alike at the bedside: test when it changes management, isolate, treat most at home, check SpO₂, give steroids only when severe, and keep antivirals for the patients WHO says will benefit",
 age: "All ages", specs: ["id", "resp", "medicine", "ph", "paeds", "emerg"],
-keywords: ["COVID-19", "coronavirus", "SARS-CoV-2", "influenza", "flu", "seasonal influenza", "avian influenza", "H5N1", "oseltamivir", "Tamiflu", "baloxavir", "nirmatrelvir", "Paxlovid", "remdesivir", "molnupiravir", "dexamethasone COVID", "baricitinib", "tocilizumab", "rapid antigen test", "RT-PCR", "isolation", "silent hypoxia", "post-COVID", "long COVID", "flu vaccine"],
+keywords: ["COVID-19", "coronavirus", "SARS-CoV-2", "influenza", "flu", "seasonal influenza", "avian influenza", "H5N1", "oseltamivir", "Tamiflu", "baloxavir", "nirmatrelvir", "Paxlovid", "remdesivir", "molnupiravir", "dexamethasone COVID", "baricitinib", "tocilizumab", "rapid antigen test", "RT-PCR", "isolation", "silent hypoxia", "post-COVID", "long COVID", "flu vaccine", "corona", "covid"],
 related: ["pneumonia-adult", "pneumonia-child", "urti-adult", "urti-child", "ards-adult", "sepsis-adult", "bronchitis-adult", "immunisation-schedule"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

@@ -11,7 +11,7 @@ id: "acne-rosacea",
 title: "Acne and rosacea — adolescents and adults",
 subtitle: "Acne: treat early to prevent scarring with a 12-week topical course (plus an oral tetracycline for moderate–severe acne), never antibiotics alone; rosacea: avoid triggers, no steroid creams, topical metronidazole and doxycycline",
 age: "Adolescents and adults", specs: ["derm", "medicine", "paeds"],
-keywords: ["acne", "acne vulgaris", "pimples", "comedones", "blackheads", "whiteheads", "nodular acne", "cystic acne", "acne scarring", "benzoyl peroxide", "clindamycin gel", "adapalene", "doxycycline acne", "lymecycline", "isotretinoin", "acne fulminans", "rosacea", "facial flushing", "rhinophyma", "ocular rosacea", "metronidazole cream", "steroid-induced rosacea"],
+keywords: ["acne", "acne vulgaris", "pimples", "comedones", "blackheads", "whiteheads", "nodular acne", "cystic acne", "acne scarring", "benzoyl peroxide", "clindamycin gel", "adapalene", "doxycycline acne", "lymecycline", "isotretinoin", "acne fulminans", "rosacea", "facial flushing", "rhinophyma", "ocular rosacea", "metronidazole cream", "steroid-induced rosacea", "zits"],
 related: ["eczema", "seb-napkin-dermatitis", "rash-approach", "pcos-adult", "depression-adult"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

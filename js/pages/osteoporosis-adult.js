@@ -4,7 +4,7 @@ id: "osteoporosis-adult",
 title: "Osteoporosis & Fragility Fractures",
 subtitle: "Think osteoporosis after any fall-related fracture in an older adult: assess risk, give calcium and vitamin D, start alendronate when indicated, and prevent falls",
 age: "Older adults, postmenopausal women", specs: ["ortho", "endo", "medicine", "rehab"],
-keywords: ["osteoporosis", "fragility fracture", "hip fracture", "vertebral fracture", "alendronate", "bisphosphonate", "DXA", "FRAX", "falls prevention", "glucocorticoid osteoporosis", "calcium vitamin D"],
+keywords: ["osteoporosis", "fragility fracture", "hip fracture", "vertebral fracture", "alendronate", "bisphosphonate", "DXA", "FRAX", "falls prevention", "glucocorticoid osteoporosis", "calcium vitamin D", "weak bones", "brittle bones"],
 related: ["fracture-adult", "rickets-child", "ra-adult", "thyroid-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

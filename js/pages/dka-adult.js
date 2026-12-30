@@ -6,7 +6,7 @@ id: "dka-adult",
 title: "Diabetic Ketoacidosis (DKA) and HHS — Adults",
 subtitle: "Recognise DKA by its three parts — high glucose, ketones and acidosis; give fluids first, check potassium before insulin, run a fixed-rate insulin drip, add dextrose rather than stopping insulin, find the trigger, and know how hyperosmolar hyperglycaemic state (HHS) differs",
 age: "Adults", specs: ["endo", "medicine", "emerg"],
-keywords: ["DKA", "diabetic ketoacidosis", "ketones", "beta-hydroxybutyrate", "fixed rate insulin infusion", "FRIII", "potassium", "HHS", "hyperosmolar hyperglycaemic state", "HONK", "euglycaemic DKA", "SGLT2 inhibitor", "anion gap", "Kussmaul", "sick day rules", "insulin omission"],
+keywords: ["DKA", "diabetic ketoacidosis", "ketones", "beta-hydroxybutyrate", "fixed rate insulin infusion", "FRIII", "potassium", "HHS", "hyperosmolar hyperglycaemic state", "HONK", "euglycaemic DKA", "SGLT2 inhibitor", "anion gap", "Kussmaul", "sick day rules", "insulin omission", "ketoacidosis", "diabetic coma"],
 related: ["dm-adult", "dka-child", "hypo-adult", "sepsis-adult", "aki-adult", "potassium-adult", "acidbase-adult", "pancreatitis-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

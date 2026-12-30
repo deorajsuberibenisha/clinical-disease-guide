@@ -12,7 +12,7 @@ id: "bells-palsy-adult",
 title: "Bell's palsy",
 subtitle: "Sudden weakness of one whole side of the face, forehead included: exclude stroke and other causes, give prednisolone within 72 hours, protect the eye, and expect most people to recover",
 age: "Adults (children's section included)", specs: ["neuro", "ent", "medicine", "ph"],
-keywords: ["Bell's palsy", "Bells palsy", "facial palsy", "facial nerve palsy", "facial paralysis", "lower motor neuron facial palsy", "seventh nerve palsy", "prednisolone Bell's palsy", "valaciclovir", "aciclovir", "Ramsay Hunt syndrome", "House-Brackmann", "eye care facial palsy", "Bell's phenomenon"],
+keywords: ["Bell's palsy", "Bells palsy", "facial palsy", "facial nerve palsy", "facial paralysis", "lower motor neuron facial palsy", "seventh nerve palsy", "prednisolone Bell's palsy", "valaciclovir", "aciclovir", "Ramsay Hunt syndrome", "House-Brackmann", "eye care facial palsy", "Bell's phenomenon", "face paralysis"],
 related: ["stroke-adult", "redeye-adult", "otitis-adult", "chickenpox-child"],
 updated: "26 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

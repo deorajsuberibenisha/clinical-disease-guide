@@ -4,7 +4,7 @@ id: "pad-adult",
 title: "Peripheral Arterial Disease — Adults",
 subtitle: "Leg pain on walking, a foot that will not heal, or a cold white leg: diagnosing PAD with a Doppler and the ABI, the medicines that save hearts as well as legs, walking as treatment, saving the limb in chronic and acute ischaemia, and Buerger's disease in young smokers",
 age: "Adults", specs: ["cardio", "surg", "medicine", "endo"],
-keywords: ["peripheral arterial disease", "peripheral artery disease", "PAD", "intermittent claudication", "ankle brachial index", "ABI", "critical limb ischaemia", "chronic limb-threatening ischaemia", "CLTI", "acute limb ischaemia", "gangrene", "Buerger's disease", "thromboangiitis obliterans", "cilostazol", "rivaroxaban 2.5 mg", "supervised exercise", "revascularisation", "Fontaine", "Rutherford", "WIfI"],
+keywords: ["peripheral arterial disease", "peripheral artery disease", "PAD", "intermittent claudication", "ankle brachial index", "ABI", "critical limb ischaemia", "chronic limb-threatening ischaemia", "CLTI", "acute limb ischaemia", "gangrene", "Buerger's disease", "thromboangiitis obliterans", "cilostazol", "rivaroxaban 2.5 mg", "supervised exercise", "revascularisation", "Fontaine", "Rutherford", "WIfI", "Buerger disease"],
 related: ["diabeticfoot-adult", "lipids-adult", "stroke-adult", "acs-adult", "dm-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

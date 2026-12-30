@@ -10,7 +10,7 @@ id: "preterm-child",
 title: "Preterm & Low-Birth-Weight Newborn",
 subtitle: "Babies born before 37 weeks or under 2.5 kg cause most newborn deaths, and most of those deaths are preventable: keep them warm with kangaroo mother care from birth, feed mother's milk from the first day, watch breathing, glucose and infection, and send them home only when feeding and gaining weight",
 age: "Newborns", specs: ["neo", "nicu", "paeds"],
-keywords: ["preterm", "premature", "prematurity", "low birth weight", "LBW", "VLBW", "very low birth weight", "small for gestational age", "SGA", "IUGR", "kangaroo mother care", "KMC", "immediate KMC", "iKMC", "gavage feeding", "cup and spoon feeding", "paladai", "expressed breast milk", "caffeine citrate", "apnoea of prematurity", "hypothermia newborn", "retinopathy of prematurity", "ROP", "vitamin K", "iron drops"],
+keywords: ["preterm", "premature", "prematurity", "low birth weight", "LBW", "VLBW", "very low birth weight", "small for gestational age", "SGA", "IUGR", "kangaroo mother care", "KMC", "immediate KMC", "iKMC", "gavage feeding", "cup and spoon feeding", "paladai", "expressed breast milk", "caffeine citrate", "apnoea of prematurity", "hypothermia newborn", "retinopathy of prematurity", "ROP", "vitamin K", "iron drops", "premature baby", "preemie"],
 related: ["rds-child", "asphyxia-child", "nec-child", "neosepsis-child", "neojaundice-child", "hypo-child", "neoseizure-child", "pretermlabour-preg"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

@@ -21,7 +21,7 @@ id: "sti-adult",
 title: "Sexually Transmitted Infections — Adults",
 subtitle: "Treat by syndrome on the same day when tests are unavailable, cover the likely organisms, test for HIV and syphilis, and treat partners",
 age: "Adults & adolescents", specs: ["id", "derm", "obg"],
-keywords: ["STI", "sexually transmitted infection", "urethral discharge", "vaginal discharge", "genital ulcer", "gonorrhoea", "chlamydia", "syphilis", "trichomonas", "bacterial vaginosis", "candidiasis", "herpes", "chancroid", "LGV", "inguinal bubo", "PID", "syndromic management", "partner notification", "RPR", "TPHA", "Mycoplasma genitalium"],
+keywords: ["STI", "sexually transmitted infection", "urethral discharge", "vaginal discharge", "genital ulcer", "gonorrhoea", "chlamydia", "syphilis", "trichomonas", "bacterial vaginosis", "candidiasis", "herpes", "chancroid", "LGV", "inguinal bubo", "PID", "syndromic management", "partner notification", "RPR", "TPHA", "Mycoplasma genitalium", "clap", "gonorrhea", "VD", "venereal disease"],
 related: ["hiv-adult", "pid-adult", "uti-adult", "redeye-child", "rash-approach", "viral-skin"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

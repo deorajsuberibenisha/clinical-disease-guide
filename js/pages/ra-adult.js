@@ -4,7 +4,7 @@ id: "ra-adult",
 title: "Rheumatoid Arthritis — Adults",
 subtitle: "Recognise early inflammatory arthritis, start weekly methotrexate within weeks, treat to target with DAS28, and protect patients from the side effects of steroids and DMARDs",
 age: "Adults", specs: ["rheum", "medicine"],
-keywords: ["rheumatoid arthritis", "RA", "inflammatory arthritis", "methotrexate", "DMARD", "hydroxychloroquine", "DAS28", "rheumatoid factor", "anti-CCP", "synovitis"],
+keywords: ["rheumatoid arthritis", "RA", "inflammatory arthritis", "methotrexate", "DMARD", "hydroxychloroquine", "DAS28", "rheumatoid factor", "anti-CCP", "synovitis", "joint pain swelling", "rheumatism"],
 related: ["oa-adult", "gout-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

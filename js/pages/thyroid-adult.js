@@ -4,7 +4,7 @@ id: "thyroid-adult",
 title: "Thyroid Disease: Hypothyroidism & Hyperthyroidism — Adults",
 subtitle: "Read the TSH first, replace thyroxine gently, control Graves' disease safely with carbimazole, recognise thyroid storm and myxoedema coma, and manage thyroid disease in pregnancy",
 age: "Adults", specs: ["endo", "medicine"],
-keywords: ["thyroid", "hypothyroidism", "hyperthyroidism", "thyrotoxicosis", "Graves disease", "Hashimoto", "goitre", "goiter", "thyroid nodule", "TSH", "free T4", "levothyroxine", "thyroxine", "carbimazole", "propylthiouracil", "thyroid storm", "myxoedema coma", "subclinical hypothyroidism", "thyroiditis", "thyroid pregnancy", "iodine deficiency"],
+keywords: ["thyroid", "hypothyroidism", "hyperthyroidism", "thyrotoxicosis", "Graves disease", "Hashimoto", "goitre", "goiter", "thyroid nodule", "TSH", "free T4", "levothyroxine", "thyroxine", "carbimazole", "propylthiouracil", "thyroid storm", "myxoedema coma", "subclinical hypothyroidism", "thyroiditis", "thyroid pregnancy", "iodine deficiency", "underactive thyroid", "overactive thyroid", "low thyroid", "high thyroid", "thyroid problem"],
 related: ["thyroid-child", "anaemia-adult", "hf-adult", "preeclampsia-preg"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

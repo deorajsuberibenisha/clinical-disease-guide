@@ -4,7 +4,7 @@ id: "uti-adult",
 title: "Urinary Tract Infection & Pyelonephritis — Adults",
 subtitle: "Cystitis, pyelonephritis, urosepsis, pregnancy and catheters: why nitrofurantoin now comes first in Bhutan, when to give IV treatment, and when not to treat at all",
 age: "Adults", specs: ["neph", "uro", "id", "medicine", "obg", "emerg"],
-keywords: ["urinary tract infection", "UTI", "cystitis", "pyelonephritis", "urosepsis", "dysuria", "burning micturition", "asymptomatic bacteriuria", "nitrofurantoin", "ESBL", "UTI pregnancy", "catheter UTI", "CAUTI", "prostatitis", "recurrent UTI", "pyonephrosis", "emphysematous pyelonephritis"],
+keywords: ["urinary tract infection", "UTI", "cystitis", "pyelonephritis", "urosepsis", "dysuria", "burning micturition", "asymptomatic bacteriuria", "nitrofurantoin", "ESBL", "UTI pregnancy", "catheter UTI", "CAUTI", "prostatitis", "recurrent UTI", "pyonephrosis", "emphysematous pyelonephritis", "urine infection", "burning urine", "bladder infection", "kidney infection"],
 related: ["uti-child", "sepsis-adult", "aki-adult", "ckd-adult", "dm-adult"],
 updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

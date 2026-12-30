@@ -10,7 +10,7 @@ id: "anal-fissure",
 title: "Anal Fissure",
 subtitle: "Sharp, tearing pain when passing stool that lasts an hour or more, with bright blood on the paper, is a fissure until proven otherwise. Soften the stool, numb the pain and relax the sphincter; most acute fissures heal. Look again at any fissure that is off the midline, multiple or not healing — Crohn's, TB, syphilis, HIV or cancer",
 age: "Adults (notes for children)", specs: ["surg", "gi"],
-keywords: ["anal fissure", "fissure in ano", "painful defecation", "sentinel pile", "sentinel tag", "chronic anal fissure", "glyceryl trinitrate ointment", "diltiazem gel", "botulinum toxin fissure", "lateral internal sphincterotomy", "rectal bleeding bright red"],
+keywords: ["anal fissure", "fissure in ano", "painful defecation", "sentinel pile", "sentinel tag", "chronic anal fissure", "glyceryl trinitrate ointment", "diltiazem gel", "botulinum toxin fissure", "lateral internal sphincterotomy", "rectal bleeding bright red", "anal tear", "painful bowel motion"],
 related: ["haemorrhoids-adult", "constipation-adult", "anorectal-child", "perianal-abscess", "crohns-adult", "lgib-adult", "colorectal-cancer-adult"],
 updated: "5 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [

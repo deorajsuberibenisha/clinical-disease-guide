@@ -4,7 +4,7 @@ id: "pneumonia-child",
 title: "Pneumonia — Children",
 subtitle: "WHO/IMNCI classification, fast breathing and danger signs, and the right antibiotic for the right severity",
 age: "Children", specs: ["paeds", "resp", "id", "ph"],
-keywords: ["pneumonia", "child pneumonia", "fast breathing", "chest indrawing", "danger signs", "IMNCI", "IMCI", "severe pneumonia", "amoxicillin", "ampicillin", "gentamicin", "bronchiolitis", "wheeze", "hypoxia", "oxygen", "RSV", "Streptococcus pneumoniae"],
+keywords: ["pneumonia", "child pneumonia", "fast breathing", "chest indrawing", "danger signs", "IMNCI", "IMCI", "severe pneumonia", "amoxicillin", "ampicillin", "gentamicin", "bronchiolitis", "wheeze", "hypoxia", "oxygen", "RSV", "Streptococcus pneumoniae", "chest infection in child", "lung infection in child"],
 related: ["pneumonia-adult", "tb-child"],
 updated: "26 Dec 2026", review: "Dec 2027 (or sooner if WHO IMNCI guidance changes)", evidenceTo: "Dec 2026",
 sections: [

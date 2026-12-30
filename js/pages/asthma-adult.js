@@ -4,7 +4,7 @@ id: "asthma-adult",
 title: "Asthma — Adults",
 subtitle: "Diagnosis, the stepwise and SMART treatment approach, and managing the acute and life-threatening attack",
 age: "Adults", specs: ["resp", "medicine", "emerg", "ph"],
-keywords: ["asthma", "bronchial asthma", "wheeze", "bronchospasm", "ICS-formoterol", "SMART", "MART", "salbutamol", "budesonide", "formoterol", "beclometasone", "inhaled corticosteroid", "spirometry", "peak flow", "acute asthma", "life-threatening asthma", "silent chest", "ipratropium", "magnesium sulfate", "prednisolone", "montelukast"],
+keywords: ["asthma", "bronchial asthma", "wheeze", "bronchospasm", "ICS-formoterol", "SMART", "MART", "salbutamol", "budesonide", "formoterol", "beclometasone", "inhaled corticosteroid", "spirometry", "peak flow", "acute asthma", "life-threatening asthma", "silent chest", "ipratropium", "magnesium sulfate", "prednisolone", "montelukast", "wheezing", "breathing problem", "dama"],
 related: ["asthma-child", "pneumonia-adult"],
 updated: "22 Nov 2026", review: "Nov 2027 (or sooner if GINA 2027 changes the strategy)", evidenceTo: "Nov 2026",
 sections: [

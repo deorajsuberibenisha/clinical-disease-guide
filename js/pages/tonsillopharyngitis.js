@@ -31,7 +31,7 @@ id: "tonsillopharyngitis",
 title: "Sore Throat — Tonsillitis and Pharyngitis (Strep Throat)",
 subtitle: "Most sore throats are viral and need gargles and paracetamol only; fever, pus on the tonsils, tender front neck nodes and no cough point to streptococcus — treat with a full 10-day course to prevent rheumatic heart disease",
 age: "Children and adults", specs: ["ent", "paeds", "id", "medicine"],
-keywords: ["sore throat", "tonsillitis", "pharyngitis", "tonsillopharyngitis", "strep throat", "group A streptococcus", "GABHS", "Centor score", "McIsaac score", "rapid antigen test", "throat swab", "penicillin V", "benzathine penicillin sore throat", "amoxicillin tonsillitis", "scarlet fever", "recurrent tonsillitis", "tonsillectomy criteria", "rheumatic fever prevention", "exudative tonsillitis"],
+keywords: ["sore throat", "tonsillitis", "pharyngitis", "tonsillopharyngitis", "strep throat", "group A streptococcus", "GABHS", "Centor score", "McIsaac score", "rapid antigen test", "throat swab", "penicillin V", "benzathine penicillin sore throat", "amoxicillin tonsillitis", "scarlet fever", "recurrent tonsillitis", "tonsillectomy criteria", "rheumatic fever prevention", "exudative tonsillitis", "throat infection"],
 related: ["peritonsillar-abscess", "deep-neck-infection", "rhd-child", "rhd-adult", "agn-child", "infectious-mononucleosis", "diphtheria", "oropharyngeal-cancer", "adenoid-snoring-child", "osa-adult"],
 updated: "6 Dec 2026", review: "Dec 2027", evidenceTo: "Jun 2026",
 sections: [

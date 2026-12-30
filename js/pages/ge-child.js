@@ -4,7 +4,7 @@ id: "ge-child",
 title: "Diarrhoea & Gastroenteritis — Children",
 subtitle: "Judging dehydration, Plans A, B and C, zinc, dysentery and persistent diarrhoea",
 age: "Children (1 month – 10 years)", specs: ["paeds", "id", "gi", "ph"],
-keywords: ["diarrhoea", "diarrhea", "gastroenteritis", "loose motion", "dehydration", "ORS", "oral rehydration", "zinc", "Plan A", "Plan B", "Plan C", "IMNCI", "dysentery", "bloody diarrhoea", "shigella", "persistent diarrhoea", "rotavirus", "norovirus", "cholera", "ondansetron", "Ringer lactate", "skin pinch", "sunken eyes", "amoebiasis", "giardia", "HUS"],
+keywords: ["diarrhoea", "diarrhea", "gastroenteritis", "loose motion", "dehydration", "ORS", "oral rehydration", "zinc", "Plan A", "Plan B", "Plan C", "IMNCI", "dysentery", "bloody diarrhoea", "shigella", "persistent diarrhoea", "rotavirus", "norovirus", "cholera", "ondansetron", "Ringer lactate", "skin pinch", "sunken eyes", "amoebiasis", "giardia", "HUS", "gastro", "stomach flu", "loose motions"],
 related: ["ge-adult", "pneumonia-child"],
 updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

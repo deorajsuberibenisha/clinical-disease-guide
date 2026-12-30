@@ -4,7 +4,7 @@ id: "ppd-preg",
 title: "Postpartum Depression & Postpartum Psychosis",
 subtitle: "Screen every mother with the EPDS, ask directly about self-harm, treat depression with talking therapy and sertraline or fluoxetine while breastfeeding continues, and treat postpartum psychosis as an emergency",
 age: "Pregnant & postpartum women", specs: ["psych", "obg"],
-keywords: ["postpartum depression", "postnatal depression", "perinatal depression", "EPDS", "Edinburgh Postnatal Depression Scale", "postpartum psychosis", "baby blues", "sertraline breastfeeding", "suicide postpartum", "perinatal mental health"],
+keywords: ["postpartum depression", "postnatal depression", "perinatal depression", "EPDS", "Edinburgh Postnatal Depression Scale", "postpartum psychosis", "baby blues", "sertraline breastfeeding", "suicide postpartum", "perinatal mental health", "postpartum blues"],
 related: ["depression-adult", "psychosis-adult", "anaemia-preg", "thyroid-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

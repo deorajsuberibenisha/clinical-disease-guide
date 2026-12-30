@@ -16,7 +16,7 @@ id: "af-adult",
 title: "Atrial fibrillation — adults",
 subtitle: "Shock the unstable patient, control the rate (target under 110), anticoagulate by stroke score with apixaban or warfarin, look for the cause — rheumatic mitral disease, thyrotoxicosis, alcohol, hypertension — and never use aspirin alone for stroke prevention",
 age: "Adults", specs: ["cardio", "medicine", "emerg"],
-keywords: ["atrial fibrillation", "AF", "irregularly irregular pulse", "fast AF", "rate control", "rhythm control", "cardioversion", "CHA2DS2-VASc", "CHA2DS2-VA", "HAS-BLED", "ORBIT", "anticoagulation", "apixaban", "warfarin", "INR", "DOAC", "digoxin", "diltiazem", "bisoprolol", "amiodarone", "mitral stenosis AF", "atrial flutter", "paroxysmal AF", "persistent AF", "permanent AF"],
+keywords: ["atrial fibrillation", "AF", "irregularly irregular pulse", "fast AF", "rate control", "rhythm control", "cardioversion", "CHA2DS2-VASc", "CHA2DS2-VA", "HAS-BLED", "ORBIT", "anticoagulation", "apixaban", "warfarin", "INR", "DOAC", "digoxin", "diltiazem", "bisoprolol", "amiodarone", "mitral stenosis AF", "atrial flutter", "paroxysmal AF", "persistent AF", "permanent AF", "AFib", "A-fib", "irregular heartbeat"],
 related: ["stroke-adult", "hf-adult", "rhd-adult", "thyroid-adult", "htn-adult", "alcohol-adult", "syncope-adult", "vte-adult"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

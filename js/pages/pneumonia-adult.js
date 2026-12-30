@@ -4,7 +4,7 @@ id: "pneumonia-adult",
 title: "Pneumonia — Adults",
 subtitle: "Community-acquired pneumonia: severity assessment, empiric antibiotics, and care of the severe and hard-to-treat cases",
 age: "Adults", specs: ["resp", "id", "medicine", "emerg"],
-keywords: ["pneumonia", "community-acquired pneumonia", "CAP", "lobar pneumonia", "bronchopneumonia", "CURB-65", "CRB-65", "atypical pneumonia", "Mycoplasma", "Legionella", "Streptococcus pneumoniae", "amoxicillin", "doxycycline", "ceftriaxone", "empyema", "lung abscess", "aspiration pneumonia", "hospital-acquired pneumonia"],
+keywords: ["pneumonia", "community-acquired pneumonia", "CAP", "lobar pneumonia", "bronchopneumonia", "CURB-65", "CRB-65", "atypical pneumonia", "Mycoplasma", "Legionella", "Streptococcus pneumoniae", "amoxicillin", "doxycycline", "ceftriaxone", "empyema", "lung abscess", "aspiration pneumonia", "hospital-acquired pneumonia", "chest infection", "lung infection"],
 related: ["pneumonia-child", "tb-adult"],
 updated: "22 Nov 2026", review: "Nov 2027 (or sooner if a major CAP guideline is revised)", evidenceTo: "Nov 2026",
 sections: [

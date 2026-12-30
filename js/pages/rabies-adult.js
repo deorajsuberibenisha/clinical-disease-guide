@@ -4,7 +4,7 @@ id: "rabies-adult",
 title: "Dog Bites and Rabies Prevention — Adults & Children",
 subtitle: "Wound washing, WHO exposure categories, Bhutan's 1-week intradermal vaccine schedule, rabies immunoglobulin into the wound, bite-wound antibiotics and tetanus, and caring for the rare patient with clinical rabies",
 age: "Adults and children", specs: ["emerg", "id", "ph", "paeds", "medicine"],
-keywords: ["rabies", "dog bite", "animal bite", "cat bite", "monkey bite", "post-exposure prophylaxis", "PEP", "anti-rabies vaccine", "ARV", "PVRV", "intradermal", "rabies immunoglobulin", "ERIG", "RIG", "hydrophobia", "category III exposure", "wound washing"],
+keywords: ["rabies", "dog bite", "animal bite", "cat bite", "monkey bite", "post-exposure prophylaxis", "PEP", "anti-rabies vaccine", "ARV", "PVRV", "intradermal", "rabies immunoglobulin", "ERIG", "RIG", "hydrophobia", "category III exposure", "wound washing", "mad dog"],
 related: ["anaphylaxis-adult", "ssti-adult", "burns-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

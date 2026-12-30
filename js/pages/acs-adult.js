@@ -4,7 +4,7 @@ id: "acs-adult",
 title: "Acute Coronary Syndromes — Adults",
 subtitle: "STEMI, NSTEMI and unstable angina: the first ten minutes, reperfusion, antithrombotic therapy and secondary prevention",
 age: "Adults", specs: ["cardio", "medicine", "emerg"],
-keywords: ["acute coronary syndrome", "ACS", "myocardial infarction", "heart attack", "MI", "STEMI", "NSTEMI", "NSTE-ACS", "unstable angina", "angina", "chest pain", "troponin", "high-sensitivity troponin", "thrombolysis", "fibrinolysis", "tenecteplase", "streptokinase", "primary PCI", "angioplasty", "aspirin", "clopidogrel", "ticagrelor", "prasugrel", "enoxaparin", "heparin", "statin", "atorvastatin", "metoprolol", "nitrate", "GTN", "isosorbide", "HEART score", "TIMI score", "GRACE score", "Killip", "cardiogenic shock", "right ventricular infarction", "ischaemic heart disease", "ischemic heart disease", "coronary artery disease"],
+keywords: ["acute coronary syndrome", "ACS", "myocardial infarction", "heart attack", "MI", "STEMI", "NSTEMI", "NSTE-ACS", "unstable angina", "angina", "chest pain", "troponin", "high-sensitivity troponin", "thrombolysis", "fibrinolysis", "tenecteplase", "streptokinase", "primary PCI", "angioplasty", "aspirin", "clopidogrel", "ticagrelor", "prasugrel", "enoxaparin", "heparin", "statin", "atorvastatin", "metoprolol", "nitrate", "GTN", "isosorbide", "HEART score", "TIMI score", "GRACE score", "Killip", "cardiogenic shock", "right ventricular infarction", "ischaemic heart disease", "ischemic heart disease", "coronary artery disease", "chest pain heart"],
 related: ["hf-adult", "dm-adult", "ckd-adult"],
 updated: "22 Nov 2026", review: "Nov 2027 (or sooner if ESC or ACC/AHA publish a new ACS guideline)", evidenceTo: "Nov 2026",
 sections: [

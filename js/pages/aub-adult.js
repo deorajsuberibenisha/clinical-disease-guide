@@ -4,7 +4,7 @@ id: "aub-adult",
 title: "Abnormal Uterine Bleeding (AUB)",
 subtitle: "Exclude pregnancy, classify with PALM-COEIN, treat heavy bleeding with tranexamic acid, NSAIDs or hormones, sample the endometrium when risk is high, and always investigate postmenopausal bleeding",
 age: "Women of reproductive age & postmenopausal", specs: ["obg"],
-keywords: ["abnormal uterine bleeding", "AUB", "heavy menstrual bleeding", "menorrhagia", "PALM-COEIN", "fibroids", "endometrial hyperplasia", "postmenopausal bleeding", "tranexamic acid", "medroxyprogesterone", "LNG-IUS", "anovulatory bleeding", "PCOS"],
+keywords: ["abnormal uterine bleeding", "AUB", "heavy menstrual bleeding", "menorrhagia", "PALM-COEIN", "fibroids", "endometrial hyperplasia", "postmenopausal bleeding", "tranexamic acid", "medroxyprogesterone", "LNG-IUS", "anovulatory bleeding", "PCOS", "heavy periods"],
 related: ["anaemia-adult", "miscarriage-preg", "ectopic-preg", "cervical-cancer-adult", "contraception-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

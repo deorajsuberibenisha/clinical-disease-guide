@@ -12,7 +12,7 @@ id: "vitiligo",
 title: "Vitiligo — all ages",
 subtitle: "Chalk-white, well-defined patches with normal sensation: protect from sun, treat limited patches with a topical steroid (mild on the face), refer widespread or fast-spreading disease, and take the emotional impact seriously",
 age: "All ages", specs: ["derm", "medicine", "paeds"],
-keywords: ["vitiligo", "white patches", "depigmentation", "leukoderma", "segmental vitiligo", "poliosis", "white hair", "Koebner", "repigmentation", "narrowband UVB", "tacrolimus vitiligo", "camouflage", "autoimmune thyroid"],
+keywords: ["vitiligo", "white patches", "depigmentation", "leukoderma", "segmental vitiligo", "poliosis", "white hair", "Koebner", "repigmentation", "narrowband UVB", "tacrolimus vitiligo", "camouflage", "autoimmune thyroid", "leucoderma"],
 related: ["fungal-skin", "leprosy", "thyroid-adult", "rash-approach", "depression-adult"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

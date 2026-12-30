@@ -10,7 +10,7 @@ id: "vte-adult",
 title: "DVT & Pulmonary Embolism — Adults",
 subtitle: "Use Wells and D-dimer to decide who needs imaging, anticoagulate early, thrombolyse high-risk PE, and treat for at least 3 months",
 age: "Adults (including pregnancy)", specs: ["medicine", "emerg", "cardio", "resp"],
-keywords: ["DVT", "deep vein thrombosis", "pulmonary embolism", "PE", "VTE", "Wells score", "D-dimer", "CTPA", "thrombolysis", "alteplase", "apixaban", "enoxaparin", "warfarin", "thromboprophylaxis"],
+keywords: ["DVT", "deep vein thrombosis", "pulmonary embolism", "PE", "VTE", "Wells score", "D-dimer", "CTPA", "thrombolysis", "alteplase", "apixaban", "enoxaparin", "warfarin", "thromboprophylaxis", "blood clot in the lung", "clot in leg", "lung clot", "blood clot leg"],
 related: ["af-adult", "stroke-adult", "acs-adult", "pph-preg", "puerperal-preg", "pneumothorax-adult", "shock-adult"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

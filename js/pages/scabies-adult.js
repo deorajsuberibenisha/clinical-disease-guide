@@ -4,7 +4,7 @@ id: "scabies-adult",
 title: "Scabies — Adults & Children",
 subtitle: "Night-time itch shared by the household: the IACS 2020 diagnostic criteria, permethrin applied properly and repeated after a week, treating everyone the same night, crusted scabies, and outbreaks in schools and monasteries",
 age: "Adults and children", specs: ["derm", "paeds", "ph", "medicine"],
-keywords: ["scabies", "itch", "itching at night", "Sarcoptes scabiei", "mites", "burrows", "permethrin", "sulphur ointment", "ivermectin", "crusted scabies", "Norwegian scabies", "nodular scabies", "post-scabies itch", "household contacts", "institutional outbreak", "boarding school", "monastery"],
+keywords: ["scabies", "itch", "itching at night", "Sarcoptes scabiei", "mites", "burrows", "permethrin", "sulphur ointment", "ivermectin", "crusted scabies", "Norwegian scabies", "nodular scabies", "post-scabies itch", "household contacts", "institutional outbreak", "boarding school", "monastery", "itch mite", "khujli"],
 related: ["ssti-child", "ssti-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

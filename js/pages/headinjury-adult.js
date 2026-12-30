@@ -4,7 +4,7 @@ id: "headinjury-adult",
 title: "Head Injury — Adults",
 subtitle: "Prevent the second injury: protect the airway and spine, avoid low oxygen and low blood pressure, grade with GCS, decide on CT by rule, and refer the right patients early",
 age: "Adults", specs: ["nsurg", "emerg", "surg"],
-keywords: ["head injury", "traumatic brain injury", "TBI", "concussion", "GCS", "Glasgow Coma Scale", "Canadian CT head rule", "extradural haematoma", "epidural haematoma", "subdural haematoma", "skull fracture", "basal skull fracture", "raised intracranial pressure", "mannitol", "hypertonic saline", "tranexamic acid CRASH-3", "road traffic accident"],
+keywords: ["head injury", "traumatic brain injury", "TBI", "concussion", "GCS", "Glasgow Coma Scale", "Canadian CT head rule", "extradural haematoma", "epidural haematoma", "subdural haematoma", "skull fracture", "basal skull fracture", "raised intracranial pressure", "mannitol", "hypertonic saline", "tranexamic acid CRASH-3", "road traffic accident", "extradural hematoma"],
 related: ["headinjury-child", "stroke-adult", "epilepsy-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

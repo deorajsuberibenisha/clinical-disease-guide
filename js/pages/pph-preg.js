@@ -4,7 +4,7 @@ id: "pph-preg",
 title: "Postpartum Haemorrhage — Pregnancy",
 subtitle: "Prevent with active management, spot it early with measured blood loss, and treat with the first-response bundle: massage, oxytocin, tranexamic acid, fluids, examine, escalate",
 age: "Pregnancy", specs: ["obg", "emerg"],
-keywords: ["postpartum haemorrhage", "postpartum hemorrhage", "PPH", "uterine atony", "4 Ts", "oxytocin", "tranexamic acid", "misoprostol", "methylergometrine", "carboprost", "AMTSL", "active management third stage", "retained placenta", "balloon tamponade", "condom tamponade", "bimanual compression", "shock index", "E-MOTIVE", "secondary PPH"],
+keywords: ["postpartum haemorrhage", "postpartum hemorrhage", "PPH", "uterine atony", "4 Ts", "oxytocin", "tranexamic acid", "misoprostol", "methylergometrine", "carboprost", "AMTSL", "active management third stage", "retained placenta", "balloon tamponade", "condom tamponade", "bimanual compression", "shock index", "E-MOTIVE", "secondary PPH", "bleeding after delivery", "bleeding after childbirth"],
 related: ["preeclampsia-preg", "anaemia-preg", "sepsis-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

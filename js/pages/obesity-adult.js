@@ -4,7 +4,7 @@ id: "obesity-adult",
 title: "Obesity & Overweight",
 subtitle: "Measure BMI and waist at every visit using Asian cut-offs, screen for diabetes, hypertension and fatty liver, and help people lose 5–10% with specific, realistic diet and activity goals",
 age: "Adults (child notes)", specs: ["endo", "medicine", "ph"],
-keywords: ["obesity", "overweight", "BMI", "waist circumference", "Asian BMI cut-offs", "weight loss", "lifestyle", "GLP-1", "bariatric surgery", "metabolic syndrome", "fatty liver", "sleep apnoea"],
+keywords: ["obesity", "overweight", "BMI", "waist circumference", "Asian BMI cut-offs", "weight loss", "lifestyle", "GLP-1", "bariatric surgery", "metabolic syndrome", "fatty liver", "sleep apnoea", "fat"],
 related: ["dm-adult", "htn-adult", "lipids-adult", "pcos-adult", "oa-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

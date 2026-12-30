@@ -4,7 +4,7 @@ id: "epilepsy-adult",
 title: "Seizures, Epilepsy & Status Epilepticus — Adults",
 subtitle: "The first seizure, the five-minute rule, choosing the right long-term medicine (and why valproate is avoided in young women), neurocysticercosis and alcohol, and living safely with epilepsy in Bhutan",
 age: "Adults", specs: ["neuro", "medicine", "emerg", "psych"],
-keywords: ["epilepsy", "seizure", "fits", "convulsion", "status epilepticus", "first seizure", "generalised tonic-clonic", "focal seizure", "absence", "myoclonic", "levetiracetam", "valproate", "carbamazepine", "lamotrigine", "phenytoin", "phenobarbitone", "neurocysticercosis", "alcohol withdrawal seizure", "eclampsia", "psychogenic non-epileptic seizure", "PNES", "SUDEP", "epilepsy pregnancy"],
+keywords: ["epilepsy", "seizure", "fits", "convulsion", "status epilepticus", "first seizure", "generalised tonic-clonic", "focal seizure", "absence", "myoclonic", "levetiracetam", "valproate", "carbamazepine", "lamotrigine", "phenytoin", "phenobarbitone", "neurocysticercosis", "alcohol withdrawal seizure", "eclampsia", "psychogenic non-epileptic seizure", "PNES", "SUDEP", "epilepsy pregnancy", "grand mal", "grand mal seizure", "convulsions", "generalised tonic-clonic seizure"],
 related: ["epilepsy-child", "meningitis-adult", "stroke-adult", "cirrhosis-adult"],
 updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

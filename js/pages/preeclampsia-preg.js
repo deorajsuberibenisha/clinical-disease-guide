@@ -4,7 +4,7 @@ id: "preeclampsia-preg",
 title: "Pre-eclampsia & Eclampsia — Pregnancy",
 subtitle: "Measure, classify, lower dangerous blood pressure within the hour, give magnesium sulphate, time delivery well, and watch for six weeks after birth",
 age: "Pregnancy", specs: ["obg", "emerg"],
-keywords: ["pre-eclampsia", "preeclampsia", "eclampsia", "hypertension in pregnancy", "gestational hypertension", "HELLP", "magnesium sulphate", "MgSO4", "Pritchard regimen", "Zuspan regimen", "labetalol", "nifedipine pregnancy", "hydralazine", "aspirin prophylaxis", "severe features", "proteinuria", "postpartum hypertension"],
+keywords: ["pre-eclampsia", "preeclampsia", "eclampsia", "hypertension in pregnancy", "gestational hypertension", "HELLP", "magnesium sulphate", "MgSO4", "Pritchard regimen", "Zuspan regimen", "labetalol", "nifedipine pregnancy", "hydralazine", "aspirin prophylaxis", "severe features", "proteinuria", "postpartum hypertension", "toxaemia of pregnancy", "toxemia of pregnancy", "PIH", "pregnancy-induced hypertension"],
 related: ["htn-adult", "anaemia-preg", "dm-pregnancy", "epilepsy-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

@@ -24,7 +24,7 @@ id: "sickle-cell-disease",
 title: "Sickle Cell Disease",
 subtitle: "A lifelong haemolytic anaemia with painful crises — treat pain fast, treat fever as sepsis, recognise acute chest syndrome and splenic sequestration early, and prevent with penicillin, vaccines and hydroxyurea",
 age: "Child + adult", specs: ["medicine", "paeds", "emerg"],
-keywords: ["sickle cell disease", "sickle cell anaemia", "sickle cell anemia", "HbSS", "HbSC", "HbS beta thalassaemia", "sickle cell trait", "vaso-occlusive crisis", "pain crisis", "acute chest syndrome", "splenic sequestration", "aplastic crisis", "parvovirus B19", "priapism", "dactylitis", "hand-foot syndrome", "hydroxyurea", "hydroxycarbamide", "exchange transfusion", "transcranial Doppler", "functional asplenia", "penicillin prophylaxis", "Salmonella osteomyelitis", "haemoglobin electrophoresis", "HPLC", "solubility test"],
+keywords: ["sickle cell disease", "sickle cell anaemia", "sickle cell anemia", "HbSS", "HbSC", "HbS beta thalassaemia", "sickle cell trait", "vaso-occlusive crisis", "pain crisis", "acute chest syndrome", "splenic sequestration", "aplastic crisis", "parvovirus B19", "priapism", "dactylitis", "hand-foot syndrome", "hydroxyurea", "hydroxycarbamide", "exchange transfusion", "transcranial Doppler", "functional asplenia", "penicillin prophylaxis", "Salmonella osteomyelitis", "haemoglobin electrophoresis", "HPLC", "solubility test", "sickle cell", "sickle cell crisis", "SCD"],
 related: ["haemolytic-anaemia", "anaemia-child", "anaemia-adult", "thal-child", "transfusion-adult", "splenectomy-asplenia", "stroke-child", "gallstones-adult", "g6pd-deficiency", "malaria-adult", "pulmonary-hypertension", "fever-approach"],
 updated: "5 Dec 2026", review: "Dec 2027", evidenceTo: "Apr 2026",
 sections: [

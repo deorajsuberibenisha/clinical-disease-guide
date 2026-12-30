@@ -16,7 +16,7 @@ id: "g6pd-deficiency",
 title: "G6PD Deficiency",
 subtitle: "Sudden pallor, jaundice and dark (cola) urine after an infection, primaquine, dapsone, sulfonamide or fava beans: stop the trigger, support, transfuse if severe — test G6PD before primaquine",
 age: "All ages", specs: ["medicine", "paeds", "neo", "id"],
-keywords: ["G6PD deficiency", "glucose-6-phosphate dehydrogenase", "favism", "haemolytic anaemia", "oxidant drugs", "primaquine haemolysis", "dapsone haemolysis", "bite cells", "Heinz bodies", "haemoglobinuria", "dark urine", "neonatal jaundice G6PD", "rasburicase", "methylene blue"],
+keywords: ["G6PD deficiency", "glucose-6-phosphate dehydrogenase", "favism", "haemolytic anaemia", "oxidant drugs", "primaquine haemolysis", "dapsone haemolysis", "bite cells", "Heinz bodies", "haemoglobinuria", "dark urine", "neonatal jaundice G6PD", "rasburicase", "methylene blue", "G6PD", "G6PD deficiency anaemia"],
 related: ["malaria-adult", "malaria-child", "neojaundice-child", "anaemia-child", "anaemia-adult", "leprosy", "aki-adult", "transfusion-adult", "uti-child"],
 updated: "5 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [

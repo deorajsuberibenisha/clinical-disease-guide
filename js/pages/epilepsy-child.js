@@ -4,7 +4,7 @@ id: "epilepsy-child",
 title: "Seizures, Epilepsy & Febrile Seizures — Children & Neonates",
 subtitle: "Febrile seizures without fear, the convulsing child by the clock and the kilogram, neonatal seizures, infantile spasms and the common childhood epilepsies — and why routine diazepam prophylaxis is no longer advised",
 age: "Children & neonates", specs: ["paeds", "neuro", "picu", "nicu", "neo", "emerg"],
-keywords: ["febrile seizure", "febrile convulsion", "seizure child", "convulsion child", "status epilepticus child", "epilepsy child", "childhood absence epilepsy", "infantile spasms", "West syndrome", "neonatal seizures", "rolandic epilepsy", "self-limited epilepsy with centrotemporal spikes", "Dravet", "buccal midazolam", "rectal diazepam", "levetiracetam child", "phenobarbital neonate", "hypocalcaemia seizure", "hypoglycaemia seizure"],
+keywords: ["febrile seizure", "febrile convulsion", "seizure child", "convulsion child", "status epilepticus child", "epilepsy child", "childhood absence epilepsy", "infantile spasms", "West syndrome", "neonatal seizures", "rolandic epilepsy", "self-limited epilepsy with centrotemporal spikes", "Dravet", "buccal midazolam", "rectal diazepam", "levetiracetam child", "phenobarbital neonate", "hypocalcaemia seizure", "hypoglycaemia seizure", "grand mal", "fits in children", "convulsions in children"],
 related: ["epilepsy-adult", "meningitis-child", "sepsis-child", "dm-child"],
 updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

@@ -4,7 +4,7 @@ id: "agn-child",
 title: "Acute Post-Streptococcal Glomerulonephritis",
 subtitle: "Cola-coloured urine, puffy face and high blood pressure after a sore throat or skin sores: restrict salt and fluid, give furosemide, control BP, clear the strep, and watch the kidneys",
 age: "Children 5–12 years", specs: ["paeds", "neph"],
-keywords: ["acute glomerulonephritis", "AGN", "post-streptococcal glomerulonephritis", "PSGN", "haematuria", "cola urine", "hypertension child", "low C3", "ASO", "hypertensive encephalopathy", "nephritic syndrome"],
+keywords: ["acute glomerulonephritis", "AGN", "post-streptococcal glomerulonephritis", "PSGN", "haematuria", "cola urine", "hypertension child", "low C3", "ASO", "hypertensive encephalopathy", "nephritic syndrome", "post strep GN", "post-streptococcal GN"],
 related: ["nephrotic-child", "aki-child", "htn-child", "urti-child", "ssti-child"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

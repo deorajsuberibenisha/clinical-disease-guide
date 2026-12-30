@@ -19,7 +19,7 @@ id: "miscarriage-preg",
 title: "Miscarriage & Molar Pregnancy",
 subtitle: "Classify by the os and the scan, resuscitate heavy bleeding, offer expectant, medical (misoprostol) or MVA management, treat sepsis aggressively, and follow moles with hCG",
 age: "Pregnant women (under 20–24 weeks)", specs: ["obg", "emerg"],
-keywords: ["miscarriage", "abortion", "threatened abortion", "threatened miscarriage", "incomplete abortion", "missed miscarriage", "inevitable abortion", "septic abortion", "misoprostol", "mifepristone", "MVA", "manual vacuum aspiration", "molar pregnancy", "hydatidiform mole", "gestational trophoblastic disease", "hCG follow-up", "progesterone", "recurrent miscarriage"],
+keywords: ["miscarriage", "abortion", "threatened abortion", "threatened miscarriage", "incomplete abortion", "missed miscarriage", "inevitable abortion", "septic abortion", "misoprostol", "mifepristone", "MVA", "manual vacuum aspiration", "molar pregnancy", "hydatidiform mole", "gestational trophoblastic disease", "hCG follow-up", "progesterone", "recurrent miscarriage", "spontaneous abortion", "pregnancy loss"],
 related: ["ectopic-preg", "pph-preg", "sepsis-adult", "anaemia-preg", "shock-adult"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

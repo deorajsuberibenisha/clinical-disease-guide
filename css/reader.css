@@ -485,3 +485,6 @@
 .conn-row:not(.rd-conn-shut):has(.rd-conn-tg) .conn-pills{margin-top:10px}
 .rd-conn-shut .conn-pills{display:none}
 @media print{.rd-conn-shut .conn-pills{display:flex}.rd-conn-tg i{display:none}}
+/* Bhutan guideline links (js/reader.js btLinks) */
+.related.rd-btx a.rd-bt-pill,.conn-pills a.rd-bt-pill{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.art-head section.rd-btx{margin-top:14px}

@@ -4,7 +4,7 @@ id: "hepatitis-adult",
 title: "Viral Hepatitis — Adults",
 subtitle: "Jaundice, tender liver and tiredness: telling hepatitis A and E from B and C, recognising acute liver failure, who needs tenofovir for hepatitis B, curing hepatitis C, and protecting the next baby",
 age: "Adults", specs: ["gi", "id", "medicine", "obg", "ph"],
-keywords: ["viral hepatitis", "hepatitis A", "hepatitis B", "hepatitis C", "hepatitis D", "hepatitis E", "HBsAg", "HBV DNA", "tenofovir", "APRI", "chronic hepatitis B", "acute liver failure", "jaundice", "hepatitis E pregnancy", "HBIG", "birth dose", "sofosbuvir", "daclatasvir", "velpatasvir", "liver cancer surveillance"],
+keywords: ["viral hepatitis", "hepatitis A", "hepatitis B", "hepatitis C", "hepatitis D", "hepatitis E", "HBsAg", "HBV DNA", "tenofovir", "APRI", "chronic hepatitis B", "acute liver failure", "jaundice", "hepatitis E pregnancy", "HBIG", "birth dose", "sofosbuvir", "daclatasvir", "velpatasvir", "liver cancer surveillance", "yellow eyes", "liver infection"],
 related: ["hepatitis-child", "cirrhosis-adult", "dm-pregnancy", "enteric-adult"],
 updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

@@ -18,7 +18,7 @@ id: "infectious-mononucleosis",
 title: "Infectious Mononucleosis (Glandular Fever, EBV)",
 subtitle: "Fever, severe sore throat and big neck glands in a teenager with a palpable spleen is glandular fever — supportive care, no contact sport for a month, and test for HIV if at risk",
 age: "Adolescent + adult", specs: ["id", "medicine", "paeds", "ent"],
-keywords: ["infectious mononucleosis", "glandular fever", "EBV", "Epstein-Barr virus", "kissing disease", "monospot", "heterophile antibody", "Paul-Bunnell", "atypical lymphocytes", "splenomegaly sore throat", "splenic rupture", "exudative tonsillitis", "posterior cervical lymphadenopathy", "amoxicillin rash", "CMV mononucleosis", "primary HIV", "parotid swelling", "mumps differential"],
+keywords: ["infectious mononucleosis", "glandular fever", "EBV", "Epstein-Barr virus", "kissing disease", "monospot", "heterophile antibody", "Paul-Bunnell", "atypical lymphocytes", "splenomegaly sore throat", "splenic rupture", "exudative tonsillitis", "posterior cervical lymphadenopathy", "amoxicillin rash", "CMV mononucleosis", "primary HIV", "parotid swelling", "mumps differential", "mono"],
 related: ["urti-adult", "urti-child", "peritonsillar-abscess", "lymphnode-adult", "hiv-adult", "hepatitis-adult", "haemolytic-anaemia", "measles-child", "leukaemia-lymphoma", "diphtheria", "gbs-adult", "fever-approach"],
 updated: "5 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [

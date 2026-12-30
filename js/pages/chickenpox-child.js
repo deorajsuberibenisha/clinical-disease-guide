@@ -4,7 +4,7 @@ id: "chickenpox-child",
 title: "Chickenpox & Shingles",
 subtitle: "Supportive care for healthy children; aciclovir for adolescents, adults, pregnant women and the immunocompromised; watch for skin infection and pneumonia",
 age: "Children & adults", specs: ["paeds", "id", "derm"],
-keywords: ["chickenpox", "varicella", "shingles", "herpes zoster", "aciclovir", "calamine", "varicella pneumonia", "secondary bacterial infection", "VZIG", "post-herpetic neuralgia", "Reye syndrome"],
+keywords: ["chickenpox", "varicella", "shingles", "herpes zoster", "aciclovir", "calamine", "varicella pneumonia", "secondary bacterial infection", "VZIG", "post-herpetic neuralgia", "Reye syndrome", "chicken pox"],
 related: ["measles-child", "ssti-child", "pneumonia-adult", "redeye-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

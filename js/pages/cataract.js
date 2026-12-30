@@ -12,7 +12,7 @@ id: "cataract",
 title: "Cataract and corneal opacity — all ages",
 subtitle: "Slow, painless blurring with glare in an older adult, or a white pupil or abnormal red reflex in a baby: adults are referred when vision limits their life (not by a fixed acuity), and a baby's cataract is an urgent referral to prevent lifelong amblyopia",
 age: "All ages", specs: ["eye", "medicine", "paeds", "neo"],
-keywords: ["cataract", "lens opacity", "senile cataract", "age-related cataract", "nuclear cataract", "posterior subcapsular cataract", "cortical cataract", "congenital cataract", "white pupil", "leukocoria", "red reflex", "amblyopia", "cataract surgery", "phacoemulsification", "intraocular lens", "SICS", "corneal opacity", "corneal scar", "corneal transplant", "endophthalmitis after cataract surgery"],
+keywords: ["cataract", "lens opacity", "senile cataract", "age-related cataract", "nuclear cataract", "posterior subcapsular cataract", "cortical cataract", "congenital cataract", "white pupil", "leukocoria", "red reflex", "amblyopia", "cataract surgery", "phacoemulsification", "intraocular lens", "SICS", "corneal opacity", "corneal scar", "corneal transplant", "endophthalmitis after cataract surgery", "safed motia", "cloudy lens"],
 related: ["redeye-adult", "redeye-child", "eye-injury", "dm-adult", "rop-child", "eyelid-disorders"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

@@ -4,7 +4,7 @@ id: "otitis-child",
 title: "Otitis Media and Otitis Externa — Children",
 subtitle: "The crying child with earache: diagnosing a bulging drum, AAP 2013 rules for antibiotics versus watchful waiting, high-dose amoxicillin, the discharging ear, glue ear and hearing, and mastoiditis",
 age: "Children", specs: ["paeds", "ent"],
-keywords: ["otitis media child", "acute otitis media", "AOM", "earache child", "ear infection", "bulging tympanic membrane", "watchful waiting", "high-dose amoxicillin", "discharging ear child", "ear discharge", "CSOM child", "glue ear", "otitis media with effusion", "grommets", "mastoiditis child", "otitis externa child", "hearing loss child", "dry mopping"],
+keywords: ["otitis media child", "acute otitis media", "AOM", "earache child", "ear infection", "bulging tympanic membrane", "watchful waiting", "high-dose amoxicillin", "discharging ear child", "ear discharge", "CSOM child", "glue ear", "otitis media with effusion", "grommets", "mastoiditis child", "otitis externa child", "hearing loss child", "dry mopping", "ear ache"],
 related: ["otitis-adult", "urti-child", "meningitis-child"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

@@ -4,7 +4,7 @@ id: "uti-child",
 title: "Urinary Tract Infection — Children & Neonates",
 subtitle: "The fever without a focus: how to catch a clean urine, who needs IV treatment, which antibiotics still work in Bhutan, and which children need kidney imaging",
 age: "Children & neonates", specs: ["paeds", "neph", "uro", "neo"],
-keywords: ["UTI child", "urinary tract infection children", "pediatric UTI", "paediatric UTI", "febrile UTI", "pyelonephritis child", "infant UTI", "neonatal UTI", "vesicoureteral reflux", "VUR", "VCUG", "MCUG", "DMSA", "renal scarring", "CAKUT", "posterior urethral valves", "clean catch urine", "suprapubic aspiration", "bladder and bowel dysfunction"],
+keywords: ["UTI child", "urinary tract infection children", "pediatric UTI", "paediatric UTI", "febrile UTI", "pyelonephritis child", "infant UTI", "neonatal UTI", "vesicoureteral reflux", "VUR", "VCUG", "MCUG", "DMSA", "renal scarring", "CAKUT", "posterior urethral valves", "clean catch urine", "suprapubic aspiration", "bladder and bowel dysfunction", "urine infection in child"],
 related: ["uti-adult", "sepsis-child", "ckd-child", "aki-child", "ge-child"],
 updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

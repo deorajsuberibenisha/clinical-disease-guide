@@ -14,7 +14,7 @@ id: "insomnia-adult",
 title: "Insomnia — Adults",
 subtitle: "Trouble falling or staying asleep with daytime impairment: look for depression, anxiety, pain, alcohol, sleep apnoea and drugs; treat with CBT for insomnia (stimulus control, sleep restriction, relaxation) — sleep-hygiene advice alone is not enough — and keep hypnotics short",
 age: "Adult", specs: ["psych", "medicine"],
-keywords: ["insomnia", "sleeplessness", "chronic insomnia disorder", "CBT-I", "cognitive behavioural therapy for insomnia", "sleep restriction", "stimulus control", "sleep hygiene", "hypnotics", "benzodiazepine insomnia", "zolpidem", "melatonin", "sleep apnoea", "early morning waking"],
+keywords: ["insomnia", "sleeplessness", "chronic insomnia disorder", "CBT-I", "cognitive behavioural therapy for insomnia", "sleep restriction", "stimulus control", "sleep hygiene", "hypnotics", "benzodiazepine insomnia", "zolpidem", "melatonin", "sleep apnoea", "early morning waking", "can't sleep", "no sleep"],
 related: ["depression-adult", "anxiety-adult", "alcohol-adult", "substance-use-adult", "bipolar-adult", "dementia-adult", "menopause-adult", "copd-adult"],
 updated: "4 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [

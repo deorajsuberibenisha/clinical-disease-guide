@@ -4,7 +4,7 @@ id: "tb-adult",
 title: "Tuberculosis — Adults",
 subtitle: "Diagnosis, drug-susceptible and drug-resistant treatment, prevention of infection and disease, and care of the hard cases",
 age: "Adults", specs: ["id", "resp", "medicine", "ph"],
-keywords: ["tuberculosis", "TB", "pulmonary TB", "extrapulmonary TB", "MDR-TB", "XDR-TB", "BPaLM", "rifampicin", "isoniazid", "pyrazinamide", "ethambutol", "Xpert MTB/RIF", "GeneXpert", "TST", "mantoux", "TB meningitis", "pleural TB", "lymph node TB", "TB-HIV", "TB diabetes", "DILI", "hepatotoxicity", "isoniazid preventive treatment", "3HP", "latent TB", "contact tracing", "BCG"],
+keywords: ["tuberculosis", "TB", "pulmonary TB", "extrapulmonary TB", "MDR-TB", "XDR-TB", "BPaLM", "rifampicin", "isoniazid", "pyrazinamide", "ethambutol", "Xpert MTB/RIF", "GeneXpert", "TST", "mantoux", "TB meningitis", "pleural TB", "lymph node TB", "TB-HIV", "TB diabetes", "DILI", "hepatotoxicity", "isoniazid preventive treatment", "3HP", "latent TB", "contact tracing", "BCG", "Koch's disease", "Koch", "consumption", "phthisis"],
 related: ["tb-child", "dm-adult", "dm-pregnancy"],
 updated: "22 Nov 2026", review: "Nov 2027 (or sooner if a final WHO DR-TB guideline changes practice)", evidenceTo: "Nov 2026",
 sections: [

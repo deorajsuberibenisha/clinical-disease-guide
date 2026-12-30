@@ -4,7 +4,7 @@ id: "down-child",
 title: "Down Syndrome (Trisomy 21)",
 subtitle: "Confirm the diagnosis with kindness, screen the heart, thyroid, hearing, eyes and blood at the right ages, support development and feeding, and plan for a full life",
 age: "Newborns, children & adults", specs: ["paeds", "neo", "cardio"],
-keywords: ["Down syndrome", "trisomy 21", "AVSD", "hypothyroidism", "hearing loss", "atlanto-axial instability", "transient abnormal myelopoiesis", "leukaemia", "obstructive sleep apnoea", "developmental delay", "karyotype", "antenatal screening"],
+keywords: ["Down syndrome", "trisomy 21", "AVSD", "hypothyroidism", "hearing loss", "atlanto-axial instability", "transient abnormal myelopoiesis", "leukaemia", "obstructive sleep apnoea", "developmental delay", "karyotype", "antenatal screening", "mongolism"],
 related: ["chd-child", "septal-child", "thyroid-child", "infspasm-child", "ftt-child"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

@@ -4,7 +4,7 @@ id: "neojaundice-child",
 title: "Neonatal Jaundice — Newborns",
 subtitle: "Most newborn jaundice is harmless; the skill is spotting the dangerous kinds early: jaundice in the first day, rapidly rising bilirubin, and pale stools",
 age: "Newborns", specs: ["neo", "paeds", "nicu"],
-keywords: ["neonatal jaundice", "newborn jaundice", "hyperbilirubinaemia", "hyperbilirubinemia", "physiological jaundice", "phototherapy", "exchange transfusion", "kernicterus", "bilirubin encephalopathy", "ABO incompatibility", "Rh disease", "G6PD", "breast milk jaundice", "prolonged jaundice", "conjugated jaundice", "biliary atresia", "transcutaneous bilirubin"],
+keywords: ["neonatal jaundice", "newborn jaundice", "hyperbilirubinaemia", "hyperbilirubinemia", "physiological jaundice", "phototherapy", "exchange transfusion", "kernicterus", "bilirubin encephalopathy", "ABO incompatibility", "Rh disease", "G6PD", "breast milk jaundice", "prolonged jaundice", "conjugated jaundice", "biliary atresia", "transcutaneous bilirubin", "yellow baby", "baby jaundice"],
 related: ["thyroid-child", "hepatitis-child", "sepsis-child"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

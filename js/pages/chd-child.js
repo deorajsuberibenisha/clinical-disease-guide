@@ -4,7 +4,7 @@ id: "chd-child",
 title: "Congenital Heart Disease: Recognition & Referral",
 subtitle: "Screen newborns with pulse oximetry, recognise cyanosis, heart failure and shock in infants, stabilise, and refer early for echo and surgery",
 age: "Newborns, infants & children", specs: ["paeds", "cardio", "neo", "nicu"],
-keywords: ["congenital heart disease", "CHD", "VSD", "ASD", "PDA", "tetralogy of Fallot", "cyanosis newborn", "pulse oximetry screening", "duct-dependent", "heart failure infant", "Eisenmenger", "endocarditis prophylaxis"],
+keywords: ["congenital heart disease", "CHD", "VSD", "ASD", "PDA", "tetralogy of Fallot", "cyanosis newborn", "pulse oximetry screening", "duct-dependent", "heart failure infant", "Eisenmenger", "endocarditis prophylaxis", "blue baby", "hole in the heart", "cyanotic heart disease", "TOF"],
 related: ["hf-child", "rhd-child", "preterm-child", "kawasaki-child"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

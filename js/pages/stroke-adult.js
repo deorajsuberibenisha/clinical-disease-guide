@@ -4,7 +4,7 @@ id: "stroke-adult",
 title: "Stroke & TIA — Adults",
 subtitle: "Recognising stroke, the time-critical first hour, thrombolysis, haemorrhage, TIA, atrial fibrillation and preventing the next stroke",
 age: "Adults", specs: ["neuro", "medicine", "emerg", "rehab"],
-keywords: ["stroke", "CVA", "cerebrovascular accident", "brain attack", "ischaemic stroke", "ischemic stroke", "intracerebral haemorrhage", "ICH", "haemorrhagic stroke", "subarachnoid haemorrhage", "TIA", "transient ischaemic attack", "FAST", "BE-FAST", "thrombolysis", "tenecteplase", "alteplase", "thrombectomy", "NIHSS", "ABCD2", "CHA2DS2-VASc", "HAS-BLED", "atrial fibrillation", "apixaban", "warfarin", "aspirin", "clopidogrel", "dual antiplatelet", "carotid stenosis", "dysphagia", "rehabilitation", "hemiplegia", "aphasia"],
+keywords: ["stroke", "CVA", "cerebrovascular accident", "brain attack", "ischaemic stroke", "ischemic stroke", "intracerebral haemorrhage", "ICH", "haemorrhagic stroke", "subarachnoid haemorrhage", "TIA", "transient ischaemic attack", "FAST", "BE-FAST", "thrombolysis", "tenecteplase", "alteplase", "thrombectomy", "NIHSS", "ABCD2", "CHA2DS2-VASc", "HAS-BLED", "atrial fibrillation", "apixaban", "warfarin", "aspirin", "clopidogrel", "dual antiplatelet", "carotid stenosis", "dysphagia", "rehabilitation", "hemiplegia", "aphasia", "mini stroke"],
 related: ["htn-adult", "acs-adult", "dm-adult", "stroke-child"],
 updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

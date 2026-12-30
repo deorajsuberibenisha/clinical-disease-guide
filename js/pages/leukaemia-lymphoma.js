@@ -19,7 +19,7 @@ id: "leukaemia-lymphoma",
 title: "Leukaemia & Lymphoma — all ages",
 subtitle: "Pallor, fever, bruising, bone pain, lumps or a big spleen: do a full blood count and film the same day, refer urgently, and treat neutropenic fever and tumour lysis as emergencies while waiting for specialist care",
 age: "All ages", specs: ["onc", "medicine", "paeds"],
-keywords: ["leukaemia", "leukemia", "acute lymphoblastic leukaemia", "ALL", "acute myeloid leukaemia", "AML", "chronic myeloid leukaemia", "CML", "chronic lymphocytic leukaemia", "CLL", "lymphoma", "Hodgkin lymphoma", "non-Hodgkin lymphoma", "blasts on film", "pancytopenia", "petechiae child", "hepatosplenomegaly", "neutropenic fever", "tumour lysis syndrome", "leukostasis", "B symptoms", "night sweats"],
+keywords: ["leukaemia", "leukemia", "acute lymphoblastic leukaemia", "ALL", "acute myeloid leukaemia", "AML", "chronic myeloid leukaemia", "CML", "chronic lymphocytic leukaemia", "CLL", "lymphoma", "Hodgkin lymphoma", "non-Hodgkin lymphoma", "blasts on film", "pancytopenia", "petechiae child", "hepatosplenomegaly", "neutropenic fever", "tumour lysis syndrome", "leukostasis", "B symptoms", "night sweats", "blood cancer"],
 related: ["lymphnode-adult", "anaemia-adult", "bleeding-adult", "fever-approach", "sepsis-adult", "sepsis-child", "palliative-child", "palliative-care"],
 updated: "28 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

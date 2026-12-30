@@ -7,7 +7,7 @@ id: "varicose-veins-adult",
 title: "Varicose Veins",
 subtitle: "Swollen, twisted leg veins are common and mostly harmless, but bleeding, skin changes, ulcers and clots need action. Refer symptomatic veins for a duplex scan; ablation is first-line treatment, and a bleeding varicose vein is stopped by lying down and pressing",
 age: "Adults", specs: ["surg", "cardio"],
-keywords: ["varicose veins", "varicosities", "chronic venous insufficiency", "venous reflux", "saphenous vein", "great saphenous vein", "bleeding varicose vein", "superficial thrombophlebitis", "superficial vein thrombosis", "venous ulcer", "venous eczema", "lipodermatosclerosis", "compression stockings", "endovenous ablation", "sclerotherapy", "CEAP"],
+keywords: ["varicose veins", "varicosities", "chronic venous insufficiency", "venous reflux", "saphenous vein", "great saphenous vein", "bleeding varicose vein", "superficial thrombophlebitis", "superficial vein thrombosis", "venous ulcer", "venous eczema", "lipodermatosclerosis", "compression stockings", "endovenous ablation", "sclerotherapy", "CEAP", "swollen leg veins"],
 related: ["vte-adult", "pad-adult", "oedema-adult", "wounds", "eczema"],
 updated: "4 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [

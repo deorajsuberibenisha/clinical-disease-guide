@@ -4,7 +4,7 @@ id: "gout-adult",
 title: "Gout — Adults",
 subtitle: "Treat the flare fast with what Bhutan has (NSAIDs or prednisolone, since colchicine is not on the NEML), then start allopurinol low and titrate to a urate under 6 mg/dL",
 age: "Adults", specs: ["rheum", "medicine", "ortho"],
-keywords: ["gout", "gouty arthritis", "hyperuricaemia", "uric acid", "allopurinol", "colchicine", "podagra", "tophi", "treat to target urate", "flare"],
+keywords: ["gout", "gouty arthritis", "hyperuricaemia", "uric acid", "allopurinol", "colchicine", "podagra", "tophi", "treat to target urate", "flare", "high uric acid"],
 related: ["oa-adult", "ra-adult", "ckd-adult", "stones-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

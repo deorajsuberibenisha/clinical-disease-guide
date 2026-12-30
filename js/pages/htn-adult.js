@@ -4,7 +4,7 @@ id: "htn-adult",
 title: "Hypertension — Adults",
 subtitle: "Measuring BP properly, the Bhutan protocol step by step, targets, resistant and secondary hypertension, and hypertensive emergencies",
 age: "Adults", specs: ["cardio", "medicine", "neph", "ph", "emerg"],
-keywords: ["hypertension", "high blood pressure", "HTN", "BP", "blood pressure", "essential hypertension", "secondary hypertension", "resistant hypertension", "hypertensive emergency", "hypertensive urgency", "hypertensive crisis", "malignant hypertension", "hydrochlorothiazide", "losartan", "amlodipine", "nifedipine", "enalapril", "telmisartan", "chlorthalidone", "spironolactone", "labetalol", "hydralazine", "salt", "suja", "DASH", "white-coat hypertension", "masked hypertension", "home BP", "ambulatory BP", "HEARTS", "SCCI protocol"],
+keywords: ["hypertension", "high blood pressure", "HTN", "BP", "blood pressure", "essential hypertension", "secondary hypertension", "resistant hypertension", "hypertensive emergency", "hypertensive urgency", "hypertensive crisis", "malignant hypertension", "hydrochlorothiazide", "losartan", "amlodipine", "nifedipine", "enalapril", "telmisartan", "chlorthalidone", "spironolactone", "labetalol", "hydralazine", "salt", "suja", "DASH", "white-coat hypertension", "masked hypertension", "home BP", "ambulatory BP", "HEARTS", "SCCI protocol", "high BP", "pressure"],
 related: ["ckd-adult", "acs-adult", "hf-adult", "dm-adult", "htn-child"],
 updated: "22 Nov 2026", review: "Nov 2027 (or when Bhutan revises its hypertension protocol)", evidenceTo: "Nov 2026",
 sections: [

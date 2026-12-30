@@ -24,7 +24,7 @@ id: "influenza",
 title: "Influenza (Seasonal Flu)",
 subtitle: "A sudden fever, aches, headache and dry cough from influenza A or B viruses — a week in bed for most people, but a killer of older adults, small children, pregnant women and people with chronic disease. In Bhutan and the tropics it circulates all year in waves. Yearly vaccination for high-risk groups and early oseltamivir for the sick or vulnerable are the two tools that matter.",
 age: "All ages; highest risk under 5, over 65, pregnant, chronic illness", specs: ["medicine", "paeds", "emerg"],
-keywords: ["influenza", "flu", "seasonal flu", "influenza A", "influenza B", "H1N1", "H3N2", "swine flu", "oseltamivir", "Tamiflu", "baloxavir", "zanamivir", "flu vaccine", "influenza-like illness", "ILI", "SARI", "Reye syndrome"],
+keywords: ["influenza", "flu", "seasonal flu", "influenza A", "influenza B", "H1N1", "H3N2", "swine flu", "oseltamivir", "Tamiflu", "baloxavir", "zanamivir", "flu vaccine", "influenza-like illness", "ILI", "SARI", "Reye syndrome", "the flu"],
 related: ["urti-adult", "urti-child", "covid-19", "pneumonia-adult", "immunisation-schedule", "fever-approach"],
 updated: "6 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [

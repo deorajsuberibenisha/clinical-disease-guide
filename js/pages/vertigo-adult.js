@@ -20,7 +20,7 @@ id: "vertigo-adult",
 title: "Vertigo and Dizziness — Adults",
 subtitle: "Spinning on turning in bed (BPPV), days of constant vertigo after a cold (vestibular neuritis), attacks with deafness and tinnitus (Ménière) — and the stroke that mimics them: timing, triggers, Dix-Hallpike, HINTS, Epley",
 age: "Adult", specs: ["ent", "neuro", "emerg"],
-keywords: ["vertigo", "dizziness", "giddiness", "BPPV", "benign paroxysmal positional vertigo", "Dix-Hallpike", "Epley manoeuvre", "vestibular neuritis", "vestibular neuronitis", "labyrinthitis", "Meniere disease", "HINTS", "head impulse test", "posterior circulation stroke", "cerebellar stroke", "betahistine", "cinnarizine"],
+keywords: ["vertigo", "dizziness", "giddiness", "BPPV", "benign paroxysmal positional vertigo", "Dix-Hallpike", "Epley manoeuvre", "vestibular neuritis", "vestibular neuronitis", "labyrinthitis", "Meniere disease", "HINTS", "head impulse test", "posterior circulation stroke", "cerebellar stroke", "betahistine", "cinnarizine", "spinning head"],
 related: ["stroke-adult", "hearing-loss", "headache-adult", "syncope-adult", "otitis-adult", "ms-adult", "anaemia-adult", "hypo-adult", "arrhythmia-adult", "altitude-adult"],
 updated: "4 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [

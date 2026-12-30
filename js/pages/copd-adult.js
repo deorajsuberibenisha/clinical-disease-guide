@@ -4,7 +4,7 @@ id: "copd-adult",
 title: "COPD — Adults",
 subtitle: "Smoke, spirometry and stepwise inhalers; managing exacerbations safely, including oxygen and NIV",
 age: "Adults", specs: ["resp", "medicine", "emerg", "rehab"],
-keywords: ["COPD", "chronic obstructive pulmonary disease", "emphysema", "chronic bronchitis", "exacerbation", "AECOPD", "spirometry", "FEV1/FVC", "GOLD", "mMRC", "CAT", "DECAF", "tiotropium", "LAMA", "LABA", "ICS", "salmeterol", "fluticasone", "salbutamol", "ipratropium", "prednisolone", "controlled oxygen", "88-92%", "NIV", "BiPAP", "cor pulmonale", "biomass smoke", "household air pollution", "pulmonary rehabilitation", "smoking cessation"],
+keywords: ["COPD", "chronic obstructive pulmonary disease", "emphysema", "chronic bronchitis", "exacerbation", "AECOPD", "spirometry", "FEV1/FVC", "GOLD", "mMRC", "CAT", "DECAF", "tiotropium", "LAMA", "LABA", "ICS", "salmeterol", "fluticasone", "salbutamol", "ipratropium", "prednisolone", "controlled oxygen", "88-92%", "NIV", "BiPAP", "cor pulmonale", "biomass smoke", "household air pollution", "pulmonary rehabilitation", "smoking cessation", "smoker's lung", "smokers cough"],
 related: ["asthma-adult", "pneumonia-adult", "hf-adult", "tb-adult"],
 updated: "22 Nov 2026", review: "Nov 2027 (GOLD 2027 report released 18 Nov 2026: to be reviewed)", evidenceTo: "Nov 2026",
 sections: [

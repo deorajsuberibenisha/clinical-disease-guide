@@ -4,7 +4,7 @@ id: "dengue-adult",
 title: "Dengue — Adults & Pregnancy",
 subtitle: "Phuentsholing to Samdrup Jongkhar: the three phases, the warning signs that start the critical phase as the fever falls, Bhutan's A–B–C groups, measured fluids by the hour, and why platelets and NSAIDs are not the answer",
 age: "Adults", specs: ["id", "medicine", "emerg", "obg", "ph"],
-keywords: ["dengue", "dengue fever", "dengue haemorrhagic fever", "DHF", "dengue shock syndrome", "DSS", "severe dengue", "warning signs", "NS1", "dengue IgM", "haematocrit", "thrombocytopenia", "platelet transfusion dengue", "plasma leakage", "Aedes aegypti", "dengue pregnancy", "tourniquet test", "Phuentsholing dengue"],
+keywords: ["dengue", "dengue fever", "dengue haemorrhagic fever", "DHF", "dengue shock syndrome", "DSS", "severe dengue", "warning signs", "NS1", "dengue IgM", "haematocrit", "thrombocytopenia", "platelet transfusion dengue", "plasma leakage", "Aedes aegypti", "dengue pregnancy", "tourniquet test", "Phuentsholing dengue", "breakbone fever", "bone-break fever"],
 related: ["dengue-child", "sepsis-adult", "meningitis-adult", "ugib-adult"],
 updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

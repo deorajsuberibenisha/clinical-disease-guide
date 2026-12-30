@@ -12,7 +12,7 @@ id: "eczema",
 title: "Eczema (atopic and contact dermatitis) — all ages",
 subtitle: "Itchy, dry, red skin: emollients every day for everyone, a topical steroid matched to severity and body site for flares, soaks for weeping skin, and a look for infection and triggers",
 age: "All ages", specs: ["derm", "paeds", "medicine"],
-keywords: ["eczema", "atopic dermatitis", "atopic eczema", "dermatitis", "contact dermatitis", "allergic contact dermatitis", "irritant contact dermatitis", "hand eczema", "nummular dermatitis", "discoid eczema", "stasis dermatitis", "lichen simplex", "emollient", "topical steroid", "triamcinolone", "hydrocortisone cream", "potassium permanganate soak", "wet wrap", "eczema herpeticum", "infected eczema", "hair dye allergy", "patch test", "weekend therapy"],
+keywords: ["eczema", "atopic dermatitis", "atopic eczema", "dermatitis", "contact dermatitis", "allergic contact dermatitis", "irritant contact dermatitis", "hand eczema", "nummular dermatitis", "discoid eczema", "stasis dermatitis", "lichen simplex", "emollient", "topical steroid", "triamcinolone", "hydrocortisone cream", "potassium permanganate soak", "wet wrap", "eczema herpeticum", "infected eczema", "hair dye allergy", "patch test", "weekend therapy", "itchy skin rash"],
 related: ["rash-approach", "seb-napkin-dermatitis", "psoriasis", "urticaria", "scabies-adult", "ssti-child", "ssti-adult", "asthma-child"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

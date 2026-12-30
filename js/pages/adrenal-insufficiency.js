@@ -19,7 +19,7 @@ id: "adrenal-insufficiency",
 title: "Adrenal Insufficiency & Adrenal Crisis",
 subtitle: "Shock, vomiting, low sodium, high potassium or low glucose that does not make sense — especially in someone on long-term steroids or with TB — may be adrenal crisis: give hydrocortisone 100 mg IV and saline at once, before any test result",
 age: "All ages", specs: ["endo", "emerg", "medicine", "paeds", "picu"],
-keywords: ["adrenal insufficiency", "adrenal crisis", "Addison disease", "hydrocortisone", "steroid withdrawal", "secondary adrenal insufficiency", "hyponatraemia hyperkalaemia", "hyperpigmentation", "congenital adrenal hyperplasia", "CAH", "sick day rules", "stress dose steroids", "synacthen test", "adrenal TB", "fludrocortisone"],
+keywords: ["adrenal insufficiency", "adrenal crisis", "Addison disease", "hydrocortisone", "steroid withdrawal", "secondary adrenal insufficiency", "hyponatraemia hyperkalaemia", "hyperpigmentation", "congenital adrenal hyperplasia", "CAH", "sick day rules", "stress dose steroids", "synacthen test", "adrenal TB", "fludrocortisone", "Addison's disease", "Addisons"],
 related: ["shock-adult", "shock-child", "sodium-adult", "potassium-adult", "hypo-adult", "hypo-child", "tb-adult", "sepsis-adult", "cushing-syndrome", "pituitary-disorders"],
 updated: "4 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [

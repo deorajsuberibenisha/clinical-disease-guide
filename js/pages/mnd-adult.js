@@ -15,7 +15,7 @@ id: "mnd-adult",
 title: "Motor Neurone Disease (MND / ALS)",
 subtitle: "Painless progressive weakness with wasting and twitching, slurred speech or choking, with normal sensation: refer to neurology naming MND, then plan early for swallowing, breathing, communication and end-of-life wishes",
 age: "Adult", specs: ["neuro", "rehab", "medicine"],
-keywords: ["motor neurone disease", "MND", "amyotrophic lateral sclerosis", "ALS", "fasciculations", "tongue fasciculation", "bulbar palsy", "progressive muscular atrophy", "riluzole", "gastrostomy MND", "non-invasive ventilation MND", "sialorrhoea", "drooling", "frontotemporal dementia"],
+keywords: ["motor neurone disease", "MND", "amyotrophic lateral sclerosis", "ALS", "fasciculations", "tongue fasciculation", "bulbar palsy", "progressive muscular atrophy", "riluzole", "gastrostomy MND", "non-invasive ventilation MND", "sialorrhoea", "drooling", "frontotemporal dementia", "Lou Gehrig disease", "Lou Gehrig's disease"],
 related: ["neuropathy-adult", "myasthenia-adult", "cord-compression-adult", "neckpain-adult", "palliative-care", "dementia-adult", "stroke-adult"],
 updated: "28 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

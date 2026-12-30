@@ -4,7 +4,7 @@ id: "ibs-adult",
 title: "Irritable Bowel Syndrome (IBS) — Adults",
 subtitle: "A real, common disorder of gut–brain interaction: making a confident positive diagnosis with Rome IV, knowing the red flags that mean something else, ruling out infection, coeliac disease and IBD sensibly, and treating by symptom with diet, fibre, a low-dose neuromodulator and explanation",
 age: "Adults", specs: ["gi", "medicine", "psych"],
-keywords: ["irritable bowel syndrome", "IBS", "IBS-C", "IBS-D", "IBS-M", "Rome IV", "disorder of gut-brain interaction", "functional bowel disorder", "bloating", "abdominal pain and diarrhoea", "low FODMAP", "soluble fibre", "ispaghula", "amitriptyline IBS", "ATLANTIS", "antispasmodic", "dicyclomine", "faecal calprotectin", "lactose intolerance", "post-infectious IBS"],
+keywords: ["irritable bowel syndrome", "IBS", "IBS-C", "IBS-D", "IBS-M", "Rome IV", "disorder of gut-brain interaction", "functional bowel disorder", "bloating", "abdominal pain and diarrhoea", "low FODMAP", "soluble fibre", "ispaghula", "amitriptyline IBS", "ATLANTIS", "antispasmodic", "dicyclomine", "faecal calprotectin", "lactose intolerance", "post-infectious IBS", "spastic colon", "nervous stomach"],
 related: ["uc-adult", "crohns-adult", "ge-adult", "constipation-child", "depression-adult", "gerd-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

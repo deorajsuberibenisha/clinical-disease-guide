@@ -4,7 +4,7 @@ id: "otitis-adult",
 title: "Otitis Externa and Otitis Media — Adults",
 subtitle: "The painful ear: careful cleaning and topical treatment for otitis externa, when an adult's middle-ear infection needs amoxicillin, the chronic discharging ear, and the warning signs of malignant otitis externa and mastoiditis",
 age: "Adults", specs: ["ent"],
-keywords: ["otitis externa", "swimmer's ear", "ear canal infection", "otomycosis", "malignant otitis externa", "necrotising otitis externa", "otitis media adult", "acute otitis media", "CSOM", "chronic suppurative otitis media", "discharging ear", "perforated eardrum", "cholesteatoma", "mastoiditis", "ear wax", "earache", "otalgia"],
+keywords: ["otitis externa", "swimmer's ear", "ear canal infection", "otomycosis", "malignant otitis externa", "necrotising otitis externa", "otitis media adult", "acute otitis media", "CSOM", "chronic suppurative otitis media", "discharging ear", "perforated eardrum", "cholesteatoma", "mastoiditis", "ear wax", "earache", "otalgia", "ear infection", "ear ache"],
 related: ["otitis-child", "urti-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

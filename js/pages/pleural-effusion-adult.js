@@ -9,7 +9,7 @@ id: "pleural-effusion-adult",
 title: "Pleural Effusion & Empyema — Adults",
 subtitle: "Fluid around the lung is a sign, not a diagnosis. In Bhutan the commonest causes are tuberculosis, heart failure, pneumonia and cancer. Tap it under ultrasound, sort transudate from exudate, check pH when infection is possible, drain infected fluid early, and treat the cause",
 age: "Adults", specs: ["resp", "medicine", "id", "onc"],
-keywords: ["pleural effusion", "empyema", "parapneumonic effusion", "complicated parapneumonic effusion", "tuberculous pleural effusion", "TB pleurisy", "malignant pleural effusion", "Light's criteria", "pleural fluid pH", "adenosine deaminase", "ADA", "thoracentesis", "pleural tap", "chest drain", "intercostal drain", "tPA DNase", "talc pleurodesis", "indwelling pleural catheter", "transudate", "exudate"],
+keywords: ["pleural effusion", "empyema", "parapneumonic effusion", "complicated parapneumonic effusion", "tuberculous pleural effusion", "TB pleurisy", "malignant pleural effusion", "Light's criteria", "pleural fluid pH", "adenosine deaminase", "ADA", "thoracentesis", "pleural tap", "chest drain", "intercostal drain", "tPA DNase", "talc pleurodesis", "indwelling pleural catheter", "transudate", "exudate", "water in the lungs", "fluid around the lung"],
 related: ["tb-adult", "pneumonia-adult", "hf-adult", "cirrhosis-adult", "lung-cancer-adult", "pneumothorax-adult", "nephrotic-child", "oedema-adult"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

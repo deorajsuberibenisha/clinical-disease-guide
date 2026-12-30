@@ -11,7 +11,7 @@ id: "anxiety-adult",
 title: "Anxiety and panic — adults",
 subtitle: "Generalised anxiety, panic attacks and social anxiety: recognise them behind palpitations, chest pain and 'tension', rule out the physical mimics once, then psychoeducation, relaxation, an SSRI if needed — and no long-term benzodiazepines",
 age: "Adults", specs: ["psych", "medicine", "emerg"],
-keywords: ["anxiety", "generalised anxiety disorder", "GAD", "panic attack", "panic disorder", "agoraphobia", "social anxiety", "social phobia", "worry", "palpitations anxiety", "hyperventilation", "GAD-7", "GAD-2", "fluoxetine anxiety", "sertraline", "benzodiazepine dependence", "diazepam", "relaxation", "CBT", "psychological first aid"],
+keywords: ["anxiety", "generalised anxiety disorder", "GAD", "panic attack", "panic disorder", "agoraphobia", "social anxiety", "social phobia", "worry", "palpitations anxiety", "hyperventilation", "GAD-7", "GAD-2", "fluoxetine anxiety", "sertraline", "benzodiazepine dependence", "diazepam", "relaxation", "CBT", "psychological first aid", "nervousness"],
 related: ["depression-adult", "ptsd-adult", "alcohol-adult", "substance-use-adult", "thyroid-adult", "acs-adult", "syncope-adult"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

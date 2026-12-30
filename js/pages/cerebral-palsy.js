@@ -17,7 +17,7 @@ id: "cerebral-palsy",
 title: "Cerebral Palsy",
 subtitle: "A permanent, non-progressive disorder of movement, tone and posture from injury or malformation of the developing brain, showing before age 2. Spot it early in at-risk babies, rule out progressive disease, and give lifelong team care — therapy, spasticity treatment, feeding, drooling, seizures, hips, bones, pain, communication and family support",
 age: "Infants to young adults (signs appear before 2 years)", specs: ["paeds", "neuro", "rehab"],
-keywords: ["cerebral palsy", "CP", "spastic diplegia", "spastic hemiplegia", "spastic quadriplegia", "dyskinetic cerebral palsy", "athetoid", "ataxic cerebral palsy", "GMFCS", "spasticity child", "toe walking", "scissoring gait", "drooling child", "motor delay", "floppy baby", "baclofen child", "botulinum spasticity"],
+keywords: ["cerebral palsy", "CP", "spastic diplegia", "spastic hemiplegia", "spastic quadriplegia", "dyskinetic cerebral palsy", "athetoid", "ataxic cerebral palsy", "GMFCS", "spasticity child", "toe walking", "scissoring gait", "drooling child", "motor delay", "floppy baby", "baclofen child", "botulinum spasticity", "spastic child"],
 related: ["devdelay-child","epilepsy-child","preterm-child","asphyxia-child","neojaundice-child","hip-child","scoliosis","ftt-child","palliative-child"],
 updated: "5 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [

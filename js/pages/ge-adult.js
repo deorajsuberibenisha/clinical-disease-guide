@@ -4,7 +4,7 @@ id: "ge-adult",
 title: "Diarrhoea & Gastroenteritis — Adults",
 subtitle: "Rehydration first; when to test, when to give antibiotics, and how to recognise cholera, dysentery and the surgical mimics",
 age: "Adults and adolescents", specs: ["medicine", "id", "gi", "emerg", "ph"],
-keywords: ["diarrhoea", "diarrhea", "gastroenteritis", "loose motion", "food poisoning", "dysentery", "shigella", "cholera", "rice water", "amoebiasis", "amoebic dysentery", "giardiasis", "travellers diarrhoea", "norovirus", "campylobacter", "salmonella", "Clostridioides difficile", "ORS", "Ringer lactate", "dehydration", "ciprofloxacin", "azithromycin", "doxycycline", "metronidazole", "loperamide", "ondansetron", "outbreak"],
+keywords: ["diarrhoea", "diarrhea", "gastroenteritis", "loose motion", "food poisoning", "dysentery", "shigella", "cholera", "rice water", "amoebiasis", "amoebic dysentery", "giardiasis", "travellers diarrhoea", "norovirus", "campylobacter", "salmonella", "Clostridioides difficile", "ORS", "Ringer lactate", "dehydration", "ciprofloxacin", "azithromycin", "doxycycline", "metronidazole", "loperamide", "ondansetron", "outbreak", "gastro", "stomach flu", "loose motions"],
 related: ["ge-child", "aki-adult", "cirrhosis-adult"],
 updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

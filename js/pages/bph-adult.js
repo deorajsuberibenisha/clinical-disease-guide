@@ -4,7 +4,7 @@ id: "bph-adult",
 title: "Benign Prostatic Hyperplasia & Urinary Retention — Men",
 subtitle: "Score the symptoms, exclude cancer, infection and retention, start tamsulosin for bothersome symptoms with finasteride for large glands, and catheterise and refer acute retention",
 age: "Adult men", specs: ["uro", "medicine"],
-keywords: ["BPH", "benign prostatic hyperplasia", "prostate", "LUTS", "lower urinary tract symptoms", "urinary retention", "catheter", "IPSS", "tamsulosin", "finasteride", "PSA", "nocturia"],
+keywords: ["BPH", "benign prostatic hyperplasia", "prostate", "LUTS", "lower urinary tract symptoms", "urinary retention", "catheter", "IPSS", "tamsulosin", "finasteride", "PSA", "nocturia", "enlarged prostate", "prostate enlargement", "urine retention"],
 related: ["stones-adult", "uti-adult", "ckd-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

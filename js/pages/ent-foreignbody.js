@@ -10,7 +10,7 @@ id: "ent-foreignbody",
 title: "Foreign bodies in ear and nose; earwax",
 subtitle: "One good attempt with the right tool beats many bad ones: wrap the child, use a hook not forceps, try the 'mother's kiss' for the nose, treat button batteries as an emergency, and soften wax before removing it",
 age: "All ages", specs: ["ent", "paeds", "emerg"],
-keywords: ["foreign body ear", "foreign body nose", "bead in nose", "seed in ear", "insect in ear", "button battery nose", "mother's kiss", "earwax", "impacted cerumen", "ear syringing", "ear irrigation", "microsuction", "wax softener", "cotton buds", "unilateral nasal discharge"],
+keywords: ["foreign body ear", "foreign body nose", "bead in nose", "seed in ear", "insect in ear", "button battery nose", "mother's kiss", "earwax", "impacted cerumen", "ear syringing", "ear irrigation", "microsuction", "wax softener", "cotton buds", "unilateral nasal discharge", "button battery", "foreign body in nose", "foreign body in ear"],
 related: ["otitis-adult", "otitis-child", "epistaxis-child", "urti-child"],
 updated: "26 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

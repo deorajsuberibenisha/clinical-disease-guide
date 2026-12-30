@@ -4,7 +4,7 @@ id: "hyperemesis-preg",
 title: "Hyperemesis Gravidarum & Nausea/Vomiting of Pregnancy",
 subtitle: "Score severity with PUQE, use antiemetics early and in combination, rehydrate with saline and potassium, give thiamine, prevent VTE, and look for other causes",
 age: "Pregnant women (mostly first trimester)", specs: ["obg", "emerg"],
-keywords: ["hyperemesis gravidarum", "nausea and vomiting of pregnancy", "NVP", "PUQE score", "ondansetron pregnancy", "promethazine", "metoclopramide", "thiamine", "Wernicke", "ketonuria", "molar pregnancy"],
+keywords: ["hyperemesis gravidarum", "nausea and vomiting of pregnancy", "NVP", "PUQE score", "ondansetron pregnancy", "promethazine", "metoclopramide", "thiamine", "Wernicke", "ketonuria", "molar pregnancy", "morning sickness"],
 related: ["thiamine-adult", "miscarriage-preg", "uti-adult", "thyroid-adult", "sodium-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

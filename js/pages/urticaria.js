@@ -12,7 +12,7 @@ id: "urticaria",
 title: "Urticaria (hives) and angioedema — all ages",
 subtitle: "Itchy wheals that each fade within 24 hours: check airway, breathing and circulation for anaphylaxis, look for a trigger, and give a non-sedating antihistamine every day — up-dosing for chronic urticaria",
 age: "All ages", specs: ["derm", "emerg", "medicine", "paeds"],
-keywords: ["urticaria", "hives", "wheals", "nettle rash", "angioedema", "acute urticaria", "chronic urticaria", "chronic spontaneous urticaria", "chronic inducible urticaria", "physical urticaria", "dermographism", "cold urticaria", "cholinergic urticaria", "cetirizine", "antihistamine up-dosing", "ACE inhibitor angioedema", "omalizumab"],
+keywords: ["urticaria", "hives", "wheals", "nettle rash", "angioedema", "acute urticaria", "chronic urticaria", "chronic spontaneous urticaria", "chronic inducible urticaria", "physical urticaria", "dermographism", "cold urticaria", "cholinergic urticaria", "cetirizine", "antihistamine up-dosing", "ACE inhibitor angioedema", "omalizumab", "allergy rash"],
 related: ["anaphylaxis-adult", "anaphylaxis-child", "rash-approach", "eczema", "thyroid-adult"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

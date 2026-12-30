@@ -4,7 +4,7 @@ id: "dm-adult",
 title: "Diabetes Mellitus — Adults",
 subtitle: "Types, diagnosis, targets, tablets, insulin from first dose to intensification, emergencies and complications",
 age: "Adults", specs: ["endo", "medicine", "ph", "emerg"],
-keywords: ["diabetes", "DM", "type 2 diabetes", "T2DM", "type 1 diabetes", "T1DM", "LADA", "MODY", "fibrocalculous", "prediabetes", "HbA1c", "insulin", "basal insulin", "NPH", "glargine", "premixed", "basal bolus", "metformin", "sulfonylurea", "glipizide", "SGLT2", "GLP-1", "DKA", "diabetic ketoacidosis", "HHS", "hyperosmolar", "hypoglycaemia", "hypoglycemia", "diabetic foot", "retinopathy", "neuropathy", "sick day"],
+keywords: ["diabetes", "DM", "type 2 diabetes", "T2DM", "type 1 diabetes", "T1DM", "LADA", "MODY", "fibrocalculous", "prediabetes", "HbA1c", "insulin", "basal insulin", "NPH", "glargine", "premixed", "basal bolus", "metformin", "sulfonylurea", "glipizide", "SGLT2", "GLP-1", "DKA", "diabetic ketoacidosis", "HHS", "hyperosmolar", "hypoglycaemia", "hypoglycemia", "diabetic foot", "retinopathy", "neuropathy", "sick day", "sugar disease", "sugar", "high blood sugar", "sugar problem"],
 related: ["dm-child", "dm-pregnancy", "ckd-adult", "aki-adult"],
 updated: "22 Nov 2026", review: "Nov 2027 (or when ADA Standards 2027 are published)", evidenceTo: "Nov 2026",
 sections: [

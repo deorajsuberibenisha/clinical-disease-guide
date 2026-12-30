@@ -4,7 +4,7 @@ id: "depression-adult",
 title: "Depression and Suicide Risk",
 subtitle: "Recognising depression behind tiredness and body aches, PHQ-9, how to ask about suicide and act on the answer, fluoxetine and amitriptyline at Bhutanese doses, psychological care, and when to refer",
 age: "Adults and adolescents", specs: ["psych", "medicine"],
-keywords: ["depression", "major depressive disorder", "low mood", "suicide", "suicidal ideation", "self-harm", "suicide risk assessment", "PHQ-9", "PHQ-2", "antidepressant", "fluoxetine", "amitriptyline", "SSRI", "bipolar depression", "postnatal depression", "perinatal depression", "safety plan", "means restriction", "psychological first aid"],
+keywords: ["depression", "major depressive disorder", "low mood", "suicide", "suicidal ideation", "self-harm", "suicide risk assessment", "PHQ-9", "PHQ-2", "antidepressant", "fluoxetine", "amitriptyline", "SSRI", "bipolar depression", "postnatal depression", "perinatal depression", "safety plan", "means restriction", "psychological first aid", "sadness", "suicidal thoughts"],
 related: ["alcohol-adult", "poisoning-adult", "thyroid-adult", "anaemia-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

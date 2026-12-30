@@ -4,7 +4,7 @@ id: "scrub-adult",
 title: "Scrub Typhus & Rickettsial Fevers — Adults",
 subtitle: "The cardamom-harvest fever: look for the hidden eschar, start doxycycline on suspicion, give azithromycin in pregnancy, combine both IV in severe disease, and remember that beta-lactams do nothing",
 age: "Adults", specs: ["id", "medicine", "emerg", "ph"],
-keywords: ["scrub typhus", "rickettsial fever", "rickettsia", "Orientia tsutsugamushi", "eschar", "chigger", "mite", "doxycycline", "azithromycin scrub typhus", "INTREST", "murine typhus", "spotted fever", "Weil-Felix", "acute undifferentiated febrile illness", "AUFI", "cardamom", "scrub typhus pregnancy"],
+keywords: ["scrub typhus", "rickettsial fever", "rickettsia", "Orientia tsutsugamushi", "eschar", "chigger", "mite", "doxycycline", "azithromycin scrub typhus", "INTREST", "murine typhus", "spotted fever", "Weil-Felix", "acute undifferentiated febrile illness", "AUFI", "cardamom", "scrub typhus pregnancy", "eschar fever"],
 related: ["scrub-child", "enteric-adult", "dengue-adult", "meningitis-adult", "sepsis-adult"],
 updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

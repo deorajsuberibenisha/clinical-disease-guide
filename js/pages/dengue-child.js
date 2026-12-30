@@ -4,7 +4,7 @@ id: "dengue-child",
 title: "Dengue — Children, Infants & Neonates",
 subtitle: "The child who looks better as the fever settles: age-specific signs of shock, Bhutan's warning signs and groups, fluids by the kilogram and the hour, infants and newborns, and when to stop the drip",
 age: "Children & neonates", specs: ["paeds", "id", "picu", "emerg", "ph"],
-keywords: ["dengue child", "paediatric dengue", "pediatric dengue", "dengue infant", "neonatal dengue", "dengue shock syndrome child", "dengue warning signs child", "dengue fluids child", "haematocrit child dengue", "dengue haemorrhagic fever child", "Aedes"],
+keywords: ["dengue child", "paediatric dengue", "pediatric dengue", "dengue infant", "neonatal dengue", "dengue shock syndrome child", "dengue warning signs child", "dengue fluids child", "haematocrit child dengue", "dengue haemorrhagic fever child", "Aedes", "breakbone fever"],
 related: ["dengue-adult", "sepsis-child", "ge-child", "meningitis-child"],
 updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [
