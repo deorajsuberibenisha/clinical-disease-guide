@@ -4,7 +4,7 @@ id: "infertility-adult",
 title: "Infertility: Evaluation & First Treatment",
 subtitle: "Evaluate both partners after 12 months (6 if the woman is 35+): semen analysis first, then ovulation and tubes; treat anovulation, prevent STIs and puerperal sepsis, and refer early when age or findings demand",
 age: "Couples", specs: ["obg", "uro", "endo"],
-keywords: ["infertility", "subfertility", "semen analysis", "ovulation", "HSG", "tubal factor", "clomiphene", "letrozole", "IUI", "IVF", "male infertility", "PCOS"],
+keywords: ["infertility", "subfertility", "semen analysis", "ovulation", "HSG", "tubal factor", "clomiphene", "letrozole", "IUI", "IVF", "male infertility", "PCOS", "cant get pregnant", "cannot conceive", "not getting pregnant", "childlessness"],
 related: ["pcos-adult", "pid-adult", "sti-adult", "fibroids-adult", "thyroid-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

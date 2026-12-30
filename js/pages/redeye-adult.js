@@ -4,7 +4,7 @@ id: "redeye-adult",
 title: "Red Eye: Conjunctivitis, Keratitis & Acute Glaucoma — Adults",
 subtitle: "Most red eyes are conjunctivitis and settle; a few threaten sight within hours. Check vision, pain, photophobia, cornea and pupil, and refer those that need an eye unit today",
 age: "Adults", specs: ["eye", "emerg"],
-keywords: ["red eye", "conjunctivitis", "bacterial conjunctivitis", "viral conjunctivitis", "allergic conjunctivitis", "keratitis", "corneal ulcer", "acute angle-closure glaucoma", "iritis", "uveitis", "subconjunctival haemorrhage", "chloramphenicol eye drops", "acetazolamide", "timolol", "pilocarpine"],
+keywords: ["red eye", "conjunctivitis", "bacterial conjunctivitis", "viral conjunctivitis", "allergic conjunctivitis", "keratitis", "corneal ulcer", "acute angle-closure glaucoma", "iritis", "uveitis", "subconjunctival haemorrhage", "chloramphenicol eye drops", "acetazolamide", "timolol", "pilocarpine", "eye flu", "pink eye", "sore eyes"],
 related: ["redeye-child", "headinjury-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

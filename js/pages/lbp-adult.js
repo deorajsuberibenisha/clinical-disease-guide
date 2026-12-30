@@ -4,7 +4,7 @@ id: "lbp-adult",
 title: "Low Back Pain & Sciatica — Adults",
 subtitle: "Screen for the rare dangerous causes, then help the person stay active: reassurance, short-term NSAIDs and exercise beat bed rest, scans and long-term opioids",
 age: "Adults", specs: ["ortho", "rehab", "medicine"],
-keywords: ["low back pain", "back pain", "sciatica", "prolapsed disc", "PIVD", "cauda equina", "spinal TB", "Pott's disease", "lumbar spondylosis", "red flags back pain", "physiotherapy"],
+keywords: ["low back pain", "back pain", "sciatica", "prolapsed disc", "PIVD", "cauda equina", "spinal TB", "Pott's disease", "lumbar spondylosis", "red flags back pain", "physiotherapy", "lumbago", "slipped disc", "backache"],
 related: ["oa-adult", "tb-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

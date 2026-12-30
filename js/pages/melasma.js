@@ -13,7 +13,7 @@ id: "melasma",
 title: "Melasma (Facial Pigmentation)",
 subtitle: "Symmetric brown patches on the cheeks, forehead and upper lip — common in women, worse with sun, pregnancy and the pill. Sun protection every day is the treatment; add a lightening cream for a limited time, and never use steroid 'fairness' creams long-term",
 age: "Adults (mostly women)", specs: ["derm"],
-keywords: ["melasma", "chloasma", "mask of pregnancy", "facial pigmentation", "brown patches face", "hyperpigmentation", "hydroquinone", "triple combination cream", "Kligman", "tranexamic acid melasma", "sunscreen", "fairness cream", "steroid misuse face", "post-inflammatory hyperpigmentation"],
+keywords: ["melasma", "chloasma", "mask of pregnancy", "facial pigmentation", "brown patches face", "hyperpigmentation", "hydroquinone", "triple combination cream", "Kligman", "tranexamic acid melasma", "sunscreen", "fairness cream", "steroid misuse face", "post-inflammatory hyperpigmentation", "dark patches face", "dark patches on face", "pregnancy mask"],
 related: ["vitiligo", "acne-rosacea", "contraception-adult", "thyroid-adult", "antenatal-care", "skin-cancer"],
 updated: "5 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [

@@ -4,7 +4,7 @@ id: "oedema-adult",
 title: "Oedema & Hypoalbuminaemia: Approach",
 subtitle: "One leg is local until proven otherwise; both legs mean heart, kidney, liver, low albumin, drugs or veins — always dip the urine, check albumin and creatinine, and treat the cause rather than the swelling",
 age: "Adults (child notes)", specs: ["medicine", "neph", "cardio"],
-keywords: ["oedema", "edema", "leg swelling", "pitting oedema", "hypoalbuminaemia", "low albumin", "heart failure", "nephrotic", "cirrhosis", "calcium channel blocker oedema", "lymphoedema", "angioedema"],
+keywords: ["oedema", "edema", "leg swelling", "pitting oedema", "hypoalbuminaemia", "low albumin", "heart failure", "nephrotic", "cirrhosis", "calcium channel blocker oedema", "lymphoedema", "angioedema", "swollen legs", "swelling of feet", "dropsy"],
 related: ["hf-adult", "glomerular-adult", "cirrhosis-adult", "vte-adult", "thyroid-adult", "ftt-child"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

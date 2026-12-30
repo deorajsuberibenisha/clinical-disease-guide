@@ -4,7 +4,7 @@ id: "redeye-child",
 title: "Red Eye & Ophthalmia Neonatorum — Children",
 subtitle: "A sticky eye in a newborn can blind within days: treat gonococcal ophthalmia urgently and the parents too; in older children, conjunctivitis is common but the red flags are the same as in adults",
 age: "Newborns & children", specs: ["eye", "paeds", "neo"],
-keywords: ["ophthalmia neonatorum", "neonatal conjunctivitis", "sticky eye baby", "conjunctivitis child", "gonococcal conjunctivitis", "chlamydial conjunctivitis", "periorbital cellulitis", "orbital cellulitis"],
+keywords: ["ophthalmia neonatorum", "neonatal conjunctivitis", "sticky eye baby", "conjunctivitis child", "gonococcal conjunctivitis", "chlamydial conjunctivitis", "periorbital cellulitis", "orbital cellulitis", "eye flu", "pink eye"],
 related: ["redeye-adult", "neosepsis-child", "sti-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

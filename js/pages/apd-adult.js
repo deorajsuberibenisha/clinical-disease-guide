@@ -4,7 +4,7 @@ id: "apd-adult",
 title: "Peptic Ulcer, Dyspepsia & H. pylori — Adults",
 subtitle: "Epigastric pain done well: who needs endoscopy, eradicating H. pylori in Bhutan, healing ulcers, and never missing stomach cancer",
 age: "Adults", specs: ["gi", "medicine", "surg"],
-keywords: ["peptic ulcer", "PUD", "duodenal ulcer", "gastric ulcer", "dyspepsia", "gastritis", "acid peptic disease", "APD", "Helicobacter pylori", "H. pylori", "eradication", "triple therapy", "quadruple therapy", "PPI", "omeprazole", "famotidine", "ranitidine", "NSAID ulcer", "stomach cancer", "gastric cancer", "perforation"],
+keywords: ["peptic ulcer", "PUD", "duodenal ulcer", "gastric ulcer", "dyspepsia", "gastritis", "acid peptic disease", "APD", "Helicobacter pylori", "H. pylori", "eradication", "triple therapy", "quadruple therapy", "PPI", "omeprazole", "famotidine", "ranitidine", "NSAID ulcer", "stomach cancer", "gastric cancer", "perforation", "indigestion", "stomach ulcer", "stomach pain"],
 related: ["ugib-adult", "cirrhosis-adult", "ge-adult"],
 updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

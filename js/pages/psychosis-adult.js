@@ -19,7 +19,7 @@ id: "psychosis-adult",
 title: "Psychosis & the Agitated Patient",
 subtitle: "Rule out medical and substance causes, keep everyone safe with de-escalation first, use the lowest effective antipsychotic dose, and work with the family for recovery",
 age: "Adolescents & adults", specs: ["psych", "medicine", "emerg"],
-keywords: ["psychosis", "schizophrenia", "acute psychosis", "brief psychotic disorder", "acute agitation", "rapid tranquillisation", "haloperidol", "risperidone", "olanzapine", "chlorpromazine", "fluphenazine depot", "clozapine", "delusions", "hallucinations", "catatonia", "postpartum psychosis", "peripartum psychosis", "dystonia", "neuroleptic malignant syndrome", "cannabis psychosis"],
+keywords: ["psychosis", "schizophrenia", "acute psychosis", "brief psychotic disorder", "acute agitation", "rapid tranquillisation", "haloperidol", "risperidone", "olanzapine", "chlorpromazine", "fluphenazine depot", "clozapine", "delusions", "hallucinations", "catatonia", "postpartum psychosis", "peripartum psychosis", "dystonia", "neuroleptic malignant syndrome", "cannabis psychosis", "madness", "mental illness", "hearing voices"],
 related: ["depression-adult", "alcohol-adult", "poisoning-adult", "meningitis-adult"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

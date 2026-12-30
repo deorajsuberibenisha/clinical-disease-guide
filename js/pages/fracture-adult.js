@@ -4,7 +4,7 @@ id: "fracture-adult",
 title: "Fractures: First Management & Open Fractures",
 subtitle: "Treat life threats first, check the circulation and nerves, splint before moving, give antibiotics within an hour for open fractures, and protect the spine",
 age: "Adults & children", specs: ["ortho", "emerg", "surg"],
-keywords: ["fracture", "open fracture", "compound fracture", "Gustilo", "splint", "dislocation", "spinal injury", "neurogenic shock", "compartment syndrome", "pelvic fracture", "femur fracture", "tetanus"],
+keywords: ["fracture", "open fracture", "compound fracture", "Gustilo", "splint", "dislocation", "spinal injury", "neurogenic shock", "compartment syndrome", "pelvic fracture", "femur fracture", "tetanus", "broken bone", "bone fracture", "broken leg", "broken arm"],
 related: ["headinjury-adult", "burns-adult", "ssti-adult", "lbp-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

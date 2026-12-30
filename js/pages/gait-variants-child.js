@@ -10,7 +10,7 @@ id: "gait-variants-child",
 title: "In-toeing, bow legs, knock knees and toe walking",
 subtitle: "Parents often worry about how their toddler walks. Most in-toeing, bow legs, knock knees and early toe walking are normal stages that correct with growth and need no shoes or braces. Asymmetry, pain, worsening, short stature, rickets or neurological signs mean it is not a simple variant.",
 age: "Children 1–10 years", specs: ["paeds", "ortho"],
-keywords: ["in-toeing", "pigeon toe", "femoral anteversion", "tibial torsion", "metatarsus adductus", "bow legs", "genu varum", "knock knees", "genu valgum", "toe walking", "Blount disease", "W-sitting", "gait variants"],
+keywords: ["in-toeing", "pigeon toe", "femoral anteversion", "tibial torsion", "metatarsus adductus", "bow legs", "genu varum", "knock knees", "genu valgum", "toe walking", "Blount disease", "W-sitting", "gait variants", "flat feet"],
 related: ["flat-feet", "rickets-child", "hip-child", "neuromuscular-child", "leg-pain-child", "obesity-child"],
 updated: "14 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [

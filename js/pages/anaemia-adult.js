@@ -4,7 +4,7 @@ id: "anaemia-adult",
 title: "Anaemia — Adults",
 subtitle: "Adjust for altitude, read the MCV, find the cause of iron deficiency before you treat it, give iron once a day or on alternate days, and transfuse by the patient rather than the number",
 age: "Adults", specs: ["onc", "medicine", "gi", "ph"],
-keywords: ["anaemia", "anemia", "iron deficiency anaemia", "IDA", "microcytic", "macrocytic", "megaloblastic", "B12 deficiency", "folate deficiency", "haemolysis", "ferritin", "MCV", "iron sucrose", "Ganzoni", "transfusion threshold", "altitude haemoglobin", "WHO haemoglobin cutoffs 2024", "hookworm", "menorrhagia"],
+keywords: ["anaemia", "anemia", "iron deficiency anaemia", "IDA", "microcytic", "macrocytic", "megaloblastic", "B12 deficiency", "folate deficiency", "haemolysis", "ferritin", "MCV", "iron sucrose", "Ganzoni", "transfusion threshold", "altitude haemoglobin", "WHO haemoglobin cutoffs 2024", "hookworm", "menorrhagia", "low blood", "weakness of blood", "low haemoglobin", "low Hb", "blood deficiency"],
 related: ["anaemia-child", "anaemia-preg", "ckd-adult", "ugib-adult", "apd-adult"],
 updated: "22 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

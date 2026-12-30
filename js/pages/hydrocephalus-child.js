@@ -23,7 +23,7 @@ id: "hydrocephalus-child",
 title: "Hydrocephalus in Children (and Shunt Problems)",
 subtitle: "A head that is growing too fast, a bulging fontanelle or 'sunsetting' eyes needs imaging today — and any child with a shunt who has headache, vomiting and drowsiness has a blocked shunt until proven otherwise",
 age: "Child (neonate to adolescent)", specs: ["paeds", "neo", "nsurg", "neuro"],
-keywords: ["hydrocephalus", "congenital hydrocephalus", "big head", "macrocephaly", "head circumference", "bulging fontanelle", "sunsetting eyes", "raised intracranial pressure child", "aqueductal stenosis", "Dandy-Walker", "Chiari II", "myelomeningocele", "post-haemorrhagic hydrocephalus", "intraventricular haemorrhage preterm", "post-meningitic hydrocephalus", "VP shunt", "ventriculoperitoneal shunt", "shunt blockage", "shunt malfunction", "shunt infection", "ETV", "endoscopic third ventriculostomy", "choroid plexus cauterisation", "ventricular tap"],
+keywords: ["hydrocephalus", "congenital hydrocephalus", "big head", "macrocephaly", "head circumference", "bulging fontanelle", "sunsetting eyes", "raised intracranial pressure child", "aqueductal stenosis", "Dandy-Walker", "Chiari II", "myelomeningocele", "post-haemorrhagic hydrocephalus", "intraventricular haemorrhage preterm", "post-meningitic hydrocephalus", "VP shunt", "ventriculoperitoneal shunt", "shunt blockage", "shunt malfunction", "shunt infection", "ETV", "endoscopic third ventriculostomy", "choroid plexus cauterisation", "ventricular tap", "water on the brain"],
 related: ["neural-tube-defects", "preterm-child", "meningitis-child", "headache-child", "headinjury-child", "neoseizure-child", "neurocysticercosis"],
 updated: "5 Dec 2026", review: "Dec 2027", evidenceTo: "Oct 2025",
 sections: [

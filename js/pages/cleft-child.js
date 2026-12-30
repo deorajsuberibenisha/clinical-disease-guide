@@ -4,7 +4,7 @@ id: "cleft-child",
 title: "Cleft Lip & Cleft Palate",
 subtitle: "Help the baby feed and grow from day one, refer early to a cleft team, repair the lip at 3–6 months and the palate by 12 months, and follow ears, speech and teeth through childhood",
 age: "Newborns & children", specs: ["paeds", "neo", "surg", "ent"],
-keywords: ["cleft lip", "cleft palate", "orofacial cleft", "feeding cleft", "Pierre Robin sequence", "lip repair", "palatoplasty", "rule of 10", "glue ear", "speech therapy", "alveolar bone graft", "22q11"],
+keywords: ["cleft lip", "cleft palate", "orofacial cleft", "feeding cleft", "Pierre Robin sequence", "lip repair", "palatoplasty", "rule of 10", "glue ear", "speech therapy", "alveolar bone graft", "22q11", "hare lip", "harelip"],
 related: ["ftt-child", "down-child", "otitis-child"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

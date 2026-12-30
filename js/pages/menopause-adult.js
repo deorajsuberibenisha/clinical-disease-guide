@@ -4,7 +4,7 @@ id: "menopause-adult",
 title: "Menopause & Perimenopause",
 subtitle: "Diagnose clinically over 45, offer HRT for symptoms after an informed discussion, always protect the uterus with a progestogen, use non-hormonal options when HRT is unsuitable, and investigate postmenopausal bleeding",
 age: "Women 40+", specs: ["obg", "endo"],
-keywords: ["menopause", "perimenopause", "HRT", "hormone replacement therapy", "hot flushes", "vasomotor symptoms", "premature ovarian insufficiency", "vaginal atrophy", "genitourinary syndrome", "osteoporosis", "conjugated oestrogen"],
+keywords: ["menopause", "perimenopause", "HRT", "hormone replacement therapy", "hot flushes", "vasomotor symptoms", "premature ovarian insufficiency", "vaginal atrophy", "genitourinary syndrome", "osteoporosis", "conjugated oestrogen", "change of life", "hot flashes"],
 related: ["osteoporosis-adult", "aub-adult", "contraception-adult", "depression-adult"],
 updated: "23 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

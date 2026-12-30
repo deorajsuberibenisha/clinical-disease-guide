@@ -23,7 +23,7 @@ id: "labour-preg",
 title: "Prolonged & Obstructed Labour",
 subtitle: "Use the partograph or Labour Care Guide, think of the 3 Ps when progress slows, augment only when there is no obstruction, and act fast on signs of impending rupture",
 age: "Women in labour", specs: ["obg", "emerg"],
-keywords: ["prolonged labour", "obstructed labour", "normal labour", "partograph", "Labour Care Guide", "LCG", "active phase", "second stage", "cephalopelvic disproportion", "Bandl's ring", "oxytocin augmentation", "uterine rupture", "obstetric fistula", "malpresentation", "intermittent auscultation", "fetal heart rate", "prolonged rupture of membranes", "TOLAC", "VBAC"],
+keywords: ["prolonged labour", "obstructed labour", "normal labour", "partograph", "Labour Care Guide", "LCG", "active phase", "second stage", "cephalopelvic disproportion", "Bandl's ring", "oxytocin augmentation", "uterine rupture", "obstetric fistula", "malpresentation", "intermittent auscultation", "fetal heart rate", "prolonged rupture of membranes", "TOLAC", "VBAC", "labour pain", "labor pain", "delivery", "childbirth"],
 related: ["pph-preg", "puerperal-preg", "asphyxia-child", "aph-preg", "pretermlabour-preg", "preeclampsia-preg"],
 updated: "27 Nov 2026", review: "Nov 2027", evidenceTo: "Nov 2026",
 sections: [

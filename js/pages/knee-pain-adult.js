@@ -21,7 +21,7 @@ id: "knee-pain-adult",
 title: "Knee Pain and Knee Injuries — Adults",
 subtitle: "After a twist or blow: check pulses and active straightening, use the Ottawa rules before X-ray, re-examine in 2–3 days when swelling settles; locking means meniscus, giving way means ligament or kneecap; most need PRICE, early movement and quadriceps exercises",
 age: "Adults (adolescent athletes)", specs: ["ortho", "emerg", "rehab"],
-keywords: ["knee pain", "knee injury", "twisted knee", "meniscal tear", "meniscus", "ACL tear", "anterior cruciate", "MCL sprain", "collateral ligament", "Lachman test", "McMurray test", "Ottawa knee rules", "locked knee", "giving way knee", "patellofemoral pain", "runner's knee", "chondromalacia patellae", "jumper's knee", "patellar tendinitis", "knee effusion", "haemarthrosis"],
+keywords: ["knee pain", "knee injury", "twisted knee", "meniscal tear", "meniscus", "ACL tear", "anterior cruciate", "MCL sprain", "collateral ligament", "Lachman test", "McMurray test", "Ottawa knee rules", "locked knee", "giving way knee", "patellofemoral pain", "runner's knee", "chondromalacia patellae", "jumper's knee", "patellar tendinitis", "knee effusion", "haemarthrosis", "Baker cyst", "Baker's cyst", "popliteal cyst", "knee swelling"],
 related: ["sprain-adult", "oa-adult", "fracture-adult", "gout-adult", "bonejoint-adult", "ra-adult", "trauma-adult", "compartment-adult", "lbp-adult", "fracture-rehab", "obesity-adult"],
 updated: "5 Dec 2026", review: "Dec 2027", evidenceTo: "Dec 2026",
 sections: [
