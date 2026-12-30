@@ -51,6 +51,7 @@ const topics = [
       ["Streptococcus", "Benzylpenicillin 4 MU every 4 h + gentamicin 3 mg/kg once a day for 2 weeks. Or ceftriaxone 1 g every 12 h + gentamicin", "2–4"],
       ["Streptococcus, penicillin resistant", "Ceftriaxone 1 g every 12 h, or vancomycin 15 mg/kg every 12 h; each + gentamicin", "4–6"],
       ["Enterococcus", "Ampicillin 2 g every 4 h + gentamicin 3 mg/kg once a day for 2 weeks", "4–6"],
+      ["Enterococcus, penicillin resistant", "Vancomycin 15 mg/kg every 12 h + gentamicin 3 mg/kg once a day. **Both harm the kidney:** creatinine and drug levels", "6"],
       ["Enterococcus, high gentamicin resistance", "Ampicillin 2 g every 4 h + ceftriaxone 1 g every 12 h", "6"],
       ["Staphylococcus, left side", "Cloxacillin 2 g every 4 h, or cefazolin 2 g every 8 h. MRSA: vancomycin 15 mg/kg every 12 h", "6"],
       ["Staphylococcus, right side", "Cloxacillin 2 g every 4 h. MRSA: vancomycin", "2; MRSA 6"],
@@ -83,10 +84,15 @@ const topics = [
     ["s", "How long in hospital pneumonia", ["7 days; on a ventilator 7–14 days", "Add vancomycin if MRSA is suspected or grown"]],
     ["tb", "Pus and other chest infection", ["Illness", "First choice", "Other choice", "How long"], [
       ["Lung abscess", "Ampicillin 1 g every 6 h + metronidazole 500 mg every 8 h", "Ceftriaxone 1 g every 12 h + metronidazole", "4–6 weeks. Think of a drain if 6–8 cm or more"],
-      ["Fluid beside pneumonia", "Ampicillin 1 g every 6 h + metronidazole 500 mg every 8 h", "Ceftriaxone + metronidazole", "7 days"],
-      ["Empyema", "The same, **and drain it**", "The same", "2–4 weeks"],
+      ["Fluid beside pneumonia", "Ampicillin 1 g every 6 h + metronidazole 500 mg every 8 h", "Ceftriaxone 1 g every 12 h + metronidazole", "7 days"],
+      ["Empyema (pus) from home", "The same, **and drain it**", "Ceftriaxone 1 g every 12 h + metronidazole 500 mg IV or 400 mg by mouth every 8 h", "2–4 weeks"],
       ["Bronchiectasis flare, home", "Amoxicillin 1 g every 8 h + doxycycline 100 mg every 12 h", "–", "14 days; send sputum"],
       ["Bronchiectasis flare, ward", "Ampicillin 1 g every 6 h + doxycycline", "Ceftriaxone 1 g every 12 h + doxycycline", "14 days"]]],
+    ["tb", "Fluid or pus that began in hospital", ["Patient", "First choice", "Other choice"], [
+      ["Low risk", "Ceftriaxone 1 g every 12 h + gentamicin 5 mg/kg once a day", "Piperacillin-tazobactam 4.5 g every 6 h"],
+      ["MRSA likely", "Ceftazidime 2 g every 8 h + vancomycin 15 mg/kg every 12 h", "Piperacillin-tazobactam + vancomycin"],
+      ["High risk of death, or IV antibiotics in the last 90 days", "Piperacillin-tazobactam 4.5 g every 6 h + gentamicin 5 mg/kg once a day", "Meropenem 1 g every 8 h + amikacin 15 mg/kg once a day"]]],
+    ["s", "With this table", ["**Fluid, not pus:** add metronidazole 500 mg every 8 h to the first choice in the first two rows", "Third row: add vancomycin 15 mg/kg every 12 h if MRSA is suspected or grown", "Printed length: 7 days. **Pus needs a drain and usually longer**: see the warning below"]],
     ["s", "COPD flare", ["Antibiotic only with signs of infection: sputum more **purulent**, more sputum, more breathless", "Doxycycline 200 mg, then 100 mg a day, for 5 days", "Heart, liver or kidney disease, diabetes, or recent antibiotics: ampicillin 1 g IV every 8 h + doxycycline, 7 days"]],
     ["s", "Acute bronchitis", ["Mostly viral. No antibiotic for a healthy adult"]]],
   cmp: [
@@ -94,7 +100,7 @@ const topics = [
     ["Mild pneumonia", "Doxycycline first", "WHO: amoxicillin 1 g every 8 hours first; doxycycline is the second choice", "Doxycycline also covers scrub typhus, which matters in Bhutan", "diff", ["aware22"]],
     ["Severe pneumonia", "Ceftriaxone 1 g every 12 hours + erythromycin", "WHO: ceftriaxone 2 g once a day + clarithromycin 500 mg every 12 hours", "The same amount of ceftriaxone a day", "same", ["aware22"]],
     ["Piperacillin-tazobactam", "4.5 g every 6 hours", "Bhutan's 2025 sepsis guide: 4.5 g every 8 hours, each over 4 hours", "Follow the newer guide if you can run a long drip", "diff", ["btsep25"]]],
-  flag: ["Ciprofloxacin alone is printed as the other choice for pneumonia with other illness, but the same guideline says it is poor for the lungs (page 9).", "Ciprofloxacin for bronchiectasis is printed **500 mg IV**. The IV dose is 400 mg."] },
+  flag: ["**Empyema that began in hospital is printed with 7 days** (page 36), but empyema from home with 2–4 weeks. Pus needs the longer time. Let the drain, the fever and the X-ray decide, with a specialist.", "Ciprofloxacin alone is printed as the other choice for pneumonia with other illness, but the same guideline says it is poor for the lungs (page 9).", "Ciprofloxacin for bronchiectasis is printed **500 mg IV**. The IV dose is 400 mg."] },
 
 { id: "a-ent", pg: "27–29, 37–38", pdf: 29, t: "Adults: throat, ear, teeth and eye", h: "What the guideline says",
   one: ["**Most sore throats and sinus infections need no antibiotic.** For the mouth, scaling, drainage or taking out the tooth cures; the antibiotic only helps."],
@@ -117,6 +123,7 @@ const topics = [
       ["Conjunctivitis", "Chloramphenicol drops every 2 h if severe, then every 6 h", "5–7 days"],
       ["Corneal ulcer, mild", "Ciprofloxacin drops every 2 h, then less often", "48 hours after healing"],
       ["Corneal ulcer, severe", "Moxifloxacin 0.5% drops: every 15 minutes for 6 hours, then every 30 minutes; day 3 hourly; days 4–14 every 4 h. **Refer to the eye doctor**", "Most 21 days"],
+      ["Corneal ulcer, fungus suspected or proven", "**Add** fluconazole 0.3% drops every 1–8 h by severity. **Refer to the eye doctor**", "By the eye doctor"],
       ["Herpes of the eye", "Aciclovir ointment 5 times a day", "14 days, or 3 days after healing"]]],
     ["dose", "Before dental work in a high-risk heart", [
       ["Amoxicillin", [["Adult", "2 g by mouth once, 30–60 minutes before"]], "Other choice: cefalexin 2 g"]]]],
@@ -147,6 +154,11 @@ const topics = [
       ["Cholera", "Doxycycline 300 mg once", "Ciprofloxacin 1 g once", "1"],
       ["Cholera, pregnant", "Erythromycin 12.5 mg/kg every 6 h", "–", "3"],
       ["Blood in stool", "Norfloxacin 400 mg every 12 h", "Ciprofloxacin 500 mg every 12 h", "3"],
+      ["Traveller’s diarrhoea, mild", "Norfloxacin 400 mg once", "–", "1 dose"],
+      ["Traveller’s diarrhoea, severe or with blood", "Norfloxacin 400 mg every 12 h", "Ciprofloxacin 500 mg every 12 h", "3"],
+      ["Grown: Yersinia or E. coli", "Co-trimoxazole 960 mg every 12 h", "Norfloxacin 400 mg or ciprofloxacin 500 mg every 12 h", "5"],
+      ["Grown: Campylobacter", "Norfloxacin 400 mg every 12 h", "Erythromycin 500 mg every 6 h", "5"],
+      ["Grown: Salmonella or Shigella", "Amoxicillin 500 mg every 8 h, or co-trimoxazole 960 mg every 12 h", "Ceftriaxone 2 g IV every 12 h", "5–7; 14 if the blood culture is positive"],
       ["Giardia", "Metronidazole 400 mg every 8 h, or 2 g a day for 3 days", "–", "5"],
       ["Amoebic dysentery", "Metronidazole 800 mg every 8 h", "–", "7–10"],
       ["Clostridioides difficile", "Metronidazole 400 mg every 8 h", "Vancomycin 125 mg **by mouth** every 6 h", "10–14"]]],
@@ -185,6 +197,7 @@ const topics = [
       ["Under 2 years", "Benzathine penicillin 2.4 MU IM once, half in each side", "Doxycycline 100 mg every 12 h, 14 days"],
       ["Over 2 years or not known", "2.4 MU IM weekly for 3 weeks", "Doxycycline 100 mg every 12 h, 30 days"],
       ["Brain", "Benzylpenicillin 4 MU IV every 6 h, 14 days", "Doxycycline 100 mg every 8 h, 30 days"]]],
+    ["p", "Syphilis of the brain: steroid", "The guideline adds **prednisolone 20 mg every 12 h**, from 2 days before the antibiotic until 48 hours after its start. It lowers the risk of a fever reaction when the germs die."],
     ["red", "Syphilis in pregnancy", ["In penicillin allergy the guideline offers erythromycin 500 mg every 6 h. But its newborn pages count erythromycin or azithromycin as **not enough treatment for the baby**", "So ask a specialist about her penicillin allergy, and **examine and treat the newborn**"]]],
   cmp: [
     ["Nitrofurantoin", "100 mg every 6 hours for 7 days", "WHO AWaRe 2022: **50 mg every 6 hours**, or 100 mg slow-release every 12 hours, for 5 days", "Half the dose works and upsets the stomach less", "diff", ["aware22"]],
@@ -313,7 +326,8 @@ const topics = [
       ["Germ not known", "Ampicillin 50 mg/kg every 6 h + cloxacillin 50 mg/kg every 6 h + gentamicin 3 mg/kg once a day for 14 days", "4–6"],
       ["Streptococcus", "Ampicillin 50 mg/kg every 6 h, or ceftriaxone 100 mg/kg once a day; + gentamicin for 2 weeks", "4"],
       ["Staphylococcus", "Cloxacillin 50 mg/kg every 6 h. MRSA: vancomycin 15 mg/kg every 8 h", "6 left side, 2 right"],
-      ["Enterococcus", "Ampicillin 50 mg/kg every 6 h + gentamicin 1 mg/kg every 8 h", "4–6"],
+      ["Enterococcus", "Ampicillin 50 mg/kg every 6 h (most 200 mg/kg a day) + gentamicin 1 mg/kg every 8 h. Other choice: benzylpenicillin 0.05 MU/kg every 6 h + gentamicin 3 mg/kg once a day", "4–6"],
+      ["Enterococcus, penicillin resistant", "Vancomycin 15 mg/kg every 8 h + gentamicin 1 mg/kg every 8 h. **Watch the kidney.** Poor answer: valve surgery", "4–6"],
       ["Artificial valve", "Cloxacillin or vancomycin, + gentamicin + rifampicin. **Ask the specialist for the doses**", "6–8"]]],
     ["dose", "Rheumatic fever", [
       ["Treat the attack", [["Penicillin V, under 27 kg", "250 mg by mouth 2–3 times a day, 10 days"], ["Over 27 kg", "500 mg 2–3 times a day, 10 days"]], "The IM dose is printed as 1.2 MU for every child"],
@@ -358,7 +372,7 @@ const topics = [
     ["Typhoid", "Ampicillin", "WHO: azithromycin 20 mg/kg a day, or ceftriaxone 80 mg/kg a day if severe", "Ceftriaxone or azithromycin until the culture is back", "diff", ["aware22"]]],
   flag: ["**Nitrofurantoin 5–7 mg/kg every 6 hours** (page 51) looks like the total for one day.", "**Co-trimoxazole 8–12 mg/kg every 12 hours** (urine, page 51) and 8–10 mg/kg every 12 hours (typhoid, page 46) are about double the usual dose. They also look like daily totals.", "**Cefalexin 50 mg/kg every 6 hours** (page 46) is 200 mg/kg a day. The urine table allows 25–100 mg/kg a day.", "**Erythromycin 50 mg/kg every 6 hours** (nail infection, page 47): elsewhere 12.5 mg/kg every 6 hours."] },
 
-{ id: "newborn", pg: "51–60, 68–71", pdf: 70, t: "Newborns: which drug, and the dose", h: "What the guideline says",
+{ id: "newborn", pg: "51–60, 68–72", pdf: 70, t: "Newborns: which drug, and the dose", h: "What the guideline says",
   one: ["Sick newborn: **ampicillin 50 mg/kg per dose plus gentamicin.** The dose table on pages 68–70 is headed \"mg/kg/**day**\", but the numbers are for **each dose**. Read as a daily total, the baby gets a half to a quarter of what is needed."],
   b: [
     ["dose", "Sepsis, first drugs", [
@@ -371,6 +385,29 @@ const topics = [
       ["Cloxacillin", "25 every 8 h", "25 every 6 h"], ["Cefazolin", "25 every 12 h", "25 every 8 h"], ["Ceftazidime", "50 every 12 h", "50 every 8 h"], ["Ceftriaxone", "50 once a day", "50 once a day"], ["Meropenem, sepsis", "20 every 8 h", "30 every 8 h"], ["Meropenem, meningitis", "40 every 8 h", "40 every 8 h"], ["Ciprofloxacin", "10 every 12 h", "10 every 12 h"], ["Benzylpenicillin, group B strep sepsis", "0.05 MU every 12 h", "0.05 MU every 8 h"], ["Benzylpenicillin, group B strep meningitis", "0.1 MU every 8 h", "0.1 MU every 6 h"], ["Piperacillin-tazobactam", "80 every 6 h", "80 every 6 h"]]],
     ["tb", "By illness", ["Illness", "Drug", "How long"], [
       ["Sepsis, no other site", "Ampicillin + gentamicin", "10 days"], ["Meningitis, group B strep and other Gram-positive", "Ampicillin or benzylpenicillin + gentamicin", "14–21 days"], ["Meningitis, Gram-negative", "Cefotaxime", "21 days, or 14 after clean fluid"], ["Infected cord", "Cloxacillin; other choice gentamicin. Ill baby: treat as sepsis", "10 days or more"], ["Bone or joint", "Cloxacillin + gentamicin or cefotaxime", "2–3 weeks joint, 3 weeks bone"], ["Dying bowel (NEC)", "Ampicillin + gentamicin. Other choice: cefotaxime + gentamicin, with or without metronidazole. **Surgeon**", "10 days or more"], ["Pneumonia, first 72 hours", "Ampicillin + gentamicin", "7 days"], ["Chlamydia", "Erythromycin by mouth 10 mg/kg per dose: every 12 h in week 1, then every 8 h", "Eye 10–14 days, lung 14"], ["Tetanus", "Metronidazole + human tetanus immunoglobulin 3000–6000 units IM", "10–14 days"]]],
+    ["tb", "When the germ is known", ["Germ", "Drug", "Other choice, or note"], [
+      ["Staphylococcus aureus (MSSA)", "Cloxacillin", "Cefazolin, but **not for the brain**"],
+      ["MRSA", "Vancomycin", "Bone, joint: add rifampicin if cultures stay positive. Lung: up to 21 days or more, drain pus"],
+      ["Staphylococcus epidermidis", "Cloxacillin or cefazolin", "Vancomycin. Add rifampicin if cultures stay positive"],
+      ["Group B streptococcus", "Benzylpenicillin + gentamicin", "Ampicillin + gentamicin. 10 days; meningitis 14 or more"],
+      ["Group A streptococcus", "Benzylpenicillin", "Ampicillin"],
+      ["Enterococcus", "Ampicillin + gentamicin", "Penicillin resistant: vancomycin + gentamicin"],
+      ["Listeria", "Ampicillin + gentamicin", "14 days; brain 2–4 weeks"],
+      ["E. coli in the blood", "Gentamicin", "**Brain: cefotaxime**"],
+      ["Pseudomonas", "Ciprofloxacin + gentamicin", "Ceftazidime + amikacin. Piperacillin-tazobactam is not for the brain"],
+      ["Gonococcus in blood or joint", "Cefotaxime", "Joint 7 days; blood 10–14 days"],
+      ["Salmonella", "Ampicillin", "Cefotaxime. 7–10 days"],
+      ["Whooping cough", "Erythromycin", "14 days"]]],
+    ["tb", "Skin, eye, ear and breast", ["Illness", "Drug", "How long"], [
+      ["Staphylococcus eye, mild", "Drops or ointment", "7 days"],
+      ["Staphylococcus eye, moderate or severe", "Cloxacillin or cefazolin. MRSA: vancomycin", "7 days"],
+      ["Other Gram-negative eye, mild", "Neomycin + polymyxin + bacitracin ointment. Worse: drug into the vein", "By how the eye looks"],
+      ["Impetigo", "Cloxacillin. MRSA: vancomycin. Group B streptococcus: benzylpenicillin", "Cloxacillin 5 days; group B streptococcus 7–14 days; MRSA: not printed, by healing"],
+      ["Breast abscess", "Cloxacillin. MRSA: vancomycin + cefotaxime. Gram-negative: gentamicin", "Ask the surgeon about drainage"],
+      ["Middle ear", "Cloxacillin + gentamicin, or cloxacillin + cefotaxime", "–"],
+      ["Milk or fluid breathed in", "Ampicillin + gentamicin, or cefotaxime", "7 days"]]],
+    ["tb", "Vancomycin: mg/kg for EACH dose, by creatinine (mg/dL)", ["Born at 28 weeks or before", "Born after 28 weeks", "Dose"], [
+      ["Under 0.5", "Under 0.7", "15 mg/kg every 12 h"], ["0.5–0.7", "0.7–0.9", "20 mg/kg once a day"], ["0.8–1", "1–1.2", "15 mg/kg once a day"], ["1.1–1.4", "1.3–1.6", "10 mg/kg once a day"], ["Over 1.4", "Over 1.6", "15 mg/kg every 48 h"]]],
     ["dose", "Gonococcal eye: pus in the first days of life", [["Ceftriaxone", [["Once", "25–50 mg/kg IV or IM, most 125 mg"]], "Jaundiced baby: cefotaxime instead. Wash the eyes with saline"]]],
     ["tb", "Mother has syphilis", ["Baby", "Drug", "Days"], [
       ["Signs, or titre 4 times the mother's", "Benzylpenicillin 0.05 MU/kg IV every 12 h (day 1–7), then every 8 h", "10"], ["Looks normal, mother poorly treated", "The same if tests are abnormal or incomplete. All tests normal: one IM dose is allowed", "10, or 1"], ["Looks normal, mother well treated", "Benzathine penicillin 0.05 MU/kg IM once", "1"]]],

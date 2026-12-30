@@ -134,6 +134,8 @@ Digoxin|Mild: less; low potassium makes it worse
 Doxycycline|Mild: with care, no large dose
 Enalapril|Start with 2.5 mg once a day, watch
 Ethambutol|Mild: less; clearance under 30: level, eyes
+Ergotamine|Moderate: avoid, narrows the kidney vessels
+Fluphenazine|Severe: begin small, sleepier
 Furosemide|Moderate: often a high dose is needed; fast injection makes deaf
 Gentamicin|Mild: less, by level
 Glipizide|Mild to moderate: low sugar
@@ -146,6 +148,7 @@ Iohexol|Moderate to severe: harms the kidney; give fluid
 Isoniazid|Severe: most 200 mg a day
 Lamivudine|Mild: less
 Levetiracetam|Clearance 50–80: most 2 g; 30–50: 1.5 g; under 30: 1 g a day
+Lopinavir|With ritonavir. Severe: no oral solution (propylene glycol)
 Magnesium sulfate|Moderate: avoid or less
 Mannitol|Avoid, unless a test dose brings urine
 Metformin|The book says avoid from **mild** disease; see the comparison below
@@ -157,6 +160,8 @@ Neostigmine|Moderate: perhaps less
 Nitrofurantoin|Mild: avoid: does not reach the urine, nerve damage
 Phenobarbital|Severe: no large dose
 Potassium chloride|Moderate: avoid as routine
+Povidone-iodine|Severe: not regularly on sore or broken mucosa (mouth, vagina); care on large open wounds
+Proguanil|Mild: 100 mg once a day. Moderate: 50 mg every 2nd day. Severe: 50 mg once a week
 Propranolol|Severe: start small
 Quinine|Less in the later drip doses
 Ranitidine|Severe: half
@@ -180,6 +185,8 @@ Ceftriaxone|Less when liver **and** kidney are both severely ill
 Chloramphenicol|Avoid if possible
 Chlorphenamine|Severe: avoid
 Chlorpromazine|Can bring coma; harms the liver
+Ciclosporin|The dose may need a change
+Ciprofloxacin|Can harm the liver
 Cloxacillin|Jaundice can come weeks later
 Codeine|Avoid or less: coma
 Contraceptives oral|Avoid in active disease
@@ -187,7 +194,9 @@ Diazepam|Can bring coma
 Doxycycline|Avoid or with care
 Efavirenz|Severe: avoid
 Enalapril|Watch closely
+Ergotamine|Severe: avoid
 Erythromycin|Can harm the liver
+Fluphenazine|Can bring coma; harms the liver
 Furosemide|Low potassium can bring coma: add spironolactone
 Glipizide|Avoid
 Griseofulvin|Severe: avoid
@@ -200,6 +209,7 @@ Ibuprofen|Severe: avoid: bleeding, water
 Isoniazid|Liver tests, often in the first 2 months
 Levonorgestrel|Avoid in active disease
 Lignocaine|Severe: avoid or less
+Lopinavir|With ritonavir: no oral solution; capsules with care. Severe: avoid
 Magnesium sulfate|Avoid in coma when the kidney may fail
 Medroxyprogesterone|Avoid in active disease
 Metformin|Stop when oxygen may be short
@@ -262,10 +272,14 @@ const topics = [
 { id: "mix", pg: "185–191", pdf: 192, t: "Made in the pharmacy: ointments and syrups",
   one: ["Clean hands, exact scale, **boiled and filtered water** for anything swallowed. Label with name, strength, dose, expiry, “shake”."],
   b: [
-    ["tb", "For the skin", ["", "Take", "Keeps"], [["Magnesium sulfate paste (boil)", "75 g + white soft paraffin 25 g", "6 months"], ["Salicylic acid 40% (wart)", "40 g + paraffin 60 g", "6 months"], ["Salicylic acid 2% (scales)", "2 g + paraffin 98 g", "6 months"], ["Sulfur 10% (scabies)", "10 g + paraffin 90 g", "6 months"], ["Whitfield (ringworm)", "Benzoic acid 12 g + salicylic acid 6 g + paraffin 182 g", "6 months"], ["Zinc oxide 15%", "15 g + paraffin 85 g", "6 months"], ["Calamine lotion", "Calamine 80 g + zinc oxide 80 g + water to 1 litre", "14 days"], ["Chlorine 0.1%", "3.3 g of 30% powder in 1 litre", "Fresh"]]],
+    ["tb", "For the skin", ["", "Take", "Keeps"], [["Magnesium sulfate paste (boil)", "75 g + white soft paraffin 25 g", "6 months"], ["Salicylic acid 40% (wart)", "40 g + paraffin 60 g", "6 months"], ["Salicylic acid 2% (scales)", "2 g + paraffin 98 g", "6 months"], ["Sulfur 10% (scabies)", "10 g + paraffin 90 g", "6 months"], ["Whitfield (ringworm)", "Benzoic acid 12 g + salicylic acid 6 g + paraffin 182 g", "6 months"], ["Zinc oxide 15%", "15 g + paraffin 85 g", "6 months"], ["Calamine lotion", "Calamine 80 g + zinc oxide 80 g + water to 1 litre", "14 days"], ["Chlorine 0.1%", "3.3 g of 30% powder in 1 litre", "Fresh"], ["Calamine ointment", "Calamine 4 g + zinc oxide 3 g + paraffin 93 g", "6 months"], ["Coal tar + salicylic acid", "Coal tar **solution** 6 mL (7 g) + salicylic acid 2 g + paraffin 91 g", "6 months"], ["Boric acid 1% + zinc", "Boric acid 2.4 g + zinc oxide 34 g + paraffin 206 g. **Not for babies**, nappy rash or large raw skin", "6 months"], ["Gentamicin 0.3% ointment", "300 mg (7.5 mL) + paraffin 100 g", "14 days"], ["Tincture of iodine", "Iodine 20 g + potassium iodide 24 g + spirit 500 mL + water to 1 litre", "6 months"], ["Potassium permanganate 1:1000", "1 g + water to 1 litre. **Strong:** thin it 1 + 9 with water before a wet dressing, see below", "10 days"], ["Podophyllin 15% (genital warts)", "15 g + compound benzoin tincture to 100 mL. **Staff only**, see the warning below", "6 months"]]],
+    ["tb", "For mouth and ear", ["", "Take", "Keeps"], [["Boroglycerine 10% (mouth)", "Boric acid 10 g + glycerine 100 mL. **Not for babies**: boric acid can poison", "6 months"], ["Nystatin paste (thrush)", "4 tablets + glycerine 10 mL, rinse with 10 mL more; 1 mL 4 times a day", "6 months"], ["Permanganate mouthwash", "The 1:1000 solution, thinned 1 in 4. Do not swallow", "10 days"], ["Sodium bicarbonate 5% (ear wax)", "5 g + glycerine 30 mL + water to 100 mL; 3 nights", "1 month"], ["Salicylic acid 2% (ear)", "0.2 g + spirit 5 mL + water to 10 mL", "10 days"]]],
     ["tb", "To swallow (vehicle: methyl hydroxybenzoate 0.2%)", ["Syrup", "Take", "Gives"], [["Furosemide", "20 tablets of 40 mg to 80 mL", "**10 mg/mL**"], ["Digoxin", "5 tablets of 0.25 mg to 25 mL", "**0.05 mg/mL**"], ["Isoniazid", "4 tablets of 300 mg to 40 mL", "30 mg/mL"], ["Metoclopramide", "10 tablets of 10 mg to 100 mL", "1 mg/mL"], ["Phenobarbital", "5 tablets of 30 mg to 30 mL", "5 mg/mL"], ["Pyridoxine", "1 tablet of 25 mg to 100 mL", "0.25 mg/mL"], ["Potassium chloride", "20 tablets of 600 mg to 100 mL", "8 mEq in 5 mL"]]],
     ["s", "Keep", ["Syrups 14 days"]]],
   flag: ["Erythromycin syrup: 18 tablets of 250 mg to 90 mL gives **50 mg/mL, so 125 mg is in 2.5 mL**, as printed. Do not take a 5 mL spoon by habit.",
+    "**Podophyllin can poison through the skin.** The book only says: wart only, Vaseline around it, not in the eyes. Added by us: put on by staff, at most 0.5 mL and 10 cm², not on open or bleeding skin, **wash off after 1–4 hours**, never in pregnancy.",
+    "**Boric acid** can poison a baby through sore skin or the mouth. This warning is ours; the book has none.",
+    "**Potassium permanganate 1:1000 is strong:** it can burn and stains. For soaks most skin clinics use **1:10,000** (light pink): 1 part of this solution + 9 parts water.",
     "Methyl salicylate ointment is printed with paraffin “100 **mg**”. It must be 100 **g**."] },
 { id: "old", pg: "169–183", pdf: 176, t: "What is out of date or misprinted",
   one: ["The book is from 2022. **Use the newer Bhutan guideline where there is one.**"],

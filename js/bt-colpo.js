@@ -64,6 +64,7 @@ const topics = [
   one: ["**Everything seen, type 1, no sign of cancer: heat is allowed.** Type 3, gland cells, or doubt: **LEEP**, so that the laboratory gets the tissue."],
   b: [
     ["tb", "Compare", ["", "Heat (thermocoagulation)", "LEEP"], [["How", "Destroys 4–7 mm", "Cuts out"], ["Tissue for the laboratory", "**No**: biopsy before", "Yes"], ["Zone", "1; 2 if the probe reaches all", "1, 2, 3"], ["**Not if**", "**Cancer or gland disease possible, border not seen**", "PID, under 3 months after birth, high blood pressure"], ["Place", "Everywhere, 2 minutes", "Equipped hospital"]]],
+    ["s", "LEEP only if", ["CIN proved by biopsy", "The whole patch is seen; it goes **less than 1 cm** into the canal", "No pelvic infection, over 3 months after birth, blood pressure controlled"]],
     ["s", "LEEP for", ["CIN 2, 3; CIN 1 only if it stays **over 2 years**", "AIS, CGIN; gland cells in the ECC", "Again ill after heat", "HSIL with type 3 and nothing seen"]]],
   cmp: [["CIN 2 or 3, all seen", "Heat or LEEP", "ASCCP: rather cut out. WHO: both, heat where LEEP is not there", "In Bhutan heat reaches more women", "same", ["asccp19", "whocx21"]]] },
 

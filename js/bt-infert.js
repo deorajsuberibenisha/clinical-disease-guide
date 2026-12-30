@@ -199,8 +199,10 @@ const topics = [
   b: [
     ["s", "For whom", ["Semen a little bad: 5–20 million/mL, moving under 29%", "6 cycles of ovulation treatment without success", "Narrow cervix or poor mucus; ejaculation problem; unexplained", "At least one open tube (added)"]],
     ["do", "How", ["Semen analysis; forms filled in by the gynaecologist", "Wash: swim-up or density gradient", "Own room; bladder empty; on her back, legs up", "Speculum, clean the cervix with saline", "Thin tube with 0.5 mL sperm through the cervix, slowly; usually no clamp", "Lie 10–20 minutes", "Pregnancy test 1 week after the missed period"]],
+    ["tb", "The two forms: plan of one cycle (specialist only)", ["", "Ovulation form", "IUI form"], [["Tablets, once a day for 5 days", "Clomiphene 100 mg or letrozole 2.5 mg", "Letrozole or clomiphene, day 2–6; dose left open"], ["HMG injection, day 7–9, if ticked", "75 IU once a day", "75 or 150 IU once a day"], ["Ultrasound of the follicles", "Day 2, 8, 12, 14", "Day 2, 8, 12, 14"]]],
     ["s", "How often", ["3 cycles, then speak about IVF"]]],
   flag: ["**Page 22: hydroxyprogesterone 250 mg into the muscle every week up to 10 weeks. Do not follow without a specialist.** The European agency had it taken off the market in 2024: not shown to work, and a possible higher risk of cancer in people exposed in the womb. This does not concern natural progesterone.",
+    "The ovulation form prints the HMG dose as “75 IU/50”. What 50 means is not explained; ampoules hold 75 or 150 IU.",
     "Number of cycles: 3 on page 22, 6 on pages 18 and 20."],
   cmp: [["After insemination", "Hydroxyprogesterone weekly", "EMA 2024: suspended in Europe", "If support is wanted: natural progesterone in the vagina", "diff", ["ema17"]],
     ["Cycles", "3 or 6", "WHO 2025: best number not known, newer studies 3–6", "Fewer when she is over 38", "same", ["whoinfert"]]] },

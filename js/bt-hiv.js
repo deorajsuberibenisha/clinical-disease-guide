@@ -47,7 +47,7 @@ const topics = [
     ["tb", "Which regimen", ["Who", "First choice", "Other choice"], [
       ["Adult, teenager", "**TDF + 3TC + DTG**", "TAF + 3TC + DTG, or ABC + 3TC + DTG, or TDF + 3TC + boosted PI"],
       ["Kidney problem", "TAF + 3TC + DTG", "No TAF: ABC + 3TC + DTG"],
-      ["Pregnant", "**TDF + 3TC + DTG** in all months", ""],
+      ["Pregnant", "**TDF + 3TC + DTG** in all months", "None is listed. Ask the HIV specialist"],
       ["Child from 4 weeks (tablet from 6 kg)", "**ABC + 3TC + DTG**", "ABC + 3TC + NVP; ABC or AZT + 3TC + LPV/r; AZT + 3TC + NVP"],
       ["Newborn under 4 weeks", "AZT + 3TC + NVP", ""]]],
     ["tb", "When not to start at once", ["Illness", "Start HIV medicine"], [
@@ -404,7 +404,7 @@ const topics = [
   cmp: [
     ["First choice", "One dose of liposomal amphotericin", "WHO 2022: the same. AMBITION trial: 10-week deaths 24.8% against 28.7%, fewer severe side effects (50% against 62%)", "Short, safe, less nursing", "same", ["ambition", "crypto22"]],
     ["Brain pressure", "Named as the cause of death, no steps given", "WHO: measure at every tap; over 25 cm: let CSF out, daily if needed", "This saves lives. Repeat the tap when the headache returns", "adds", ["crypto22"]]],
-  flag: ["Page 35 (medicine list) still has an older plan with 800 mg fluconazole after amphotericin. Use the plan of page 105–106."],
+  flag: ["**Cryptococcus in the blood without meningitis (page 106):** the text says “the same as for meningitis” but then prints only fluconazole 800 mg a day for 2 weeks, 400 mg for 8 weeks, then 200 mg. Do a spinal tap first and ask the HIV specialist which plan to use.", "Page 35 (medicine list) still has an older plan with 800 mg fluconazole after amphotericin. Use the plan of page 105–106."],
   rel: [["cryptococcosis", "Cryptococcosis"]] },
 
 { id: "fungi", pg: "107–108", pdf: 115, t: "Histoplasmosis and talaromycosis",
@@ -417,7 +417,12 @@ const topics = [
       ["Mild, or next step", "Itraconazole 200 mg 3 times a day 3 days, then twice a day", "Itraconazole 200 mg twice a day 10 weeks"],
       ["Meningitis", "Liposomal amphotericin 5 mg/kg, 4–6 weeks", ""],
       ["Maintenance", "Itraconazole 200 mg twice a day 12 months; shorter if well and suppressed", "Itraconazole 200 mg a day until CD4 over 100 for 6 months"],
-      ["HIV medicine", "Soon, if the brain is not ill", ""]]]] },
+      ["HIV medicine", "Soon, if the brain is not ill", ""]]],
+    ["tb", "Older medicine list: amphotericin B deoxycholate (page 34)", ["Illness", "Dose a day", "How long"], [
+      ["Thrush of mouth or gullet, fluconazole does not work", "0.5–1 mg/kg", "Until the signs are gone"],
+      ["Histoplasmosis, coccidioidomycosis", "0.5–1 mg/kg", "At least 6 weeks"],
+      ["Talaromycosis (penicilliosis)", "0.6–1 mg/kg", "7–14 days, or until better"]]]],
+  flag: ["Page 34 and pages 107–108 do not agree on amphotericin. **Use the plan of pages 107–108** (first table); it is the treatment chapter.", "Check on the vial which amphotericin it is. **Liposomal 3–5 mg/kg given as deoxycholate can kill.**"] },
 
 { id: "toxo", pg: "108–110", pdf: 116, t: "Toxoplasmosis and the brain in HIV",
   one: ["**Several spots in the brain, weakness on one side, fits, CD4 under 100: treat as toxoplasmosis.** Better after 1–2 weeks proves it."],

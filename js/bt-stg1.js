@@ -350,6 +350,8 @@ const topics = [
   b: [
     ["tb", "How deep?", ["Depth", "Looks like"], [["Top layer only", "Red, dry, painful, no blisters"], ["Part of the lower layer", "Red, moist, blisters, **very painful**"], ["Whole skin", "White, waxy or black, dry"], ["Below the skin", "Reaches muscle or bone"]]],
     ["p", "How large?", "Use the rule of nines, with the child version for children. For scattered burns, the patient’s own palm is about 1%. **Do not count plain redness.**"],
+    ["tb", "Rule of nines, % of the skin", ["Part", "Adult", "Child"], [["Head and neck", "9", "**18**"], ["Each arm", "9", "9"], ["Chest and belly, front", "18", "18"], ["Back", "18", "18"], ["Each leg", "18", "**14**"], ["Between the legs", "1", "–"]]],
+    ["s", "Tests", ["Top layer only: none. Blisters: usually none", "Large blistered burn, or whole skin and deeper: blood count, kidney, salts"]],
     ["do", "First care", ["Take off clothes and jewellery. Running water on the burn for pain.", "Look for burnt nose hair, soot in the throat or swollen lips: the **airway** may close.", "Pain relief from the table below.", "Tetanus protection.", "Leave intact blisters. Dress with silver sulfadiazine. Raise the limb.", "Food, and support for the mind."]],
     ["p", "Fluid (Parkland)", "4 mL × weight (kg) × % burn = Ringer’s lactate for 24 hours. Half in the first 8 hours, the rest in the next 16. **Example:** 60 kg with 20% burn = 4800 mL; 2400 mL in the first 8 hours, that is 300 mL an hour. Count the 8 hours **from the burn**, not from arrival."],
     ["dose", "Pain relief", [
@@ -366,6 +368,7 @@ const topics = [
     ["Antibiotics", "One antibiotic to prevent infection (cloxacillin or metronidazole)", "**No** routine antibiotic; treat proven infection", "Do not give one just because there is a burn", "diff", ["isbi16"]],
     ["Dressing", "Silver sulfadiazine", "Simple non-stick dressing for shallow burns; silver for deep ones. Clean and dry only, if the patient is about to be transferred", "Keep silver cream off before transfer: it hides the depth", "diff", ["isbi16", "msdburn"]]],
   flag: [
+    "**The two rule-of-nines drawings have their titles swapped** (page 45): “for children” stands over the adult, and the other way round. Our table has the right numbers: a child has a large head and short legs.",
     "**Metronidazole for children is printed as “7.5 mg”**, by vein and by mouth. The unit “/kg” is missing: Bhutan’s formulary gives 7.5 mg/kg every 8 hours. Do not use it as printed.",
     "**Cloxacillin for children is printed as “50–100 mg/kg, 6 hourly”**, unclear if per dose or per day. Bhutan’s formulary (2022) gives 50 mg/kg every 6 hours for severe staphylococcal infection.",
     "The depth table calls a burn through the **whole** skin “deep partial thickness”, and keeps “full thickness” for burns into muscle. Most guidelines call both full thickness. The referral rule applies to both."],

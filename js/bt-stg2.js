@@ -36,6 +36,7 @@ const topics = [
   one: ["Above 140/90 again and again is high blood pressure. **Bhutan has two documents that start with different drugs.** The STG itself sends you to the newer flowchart for treatment."],
   b: [
     ["s", "Confirm and look for damage", ["Measure in both arms, on more than one day", "Blood count, glucose, lipids, kidney and liver tests, urine", "ECG and eye examination", "Any organ damage: refer"]],
+    ["tb", "Grades in the STG (mmHg)", ["Grade", "Upper", "Lower"], [["Normal", "Under 130", "Under 85"], ["Borderline (prehypertension)", "130–139", "85–89"], ["Stage 1", "140–159", "90–99"], ["Stage 2", "Over 160", "Over 100"], ["Stage 3", "Over 180", "Over 120"]]],
     ["tb", "Which first drug?", ["Step", "STG 2024", "Protocol v3.5 (January 2025)"], [
       ["First", "Losartan **or** enalapril", "**Hydrochlorothiazide 25 mg** once a day"],
       ["Second", "Add a calcium channel blocker, such as nifedipine", "Add losartan 25 mg once a day"],
@@ -85,7 +86,7 @@ topics.unshift({ id: "exam", pg: "48–49", pdf: 71, t: "Questions and examinati
   b: [
     ["s", "Diseases of this chapter’s list", ["High pressure, high fats, angina, heart attack, coronary disease, chronic heart failure", "Mitral and aortic stenosis, rheumatic fever, atrial fibrillation, clot in a deep vein, pulmonary hypertension", "The book treats four of them in detail: coronary disease, heart failure, high pressure, rheumatic fever"]],
     ["s", "Whole body", ["Pale, blue, swollen feet, clubbed fingers, neck veins up", "Pulse fast or slow, murmur, wet lungs, big spleen"]],
-    ["do", "The heart", ["**Look:** shape of the chest, scar, apex beat, pulsations.", "**Feel:** apex beat, usually 5th or 6th space in the mid-collarbone line; thrills with the palm at the base of the fingers.", "**Tap:** dullness left; on the right in dextrocardia.", "**Listen:** the four valve areas."]]],
+    ["do", "The heart", ["**Look:** shape of the chest, scar, apex beat, pulsations.", "**Feel:** apex beat, usually 5th or 6th space in the mid-collarbone line; thrills with the palm at the base of the fingers.", "**Tap:** dullness left; on the right in dextrocardia.", "**Listen:** mitral, left 5th space in the mid-collarbone line; tricuspid, left 4th space beside the breastbone; pulmonary, left 2nd space; aortic, right 2nd space."]]],
   cmp: [
     ["Apex beat", "5th or 6th space", "**5th space**, mid-collarbone line; lower or further out = enlarged heart", "In the 6th space, look for a large heart", "diff", []],
     ["Where to listen", "Four areas", "Aortic: 2nd right space. Pulmonary: 2nd left. Tricuspid: lower left edge of the breastbone. Mitral: apex. **Left side for mitral stenosis; sitting forward, breathed out, for aortic leak**", "Feel the neck pulse at the same time: with it = systole", "adds", []],
