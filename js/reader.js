@@ -500,6 +500,17 @@
         row.innerHTML = "<h3>Bhutan guidelines</h3><div class=\"conn-pills\">" + btPills(L) + "</div>";
         conn.appendChild(row); tidyDrugPage();
       }).catch(function () {});
+    } else if ((m = h.match(/^#\/drug\/([^/?]+)/))) {   // Bhutan drug library page: find the monograph by name
+      var lh = $("#view .art-head"); if (!lh || $(".rd-btx", lh)) return;
+      var nm = decodeURIComponent(m[1]).toLowerCase().replace(/\s*\(.*$/, "").trim();
+      btx().then(function (X) {
+        if (!lh.isConnected || $(".rd-btx", lh)) return;
+        var id = X.drug[nm.replace(/\s+/g, "-")] ? nm.replace(/\s+/g, "-") : Object.keys(X.N).filter(function (k) { return X.N[k] === nm; })[0];
+        var L = id ? (X.drug[id] || []).slice(0, 8).map(function (i) { return X.S[i]; }) : []; if (!L.length) return;
+        var d = document.createElement("div"); d.className = "related rd-btx";
+        d.innerHTML = "Bhutan guidelines " + btPills(L).replace(/cpill rd-bt-pill/g, "rd-bt-pill");
+        var act = $(".art-actions", lh); act ? act.after(d) : lh.appendChild(d);
+      }).catch(function () {});
     } else if ((m = h.match(/^#\/d\/([^/?]+)/))) {
       var head = $("#view .art-head"); if (!head || $(".rd-btx", head)) return;
       var did = decodeURIComponent(m[1]);
