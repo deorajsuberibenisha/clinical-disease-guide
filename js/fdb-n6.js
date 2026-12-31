@@ -201,7 +201,7 @@ FDB_M("albumin-human", {
   paed: { tiers: ["Haemolytic disease of the newborn: 1 g/kg before or during exchange transfusion [FDA].", "Low albumin: 0.5–1 g/kg per dose IV over 30–120 minutes (maximum 25 g per dose), repeat every 1–2 days as needed; low blood volume: 0.5–1 g/kg rapidly, may repeat after 15–30 minutes (Harriet Lane).", "25% albumin is considered contraindicated in preterm infants (risk of intraventricular haemorrhage); avoid in heart failure or severe anaemia (Harriet Lane)."], transition: "Adult doses.", calcNote: "g/kg for SBP." },
   adj: { renal: N6_NEP, hepatic: N6_NEP, pregnancy: N6_NEP, other: "Do not dilute with sterile water (haemolysis) [FDA]." },
   tox: { human: "Circulatory overload [FDA].", animal: N6_LD, manage: "Stop; diuretic [UNVERIFIED-KNOWLEDGE]." },
-  contra: ["Severe anaemia or heart failure with normal or raised volume [FDA] [UNVERIFIED-KNOWLEDGE].", "Hypersensitivity to albumin [FDA]."],
+  contra: ["Severe anaemia or heart failure with normal or raised volume [FDA].", "Hypersensitivity to albumin [FDA]."],
   ae: { common: ["Flushing, fever, urticaria [FDA] [UNVERIFIED-KNOWLEDGE]."], serious: ["Circulatory overload, pulmonary oedema [FDA]", "Anaphylaxis [FDA]", "Haemodilution [FDA]"] },
   monitor: ["Blood pressure, fluid status, haemoglobin [FDA]."],
   local: { neml: "On the Bhutan NEML 2025: human albumin 20%, 100 mL [BT-NEML].", strengths: "20% (20 g/100 mL).", stg: "Cirrhosis care [BT-NEML]." },

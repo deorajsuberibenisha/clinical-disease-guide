@@ -34,7 +34,7 @@ FDB_M("neostigmine-glycopyrronium", {
   paed: { tiers: ["≥ 2 years: adult mg/kg guidelines [FDA].", "< 2 years: not recommended [FDA]."], transition: "Same mg/kg.", calcNote: "Calculator gives neostigmine dose; glycopyrrolate = 0.2 × neostigmine." },
   adj: { renal: "Neostigmine clearance falls in renal impairment — monitor longer [UNVERIFIED-KNOWLEDGE]." },
   tox: { human: "Cholinergic crisis (bradycardia, bronchospasm, weakness) [UNVERIFIED-KNOWLEDGE].", animal: LD, manage: "Atropine; ventilatory support [UNVERIFIED-KNOWLEDGE]." },
-  contra: ["Hypersensitivity to neostigmine or glycopyrrolate [FDA].", "Peritonitis or mechanical intestinal/urinary obstruction [UNVERIFIED-KNOWLEDGE]."],
+  contra: ["Hypersensitivity to neostigmine, glycopyrrolate or any inactive ingredient [FDA].", "Peritonitis or mechanical obstruction of the intestinal or urinary tract [FDA].", "Glaucoma; obstructive uropathy (such as prostatic bladder-neck obstruction); obstructive GI disease (achalasia, pyloroduodenal stenosis); paralytic ileus or intestinal atony in the elderly or debilitated; unstable cardiovascular status in acute haemorrhage; severe ulcerative colitis or toxic megacolon; myasthenia gravis [FDA]."],
   ae: { common: ["Bradycardia, tachycardia, nausea, vomiting, dry mouth [UNVERIFIED-KNOWLEDGE]."], serious: ["Arrhythmias; bronchospasm [FDA]", "Residual or recurrent neuromuscular block [FDA]"] },
   monitor: ["Quantitative TOF monitoring until recovery; ECG [FDA]."],
   local: notBT(),

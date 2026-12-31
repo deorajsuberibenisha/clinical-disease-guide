@@ -147,7 +147,7 @@ FDB_M("procaine-benzylpenicillin", {
   paed: { tiers: ["Pneumonia: 50 mg/kg daily for 10 days [WHO-WMF].", "Congenital syphilis (up to 2 y): 50 mg/kg daily for 10 days [WHO-WMF]."], transition: "Adult 0.6–1.2 g.", calcNote: "mg/kg in children; 1 g = 1 million IU." },
   adj: { renal: "Renal failure — high doses risk CNS toxicity [WHO-WMF].", other: "Breastfeeding caution [WHO-WMF]." },
   tox: { human: "Neurotoxicity at high doses in renal failure; procaine (non-allergic embolic-toxic) reactions [WHO-WMF].", animal: LD, manage: "Supportive [NEP]." },
-  contra: ["Penicillin hypersensitivity [WHO-WMF].", "Intravascular injection [WHO-WMF]."],
+  contra: ["Previous hypersensitivity to any penicillin or to procaine [FDA] [WHO-WMF].", "Never inject into a vein or artery — deep IM only [WHO-WMF] [FDA]."],
   ae: { common: ["Pain and inflammation at the injection site [WHO-WMF]."], serious: ["Anaphylaxis, serum sickness, haemolytic anaemia, interstitial nephritis [WHO-WMF]", "Jarisch–Herxheimer reaction in syphilis [WHO-WMF]", "Neutropenia, thrombocytopenia [WHO-WMF]"] },
   monitor: ["Observe after injection for anaphylaxis [UNVERIFIED-KNOWLEDGE]."],
   local: notBT("Benzathine benzylpenicillin per NEML."),
