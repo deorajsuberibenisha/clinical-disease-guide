@@ -623,7 +623,7 @@ test("ui: each detail of the previous patient waits until it is changed", () => 
 test("ui: a click that ends the typing is not lost", async () => { const m = real(); document.body.classList.add("x"); type("[data-opd-cc]", "fever x3d cough x2d"); m.querySelector('[data-opd-sys="skin"]').open = true; await tick0(); const i = m.querySelector('[data-opd-exam="skin"]'); i.focus(); i.value = "eschar left"; i.dispatchEvent(new Event("input", { bubbles: true })); const b = m.querySelector('[data-opd-normal="skin"]'); b.dispatchEvent(new Event("pointerdown", { bubbles: true })); i.blur(); await tick0(); await tick0(); ok(b.isConnected, "the button was redrawn under the finger"); b.dispatchEvent(new Event("pointerup", { bubbles: true })); await tick0(); await tick0(); ok(!b.isConnected || true); eq(m.querySelector('[data-opd-exam="skin"]').value, "eschar left"); });
 test("ui: normal words in an examination line are not findings", () => { const m = real(); type("[data-opd-cc]", "fever 3d"); const first = () => m.querySelector("[data-opd-ddx]").dataset.opdDdx, was = [...m.querySelectorAll("[data-opd-ddx]")].map(x => x.dataset.opdDdx).join(); type('[data-opd-exam="chest"]', D.exam.chest.normal + " today"); type('[data-opd-exam="calves"]', "calves soft and non-tender"); eq([...m.querySelectorAll("[data-opd-ddx]")].map(x => x.dataset.opdDdx).join(), was); });
 test("ui: says when the device does not save", () => { const s = memStore(), m = real({ store: { ...s, getItem: k => s.getItem(k), removeItem: k => s.removeItem(k), setItem: () => { throw new Error("full"); } } }); type("[data-opd-cc]", "fever"); ok(/not saving/.test(m.querySelector("[data-opd-foot]").textContent)); });
-test("ui: Copy copies what the note says now", async () => { const m = real(); type("[data-opd-cc]", "fever"); editNote(m, t => t + "\nmine"); const keep = OPD.copyText; let got = null; OPD.copyText = async t => { got = t; return true; }; try { click(m, "[data-opd-copy]"); await tick0(); } finally { OPD.copyText = keep; } eq(got, "C/O: Fever\nmine"); eq(m.querySelector("[data-opd-copy]").textContent, "Copied"); });
+test("ui: Copy copies what the note says now", async () => { const m = real(); type("[data-opd-cc]", "fever"); editNote(m, t => t + "\nmine"); const keep = OPD.copyNote; let got = null; OPD.copyNote = async t => { got = t; return true; }; try { click(m, "[data-opd-copy]"); await tick0(); } finally { OPD.copyNote = keep; } eq(got.plain, "PRESENTING COMPLAINTS\n- Fever\n\nHISTORY\nmine"); ok(/<table/.test(got.rich) && /mine/.test(got.rich), got.rich); eq(m.querySelector("[data-opd-copy]").textContent, "Copied"); });
 test("ui: four complaints: at most 8 names and the lit dangers show, the rest are folded", () => { const m = real(); type("[data-opd-cc]", "fever cough headache sore throat 3 days"); const more = m.querySelector('[data-opd-fold="ddxmore"]'); ok(more && !more.open); eq([...m.querySelectorAll("[data-opd-ddx]")].filter(x => !more.contains(x)).length, 8); });
 
 /* ---------- abdominal pain: where it hurts steers the list ---------- */
@@ -2312,3 +2312,105 @@ test("ear: the doses", () => {
   ok(/4 drops/.test(of(D, "chronic-otitis", /CIPRO/)[0].dose.text)); ok(/500 mg/.test(of(D, "ear-infection", /^AMOXICILLIN$/)[0].dose.text)); ok(/2 g/.test(of(D, "mastoiditis", /CEFTRIAXONE/)[0].dose.text)); ok(/800 mg/.test(of(D, "ramsay-hunt", /ACYCLOVIR/)[0].dose.text));
   ok(/1 to 2 drops/.test(of(C, "chronic-otitis", /CIPRO/)[0].dose.text)); ok(/300 mg/.test(kg(of(C, "ear-infection", /^AMOXICILLIN$/)[0], 12))); ok(/600 mg/.test(kg(of(C, "mastoiditis", /^AMPICILLIN$/)[0], 12)));
   const p = of(D, "sudden-deafness", /PREDNISOLONE/)[0]; ok(/60 mg/.test(OPD.doseText(p, { wt: 90, ageY: 40 })), OPD.doseText(p, { wt: 90, ageY: 40 })); ok(of(B, "newborn-sepsis", /AMPICILLIN/).length, "baby without ampicillin"); });
+
+/* ---------- the laid-out note: js/opd-note.js ---------- */
+const SAMPLE = `C/O:
+- Fever x 7 days
+- Runny nose x 7 days
+
+O/E:
+Vitals: T 37.0 °C, P 80/min, BP 120/80 mmHg, RR 16/min, SpO₂ 98%, CRT <2 s
+General: Alert, comfortable at rest, not toxic, well nourished, no diaphoresis
+Hands: Warm and well perfused, no clubbing, no cyanosis, no asterixis
+Face and tongue: Conjunctival pallor, no icterus, no central cyanosis, tongue moist, no facial oedema
+Pulse: Relative bradycardia, regular, no radio-femoral delay
+JVP: Not raised
+Precordium, inspection: No scars, no visible pulsation
+Heart sounds: S1 and S2 normal, no added sounds, no murmur, no rub
+Chest, percussion: Focal dullness, stony dull at one base
+Meningeal signs: Neck stiffness, Brudzinski sign positive, bulging fontanelle
+Abdomen, palpation: Splenomegaly, soft, not tender, no guarding or rigidity, no rebound tenderness, no mass
+Calves: Marked bilateral calf tenderness, muscles not swollen
+
+DDx: Enteric fever, Scrub typhus
+Ix: CBC with ESR, LFT, Malaria RDT, RBS, Chest X-ray, Urine RE, RFT, Blood culture, Dengue rapid test, Scrub typhus IgM
+Rx:
+- Ciprofloxacin 500mg tablet: 500 mg twice daily for 7 to 14 days
+- Paracetamol 500mg tablet: 15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg (set the patient's weight to calculate)
+- Cotrimoxazole (Sulphamethoxazole 400mg+Trimethoprim 80mg) tablet: 960 mg (2 tablets) twice daily for 7 days
+- Doxycycline 100mg capsule: 100 mg twice daily for 5 to 7 days (Pneumonia); 100 mg twice daily for 7 days (Scrub typhus)`;
+const LAY = t => OPD.noteLayout(t, D), PLAIN = t => OPD.notePlain(LAY(t)), secOf = (t, id) => LAY(t).find(s => s.id === id);
+const sheetOf = t => { const d = document.createElement("div"); d.innerHTML = OPD.noteHtml(LAY(t)); return d; };
+test("layout: the sample note, copied as plain text", () => eq(PLAIN(SAMPLE), `PRESENTING COMPLAINTS
+- Fever x 7 days
+- Runny nose x 7 days
+
+EXAMINATION (* = finding of note)
+T 37.0 °C | P 80/min | BP 120/80 mmHg | RR 16/min | SpO₂ 98% | CRT <2 s
+
+General
+  Appearance: Alert, comfortable at rest, not toxic, well nourished, no diaphoresis
+  Hands: Warm and well perfused, no clubbing, no cyanosis, no asterixis
+* Face and tongue: Conjunctival pallor, no icterus, no central cyanosis, tongue moist, no facial oedema
+
+CVS
+* Pulse: Relative bradycardia, regular, no radio-femoral delay
+  JVP: Not raised
+  Inspection: No scars, no visible pulsation
+  Heart sounds: S1 and S2 normal, no added sounds, no murmur, no rub
+
+Respiratory
+* Percussion: Focal dullness, stony dull at one base
+
+CNS
+* Meningeal signs: Neck stiffness, Brudzinski sign positive, bulging fontanelle
+
+Abdomen
+* Palpation: Splenomegaly, soft, not tender, no guarding or rigidity, no rebound tenderness, no mass
+
+Musculoskeletal
+* Calves: Marked bilateral calf tenderness, muscles not swollen
+
+DIFFERENTIAL DIAGNOSIS
+1. Enteric fever
+2. Scrub typhus
+
+INVESTIGATIONS
+Blood: CBC with ESR, LFT, Malaria RDT, RBS, RFT, Blood culture, Dengue rapid test, Scrub typhus IgM
+Urine: Urine RE
+Imaging: Chest X-ray
+
+TREATMENT
+1. Ciprofloxacin 500 mg tablet
+   500 mg twice daily for 7 to 14 days
+2. Paracetamol 500 mg tablet
+   15 mg/kg (50 kg and over: 1 g, 2 tablets) every 6 hours when needed; maximum 4 g a day, or 60 mg/kg a day under 50 kg
+3. Cotrimoxazole (Sulphamethoxazole 400 mg + Trimethoprim 80 mg) tablet
+   960 mg (2 tablets) twice daily for 7 days
+4. Doxycycline 100 mg capsule
+   Pneumonia: 100 mg twice daily for 5 to 7 days
+   Scrub typhus: 100 mg twice daily for 7 days`));
+test("layout: only what is not the ready-made normal stands out", () => { const d = sheetOf(SAMPLE); eq([...d.querySelectorAll(".sh-n")].map(x => x.textContent), ["Conjunctival pallor", "Relative bradycardia", "Focal dullness", "stony dull at one base", "Neck stiffness", "Brudzinski sign positive", "bulging fontanelle", "Splenomegaly", "Marked bilateral calf tenderness"]); eq([...d.querySelectorAll(".sh-sys")].map(x => x.textContent), ["General", "CVS", "Respiratory", "CNS", "Abdomen", "Musculoskeletal"]); });
+test("layout: a normal examination of any age has nothing that stands out", () => ["adult", "child", "infant"].forEach(b => { const d = b === "adult" ? D : OPD.dataFor(D, b), t = "O/E:\n" + Object.values(d.exam).filter(x => x.normal).map(x => (x.note || x.label) + ": " + x.normal).join("\n"); eq([...sheetOf(t).querySelectorAll(".sh-n")].map(x => x.textContent), []); ok(!/\n\* |finding of note/.test(PLAIN(t))); }));
+test("layout: every finding of the lists stands out", () => Object.values(D.findings).forEach(f => { const x = D.exam[f.line]; [f.text, f.plain].filter(Boolean).forEach(w => { const d = sheetOf(`O/E:\n${x.note || x.label}: ${w}`); ok(d.querySelector(".sh-n"), f.line + ": " + w); }); }));
+test("layout: a negative typed by hand is not taken for normal, plain normal words are", () => { const on = t => sheetOf("O/E:\nChest, auscultation: " + t).querySelectorAll(".sh-n").length; ["no breath sounds at the right base", "not normal", "normal except at the left base", "soft pansystolic murmur", "crackles", "weaker than normal", "reduced on the left and right normal", "right side normal"].forEach(t => eq([t, on(t)], [t, 1])); ["Normal", "NAD", "clear", "no wheeze", "No crackles, no wheeze", "chest clear", "air entry normal"].forEach(t => eq([t, on(t)], [t, 0])); });
+test("layout: every examination line of every age has its system", () => ["adult", "child", "infant"].forEach(b => { const d = b === "adult" ? D : OPD.dataFor(D, b), name = Object.fromEntries(OPD.EXAM_SYSTEMS); Object.values(d.exam).forEach(x => { const s = secOf(`O/E:\n${x.note || x.label}: abc`, "oe"); eq([x.label, s.systems.map(y => y.name)], [x.label, [name[x.system]]]); }); }));
+test("layout: every test has its group", () => { const g = OPD.testGroups(D); Object.keys(D.tests).forEach(id => ok(g[id], "no group for the test " + id)); });
+test("layout: the history, with what was typed below it", () => { const t = "42 y F, 62 kg\nC/O: Fever x 5 days\nHPI: Chills\nIx: done at BHU, normal\nPMH: HTN\nAllergy: Penicillin (rash)\nDrug Hx: Amlodipine"; eq(PLAIN(t), "42 y F, 62 kg\n\nPRESENTING COMPLAINTS\n- Fever x 5 days\n\nHISTORY\nPresent illness: Chills\nIx: done at BHU, normal\nPast medical: HTN\nAllergies: Penicillin (rash)\nDrugs: Amlodipine"); eq(sheetOf(t).querySelector(".sh-al").textContent, "Penicillin (rash)"); ["No known drug allergies", "NKDA", "nil", "None known", "No allergies", "no known allergy."].forEach(a => eq([a, sheetOf("Allergy: " + a).querySelectorAll(".sh-al").length], [a, 0])); ["No allergy to penicillin, but rash with sulfa", "not sure, maybe penicillin"].forEach(a => eq([a, sheetOf("Allergy: " + a).querySelectorAll(".sh-al").length], [a, 1])); eq(PLAIN("HPI: one\ntwo"), "HISTORY\nPresent illness: one\n  two"); });
+test("layout: the doctor's own lines and headings stay", () => { const t = "Seen with mother\nC/O: Fever\n\nO/E:\nSkin: Eschar left axilla\nLooks unwell\nFundus: seen, normal\n\nImp: ?scrub typhus\nLabs: CBC with ESR (urgent), LFT, peripheral film\nRx:\nTab PCM 1 g TDS\n- Doxycycline 100mg capsule: 100 mg BD\nReview in 2 days\n\nPlan: admit if worse\nTCA 2 days", p = PLAIN(t);
+  eq(p, "Seen with mother\n\nPRESENTING COMPLAINTS\n- Fever\n\nEXAMINATION (* = finding of note)\nSkin\n* Inspection: Eschar left axilla\n  Looks unwell\n\nFundus: seen, normal\n\nIMP\n1. ?scrub typhus\n\nLABS\nBlood: CBC with ESR (urgent), LFT\nOther: peripheral film\n\nTREATMENT\n1. Tab PCM 1 g TDS\n2. Doxycycline 100 mg capsule\n   100 mg BD\nReview in 2 days\n\nPlan: admit if worse\nTCA 2 days"); });
+test("layout: a system written by hand stands with its system", () => eq(PLAIN("O/E:\nPulse: Regular\nP/A: soft, liver 3 cm\nCVS: S1 S2 normal"), "EXAMINATION\nCVS\n  Pulse: Regular\n  S1 S2 normal\n\nAbdomen\n  soft, liver 3 cm"));
+test("layout: a test name with commas stays whole", () => eq(PLAIN("Ix: FSH, LH and prolactin, Biopsy (cervix, endometrium, vulva), Hb"), "INVESTIGATIONS\nBlood: FSH, LH and prolactin, Hb\nOther tests: Biopsy (cervix, endometrium, vulva)"));
+test("layout: nothing typed, nothing laid out; markup stays text", () => { eq(LAY(""), []); eq(PLAIN(" \n"), ""); const x = '<img src=x onerror="window.__y=1"> & "q"'; const t = `C/O: ${x}\nHPI: ${x}\n\nO/E:\nVitals: T ${x}\nSkin: ${x}\n${x}\n\nDDx: ${x}\nIx: ${x}\nRx:\n- ${x}: ${x}\n\n${x}: ${x}\n${x}`; eq(sheetOf(t).querySelectorAll("img").length, 0); const d = document.createElement("div"); d.innerHTML = OPD.noteRich(LAY(t)); eq(d.querySelectorAll("img").length, 0); ok(window.__y === undefined); });
+test("layout: no word of the note is lost, whatever it says", () => {
+  let seed = 5; const rnd = n => (seed = (seed * 1103515245 + 12345) % 2147483648) % n, pick = a => a[rnd(a.length)], own = new Set("c o hpi pmh psh fhx drug social menstrual obs hx allergy vitals ddx ix rx e general skin eyes head precordium chest abdomen joints and limbs inspection".split(" "));
+  const pool = [...SAMPLE.split("\n"), "42 y F, 62 kg", "HPI: Chills", "my own line", "Plan: admit", "Fundus: disc pale", "", "", "- something", "Tab PCM 1 g", "Abdomen: soft", "Allergy: sulfa", "Ix: done, normal", "ends:", "- a: b: c", "x, y; z,", "O/E", "Vitals: P 80/min, irregular", ":", "- ", "constructor: a", "toString: b"];
+  for (let run = 0; run < 400; run++) { const t = Array.from({ length: 1 + rnd(14) }, () => pick(pool)).join("\n"), L = LAY(t), words = s => new Set(OPD.normalise(s.replace(/(\d)(mg|mL|µg)\b/g, "$1 $2")).split(" ").filter(Boolean));
+    const d = document.createElement("div"); d.innerHTML = OPD.noteRich(L).replace(/<br>/g, " "); const html = [...d.querySelectorAll("td,th,p,li,h3,b")].map(x => x.textContent).join(" "), screen = [...sheetOf(t).querySelectorAll("td,th,p,li,h3,b,span,br")].map(x => (x.tagName === "BR" ? (x.replaceWith(" "), x) : x)).map(x => x.textContent).join(" ");
+    [["plain", OPD.notePlain(L)], ["copied table", html], ["screen", screen]].forEach(([n, out]) => { const has = words(out); words(t.replace(/ \(set the patient's weight to calculate\)/g, "")).forEach(w => ok(has.has(w) || own.has(w), `${n} lost "${w}" of\n${t}\n---\n${out}`)); }); ok(!/\n\n\n|undefined|\[object/.test(OPD.notePlain(L) + html), OPD.notePlain(L)); } });
+test("ui: the note is laid out; Edit opens the text, Done shows it laid out again", () => { const m = real(); type("[data-opd-cc]", "fever x5d"); const sheet = m.querySelector("[data-opd-sheet]"), ta = m.querySelector("[data-opd-note-text]"), b = m.querySelector("[data-opd-noteedit]"); eq([sheet.hidden, ta.hidden, b.textContent], [false, true, "Edit"]); ok(/Presenting complaints/.test(sheet.textContent) && /Fever x 5 days/.test(sheet.textContent), sheet.textContent);
+  click(m, "[data-opd-noteedit]"); eq([sheet.hidden, ta.hidden, b.textContent, document.activeElement === ta], [true, false, "Done", true]); editNote(m, t => t + "\n\nTCA 2 days"); click(m, '[data-opd-dx="dengue"]'); eq(ta.hidden, false); click(m, "[data-opd-noteedit]"); eq([sheet.hidden, ta.hidden], [false, true]); ok(/TCA 2 days/.test(sheet.textContent) && /Dengue/.test(sheet.textContent), sheet.textContent);
+  click(m, "[data-opd-noteedit]"); click(m, "[data-opd-new]"); eq([sheet.hidden, ta.hidden, b.textContent], [false, true, "Edit"]); ok(/Fills in as you go/.test(sheet.textContent), sheet.textContent); });
+test("ui: an uncalculated dose is pointed out on the screen and not copied", () => { const m = real(); type("[data-opd-cc]", "fever x5d"); editNote(m, () => "Rx:\n- Paracetamol 500mg tablet: 15 mg/kg every 6 hours (set the patient's weight to calculate)"); const s = m.querySelector("[data-opd-sheet]"); ok(/weight not entered/i.test(s.querySelector(".sh-warn").textContent)); ok(!/weight not|patient.{1,6}s weight/i.test(PLAIN(noteOf(m)) + OPD.noteRich(LAY(noteOf(m)))), PLAIN(noteOf(m))); });
+test("copy: a table for what takes one, plain text for the rest, plain text alone when that fails", async () => { const got = [], Item = function (x) { Object.assign(this, x); }, note = { plain: "P", rich: "<p>R</p>" }; eq(await OPD.copyNote(note, { nav: { clipboard: { write: async x => { got.push(x[0]); } } }, Item }), true); eq([await got[0]["text/plain"].text(), await got[0]["text/html"].text()], ["P", "<p>R</p>"]);
+  let t = null; eq(await OPD.copyNote(note, { nav: { clipboard: { write: async () => { throw new Error("no"); }, writeText: async x => { t = x; } } }, Item }), true); eq(t, "P"); t = null; eq(await OPD.copyNote(note, { nav: { clipboard: { writeText: async x => { t = x; } } } }), true); eq(t, "P"); });

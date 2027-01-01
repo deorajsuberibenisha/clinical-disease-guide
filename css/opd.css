@@ -336,6 +336,29 @@ div.opd-row .opd-rowbody{padding-left:11px}
 .opd-notebody{padding:0 8px 10px;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
 .opd .opd-notebody textarea{resize:none;border-color:transparent;background:none;font:400 15px/1.6 var(--ui);padding:4px 12px 10px;flex:0 1 auto;min-height:120px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .opd .opd-notebody textarea:hover{border-color:var(--rule)}
+/* the note laid out: one column of labels and one of findings from top to bottom; hairlines between rows, a stronger line under each heading */
+.opd-sheet{padding:2px 12px 12px;font-size:15px;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}
+.opd-sheetempty{color:var(--muted)}
+.opd .sh-pt{font-weight:600;color:var(--ink)}
+.sh-sec+.sh-sec{margin-top:22px}
+.opd .sh-h{font:400 18px/1.3 var(--hf);color:var(--head);padding-bottom:5px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.opd .sh-t{width:100%;margin:0;border:0;border-collapse:collapse;table-layout:fixed;background:none;font-size:inherit}
+.sh-c{width:104px}
+.opd .sh-t :is(th,td){padding:6px 0;border:0;background:none;vertical-align:top;text-align:left;font:inherit;letter-spacing:0;text-transform:none}
+.opd .sh-t tr+tr>*{border-top:1px solid var(--rule)}
+.opd .sh-t .sh-k{padding-right:12px;font-size:14px;line-height:22.5px;color:var(--muted);overflow-wrap:break-word;hyphens:auto}
+.opd .sh-t .sh-sys{padding:16px 0 4px;font-weight:600;color:var(--ink)}
+.opd .sh-t .sh-sys,.opd .sh-t tr:has(>.sh-sys)+tr>*{border-top:0}
+.sh-n,.sh-rx{color:var(--ink);font-weight:600}
+.sh-al{color:var(--red);font-weight:600}
+.opd .sh-t .sh-no{width:26px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sh-ul{margin:0;padding:6px 0 0;list-style:none}
+.sh-li{padding:2px 0;color:var(--ink)}
+.sh-vit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;padding:9px 0 4px}
+.sh-vd{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.sh-vk{display:block;font-weight:400;font-size:13.5px;line-height:1.3;color:var(--muted)}
+.opd .sh-p{padding:6px 0 0}
+.sh-warn{display:block;color:var(--amber);font-size:14px;font-weight:600}
 .opd .opd-notebody textarea:focus{border-color:var(--accent)}
 .opd-notebad,.opd-noteout,.opd-missed{flex:none;padding:9px 12px;border-radius:6px;font-size:14px;font-weight:600;background:var(--amber-soft);color:var(--amber)}
 .opd .opd-notebad,.opd .opd-noteout{margin:0 12px 10px;max-height:30vh;overflow:auto}
@@ -357,8 +380,10 @@ div.opd-row .opd-rowbody{padding-left:11px}
   .opd-notetoggle b{font:400 20px/44px var(--hf);color:var(--head)}
   .opd-notetoggle small{color:var(--muted);font-size:14px}
   .opd-notetoggle::after{content:"";width:7px;height:7px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(-135deg);align-self:center;margin:4px 8px 0 auto}
+  .opd-note[data-open="true"] .opd-notetoggle small{display:none}
+  .opd-notetoggle b{white-space:nowrap}
   .opd-note[data-open="true"] .opd-notetoggle::after{transform:rotate(45deg);margin-top:-4px}
-  .opd-note[data-open="false"] .opd-notebody{display:none}
+  .opd-note[data-open="false"] :is(.opd-notebody,[data-opd-noteedit]){display:none}
   .opd .opd-notebody textarea{max-height:55vh;max-height:55dvh;font-size:16px}
   .opd-main{min-height:42px}
 }
@@ -415,8 +440,25 @@ div.opd-row .opd-rowbody{padding-left:11px}
   .opd-table th:first-child{font-size:0}
   .opd textarea,.opd-in{font-size:16px}
 }
+/* on paper: the note alone, once there is one. A sheet of A4 is narrow, so the rules of the phone hold there too and are undone here */
 @media print{
-  .opd-steps,.opd-ptbar button,.opd-worked,.opd-pills,.opd-notehead button,.opd-mini,.opd-float{display:none!important}
-  .opd-note{position:static;max-height:none}
+  .opd-steps,.opd-ptbar button,.opd-worked,.opd-pills,.opd-mini,.opd-float,.opd .opd-notehead{display:none!important}
+  .opd,.opd-sec{padding:0}
   .opd-grid{display:block}
+  .opd:has(.sh-sec) :is(.opd-top,.opd-ptbar,.opd-left,.opd-foot){display:none}
+  .opd .opd-note{position:static;max-height:none;padding:0;border:0;box-shadow:none;overflow:visible}
+  .opd .opd-note .opd-notebody{display:block;padding:0;overflow:visible}
+  .opd .opd-notebody>textarea,.opd .opd-notebody>p{display:none}
+  .opd .opd-sheet,.opd .opd-sheet[hidden]{display:block!important;padding:0;font-size:10pt;line-height:1.4}
+  .sh-sec+.sh-sec{margin-top:12pt}
+  .opd .sh-h{font-size:13pt}
+  .sh-c{width:96pt}
+  .opd .sh-t :is(th,td){padding:2.5pt 0;border:0!important;color:var(--ink2)!important}
+  .opd .sh-t tr+tr>*{border-top:.5pt solid var(--line)!important}
+  .opd .sh-t .sh-sys,.opd .sh-t tr:has(>.sh-sys)+tr>*{border-top:0!important}
+  .opd .sh-t .sh-k{font-size:9.5pt;line-height:14pt;color:var(--muted)!important}
+  .opd .sh-t .sh-sys{padding:8pt 0 2pt;color:var(--ink)!important}
+  .sh-vit{grid-template-columns:repeat(6,auto);justify-content:space-between;padding:5pt 0 0}
+  .sh-t tr,.sh-vit{break-inside:avoid}
+  .sh-h,.sh-t tr:has(>.sh-sys){break-after:avoid}
 }

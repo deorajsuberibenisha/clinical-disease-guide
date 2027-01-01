@@ -543,7 +543,7 @@ def check(root):
             err(f"tools/opd-tests.html lists {f}, which does not exist")
 
     # 8. no network calls
-    for rel in ["js/opd-core.js", "js/opd-ui.js"]:
+    for rel in ["js/opd-core.js", "js/opd-note.js", "js/opd-ui.js"]:
         p = root / rel
         if p.exists():
             text = p.read_text(encoding="utf-8")

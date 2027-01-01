@@ -92,11 +92,13 @@
       <div class="opd-notehead"><h2>EMR note</h2>
         <button type="button" class="opd-notetoggle" data-opd-notetoggle aria-expanded="false" aria-controls="opd-notebody"><b>EMR note</b> <small data-opd-notelines></small></button>
         <button type="button" class="opd-mini" data-opd-rebuild hidden title="Write the note again from the left side">Rebuild</button>
+        <button type="button" class="opd-mini" data-opd-noteedit aria-pressed="false" title="Write in the note yourself">Edit</button>
         <button type="button" class="opd-main" data-opd-copy>Copy</button></div>
       <p class="opd-notebad" data-opd-notebad role="alert" hidden></p>
       <p class="opd-noteout" data-opd-noteout role="status" hidden></p>
       <div class="opd-notebody" id="opd-notebody">
-        <textarea data-opd-note-text rows="3" aria-label="EMR note: fills itself in, and you can edit it" placeholder="Fills in as you go. You can edit it."></textarea>
+        <div class="opd-sheet" data-opd-sheet role="region" aria-label="EMR note, laid out"></div>
+        <textarea data-opd-note-text rows="3" hidden aria-label="EMR note: fills itself in, and you can edit it" placeholder="Fills in as you go. You can edit it."></textarea>
         <p class="opd-missed" data-opd-missed role="status" hidden></p>
       </div>
     </aside>
@@ -750,7 +752,32 @@
     noteState(S);
     if (S.noteLine != null && ta !== document.activeElement && ta.scrollHeight > ta.clientHeight + 4)
       ta.scrollTop = (S.noteLine / Math.max(1, c.note.text.split("\n").length)) * ta.scrollHeight - ta.clientHeight / 2;
+    if (S.noteLine != null && !S.noteEdit) followSheet(S, S.noteLine);
     S.noteLine = null;
+  }
+
+  /* The note is read laid out (js/opd-note.js) and written as text: Edit changes between the two. */
+  function paintSheet(S) {
+    const t = S.consult.note.text, el = S.root.querySelector("[data-opd-sheet]");
+    if (S.sheetOf === t) return;                    // not drawn again: what is selected in it stays selected
+    S.sheetOf = t;
+    el.innerHTML = OPD.noteHtml(OPD.noteLayout(t, S.o.data), S.o.data) || `<p class="opd-sheetempty">Fills in as you go. Press Edit to write in it.</p>`;
+  }
+  // the part that has just changed comes into view
+  function followSheet(S, line) {
+    const box = S.root.querySelector(".opd-notebody"), at = [...box.querySelectorAll("[data-l]")].filter(x => +x.dataset.l <= line).pop();
+    if (!at || box.scrollHeight <= box.clientHeight + 4) return;
+    const b = box.getBoundingClientRect(), r = at.getBoundingClientRect();
+    if (r.top < b.top || r.bottom > b.bottom) box.scrollTop += r.top - b.top - box.clientHeight / 3;
+  }
+  function editNote(S, on) {
+    const b = S.root.querySelector("[data-opd-noteedit]"), ta = S.root.querySelector("[data-opd-note-text]");
+    S.noteEdit = on;
+    b.textContent = on ? "Done" : "Edit";
+    b.setAttribute("aria-pressed", String(on));
+    S.root.querySelector("[data-opd-sheet]").hidden = on;
+    ta.hidden = !on;
+    if (on) { grow(ta); ta.focus({ preventScroll: true }); }
   }
 
   function noteState(S) {
@@ -765,6 +792,7 @@
     say("[data-opd-missed]", kept.length ? `Changed on the left, but your own wording was kept in the note: ${kept.join(", ")}. Check it, or press Rebuild.` : "");
     R.querySelector("[data-opd-notelines]").textContent = (lines ? `${lines} line${lines === 1 ? "" : "s"}` : "empty") + (kept.length ? " · check the wording" : "");
     grow(R.querySelector("[data-opd-note-text]"));
+    paintSheet(S);
   }
 
   function paint(S) {
@@ -880,6 +908,7 @@
       S.root.querySelectorAll("details[data-opd-fold]").forEach(d => { d.open = false; });
       S.open = {}; S.fold = {};
       setNoteOpen(S, false);
+      editNote(S, false);
       const raw = patientRaw(S);
       if (raw) S.consult.ptPrev = raw;
       save(S); refreshPt(S); drawInputs(S); paint(S);
@@ -946,7 +975,8 @@
     } else if ("opdNkda" in d) {
       c.allergy = NKDA; S.root.querySelector('[data-opd-field="allergy"]').value = NKDA; save(S);
     } else if ("opdCopy" in d) {
-      OPD.copyText(S.root.querySelector("[data-opd-note-text]").value).then(ok => {
+      const laid = OPD.noteLayout(S.consult.note.text, S.o.data);
+      OPD.copyNote({ plain: OPD.notePlain(laid, S.o.data), rich: OPD.noteRich(laid, S.o.data) }).then(ok => {
         b.textContent = ok ? "Copied" : "Copy failed: select the text";
         setTimeout(() => { b.textContent = "Copy"; }, 1500);
       });
@@ -954,6 +984,9 @@
     } else if ("opdRebuild" in d) {
       if (!S.o.confirm("Write the note again from the left side? What you changed in the note by hand will be lost.")) return;
       c.note = { text: "", prev: [], kept: [] };
+    } else if ("opdNoteedit" in d) {
+      editNote(S, !S.noteEdit);
+      return;
     } else if ("opdNotetoggle" in d) {
       setNoteOpen(S, S.root.querySelector("[data-opd-note]").dataset.open !== "true");
       return;

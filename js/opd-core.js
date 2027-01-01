@@ -1674,6 +1674,7 @@
     ix: /^(?:ix|inv|investigations?|labs?|tests?)\b[\s:]*/i };
   const HEADS = { "O/E:": /^(?:o\/e|on examination|examination|exam)\s*:?\s*$/i, "Rx:": /^(?:rx|treatment|tx|management|medicines?|plan)\s*:?\s*$/i };
   const MEDICINE_LINE = /\b(?:tabs?|caps?|inj|syp|syr|iv|im|po|mg|ml|gm?|bd|tds|tid|qid|qds|od|hs|sos|prn|stat)\b/i;
+  OPD.NOTE_WORDS = { ALIAS, HEADS, MEDICINE_LINE };      // js/opd-note.js lays the note out by the same words
   const mentions = (l, name) => { const w = wordsOf(l), n = wordsOf(name); return n.length > 0 && w.some((x, i) => n.every((y, j) => w[i + j] === y)); };
 
   // lines that tell the history (a medicine or an illness named there is not an order), judged by their heading
