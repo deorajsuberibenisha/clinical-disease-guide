@@ -8260,6 +8260,256 @@ OPD_DATA.add("childDdx", {
        "weak neck"
       ]
      ]
+    },
+    {
+     "text": "Ptosis, diplopia, dysphagia, dysarthria or a weak neck: krait bite or botulism until excluded, even without a mark. Bag and mask ready, nil by mouth, count in one breath. Ask about a night on the floor, and sealed or fermented food. Refer now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["bulb", "legs", "limb", "stroke"],
+     "all": [
+      [
+       "drooping eyelids",
+       "drooping of eyelids",
+       "drooping of both eyelids",
+       "both eyelids drooping",
+       "eyelids drooping",
+       "eyelids droop",
+       "eyelid drooping both sides",
+       "both eyelids droop",
+       "drooping of upper eyelids",
+       "drooping eyelid",
+       "drooping of eyelid",
+       "eyelid drooping",
+       "eyelid droops",
+       "droopy eyelid",
+       "droopy eyelids",
+       "ptosis",
+       "bilateral ptosis",
+       "heavy eyelids",
+       "eyelids heavy",
+       "eyelids feel heavy",
+       "cannot open eyes",
+       "cannot open the eyes",
+       "unable to open eyes",
+       "cannot keep eyes open",
+       "double vision",
+       "diplopia",
+       "seeing double",
+       "sees double",
+       "see double",
+       "vision double"
+      ],
+      [
+       "difficulty swallowing",
+       "difficulty in swallowing",
+       "trouble swallowing",
+       "cannot swallow",
+       "unable to swallow",
+       "not able to swallow",
+       "dysphagia",
+       "choking on food",
+       "chokes on food",
+       "chokes on water",
+       "choking on water",
+       "nasal regurgitation",
+       "food comes out of nose",
+       "water comes out of nose",
+       "nasal voice",
+       "nasal speech",
+       "change in voice",
+       "voice change",
+       "voice weak",
+       "weak voice",
+       "hoarse voice",
+       "hoarseness",
+       "difficulty chewing",
+       "jaw gets tired",
+       "jaw tired",
+       "slurred speech",
+       "slurring of speech",
+       "speech slurred",
+       "speech is slurred",
+       "slurring speech",
+       "slurred",
+       "slurring",
+       "aphasia",
+       "dysphasia",
+       "dysarthria",
+       "garbled speech",
+       "speech not understood",
+       "words come out wrong",
+       "cannot find words",
+       "cannot get words out",
+       "speaking nonsense suddenly",
+       "lost the power of speech",
+       "cannot speak",
+       "cannot speaking",
+       "cannot talk",
+       "cannot talking",
+       "can not speak",
+       "can not speaking",
+       "can not talk",
+       "can not talking",
+       "can t speak",
+       "can t speaking",
+       "can t talk",
+       "can t talking",
+       "cant speak",
+       "cant speaking",
+       "cant talk",
+       "cant talking",
+       "unable to speak",
+       "unable to speaking",
+       "unable to talk",
+       "unable to talking",
+       "not able to speak",
+       "not able to speaking",
+       "not able to talk",
+       "not able to talking",
+       "could not speak",
+       "could not speaking",
+       "could not talk",
+       "could not talking",
+       "suddenly cannot speak",
+       "suddenly cannot speaking",
+       "suddenly cannot talk",
+       "suddenly cannot talking",
+       "difficulty in speak",
+       "difficulty in speaking",
+       "difficulty in talk",
+       "difficulty in talking",
+       "difficulty speak",
+       "difficulty speaking",
+       "difficulty talk",
+       "difficulty talking",
+       "trouble speak",
+       "trouble speaking",
+       "trouble talk",
+       "trouble talking",
+       "problem in speak",
+       "problem in speaking",
+       "problem in talk",
+       "problem in talking",
+       "stopped speak",
+       "stopped speaking",
+       "stopped talk",
+       "stopped talking",
+       "difficult to speak",
+       "difficult to speaking",
+       "difficult to talk",
+       "difficult to talking",
+       "speech difficulty",
+       "difficulty in speech",
+       "difficulty with speech",
+       "speech problem suddenly",
+       "sudden speech problem",
+       "not speaking since",
+       "not talking since",
+       "not speaking",
+       "loss of voice and weakness",
+       "loss of speech",
+       "lost speech",
+       "lost his speech",
+       "lost her speech",
+       "speech lost",
+       "sudden loss of speech",
+       "suddenly unable to speak",
+       "suddenly not able to speak",
+       "suddenly stopped speaking",
+       "cannot speak since",
+       "unable to speak since",
+       "not able to speak since",
+       "weak neck",
+       "neck weak",
+       "neck weakness",
+       "weakness of neck",
+       "cannot hold head up",
+       "cannot lift head",
+       "unable to lift head",
+       "cannot hold up head",
+       "head drops",
+       "head dropping",
+       "drooping of head",
+       "head hanging",
+       "neck drop",
+       "breathless",
+       "breathlessness",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "shortness of breath",
+       "shallow breathing",
+       "sob",
+       "cannot breathe",
+       "trouble breathing",
+       "bite",
+       "snake bite",
+       "snakebite",
+       "bitten",
+       "slept on floor",
+       "slept on the floor",
+       "sleeping on floor",
+       "sleeping on the floor",
+       "fang marks",
+       "krait",
+       "abdominal pain at night",
+       "woke at night",
+       "weak limbs",
+       "weak legs",
+       "weak arms",
+       "both legs weak",
+       "limb weakness",
+       "weakness of limbs"
+      ]
+     ],
+     "unless": ["myasthenia", "myasthenia gravis"]
+    },
+    {
+     "text": "Ptosis, diplopia, dysphagia, dysarthria or a weak neck: krait bite or botulism until excluded, even without a mark. Bag and mask ready, nil by mouth, count in one breath. Ask about a night on the floor, and sealed or fermented food. Refer now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "words": [
+      "descending weakness",
+      "descending paralysis",
+      "weak neck",
+      "neck weak",
+      "neck weakness",
+      "weakness of neck",
+      "cannot hold head up",
+      "cannot lift head",
+      "unable to lift head",
+      "cannot hold up head",
+      "head drops",
+      "head dropping",
+      "drooping of head",
+      "head hanging",
+      "neck drop",
+      "difficulty swallowing and speaking",
+      "difficulty speaking and swallowing"
+     ],
+     "unless": ["myasthenia", "myasthenia gravis", "for months", "since birth"]
+    },
+    {
+     "text": "Ptosis, diplopia, dysphagia, dysarthria or a weak neck: krait bite or botulism until excluded, even without a mark. Bag and mask ready, nil by mouth, count in one breath. Ask about a night on the floor, and sealed or fermented food. Refer now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["legs", "limb", "bulb"],
+     "all": [
+      [
+       "snake bite",
+       "snakebite",
+       "slept on floor",
+       "slept on the floor",
+       "sleeping on floor",
+       "sleeping on the floor",
+       "fang marks",
+       "krait",
+       "abdominal pain at night",
+       "woke at night"
+      ]
+     ]
     }
    ]
   },
@@ -8373,7 +8623,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Without antivenom here, support the breathing with a bag and mask and transfer now to a hospital that has it.",
-  "weights": {"abdominal-pain": 0.5, "breathlessness": 0.3, "dizziness": 0.3, "snake-bite": 2.2}
+  "weights": {"abdominal-pain": 0.5, "breathlessness": 0.3, "dizziness": 0.3, "snake-bite": 2.2, "limb-weakness": 0.7}
  },
  "swallowed-object": {
   "page": "swallowed-foreign-body",
@@ -9332,7 +9582,8 @@ OPD_DATA.add("childDdx", {
    "chest-pain": 0.3,
    "dizziness": 0.3,
    "rash-itch": 0.4,
-   "eye": 0.2
+   "eye": 0.2,
+   "limb-weakness": 0.5
   }
  },
  "infant-colic": {
@@ -9587,7 +9838,8 @@ OPD_DATA.add("childDdx", {
    "diarrhoea-vomiting": 0.6,
    "dizziness": 1.2,
    "mouth": 0.3,
-   "ear": 3.2
+   "ear": 3.2,
+   "limb-weakness": 0.2
   }
  },
  "viral-rash": {
@@ -12110,7 +12362,8 @@ OPD_DATA.add("childDdx", {
    "dizziness": 0.5,
    "rash-itch": 0.6,
    "animal-bite": 0.1,
-   "ear": 0.3
+   "ear": 0.3,
+   "limb-weakness": 0.6
   }
  },
  "sepsis": {
@@ -12784,6 +13037,32 @@ OPD_DATA.add("childDdx", {
        "shoulder is swollen and red"
       ]
      ]
+    },
+    {
+     "text": "Fever, or cries when the limb is moved: septic arthritis or osteomyelitis until excluded. Nil by mouth, blood culture, first injection (see Treatment), surgeon today",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["limb", "leg", "drop"],
+     "all": [
+      [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cries on moving",
+       "cries when moved",
+       "cries on touching",
+       "cries when touched"
+      ]
+     ],
+     "unless": ["no pain", "painless", "without pain", "not painful", "no fever"]
     }
    ]
   },
@@ -12861,7 +13140,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 1, "joint-pain": 2.0, "injury": 0.1}
+  "weights": {"fever": 1, "joint-pain": 2.0, "injury": 0.1, "limb-weakness": 1.0}
  },
  "rheumatic-fever": {
   "page": "rhd-child",
@@ -13166,7 +13445,8 @@ OPD_DATA.add("childDdx", {
    "heavy-irregular-periods": 0.3,
    "nose": 0.1,
    "eye": 0.1,
-   "mouth": 0.3
+   "mouth": 0.3,
+   "limb-weakness": 0.5
   }
  },
  "jia": {
@@ -13826,7 +14106,7 @@ OPD_DATA.add("childDdx", {
   },
   "sources": ["guide"],
   "noFirstLineVerdict": "There is no cure once it starts. A quiet dark room, treat seizures and pain, refer, and notify. Everyone bitten, scratched or splashed by saliva needs vaccine.",
-  "weights": {"fever": 0.2, "sore-throat": 0.2, "animal-bite": 0.4}
+  "weights": {"fever": 0.2, "sore-throat": 0.2, "animal-bite": 0.4, "limb-weakness": 0.1}
  },
  "croup": {
   "page": "croup-child",
@@ -15687,7 +15967,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"sore-throat": 0.4, "breathlessness": 0.3, "nose": 0.1}
+  "weights": {"sore-throat": 0.4, "breathlessness": 0.3, "nose": 0.1, "limb-weakness": 0.2}
  },
  "tension-type-headache": {
   "page": "headache-child",
@@ -15820,7 +16100,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["stg2024", "neml2025"]
    }
   ],
-  "weights": {"headache": 2.2, "diarrhoea-vomiting": 0.4, "dizziness": 1.4}
+  "weights": {"headache": 2.2, "diarrhoea-vomiting": 0.4, "dizziness": 1.4, "limb-weakness": 0.6}
  },
  "eyesight": {
   "page": "refractive-error",
@@ -15951,7 +16231,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide", "stg2024"],
   "treatment": [],
   "noFirstLineVerdict": "Refer today for a scan. If drowsy: head up 30°, oxygen, and lower the pressure on the hospital's advice.",
-  "weights": {"headache": 1, "diarrhoea-vomiting": 0.5, "dizziness": 0.7, "eye": 0.2}
+  "weights": {"headache": 1, "diarrhoea-vomiting": 0.5, "dizziness": 0.7, "eye": 0.2, "limb-weakness": 0.8}
  },
  "hydrocephalus": {
   "page": "hydrocephalus-child",
@@ -16440,7 +16720,8 @@ OPD_DATA.add("childDdx", {
    "injury": 1.1,
    "mouth": 0.2,
    "poison": 0.3,
-   "ear": 0.4
+   "ear": 0.4,
+   "limb-weakness": 0.5
   }
  },
  "glomerulonephritis": {
@@ -16747,7 +17028,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer for a scan and treatment with steroid cover.",
-  "weights": {"headache": 0.3, "dizziness": 0.3}
+  "weights": {"headache": 0.3, "dizziness": 0.3, "limb-weakness": 0.4}
  },
  "cholera": {
   "page": "cholera",
@@ -17750,7 +18031,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide", "stg2024"],
   "treatment": [],
   "noFirstLineVerdict": "Refer: TB medicines for 12 months by weight, from the TB programme, and rest for the spine.",
-  "weights": {"back-pain": 1}
+  "weights": {"back-pain": 1, "limb-weakness": 0.5}
  },
  "spinal-infection": {
   "page": "spondylodiscitis",
@@ -17876,7 +18157,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Blood count and film today, X-ray, ultrasound of the abdomen; refer for MRI this week.",
-  "weights": {"back-pain": 0.7}
+  "weights": {"back-pain": 0.7, "limb-weakness": 0.5}
  },
  "cauda-equina": {
   "page": "back-pain-child",
@@ -17908,12 +18189,79 @@ OPD_DATA.add("childDdx", {
      "soiling",
      "not passing urine"
     ]
+   ],
+   "more": [
+    {
+     "text": "Weak or numb legs with back pain, a distended bladder, wetting again or a sensory level: cord compression. Catheter, MRI today, refer now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["legs", "feet", "leg", "limb", "proximal"],
+     "all": [
+      [
+       "numb between the legs",
+       "numb between legs",
+       "numbness between the legs",
+       "numbness between legs",
+       "saddle anaesthesia",
+       "saddle",
+       "numb around the anus",
+       "perianal numbness",
+       "numb buttocks",
+       "cannot pass urine",
+       "unable to pass urine",
+       "not passing urine",
+       "not able to pass urine",
+       "urine retention",
+       "retention",
+       "urinary retention",
+       "leaking urine",
+       "urinary incontinence",
+       "passing urine without knowing",
+       "stool incontinence",
+       "no control of stool",
+       "soiling",
+       "constipation",
+       "no control of urine",
+       "loss of bladder control",
+       "loss of bowel control",
+       "loss of control of urine",
+       "cannot control urine",
+       "cannot control stool",
+       "band around chest",
+       "tight band",
+       "band around waist",
+       "numb up to waist",
+       "numb below waist",
+       "numb from waist",
+       "numb up to chest",
+       "numb below chest",
+       "numb below the navel",
+       "numb up to navel",
+       "sensory level",
+       "no feeling below waist",
+       "no sensation below waist",
+       "no feeling below the waist",
+       "back pain",
+       "backache",
+       "low back pain",
+       "pain in back",
+       "neck pain",
+       "wet again",
+       "soiling",
+       "soils",
+       "cannot pass urine",
+       "unable to pass urine",
+       "retention of urine"
+      ]
+     ]
+    }
    ]
   },
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer now. Steroid only on the advice of the hospital.",
-  "weights": {"back-pain": 0.4}
+  "weights": {"back-pain": 0.4, "limb-weakness": 0.8}
  },
  "spinal-injury": {
   "page": "trauma-child",
@@ -18289,6 +18637,94 @@ OPD_DATA.add("childDdx", {
        "quadriplegia"
       ]
      ]
+    },
+    {
+     "text": "Weak or numb limbs after a fall, a crash or a load on the head: spine injury until excluded. Neck and back still (collar, log roll), power, feeling, anal tone, X-ray, refer now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["legs", "limb", "hand", "feet"],
+     "all": [
+      [
+       "fell",
+       "fall",
+       "fell down",
+       "after a fall",
+       "after fall",
+       "accident",
+       "rta",
+       "landslide",
+       "rock fall",
+       "diving",
+       "hit by a rock",
+       "load fell",
+       "fell from tree",
+       "fell from a tree",
+       "fell from height",
+       "neck injury",
+       "back injury",
+       "spine injury",
+       "injury"
+      ],
+      [
+       "weak",
+       "weakness",
+       "weaker",
+       "paralysed",
+       "paralyzed",
+       "paralysis",
+       "paraplegia",
+       "paraparesis",
+       "quadriplegia",
+       "quadriparesis",
+       "floppy",
+       "stopped moving",
+       "no power",
+       "heavy",
+       "heaviness",
+       "gives way",
+       "numb",
+       "numbness",
+       "tingling",
+       "pins and needles",
+       "pins needles",
+       "ascending",
+       "going up",
+       "stopped walking",
+       "suddenly cannot walk",
+       "suddenly stopped walking",
+       "dead feeling",
+       "loss of power",
+       "no feeling"
+      ]
+     ],
+     "unless": [
+      "tripped",
+      "falls while walking",
+      "plaster",
+      "pop",
+      "cast",
+      "after plaster",
+      "tight plaster",
+      "slab",
+      "tight bandage",
+      "bandage",
+      "splint",
+      "tourniquet",
+      "tight band",
+      "cut",
+      "laceration",
+      "knife",
+      "patang",
+      "glass",
+      "stab",
+      "stabbed",
+      "wound",
+      "sickle",
+      "chainsaw",
+      "saw",
+      "cut injury"
+     ]
     }
    ]
   },
@@ -18327,7 +18763,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025", "guide"]
    }
   ],
-  "weights": {"back-pain": 0.5, "injury": 0.5}
+  "weights": {"back-pain": 0.5, "injury": 0.5, "limb-weakness": 0.3}
  },
  "axial-spondyloarthritis": {
   "page": "jia-child",
@@ -18434,7 +18870,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"joint-pain": 1.8}
+  "weights": {"joint-pain": 1.8, "limb-weakness": 0.7}
  },
  "perthes": {
   "page": "hip-child",
@@ -18480,7 +18916,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "X-ray both hips; no running or jumping; refer to the bone surgeon this week.",
-  "weights": {"joint-pain": 0.8}
+  "weights": {"joint-pain": 0.8, "limb-weakness": 0.3}
  },
  "slipped-hip": {
   "page": "hip-child",
@@ -18637,7 +19073,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Splint, raise, X-ray; plaster for 3 to 6 weeks by the bone.",
-  "weights": {"joint-pain": 1.4, "injury": 1.9}
+  "weights": {"joint-pain": 1.4, "injury": 1.9, "limb-weakness": 1.0}
  },
  "sprain": {
   "page": "fractures-child",
@@ -18724,7 +19160,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Explain, rub, stretch the calves and thighs before bed.",
-  "weights": {"joint-pain": 1.2}
+  "weights": {"joint-pain": 1.2, "limb-weakness": 0.4}
  },
  "kneecap-pain": {
   "page": "osgood-schlatter",
@@ -18944,7 +19380,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide", "stg2024"],
   "treatment": [],
   "noFirstLineVerdict": "Sun on the skin, egg, fish and milk; refer for vitamin D by age for 12 weeks: the dose needed is not on the national list.",
-  "weights": {"joint-pain": 0.7}
+  "weights": {"joint-pain": 0.7, "limb-weakness": 0.5}
  },
  "lupus": {
   "page": "jia-child",
@@ -19006,7 +19442,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Hold the elbow and turn the palm fully down: a click, and the child uses the arm within 10 to 15 minutes. If not: X-ray.",
-  "weights": {"joint-pain": 1}
+  "weights": {"joint-pain": 1, "limb-weakness": 0.9}
  },
  "chest-wall-pain": {
   "page": "chest-pain-child",
@@ -19122,7 +19558,14 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Slow breathing out, explain that the heart is healthy, plan with school and family. See again in 2 weeks.",
-  "weights": {"chest-pain": 0.9, "breathlessness": 0.6, "dizziness": 0.9, "snake-bite": 0.5, "animal-bite": 0.3}
+  "weights": {
+   "chest-pain": 0.9,
+   "breathlessness": 0.6,
+   "dizziness": 0.9,
+   "snake-bite": 0.5,
+   "animal-bite": 0.3,
+   "limb-weakness": 0.7
+  }
  },
  "pleural-effusion": {
   "page": "pneumonia-child",
@@ -20730,7 +21173,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"dizziness": 0.9, "poison": 0.9}
+  "weights": {"dizziness": 0.9, "poison": 0.9, "limb-weakness": 0.6}
  },
  "epileptic-fit": {
   "page": "epilepsy-child",
@@ -21373,7 +21816,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"dizziness": 1}
+  "weights": {"dizziness": 1, "limb-weakness": 0.6}
  },
  "breath-holding": {
   "page": "breath-holding-spells",
@@ -21635,25 +22078,24 @@ OPD_DATA.add("childDdx", {
    "text": "Suddenly unsteady: first exclude poison, a head injury, meningitis and a tumour. RBS, eyes, fundi, ankle jerks; drowsy, headache or vomiting: scan and refer today",
    "words": [],
    "all": [
-    [
-     "unsteady",
-     "unsteady gait",
-     "falls often",
-     "falling often",
-     "clumsy",
-     "cannot walk straight",
-     "staggering",
-     "weakness of one side",
-     "one sided weakness",
-     "weakness"
-    ],
+    ["unsteady", "unsteady gait", "falls often", "falling often", "clumsy", "cannot walk straight", "staggering"],
     ["sudden", "suddenly", "since today", "since yesterday", "since morning", "chickenpox"]
+   ],
+   "more": [
+    {
+     "text": "Suddenly unsteady: first exclude poison, a head injury, meningitis and a tumour. RBS, eyes, fundi, ankle jerks; drowsy, headache or vomiting: scan and refer today",
+     "notIn": ["limb-weakness"],
+     "all": [
+      ["weakness"],
+      ["sudden", "suddenly", "since today", "since yesterday", "since morning", "chickenpox"]
+     ]
+    }
    ]
   },
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer for a first look; it settles within weeks. Keep safe from falls and stoves.",
-  "weights": {"dizziness": 1}
+  "weights": {"dizziness": 1, "limb-weakness": 0.7}
  },
  "stroke": {
   "page": "stroke-child",
@@ -21666,6 +22108,7 @@ OPD_DATA.add("childDdx", {
   ],
   "act": {
    "notIn": ["snake-bite"],
+   "under": {"limb-weakness": 30},
    "text": "A child with sudden hemiparesis, or who cannot speak: write the time, RBS now, oxygen over 94%, nil by mouth, ring for a scan, refer now",
    "words": [
     "weak on one side",
@@ -21680,19 +22123,428 @@ OPD_DATA.add("childDdx", {
     "facial deviation",
     "deviation of mouth",
     "mouth deviated",
-    "cannot speak",
-    "unable to speak",
     "slurred speech",
     "stroke",
     "hemiparesis",
+    "hemiplegia",
+    "left sided weakness",
+    "left side weak",
+    "left side is weak",
+    "right sided weakness",
+    "right side weak",
+    "right side is weak",
+    "hemiparesis",
     "hemiplegia"
+   ],
+   "more": [
+    {
+     "text": "A child with sudden hemiparesis, or who cannot speak: write the time, RBS now, oxygen over 94%, nil by mouth, ring for a scan, refer now",
+     "notIn": ["snake-bite"],
+     "under": {"limb-weakness": 30},
+     "words": ["cannot speak", "unable to speak"],
+     "unless": [
+      "asthma",
+      "wheeze",
+      "wheezing",
+      "inhaler",
+      "nebuliser",
+      "breathless",
+      "breathlessness",
+      "difficulty breathing",
+      "difficulty in breathing",
+      "cannot breathe",
+      "unable to breathe",
+      "choked",
+      "choking",
+      "stridor",
+      "croup",
+      "sore throat",
+      "throat pain",
+      "hoarse",
+      "hoarse voice",
+      "muffled voice",
+      "cannot open mouth",
+      "trismus",
+      "hives",
+      "swollen lips",
+      "mouth ulcers",
+      "jaw pain",
+      "toothache"
+     ]
+    },
+    {
+     "text": "Sudden hemiparesis, of the face or of speech in a child: stroke until excluded, also after a seizure. Write the time, RBS, oxygen over 94%, nil by mouth, ring for a scan, refer now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["stroke"],
+     "all": [],
+     "unless": [
+      "asthma",
+      "wheeze",
+      "wheezing",
+      "inhaler",
+      "nebuliser",
+      "breathless",
+      "breathlessness",
+      "difficulty breathing",
+      "difficulty in breathing",
+      "cannot breathe",
+      "unable to breathe",
+      "choked",
+      "choking",
+      "stridor",
+      "croup",
+      "sore throat",
+      "throat pain",
+      "hoarse",
+      "hoarse voice",
+      "muffled voice",
+      "cannot open mouth",
+      "trismus",
+      "hives",
+      "swollen lips",
+      "mouth ulcers",
+      "jaw pain",
+      "toothache",
+      "gradual",
+      "gradually",
+      "slowly",
+      "progressive",
+      "for months",
+      "since months",
+      "for years",
+      "since years",
+      "for weeks",
+      "since weeks",
+      "long standing",
+      "longstanding",
+      "since childhood",
+      "since birth",
+      "from birth",
+      "for 1 year",
+      "since 1 year",
+      "for 2 years",
+      "since 2 years",
+      "snake bite",
+      "snakebite",
+      "slept on floor",
+      "slept on the floor",
+      "sleeping on floor",
+      "sleeping on the floor",
+      "fang marks",
+      "krait",
+      "abdominal pain at night",
+      "woke at night",
+      "pulled by the hand",
+      "pulled by the arm",
+      "lifted by the hand",
+      "lifted by the arm",
+      "pulled by hand",
+      "pulled by arm",
+      "pulled arm",
+      "pulled hand",
+      "lifted by hand",
+      "lifted by arm",
+      "lifted by hands",
+      "swung by arms",
+      "swung",
+      "jerked arm",
+      "pulled elbow",
+      "held by hand",
+      "pulled by his hand",
+      "pulled by her hand",
+      "lifted by the hands",
+      "pulled up by the hand",
+      "cut",
+      "laceration",
+      "knife",
+      "patang",
+      "glass",
+      "stab",
+      "stabbed",
+      "wound",
+      "sickle",
+      "chainsaw",
+      "saw",
+      "cut injury",
+      "after injection",
+      "after an injection",
+      "after im injection",
+      "injection in buttock",
+      "injection in the buttock",
+      "injection in arm",
+      "injection given",
+      "after intramuscular injection",
+      "after an im injection",
+      "im injection"
+     ],
+     "under": {"limb-weakness": 30}
+    },
+    {
+     "text": "Sudden hemiparesis, of the face or of speech in a child: stroke until excluded, also after a seizure. Write the time, RBS, oxygen over 94%, nil by mouth, ring for a scan, refer now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["afterfit"],
+     "all": [],
+     "under": {"limb-weakness": 30}
+    },
+    {
+     "text": "Sudden hemiparesis, of the face or of speech in a child: stroke until excluded, also after a seizure. Write the time, RBS, oxygen over 94%, nil by mouth, ring for a scan, refer now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["stroke"],
+     "all": [
+      [
+       "weak",
+       "weakness",
+       "weaker",
+       "paralysed",
+       "paralyzed",
+       "paralysis",
+       "paraplegia",
+       "paraparesis",
+       "quadriplegia",
+       "quadriparesis",
+       "floppy",
+       "stopped moving",
+       "no power",
+       "heavy",
+       "heaviness",
+       "gives way",
+       "numb",
+       "numbness",
+       "tingling",
+       "pins and needles",
+       "pins needles",
+       "ascending",
+       "going up",
+       "stopped walking",
+       "suddenly cannot walk",
+       "suddenly stopped walking",
+       "dead feeling",
+       "loss of power",
+       "no feeling",
+       "hemiplegia",
+       "hemiparesis",
+       "slurred speech",
+       "drooping of mouth",
+       "drooping of the mouth",
+       "mouth drooping",
+       "mouth droops",
+       "droop of mouth",
+       "drooping of face",
+       "drooping mouth",
+       "facial weakness",
+       "facial palsy",
+       "facial paralysis",
+       "face weakness",
+       "weakness of face",
+       "weak face",
+       "weakness of the face",
+       "face is deviated",
+       "face deviated",
+       "facial deviation",
+       "deviation of face",
+       "deviation of mouth",
+       "mouth deviated",
+       "mouth deviation",
+       "mouth is deviated",
+       "deviation of angle of mouth",
+       "angle of mouth deviated",
+       "face pulled to one side",
+       "mouth pulled to one side",
+       "mouth pulled to the side",
+       "crooked face",
+       "crooked mouth",
+       "face drooping",
+       "facial droop",
+       "drooping face",
+       "face droop",
+       "droopy face",
+       "face drooping on one side",
+       "cannot close eye",
+       "cannot close the eye",
+       "cannot close one eye",
+       "unable to close eye",
+       "unable to close the eye",
+       "cannot close right eye",
+       "cannot close left eye",
+       "bells palsy",
+       "bell s palsy",
+       "lmn facial palsy",
+       "facial nerve palsy",
+       "seventh nerve palsy",
+       "mouth deviating",
+       "mouth pulled",
+       "mouth drawn",
+       "mouth twisted",
+       "mouth crooked",
+       "mouth is deviating",
+       "mouth is pulled",
+       "mouth is drawn",
+       "mouth is twisted",
+       "mouth is crooked",
+       "face deviating",
+       "face pulled",
+       "face drawn",
+       "face twisted",
+       "face crooked",
+       "face is deviating",
+       "face is pulled",
+       "face is drawn",
+       "face is twisted",
+       "face is crooked",
+       "angle of mouth deviating",
+       "angle of mouth pulled",
+       "angle of mouth drawn",
+       "angle of mouth twisted",
+       "angle of mouth crooked",
+       "angle of mouth is deviated",
+       "angle of mouth is deviating",
+       "angle of mouth is pulled",
+       "angle of mouth is drawn",
+       "angle of mouth is twisted",
+       "angle of mouth is crooked",
+       "angle of the mouth deviated",
+       "angle of the mouth deviating",
+       "angle of the mouth pulled",
+       "angle of the mouth drawn",
+       "angle of the mouth twisted",
+       "angle of the mouth crooked",
+       "angle of the mouth is deviated",
+       "angle of the mouth is deviating",
+       "angle of the mouth is pulled",
+       "angle of the mouth is drawn",
+       "angle of the mouth is twisted",
+       "angle of the mouth is crooked",
+       "deviation of angle of the mouth",
+       "deviation of the face",
+       "face goes to one side",
+       "face going to one side",
+       "mouth goes to one side",
+       "mouth going to one side",
+       "mouth goes to one side when crying",
+       "face crooked when crying",
+       "crooked face when crying",
+       "face pulled to right",
+       "face pulled to left",
+       "mouth pulled to right",
+       "mouth pulled to left",
+       "face drawn to one side",
+       "mouth drawn to one side",
+       "one side of face weak",
+       "one side of face not moving",
+       "one side of face is weak",
+       "weakness of one side of face",
+       "weakness of right side of face",
+       "weakness of left side of face",
+       "right side of face weak",
+       "left side of face weak",
+       "face paralysed",
+       "face paralyzed",
+       "paralysis of face",
+       "half face paralysis",
+       "half face weak",
+       "twisted face",
+       "water dribbles from mouth",
+       "water dribbles from one side of mouth",
+       "food collects in cheek",
+       "eye does not close",
+       "not able to close eye",
+       "eye not closing",
+       "right eye not closing",
+       "left eye not closing",
+       "cannot whistle",
+       "facial asymmetry",
+       "asymmetry of face",
+       "face asymmetry"
+      ]
+     ],
+     "unless": [
+      "gradual",
+      "gradually",
+      "slowly",
+      "progressive",
+      "for months",
+      "since months",
+      "for years",
+      "since years",
+      "for weeks",
+      "since weeks",
+      "long standing",
+      "longstanding",
+      "since childhood",
+      "since birth",
+      "from birth",
+      "for 1 year",
+      "since 1 year",
+      "for 2 years",
+      "since 2 years",
+      "snake bite",
+      "snakebite",
+      "slept on floor",
+      "slept on the floor",
+      "sleeping on floor",
+      "sleeping on the floor",
+      "fang marks",
+      "krait",
+      "abdominal pain at night",
+      "woke at night",
+      "pulled by the hand",
+      "pulled by the arm",
+      "lifted by the hand",
+      "lifted by the arm",
+      "pulled by hand",
+      "pulled by arm",
+      "pulled arm",
+      "pulled hand",
+      "lifted by hand",
+      "lifted by arm",
+      "lifted by hands",
+      "swung by arms",
+      "swung",
+      "jerked arm",
+      "pulled elbow",
+      "held by hand",
+      "pulled by his hand",
+      "pulled by her hand",
+      "lifted by the hands",
+      "pulled up by the hand",
+      "cut",
+      "laceration",
+      "knife",
+      "patang",
+      "glass",
+      "stab",
+      "stabbed",
+      "wound",
+      "sickle",
+      "chainsaw",
+      "saw",
+      "cut injury",
+      "after injection",
+      "after an injection",
+      "after im injection",
+      "injection in buttock",
+      "injection in the buttock",
+      "injection in arm",
+      "injection given",
+      "after intramuscular injection",
+      "after an im injection",
+      "im injection"
+     ],
+     "under": {"limb-weakness": 30}
+    }
    ]
   },
   "avoid": "Lowering the BP, and any anticoagulant before the scan",
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Scan first, then the hospital decides on anticoagulant.",
-  "weights": {"dizziness": 0.7, "snake-bite": 0.1}
+  "weights": {"dizziness": 0.7, "snake-bite": 0.1, "limb-weakness": 1.6}
  },
  "medicine-dizziness": {
   "page": "poisoning-child",
@@ -24347,7 +25199,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer to the leprosy programme: free, cures it. Look at everyone in the house.",
-  "weights": {"rash-itch": 0.3}
+  "weights": {"rash-itch": 0.3, "limb-weakness": 0.4}
  },
  "skin-leishmaniasis": {
   "page": "cutaneous-leishmaniasis",
@@ -26535,7 +27387,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Without antivenom here: support the breathing with a bag and mask, nil by mouth, and transfer now to a hospital that has it.",
-  "weights": {"snake-bite": 2.1}
+  "weights": {"snake-bite": 2.1, "limb-weakness": 0.1}
  },
  "unknown-biter": {
   "page": "snakebite-adult",
@@ -27679,6 +28531,65 @@ OPD_DATA.add("childDdx", {
        "tingling"
       ]
      ]
+    },
+    {
+     "text": "Numb, cold or weak beyond a plaster, a slab or a bandage: open every layer to the skin now, limb level with the heart. Pain on stretching the fingers or toes, or no better in 30 minutes: compartment syndrome, surgeon now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["hand", "leg", "feet", "limb", "drop", "cold"],
+     "all": [
+      [
+       "plaster",
+       "pop",
+       "cast",
+       "after plaster",
+       "tight plaster",
+       "slab",
+       "tight bandage",
+       "bandage",
+       "splint",
+       "tourniquet",
+       "tight band"
+      ]
+     ]
+    },
+    {
+     "text": "Numb, cold or weak beyond a plaster, a slab or a bandage: open every layer to the skin now, limb level with the heart. Pain on stretching the fingers or toes, or no better in 30 minutes: compartment syndrome, surgeon now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "all": [
+      [
+       "plaster",
+       "pop",
+       "cast",
+       "after plaster",
+       "tight plaster",
+       "slab",
+       "tight bandage",
+       "bandage",
+       "splint",
+       "tourniquet",
+       "tight band"
+      ],
+      [
+       "fingers blue",
+       "blue fingers",
+       "toes blue",
+       "blue toes",
+       "fingers cold",
+       "cold fingers",
+       "toes cold",
+       "fingers swollen",
+       "swollen fingers",
+       "toes swollen",
+       "blue and numb",
+       "numb and blue",
+       "swollen and numb",
+       "numb and swollen"
+      ]
+     ]
     }
    ]
   },
@@ -27714,7 +28625,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Limb level with the heart, antivenom first when there are signs of venom, and the surgeon now. No cut until the blood clots: most swollen limbs do not need one.",
-  "weights": {"snake-bite": 0.6}
+  "weights": {"snake-bite": 0.6, "limb-weakness": 0.3}
  },
  "dead-bite": {
   "page": "snakebite-adult",
@@ -33973,6 +34884,13 @@ OPD_DATA.add("childDdx", {
       "complaints": ["ear"]
      },
      "words": ["stiff jaw", "jaw stiff", "locked jaw", "lockjaw", "spasms", "spasm", "stiff body", "body stiff", "tetanus"]
+    },
+    {
+     "text": "Trismus or spasms: treat as tetanus. Dark quiet room, airway ready, refer now to a hospital with an ICU",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "words": ["stiff jaw", "jaw stiff", "locked jaw", "lockjaw", "stiff body", "tetanus"]
     }
    ],
    "notIn": ["mouth"]
@@ -34061,7 +34979,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Dark, quiet room, touch as little as you can, airway ready, and refer now to a hospital with an ICU.",
-  "weights": {"animal-bite": 0.5, "injury": 0.1, "mouth": 0.3, "ear": 0.1}
+  "weights": {"animal-bite": 0.5, "injury": 0.1, "mouth": 0.3, "ear": 0.1, "limb-weakness": 0.2}
  },
  "first-years-cycles": {
   "page": "heavy-menstrual-bleeding-adolescent",
@@ -34746,7 +35664,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "TSH high: refer to the paediatrician to start treatment; periods and growth recover.",
-  "weights": {"heavy-irregular-periods": 0.4}
+  "weights": {"heavy-irregular-periods": 0.4, "limb-weakness": 0.3}
  },
  "allergic-rhinitis": {
   "page": "allergic-rhinitis",
@@ -54310,7 +55228,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer the same day.",
-  "weights": {"eye": 0.2}
+  "weights": {"eye": 0.2, "limb-weakness": 0.2}
  },
  "optic-neuritis": {
   "page": "optic-neuritis",
@@ -55676,7 +56594,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Open the cast and every layer to the skin, limb level with the heart, nil by mouth, surgeon now: fasciotomy within 6 hours. A pulse does not exclude it.",
-  "weights": {"injury": 0.4}
+  "weights": {"injury": 0.4, "limb-weakness": 0.2}
  },
  "major-trauma": {
   "page": "trauma-adult",
@@ -58426,7 +59344,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Warm water, 37 to 39 °C, for 15 to 30 minutes, with pain relief. No rubbing, no fire. Dry, loose dressings between the toes, raised, refer.",
-  "weights": {"injury": 0.1}
+  "weights": {"injury": 0.1, "limb-weakness": 0.1}
  },
  "toothache": {
   "page": "dental-caries",
@@ -61183,6 +62101,27 @@ OPD_DATA.add("childDdx", {
       "months ago",
       "in childhood"
      ]
+    },
+    {
+     "text": "Weak limbs with miosis, drooling, sweating, or after spraying: organophosphate. Airway and suction, wash the skin, treat now (see Treatment), refer; the breathing can fail on day 1 to 4",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["legs", "limb", "bulb", "waste", "proximal"],
+     "all": [
+      [
+       "pesticide",
+       "insecticide",
+       "sprayed",
+       "spraying",
+       "organophosphate",
+       "small pupils",
+       "pinpoint pupils",
+       "salivation",
+       "drooling",
+       "drank poison"
+      ]
+     ]
     }
    ]
   },
@@ -61277,7 +62216,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Staff: gloves and apron. Clothes off, wash skin and hair with soap and water. On the left side, suction, oxygen. The antidote until the chest is clear, then refer with the infusion running. Watch at least 72 hours.",
-  "weights": {"poison": 2.4}
+  "weights": {"poison": 2.4, "limb-weakness": 0.4}
  },
  "weedkiller-poisoning": {
   "page": "pesticide-poisoning",
@@ -63424,6 +64363,18 @@ OPD_DATA.add("childDdx", {
     "rta",
     "assault",
     "assaulted"
+   ],
+   "more": [
+    {
+     "text": "Facial palsy with a discharging ear: the infection is in the bone. No steroid, no syringe; ENT today, first IV dose when there is fever (see Treatment)",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["face"],
+     "all": [
+      ["ear discharge", "discharge from ear", "pus from ear", "cholesteatoma"]
+     ]
+    }
    ]
   },
   "sources": ["guide", "stg2024"],
@@ -63459,7 +64410,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "ENT: at the regional referral hospitals and JDWNRH. Surgery is the only cure: refer within weeks; today with dizziness, headache, fever or facial palsy. No syringe, no water.",
-  "weights": {"ear": 0.5}
+  "weights": {"ear": 0.5, "limb-weakness": 0.2}
  },
  "mastoiditis": {
   "page": "acute-mastoiditis",
@@ -63980,7 +64931,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"ear": 0.9}
+  "weights": {"ear": 0.9, "limb-weakness": 0.2}
  },
  "glue-ear": {
   "page": "otitis-media-effusion",
@@ -64985,6 +65936,19 @@ OPD_DATA.add("childDdx", {
     "slurred speech",
     "weakness of one side",
     "one sided weakness"
+   ],
+   "more": [
+    {
+     "text": "Facial palsy with ear pain or blisters on the ear or palate: Ramsay Hunt syndrome. Treat today (see Treatment), tape the eye shut at night, ENT this week",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["face"],
+     "all": [
+      ["ear pain", "earache", "blisters", "blisters in ear", "blister", "vesicles"]
+     ],
+     "unless": ["slurred speech", "weakness of one side"]
+    }
    ]
   },
   "first": [],
@@ -65030,7 +65994,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"ear": 0.25}
+  "weights": {"ear": 0.25, "limb-weakness": 0.3}
  },
  "sudden-deafness": {
   "page": "sudden-sensorineural-hearing-loss",
@@ -65726,5 +66690,1634 @@ OPD_DATA.add("childDdx", {
   "treatment": [],
   "noFirstLineVerdict": "Audiometry first. Then talk, sing, read and play face to face every day, no screens; see again in 3 months, or refer to the paediatrician now when words are lost or he does not point or look.",
   "weights": {"ear": 0.4}
+ },
+ "guillain-barre": {
+  "page": "gbs-adult",
+  "name": "Guillain-Barré syndrome",
+  "short": "Guillain-Barré syndrome",
+  "ask": [
+   "Both legs first, then climbing, within days? Pain in the legs, will not walk, irritable?",
+   "Knee and ankle reflexes lost?",
+   "Diarrhoea or a viral URTI in the last 6 weeks?",
+   "Counts in one breath, swallows, strong cry and cough?"
+  ],
+  "tests": [
+   {"test": "afp-stool", "supports": "Every child under 15 with sudden limp weakness", "against": ""},
+   {"test": "rft", "supports": "Low potassium gives the same picture", "against": ""},
+   {"test": "csf", "supports": "Protein high, few cells; often normal in the first week", "against": ""}
+  ],
+  "exam": ["general", "motor", "gait", "cranial", "sensory", "resp-look", "abdomen"],
+  "first": [
+   {"test": "rft", "when": null},
+   {"test": "rbs", "when": null}
+  ],
+  "look": [
+   {"sys": "cns", "text": "Knee and ankle reflexes, face, neck, swallowing"},
+   {"sys": "resp", "text": "Rate, cough, counting in one breath"},
+   {"sys": "abdomen", "text": "Distended bladder points to the cord"}
+  ],
+  "act": {
+   "text": "Sudden limp weakness under 15 years: acute flaccid paralysis. Report it today to the district health officer (NEWARS), 2 stools 24 hours apart, no IM injection. Reflexes, breathing, swallowing, bladder, potassium; refer now with a bag and a mask",
+   "signs": true,
+   "words": [
+    "acute flaccid paralysis",
+    "afp",
+    "flaccid paralysis",
+    "polio",
+    "poliomyelitis",
+    "guillain barre",
+    "gbs",
+    "areflexia",
+    "reflexes absent",
+    "absent reflexes"
+   ],
+   "only": {
+    "complaints": ["limb-weakness"]
+   },
+   "more": [
+    {
+     "text": "Sudden limp weakness under 15 years: acute flaccid paralysis. Report it today to the district health officer (NEWARS), 2 stools 24 hours apart, no IM injection. Reflexes, breathing, swallowing, bladder, potassium; refer now with a bag and a mask",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["legs"],
+     "all": [
+      [
+       "weak",
+       "weakness",
+       "weaker",
+       "paralysed",
+       "paralyzed",
+       "paralysis",
+       "paraplegia",
+       "paraparesis",
+       "quadriplegia",
+       "quadriparesis",
+       "floppy",
+       "limp",
+       "not moving",
+       "cannot move",
+       "stopped moving",
+       "does not move",
+       "do not move",
+       "no power",
+       "heavy",
+       "heaviness",
+       "gives way",
+       "numb",
+       "numbness",
+       "tingling",
+       "pins and needles",
+       "pins needles",
+       "ascending",
+       "going up",
+       "stopped walking",
+       "suddenly cannot walk",
+       "suddenly stopped walking",
+       "dead feeling",
+       "loss of power",
+       "no feeling",
+       "stopped walking",
+       "suddenly cannot walk",
+       "suddenly stopped walking",
+       "cannot stand",
+       "unable to stand",
+       "not able to stand",
+       "cannot stand on legs",
+       "cannot stand or walk",
+       "cannot sit up",
+       "cannot sit anymore",
+       "stopped sitting",
+       "stopped crawling"
+      ]
+     ],
+     "unless": [
+      "gradual",
+      "gradually",
+      "slowly",
+      "progressive",
+      "for months",
+      "since months",
+      "for years",
+      "since years",
+      "for weeks",
+      "since weeks",
+      "long standing",
+      "longstanding",
+      "since childhood",
+      "since birth",
+      "from birth",
+      "for 1 year",
+      "since 1 year",
+      "for 2 years",
+      "since 2 years",
+      "fell",
+      "fallen",
+      "head injury",
+      "hit head",
+      "hit his head",
+      "hit her head",
+      "injury",
+      "accident",
+      "knocked",
+      "struck",
+      "rta",
+      "had a fall",
+      "after a fall",
+      "after fall",
+      "fall from"
+     ],
+     "under": {"limb-weakness": 60}
+    },
+    {
+     "text": "Sudden limp weakness under 15 years: acute flaccid paralysis. Report it today to the district health officer (NEWARS), 2 stools 24 hours apart, no IM injection. Reflexes, breathing, swallowing, bladder, potassium; refer now with a bag and a mask",
+     "only": {
+      "complaints": ["joint-pain"]
+     },
+     "words": [
+      "legs not moving",
+      "not moving legs",
+      "paraplegia",
+      "paraparesis",
+      "quadriplegia",
+      "quadriparesis",
+      "tetraplegia",
+      "tetraparesis",
+      "ascending paralysis",
+      "weakness going up from the legs",
+      "flaccid paralysis",
+      "acute flaccid paralysis",
+      "afp",
+      "legs give way",
+      "legs gave way",
+      "legs giving way",
+      "legs buckle",
+      "knees buckle",
+      "weakness of both legs and arms",
+      "both legs and arms weak",
+      "guillain barre",
+      "guillain barre syndrome",
+      "gbs",
+      "transverse myelitis",
+      "spastic legs",
+      "legs are stiff and weak",
+      "legs stiff and weak",
+      "legs weak",
+      "weak legs",
+      "legs are weak",
+      "weakness of legs",
+      "weakness of both legs",
+      "weakness in legs",
+      "weakness in both legs",
+      "weakness of the legs",
+      "weakness of lower limbs",
+      "lower limb weakness",
+      "weak limbs",
+      "limbs weak",
+      "floppy"
+     ],
+     "unless": [
+      "gradual",
+      "gradually",
+      "slowly",
+      "progressive",
+      "for months",
+      "since months",
+      "for years",
+      "since years",
+      "for weeks",
+      "since weeks",
+      "long standing",
+      "longstanding",
+      "since childhood",
+      "since birth",
+      "from birth",
+      "for 1 year",
+      "since 1 year",
+      "for 2 years",
+      "since 2 years",
+      "fell",
+      "fallen",
+      "head injury",
+      "hit head",
+      "hit his head",
+      "hit her head",
+      "injury",
+      "accident",
+      "knocked",
+      "struck",
+      "rta",
+      "had a fall",
+      "after a fall",
+      "after fall",
+      "fall from",
+      "because of pain",
+      "due to pain"
+     ]
+    },
+    {
+     "text": "One limb suddenly limp: acute flaccid paralysis until another cause is found. Report it today to the district health officer (NEWARS), 2 stools 24 hours apart, no IM injection. Undress, move every joint, feel every bone; refer today",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["limb", "drop"],
+     "all": [],
+     "unless": [
+      "gradual",
+      "gradually",
+      "slowly",
+      "progressive",
+      "for months",
+      "since months",
+      "for years",
+      "since years",
+      "for weeks",
+      "since weeks",
+      "long standing",
+      "longstanding",
+      "since childhood",
+      "since birth",
+      "from birth",
+      "for 1 year",
+      "since 1 year",
+      "for 2 years",
+      "since 2 years",
+      "fell",
+      "fallen",
+      "head injury",
+      "hit head",
+      "hit his head",
+      "hit her head",
+      "injury",
+      "accident",
+      "knocked",
+      "struck",
+      "rta",
+      "had a fall",
+      "after a fall",
+      "after fall",
+      "fall from",
+      "pulled by the hand",
+      "pulled by the arm",
+      "lifted by the hand",
+      "lifted by the arm",
+      "pulled by hand",
+      "pulled by arm",
+      "pulled arm",
+      "pulled hand",
+      "lifted by hand",
+      "lifted by arm",
+      "lifted by hands",
+      "swung by arms",
+      "swung",
+      "jerked arm",
+      "pulled elbow",
+      "held by hand",
+      "pulled by his hand",
+      "pulled by her hand",
+      "lifted by the hands",
+      "pulled up by the hand",
+      "after seizure",
+      "after a seizure",
+      "after seizures",
+      "after the seizure",
+      "after fit",
+      "after a fit",
+      "after fits",
+      "after the fit",
+      "after convulsion",
+      "after a convulsion",
+      "after convulsions",
+      "following seizure",
+      "following a seizure",
+      "following fit",
+      "following a fit",
+      "post ictal",
+      "postictal",
+      "todds",
+      "todd",
+      "todds paresis",
+      "todd s paresis",
+      "todds palsy",
+      "todd s palsy",
+      "todd paresis",
+      "seizure",
+      "seizures",
+      "fit",
+      "fits",
+      "had a fit",
+      "convulsion",
+      "convulsions",
+      "epilepsy",
+      "epileptic",
+      "battery",
+      "batteries",
+      "battery workshop",
+      "paint",
+      "old paint",
+      "eats soil",
+      "pica",
+      "eats paint",
+      "herbal medicine",
+      "solder",
+      "lead",
+      "plaster",
+      "pop",
+      "cast"
+     ],
+     "under": {"limb-weakness": 60}
+    },
+    {
+     "text": "Will not walk and has no pain: weakness, not a joint. Reflexes lost: acute flaccid paralysis. Report it today to the district health officer (NEWARS), 2 stools 24 hours apart, no IM injection; refer now",
+     "only": {
+      "complaints": ["joint-pain"]
+     },
+     "all": [
+      [
+       "limp",
+       "limping",
+       "limps",
+       "refuses to walk",
+       "not walking",
+       "will not walk",
+       "refuses to stand",
+       "cannot walk",
+       "unable to walk",
+       "not bearing weight",
+       "unable to bear weight",
+       "cannot bear weight",
+       "stopped walking",
+       "suddenly cannot walk",
+       "suddenly stopped walking",
+       "cannot stand",
+       "unable to stand",
+       "not able to stand",
+       "cannot stand on legs",
+       "cannot stand or walk",
+       "cannot sit up",
+       "cannot sit anymore",
+       "stopped sitting",
+       "stopped crawling"
+      ],
+      [
+       "no pain",
+       "painless",
+       "without pain",
+       "not painful",
+       "weak",
+       "weakness",
+       "legs weak",
+       "weak legs",
+       "weakness of legs",
+       "weakness of both legs",
+       "floppy",
+       "after diarrhoea",
+       "after loose stools",
+       "after loose stool",
+       "after loose motion",
+       "after fever",
+       "after cold",
+       "after a cold",
+       "after viral fever",
+       "after flu",
+       "after vaccination",
+       "after vaccine",
+       "diarrhoea last week",
+       "diarrhoea 2 weeks ago",
+       "loose stools last week",
+       "fever last week",
+       "recent diarrhoea",
+       "recent fever",
+       "recent infection"
+      ]
+     ],
+     "unless": [
+      "gradual",
+      "gradually",
+      "slowly",
+      "progressive",
+      "for months",
+      "since months",
+      "for years",
+      "since years",
+      "for weeks",
+      "since weeks",
+      "long standing",
+      "longstanding",
+      "since childhood",
+      "since birth",
+      "from birth",
+      "for 1 year",
+      "since 1 year",
+      "for 2 years",
+      "since 2 years",
+      "fell",
+      "fallen",
+      "head injury",
+      "hit head",
+      "hit his head",
+      "hit her head",
+      "injury",
+      "accident",
+      "knocked",
+      "struck",
+      "rta",
+      "had a fall",
+      "after a fall",
+      "after fall",
+      "fall from"
+     ]
+    }
+   ]
+  },
+  "avoid": "Steroids; any IM injection; waiting to see",
+  "sources": ["guide", "stg2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Refer now with an escort, a bag and a mask: breathing can fail within hours. Immunoglobulin is not on NEML 2025; the hospital decides. Report it today to the district health officer (NEWARS), 2 stools 24 hours apart, no IM injection. Examine again at 60 days.",
+  "weights": {"limb-weakness": 1.8, "joint-pain": 0.5}
+ },
+ "polio": {
+  "page": "polio-afp",
+  "name": "Poliomyelitis or other enterovirus paralysis (acute flaccid paralysis)",
+  "short": "Poliomyelitis (AFP)",
+  "ask": [
+   "Fever and muscle pain, then one leg limp within days?",
+   "Sensation normal, reflexes lost in that limb?",
+   "Vaccine card: bOPV and IPV? Travel, or a visitor?",
+   "An IM injection in that limb during the fever?"
+  ],
+  "tests": [
+   {"test": "afp-stool", "supports": "Every one, within 14 days of onset", "against": ""}
+  ],
+  "exam": ["general", "motor", "sensory", "gait", "limb"],
+  "first": [
+   {"test": "afp-stool", "when": null}
+  ],
+  "look": [
+   {"sys": "cns", "text": "Limp, reflex lost, sensation normal, one side more"},
+   {"sys": "resp", "text": "Breathing, cough"}
+  ],
+  "finds": [
+   ["reflex-lost", 3],
+   ["wasting-limb", 1],
+   ["floppy", 2]
+  ],
+  "signs": ["acute flaccid paralysis"],
+  "avoid": "IM injections, and massage in the fever",
+  "sources": ["guide", "stg2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Report it today to the district health officer (NEWARS), 2 stools 24 hours apart, no IM injection. Rest, warm packs, joints kept in position, refer. Examine again at 60 days: weakness that stays matters.",
+  "weights": {"limb-weakness": 0.9}
+ },
+ "transverse-myelitis": {
+  "page": "transverse-myelitis",
+  "ask": [
+   "Both legs weak and numb up to a line, over hours to days?",
+   "Cannot pass urine, or wet again?",
+   "A viral illness or a vaccine in the last weeks?"
+  ],
+  "tests": [
+   {"test": "afp-stool", "supports": "", "against": ""},
+   {"test": "mri-spine", "supports": "Refer: excludes compression", "against": ""}
+  ],
+  "first": [
+   {"test": "mri-spine", "when": null}
+  ],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Cord compression until the MRI: refer now. Catheter for a distended bladder, turn every 2 hours. The hospital decides on a steroid. Under 15 years it is reported as acute flaccid paralysis too.",
+  "weights": {"limb-weakness": 0.5}
+ },
+ "bells-palsy": {
+  "page": "bells-palsy-adult",
+  "ask": [
+   "Forehead too, and the eye does not close? Forehead moves: the brain.",
+   "Ear pain, pus, swelling behind the ear, blisters?",
+   "Arm, leg, speech, walk normal? Headache, vomiting?",
+   "Pale, bruises, nodes? Leukaemia can start so."
+  ],
+  "tests": [
+   {"test": "cbc", "supports": "With film: leukaemia", "against": ""}
+  ],
+  "first": [
+   {"test": "cbc", "when": null}
+  ],
+  "look": [
+   {"sys": "ent", "text": "Both drums, behind the ears, palate, parotid"},
+   {"sys": "cns", "text": "Forehead, eye closure, arms, walk"}
+  ],
+  "act": {
+   "text": "Ask the child to raise the eyebrows. Forehead still wrinkles, or an arm, a leg or the speech is weak: the brain, refer now. Then look in both ears and behind them. Eye stays open: drops by day, tape at night",
+   "words": ["bell palsy", "bells palsy", "bell s palsy", "lmn facial palsy"],
+   "only": {
+    "complaints": ["limb-weakness"]
+   },
+   "more": [
+    {
+     "text": "Ask the child to raise the eyebrows. Forehead still wrinkles, or an arm, a leg or the speech is weak: the brain, refer now. Then look in both ears and behind them. Eye stays open: drops by day, tape at night",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["face"],
+     "all": [],
+     "unless": ["since birth", "from birth"],
+     "under": {"limb-weakness": 30}
+    }
+   ]
+  },
+  "avoid": "A routine steroid under 16 years: no proven benefit in children; aciclovir alone",
+  "sources": ["guide", "stg2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CARBOXYMETHYLCELLULOSE",
+    "formulation": "Carboxymethyl cellulose 1% eye drop (10mL)",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "1 to 2 drops in the open eye every 3 to 4 hours by day, until it closes", "calc": null},
+    "note": "Tape the lid shut at night. Red or painful eye: eye unit today.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["stg2024", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Most recover within weeks to months without medicine. See again in 1 week, then monthly. No recovery at 3 months, a new sign, or both sides: refer.",
+  "weights": {"limb-weakness": 1.2}
+ },
+ "low-potassium": {
+  "page": "periodic-paralysis",
+  "ask": [
+   "Loose stools or vomiting for days, thin, no ORS?",
+   "Limp, weak neck, distended abdomen, no stool?",
+   "Attacks on waking, a relative with the same? Over 8 years, periodic paralysis."
+  ],
+  "act": {
+   "text": "Limp after days of loose stools or vomiting, or on waking: potassium and ECG now. Drinks ORS when the child swallows well; nothing pushed IV; refer now",
+   "only": {
+    "complaints": ["limb-weakness"]
+   },
+   "words": [
+    "periodic paralysis",
+    "hypokalaemia",
+    "hypokalemia",
+    "low potassium",
+    "hypokalaemic paralysis",
+    "hypokalemic paralysis"
+   ],
+   "more": [
+    {
+     "text": "Limp after days of loose stools or vomiting, or on waking: potassium and ECG now. Drinks ORS when the child swallows well; nothing pushed IV; refer now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["legs", "proximal"],
+     "all": [
+      [
+       "diarrhoea",
+       "loose stools",
+       "loose stool",
+       "loose motion",
+       "loose motions",
+       "vomiting",
+       "vomited",
+       "watery stool",
+       "watery stools",
+       "furosemide",
+       "frusemide",
+       "hydrochlorothiazide",
+       "on waking",
+       "since waking",
+       "since waking up",
+       "after waking",
+       "woke up",
+       "woke up with",
+       "wakes up",
+       "after sleep",
+       "woke up weak",
+       "after heavy meal",
+       "after a heavy meal",
+       "after big meal",
+       "after a feast",
+       "after rest",
+       "after exercise",
+       "after heavy work",
+       "similar episodes",
+       "similar episode",
+       "same episode before",
+       "previous episodes",
+       "recurrent",
+       "attacks",
+       "again and again",
+       "comes and goes",
+       "recovers by itself"
+      ]
+     ],
+     "unless": [
+      "gradual",
+      "gradually",
+      "slowly",
+      "progressive",
+      "for months",
+      "since months",
+      "for years",
+      "since years",
+      "for weeks",
+      "since weeks",
+      "long standing",
+      "longstanding",
+      "since childhood",
+      "since birth",
+      "from birth",
+      "for 1 year",
+      "since 1 year",
+      "for 2 years",
+      "since 2 years",
+      "last week",
+      "last month",
+      "weeks ago"
+     ]
+    }
+   ]
+  },
+  "tests": [
+   {"test": "rft", "supports": "Under 3.5", "against": ""},
+   {"test": "ecg", "supports": "Flat T, U wave", "against": ""}
+  ],
+  "first": [
+   {"test": "rft", "when": null},
+   {"test": "ecg", "when": null}
+  ],
+  "sources": ["guide", "imnci2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "ORAL REHYDRATION SALT (ORS)",
+    "formulation": "Oral rehydration salts powder for dilution in 1L: containing (Glucose: 75 mEq; Sodium: 75 mEq or mmol/L; Chloride: 65 mEq or mmol/L; Potassium: 20 mEq or mmol/L; Citrate: 10 mmol/; osmolarity: 245 mOsm/L; Glucose: 13.5 g/L; Sodium chloride: 2.6 g/L; Potassium chloride: 1.5 g/L; Trisodium citrate dihydrate: 2.9 g/L) sachet",
+    "classes": ["ors"],
+    "role": "first-line",
+    "dose": {
+     "text": "After each loose stool, on top of usual drinks: 50 to 100 mL under 2 years, 100 to 200 mL from 2 years (plan A)",
+     "calc": {
+      "ageBands": [
+       {"from": 2, "to": 24, "text": "50 to 100 mL each time"},
+       {"from": 24, "text": "100 to 200 mL each time"}
+      ]
+     }
+    },
+    "note": "Holds potassium: the right drink while the child can swallow.",
+    "link": "#/drug/ors",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Weak limbs or an ECG change: refer now; the hospital gives potassium by infusion, never pushed IV. Banana, coconut water and food as soon as the child eats.",
+  "weights": {"limb-weakness": 0.7}
+ },
+ "thiamine-deficiency": {
+  "page": "thiamine-adult",
+  "ask": [
+   "Boarding school or monastery, white rice and little else?",
+   "Burning feet, calves tender, cannot rise from squatting?",
+   "Others in the school with the same?",
+   "Breathless, leg swelling? Breast-fed, hoarse or silent cry, mother short of it?"
+  ],
+  "act": {
+   "text": "Confused, unsteady, or nystagmus, with alcohol, vomiting or a poor diet: Wernicke encephalopathy. RBS, then treat at once and before any glucose (see Treatment), refer",
+   "words": ["wernicke", "wernickes", "wernicke encephalopathy"],
+   "all": [
+    [
+     "alcohol",
+     "alcoholic",
+     "ara",
+     "drinks heavily",
+     "heavy drinker",
+     "drinks ara",
+     "chronic alcohol",
+     "alcohol dependence",
+     "alcohol use",
+     "drinks daily",
+     "drinks every day",
+     "binge",
+     "many students",
+     "other students",
+     "friends have the same",
+     "others in school",
+     "others in the hostel",
+     "students same",
+     "other students same",
+     "others have the same",
+     "others have same",
+     "monks have same",
+     "monks have the same",
+     "other monks",
+     "friends have same",
+     "other workers have same",
+     "other prisoners",
+     "many in hostel",
+     "many in the hostel",
+     "eats little",
+     "eats less",
+     "eats very little",
+     "only rice",
+     "polished rice",
+     "white rice",
+     "rice only",
+     "poor diet",
+     "eats poorly",
+     "not eating well",
+     "poor appetite",
+     "hostel",
+     "boarding school",
+     "boarding",
+     "monk",
+     "nun",
+     "monastery",
+     "dratshang",
+     "shedra",
+     "gomdey",
+     "prison",
+     "labour camp",
+     "many students",
+     "other students",
+     "friends have the same",
+     "others in school",
+     "others in the hostel",
+     "fasting",
+     "retreat",
+     "vomiting in pregnancy",
+     "after surgery",
+     "gastric surgery",
+     "malnourished",
+     "malnutrition",
+     "vomiting"
+    ],
+    [
+     "confused",
+     "confusion",
+     "disoriented",
+     "drowsy",
+     "memory loss",
+     "forgetful",
+     "altered sensorium",
+     "altered mental status",
+     "talking irrelevantly",
+     "unsteady",
+     "unsteady gait",
+     "ataxia",
+     "ataxic",
+     "staggering",
+     "imbalance",
+     "cannot walk straight",
+     "loss of balance",
+     "double vision",
+     "squint",
+     "nystagmus",
+     "eyes do not move",
+     "eye jerks"
+    ]
+   ],
+   "only": {
+    "complaints": ["limb-weakness"]
+   },
+   "more": [
+    {
+     "text": "Numb or weak legs with leg swelling and breathlessness, and a poor diet or alcohol: wet beriberi, which can stop the heart. Treat today (see Treatment), ECG, refer",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "all": [
+      [
+       "alcohol",
+       "alcoholic",
+       "ara",
+       "drinks heavily",
+       "heavy drinker",
+       "drinks ara",
+       "chronic alcohol",
+       "alcohol dependence",
+       "alcohol use",
+       "drinks daily",
+       "drinks every day",
+       "binge",
+       "many students",
+       "other students",
+       "friends have the same",
+       "others in school",
+       "others in the hostel",
+       "students same",
+       "other students same",
+       "others have the same",
+       "others have same",
+       "monks have same",
+       "monks have the same",
+       "other monks",
+       "friends have same",
+       "other workers have same",
+       "other prisoners",
+       "many in hostel",
+       "many in the hostel",
+       "eats little",
+       "eats less",
+       "eats very little",
+       "only rice",
+       "polished rice",
+       "white rice",
+       "rice only",
+       "poor diet",
+       "eats poorly",
+       "not eating well",
+       "poor appetite",
+       "hostel",
+       "boarding school",
+       "boarding",
+       "monk",
+       "nun",
+       "monastery",
+       "dratshang",
+       "shedra",
+       "gomdey",
+       "prison",
+       "labour camp",
+       "many students",
+       "other students",
+       "friends have the same",
+       "others in school",
+       "others in the hostel",
+       "fasting",
+       "retreat",
+       "vomiting in pregnancy",
+       "after surgery",
+       "gastric surgery",
+       "malnourished",
+       "malnutrition"
+      ],
+      [
+       "swelling of legs",
+       "swollen legs",
+       "leg swelling",
+       "pedal swelling",
+       "swelling of feet",
+       "swollen feet",
+       "legs swollen",
+       "feet swollen",
+       "swelling of both legs",
+       "swelling of both feet",
+       "swollen and numb",
+       "numb and swollen",
+       "pedal oedema"
+      ],
+      ["breathless", "breathlessness", "palpitation", "palpitations"]
+     ]
+    },
+    {
+     "text": "Others in the school, hostel or monastery have it too: thiamine deficiency until shown otherwise. Treat all who have signs, tell the district health officer today, look at the meals",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["feet", "legs", "leg", "proximal"],
+     "all": [
+      [
+       "many students",
+       "other students",
+       "friends have the same",
+       "others in school",
+       "others in the hostel",
+       "students same",
+       "other students same",
+       "others have the same",
+       "others have same",
+       "monks have same",
+       "monks have the same",
+       "other monks",
+       "friends have same",
+       "other workers have same",
+       "other prisoners",
+       "many in hostel",
+       "many in the hostel"
+      ]
+     ]
+    }
+   ]
+  },
+  "first": [],
+  "sources": ["guide", "msf-beriberi", "msf-thiamine"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "THIAMINE (VITAMIN B1)",
+    "formulation": "Thiamine (Vitamin B1) 75mg tablet",
+    "classes": [],
+    "role": "first-line",
+    "dose": {"text": "Half a tablet (about 37 mg) orally once a day for 2 weeks", "calc": null},
+    "note": "10 to 50 mg a day is the child's dose (Harriet Lane). Then 5 to 10 mg a day for a month: a tablet of 75 mg is too strong to divide, ask the pharmacy for a multivitamin.",
+    "link": "#/drug/thiamine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "THIAMINE (VITAMIN B1)",
+    "formulation": "Thiamine (Vitamin B1) 100mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Breathless, leg swelling, drowsy or cannot walk: 25 mg (0.25 mL) IV slowly over 30 minutes, or IM, once a day",
+     "calc": null
+    },
+    "note": "Before any glucose. Adrenaline at hand: rare allergy. Stocked from DH.",
+    "link": "#/drug/thiamine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "msf-thiamine"]
+   }
+  ],
+  "noFirstLineVerdict": "Better within days supports the diagnosis. Two or more in one school: tell the district health officer today, and look at the meals.",
+  "weights": {"limb-weakness": 1}
+ },
+ "b12-deficiency": {
+  "page": "vitamin-b12-deficiency",
+  "ask": [
+   "No meat, egg or milk for years, or breast-fed by a mother who eats none?",
+   "Pale, sore tongue, lost skills, unsteady?"
+  ],
+  "first": [
+   {"test": "cbc", "when": null}
+  ],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Not on NEML 2025: refer to the paediatrician for injections. Milk, egg, meat or fish every day; treat the mother too.",
+  "weights": {"limb-weakness": 0.3}
+ },
+ "neuropathy": {
+  "page": "neuropathy-adult",
+  "ask": [
+   "TB medicine, chemotherapy, phenytoin, HIV medicine?",
+   "High arches, thin legs, relatives with the same? Hereditary neuropathy.",
+   "Diabetes, renal failure?"
+  ],
+  "first": [
+   {"test": "rbs", "when": null}
+  ],
+  "sources": ["guide", "neml2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PYRIDOXINE (Vitamin B ) 6",
+    "formulation": "Pyridoxine (Vitamin B6) 25mg tablet",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "Numb on isoniazid: 2 to 5 mg/kg a day orally, at most 50 mg; the sum is for 2",
+     "calc": {"mgPerKg": 2, "maxMg": 50, "per": "day", "roundTo": 12.5}
+    },
+    "note": "With the TB programme. To prevent it, half to 1 mg/kg a day. Stocked from DH.",
+    "link": "#/drug/pyridoxine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Find the cause. Do not stop TB medicine alone: ring the TB programme. Thin legs, high arches, or worse: paediatrician.",
+  "weights": {"limb-weakness": 0.6}
+ },
+ "lead-poisoning": {
+  "page": "lead-poisoning",
+  "name": "Lead poisoning",
+  "short": "Lead poisoning",
+  "ask": [
+   "Battery work or old paint at home, eats soil, herbal or metal medicine?",
+   "Wrist drop or foot drop, constipation, abdominal pain, pale, slow at school?",
+   "Vomiting, unsteady, drowsy, seizure? Today."
+  ],
+  "tests": [
+   {"test": "cbc", "supports": "Anaemia, basophilic stippling", "against": ""}
+  ],
+  "exam": ["general", "motor", "abdomen", "mouth-ears", "growth"],
+  "first": [
+   {"test": "cbc", "when": null}
+  ],
+  "look": [
+   {"sys": "cns", "text": "Wrist and foot, walk"},
+   {"sys": "ent", "text": "Blue line on the gums"},
+   {"sys": "general", "text": "Pallor, growth"}
+  ],
+  "finds": [
+   ["wrist-drop", 3],
+   ["foot-drop", 2],
+   ["gum-black", 3],
+   ["pallor", 2]
+  ],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Take the child away from the source today, wash hands, wet mopping. Refer: blood lead is sent from the hospital, and chelation is not on NEML 2025. Test the brothers and sisters.",
+  "weights": {"limb-weakness": 0.35}
+ },
+ "low-calcium": {
+  "page": "hypoparathyroidism",
+  "ask": [
+   "Hands cramp shut, tingling round the mouth, noisy breathing?",
+   "Kept indoors, late to walk, bowed legs? Rickets.",
+   "Seizures without fever?"
+  ],
+  "act": {
+   "text": "Hands that cramp shut, with a seizure, noisy breathing, or after a neck operation: calcium and ECG now, treat at once (see Treatment), refer",
+   "words": [],
+   "all": [
+    [
+     "seizure",
+     "seizures",
+     "fits",
+     "noisy breathing",
+     "stridor",
+     "neck surgery",
+     "thyroid surgery",
+     "thyroidectomy",
+     "after thyroid operation"
+    ]
+   ],
+   "sites": ["tetany"],
+   "only": {
+    "complaints": ["limb-weakness"]
+   }
+  },
+  "tests": [
+   {"test": "calcium", "supports": "Low", "against": ""},
+   {"test": "ecg", "supports": "Long QT", "against": ""}
+  ],
+  "first": [
+   {"test": "calcium", "when": null},
+   {"test": "ecg", "when": null}
+  ],
+  "sources": ["guide", "neml2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "CALCIUM GLUCONATE",
+    "formulation": "Calcium gluconate 100mg/mL injection (10mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Seizure, stridor or an arrhythmia: 60 mg/kg (0.6 mL/kg) IV slowly, on the ECG, at most 3 g",
+     "calc": {"mgPerKg": 60, "maxMg": 3000, "per": "dose", "roundTo": 10, "perMl": 100}
+    },
+    "note": "The NEMF child dose of calcium (60 to 100 mg/kg). It burns the skin if it leaks. Not with digoxin.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Refer for the cause, and for vitamin D. Milk, egg, small fish with the bones, sun on the skin.",
+  "weights": {"limb-weakness": 0.8}
+ },
+ "nerve-pressure": {
+  "page": "radial-peroneal-nerve-palsy",
+  "ask": [
+   "Plaster, splint or bandage on that limb?",
+   "Slept on it, sat or squatted long, lost weight?",
+   "Thick nerve, numb patch? Leprosy. Battery work at home? Lead."
+  ],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Open a tight plaster now. Splint the wrist up or the foot at a right angle, physiotherapy. See again in 2 weeks; no better by 6 weeks: refer.",
+  "weights": {"limb-weakness": 0.5}
+ },
+ "nerve-injury": {
+  "page": "peripheral-nerve-injury",
+  "ask": [
+   "Injection in the buttock, then limp or pain at once?",
+   "Elbow fracture, cut, dislocation?",
+   "Foot drop or wrist drop, which part is numb?"
+  ],
+  "act": {
+   "text": "Numb or weak beyond a cut, a fracture or an injection: write down what is lost, feel the pulse. Wound: wash, dress, splint, and to the surgeon within 24 hours; bent limb: put it straight and test again",
+   "words": [],
+   "all": [
+    [
+     "cut",
+     "laceration",
+     "knife",
+     "patang",
+     "glass",
+     "stab",
+     "stabbed",
+     "wound",
+     "sickle",
+     "chainsaw",
+     "saw",
+     "cut injury",
+     "after injection",
+     "after an injection",
+     "after im injection",
+     "injection in buttock",
+     "injection in the buttock",
+     "injection in arm",
+     "injection given",
+     "after intramuscular injection",
+     "after an im injection",
+     "im injection",
+     "fracture",
+     "dislocation",
+     "dislocated",
+     "broken"
+    ]
+   ],
+   "sites": ["hand", "limb", "drop", "leg", "legs"],
+   "only": {
+    "complaints": ["limb-weakness"]
+   }
+  },
+  "sources": ["guide", "imnci2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "TETANUS DIPHTHERIA (Td)",
+    "formulation": "Tetanus Diphtheria (Td) vaccine injection (5mL) vial",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "From 6 years: 0.5 mL IM once, if the last one was over 5 years ago or a dose on the card was missed",
+     "calc": null
+    },
+    "note": "Under 6 years it is pentavalent or DPT instead.",
+    "link": "#/drug/td_vaccine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 6},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Cut nerve: surgeon within 24 hours. After an injection: splint the foot, physiotherapy, refer; under 15 years it is reported as acute flaccid paralysis too. No injection into the buttock of a small child: the outer thigh.",
+  "weights": {"limb-weakness": 0.9}
+ },
+ "ulnar-nerve": {
+  "page": "ulnar-neuropathy-cubital",
+  "ask": ["Little finger numb, an old elbow fracture?", "Thick nerve, numb patch? Leprosy."],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Keep the elbow straight at night. Weakness or wasting, or an old fracture: refer.",
+  "weights": {"limb-weakness": 0.2}
+ },
+ "muscular-dystrophy": {
+  "page": "duchenne-muscular-dystrophy",
+  "name": "Duchenne or other muscular dystrophy",
+  "short": "Muscular dystrophy",
+  "ask": [
+   "A boy of 2 to 6 years, walked late, falls, stairs hard, climbs up his own legs?",
+   "Big firm calves?",
+   "Brother or mother's brother the same?",
+   "Rash on knuckles or eyelids, muscle pain? Dermatomyositis."
+  ],
+  "tests": [
+   {"test": "ck", "supports": "Very high: 10 times or more", "against": "Normal excludes Duchenne"},
+   {"test": "tsh", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "motor", "gait", "msk", "heart"],
+  "first": [
+   {"test": "ck", "when": null}
+  ],
+  "look": [
+   {"sys": "cns", "text": "Rises from the floor: climbs up his legs"},
+   {"sys": "msk", "text": "Calves, toe walking"},
+   {"sys": "cvs", "text": "Murmur, pulse"}
+  ],
+  "finds": [
+   ["proximal", 3],
+   ["waddling", 3],
+   ["wasting-limb", 1]
+  ],
+  "signs": ["gowers sign"],
+  "avoid": "A muscle biopsy or a steroid before the hospital has seen him",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "CK now. High: paediatrician, for the gene test, a steroid started early, heart and lung checks, and advice for the family. Keep walking, stretch the ankles.",
+  "weights": {"limb-weakness": 0.8}
+ },
+ "spinal-muscular-atrophy": {
+  "page": "spinal-muscular-atrophy",
+  "name": "Spinal muscular atrophy",
+  "short": "Spinal muscular atrophy",
+  "ask": [
+   "Floppy but bright eyes, legs weaker than arms?",
+   "Reflexes lost, tongue fasciculation, paradoxical breathing (chest sinks as the abdomen rises)?",
+   "Parents related, or a baby lost?"
+  ],
+  "tests": [
+   {"test": "ck", "supports": "Normal or a little high", "against": ""}
+  ],
+  "exam": ["general", "motor", "cranial", "resp-look", "growth"],
+  "first": [
+   {"test": "ck", "when": null}
+  ],
+  "look": [
+   {"sys": "cns", "text": "Reflexes, tongue, face alert"},
+   {"sys": "resp", "text": "Chest sinks as the abdomen rises"}
+  ],
+  "finds": [
+   ["floppy", 3],
+   ["reflex-lost", 3],
+   ["fasciculation", 3]
+  ],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer now to the paediatrician at JDWNRH: early treatment abroad changes the outcome. Airway, feeding and chest infections first.",
+  "weights": {"limb-weakness": 0.4}
+ },
+ "cerebral-palsy": {
+  "page": "cerebral-palsy",
+  "name": "Cerebral palsy",
+  "short": "Cerebral palsy",
+  "ask": [
+   "One hand preferred before 1 year, fist closed, toe walking?",
+   "Hard birth, born early, jaundice, meningitis?",
+   "Sits by 8 months, walks by 18 months?",
+   "Loses skills or gets worse? Then it is not cerebral palsy."
+  ],
+  "tests": [
+   {"test": "ct-head", "supports": "MRI is better: refer", "against": ""}
+  ],
+  "exam": ["general", "motor", "gait", "growth", "cranial"],
+  "first": [],
+  "look": [
+   {"sys": "cns", "text": "Tone, brisk reflexes, plantars, hand use"},
+   {"sys": "general", "text": "Head size, growth, feeding"}
+  ],
+  "finds": [
+   ["reflex-brisk", 3],
+   ["plantar-up", 2],
+   ["hemiparesis", 2]
+  ],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer to the paediatrician and physiotherapy now, not after \"waiting to see\": early help works best. Hearing, vision, seizures, feeding.",
+  "weights": {"limb-weakness": 1}
+ },
+ "myasthenia": {
+  "page": "myasthenia-adult",
+  "ask": [
+   "Eyelids droop, worse in the evening?",
+   "Tires on chewing, choking, weak voice?",
+   "New antibiotic? A fever? Crisis."
+  ],
+  "act": {
+   "text": "Myasthenia gravis with dysphagia or dyspnoea, a fever or a new medicine: crisis. Counts to 15 in one breath? Bag and mask ready, nil by mouth, refer now to a hospital with an ICU",
+   "words": [],
+   "all": [
+    ["myasthenia", "myasthenia gravis"],
+    [
+     "difficulty swallowing",
+     "difficulty in swallowing",
+     "trouble swallowing",
+     "cannot swallow",
+     "unable to swallow",
+     "not able to swallow",
+     "dysphagia",
+     "choking on food",
+     "chokes on food",
+     "chokes on water",
+     "choking on water",
+     "nasal regurgitation",
+     "food comes out of nose",
+     "water comes out of nose",
+     "nasal voice",
+     "nasal speech",
+     "change in voice",
+     "voice change",
+     "voice weak",
+     "weak voice",
+     "hoarse voice",
+     "hoarseness",
+     "difficulty chewing",
+     "jaw gets tired",
+     "jaw tired",
+     "breathless",
+     "breathlessness",
+     "difficulty breathing",
+     "difficulty in breathing",
+     "shortness of breath",
+     "shallow breathing",
+     "sob",
+     "cannot breathe",
+     "trouble breathing",
+     "weak neck",
+     "neck weak",
+     "neck weakness",
+     "weakness of neck",
+     "cannot hold head up",
+     "cannot lift head",
+     "unable to lift head",
+     "cannot hold up head",
+     "head drops",
+     "head dropping",
+     "drooping of head",
+     "head hanging",
+     "neck drop",
+     "fever",
+     "cough",
+     "antibiotic",
+     "weak"
+    ]
+   ],
+   "only": {
+    "complaints": ["limb-weakness"]
+   },
+   "sameAs": "krait-bite"
+  },
+  "sources": ["guide", "ice-test2010"],
+  "treatment": [],
+  "noFirstLineVerdict": "Sustained upgaze for a minute: ptosis worsens. Refer to the paediatrician; pyridostigmine is not on NEML 2025. Dysphagia or dyspnoea: now, with a bag and a mask.",
+  "weights": {"limb-weakness": 0.4}
+ },
+ "botulism": {
+  "page": "botulism",
+  "ask": [
+   "Fermented, sealed or dried food, others ill?",
+   "Ptosis, diplopia, dysphagia first, awake, no fever?",
+   "Under 1 year: honey? Constipation, weak cry?"
+  ],
+  "act": {
+   "text": "Eyelids, speech and swallowing weak after sealed or fermented food, or others ill too: botulism. Bag and mask ready, nil by mouth, keep the food, ring JDWNRH and the Ministry of Health today, refer now",
+   "words": ["botulism"],
+   "all": [
+    [
+     "drooping eyelids",
+     "drooping of eyelids",
+     "drooping of both eyelids",
+     "both eyelids drooping",
+     "eyelids drooping",
+     "eyelids droop",
+     "eyelid drooping both sides",
+     "both eyelids droop",
+     "drooping of upper eyelids",
+     "drooping eyelid",
+     "drooping of eyelid",
+     "eyelid drooping",
+     "eyelid droops",
+     "droopy eyelid",
+     "droopy eyelids",
+     "ptosis",
+     "bilateral ptosis",
+     "heavy eyelids",
+     "eyelids heavy",
+     "eyelids feel heavy",
+     "cannot open eyes",
+     "cannot open the eyes",
+     "unable to open eyes",
+     "cannot keep eyes open",
+     "difficulty swallowing",
+     "difficulty in swallowing",
+     "trouble swallowing",
+     "cannot swallow",
+     "unable to swallow",
+     "not able to swallow",
+     "dysphagia",
+     "choking on food",
+     "chokes on food",
+     "chokes on water",
+     "choking on water",
+     "nasal regurgitation",
+     "food comes out of nose",
+     "water comes out of nose",
+     "nasal voice",
+     "nasal speech",
+     "change in voice",
+     "voice change",
+     "voice weak",
+     "weak voice",
+     "hoarse voice",
+     "hoarseness",
+     "difficulty chewing",
+     "jaw gets tired",
+     "jaw tired",
+     "slurred speech",
+     "slurring of speech",
+     "speech slurred",
+     "speech is slurred",
+     "slurring speech",
+     "slurred",
+     "slurring",
+     "aphasia",
+     "dysphasia",
+     "dysarthria",
+     "garbled speech",
+     "speech not understood",
+     "double vision",
+     "weak neck",
+     "blurred vision"
+    ],
+    [
+     "canned food",
+     "home canned",
+     "sealed jar",
+     "fermented",
+     "fermented food",
+     "fermented fish",
+     "fermented beans",
+     "fermented cheese",
+     "zoethey",
+     "preserved meat",
+     "dried meat",
+     "dried fish",
+     "pickle",
+     "others ill too",
+     "family also ill",
+     "honey"
+    ]
+   ],
+   "only": {
+    "complaints": ["limb-weakness"]
+   }
+  },
+  "avoid": "Gentamicin and other aminoglycosides; honey under 1 year",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer now to an ICU. Ring JDWNRH and the district health officer today. Nil by mouth, suction, bag and mask ready.",
+  "weights": {"limb-weakness": 0.2}
+ },
+ "limb-ischaemia": {
+  "page": "acute-limb-ischaemia",
+  "ask": [
+   "Elbow fracture, cannula in an artery, tight band?",
+   "Cold, pale, no pulse: since what hour?",
+   "Heart disease, severe dehydration?"
+  ],
+  "act": {
+   "text": "Cold, pale or pulseless limb: acute limb ischaemia, 6 hours to save it. Feel every pulse, ECG, nil by mouth, limb level and padded, no heat. Ring the surgeon and refer now (see Treatment)",
+   "words": [
+    "acute limb ischaemia",
+    "acute limb ischemia",
+    "limb ischaemia",
+    "limb ischemia",
+    "pulseless limb",
+    "pulseless leg",
+    "pulseless arm"
+   ],
+   "all": [],
+   "sites": ["cold"],
+   "only": {
+    "complaints": ["limb-weakness"]
+   },
+   "unless": ["snow", "frostbite", "for years", "since years", "since childhood"],
+   "more": [
+    {
+     "text": "Cold, pale or pulseless limb: acute limb ischaemia, 6 hours to save it. Feel every pulse, ECG, nil by mouth, limb level and padded, no heat. Ring the surgeon and refer now (see Treatment)",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "unless": ["snow", "frostbite"],
+     "sites": ["limb", "leg", "hand", "feet", "legs"],
+     "all": [
+      ["cold", "coldness", "mottled"],
+      ["sudden", "suddenly", "painful", "severe pain", "since morning", "pale", "pallor", "white", "blue"]
+     ]
+    },
+    {
+     "text": "Cold, pale or pulseless limb: acute limb ischaemia, 6 hours to save it. Feel every pulse, ECG, nil by mouth, limb level and padded, no heat. Ring the surgeon and refer now (see Treatment)",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["limb", "leg", "hand", "feet", "legs"],
+     "all": [
+      ["no pulse", "pulse not felt", "absent pulse", "pulse absent", "pulses absent", "pulseless"]
+     ]
+    }
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "MORPHINE",
+    "formulation": "Morphine 10mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "0.1 mg/kg IV over 5 minutes, repeated in small steps until comfortable",
+     "calc": {"mgPerKg": 0.1, "maxMg": 5, "per": "dose", "roundTo": 0.1}
+    },
+    "note": "For severe pain. It does not hide the signs. Watch the breathing and how awake the child is.",
+    "link": "#/drug/morphine",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["neml2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PARACETAMOL",
+    "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
+    "classes": ["analgesic"],
+    "role": "alternative",
+    "dose": {
+     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
+    },
+    "note": "This syrup holds 250 mg in 5 mL. The mL table in the IMNCI chart is for 125 mg in 5 mL, so read the bottle.",
+    "link": "#/drug/paracetamol",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "stg2024", "neml2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Take off every band, cannula and plaster; elbow less bent. Pulse not back at once: surgeon now. Limb level, no heat.",
+  "weights": {"limb-weakness": 0.2}
+ },
+ "functional-weakness": {
+  "page": "functional-neurological-disorder",
+  "ask": [
+   "Over 8 years, changes as you watch?",
+   "Hoover sign, normal reflexes and plantars?",
+   "Exam, bullying, hostel, violence? Ask alone.",
+   "Others in the school the same day?"
+  ],
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Only on positive signs, after the reflexes, the plantars and the bladder. Say that it is real and that the strength comes back. Physiotherapy, school, see again in 1 week.",
+  "weights": {"limb-weakness": 0.5}
  }
 });

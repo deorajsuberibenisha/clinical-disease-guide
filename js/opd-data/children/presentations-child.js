@@ -9696,6 +9696,10 @@ OPD_DATA.add("childPresentations", {
      {
       "text": "Pulled or lifted by the hand",
       "keywords": [
+       "pulled by the hand",
+       "pulled by the arm",
+       "lifted by the hand",
+       "lifted by the arm",
        "pulled by hand",
        "pulled by arm",
        "pulled arm",
@@ -9739,6 +9743,10 @@ OPD_DATA.add("childPresentations", {
     "said": [
      {
       "words": [
+       "pulled by the hand",
+       "pulled by the arm",
+       "lifted by the hand",
+       "lifted by the arm",
        "pulled by hand",
        "pulled by arm",
        "pulled arm",
@@ -10324,6 +10332,182 @@ OPD_DATA.add("childPresentations", {
     "people": [
      {"toM": 18, "add": 0.7}
     ]
+   },
+   {
+    "id": "guillain-barre",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Will not walk and no pain: weak legs, reflexes lost, after an infection",
+      "keywords": [
+       "stopped walking",
+       "suddenly cannot walk",
+       "suddenly stopped walking",
+       "cannot stand",
+       "unable to stand",
+       "not able to stand",
+       "cannot stand on legs",
+       "cannot stand or walk",
+       "cannot sit up",
+       "cannot sit anymore",
+       "stopped sitting",
+       "stopped crawling",
+       "cannot walk",
+       "refuses to walk",
+       "will not walk",
+       "not walking",
+       "no pain",
+       "painless",
+       "without pain",
+       "not painful",
+       "weak",
+       "weakness",
+       "legs weak",
+       "weak legs",
+       "weakness of legs",
+       "floppy",
+       "now hands also",
+       "now arms also",
+       "now hands too",
+       "now arms too",
+       "then hands",
+       "then arms",
+       "ascending",
+       "going up",
+       "climbing up",
+       "started in the feet",
+       "started from feet",
+       "started in feet",
+       "started in legs",
+       "started from legs",
+       "first legs then arms",
+       "from legs to arms",
+       "spreading upwards",
+       "moving up",
+       "getting worse",
+       "worsening",
+       "increasing",
+       "after diarrhoea",
+       "after loose stools",
+       "after loose stool",
+       "after loose motion",
+       "after fever",
+       "after cold",
+       "after a cold",
+       "after viral fever",
+       "after flu",
+       "after vaccination",
+       "after vaccine",
+       "diarrhoea last week",
+       "diarrhoea 2 weeks ago",
+       "loose stools last week",
+       "fever last week",
+       "recent diarrhoea",
+       "recent fever",
+       "recent infection"
+      ],
+      "told": true
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "no pain",
+       "painless",
+       "without pain",
+       "not painful",
+       "legs weak",
+       "weak legs",
+       "weakness of legs",
+       "floppy",
+       "now hands also",
+       "now arms also",
+       "now hands too",
+       "now arms too",
+       "then hands",
+       "then arms",
+       "ascending",
+       "going up",
+       "climbing up",
+       "started in the feet",
+       "started from feet",
+       "started in feet",
+       "started in legs",
+       "started from legs",
+       "first legs then arms",
+       "from legs to arms",
+       "spreading upwards",
+       "moving up",
+       "getting worse",
+       "worsening",
+       "increasing"
+      ],
+      "add": 1.8
+     },
+     {
+      "words": [
+       "after diarrhoea",
+       "after loose stools",
+       "after loose stool",
+       "after loose motion",
+       "after fever",
+       "after cold",
+       "after a cold",
+       "after viral fever",
+       "after flu",
+       "after vaccination",
+       "after vaccine",
+       "diarrhoea last week",
+       "diarrhoea 2 weeks ago",
+       "loose stools last week",
+       "fever last week",
+       "recent diarrhoea",
+       "recent fever",
+       "recent infection"
+      ],
+      "add": 0.9
+     },
+     {
+      "words": [
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "had a fall",
+       "after a fall",
+       "after fall",
+       "fall from",
+       "gradual",
+       "gradually",
+       "slowly",
+       "progressive",
+       "for months",
+       "since months",
+       "for years",
+       "since years",
+       "for weeks",
+       "since weeks",
+       "long standing",
+       "longstanding",
+       "since childhood",
+       "since birth",
+       "from birth",
+       "for 1 year",
+       "since 1 year",
+       "for 2 years",
+       "since 2 years"
+      ],
+      "add": -1.5
+     }
+    ]
    }
   ],
   "danger": [
@@ -10443,7 +10627,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "lupus", "weight": 0.5},
     {"id": "kawasaki", "weight": 0.4},
     {"id": "scrub-typhus", "weight": 0.4},
-    {"id": "sepsis", "weight": 0.4}
+    {"id": "sepsis", "weight": 0.4},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "hot": [
     {"id": "septic-arthritis", "weight": 3.2},
@@ -10455,7 +10640,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "joint-tb", "weight": 0.7},
     {"id": "reactive-arthritis", "weight": 0.6},
     {"id": "leukaemia", "weight": 0.5},
-    {"id": "limb-fracture", "weight": 0.6}
+    {"id": "limb-fracture", "weight": 0.6},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "knee": [
     {"id": "septic-arthritis", "weight": 1.6},
@@ -10477,7 +10663,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "reactive-arthritis", "weight": 0.5},
     {"id": "osteomalacia", "weight": 0.4},
     {"id": "injury-abuse", "weight": 0.4},
-    {"id": "cellulitis", "weight": 0.5}
+    {"id": "cellulitis", "weight": 0.5},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "shoulder": [
     {"id": "limb-fracture", "weight": 1.8},
@@ -10492,7 +10679,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "hsp", "weight": 0.5},
     {"id": "joint-tb", "weight": 0.4},
     {"id": "injury-abuse", "weight": 0.5},
-    {"id": "bone-tumour", "weight": 0.4}
+    {"id": "bone-tumour", "weight": 0.4},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "elbow": [
     {"id": "pulled-elbow", "weight": 2.4},
@@ -10508,7 +10696,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "hsp", "weight": 0.5},
     {"id": "joint-tb", "weight": 0.4},
     {"id": "injury-abuse", "weight": 0.5},
-    {"id": "bone-tumour", "weight": 0.4}
+    {"id": "bone-tumour", "weight": 0.4},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "hand": [
     {"id": "limb-fracture", "weight": 1.8},
@@ -10523,7 +10712,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "hsp", "weight": 0.5},
     {"id": "joint-tb", "weight": 0.4},
     {"id": "injury-abuse", "weight": 0.5},
-    {"id": "bone-tumour", "weight": 0.4}
+    {"id": "bone-tumour", "weight": 0.4},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "hip": [
     {"id": "transient-synovitis", "weight": 2.4},
@@ -10544,7 +10734,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "haemarthrosis", "weight": 0.4},
     {"id": "sprain", "weight": 0.4},
     {"id": "viral-arthritis", "weight": 0.4},
-    {"id": "scrub-typhus", "weight": 0.2}
+    {"id": "scrub-typhus", "weight": 0.2},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "foot": [
     {"id": "hsp", "weight": 0.8},
@@ -10560,7 +10751,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "leukaemia", "weight": 0.5},
     {"id": "joint-tb", "weight": 0.4},
     {"id": "injury-abuse", "weight": 0.5},
-    {"id": "bone-tumour", "weight": 0.4}
+    {"id": "bone-tumour", "weight": 0.4},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "toe": [
     {"id": "limb-fracture", "weight": 1.8},
@@ -10575,7 +10767,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "hsp", "weight": 0.5},
     {"id": "joint-tb", "weight": 0.4},
     {"id": "injury-abuse", "weight": 0.5},
-    {"id": "bone-tumour", "weight": 0.4}
+    {"id": "bone-tumour", "weight": 0.4},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "heel": [
     {"id": "heel-pain", "weight": 2.4},
@@ -10583,7 +10776,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "limb-fracture", "weight": 1.0},
     {"id": "jia", "weight": 0.8},
     {"id": "cellulitis", "weight": 0.6},
-    {"id": "leukaemia", "weight": 0.4}
+    {"id": "leukaemia", "weight": 0.4},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "injury": [
     {"id": "limb-fracture", "weight": 3.0},
@@ -10591,7 +10785,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "haemarthrosis", "weight": 0.9},
     {"id": "septic-arthritis", "weight": 0.7},
-    {"id": "bone-tumour", "weight": 0.3}
+    {"id": "bone-tumour", "weight": 0.3},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "knee-injury": [
     {"id": "limb-fracture", "weight": 3.0},
@@ -10600,7 +10795,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "haemarthrosis", "weight": 0.9},
     {"id": "septic-arthritis", "weight": 0.7},
     {"id": "bone-tumour", "weight": 0.3},
-    {"id": "kneecap-pain", "weight": 0.8}
+    {"id": "kneecap-pain", "weight": 0.8},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "foot-injury": [
     {"id": "limb-fracture", "weight": 3.0},
@@ -10608,7 +10804,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "haemarthrosis", "weight": 0.9},
     {"id": "septic-arthritis", "weight": 0.7},
-    {"id": "bone-tumour", "weight": 0.3}
+    {"id": "bone-tumour", "weight": 0.3},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "hand-injury": [
     {"id": "limb-fracture", "weight": 3.0},
@@ -10616,7 +10813,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "haemarthrosis", "weight": 0.9},
     {"id": "septic-arthritis", "weight": 0.7},
-    {"id": "bone-tumour", "weight": 0.3}
+    {"id": "bone-tumour", "weight": 0.3},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "hip-injury": [
     {"id": "limb-fracture", "weight": 3.0},
@@ -10626,7 +10824,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "septic-arthritis", "weight": 0.7},
     {"id": "bone-tumour", "weight": 0.3},
     {"id": "slipped-hip", "weight": 1.4},
-    {"id": "transient-synovitis", "weight": 0.6}
+    {"id": "transient-synovitis", "weight": 0.6},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "shoulder-injury": [
     {"id": "limb-fracture", "weight": 3.0},
@@ -10634,7 +10833,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "haemarthrosis", "weight": 0.9},
     {"id": "septic-arthritis", "weight": 0.7},
-    {"id": "bone-tumour", "weight": 0.3}
+    {"id": "bone-tumour", "weight": 0.3},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "elbow-injury": [
     {"id": "limb-fracture", "weight": 3.0},
@@ -10642,7 +10842,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "sprain", "weight": 1.2},
     {"id": "injury-abuse", "weight": 1.0},
     {"id": "haemarthrosis", "weight": 0.7},
-    {"id": "septic-arthritis", "weight": 0.5}
+    {"id": "septic-arthritis", "weight": 0.5},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "knee-hand": [
     {"id": "viral-arthritis", "weight": 2.2},
@@ -10658,7 +10859,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "lupus", "weight": 0.5},
     {"id": "kawasaki", "weight": 0.4},
     {"id": "scrub-typhus", "weight": 0.4},
-    {"id": "sepsis", "weight": 0.4}
+    {"id": "sepsis", "weight": 0.4},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "knee-foot": [
     {"id": "viral-arthritis", "weight": 2.2},
@@ -10674,7 +10876,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "lupus", "weight": 0.5},
     {"id": "kawasaki", "weight": 0.4},
     {"id": "scrub-typhus", "weight": 0.4},
-    {"id": "sepsis", "weight": 0.4}
+    {"id": "sepsis", "weight": 0.4},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "hand-foot": [
     {"id": "viral-arthritis", "weight": 2.2},
@@ -10690,7 +10893,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "lupus", "weight": 0.5},
     {"id": "kawasaki", "weight": 0.4},
     {"id": "scrub-typhus", "weight": 0.4},
-    {"id": "sepsis", "weight": 0.4}
+    {"id": "sepsis", "weight": 0.4},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "shoulder-hand": [
     {"id": "viral-arthritis", "weight": 2.2},
@@ -10706,7 +10910,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "lupus", "weight": 0.5},
     {"id": "kawasaki", "weight": 0.4},
     {"id": "scrub-typhus", "weight": 0.4},
-    {"id": "sepsis", "weight": 0.4}
+    {"id": "sepsis", "weight": 0.4},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "knee-shoulder": [
     {"id": "viral-arthritis", "weight": 2.2},
@@ -10722,7 +10927,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "lupus", "weight": 0.5},
     {"id": "kawasaki", "weight": 0.4},
     {"id": "scrub-typhus", "weight": 0.4},
-    {"id": "sepsis", "weight": 0.4}
+    {"id": "sepsis", "weight": 0.4},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "knee-elbow": [
     {"id": "viral-arthritis", "weight": 2.2},
@@ -10738,7 +10944,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "lupus", "weight": 0.5},
     {"id": "kawasaki", "weight": 0.4},
     {"id": "scrub-typhus", "weight": 0.4},
-    {"id": "sepsis", "weight": 0.4}
+    {"id": "sepsis", "weight": 0.4},
+    {"id": "guillain-barre", "weight": 0.3}
    ],
    "shoulder-hip": [
     {"id": "viral-arthritis", "weight": 2.2},
@@ -10754,7 +10961,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "lupus", "weight": 0.5},
     {"id": "kawasaki", "weight": 0.4},
     {"id": "scrub-typhus", "weight": 0.4},
-    {"id": "sepsis", "weight": 0.4}
+    {"id": "sepsis", "weight": 0.4},
+    {"id": "guillain-barre", "weight": 0.3}
    ]
   }
  },
@@ -15661,16 +15869,12 @@ OPD_DATA.add("childPresentations", {
    "clumsy",
    "cannot walk straight",
    "staggering",
-   "weakness of one side",
-   "one sided weakness",
    "weakness",
    "breath holding",
    "holds breath",
    "staring spells",
    "clumsy",
    "falls often",
-   "weak on one side",
-   "one side weak",
    "blank stare",
    "dizziness, faint or unsteady"
   ],
@@ -19111,6 +19315,66 @@ OPD_DATA.add("childPresentations", {
        "not using left leg from birth",
        "not using one arm since birth",
        "not using one arm from birth",
+       "arm not moving since birth",
+       "arm not moving from birth",
+       "arm not used since birth",
+       "arm not used from birth",
+       "arm does not move since birth",
+       "arm does not move from birth",
+       "hand not moving since birth",
+       "hand not moving from birth",
+       "hand not used since birth",
+       "hand not used from birth",
+       "hand does not move since birth",
+       "hand does not move from birth",
+       "leg not moving since birth",
+       "leg not moving from birth",
+       "leg not used since birth",
+       "leg not used from birth",
+       "leg does not move since birth",
+       "leg does not move from birth",
+       "limb not moving since birth",
+       "limb not moving from birth",
+       "limb not used since birth",
+       "limb not used from birth",
+       "limb does not move since birth",
+       "limb does not move from birth",
+       "right arm not moving since birth",
+       "right arm not moving from birth",
+       "right arm not used since birth",
+       "right arm not used from birth",
+       "right arm does not move since birth",
+       "right arm does not move from birth",
+       "left arm not moving since birth",
+       "left arm not moving from birth",
+       "left arm not used since birth",
+       "left arm not used from birth",
+       "left arm does not move since birth",
+       "left arm does not move from birth",
+       "right leg not moving since birth",
+       "right leg not moving from birth",
+       "right leg not used since birth",
+       "right leg not used from birth",
+       "right leg does not move since birth",
+       "right leg does not move from birth",
+       "left leg not moving since birth",
+       "left leg not moving from birth",
+       "left leg not used since birth",
+       "left leg not used from birth",
+       "left leg does not move since birth",
+       "left leg does not move from birth",
+       "one arm not moving since birth",
+       "one arm not moving from birth",
+       "one arm not used since birth",
+       "one arm not used from birth",
+       "one arm does not move since birth",
+       "one arm does not move from birth",
+       "one leg not moving since birth",
+       "one leg not moving from birth",
+       "one leg not used since birth",
+       "one leg not used from birth",
+       "one leg does not move since birth",
+       "one leg does not move from birth",
        "birthmark",
        "birth mark"
       ]
@@ -19172,7 +19436,67 @@ OPD_DATA.add("childPresentations", {
        "not using left leg since birth",
        "not using left leg from birth",
        "not using one arm since birth",
-       "not using one arm from birth"
+       "not using one arm from birth",
+       "arm not moving since birth",
+       "arm not moving from birth",
+       "arm not used since birth",
+       "arm not used from birth",
+       "arm does not move since birth",
+       "arm does not move from birth",
+       "hand not moving since birth",
+       "hand not moving from birth",
+       "hand not used since birth",
+       "hand not used from birth",
+       "hand does not move since birth",
+       "hand does not move from birth",
+       "leg not moving since birth",
+       "leg not moving from birth",
+       "leg not used since birth",
+       "leg not used from birth",
+       "leg does not move since birth",
+       "leg does not move from birth",
+       "limb not moving since birth",
+       "limb not moving from birth",
+       "limb not used since birth",
+       "limb not used from birth",
+       "limb does not move since birth",
+       "limb does not move from birth",
+       "right arm not moving since birth",
+       "right arm not moving from birth",
+       "right arm not used since birth",
+       "right arm not used from birth",
+       "right arm does not move since birth",
+       "right arm does not move from birth",
+       "left arm not moving since birth",
+       "left arm not moving from birth",
+       "left arm not used since birth",
+       "left arm not used from birth",
+       "left arm does not move since birth",
+       "left arm does not move from birth",
+       "right leg not moving since birth",
+       "right leg not moving from birth",
+       "right leg not used since birth",
+       "right leg not used from birth",
+       "right leg does not move since birth",
+       "right leg does not move from birth",
+       "left leg not moving since birth",
+       "left leg not moving from birth",
+       "left leg not used since birth",
+       "left leg not used from birth",
+       "left leg does not move since birth",
+       "left leg does not move from birth",
+       "one arm not moving since birth",
+       "one arm not moving from birth",
+       "one arm not used since birth",
+       "one arm not used from birth",
+       "one arm does not move since birth",
+       "one arm does not move from birth",
+       "one leg not moving since birth",
+       "one leg not moving from birth",
+       "one leg not used since birth",
+       "one leg not used from birth",
+       "one leg does not move since birth",
+       "one leg does not move from birth"
       ],
       "add": 2.6
      }
@@ -60386,6 +60710,4071 @@ OPD_DATA.add("childPresentations", {
     {"id": "ear-foreign-body", "weight": 0.7},
     {"id": "ototoxicity", "weight": 0.5},
     {"id": "meningitis-encephalitis", "weight": 0.3}
+   ]
+  }
+ },
+ "limb-weakness": {
+  "title": "Weakness or numbness, in a child",
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "guillain-barre",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Both legs, climbing within days; pain, will not walk",
+      "keywords": [
+       "now hands also",
+       "now arms also",
+       "now hands too",
+       "now arms too",
+       "then hands",
+       "then arms",
+       "ascending",
+       "going up",
+       "climbing up",
+       "started in the feet",
+       "started from feet",
+       "started in feet",
+       "started in legs",
+       "started from legs",
+       "first legs then arms",
+       "from legs to arms",
+       "spreading upwards",
+       "moving up",
+       "getting worse",
+       "worsening",
+       "increasing",
+       "legs weak",
+       "weakness of both legs",
+       "leg pain",
+       "pain in legs",
+       "cannot stand",
+       "stopped walking",
+       "floppy"
+      ]
+     },
+     {
+      "text": "Loose stools or a viral URTI in the weeks before",
+      "keywords": [
+       "after diarrhoea",
+       "after loose stools",
+       "after loose stool",
+       "after loose motion",
+       "after fever",
+       "after cold",
+       "after a cold",
+       "after viral fever",
+       "after flu",
+       "after vaccination",
+       "after vaccine",
+       "diarrhoea last week",
+       "diarrhoea 2 weeks ago",
+       "loose stools last week",
+       "fever last week",
+       "recent diarrhoea",
+       "recent fever",
+       "recent infection"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "now hands also",
+       "now arms also",
+       "now hands too",
+       "now arms too",
+       "then hands",
+       "then arms",
+       "ascending",
+       "going up",
+       "climbing up",
+       "started in the feet"
+      ],
+      "add": 1.9
+     },
+     {
+      "words": [
+       "after diarrhoea",
+       "after loose stools",
+       "after loose stool",
+       "after loose motion",
+       "after fever",
+       "after cold",
+       "after a cold",
+       "after viral fever",
+       "after flu",
+       "after vaccination",
+       "after vaccine",
+       "diarrhoea last week",
+       "diarrhoea 2 weeks ago",
+       "loose stools last week",
+       "fever last week",
+       "recent diarrhoea",
+       "recent fever",
+       "recent infection"
+      ],
+      "add": 1.4
+     },
+     {
+      "words": ["areflexia", "reflexes absent", "absent reflexes", "no reflexes"],
+      "add": 2
+     },
+     {
+      "words": [
+       "gradual",
+       "gradually",
+       "slowly",
+       "progressive",
+       "for months",
+       "since months",
+       "for years",
+       "since years",
+       "for weeks",
+       "since weeks",
+       "long standing",
+       "longstanding",
+       "since childhood",
+       "since birth",
+       "from birth",
+       "for 1 year",
+       "since 1 year",
+       "for 2 years",
+       "since 2 years"
+      ],
+      "add": -2
+     },
+     {
+      "words": [
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "had a fall",
+       "after a fall",
+       "after fall",
+       "fall from"
+      ],
+      "add": -1.5
+     },
+     {
+      "words": ["back pain", "backache", "low back pain", "pain in back", "neck pain"],
+      "add": -0.9
+     }
+    ],
+    "days": [
+     {"to": 28, "add": 0.5},
+     {"from": 60, "add": -3.4}
+    ]
+   },
+   {
+    "id": "polio",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever, then one limb limp; sensation normal",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     },
+     {
+      "text": "Vaccines missed; an IM injection in the fever",
+      "keywords": [
+       "after injection",
+       "after an injection",
+       "after im injection",
+       "injection in buttock",
+       "injection in the buttock",
+       "injection in arm",
+       "injection given",
+       "after intramuscular injection",
+       "after an im injection",
+       "im injection",
+       "unvaccinated",
+       "not vaccinated",
+       "no vaccine",
+       "missed vaccines",
+       "no immunisation"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["unvaccinated", "not vaccinated", "missed vaccines", "polio", "flaccid"],
+      "add": 1.6
+     },
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 0.9
+     },
+     {
+      "words": [
+       "gradual",
+       "gradually",
+       "slowly",
+       "progressive",
+       "for months",
+       "since months",
+       "for years",
+       "since years",
+       "for weeks",
+       "since weeks",
+       "long standing",
+       "longstanding",
+       "since childhood",
+       "since birth",
+       "from birth",
+       "for 1 year",
+       "since 1 year",
+       "for 2 years",
+       "since 2 years"
+      ],
+      "add": -2
+     },
+     {
+      "words": [
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "had a fall",
+       "after a fall",
+       "after fall",
+       "fall from"
+      ],
+      "add": -1.5
+     }
+    ],
+    "days": [
+     {"to": 21, "add": 0.4},
+     {"from": 60, "add": -1.2}
+    ]
+   },
+   {
+    "id": "cauda-equina",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Back pain, wet or soiled again, a sensory level",
+      "keywords": [
+       "numb between the legs",
+       "numb between legs",
+       "numbness between the legs",
+       "numbness between legs",
+       "saddle anaesthesia",
+       "saddle",
+       "numb around the anus",
+       "perianal numbness",
+       "numb buttocks",
+       "cannot pass urine",
+       "unable to pass urine",
+       "not passing urine",
+       "not able to pass urine",
+       "urine retention",
+       "retention",
+       "urinary retention",
+       "leaking urine",
+       "urinary incontinence",
+       "passing urine without knowing",
+       "stool incontinence",
+       "no control of stool",
+       "soiling",
+       "constipation",
+       "no control of urine",
+       "loss of bladder control",
+       "loss of bowel control",
+       "loss of control of urine",
+       "cannot control urine",
+       "cannot control stool",
+       "band around chest",
+       "tight band",
+       "band around waist",
+       "numb up to waist",
+       "numb below waist",
+       "numb from waist",
+       "numb up to chest",
+       "numb below chest",
+       "numb below the navel",
+       "numb up to navel",
+       "sensory level",
+       "no feeling below waist",
+       "no sensation below waist",
+       "no feeling below the waist",
+       "back pain",
+       "backache",
+       "low back pain",
+       "pain in back",
+       "neck pain",
+       "wet again",
+       "bed wetting"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "numb between the legs",
+       "numb between legs",
+       "numbness between the legs",
+       "numbness between legs",
+       "saddle anaesthesia",
+       "saddle",
+       "numb around the anus",
+       "perianal numbness",
+       "numb buttocks",
+       "cannot pass urine",
+       "unable to pass urine",
+       "not passing urine",
+       "not able to pass urine",
+       "urine retention",
+       "retention",
+       "urinary retention",
+       "leaking urine",
+       "urinary incontinence",
+       "passing urine without knowing",
+       "stool incontinence",
+       "no control of stool",
+       "soiling",
+       "constipation",
+       "no control of urine",
+       "loss of bladder control",
+       "loss of bowel control",
+       "loss of control of urine",
+       "cannot control urine",
+       "cannot control stool",
+       "band around chest",
+       "tight band",
+       "band around waist",
+       "numb up to waist",
+       "numb below waist",
+       "numb from waist",
+       "numb up to chest",
+       "numb below chest",
+       "numb below the navel",
+       "numb up to navel",
+       "sensory level",
+       "no feeling below waist",
+       "no sensation below waist",
+       "no feeling below the waist",
+       "wet again",
+       "soiling"
+      ],
+      "add": 2.2
+     },
+     {
+      "words": ["back pain", "backache", "low back pain", "pain in back", "neck pain"],
+      "add": 1.7
+     }
+    ]
+   },
+   {
+    "id": "transverse-myelitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Numb up to a line on the trunk, over hours to days",
+      "keywords": [
+       "band around chest",
+       "tight band",
+       "band around waist",
+       "numb up to waist",
+       "numb below waist",
+       "numb from waist",
+       "numb up to chest",
+       "numb below chest",
+       "numb below the navel",
+       "numb up to navel",
+       "sensory level",
+       "no feeling below waist",
+       "no sensation below waist",
+       "no feeling below the waist"
+      ]
+     },
+     {
+      "text": "After an infection or a vaccine",
+      "keywords": [
+       "after diarrhoea",
+       "after loose stools",
+       "after loose stool",
+       "after loose motion",
+       "after fever",
+       "after cold",
+       "after a cold",
+       "after viral fever",
+       "after flu",
+       "after vaccination",
+       "after vaccine",
+       "diarrhoea last week",
+       "diarrhoea 2 weeks ago",
+       "loose stools last week",
+       "fever last week",
+       "recent diarrhoea",
+       "recent fever",
+       "recent infection"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "band around chest",
+       "tight band",
+       "band around waist",
+       "numb up to waist",
+       "numb below waist",
+       "numb from waist",
+       "numb up to chest",
+       "numb below chest",
+       "numb below the navel",
+       "numb up to navel",
+       "sensory level",
+       "no feeling below waist",
+       "no sensation below waist",
+       "no feeling below the waist"
+      ],
+      "add": 2
+     },
+     {
+      "words": [
+       "after diarrhoea",
+       "after loose stools",
+       "after loose stool",
+       "after loose motion",
+       "after fever",
+       "after cold",
+       "after a cold",
+       "after viral fever",
+       "after flu",
+       "after vaccination",
+       "after vaccine",
+       "diarrhoea last week",
+       "diarrhoea 2 weeks ago",
+       "loose stools last week",
+       "fever last week",
+       "recent diarrhoea",
+       "recent fever",
+       "recent infection"
+      ],
+      "add": 0.6
+     }
+    ],
+    "days": [
+     {"from": 45, "add": -1}
+    ]
+   },
+   {
+    "id": "stroke",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sudden, one side, face or speech",
+      "keywords": ["sudden", "suddenly", "slurred speech", "cannot speak", "weakness of one side", "headache"]
+     },
+     {
+      "text": "After a seizure: better within a day",
+      "keywords": [
+       "after seizure",
+       "after a seizure",
+       "after seizures",
+       "after the seizure",
+       "after fit",
+       "after a fit",
+       "after fits",
+       "after the fit",
+       "after convulsion",
+       "after a convulsion",
+       "after convulsions",
+       "following seizure",
+       "following a seizure",
+       "following fit",
+       "following a fit",
+       "post ictal",
+       "postictal",
+       "todds",
+       "todd",
+       "todds paresis",
+       "todd s paresis",
+       "todds palsy",
+       "todd s palsy",
+       "todd paresis",
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "epilepsy",
+       "epileptic"
+      ]
+     },
+     {
+      "text": "Heart disease, varicella, neck injury",
+      "keywords": ["heart disease", "hole in heart", "varicella", "chickenpox", "neck injury"]
+     }
+    ],
+    "noSigns": true,
+    "said": [
+     {
+      "words": [
+       "asthma",
+       "wheeze",
+       "wheezing",
+       "inhaler",
+       "nebuliser",
+       "breathless",
+       "breathlessness",
+       "difficulty breathing",
+       "difficulty in breathing",
+       "cannot breathe",
+       "unable to breathe",
+       "choked",
+       "choking",
+       "stridor",
+       "croup",
+       "sore throat",
+       "throat pain",
+       "hoarse",
+       "hoarse voice",
+       "muffled voice",
+       "cannot open mouth",
+       "trismus",
+       "hives",
+       "swollen lips",
+       "mouth ulcers",
+       "jaw pain",
+       "toothache"
+      ],
+      "unless": [
+       "weak on one side",
+       "weak on left side",
+       "weak on right side",
+       "weak on the left side",
+       "weak on the right side",
+       "weak on one side of body",
+       "one side weak",
+       "stroke",
+       "mini stroke",
+       "tia",
+       "cva",
+       "brain attack",
+       "hemiplegia",
+       "hemiparesis",
+       "acute stroke",
+       "possible stroke",
+       "new stroke",
+       "paralysis stroke",
+       "paralysis",
+       "paralysed",
+       "paralyzed",
+       "paralytic attack",
+       "paralysis attack",
+       "one sided weakness",
+       "weakness of one side",
+       "weakness on one side",
+       "one side weakness",
+       "one side is weak",
+       "one side of body weak",
+       "one side of the body weak",
+       "weakness of one side of body",
+       "weakness of one side of the body",
+       "half body weak",
+       "half of body weak",
+       "weakness of half of body",
+       "right sided weakness",
+       "left sided weakness",
+       "right hemiparesis",
+       "left hemiparesis",
+       "right hemiplegia",
+       "left hemiplegia",
+       "right side weak",
+       "right side weakness",
+       "right side paralysed",
+       "right side paralyzed",
+       "right side paralysis",
+       "right side not moving",
+       "left side weak",
+       "left side weakness",
+       "left side paralysed",
+       "left side paralyzed",
+       "left side paralysis",
+       "left side not moving",
+       "one side weak",
+       "one side weakness",
+       "one side paralysed",
+       "one side paralyzed",
+       "one side paralysis",
+       "one side not moving",
+       "right sided weakness",
+       "right sided paralysis",
+       "left sided weakness",
+       "left sided paralysis",
+       "one sided weakness",
+       "one sided paralysis",
+       "right side of body weak",
+       "right side of body weakness",
+       "right side of body paralysed",
+       "right side of body paralyzed",
+       "right side of body paralysis",
+       "right side of body not moving",
+       "right side of the body weak",
+       "right side of the body weakness",
+       "right side of the body paralysed",
+       "right side of the body paralyzed",
+       "right side of the body paralysis",
+       "right side of the body not moving",
+       "left side of body weak",
+       "left side of body weakness",
+       "left side of body paralysed",
+       "left side of body paralyzed",
+       "left side of body paralysis",
+       "left side of body not moving",
+       "left side of the body weak",
+       "left side of the body weakness",
+       "left side of the body paralysed",
+       "left side of the body paralyzed",
+       "left side of the body paralysis",
+       "left side of the body not moving",
+       "one side of body weak",
+       "one side of body weakness",
+       "one side of body paralysed",
+       "one side of body paralyzed",
+       "one side of body paralysis",
+       "one side of body not moving",
+       "one side of the body weak",
+       "one side of the body weakness",
+       "one side of the body paralysed",
+       "one side of the body paralyzed",
+       "one side of the body paralysis",
+       "one side of the body not moving",
+       "cannot move right side",
+       "cannot move left side",
+       "cannot move one side",
+       "cannot move the right side",
+       "cannot move the left side",
+       "cannot move the one side",
+       "unable to move right side",
+       "unable to move left side",
+       "unable to move one side",
+       "unable to move the right side",
+       "unable to move the left side",
+       "unable to move the one side",
+       "not able to move right side",
+       "not able to move left side",
+       "not able to move one side",
+       "not able to move the right side",
+       "not able to move the left side",
+       "not able to move the one side",
+       "weakness of right side",
+       "weakness of left side",
+       "weakness of one side",
+       "weakness of the right side",
+       "weakness of the left side",
+       "weakness of the one side",
+       "weakness in right side",
+       "weakness in left side",
+       "weakness in one side",
+       "weakness in the right side",
+       "weakness in the left side",
+       "weakness in the one side",
+       "weakness on right side",
+       "weakness on left side",
+       "weakness on one side",
+       "weakness on the right side",
+       "weakness on the left side",
+       "weakness on the one side",
+       "paralysis of right side",
+       "paralysis of left side",
+       "paralysis of one side",
+       "paralysis of the right side",
+       "paralysis of the left side",
+       "paralysis of the one side",
+       "cannot move his right side",
+       "cannot move his left side",
+       "cannot move her right side",
+       "cannot move her left side",
+       "unable to move his right side",
+       "unable to move his left side",
+       "unable to move her right side",
+       "unable to move her left side",
+       "not able to move his right side",
+       "not able to move his left side",
+       "not able to move her right side",
+       "not able to move her left side",
+       "right arm and leg weak",
+       "right arm and leg weakness",
+       "right arm and leg paralysed",
+       "right arm and leg paralyzed",
+       "right arm and leg paralysis",
+       "right arm and leg not moving",
+       "right hand and leg weak",
+       "right hand and leg weakness",
+       "right hand and leg paralysed",
+       "right hand and leg paralyzed",
+       "right hand and leg paralysis",
+       "right hand and leg not moving",
+       "right upper and lower limb weak",
+       "right upper and lower limb weakness",
+       "right upper and lower limb paralysed",
+       "right upper and lower limb paralyzed",
+       "right upper and lower limb paralysis",
+       "right upper and lower limb not moving",
+       "right leg and arm weak",
+       "right leg and arm weakness",
+       "right leg and arm paralysed",
+       "right leg and arm paralyzed",
+       "right leg and arm paralysis",
+       "right leg and arm not moving",
+       "right hand and foot weak",
+       "right hand and foot weakness",
+       "right hand and foot paralysed",
+       "right hand and foot paralyzed",
+       "right hand and foot paralysis",
+       "right hand and foot not moving",
+       "left arm and leg weak",
+       "left arm and leg weakness",
+       "left arm and leg paralysed",
+       "left arm and leg paralyzed",
+       "left arm and leg paralysis",
+       "left arm and leg not moving",
+       "left hand and leg weak",
+       "left hand and leg weakness",
+       "left hand and leg paralysed",
+       "left hand and leg paralyzed",
+       "left hand and leg paralysis",
+       "left hand and leg not moving",
+       "left upper and lower limb weak",
+       "left upper and lower limb weakness",
+       "left upper and lower limb paralysed",
+       "left upper and lower limb paralyzed",
+       "left upper and lower limb paralysis",
+       "left upper and lower limb not moving",
+       "left leg and arm weak",
+       "left leg and arm weakness",
+       "left leg and arm paralysed",
+       "left leg and arm paralyzed",
+       "left leg and arm paralysis",
+       "left leg and arm not moving",
+       "left hand and foot weak",
+       "left hand and foot weakness",
+       "left hand and foot paralysed",
+       "left hand and foot paralyzed",
+       "left hand and foot paralysis",
+       "left hand and foot not moving",
+       "cannot move right arm and leg",
+       "cannot move right hand and leg",
+       "cannot move right upper and lower limb",
+       "cannot move left arm and leg",
+       "cannot move left hand and leg",
+       "cannot move left upper and lower limb",
+       "cannot move his right arm and leg",
+       "cannot move his right hand and leg",
+       "cannot move his right upper and lower limb",
+       "cannot move his left arm and leg",
+       "cannot move his left hand and leg",
+       "cannot move his left upper and lower limb",
+       "cannot move her right arm and leg",
+       "cannot move her right hand and leg",
+       "cannot move her right upper and lower limb",
+       "cannot move her left arm and leg",
+       "cannot move her left hand and leg",
+       "cannot move her left upper and lower limb",
+       "unable to move right arm and leg",
+       "unable to move right hand and leg",
+       "unable to move right upper and lower limb",
+       "unable to move left arm and leg",
+       "unable to move left hand and leg",
+       "unable to move left upper and lower limb",
+       "unable to move his right arm and leg",
+       "unable to move his right hand and leg",
+       "unable to move his right upper and lower limb",
+       "unable to move his left arm and leg",
+       "unable to move his left hand and leg",
+       "unable to move his left upper and lower limb",
+       "unable to move her right arm and leg",
+       "unable to move her right hand and leg",
+       "unable to move her right upper and lower limb",
+       "unable to move her left arm and leg",
+       "unable to move her left hand and leg",
+       "unable to move her left upper and lower limb",
+       "not able to move right arm and leg",
+       "not able to move right hand and leg",
+       "not able to move right upper and lower limb",
+       "not able to move left arm and leg",
+       "not able to move left hand and leg",
+       "not able to move left upper and lower limb",
+       "not able to move his right arm and leg",
+       "not able to move his right hand and leg",
+       "not able to move his right upper and lower limb",
+       "not able to move his left arm and leg",
+       "not able to move his left hand and leg",
+       "not able to move his left upper and lower limb",
+       "not able to move her right arm and leg",
+       "not able to move her right hand and leg",
+       "not able to move her right upper and lower limb",
+       "not able to move her left arm and leg",
+       "not able to move her left hand and leg",
+       "not able to move her left upper and lower limb",
+       "weakness of right arm and leg",
+       "weakness of right hand and leg",
+       "weakness of right upper and lower limb",
+       "weakness of left arm and leg",
+       "weakness of left hand and leg",
+       "weakness of left upper and lower limb",
+       "weakness in right arm and leg",
+       "weakness in right hand and leg",
+       "weakness in right upper and lower limb",
+       "weakness in left arm and leg",
+       "weakness in left hand and leg",
+       "weakness in left upper and lower limb",
+       "loss of power in right side",
+       "loss of power in left side",
+       "loss of power in the right side",
+       "loss of power in the left side",
+       "no power in right side",
+       "no power in left side",
+       "no power in the right side",
+       "no power in the left side",
+       "half body weakness",
+       "half body weak",
+       "half body paralysed",
+       "half body paralysis",
+       "half of body weak",
+       "half of the body weak",
+       "weakness of half of the body",
+       "weakness of half the body",
+       "sudden weakness of right arm",
+       "sudden weakness of right leg",
+       "sudden weakness of right hand",
+       "sudden weakness of right upper limb",
+       "sudden weakness of right lower limb",
+       "sudden weakness of left arm",
+       "sudden weakness of left leg",
+       "sudden weakness of left hand",
+       "sudden weakness of left upper limb",
+       "sudden weakness of left lower limb",
+       "sudden weakness of the right arm",
+       "sudden weakness of the right leg",
+       "sudden weakness of the right hand",
+       "sudden weakness of the right upper limb",
+       "sudden weakness of the right lower limb",
+       "sudden weakness of the left arm",
+       "sudden weakness of the left leg",
+       "sudden weakness of the left hand",
+       "sudden weakness of the left upper limb",
+       "sudden weakness of the left lower limb",
+       "sudden weakness in right arm",
+       "sudden weakness in right leg",
+       "sudden weakness in right hand",
+       "sudden weakness in right upper limb",
+       "sudden weakness in right lower limb",
+       "sudden weakness in left arm",
+       "sudden weakness in left leg",
+       "sudden weakness in left hand",
+       "sudden weakness in left upper limb",
+       "sudden weakness in left lower limb",
+       "sudden weakness in the right arm",
+       "sudden weakness in the right leg",
+       "sudden weakness in the right hand",
+       "sudden weakness in the right upper limb",
+       "sudden weakness in the right lower limb",
+       "sudden weakness in the left arm",
+       "sudden weakness in the left leg",
+       "sudden weakness in the left hand",
+       "sudden weakness in the left upper limb",
+       "sudden weakness in the left lower limb",
+       "sudden paralysis of right arm",
+       "sudden paralysis of right leg",
+       "sudden paralysis of right hand",
+       "sudden paralysis of right upper limb",
+       "sudden paralysis of right lower limb",
+       "sudden paralysis of left arm",
+       "sudden paralysis of left leg",
+       "sudden paralysis of left hand",
+       "sudden paralysis of left upper limb",
+       "sudden paralysis of left lower limb",
+       "sudden paralysis of the right arm",
+       "sudden paralysis of the right leg",
+       "sudden paralysis of the right hand",
+       "sudden paralysis of the right upper limb",
+       "sudden paralysis of the right lower limb",
+       "sudden paralysis of the left arm",
+       "sudden paralysis of the left leg",
+       "sudden paralysis of the left hand",
+       "sudden paralysis of the left upper limb",
+       "sudden paralysis of the left lower limb",
+       "sudden paralysis in right arm",
+       "sudden paralysis in right leg",
+       "sudden paralysis in right hand",
+       "sudden paralysis in right upper limb",
+       "sudden paralysis in right lower limb",
+       "sudden paralysis in left arm",
+       "sudden paralysis in left leg",
+       "sudden paralysis in left hand",
+       "sudden paralysis in left upper limb",
+       "sudden paralysis in left lower limb",
+       "sudden paralysis in the right arm",
+       "sudden paralysis in the right leg",
+       "sudden paralysis in the right hand",
+       "sudden paralysis in the right upper limb",
+       "sudden paralysis in the right lower limb",
+       "sudden paralysis in the left arm",
+       "sudden paralysis in the left leg",
+       "sudden paralysis in the left hand",
+       "sudden paralysis in the left upper limb",
+       "sudden paralysis in the left lower limb",
+       "sudden right arm weakness",
+       "sudden right leg weakness",
+       "sudden right hand weakness",
+       "sudden right upper limb weakness",
+       "sudden right lower limb weakness",
+       "sudden left arm weakness",
+       "sudden left leg weakness",
+       "sudden left hand weakness",
+       "sudden left upper limb weakness",
+       "sudden left lower limb weakness",
+       "sudden onset right arm weakness",
+       "sudden onset right leg weakness",
+       "sudden onset right hand weakness",
+       "sudden onset right upper limb weakness",
+       "sudden onset right lower limb weakness",
+       "sudden onset left arm weakness",
+       "sudden onset left leg weakness",
+       "sudden onset left hand weakness",
+       "sudden onset left upper limb weakness",
+       "sudden onset left lower limb weakness",
+       "right arm suddenly weak",
+       "right leg suddenly weak",
+       "right hand suddenly weak",
+       "left arm suddenly weak",
+       "left leg suddenly weak",
+       "left hand suddenly weak",
+       "drooping of mouth",
+       "drooping of the mouth",
+       "mouth drooping",
+       "mouth droops",
+       "droop of mouth",
+       "drooping of face",
+       "drooping mouth",
+       "facial weakness",
+       "facial palsy",
+       "facial paralysis",
+       "face weakness",
+       "weakness of face",
+       "weak face",
+       "weakness of the face",
+       "face is deviated",
+       "face deviated",
+       "facial deviation",
+       "deviation of face",
+       "deviation of mouth",
+       "mouth deviated",
+       "mouth deviation",
+       "mouth is deviated",
+       "deviation of angle of mouth",
+       "angle of mouth deviated",
+       "face pulled to one side",
+       "mouth pulled to one side",
+       "mouth pulled to the side",
+       "crooked face",
+       "crooked mouth",
+       "face drooping",
+       "facial droop",
+       "drooping face",
+       "face droop",
+       "droopy face",
+       "face drooping on one side",
+       "cannot close eye",
+       "cannot close the eye",
+       "cannot close one eye",
+       "unable to close eye",
+       "unable to close the eye",
+       "cannot close right eye",
+       "cannot close left eye",
+       "bells palsy",
+       "bell s palsy",
+       "lmn facial palsy",
+       "facial nerve palsy",
+       "seventh nerve palsy",
+       "mouth deviating",
+       "mouth pulled",
+       "mouth drawn",
+       "mouth twisted",
+       "mouth crooked",
+       "mouth is deviating",
+       "mouth is pulled",
+       "mouth is drawn",
+       "mouth is twisted",
+       "mouth is crooked",
+       "face deviating",
+       "face pulled",
+       "face drawn",
+       "face twisted",
+       "face crooked",
+       "face is deviating",
+       "face is pulled",
+       "face is drawn",
+       "face is twisted",
+       "face is crooked",
+       "angle of mouth deviating",
+       "angle of mouth pulled",
+       "angle of mouth drawn",
+       "angle of mouth twisted",
+       "angle of mouth crooked",
+       "angle of mouth is deviated",
+       "angle of mouth is deviating",
+       "angle of mouth is pulled",
+       "angle of mouth is drawn",
+       "angle of mouth is twisted",
+       "angle of mouth is crooked",
+       "angle of the mouth deviated",
+       "angle of the mouth deviating",
+       "angle of the mouth pulled",
+       "angle of the mouth drawn",
+       "angle of the mouth twisted",
+       "angle of the mouth crooked",
+       "angle of the mouth is deviated",
+       "angle of the mouth is deviating",
+       "angle of the mouth is pulled",
+       "angle of the mouth is drawn",
+       "angle of the mouth is twisted",
+       "angle of the mouth is crooked",
+       "deviation of angle of the mouth",
+       "deviation of the face",
+       "face goes to one side",
+       "face going to one side",
+       "mouth goes to one side",
+       "mouth going to one side",
+       "mouth goes to one side when crying",
+       "face crooked when crying",
+       "crooked face when crying",
+       "face pulled to right",
+       "face pulled to left",
+       "mouth pulled to right",
+       "mouth pulled to left",
+       "face drawn to one side",
+       "mouth drawn to one side",
+       "one side of face weak",
+       "one side of face not moving",
+       "one side of face is weak",
+       "weakness of one side of face",
+       "weakness of right side of face",
+       "weakness of left side of face",
+       "right side of face weak",
+       "left side of face weak",
+       "face paralysed",
+       "face paralyzed",
+       "paralysis of face",
+       "half face paralysis",
+       "half face weak",
+       "twisted face",
+       "water dribbles from mouth",
+       "water dribbles from one side of mouth",
+       "food collects in cheek",
+       "eye does not close",
+       "not able to close eye",
+       "eye not closing",
+       "right eye not closing",
+       "left eye not closing",
+       "cannot whistle",
+       "facial asymmetry",
+       "asymmetry of face",
+       "face asymmetry",
+       "slurred speech",
+       "arm weak",
+       "leg weak",
+       "weakness of arm",
+       "weakness of leg"
+      ],
+      "add": -4
+     },
+     {
+      "words": ["sudden", "suddenly", "sudden onset"],
+      "add": 1
+     },
+     {
+      "words": [
+       "after seizure",
+       "after a seizure",
+       "after seizures",
+       "after the seizure",
+       "after fit",
+       "after a fit",
+       "after fits",
+       "after the fit",
+       "after convulsion",
+       "after a convulsion",
+       "after convulsions",
+       "following seizure",
+       "following a seizure",
+       "following fit",
+       "following a fit",
+       "post ictal",
+       "postictal",
+       "todds",
+       "todd",
+       "todds paresis",
+       "todd s paresis",
+       "todds palsy",
+       "todd s palsy",
+       "todd paresis"
+      ],
+      "add": 1.2
+     },
+     {
+      "words": ["heart disease", "hole in heart", "chickenpox"],
+      "add": 1
+     },
+     {
+      "words": [
+       "gradual",
+       "gradually",
+       "slowly",
+       "progressive",
+       "for months",
+       "since months",
+       "for years",
+       "since years",
+       "for weeks",
+       "since weeks",
+       "long standing",
+       "longstanding",
+       "since childhood",
+       "since birth",
+       "from birth",
+       "for 1 year",
+       "since 1 year",
+       "for 2 years",
+       "since 2 years"
+      ],
+      "add": -1.6
+     },
+     {
+      "words": [
+       "pulled by the hand",
+       "pulled by the arm",
+       "lifted by the hand",
+       "lifted by the arm",
+       "pulled by hand",
+       "pulled by arm",
+       "pulled arm",
+       "pulled hand",
+       "lifted by hand",
+       "lifted by arm",
+       "lifted by hands",
+       "swung by arms",
+       "swung",
+       "jerked arm",
+       "pulled elbow",
+       "held by hand",
+       "pulled by his hand",
+       "pulled by her hand",
+       "lifted by the hands",
+       "pulled up by the hand",
+       "cut",
+       "laceration",
+       "knife",
+       "patang",
+       "glass",
+       "stab",
+       "stabbed",
+       "wound",
+       "sickle",
+       "chainsaw",
+       "saw",
+       "cut injury",
+       "after injection",
+       "after an injection",
+       "after im injection",
+       "injection in buttock",
+       "injection in the buttock",
+       "injection in arm",
+       "injection given",
+       "after intramuscular injection",
+       "after an im injection",
+       "im injection"
+      ],
+      "add": -2.6
+     }
+    ],
+    "days": [
+     {"to": 2, "add": 0.3},
+     {"from": 30, "add": -1.2}
+    ]
+   },
+   {
+    "id": "septic-arthritis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever; cries when the limb is moved",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "not moving arm",
+       "not moving leg",
+       "not moving hand",
+       "not moving limb",
+       "does not move arm",
+       "does not move leg",
+       "not using arm",
+       "not using hand",
+       "refuses to move arm",
+       "not moving right arm",
+       "not moving left arm",
+       "not moving right leg",
+       "not moving left leg",
+       "cries on moving",
+       "cries when moved",
+       "cries on touching",
+       "pain on moving",
+       "cannot move"
+      ]
+     },
+     {
+      "text": "Hot, swollen, one sore spot on a bone",
+      "keywords": ["swollen", "swelling", "hot", "red", "sore spot", "bone pain"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 1.9
+     },
+     {
+      "words": ["cries on moving", "cries when moved", "swollen", "swelling", "painful"],
+      "add": 1.2
+     },
+     {
+      "words": ["no pain", "painless", "without pain", "not painful"],
+      "add": -1.8
+     }
+    ],
+    "days": [
+     {"from": 21, "add": -0.9}
+    ]
+   },
+   {
+    "id": "limb-fracture",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A fall; will not use it; swollen or bent",
+      "keywords": [
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "had a fall",
+       "after a fall",
+       "after fall",
+       "fall from",
+       "swollen",
+       "swelling",
+       "bent",
+       "deformed"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "had a fall",
+       "after a fall",
+       "after fall",
+       "fall from"
+      ],
+      "add": 2.2
+     }
+    ],
+    "days": [
+     {"from": 30, "add": -0.8}
+    ]
+   },
+   {
+    "id": "pulled-elbow",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "1 to 4 years, pulled by the hand, arm not used at once",
+      "keywords": [
+       "pulled by the hand",
+       "pulled by the arm",
+       "lifted by the hand",
+       "lifted by the arm",
+       "pulled by hand",
+       "pulled by arm",
+       "pulled arm",
+       "pulled hand",
+       "lifted by hand",
+       "lifted by arm",
+       "lifted by hands",
+       "swung by arms",
+       "swung",
+       "jerked arm",
+       "pulled elbow",
+       "held by hand",
+       "pulled by his hand",
+       "pulled by her hand",
+       "lifted by the hands",
+       "pulled up by the hand"
+      ]
+     }
+    ],
+    "fromM": 6,
+    "toM": 72,
+    "said": [
+     {
+      "words": [
+       "pulled by the hand",
+       "pulled by the arm",
+       "lifted by the hand",
+       "lifted by the arm",
+       "pulled by hand",
+       "pulled by arm",
+       "pulled arm",
+       "pulled hand",
+       "lifted by hand",
+       "lifted by arm",
+       "lifted by hands",
+       "swung by arms",
+       "swung",
+       "jerked arm",
+       "pulled elbow",
+       "held by hand",
+       "pulled by his hand",
+       "pulled by her hand",
+       "lifted by the hands",
+       "pulled up by the hand"
+      ],
+      "add": 3.6
+     },
+     {
+      "words": ["leg", "foot", "thigh", "calf", "knee", "toe", "foot drop"],
+      "add": -1.5
+     }
+    ],
+    "days": [
+     {"from": 4, "add": -1.5}
+    ]
+   },
+   {
+    "id": "transient-synovitis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Limps after a viral URTI, walks a few steps, no fever",
+      "keywords": ["limp", "limping", "limps", "cold last week", "after cold", "had cold", "no fever"]
+     }
+    ],
+    "fromM": 30,
+    "toM": 130,
+    "said": [
+     {
+      "words": ["limp", "limping", "limps"],
+      "unless": [
+       "arm limp",
+       "one arm limp",
+       "left arm limp",
+       "right arm limp",
+       "arm is limp",
+       "limp arm",
+       "arm hangs limp",
+       "arm hanging limp"
+      ],
+      "add": 1.3
+     },
+     {
+      "words": ["cold last week", "after cold", "had cold"],
+      "add": 0.6
+     }
+    ],
+    "days": [
+     {"from": 14, "add": -1}
+    ]
+   },
+   {
+    "id": "nerve-injury",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Injection in the buttock, a cut, an elbow fracture just before",
+      "keywords": [
+       "after injection",
+       "after an injection",
+       "after im injection",
+       "injection in buttock",
+       "injection in the buttock",
+       "injection in arm",
+       "injection given",
+       "after intramuscular injection",
+       "after an im injection",
+       "im injection",
+       "cut",
+       "laceration",
+       "knife",
+       "patang",
+       "glass",
+       "stab",
+       "stabbed",
+       "wound",
+       "sickle",
+       "chainsaw",
+       "saw",
+       "cut injury",
+       "fracture",
+       "plaster"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "after injection",
+       "after an injection",
+       "after im injection",
+       "injection in buttock",
+       "injection in the buttock",
+       "injection in arm",
+       "injection given",
+       "after intramuscular injection",
+       "after an im injection",
+       "im injection",
+       "cut",
+       "laceration",
+       "knife",
+       "patang",
+       "glass",
+       "stab",
+       "stabbed",
+       "wound",
+       "sickle",
+       "chainsaw",
+       "saw",
+       "cut injury"
+      ],
+      "add": 2.8
+     },
+     {
+      "words": ["fracture", "elbow"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "bells-palsy",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Whole half of the face, eye stays open; limbs normal",
+      "keywords": [
+       "cannot close eye",
+       "cannot close the eye",
+       "eye does not close",
+       "eye not closing",
+       "bells palsy",
+       "eye stays open"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["cannot close eye", "cannot close the eye", "eye does not close", "eye not closing", "bells palsy"],
+      "add": 1.5
+     },
+     {
+      "words": ["headache", "vomiting", "weakness of one side", "slurred speech"],
+      "add": -1.5
+     }
+    ],
+    "days": [
+     {"from": 120, "add": -1}
+    ]
+   },
+   {
+    "id": "ear-infection",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Ear pain, pus, fever, with the face pulled",
+      "keywords": ["ear pain", "earache", "ear discharge", "pus from ear", "discharge from ear", "fever"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["ear pain", "earache", "ear discharge", "pus from ear", "discharge from ear"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "mastoiditis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Swelling behind the ear",
+      "keywords": ["swelling behind ear", "swelling behind the ear", "pain behind ear", "ear pushed forward"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["swelling behind ear", "swelling behind the ear", "ear pushed forward"],
+      "add": 3.4
+     }
+    ]
+   },
+   {
+    "id": "ramsay-hunt",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Blisters on the ear or palate",
+      "keywords": ["blisters", "blisters in ear", "blister", "vesicles"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["blisters", "blisters in ear", "vesicles"],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "after-virus-ataxia",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Unsteady, not weak; varicella or a virus before",
+      "keywords": [
+       "unsteady",
+       "unsteady gait",
+       "ataxia",
+       "ataxic",
+       "staggering",
+       "imbalance",
+       "cannot walk straight",
+       "loss of balance",
+       "double vision",
+       "squint",
+       "nystagmus",
+       "eyes do not move",
+       "eye jerks",
+       "chickenpox",
+       "varicella",
+       "after diarrhoea",
+       "after loose stools",
+       "after loose stool",
+       "after loose motion",
+       "after fever",
+       "after cold",
+       "after a cold",
+       "after viral fever",
+       "after flu",
+       "after vaccination",
+       "after vaccine",
+       "diarrhoea last week",
+       "diarrhoea 2 weeks ago",
+       "loose stools last week",
+       "fever last week",
+       "recent diarrhoea",
+       "recent fever",
+       "recent infection"
+      ]
+     }
+    ],
+    "fromM": 12,
+    "said": [
+     {
+      "words": [
+       "unsteady",
+       "unsteady gait",
+       "ataxia",
+       "ataxic",
+       "staggering",
+       "imbalance",
+       "cannot walk straight",
+       "loss of balance",
+       "double vision",
+       "squint",
+       "nystagmus",
+       "eyes do not move",
+       "eye jerks"
+      ],
+      "add": 1.7
+     },
+     {
+      "words": ["chickenpox", "varicella"],
+      "add": 0.8
+     }
+    ],
+    "days": [
+     {"from": 45, "add": -0.9}
+    ]
+   },
+   {
+    "id": "low-potassium",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Loose stools or vomiting for days; limp",
+      "keywords": [
+       "diarrhoea",
+       "loose stools",
+       "loose stool",
+       "loose motion",
+       "loose motions",
+       "vomiting",
+       "vomited",
+       "watery stool",
+       "watery stools",
+       "furosemide",
+       "frusemide",
+       "hydrochlorothiazide"
+      ]
+     },
+     {
+      "text": "On waking; attacks before",
+      "keywords": [
+       "on waking",
+       "since waking",
+       "since waking up",
+       "after waking",
+       "woke up",
+       "woke up with",
+       "wakes up",
+       "after sleep",
+       "woke up weak",
+       "after heavy meal",
+       "after a heavy meal",
+       "after big meal",
+       "after a feast",
+       "after rest",
+       "after exercise",
+       "after heavy work",
+       "similar episodes",
+       "similar episode",
+       "same episode before",
+       "previous episodes",
+       "recurrent",
+       "attacks",
+       "again and again",
+       "comes and goes",
+       "recovers by itself"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "diarrhoea",
+       "loose stools",
+       "loose stool",
+       "loose motion",
+       "loose motions",
+       "vomiting",
+       "vomited",
+       "watery stool",
+       "watery stools",
+       "furosemide",
+       "frusemide",
+       "hydrochlorothiazide"
+      ],
+      "add": 1.7
+     },
+     {
+      "words": [
+       "on waking",
+       "since waking",
+       "since waking up",
+       "after waking",
+       "woke up",
+       "woke up with",
+       "wakes up",
+       "after sleep",
+       "woke up weak",
+       "after heavy meal",
+       "after a heavy meal",
+       "after big meal",
+       "after a feast",
+       "after rest",
+       "after exercise",
+       "after heavy work",
+       "similar episodes",
+       "similar episode",
+       "same episode before",
+       "previous episodes",
+       "recurrent",
+       "attacks",
+       "again and again",
+       "comes and goes",
+       "recovers by itself"
+      ],
+      "add": 1
+     },
+     {
+      "words": [
+       "after diarrhoea",
+       "after loose stools",
+       "after loose stool",
+       "after loose motion",
+       "after fever",
+       "after cold",
+       "after a cold",
+       "after viral fever",
+       "after flu",
+       "after vaccination",
+       "after vaccine",
+       "diarrhoea last week",
+       "diarrhoea 2 weeks ago",
+       "loose stools last week",
+       "fever last week",
+       "recent diarrhoea",
+       "recent fever",
+       "recent infection"
+      ],
+      "add": -1
+     }
+    ],
+    "days": [
+     {"from": 14, "add": -0.8}
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever, headache, drowsy, stiff neck, seizure",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "drowsy",
+       "lethargic",
+       "vomiting",
+       "headache",
+       "stiff neck",
+       "neck stiffness",
+       "irritable",
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "epilepsy",
+       "epileptic"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 1.5
+     },
+     {
+      "words": ["drowsy", "lethargic", "stiff neck", "neck stiffness", "headache", "confused"],
+      "add": 1.2
+     }
+    ],
+    "days": [
+     {"from": 21, "add": -1}
+    ]
+   },
+   {
+    "id": "space-occupying-lesion",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Worse over weeks; headache or vomiting in the morning, unsteady",
+      "keywords": [
+       "morning headache",
+       "headache",
+       "vomiting",
+       "getting worse",
+       "worsening",
+       "squint",
+       "unsteady",
+       "unsteady gait",
+       "ataxia",
+       "ataxic",
+       "staggering",
+       "imbalance",
+       "cannot walk straight",
+       "loss of balance",
+       "double vision",
+       "nystagmus",
+       "eyes do not move",
+       "eye jerks"
+      ]
+     }
+    ],
+    "days": [
+     {"from": 10, "add": 0.9}
+    ],
+    "said": [
+     {
+      "words": ["morning headache", "vomiting", "getting worse", "worsening", "squint"],
+      "add": 1.3
+     },
+     {
+      "words": ["headache"],
+      "add": 0.7
+     }
+    ]
+   },
+   {
+    "id": "head-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A blow or a fall on the head",
+      "keywords": ["hit head", "head injury", "hit on head", "fell on head"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["hit head", "head injury", "hit on head", "fell on head"],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "epileptic-fit",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Jerks, stares, sleepy after it",
+      "keywords": [
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "epilepsy",
+       "epileptic",
+       "jerking",
+       "staring",
+       "sleepy after"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "epilepsy",
+       "epileptic",
+       "after seizure",
+       "after a seizure",
+       "after seizures",
+       "after the seizure",
+       "after fit",
+       "after a fit",
+       "after fits",
+       "after the fit",
+       "after convulsion",
+       "after a convulsion",
+       "after convulsions",
+       "following seizure",
+       "following a seizure",
+       "following fit",
+       "following a fit",
+       "post ictal",
+       "postictal",
+       "todds",
+       "todd",
+       "todds paresis",
+       "todd s paresis",
+       "todds palsy",
+       "todd s palsy",
+       "todd paresis"
+      ],
+      "add": 0.5
+     }
+    ],
+    "days": [
+     {"from": 3, "add": -0.6}
+    ]
+   },
+   {
+    "id": "neurocysticercosis",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Seizure, pork, a worm passed",
+      "keywords": [
+       "pork",
+       "pigs",
+       "worm",
+       "tapeworm",
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "epilepsy",
+       "epileptic"
+      ]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": ["pork", "pigs", "tapeworm"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "migraine",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Numbness that spreads, then headache",
+      "keywords": [
+       "headache",
+       "severe headache",
+       "flashing lights",
+       "zigzag lines",
+       "migraine",
+       "throbbing headache",
+       "one sided headache",
+       "nausea"
+      ]
+     }
+    ],
+    "fromM": 60,
+    "said": [
+     {
+      "words": [
+       "headache",
+       "severe headache",
+       "flashing lights",
+       "zigzag lines",
+       "migraine",
+       "throbbing headache",
+       "one sided headache",
+       "nausea"
+      ],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "low-sugar",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Not eaten, ill, sweaty; insulin, alcohol",
+      "keywords": ["insulin", "diabetic", "not eaten", "not eating", "sweating", "shaking", "drank alcohol"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["insulin", "not eaten", "sweating", "shaking", "drank alcohol"],
+      "add": 1.5
+     }
+    ],
+    "days": [
+     {"from": 3, "add": -1}
+    ]
+   },
+   {
+    "id": "thiamine-deficiency",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Hostel or monastery, white rice, others with the same",
+      "keywords": [
+       "many students",
+       "other students",
+       "friends have the same",
+       "others in school",
+       "others in the hostel",
+       "students same",
+       "other students same",
+       "others have the same",
+       "others have same",
+       "monks have same",
+       "monks have the same",
+       "other monks",
+       "friends have same",
+       "other workers have same",
+       "other prisoners",
+       "many in hostel",
+       "many in the hostel",
+       "eats little",
+       "eats less",
+       "eats very little",
+       "only rice",
+       "polished rice",
+       "white rice",
+       "rice only",
+       "poor diet",
+       "eats poorly",
+       "not eating well",
+       "poor appetite",
+       "hostel",
+       "boarding school",
+       "boarding",
+       "monk",
+       "nun",
+       "monastery",
+       "dratshang",
+       "shedra",
+       "gomdey",
+       "prison",
+       "labour camp",
+       "fasting",
+       "retreat",
+       "vomiting in pregnancy",
+       "after surgery",
+       "gastric surgery",
+       "malnourished",
+       "malnutrition"
+      ]
+     },
+     {
+      "text": "Burning feet, leg swelling, breathless",
+      "keywords": [
+       "swelling of legs",
+       "swollen legs",
+       "leg swelling",
+       "pedal swelling",
+       "swelling of feet",
+       "swollen feet",
+       "legs swollen",
+       "feet swollen",
+       "swelling of both legs",
+       "swelling of both feet",
+       "swollen and numb",
+       "numb and swollen",
+       "pedal oedema",
+       "breathless",
+       "breathlessness",
+       "palpitation",
+       "palpitations"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "many students",
+       "other students",
+       "friends have the same",
+       "others in school",
+       "others in the hostel",
+       "students same",
+       "other students same",
+       "others have the same",
+       "others have same",
+       "monks have same",
+       "monks have the same",
+       "other monks",
+       "friends have same",
+       "other workers have same",
+       "other prisoners",
+       "many in hostel",
+       "many in the hostel",
+       "eats little",
+       "eats less",
+       "eats very little",
+       "only rice",
+       "polished rice",
+       "white rice",
+       "rice only",
+       "poor diet",
+       "eats poorly",
+       "not eating well",
+       "poor appetite",
+       "hostel",
+       "boarding school",
+       "boarding",
+       "monk",
+       "nun",
+       "monastery",
+       "dratshang",
+       "shedra",
+       "gomdey",
+       "prison",
+       "labour camp",
+       "many students",
+       "other students",
+       "friends have the same",
+       "others in school",
+       "others in the hostel",
+       "fasting",
+       "retreat",
+       "vomiting in pregnancy",
+       "after surgery",
+       "gastric surgery",
+       "malnourished",
+       "malnutrition"
+      ],
+      "add": 2.2
+     },
+     {
+      "words": [
+       "swelling of legs",
+       "swollen legs",
+       "leg swelling",
+       "pedal swelling",
+       "swelling of feet",
+       "swollen feet",
+       "legs swollen",
+       "feet swollen",
+       "swelling of both legs",
+       "swelling of both feet",
+       "swollen and numb",
+       "numb and swollen",
+       "pedal oedema",
+       "breathless",
+       "breathlessness",
+       "palpitation",
+       "palpitations"
+      ],
+      "add": 0.8
+     }
+    ],
+    "people": [
+     {"fromM": 84, "add": 0.4}
+    ],
+    "days": [
+     {"to": 2, "add": -0.6},
+     {"from": 7, "add": 0.4}
+    ]
+   },
+   {
+    "id": "b12-deficiency",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "No meat, egg or milk; pale",
+      "keywords": [
+       "vegetarian",
+       "vegan",
+       "pure vegetarian",
+       "no meat",
+       "does not eat meat",
+       "looks pale",
+       "pallor",
+       "anaemia",
+       "anaemic",
+       "sore tongue",
+       "smooth tongue",
+       "metformin",
+       "on metformin",
+       "omeprazole for years",
+       "gastrectomy",
+       "stomach removed",
+       "worms"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "vegetarian",
+       "vegan",
+       "pure vegetarian",
+       "no meat",
+       "does not eat meat",
+       "looks pale",
+       "pallor",
+       "anaemia",
+       "anaemic",
+       "sore tongue",
+       "smooth tongue",
+       "metformin",
+       "on metformin",
+       "omeprazole for years",
+       "gastrectomy",
+       "stomach removed",
+       "worms"
+      ],
+      "add": 1.3
+     }
+    ]
+   },
+   {
+    "id": "neuropathy",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "TB medicine, chemotherapy, phenytoin",
+      "keywords": [
+       "tb medicine",
+       "tb medicines",
+       "tb tablet",
+       "tb tablets",
+       "tb treatment",
+       "on att",
+       "att",
+       "anti tb",
+       "antitubercular",
+       "isoniazid",
+       "inh",
+       "tpt",
+       "tb preventive",
+       "linezolid",
+       "for tb",
+       "chemotherapy",
+       "vincristine",
+       "metronidazole for weeks",
+       "phenytoin",
+       "hiv",
+       "plhiv",
+       "on art",
+       "kidney failure",
+       "ckd",
+       "dialysis",
+       "soldering",
+       "welder",
+       "solvent",
+       "glue",
+       "glue sniffing",
+       "petrol",
+       "arsenic",
+       "mercury",
+       "gold",
+       "pesticide",
+       "insecticide",
+       "farmer spraying"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "tb medicine",
+       "tb medicines",
+       "tb tablet",
+       "tb tablets",
+       "tb treatment",
+       "on att",
+       "att",
+       "anti tb",
+       "antitubercular",
+       "isoniazid",
+       "inh",
+       "tpt",
+       "tb preventive",
+       "linezolid",
+       "for tb",
+       "chemotherapy",
+       "vincristine",
+       "metronidazole for weeks",
+       "phenytoin",
+       "hiv",
+       "plhiv",
+       "on art",
+       "kidney failure",
+       "ckd",
+       "dialysis",
+       "soldering",
+       "welder",
+       "solvent",
+       "glue",
+       "glue sniffing",
+       "petrol",
+       "arsenic",
+       "mercury",
+       "gold",
+       "pesticide",
+       "insecticide",
+       "farmer spraying"
+      ],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "lead-poisoning",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Battery work, paint, eats soil, herbal medicine",
+      "keywords": [
+       "battery",
+       "batteries",
+       "battery workshop",
+       "paint",
+       "old paint",
+       "eats soil",
+       "pica",
+       "eats paint",
+       "herbal medicine",
+       "solder",
+       "lead"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "battery",
+       "batteries",
+       "battery workshop",
+       "paint",
+       "old paint",
+       "eats soil",
+       "pica",
+       "eats paint",
+       "herbal medicine",
+       "solder",
+       "lead"
+      ],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "leprosy",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Pale numb patch, painless burn, thick nerve",
+      "keywords": [
+       "numb patch",
+       "pale patch",
+       "white patch",
+       "patch without feeling",
+       "patch with no feeling",
+       "patch on skin",
+       "skin patch",
+       "patches on skin",
+       "leprosy",
+       "hansen",
+       "hansens",
+       "thick nerve",
+       "thickened nerve",
+       "painless burn",
+       "painless burns",
+       "painless ulcer",
+       "painless wound",
+       "burns without pain",
+       "ulcer on sole",
+       "ulcer on the sole",
+       "foot ulcer",
+       "on mdt",
+       "eyebrows falling",
+       "loss of eyebrows"
+      ]
+     }
+    ],
+    "fromM": 36,
+    "said": [
+     {
+      "words": [
+       "numb patch",
+       "pale patch",
+       "white patch",
+       "patch without feeling",
+       "patch with no feeling",
+       "patch on skin",
+       "skin patch",
+       "patches on skin",
+       "leprosy",
+       "hansen",
+       "hansens",
+       "thick nerve",
+       "thickened nerve",
+       "painless burn",
+       "painless burns",
+       "painless ulcer",
+       "painless wound",
+       "burns without pain",
+       "ulcer on sole",
+       "ulcer on the sole",
+       "foot ulcer",
+       "on mdt",
+       "eyebrows falling",
+       "loss of eyebrows"
+      ],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "low-calcium",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Hands cramp shut; bowed legs, kept indoors, seizures",
+      "keywords": [
+       "neck surgery",
+       "thyroid surgery",
+       "thyroidectomy",
+       "after thyroid operation",
+       "kidney failure",
+       "ckd",
+       "bone pain",
+       "breastfeeding",
+       "cataract",
+       "low calcium",
+       "seizure",
+       "seizures",
+       "fits",
+       "pancreatitis",
+       "bowed legs",
+       "rickets",
+       "cramps"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["bowed legs", "rickets", "seizure", "seizures"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "anxiety-panic",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Tachypnoea, fear, both hands and the mouth; exam",
+      "keywords": [
+       "anxiety",
+       "anxious",
+       "panic",
+       "panic attack",
+       "stress",
+       "fear",
+       "palpitations",
+       "fast breathing",
+       "breathing fast",
+       "hyperventilating",
+       "hyperventilation",
+       "chest tightness",
+       "quarrel",
+       "fight at home",
+       "worried",
+       "exam",
+       "exams"
+      ]
+     }
+    ],
+    "fromM": 72,
+    "said": [
+     {
+      "words": [
+       "anxiety",
+       "anxious",
+       "panic",
+       "panic attack",
+       "stress",
+       "fear",
+       "palpitations",
+       "fast breathing",
+       "breathing fast",
+       "hyperventilating",
+       "hyperventilation",
+       "chest tightness",
+       "quarrel",
+       "fight at home",
+       "worried",
+       "exam",
+       "exams",
+       "exam",
+       "exams"
+      ],
+      "add": 1.3
+     }
+    ]
+   },
+   {
+    "id": "functional-weakness",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Changes as you watch; exam, bullying, a quarrel",
+      "keywords": [
+       "quarrel",
+       "after quarrel",
+       "after a quarrel",
+       "stress",
+       "tension",
+       "after fight",
+       "family problem",
+       "domestic violence",
+       "exam",
+       "exams",
+       "other students too",
+       "comes and goes",
+       "normal tests",
+       "normal reports",
+       "bullying",
+       "school"
+      ]
+     }
+    ],
+    "fromM": 84,
+    "said": [
+     {
+      "words": [
+       "quarrel",
+       "after quarrel",
+       "after a quarrel",
+       "stress",
+       "tension",
+       "after fight",
+       "family problem",
+       "domestic violence",
+       "exam",
+       "exams",
+       "other students too",
+       "comes and goes",
+       "normal tests",
+       "normal reports",
+       "exam",
+       "exams",
+       "bullying"
+      ],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "nerve-pressure",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Plaster, or slept or sat on it",
+      "keywords": [
+       "slept on arm",
+       "slept on the arm",
+       "slept on hand",
+       "after sleeping",
+       "woke up with",
+       "on waking",
+       "crutches",
+       "crutch",
+       "sitting cross legged",
+       "cross legged",
+       "crossed legs",
+       "squatting for long",
+       "after squatting",
+       "squatting",
+       "after surgery",
+       "after operation",
+       "tight plaster",
+       "plaster",
+       "cast",
+       "tight boots",
+       "after drinking",
+       "drunk",
+       "coma",
+       "bedridden",
+       "lost weight",
+       "potato digging",
+       "harvest",
+       "kneeling",
+       "meditation",
+       "prostration",
+       "prostrations",
+       "pop",
+       "after plaster",
+       "slab",
+       "tight bandage",
+       "bandage",
+       "splint",
+       "tourniquet",
+       "tight band"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "slept on arm",
+       "slept on the arm",
+       "slept on hand",
+       "after sleeping",
+       "woke up with",
+       "on waking",
+       "plaster",
+       "pop",
+       "cast",
+       "after plaster",
+       "tight plaster",
+       "slab",
+       "tight bandage",
+       "bandage",
+       "splint",
+       "tourniquet",
+       "tight band"
+      ],
+      "add": 1.3
+     }
+    ]
+   },
+   {
+    "id": "ulnar-nerve",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Little finger numb; an old elbow fracture",
+      "keywords": [
+       "little finger",
+       "ring finger",
+       "ring and little finger",
+       "little and ring finger",
+       "elbow",
+       "leaning on elbow",
+       "bent elbow",
+       "elbow fracture",
+       "claw hand",
+       "ulnar"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "little finger",
+       "ring finger",
+       "ring and little finger",
+       "little and ring finger",
+       "elbow",
+       "leaning on elbow"
+      ],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "tight-limb",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A plaster, bandage, thread or band that is tight",
+      "keywords": [
+       "plaster",
+       "pop",
+       "cast",
+       "after plaster",
+       "tight plaster",
+       "slab",
+       "tight bandage",
+       "bandage",
+       "splint",
+       "tourniquet",
+       "tight band",
+       "thread",
+       "hair",
+       "band"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "plaster",
+       "pop",
+       "cast",
+       "after plaster",
+       "tight plaster",
+       "slab",
+       "tight bandage",
+       "bandage",
+       "splint",
+       "tourniquet",
+       "tight band",
+       "thread",
+       "band"
+      ],
+      "add": 2.8
+     }
+    ]
+   },
+   {
+    "id": "compartment-syndrome",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "After an injury; pain far too strong, tense",
+      "keywords": [
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "had a fall",
+       "after a fall",
+       "after fall",
+       "fall from",
+       "severe pain",
+       "tense",
+       "tight"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "had a fall",
+       "after a fall",
+       "after fall",
+       "fall from"
+      ],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "limb-ischaemia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Cold, pale, no pulse",
+      "keywords": ["cold", "pale", "no pulse", "pulse not felt", "absent pulse", "pulseless"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["cold", "no pulse", "pulse not felt", "absent pulse", "pulseless"],
+      "sites": ["limb", "leg", "hand", "feet"],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "muscular-dystrophy",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A boy, falls, stairs hard, big calves, walked late",
+      "keywords": [
+       "falls often",
+       "falls frequently",
+       "frequent falls",
+       "big calves",
+       "large calves",
+       "calf swelling",
+       "waddles",
+       "waddling",
+       "gets up with hands",
+       "climbs up his legs",
+       "gowers",
+       "late walking",
+       "walked late",
+       "brother has same",
+       "uncle has same"
+      ]
+     }
+    ],
+    "who": "m",
+    "fromM": 18,
+    "said": [
+     {
+      "words": [
+       "falls often",
+       "falls frequently",
+       "frequent falls",
+       "big calves",
+       "large calves",
+       "calf swelling",
+       "waddles",
+       "waddling",
+       "gets up with hands",
+       "climbs up his legs",
+       "gowers",
+       "late walking",
+       "walked late",
+       "brother has same",
+       "uncle has same"
+      ],
+      "add": 1.8
+     }
+    ],
+    "people": [
+     {"fromM": 24, "toM": 120, "add": 0.5}
+    ],
+    "days": [
+     {"from": 60, "add": 1},
+     {"to": 21, "add": -1.2}
+    ]
+   },
+   {
+    "id": "spinal-muscular-atrophy",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Floppy, bright eyes, reflexes lost, never sat or stood",
+      "keywords": [
+       "floppy since birth",
+       "weak since birth",
+       "always floppy",
+       "floppy from birth",
+       "weak cry",
+       "weak sucking",
+       "weak suck",
+       "sucks poorly",
+       "no head control",
+       "poor head control",
+       "frog leg",
+       "frog legs",
+       "few movements in womb",
+       "floppy",
+       "does not sit",
+       "cannot sit",
+       "not sitting"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "floppy since birth",
+       "weak since birth",
+       "always floppy",
+       "floppy from birth",
+       "weak cry",
+       "weak sucking",
+       "weak suck",
+       "sucks poorly",
+       "no head control",
+       "poor head control",
+       "frog leg",
+       "frog legs",
+       "few movements in womb",
+       "does not sit",
+       "not sitting"
+      ],
+      "add": 1.5
+     }
+    ],
+    "people": [
+     {"toM": 24, "add": 0.8}
+    ],
+    "days": [
+     {"from": 30, "add": 0.8},
+     {"to": 14, "add": -1}
+    ]
+   },
+   {
+    "id": "cerebral-palsy",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "One hand preferred early, toe walking, hard birth",
+      "keywords": [
+       "since birth",
+       "from birth",
+       "uses only one hand",
+       "uses one hand",
+       "fist closed",
+       "toe walking",
+       "walks on toes",
+       "stiff legs",
+       "legs stiff",
+       "hard birth",
+       "difficult delivery",
+       "premature",
+       "preterm",
+       "did not cry at birth"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "since birth",
+       "from birth",
+       "uses only one hand",
+       "uses one hand",
+       "fist closed",
+       "toe walking",
+       "walks on toes",
+       "stiff legs",
+       "legs stiff",
+       "did not cry at birth"
+      ],
+      "add": 2
+     }
+    ],
+    "people": [
+     {"toM": 60, "add": 0.4}
+    ],
+    "days": [
+     {"from": 60, "add": 0.8},
+     {"to": 21, "add": -1.4}
+    ]
+   },
+   {
+    "id": "spinal-tb",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Back pain for weeks, a hump, TB at home",
+      "keywords": [
+       "tb",
+       "tuberculosis",
+       "tb contact",
+       "night sweats",
+       "evening fever",
+       "hump on back",
+       "gibbus",
+       "weight loss",
+       "lost weight",
+       "hiv",
+       "back pain",
+       "backache",
+       "low back pain",
+       "pain in back"
+      ]
+     }
+    ],
+    "days": [
+     {"from": 14, "add": 0.6}
+    ],
+    "said": [
+     {
+      "words": [
+       "tb",
+       "tuberculosis",
+       "tb contact",
+       "night sweats",
+       "evening fever",
+       "hump on back",
+       "gibbus",
+       "weight loss",
+       "lost weight",
+       "hiv"
+      ],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "spinal-cancer",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Night pain, pale, weeks of weak legs",
+      "keywords": ["night pain", "at night", "pale", "pallor", "weight loss", "getting worse"]
+     }
+    ],
+    "days": [
+     {"from": 10, "add": 0.6}
+    ],
+    "said": [
+     {
+      "words": ["night pain", "weight loss", "getting worse"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "spinal-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall from a tree or a crash",
+      "keywords": [
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "had a fall",
+       "after a fall",
+       "after fall",
+       "fall from"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "had a fall",
+       "after a fall",
+       "after fall",
+       "fall from"
+      ],
+      "add": 2.4
+     }
+    ],
+    "days": [
+     {"from": 30, "add": -0.6}
+    ]
+   },
+   {
+    "id": "cholesteatoma",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Foul ear that runs for months",
+      "keywords": ["foul", "ear discharge", "cholesteatoma"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["foul ear discharge", "cholesteatoma"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "frostbite",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Snow, high pass, wet boots",
+      "keywords": ["snow", "high pass", "cold weather", "wet shoes"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["snow", "high pass", "wet shoes"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "hypothyroidism",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Short, slow, constipated, cold",
+      "keywords": ["constipated", "constipation", "short", "slow", "cold intolerance"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["constipated", "constipation", "short"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "tetanus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Trismus, stiff, spasms, a wound",
+      "keywords": ["stiff jaw", "jaw stiff", "cannot open mouth", "lockjaw", "spasms", "stiff body"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["stiff jaw", "jaw stiff", "cannot open mouth", "lockjaw", "stiff body"],
+      "add": 2.8
+     }
+    ]
+   },
+   {
+    "id": "leukaemia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pale, bruises, bone pain, nodes",
+      "keywords": ["pale", "pallor", "bruises", "bruising", "bone pain", "tired", "petechiae", "gum bleeding"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["pale", "pallor", "bruises", "bruising", "bone pain", "petechiae", "gum bleeding"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "osteomalacia",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Bowed legs, thick wrists, late to walk",
+      "keywords": ["bowed legs", "bow legs", "thick wrists", "late walking", "not walking yet"]
+     }
+    ],
+    "fromM": 6,
+    "said": [
+     {
+      "words": ["bowed legs", "bow legs", "thick wrists"],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "growing-pains",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Both legs ache at night, runs by day",
+      "keywords": ["at night", "evening", "gone by morning", "plays normally", "playing normally", "leg pain"]
+     }
+    ],
+    "onlySaid": true,
+    "fromM": 30,
+    "said": [
+     {
+      "words": ["gone by morning", "plays normally", "playing normally"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "perthes",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Limps for weeks, little pain",
+      "keywords": ["limp", "limping", "limps"]
+     }
+    ],
+    "onlySaid": true,
+    "fromM": 36,
+    "said": [
+     {
+      "words": ["limp", "limping", "limps"],
+      "unless": [
+       "arm limp",
+       "one arm limp",
+       "left arm limp",
+       "right arm limp",
+       "arm is limp",
+       "limp arm",
+       "arm hangs limp",
+       "arm hanging limp"
+      ],
+      "add": 1.4
+     }
+    ],
+    "days": [
+     {"from": 14, "add": 0.9}
+    ]
+   },
+   {
+    "id": "myasthenia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Eyelids droop, worse by evening",
+      "keywords": [
+       "drooping eyelids",
+       "drooping of eyelids",
+       "drooping of both eyelids",
+       "both eyelids drooping",
+       "eyelids drooping",
+       "eyelids droop",
+       "eyelid drooping both sides",
+       "both eyelids droop",
+       "worse in the evening",
+       "weak by evening",
+       "comes and goes",
+       "double vision",
+       "better after rest"
+      ]
+     }
+    ],
+    "fromM": 6,
+    "said": [
+     {
+      "words": ["worse in the evening", "weak by evening", "comes and goes", "better after rest"],
+      "add": 1.9
+     },
+     {
+      "words": [
+       "drooping eyelids",
+       "drooping of eyelids",
+       "drooping of both eyelids",
+       "both eyelids drooping",
+       "eyelids drooping",
+       "eyelids droop",
+       "eyelid drooping both sides",
+       "both eyelids droop",
+       "drooping of upper eyelids",
+       "drooping eyelid",
+       "drooping of eyelid",
+       "eyelid drooping",
+       "eyelid droops",
+       "droopy eyelid",
+       "droopy eyelids",
+       "ptosis",
+       "bilateral ptosis",
+       "heavy eyelids",
+       "eyelids heavy",
+       "eyelids feel heavy",
+       "cannot open eyes",
+       "cannot open the eyes",
+       "unable to open eyes",
+       "cannot keep eyes open"
+      ],
+      "add": 0.9
+     }
+    ]
+   },
+   {
+    "id": "botulism",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fermented or sealed food, others ill; honey",
+      "keywords": [
+       "canned food",
+       "home canned",
+       "sealed jar",
+       "fermented",
+       "fermented food",
+       "fermented fish",
+       "fermented beans",
+       "fermented cheese",
+       "zoethey",
+       "preserved meat",
+       "dried meat",
+       "dried fish",
+       "pickle",
+       "others ill too",
+       "family also ill",
+       "honey",
+       "wound",
+       "injecting drugs",
+       "heroin injection"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "canned food",
+       "home canned",
+       "sealed jar",
+       "fermented",
+       "fermented food",
+       "fermented fish",
+       "fermented beans",
+       "fermented cheese",
+       "zoethey",
+       "preserved meat",
+       "dried meat",
+       "dried fish",
+       "pickle",
+       "others ill too",
+       "family also ill",
+       "honey",
+       "wound",
+       "injecting drugs",
+       "heroin injection",
+       "honey"
+      ],
+      "add": 2.2
+     }
+    ],
+    "days": [
+     {"from": 21, "add": -1}
+    ]
+   },
+   {
+    "id": "krait-bite",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Slept on the floor, abdominal pain, ptosis; often no mark",
+      "keywords": [
+       "snake bite",
+       "snakebite",
+       "slept on floor",
+       "slept on the floor",
+       "sleeping on floor",
+       "sleeping on the floor",
+       "fang marks",
+       "krait",
+       "abdominal pain at night",
+       "woke at night",
+       "drooping eyelids",
+       "drooping of eyelids",
+       "drooping of both eyelids",
+       "both eyelids drooping",
+       "eyelids drooping",
+       "eyelids droop",
+       "abdominal pain",
+       "vomiting"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "snake bite",
+       "snakebite",
+       "slept on floor",
+       "slept on the floor",
+       "sleeping on floor",
+       "sleeping on the floor",
+       "fang marks",
+       "krait",
+       "abdominal pain at night",
+       "woke at night"
+      ],
+      "add": 2.3
+     },
+     {
+      "words": [
+       "drooping eyelids",
+       "drooping of eyelids",
+       "drooping of both eyelids",
+       "both eyelids drooping",
+       "eyelids drooping",
+       "eyelids droop",
+       "eyelid drooping both sides",
+       "both eyelids droop",
+       "drooping of upper eyelids",
+       "drooping eyelid",
+       "drooping of eyelid",
+       "eyelid drooping",
+       "eyelid droops",
+       "droopy eyelid",
+       "droopy eyelids",
+       "ptosis",
+       "bilateral ptosis",
+       "heavy eyelids",
+       "eyelids heavy",
+       "eyelids feel heavy",
+       "cannot open eyes",
+       "cannot open the eyes",
+       "unable to open eyes",
+       "cannot keep eyes open"
+      ],
+      "sites": ["legs", "limb", "bulb"],
+      "add": 0.8
+     }
+    ],
+    "days": [
+     {"from": 4, "add": -2}
+    ]
+   },
+   {
+    "id": "cobra-bite",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A bite that swells, ptosis",
+      "keywords": ["cobra", "snake bite", "snakebite", "bitten by snake", "fang marks"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["cobra", "snake bite", "snakebite", "bitten by snake", "fang marks"],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "eye-nerve-palsy",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "One lid, squint, diplopia",
+      "keywords": ["one eyelid", "squint", "double vision"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["one eyelid", "squint", "double vision"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "pesticide-poisoning",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Spray, drooling, sweating, miosis",
+      "keywords": [
+       "pesticide",
+       "insecticide",
+       "sprayed",
+       "spraying",
+       "organophosphate",
+       "small pupils",
+       "pinpoint pupils",
+       "sweating",
+       "salivation",
+       "drooling",
+       "drank poison"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "pesticide",
+       "insecticide",
+       "sprayed",
+       "spraying",
+       "organophosphate",
+       "small pupils",
+       "pinpoint pupils",
+       "sweating",
+       "salivation",
+       "drooling",
+       "drank poison"
+      ],
+      "add": 2.8
+     },
+     {
+      "words": ["drooling"],
+      "add": 0.8
+     }
+    ]
+   },
+   {
+    "id": "diphtheria",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Membrane in the throat in the weeks before, vaccines missed",
+      "keywords": ["membrane", "diphtheria", "sore throat last month", "unvaccinated", "nasal voice", "milk from nose"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["membrane", "diphtheria", "nasal voice", "milk from nose"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "rabies-illness",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A dog bite months before; fever, tingling at the bite",
+      "keywords": ["dog bite", "bitten by dog", "bite by dog", "fear of water"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["dog bite", "bitten by dog", "bite by dog", "fear of water"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Not yet walking, a bruise, a story that does not fit",
+      "keywords": ["bruise", "bruises", "no history", "unknown injury", "beaten", "hit"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["bruise", "bruises", "no history", "beaten"],
+      "add": 1.3
+     }
+    ],
+    "people": [
+     {"toM": 18, "add": 0.6}
+    ]
+   }
+  ],
+  "testsFrom": [
+   {"from": 0, "score": 2}
+  ],
+  "danger": [
+   {
+    "id": "afp",
+    "ddx": "guillain-barre",
+    "sites": ["legs", "limb", "drop", "proximal", "face", "bulb"],
+    "text": "Acute flaccid paralysis: sudden, limp, reflexes lost. Report today, 2 stools"
+   },
+   {
+    "id": "cord",
+    "ddx": "cauda-equina",
+    "sites": ["legs", "limb", "feet", "leg", "proximal"],
+    "text": "Cord compression: back pain, wet or soiled again, a sensory level"
+   },
+   {
+    "id": "stroke",
+    "ddx": "stroke",
+    "sites": ["stroke", "limb", "face", "facenumb", "afterfit"],
+    "text": "Stroke: sudden, one side, face, speech"
+   },
+   {
+    "id": "pus",
+    "ddx": "septic-arthritis",
+    "sites": ["limb", "legs", "drop"],
+    "text": "Septic arthritis, osteomyelitis: fever, cries when it is moved"
+   },
+   {
+    "id": "brain",
+    "ddx": "space-occupying-lesion",
+    "sites": ["stroke", "limb", "face", "legs", "afterfit"],
+    "text": "Brain tumour: worse over weeks, morning vomiting, unsteady"
+   },
+   {
+    "id": "ear",
+    "ddx": "mastoiditis",
+    "sites": ["face"],
+    "atSite": true,
+    "text": "Mastoiditis, otitis media: ear pain, pus, swelling behind the ear"
+   },
+   {
+    "id": "leuk",
+    "ddx": "leukaemia",
+    "sites": ["face", "legs", "limb"],
+    "text": "Leukaemia: pale, bruises, bone pain"
+   },
+   {
+    "id": "krait",
+    "ddx": "krait-bite",
+    "sites": ["bulb", "legs"],
+    "text": "Krait bite: ptosis, abdominal pain, a night on the floor"
+   },
+   {
+    "id": "k",
+    "ddx": "low-potassium",
+    "sites": ["legs", "proximal"],
+    "text": "Hypokalaemia: limp after days of loose stools"
+   },
+   {
+    "id": "beri",
+    "ddx": "thiamine-deficiency",
+    "sites": ["feet", "legs", "proximal"],
+    "text": "Beriberi: hostel, white rice, leg swelling, breathless"
+   },
+   {
+    "id": "abuse",
+    "ddx": "injury-abuse",
+    "sites": ["limb"],
+    "text": "Non-accidental injury: a limb not used, no clear story"
+   },
+   {
+    "id": "cold",
+    "ddx": "limb-ischaemia",
+    "sites": ["cold", "hand"],
+    "text": "No pulse: elbow fracture, tight plaster or band"
+   },
+   {
+    "id": "calcium",
+    "ddx": "low-calcium",
+    "sites": ["tetany"],
+    "atSite": true,
+    "text": "Hypocalcaemia: seizure, stridor, long QT"
+   }
+  ],
+  "course": [
+   {
+    "from": 0,
+    "to": 28,
+    "sites": ["legs", "limb", "drop"],
+    "text": "under 4 weeks: acute flaccid paralysis until another cause is found"
+   },
+   {
+    "from": 60,
+    "sites": ["legs", "proximal", "limb"],
+    "text": "over 2 months: muscular dystrophy, cerebral palsy, tumour, TB of the spine"
+   },
+   {
+    "from": 90,
+    "sites": ["face"],
+    "text": "over 3 months: refer"
+   }
+  ],
+  "do": [
+   {"text": "Weak, or only painful? Move every joint and press every bone", "lead": true},
+   {
+    "text": "Watch the child walk, run and rise from the floor; then every reflex, plantars, touch",
+    "lead": true
+   },
+   {
+    "text": "Breathing, cough, swallowing; bladder; RBS, potassium",
+    "sites": ["legs", "bulb", "proximal"],
+    "named": true,
+    "lead": true
+   },
+   {
+    "text": "Time last well, RBS, which arm drifts, speech, heart murmur",
+    "sites": ["stroke", "afterfit"],
+    "named": true,
+    "lead": true
+   },
+   {
+    "text": "Forehead first, then both ears and behind them, palate, BP",
+    "sites": ["face"],
+    "named": true,
+    "lead": true
+   },
+   {
+    "text": "Pulled by the hand? Injection? A fall? Undress: bruises, swelling",
+    "sites": ["limb", "drop"],
+    "named": true,
+    "lead": true
+   },
+   {
+    "text": "Report acute flaccid paralysis today; 2 stools 24 hours apart, cold; vaccine card",
+    "sites": ["legs", "limb", "drop"],
+    "named": true
+   },
+   {
+    "text": "Meals at the hostel; who else has it? Battery work, paint, soil eating",
+    "sites": ["feet", "drop", "hand"],
+    "named": true
+   },
+   {
+    "text": "CK in every child who finds stairs hard",
+    "sites": ["proximal"],
+    "named": true
+   },
+   {"text": "Back at once: weaker, choking, stridor, tachypnoea, no urine, drowsy"}
+  ],
+  "avoid": [
+   {
+    "text": "Any IM injection in a limp child",
+    "sites": ["legs", "limb", "drop"],
+    "named": true
+   },
+   {
+    "text": "\"He is only lazy\" or \"growing pains\" without the reflexes",
+    "sites": ["legs", "proximal", "feet"],
+    "named": true
+   },
+   {
+    "text": "Aspirin before a scan",
+    "sites": ["stroke"],
+    "named": true
+   },
+   {
+    "text": "A routine steroid for Bell palsy",
+    "sites": ["face"],
+    "named": true
+   },
+   {
+    "text": "Gentamicin or a sedative in a weak child",
+    "sites": ["bulb", "legs"],
+    "named": true
+   },
+   {
+    "text": "Massage or heat on a limb that is pale, pulseless or swollen",
+    "sites": ["cold", "limb"],
+    "named": true
+   }
+  ],
+  "approach": [
+   {
+    "title": "Acute flaccid paralysis: every child under 15",
+    "points": [
+     "Sudden, limp, within days: Guillain-Barré syndrome, polio, myelitis, injection injury, low potassium.",
+     "Report the same day to the district health officer (NEWARS).",
+     "2 stools, 24 hours apart, within 14 days of the start, 8 to 10 g each, kept cold.",
+     "No IM injection. Examine again at 60 days."
+    ],
+    "sources": ["guide", "stg2024"]
+   },
+   {
+    "title": "Not weak, but will not use it",
+    "points": [
+     "Radial head subluxation: pulled by the hand, arm hangs, no swelling.",
+     "Fracture: a fall, one sore spot; not yet walking: think of harm.",
+     "Septic arthritis, osteomyelitis: fever, cries on moving. Today.",
+     "Transient synovitis: limps after a viral URTI, no fever."
+    ],
+    "sources": ["guide", "imnci2025"]
+   },
+   {
+    "title": "Where is it?",
+    "points": [
+     "Brain: one side, brisk, plantar up.",
+     "Cord: both legs, a level, bladder. Limp in the first days.",
+     "Nerves: reflexes lost, feet first. Muscle: stairs, rising from the floor, reflexes kept.",
+     "Junction: ptosis, tires: krait bite, myasthenia, botulism."
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: tick paralysis (look in the hair), Japanese encephalitis, acute disseminated encephalomyelitis, hereditary neuropathy, periodic paralysis, hydrocephalus or a tethered cord (wet again, a dimple), Perthes disease, hypothyroidism, a mass illness at school.",
+  "extraExam": ["general", "motor", "gait", "cranial", "sensory", "limb", "skin", "growth"],
+  "moreWords": [
+   "acute flaccid paralysis",
+   "afp",
+   "floppy child",
+   "child floppy",
+   "drags leg",
+   "drags one leg",
+   "dragging leg",
+   "dragging one leg",
+   "drags foot",
+   "uses only one hand",
+   "uses one hand only",
+   "hypotonia"
+  ],
+  "moreAlone": ["floppy", "went floppy"],
+  "noButton": ["leg", "facenumb"],
+  "siteLabels": {
+   "legs": "Both legs weak, or stopped walking",
+   "limb": "Does not use one arm or leg",
+   "feet": "Numb or burning feet",
+   "cold": "Cold, pale hand or foot"
+  },
+  "siteDdx": {
+   "stroke": [
+    {"id": "stroke", "weight": 4.6},
+    {"id": "epileptic-fit", "weight": 1.3},
+    {"id": "space-occupying-lesion", "weight": 1.5},
+    {"id": "meningitis-encephalitis", "weight": 1.3},
+    {"id": "low-sugar", "weight": 1.1},
+    {"id": "migraine", "weight": 0.9},
+    {"id": "head-injury", "weight": 0.9},
+    {"id": "cerebral-palsy", "weight": 0.8},
+    {"id": "neurocysticercosis", "weight": 0.7},
+    {"id": "bells-palsy", "weight": 0.4},
+    {"id": "functional-weakness", "weight": 0.3}
+   ],
+   "legs": [
+    {"id": "guillain-barre", "weight": 4.0},
+    {"id": "cauda-equina", "weight": 2.3},
+    {"id": "transverse-myelitis", "weight": 1.7},
+    {"id": "polio", "weight": 1.7},
+    {"id": "low-potassium", "weight": 1.6},
+    {"id": "after-virus-ataxia", "weight": 1.0},
+    {"id": "septic-arthritis", "weight": 0.9},
+    {"id": "transient-synovitis", "weight": 0.8},
+    {"id": "spinal-tb", "weight": 0.9},
+    {"id": "spinal-cancer", "weight": 0.9},
+    {"id": "thiamine-deficiency", "weight": 0.8},
+    {"id": "muscular-dystrophy", "weight": 0.9},
+    {"id": "spinal-muscular-atrophy", "weight": 0.6},
+    {"id": "cerebral-palsy", "weight": 0.5},
+    {"id": "krait-bite", "weight": 0.6},
+    {"id": "leukaemia", "weight": 0.6},
+    {"id": "spinal-injury", "weight": 0.5},
+    {"id": "osteomalacia", "weight": 0.5},
+    {"id": "meningitis-encephalitis", "weight": 0.5},
+    {"id": "space-occupying-lesion", "weight": 0.5},
+    {"id": "functional-weakness", "weight": 0.5},
+    {"id": "myasthenia", "weight": 0.4},
+    {"id": "pesticide-poisoning", "weight": 0.4},
+    {"id": "botulism", "weight": 0.2},
+    {"id": "growing-pains", "weight": 0.3},
+    {"id": "injury-abuse", "weight": 0.2},
+    {"id": "limb-fracture", "weight": 0.4},
+    {"id": "b12-deficiency", "weight": 0.1},
+    {"id": "neuropathy", "weight": 0.2},
+    {"id": "low-sugar", "weight": 0.2},
+    {"id": "cobra-bite", "weight": 0.2},
+    {"id": "rabies-illness", "weight": 0.1},
+    {"id": "diphtheria", "weight": 0.1}
+   ],
+   "limb": [
+    {"id": "limb-fracture", "weight": 2.2},
+    {"id": "septic-arthritis", "weight": 2.1},
+    {"id": "pulled-elbow", "weight": 2.0},
+    {"id": "polio", "weight": 1.5},
+    {"id": "stroke", "weight": 1.5},
+    {"id": "nerve-injury", "weight": 1.2},
+    {"id": "guillain-barre", "weight": 0.9},
+    {"id": "transient-synovitis", "weight": 0.7},
+    {"id": "injury-abuse", "weight": 0.9},
+    {"id": "space-occupying-lesion", "weight": 0.8},
+    {"id": "cerebral-palsy", "weight": 0.9},
+    {"id": "nerve-pressure", "weight": 0.4},
+    {"id": "cauda-equina", "weight": 0.5},
+    {"id": "epileptic-fit", "weight": 0.4},
+    {"id": "low-sugar", "weight": 0.3},
+    {"id": "leukaemia", "weight": 0.5},
+    {"id": "perthes", "weight": 0.4},
+    {"id": "limb-ischaemia", "weight": 0.3},
+    {"id": "tight-limb", "weight": 0.3},
+    {"id": "compartment-syndrome", "weight": 0.3},
+    {"id": "spinal-cancer", "weight": 0.3},
+    {"id": "meningitis-encephalitis", "weight": 0.4},
+    {"id": "neurocysticercosis", "weight": 0.3},
+    {"id": "functional-weakness", "weight": 0.2},
+    {"id": "head-injury", "weight": 0.3}
+   ],
+   "drop": [
+    {"id": "nerve-injury", "weight": 3.0},
+    {"id": "nerve-pressure", "weight": 2.0},
+    {"id": "lead-poisoning", "weight": 1.4},
+    {"id": "polio", "weight": 1.3},
+    {"id": "guillain-barre", "weight": 1.0},
+    {"id": "leprosy", "weight": 1.0},
+    {"id": "neuropathy", "weight": 0.7},
+    {"id": "cauda-equina", "weight": 0.7},
+    {"id": "spinal-cancer", "weight": 0.4},
+    {"id": "cerebral-palsy", "weight": 0.5},
+    {"id": "limb-fracture", "weight": 0.7}
+   ],
+   "face": [
+    {"id": "bells-palsy", "weight": 3.4},
+    {"id": "stroke", "weight": 1.8},
+    {"id": "ear-infection", "weight": 1.3},
+    {"id": "mastoiditis", "weight": 0.8},
+    {"id": "ramsay-hunt", "weight": 0.8},
+    {"id": "space-occupying-lesion", "weight": 0.9},
+    {"id": "cholesteatoma", "weight": 0.5},
+    {"id": "leukaemia", "weight": 0.5},
+    {"id": "guillain-barre", "weight": 0.6},
+    {"id": "head-injury", "weight": 0.5},
+    {"id": "meningitis-encephalitis", "weight": 0.4}
+   ],
+   "feet": [
+    {"id": "thiamine-deficiency", "weight": 2.4},
+    {"id": "guillain-barre", "weight": 1.4},
+    {"id": "neuropathy", "weight": 1.4},
+    {"id": "leprosy", "weight": 0.8},
+    {"id": "cauda-equina", "weight": 0.7},
+    {"id": "transverse-myelitis", "weight": 0.6},
+    {"id": "b12-deficiency", "weight": 0.6},
+    {"id": "anxiety-panic", "weight": 0.7},
+    {"id": "lead-poisoning", "weight": 0.5},
+    {"id": "low-calcium", "weight": 0.4},
+    {"id": "spinal-tb", "weight": 0.2},
+    {"id": "functional-weakness", "weight": 0.3}
+   ],
+   "hand": [
+    {"id": "nerve-injury", "weight": 1.8},
+    {"id": "tight-limb", "weight": 1.4},
+    {"id": "anxiety-panic", "weight": 1.3},
+    {"id": "ulnar-nerve", "weight": 1.0},
+    {"id": "limb-fracture", "weight": 1.2},
+    {"id": "leprosy", "weight": 0.9},
+    {"id": "low-calcium", "weight": 0.8},
+    {"id": "nerve-pressure", "weight": 0.9},
+    {"id": "stroke", "weight": 0.8},
+    {"id": "neuropathy", "weight": 0.6},
+    {"id": "compartment-syndrome", "weight": 0.7},
+    {"id": "limb-ischaemia", "weight": 0.6},
+    {"id": "migraine", "weight": 0.6},
+    {"id": "thiamine-deficiency", "weight": 0.4}
+   ],
+   "leg": [
+    {"id": "nerve-injury", "weight": 1.8},
+    {"id": "nerve-pressure", "weight": 1.0},
+    {"id": "limb-fracture", "weight": 0.9},
+    {"id": "leprosy", "weight": 0.9},
+    {"id": "cauda-equina", "weight": 1.0},
+    {"id": "stroke", "weight": 0.7},
+    {"id": "polio", "weight": 0.7},
+    {"id": "spinal-cancer", "weight": 0.5},
+    {"id": "guillain-barre", "weight": 0.7}
+   ],
+   "cold": [
+    {"id": "limb-ischaemia", "weight": 2.8},
+    {"id": "tight-limb", "weight": 2.2},
+    {"id": "compartment-syndrome", "weight": 1.8},
+    {"id": "limb-fracture", "weight": 1.6},
+    {"id": "frostbite", "weight": 0.8},
+    {"id": "septic-arthritis", "weight": 0.5}
+   ],
+   "bulb": [
+    {"id": "krait-bite", "weight": 2.6},
+    {"id": "myasthenia", "weight": 2.2},
+    {"id": "guillain-barre", "weight": 1.6},
+    {"id": "botulism", "weight": 1.2},
+    {"id": "eye-nerve-palsy", "weight": 0.8},
+    {"id": "stroke", "weight": 0.7},
+    {"id": "diphtheria", "weight": 0.6},
+    {"id": "space-occupying-lesion", "weight": 0.7},
+    {"id": "pesticide-poisoning", "weight": 0.6},
+    {"id": "cobra-bite", "weight": 0.5},
+    {"id": "polio", "weight": 0.5},
+    {"id": "meningitis-encephalitis", "weight": 0.5},
+    {"id": "spinal-muscular-atrophy", "weight": 0.3},
+    {"id": "rabies-illness", "weight": 0.1}
+   ],
+   "proximal": [
+    {"id": "muscular-dystrophy", "weight": 3.4},
+    {"id": "osteomalacia", "weight": 1.4},
+    {"id": "guillain-barre", "weight": 1.3},
+    {"id": "low-potassium", "weight": 0.8},
+    {"id": "spinal-muscular-atrophy", "weight": 1.0},
+    {"id": "myasthenia", "weight": 0.8},
+    {"id": "spinal-cancer", "weight": 0.6},
+    {"id": "thiamine-deficiency", "weight": 0.7},
+    {"id": "hypothyroidism", "weight": 0.6},
+    {"id": "cauda-equina", "weight": 0.5},
+    {"id": "cerebral-palsy", "weight": 0.6},
+    {"id": "leukaemia", "weight": 0.4},
+    {"id": "transient-synovitis", "weight": 0.3}
+   ],
+   "afterfit": [
+    {"id": "stroke", "weight": 4.0},
+    {"id": "epileptic-fit", "weight": 2.6},
+    {"id": "meningitis-encephalitis", "weight": 1.6},
+    {"id": "low-sugar", "weight": 1.4},
+    {"id": "space-occupying-lesion", "weight": 1.3},
+    {"id": "neurocysticercosis", "weight": 1.1},
+    {"id": "head-injury", "weight": 1.0}
+   ],
+   "tetany": [
+    {"id": "low-calcium", "weight": 3.2},
+    {"id": "anxiety-panic", "weight": 2.0},
+    {"id": "tetanus", "weight": 0.9},
+    {"id": "low-potassium", "weight": 0.6},
+    {"id": "osteomalacia", "weight": 0.6}
+   ],
+   "facenumb": [
+    {"id": "migraine", "weight": 1.6},
+    {"id": "stroke", "weight": 1.6},
+    {"id": "head-injury", "weight": 0.4},
+    {"id": "anxiety-panic", "weight": 1.1},
+    {"id": "space-occupying-lesion", "weight": 0.9},
+    {"id": "bells-palsy", "weight": 0.8},
+    {"id": "low-calcium", "weight": 0.8}
+   ],
+   "waste": [
+    {"id": "muscular-dystrophy", "weight": 1.8},
+    {"id": "spinal-muscular-atrophy", "weight": 1.5},
+    {"id": "neuropathy", "weight": 1.6},
+    {"id": "polio", "weight": 1.0},
+    {"id": "cerebral-palsy", "weight": 1.0},
+    {"id": "nerve-injury", "weight": 0.9},
+    {"id": "spinal-cancer", "weight": 0.7},
+    {"id": "leprosy", "weight": 0.6}
    ]
   }
  }

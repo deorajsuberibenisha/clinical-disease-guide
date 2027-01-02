@@ -53,7 +53,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Limb level with the heart, antivenom first when there are signs of venom, and the surgeon now. No cut until the blood clots: most swollen limbs do not need one.",
   "sources": ["snakebite-bt2024", "who-snake2016", "guide"],
   "short": "Compartment syndrome or tourniquet",
-  "weights": {"snake-bite": 0.6},
+  "weights": {"snake-bite": 0.6, "limb-weakness": 0.3},
   "signs": ["compartment syndrome"],
   "look": [
    {"sys": "skin", "text": "A band still on? Limb tense, cold, pale"},
@@ -188,6 +188,65 @@ OPD_DATA.add("ddx", {
        "cannot move toes",
        "cannot move fingers",
        "tingling"
+      ]
+     ]
+    },
+    {
+     "text": "Numb, cold or weak beyond a plaster, a slab or a bandage: open every layer to the skin now, limb level with the heart. Pain on stretching the fingers or toes, or no better in 30 minutes: compartment syndrome, surgeon now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["hand", "leg", "feet", "limb", "drop", "cold"],
+     "all": [
+      [
+       "plaster",
+       "pop",
+       "cast",
+       "after plaster",
+       "tight plaster",
+       "slab",
+       "tight bandage",
+       "bandage",
+       "splint",
+       "tourniquet",
+       "tight band"
+      ]
+     ]
+    },
+    {
+     "text": "Numb, cold or weak beyond a plaster, a slab or a bandage: open every layer to the skin now, limb level with the heart. Pain on stretching the fingers or toes, or no better in 30 minutes: compartment syndrome, surgeon now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "all": [
+      [
+       "plaster",
+       "pop",
+       "cast",
+       "after plaster",
+       "tight plaster",
+       "slab",
+       "tight bandage",
+       "bandage",
+       "splint",
+       "tourniquet",
+       "tight band"
+      ],
+      [
+       "fingers blue",
+       "blue fingers",
+       "toes blue",
+       "blue toes",
+       "fingers cold",
+       "cold fingers",
+       "toes cold",
+       "fingers swollen",
+       "swollen fingers",
+       "toes swollen",
+       "blue and numb",
+       "numb and blue",
+       "swollen and numb",
+       "numb and swollen"
       ]
      ]
     }

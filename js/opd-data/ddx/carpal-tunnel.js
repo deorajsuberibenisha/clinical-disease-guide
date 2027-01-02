@@ -53,7 +53,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Splint the wrist straight every night for 6 to 8 weeks. Refer for surgery if it is always numb, weak or wasted.",
   "sources": ["guide", "murtagh-ch52"],
   "short": "Carpal tunnel syndrome",
-  "weights": {"joint-pain": 0.6, "fever": -2},
+  "weights": {"joint-pain": 0.6, "fever": -2, "limb-weakness": 2.2},
   "signs": ["carpal tunnel", "tinel", "phalen"],
   "look": [
    {"sys": "cns", "text": "Thumb power, thin thumb pad, feeling in the first fingers"}

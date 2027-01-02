@@ -83,7 +83,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Start today. ENT this week; eye that does not close or hurts: eye unit.",
   "sources": ["guide", "neml2025"],
   "short": "Ramsay Hunt syndrome",
-  "weights": {"ear": 0.5},
+  "weights": {"ear": 0.5, "limb-weakness": 0.4},
   "signs": ["ramsay hunt", "herpes zoster oticus", "zoster oticus"],
   "look": [
    {"sys": "ent", "text": "Blisters: canal, pinna, palate, tongue"},
@@ -314,6 +314,19 @@ OPD_DATA.add("ddx", {
     "slurred speech",
     "weakness of one side",
     "one sided weakness"
+   ],
+   "more": [
+    {
+     "text": "Facial palsy with ear pain or blisters on the ear or palate: Ramsay Hunt syndrome. Treat today (see Treatment), tape the eye shut at night, ENT this week",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["face"],
+     "all": [
+      ["ear pain", "earache", "blisters", "blisters in ear", "blister", "vesicles"]
+     ],
+     "unless": ["slurred speech", "weakness of one side"]
+    }
    ]
   },
   "finds": [

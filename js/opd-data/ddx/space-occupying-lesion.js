@@ -65,7 +65,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch45"],
   "short": "Raised intracranial pressure",
-  "weights": {"headache": 2, "diarrhoea-vomiting": 0.4, "dizziness": 0.4},
+  "weights": {"headache": 2, "diarrhoea-vomiting": 0.4, "dizziness": 0.4, "limb-weakness": 0.7},
   "signs": [],
   "look": [
    {"sys": "eyes", "text": "Papilloedema"},
@@ -91,7 +91,29 @@ OPD_DATA.add("ddx", {
      "cancer"
     ]
    ],
-   "sites": ["unsteady"]
+   "sites": ["unsteady"],
+   "more": [
+    {
+     "text": "Weakness that grows week by week, with morning headache, vomiting, seizures or a known cancer: brain tumour or abscess until a CT. Refer today, no lumbar puncture first",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["stroke", "limb", "face", "facenumb"],
+     "all": [
+      [
+       "for weeks",
+       "since weeks",
+       "getting worse",
+       "worsening",
+       "progressive",
+       "gradually",
+       "increasing",
+       "known cancer"
+      ],
+      ["headache", "morning headache", "vomiting", "seizure", "seizures", "fits", "known cancer"]
+     ]
+    }
+   ]
   },
   "finds": [
    ["papilloedema", 3],

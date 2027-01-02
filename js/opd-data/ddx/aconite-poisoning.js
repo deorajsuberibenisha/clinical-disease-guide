@@ -77,7 +77,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "ECG now and on a monitor for 24 hours; refer with any irregular beat. Unstable VT: shock. Cardiac arrest: long CPR, the heart can recover.",
   "sources": ["stg2024", "guide"],
   "short": "Aconite poisoning",
-  "weights": {"poison": 1.5},
+  "weights": {"poison": 1.5, "limb-weakness": 0.2},
   "signs": ["aconite", "tshendu"],
   "look": [
    {"sys": "cvs", "text": "Irregular pulse, hypotension"},

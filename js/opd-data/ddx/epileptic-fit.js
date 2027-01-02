@@ -136,7 +136,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "neml2025", "murtagh-ch43"],
   "short": "Seizure (epilepsy)",
-  "weights": {"dizziness": 0.4},
+  "weights": {"dizziness": 0.4, "limb-weakness": 0.5},
   "signs": [
    "seizure",
    "seizures",

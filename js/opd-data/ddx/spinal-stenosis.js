@@ -80,7 +80,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Exercises that bend forward, a stick, walking with rests. Refer if no better after 3 months, or the legs are weak.",
   "sources": ["guide", "murtagh-ch27"],
   "short": "Spinal stenosis",
-  "weights": {"back-pain": 1.2, "fever": -2},
+  "weights": {"back-pain": 1.2, "fever": -2, "limb-weakness": 0.8},
   "signs": [],
   "look": [
    {"sys": "cvs", "text": "Foot pulses"}

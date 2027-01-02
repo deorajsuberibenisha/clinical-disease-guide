@@ -198,7 +198,49 @@ OPD_DATA.add("ddx", {
    ],
    "only": {
     "complaints": ["diarrhoea-vomiting"]
-   }
+   },
+   "more": [
+    {
+     "text": "Severe dehydration: IV fluids now (see Treatment), check the RBS, look again every 15 to 30 minutes",
+     "only": {
+      "complaints": ["diarrhoea-vomiting"]
+     },
+     "all": [
+      [
+       "loose motion",
+       "loose motions",
+       "loose stool",
+       "loose stools",
+       "watery stool",
+       "watery stools",
+       "watery motions",
+       "diarrhoea",
+       "diarrhea",
+       "vomiting",
+       "vomited",
+       "vomits",
+       "loose vomiting"
+      ],
+      [
+       "severe dehydration",
+       "severely dehydrated",
+       "dehydrated",
+       "sunken eyes",
+       "eyes sunken",
+       "skin pinch slow",
+       "slow skin pinch",
+       "skin pinch goes back slowly",
+       "weak pulse",
+       "thready pulse",
+       "feeble pulse",
+       "no urine",
+       "not passed urine",
+       "not passing urine",
+       "anuria"
+      ]
+     ]
+    }
+   ]
   },
   "avoidOnly": {
    "complaints": ["abdominal-pain", "fever"],

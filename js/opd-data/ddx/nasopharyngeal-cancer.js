@@ -15,7 +15,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer to ENT now as a suspected cancer, for a look at the nasopharynx and a biopsy.",
   "sources": ["guide", "murtagh-ch39"],
   "short": "Nasopharyngeal carcinoma",
-  "weights": {"ear": 0.35},
+  "weights": {"ear": 0.35, "limb-weakness": 0.15},
   "signs": ["nasopharyngeal carcinoma", "nasopharyngeal cancer"],
   "look": [
    {"sys": "nodes", "text": "High in the neck behind the jaw, hard"},

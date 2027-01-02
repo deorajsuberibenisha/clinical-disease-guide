@@ -87,7 +87,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Warm water, 37 to 39 °C, for 15 to 30 minutes, with pain relief. No rubbing, no fire. Dry, loose dressings between the toes, raised, refer.",
   "sources": ["guide"],
   "short": "Frostbite",
-  "weights": {"injury": 0.1},
+  "weights": {"injury": 0.1, "limb-weakness": 0.2},
   "signs": [
    "frostbite",
    "frost bite",

@@ -98,7 +98,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Staff: gloves and apron. Clothes off, wash skin and hair with soap and water. On the left side, suction, oxygen. The antidote until the chest is clear, then refer with the infusion running. Watch at least 72 hours.",
   "sources": ["stg2024", "neml2025", "guide"],
   "short": "Organophosphate or carbamate poisoning",
-  "weights": {"poison": 2.4},
+  "weights": {"poison": 2.4, "limb-weakness": 0.3},
   "signs": ["smell of pesticide", "pesticide smell", "garlic smell", "fasciculations"],
   "look": [
    {"sys": "general", "text": "Sweating, drooling, smell"},
@@ -460,6 +460,27 @@ OPD_DATA.add("ddx", {
       "last year",
       "months ago",
       "in childhood"
+     ]
+    },
+    {
+     "text": "Weak limbs with miosis, drooling, sweating, or after spraying: organophosphate. Airway and suction, wash the skin, treat now (see Treatment), refer; the breathing can fail on day 1 to 4",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["legs", "limb", "bulb", "waste", "proximal"],
+     "all": [
+      [
+       "pesticide",
+       "insecticide",
+       "sprayed",
+       "spraying",
+       "organophosphate",
+       "small pupils",
+       "pinpoint pupils",
+       "salivation",
+       "drooling",
+       "drank poison"
+      ]
      ]
     }
    ]

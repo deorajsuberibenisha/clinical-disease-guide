@@ -111,7 +111,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer: an MRI within a week, within 24 hours if the legs are weak.",
   "sources": ["guide", "murtagh-ch27"],
   "short": "Spinal metastases or myeloma",
-  "weights": {"back-pain": 0.8, "fever": 0},
+  "weights": {"back-pain": 0.8, "fever": 0, "limb-weakness": 0.6},
   "signs": [
    "known cancer",
    "breast cancer",

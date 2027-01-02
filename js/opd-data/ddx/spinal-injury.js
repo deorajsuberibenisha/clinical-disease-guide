@@ -104,7 +104,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Collar if the neck may be hurt, a firm board for moving only, log roll. Refer with weak legs, a broken vertebra, or pain that stops them walking.",
   "sources": ["stg2024", "guide"],
   "short": "Spinal trauma",
-  "weights": {"back-pain": 0.3, "fever": -2, "chest-pain": 0.2, "injury": 0.5},
+  "weights": {"back-pain": 0.3, "fever": -2, "chest-pain": 0.2, "injury": 0.5, "limb-weakness": 0.4},
   "signs": [],
   "look": [
    {"sys": "msk", "text": "Log roll: tender spine, a step, bruises; heels and pelvis"},
@@ -478,6 +478,94 @@ OPD_DATA.add("ddx", {
        "paraplegia",
        "quadriplegia"
       ]
+     ]
+    },
+    {
+     "text": "Weak or numb limbs after a fall, a crash or a load on the head: spine injury until excluded. Neck and back still (collar, log roll), power, feeling, anal tone, X-ray, refer now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["legs", "limb", "hand", "feet"],
+     "all": [
+      [
+       "fell",
+       "fall",
+       "fell down",
+       "after a fall",
+       "after fall",
+       "accident",
+       "rta",
+       "landslide",
+       "rock fall",
+       "diving",
+       "hit by a rock",
+       "load fell",
+       "fell from tree",
+       "fell from a tree",
+       "fell from height",
+       "neck injury",
+       "back injury",
+       "spine injury",
+       "injury"
+      ],
+      [
+       "weak",
+       "weakness",
+       "weaker",
+       "paralysed",
+       "paralyzed",
+       "paralysis",
+       "paraplegia",
+       "paraparesis",
+       "quadriplegia",
+       "quadriparesis",
+       "floppy",
+       "stopped moving",
+       "no power",
+       "heavy",
+       "heaviness",
+       "gives way",
+       "numb",
+       "numbness",
+       "tingling",
+       "pins and needles",
+       "pins needles",
+       "ascending",
+       "going up",
+       "stopped walking",
+       "suddenly cannot walk",
+       "suddenly stopped walking",
+       "dead feeling",
+       "loss of power",
+       "no feeling"
+      ]
+     ],
+     "unless": [
+      "tripped",
+      "falls while walking",
+      "plaster",
+      "pop",
+      "cast",
+      "after plaster",
+      "tight plaster",
+      "slab",
+      "tight bandage",
+      "bandage",
+      "splint",
+      "tourniquet",
+      "tight band",
+      "cut",
+      "laceration",
+      "knife",
+      "patang",
+      "glass",
+      "stab",
+      "stabbed",
+      "wound",
+      "sickle",
+      "chainsaw",
+      "saw",
+      "cut injury"
      ]
     }
    ]

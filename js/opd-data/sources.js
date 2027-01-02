@@ -310,5 +310,32 @@ OPD_DATA.add("sources", {
  "roberts-ch64": {
   "cite": "Roberts and Hedges' Clinical Procedures in Emergency Medicine and Acute Care. 7th ed. Chapter 64: Otolaryngologic procedures."
  },
- "macleod-ch9": {"cite": "Macleod's Clinical Examination. 15th ed. Chapter 9: The ear, nose and throat."}
+ "macleod-ch9": {"cite": "Macleod's Clinical Examination. 15th ed. Chapter 9: The ear, nose and throat."},
+ "murtagh-ch22": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 22: Neurological dilemmas."},
+ "murtagh-ch120": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 120: Stroke and transient ischaemic attacks."
+ },
+ "murtagh-ch57": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 57: Walking difficulty and leg swelling."
+ },
+ "msf-thiamine": {
+  "cite": "Médecins Sans Frontières. Essential drugs. Thiamine = vitamin B1 (oral and injectable).",
+  "url": "https://medicalguidelines.msf.org/en/node/929"
+ },
+ "msf-beriberi": {
+  "cite": "Médecins Sans Frontières. Clinical guidelines: diagnosis and treatment manual. Thiamine deficiency (beriberi).",
+  "url": "https://medicalguidelines.msf.org/en/node/651"
+ },
+ "cirse2026": {
+  "cite": "CIRSE standards of practice on acute limb ischaemia. CardioVascular and Interventional Radiology 2026.",
+  "url": "https://link.springer.com/article/10.1007/s00270-026-04622-0"
+ },
+ "gr-test2024": {
+  "cite": "Liang G, et al. Ten-second grip and release test in degenerative cervical myelopathy. Spine 2024 (abstract).",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/38112277/"
+ },
+ "ice-test2010": {
+  "cite": "The use of the ice pack test in myasthenia gravis. JRSM Short Reports 2010.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2984327/"
+ }
 });

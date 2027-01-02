@@ -79,7 +79,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "neml2025"],
   "short": "Hypoglycaemia",
-  "weights": {"dizziness": 1.2, "poison": 0.8},
+  "weights": {"dizziness": 1.2, "poison": 0.8, "limb-weakness": 0.8},
   "signs": [
    "rbs 15",
    "rbs 16",
@@ -888,6 +888,27 @@ OPD_DATA.add("ddx", {
       "diabetic tablets",
       "sugar tablets",
       "diabetes medicine"
+     ]
+    },
+    {
+     "text": "Weak or numb on insulin or diabetes tablets, sweating, odd, or not eaten: RBS now, before anything else; treat under 70 mg/dL (see Treatment)",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "all": [
+      ["insulin", "on insulin", "glipizide", "glibenclamide", "gliclazide", "diabetes tablets"],
+      [
+       "sweating",
+       "sweaty",
+       "confused",
+       "drowsy",
+       "not eaten",
+       "fasting",
+       "shaking",
+       "sudden",
+       "suddenly",
+       "woke up"
+      ]
      ]
     }
    ]

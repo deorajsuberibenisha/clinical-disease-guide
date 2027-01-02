@@ -891,5 +891,37 @@ OPD_DATA.add("tests", {
   "sources": ["hss2019", "stg2024", "guide"],
   "who": null,
   "short": "Dental or jaw X-ray"
+ },
+ "vitamin-b12": {
+  "name": "Vitamin B12 level",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": false, "H1": false, "RRH": false, "NRH": true},
+  "where": "HSS 2019, Clinical laboratory services, row 2.18",
+  "note": "JDWNRH only: ask whether blood can be sent. Below that, the CBC (MCV) and the blood smear.",
+  "sources": ["hss2019", "guide"],
+  "short": "Vitamin B12"
+ },
+ "nerve-conduction": {
+  "name": "Nerve conduction study",
+  "levels": null,
+  "where": "Not named in HSS 2019",
+  "note": "Ring the neurologist or physician at JDWNRH. The examination decides; do not wait for it.",
+  "sources": ["hss2019", "guide"],
+  "short": "Nerve conduction"
+ },
+ "limb-doppler": {
+  "name": "Doppler ultrasound of the limb arteries",
+  "levels": {"PHC": false, "THC": false, "H3": false, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "HSS 2019, General services, row 18.3 (advanced sonography)",
+  "note": "Needs a trained person: check locally. Never wait for it in a cold limb: feel the pulses and refer.",
+  "sources": ["hss2019", "guide"],
+  "short": "Doppler of the limb arteries"
+ },
+ "afp-stool": {
+  "name": "Stool for poliovirus: 2 samples, at least 24 hours apart",
+  "levels": {"PHC": true, "THC": true, "H3": true, "H2": true, "H1": true, "RRH": true, "NRH": true},
+  "where": "This guide's chapter on polio and acute flaccid paralysis (Bhutan surveillance)",
+  "note": "8 to 10 g each, within 14 days of the first weakness, in a clean screw-cap bottle, kept cold, sent with the form through the EPI programme, Thimphu.",
+  "sources": ["guide", "stg2024"],
+  "short": "Stool for poliovirus (2 samples)"
  }
 });

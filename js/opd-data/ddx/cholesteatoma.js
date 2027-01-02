@@ -86,7 +86,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "ENT: at the regional referral hospitals and JDWNRH. Surgery is the only cure: refer within weeks; today with vertigo, headache, fever or facial palsy. No syringe, no water.",
   "sources": ["guide", "stg2024", "murtagh-ch39"],
   "short": "Cholesteatoma",
-  "weights": {"ear": 0.8},
+  "weights": {"ear": 0.8, "limb-weakness": 0.2},
   "signs": [
    "attic perforation",
    "attic crust",
@@ -374,6 +374,18 @@ OPD_DATA.add("ddx", {
     "rta",
     "assault",
     "assaulted"
+   ],
+   "more": [
+    {
+     "text": "Facial palsy with a discharging ear: the infection is in the bone. No steroid, no syringe; ENT today, first IV dose when there is fever (see Treatment)",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "sites": ["face"],
+     "all": [
+      ["ear discharge", "discharge from ear", "pus from ear", "cholesteatoma"]
+     ]
+    }
    ]
   },
   "finds": [

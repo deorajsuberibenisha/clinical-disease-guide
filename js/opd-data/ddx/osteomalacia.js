@@ -68,7 +68,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer (STG 2024): the high-dose vitamin D it needs is not on the NEML 2025.",
   "sources": ["stg2024", "guide"],
   "short": "Osteomalacia (vitamin D deficiency)",
-  "weights": {"back-pain": 0.5, "fever": -2, "joint-pain": 0.6},
+  "weights": {"back-pain": 0.5, "fever": -2, "joint-pain": 0.6, "limb-weakness": 0.5},
   "signs": [],
   "look": [
    {"sys": "msk", "text": "Tender shins and ribs, weak thighs, waddling"}

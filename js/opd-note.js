@@ -18,12 +18,12 @@
 
   /* ---------- investigations: what the patient gives or goes to ---------- */
   const GROUPS = {
-    Blood: "cbc malaria-rdt malaria-smear dengue-rapid scrub-igm lepto-serology blood-culture lft rft rbs hiv-rapid crp amylase-lipase troponin hbsag inr tsh coeliac-serology syphilis psa hba1c ck aso calcium brucella-serology hla-b27 protein-electrophoresis uric-acid rheumatoid-factor anti-ccp ana chikungunya-test aptt d-dimer lipids hb ferritin blood-film bnp measles-igm clotting-20 blood-group cross-match fsh-prolactin hcg-blood",
+    Blood: "cbc malaria-rdt malaria-smear dengue-rapid scrub-igm lepto-serology blood-culture lft rft rbs hiv-rapid crp amylase-lipase troponin hbsag inr tsh coeliac-serology syphilis psa hba1c ck aso calcium brucella-serology hla-b27 protein-electrophoresis uric-acid rheumatoid-factor anti-ccp ana chikungunya-test aptt d-dimer lipids hb ferritin blood-film bnp measles-igm vitamin-b12 clotting-20 blood-group cross-match fsh-prolactin hcg-blood",
     Urine: "urine-re urine-ketones urine-culture urine-afb pregnancy-test",
-    Stool: "stool-re stool-occult-blood stool-culture h-pylori-stool c-difficile",
+    Stool: "stool-re stool-occult-blood stool-culture h-pylori-stool c-difficile afp-stool",
     "Swabs and fluids": "csf sputum-afb xpert throat-swab vaginal-swab urethral-swab cervical-swab pus-swab joint-fluid pleural-fluid skin-scraping slit-skin-smear corneal-scraping cervical-screening",
-    Imaging: "cxr ct-head ultrasound-abdomen xray-abdomen ct-abdomen xray-spine xray-pelvis mri-spine ct-aorta dxa xray-joint echo mri-joint ct-lungs ct-chest leg-ultrasound ultrasound-chest ultrasound-breast mri-brain ct-sinuses eye-ultrasound xray-orbit xray-limb xray-jaw",
-    "Other tests": "ecg holter eeg audiogram iop slit-lamp fluorescein refraction endoscopy colonoscopy cystoscopy nasal-endoscopy fnac skin-biopsy cervix-biopsy patch-test"
+    Imaging: "cxr ct-head ultrasound-abdomen xray-abdomen ct-abdomen xray-spine xray-pelvis mri-spine ct-aorta dxa xray-joint echo mri-joint ct-lungs ct-chest leg-ultrasound limb-doppler ultrasound-chest ultrasound-breast mri-brain ct-sinuses eye-ultrasound xray-orbit xray-limb xray-jaw",
+    "Other tests": "ecg holter eeg nerve-conduction audiogram iop slit-lamp fluorescein refraction endoscopy colonoscopy cystoscopy nasal-endoscopy fnac skin-biopsy cervix-biopsy patch-test"
   };
   const OTHER = "Other";
   OPD.testGroups = () => Object.fromEntries(Object.entries(GROUPS).flatMap(([g, ids]) => ids.split(" ").map(id => [id, g])));

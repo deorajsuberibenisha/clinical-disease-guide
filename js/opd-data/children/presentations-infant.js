@@ -3417,7 +3417,67 @@ OPD_DATA.add("infantPresentations", {
        "not using left leg since birth",
        "not using left leg from birth",
        "not using one arm since birth",
-       "not using one arm from birth"
+       "not using one arm from birth",
+       "arm not moving since birth",
+       "arm not moving from birth",
+       "arm not used since birth",
+       "arm not used from birth",
+       "arm does not move since birth",
+       "arm does not move from birth",
+       "hand not moving since birth",
+       "hand not moving from birth",
+       "hand not used since birth",
+       "hand not used from birth",
+       "hand does not move since birth",
+       "hand does not move from birth",
+       "leg not moving since birth",
+       "leg not moving from birth",
+       "leg not used since birth",
+       "leg not used from birth",
+       "leg does not move since birth",
+       "leg does not move from birth",
+       "limb not moving since birth",
+       "limb not moving from birth",
+       "limb not used since birth",
+       "limb not used from birth",
+       "limb does not move since birth",
+       "limb does not move from birth",
+       "right arm not moving since birth",
+       "right arm not moving from birth",
+       "right arm not used since birth",
+       "right arm not used from birth",
+       "right arm does not move since birth",
+       "right arm does not move from birth",
+       "left arm not moving since birth",
+       "left arm not moving from birth",
+       "left arm not used since birth",
+       "left arm not used from birth",
+       "left arm does not move since birth",
+       "left arm does not move from birth",
+       "right leg not moving since birth",
+       "right leg not moving from birth",
+       "right leg not used since birth",
+       "right leg not used from birth",
+       "right leg does not move since birth",
+       "right leg does not move from birth",
+       "left leg not moving since birth",
+       "left leg not moving from birth",
+       "left leg not used since birth",
+       "left leg not used from birth",
+       "left leg does not move since birth",
+       "left leg does not move from birth",
+       "one arm not moving since birth",
+       "one arm not moving from birth",
+       "one arm not used since birth",
+       "one arm not used from birth",
+       "one arm does not move since birth",
+       "one arm does not move from birth",
+       "one leg not moving since birth",
+       "one leg not moving from birth",
+       "one leg not used since birth",
+       "one leg not used from birth",
+       "one leg does not move since birth",
+       "one leg does not move from birth"
       ]
      },
      {
@@ -3471,6 +3531,66 @@ OPD_DATA.add("infantPresentations", {
        "not using left leg from birth",
        "not using one arm since birth",
        "not using one arm from birth",
+       "arm not moving since birth",
+       "arm not moving from birth",
+       "arm not used since birth",
+       "arm not used from birth",
+       "arm does not move since birth",
+       "arm does not move from birth",
+       "hand not moving since birth",
+       "hand not moving from birth",
+       "hand not used since birth",
+       "hand not used from birth",
+       "hand does not move since birth",
+       "hand does not move from birth",
+       "leg not moving since birth",
+       "leg not moving from birth",
+       "leg not used since birth",
+       "leg not used from birth",
+       "leg does not move since birth",
+       "leg does not move from birth",
+       "limb not moving since birth",
+       "limb not moving from birth",
+       "limb not used since birth",
+       "limb not used from birth",
+       "limb does not move since birth",
+       "limb does not move from birth",
+       "right arm not moving since birth",
+       "right arm not moving from birth",
+       "right arm not used since birth",
+       "right arm not used from birth",
+       "right arm does not move since birth",
+       "right arm does not move from birth",
+       "left arm not moving since birth",
+       "left arm not moving from birth",
+       "left arm not used since birth",
+       "left arm not used from birth",
+       "left arm does not move since birth",
+       "left arm does not move from birth",
+       "right leg not moving since birth",
+       "right leg not moving from birth",
+       "right leg not used since birth",
+       "right leg not used from birth",
+       "right leg does not move since birth",
+       "right leg does not move from birth",
+       "left leg not moving since birth",
+       "left leg not moving from birth",
+       "left leg not used since birth",
+       "left leg not used from birth",
+       "left leg does not move since birth",
+       "left leg does not move from birth",
+       "one arm not moving since birth",
+       "one arm not moving from birth",
+       "one arm not used since birth",
+       "one arm not used from birth",
+       "one arm does not move since birth",
+       "one arm does not move from birth",
+       "one leg not moving since birth",
+       "one leg not moving from birth",
+       "one leg not used since birth",
+       "one leg not used from birth",
+       "one leg does not move since birth",
+       "one leg does not move from birth",
        "shoulder dystocia"
       ],
       "add": 1.5
@@ -5192,7 +5312,12 @@ OPD_DATA.add("infantPresentations", {
   "moreWords": [
    "blue spell",
    "blue spells",
-   "floppy",
+   "floppy spell",
+   "floppy spells",
+   "floppy episode",
+   "went floppy",
+   "goes floppy",
+   "suddenly floppy",
    "limp",
    "went limp",
    "jittery",
@@ -5486,6 +5611,66 @@ OPD_DATA.add("infantPresentations", {
        "not using left leg from birth",
        "not using one arm since birth",
        "not using one arm from birth",
+       "arm not moving since birth",
+       "arm not moving from birth",
+       "arm not used since birth",
+       "arm not used from birth",
+       "arm does not move since birth",
+       "arm does not move from birth",
+       "hand not moving since birth",
+       "hand not moving from birth",
+       "hand not used since birth",
+       "hand not used from birth",
+       "hand does not move since birth",
+       "hand does not move from birth",
+       "leg not moving since birth",
+       "leg not moving from birth",
+       "leg not used since birth",
+       "leg not used from birth",
+       "leg does not move since birth",
+       "leg does not move from birth",
+       "limb not moving since birth",
+       "limb not moving from birth",
+       "limb not used since birth",
+       "limb not used from birth",
+       "limb does not move since birth",
+       "limb does not move from birth",
+       "right arm not moving since birth",
+       "right arm not moving from birth",
+       "right arm not used since birth",
+       "right arm not used from birth",
+       "right arm does not move since birth",
+       "right arm does not move from birth",
+       "left arm not moving since birth",
+       "left arm not moving from birth",
+       "left arm not used since birth",
+       "left arm not used from birth",
+       "left arm does not move since birth",
+       "left arm does not move from birth",
+       "right leg not moving since birth",
+       "right leg not moving from birth",
+       "right leg not used since birth",
+       "right leg not used from birth",
+       "right leg does not move since birth",
+       "right leg does not move from birth",
+       "left leg not moving since birth",
+       "left leg not moving from birth",
+       "left leg not used since birth",
+       "left leg not used from birth",
+       "left leg does not move since birth",
+       "left leg does not move from birth",
+       "one arm not moving since birth",
+       "one arm not moving from birth",
+       "one arm not used since birth",
+       "one arm not used from birth",
+       "one arm does not move since birth",
+       "one arm does not move from birth",
+       "one leg not moving since birth",
+       "one leg not moving from birth",
+       "one leg not used since birth",
+       "one leg not used from birth",
+       "one leg does not move since birth",
+       "one leg does not move from birth",
        "birthmark",
        "birth mark",
        "growing"
@@ -5549,7 +5734,67 @@ OPD_DATA.add("infantPresentations", {
        "not using left leg since birth",
        "not using left leg from birth",
        "not using one arm since birth",
-       "not using one arm from birth"
+       "not using one arm from birth",
+       "arm not moving since birth",
+       "arm not moving from birth",
+       "arm not used since birth",
+       "arm not used from birth",
+       "arm does not move since birth",
+       "arm does not move from birth",
+       "hand not moving since birth",
+       "hand not moving from birth",
+       "hand not used since birth",
+       "hand not used from birth",
+       "hand does not move since birth",
+       "hand does not move from birth",
+       "leg not moving since birth",
+       "leg not moving from birth",
+       "leg not used since birth",
+       "leg not used from birth",
+       "leg does not move since birth",
+       "leg does not move from birth",
+       "limb not moving since birth",
+       "limb not moving from birth",
+       "limb not used since birth",
+       "limb not used from birth",
+       "limb does not move since birth",
+       "limb does not move from birth",
+       "right arm not moving since birth",
+       "right arm not moving from birth",
+       "right arm not used since birth",
+       "right arm not used from birth",
+       "right arm does not move since birth",
+       "right arm does not move from birth",
+       "left arm not moving since birth",
+       "left arm not moving from birth",
+       "left arm not used since birth",
+       "left arm not used from birth",
+       "left arm does not move since birth",
+       "left arm does not move from birth",
+       "right leg not moving since birth",
+       "right leg not moving from birth",
+       "right leg not used since birth",
+       "right leg not used from birth",
+       "right leg does not move since birth",
+       "right leg does not move from birth",
+       "left leg not moving since birth",
+       "left leg not moving from birth",
+       "left leg not used since birth",
+       "left leg not used from birth",
+       "left leg does not move since birth",
+       "left leg does not move from birth",
+       "one arm not moving since birth",
+       "one arm not moving from birth",
+       "one arm not used since birth",
+       "one arm not used from birth",
+       "one arm does not move since birth",
+       "one arm does not move from birth",
+       "one leg not moving since birth",
+       "one leg not moving from birth",
+       "one leg not used since birth",
+       "one leg not used from birth",
+       "one leg does not move since birth",
+       "one leg does not move from birth"
       ],
       "add": 2.4
      }
@@ -20996,6 +21241,1747 @@ OPD_DATA.add("infantPresentations", {
    "insect": [
     {"id": "ear-insect", "weight": 4.4},
     {"id": "ear-foreign-body", "weight": 1.0}
+   ]
+  }
+ },
+ "limb-weakness": {
+  "title": "Limb that does not move, or a floppy baby",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "septic-arthritis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Moved before, now still; cries on a nappy change, often no fever",
+      "keywords": [
+       "not moving arm",
+       "not moving leg",
+       "not moving hand",
+       "not moving limb",
+       "does not move arm",
+       "does not move leg",
+       "not using arm",
+       "not using hand",
+       "refuses to move arm",
+       "not moving right arm",
+       "not moving left arm",
+       "not moving right leg",
+       "not moving left leg",
+       "cries on moving",
+       "cries when moved",
+       "cries on touching",
+       "pain on moving",
+       "cannot move",
+       "nappy change",
+       "crying on nappy change",
+       "moved before"
+      ]
+     },
+     {
+      "text": "Swollen, hot, or the baby is ill",
+      "keywords": [
+       "swollen",
+       "swelling",
+       "red",
+       "hot",
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "feeding less",
+       "sucks less",
+       "cold to touch",
+       "cold body",
+       "feels hot",
+       "drowsy",
+       "lethargic",
+       "very sleepy",
+       "less active",
+       "moves less",
+       "moving less",
+       "weak cry",
+       "jaundice",
+       "fast breathing",
+       "convulsions",
+       "fits",
+       "umbilical pus",
+       "pus from umbilicus"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "cries on touching",
+       "cries on moving",
+       "cries when moved",
+       "nappy change",
+       "swollen",
+       "swelling",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 1
+     },
+     {
+      "words": [
+       "since birth",
+       "from birth",
+       "after birth",
+       "not moving arm since birth",
+       "not moving arm from birth",
+       "not moving hand since birth",
+       "not moving hand from birth",
+       "not moving leg since birth",
+       "not moving leg from birth",
+       "not moving limb since birth",
+       "not moving limb from birth",
+       "not moving right arm since birth",
+       "not moving right arm from birth",
+       "not moving left arm since birth",
+       "not moving left arm from birth",
+       "not moving right leg since birth",
+       "not moving right leg from birth",
+       "not moving left leg since birth",
+       "not moving left leg from birth",
+       "not moving one arm since birth",
+       "not moving one arm from birth",
+       "not using arm since birth",
+       "not using arm from birth",
+       "not using hand since birth",
+       "not using hand from birth",
+       "not using leg since birth",
+       "not using leg from birth",
+       "not using limb since birth",
+       "not using limb from birth",
+       "not using right arm since birth",
+       "not using right arm from birth",
+       "not using left arm since birth",
+       "not using left arm from birth",
+       "not using right leg since birth",
+       "not using right leg from birth",
+       "not using left leg since birth",
+       "not using left leg from birth",
+       "not using one arm since birth",
+       "not using one arm from birth",
+       "arm not moving since birth",
+       "arm not moving from birth",
+       "arm not used since birth",
+       "arm not used from birth",
+       "arm does not move since birth",
+       "arm does not move from birth",
+       "hand not moving since birth",
+       "hand not moving from birth",
+       "hand not used since birth",
+       "hand not used from birth",
+       "hand does not move since birth",
+       "hand does not move from birth",
+       "leg not moving since birth",
+       "leg not moving from birth",
+       "leg not used since birth",
+       "leg not used from birth",
+       "leg does not move since birth",
+       "leg does not move from birth",
+       "limb not moving since birth",
+       "limb not moving from birth",
+       "limb not used since birth",
+       "limb not used from birth",
+       "limb does not move since birth",
+       "limb does not move from birth",
+       "right arm not moving since birth",
+       "right arm not moving from birth",
+       "right arm not used since birth",
+       "right arm not used from birth",
+       "right arm does not move since birth",
+       "right arm does not move from birth",
+       "left arm not moving since birth",
+       "left arm not moving from birth",
+       "left arm not used since birth",
+       "left arm not used from birth",
+       "left arm does not move since birth",
+       "left arm does not move from birth",
+       "right leg not moving since birth",
+       "right leg not moving from birth",
+       "right leg not used since birth",
+       "right leg not used from birth",
+       "right leg does not move since birth",
+       "right leg does not move from birth",
+       "left leg not moving since birth",
+       "left leg not moving from birth",
+       "left leg not used since birth",
+       "left leg not used from birth",
+       "left leg does not move since birth",
+       "left leg does not move from birth",
+       "one arm not moving since birth",
+       "one arm not moving from birth",
+       "one arm not used since birth",
+       "one arm not used from birth",
+       "one arm does not move since birth",
+       "one arm does not move from birth",
+       "one leg not moving since birth",
+       "one leg not moving from birth",
+       "one leg not used since birth",
+       "one leg not used from birth",
+       "one leg does not move since birth",
+       "one leg does not move from birth"
+      ],
+      "add": -1.8
+     }
+    ]
+   },
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, hot or cold, drowsy, moves less",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "feeding less",
+       "sucks less",
+       "cold to touch",
+       "cold body",
+       "feels hot",
+       "drowsy",
+       "lethargic",
+       "very sleepy",
+       "less active",
+       "moves less",
+       "moving less",
+       "weak cry",
+       "jaundice",
+       "fast breathing",
+       "convulsions",
+       "fits",
+       "umbilical pus",
+       "pus from umbilicus"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "feeding less",
+       "sucks less",
+       "cold to touch",
+       "cold body",
+       "feels hot",
+       "drowsy",
+       "lethargic",
+       "very sleepy",
+       "less active",
+       "moves less",
+       "moving less",
+       "weak cry",
+       "jaundice",
+       "fast breathing",
+       "convulsions",
+       "fits",
+       "umbilical pus",
+       "pus from umbilicus"
+      ],
+      "add": 2
+     },
+     {
+      "words": ["feeding well", "feeds well"],
+      "add": -0.6
+     }
+    ]
+   },
+   {
+    "id": "birth-nerve",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Arm still since birth, turned in, hand grips, no pain",
+      "keywords": [
+       "since birth",
+       "from birth",
+       "after birth",
+       "not moving arm since birth",
+       "not moving arm from birth",
+       "not moving hand since birth",
+       "not moving hand from birth",
+       "not moving leg since birth",
+       "not moving leg from birth",
+       "not moving limb since birth",
+       "not moving limb from birth",
+       "not moving right arm since birth",
+       "not moving right arm from birth",
+       "not moving left arm since birth",
+       "not moving left arm from birth",
+       "not moving right leg since birth",
+       "not moving right leg from birth",
+       "not moving left leg since birth",
+       "not moving left leg from birth",
+       "not moving one arm since birth",
+       "not moving one arm from birth",
+       "not using arm since birth",
+       "not using arm from birth",
+       "not using hand since birth",
+       "not using hand from birth",
+       "not using leg since birth",
+       "not using leg from birth",
+       "not using limb since birth",
+       "not using limb from birth",
+       "not using right arm since birth",
+       "not using right arm from birth",
+       "not using left arm since birth",
+       "not using left arm from birth",
+       "not using right leg since birth",
+       "not using right leg from birth",
+       "not using left leg since birth",
+       "not using left leg from birth",
+       "not using one arm since birth",
+       "not using one arm from birth",
+       "arm not moving since birth",
+       "arm not moving from birth",
+       "arm not used since birth",
+       "arm not used from birth",
+       "arm does not move since birth",
+       "arm does not move from birth",
+       "hand not moving since birth",
+       "hand not moving from birth",
+       "hand not used since birth",
+       "hand not used from birth",
+       "hand does not move since birth",
+       "hand does not move from birth",
+       "leg not moving since birth",
+       "leg not moving from birth",
+       "leg not used since birth",
+       "leg not used from birth",
+       "leg does not move since birth",
+       "leg does not move from birth",
+       "limb not moving since birth",
+       "limb not moving from birth",
+       "limb not used since birth",
+       "limb not used from birth",
+       "limb does not move since birth",
+       "limb does not move from birth",
+       "right arm not moving since birth",
+       "right arm not moving from birth",
+       "right arm not used since birth",
+       "right arm not used from birth",
+       "right arm does not move since birth",
+       "right arm does not move from birth",
+       "left arm not moving since birth",
+       "left arm not moving from birth",
+       "left arm not used since birth",
+       "left arm not used from birth",
+       "left arm does not move since birth",
+       "left arm does not move from birth",
+       "right leg not moving since birth",
+       "right leg not moving from birth",
+       "right leg not used since birth",
+       "right leg not used from birth",
+       "right leg does not move since birth",
+       "right leg does not move from birth",
+       "left leg not moving since birth",
+       "left leg not moving from birth",
+       "left leg not used since birth",
+       "left leg not used from birth",
+       "left leg does not move since birth",
+       "left leg does not move from birth",
+       "one arm not moving since birth",
+       "one arm not moving from birth",
+       "one arm not used since birth",
+       "one arm not used from birth",
+       "one arm does not move since birth",
+       "one arm does not move from birth",
+       "one leg not moving since birth",
+       "one leg not moving from birth",
+       "one leg not used since birth",
+       "one leg not used from birth",
+       "one leg does not move since birth",
+       "one leg does not move from birth",
+       "no pain",
+       "painless",
+       "without pain",
+       "not painful"
+      ]
+     },
+     {
+      "text": "Hard birth, big baby, stuck shoulders",
+      "keywords": [
+       "difficult delivery",
+       "hard birth",
+       "difficult birth",
+       "breech",
+       "shoulder dystocia",
+       "big baby",
+       "forceps",
+       "vacuum",
+       "instrumental",
+       "instrumental delivery"
+      ]
+     }
+    ],
+    "onlyHere": true,
+    "said": [
+     {
+      "words": [
+       "since birth",
+       "from birth",
+       "after birth",
+       "not moving arm since birth",
+       "not moving arm from birth",
+       "not moving hand since birth",
+       "not moving hand from birth",
+       "not moving leg since birth",
+       "not moving leg from birth",
+       "not moving limb since birth",
+       "not moving limb from birth",
+       "not moving right arm since birth",
+       "not moving right arm from birth",
+       "not moving left arm since birth",
+       "not moving left arm from birth",
+       "not moving right leg since birth",
+       "not moving right leg from birth",
+       "not moving left leg since birth",
+       "not moving left leg from birth",
+       "not moving one arm since birth",
+       "not moving one arm from birth",
+       "not using arm since birth",
+       "not using arm from birth",
+       "not using hand since birth",
+       "not using hand from birth",
+       "not using leg since birth",
+       "not using leg from birth",
+       "not using limb since birth",
+       "not using limb from birth",
+       "not using right arm since birth",
+       "not using right arm from birth",
+       "not using left arm since birth",
+       "not using left arm from birth",
+       "not using right leg since birth",
+       "not using right leg from birth",
+       "not using left leg since birth",
+       "not using left leg from birth",
+       "not using one arm since birth",
+       "not using one arm from birth",
+       "arm not moving since birth",
+       "arm not moving from birth",
+       "arm not used since birth",
+       "arm not used from birth",
+       "arm does not move since birth",
+       "arm does not move from birth",
+       "hand not moving since birth",
+       "hand not moving from birth",
+       "hand not used since birth",
+       "hand not used from birth",
+       "hand does not move since birth",
+       "hand does not move from birth",
+       "leg not moving since birth",
+       "leg not moving from birth",
+       "leg not used since birth",
+       "leg not used from birth",
+       "leg does not move since birth",
+       "leg does not move from birth",
+       "limb not moving since birth",
+       "limb not moving from birth",
+       "limb not used since birth",
+       "limb not used from birth",
+       "limb does not move since birth",
+       "limb does not move from birth",
+       "right arm not moving since birth",
+       "right arm not moving from birth",
+       "right arm not used since birth",
+       "right arm not used from birth",
+       "right arm does not move since birth",
+       "right arm does not move from birth",
+       "left arm not moving since birth",
+       "left arm not moving from birth",
+       "left arm not used since birth",
+       "left arm not used from birth",
+       "left arm does not move since birth",
+       "left arm does not move from birth",
+       "right leg not moving since birth",
+       "right leg not moving from birth",
+       "right leg not used since birth",
+       "right leg not used from birth",
+       "right leg does not move since birth",
+       "right leg does not move from birth",
+       "left leg not moving since birth",
+       "left leg not moving from birth",
+       "left leg not used since birth",
+       "left leg not used from birth",
+       "left leg does not move since birth",
+       "left leg does not move from birth",
+       "one arm not moving since birth",
+       "one arm not moving from birth",
+       "one arm not used since birth",
+       "one arm not used from birth",
+       "one arm does not move since birth",
+       "one arm does not move from birth",
+       "one leg not moving since birth",
+       "one leg not moving from birth",
+       "one leg not used since birth",
+       "one leg not used from birth",
+       "one leg does not move since birth",
+       "one leg does not move from birth"
+      ],
+      "sites": ["limb", "drop", "hand", "stroke"],
+      "add": 2.6
+     },
+     {
+      "words": [
+       "difficult delivery",
+       "hard birth",
+       "difficult birth",
+       "breech",
+       "shoulder dystocia",
+       "big baby",
+       "forceps",
+       "vacuum",
+       "instrumental",
+       "instrumental delivery"
+      ],
+      "sites": ["limb", "drop", "hand", "stroke"],
+      "add": 1.5
+     },
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": -1.3
+     },
+     {
+      "words": [
+       "leg",
+       "foot",
+       "thigh",
+       "calf",
+       "knee",
+       "toe",
+       "foot drop",
+       "leg",
+       "legs",
+       "left leg",
+       "right leg",
+       "one leg"
+      ],
+      "add": -2.6
+     }
+    ]
+   },
+   {
+    "id": "limb-fracture",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Hard birth, breech; swollen, cries on handling",
+      "keywords": [
+       "difficult delivery",
+       "hard birth",
+       "difficult birth",
+       "breech",
+       "shoulder dystocia",
+       "big baby",
+       "forceps",
+       "vacuum",
+       "instrumental",
+       "instrumental delivery",
+       "swollen",
+       "swelling",
+       "lump on collar bone",
+       "clavicle",
+       "collar bone"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "difficult delivery",
+       "hard birth",
+       "difficult birth",
+       "breech",
+       "shoulder dystocia",
+       "big baby",
+       "forceps",
+       "vacuum",
+       "instrumental",
+       "instrumental delivery"
+      ],
+      "add": 1.5
+     },
+     {
+      "words": ["swollen", "lump on collar bone", "collar bone"],
+      "add": 0.9
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall, a bruise, no clear story",
+      "keywords": ["fall", "fell", "dropped", "bruise", "bruises", "no history", "shaken"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["fall", "fell", "dropped", "bruise", "bruises", "shaken"],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "congenital-syphilis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Limbs still and painful, snuffles, rash; mother's serology",
+      "keywords": [
+       "vdrl",
+       "syphilis",
+       "tpha",
+       "mother positive",
+       "snuffles",
+       "rash on palms",
+       "rash on palms and soles",
+       "peeling"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["vdrl", "syphilis", "tpha", "snuffles", "rash on palms and soles"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "hip-dysplasia",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "One leg moves less, folds uneven, breech",
+      "keywords": ["breech", "uneven folds", "one leg short", "click", "clunk"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["uneven folds", "one leg short", "click", "clunk"],
+      "add": 1.8
+     },
+     {
+      "words": [
+       "arm",
+       "hand",
+       "wrist",
+       "finger",
+       "forearm",
+       "elbow",
+       "shoulder",
+       "wrist drop",
+       "not moving arm",
+       "not moving hand",
+       "not moving left arm",
+       "not moving left hand",
+       "not moving right arm",
+       "not moving right hand",
+       "not moving one arm",
+       "not moving one hand",
+       "not moving the arm",
+       "not moving the hand"
+      ],
+      "add": -1.2
+     }
+    ]
+   },
+   {
+    "id": "low-sugar",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Jittery, sweaty, not fed; small, or mother with diabetes",
+      "keywords": [
+       "jittery",
+       "trembling",
+       "sweating",
+       "preterm",
+       "premature",
+       "small baby",
+       "low birth weight",
+       "diabetic mother",
+       "mother diabetic",
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["jittery", "trembling", "diabetic mother", "mother diabetic", "preterm", "small baby"],
+      "add": 1.3
+     }
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "High cry, bulging fontanelle, seizure",
+      "keywords": [
+       "high pitched cry",
+       "irritable",
+       "bulging fontanelle",
+       "drowsy",
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "epilepsy",
+       "epileptic"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "high pitched cry",
+       "bulging fontanelle",
+       "irritable",
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "epilepsy",
+       "epileptic"
+      ],
+      "add": 1.3
+     }
+    ]
+   },
+   {
+    "id": "newborn-fits",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Jerks or stiffens; weak after it",
+      "keywords": [
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "epilepsy",
+       "epileptic",
+       "jerking",
+       "stiffening",
+       "twitching",
+       "lip smacking"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "epilepsy",
+       "epileptic",
+       "jerking",
+       "stiffening",
+       "twitching",
+       "lip smacking"
+      ],
+      "add": 1.9
+     }
+    ]
+   },
+   {
+    "id": "head-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Dropped; or forceps, no vitamin K, a bulging fontanelle",
+      "keywords": [
+       "dropped",
+       "fell",
+       "fall",
+       "no vitamin k",
+       "bulging fontanelle",
+       "difficult delivery",
+       "hard birth",
+       "difficult birth",
+       "breech",
+       "shoulder dystocia",
+       "big baby",
+       "forceps",
+       "vacuum",
+       "instrumental",
+       "instrumental delivery"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["dropped", "fell", "fall", "no vitamin k"],
+      "add": 1.3
+     }
+    ]
+   },
+   {
+    "id": "floppy-infant",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Floppy since birth, slow to cry, few movements in pregnancy",
+      "keywords": [
+       "floppy since birth",
+       "weak since birth",
+       "always floppy",
+       "floppy from birth",
+       "weak cry",
+       "weak sucking",
+       "weak suck",
+       "sucks poorly",
+       "no head control",
+       "poor head control",
+       "frog leg",
+       "frog legs",
+       "few movements in womb",
+       "did not cry at birth",
+       "birth asphyxia",
+       "down syndrome",
+       "since birth",
+       "from birth"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "floppy since birth",
+       "weak since birth",
+       "always floppy",
+       "floppy from birth",
+       "weak cry",
+       "weak sucking",
+       "weak suck",
+       "sucks poorly",
+       "no head control",
+       "poor head control",
+       "frog leg",
+       "frog legs",
+       "few movements in womb",
+       "did not cry at birth",
+       "birth asphyxia",
+       "down syndrome",
+       "since birth",
+       "from birth"
+      ],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "spinal-muscular-atrophy",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Floppy, bright eyes, reflexes lost, a baby lost before",
+      "keywords": [
+       "floppy since birth",
+       "weak since birth",
+       "always floppy",
+       "floppy from birth",
+       "weak cry",
+       "weak sucking",
+       "weak suck",
+       "sucks poorly",
+       "no head control",
+       "poor head control",
+       "frog leg",
+       "frog legs",
+       "few movements in womb",
+       "alert",
+       "bright",
+       "sibling died",
+       "brother died",
+       "sister died"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["alert", "bright", "sibling died", "brother died", "sister died", "frog leg", "frog legs"],
+      "add": 0.9
+     }
+    ]
+   },
+   {
+    "id": "spina-bifida",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A swelling or dimple on the back; legs still, dribbles urine",
+      "keywords": ["swelling on back", "lump on back", "dimple", "hair on back", "dribbling urine", "sac on back"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["swelling on back", "lump on back", "dimple", "sac on back", "dribbling urine"],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "birth-facial-palsy",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Seen when crying since birth; forceps",
+      "keywords": [
+       "since birth",
+       "from birth",
+       "when crying",
+       "while crying",
+       "difficult delivery",
+       "hard birth",
+       "difficult birth",
+       "breech",
+       "shoulder dystocia",
+       "big baby",
+       "forceps",
+       "vacuum",
+       "instrumental",
+       "instrumental delivery"
+      ]
+     }
+    ],
+    "onlyHere": true,
+    "said": [
+     {
+      "words": [
+       "since birth",
+       "from birth",
+       "when crying",
+       "while crying",
+       "difficult delivery",
+       "hard birth",
+       "difficult birth",
+       "breech",
+       "shoulder dystocia",
+       "big baby",
+       "forceps",
+       "vacuum",
+       "instrumental",
+       "instrumental delivery"
+      ],
+      "sites": ["face", "facenumb"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "ear-infection",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pus from the ear with a facial palsy",
+      "keywords": ["pus from ear", "ear discharge", "discharge from ear"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["pus from ear", "ear discharge", "discharge from ear"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "thiamine-deficiency",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Hoarse or silent cry, breathless, mother eats only rice",
+      "keywords": [
+       "hoarse cry",
+       "hoarse",
+       "silent cry",
+       "cry without voice",
+       "no voice",
+       "breathless",
+       "vomiting",
+       "many students",
+       "other students",
+       "friends have the same",
+       "others in school",
+       "others in the hostel",
+       "students same",
+       "other students same",
+       "others have the same",
+       "others have same",
+       "monks have same",
+       "monks have the same",
+       "other monks",
+       "friends have same",
+       "other workers have same",
+       "other prisoners",
+       "many in hostel",
+       "many in the hostel",
+       "eats little",
+       "eats less",
+       "eats very little",
+       "only rice",
+       "polished rice",
+       "white rice",
+       "rice only",
+       "poor diet",
+       "eats poorly",
+       "not eating well",
+       "poor appetite",
+       "hostel",
+       "boarding school",
+       "boarding",
+       "monk",
+       "nun",
+       "monastery",
+       "dratshang",
+       "shedra",
+       "gomdey",
+       "prison",
+       "labour camp",
+       "fasting",
+       "retreat",
+       "vomiting in pregnancy",
+       "after surgery",
+       "gastric surgery",
+       "malnourished",
+       "malnutrition"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "hoarse cry",
+       "silent cry",
+       "cry without voice",
+       "no voice",
+       "many students",
+       "other students",
+       "friends have the same",
+       "others in school",
+       "others in the hostel",
+       "students same",
+       "other students same",
+       "others have the same",
+       "others have same",
+       "monks have same",
+       "monks have the same",
+       "other monks",
+       "friends have same",
+       "other workers have same",
+       "other prisoners",
+       "many in hostel",
+       "many in the hostel",
+       "eats little",
+       "eats less",
+       "eats very little",
+       "only rice",
+       "polished rice",
+       "white rice",
+       "rice only",
+       "poor diet",
+       "eats poorly",
+       "not eating well",
+       "poor appetite",
+       "hostel",
+       "boarding school",
+       "boarding",
+       "monk",
+       "nun",
+       "monastery",
+       "dratshang",
+       "shedra",
+       "gomdey",
+       "prison",
+       "labour camp",
+       "many students",
+       "other students",
+       "friends have the same",
+       "others in school",
+       "others in the hostel",
+       "fasting",
+       "retreat",
+       "vomiting in pregnancy",
+       "after surgery",
+       "gastric surgery",
+       "malnourished",
+       "malnutrition"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "botulism",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Honey; constipated, weak cry, ptosis",
+      "keywords": ["honey", "constipation", "constipated", "drooping eyelids", "weak cry"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["honey"],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "tetanus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Stiff, not limp; cannot open the mouth, spasms",
+      "keywords": ["cannot open mouth", "stiff jaw", "lockjaw", "spasms", "stiff body"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["cannot open mouth", "stiff jaw", "lockjaw", "spasms", "stiff body"],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "krait-bite",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Slept on the floor, ptosis, breathing stops",
+      "keywords": [
+       "snake bite",
+       "snakebite",
+       "slept on floor",
+       "slept on the floor",
+       "sleeping on floor",
+       "sleeping on the floor",
+       "fang marks",
+       "krait",
+       "abdominal pain at night",
+       "woke at night",
+       "drooping eyelids",
+       "drooping of eyelids",
+       "drooping of both eyelids",
+       "both eyelids drooping",
+       "eyelids drooping",
+       "eyelids droop"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "snake bite",
+       "snakebite",
+       "slept on floor",
+       "slept on the floor",
+       "sleeping on floor",
+       "sleeping on the floor",
+       "fang marks",
+       "krait",
+       "abdominal pain at night",
+       "woke at night"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "heart-failure",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Blue, sweats and tires on feeding",
+      "keywords": ["blue", "blue lips", "tires while feeding", "sweating while feeding", "murmur"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["blue", "blue lips", "tires while feeding", "sweating while feeding", "murmur"],
+      "add": 1.3
+     }
+    ]
+   },
+   {
+    "id": "poisoning",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Opium, sedative or herbal drops given; mother's medicine",
+      "keywords": ["opium", "herbal medicine", "sedative", "syrup given", "medicine given"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["opium", "herbal medicine", "sedative", "syrup given"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "tight-limb",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A thread or hair wound round a finger or toe",
+      "keywords": ["thread", "hair", "band", "tied", "tight"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["thread", "hair", "band", "tied", "tight"],
+      "add": 2.6
+     }
+    ]
+   }
+  ],
+  "testsFrom": [
+   {"from": 0, "score": 1.6}
+  ],
+  "danger": [
+   {
+    "id": "pus",
+    "ddx": "septic-arthritis",
+    "sites": ["limb", "legs", "leg", "drop", "hand"],
+    "text": "Septic arthritis, osteomyelitis: moved before, now still; often no fever"
+   },
+   {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, floppy"},
+   {
+    "id": "sugar",
+    "ddx": "low-sugar",
+    "sites": ["legs", "stroke", "bulb", "proximal"],
+    "text": "Hypoglycaemia: RBS at once"
+   },
+   {
+    "id": "harm",
+    "ddx": "injury-abuse",
+    "sites": ["limb", "legs", "leg", "drop", "stroke", "face"],
+    "text": "Non-accidental injury: a bruise, a fracture, no clear story"
+   },
+   {
+    "id": "spine",
+    "ddx": "spina-bifida",
+    "sites": ["legs"],
+    "text": "Spinal dysraphism: a swelling or dimple on the back, dribbles urine"
+   },
+   {
+    "id": "beri",
+    "ddx": "thiamine-deficiency",
+    "sites": ["legs", "bulb"],
+    "text": "Infantile beriberi: silent cry, breathless, 1 to 4 months"
+   }
+  ],
+  "course": [
+   {
+    "from": 0,
+    "sites": ["limb", "leg", "drop", "hand"],
+    "text": "still since birth: nerve or fracture; still after days of moving: infection"
+   },
+   {
+    "from": 0,
+    "sites": ["face"],
+    "text": "since birth: most recover by 2 to 3 months; later than birth: infection or the brain"
+   }
+  ],
+  "do": [
+   {"text": "Undress; temperature, RBS, breaths for a full minute, a feed", "lead": true},
+   {
+    "text": "Startle gently: which limb stays down? Feel the clavicles, arms, thighs and every joint",
+    "sites": ["limb", "leg", "drop", "hand", "stroke"],
+    "named": true,
+    "lead": true
+   },
+   {
+    "text": "Pull to sit, hold under the abdomen; reflexes, tongue, face; then the back",
+    "sites": ["legs", "bulb", "proximal"],
+    "named": true,
+    "lead": true
+   },
+   {
+    "text": "Watch the baby cry: forehead, eye, mouth; then the ears and the heart",
+    "sites": ["face"],
+    "named": true,
+    "lead": true
+   },
+   {
+    "text": "Arm weak since birth: X-ray clavicle and arm, breathing, lid of that side; gentle joint movement from the second week",
+    "sites": ["limb", "drop", "hand"],
+    "named": true
+   },
+   {"text": "Mother: syphilis serology, diet, diabetes, medicines, illness in labour; vitamin K given?"}
+  ],
+  "avoid": "Massage and pulling on the limb; oral feeds in a floppy baby who chokes; honey",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "A limb that stops moving is an infection until excluded, also without a fever: first injections, refer.",
+     "Since birth, hand grips, no pain: brachial plexus palsy. Refer at 1 month when not back to normal.",
+     "A floppy baby: infection, sugar, then the brain, the thyroid and the nerves."
+    ],
+    "sources": ["imnci2025", "guide"]
+   },
+   {
+    "title": "Arm weak from birth",
+    "points": [
+     "X-ray: clavicle and humerus are often broken too.",
+     "Ptosis with a small pupil, or tachypnoea: lower roots or the diaphragm, refer now.",
+     "Elbow does not bend by 3 months: surgeon."
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: stroke of the newborn (seizures of one side), intracranial haemorrhage without vitamin K, kernicterus, neonatal myasthenia (mother has it), poliomyelitis (report acute flaccid paralysis), osteogenesis imperfecta, arthrogryposis.",
+  "extraExam": ["general", "motor", "cranial", "limb", "msk", "growth", "skin"],
+  "moreWords": [
+   "floppy baby",
+   "baby floppy",
+   "baby is floppy",
+   "floppy since birth",
+   "floppy infant",
+   "hypotonia",
+   "weak since birth",
+   "no head control",
+   "erb palsy",
+   "erbs palsy",
+   "erb s palsy",
+   "brachial plexus palsy",
+   "one arm does not move",
+   "one leg does not move",
+   "arm paralysed",
+   "legs not moving",
+   "both legs not moving",
+   "not moving legs",
+   "not moving both legs",
+   "floppy",
+   "baby not moving arm",
+   "baby not moving leg",
+   "baby not moving hand",
+   "baby not moving limb",
+   "baby not moving one arm",
+   "baby not moving one leg",
+   "baby not moving one hand",
+   "baby not moving one limb",
+   "baby not moving left arm",
+   "baby not moving left leg",
+   "baby not moving left hand",
+   "baby not moving left limb",
+   "baby not moving right arm",
+   "baby not moving right leg",
+   "baby not moving right hand",
+   "baby not moving right limb",
+   "baby not moving his arm",
+   "baby not moving his leg",
+   "baby not moving his hand",
+   "baby not moving his limb",
+   "baby not moving her arm",
+   "baby not moving her leg",
+   "baby not moving her hand",
+   "baby not moving her limb",
+   "baby not moving the left arm",
+   "baby not moving the left leg",
+   "baby not moving the left hand",
+   "baby not moving the left limb",
+   "baby not moving the right arm",
+   "baby not moving the right leg",
+   "baby not moving the right hand",
+   "baby not moving the right limb",
+   "baby not moving his left arm",
+   "baby not moving his left leg",
+   "baby not moving his left hand",
+   "baby not moving his left limb",
+   "baby not moving his right arm",
+   "baby not moving his right leg",
+   "baby not moving his right hand",
+   "baby not moving his right limb",
+   "baby not moving her left arm",
+   "baby not moving her left leg",
+   "baby not moving her left hand",
+   "baby not moving her left limb",
+   "baby not moving her right arm",
+   "baby not moving her right leg",
+   "baby not moving her right hand",
+   "baby not moving her right limb",
+   "baby is not moving arm",
+   "baby is not moving leg",
+   "baby is not moving hand",
+   "baby is not moving limb",
+   "baby is not moving one arm",
+   "baby is not moving one leg",
+   "baby is not moving one hand",
+   "baby is not moving one limb",
+   "baby is not moving left arm",
+   "baby is not moving left leg",
+   "baby is not moving left hand",
+   "baby is not moving left limb",
+   "baby is not moving right arm",
+   "baby is not moving right leg",
+   "baby is not moving right hand",
+   "baby is not moving right limb",
+   "baby is not moving his arm",
+   "baby is not moving his leg",
+   "baby is not moving his hand",
+   "baby is not moving his limb",
+   "baby is not moving her arm",
+   "baby is not moving her leg",
+   "baby is not moving her hand",
+   "baby is not moving her limb",
+   "baby is not moving the left arm",
+   "baby is not moving the left leg",
+   "baby is not moving the left hand",
+   "baby is not moving the left limb",
+   "baby is not moving the right arm",
+   "baby is not moving the right leg",
+   "baby is not moving the right hand",
+   "baby is not moving the right limb",
+   "baby is not moving his left arm",
+   "baby is not moving his left leg",
+   "baby is not moving his left hand",
+   "baby is not moving his left limb",
+   "baby is not moving his right arm",
+   "baby is not moving his right leg",
+   "baby is not moving his right hand",
+   "baby is not moving his right limb",
+   "baby is not moving her left arm",
+   "baby is not moving her left leg",
+   "baby is not moving her left hand",
+   "baby is not moving her left limb",
+   "baby is not moving her right arm",
+   "baby is not moving her right leg",
+   "baby is not moving her right hand",
+   "baby is not moving her right limb",
+   "baby not moving legs",
+   "baby not moving both legs",
+   "baby not moving his legs",
+   "baby not moving her legs"
+  ],
+  "moreAlone": [
+   "baby weak",
+   "weak baby",
+   "baby is weak",
+   "baby very weak",
+   "baby looks weak",
+   "baby becoming weak",
+   "baby getting weak"
+  ],
+  "noButton": ["stroke", "drop", "feet", "hand", "leg", "cold"],
+  "siteLabels": {
+   "limb": "One arm or leg does not move",
+   "legs": "Floppy, or the legs do not move|floppy baby",
+   "face": "Face pulled when crying",
+   "bulb": "Weak cry or suck, lids droop"
+  },
+  "siteDdx": {
+   "limb": [
+    {"id": "septic-arthritis", "weight": 2.9},
+    {"id": "birth-nerve", "weight": 2.3},
+    {"id": "limb-fracture", "weight": 2.0},
+    {"id": "newborn-sepsis", "weight": 1.9},
+    {"id": "injury-abuse", "weight": 1.1},
+    {"id": "congenital-syphilis", "weight": 0.8},
+    {"id": "hip-dysplasia", "weight": 0.5},
+    {"id": "meningitis-encephalitis", "weight": 0.6},
+    {"id": "floppy-infant", "weight": 0.4}
+   ],
+   "leg": [
+    {"id": "septic-arthritis", "weight": 2.9},
+    {"id": "birth-nerve", "weight": 2.3},
+    {"id": "limb-fracture", "weight": 2.0},
+    {"id": "newborn-sepsis", "weight": 1.9},
+    {"id": "injury-abuse", "weight": 1.1},
+    {"id": "congenital-syphilis", "weight": 0.8},
+    {"id": "hip-dysplasia", "weight": 0.5},
+    {"id": "meningitis-encephalitis", "weight": 0.6},
+    {"id": "floppy-infant", "weight": 0.4}
+   ],
+   "drop": [
+    {"id": "septic-arthritis", "weight": 2.9},
+    {"id": "birth-nerve", "weight": 2.3},
+    {"id": "limb-fracture", "weight": 2.0},
+    {"id": "newborn-sepsis", "weight": 1.9},
+    {"id": "injury-abuse", "weight": 1.1},
+    {"id": "congenital-syphilis", "weight": 0.8},
+    {"id": "hip-dysplasia", "weight": 0.5},
+    {"id": "meningitis-encephalitis", "weight": 0.6},
+    {"id": "floppy-infant", "weight": 0.4}
+   ],
+   "hand": [
+    {"id": "septic-arthritis", "weight": 2.9},
+    {"id": "birth-nerve", "weight": 2.3},
+    {"id": "limb-fracture", "weight": 2.0},
+    {"id": "newborn-sepsis", "weight": 1.9},
+    {"id": "injury-abuse", "weight": 1.1},
+    {"id": "congenital-syphilis", "weight": 0.8},
+    {"id": "hip-dysplasia", "weight": 0.5},
+    {"id": "meningitis-encephalitis", "weight": 0.6},
+    {"id": "floppy-infant", "weight": 0.4}
+   ],
+   "cold": [
+    {"id": "tight-limb", "weight": 2.4},
+    {"id": "septic-arthritis", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 0.8}
+   ],
+   "legs": [
+    {"id": "newborn-sepsis", "weight": 3.4},
+    {"id": "low-sugar", "weight": 2.2},
+    {"id": "meningitis-encephalitis", "weight": 1.7},
+    {"id": "floppy-infant", "weight": 2.0},
+    {"id": "spinal-muscular-atrophy", "weight": 1.0},
+    {"id": "thiamine-deficiency", "weight": 0.8},
+    {"id": "botulism", "weight": 0.4},
+    {"id": "newborn-fits", "weight": 0.7},
+    {"id": "krait-bite", "weight": 0.2},
+    {"id": "poisoning", "weight": 0.4},
+    {"id": "heart-failure", "weight": 0.6},
+    {"id": "spina-bifida", "weight": 0.9},
+    {"id": "injury-abuse", "weight": 0.6},
+    {"id": "head-injury", "weight": 0.4}
+   ],
+   "proximal": [
+    {"id": "newborn-sepsis", "weight": 3.4},
+    {"id": "low-sugar", "weight": 2.2},
+    {"id": "meningitis-encephalitis", "weight": 1.7},
+    {"id": "floppy-infant", "weight": 2.0},
+    {"id": "spinal-muscular-atrophy", "weight": 1.0},
+    {"id": "thiamine-deficiency", "weight": 0.8},
+    {"id": "botulism", "weight": 0.4},
+    {"id": "newborn-fits", "weight": 0.7},
+    {"id": "krait-bite", "weight": 0.2},
+    {"id": "poisoning", "weight": 0.4},
+    {"id": "heart-failure", "weight": 0.6},
+    {"id": "spina-bifida", "weight": 0.9},
+    {"id": "injury-abuse", "weight": 0.6},
+    {"id": "head-injury", "weight": 0.4}
+   ],
+   "waste": [
+    {"id": "newborn-sepsis", "weight": 3.4},
+    {"id": "low-sugar", "weight": 2.2},
+    {"id": "meningitis-encephalitis", "weight": 1.7},
+    {"id": "floppy-infant", "weight": 2.0},
+    {"id": "spinal-muscular-atrophy", "weight": 1.0},
+    {"id": "thiamine-deficiency", "weight": 0.8},
+    {"id": "botulism", "weight": 0.4},
+    {"id": "newborn-fits", "weight": 0.7},
+    {"id": "krait-bite", "weight": 0.2},
+    {"id": "poisoning", "weight": 0.4},
+    {"id": "heart-failure", "weight": 0.6},
+    {"id": "spina-bifida", "weight": 0.9},
+    {"id": "injury-abuse", "weight": 0.6},
+    {"id": "head-injury", "weight": 0.4}
+   ],
+   "feet": [
+    {"id": "newborn-sepsis", "weight": 2.8},
+    {"id": "spina-bifida", "weight": 1.8},
+    {"id": "floppy-infant", "weight": 1.8},
+    {"id": "low-sugar", "weight": 1.7},
+    {"id": "meningitis-encephalitis", "weight": 1.4},
+    {"id": "septic-arthritis", "weight": 1.2},
+    {"id": "spinal-muscular-atrophy", "weight": 1.0},
+    {"id": "congenital-syphilis", "weight": 0.7},
+    {"id": "injury-abuse", "weight": 0.7},
+    {"id": "limb-fracture", "weight": 0.5},
+    {"id": "thiamine-deficiency", "weight": 0.6},
+    {"id": "botulism", "weight": 0.2},
+    {"id": "newborn-fits", "weight": 0.5}
+   ],
+   "stroke": [
+    {"id": "newborn-sepsis", "weight": 2.4},
+    {"id": "meningitis-encephalitis", "weight": 2.0},
+    {"id": "newborn-fits", "weight": 1.8},
+    {"id": "head-injury", "weight": 1.3},
+    {"id": "injury-abuse", "weight": 1.1},
+    {"id": "birth-nerve", "weight": 1.3},
+    {"id": "low-sugar", "weight": 1.2},
+    {"id": "floppy-infant", "weight": 0.5},
+    {"id": "septic-arthritis", "weight": 1.0}
+   ],
+   "afterfit": [
+    {"id": "newborn-sepsis", "weight": 2.4},
+    {"id": "meningitis-encephalitis", "weight": 2.0},
+    {"id": "newborn-fits", "weight": 1.8},
+    {"id": "head-injury", "weight": 1.3},
+    {"id": "injury-abuse", "weight": 1.1},
+    {"id": "birth-nerve", "weight": 1.3},
+    {"id": "low-sugar", "weight": 1.2},
+    {"id": "floppy-infant", "weight": 0.5},
+    {"id": "septic-arthritis", "weight": 1.0}
+   ],
+   "face": [
+    {"id": "birth-facial-palsy", "weight": 3.0},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "ear-infection", "weight": 0.8},
+    {"id": "meningitis-encephalitis", "weight": 0.9},
+    {"id": "head-injury", "weight": 0.7},
+    {"id": "injury-abuse", "weight": 0.4}
+   ],
+   "facenumb": [
+    {"id": "birth-facial-palsy", "weight": 2.0},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "injury-abuse", "weight": 0.5}
+   ],
+   "bulb": [
+    {"id": "newborn-sepsis", "weight": 3.0},
+    {"id": "low-sugar", "weight": 1.6},
+    {"id": "meningitis-encephalitis", "weight": 1.4},
+    {"id": "floppy-infant", "weight": 1.5},
+    {"id": "botulism", "weight": 0.9},
+    {"id": "thiamine-deficiency", "weight": 0.9},
+    {"id": "spinal-muscular-atrophy", "weight": 0.8},
+    {"id": "krait-bite", "weight": 0.6}
+   ],
+   "tetany": [
+    {"id": "newborn-fits", "weight": 2.0},
+    {"id": "tetanus", "weight": 1.0},
+    {"id": "low-sugar", "weight": 1.4},
+    {"id": "newborn-sepsis", "weight": 1.4}
    ]
   }
  }

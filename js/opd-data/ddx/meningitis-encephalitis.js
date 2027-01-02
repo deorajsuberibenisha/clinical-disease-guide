@@ -70,7 +70,8 @@ OPD_DATA.add("ddx", {
    "dizziness": 0.2,
    "rash-itch": 0.3,
    "animal-bite": 0.1,
-   "ear": 0.3
+   "ear": 0.3,
+   "limb-weakness": 0.5
   },
   "signs": ["neck stiffness", "stiff neck", "purpura", "purpuric", "non blanching"],
   "look": [
@@ -1297,6 +1298,28 @@ OPD_DATA.add("ddx", {
        "one sided weakness",
        "abnormal behaviour",
        "bulging fontanelle"
+      ]
+     ]
+    },
+    {
+     "text": "Weakness with fever and headache, drowsiness, a seizure or a stiff neck: meningitis, encephalitis, brain abscess or cerebral malaria. RBS, malaria RDT, first dose now (see Treatment), refer",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "all": [
+      ["fever", "febrile", "high fever"],
+      [
+       "headache",
+       "drowsy",
+       "confused",
+       "confusion",
+       "altered sensorium",
+       "stiff neck",
+       "neck stiffness",
+       "seizure",
+       "seizures",
+       "fits",
+       "unconscious"
       ]
      ]
     }

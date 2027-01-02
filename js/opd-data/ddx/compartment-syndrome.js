@@ -35,7 +35,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Open the cast and every layer to the skin, limb level with the heart, nil by mouth, surgeon now: fasciotomy within 6 hours. A pulse does not exclude it.",
   "sources": ["guide", "murtagh-ch122"],
   "short": "Compartment syndrome",
-  "weights": {"injury": 0.4},
+  "weights": {"injury": 0.4, "limb-weakness": 0.25},
   "signs": ["compartment syndrome", "pain on passive stretch"],
   "look": [
    {"sys": "msk", "text": "Stretch the fingers or toes: far more pain; tight, hard"}

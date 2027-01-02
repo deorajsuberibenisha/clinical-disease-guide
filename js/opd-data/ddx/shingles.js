@@ -103,7 +103,8 @@ OPD_DATA.add("ddx", {
    "joint-pain": 0.1,
    "chest-pain": 0.6,
    "rash-itch": 0.9,
-   "mouth": 0.1
+   "mouth": 0.1,
+   "limb-weakness": 0.3
   },
   "signs": ["shingles", "herpes zoster", "zoster", "blisters in a band", "band of blisters", "dermatomal"],
   "look": [

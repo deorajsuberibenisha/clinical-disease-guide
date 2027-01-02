@@ -2793,10 +2793,6 @@ OPD_DATA.add("presentations", {
    "eyelid turned outwards",
    "lower lid turned out",
    "lower lid turned in",
-   "cannot close the eye",
-   "cannot close eye",
-   "unable to close eye",
-   "eye does not close",
    "orbital cellulitis",
    "periorbital cellulitis",
    "preseptal cellulitis",
@@ -15877,11 +15873,7 @@ OPD_DATA.add("presentations", {
        "eyelid turned inwards",
        "eyelid turned outwards",
        "lower lid turned out",
-       "lower lid turned in",
-       "cannot close the eye",
-       "cannot close eye",
-       "unable to close eye",
-       "eye does not close"
+       "lower lid turned in"
       ],
       "add": 1
      }
@@ -15922,11 +15914,7 @@ OPD_DATA.add("presentations", {
        "eyelid turned inwards",
        "eyelid turned outwards",
        "lower lid turned out",
-       "lower lid turned in",
-       "cannot close the eye",
-       "cannot close eye",
-       "unable to close eye",
-       "eye does not close"
+       "lower lid turned in"
       ]
      },
      {

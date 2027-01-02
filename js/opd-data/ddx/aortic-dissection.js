@@ -65,7 +65,14 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Two IV lines, oxygen if the SpO₂ is low, blood group and cross-match, and refer now: surgery or close BP control at a referral hospital.",
   "sources": ["guide", "neml2025"],
   "short": "Aortic dissection",
-  "weights": {"back-pain": 0.4, "abdominal-pain": 0.3, "fever": -2, "chest-pain": 0.6, "dizziness": 0.1},
+  "weights": {
+   "back-pain": 0.4,
+   "abdominal-pain": 0.3,
+   "fever": -2,
+   "chest-pain": 0.6,
+   "dizziness": 0.1,
+   "limb-weakness": 0.15
+  },
   "signs": [
    "tearing",
    "ripping",
@@ -94,7 +101,20 @@ OPD_DATA.add("ddx", {
    ],
    "only": {
     "complaints": ["back-pain", "chest-pain", "dizziness"]
-   }
+   },
+   "more": [
+    {
+     "text": "Tearing chest or back pain and then a weak, numb or cold limb: possible dissection. BP and pulses in both arms, no anticoagulant, refer now for a CT aortogram",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "all": [
+      ["tearing", "tearing pain", "sudden chest pain", "severe chest pain", "severe back pain", "sudden back pain"],
+      ["sudden", "suddenly", "sudden chest pain", "sudden back pain", "tearing", "tearing pain", "cold", "no pulse"]
+     ],
+     "sites": ["limb", "legs", "leg", "stroke", "cold", "hand"]
+    }
+   ]
   },
   "avoidOnly": {
    "sites": ["upper"],

@@ -146,7 +146,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Without antivenom here: support the breathing with a bag and mask, nil by mouth, and transfer now to a hospital that has it.",
   "sources": ["snakebite-bt2024", "stg2024", "who-snake2016"],
   "short": "Cobra envenomation",
-  "weights": {"snake-bite": 2.1},
+  "weights": {"snake-bite": 2.1, "limb-weakness": 0.2},
   "signs": ["cobra", "king cobra", "monocled cobra", "spectacled cobra"],
   "look": [
    {"sys": "cns", "text": "Eyelids, swallowing, lifting the head"},

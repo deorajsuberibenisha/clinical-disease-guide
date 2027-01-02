@@ -225,7 +225,8 @@ OPD_DATA.add("ddx", {
    "chest-pain": 2.2,
    "breathlessness": 1.1,
    "dizziness": 0.7,
-   "mouth": 0.4
+   "mouth": 0.4,
+   "limb-weakness": 0.2
   },
   "signs": [
    "st elevation",
@@ -935,6 +936,54 @@ OPD_DATA.add("ddx", {
       "assault",
       "assaulted",
       "beaten"
+     ]
+    },
+    {
+     "text": "Arm heavy or numb with sweating, chest tightness or breathlessness: possible MI. ECG now, treat at once (see Treatment), refer now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "fromAge": 30,
+     "sites": ["limb", "hand", "stroke"],
+     "all": [
+      [
+       "sweating",
+       "sweaty",
+       "cold sweat",
+       "clammy",
+       "chest pain",
+       "chest tightness",
+       "chest heaviness",
+       "jaw pain",
+       "breathless",
+       "breathlessness"
+      ]
+     ],
+     "unless": [
+      "cut",
+      "laceration",
+      "knife",
+      "patang",
+      "glass",
+      "stab",
+      "stabbed",
+      "wound",
+      "sickle",
+      "chainsaw",
+      "saw",
+      "cut injury",
+      "plaster",
+      "pop",
+      "cast",
+      "after plaster",
+      "tight plaster",
+      "slab",
+      "tight bandage",
+      "bandage",
+      "splint",
+      "tourniquet",
+      "tight band",
+      "slurred speech"
      ]
     }
    ]

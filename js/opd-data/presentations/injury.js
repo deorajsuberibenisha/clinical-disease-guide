@@ -1463,6 +1463,7 @@ OPD_DATA.add("presentations", {
   "accident": {
    "site": "head",
    "own": ["abdominal-trauma", "injury-abuse", "spinal-injury"],
+   "also": ["limb-weakness"],
    "strong": [
     "head injury",
     "minor head injury",

@@ -130,7 +130,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Splint it as it lies, check the pulse and feeling before and after, raise it, take off rings, X-ray. Cover a wound with a wet clean dressing. A cold limb: straighten it gently and refer at once.",
   "sources": ["stg2024", "guide"],
   "short": "Fracture or dislocation",
-  "weights": {"joint-pain": 0.8, "fever": -2, "injury": 1.9},
+  "weights": {"joint-pain": 0.8, "fever": -2, "injury": 1.9, "limb-weakness": 0.3},
   "signs": ["fractured", "open fracture", "compound fracture", "dislocated"],
   "look": [
    {"sys": "msk", "text": "Bent, short, tender bone; pulse, feeling and power beyond it"},

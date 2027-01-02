@@ -268,10 +268,10 @@ def check(root):
             if d.get("act") is not None and not isinstance(d["act"].get("more") or [], list):
                 err(f"{w}: act.more must be a list of urgent lines")
             for act in [x for x in [d.get("act"), *((d.get("act") or {}).get("more") or [])] if x is not None]:
-                if not (act.get("text") and (act.get("words") or act.get("all") or act.get("accident"))):
+                if not (act.get("text") and (act.get("words") or act.get("all") or act.get("accident") or (act.get("all") == [] and act.get("sites")))):
                     err(f"{w}: act needs text, and words or all")
-                if act.get("all") is not None and not (isinstance(act["all"], list) and len(act["all"]) > 1 and all(words(x) for x in act["all"])):
-                    err(f"{w}: act.all needs two or more lists of words")
+                if act.get("all") is not None and not (isinstance(act["all"], list) and (len(act["all"]) > 1 or act.get("sites")) and all(words(x) for x in act["all"])):
+                    err(f"{w}: act.all needs two or more lists of words, or the sites it is for")
                 only = act.get("only")
                 if act.get("needs") is not None and not (act["needs"] and set(act["needs"]) <= set(data["presentations"]) and all(words(x) for x in act["needs"].values())):
                     err(f"{w}: act.needs is words for each complaint")
@@ -286,6 +286,8 @@ def check(root):
                 for k in ("settled", "unless"):
                     if act.get(k) is not None and not words(act[k]):
                         err(f"{w}: act.{k} must be a list of words")
+                if act.get("under") is not None and not (act["under"] and set(act["under"]) <= set(data["presentations"]) and all(number(x) for x in act["under"].values())):
+                    err(f"{w}: act.under is days for each complaint")
                 if act.get("aged") is not None and not (act["aged"] and set(act["aged"]) <= set(data["presentations"]) and all(number(x) for x in act["aged"].values())):
                     err(f"{w}: act.aged is days for each complaint")
                 if act.get("notIn") is not None and not (act["notIn"] and set(act["notIn"]) <= set(data["presentations"])):
@@ -427,15 +429,15 @@ def check(root):
             if ask is not None and not (p.get("sites") and ask.get("label") and ask.get("aria")):
                 err(f"{w}: sitesAsk needs sites, a label and an aria text")
             for x in p.get("patterns") or []:
-                if not (words(x.get("before")) and words(x.get("at")) and words(x.get("after"))) or set(x) - {"before", "at", "after"}:
-                    err(f"{w}: patterns need before, at and after words, and nothing else")
+                if not (words(x.get("before")) and words(x.get("at")) and words(x.get("after"))) or set(x) - {"before", "at", "after", "as", "site", "told"} or x.get("as", "alone") != "alone" or x.get("told", True) is not True or x.get("site") not in [None, *[s["id"] for s in p.get("sites") or []]]:
+                    err(f"{w}: patterns need before, at and after words; as is alone, site is one of its sites, told is true, or they are left out")
             if p.get("alone") is not None and not words(p["alone"]):
                 err(f"{w}: alone must be words")
             for k in ("notBefore", "takes", "takesNew", "aloneUnless"):
                 if p.get(k) is not None and not words(p[k]):
                     err(f"{w}: {k} must be words")
             ac = p.get("accident")
-            if ac is not None and not (set(ac) == {"site", "own", "strong", "falls", "weak", "faint", "after", "sick", "soft", "giddy", "body", "high", "notAfter"} and ac["site"] in [s["id"] for s in p.get("sites") or []] and set(ac["own"]) <= {*data["ddx"], *(data.get("childDdx") or {})} and all(words(x) for k, x in ac.items() if k != "site")):
+            if ac is not None and not (set(ac) - {"also"} == {"site", "own", "strong", "falls", "weak", "faint", "after", "sick", "soft", "giddy", "body", "high", "notAfter"} and ac["site"] in [s["id"] for s in p.get("sites") or []] and set(ac["own"]) <= {*data["ddx"], *(data.get("childDdx") or {})} and all(words(x) for k, x in ac.items() if k != "site") and set(ac.get("also") or []) <= set(P)):
                 err(f"{w}: accident needs its eleven word lists and a site")
             if p.get("who", "f") != "f":
                 err(f"{w}: who is f or left out")
@@ -455,10 +457,13 @@ def check(root):
                     err(f"{w} site {s.get('id')}: a quiet site has no button and is part of an all")
             if p.get("takesFrom") is not None and not (words(p["takesFrom"]) and pid not in p["takesFrom"] and set(p["takesFrom"]) <= set(data["presentations"])):
                 err(f"{w}: takesFrom names other complaints")
+            st = p.get("stays")
+            if st is not None and not (isinstance(st, dict) and st and set(st) <= set(p.get("behind") or []) and all(words(x) and set(x) <= {s.get("id") for s in p.get("sites") or []} for x in st.values())):
+                err(f"{w}: stays names complaints of behind, each with sites of this one")
             if p.get("behind") is not None and not (words(p["behind"]) and p.get("alone") and pid not in p["behind"] and set(p["behind"]) <= set(data["presentations"])):
                 err(f"{w}: behind names other complaints, and needs alone")
             f = p.get("firm")
-            if f is not None and not ({"words", "behind"} <= set(f) <= {"words", "behind", "free"} and words(f["words"]) and ("free" not in f or words(f["free"])) and set(f["words"]) <= set(p.get("alone") or []) and pid not in f["behind"] and set(f["behind"]) <= set(data["presentations"])):
+            if f is not None and not ({"words", "behind"} <= set(f) <= {"words", "behind", "free"} and (words(f["words"]) or (f["words"] == [] and p.get("told"))) and ("free" not in f or words(f["free"])) and set(f["words"]) <= set(p.get("alone") or []) and pid not in f["behind"] and set(f["behind"]) <= set(data["presentations"])):
                 err(f"{w}: firm needs words, all of them in alone, and behind: other complaints; free is a list of words")
             if p.get("notSitesWith") is not None and not (isinstance(p["notSitesWith"], dict) and set(p["notSitesWith"]) <= {s.get("id") for s in p.get("sites") or []} and all(words(x) for x in p["notSitesWith"].values())):
                 err(f"{w}: notSitesWith: a site, and the words that name no other site beside it")

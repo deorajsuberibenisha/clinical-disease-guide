@@ -19,7 +19,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Ptosis with a large pupil: aneurysm until shown otherwise, CT cerebral angiogram now. Normal pupil with diabetes or hypertension: refer this week; most recover within 3 months. Patch one eye, no driving.",
   "sources": ["guide"],
   "short": "Third, fourth or sixth nerve palsy",
-  "weights": {"eye": 0.3},
+  "weights": {"eye": 0.3, "limb-weakness": 0.3},
   "signs": [
    "third nerve palsy",
    "sixth nerve palsy",

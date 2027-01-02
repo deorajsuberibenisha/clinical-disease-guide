@@ -24,7 +24,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Refer to the leprosy programme, which starts MDT (6 months for up to 5 patches, 12 months for more). It is free. It can be cured, and it does not spread once treatment has begun. Look at everyone in the household. Protect numb hands and feet; no touching hot pots without a cloth.",
   "sources": ["stg2024", "guide"],
   "short": "Leprosy",
-  "weights": {"rash-itch": 0.4, "nose": 0.1},
+  "weights": {"rash-itch": 0.4, "nose": 0.1, "limb-weakness": 1.1},
   "signs": [
    "leprosy",
    "hansens disease",
@@ -51,6 +51,34 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "against": ["itchy", "itching"],
+  "act": {
+   "text": "Numb pale patch or a thick, painful nerve, with a weak hand, foot or eyelid: leprosy with the nerve in danger. Test power and feeling today, ring the leprosy programme, refer this week",
+   "words": [],
+   "all": [
+    [
+     "numb patch",
+     "pale patch",
+     "white patch",
+     "patch without feeling",
+     "patch with no feeling",
+     "patch on skin",
+     "skin patch",
+     "patches on skin",
+     "leprosy",
+     "hansen",
+     "hansens",
+     "thick nerve",
+     "thickened nerve",
+     "painless burn",
+     "painless burns"
+    ]
+   ],
+   "sites": ["feet", "hand", "leg", "limb", "drop", "waste", "face"],
+   "only": {
+    "complaints": ["limb-weakness"]
+   },
+   "more": []
+  },
   "finds": [
    ["patch-numb", 3],
    ["nerve-thick", 3],

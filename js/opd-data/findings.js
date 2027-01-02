@@ -924,6 +924,12 @@ OPD_DATA.add("findings", {
   "plain": "one eyelid droops",
   "off": ["no ptosis"]
  },
+ "lids-sink": {
+  "line": "cranial",
+  "text": "eyelids sink on looking up for a minute",
+  "off": ["no ptosis"]
+ },
+ "chvostek": {"line": "cranial", "text": "face twitches on a tap in front of the ear (Chvostek sign)"},
  "third": {
   "line": "cranial",
   "text": "ptosis with a dilated pupil",
@@ -1100,6 +1106,19 @@ OPD_DATA.add("findings", {
   "off": ["tone normal"]
  },
  "fasciculation": {"line": "motor", "text": "fasciculations", "plain": "muscle twitching"},
+ "hoover": {"line": "motor", "text": "Hoover sign positive"},
+ "sinks": {
+  "line": "motor",
+  "text": "arms sink within a minute when held out",
+  "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
+ },
+ "trousseau": {"line": "motor", "text": "hand cramps with the BP cuff up (Trousseau sign)"},
+ "froment": {
+  "line": "motor",
+  "text": "weak pinch between thumb and finger (Froment sign)",
+  "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
+ },
+ "fist-slow": {"line": "motor", "text": "under 20 grip-and-release cycles in 10 seconds"},
  "floppy": {
   "line": "motor",
   "text": "hypotonia",
@@ -1151,6 +1170,17 @@ OPD_DATA.add("findings", {
   "plain": "reduced in the thumb and next two fingers",
   "off": ["light touch and pinprick normal"]
  },
+ "numb-ulnar": {
+  "line": "sensory",
+  "text": "reduced in the little finger and half the ring finger",
+  "off": ["light touch and pinprick normal"]
+ },
+ "numb-thigh": {
+  "line": "sensory",
+  "text": "reduced over the outer thigh only",
+  "off": ["light touch and pinprick normal"]
+ },
+ "no-vibration": {"line": "sensory", "text": "vibration sense lost at the big toe"},
  "unsteady": {
   "line": "gait",
   "text": "ataxic broad-based gait",

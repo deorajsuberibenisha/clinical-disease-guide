@@ -40,7 +40,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["neml2025", "guide", "murtagh-ch41"],
   "short": "Trigeminal neuralgia",
-  "weights": {"mouth": 0.4, "headache": 0.1},
+  "weights": {"mouth": 0.4, "headache": 0.1, "limb-weakness": 0.2},
   "signs": ["trigeminal neuralgia", "tic douloureux"],
   "look": [
    {"sys": "cns", "text": "Light touch sets it off; no numbness"}

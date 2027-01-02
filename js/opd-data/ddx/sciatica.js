@@ -155,7 +155,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Keep moving, change position often, physiotherapy. Most settle in 6 to 12 weeks. Refer for weakness, or bad pain after 6 weeks.",
   "sources": ["stg2024", "guide", "murtagh-ch27"],
   "short": "Lumbar disc prolapse with sciatica",
-  "weights": {"back-pain": 2.2, "fever": -1, "joint-pain": 0.4},
+  "weights": {"back-pain": 2.2, "fever": -1, "joint-pain": 0.4, "limb-weakness": 1.8},
   "signs": [],
   "look": [
    {"sys": "cns", "text": "Leg raise, big toe and heel power, knee and ankle jerks, feeling"}
