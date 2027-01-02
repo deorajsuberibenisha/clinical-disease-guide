@@ -2119,9 +2119,9 @@
     if (c.hourly) return `${t} (= ${Math.min(100, Math.round(4 * Math.min(pt.wt, 10) + 2 * Math.min(Math.max(pt.wt - 10, 0), 10) + Math.max(pt.wt - 20, 0)))} mL an hour for ${pt.wt} kg)`;
     // two amounts: "first 300 mL, then 700 mL"
     if (c.parts) return `${t} (for ${pt.wt} kg: ${c.parts.map(x => `${x.say} ${Math.min(x.maxMg, +(Math.round(pt.wt * x.mgPerKg / (x.roundTo || 1)) * (x.roundTo || 1)).toFixed(2))} ${c.unit || "mg"}`).join(", ")})`;
-    const raw = pt.wt * (c.under && pt.wt < c.under.kg ? c.under.mgPerKg : aged ? aged.mgPerKg : c.mgPerKg), unit = c.unit || "mg";     // under: a smaller dose for the smallest
+    const raw = pt.wt * (c.under && (pt.wt < c.under.kg || c.under.incl && pt.wt === c.under.kg) ? c.under.mgPerKg : aged ? aged.mgPerKg : c.mgPerKg), unit = c.unit || "mg";     // under: a smaller dose for the smallest
     // a liquid whose label gives its strength, like RIG: 300 IU in each mL
-    const mL = amt => (c.perMl ? `, ${Math.round(amt / c.perMl * 10) / 10} mL` : "");
+    const mL = amt => { const v = amt / c.perMl, by = v < 1 ? 100 : 10; return c.perMl ? `, ${Math.round(v * by) / by} mL` : ""; };     // under 1 mL in hundredths: 0.25 mL shown as 0.3 is a fifth too much
     if (c.maxMg != null && c.maxFromKg != null && pt.wt >= c.maxFromKg) return `${t} (= ${c.maxMg} ${unit}${mL(c.maxMg)} per ${c.per} for ${pt.wt} kg)`;
     if (c.maxMg != null && raw > c.maxMg) return `${t} (= ${c.maxMg} ${unit}${mL(c.maxMg)} per ${c.per}: maximum)`;
     const step = c.roundTo || 1;

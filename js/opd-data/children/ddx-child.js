@@ -712,14 +712,14 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg IV over 15 minutes every 6 hours (under 10 kg: 10 mg/kg); not more than 60 mg/kg a day",
+     "text": "15 mg/kg IV over 15 minutes every 6 hours, not more than 60 mg/kg a day; 10 kg or less: 7.5 mg/kg, not more than 30 mg/kg a day",
      "calc": {
       "mgPerKg": 15,
       "maxMg": 750,
       "per": "dose",
-      "roundTo": 5,
+      "roundTo": 2.5,
       "perMl": 150,
-      "under": {"kg": 10, "mgPerKg": 10}
+      "under": {"kg": 10, "incl": true, "mgPerKg": 7.5}
      }
     },
     "note": "When nil by mouth.",
@@ -1470,14 +1470,14 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg IV over 15 minutes every 6 hours (under 10 kg: 10 mg/kg); not more than 60 mg/kg a day",
+     "text": "15 mg/kg IV over 15 minutes every 6 hours, not more than 60 mg/kg a day; 10 kg or less: 7.5 mg/kg, not more than 30 mg/kg a day",
      "calc": {
       "mgPerKg": 15,
       "maxMg": 750,
       "per": "dose",
-      "roundTo": 5,
+      "roundTo": 2.5,
       "perMl": 150,
-      "under": {"kg": 10, "mgPerKg": 10}
+      "under": {"kg": 10, "incl": true, "mgPerKg": 7.5}
      }
     },
     "note": "When nil by mouth.",
@@ -2325,9 +2325,9 @@ OPD_DATA.add("childDdx", {
     "role": "severe",
     "dose": {
      "text": "7.5 mg/kg IV or IM once daily",
-     "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
+     "calc": {"mgPerKg": 7.5, "maxMg": 320, "per": "day", "roundTo": 2, "perMl": 40}
     },
-    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
+    "note": "With ampicillin. At most 320 mg a day. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
     "link": "#/drug/gentamicin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -2337,7 +2337,7 @@ OPD_DATA.add("childDdx", {
       "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
      }
     ],
-    "sources": ["imnci2025"]
+    "sources": ["imnci2025", "guide"]
    }
   ],
   "weights": {
@@ -3023,9 +3023,9 @@ OPD_DATA.add("childDdx", {
     "role": "severe",
     "dose": {
      "text": "7.5 mg/kg IV or IM once daily",
-     "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
+     "calc": {"mgPerKg": 7.5, "maxMg": 320, "per": "day", "roundTo": 2, "perMl": 40}
     },
-    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
+    "note": "With ampicillin. At most 320 mg a day. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
     "link": "#/drug/gentamicin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -3035,7 +3035,7 @@ OPD_DATA.add("childDdx", {
       "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
      }
     ],
-    "sources": ["imnci2025"]
+    "sources": ["imnci2025", "guide"]
    },
    {
     "child": true,
@@ -3271,14 +3271,14 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "alternative",
     "dose": {
-     "text": "15 mg/kg IV over 15 minutes every 6 hours (under 10 kg: 10 mg/kg); not more than 60 mg/kg a day",
+     "text": "15 mg/kg IV over 15 minutes every 6 hours, not more than 60 mg/kg a day; 10 kg or less: 7.5 mg/kg, not more than 30 mg/kg a day",
      "calc": {
       "mgPerKg": 15,
       "maxMg": 750,
       "per": "dose",
-      "roundTo": 5,
+      "roundTo": 2.5,
       "perMl": 150,
-      "under": {"kg": 10, "mgPerKg": 10}
+      "under": {"kg": 10, "incl": true, "mgPerKg": 7.5}
      }
     },
     "note": "When nil by mouth.",
@@ -12015,9 +12015,9 @@ OPD_DATA.add("childDdx", {
     "role": "severe",
     "dose": {
      "text": "7.5 mg/kg IV or IM once daily",
-     "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
+     "calc": {"mgPerKg": 7.5, "maxMg": 320, "per": "day", "roundTo": 2, "perMl": 40}
     },
-    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
+    "note": "With ampicillin. At most 320 mg a day. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
     "link": "#/drug/gentamicin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -12027,7 +12027,7 @@ OPD_DATA.add("childDdx", {
       "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
      }
     ],
-    "sources": ["imnci2025"]
+    "sources": ["imnci2025", "guide"]
    },
    {
     "child": true,
@@ -12242,9 +12242,9 @@ OPD_DATA.add("childDdx", {
     "role": "alternative",
     "dose": {
      "text": "7.5 mg/kg IV or IM once daily",
-     "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
+     "calc": {"mgPerKg": 7.5, "maxMg": 320, "per": "day", "roundTo": 2, "perMl": 40}
     },
-    "note": "With ampicillin. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
+    "note": "With ampicillin. At most 320 mg a day. Reduce or space the doses if the kidneys are poor or the child is oliguric; check creatinine.",
     "link": "#/drug/gentamicin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -12254,7 +12254,7 @@ OPD_DATA.add("childDdx", {
       "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
      }
     ],
-    "sources": ["imnci2025"]
+    "sources": ["imnci2025", "guide"]
    },
    {
     "child": true,
@@ -63933,7 +63933,7 @@ OPD_DATA.add("childDdx", {
     "role": "first-line",
     "dose": {
      "text": "7.5 mg/kg IV or IM once daily",
-     "calc": {"mgPerKg": 7.5, "maxMg": 400, "per": "day", "roundTo": 2, "perMl": 40}
+     "calc": {"mgPerKg": 7.5, "maxMg": 320, "per": "day", "roundTo": 2, "perMl": 40}
     },
     "note": "With ampicillin: the one first dose of IMNCI.",
     "link": "#/drug/gentamicin",
@@ -63945,7 +63945,7 @@ OPD_DATA.add("childDdx", {
       "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
      }
     ],
-    "sources": ["imnci2025"]
+    "sources": ["imnci2025", "guide"]
    },
    {
     "child": true,
