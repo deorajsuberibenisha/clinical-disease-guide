@@ -132,7 +132,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": "Glucose before thiamine in a heavy drinker",
   "act": {
-   "text": "Possible Wernicke: the injection now, before any sugar (see Treatment). RBS, and refer",
+   "text": "Possible Wernicke: RBS now, and hypoglycaemia is treated at once. The injection now too, before or with any sugar (see Treatment), and refer",
    "words": ["wernicke", "wernickes"],
    "all": [
     ["alcohol", "alcoholic", "ara", "drinks heavily", "heavy drinker"],

@@ -2665,6 +2665,11 @@ test("mind: quiet for what is ordinary", () => {
   each(["tired after work", "feels lethargic after work", "lethargick after night duty", "sleepy after cold medicine at night", "poor sleep 2 weeks", "forgetful for 3 years", "feels drowsy with cetirizine", "sleepy after night duty", "cannot open eyes since morning, sticky"], [M33, null], (r, t) => eq([t, r.act], [t, ""]));
   each(["sleeps well, eats well", "sleepy after travel, playing now", "sleeps late at night"], [KID4], (r, t) => eq([t, r.act], [t, ""]));
   each(["sleeps well between feeds", "sleepy after feeds, gaining weight"], [BABY], (r, t) => eq([t, r.act], [t, ""])); });
+test("consciousness: voice only, out of it, found on the floor, mumbling and hot; low sugar never waits", () => {
+  everyday(["responds to voice only", "responds to pain only", "he is out of it since morning", "found on the floor this morning, not talking"], [M70], /new confusion or drowsiness|unconscious, cause not known/i);
+  each(["mumbling and hot", "fever since yesterday, mumbling"], [KID3, KID8], (r, t) => ok(/danger sign|meningitis|drowsy or confused/i.test(r.act), t + ": " + r.open + " / " + r.act));
+  each(["pus coming out of it since morning", "pain responds to paracetamol only", "mumbling since childhood"], [M70], (r, t) => eq([t, /unconscious|new confusion/i.test(r.act) ? r.act : ""], [t, ""]));
+  each(["vomiting every morning, drinks ara daily, confused, unsteady"], [M33], (r, t) => ok(!/before any sugar|before any glucose/i.test(r.act), t + ": " + r.act)); });
 test("mind: drowsy after a medicine is loud in a child, quiet in an adult", () => {
   each(["drowsy after medicine", "sleepy after cough syrup"], [KID4, BABY], (r, t) => ok(/poison/i.test(r.act), t + ": " + r.act));
   each(["drowsy after medicine"], [M33], (r, t) => eq([t, r.act], [t, ""])); });
