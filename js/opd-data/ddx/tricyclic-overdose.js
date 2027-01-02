@@ -109,7 +109,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "ECG now and every hour, on a monitor for 24 hours. Awake now can mean coma in an hour: do not leave alone. Refer when drowsy, or with any ECG change.",
   "sources": ["stg2024", "guide"],
   "short": "Tricyclic overdose",
-  "weights": {"poison": 1.7},
+  "weights": {"poison": 1.7, "consciousness": 0.3},
   "signs": ["wide qrs", "qrs wide"],
   "look": [
    {"sys": "cvs", "text": "Tachycardia, hypotension"},

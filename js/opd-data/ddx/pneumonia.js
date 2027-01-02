@@ -164,7 +164,15 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch32"],
   "short": "Pneumonia",
-  "weights": {"fever": 2, "cough": 2, "abdominal-pain": 0.5, "back-pain": 0.4, "chest-pain": 1.6, "breathlessness": 1.9},
+  "weights": {
+   "fever": 2,
+   "cough": 2,
+   "abdominal-pain": 0.5,
+   "back-pain": 0.4,
+   "chest-pain": 1.6,
+   "breathlessness": 1.9,
+   "consciousness": 0.6
+  },
   "signs": [],
   "look": [
    {"sys": "resp", "text": "Crackles, tachypnoea, low SpO₂"},

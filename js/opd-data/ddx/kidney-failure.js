@@ -56,7 +56,8 @@ OPD_DATA.add("ddx", {
    "fever": 0,
    "urine-symptoms": 0.7,
    "breathlessness": 0.4,
-   "rash-itch": 0.2
+   "rash-itch": 0.2,
+   "consciousness": 0.9
   },
   "signs": [],
   "look": [
@@ -68,6 +69,68 @@ OPD_DATA.add("ddx", {
    {"test": "urine-re", "when": null}
   ],
   "avoid": null,
+  "act": {
+   "text": "Confused or drowsy with oliguria or known renal disease: uraemia or a high potassium. RBS, ECG, potassium, distended bladder? Refer now for dialysis",
+   "words": [],
+   "all": [
+    [
+     "confused",
+     "confusion",
+     "disoriented",
+     "disorientation",
+     "not oriented",
+     "delirium",
+     "delirious",
+     "altered sensorium",
+     "altered mental status",
+     "altered behaviour",
+     "altered consciousness",
+     "encephalopathy",
+     "drowsy",
+     "drowsiness",
+     "lethargic",
+     "stupor",
+     "obtunded",
+     "hard to wake",
+     "semi conscious",
+     "semiconscious",
+     "not fully conscious",
+     "low gcs",
+     "gcs low",
+     "unconscious",
+     "unresponsive",
+     "coma",
+     "comatose",
+     "not waking",
+     "not waking up",
+     "not responding",
+     "hallucinations",
+     "hallucinating",
+     "seeing things",
+     "agitated",
+     "abnormal behaviour",
+     "staring"
+    ],
+    [
+     "ckd",
+     "kidney disease",
+     "kidney failure",
+     "renal failure",
+     "dialysis",
+     "missed dialysis",
+     "no urine",
+     "not passing urine",
+     "passing less urine",
+     "anuria",
+     "hiccups",
+     "uraemia",
+     "uremia"
+    ]
+   ],
+   "only": {
+    "complaints": ["consciousness"]
+   }
+  },
   "finds": [
    ["raised", 2],
    ["oedema", 2],

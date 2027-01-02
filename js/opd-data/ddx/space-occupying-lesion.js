@@ -65,7 +65,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch45"],
   "short": "Raised intracranial pressure",
-  "weights": {"headache": 2, "diarrhoea-vomiting": 0.4, "dizziness": 0.4, "limb-weakness": 0.7},
+  "weights": {"headache": 2, "diarrhoea-vomiting": 0.4, "dizziness": 0.4, "limb-weakness": 0.7, "consciousness": 0.8},
   "signs": [],
   "look": [
    {"sys": "eyes", "text": "Papilloedema"},
@@ -112,6 +112,93 @@ OPD_DATA.add("ddx", {
       ],
       ["headache", "morning headache", "vomiting", "seizure", "seizures", "fits", "known cancer"]
      ]
+    },
+    {
+     "text": "Mind, walk or headache changed or worse over weeks, above all after a fall, with an anticoagulant or alcohol: subdural haematoma, tumour or abscess until a CT. RBS, refer today, now when drowsy; no lumbar puncture first",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "morning headache",
+       "for weeks",
+       "worse every week",
+       "headache for weeks",
+       "known cancer",
+       "personality change"
+      ]
+     ]
+    },
+    {
+     "text": "Mind, walk or headache changed or worse over weeks, above all after a fall, with an anticoagulant or alcohol: subdural haematoma, tumour or abscess until a CT. RBS, refer today, now when drowsy; no lumbar puncture first",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "words": [
+      "confused",
+      "confusion",
+      "disoriented",
+      "disorientation",
+      "not oriented",
+      "delirium",
+      "delirious",
+      "altered sensorium",
+      "altered mental status",
+      "altered behaviour",
+      "altered consciousness",
+      "encephalopathy",
+      "drowsy",
+      "drowsiness",
+      "lethargic",
+      "stupor",
+      "obtunded",
+      "hard to wake",
+      "semi conscious",
+      "semiconscious",
+      "not fully conscious",
+      "low gcs",
+      "gcs low"
+     ],
+     "aged": {"consciousness": 15},
+     "unless": ["known dementia", "for years", "since years"]
     }
    ]
   },

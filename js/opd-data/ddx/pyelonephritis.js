@@ -108,7 +108,14 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "An injection comes first: see those below that suit this patient. Admit or refer if vomiting, pregnant, or very ill.",
   "sources": ["stg2024", "guide"],
   "short": "Acute pyelonephritis",
-  "weights": {"abdominal-pain": 1.2, "fever": 2, "diarrhoea-vomiting": 0.6, "urine-symptoms": 1.5, "back-pain": 1.5},
+  "weights": {
+   "abdominal-pain": 1.2,
+   "fever": 2,
+   "diarrhoea-vomiting": 0.6,
+   "urine-symptoms": 1.5,
+   "back-pain": 1.5,
+   "consciousness": 0.4
+  },
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Renal angle tenderness"}

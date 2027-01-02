@@ -98,7 +98,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Staff: gloves and apron. Clothes off, wash skin and hair with soap and water. On the left side, suction, oxygen. The antidote until the chest is clear, then refer with the infusion running. Watch at least 72 hours.",
   "sources": ["stg2024", "neml2025", "guide"],
   "short": "Organophosphate or carbamate poisoning",
-  "weights": {"poison": 2.4, "limb-weakness": 0.3},
+  "weights": {"poison": 2.4, "limb-weakness": 0.3, "consciousness": 0.6},
   "signs": ["smell of pesticide", "pesticide smell", "garlic smell", "fasciculations"],
   "look": [
    {"sys": "general", "text": "Sweating, drooling, smell"},
@@ -480,6 +480,63 @@ OPD_DATA.add("ddx", {
        "salivation",
        "drooling",
        "drank poison"
+      ]
+     ]
+    },
+    {
+     "text": "Drowsy or confused with miosis, drooling, sweating, or after spraying: organophosphate. Gloves, airway and suction, clothes off and wash, treat now (see Treatment), refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "sprayed",
+       "spraying",
+       "pesticide",
+       "insecticide",
+       "poisontaken",
+       "small pupils",
+       "pinpoint pupils",
+       "drooling",
+       "twitching"
       ]
      ]
     }

@@ -46,7 +46,13 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "murtagh-ch24"],
   "short": "Diabetic ketoacidosis (DKA)",
-  "weights": {"abdominal-pain": 0.8, "diarrhoea-vomiting": 1, "urine-symptoms": 0.5, "breathlessness": 0.3},
+  "weights": {
+   "abdominal-pain": 0.8,
+   "diarrhoea-vomiting": 1,
+   "urine-symptoms": 0.5,
+   "breathlessness": 0.3,
+   "consciousness": 0.9
+  },
   "signs": ["deep breathing", "kussmaul", "fruity breath", "acidotic breathing"],
   "look": [
    {"sys": "resp", "text": "Deep (Kussmaul) breathing"},
@@ -66,7 +72,70 @@ OPD_DATA.add("ddx", {
    ],
    "only": {
     "complaints": ["diarrhoea-vomiting", "urine-symptoms", "breathlessness"]
-   }
+   },
+   "more": [
+    {
+     "text": "Drowsy or confused with diabetes, thirst, polyuria or deep (Kussmaul) breathing: DKA or a hyperosmolar state. RBS and urine ketones now, IV fluid in the first hour, potassium and ECG, refer now (see Treatment)",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "high sugar",
+       "passing lots of urine",
+       "passing plenty of urine",
+       "polyuria",
+       "thirsty",
+       "very thirsty",
+       "drinking lots of water",
+       "polydipsia",
+       "deep breathing",
+       "breathing deep",
+       "fast deep breathing",
+       "missed insulin",
+       "stopped insulin"
+      ]
+     ]
+    }
+   ]
   },
   "finds": [
    ["deep-breathing", 3],

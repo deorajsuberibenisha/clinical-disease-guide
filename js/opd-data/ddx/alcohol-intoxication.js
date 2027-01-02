@@ -70,7 +70,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "On the side, warm, RBS now, GCS and breathing every 30 minutes until awake. Not waking better hour by hour is not alcohol: CT head, methanol, tablets. Not to be sent home alone or to a cell.",
   "sources": ["guide", "stg2024"],
   "short": "Alcohol intoxication",
-  "weights": {"poison": 2, "dizziness": 0.4},
+  "weights": {"poison": 2, "dizziness": 0.4, "consciousness": 0.9},
   "signs": [],
   "look": [
    {"sys": "head", "text": "Wound, blood behind the ear"},

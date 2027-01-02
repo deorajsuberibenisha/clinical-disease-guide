@@ -110,6 +110,79 @@ OPD_DATA.add("childDdx", {
       "accident",
       "rta"
      ]
+    },
+    {
+     "text": "Drowsy with loose stools or vomiting: severe dehydration, or hypoglycaemia. RBS, IV fluid now by the severe plan, or NG tube when no vein is found (see Treatment), refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "loose stools",
+       "loose motions",
+       "loose motion",
+       "diarrhoea",
+       "watery stools",
+       "vomiting",
+       "not drinking",
+       "sunken eyes",
+       "no urine",
+       "no tears",
+       "less urine"
+      ]
+     ],
+     "unless": [
+      "head injury",
+      "hit head",
+      "hit on head",
+      "blow to head",
+      "fell",
+      "fall",
+      "after a fall",
+      "fall last week",
+      "fall last month",
+      "accident",
+      "rta",
+      "assault",
+      "bleeding from ear"
+     ]
     }
    ]
   },
@@ -250,7 +323,8 @@ OPD_DATA.add("childDdx", {
    "diarrhoea-vomiting": 3.4,
    "urine-symptoms": 0.7,
    "dizziness": 0.8,
-   "poison": 0.1
+   "poison": 0.1,
+   "consciousness": 1.3
   },
   "sources": ["stg2024", "imnci2025", "guide"]
  },
@@ -901,7 +975,65 @@ OPD_DATA.add("childDdx", {
      "listless"
     ]
    ],
-   "toAge": 5
+   "toAge": 5,
+   "more": [
+    {
+     "text": "Pale and drowsy between bouts of crying, or with red jelly stool or bilious vomiting: intussusception or intestinal obstruction. Nil by mouth, RBS, IV fluid, ultrasound and a surgeon now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "screaming",
+       "cries on and off",
+       "crying on and off",
+       "draws up legs",
+       "red jelly",
+       "blood in stool",
+       "green vomit",
+       "vomiting green",
+       "bloody stool"
+      ]
+     ]
+    }
+   ]
   },
   "sources": ["stg2024", "guide", "who-pocket2013"],
   "treatment": [
@@ -1005,7 +1137,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "short": "Intussusception",
-  "weights": {"abdominal-pain": 1.5, "diarrhoea-vomiting": 0.8}
+  "weights": {"abdominal-pain": 1.5, "diarrhoea-vomiting": 0.8, "consciousness": 0.9}
  },
  "volvulus": {
   "page": "acute-abdomen-child",
@@ -2405,6 +2537,67 @@ OPD_DATA.add("childDdx", {
      "abdominal pain",
      "stomach pain"
     ]
+   ],
+   "more": [
+    {
+     "text": "Drowsy with thirst, polyuria, weight loss or deep (Kussmaul) breathing: DKA. RBS and urine ketones now; slow fluid by the DKA chart (see Treatment), refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "very thirsty",
+       "thirsty",
+       "polyuria",
+       "passing lots of urine",
+       "passing plenty of urine",
+       "weight loss",
+       "deep breathing",
+       "breathing deep",
+       "fast deep breathing",
+       "wetting again",
+       "diabetes",
+       "diabetic"
+      ]
+     ]
+    }
    ]
   },
   "first": [
@@ -2436,7 +2629,8 @@ OPD_DATA.add("childDdx", {
    "diarrhoea-vomiting": 0.8,
    "urine-symptoms": 1.0,
    "breathlessness": 0.7,
-   "dizziness": 0.5
+   "dizziness": 0.5,
+   "consciousness": 1.2
   }
  },
  "enteric-fever": {
@@ -7772,6 +7966,79 @@ OPD_DATA.add("childDdx", {
       "field spray",
       "orchard spray"
      ]
+    },
+    {
+     "text": "Drowsy, and tablets, syrup, spray, kerosene or seeds were within reach: poison. Breathing, SpO₂, RBS, pupils, ECG; bring the strip or bottle, no forced vomiting, ring the hospital, refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "grandmother",
+       "grandfather",
+       "tablets missing",
+       "swallowed tablets",
+       "swallowed tablet",
+       "took tablets",
+       "ate tablets",
+       "eaten tablets",
+       "empty strip",
+       "empty strips",
+       "cough syrup",
+       "syrup",
+       "poisontaken",
+       "pillstaken",
+       "kerosene",
+       "berries",
+       "seeds",
+       "glipizide",
+       "amlodipine",
+       "iron tablets",
+       "cough medicine",
+       "cold medicine"
+      ]
+     ]
+    },
+    {
+     "text": "Drowsy, and tablets, syrup, spray, kerosene or seeds were within reach: poison. Breathing, SpO₂, RBS, pupils, ECG; bring the strip or bottle, no forced vomiting, ring the hospital, refer now",
+     "words": ["sleepy from a medicine"]
     }
    ]
   },
@@ -7808,7 +8075,8 @@ OPD_DATA.add("childDdx", {
    "breathlessness": 0.5,
    "dizziness": 0.7,
    "snake-bite": 0.1,
-   "poison": 1.6
+   "poison": 1.6,
+   "consciousness": 1.6
   }
  },
  "krait-bite": {
@@ -8836,7 +9104,14 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Without antivenom here, support the breathing with a bag and mask and transfer now to a hospital that has it.",
-  "weights": {"abdominal-pain": 0.5, "breathlessness": 0.3, "dizziness": 0.3, "snake-bite": 2.2, "limb-weakness": 0.7}
+  "weights": {
+   "abdominal-pain": 0.5,
+   "breathlessness": 0.3,
+   "dizziness": 0.3,
+   "snake-bite": 2.2,
+   "limb-weakness": 0.7,
+   "consciousness": 0.3
+  }
  },
  "swallowed-object": {
   "page": "swallowed-foreign-body",
@@ -9744,6 +10019,63 @@ OPD_DATA.add("childDdx", {
     "road traffic accident",
     "rta",
     "hit by a car"
+   ],
+   "more": [
+    {
+     "text": "Drowsy with bruises or a story that does not fit: harm by someone until excluded. Airway, RBS, undress, fundi, CT; the child does not go home, refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "bruise",
+       "bruises",
+       "no history",
+       "unknown injury",
+       "beaten",
+       "shaken",
+       "stepfather",
+       "burns of different ages"
+      ]
+     ]
+    }
    ]
   },
   "sources": ["stg2024", "guide", "who-pocket2013"],
@@ -9796,7 +10128,8 @@ OPD_DATA.add("childDdx", {
    "dizziness": 0.3,
    "rash-itch": 0.4,
    "eye": 0.2,
-   "limb-weakness": 0.5
+   "limb-weakness": 0.5,
+   "consciousness": 0.9
   }
  },
  "infant-colic": {
@@ -11116,7 +11449,14 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"fever": 1.6, "headache": 0.4, "diarrhoea-vomiting": 0.4, "urine-symptoms": 0.3, "breathlessness": 0.4}
+  "weights": {
+   "fever": 1.6,
+   "headache": 0.4,
+   "diarrhoea-vomiting": 0.4,
+   "urine-symptoms": 0.3,
+   "breathlessness": 0.4,
+   "consciousness": 1.0
+  }
  },
  "leptospirosis": {
   "page": "leptospirosis",
@@ -12427,6 +12767,83 @@ OPD_DATA.add("childDdx", {
        "bulging fontanelle"
       ]
      ]
+    },
+    {
+     "text": "Drowsy or confused with fever, headache, vomiting, a stiff neck or a full fontanelle: meningitis, encephalitis or cerebral malaria until excluded. RBS, malaria RDT, first injection now and before the lumbar puncture (see Treatment), refer now",
+     "only": {
+      "complaints": ["consciousness", "fever", "headache"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "stiff neck",
+       "neck stiffness",
+       "neck stiff",
+       "neck rigidity",
+       "photophobia",
+       "purpura",
+       "purple spots",
+       "petechiae",
+       "kernig",
+       "brudzinski",
+       "headache",
+       "bulging fontanelle"
+      ]
+     ]
+    },
+    {
+     "text": "Drowsy or confused with fever, headache, vomiting, a stiff neck or a full fontanelle: meningitis, encephalitis or cerebral malaria until excluded. RBS, malaria RDT, first injection now and before the lumbar puncture (see Treatment), refer now",
+     "only": {
+      "complaints": ["consciousness", "fever", "headache"]
+     },
+     "words": ["cerebral malaria", "encephalitis", "meningoencephalitis"],
+     "unless": ["years ago"]
     }
    ]
   },
@@ -12576,7 +12993,8 @@ OPD_DATA.add("childDdx", {
    "rash-itch": 0.6,
    "animal-bite": 0.1,
    "ear": 0.3,
-   "limb-weakness": 0.6
+   "limb-weakness": 0.6,
+   "consciousness": 2.5
   }
  },
  "sepsis": {
@@ -12657,6 +13075,64 @@ OPD_DATA.add("childDdx", {
      "floppy",
      "limp and pale"
     ]
+   ],
+   "more": [
+    {
+     "text": "Drowsy with cold hands, tachypnoea, mottled skin or not drinking: sepsis or shock. Oxygen, RBS, IV or intraosseous line, fluid by the weight, first injection within the hour (see Treatment), refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "cold hands",
+       "cold hands and feet",
+       "mottled",
+       "fast breathing",
+       "breathing fast",
+       "not drinking",
+       "not able to drink",
+       "low bp",
+       "pneumonia"
+      ]
+     ]
+    }
    ]
   },
   "avoid": "Fast fluid in severe malnutrition",
@@ -12783,7 +13259,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"fever": 1.7, "joint-pain": 0.3, "breathlessness": 0.8, "rash-itch": 0.5}
+  "weights": {"fever": 1.7, "joint-pain": 0.3, "breathlessness": 0.8, "rash-itch": 0.5, "consciousness": 2.0}
  },
  "febrile-convulsion": {
   "page": "febsz-child",
@@ -12925,7 +13401,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 0.7}
+  "weights": {"fever": 0.7, "consciousness": 0.6}
  },
  "kawasaki": {
   "page": "kawasaki-child",
@@ -16437,6 +16913,63 @@ OPD_DATA.add("childDdx", {
      "text": "Headache with vomiting on waking, a new squint, unsteady walking or drowsiness: raised intracranial pressure. Refer today for a scan; no lumbar puncture first",
      "words": ["unsteady", "unsteady gait", "staggering", "cannot walk straight"],
      "unless": ["sudden", "suddenly", "since today", "since yesterday", "since morning", "chickenpox"]
+    },
+    {
+     "text": "Drowsy or odd for days to weeks with morning vomiting, headache, squint, a big head or a shunt: raised intracranial pressure. Head up, RBS, no lumbar puncture, CT and refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "morning headache",
+       "morning vomiting",
+       "squint",
+       "unsteady",
+       "getting worse",
+       "for weeks",
+       "since weeks",
+       "shunt",
+       "big head",
+       "large head"
+      ]
+     ]
     }
    ]
   },
@@ -16444,7 +16977,14 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide", "stg2024"],
   "treatment": [],
   "noFirstLineVerdict": "Refer today for a scan. If drowsy: head up 30°, oxygen, and lower the pressure on the hospital's advice.",
-  "weights": {"headache": 1, "diarrhoea-vomiting": 0.5, "dizziness": 0.7, "eye": 0.2, "limb-weakness": 0.8}
+  "weights": {
+   "headache": 1,
+   "diarrhoea-vomiting": 0.5,
+   "dizziness": 0.7,
+   "eye": 0.2,
+   "limb-weakness": 0.8,
+   "consciousness": 0.8
+  }
  },
  "hydrocephalus": {
   "page": "hydrocephalus-child",
@@ -16511,7 +17051,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Refer now to the neurosurgeon at the national hospital.",
-  "weights": {"headache": 0.5}
+  "weights": {"headache": 0.5, "consciousness": 0.6}
  },
  "head-injury": {
   "page": "headinjury-child",
@@ -16901,6 +17441,69 @@ OPD_DATA.add("childDdx", {
        "fits"
       ]
      ]
+    },
+    {
+     "text": "Drowsy or confused after a fall or a blow, also days ago: bleeding in the skull until a CT. Airway, neck still, AVPU, pupils, RBS, no sedative, refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "fall",
+       "had a fall",
+       "after a fall",
+       "fell from",
+       "dropped"
+      ]
+     ]
     }
    ]
   },
@@ -16934,7 +17537,8 @@ OPD_DATA.add("childDdx", {
    "mouth": 0.2,
    "poison": 0.3,
    "ear": 0.4,
-   "limb-weakness": 0.5
+   "limb-weakness": 0.5,
+   "consciousness": 1.6
   }
  },
  "glomerulonephritis": {
@@ -17123,6 +17727,68 @@ OPD_DATA.add("childDdx", {
       ],
       ["headache", "vomiting", "vomited", "drowsy", "confused", "dizzy"]
      ]
+    },
+    {
+     "text": "Bukhari, charcoal or smoke in a closed room: carbon monoxide. Out to fresh air, 100% oxygen now whatever the SpO₂, check everybody in the house, RBS, refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "bukhari",
+       "charcoal",
+       "coal",
+       "stove",
+       "heater",
+       "generator",
+       "closed room",
+       "gas geyser",
+       "smoke",
+       "fire in room",
+       "fire in the room",
+       "whole family",
+       "others also dizzy",
+       "carbon monoxide"
+      ]
+     ]
     }
    ],
    "notIn": ["injury"]
@@ -17131,7 +17797,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Out of the room, high-flow oxygen by mask, and talk to the hospital. A normal SpO₂ does not exclude it.",
-  "weights": {"headache": 0.5, "breathlessness": 0.3, "dizziness": 0.4, "injury": 0.1, "poison": 1.2}
+  "weights": {"headache": 0.5, "breathlessness": 0.3, "dizziness": 0.4, "injury": 0.1, "poison": 1.2, "consciousness": 0.7}
  },
  "acute-mountain-sickness": {
   "page": "altitude-adult",
@@ -17193,6 +17859,55 @@ OPD_DATA.add("childDdx", {
     "sudden onset of headache",
     "headache of sudden onset",
     "headache sudden"
+   ],
+   "more": [
+    {
+     "text": "Sudden severe headache, then drowsy or confused: subarachnoid haemorrhage. Head up, RBS, refer now for a CT head",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      ["thunderclap", "sudden severe headache", "severe headache suddenly", "worst headache", "severe headache"]
+     ]
+    }
    ]
   },
   "avoid": "Ibuprofen and aspirin",
@@ -17241,7 +17956,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer for a scan and treatment with steroid cover.",
-  "weights": {"headache": 0.3, "dizziness": 0.3, "limb-weakness": 0.4}
+  "weights": {"headache": 0.3, "dizziness": 0.3, "limb-weakness": 0.4, "consciousness": 0.4}
  },
  "cholera": {
   "page": "cholera",
@@ -17992,13 +18707,78 @@ OPD_DATA.add("childDdx", {
    "all": [
     ["little urine", "less urine", "no urine", "not passing urine"],
     ["swelling", "puffy face", "facial swelling", "drowsy", "fast breathing", "deep breathing", "fits"]
+   ],
+   "more": [
+    {
+     "text": "Drowsy with little or dark urine or facial puffiness: renal failure or hypertensive encephalopathy. BP, RBS, potassium, ECG, refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "ckd",
+       "kidney disease",
+       "kidney failure",
+       "renal failure",
+       "dialysis",
+       "missed dialysis",
+       "no urine",
+       "not passing urine",
+       "passing less urine",
+       "anuria",
+       "hiccups",
+       "uraemia",
+       "uremia",
+       "puffy face",
+       "dark urine",
+       "swollen face"
+      ]
+     ]
+    }
    ]
   },
   "avoid": "Ibuprofen, gentamicin, and potassium",
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer today. Fluids: replace the loss, no more; stop medicines that hurt the kidney.",
-  "weights": {"urine-symptoms": 0.4, "breathlessness": 0.4}
+  "weights": {"urine-symptoms": 0.4, "breathlessness": 0.4, "consciousness": 0.6}
  },
  "epididymo-orchitis": {
   "page": "acute-scrotum-child",
@@ -21058,12 +21838,70 @@ OPD_DATA.add("childDdx", {
      "weak cough",
      "choking"
     ]
+   ],
+   "more": [
+    {
+     "text": "Breathless and now sleepy: the breathing is failing. Oxygen, sit up, bag and mask ready, RBS, treat (see Treatment), refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "asthma",
+       "wheeze",
+       "wheezing",
+       "breathless",
+       "breathlessness",
+       "blue lips",
+       "blue",
+       "difficulty breathing",
+       "difficulty in breathing"
+      ]
+     ]
+    }
    ]
   },
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer now with a nurse, a bag and a mask. Report every sudden weakness under 15 years (polio watch).",
-  "weights": {"breathlessness": 0.4, "snake-bite": 0.1, "animal-bite": 0.1}
+  "weights": {"breathlessness": 0.4, "snake-bite": 0.1, "animal-bite": 0.1, "consciousness": 0.7}
  },
  "unfit-overweight": {
   "page": "obesity-child",
@@ -21325,7 +22163,7 @@ OPD_DATA.add("childDdx", {
    {"test": "rbs", "supports": "Under 54 mg/dL: treat", "against": ""}
   ],
   "act": {
-   "text": "Hypoglycaemia: treat now, orally if awake (sugar water, then food), IV if drowsy (see Treatment). Check again in 15 minutes",
+   "text": "Hypoglycaemia: RBS now; low, or no strip, treat at once, orally if awake (sugar water, then food), IV if drowsy (see Treatment). Check again in 15 minutes",
    "words": ["low sugar", "hypoglycaemia", "hypoglycemia", "low rbs"],
    "all": [
     ["insulin", "diabetic", "diabetes tablets", "not eaten", "drank alcohol"],
@@ -21372,6 +22210,62 @@ OPD_DATA.add("childDdx", {
       "sugar tablets",
       "diabetes medicine"
      ]
+    },
+    {
+     "text": "Drowsy or confused with insulin, alcohol, sweating or nothing eaten: RBS now, before anything else; no strip: treat as low (see Treatment). Check again in 30 minutes, admit",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "not eaten",
+       "did not eat",
+       "not eating",
+       "insulin",
+       "diabetic",
+       "sweating",
+       "drank alcohol",
+       "drank ara",
+       "malnourished"
+      ]
+     ]
     }
    ]
   },
@@ -21395,7 +22289,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"dizziness": 0.9, "poison": 0.9, "limb-weakness": 0.6}
+  "weights": {"dizziness": 0.9, "poison": 0.9, "limb-weakness": 0.6, "consciousness": 2.4}
  },
  "epileptic-fit": {
   "page": "epilepsy-child",
@@ -21969,6 +22863,85 @@ OPD_DATA.add("childDdx", {
       "years back",
       "years before"
      ]
+    },
+    {
+     "text": "Drowsy or not awake since a seizure: on the side, oxygen, RBS now. Not awake in 30 minutes, or a second fit: status epilepticus, stop it now (see Treatment), refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "fit",
+       "fits",
+       "had a fit",
+       "had fit",
+       "had fits",
+       "after a fit",
+       "seizure",
+       "seizures",
+       "had a seizure",
+       "convulsion",
+       "convulsions",
+       "jerking",
+       "tongue bitten"
+      ]
+     ],
+     "unless": ["weeks", "months", "years", "known epilepsy", "no seizure", "no fits", "no fit"]
+    },
+    {
+     "text": "Unconscious, cause not known: airway, breathing, neck still, oxygen, RBS now, GCS and pupils. Think of head injury, a seizure, hypoglycaemia, poison, meningitis or malaria, and harm by someone. Refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "words": [
+      "unconscious",
+      "found unresponsive",
+      "unresponsive",
+      "coma",
+      "comatose",
+      "not waking",
+      "not waking up",
+      "not responding",
+      "no response to pain",
+      "responds only to pain"
+     ]
     }
    ]
   },
@@ -22038,7 +23011,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"dizziness": 1, "limb-weakness": 0.6}
+  "weights": {"dizziness": 1, "limb-weakness": 0.6, "consciousness": 1.5}
  },
  "breath-holding": {
   "page": "breath-holding-spells",
@@ -22796,7 +23769,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Scan first, then the hospital decides on anticoagulant.",
-  "weights": {"dizziness": 0.7, "snake-bite": 0.1, "limb-weakness": 1.6}
+  "weights": {"dizziness": 0.7, "snake-bite": 0.1, "limb-weakness": 1.6, "consciousness": 0.6}
  },
  "medicine-dizziness": {
   "page": "poisoning-child",
@@ -22885,6 +23858,67 @@ OPD_DATA.add("childDdx", {
      "loc",
      "unconscious"
     ]
+   ],
+   "more": [
+    {
+     "text": "Confused or drowsy in the heat or after hard work in the sun: heatstroke. Cool them first, now (strip, wet the skin and fan, or cold water up to the neck), then IV fluid and RBS; refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "hot sun",
+       "working in sun",
+       "in the sun",
+       "heat",
+       "heatstroke",
+       "heat stroke",
+       "very hot body",
+       "body very hot",
+       "hot day",
+       "sun stroke",
+       "sunstroke"
+      ]
+     ]
+    }
    ]
   },
   "sources": ["guide"],
@@ -22911,7 +23945,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"dizziness": 0.4}
+  "weights": {"dizziness": 0.4, "consciousness": 0.4}
  },
  "adrenal-crisis": {
   "page": "congenital-adrenal-hyperplasia",
@@ -22961,7 +23995,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"dizziness": 0.1}
+  "weights": {"dizziness": 0.1, "consciousness": 0.3}
  },
  "scabies": {
   "page": "scabies-adult",
@@ -62374,6 +63408,63 @@ OPD_DATA.add("childDdx", {
        "drank poison"
       ]
      ]
+    },
+    {
+     "text": "Drowsy or confused with miosis, drooling, sweating, or after spraying: organophosphate. Gloves, airway and suction, clothes off and wash, treat now (see Treatment), refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "sprayed",
+       "spraying",
+       "pesticide",
+       "insecticide",
+       "poisontaken",
+       "small pupils",
+       "pinpoint pupils",
+       "drooling",
+       "twitching"
+      ]
+     ]
     }
    ]
   },
@@ -62468,7 +63559,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Staff: gloves and apron. Clothes off, wash skin and hair with soap and water. On the left side, suction, oxygen. The antidote until the chest is clear, then refer with the infusion running. Watch at least 72 hours.",
-  "weights": {"poison": 2.4, "limb-weakness": 0.4}
+  "weights": {"poison": 2.4, "limb-weakness": 0.4, "consciousness": 0.6}
  },
  "weedkiller-poisoning": {
   "page": "pesticide-poisoning",
@@ -62920,6 +64011,88 @@ OPD_DATA.add("childDdx", {
       "eye drops",
       "pilocarpine"
      ]
+    },
+    {
+     "text": "Drowsy with an opioid, slow breathing or miosis: bag and mask first, then the antidote (see Treatment). It wears off: watch for hours, refer",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "opioid",
+       "morphine",
+       "tramadol",
+       "codeine",
+       "heroin",
+       "brown sugar",
+       "sp+",
+       "spasmoproxyvon",
+       "fentanyl patch",
+       "methadone",
+       "injects drugs",
+       "injected himself",
+       "injected herself",
+       "needle marks",
+       "pinpoint pupils",
+       "slow breathing",
+       "breathing slowly",
+       "breathing very slowly"
+      ]
+     ]
+    },
+    {
+     "text": "Drowsy with an opioid, slow breathing or miosis: bag and mask first, then the antidote (see Treatment). It wears off: watch for hours, refer",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "words": [
+      "slow breathing",
+      "breathing slowly",
+      "breathing very slowly",
+      "very slow breathing",
+      "breathing slow",
+      "breathing very slow",
+      "breathing too slowly",
+      "low respiratory rate"
+     ]
     }
    ]
   },
@@ -62955,7 +64128,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Miosis, slow breathing, drowsy: bag and mask, then refer with someone who can ventilate.",
-  "weights": {"poison": 1.6}
+  "weights": {"poison": 1.6, "consciousness": 0.8}
  },
  "sedative-overdose": {
   "page": "benzodiazepine-overdose",
@@ -62991,7 +64164,73 @@ OPD_DATA.add("childDdx", {
    ],
    "only": {
     "complaints": ["poison"]
-   }
+   },
+   "more": [
+    {
+     "text": "Drowsy with sleeping tablets or empty strips: airway, on the side, SpO₂, RBS, ECG. Ask what else was taken, and about self-harm; refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "sleeping tablet",
+       "sleeping tablets",
+       "diazepam",
+       "nitrazepam",
+       "n10",
+       "alprazolam",
+       "lorazepam",
+       "clonazepam",
+       "phenobarbital",
+       "phenobarbitone",
+       "gabapentin",
+       "pregabalin",
+       "pillstaken",
+       "overdose",
+       "empty strips",
+       "empty strip"
+      ]
+     ]
+    }
+   ]
   },
   "treatment": [
    {
@@ -63038,7 +64277,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "On the side, airway open, SpO₂ and breathing every 15 minutes until awake. Alone it rarely kills. Slow breathing or GCS 8 or less: bag and mask, refer.",
-  "weights": {"poison": 1.9}
+  "weights": {"poison": 1.9, "consciousness": 0.8}
  },
  "heart-medicine-overdose": {
   "page": "beta-blocker-ccb-overdose",
@@ -63631,7 +64870,68 @@ OPD_DATA.add("childDdx", {
    "words": ["datura", "dhatura", "datura", "dhatura", "thorn apple", "jimsonweed"],
    "only": {
     "complaints": ["poison"]
-   }
+   },
+   "more": [
+    {
+     "text": "Confused with big pupils, a dry mouth and a hot dry skin: datura, or a tablet that dries the mouth. Cool them, distended bladder? ECG, treat (see Treatment), refer",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "datura",
+       "dhatura",
+       "thorn apple",
+       "big pupils",
+       "dilated pupils",
+       "pupils big",
+       "pupils dilated",
+       "dry mouth",
+       "flushed",
+       "picking at clothes",
+       "catching things in air"
+      ]
+     ]
+    }
+   ]
   },
   "treatment": [
    {
@@ -63698,7 +64998,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Quiet dark room, someone beside the bed, cool with wet cloths, catheter when the bladder is full. It lasts 24 to 48 hours. Very hot, or seizures: refer.",
-  "weights": {"poison": 1.3}
+  "weights": {"poison": 1.3, "consciousness": 0.5}
  },
  "alcohol-intoxication": {
   "page": "alcohol-intoxication",
@@ -63845,6 +65145,52 @@ OPD_DATA.add("childDdx", {
       "bov",
       "dov"
      ]
+    },
+    {
+     "text": "Alcohol in a child, now drowsy: the sugar falls within hours. RBS now and every hour, airway on the side, warm, a look at the head, refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      ["ara", "alcohol", "drank ara", "drank alcohol", "sanitiser", "drunk"]
+     ]
     }
    ]
   },
@@ -63915,7 +65261,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "RBS now and every hour until awake and eating. On the side, warm. Admit, and ask how the child came to it.",
-  "weights": {"poison": 2}
+  "weights": {"poison": 2, "consciousness": 0.5}
  },
  "methanol-poisoning": {
   "page": "toxic-alcohol-poisoning",
@@ -64060,6 +65406,62 @@ OPD_DATA.add("childDdx", {
       "cannot see at night",
       "can not see at night",
       "poor vision at night"
+     ]
+    },
+    {
+     "text": "Drowsy or confused with poor vision or deep (Kussmaul) breathing after spirit or home-made alcohol: methanol. Treat now (see Treatment), refer now for dialysis; find who else drank it",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "methanol",
+       "spirit",
+       "surgical spirit",
+       "hand sanitiser",
+       "blurred vision",
+       "cannot see",
+       "snow vision",
+       "blind"
+      ]
      ]
     }
    ]
@@ -67787,7 +69189,7 @@ OPD_DATA.add("childDdx", {
    "Breathless, leg swelling? Breast-fed, hoarse or silent cry, mother short of it?"
   ],
   "act": {
-   "text": "Confused, unsteady, or nystagmus, with alcohol, vomiting or a poor diet: Wernicke encephalopathy. RBS, then treat at once and before any glucose (see Treatment), refer",
+   "text": "Confused, unsteady, or nystagmus, with alcohol, vomiting or a poor diet: Wernicke encephalopathy. RBS, then treat at once, before or with any glucose (see Treatment), refer",
    "words": ["wernicke", "wernickes", "wernicke encephalopathy"],
    "all": [
     [
@@ -67999,6 +69401,146 @@ OPD_DATA.add("childDdx", {
        "other prisoners",
        "many in hostel",
        "many in the hostel"
+      ]
+     ]
+    },
+    {
+     "text": "Confused, unsteady, or nystagmus, with alcohol, vomiting or a poor diet: Wernicke encephalopathy. RBS, then treat at once, before or with any glucose (see Treatment), refer",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "nystagmus",
+       "eyes moving",
+       "eye movements",
+       "double vision",
+       "ophthalmoplegia",
+       "unsteady",
+       "unsteadiness",
+       "ataxia",
+       "ataxic",
+       "walks like drunk",
+       "walking like drunk",
+       "staggering",
+       "cannot walk straight"
+      ]
+     ],
+     "unless": [
+      "altitude",
+      "high altitude",
+      "trek",
+      "trekking",
+      "climbing",
+      "high pass",
+      "laya",
+      "lunana",
+      "base camp",
+      "4000 m",
+      "4500 m",
+      "5000 m",
+      "came from low altitude",
+      "ams headache",
+      "flew to paro",
+      "fever",
+      "febrile",
+      "high temperature",
+      "high fever",
+      "hot body",
+      "chills",
+      "rigors"
+     ]
+    },
+    {
+     "text": "Confused, unsteady, or nystagmus, with alcohol, vomiting or a poor diet: Wernicke encephalopathy. RBS, then treat at once, before or with any glucose (see Treatment), refer",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "hyperemesis",
+       "vomiting for weeks",
+       "vomiting in pregnancy",
+       "white rice",
+       "poor diet",
+       "eating poorly",
+       "malnourished"
       ]
      ]
     }
@@ -68691,5 +70233,710 @@ OPD_DATA.add("childDdx", {
   "treatment": [],
   "noFirstLineVerdict": "Only on positive signs, after the reflexes, the plantars and the bladder. Say that it is real and that the strength comes back. Physiotherapy, school, see again in 1 week.",
   "weights": {"limb-weakness": 0.5}
+ },
+ "delirium": {
+  "page": "coma-adult",
+  "name": "Encephalopathy of an infection, a poison or a metabolic illness",
+  "short": "Encephalopathy, cause not yet known",
+  "ask": [
+   "Since when? Well between, or worse each hour?",
+   "Fever, vomiting, loose stools, a seizure, a fall?",
+   "Tablets, syrup, spray, kerosene, alcohol in the house? Count them.",
+   "Drinks, passes urine? Diabetes in the family?"
+  ],
+  "tests": [
+   {
+    "test": "rbs",
+    "supports": "Under 45 mg/dL (malnourished 54), or very high",
+    "against": "Normal: go on looking"
+   },
+   {"test": "malaria-rdt", "supports": "", "against": ""},
+   {"test": "cbc", "supports": "", "against": ""},
+   {"test": "rft", "supports": "Low or high sodium, renal failure", "against": ""},
+   {"test": "lft", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "cns", "neck-stiff", "eyes", "hydration", "skin", "head-scalp", "abdomen"],
+  "first": [
+   {"test": "rbs", "when": null},
+   {"test": "malaria-rdt", "when": null},
+   {"test": "cbc", "when": null},
+   {"test": "rft", "when": null}
+  ],
+  "look": [
+   {"sys": "cns", "text": "AVPU, pupils, neck, one side still?"},
+   {"sys": "general", "text": "Hands cold, refill, dry, temperature"},
+   {"sys": "skin", "text": "Purpura, eschar, bruises"},
+   {"sys": "abdomen", "text": "Mass, pain in bouts"}
+  ],
+  "finds": [
+   ["confused", 2],
+   ["drowsy", 2]
+  ],
+  "act": {
+   "text": "A drowsy or confused child has a general danger sign: airway, on the side, oxygen, RBS now, AVPU, pupils, neck, temperature, malaria RDT; look for dehydration, a head wound and bruises. With a fever the first injection now (see Treatment). Refer now",
+   "only": {
+    "complaints": ["consciousness"]
+   },
+   "words": [
+    "confused",
+    "confusion",
+    "disoriented",
+    "disorientation",
+    "not oriented",
+    "delirium",
+    "delirious",
+    "altered sensorium",
+    "altered mental status",
+    "altered behaviour",
+    "altered consciousness",
+    "drowsy",
+    "drowsiness",
+    "lethargic",
+    "stupor",
+    "obtunded",
+    "hard to wake",
+    "semi conscious",
+    "semiconscious",
+    "not fully conscious",
+    "low gcs",
+    "gcs low",
+    "hallucinations",
+    "hallucinating",
+    "seeing things",
+    "agitated",
+    "abnormal behaviour",
+    "staring"
+   ],
+   "sameAs": [
+    "adrenal-crisis",
+    "alcohol-intoxication",
+    "carbon-monoxide",
+    "datura-poisoning",
+    "dka",
+    "epileptic-fit",
+    "gastroenteritis",
+    "hace",
+    "head-injury",
+    "heat-illness",
+    "hepatic-encephalopathy",
+    "hypothermia",
+    "injury-abuse",
+    "intussusception",
+    "kidney-failure",
+    "low-sodium",
+    "low-sugar",
+    "meningitis-encephalitis",
+    "nonconvulsive-status",
+    "opioid-overdose",
+    "pesticide-poisoning",
+    "poisoning",
+    "sedative-overdose",
+    "sepsis",
+    "space-occupying-lesion",
+    "stroke",
+    "weak-breathing"
+   ]
+  },
+  "avoid": "A sedative for a restless, confused child",
+  "sources": ["imnci2025", "guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "Then feed, or go on with dextrose in the infusion.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "CEFTRIAXONE",
+    "formulation": "Ceftriaxone 250mg powder for injection vial",
+    "classes": ["cephalosporin"],
+    "role": "first-line",
+    "dose": {
+     "text": "100 mg/kg once daily, as an IV infusion over 30 minutes; IM only if no vein can be found",
+     "calc": {"mgPerKg": 100, "maxMg": 4000, "per": "day", "roundTo": 50}
+    },
+    "note": "First dose now, before the lumbar puncture and the journey. Not in the same line as Ringer's lactate.",
+    "link": "#/drug/ceftriaxone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "By mask or nasal prongs; bag and mask when the breathing weakens", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["snakebite-bt2024", "stg2024"]
+   }
+  ],
+  "noFirstLineVerdict": "Sugar, oxygen, fluid, antibiotic and a malaria test come before the diagnosis. Refer now with an escort. Hallucinations with a high fever that go within the hour, in a child who then plays: still look for meningitis.",
+  "weights": {"consciousness": 2.2}
+ },
+ "hepatic-encephalopathy": {
+  "page": "hepatic-encephalopathy",
+  "name": "Acute liver failure with encephalopathy",
+  "short": "Acute liver failure",
+  "ask": [
+   "Jaundice in the last 8 weeks, then sleepy or odd?",
+   "Paracetamol, mushrooms, herbal medicine, TB medicine?",
+   "Bleeding, bruises, melaena?",
+   "Over 3 years with no cause: Wilson disease. Parents related?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Low again and again", "against": ""},
+   {"test": "inr", "supports": "High", "against": ""},
+   {"test": "lft", "supports": "", "against": ""}
+  ],
+  "first": [
+   {"test": "rbs", "when": null},
+   {"test": "inr", "when": null},
+   {"test": "lft", "when": null}
+  ],
+  "act": {
+   "text": "Jaundice and now drowsy or confused: acute liver failure. RBS now and every hour, no sedative, INR, refer now to JDWNRH",
+   "only": {
+    "complaints": ["consciousness"]
+   },
+   "all": [
+    [
+     "confused",
+     "confusion",
+     "disoriented",
+     "disorientation",
+     "not oriented",
+     "delirium",
+     "delirious",
+     "altered sensorium",
+     "altered mental status",
+     "altered behaviour",
+     "altered consciousness",
+     "drowsy",
+     "drowsiness",
+     "lethargic",
+     "stupor",
+     "obtunded",
+     "hard to wake",
+     "semi conscious",
+     "semiconscious",
+     "not fully conscious",
+     "low gcs",
+     "gcs low",
+     "unconscious",
+     "unresponsive",
+     "coma",
+     "comatose",
+     "not waking",
+     "not waking up",
+     "not responding",
+     "hallucinations",
+     "hallucinating",
+     "seeing things",
+     "agitated",
+     "abnormal behaviour",
+     "staring"
+    ],
+    [
+     "jaundice",
+     "yellow eyes",
+     "cirrhosis",
+     "liver disease",
+     "liver failure",
+     "liver patient",
+     "ascites",
+     "hepatic encephalopathy",
+     "asterixis",
+     "flapping tremor",
+     "hands flapping",
+     "hepatitis"
+    ]
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "Then feed, or go on with dextrose in the infusion.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Refer now: ring JDWNRH. Check the sugar every hour, no sedative.",
+  "weights": {"consciousness": 0.7}
+ },
+ "low-sodium": {
+  "page": "hyponatraemia-child",
+  "ask": [
+   "Loose stools, and only water, rice water or weak ORS to drink?",
+   "Meningitis, pneumonia, or a plain dextrose infusion?",
+   "Seizure, headache, vomiting?"
+  ],
+  "tests": [
+   {"test": "rft", "supports": "Sodium under 125 mmol/L", "against": ""},
+   {"test": "rbs", "supports": "", "against": ""}
+  ],
+  "first": [
+   {"test": "rft", "when": null},
+   {"test": "rbs", "when": null}
+  ],
+  "act": {
+   "text": "Drowsy or fitting after days of loose stools or vomiting with only water to drink, or on a dextrose infusion: low sodium, or dehydration. RBS, RFT, no plain dextrose infusion, refer now",
+   "only": {
+    "complaints": ["consciousness"]
+   },
+   "all": [
+    [
+     "confused",
+     "confusion",
+     "disoriented",
+     "disorientation",
+     "not oriented",
+     "delirium",
+     "delirious",
+     "altered sensorium",
+     "altered mental status",
+     "altered behaviour",
+     "altered consciousness",
+     "drowsy",
+     "drowsiness",
+     "lethargic",
+     "stupor",
+     "obtunded",
+     "hard to wake",
+     "semi conscious",
+     "semiconscious",
+     "not fully conscious",
+     "low gcs",
+     "gcs low",
+     "unconscious",
+     "unresponsive",
+     "coma",
+     "comatose",
+     "not waking",
+     "not waking up",
+     "not responding",
+     "hallucinations",
+     "hallucinating",
+     "seeing things",
+     "agitated",
+     "abnormal behaviour",
+     "staring"
+    ],
+    [
+     "low sodium",
+     "hyponatraemia",
+     "hyponatremia",
+     "only water",
+     "plain water",
+     "sugar water",
+     "rice water",
+     "dextrose drip"
+    ]
+   ]
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "SODIUM CHLORIDE (HYPERTONIC SOLUTION)",
+    "formulation": "Sodium chloride 3% (hypertonic) solution for injection (100mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Seizure or coma from a low sodium: 2 mL/kg IV over 10 to 20 minutes (at most 100 mL), then measure again",
+     "calc": {"mgPerKg": 2, "maxMg": 100, "per": "dose", "roundTo": 1, "unit": "mL"}
+    },
+    "note": "Regional hospitals and JDWNRH. At most 10 mmol/L up in 24 hours.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   }
+  ],
+  "noFirstLineVerdict": "A seizure or coma: treat, and refer now; the sodium must rise slowly, at most 10 mmol/L in 24 hours. ORS at the right strength, no plain water.",
+  "weights": {"consciousness": 0.8}
+ },
+ "hace": {
+  "page": "altitude-adult",
+  "ask": [
+   "Came up over 2500 m in the last days?",
+   "Vomiting, irritable, poor sleep, then unsteady or sleepy?",
+   "Breathless at rest?"
+  ],
+  "act": {
+   "text": "Confused, drowsy or unsteady at altitude: cerebral oedema. Descend now, also at night, never alone; oxygen, treat (see Treatment), pressure bag only when descent is impossible",
+   "words": [],
+   "all": [
+    [
+     "confused",
+     "confusion",
+     "disoriented",
+     "disorientation",
+     "not oriented",
+     "delirium",
+     "delirious",
+     "altered sensorium",
+     "altered mental status",
+     "altered behaviour",
+     "altered consciousness",
+     "encephalopathy",
+     "drowsy",
+     "drowsiness",
+     "lethargic",
+     "stupor",
+     "obtunded",
+     "hard to wake",
+     "semi conscious",
+     "semiconscious",
+     "not fully conscious",
+     "low gcs",
+     "gcs low",
+     "unconscious",
+     "unresponsive",
+     "coma",
+     "comatose",
+     "not waking",
+     "not waking up",
+     "not responding",
+     "hallucinations",
+     "hallucinating",
+     "seeing things",
+     "agitated",
+     "abnormal behaviour",
+     "staring"
+    ],
+    [
+     "altitude",
+     "high altitude",
+     "trek",
+     "trekking",
+     "climbing",
+     "high pass",
+     "laya",
+     "lunana",
+     "base camp",
+     "4000 m",
+     "4500 m",
+     "5000 m",
+     "came from low altitude",
+     "ams headache",
+     "flew to paro"
+    ]
+   ],
+   "only": {
+    "complaints": ["consciousness"]
+   }
+  },
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DEXAMETHASONE",
+    "formulation": "Dexamethasone 4mg/mL injection (2mL) vial",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "0.15 mg/kg (at most 4 mg) orally, IM or IV, every 6 hours",
+     "calc": {"mgPerKg": 0.15, "maxMg": 4, "per": "dose", "roundTo": 0.1, "perMl": 4}
+    },
+    "note": "Beside the descent, never in its place. The injection can be swallowed.",
+    "link": "#/drug/dexamethasone",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   },
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "By mask or nasal prongs; bag and mask when the breathing weakens", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["snakebite-bt2024", "stg2024"]
+   }
+  ],
+  "noFirstLineVerdict": "Go down now, by 1000 m if possible, also at night, carried. Then refer.",
+  "weights": {"consciousness": 0.4}
+ },
+ "hypothermia": {
+  "page": "hypothermia-frostbite",
+  "ask": [
+   "Out in the cold or in water, wet clothes?",
+   "Small, thin or malnourished? Sepsis or hypoglycaemia behind it?",
+   "Under 35 °C on a low-reading thermometer?"
+  ],
+  "act": {
+   "text": "Confused or drowsy, and found cold or wet: hypothermia. Flat and gentle, wet clothes off, dry blankets, heat to the chest only, RBS, feel the pulse for a full minute, refer now",
+   "words": [],
+   "all": [
+    [
+     "confused",
+     "confusion",
+     "disoriented",
+     "disorientation",
+     "not oriented",
+     "delirium",
+     "delirious",
+     "altered sensorium",
+     "altered mental status",
+     "altered behaviour",
+     "altered consciousness",
+     "encephalopathy",
+     "drowsy",
+     "drowsiness",
+     "lethargic",
+     "stupor",
+     "obtunded",
+     "hard to wake",
+     "semi conscious",
+     "semiconscious",
+     "not fully conscious",
+     "low gcs",
+     "gcs low",
+     "unconscious",
+     "unresponsive",
+     "coma",
+     "comatose",
+     "not waking",
+     "not waking up",
+     "not responding",
+     "hallucinations",
+     "hallucinating",
+     "seeing things",
+     "agitated",
+     "abnormal behaviour",
+     "staring"
+    ],
+    [
+     "hypothermia",
+     "hypothermic",
+     "found in snow",
+     "lost in the snow",
+     "in the snow",
+     "cold river",
+     "fell in river",
+     "cold body",
+     "body cold",
+     "slept outside",
+     "shivering stopped",
+     "temperature 34",
+     "temp 34"
+    ]
+   ],
+   "only": {
+    "complaints": ["consciousness"]
+   }
+  },
+  "tests": [
+   {"test": "rbs", "supports": "", "against": ""}
+  ],
+  "first": [
+   {"test": "rbs", "when": null}
+  ],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL (malnourished: under 54): 5 mL/kg IV fast; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "Then feed, or go on with dextrose in the infusion.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "SODIUM CHLORIDE",
+    "formulation": "Sodium chloride 0.9% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "20 mL/kg IV, warmed to 40 to 42 °C",
+     "calc": {"mgPerKg": 20, "maxMg": 1000, "per": "bolus", "roundTo": 10, "unit": "mL"}
+    },
+    "note": "Cold fluid cools the child more.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Flat, gentle, wet clothes off, skin to skin in dry blankets, head covered. Under 32 °C or drowsy: refer now.",
+  "weights": {"consciousness": 0.4}
+ },
+ "nonconvulsive-status": {
+  "page": "statusep-child",
+  "ask": [
+   "Not awake 30 minutes after a seizure?",
+   "Stares, blinks, smacks the lips, on and off for more than 5 minutes?",
+   "Known epilepsy, tablets missed?"
+  ],
+  "act": {
+   "text": "Stares, blinks or does not answer, on and off, or not awake 30 minutes after a seizure: status epilepticus, also without jerking. On the side, oxygen, RBS, treat now (see Treatment), refer now",
+   "words": [],
+   "all": [
+    [
+     "confused",
+     "confusion",
+     "disoriented",
+     "disorientation",
+     "not oriented",
+     "delirium",
+     "delirious",
+     "altered sensorium",
+     "altered mental status",
+     "altered behaviour",
+     "altered consciousness",
+     "encephalopathy",
+     "drowsy",
+     "drowsiness",
+     "lethargic",
+     "stupor",
+     "obtunded",
+     "hard to wake",
+     "semi conscious",
+     "semiconscious",
+     "not fully conscious",
+     "low gcs",
+     "gcs low",
+     "unconscious",
+     "unresponsive",
+     "coma",
+     "comatose",
+     "not waking",
+     "not waking up",
+     "not responding",
+     "hallucinations",
+     "hallucinating",
+     "seeing things",
+     "agitated",
+     "abnormal behaviour",
+     "staring"
+    ],
+    [
+     "staring",
+     "staring spells",
+     "staring spell",
+     "blank stare",
+     "blank spells",
+     "lip smacking",
+     "eyelid twitching",
+     "fluttering eyelids",
+     "non convulsive status"
+    ]
+   ],
+   "only": {
+    "complaints": ["consciousness"]
+   },
+   "unless": [
+    "for months",
+    "since months",
+    "for years",
+    "since years",
+    "gradual",
+    "gradually",
+    "slowly",
+    "since childhood",
+    "since birth",
+    "long standing",
+    "for many years",
+    "known dementia"
+   ]
+  },
+  "tests": [
+   {"test": "rbs", "supports": "", "against": ""},
+   {"test": "eeg", "supports": "JDWNRH", "against": ""}
+  ],
+  "first": [
+   {"test": "rbs", "when": null}
+  ],
+  "sources": ["guide"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DIAZEPAM",
+    "formulation": "Diazepam 5mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "0.5 mg/kg by the rectum, or 0.3 mg/kg IV very slowly; once more after 10 minutes if it goes on",
+     "calc": {
+      "parts": [
+       {"say": "by the rectum", "mgPerKg": 0.5, "maxMg": 10, "roundTo": 0.5},
+       {"say": "or IV", "mgPerKg": 0.3, "maxMg": 10, "roundTo": 0.5}
+      ],
+      "unit": "mg"
+     }
+    },
+    "note": "5 mg in each mL. Watch the breathing, with a bag and mask ready.",
+    "link": "#/drug/diazepam",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
+    ],
+    "sources": ["imnci2025", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "LEVETIRACETAM",
+    "formulation": "Levetiracetam 100mg/mL injection (5mL) vial",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Still fitting after 2 doses of diazepam: 40 mg/kg IV over 10 minutes (at most 3 g)",
+     "calc": {"mgPerKg": 40, "maxMg": 3000, "per": "dose", "roundTo": 50, "perMl": 100}
+    },
+    "note": "Watch the breathing. Refer with a nurse, a bag and a mask.",
+    "link": "#/drug/levetiracetam",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "Levetiracetam: the first dose stays the same; smaller doses after it in renal impairment (this guide's card)."
+     }
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "noFirstLineVerdict": "Treat as status epilepticus and refer now.",
+  "weights": {"consciousness": 0.7}
  }
 });

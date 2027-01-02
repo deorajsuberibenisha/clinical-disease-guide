@@ -53,7 +53,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "On the side, airway open, SpO₂ and breathing every 15 minutes until awake. Alone it rarely kills. Slow breathing or GCS 8 or less: bag and mask, refer.",
   "sources": ["stg2024", "guide"],
   "short": "Sedative overdose",
-  "weights": {"poison": 1.9},
+  "weights": {"poison": 1.9, "consciousness": 0.9},
   "signs": [],
   "look": [
    {"sys": "cns", "text": "GCS, breathing rate, pupils"}
@@ -88,7 +88,73 @@ OPD_DATA.add("ddx", {
    ],
    "only": {
     "complaints": ["poison"]
-   }
+   },
+   "more": [
+    {
+     "text": "Drowsy with sleeping tablets or empty strips: airway, on the side, SpO₂, RBS, ECG. Ask what else was taken, and about self-harm; refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "sleeping tablet",
+       "sleeping tablets",
+       "diazepam",
+       "nitrazepam",
+       "n10",
+       "alprazolam",
+       "lorazepam",
+       "clonazepam",
+       "phenobarbital",
+       "phenobarbitone",
+       "gabapentin",
+       "pregabalin",
+       "pillstaken",
+       "overdose",
+       "empty strips",
+       "empty strip"
+      ]
+     ]
+    }
+   ]
   },
   "finds": [
    ["slurred", 3],

@@ -82,7 +82,8 @@ OPD_DATA.add("ddx", {
    "diarrhoea-vomiting": 0.3,
    "joint-pain": 0.5,
    "breathlessness": 0.3,
-   "rash-itch": 0.6
+   "rash-itch": 0.6,
+   "consciousness": 0.6
   },
   "signs": ["eschar", "black scab"],
   "look": [

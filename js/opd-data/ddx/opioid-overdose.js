@@ -45,7 +45,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Miosis, slow breathing, drowsy: bag and mask, then refer with someone who can ventilate.",
   "sources": ["stg2024", "neml2025", "guide"],
   "short": "Opioid overdose",
-  "weights": {"poison": 1.6},
+  "weights": {"poison": 1.6, "consciousness": 0.8},
   "signs": ["pinpoint pupils", "pin point pupils"],
   "look": [
    {"sys": "resp", "text": "Breathing rate"},
@@ -137,6 +137,88 @@ OPD_DATA.add("ddx", {
       "iritis",
       "eye drops",
       "pilocarpine"
+     ]
+    },
+    {
+     "text": "Drowsy with an opioid, slow breathing or miosis: bag and mask first, then the antidote (see Treatment). It wears off: watch for hours, refer",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "opioid",
+       "morphine",
+       "tramadol",
+       "codeine",
+       "heroin",
+       "brown sugar",
+       "sp+",
+       "spasmoproxyvon",
+       "fentanyl patch",
+       "methadone",
+       "injects drugs",
+       "injected himself",
+       "injected herself",
+       "needle marks",
+       "pinpoint pupils",
+       "slow breathing",
+       "breathing slowly",
+       "breathing very slowly"
+      ]
+     ]
+    },
+    {
+     "text": "Drowsy with an opioid, slow breathing or miosis: bag and mask first, then the antidote (see Treatment). It wears off: watch for hours, refer",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "words": [
+      "slow breathing",
+      "breathing slowly",
+      "breathing very slowly",
+      "very slow breathing",
+      "breathing slow",
+      "breathing very slow",
+      "breathing too slowly",
+      "low respiratory rate"
      ]
     }
    ]

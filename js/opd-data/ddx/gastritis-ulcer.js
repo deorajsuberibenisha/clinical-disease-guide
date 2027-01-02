@@ -230,7 +230,8 @@ OPD_DATA.add("ddx", {
    "diarrhoea-vomiting": 1.2,
    "back-pain": 0.6,
    "chest-pain": 0.9,
-   "dizziness": 0.5
+   "dizziness": 0.5,
+   "consciousness": 0.2
   },
   "signs": [
    "black stool",

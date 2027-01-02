@@ -43,7 +43,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "The treatment is a catheter, which can be passed here. Then refer; tamsulosin is stocked from DH.",
   "sources": ["stg2024", "guide"],
   "short": "Urinary retention",
-  "weights": {"abdominal-pain": 0.8, "urine-symptoms": 1},
+  "weights": {"abdominal-pain": 0.8, "urine-symptoms": 1, "consciousness": 0.3},
   "signs": [],
   "look": [
    {"sys": "abdomen", "text": "Bladder felt above the pubis; prostate"},

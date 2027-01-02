@@ -135,7 +135,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "stg2024", "neml2025"],
   "short": "Hypertension",
-  "weights": {"dizziness": 1.6, "nose": 0.1, "eye": 0.1},
+  "weights": {"dizziness": 1.6, "nose": 0.1, "eye": 0.1, "consciousness": 0.4},
   "signs": [
    "bp 160",
    "bp 161",
@@ -730,7 +730,67 @@ OPD_DATA.add("ddx", {
      "gtcs"
     ]
    ],
-   "sameAs": "stroke"
+   "sameAs": "stroke",
+   "more": [
+    {
+     "text": "Pregnant or within 6 weeks of a birth, and confused or drowsy: eclampsia, sepsis, bleeding or a clot in the veins of the brain until excluded. BP, RBS, temperature, urine protein, treat now (see Treatment), refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "pregnant",
+       "pregnancy",
+       "postpartum",
+       "delivered",
+       "after delivery",
+       "after childbirth",
+       "gave birth",
+       "after birth",
+       "her newborn",
+       "newborn baby"
+      ]
+     ]
+    }
+   ]
   },
   "finds": [
    ["haemorrhage", 2],

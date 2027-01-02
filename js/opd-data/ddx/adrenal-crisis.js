@@ -55,7 +55,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Saline fast, glucose if the RBS is low, and transfer now to a hospital that has the steroid injection.",
   "sources": ["guide", "murtagh-ch49"],
   "short": "Adrenal crisis",
-  "weights": {"diarrhoea-vomiting": 0.7, "abdominal-pain": 0.4, "fever": 0.2, "dizziness": 0.3},
+  "weights": {"diarrhoea-vomiting": 0.7, "abdominal-pain": 0.4, "fever": 0.2, "dizziness": 0.3, "consciousness": 0.5},
   "signs": [
    "stopped steroids",
    "stopped steroid",
@@ -92,6 +92,64 @@ OPD_DATA.add("ddx", {
     "addison",
     "addisons",
     "adrenal insufficiency"
+   ],
+   "more": [
+    {
+     "text": "Possible adrenal crisis: steroid injection now (see Treatment), saline fast, check the RBS, refer",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "prednisolone",
+       "steroid",
+       "steroids",
+       "addison",
+       "addisons",
+       "stopped prednisolone",
+       "stopped steroids",
+       "stopped steroid"
+      ]
+     ]
+    }
    ]
   },
   "finds": [

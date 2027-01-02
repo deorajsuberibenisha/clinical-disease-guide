@@ -84,7 +84,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025"],
   "short": "Heat exhaustion or heat stroke",
-  "weights": {"dizziness": 0.9},
+  "weights": {"dizziness": 0.9, "consciousness": 0.4},
   "signs": [
    "heat stroke",
    "heatstroke",
@@ -168,6 +168,67 @@ OPD_DATA.add("ddx", {
      "loc",
      "unconscious"
     ]
+   ],
+   "more": [
+    {
+     "text": "Confused or drowsy in the heat or after hard work in the sun: heatstroke. Cool them first, now (strip, wet the skin and fan, or cold water up to the neck), then IV fluid and RBS; refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "hot sun",
+       "working in sun",
+       "in the sun",
+       "heat",
+       "heatstroke",
+       "heat stroke",
+       "very hot body",
+       "body very hot",
+       "hot day",
+       "sun stroke",
+       "sunstroke"
+      ]
+     ]
+    }
    ]
   },
   "finds": [

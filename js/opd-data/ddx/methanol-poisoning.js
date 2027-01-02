@@ -88,7 +88,8 @@ OPD_DATA.add("ddx", {
    "diarrhoea-vomiting": 0.4,
    "headache": 0.2,
    "dizziness": 0.2,
-   "abdominal-pain": 0.1
+   "abdominal-pain": 0.1,
+   "consciousness": 0.3
   },
   "signs": ["methanol"],
   "look": [
@@ -243,6 +244,62 @@ OPD_DATA.add("ddx", {
       "poor vision at night"
      ],
      "sameAs": "toxic-optic-neuropathy"
+    },
+    {
+     "text": "Drowsy or confused with poor vision or deep (Kussmaul) breathing after spirit or home-made alcohol: methanol. Treat now (see Treatment), refer now for dialysis; find who else drank it",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "methanol",
+       "spirit",
+       "surgical spirit",
+       "hand sanitiser",
+       "blurred vision",
+       "cannot see",
+       "snow vision",
+       "blind"
+      ]
+     ]
     }
    ]
   },

@@ -79,7 +79,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "neml2025"],
   "short": "Hypoglycaemia",
-  "weights": {"dizziness": 1.2, "poison": 0.8, "limb-weakness": 0.8},
+  "weights": {"dizziness": 1.2, "poison": 0.8, "limb-weakness": 0.8, "consciousness": 2.4},
   "signs": [
    "rbs 15",
    "rbs 16",
@@ -479,7 +479,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "Hypoglycaemia: treat now, orally if awake, IV if drowsy (see Treatment). Check again after 10 to 15 minutes; admit if on diabetes tablets",
+   "text": "Hypoglycaemia: RBS now; low, or no strip, treat at once, orally if awake, IV if drowsy (see Treatment). Check again after 10 to 15 minutes; admit if on diabetes tablets",
    "words": [
     "rbs 15",
     "rbs 16",
@@ -908,6 +908,123 @@ OPD_DATA.add("ddx", {
        "sudden",
        "suddenly",
        "woke up"
+      ]
+     ]
+    },
+    {
+     "text": "On insulin or diabetes tablets: hypoglycaemia until the RBS says otherwise. RBS now; no strip: treat as low. Check again after 10 to 15 minutes, admit: it comes back (see Treatment)",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "insulin",
+       "on insulin",
+       "glipizide",
+       "glibenclamide",
+       "gliclazide",
+       "glimepiride",
+       "diabetes tablets",
+       "sugar tablets",
+       "diabetes medicine",
+       "sugar medicine"
+      ]
+     ]
+    },
+    {
+     "text": "Known diabetes, sweating, or nothing eaten: RBS now, before anything else; treat under 70 mg/dL (see Treatment), check again after 10 to 15 minutes",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "diabetic",
+       "diabetes",
+       "sugar patient",
+       "cold sweat",
+       "sweating",
+       "sweaty",
+       "not eaten",
+       "did not eat",
+       "has not eaten",
+       "not eating",
+       "missed meal"
       ]
      ]
     }

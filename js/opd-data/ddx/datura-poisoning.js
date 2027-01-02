@@ -66,7 +66,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Quiet dark room, someone beside the bed, cool with wet cloths, catheter when the bladder is full. It lasts 24 to 48 hours. Very hot, or seizures: refer.",
   "sources": ["stg2024", "guide"],
   "short": "Datura (anticholinergic) poisoning",
-  "weights": {"poison": 1.3},
+  "weights": {"poison": 1.3, "consciousness": 0.4},
   "signs": ["datura", "dhatura"],
   "look": [
    {"sys": "general", "text": "Hot, dry, red"},
@@ -83,7 +83,68 @@ OPD_DATA.add("ddx", {
    "words": ["datura", "dhatura", "datura", "dhatura", "thorn apple", "jimsonweed"],
    "only": {
     "complaints": ["poison"]
-   }
+   },
+   "more": [
+    {
+     "text": "Confused with big pupils, a dry mouth and a hot dry skin: datura, or a tablet that dries the mouth. Cool them, distended bladder? ECG, treat (see Treatment), refer",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "datura",
+       "dhatura",
+       "thorn apple",
+       "big pupils",
+       "dilated pupils",
+       "pupils big",
+       "pupils dilated",
+       "dry mouth",
+       "flushed",
+       "picking at clothes",
+       "catching things in air"
+      ]
+     ]
+    }
+   ]
   },
   "finds": [
    ["pupils-wide", 3],

@@ -136,7 +136,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "neml2025", "murtagh-ch43"],
   "short": "Seizure (epilepsy)",
-  "weights": {"dizziness": 0.4, "limb-weakness": 0.5},
+  "weights": {"dizziness": 0.4, "limb-weakness": 0.5, "consciousness": 1.5},
   "signs": [
    "seizure",
    "seizures",
@@ -1082,6 +1082,87 @@ OPD_DATA.add("ddx", {
       "had a fit today"
      ],
      "unless": ["known epilepsy", "known epileptic", "known case of epilepsy", "no seizure", "no fits"]
+    },
+    {
+     "text": "Drowsy, confused or not awake after a seizure: on the side, clear airway, oxygen, RBS now. Not awake in 30 minutes, or a second fit: status epilepticus, treat now (see Treatment), refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "fit",
+       "fits",
+       "had a fit",
+       "had fit",
+       "had fits",
+       "after a fit",
+       "seizure",
+       "seizures",
+       "had a seizure",
+       "convulsion",
+       "convulsions",
+       "jerking",
+       "tongue bitten",
+       "bitten tongue"
+      ]
+     ],
+     "unless": ["weeks", "months", "years", "known epilepsy", "no seizure", "no fits", "no fit"]
+    },
+    {
+     "text": "Unconscious, cause not known: airway, breathing, neck still, oxygen, RBS now, GCS and pupils. Think of head injury, a seizure, hypoglycaemia, poison, stroke and meningitis. Refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "words": [
+      "unconscious",
+      "found unresponsive",
+      "unresponsive",
+      "coma",
+      "comatose",
+      "not waking",
+      "not waking up",
+      "not responding",
+      "no response to pain",
+      "responds only to pain"
+     ]
     }
    ]
   },

@@ -146,7 +146,8 @@ OPD_DATA.add("ddx", {
    "abdominal-pain": 0.5,
    "diarrhoea-vomiting": 0.9,
    "urine-symptoms": 0.2,
-   "joint-pain": 0.3
+   "joint-pain": 0.3,
+   "consciousness": 0.7
   },
   "signs": [],
   "look": [

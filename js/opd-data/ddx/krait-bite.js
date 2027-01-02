@@ -112,7 +112,8 @@ OPD_DATA.add("ddx", {
    "dizziness": 0.1,
    "snake-bite": 2.2,
    "eye": 0.1,
-   "limb-weakness": 0.6
+   "limb-weakness": 0.6,
+   "consciousness": 0.3
   },
   "signs": [
    "ptosis",

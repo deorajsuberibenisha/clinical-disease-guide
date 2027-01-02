@@ -39,7 +39,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025", "nice-ng88"],
   "short": "Hypothyroidism",
-  "weights": {"heavy-irregular-periods": 0.5, "limb-weakness": 0.4},
+  "weights": {"heavy-irregular-periods": 0.5, "limb-weakness": 0.4, "consciousness": 0.3},
   "signs": ["hypothyroid", "hypothyroidism", "cold intolerance", "tsh high", "high tsh", "tsh raised"],
   "look": [
    {"sys": "nodes", "text": "Goitre"},

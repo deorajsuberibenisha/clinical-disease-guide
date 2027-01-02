@@ -64943,5 +64943,1791 @@ OPD_DATA.add("childPresentations", {
     {"id": "leprosy", "weight": 0.6}
    ]
   }
+ },
+ "consciousness": {
+  "title": "Confused, drowsy or unconscious child",
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "low-sugar",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Ill and not eaten, thin, insulin, alcohol",
+      "keywords": [
+       "not eaten",
+       "did not eat",
+       "not eating",
+       "insulin",
+       "diabetic",
+       "sweating",
+       "drank alcohol",
+       "drank ara",
+       "malnourished"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not eaten",
+       "did not eat",
+       "not eating",
+       "insulin",
+       "diabetic",
+       "sweating",
+       "drank alcohol",
+       "drank ara",
+       "malnourished"
+      ],
+      "add": 1.8
+     }
+    ],
+    "people": [
+     {"toM": 60, "add": 0.4}
+    ],
+    "days": [
+     {"from": 3, "add": -0.9}
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever, headache, vomiting, stiff neck, purpura, seizure",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "stiff neck",
+       "neck stiffness",
+       "neck stiff",
+       "neck rigidity",
+       "photophobia",
+       "purpura",
+       "purple spots",
+       "petechiae",
+       "kernig",
+       "brudzinski",
+       "headache",
+       "vomiting",
+       "bulging fontanelle",
+       "fits",
+       "seizure",
+       "convulsion"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 1.8
+     },
+     {
+      "words": [
+       "stiff neck",
+       "neck stiffness",
+       "neck stiff",
+       "neck rigidity",
+       "photophobia",
+       "purpura",
+       "purple spots",
+       "petechiae",
+       "kernig",
+       "brudzinski",
+       "bulging fontanelle",
+       "purple spots"
+      ],
+      "add": 2
+     },
+     {
+      "words": ["headache", "fits", "seizure", "convulsion"],
+      "add": 0.6
+     }
+    ],
+    "days": [
+     {"from": 30, "add": -0.6}
+    ]
+   },
+   {
+    "id": "sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever or cold hands, tachypnoea, not drinking",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold hands",
+       "fast breathing",
+       "not drinking",
+       "mottled",
+       "pale"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 1.5
+     },
+     {
+      "words": ["cold hands", "mottled", "fast breathing", "not drinking"],
+      "add": 1.6
+     }
+    ],
+    "days": [
+     {"from": 14, "add": -1}
+    ]
+   },
+   {
+    "id": "malaria",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever; the south or India in the last months",
+      "keywords": [
+       "sarpang",
+       "gelephu",
+       "samtse",
+       "phuentsholing",
+       "samdrup jongkhar",
+       "assam",
+       "manas",
+       "zhemgang",
+       "dagana",
+       "pemagatshel",
+       "india",
+       "malaria",
+       "forest",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "sarpang",
+       "gelephu",
+       "samtse",
+       "phuentsholing",
+       "samdrup jongkhar",
+       "assam",
+       "manas",
+       "zhemgang",
+       "dagana",
+       "pemagatshel",
+       "india",
+       "malaria",
+       "forest"
+      ],
+      "add": 2
+     }
+    ],
+    "days": [
+     {"to": 1, "add": -0.3}
+    ]
+   },
+   {
+    "id": "delirium",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "No cause seen yet",
+      "keywords": ["no cause", "cause not known"]
+     }
+    ]
+   },
+   {
+    "id": "head-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall or a blow, also days ago; vomits again and again",
+      "keywords": [
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "fall",
+       "had a fall",
+       "after a fall",
+       "fell from",
+       "dropped",
+       "vomiting"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "fall",
+       "had a fall",
+       "after a fall",
+       "fell from",
+       "dropped"
+      ],
+      "add": 2.8
+     }
+    ],
+    "days": [
+     {"from": 60, "add": -0.8}
+    ]
+   },
+   {
+    "id": "epileptic-fit",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Jerks, or sleepy after it",
+      "keywords": [
+       "uprolling of eyes",
+       "up rolling of eyes",
+       "uprolling of eyeballs",
+       "uprolled eyes",
+       "rolling up of eyes",
+       "eyes rolled up",
+       "eyes rolling up",
+       "jerking of limbs",
+       "jerking of all limbs",
+       "jerking of all four limbs",
+       "jerking of arms and legs",
+       "jerking of hands and legs",
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had fit",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "tongue bite",
+       "epilepsy",
+       "epileptic",
+       "known epileptic",
+       "after the fit",
+       "post ictal",
+       "postictal",
+       "jerking",
+       "sleepy after"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "uprolling of eyes",
+       "up rolling of eyes",
+       "uprolling of eyeballs",
+       "uprolled eyes",
+       "rolling up of eyes",
+       "eyes rolled up",
+       "eyes rolling up",
+       "jerking of limbs",
+       "jerking of all limbs",
+       "jerking of all four limbs",
+       "jerking of arms and legs",
+       "jerking of hands and legs",
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had fit",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "tongue bite",
+       "epilepsy",
+       "epileptic",
+       "known epileptic",
+       "after the fit",
+       "post ictal",
+       "postictal"
+      ],
+      "add": 2.2
+     }
+    ],
+    "days": [
+     {"from": 7, "add": -0.6}
+    ]
+   },
+   {
+    "id": "febrile-convulsion",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "A seizure with fever, 6 months to 5 years, awake within the hour",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "uprolling of eyes",
+       "up rolling of eyes",
+       "uprolling of eyeballs",
+       "uprolled eyes",
+       "rolling up of eyes",
+       "eyes rolled up",
+       "eyes rolling up",
+       "jerking of limbs",
+       "jerking of all limbs",
+       "jerking of all four limbs",
+       "jerking of arms and legs",
+       "jerking of hands and legs",
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had fit",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "tongue bite",
+       "epilepsy",
+       "epileptic",
+       "known epileptic",
+       "after the fit",
+       "post ictal",
+       "postictal"
+      ]
+     }
+    ],
+    "fromM": 6,
+    "toM": 71,
+    "onlyHere": true,
+    "said": [
+     {
+      "words": [
+       "uprolling of eyes",
+       "up rolling of eyes",
+       "uprolling of eyeballs",
+       "uprolled eyes",
+       "rolling up of eyes",
+       "eyes rolled up",
+       "eyes rolling up",
+       "jerking of limbs",
+       "jerking of all limbs",
+       "jerking of all four limbs",
+       "jerking of arms and legs",
+       "jerking of hands and legs",
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had fit",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "tongue bite",
+       "epilepsy",
+       "epileptic",
+       "known epileptic",
+       "after the fit",
+       "post ictal",
+       "postictal"
+      ],
+      "add": 0.9
+     }
+    ],
+    "days": [
+     {"from": 2, "add": -1.5}
+    ]
+   },
+   {
+    "id": "nonconvulsive-status",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Not awake 30 minutes after a seizure; stares, blinks",
+      "keywords": [
+       "staring",
+       "staring spells",
+       "staring spell",
+       "blank stare",
+       "blank spells",
+       "lip smacking",
+       "eyelid twitching",
+       "fluttering eyelids",
+       "non convulsive status",
+       "uprolling of eyes",
+       "up rolling of eyes",
+       "uprolling of eyeballs",
+       "uprolled eyes",
+       "rolling up of eyes",
+       "eyes rolled up",
+       "eyes rolling up",
+       "jerking of limbs",
+       "jerking of all limbs",
+       "jerking of all four limbs",
+       "jerking of arms and legs",
+       "jerking of hands and legs",
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had fit",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "tongue bite",
+       "epilepsy",
+       "epileptic",
+       "known epileptic",
+       "after the fit",
+       "post ictal",
+       "postictal"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "staring",
+       "staring spells",
+       "staring spell",
+       "blank stare",
+       "blank spells",
+       "lip smacking",
+       "eyelid twitching",
+       "fluttering eyelids",
+       "non convulsive status"
+      ],
+      "add": 1.5
+     }
+    ],
+    "days": [
+     {"from": 14, "add": -1}
+    ]
+   },
+   {
+    "id": "gastroenteritis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Loose stools or vomiting for days, sunken eyes, no urine",
+      "keywords": [
+       "loose stools",
+       "loose motions",
+       "loose motion",
+       "diarrhoea",
+       "watery stools",
+       "vomiting",
+       "not drinking",
+       "sunken eyes",
+       "no urine",
+       "no tears",
+       "less urine"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["loose stools", "loose motions", "loose motion", "diarrhoea", "watery stools"],
+      "add": 2.6
+     },
+     {
+      "words": ["sunken eyes", "no urine", "not drinking", "no tears", "vomiting"],
+      "add": 1
+     }
+    ],
+    "days": [
+     {"from": 14, "add": -1}
+    ]
+   },
+   {
+    "id": "dka",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Thirst, polyuria, weight loss, deep (Kussmaul) breathing",
+      "keywords": [
+       "very thirsty",
+       "thirsty",
+       "polyuria",
+       "passing lots of urine",
+       "passing plenty of urine",
+       "weight loss",
+       "deep breathing",
+       "breathing deep",
+       "fast deep breathing",
+       "wetting again"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "very thirsty",
+       "thirsty",
+       "polyuria",
+       "passing lots of urine",
+       "passing plenty of urine",
+       "weight loss",
+       "deep breathing",
+       "breathing deep",
+       "fast deep breathing",
+       "wetting again"
+      ],
+      "add": 2.7
+     }
+    ],
+    "days": [
+     {"from": 2, "to": 21, "add": 0.3}
+    ]
+   },
+   {
+    "id": "intussusception",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "3 months to 3 years; pain in bouts, pale, drowsy between, red jelly stool",
+      "keywords": [
+       "screaming",
+       "cries on and off",
+       "crying on and off",
+       "draws up legs",
+       "red jelly",
+       "blood in stool",
+       "green vomit",
+       "vomiting green",
+       "bloody stool"
+      ]
+     }
+    ],
+    "fromM": 2,
+    "toM": 60,
+    "said": [
+     {
+      "words": [
+       "screaming",
+       "cries on and off",
+       "crying on and off",
+       "draws up legs",
+       "red jelly",
+       "blood in stool",
+       "green vomit",
+       "vomiting green",
+       "bloody stool"
+      ],
+      "add": 2.8
+     },
+     {
+      "words": ["vomiting", "pale"],
+      "add": 0.3
+     }
+    ],
+    "people": [
+     {"fromM": 3, "toM": 24, "add": 0.5}
+    ],
+    "days": [
+     {"from": 5, "add": -1}
+    ]
+   },
+   {
+    "id": "poisoning",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Tablets, syrup, spray or kerosene in the house",
+      "keywords": [
+       "grandmother",
+       "grandfather",
+       "tablets missing",
+       "swallowed tablets",
+       "swallowed tablet",
+       "took tablets",
+       "ate tablets",
+       "eaten tablets",
+       "empty strip",
+       "empty strips",
+       "cough syrup",
+       "syrup",
+       "poisontaken",
+       "pillstaken",
+       "kerosene",
+       "berries",
+       "seeds"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "grandmother",
+       "grandfather",
+       "tablets missing",
+       "swallowed tablets",
+       "swallowed tablet",
+       "took tablets",
+       "ate tablets",
+       "eaten tablets",
+       "empty strip",
+       "empty strips",
+       "cough syrup",
+       "syrup",
+       "poisontaken",
+       "pillstaken",
+       "kerosene",
+       "berries",
+       "seeds"
+      ],
+      "add": 2.6
+     }
+    ],
+    "people": [
+     {"fromM": 10, "toM": 72, "add": 0.6}
+    ],
+    "days": [
+     {"from": 4, "add": -1.2}
+    ]
+   },
+   {
+    "id": "opioid-overdose",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Slow breathing, miosis; tramadol, codeine",
+      "keywords": [
+       "opioid",
+       "morphine",
+       "tramadol",
+       "codeine",
+       "heroin",
+       "brown sugar",
+       "sp+",
+       "spasmoproxyvon",
+       "fentanyl patch",
+       "methadone",
+       "injects drugs",
+       "injected himself",
+       "injected herself",
+       "needle marks",
+       "pinpoint pupils",
+       "slow breathing",
+       "breathing slowly",
+       "breathing very slowly",
+       "cough syrup"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "opioid",
+       "morphine",
+       "tramadol",
+       "codeine",
+       "heroin",
+       "brown sugar",
+       "sp+",
+       "spasmoproxyvon",
+       "fentanyl patch",
+       "methadone",
+       "injects drugs",
+       "injected himself",
+       "injected herself",
+       "needle marks",
+       "pinpoint pupils",
+       "slow breathing",
+       "breathing slowly",
+       "breathing very slowly"
+      ],
+      "add": 3
+     }
+    ],
+    "days": [
+     {"from": 4, "add": -1.2}
+    ]
+   },
+   {
+    "id": "sedative-overdose",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sleeping or epilepsy tablets, antihistamine; unsteady",
+      "keywords": [
+       "sleeping tablet",
+       "sleeping tablets",
+       "diazepam",
+       "nitrazepam",
+       "n10",
+       "alprazolam",
+       "lorazepam",
+       "clonazepam",
+       "phenobarbital",
+       "phenobarbitone",
+       "gabapentin",
+       "pregabalin",
+       "pillstaken",
+       "overdose",
+       "empty strips",
+       "empty strip",
+       "antihistamine",
+       "cetirizine",
+       "cough syrup"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "sleeping tablet",
+       "sleeping tablets",
+       "diazepam",
+       "nitrazepam",
+       "n10",
+       "alprazolam",
+       "lorazepam",
+       "clonazepam",
+       "phenobarbital",
+       "phenobarbitone",
+       "gabapentin",
+       "pregabalin",
+       "pillstaken",
+       "overdose",
+       "empty strips",
+       "empty strip"
+      ],
+      "add": 3
+     }
+    ],
+    "days": [
+     {"from": 4, "add": -1}
+    ]
+   },
+   {
+    "id": "pesticide-poisoning",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Spray, drooling, miosis",
+      "keywords": [
+       "sprayed",
+       "spraying",
+       "pesticide",
+       "insecticide",
+       "poisontaken",
+       "small pupils",
+       "pinpoint pupils",
+       "drooling",
+       "twitching"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "sprayed",
+       "spraying",
+       "pesticide",
+       "insecticide",
+       "poisontaken",
+       "small pupils",
+       "pinpoint pupils",
+       "drooling",
+       "twitching"
+      ],
+      "add": 3
+     }
+    ],
+    "days": [
+     {"from": 5, "add": -1.3}
+    ]
+   },
+   {
+    "id": "datura-poisoning",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Wide pupils, hot and dry, picks at things; seeds",
+      "keywords": [
+       "datura",
+       "dhatura",
+       "thorn apple",
+       "big pupils",
+       "dilated pupils",
+       "pupils big",
+       "pupils dilated",
+       "dry mouth",
+       "flushed",
+       "picking at clothes",
+       "catching things in air",
+       "seeds",
+       "berries"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "datura",
+       "dhatura",
+       "thorn apple",
+       "big pupils",
+       "dilated pupils",
+       "pupils big",
+       "pupils dilated",
+       "dry mouth",
+       "flushed",
+       "picking at clothes"
+      ],
+      "add": 2.8
+     }
+    ],
+    "onlySaid": true
+   },
+   {
+    "id": "alcohol-intoxication",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Ara or sanitiser within reach",
+      "keywords": ["ara", "alcohol", "sanitiser", "drank ara", "drank alcohol", "drunk"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["ara", "alcohol", "drank ara", "drank alcohol", "drunk"],
+      "add": 2.8
+     }
+    ]
+   },
+   {
+    "id": "carbon-monoxide",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bukhari or charcoal in a closed room, others ill",
+      "keywords": [
+       "bukhari",
+       "charcoal",
+       "coal",
+       "stove",
+       "heater",
+       "generator",
+       "closed room",
+       "gas geyser",
+       "smoke",
+       "fire in room",
+       "fire in the room",
+       "whole family",
+       "others also dizzy",
+       "carbon monoxide"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "bukhari",
+       "charcoal",
+       "coal",
+       "stove",
+       "heater",
+       "generator",
+       "closed room",
+       "gas geyser",
+       "smoke",
+       "fire in room",
+       "fire in the room",
+       "whole family",
+       "others also dizzy",
+       "carbon monoxide"
+      ],
+      "add": 3.4
+     }
+    ],
+    "days": [
+     {"from": 3, "add": -0.8}
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Under 2 years, bruises, a story that does not fit",
+      "keywords": [
+       "bruise",
+       "bruises",
+       "no history",
+       "unknown injury",
+       "beaten",
+       "shaken",
+       "stepfather",
+       "burns of different ages"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "bruise",
+       "bruises",
+       "no history",
+       "unknown injury",
+       "beaten",
+       "shaken",
+       "stepfather",
+       "burns of different ages"
+      ],
+      "add": 2.2
+     }
+    ],
+    "people": [
+     {"toM": 24, "add": 0.6}
+    ]
+   },
+   {
+    "id": "space-occupying-lesion",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Worse over weeks; morning vomiting, unsteady, squint",
+      "keywords": ["morning headache", "morning vomiting", "for weeks", "getting worse", "squint", "unsteady", "headache"]
+     }
+    ],
+    "days": [
+     {"from": 7, "add": 0.8},
+     {"to": 2, "add": -0.4}
+    ],
+    "said": [
+     {
+      "words": ["morning headache", "morning vomiting", "getting worse", "squint", "unsteady"],
+      "add": 1.3
+     }
+    ]
+   },
+   {
+    "id": "hydrocephalus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Big head, full fontanelle, a shunt",
+      "keywords": ["big head", "large head", "shunt", "bulging fontanelle", "sunset eyes"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["big head", "large head", "shunt", "sunset eyes"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "hepatic-encephalopathy",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Jaundice, then sleepy; paracetamol, mushrooms, herbs",
+      "keywords": [
+       "jaundice",
+       "yellow eyes",
+       "cirrhosis",
+       "liver disease",
+       "liver failure",
+       "liver patient",
+       "ascites",
+       "hepatic encephalopathy",
+       "asterixis",
+       "flapping tremor",
+       "hands flapping",
+       "hepatitis",
+       "paracetamol",
+       "mushroom",
+       "herbal medicine"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "jaundice",
+       "yellow eyes",
+       "cirrhosis",
+       "liver disease",
+       "liver failure",
+       "liver patient",
+       "ascites",
+       "hepatic encephalopathy",
+       "asterixis",
+       "flapping tremor",
+       "hands flapping",
+       "hepatitis"
+      ],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "kidney-failure",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Oliguria, facial swelling, dark urine",
+      "keywords": [
+       "ckd",
+       "kidney disease",
+       "kidney failure",
+       "renal failure",
+       "dialysis",
+       "missed dialysis",
+       "no urine",
+       "not passing urine",
+       "passing less urine",
+       "anuria",
+       "hiccups",
+       "uraemia",
+       "uremia",
+       "swollen face",
+       "puffy face",
+       "dark urine"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "ckd",
+       "kidney disease",
+       "kidney failure",
+       "renal failure",
+       "dialysis",
+       "missed dialysis",
+       "no urine",
+       "not passing urine",
+       "passing less urine",
+       "anuria",
+       "hiccups",
+       "uraemia",
+       "uremia",
+       "puffy face",
+       "dark urine"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "low-sodium",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Only water during loose stools; a dextrose infusion",
+      "keywords": [
+       "only water",
+       "plain water",
+       "sugar water",
+       "hydrochlorothiazide",
+       "thiazide",
+       "water tablet",
+       "diuretic",
+       "hyponatraemia",
+       "hyponatremia",
+       "low sodium",
+       "sodium low",
+       "drank too much water",
+       "loose stools",
+       "loose stool",
+       "diarrhoea",
+       "vomiting",
+       "siadh",
+       "carbamazepine"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["only water", "plain water", "low sodium"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "stroke",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sudden; one side, face, speech",
+      "keywords": [
+       "right side weak",
+       "right side weakness",
+       "right side paralysed",
+       "right side paralyzed",
+       "right side paralysis",
+       "right side not moving",
+       "left side weak",
+       "left side weakness",
+       "left side paralysed",
+       "left side paralyzed",
+       "left side paralysis",
+       "left side not moving",
+       "one side weak",
+       "one side weakness",
+       "one side paralysed",
+       "one side paralyzed",
+       "one side paralysis",
+       "one side not moving",
+       "right sided weakness",
+       "right sided paralysis",
+       "left sided weakness",
+       "left sided paralysis",
+       "one sided weakness",
+       "one sided paralysis",
+       "right side of body weak",
+       "right side of body weakness",
+       "right side of body paralysed",
+       "right side of body paralyzed",
+       "right side of body paralysis",
+       "right side of body not moving",
+       "right side of the body weak",
+       "right side of the body weakness",
+       "right side of the body paralysed",
+       "right side of the body paralyzed",
+       "right side of the body paralysis",
+       "right side of the body not moving",
+       "left side of body weak",
+       "left side of body weakness",
+       "left side of body paralysed",
+       "left side of body paralyzed",
+       "slurred speech",
+       "cannot speak"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "right side weak",
+       "right side weakness",
+       "right side paralysed",
+       "right side paralyzed",
+       "right side paralysis",
+       "right side not moving",
+       "left side weak",
+       "left side weakness",
+       "left side paralysed",
+       "left side paralyzed",
+       "left side paralysis",
+       "left side not moving",
+       "one side weak",
+       "one side weakness",
+       "one side paralysed",
+       "one side paralyzed",
+       "one side paralysis",
+       "one side not moving",
+       "right sided weakness",
+       "right sided paralysis",
+       "left sided weakness",
+       "left sided paralysis",
+       "one sided weakness",
+       "one sided paralysis",
+       "right side of body weak",
+       "right side of body weakness",
+       "right side of body paralysed",
+       "right side of body paralyzed",
+       "right side of body paralysis",
+       "right side of body not moving",
+       "right side of the body weak",
+       "right side of the body weakness",
+       "right side of the body paralysed",
+       "right side of the body paralyzed",
+       "right side of the body paralysis",
+       "right side of the body not moving",
+       "left side of body weak",
+       "left side of body weakness",
+       "left side of body paralysed",
+       "left side of body paralyzed",
+       "slurred speech",
+       "cannot speak"
+      ],
+      "add": 2.4
+     }
+    ],
+    "days": [
+     {"from": 30, "add": -1}
+    ]
+   },
+   {
+    "id": "neurocysticercosis",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Seizure, pork, a worm passed",
+      "keywords": ["pork", "worm", "tapeworm"]
+     }
+    ],
+    "fromM": 24,
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["pork", "tapeworm"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "heat-illness",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Hot sun, a closed car, hot dry body",
+      "keywords": [
+       "hot sun",
+       "working in sun",
+       "in the sun",
+       "heat",
+       "heatstroke",
+       "heat stroke",
+       "very hot body",
+       "body very hot",
+       "hot day",
+       "sun stroke",
+       "sunstroke"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "hot sun",
+       "working in sun",
+       "in the sun",
+       "heat",
+       "heatstroke",
+       "heat stroke",
+       "very hot body",
+       "body very hot",
+       "hot day",
+       "sun stroke",
+       "sunstroke"
+      ],
+      "add": 3.2
+     }
+    ]
+   },
+   {
+    "id": "hypothermia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Out in the cold or wet; thin",
+      "keywords": [
+       "hypothermia",
+       "hypothermic",
+       "found in snow",
+       "lost in the snow",
+       "in the snow",
+       "cold river",
+       "fell in river",
+       "cold body",
+       "body cold",
+       "slept outside",
+       "shivering stopped",
+       "temperature 34",
+       "temp 34"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "hypothermia",
+       "hypothermic",
+       "found in snow",
+       "lost in the snow",
+       "in the snow",
+       "cold river",
+       "fell in river",
+       "cold body",
+       "body cold",
+       "slept outside",
+       "shivering stopped",
+       "temperature 34",
+       "temp 34"
+      ],
+      "add": 3.4
+     }
+    ]
+   },
+   {
+    "id": "hace",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "High altitude in the last days",
+      "keywords": [
+       "altitude",
+       "high altitude",
+       "trek",
+       "trekking",
+       "climbing",
+       "high pass",
+       "laya",
+       "lunana",
+       "base camp",
+       "4000 m",
+       "4500 m",
+       "5000 m",
+       "came from low altitude",
+       "ams headache",
+       "flew to paro"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "altitude",
+       "high altitude",
+       "trek",
+       "trekking",
+       "climbing",
+       "high pass",
+       "laya",
+       "lunana",
+       "base camp",
+       "4000 m",
+       "4500 m",
+       "5000 m",
+       "came from low altitude",
+       "ams headache",
+       "flew to paro"
+      ],
+      "add": 3.6
+     }
+    ]
+   },
+   {
+    "id": "krait-bite",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Slept on the floor, ptosis, abdominal pain",
+      "keywords": ["snake", "slept on floor", "slept on the floor", "drooping eyelids", "ptosis"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["snake", "slept on floor", "slept on the floor", "drooping eyelids", "ptosis"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "weak-breathing",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Asthma or pneumonia, now tired and sleepy",
+      "keywords": ["asthma", "wheeze", "breathless", "fast breathing", "pneumonia", "blue lips", "blue"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["asthma", "wheeze", "breathless", "blue lips", "blue"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "adrenal-crisis",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Steroid stopped; vomiting, hypoglycaemia",
+      "keywords": [
+       "prednisolone",
+       "steroid",
+       "steroids",
+       "addison",
+       "addisons",
+       "stopped prednisolone",
+       "stopped steroids",
+       "stopped steroid"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "prednisolone",
+       "steroid",
+       "steroids",
+       "addison",
+       "addisons",
+       "stopped prednisolone",
+       "stopped steroids",
+       "stopped steroid"
+      ],
+      "add": 2.6
+     }
+    ]
+   }
+  ],
+  "testsFrom": [
+   {"from": 0, "score": 2}
+  ],
+  "danger": [
+   {"id": "sugar", "ddx": "low-sugar", "text": "Hypoglycaemia: every drowsy child, now"},
+   {
+    "id": "brain",
+    "ddx": "meningitis-encephalitis",
+    "text": "Meningitis, encephalitis, cerebral malaria: fever, vomiting, a seizure"
+   },
+   {"id": "sepsis", "ddx": "sepsis", "text": "Sepsis: cold hands, slow refill, tachypnoea"},
+   {"id": "dry", "ddx": "gastroenteritis", "text": "Severe dehydration: sunken eyes, slow skin pinch, no urine"},
+   {"id": "dka", "ddx": "dka", "text": "DKA: thirst, polyuria, deep (Kussmaul) breathing, vomiting"},
+   {
+    "id": "gut",
+    "ddx": "intussusception",
+    "text": "Intussusception: pale, drowsy between bouts of pain; the stool may be normal"
+   },
+   {
+    "id": "poison",
+    "ddx": "poisoning",
+    "text": "Poison: somebody else's tablets, syrup, spray, kerosene, alcohol"
+   },
+   {"id": "head", "ddx": "head-injury", "text": "Head injury: a fall, also days ago"},
+   {"id": "harm", "ddx": "injury-abuse", "text": "Non-accidental injury: under 2 years, bruises, no clear story"},
+   {
+    "id": "fit",
+    "ddx": "nonconvulsive-status",
+    "sites": ["afterfit", "coma", "drowsy", "confused"],
+    "text": "Status epilepticus: not awake 30 minutes after a seizure"
+   },
+   {
+    "id": "grow",
+    "ddx": "space-occupying-lesion",
+    "text": "Raised intracranial pressure: morning vomiting, big head, squint, a shunt"
+   },
+   {"id": "liver", "ddx": "hepatic-encephalopathy", "text": "Acute liver failure: jaundice, then sleepy"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "to": 1,
+    "sites": ["coma", "drowsy", "confused", "agitated", "afterfit"],
+    "text": "a day or less: sugar, infection, seizure, poison, injury"
+   },
+   {
+    "from": 1.01,
+    "to": 14,
+    "sites": ["drowsy", "confused", "agitated"],
+    "text": "days: infection, dehydration, DKA, malaria, liver"
+   },
+   {"from": 15, "text": "over 2 weeks: TB meningitis, tumour, hydrocephalus, subdural haematoma"}
+  ],
+  "do": [
+   {"text": "Airway, oxygen, RBS, AVPU, pupils, temperature, refill", "lead": true},
+   {
+    "text": "Undress: purpura, eschar, bruises, needle or bite marks; feel the fontanelle and the abdomen",
+    "lead": true
+   },
+   {
+    "text": "Malaria RDT; antibiotic before the lumbar puncture and the journey",
+    "sites": ["coma", "drowsy", "confused", "agitated"],
+    "named": true
+   },
+   {
+    "text": "Who was at home? Count the tablets, look for a bottle",
+    "sites": ["coma", "drowsy", "confused", "agitated"],
+    "named": true
+   },
+   {
+    "text": "On the side, one person at the head, sugar again every 30 minutes",
+    "sites": ["coma"],
+    "named": true
+   },
+   {
+    "text": "Write the time. Not awake 30 minutes after a seizure: status epilepticus",
+    "sites": ["afterfit"],
+    "named": true,
+    "lead": true
+   },
+   {
+    "text": "Shock: 10 to 20 mL/kg; malnourished or DKA: slower, by their own chart",
+    "sites": ["coma", "drowsy"],
+    "named": true
+   }
+  ],
+  "avoid": [
+   {
+    "text": "A feed or ORS orally while drowsy: NG tube or IV fluids",
+    "sites": ["coma", "drowsy", "afterfit"],
+    "named": true
+   },
+   {"text": "\"Only tired after the fever\" without an RBS"},
+   {
+    "text": "A sedative to keep the child still",
+    "sites": ["confused", "agitated"],
+    "named": true
+   },
+   {
+    "text": "A lumbar puncture while the child is deeply drowsy, one-sided or with bradycardia",
+    "sites": ["coma", "drowsy"],
+    "named": true
+   }
+  ],
+  "approach": [
+   {
+    "title": "First 5 minutes",
+    "points": [
+     "Airway, breathing, oxygen, on the side. Neck still after a fall.",
+     "RBS in every one; no strip: treat as low.",
+     "AVPU: P or U means the airway is not safe.",
+     "Pupils, neck, fontanelle, temperature, refill, skin pinch.",
+     "Fitting 5 minutes: stop it."
+    ],
+    "sources": ["imnci2025", "guide"]
+   },
+   {
+    "title": "Then the cause",
+    "points": [
+     "Fever: meningitis, cerebral malaria, sepsis, scrub typhus, encephalitis. Treat before the tests.",
+     "No fever: sugar, poison, injury, DKA, seizure, intussusception.",
+     "Loose stools: shock, hypoglycaemia, low or high sodium.",
+     "Two in one house: carbon monoxide, food, spray."
+    ],
+    "sources": ["guide", "imnci2025"]
+   },
+   {
+    "title": "Under 2 years",
+    "points": [
+     "Irritable, then floppy and quiet: danger.",
+     "Intussusception can show as a drowsy, pale child only.",
+     "Bruises in a baby who does not walk: harm by someone until excluded."
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: Japanese encephalitis, acute disseminated encephalomyelitis, TB meningitis, brain abscess, sinus thrombosis, hypertensive encephalopathy of glomerulonephritis, high sodium, metabolic disease (ammonia), Reye syndrome after aspirin, absence seizures, lead, psychosis (rare before 13 years).",
+  "extraExam": ["general", "cns", "neck-stiff", "eyes", "hydration", "skin", "head-scalp", "fontanelle"],
+  "moreWords": ["dull child", "child dull", "dull since", "floppy and drowsy", "irritable and drowsy", "encephalitis"],
+  "moreAlone": ["dull", "inactive", "not active", "less active"],
+  "noButton": ["slow"],
+  "siteLabels": {"drowsy": "Drowsy, dull, hard to wake", "agitated": "Restless, sees things"},
+  "siteDdx": {
+   "coma": [
+    {"id": "epileptic-fit", "weight": 2.4},
+    {"id": "low-sugar", "weight": 2.8},
+    {"id": "meningitis-encephalitis", "weight": 2.6},
+    {"id": "head-injury", "weight": 2.1},
+    {"id": "sepsis", "weight": 1.6},
+    {"id": "poisoning", "weight": 1.8},
+    {"id": "malaria", "weight": 1.0},
+    {"id": "dka", "weight": 1.2},
+    {"id": "injury-abuse", "weight": 1.2},
+    {"id": "delirium", "weight": 1.3},
+    {"id": "gastroenteritis", "weight": 0.9},
+    {"id": "nonconvulsive-status", "weight": 1.0},
+    {"id": "opioid-overdose", "weight": 0.9},
+    {"id": "sedative-overdose", "weight": 0.9},
+    {"id": "pesticide-poisoning", "weight": 0.7},
+    {"id": "carbon-monoxide", "weight": 0.8},
+    {"id": "stroke", "weight": 0.8},
+    {"id": "hepatic-encephalopathy", "weight": 0.7},
+    {"id": "space-occupying-lesion", "weight": 0.7},
+    {"id": "hydrocephalus", "weight": 0.6},
+    {"id": "kidney-failure", "weight": 0.6},
+    {"id": "low-sodium", "weight": 0.6},
+    {"id": "alcohol-intoxication", "weight": 0.5},
+    {"id": "febrile-convulsion", "weight": 0.7},
+    {"id": "neurocysticercosis", "weight": 0.4},
+    {"id": "heat-illness", "weight": 0.4},
+    {"id": "hypothermia", "weight": 0.4},
+    {"id": "hace", "weight": 0.3},
+    {"id": "krait-bite", "weight": 0.4},
+    {"id": "intussusception", "weight": 0.6},
+    {"id": "weak-breathing", "weight": 0.8},
+    {"id": "adrenal-crisis", "weight": 0.3},
+    {"id": "datura-poisoning", "weight": 0.3}
+   ],
+   "drowsy": [
+    {"id": "meningitis-encephalitis", "weight": 2.8},
+    {"id": "low-sugar", "weight": 2.6},
+    {"id": "sepsis", "weight": 2.3},
+    {"id": "gastroenteritis", "weight": 2.0},
+    {"id": "head-injury", "weight": 1.7},
+    {"id": "delirium", "weight": 1.5},
+    {"id": "poisoning", "weight": 1.6},
+    {"id": "dka", "weight": 1.4},
+    {"id": "intussusception", "weight": 1.2},
+    {"id": "malaria", "weight": 1.1},
+    {"id": "epileptic-fit", "weight": 1.1},
+    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "sedative-overdose", "weight": 0.8},
+    {"id": "opioid-overdose", "weight": 0.7},
+    {"id": "nonconvulsive-status", "weight": 0.7},
+    {"id": "space-occupying-lesion", "weight": 0.9},
+    {"id": "hydrocephalus", "weight": 0.8},
+    {"id": "hepatic-encephalopathy", "weight": 0.8},
+    {"id": "kidney-failure", "weight": 0.8},
+    {"id": "low-sodium", "weight": 0.8},
+    {"id": "carbon-monoxide", "weight": 0.6},
+    {"id": "pesticide-poisoning", "weight": 0.5},
+    {"id": "febrile-convulsion", "weight": 0.5},
+    {"id": "stroke", "weight": 0.5},
+    {"id": "weak-breathing", "weight": 0.8},
+    {"id": "alcohol-intoxication", "weight": 0.4},
+    {"id": "heat-illness", "weight": 0.4},
+    {"id": "hypothermia", "weight": 0.4},
+    {"id": "hace", "weight": 0.3},
+    {"id": "krait-bite", "weight": 0.3},
+    {"id": "adrenal-crisis", "weight": 0.4},
+    {"id": "neurocysticercosis", "weight": 0.3},
+    {"id": "datura-poisoning", "weight": 0.2}
+   ],
+   "confused": [
+    {"id": "meningitis-encephalitis", "weight": 2.8},
+    {"id": "low-sugar", "weight": 2.4},
+    {"id": "delirium", "weight": 1.9},
+    {"id": "head-injury", "weight": 1.6},
+    {"id": "malaria", "weight": 1.2},
+    {"id": "sepsis", "weight": 1.3},
+    {"id": "poisoning", "weight": 1.6},
+    {"id": "epileptic-fit", "weight": 1.3},
+    {"id": "nonconvulsive-status", "weight": 1.1},
+    {"id": "datura-poisoning", "weight": 0.7},
+    {"id": "dka", "weight": 0.9},
+    {"id": "space-occupying-lesion", "weight": 0.8},
+    {"id": "hepatic-encephalopathy", "weight": 0.8},
+    {"id": "sedative-overdose", "weight": 0.6},
+    {"id": "stroke", "weight": 0.7},
+    {"id": "neurocysticercosis", "weight": 0.5},
+    {"id": "low-sodium", "weight": 0.6},
+    {"id": "kidney-failure", "weight": 0.5},
+    {"id": "carbon-monoxide", "weight": 0.6},
+    {"id": "alcohol-intoxication", "weight": 0.5},
+    {"id": "heat-illness", "weight": 0.5},
+    {"id": "hace", "weight": 0.4},
+    {"id": "pesticide-poisoning", "weight": 0.4},
+    {"id": "opioid-overdose", "weight": 0.3},
+    {"id": "gastroenteritis", "weight": 0.5},
+    {"id": "injury-abuse", "weight": 0.4},
+    {"id": "hypothermia", "weight": 0.3},
+    {"id": "weak-breathing", "weight": 0.4},
+    {"id": "adrenal-crisis", "weight": 0.2},
+    {"id": "hydrocephalus", "weight": 0.3}
+   ],
+   "agitated": [
+    {"id": "meningitis-encephalitis", "weight": 2.4},
+    {"id": "datura-poisoning", "weight": 1.5},
+    {"id": "delirium", "weight": 2.0},
+    {"id": "low-sugar", "weight": 2.0},
+    {"id": "poisoning", "weight": 1.6},
+    {"id": "epileptic-fit", "weight": 1.1},
+    {"id": "nonconvulsive-status", "weight": 0.9},
+    {"id": "head-injury", "weight": 1.1},
+    {"id": "malaria", "weight": 0.9},
+    {"id": "sepsis", "weight": 0.8},
+    {"id": "hepatic-encephalopathy", "weight": 0.6},
+    {"id": "heat-illness", "weight": 0.4},
+    {"id": "alcohol-intoxication", "weight": 0.4},
+    {"id": "sedative-overdose", "weight": 0.5},
+    {"id": "weak-breathing", "weight": 0.8},
+    {"id": "dka", "weight": 0.4}
+   ],
+   "afterfit": [
+    {"id": "epileptic-fit", "weight": 3.2},
+    {"id": "nonconvulsive-status", "weight": 2.6},
+    {"id": "low-sugar", "weight": 2.3},
+    {"id": "meningitis-encephalitis", "weight": 2.4},
+    {"id": "febrile-convulsion", "weight": 1.5},
+    {"id": "neurocysticercosis", "weight": 1.1},
+    {"id": "head-injury", "weight": 1.2},
+    {"id": "malaria", "weight": 0.9},
+    {"id": "space-occupying-lesion", "weight": 0.8},
+    {"id": "poisoning", "weight": 0.6},
+    {"id": "low-sodium", "weight": 0.8},
+    {"id": "kidney-failure", "weight": 0.4}
+   ],
+   "slow": [
+    {"id": "epileptic-fit", "weight": 1.8},
+    {"id": "space-occupying-lesion", "weight": 1.8},
+    {"id": "head-injury", "weight": 1.1},
+    {"id": "hydrocephalus", "weight": 0.9},
+    {"id": "neurocysticercosis", "weight": 0.6},
+    {"id": "carbon-monoxide", "weight": 0.5}
+   ]
+  }
  }
 });

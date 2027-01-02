@@ -61,7 +61,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Two or more from one school or monastery: treat all with signs, tell the district health officer today, and look at the meals.",
   "sources": ["stg2024", "guide", "msf-beriberi", "neml2025"],
   "short": "Thiamine deficiency (beriberi, Wernicke)",
-  "weights": {"limb-weakness": 1.3},
+  "weights": {"limb-weakness": 1.3, "consciousness": 0.9},
   "signs": ["beriberi", "beri beri", "thiamine deficiency", "wernicke", "wernickes", "wernicke encephalopathy"],
   "look": [
    {"sys": "cns", "text": "Squat and rise; calf soreness; eye movements; gait"},
@@ -72,7 +72,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": "Glucose before thiamine",
   "act": {
-   "text": "Confused, unsteady, or nystagmus, with alcohol, vomiting or a poor diet: Wernicke encephalopathy. RBS, then treat at once and before any glucose (see Treatment), refer",
+   "text": "Confused, unsteady, or nystagmus, with alcohol, vomiting or a poor diet: Wernicke encephalopathy. RBS, then treat at once, before or with any glucose (see Treatment), refer",
    "words": ["wernicke", "wernickes", "wernicke encephalopathy"],
    "all": [
     [
@@ -284,6 +284,146 @@ OPD_DATA.add("ddx", {
        "other prisoners",
        "many in hostel",
        "many in the hostel"
+      ]
+     ]
+    },
+    {
+     "text": "Confused, unsteady, or nystagmus, with alcohol, vomiting or a poor diet: Wernicke encephalopathy. RBS, then treat at once, before or with any glucose (see Treatment), refer",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "nystagmus",
+       "eyes moving",
+       "eye movements",
+       "double vision",
+       "ophthalmoplegia",
+       "unsteady",
+       "unsteadiness",
+       "ataxia",
+       "ataxic",
+       "walks like drunk",
+       "walking like drunk",
+       "staggering",
+       "cannot walk straight"
+      ]
+     ],
+     "unless": [
+      "altitude",
+      "high altitude",
+      "trek",
+      "trekking",
+      "climbing",
+      "high pass",
+      "laya",
+      "lunana",
+      "base camp",
+      "4000 m",
+      "4500 m",
+      "5000 m",
+      "came from low altitude",
+      "ams headache",
+      "flew to paro",
+      "fever",
+      "febrile",
+      "high temperature",
+      "high fever",
+      "hot body",
+      "chills",
+      "rigors"
+     ]
+    },
+    {
+     "text": "Confused, unsteady, or nystagmus, with alcohol, vomiting or a poor diet: Wernicke encephalopathy. RBS, then treat at once, before or with any glucose (see Treatment), refer",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "hyperemesis",
+       "vomiting for weeks",
+       "vomiting in pregnancy",
+       "white rice",
+       "poor diet",
+       "eating poorly",
+       "malnourished"
       ]
      ]
     }

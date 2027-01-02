@@ -110,7 +110,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch45"],
   "short": "Subarachnoid haemorrhage",
-  "weights": {"headache": 2, "dizziness": 0.2},
+  "weights": {"headache": 2, "dizziness": 0.2, "consciousness": 0.7},
   "signs": [
    "thunderclap",
    "worst headache",
@@ -154,6 +154,55 @@ OPD_DATA.add("ddx", {
     "sudden onset of headache",
     "headache of sudden onset",
     "headache sudden"
+   ],
+   "more": [
+    {
+     "text": "Sudden severe headache, then drowsy or confused: subarachnoid haemorrhage. Head up, RBS, refer now for a CT head",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      ["thunderclap", "sudden severe headache", "severe headache suddenly", "worst headache", "severe headache"]
+     ]
+    }
    ]
   },
   "finds": [

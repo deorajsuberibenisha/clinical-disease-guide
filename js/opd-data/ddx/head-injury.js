@@ -118,7 +118,8 @@ OPD_DATA.add("ddx", {
    "mouth": 0.3,
    "poison": 0.3,
    "ear": 0.4,
-   "limb-weakness": 0.6
+   "limb-weakness": 0.6,
+   "consciousness": 1.6
   },
   "signs": [],
   "look": [
@@ -1603,6 +1604,162 @@ OPD_DATA.add("ddx", {
       "saw",
       "cut injury",
       "fracture"
+     ]
+    },
+    {
+     "text": "Confused or drowsy after a fall or a blow, even weeks ago: bleeding in the skull until a CT. Neck still, GCS, pupils, RBS, no sedative, refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "head injury",
+       "hit head",
+       "hit on head",
+       "blow to head",
+       "fell",
+       "fall",
+       "after a fall",
+       "fall last week",
+       "fall last month",
+       "accident",
+       "rta",
+       "assault",
+       "bleeding from ear"
+      ]
+     ]
+    },
+    {
+     "text": "Confused or drowsy on an anticoagulant: bleeding in the skull until a CT, also without a fall. GCS, pupils, RBS, INR, stop it, refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      ["warfarin", "aspirin", "clopidogrel", "blood thinner", "apixaban", "rivaroxaban"]
+     ]
+    },
+    {
+     "text": "Mind, walk or headache changed or worse over weeks, above all after a fall, with an anticoagulant or alcohol: subdural haematoma, tumour or abscess until a CT. RBS, refer today, now when drowsy; no lumbar puncture first",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "forgetful",
+       "forgetfulness",
+       "memory loss",
+       "loss of memory",
+       "poor memory",
+       "memory problem",
+       "memory problems",
+       "dementia",
+       "alzheimer",
+       "alzheimers",
+       "alzheimer disease"
+      ],
+      [
+       "head injury",
+       "hit head",
+       "hit on head",
+       "blow to head",
+       "fell",
+       "fall",
+       "after a fall",
+       "fall last week",
+       "fall last month",
+       "accident",
+       "rta",
+       "assault",
+       "bleeding from ear",
+       "warfarin",
+       "aspirin",
+       "clopidogrel",
+       "blood thinner",
+       "apixaban",
+       "rivaroxaban",
+       "morning headache",
+       "for weeks",
+       "since weeks",
+       "worse every week",
+       "getting worse",
+       "unsteady"
+      ]
      ]
     }
    ]

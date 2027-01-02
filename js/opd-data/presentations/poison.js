@@ -304,6 +304,7 @@ OPD_DATA.add("presentations", {
    "aluminum phosphide",
    "phosphide",
    "celphos",
+   "sleepy from a medicine",
    "drunk",
    "found drunk",
    "empty strips",
@@ -2884,6 +2885,7 @@ OPD_DATA.add("presentations", {
     ],
     "words": [
      "pillstaken",
+     "sleepy from a medicine",
      "drug overdose",
      "medicine overdose",
      "tablets",

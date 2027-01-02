@@ -23140,5 +23140,760 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 1.4}
    ]
   }
+ },
+ "consciousness": {
+  "title": "Sleepy baby, hard to wake",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, hot or cold, breathes fast",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "fast breathing",
+       "moves less"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "fast breathing"
+      ],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "low-sugar",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Small, early, not fed, jittery; mother with diabetes",
+      "keywords": [
+       "preterm",
+       "premature",
+       "small baby",
+       "low birth weight",
+       "diabetic mother",
+       "mother diabetic",
+       "jittery",
+       "trembling",
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "preterm",
+       "premature",
+       "small baby",
+       "low birth weight",
+       "diabetic mother",
+       "mother diabetic",
+       "jittery",
+       "trembling"
+      ],
+      "add": 1.6
+     }
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "High cry, full fontanelle, seizure",
+      "keywords": ["high pitched cry", "bulging fontanelle", "irritable", "fits", "seizure", "convulsion"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["high pitched cry", "bulging fontanelle", "irritable", "fits", "seizure", "convulsion"],
+      "add": 1.8
+     },
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 0.6
+     }
+    ]
+   },
+   {
+    "id": "bilirubin-encephalopathy",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Yellow, limp then arched, high cry",
+      "keywords": [
+       "jaundice",
+       "jaundiced",
+       "yellow",
+       "yellow eyes",
+       "yellow skin",
+       "yellow colour",
+       "yellowish",
+       "arching",
+       "arched",
+       "high pitched cry"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["jaundice", "jaundiced", "yellow", "yellow eyes", "yellow skin", "yellow colour", "yellowish"],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "dry-baby",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Few wet nappies, little milk, lost weight",
+      "keywords": ["no urine", "no wet nappy", "less urine", "little milk", "not enough milk", "weight loss", "losing weight"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["no urine", "no wet nappy", "less urine", "little milk", "not enough milk", "weight loss", "losing weight"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "hypothermia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Cold chest, home birth, bathed",
+      "keywords": [
+       "cold",
+       "cold to touch",
+       "cold body",
+       "body cold",
+       "feels cold",
+       "cold baby",
+       "low temperature",
+       "hypothermia",
+       "home delivery",
+       "bathed"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "cold",
+       "cold to touch",
+       "cold body",
+       "body cold",
+       "feels cold",
+       "cold baby",
+       "low temperature",
+       "hypothermia",
+       "home delivery",
+       "bathed"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "birth-asphyxia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Did not cry at birth, bagged, long labour",
+      "keywords": [
+       "did not cry at birth",
+       "not cried at birth",
+       "did not cry after birth",
+       "cried late",
+       "delayed cry",
+       "birth asphyxia",
+       "needed bagging",
+       "needed resuscitation",
+       "difficult delivery",
+       "prolonged labour",
+       "hard birth"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "did not cry at birth",
+       "not cried at birth",
+       "did not cry after birth",
+       "cried late",
+       "delayed cry",
+       "birth asphyxia",
+       "needed bagging",
+       "needed resuscitation",
+       "difficult delivery",
+       "prolonged labour",
+       "hard birth"
+      ],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "mother-medicine",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Mother takes an opioid or a sedative",
+      "keywords": [
+       "mother on codeine",
+       "mother on tramadol",
+       "mother on opioid",
+       "mother on morphine",
+       "mother taking codeine",
+       "mother taking tramadol",
+       "mother takes tramadol",
+       "mother takes codeine",
+       "mother on sleeping tablets",
+       "mother on diazepam",
+       "mother on methadone",
+       "mother on buprenorphine",
+       "mother takes opium",
+       "mother uses heroin",
+       "codeine",
+       "tramadol",
+       "morphine",
+       "opioid",
+       "diazepam",
+       "sleeping tablets",
+       "sedative",
+       "methadone",
+       "sp+",
+       "spasmoproxyvon"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "mother on codeine",
+       "mother on tramadol",
+       "mother on opioid",
+       "mother on morphine",
+       "mother taking codeine",
+       "mother taking tramadol",
+       "mother takes tramadol",
+       "mother takes codeine",
+       "mother on sleeping tablets",
+       "mother on diazepam",
+       "mother on methadone",
+       "mother on buprenorphine",
+       "mother takes opium",
+       "mother uses heroin",
+       "codeine",
+       "tramadol",
+       "morphine",
+       "opioid",
+       "diazepam",
+       "sleeping tablets",
+       "sedative",
+       "methadone",
+       "sp+",
+       "spasmoproxyvon"
+      ],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "newborn-fits",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Jerks, stares, smacks the lips, then sleepy",
+      "keywords": [
+       "uprolling of eyes",
+       "up rolling of eyes",
+       "uprolling of eyeballs",
+       "uprolled eyes",
+       "rolling up of eyes",
+       "eyes rolled up",
+       "eyes rolling up",
+       "jerking of limbs",
+       "jerking of all limbs",
+       "jerking of all four limbs",
+       "jerking of arms and legs",
+       "jerking of hands and legs",
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had fit",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "tongue bite",
+       "epilepsy",
+       "epileptic",
+       "known epileptic",
+       "after the fit",
+       "post ictal",
+       "postictal",
+       "jerking",
+       "staring",
+       "lip smacking",
+       "twitching"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "uprolling of eyes",
+       "up rolling of eyes",
+       "uprolling of eyeballs",
+       "uprolled eyes",
+       "rolling up of eyes",
+       "eyes rolled up",
+       "eyes rolling up",
+       "jerking of limbs",
+       "jerking of all limbs",
+       "jerking of all four limbs",
+       "jerking of arms and legs",
+       "jerking of hands and legs",
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had fit",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "tongue bite",
+       "epilepsy",
+       "epileptic",
+       "known epileptic",
+       "after the fit",
+       "post ictal",
+       "postictal",
+       "jerking",
+       "lip smacking",
+       "twitching"
+      ],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "apnoea-early",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Pauses in breathing, born early",
+      "keywords": ["stops breathing", "stopped breathing", "pauses in breathing", "preterm", "premature"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["stops breathing", "stopped breathing", "pauses in breathing"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "head-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Dropped; forceps; no vitamin K; full fontanelle",
+      "keywords": ["dropped", "fell", "fall", "no vitamin k", "bulging fontanelle", "forceps", "vacuum"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["dropped", "fell", "fall", "no vitamin k"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A bruise, shaken, no clear story",
+      "keywords": ["bruise", "bruises", "shaken", "no history"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["bruise", "bruises", "shaken"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "volvulus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Bilious vomiting, swollen abdomen",
+      "keywords": ["green vomit", "vomiting green", "bilious vomiting", "swollen abdomen", "distended"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["green vomit", "vomiting green", "bilious vomiting"],
+      "add": 2.8
+     }
+    ]
+   },
+   {
+    "id": "heart-failure",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Blue, grey, sweats on feeding, breathless",
+      "keywords": ["blue", "blue lips", "grey", "sweating while feeding", "tires while feeding", "breathless", "murmur"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["blue", "blue lips", "grey", "sweating while feeding", "tires while feeding", "murmur"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "newborn-herpes",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Blisters, seizures, mother with genital ulcers",
+      "keywords": ["blisters", "vesicles", "mother herpes", "genital ulcer"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["blisters", "vesicles", "mother herpes"],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "poisoning",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Syrup, drops, opium or herbs given",
+      "keywords": [
+       "opium",
+       "herbal medicine",
+       "sedative",
+       "syrup given",
+       "cough syrup",
+       "medicine given",
+       "poisontaken",
+       "pillstaken"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["opium", "herbal medicine", "syrup given", "cough syrup", "medicine given", "poisontaken", "pillstaken"],
+      "add": 2.6
+     }
+    ]
+   },
+   {
+    "id": "gastroenteritis",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Loose stools, vomiting",
+      "keywords": ["loose stools", "loose motions", "diarrhoea", "watery stools"]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": ["loose stools", "loose motions", "diarrhoea", "watery stools"],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "floppy-infant",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Floppy since birth, few movements in pregnancy",
+      "keywords": ["floppy since birth", "since birth", "from birth", "down syndrome"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["floppy since birth", "since birth", "from birth", "down syndrome"],
+      "add": 1.2
+     }
+    ]
+   }
+  ],
+  "testsFrom": [
+   {"from": 0, "score": 1.6}
+  ],
+  "danger": [
+   {
+    "id": "sepsis",
+    "ddx": "newborn-sepsis",
+    "text": "Serious infection: not feeding, hot or cold, moves only when touched"
+   },
+   {"id": "sugar", "ddx": "low-sugar", "text": "Hypoglycaemia: RBS at once"},
+   {"id": "brain", "ddx": "meningitis-encephalitis", "text": "Meningitis: high cry, full fontanelle, a seizure"},
+   {
+    "id": "yellow",
+    "ddx": "bilirubin-encephalopathy",
+    "text": "Bilirubin encephalopathy: yellow, limp then arched"
+   },
+   {"id": "milk", "ddx": "mother-medicine", "text": "Opioid in the milk: slow breathing, miosis"},
+   {"id": "cold", "ddx": "hypothermia", "text": "Hypothermia: under 35.5 °C, the chest is cold"},
+   {
+    "id": "birth",
+    "ddx": "birth-asphyxia",
+    "text": "Birth asphyxia: did not cry, limp, seizures in the first 3 days"
+   },
+   {
+    "id": "harm",
+    "ddx": "injury-abuse",
+    "text": "Non-accidental injury: a bruise, a full fontanelle, no clear story"
+   },
+   {"id": "gut", "ddx": "volvulus", "text": "Volvulus: bilious vomiting"}
+  ],
+  "do": [
+   {"text": "Wake the baby: undress, rub the back; then watch one whole feed", "lead": true},
+   {"text": "RBS, axillary temperature, breaths for a full minute, SpO₂, colour, fontanelle", "lead": true},
+   {"text": "Ask: last feed, wet nappies, birth, the mother's tablets, anything given orally"},
+   {"text": "Skin to skin with a cap, also on the way"},
+   {
+    "text": "Wakes for feeds, sucks well, 6 or more wet nappies, gaining weight: normal. A newborn sleeps 16 hours or more",
+    "calm": true
+   }
+  ],
+  "avoid": [
+   {"text": "\"A good quiet baby\" without watching a feed"},
+   {"text": "Glucose water, honey or gripe water"},
+   {"text": "Waiting for a fever: a young baby can be cold with sepsis"}
+  ],
+  "approach": [
+   {
+    "title": "Is it a danger sign?",
+    "points": [
+     "Normal: wakes by itself or with a touch, sucks strongly, then sleeps again.",
+     "Danger: must be woken for every feed, stops after a few sucks, limp, moves only when touched.",
+     "Any danger sign: first injections and refer, before the cause is known."
+    ],
+    "sources": ["imnci2025", "guide"]
+   },
+   {
+    "title": "By the day",
+    "points": [
+     "Day 1 to 3: birth asphyxia, hypoglycaemia, early sepsis, jaundice in the first 24 hours.",
+     "Day 3 to 7: jaundice, too little milk, heart (duct closes), sepsis.",
+     "Later: sepsis, meningitis, harm, bilious vomiting."
+    ],
+    "sources": ["guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: metabolic disease, hypothyroidism, adrenal failure (genitalia, low sodium), bleeding from no vitamin K, infantile beriberi, congenital infection.",
+  "extraExam": ["general", "cns", "fontanelle", "resp-look", "heart", "skin", "abdomen"],
+  "moreWords": [
+   "sleepy baby",
+   "baby sleepy",
+   "baby is sleepy",
+   "baby very sleepy",
+   "too sleepy to feed",
+   "too sleepy to suck",
+   "not waking for feeds",
+   "not waking up for feeds",
+   "does not wake for feeds",
+   "sleeps through feeds",
+   "baby drowsy",
+   "baby lethargic",
+   "baby not waking",
+   "moves only when touched"
+  ],
+  "moreAlone": ["sleepy", "inactive", "not active", "less active", "dull"],
+  "noButton": ["confused", "agitated", "afterfit", "slow"],
+  "siteLabels": {"coma": "Will not wake, limp", "drowsy": "Sleepy, does not wake for feeds|not waking for feeds"},
+  "siteDdx": {
+   "drowsy": [
+    {"id": "newborn-sepsis", "weight": 3.4},
+    {"id": "low-sugar", "weight": 2.8},
+    {"id": "meningitis-encephalitis", "weight": 2.0},
+    {"id": "bilirubin-encephalopathy", "weight": 1.5},
+    {"id": "dry-baby", "weight": 1.6},
+    {"id": "hypothermia", "weight": 1.3},
+    {"id": "mother-medicine", "weight": 1.0},
+    {"id": "birth-asphyxia", "weight": 1.0},
+    {"id": "newborn-fits", "weight": 1.1},
+    {"id": "apnoea-early", "weight": 0.8},
+    {"id": "head-injury", "weight": 0.7},
+    {"id": "injury-abuse", "weight": 0.8},
+    {"id": "volvulus", "weight": 0.7},
+    {"id": "heart-failure", "weight": 0.9},
+    {"id": "newborn-herpes", "weight": 0.5},
+    {"id": "poisoning", "weight": 0.6},
+    {"id": "gastroenteritis", "weight": 0.6},
+    {"id": "floppy-infant", "weight": 0.7}
+   ],
+   "coma": [
+    {"id": "newborn-sepsis", "weight": 3.2},
+    {"id": "low-sugar", "weight": 3.0},
+    {"id": "meningitis-encephalitis", "weight": 2.1},
+    {"id": "apnoea-early", "weight": 1.4},
+    {"id": "birth-asphyxia", "weight": 1.2},
+    {"id": "bilirubin-encephalopathy", "weight": 1.3},
+    {"id": "hypothermia", "weight": 1.3},
+    {"id": "newborn-fits", "weight": 1.5},
+    {"id": "mother-medicine", "weight": 1.1},
+    {"id": "injury-abuse", "weight": 1.2},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "heart-failure", "weight": 1.0},
+    {"id": "volvulus", "weight": 0.7},
+    {"id": "dry-baby", "weight": 0.8},
+    {"id": "poisoning", "weight": 0.8},
+    {"id": "newborn-herpes", "weight": 0.5},
+    {"id": "gastroenteritis", "weight": 0.4},
+    {"id": "floppy-infant", "weight": 0.5}
+   ],
+   "afterfit": [
+    {"id": "newborn-fits", "weight": 3.2},
+    {"id": "low-sugar", "weight": 2.6},
+    {"id": "meningitis-encephalitis", "weight": 2.5},
+    {"id": "newborn-sepsis", "weight": 2.3},
+    {"id": "birth-asphyxia", "weight": 1.3},
+    {"id": "head-injury", "weight": 1.0},
+    {"id": "bilirubin-encephalopathy", "weight": 0.8},
+    {"id": "injury-abuse", "weight": 0.9}
+   ],
+   "confused": [
+    {"id": "newborn-sepsis", "weight": 3.0},
+    {"id": "low-sugar", "weight": 2.6},
+    {"id": "meningitis-encephalitis", "weight": 2.0},
+    {"id": "bilirubin-encephalopathy", "weight": 1.0},
+    {"id": "dry-baby", "weight": 1.0},
+    {"id": "hypothermia", "weight": 1.0},
+    {"id": "newborn-fits", "weight": 1.0}
+   ],
+   "agitated": [
+    {"id": "meningitis-encephalitis", "weight": 2.2},
+    {"id": "low-sugar", "weight": 2.0},
+    {"id": "newborn-sepsis", "weight": 2.0},
+    {"id": "mother-medicine", "weight": 1.0},
+    {"id": "newborn-fits", "weight": 1.0}
+   ],
+   "slow": [
+    {"id": "newborn-sepsis", "weight": 2.0},
+    {"id": "floppy-infant", "weight": 1.5}
+   ]
+  }
  }
 });

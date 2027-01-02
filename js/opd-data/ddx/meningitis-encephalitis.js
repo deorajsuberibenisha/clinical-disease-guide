@@ -71,7 +71,8 @@ OPD_DATA.add("ddx", {
    "rash-itch": 0.3,
    "animal-bite": 0.1,
    "ear": 0.3,
-   "limb-weakness": 0.5
+   "limb-weakness": 0.5,
+   "consciousness": 1.8
   },
   "signs": ["neck stiffness", "stiff neck", "purpura", "purpuric", "non blanching"],
   "look": [
@@ -1322,6 +1323,81 @@ OPD_DATA.add("ddx", {
        "unconscious"
       ]
      ]
+    },
+    {
+     "text": "Confused or drowsy with fever, headache or a stiff neck: meningitis, encephalitis or cerebral malaria until excluded. RBS, malaria RDT, first dose now, before the journey and before a lumbar puncture (see Treatment), refer now",
+     "only": {
+      "complaints": ["consciousness", "fever", "headache"]
+     },
+     "all": [
+      [
+       "confused",
+       "confusion",
+       "disoriented",
+       "disorientation",
+       "not oriented",
+       "delirium",
+       "delirious",
+       "altered sensorium",
+       "altered mental status",
+       "altered behaviour",
+       "altered consciousness",
+       "encephalopathy",
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "stupor",
+       "obtunded",
+       "hard to wake",
+       "semi conscious",
+       "semiconscious",
+       "not fully conscious",
+       "low gcs",
+       "gcs low",
+       "unconscious",
+       "unresponsive",
+       "coma",
+       "comatose",
+       "not waking",
+       "not waking up",
+       "not responding",
+       "hallucinations",
+       "hallucinating",
+       "seeing things",
+       "agitated",
+       "abnormal behaviour",
+       "staring"
+      ],
+      [
+       "fever",
+       "febrile",
+       "high temperature",
+       "high fever",
+       "hot body",
+       "chills",
+       "rigors",
+       "stiff neck",
+       "neck stiffness",
+       "neck stiff",
+       "neck rigidity",
+       "photophobia",
+       "purpura",
+       "purple spots",
+       "petechiae",
+       "kernig",
+       "brudzinski",
+       "headache",
+       "severe headache"
+      ]
+     ]
+    },
+    {
+     "text": "Confused or drowsy with fever, headache or a stiff neck: meningitis, encephalitis or cerebral malaria until excluded. RBS, malaria RDT, first dose now, before the journey and before a lumbar puncture (see Treatment), refer now",
+     "only": {
+      "complaints": ["consciousness", "fever", "headache"]
+     },
+     "words": ["cerebral malaria", "encephalitis", "meningoencephalitis"],
+     "unless": ["years ago", "in childhood", "as a child"]
     }
    ]
   },

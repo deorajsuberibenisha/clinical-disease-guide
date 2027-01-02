@@ -179,6 +179,8 @@ OPD_DATA.add("infantDdx", {
     "seizure",
     "seizures",
     "fits",
+    "lost consciousness",
+    "loss of consciousness",
     "lethargic",
     "drowsy",
     "convulsion",
@@ -680,6 +682,37 @@ OPD_DATA.add("infantDdx", {
       "instrumental",
       "instrumental delivery"
      ]
+    },
+    {
+     "text": "A baby who is hard to wake or too sleepy to feed has a danger sign: serious infection or hypoglycaemia until excluded. Airway, RBS, temperature, breaths for a full minute; first injections now (see Treatment), keep warm, refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "words": [
+      "drowsy",
+      "drowsiness",
+      "lethargic",
+      "lethargy",
+      "stupor",
+      "stuporous",
+      "obtunded",
+      "hard to wake",
+      "hard to wake up",
+      "difficult to wake",
+      "difficult to wake up",
+      "drowsy",
+      "lethargic",
+      "not waking for feeds",
+      "not waking up for feeds",
+      "not waking",
+      "not waking up",
+      "unconscious",
+      "unresponsive",
+      "not responding",
+      "coma",
+      "hard to wake",
+      "moves only when touched"
+     ]
     }
    ]
   },
@@ -787,7 +820,8 @@ OPD_DATA.add("infantDdx", {
    "mouth": 0.8,
    "poison": 1.0,
    "ear": 1.4,
-   "limb-weakness": 1.6
+   "limb-weakness": 1.6,
+   "consciousness": 2.6
   }
  },
  "volvulus": {
@@ -825,6 +859,42 @@ OPD_DATA.add("infantDdx", {
     "greenish vomiting",
     "volvulus",
     "malrotation"
+   ],
+   "more": [
+    {
+     "text": "Sleepy with bilious vomiting: volvulus until excluded. Nil by mouth, NG tube, RBS, IV fluid, surgeon now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "lethargy",
+       "stupor",
+       "stuporous",
+       "obtunded",
+       "hard to wake",
+       "hard to wake up",
+       "difficult to wake",
+       "difficult to wake up",
+       "drowsy",
+       "lethargic",
+       "not waking for feeds",
+       "not waking up for feeds",
+       "not waking",
+       "not waking up",
+       "unconscious",
+       "unresponsive",
+       "not responding",
+       "coma",
+       "hard to wake",
+       "moves only when touched"
+      ],
+      ["green vomit", "vomiting green", "bilious vomiting", "green vomiting"]
+     ]
+    }
    ]
   },
   "avoid": "Feeds, and waiting for a scan here",
@@ -924,7 +994,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"abdominal-pain": 1.8, "diarrhoea-vomiting": 1.3},
+  "weights": {"abdominal-pain": 1.8, "diarrhoea-vomiting": 1.3, "consciousness": 0.6},
   "page": "acute-abdomen-child"
  },
  "newborn-obstruction": {
@@ -1812,6 +1882,40 @@ OPD_DATA.add("infantDdx", {
      "all": [
       ["fall", "fell", "dropped", "bruise", "bruises", "shaken", "no history"]
      ]
+    },
+    {
+     "text": "Sleepy with a bruise, or shaken: harm by someone until excluded. Undress, fontanelle, fundi, RBS, CT; the baby does not go home, refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "lethargy",
+       "stupor",
+       "stuporous",
+       "obtunded",
+       "hard to wake",
+       "hard to wake up",
+       "difficult to wake",
+       "difficult to wake up",
+       "drowsy",
+       "lethargic",
+       "not waking for feeds",
+       "not waking up for feeds",
+       "not waking",
+       "not waking up",
+       "unconscious",
+       "unresponsive",
+       "not responding",
+       "coma",
+       "hard to wake",
+       "moves only when touched"
+      ],
+      ["bruise", "bruises", "shaken", "no history"]
+     ]
     }
    ]
   },
@@ -1835,7 +1939,8 @@ OPD_DATA.add("infantDdx", {
    "mouth": 0.3,
    "poison": 0.9,
    "ear": 0.3,
-   "limb-weakness": 0.8
+   "limb-weakness": 0.8,
+   "consciousness": 0.8
   }
  },
  "meningitis-encephalitis": {
@@ -1965,7 +2070,14 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide", "imnci2025"]
    }
   ],
-  "weights": {"fever": 2.2, "headache": 2.5, "diarrhoea-vomiting": 0.7, "dizziness": 1.0, "limb-weakness": 0.9},
+  "weights": {
+   "fever": 2.2,
+   "headache": 2.5,
+   "diarrhoea-vomiting": 0.7,
+   "dizziness": 1.0,
+   "limb-weakness": 0.9,
+   "consciousness": 1.6
+  },
   "page": "meningitis-child"
  },
  "newborn-local-infection": {
@@ -3770,7 +3882,14 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"cough": 1, "chest-pain": 0.6, "breathlessness": 1.0, "dizziness": 0.7, "limb-weakness": 0.4}
+  "weights": {
+   "cough": 1,
+   "chest-pain": 0.6,
+   "breathlessness": 1.0,
+   "dizziness": 0.7,
+   "limb-weakness": 0.4,
+   "consciousness": 0.8
+  }
  },
  "laryngomalacia": {
   "page": "laryngomalacia",
@@ -4097,7 +4216,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["imnci2025", "who-pocket2013"]
    }
   ],
-  "weights": {"diarrhoea-vomiting": 1.6, "urine-symptoms": 0.5},
+  "weights": {"diarrhoea-vomiting": 1.6, "urine-symptoms": 0.5, "consciousness": 0.4},
   "page": "ge-child"
  },
  "normal-stools": {
@@ -4202,7 +4321,7 @@ OPD_DATA.add("infantDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Help the mother with the hold and feed every 2 to 3 hours; top up by cup with her own milk. Weigh again tomorrow.",
-  "weights": {"urine-symptoms": 1.2}
+  "weights": {"urine-symptoms": 1.2, "consciousness": 1.2}
  },
  "spina-bifida": {
   "page": "sacral-dimple",
@@ -4693,7 +4812,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"breathlessness": 0.7, "dizziness": 0.7}
+  "weights": {"breathlessness": 0.7, "dizziness": 0.7, "consciousness": 0.8}
  },
  "normal-breathing": {
   "page": "newborn-examination",
@@ -4859,7 +4978,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"dizziness": 1.4, "poison": 0.5, "limb-weakness": 0.6}
+  "weights": {"dizziness": 1.4, "poison": 0.5, "limb-weakness": 0.6, "consciousness": 1.0}
  },
  "low-sugar": {
   "page": "neonatal-hypoglycaemia",
@@ -4884,6 +5003,50 @@ OPD_DATA.add("infantDdx", {
      },
      "sites": ["legs", "bulb", "stroke"],
      "all": []
+    },
+    {
+     "text": "Small, early or jittery baby, or a mother with diabetes: RBS at once. Under 45 mg/dL: treat (see Treatment), feed, check again in 30 minutes",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "lethargy",
+       "stupor",
+       "stuporous",
+       "obtunded",
+       "hard to wake",
+       "hard to wake up",
+       "difficult to wake",
+       "difficult to wake up",
+       "drowsy",
+       "lethargic",
+       "not waking for feeds",
+       "not waking up for feeds",
+       "not waking",
+       "not waking up",
+       "unconscious",
+       "unresponsive",
+       "not responding",
+       "coma",
+       "hard to wake",
+       "moves only when touched"
+      ],
+      [
+       "preterm",
+       "premature",
+       "small baby",
+       "low birth weight",
+       "diabetic mother",
+       "mother diabetic",
+       "jittery",
+       "trembling",
+       "not fed"
+      ]
+     ]
     }
    ]
   },
@@ -4907,7 +5070,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide", "imnci2025"]
    }
   ],
-  "weights": {"dizziness": 1.2, "poison": 0.9, "limb-weakness": 1.0}
+  "weights": {"dizziness": 1.2, "poison": 0.9, "limb-weakness": 1.0, "consciousness": 2.2}
  },
  "brief-spell": {
   "page": "brue-sids",
@@ -5160,7 +5323,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "Admit and refer; treat before any result. Cover the sores, eyes checked.",
-  "weights": {"rash-itch": 0.6, "eye": 0.4}
+  "weights": {"rash-itch": 0.6, "eye": 0.4, "consciousness": 0.4}
  },
  "scalded-skin": {
   "act": {
@@ -16255,7 +16418,43 @@ OPD_DATA.add("infantDdx", {
    ],
    "only": {
     "complaints": ["injury"]
-   }
+   },
+   "more": [
+    {
+     "text": "Sleepy after a fall or a hard birth: bleeding in the skull until excluded. Fontanelle, pallor, RBS, vitamin K given? Refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "lethargy",
+       "stupor",
+       "stuporous",
+       "obtunded",
+       "hard to wake",
+       "hard to wake up",
+       "difficult to wake",
+       "difficult to wake up",
+       "drowsy",
+       "lethargic",
+       "not waking for feeds",
+       "not waking up for feeds",
+       "not waking",
+       "not waking up",
+       "unconscious",
+       "unresponsive",
+       "not responding",
+       "coma",
+       "hard to wake",
+       "moves only when touched"
+      ],
+      ["dropped", "fell", "fall", "no vitamin k", "forceps", "vacuum"]
+     ]
+    }
+   ]
   },
   "sources": ["guide"],
   "treatment": [
@@ -16277,7 +16476,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "Keep warm, breastfeed if awake, no sedative, refer for a scan.",
-  "weights": {"injury": 1.4, "limb-weakness": 0.5}
+  "weights": {"injury": 1.4, "limb-weakness": 0.5, "consciousness": 0.6}
  },
  "natal-tooth": {
   "page": "natal-teeth",
@@ -16601,7 +16800,56 @@ OPD_DATA.add("infantDdx", {
    ],
    "only": {
     "complaints": ["poison"]
-   }
+   },
+   "more": [
+    {
+     "text": "Something was given orally, and the baby is sleepy: poison. Breaths for a full minute, RBS, bring the bottle, bag and mask ready, refer now",
+     "only": {
+      "complaints": ["consciousness"]
+     },
+     "all": [
+      [
+       "drowsy",
+       "drowsiness",
+       "lethargic",
+       "lethargy",
+       "stupor",
+       "stuporous",
+       "obtunded",
+       "hard to wake",
+       "hard to wake up",
+       "difficult to wake",
+       "difficult to wake up",
+       "drowsy",
+       "lethargic",
+       "not waking for feeds",
+       "not waking up for feeds",
+       "not waking",
+       "not waking up",
+       "unconscious",
+       "unresponsive",
+       "not responding",
+       "coma",
+       "hard to wake",
+       "moves only when touched"
+      ],
+      [
+       "opium",
+       "herbal medicine",
+       "syrup given",
+       "cough syrup",
+       "medicine given",
+       "poisontaken",
+       "pillstaken",
+       "sedative"
+      ]
+     ]
+    },
+    {
+     "text": "Something was given orally, and the baby is sleepy: poison. Breaths for a full minute, RBS, bring the bottle, bag and mask ready, refer now",
+     "words": ["sleepy from a medicine"]
+    }
+   ]
   },
   "avoid": "Charcoal, honey, forced vomiting, water",
   "sources": ["guide"],
@@ -16666,7 +16914,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "Every one is seen in a hospital the same day. Go on breastfeeding when awake and sucking well.",
-  "weights": {"poison": 3, "limb-weakness": 0.2}
+  "weights": {"poison": 3, "limb-weakness": 0.2, "consciousness": 0.6}
  },
  "kerosene-poisoning": {
   "page": "hydrocarbon-poisoning",
@@ -17016,7 +17264,7 @@ OPD_DATA.add("infantDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Infection and hypoglycaemia first, also without fever. Then refer today: cannot feed or breathe well is an emergency; the hospital looks for the brain, the thyroid, the chromosomes, the muscle.",
-  "weights": {"limb-weakness": 1}
+  "weights": {"limb-weakness": 1, "consciousness": 0.5}
  },
  "spinal-muscular-atrophy": {
   "page": "spinal-muscular-atrophy",
@@ -17108,5 +17356,534 @@ OPD_DATA.add("infantDdx", {
   ],
   "noFirstLineVerdict": "Better within hours supports the diagnosis. Serious infection is treated at the same time. Treat the mother too; go on breast-feeding. Refer now.",
   "weights": {"limb-weakness": 0.4}
+ },
+ "bilirubin-encephalopathy": {
+  "page": "neojaundice-child",
+  "name": "Acute bilirubin encephalopathy (severe jaundice)",
+  "short": "Acute bilirubin encephalopathy",
+  "ask": [
+   "Yellow since which hour? Under 24 hours is always serious.",
+   "Sleepy and limp, then stiff, arched, high cry, fever?",
+   "Mother group O or Rh negative, a yellow brother or sister, bruises at birth?",
+   "Pale stool, dark urine?"
+  ],
+  "tests": [
+   {"test": "lft", "supports": "Bilirubin now, total and direct", "against": ""},
+   {"test": "cbc", "supports": "With film", "against": ""},
+   {"test": "blood-group", "supports": "Mother and baby", "against": ""},
+   {"test": "rbs", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "cns", "motor", "hydration", "head-scalp"],
+  "first": [
+   {"test": "lft", "when": null},
+   {"test": "rbs", "when": null}
+  ],
+  "look": [
+   {"sys": "general", "text": "Yellow to the palms and soles?"},
+   {"sys": "cns", "text": "Suck, cry, tone: limp, then arched"},
+   {"sys": "head", "text": "Swelling from the birth"}
+  ],
+  "finds": [
+   ["jaundice", 3],
+   ["floppy", 2],
+   ["weak-cry", 2],
+   ["drowsy", 1]
+  ],
+  "act": {
+   "text": "Jaundice with a sleepy, limp or arched baby, or a high cry: acute bilirubin encephalopathy or sepsis. Phototherapy at once and on the way, bilirubin, RBS, first injections (see Treatment), refer now for an exchange transfusion",
+   "only": {
+    "complaints": ["consciousness"]
+   },
+   "all": [
+    [
+     "drowsy",
+     "drowsiness",
+     "lethargic",
+     "lethargy",
+     "stupor",
+     "stuporous",
+     "obtunded",
+     "hard to wake",
+     "hard to wake up",
+     "difficult to wake",
+     "difficult to wake up",
+     "drowsy",
+     "lethargic",
+     "not waking for feeds",
+     "not waking up for feeds",
+     "not waking",
+     "not waking up",
+     "unconscious",
+     "unresponsive",
+     "not responding",
+     "coma",
+     "hard to wake",
+     "moves only when touched",
+     "arching",
+     "arched",
+     "high pitched cry",
+     "high cry",
+     "poor feeding",
+     "not feeding",
+     "not sucking",
+     "floppy"
+    ],
+    ["jaundice", "jaundiced", "yellow", "yellow eyes", "yellow skin", "yellow colour", "yellowish"]
+   ]
+  },
+  "avoid": "Sunlight or glucose water as the treatment",
+  "sources": ["guide", "imnci-hosp2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "AMPICILLIN",
+    "formulation": "Ampicillin 500mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "50 mg/kg IM or IV: twice a day in the first week of life, 3 times a day after it",
+     "calc": {"mgPerKg": 50, "maxMg": 300, "per": "dose", "roundTo": 5, "perMl": 200}
+    },
+    "note": "First dose now, then refer. 500 mg in 2.1 mL of sterile water makes 2.5 mL.",
+    "link": "#/drug/ampicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "NEMF: CrCl 10 to 50, every 6 to 12 hours; under 10, every 12 to 24 hours."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "GENTAMICIN",
+    "formulation": "Gentamicin 40mg/mL injection (2mL) vial",
+    "classes": ["aminoglycoside"],
+    "role": "first-line",
+    "dose": {
+     "text": "4 mg/kg IM or IV once a day",
+     "calc": {"mgPerKg": 4, "maxMg": 30, "per": "day", "roundTo": 1, "perMl": 40}
+    },
+    "note": "First dose now, then refer. IMNCI 2025; the hospital may use 5 mg/kg, or 7.5 mg/kg after the first week.",
+    "link": "#/drug/gentamicin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a dextrose infusion; check again in 30 minutes",
+     "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
+    },
+    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by nasogastric tube.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "imnci2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Do not wait for the result: strong light, feed by tube or IV fluids, refer now. Signs of the brain mean exchange transfusion at any level.",
+  "weights": {"consciousness": 1}
+ },
+ "birth-asphyxia": {
+  "page": "asphyxia-child",
+  "name": "Birth asphyxia (neonatal encephalopathy)",
+  "short": "Birth asphyxia",
+  "ask": [
+   "Cried at birth? Bagged? How long?",
+   "Long labour, cord round the neck, green water?",
+   "Sleepy, limp, weak suck from the first day? Seizures?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "", "against": ""},
+   {"test": "calcium", "supports": "", "against": ""},
+   {"test": "rft", "supports": "Sodium, creatinine", "against": ""}
+  ],
+  "exam": ["general", "cns", "motor", "resp-look", "fontanelle"],
+  "first": [
+   {"test": "rbs", "when": null}
+  ],
+  "look": [
+   {"sys": "cns", "text": "Awake, tone, suck, startle, seizures"},
+   {"sys": "resp", "text": "Rate, pauses"},
+   {"sys": "general", "text": "Temperature, colour"}
+  ],
+  "finds": [
+   ["floppy", 3],
+   ["sucks-badly", 2],
+   ["drowsy", 2],
+   ["fits-now", 2]
+  ],
+  "act": {
+   "text": "Did not cry at birth, and now sleepy, limp or fitting: neonatal encephalopathy. Airway, oxygen, RBS, temperature 36.5 to 37.5 °C and not over, watch for seizures, first injections (see Treatment), refer now to a NICU",
+   "only": {
+    "complaints": ["consciousness"]
+   },
+   "all": [
+    [
+     "drowsy",
+     "drowsiness",
+     "lethargic",
+     "lethargy",
+     "stupor",
+     "stuporous",
+     "obtunded",
+     "hard to wake",
+     "hard to wake up",
+     "difficult to wake",
+     "difficult to wake up",
+     "drowsy",
+     "lethargic",
+     "not waking for feeds",
+     "not waking up for feeds",
+     "not waking",
+     "not waking up",
+     "unconscious",
+     "unresponsive",
+     "not responding",
+     "coma",
+     "hard to wake",
+     "moves only when touched",
+     "floppy",
+     "limp",
+     "fits",
+     "jerking",
+     "not feeding",
+     "not sucking",
+     "poor feeding",
+     "weak cry"
+    ],
+    [
+     "did not cry at birth",
+     "not cried at birth",
+     "did not cry after birth",
+     "cried late",
+     "delayed cry",
+     "birth asphyxia",
+     "needed bagging",
+     "needed resuscitation",
+     "difficult delivery",
+     "prolonged labour",
+     "hard birth"
+    ]
+   ]
+  },
+  "avoid": "Overheating the baby",
+  "sources": ["guide", "imnci-hosp2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a dextrose infusion; check again in 30 minutes",
+     "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
+    },
+    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by nasogastric tube.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "PHENOBARBITAL",
+    "formulation": "Phenobarbital 200mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "Seizures, after the sugar is treated: 20 mg/kg IV over 20 minutes; still fitting: 10 mg/kg more, once or twice",
+     "calc": {"mgPerKg": 20, "maxMg": 120, "per": "dose", "roundTo": 1}
+    },
+    "note": "200 mg in each mL: dilute with saline to measure it. At most 40 mg/kg in a day. Watch the breathing. No diazepam in the first 4 weeks.",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci2025", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "By mask or nasal prongs; bag and mask when the breathing weakens", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["snakebite-bt2024", "stg2024"]
+   }
+  ],
+  "noFirstLineVerdict": "Refer now: fluid, sugar and seizures are managed in a NICU. Infection looks the same: treat it too. Hearing, vision and development are followed for years.",
+  "weights": {"consciousness": 0.9}
+ },
+ "mother-medicine": {
+  "page": "neonatal-abstinence-syndrome",
+  "name": "Opioid or sedative from the mother (breast milk, or before birth)",
+  "short": "Opioid or sedative through the milk",
+  "ask": [
+   "Mother on codeine, tramadol, cough syrup with opioid, a sleeping tablet, SP+?",
+   "Since when? How often does the baby feed and wet now?",
+   "Used through pregnancy, then baby jittery, sneezing, high cry? Withdrawal.",
+   "Is the mother very sleepy too?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "cns", "resp-look", "eyes"],
+  "first": [
+   {"test": "rbs", "when": null}
+  ],
+  "look": [
+   {"sys": "resp", "text": "Breaths for a full minute, pauses, SpO₂"},
+   {"sys": "eyes", "text": "Miosis"},
+   {"sys": "cns", "text": "Suck, tone"}
+  ],
+  "finds": [
+   ["drowsy", 2],
+   ["floppy", 1],
+   ["pupils-pin", 3]
+  ],
+  "act": {
+   "text": "Mother takes an opioid or a sedative, and the baby is sleepy: the milk can stop the breathing. Breaths for a full minute, SpO₂, bag and mask when slow, RBS; no more of that milk until the doctor has decided; treat infection at the same time, refer now",
+   "only": {
+    "complaints": ["consciousness"]
+   },
+   "all": [
+    [
+     "drowsy",
+     "drowsiness",
+     "lethargic",
+     "lethargy",
+     "stupor",
+     "stuporous",
+     "obtunded",
+     "hard to wake",
+     "hard to wake up",
+     "difficult to wake",
+     "difficult to wake up",
+     "drowsy",
+     "lethargic",
+     "not waking for feeds",
+     "not waking up for feeds",
+     "not waking",
+     "not waking up",
+     "unconscious",
+     "unresponsive",
+     "not responding",
+     "coma",
+     "hard to wake",
+     "moves only when touched",
+     "not feeding",
+     "poor feeding",
+     "floppy",
+     "slow breathing",
+     "weak cry"
+    ],
+    [
+     "mother on codeine",
+     "mother on tramadol",
+     "mother on opioid",
+     "mother on morphine",
+     "mother taking codeine",
+     "mother taking tramadol",
+     "mother takes tramadol",
+     "mother takes codeine",
+     "mother on sleeping tablets",
+     "mother on diazepam",
+     "mother on methadone",
+     "mother on buprenorphine",
+     "mother takes opium",
+     "mother uses heroin",
+     "codeine",
+     "tramadol",
+     "morphine",
+     "opioid",
+     "diazepam",
+     "sleeping tablets",
+     "sedative",
+     "methadone",
+     "sp+",
+     "spasmoproxyvon"
+    ]
+   ]
+  },
+  "avoid": "Codeine or tramadol for a breastfeeding mother",
+  "sources": ["guide", "neml2025"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "OXYGEN",
+    "formulation": "Oxygen inhalation (Medical gas) cylinder",
+    "classes": [],
+    "role": "severe",
+    "dose": {"text": "Bag and mask first when the breathing is slow or stops", "calc": null},
+    "note": "",
+    "link": null,
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["snakebite-bt2024", "stg2024"]
+   }
+  ],
+  "noFirstLineVerdict": "Breathing first, with bag and mask. The antidote is not part of newborn resuscitation in the guide: ask the paediatrician. Mother: another analgesic. The formulary does not allow codeine in breastfeeding.",
+  "weights": {"consciousness": 0.8}
+ },
+ "hypothermia": {
+  "page": "neotherm-child",
+  "name": "Neonatal hypothermia",
+  "short": "Neonatal hypothermia",
+  "ask": [
+   "Born at home, bathed early, cold room, wet nappy?",
+   "Small or early? Feeds?",
+   "Under 35.5 °C, or the chest cold to the hand? Infection too."
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "Low in most", "against": ""}
+  ],
+  "exam": ["general", "cns", "resp-look", "heart"],
+  "first": [
+   {"test": "rbs", "when": null}
+  ],
+  "look": [
+   {"sys": "general", "text": "Chest and feet cold? Axillary temperature"},
+   {"sys": "cvs", "text": "Bradycardia"}
+  ],
+  "finds": [
+   ["cold-hands", 2],
+   ["drowsy", 2],
+   ["sucks-badly", 1]
+  ],
+  "act": {
+   "text": "Cold baby, or under 35.5 °C, and sleepy: a danger sign. Skin to skin with a cap in a room of 25 °C or more, RBS and feed or treat, first injections (see Treatment), temperature again in 30 to 60 minutes, refer now",
+   "only": {
+    "complaints": ["consciousness"]
+   },
+   "all": [
+    [
+     "drowsy",
+     "drowsiness",
+     "lethargic",
+     "lethargy",
+     "stupor",
+     "stuporous",
+     "obtunded",
+     "hard to wake",
+     "hard to wake up",
+     "difficult to wake",
+     "difficult to wake up",
+     "drowsy",
+     "lethargic",
+     "not waking for feeds",
+     "not waking up for feeds",
+     "not waking",
+     "not waking up",
+     "unconscious",
+     "unresponsive",
+     "not responding",
+     "coma",
+     "hard to wake",
+     "moves only when touched",
+     "not feeding",
+     "not sucking",
+     "poor feeding",
+     "weak cry",
+     "floppy"
+    ],
+    [
+     "cold",
+     "cold to touch",
+     "cold body",
+     "body cold",
+     "feels cold",
+     "cold baby",
+     "low temperature",
+     "hypothermia",
+     "home delivery",
+     "bathed"
+    ]
+   ]
+  },
+  "avoid": "A hot water bottle on the skin; a bath",
+  "sources": ["guide", "imnci-hosp2024"],
+  "treatment": [
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 10% solution for injection (500mL) plastic bottle",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "RBS under 45 mg/dL: 2 mL/kg IV slowly, then a dextrose infusion; check again in 30 minutes",
+     "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
+    },
+    "note": "Can suck: breastfeed at once. Cannot: 10 mL/kg of breast milk by nasogastric tube.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["guide", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "AMPICILLIN",
+    "formulation": "Ampicillin 500mg powder for injection vial",
+    "classes": ["penicillin"],
+    "role": "first-line",
+    "dose": {
+     "text": "50 mg/kg IM or IV: twice a day in the first week of life, 3 times a day after it",
+     "calc": {"mgPerKg": 50, "maxMg": 300, "per": "dose", "roundTo": 5, "perMl": 200}
+    },
+    "note": "First dose now, then refer. 500 mg in 2.1 mL of sterile water makes 2.5 mL.",
+    "link": "#/drug/ampicillin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 50,
+      "action": "warn",
+      "text": "NEMF: CrCl 10 to 50, every 6 to 12 hours; under 10, every 12 to 24 hours."
+     }
+    ],
+    "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "GENTAMICIN",
+    "formulation": "Gentamicin 40mg/mL injection (2mL) vial",
+    "classes": ["aminoglycoside"],
+    "role": "first-line",
+    "dose": {
+     "text": "4 mg/kg IM or IV once a day",
+     "calc": {"mgPerKg": 4, "maxMg": 30, "per": "day", "roundTo": 1, "perMl": 40}
+    },
+    "note": "First dose now, then refer. IMNCI 2025; the hospital may use 5 mg/kg, or 7.5 mg/kg after the first week.",
+    "link": "#/drug/gentamicin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 60,
+      "action": "warn",
+      "text": "NEMF: CrCl 25 to 60, once every 24 hours; 10 to 25, every 48 hours; avoid once-daily dosing if CrCl is under 20."
+     }
+    ],
+    "sources": ["imnci2025"]
+   }
+  ],
+  "noFirstLineVerdict": "Warm first, then travel skin to skin. 36 to 36.4 °C and feeding well: warm and look again in 1 hour. Under 32 °C: warmer, oxygen, NICU.",
+  "weights": {"consciousness": 1}
  }
 });

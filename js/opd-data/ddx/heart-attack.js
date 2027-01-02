@@ -226,7 +226,8 @@ OPD_DATA.add("ddx", {
    "breathlessness": 1.1,
    "dizziness": 0.7,
    "mouth": 0.4,
-   "limb-weakness": 0.2
+   "limb-weakness": 0.2,
+   "consciousness": 0.2
   },
   "signs": [
    "st elevation",

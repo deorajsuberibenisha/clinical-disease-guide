@@ -32,7 +32,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "B12 is not on NEML 2025: ask the hospital pharmacy or JDWNRH for hydroxocobalamin injections, now, because nerve damage that lasts for months stays. Meat, egg, milk or fish every day.",
   "sources": ["guide", "murtagh-ch22"],
   "short": "Vitamin B12 deficiency",
-  "weights": {"limb-weakness": 1},
+  "weights": {"limb-weakness": 1, "consciousness": 0.3},
   "signs": [
    "b12 deficiency",
    "vitamin b12 deficiency",
