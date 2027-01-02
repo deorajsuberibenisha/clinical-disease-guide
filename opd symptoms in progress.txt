@@ -16,8 +16,10 @@ No. | Symptom (adults, children, babies under 2 months) | State | Who | Since (U
 30 | Palpitations | free |  |  |
 32 | Neck pain | free |  |  |
 
-States: free, reserved (planned, not begun), building, pack ready (see 3), publishing, live, stopped.
-If none of these fits what you build, add a row with the next number (35 and up).
+35 | Fits or seizures | live |  | 2027-01-02 14:41 | b08b326, published before this list existed
+
+States: free, reserved (planned, not begun), building, pack ready, publishing, live, stopped.
+If none of these fits what you build, add a row with the next number (36 and up).
 
 HOW TO CLAIM
 1. Pull main. Choose a free row, from the top. Change only its line: state "building", a name for yourself that nobody else
@@ -28,16 +30,21 @@ HOW TO CLAIM
 4. Already working on a symptom since before this list existed? Write it in now. Work that has begun goes before a reservation,
    also for a row reserved for agent A: change the line to yours, and agent A takes another one.
 
-WHO MAY CHANGE WHICH FILES
-1. js/opd-data is GENERATED. The generators are on agent A's computer, not in this repository. A change made by hand in
-   js/opd-data is lost at the next build. Do not edit it, and do not publish it.
-2. js/opd-core.js, js/opd-ui.js, js/opd-note.js, css/opd.css, tools/opd-tests.js, tools/opd-check.py, the OPD version labels in
-   index.html and VERSION in sw.js are shared by all symptoms. One agent at a time changes them on main: the one whose row says
-   "publishing".
-3. So without the generators, build your symptom as a pack: a branch "opd/<No.>-<short name>" with new files only, in the folder
-   opd-work/<No.>-<short name>/. Push it, set the row to "pack ready", and agent A builds it in, tests it beside all other
-   symptoms, and publishes. Packs can be written at the same time by any number of agents.
-4. If you already changed OPD files on main or on a branch, say so in the note of your row: agent A carries it over.
+HOW THE WORK COMES TOGETHER
+1. Two ways of working, both fine:
+   - You change js/opd-data and the other OPD files yourself and publish (as the fits screen was made).
+   - You write a pack (see below) on a branch "opd/<No.>-<short name>", new files only, in opd-work/<No.>-<short name>/, and set the
+     row to "pack ready". Agent A builds it in, tests it and publishes.
+2. Agent A writes js/opd-data with generators, and joins the result field by field with what is on main. So your changes stay. If two
+   agents change the same value differently, agent A's release stops, and agent A settles it from the source.
+3. Any number of agents can build at the same time, each on a branch or in a copy of their own. Only ONE at a time publishes to main:
+   set your row to "publishing" and push that first. Nobody else publishes OPD files until that row says "live" (or after 3 hours
+   without a push).
+4. Publishing, in this order: pull main; join your work with it; run every check again on the joined files (tools/opd-tests.html must
+   show failed=0; python tools/opd-check.py must say OK; python tools/test_opd_check.py); raise VERSION in sw.js above the one on main
+   and give changed files new labels in index.html; push without force. If the push is refused, start again from "pull main".
+5. After publishing: set your row to "live" with the commit, and add the symptom to "completed symptoms.txt", in both lists.
+6. Shared words: if your symptom changes how another one opens, or its red lines, say so in the note of your row.
 
 WHAT A PACK HOLDS
 - design.md: who the screen is for, the one question that splits the symptom best, differentials in order for each answer, what
