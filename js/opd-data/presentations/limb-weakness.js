@@ -4840,7 +4840,9 @@ OPD_DATA.add("presentations", {
       "sleeping outside",
       "slept in the open",
       "slept in the hut",
-      "slept in the farm"
+      "slept in the farm",
+      "woke with drooping eyelids",
+      "woke up with drooping eyelids"
      ]
     ],
     "unless": ["snake bite", "bitten by snake"],
@@ -8034,7 +8036,9 @@ OPD_DATA.add("presentations", {
        "sleeping outside",
        "slept in the open",
        "slept in the hut",
-       "slept in the farm"
+       "slept in the farm",
+       "woke with drooping eyelids",
+       "woke up with drooping eyelids"
       ],
       "add": 2.2
      },
@@ -8095,6 +8099,8 @@ OPD_DATA.add("presentations", {
        "slept in the open",
        "slept in the hut",
        "slept in the farm",
+       "woke with drooping eyelids",
+       "woke up with drooping eyelids",
        "drooping eyelids",
        "drooping of eyelids",
        "drooping of both eyelids",

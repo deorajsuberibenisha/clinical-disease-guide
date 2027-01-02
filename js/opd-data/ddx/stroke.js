@@ -3219,7 +3219,9 @@ OPD_DATA.add("ddx", {
       "sleeping outside",
       "slept in the open",
       "slept in the hut",
-      "slept in the farm"
+      "slept in the farm",
+      "woke with drooping eyelids",
+      "woke up with drooping eyelids"
      ],
      "under": {"limb-weakness": 30}
     },

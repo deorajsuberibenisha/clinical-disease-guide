@@ -8472,6 +8472,8 @@ OPD_DATA.add("childDdx", {
        "slept in the open",
        "slept in the hut",
        "slept in the farm",
+       "woke with drooping eyelids",
+       "woke up with drooping eyelids",
        "weak limbs",
        "weak legs",
        "weak arms",
@@ -8537,7 +8539,9 @@ OPD_DATA.add("childDdx", {
        "sleeping outside",
        "slept in the open",
        "slept in the hut",
-       "slept in the farm"
+       "slept in the farm",
+       "woke with drooping eyelids",
+       "woke up with drooping eyelids"
       ]
      ]
     },
@@ -22466,6 +22470,8 @@ OPD_DATA.add("childDdx", {
       "slept in the open",
       "slept in the hut",
       "slept in the farm",
+      "woke with drooping eyelids",
+      "woke up with drooping eyelids",
       "pulled by the hand",
       "pulled by the arm",
       "lifted by the hand",
@@ -22737,6 +22743,8 @@ OPD_DATA.add("childDdx", {
       "slept in the open",
       "slept in the hut",
       "slept in the farm",
+      "woke with drooping eyelids",
+      "woke up with drooping eyelids",
       "pulled by the hand",
       "pulled by the arm",
       "lifted by the hand",

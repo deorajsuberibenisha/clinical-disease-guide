@@ -800,6 +800,8 @@ OPD_DATA.add("ddx", {
        "slept in the open",
        "slept in the hut",
        "slept in the farm",
+       "woke with drooping eyelids",
+       "woke up with drooping eyelids",
        "weak limbs",
        "weak legs",
        "weak arms",
@@ -865,7 +867,9 @@ OPD_DATA.add("ddx", {
        "sleeping outside",
        "slept in the open",
        "slept in the hut",
-       "slept in the farm"
+       "slept in the farm",
+       "woke with drooping eyelids",
+       "woke up with drooping eyelids"
       ]
      ]
     },
