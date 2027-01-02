@@ -509,6 +509,8 @@ OPD_DATA.add("ddx", {
        "injury"
       ],
       [
+       "acuteweak",
+       "numb below waist",
        "weak",
        "weakness",
        "weaker",

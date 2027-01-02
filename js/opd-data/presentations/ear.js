@@ -808,7 +808,6 @@ OPD_DATA.add("presentations", {
    "deaf mute",
    "deaf and mute",
    "wax",
-   "speech not clear",
    "poor speech",
    "ears",
    "ear"

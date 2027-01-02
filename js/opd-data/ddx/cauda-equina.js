@@ -183,7 +183,8 @@ OPD_DATA.add("ddx", {
     "fecal incontinence",
     "stool incontinence",
     "no control of stool",
-    "cauda equina"
+    "cauda equina",
+    "numb below waist"
    ],
    "more": [
     {
@@ -274,9 +275,31 @@ OPD_DATA.add("ddx", {
        "fecal incontinence",
        "stool incontinence",
        "no control of stool",
-       "cauda equina"
+       "cauda equina",
+       "numb below waist"
       ]
      ]
+    },
+    {
+     "text": "Possible cauda equina or cord compression: catheter if the bladder is full, lie flat, spine surgeon and MRI today, refer now",
+     "only": {
+      "complaints": ["back-pain"]
+     },
+     "all": [
+      [
+       "back pain",
+       "low back pain",
+       "lower back pain",
+       "backache",
+       "back ache",
+       "pain in back",
+       "pain in the back",
+       "pain back",
+       "lbp"
+      ],
+      ["both legs numb"]
+     ],
+     "under": {"back-pain": 30}
     },
     {
      "text": "Possible cauda equina or cord compression: catheter if the bladder is full, lie flat, spine surgeon and MRI today, refer now",
@@ -407,6 +430,27 @@ OPD_DATA.add("ddx", {
        "pain in spine"
       ]
      ]
+    },
+    {
+     "text": "Possible cauda equina or cord compression: catheter if the bladder is full, lie flat, spine surgeon and MRI today, refer now",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "all": [
+      [
+       "back pain",
+       "low back pain",
+       "lower back pain",
+       "backache",
+       "back ache",
+       "pain in back",
+       "pain in the back",
+       "pain back",
+       "lbp"
+      ],
+      ["both legs numb"]
+     ],
+     "under": {"limb-weakness": 30}
     }
    ]
   },

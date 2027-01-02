@@ -82,6 +82,8 @@ OPD_DATA.add("ddx", {
      "difficulty in breathing",
      "shortness of breath",
      "shallow breathing",
+     "breathing weak",
+     "weak breathing",
      "sob",
      "cannot breathe",
      "trouble breathing",

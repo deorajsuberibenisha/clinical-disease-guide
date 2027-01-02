@@ -58057,6 +58057,7 @@ OPD_DATA.add("childPresentations", {
  "ear": {
   "title": "Ear problems, in a child",
   "ages": ["child"],
+  "moreWords": ["unclear speech", "speech not clear"],
   "ddx": [
    {
     "id": "ear-infection",
@@ -61281,6 +61282,7 @@ OPD_DATA.add("childPresentations", {
        "toothache"
       ],
       "unless": [
+       "briefspell",
        "weak on one side",
        "weak on left side",
        "weak on right side",
@@ -64057,6 +64059,11 @@ OPD_DATA.add("childPresentations", {
      {
       "text": "Fermented or sealed food, others ill; honey",
       "keywords": [
+       "canned",
+       "tinned food",
+       "tin food",
+       "bottled food",
+       "sealed packet",
        "canned food",
        "home canned",
        "sealed jar",
@@ -64082,6 +64089,11 @@ OPD_DATA.add("childPresentations", {
     "said": [
      {
       "words": [
+       "canned",
+       "tinned food",
+       "tin food",
+       "bottled food",
+       "sealed packet",
        "canned food",
        "home canned",
        "sealed jar",
@@ -64127,6 +64139,18 @@ OPD_DATA.add("childPresentations", {
        "krait",
        "abdominal pain at night",
        "woke at night",
+       "slept in the field",
+       "slept in field",
+       "slept in the fields",
+       "slept on the ground",
+       "slept on ground",
+       "sleeping on the ground",
+       "sleeping on ground",
+       "slept outside",
+       "sleeping outside",
+       "slept in the open",
+       "slept in the hut",
+       "slept in the farm",
        "drooping eyelids",
        "drooping of eyelids",
        "drooping of both eyelids",
@@ -64150,7 +64174,19 @@ OPD_DATA.add("childPresentations", {
        "fang marks",
        "krait",
        "abdominal pain at night",
-       "woke at night"
+       "woke at night",
+       "slept in the field",
+       "slept in field",
+       "slept in the fields",
+       "slept on the ground",
+       "slept on ground",
+       "sleeping on the ground",
+       "sleeping on ground",
+       "slept outside",
+       "sleeping outside",
+       "slept in the open",
+       "slept in the hut",
+       "slept in the farm"
       ],
       "add": 2.3
      },

@@ -1422,6 +1422,8 @@ OPD_DATA.add("ddx", {
        "hit her head"
       ],
       [
+       "acuteweak",
+       "numb below waist",
        "weak",
        "weakness",
        "weaker",

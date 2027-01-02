@@ -91,6 +91,8 @@ OPD_DATA.add("ddx", {
    ],
    "all": [
     [
+     "acuteweak",
+     "numb below waist",
      "weak",
      "weakness",
      "weaker",
@@ -167,6 +169,8 @@ OPD_DATA.add("ddx", {
      "sites": ["legs", "limb"],
      "all": [
       [
+       "acuteweak",
+       "numb below waist",
        "weak",
        "weakness",
        "weaker",
@@ -226,6 +230,8 @@ OPD_DATA.add("ddx", {
      "sites": ["legs"],
      "all": [
       [
+       "acuteweak",
+       "numb below waist",
        "weak",
        "weakness",
        "weaker",
@@ -261,6 +267,30 @@ OPD_DATA.add("ddx", {
        "loss of power",
        "no feeling"
       ]
+     ],
+     "under": {"limb-weakness": 60}
+    },
+    {
+     "text": "Both legs weak: RBS, potassium and ECG now; knee and ankle reflexes, sensation up to the trunk, bladder. Reflexes lost: Guillain-Barré syndrome. Count to 15 in one breath, watch the swallowing, pulse and BP; refer now with a bag and a mask, before the breathing fails",
+     "only": {
+      "complaints": ["limb-weakness"]
+     },
+     "unless": [
+      "gradual",
+      "gradually",
+      "slowly",
+      "for months",
+      "since months",
+      "for years",
+      "since years",
+      "for weeks",
+      "since weeks",
+      "long standing",
+      "old stroke with weakness"
+     ],
+     "sites": ["feet", "proximal"],
+     "all": [
+      ["acuteweak"]
      ],
      "under": {"limb-weakness": 60}
     },

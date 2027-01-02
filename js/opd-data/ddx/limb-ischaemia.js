@@ -101,7 +101,20 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["limb-weakness"]
    },
-   "unless": ["snow", "frostbite", "for years", "since years", "since childhood"],
+   "unless": [
+    "snow",
+    "frostbite",
+    "raynaud",
+    "raynauds",
+    "chilblain",
+    "chilblains",
+    "in cold water",
+    "in cold weather",
+    "in winter",
+    "for years",
+    "since years",
+    "since childhood"
+   ],
    "more": [
     {
      "text": "Cold, pale or pulseless limb: acute limb ischaemia, 6 hours to save it. Feel every pulse, ECG, nil by mouth, limb level and padded, no heat. Ring the surgeon and refer now (see Treatment)",
