@@ -62,7 +62,10 @@ OPD_DATA.add("ddx", {
     "formulation": "Compound sodium lactate solution for injection (500mL) plastic bottle",
     "classes": [],
     "role": "first-line",
-    "dose": {"text": "Replace what is lost by vomiting and diarrhoea; 500 mL at a time, fast, if in shock", "calc": null},
+    "dose": {
+     "text": "Replace what is lost by vomiting and diarrhoea; 500 mL at a time, fast, if in shock",
+     "calc": null
+    },
     "note": "Mushrooms: refer everyone who fell ill 6 hours or more after eating them. Keep a piece of the mushroom, or the bottle.",
     "link": "#/drug/ringer_lactate",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -80,7 +83,8 @@ OPD_DATA.add("ddx", {
    "dizziness": 0.4,
    "snake-bite": 0.1,
    "mouth": 0.1,
-   "poison": 1.6
+   "poison": 1.6,
+   "fits": 0.7
   },
   "signs": [
    "aconite",
@@ -239,7 +243,7 @@ OPD_DATA.add("ddx", {
     "drank poison"
    ],
    "only": {
-    "complaints": ["diarrhoea-vomiting", "breathlessness", "dizziness", "mouth"]
+    "complaints": ["diarrhoea-vomiting", "breathlessness", "dizziness", "mouth", "fits"]
    },
    "more": [
     {

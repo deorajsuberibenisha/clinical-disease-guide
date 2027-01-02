@@ -79,7 +79,9 @@ OPD_DATA.add("sources", {
  "murtagh-ch27": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 27: Back pain."},
  "murtagh-ch25": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 25: Arthritis."},
  "murtagh-ch51": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 51: Shoulder pain."},
- "murtagh-ch52": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 52: Pain in the arm and hand."},
+ "murtagh-ch52": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 52: Pain in the arm and hand."
+ },
  "murtagh-ch53": {
   "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 53: Hip, buttock and groin pain."
  },
@@ -100,7 +102,9 @@ OPD_DATA.add("sources", {
  "murtagh-ch112": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 112: Common skin problems."},
  "murtagh-ch113": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 113: Acute skin eruptions."},
  "murtagh-ch114": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 114: Skin ulcers."},
- "murtagh-ch116": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 116: Pigmented skin lesions."},
+ "murtagh-ch116": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 116: Pigmented skin lesions."
+ },
  "cdc-lice": {"cite": "CDC. Clinical care of lice (head, body and pubic). Read Dec 2026."},
  "cdc-creeping": {"cite": "CDC. Clinical care of zoonotic hookworm (creeping worm). Reviewed Dec 2026."},
  "cdc-syphilis2021": {
@@ -196,7 +200,9 @@ OPD_DATA.add("sources", {
  "murtagh-ch122": {
   "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 122: Common skin wounds and foreign bodies."
  },
- "murtagh-ch93": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 93: Abnormal uterine bleeding."},
+ "murtagh-ch93": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 93: Abnormal uterine bleeding."
+ },
  "nice-ng88": {
   "cite": "National Institute for Health and Care Excellence. Heavy menstrual bleeding: assessment and management. NICE guideline NG88.",
   "url": "https://www.nice.org.uk/guidance/ng88"
@@ -290,7 +296,9 @@ OPD_DATA.add("sources", {
   "url": "https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/specific-poisons"
  },
  "murtagh-ch39": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 39: The painful ear."},
- "murtagh-ch33": {"cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 33: Deafness and hearing loss."},
+ "murtagh-ch33": {
+  "cite": "John Murtagh's General Practice, 9th edition (McGraw Hill). Chapter 33: Deafness and hearing loss."
+ },
  "msf-otitis-externa": {
   "cite": "Médecins Sans Frontières. Clinical guidelines: diagnosis and treatment manual. Acute otitis externa.",
   "url": "https://medicalguidelines.msf.org/en/viewport/CG/english/acute-otitis-externa-16689232.html"
@@ -337,5 +345,25 @@ OPD_DATA.add("sources", {
  "ice-test2010": {
   "cite": "The use of the ice pack test in myasthenia gravis. JRSM Short Reports 2010.",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2984327/"
+ },
+ "msf-seizures": {
+  "cite": "Médecins Sans Frontières. Clinical guidelines: diagnosis and treatment manual. Seizures (October 2024).",
+  "url": "https://medicalguidelines.msf.org/en/viewport/CG/english/seizures-16688992.html"
+ },
+ "msf-eclampsia": {
+  "cite": "Médecins Sans Frontières. Essential obstetric and newborn care, 4.6 Eclampsia.",
+  "url": "https://medicalguidelines.msf.org/en/viewport/ONC/english/4-6-eclampsia-51416731.html"
+ },
+ "who-mhgap-epi": {
+  "cite": "World Health Organization. mhGAP evidence centre: epilepsy and seizures (recommendations 2012 to 2023).",
+  "url": "https://www.who.int/teams/mental-health-and-substance-use/treatment-care/mental-health-gap-action-programme/evidence-centre/epilepsy-and-seizures"
+ },
+ "ncc-bhutan2018": {
+  "cite": "Neurocysticercosis in people with epilepsy at the national referral hospital, Thimphu, 2014 to 2015 (PMC5444516; summary read).",
+  "url": "https://europepmc.org/article/PMC/PMC5444516"
+ },
+ "msf-hydralazine": {
+  "cite": "Médecins Sans Frontières. Essential drugs: hydralazine injectable (October 2024).",
+  "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/hydralazine-injectable-16682780.html"
  }
 });

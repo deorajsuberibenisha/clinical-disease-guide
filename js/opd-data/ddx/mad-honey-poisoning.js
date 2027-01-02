@@ -64,7 +64,7 @@ OPD_DATA.add("ddx", {
     {
      "text": "Wild honey, then dizzy, syncope, vomiting or bradycardia: mad honey poisoning. Lie flat, BP, ECG, IV fluids; bradycardia with hypotension: treat now (see Treatment). Watch 24 hours",
      "only": {
-      "complaints": ["dizziness", "diarrhoea-vomiting"]
+      "complaints": ["dizziness", "diarrhoea-vomiting", "fits"]
      },
      "all": [
       ["honey", "wild honey", "mad honey", "cliff honey"],

@@ -45,7 +45,10 @@ OPD_DATA.add("ddx", {
     "formulation": "Amitriptyline 25mg tablet",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "12.5 to 25 mg (half to 1 tablet) at night, up by 25 mg a week; usually 25 to 100 mg", "calc": null},
+    "dose": {
+     "text": "12.5 to 25 mg (half to 1 tablet) at night, up by 25 mg a week; usually 25 to 100 mg",
+     "calc": null
+    },
     "note": "When sleep is poor. Dangerous in overdose: give few tablets if there is any risk of suicide. Not after a recent MI or with a heart rhythm problem.",
     "link": "#/drug/amitriptyline",
     "avoidIn": {
@@ -84,7 +87,8 @@ OPD_DATA.add("ddx", {
    "dizziness": 1.7,
    "snake-bite": 0.5,
    "animal-bite": 0.3,
-   "limb-weakness": 1.1
+   "limb-weakness": 1.1,
+   "fits": 0.5
   },
   "signs": ["panic attack", "panic attacks", "fear of dying"],
   "look": [

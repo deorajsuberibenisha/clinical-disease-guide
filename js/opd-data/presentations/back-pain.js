@@ -503,7 +503,14 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Leg raise painful",
-      "keywords": ["slr positive", "positive slr", "slr", "straight leg raise positive", "leg raise 30", "leg raise 40"]
+      "keywords": [
+       "slr positive",
+       "positive slr",
+       "slr",
+       "straight leg raise positive",
+       "leg raise 30",
+       "leg raise 40"
+      ]
      }
     ],
     "days": [
@@ -536,7 +543,14 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Burning or frequent urine",
-      "keywords": ["burning urine", "burning micturition", "burning urination", "dysuria", "frequency", "frequent urination"]
+      "keywords": [
+       "burning urine",
+       "burning micturition",
+       "burning urination",
+       "dysuria",
+       "frequency",
+       "frequent urination"
+      ]
      },
      {
       "text": "Vomiting",
@@ -634,7 +648,17 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Mine, quarry, tunnel or crusher work",
-      "keywords": ["mine", "miner", "mining", "quarry", "tunnel", "crusher", "stone crushing", "silica", "stone cutter"]
+      "keywords": [
+       "mine",
+       "miner",
+       "mining",
+       "quarry",
+       "tunnel",
+       "crusher",
+       "stone crushing",
+       "silica",
+       "stone cutter"
+      ]
      }
     ],
     "days": [
@@ -653,7 +677,12 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Stiff in the morning, over half an hour",
-      "keywords": ["morning stiffness", "stiff in the morning", "stiffness in the morning", "early morning stiffness"]
+      "keywords": [
+       "morning stiffness",
+       "stiff in the morning",
+       "stiffness in the morning",
+       "early morning stiffness"
+      ]
      },
      {
       "text": "Better on moving, not with rest",
@@ -674,7 +703,16 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Red eye, psoriasis, bowel disease or a relative",
-      "keywords": ["red eye", "uveitis", "iritis", "psoriasis", "heel pain", "colitis", "ankylosing", "family history"]
+      "keywords": [
+       "red eye",
+       "uveitis",
+       "iritis",
+       "psoriasis",
+       "heel pain",
+       "colitis",
+       "ankylosing",
+       "family history"
+      ]
      }
     ],
     "days": [
@@ -822,7 +860,16 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Pale and tired, thirsty, or infections",
-      "keywords": ["pallor", "pale", "anaemia", "anemia", "fatigue", "very tired", "thirsty", "recurrent infections"]
+      "keywords": [
+       "pallor",
+       "pale",
+       "anaemia",
+       "anemia",
+       "fatigue",
+       "very tired",
+       "thirsty",
+       "recurrent infections"
+      ]
      }
     ],
     "days": [
@@ -1125,7 +1172,15 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Sweating or breathlessness",
-      "keywords": ["sweating", "sweaty", "breathless", "breathlessness", "shortness of breath", "sob", "cold sweat"]
+      "keywords": [
+       "sweating",
+       "sweaty",
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "sob",
+       "cold sweat"
+      ]
      },
      {
       "text": "Goes to the arm, jaw or chest",
@@ -1258,7 +1313,16 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Burning in a band on one side",
-      "keywords": ["burning", "band", "band like", "one side", "one sided", "stabbing", "sore to touch", "skin tender"]
+      "keywords": [
+       "burning",
+       "band",
+       "band like",
+       "one side",
+       "one sided",
+       "stabbing",
+       "sore to touch",
+       "skin tender"
+      ]
      },
      {
       "text": "Blisters",
@@ -1279,7 +1343,14 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Hurts on sitting",
-      "keywords": ["on sitting", "pain on sitting", "worse on sitting", "sitting", "getting up from sitting", "hard seat"]
+      "keywords": [
+       "on sitting",
+       "pain on sitting",
+       "worse on sitting",
+       "sitting",
+       "getting up from sitting",
+       "hard seat"
+      ]
      },
      {
       "text": "Fell on the buttocks, or a birth",
@@ -1499,11 +1570,28 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Dyspareunia, or intermenstrual bleeding",
-      "keywords": ["dyspareunia", "pain on sex", "pain during sex", "painful intercourse", "intermenstrual", "between periods"]
+      "keywords": [
+       "dyspareunia",
+       "pain on sex",
+       "pain during sex",
+       "painful intercourse",
+       "intermenstrual",
+       "between periods"
+      ]
      },
      {
       "text": "New partner, IUD, or a recent delivery or abortion",
-      "keywords": ["new partner", "iud", "iucd", "copper t", "abortion", "miscarriage", "recent delivery", "sti", "std"]
+      "keywords": [
+       "new partner",
+       "iud",
+       "iucd",
+       "copper t",
+       "abortion",
+       "miscarriage",
+       "recent delivery",
+       "sti",
+       "std"
+      ]
      },
      {
       "text": "Pain low in the abdomen",
@@ -1554,7 +1642,16 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Syncope, or pain at the shoulder tip",
-      "keywords": ["fainted", "fainting", "faint", "collapse", "collapsed", "syncope", "passed out", "shoulder tip"]
+      "keywords": [
+       "fainted",
+       "fainting",
+       "faint",
+       "collapse",
+       "collapsed",
+       "syncope",
+       "passed out",
+       "shoulder tip"
+      ]
      }
     ]
    },
@@ -2422,7 +2519,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "text": "ECG: an MI can be felt only in the back",
-    "notBeside": ["chest-pain", "breathlessness", "dizziness"],
+    "notBeside": ["chest-pain", "breathlessness", "dizziness", "fits"],
     "minAgeY": 40,
     "sites": ["upper"],
     "named": true,

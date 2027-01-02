@@ -126,7 +126,10 @@ OPD_DATA.add("ddx", {
     "note": "Never the MI dose: it is twice as much. BP under 185/110 first. Not with a past intracranial haemorrhage, bleeding, a stroke in 3 months, or a head injury or major surgery in 3 weeks (NEMF).",
     "link": "#/drug/tenecteplase",
     "avoidIn": {
-     "pregnancy": {"action": "warn", "text": "Tenecteplase in pregnancy: only with the stroke team and the obstetrician."},
+     "pregnancy": {
+      "action": "warn",
+      "text": "Tenecteplase in pregnancy: only with the stroke team and the obstetrician."
+     },
      "breastfeeding": null,
      "minAgeY": null
     },
@@ -137,7 +140,15 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "neml2025", "murtagh-ch35"],
   "short": "Stroke or TIA",
-  "weights": {"dizziness": 1.4, "snake-bite": 0.1, "eye": 0.2, "ear": 0.15, "limb-weakness": 3.2, "consciousness": 1.8},
+  "weights": {
+   "dizziness": 1.4,
+   "snake-bite": 0.1,
+   "eye": 0.2,
+   "ear": 0.15,
+   "limb-weakness": 3.2,
+   "consciousness": 1.8,
+   "fits": 0.9
+  },
   "signs": [
    "weakness of one side",
    "weakness on one side",
@@ -3318,6 +3329,28 @@ OPD_DATA.add("ddx", {
       "left arm is heavy"
      ],
      "under": {"limb-weakness": 30}
+    },
+    {
+     "text": "Weak on one side, face drooping or slurred speech with a seizure: a stroke or a bleed until a CT, even if it may pass (Todd paresis). Time last well, RBS now, refer now",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "words": [
+      "weakness of one side",
+      "one sided weakness",
+      "weak on one side",
+      "right sided weakness",
+      "left sided weakness",
+      "weakness of right side",
+      "weakness of left side",
+      "right side weak",
+      "left side weak",
+      "face drooping",
+      "facial deviation",
+      "slurred speech",
+      "hemiparesis",
+      "hemiplegia"
+     ]
     }
    ],
    "notIn": ["eye", "limb-weakness"]

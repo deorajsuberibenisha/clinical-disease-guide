@@ -66,7 +66,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025", "murtagh-ch43"],
   "short": "Bradyarrhythmia (heart block)",
-  "weights": {"dizziness": 0.9},
+  "weights": {"dizziness": 0.9, "fits": 0.6},
   "signs": [
    "pulse 24",
    "pulse 25",
@@ -345,6 +345,62 @@ OPD_DATA.add("ddx", {
      "drowsy",
      "cold and clammy"
     ]
+   ],
+   "more": [
+    {
+     "text": "Jerks on effort, without warning, with a slow pulse, or with a sudden death in the family: the heart until an ECG says otherwise. Pulse, BP, ECG today, no sport, refer today",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "words": [
+      "while running",
+      "during effort",
+      "on effort",
+      "on exertion",
+      "while playing",
+      "while climbing",
+      "while swimming",
+      "without warning",
+      "no warning",
+      "sudden death in the family",
+      "sudden death in family",
+      "palpitations",
+      "slowpulse",
+      "when running",
+      "after running",
+      "during running",
+      "when playing",
+      "after playing",
+      "while playing football",
+      "when playing football",
+      "during football",
+      "after football",
+      "during football match",
+      "while exercising",
+      "after exercise",
+      "during exercise",
+      "after sports",
+      "during sports",
+      "after a race",
+      "during a race",
+      "in a race",
+      "after exertion",
+      "family sudden death",
+      "brother died suddenly",
+      "brother died suddenly young",
+      "sister died suddenly",
+      "sister died suddenly young",
+      "father died suddenly",
+      "father died suddenly young",
+      "mother died suddenly",
+      "mother died suddenly young",
+      "uncle died suddenly",
+      "uncle died suddenly young",
+      "cousin died suddenly",
+      "cousin died suddenly young",
+      "died suddenly"
+     ]
+    }
    ]
   },
   "finds": [

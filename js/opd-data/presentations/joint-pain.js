@@ -536,7 +536,14 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "In the family, or known",
-      "keywords": ["rheumatoid", "known ra", "mother has arthritis", "family history of arthritis", "psoriasis", "methotrexate"]
+      "keywords": [
+       "rheumatoid",
+       "known ra",
+       "mother has arthritis",
+       "family history of arthritis",
+       "psoriasis",
+       "methotrexate"
+      ]
      }
     ],
     "days": [
@@ -568,7 +575,15 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Sore throat or skin sores weeks ago",
-      "keywords": ["sore throat", "throat infection", "throat pain", "tonsillitis", "skin sores", "impetigo", "scabies"]
+      "keywords": [
+       "sore throat",
+       "throat infection",
+       "throat pain",
+       "tonsillitis",
+       "skin sores",
+       "impetigo",
+       "scabies"
+      ]
      },
      {
       "text": "Breathless, chest pain, or a murmur",
@@ -586,11 +601,24 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Jerky movements, rings or lumps on the skin",
-      "keywords": ["chorea", "jerky movements", "involuntary movements", "erythema marginatum", "subcutaneous nodules"]
+      "keywords": [
+       "chorea",
+       "jerky movements",
+       "involuntary movements",
+       "erythema marginatum",
+       "subcutaneous nodules"
+      ]
      },
      {
       "text": "Rheumatic fever or valve disease before",
-      "keywords": ["rheumatic fever", "rheumatic heart", "rhd", "valve disease", "penicillin injections", "benzathine"]
+      "keywords": [
+       "rheumatic fever",
+       "rheumatic heart",
+       "rhd",
+       "valve disease",
+       "penicillin injections",
+       "benzathine"
+      ]
      }
     ],
     "days": [
@@ -649,7 +677,14 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Hands, wrists and ankles together",
-      "keywords": ["wrists and ankles", "both wrists", "both ankles", "hands and feet", "cannot make a fist", "ankles"]
+      "keywords": [
+       "wrists and ankles",
+       "both wrists",
+       "both ankles",
+       "hands and feet",
+       "cannot make a fist",
+       "ankles"
+      ]
      },
      {
       "text": "South, India, or others ill with it",
@@ -738,7 +773,15 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Mouth ulcers or hair loss",
-      "keywords": ["mouth ulcer", "mouth ulcers", "oral ulcer", "oral ulcers", "hair loss", "hair fall", "alopecia"]
+      "keywords": [
+       "mouth ulcer",
+       "mouth ulcers",
+       "oral ulcer",
+       "oral ulcers",
+       "hair loss",
+       "hair fall",
+       "alopecia"
+      ]
      },
      {
       "text": "Fingers that turn white or blue",
@@ -895,7 +938,17 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Mine, quarry, tunnel or crusher work",
-      "keywords": ["mine", "miner", "mining", "quarry", "tunnel", "crusher", "stone crushing", "silica", "stone cutter"]
+      "keywords": [
+       "mine",
+       "miner",
+       "mining",
+       "quarry",
+       "tunnel",
+       "crusher",
+       "stone crushing",
+       "silica",
+       "stone cutter"
+      ]
      }
     ],
     "days": [
@@ -1410,7 +1463,14 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Worst on the first steps",
-      "keywords": ["first steps", "first step", "on getting up in the morning", "in the morning", "after sitting", "after rest"]
+      "keywords": [
+       "first steps",
+       "first step",
+       "on getting up in the morning",
+       "in the morning",
+       "after sitting",
+       "after rest"
+      ]
      },
      {
       "text": "Long standing, hard floors, extra weight",
@@ -1481,11 +1541,26 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Tingling or numb fingers",
-      "keywords": ["tingling", "numbness", "numb", "paraesthesia", "paresthesia", "pins and needles", "burning fingers"]
+      "keywords": [
+       "tingling",
+       "numbness",
+       "numb",
+       "paraesthesia",
+       "paresthesia",
+       "pins and needles",
+       "burning fingers"
+      ]
      },
      {
       "text": "Wakes at night, shakes the hand",
-      "keywords": ["tingling at night", "at night", "wakes at night", "shakes the hand", "shaking the hand", "shaking hands"]
+      "keywords": [
+       "tingling at night",
+       "at night",
+       "wakes at night",
+       "shakes the hand",
+       "shaking the hand",
+       "shaking hands"
+      ]
      },
      {
       "text": "Thumb and first fingers",
@@ -1634,7 +1709,15 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "A lump or hard swelling",
-      "keywords": ["lump", "hard swelling", "mass", "getting bigger", "growing", "increasing in size", "bony swelling"]
+      "keywords": [
+       "lump",
+       "hard swelling",
+       "mass",
+       "getting bigger",
+       "growing",
+       "increasing in size",
+       "bony swelling"
+      ]
      },
      {
       "text": "Cancer before",
@@ -1687,7 +1770,13 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Cannot turn in bed or get up",
-      "keywords": ["turning in bed", "getting out of bed", "get out of bed", "getting up from a chair", "getting up from chair"]
+      "keywords": [
+       "turning in bed",
+       "getting out of bed",
+       "get out of bed",
+       "getting up from a chair",
+       "getting up from chair"
+      ]
      },
      {
       "text": "New headache, sore scalp, jaw pain",
@@ -1709,7 +1798,12 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Stiff in the morning, over half an hour",
-      "keywords": ["morning stiffness", "stiff in the morning", "stiffness in the morning", "early morning stiffness"]
+      "keywords": [
+       "morning stiffness",
+       "stiff in the morning",
+       "stiffness in the morning",
+       "early morning stiffness"
+      ]
      },
      {
       "text": "Better on moving, not with rest",
@@ -1924,7 +2018,15 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Sweating or breathlessness",
-      "keywords": ["sweating", "sweaty", "breathless", "breathlessness", "shortness of breath", "sob", "cold sweat"]
+      "keywords": [
+       "sweating",
+       "sweaty",
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "sob",
+       "cold sweat"
+      ]
      },
      {
       "text": "Goes to the arm, jaw or chest",
@@ -2037,7 +2139,16 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Syncope, or pain at the shoulder tip",
-      "keywords": ["fainted", "fainting", "faint", "collapse", "collapsed", "syncope", "passed out", "shoulder tip"]
+      "keywords": [
+       "fainted",
+       "fainting",
+       "faint",
+       "collapse",
+       "collapsed",
+       "syncope",
+       "passed out",
+       "shoulder tip"
+      ]
      }
     ]
    },
@@ -2048,7 +2159,16 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Burning in a band on one side",
-      "keywords": ["burning", "band", "band like", "one side", "one sided", "stabbing", "sore to touch", "skin tender"]
+      "keywords": [
+       "burning",
+       "band",
+       "band like",
+       "one side",
+       "one sided",
+       "stabbing",
+       "sore to touch",
+       "skin tender"
+      ]
      },
      {
       "text": "Blisters",
@@ -2464,7 +2584,17 @@ OPD_DATA.add("presentations", {
    {
     "id": "toe",
     "label": "Great toe",
-    "words": ["big toe", "great toe", "big toes", "great toes", "first toe", "hallux", "first mtp", "1st mtp", "podagra"],
+    "words": [
+     "big toe",
+     "great toe",
+     "big toes",
+     "great toes",
+     "first toe",
+     "hallux",
+     "first mtp",
+     "1st mtp",
+     "podagra"
+    ],
     "ddx": [
      {"id": "gout", "weight": 3.2},
      {"id": "osteoarthritis", "weight": 1.6},
@@ -3071,7 +3201,15 @@ OPD_DATA.add("presentations", {
    {
     "id": "fracture",
     "ddx": "limb-fracture",
-    "sites": ["injury", "knee-injury", "foot-injury", "hand-injury", "hip-injury", "shoulder-injury", "elbow-injury"],
+    "sites": [
+     "injury",
+     "knee-injury",
+     "foot-injury",
+     "hand-injury",
+     "hip-injury",
+     "shoulder-injury",
+     "elbow-injury"
+    ],
     "text": "Fracture or dislocation: bent, pain on the bone, cannot take 4 steps"
    },
    {
@@ -3143,7 +3281,15 @@ OPD_DATA.add("presentations", {
    {
     "from": 0,
     "to": 41,
-    "sites": ["injury", "knee-injury", "foot-injury", "hand-injury", "hip-injury", "shoulder-injury", "elbow-injury"],
+    "sites": [
+     "injury",
+     "knee-injury",
+     "foot-injury",
+     "hand-injury",
+     "hip-injury",
+     "shoulder-injury",
+     "elbow-injury"
+    ],
     "text": "a sprain eases within 2 weeks and heals in about 6; see it again after a week",
     "calm": true,
     "unless": [
@@ -3182,12 +3328,28 @@ OPD_DATA.add("presentations", {
    {
     "from": 0,
     "to": 41,
-    "sites": ["injury", "knee-injury", "foot-injury", "hand-injury", "hip-injury", "shoulder-injury", "elbow-injury"],
+    "sites": [
+     "injury",
+     "knee-injury",
+     "foot-injury",
+     "hand-injury",
+     "hip-injury",
+     "shoulder-injury",
+     "elbow-injury"
+    ],
     "text": "there is a warning sign: a break, a bleed or an infection until shown otherwise"
    },
    {
     "from": 42,
-    "sites": ["injury", "knee-injury", "foot-injury", "hand-injury", "hip-injury", "shoulder-injury", "elbow-injury"],
+    "sites": [
+     "injury",
+     "knee-injury",
+     "foot-injury",
+     "hand-injury",
+     "hip-injury",
+     "shoulder-injury",
+     "elbow-injury"
+    ],
     "text": "should have healed by now: a missed fracture, a torn ligament or cartilage, or infection; X-ray and refer"
    },
    {
@@ -3410,7 +3572,15 @@ OPD_DATA.add("presentations", {
    },
    {
     "text": "Pulse, feeling and power beyond the injury, before and after a splint",
-    "sites": ["injury", "knee-injury", "foot-injury", "hand-injury", "hip-injury", "shoulder-injury", "elbow-injury"],
+    "sites": [
+     "injury",
+     "knee-injury",
+     "foot-injury",
+     "hand-injury",
+     "hip-injury",
+     "shoulder-injury",
+     "elbow-injury"
+    ],
     "named": true
    },
    {
@@ -3435,7 +3605,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "text": "ECG: an MI can be felt only in the shoulder",
-    "notBeside": ["chest-pain", "breathlessness", "dizziness"],
+    "notBeside": ["chest-pain", "breathlessness", "dizziness", "fits"],
     "minAgeY": 40,
     "sites": ["shoulder"],
     "named": true,

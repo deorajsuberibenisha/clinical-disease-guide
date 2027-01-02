@@ -95,7 +95,10 @@ OPD_DATA.add("ddx", {
     "formulation": "Nimodipine 30mg tablet",
     "classes": [],
     "role": "severe",
-    "dose": {"text": "Once a bleed is confirmed: 60 mg (2 tablets) every 4 hours for 21 days (specialist)", "calc": null},
+    "dose": {
+     "text": "Once a bleed is confirmed: 60 mg (2 tablets) every 4 hours for 21 days (specialist)",
+     "calc": null
+    },
     "note": "Protects against delayed brain ischaemia; reduce the dose if the BP falls (this guide's SAH chapter). Stocked at NRH and RRH.",
     "link": null,
     "avoidIn": {
@@ -110,7 +113,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "murtagh-ch45"],
   "short": "Subarachnoid haemorrhage",
-  "weights": {"headache": 2, "dizziness": 0.2, "consciousness": 0.7},
+  "weights": {"headache": 2, "dizziness": 0.2, "consciousness": 0.7, "fits": 0.4},
   "signs": [
    "thunderclap",
    "worst headache",

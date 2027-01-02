@@ -191,7 +191,8 @@ OPD_DATA.add("tests", {
   "note": "A positive test with pain or bleeding is an ectopic pregnancy until an ultrasound shows a pregnancy in the uterus.",
   "sources": ["hss2019", "guide"],
   "short": "Pregnancy test",
-  "who": "fertile"
+  "who": "fertile",
+  "known": ["laterpregnancy", "recentbirth"]
  },
  "stool-re": {
   "name": "Stool routine examination (ova, cysts, blood, pus cells)",

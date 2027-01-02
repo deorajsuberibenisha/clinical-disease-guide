@@ -184,7 +184,7 @@ OPD_DATA.add("ddx", {
     "hemoglobin 6"
    ],
    "only": {
-    "complaints": ["breathlessness", "dizziness", "heavy-irregular-periods"]
+    "complaints": ["breathlessness", "dizziness", "heavy-irregular-periods", "fits"]
    },
    "more": [
     {

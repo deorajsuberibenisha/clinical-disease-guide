@@ -215,7 +215,7 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["dizziness", "chest-pain", "breathlessness"]
+    "complaints": ["dizziness", "chest-pain", "breathlessness", "fits"]
    },
    "unless": [
     "tree",

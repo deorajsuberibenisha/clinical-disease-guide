@@ -2372,6 +2372,7 @@ OPD_DATA.add("presentations", {
    "diarrhoea-vomiting",
    "abdominal-pain",
    "dizziness",
+   "fits",
    "breathlessness",
    "headache",
    "urine-symptoms",
@@ -3142,7 +3143,16 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Dark, wood pile, long grass or bedding",
-      "keywords": ["wood pile", "woodpile", "firewood", "long grass", "under the bed", "bedding", "grain store", "in the dark"]
+      "keywords": [
+       "wood pile",
+       "woodpile",
+       "firewood",
+       "long grass",
+       "under the bed",
+       "bedding",
+       "grain store",
+       "in the dark"
+      ]
      },
      {
       "text": "A dog, cat, bat or wild animal possible",
@@ -3170,7 +3180,16 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "New bed, guest house, travel, old mattress",
-      "keywords": ["guest house", "hotel", "new bed", "mattress", "new room", "slept outside", "camping", "after travel"]
+      "keywords": [
+       "guest house",
+       "hotel",
+       "new bed",
+       "mattress",
+       "new room",
+       "slept outside",
+       "camping",
+       "after travel"
+      ]
      },
      {
       "text": "Farm, forest, grass, leeches or ticks",
@@ -3488,7 +3507,13 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Redness that starts after 2 to 3 days",
-      "keywords": ["redness spreading", "red and hot", "hot and red", "redness after 2 days", "redness after 3 days"]
+      "keywords": [
+       "redness spreading",
+       "red and hot",
+       "hot and red",
+       "redness after 2 days",
+       "redness after 3 days"
+      ]
      },
      {
       "text": "Fever",
@@ -3717,7 +3742,16 @@ OPD_DATA.add("presentations", {
      {"label": "Local pain and swelling", "text": "pain and swelling"}
     ],
     "words": ["swelling", "swollen", "swells", "swelled", "pain and swelling", "bruising", "bruise", "ecchymosis"],
-    "ccWords": ["pain", "painful", "severe pain", "burning pain", "pain at bite", "pain at the bite", "redness", "tender"],
+    "ccWords": [
+     "pain",
+     "painful",
+     "severe pain",
+     "burning pain",
+     "pain at bite",
+     "pain at the bite",
+     "redness",
+     "tender"
+    ],
     "ddx": [
      {"id": "pit-viper-bite", "weight": 3.4},
      {"id": "cobra-bite", "weight": 2.6},
@@ -4939,7 +4973,13 @@ OPD_DATA.add("presentations", {
    {
     "id": "unseen",
     "label": "Biter not seen",
-    "words": ["biter not seen", "animal not seen", "snake not seen", "did not see the snake", "did not see what bit"],
+    "words": [
+     "biter not seen",
+     "animal not seen",
+     "snake not seen",
+     "did not see the snake",
+     "did not see what bit"
+    ],
     "ccWords": [
      "something bit",
      "something bites",
@@ -6246,11 +6286,7 @@ OPD_DATA.add("presentations", {
     "to": 1,
     "text": "the first day decides: eyelids, swelling, and whether the blood clots, every 6 hours"
    },
-   {
-    "from": 1.01,
-    "to": 3.99,
-    "text": "bleeding, kidneys and skin necrosis now; no clotting test yet: do it today"
-   },
+   {"from": 1.01, "to": 3.99, "text": "bleeding, kidneys and skin necrosis now; no clotting test yet: do it today"},
    {"from": 4, "text": "late trouble: dead or infected skin, kidneys, serum sickness after antivenom"}
   ],
   "do": [

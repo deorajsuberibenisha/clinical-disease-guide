@@ -72,7 +72,8 @@ OPD_DATA.add("ddx", {
    "animal-bite": 0.1,
    "ear": 0.3,
    "limb-weakness": 0.5,
-   "consciousness": 1.8
+   "consciousness": 1.8,
+   "fits": 1.2
   },
   "signs": ["neck stiffness", "stiff neck", "purpura", "purpuric", "non blanching"],
   "look": [
@@ -157,6 +158,23 @@ OPD_DATA.add("ddx", {
      "neck stiffness",
      "stiff neck",
      "photophobia",
+     "meningitis"
+    ],
+    "fits": [
+     "fever",
+     "febrile",
+     "fvr",
+     "temp",
+     "high temp",
+     "pyrexia",
+     "puo",
+     "fuo",
+     "neck stiffness",
+     "stiff neck",
+     "photophobia",
+     "purpura",
+     "purpuric",
+     "non blanching",
      "meningitis"
     ]
    },
@@ -1398,6 +1416,30 @@ OPD_DATA.add("ddx", {
      },
      "words": ["cerebral malaria", "encephalitis", "meningoencephalitis"],
      "unless": ["years ago", "in childhood", "as a child"]
+    },
+    {
+     "text": "A seizure with a fever, stiff neck or drowsiness: meningitis, encephalitis or cerebral malaria until excluded. RBS, malaria RDT, first antibiotic dose now, before the journey (see Treatment), refer now",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "words": [
+      "fever",
+      "febrile",
+      "high temperature",
+      "high fever",
+      "fvr",
+      "hot body",
+      "body hot",
+      "hot to touch",
+      "pyrexia",
+      "chills",
+      "rigors",
+      "stiff neck",
+      "neck stiffness",
+      "photophobia",
+      "purpura"
+     ],
+     "unless": ["no fever"]
     }
    ]
   },

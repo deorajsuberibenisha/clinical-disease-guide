@@ -58,7 +58,16 @@ OPD_DATA.add("infantPresentations", {
      },
      {
       "text": "Fever, or cold",
-      "keywords": ["fever", "febrile", "high temperature", "hot to touch", "rigors", "chills", "cold to touch", "cold body"]
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "hot to touch",
+       "rigors",
+       "chills",
+       "cold to touch",
+       "cold body"
+      ]
      },
      {
       "text": "Drowsy, floppy or seizures",
@@ -345,22 +354,14 @@ OPD_DATA.add("infantPresentations", {
     "text": "Pyloric stenosis: 2 to 8 weeks, forceful vomiting after feeds, hungry"
    },
    {"id": "abuse", "ddx": "injury-abuse", "text": "Shaking or injury: any bruise at this age"},
-   {
-    "id": "torsion",
-    "ddx": "testicular-torsion",
-    "who": "m",
-    "text": "Testicular torsion: hard, dark or swollen scrotum"
-   }
+   {"id": "torsion", "ddx": "testicular-torsion", "who": "m", "text": "Testicular torsion: hard, dark or swollen scrotum"}
   ],
   "course": [
    {"from": 0, "to": 2, "text": "a baby who suddenly cries and will not settle is ill until shown otherwise"},
    {"from": 7, "text": "evening crying in a baby who feeds and gains well is usually colic"}
   ],
   "do": [
-   {
-    "text": "Undress the baby fully: groins, anus, umbilicus, skin, fingers, toes and penis (a tight hair)",
-    "lead": true
-   },
+   {"text": "Undress the baby fully: groins, anus, umbilicus, skin, fingers, toes and penis (a tight hair)", "lead": true},
    {"text": "Temperature, breaths for a full minute, SpO₂, weight", "lead": true},
    {"text": "Watch a feed", "lead": true},
    {"text": "RBS now if feeding poorly or drowsy"}
@@ -443,13 +444,13 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 2.2},
     {"id": "infant-colic", "weight": 2.2},
     {"id": "newborn-obstruction", "weight": 1.4},
-    {"id": "nec", "weight": 1.0},
+    {"id": "nec", "weight": 1},
     {"id": "pyloric-stenosis", "weight": 1.5},
     {"id": "infant-reflux", "weight": 1.6},
     {"id": "hirschsprung", "weight": 0.9},
     {"id": "stuck-hernia", "weight": 1.5},
     {"id": "testicular-torsion", "weight": 0.8},
-    {"id": "uti", "weight": 1.0},
+    {"id": "uti", "weight": 1},
     {"id": "milk-allergy", "weight": 0.9},
     {"id": "injury-abuse", "weight": 0.8}
    ],
@@ -458,13 +459,13 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 2.2},
     {"id": "infant-colic", "weight": 2.2},
     {"id": "newborn-obstruction", "weight": 1.4},
-    {"id": "nec", "weight": 1.0},
+    {"id": "nec", "weight": 1},
     {"id": "pyloric-stenosis", "weight": 1.5},
     {"id": "infant-reflux", "weight": 1.6},
     {"id": "hirschsprung", "weight": 0.9},
     {"id": "stuck-hernia", "weight": 1.5},
     {"id": "testicular-torsion", "weight": 0.8},
-    {"id": "uti", "weight": 1.0},
+    {"id": "uti", "weight": 1},
     {"id": "milk-allergy", "weight": 0.9},
     {"id": "injury-abuse", "weight": 0.8}
    ],
@@ -473,13 +474,13 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 2.2},
     {"id": "infant-colic", "weight": 2.2},
     {"id": "newborn-obstruction", "weight": 1.4},
-    {"id": "nec", "weight": 1.0},
+    {"id": "nec", "weight": 1},
     {"id": "pyloric-stenosis", "weight": 1.5},
     {"id": "infant-reflux", "weight": 1.6},
     {"id": "hirschsprung", "weight": 0.9},
     {"id": "stuck-hernia", "weight": 1.5},
     {"id": "testicular-torsion", "weight": 0.8},
-    {"id": "uti", "weight": 1.0},
+    {"id": "uti", "weight": 1},
     {"id": "milk-allergy", "weight": 0.9},
     {"id": "injury-abuse", "weight": 0.8}
    ],
@@ -488,13 +489,13 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 2.2},
     {"id": "infant-colic", "weight": 2.2},
     {"id": "newborn-obstruction", "weight": 1.4},
-    {"id": "nec", "weight": 1.0},
+    {"id": "nec", "weight": 1},
     {"id": "pyloric-stenosis", "weight": 1.5},
     {"id": "infant-reflux", "weight": 1.6},
     {"id": "hirschsprung", "weight": 0.9},
     {"id": "stuck-hernia", "weight": 1.5},
     {"id": "testicular-torsion", "weight": 0.8},
-    {"id": "uti", "weight": 1.0},
+    {"id": "uti", "weight": 1},
     {"id": "milk-allergy", "weight": 0.9},
     {"id": "injury-abuse", "weight": 0.8}
    ],
@@ -503,13 +504,13 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 2.2},
     {"id": "infant-colic", "weight": 2.2},
     {"id": "newborn-obstruction", "weight": 1.4},
-    {"id": "nec", "weight": 1.0},
+    {"id": "nec", "weight": 1},
     {"id": "pyloric-stenosis", "weight": 1.5},
     {"id": "infant-reflux", "weight": 1.6},
     {"id": "hirschsprung", "weight": 0.9},
     {"id": "stuck-hernia", "weight": 1.5},
     {"id": "testicular-torsion", "weight": 0.8},
-    {"id": "uti", "weight": 1.0},
+    {"id": "uti", "weight": 1},
     {"id": "milk-allergy", "weight": 0.9},
     {"id": "injury-abuse", "weight": 0.8}
    ],
@@ -518,13 +519,13 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 2.2},
     {"id": "infant-colic", "weight": 2.2},
     {"id": "newborn-obstruction", "weight": 1.4},
-    {"id": "nec", "weight": 1.0},
+    {"id": "nec", "weight": 1},
     {"id": "pyloric-stenosis", "weight": 1.5},
     {"id": "infant-reflux", "weight": 1.6},
     {"id": "hirschsprung", "weight": 0.9},
     {"id": "stuck-hernia", "weight": 1.5},
     {"id": "testicular-torsion", "weight": 0.8},
-    {"id": "uti", "weight": 1.0},
+    {"id": "uti", "weight": 1},
     {"id": "milk-allergy", "weight": 0.9},
     {"id": "injury-abuse", "weight": 0.8}
    ],
@@ -533,13 +534,13 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 2.2},
     {"id": "infant-colic", "weight": 2.2},
     {"id": "newborn-obstruction", "weight": 1.4},
-    {"id": "nec", "weight": 1.0},
+    {"id": "nec", "weight": 1},
     {"id": "pyloric-stenosis", "weight": 1.5},
     {"id": "infant-reflux", "weight": 1.6},
     {"id": "hirschsprung", "weight": 0.9},
     {"id": "stuck-hernia", "weight": 1.5},
     {"id": "testicular-torsion", "weight": 0.8},
-    {"id": "uti", "weight": 1.0},
+    {"id": "uti", "weight": 1},
     {"id": "milk-allergy", "weight": 0.9},
     {"id": "injury-abuse", "weight": 0.8}
    ],
@@ -548,13 +549,13 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 2.2},
     {"id": "infant-colic", "weight": 2.2},
     {"id": "newborn-obstruction", "weight": 1.4},
-    {"id": "nec", "weight": 1.0},
+    {"id": "nec", "weight": 1},
     {"id": "pyloric-stenosis", "weight": 1.5},
     {"id": "infant-reflux", "weight": 1.6},
     {"id": "hirschsprung", "weight": 0.9},
     {"id": "stuck-hernia", "weight": 1.5},
     {"id": "testicular-torsion", "weight": 0.8},
-    {"id": "uti", "weight": 1.0},
+    {"id": "uti", "weight": 1},
     {"id": "milk-allergy", "weight": 0.9},
     {"id": "injury-abuse", "weight": 0.8}
    ]
@@ -934,10 +935,7 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "do": [
-   {
-    "text": "Danger signs: feeds? seizures? 60 breaths or more? severe indrawing? moves on his own?",
-    "lead": true
-   },
+   {"text": "Danger signs: feeds? seizures? 60 breaths or more? severe indrawing? moves on his own?", "lead": true},
    {"text": "Undress: umbilicus, skin, eyes, fontanelle, joints; then wrap again", "lead": true},
    {
     "text": "Take the temperature again after 30 minutes in light clothes, but do not wait if there is any danger sign",
@@ -1495,21 +1493,13 @@ OPD_DATA.add("infantPresentations", {
   ],
   "danger": [
    {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, moves less"},
-   {
-    "id": "pneumonia",
-    "ddx": "pneumonia",
-    "text": "Pneumonia: 60 breaths a minute or more, severe indrawing, grunting"
-   },
+   {"id": "pneumonia", "ddx": "pneumonia", "text": "Pneumonia: 60 breaths a minute or more, severe indrawing, grunting"},
    {
     "id": "pertussis",
     "ddx": "pertussis",
     "text": "Pertussis: cyanotic spells or pauses in the breathing, often without a whoop"
    },
-   {
-    "id": "heart",
-    "ddx": "heart-failure",
-    "text": "Heart defect: sweats with feeds, central cyanosis, hepatomegaly"
-   }
+   {"id": "heart", "ddx": "heart-failure", "text": "Heart defect: sweats with feeds, central cyanosis, hepatomegaly"}
   ],
   "course": [
    {"from": 0, "text": "a cough is not common under 2 months; count the breaths for a full minute, twice"}
@@ -1709,11 +1699,7 @@ OPD_DATA.add("infantPresentations", {
     "ddx": "newborn-sepsis",
     "text": "Serious infection: a baby who stops sucking is ill until shown otherwise"
    },
-   {
-    "id": "tetanus",
-    "ddx": "tetanus",
-    "text": "Tetanus: sucked well, then cannot open the mouth, stiff on touch"
-   },
+   {"id": "tetanus", "ddx": "tetanus", "text": "Tetanus: sucked well, then cannot open the mouth, stiff on touch"},
    {"id": "herpes", "ddx": "mouth-ulcers", "text": "Newborn herpes: blisters on the mouth, eyes or skin"}
   ],
   "course": [
@@ -1988,7 +1974,18 @@ OPD_DATA.add("infantPresentations", {
    "high pitched cry",
    "shrill cry"
   ],
-  "extraExam": ["general", "growth", "fontanelle", "head-scalp", "cns", "motor", "neck-stiff", "eyes", "skin", "resp-look"]
+  "extraExam": [
+   "general",
+   "growth",
+   "fontanelle",
+   "head-scalp",
+   "cns",
+   "motor",
+   "neck-stiff",
+   "eyes",
+   "skin",
+   "resp-look"
+  ]
  },
  "diarrhoea-vomiting": {
   "ages": ["infant"],
@@ -2484,11 +2481,7 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "danger": [
-   {
-    "id": "sepsis",
-    "ddx": "newborn-sepsis",
-    "text": "Serious infection: vomiting or loose stools can be the first sign"
-   },
+   {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: vomiting or loose stools can be the first sign"},
    {"id": "volvulus", "ddx": "volvulus", "text": "Volvulus: bilious vomiting, even once"},
    {
     "id": "pyloric",
@@ -2573,8 +2566,8 @@ OPD_DATA.add("infantPresentations", {
    "both": [
     {"id": "newborn-sepsis", "weight": 2.5},
     {"id": "gastroenteritis", "weight": 2.4},
-    {"id": "milk-allergy", "weight": 1.0},
-    {"id": "volvulus", "weight": 1.0},
+    {"id": "milk-allergy", "weight": 1},
+    {"id": "volvulus", "weight": 1},
     {"id": "uti", "weight": 0.8},
     {"id": "nec", "weight": 0.8},
     {"id": "meningitis-encephalitis", "weight": 0.6},
@@ -2590,7 +2583,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "hirschsprung", "weight": 0.5}
    ],
    "blood": [
-    {"id": "milk-allergy", "weight": 2.0},
+    {"id": "milk-allergy", "weight": 2},
     {"id": "volvulus", "weight": 1.8},
     {"id": "newborn-sepsis", "weight": 1.8},
     {"id": "nec", "weight": 1.6},
@@ -2872,11 +2865,7 @@ OPD_DATA.add("infantPresentations", {
     "who": "m",
     "text": "Valves: a boy with a weak stream or a distended bladder"
    },
-   {
-    "id": "dry",
-    "ddx": "dry-baby",
-    "text": "Dry baby: no wet nappy for 12 hours, over 10% lighter than at birth"
-   }
+   {"id": "dry", "ddx": "dry-baby", "text": "Dry baby: no wet nappy for 12 hours, over 10% lighter than at birth"}
   ],
   "course": [
    {"from": 0, "text": "the first urine comes within 24 hours, later 6 or more wet nappies a day"}
@@ -3185,11 +3174,7 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "danger": [
-   {
-    "id": "spine",
-    "ddx": "spina-bifida",
-    "text": "Open spine: a sac, a leak, weak legs; cover it and refer today"
-   },
+   {"id": "spine", "ddx": "spina-bifida", "text": "Open spine: a sac, a leak, weak legs; cover it and refer today"},
    {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, moves less"}
   ],
   "course": [
@@ -3665,7 +3650,15 @@ OPD_DATA.add("infantPresentations", {
     "clues": [
      {
       "text": "One leg shorter, uneven folds, a click",
-      "keywords": ["click", "clunk", "uneven folds", "one leg short", "leg shorter", "hip does not open", "asymmetrical folds"]
+      "keywords": [
+       "click",
+       "clunk",
+       "uneven folds",
+       "one leg short",
+       "leg shorter",
+       "hip does not open",
+       "asymmetrical folds"
+      ]
      },
      {
       "text": "Breech, or a relative",
@@ -3710,10 +3703,7 @@ OPD_DATA.add("infantPresentations", {
    {"id": "abuse", "ddx": "injury-abuse", "text": "Harm: a break or bruise without a clear story"}
   ],
   "course": [
-   {
-    "from": 0,
-    "text": "still since birth points to a nerve or a break; still after days of moving points to infection"
-   }
+   {"from": 0, "text": "still since birth points to a nerve or a break; still after days of moving points to infection"}
   ],
   "do": [
    {"text": "Undress; watch all four limbs move; startle gently", "lead": true},
@@ -3892,217 +3882,217 @@ OPD_DATA.add("infantPresentations", {
   "extraExam": ["general", "limb", "msk", "motor", "skin", "joint"],
   "siteDdx": {
    "many": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "hot": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "knee": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "shoulder": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "elbow": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "hand": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "hip": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "foot": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "toe": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "heel": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "injury": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "knee-injury": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "foot-injury": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "hand-injury": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "hip-injury": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "shoulder-injury": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "elbow-injury": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "knee-hand": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "knee-foot": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "hand-foot": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "shoulder-hand": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "knee-shoulder": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "knee-elbow": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
    ],
    "shoulder-hip": [
-    {"id": "septic-arthritis", "weight": 2.0},
+    {"id": "septic-arthritis", "weight": 2},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "birth-nerve", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "hip-dysplasia", "weight": 0.8},
     {"id": "congenital-syphilis", "weight": 0.4}
@@ -4338,7 +4328,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-breast", "weight": 2.4},
     {"id": "breast-infection", "weight": 1.2},
     {"id": "pneumonia", "weight": 0.9},
-    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1},
     {"id": "heart-failure", "weight": 0.6},
     {"id": "injury-abuse", "weight": 0.5}
    ],
@@ -4346,7 +4336,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-breast", "weight": 2.4},
     {"id": "breast-infection", "weight": 1.2},
     {"id": "pneumonia", "weight": 0.9},
-    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1},
     {"id": "heart-failure", "weight": 0.6},
     {"id": "injury-abuse", "weight": 0.5}
    ],
@@ -4354,7 +4344,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-breast", "weight": 2.4},
     {"id": "breast-infection", "weight": 1.2},
     {"id": "pneumonia", "weight": 0.9},
-    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1},
     {"id": "heart-failure", "weight": 0.6},
     {"id": "injury-abuse", "weight": 0.5}
    ],
@@ -4362,7 +4352,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-breast", "weight": 2.4},
     {"id": "breast-infection", "weight": 1.2},
     {"id": "pneumonia", "weight": 0.9},
-    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1},
     {"id": "heart-failure", "weight": 0.6},
     {"id": "injury-abuse", "weight": 0.5}
    ],
@@ -4370,7 +4360,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-breast", "weight": 2.4},
     {"id": "breast-infection", "weight": 1.2},
     {"id": "pneumonia", "weight": 0.9},
-    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1},
     {"id": "heart-failure", "weight": 0.6},
     {"id": "injury-abuse", "weight": 0.5}
    ],
@@ -4378,7 +4368,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-breast", "weight": 2.4},
     {"id": "breast-infection", "weight": 1.2},
     {"id": "pneumonia", "weight": 0.9},
-    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1},
     {"id": "heart-failure", "weight": 0.6},
     {"id": "injury-abuse", "weight": 0.5}
    ]
@@ -4859,9 +4849,9 @@ OPD_DATA.add("infantPresentations", {
     {"id": "pneumonia", "weight": 1.8},
     {"id": "newborn-sepsis", "weight": 1.7},
     {"id": "bronchiolitis", "weight": 1.4},
-    {"id": "wet-lung", "weight": 1.0},
+    {"id": "wet-lung", "weight": 1},
     {"id": "heart-failure", "weight": 1.2},
-    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "viral-uri-bronchitis", "weight": 1},
     {"id": "laryngomalacia", "weight": 0.7},
     {"id": "apnoea-early", "weight": 0.7},
     {"id": "normal-breathing", "weight": 0.8},
@@ -4874,9 +4864,9 @@ OPD_DATA.add("infantPresentations", {
     {"id": "pneumonia", "weight": 1.8},
     {"id": "newborn-sepsis", "weight": 1.7},
     {"id": "bronchiolitis", "weight": 1.4},
-    {"id": "wet-lung", "weight": 1.0},
+    {"id": "wet-lung", "weight": 1},
     {"id": "heart-failure", "weight": 1.2},
-    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "viral-uri-bronchitis", "weight": 1},
     {"id": "laryngomalacia", "weight": 0.7},
     {"id": "apnoea-early", "weight": 0.7},
     {"id": "normal-breathing", "weight": 0.8},
@@ -4889,9 +4879,9 @@ OPD_DATA.add("infantPresentations", {
     {"id": "pneumonia", "weight": 1.8},
     {"id": "newborn-sepsis", "weight": 1.7},
     {"id": "bronchiolitis", "weight": 1.4},
-    {"id": "wet-lung", "weight": 1.0},
+    {"id": "wet-lung", "weight": 1},
     {"id": "heart-failure", "weight": 1.2},
-    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "viral-uri-bronchitis", "weight": 1},
     {"id": "laryngomalacia", "weight": 0.7},
     {"id": "apnoea-early", "weight": 0.7},
     {"id": "normal-breathing", "weight": 0.8},
@@ -4904,9 +4894,9 @@ OPD_DATA.add("infantPresentations", {
     {"id": "pneumonia", "weight": 1.8},
     {"id": "newborn-sepsis", "weight": 1.7},
     {"id": "bronchiolitis", "weight": 1.4},
-    {"id": "wet-lung", "weight": 1.0},
+    {"id": "wet-lung", "weight": 1},
     {"id": "heart-failure", "weight": 1.2},
-    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "viral-uri-bronchitis", "weight": 1},
     {"id": "laryngomalacia", "weight": 0.7},
     {"id": "apnoea-early", "weight": 0.7},
     {"id": "normal-breathing", "weight": 0.8},
@@ -4919,9 +4909,9 @@ OPD_DATA.add("infantPresentations", {
     {"id": "pneumonia", "weight": 1.8},
     {"id": "newborn-sepsis", "weight": 1.7},
     {"id": "bronchiolitis", "weight": 1.4},
-    {"id": "wet-lung", "weight": 1.0},
+    {"id": "wet-lung", "weight": 1},
     {"id": "heart-failure", "weight": 1.2},
-    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "viral-uri-bronchitis", "weight": 1},
     {"id": "laryngomalacia", "weight": 0.7},
     {"id": "apnoea-early", "weight": 0.7},
     {"id": "normal-breathing", "weight": 0.8},
@@ -4931,11 +4921,11 @@ OPD_DATA.add("infantPresentations", {
     {"id": "pneumothorax", "weight": 0.3}
    ],
    "noisy": [
-    {"id": "laryngomalacia", "weight": 2.0},
+    {"id": "laryngomalacia", "weight": 2},
     {"id": "viral-uri-bronchitis", "weight": 1.8},
     {"id": "pneumonia", "weight": 1.2},
     {"id": "newborn-sepsis", "weight": 1.2},
-    {"id": "bronchiolitis", "weight": 1.0},
+    {"id": "bronchiolitis", "weight": 1},
     {"id": "heart-failure", "weight": 0.4},
     {"id": "infant-reflux", "weight": 0.5},
     {"id": "pertussis", "weight": 0.5},
@@ -4945,9 +4935,9 @@ OPD_DATA.add("infantPresentations", {
     {"id": "pneumonia", "weight": 1.8},
     {"id": "newborn-sepsis", "weight": 1.7},
     {"id": "bronchiolitis", "weight": 1.4},
-    {"id": "wet-lung", "weight": 1.0},
+    {"id": "wet-lung", "weight": 1},
     {"id": "heart-failure", "weight": 1.2},
-    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "viral-uri-bronchitis", "weight": 1},
     {"id": "laryngomalacia", "weight": 0.7},
     {"id": "apnoea-early", "weight": 0.7},
     {"id": "normal-breathing", "weight": 0.8},
@@ -5209,7 +5199,15 @@ OPD_DATA.add("infantPresentations", {
     "clues": [
      {
       "text": "Only in sleep, stops on holding",
-      "keywords": ["in sleep", "while sleeping", "during sleep", "stops on holding", "stops when held", "startles", "startle"]
+      "keywords": [
+       "in sleep",
+       "while sleeping",
+       "during sleep",
+       "stops on holding",
+       "stops when held",
+       "startles",
+       "startle"
+      ]
      },
      {
       "text": "Feeds well",
@@ -5218,7 +5216,15 @@ OPD_DATA.add("infantPresentations", {
     ],
     "said": [
      {
-      "words": ["in sleep", "while sleeping", "during sleep", "stops on holding", "stops when held", "startles", "startle"],
+      "words": [
+       "in sleep",
+       "while sleeping",
+       "during sleep",
+       "stops on holding",
+       "stops when held",
+       "startles",
+       "startle"
+      ],
       "add": 2.4
      }
     ]
@@ -5378,7 +5384,6 @@ OPD_DATA.add("infantPresentations", {
       "keywords": ["home delivery", "home birth", "cord", "umbilical"]
      }
     ],
-    "fromM": 0.1,
     "toM": 1.2,
     "said": [
      {
@@ -5405,11 +5410,7 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "danger": [
-   {
-    "id": "fits",
-    "ddx": "newborn-fits",
-    "text": "Seizures: jerks that go on when you hold the limb; sugar first"
-   },
+   {"id": "fits", "ddx": "newborn-fits", "text": "Seizures: jerks that go on when you hold the limb; sugar first"},
    {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, floppy"},
    {"id": "harm", "ddx": "injury-abuse", "text": "Harm: bruise, tense fontanelle, no story"}
   ],
@@ -5425,7 +5426,7 @@ OPD_DATA.add("infantPresentations", {
    {"text": "Temperature, fontanelle, breaths, SpO₂ of hand and foot, femoral pulses", "lead": true},
    {"text": "Ask for a video; watch a feed"}
   ],
-  "avoid": "Diazepam in the first 4 weeks; sending home the same hour after a blue spell",
+  "avoid": "Diazepam for a seizure in the first 4 weeks (tetanus is the exception: the hospital gives it); sending home the same hour after a blue spell",
   "approach": [
    {
     "title": "At this age",
@@ -5448,11 +5449,6 @@ OPD_DATA.add("infantPresentations", {
    "suddenly floppy",
    "limp",
    "went limp",
-   "jittery",
-   "jerking",
-   "stiffening",
-   "twitching",
-   "jerks in sleep",
    "turned blue",
    "fit, or a blue or floppy spell"
   ],
@@ -5462,7 +5458,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-fits", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.6},
     {"id": "low-sugar", "weight": 1.2},
-    {"id": "meningitis-encephalitis", "weight": 1.0},
+    {"id": "meningitis-encephalitis", "weight": 1},
     {"id": "brief-spell", "weight": 0.9},
     {"id": "normal-startle", "weight": 0.9},
     {"id": "heart-failure", "weight": 0.7},
@@ -5477,7 +5473,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-fits", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.6},
     {"id": "low-sugar", "weight": 1.2},
-    {"id": "meningitis-encephalitis", "weight": 1.0},
+    {"id": "meningitis-encephalitis", "weight": 1},
     {"id": "brief-spell", "weight": 0.9},
     {"id": "normal-startle", "weight": 0.9},
     {"id": "heart-failure", "weight": 0.7},
@@ -5492,7 +5488,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-fits", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.6},
     {"id": "low-sugar", "weight": 1.2},
-    {"id": "meningitis-encephalitis", "weight": 1.0},
+    {"id": "meningitis-encephalitis", "weight": 1},
     {"id": "brief-spell", "weight": 0.9},
     {"id": "normal-startle", "weight": 0.9},
     {"id": "heart-failure", "weight": 0.7},
@@ -5507,7 +5503,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-fits", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.6},
     {"id": "low-sugar", "weight": 1.2},
-    {"id": "meningitis-encephalitis", "weight": 1.0},
+    {"id": "meningitis-encephalitis", "weight": 1},
     {"id": "brief-spell", "weight": 0.9},
     {"id": "normal-startle", "weight": 0.9},
     {"id": "heart-failure", "weight": 0.7},
@@ -5522,7 +5518,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-fits", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.6},
     {"id": "low-sugar", "weight": 1.2},
-    {"id": "meningitis-encephalitis", "weight": 1.0},
+    {"id": "meningitis-encephalitis", "weight": 1},
     {"id": "brief-spell", "weight": 0.9},
     {"id": "normal-startle", "weight": 0.9},
     {"id": "heart-failure", "weight": 0.7},
@@ -5537,7 +5533,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-fits", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.6},
     {"id": "low-sugar", "weight": 1.2},
-    {"id": "meningitis-encephalitis", "weight": 1.0},
+    {"id": "meningitis-encephalitis", "weight": 1},
     {"id": "brief-spell", "weight": 0.9},
     {"id": "normal-startle", "weight": 0.9},
     {"id": "heart-failure", "weight": 0.7},
@@ -5552,7 +5548,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-fits", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.6},
     {"id": "low-sugar", "weight": 1.2},
-    {"id": "meningitis-encephalitis", "weight": 1.0},
+    {"id": "meningitis-encephalitis", "weight": 1},
     {"id": "brief-spell", "weight": 0.9},
     {"id": "normal-startle", "weight": 0.9},
     {"id": "heart-failure", "weight": 0.7},
@@ -5575,7 +5571,15 @@ OPD_DATA.add("infantPresentations", {
     "clues": [
      {
       "text": "Blotches that move about, first days",
-      "keywords": ["red blotches", "blotches", "moving about", "comes and goes", "come and go", "yellow dots", "white dots"]
+      "keywords": [
+       "red blotches",
+       "blotches",
+       "moving about",
+       "comes and goes",
+       "come and go",
+       "yellow dots",
+       "white dots"
+      ]
      },
      {
       "text": "White dots or pimples on the face",
@@ -6543,7 +6547,13 @@ OPD_DATA.add("infantPresentations", {
     "clues": [
      {
       "text": "Mother or home with varicella",
-      "keywords": ["mother chickenpox", "mother has chickenpox", "mother had chickenpox", "chickenpox", "chickenpox contact"]
+      "keywords": [
+       "mother chickenpox",
+       "mother has chickenpox",
+       "mother had chickenpox",
+       "chickenpox",
+       "chickenpox contact"
+      ]
      },
      {
       "text": "Blisters",
@@ -6584,11 +6594,7 @@ OPD_DATA.add("infantPresentations", {
     "ddx": "newborn-herpes",
     "text": "Herpes: small blisters in a group, or any blister with a sick baby"
    },
-   {
-    "id": "sepsis",
-    "ddx": "newborn-sepsis",
-    "text": "Serious infection: feeds less, hot or cold, mottled, moves less"
-   },
+   {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, mottled, moves less"},
    {
     "id": "pus",
     "ddx": "newborn-local-infection",
@@ -7181,19 +7187,12 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "danger": [
-   {
-    "id": "bleed",
-    "ddx": "newborn-bleeding",
-    "text": "Bleeding: much, or elsewhere too, or no vitamin K at birth"
-   },
+   {"id": "bleed", "ddx": "newborn-bleeding", "text": "Bleeding: much, or elsewhere too, or no vitamin K at birth"},
    {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, pus"},
    {"id": "harm", "ddx": "injury-abuse", "text": "Harm: a tear or a bruise"}
   ],
   "course": [
-   {
-    "from": 0,
-    "text": "mucus or a few drops of blood in the first 2 weeks come from the mother's hormones: normal"
-   }
+   {"from": 0, "text": "mucus or a few drops of blood in the first 2 weeks come from the mother's hormones: normal"}
   ],
   "do": [
    {"text": "Look at the outside only; press nothing", "lead": true},
@@ -8213,7 +8212,16 @@ OPD_DATA.add("infantPresentations", {
     "clues": [
      {
       "text": "Dark, wood pile, long grass or bedding",
-      "keywords": ["wood pile", "woodpile", "firewood", "long grass", "under the bed", "bedding", "grain store", "in the dark"]
+      "keywords": [
+       "wood pile",
+       "woodpile",
+       "firewood",
+       "long grass",
+       "under the bed",
+       "bedding",
+       "grain store",
+       "in the dark"
+      ]
      },
      {
       "text": "A dog, cat, bat or wild animal possible",
@@ -8507,11 +8515,7 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "danger": [
-   {
-    "id": "krait",
-    "ddx": "krait-bite",
-    "text": "Krait: no mark, then a weak cry, a weak suck and slow breathing"
-   },
+   {"id": "krait", "ddx": "krait-bite", "text": "Krait: no mark, then a weak cry, a weak suck and slow breathing"},
    {
     "id": "bleed",
     "ddx": "russells-viper-bite",
@@ -8525,10 +8529,7 @@ OPD_DATA.add("infantPresentations", {
    {"id": "rabies", "ddx": "unknown-biter", "text": "Rabies: a dog, cat, bat or wild animal may have bitten"}
   ],
   "course": [
-   {
-    "from": 0,
-    "text": "every bitten baby stays at least 24 hours in a hospital with antivenom, even when it looks well"
-   }
+   {"from": 0, "text": "every bitten baby stays at least 24 hours in a hospital with antivenom, even when it looks well"}
   ],
   "do": [
    {
@@ -8564,7 +8565,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "pit-viper-bite", "weight": 1.6},
     {"id": "cobra-bite", "weight": 1.5},
     {"id": "russells-viper-bite", "weight": 1.3},
-    {"id": "unknown-biter", "weight": 1.0},
+    {"id": "unknown-biter", "weight": 1},
     {"id": "antivenom-reaction", "weight": 0.12},
     {"id": "tight-limb", "weight": 0.12},
     {"id": "newborn-sepsis", "weight": 0.5}
@@ -8574,7 +8575,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "cobra-bite", "weight": 2.6},
     {"id": "russells-viper-bite", "weight": 2.3},
     {"id": "tight-limb", "weight": 1.5},
-    {"id": "unknown-biter", "weight": 1.0},
+    {"id": "unknown-biter", "weight": 1},
     {"id": "dead-bite", "weight": 0.8},
     {"id": "no-venom", "weight": 0.6},
     {"id": "krait-bite", "weight": 0.4},
@@ -8614,9 +8615,9 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "urine": [
-    {"id": "russells-viper-bite", "weight": 3.0},
+    {"id": "russells-viper-bite", "weight": 3},
     {"id": "krait-bite", "weight": 1.6},
-    {"id": "pit-viper-bite", "weight": 1.0},
+    {"id": "pit-viper-bite", "weight": 1},
     {"id": "unknown-biter", "weight": 0.7},
     {"id": "cobra-bite", "weight": 0.5},
     {"id": "tight-limb", "weight": 0.4},
@@ -8628,7 +8629,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "cobra-bite", "weight": 2.2},
     {"id": "pit-viper-bite", "weight": 2.1},
     {"id": "tight-limb", "weight": 1.5},
-    {"id": "russells-viper-bite", "weight": 1.0},
+    {"id": "russells-viper-bite", "weight": 1},
     {"id": "unknown-biter", "weight": 0.5},
     {"id": "antivenom-reaction", "weight": 0.12},
     {"id": "krait-bite", "weight": 0.1},
@@ -8636,8 +8637,8 @@ OPD_DATA.add("infantPresentations", {
    ],
    "eye": [
     {"id": "cobra-bite", "weight": 0.8},
-    {"id": "unknown-biter", "weight": 1.0},
-    {"id": "no-venom", "weight": 1.0}
+    {"id": "unknown-biter", "weight": 1},
+    {"id": "no-venom", "weight": 1}
    ],
    "unseen": [
     {"id": "unknown-biter", "weight": 3.4},
@@ -8677,7 +8678,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "antivenom-reaction", "weight": 2.4},
     {"id": "unknown-biter", "weight": 1.5},
     {"id": "no-venom", "weight": 1.2},
-    {"id": "pit-viper-bite", "weight": 1.0},
+    {"id": "pit-viper-bite", "weight": 1},
     {"id": "krait-bite", "weight": 0.8},
     {"id": "cobra-bite", "weight": 0.8},
     {"id": "russells-viper-bite", "weight": 0.8},
@@ -8685,7 +8686,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "reaction": [
-    {"id": "antivenom-reaction", "weight": 4.0},
+    {"id": "antivenom-reaction", "weight": 4},
     {"id": "russells-viper-bite", "weight": 1.4},
     {"id": "pit-viper-bite", "weight": 1.4},
     {"id": "krait-bite", "weight": 1.4},
@@ -15039,7 +15040,7 @@ OPD_DATA.add("infantPresentations", {
    ],
    "infected": [
     {"id": "bite-infected", "weight": 4.2},
-    {"id": "rabies-cat3", "weight": 3.0},
+    {"id": "rabies-cat3", "weight": 3},
     {"id": "bite-wound", "weight": 0.8},
     {"id": "mauling", "weight": 0.1},
     {"id": "newborn-sepsis", "weight": 0.5},
@@ -15062,18 +15063,18 @@ OPD_DATA.add("infantPresentations", {
    ],
    "human": [
     {"id": "human-bite", "weight": 4.2},
-    {"id": "rabies-cat3", "weight": 3.0},
+    {"id": "rabies-cat3", "weight": 3},
     {"id": "bite-wound", "weight": 2.6},
-    {"id": "rabies-cat2", "weight": 2.0},
+    {"id": "rabies-cat2", "weight": 2},
     {"id": "bite-infected", "weight": 1.2},
     {"id": "mauling", "weight": 0.1},
-    {"id": "injury-abuse", "weight": 2.0},
+    {"id": "injury-abuse", "weight": 2},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "rat": [
     {"id": "rat-bite", "weight": 4.2},
-    {"id": "rabies-cat3", "weight": 3.0},
-    {"id": "rabies-cat2", "weight": 2.0},
+    {"id": "rabies-cat3", "weight": 3},
+    {"id": "rabies-cat2", "weight": 2},
     {"id": "bite-wound", "weight": 1.6},
     {"id": "bite-infected", "weight": 1.1},
     {"id": "mauling", "weight": 0.1},
@@ -15090,7 +15091,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "injury-abuse", "weight": 0.5}
    ],
    "wild": [
-    {"id": "rabies-cat3", "weight": 4.0},
+    {"id": "rabies-cat3", "weight": 4},
     {"id": "bite-wound", "weight": 2.4},
     {"id": "mauling", "weight": 0.6},
     {"id": "bite-infected", "weight": 0.3},
@@ -15357,11 +15358,7 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "danger": [
-   {
-    "id": "bleed",
-    "ddx": "newborn-bleeding",
-    "text": "Bleeding: much, or elsewhere too, or no vitamin K at birth"
-   },
+   {"id": "bleed", "ddx": "newborn-bleeding", "text": "Bleeding: much, or elsewhere too, or no vitamin K at birth"},
    {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold"},
    {"id": "harm", "ddx": "injury-abuse", "text": "Harm: a tear or a bruise"}
   ],
@@ -15921,7 +15918,15 @@ OPD_DATA.add("infantPresentations", {
     "clues": [
      {
       "text": "Snuffles, blood-stained, rash on palms and soles",
-      "keywords": ["snuffles", "blood stained", "blood stained discharge", "rash", "peeling", "rash on palms", "rash on soles"]
+      "keywords": [
+       "snuffles",
+       "blood stained",
+       "blood stained discharge",
+       "rash",
+       "peeling",
+       "rash on palms",
+       "rash on soles"
+      ]
      },
      {
       "text": "Mother not tested or not treated",
@@ -16455,141 +16460,141 @@ OPD_DATA.add("infantPresentations", {
   "noButton": ["itch", "sore", "injury", "oneside"],
   "siteDdx": {
    "cold": [
-    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "viral-uri-bronchitis", "weight": 3},
     {"id": "choanal-atresia", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "bronchiolitis", "weight": 1.1},
-    {"id": "pneumonia", "weight": 1.0},
+    {"id": "pneumonia", "weight": 1},
     {"id": "infant-reflux", "weight": 0.9},
     {"id": "congenital-syphilis", "weight": 0.8}
    ],
    "water": [
-    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "viral-uri-bronchitis", "weight": 3},
     {"id": "choanal-atresia", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "bronchiolitis", "weight": 1.1},
-    {"id": "pneumonia", "weight": 1.0},
+    {"id": "pneumonia", "weight": 1},
     {"id": "infant-reflux", "weight": 0.9},
     {"id": "congenital-syphilis", "weight": 0.8}
    ],
    "itch": [
-    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "viral-uri-bronchitis", "weight": 3},
     {"id": "choanal-atresia", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "bronchiolitis", "weight": 1.1},
-    {"id": "pneumonia", "weight": 1.0},
+    {"id": "pneumonia", "weight": 1},
     {"id": "infant-reflux", "weight": 0.9},
     {"id": "congenital-syphilis", "weight": 0.8}
    ],
    "blocked": [
-    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "viral-uri-bronchitis", "weight": 3},
     {"id": "choanal-atresia", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "bronchiolitis", "weight": 1.1},
-    {"id": "pneumonia", "weight": 1.0},
+    {"id": "pneumonia", "weight": 1},
     {"id": "infant-reflux", "weight": 0.9},
     {"id": "congenital-syphilis", "weight": 0.8}
    ],
    "thick": [
-    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "viral-uri-bronchitis", "weight": 3},
     {"id": "choanal-atresia", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "bronchiolitis", "weight": 1.1},
-    {"id": "pneumonia", "weight": 1.0},
+    {"id": "pneumonia", "weight": 1},
     {"id": "infant-reflux", "weight": 0.9},
     {"id": "congenital-syphilis", "weight": 0.8}
    ],
    "oneside": [
-    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "viral-uri-bronchitis", "weight": 3},
     {"id": "choanal-atresia", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "bronchiolitis", "weight": 1.1},
-    {"id": "pneumonia", "weight": 1.0},
+    {"id": "pneumonia", "weight": 1},
     {"id": "infant-reflux", "weight": 0.9},
     {"id": "congenital-syphilis", "weight": 0.8}
    ],
    "sore": [
-    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "viral-uri-bronchitis", "weight": 3},
     {"id": "choanal-atresia", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "bronchiolitis", "weight": 1.1},
-    {"id": "pneumonia", "weight": 1.0},
+    {"id": "pneumonia", "weight": 1},
     {"id": "infant-reflux", "weight": 0.9},
     {"id": "congenital-syphilis", "weight": 0.8}
    ],
    "smell": [
-    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "viral-uri-bronchitis", "weight": 3},
     {"id": "choanal-atresia", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "bronchiolitis", "weight": 1.1},
-    {"id": "pneumonia", "weight": 1.0},
+    {"id": "pneumonia", "weight": 1},
     {"id": "infant-reflux", "weight": 0.9},
     {"id": "congenital-syphilis", "weight": 0.8}
    ],
    "bleed": [
-    {"id": "newborn-bleeding", "weight": 3.0},
+    {"id": "newborn-bleeding", "weight": 3},
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "newborn-sepsis", "weight": 1.8},
     {"id": "viral-uri-bronchitis", "weight": 1.2},
     {"id": "congenital-syphilis", "weight": 0.8}
    ],
    "bleed-fever": [
-    {"id": "newborn-bleeding", "weight": 3.0},
+    {"id": "newborn-bleeding", "weight": 3},
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "newborn-sepsis", "weight": 1.8},
     {"id": "viral-uri-bronchitis", "weight": 1.2},
     {"id": "congenital-syphilis", "weight": 0.8}
    ],
    "injury": [
-    {"id": "injury-abuse", "weight": 4.0},
+    {"id": "injury-abuse", "weight": 4},
     {"id": "newborn-bleeding", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 0.8}
    ],
    "injury-bleed": [
-    {"id": "injury-abuse", "weight": 4.0},
+    {"id": "injury-abuse", "weight": 4},
     {"id": "newborn-bleeding", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 0.8}
    ],
    "injury-sore": [
-    {"id": "injury-abuse", "weight": 4.0},
+    {"id": "injury-abuse", "weight": 4},
     {"id": "newborn-bleeding", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 0.8}
    ],
    "injury-blocked": [
-    {"id": "injury-abuse", "weight": 4.0},
+    {"id": "injury-abuse", "weight": 4},
     {"id": "newborn-bleeding", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 0.8}
    ],
    "injury-drip": [
-    {"id": "injury-abuse", "weight": 4.0},
+    {"id": "injury-abuse", "weight": 4},
     {"id": "newborn-bleeding", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 0.8}
    ],
    "drip": [
-    {"id": "injury-abuse", "weight": 4.0},
+    {"id": "injury-abuse", "weight": 4},
     {"id": "newborn-bleeding", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 0.8}
    ],
    "object": [
-    {"id": "injury-abuse", "weight": 2.0},
+    {"id": "injury-abuse", "weight": 2},
     {"id": "viral-uri-bronchitis", "weight": 1.6},
     {"id": "choanal-atresia", "weight": 0.8}
    ],
    "leech": [
-    {"id": "newborn-bleeding", "weight": 3.0},
+    {"id": "newborn-bleeding", "weight": 3},
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "newborn-sepsis", "weight": 1.8},
     {"id": "viral-uri-bronchitis", "weight": 1.2},
     {"id": "congenital-syphilis", "weight": 0.8}
    ],
    "hit": [
-    {"id": "injury-abuse", "weight": 1.0}
+    {"id": "injury-abuse", "weight": 1}
    ],
    "headhit": [
-    {"id": "injury-abuse", "weight": 1.0}
+    {"id": "injury-abuse", "weight": 1}
    ],
    "fever": [
-    {"id": "newborn-sepsis", "weight": 1.0}
+    {"id": "newborn-sepsis", "weight": 1}
    ]
   }
  },
@@ -17611,7 +17616,16 @@ OPD_DATA.add("infantPresentations", {
     "clues": [
      {
       "text": "Watering since the first weeks, the eye white",
-      "keywords": ["since birth", "from birth", "first weeks", "eye white", "white eye", "not red", "no redness", "no swelling"]
+      "keywords": [
+       "since birth",
+       "from birth",
+       "first weeks",
+       "eye white",
+       "white eye",
+       "not red",
+       "no redness",
+       "no swelling"
+      ]
      },
      {
       "text": "Feeds well, no fever",
@@ -18629,11 +18643,7 @@ OPD_DATA.add("infantPresentations", {
    {"from": 0, "score": 1.5}
   ],
   "danger": [
-   {
-    "id": "pus",
-    "ddx": "neonatal-conjunctivitis",
-    "text": "Neonatal conjunctivitis: any pus in the first 28 days"
-   },
+   {"id": "pus", "ddx": "neonatal-conjunctivitis", "text": "Neonatal conjunctivitis: any pus in the first 28 days"},
    {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Neonatal sepsis: feeds less, hot or cold, moves little"},
    {"id": "herpes", "ddx": "newborn-herpes", "text": "Neonatal herpes: vesicles near the eye, mouth or scalp"},
    {"id": "white", "ddx": "leukocoria", "text": "Congenital cataract or retinoblastoma: no red reflex"},
@@ -18714,7 +18724,13 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "alsoConsider": "Also consider: a dacryocystocele (blue lump at the inner corner from birth: refer the same day if the nose is blocked), birth injury of the cornea by forceps, ptosis from birth, facial palsy (the eye stays open: keep it wet and refer), toxoplasmosis or CMV, and a haemangioma of the lid (refer: it covers the vision).",
-  "moreWords": ["eye watering since birth", "watering eye in baby", "sticky eye in baby", "pus from baby eye", "white pupil"],
+  "moreWords": [
+   "eye watering since birth",
+   "watering eye in baby",
+   "sticky eye in baby",
+   "pus from baby eye",
+   "white pupil"
+  ],
   "extraExam": ["general", "eyes", "skin", "fontanelle", "resp-look", "nose-sinuses", "growth"],
   "noButton": ["itch", "injury", "blur", "sudden", "chemical", "pain"],
   "siteDdx": {
@@ -18812,7 +18828,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "neonatal-conjunctivitis", "weight": 3.4},
     {"id": "newborn-local-infection", "weight": 1.6},
     {"id": "newborn-sepsis", "weight": 1.4},
-    {"id": "tear-duct-block", "weight": 1.0},
+    {"id": "tear-duct-block", "weight": 1},
     {"id": "newborn-herpes", "weight": 0.7},
     {"id": "injury-abuse", "weight": 0.6}
    ],
@@ -18820,7 +18836,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "neonatal-conjunctivitis", "weight": 3.4},
     {"id": "newborn-local-infection", "weight": 1.6},
     {"id": "newborn-sepsis", "weight": 1.4},
-    {"id": "tear-duct-block", "weight": 1.0},
+    {"id": "tear-duct-block", "weight": 1},
     {"id": "newborn-herpes", "weight": 0.7},
     {"id": "injury-abuse", "weight": 0.6}
    ],
@@ -18879,73 +18895,73 @@ OPD_DATA.add("infantPresentations", {
    ],
    "blood": [
     {"id": "subconjunctival-haemorrhage", "weight": 3.4},
-    {"id": "newborn-bleeding", "weight": 2.0},
+    {"id": "newborn-bleeding", "weight": 2},
     {"id": "injury-abuse", "weight": 2.2},
     {"id": "neonatal-conjunctivitis", "weight": 1.2}
    ],
    "blur": [
     {"id": "leukocoria", "weight": 2.8},
-    {"id": "congenital-glaucoma", "weight": 2.0},
+    {"id": "congenital-glaucoma", "weight": 2},
     {"id": "squint", "weight": 1.6},
     {"id": "injury-abuse", "weight": 0.8}
    ],
    "sudden": [
     {"id": "leukocoria", "weight": 2.8},
-    {"id": "congenital-glaucoma", "weight": 2.0},
+    {"id": "congenital-glaucoma", "weight": 2},
     {"id": "squint", "weight": 1.6},
     {"id": "injury-abuse", "weight": 0.8}
    ],
    "sudden-blur": [
     {"id": "leukocoria", "weight": 2.8},
-    {"id": "congenital-glaucoma", "weight": 2.0},
+    {"id": "congenital-glaucoma", "weight": 2},
     {"id": "squint", "weight": 1.6},
     {"id": "injury-abuse", "weight": 0.8}
    ],
    "suddenly": [
     {"id": "leukocoria", "weight": 2.8},
-    {"id": "congenital-glaucoma", "weight": 2.0},
+    {"id": "congenital-glaucoma", "weight": 2},
     {"id": "squint", "weight": 1.6},
     {"id": "injury-abuse", "weight": 0.8}
    ],
    "operated-blur": [
     {"id": "leukocoria", "weight": 2.8},
-    {"id": "congenital-glaucoma", "weight": 2.0},
+    {"id": "congenital-glaucoma", "weight": 2},
     {"id": "squint", "weight": 1.6},
     {"id": "injury-abuse", "weight": 0.8}
    ],
    "operated-sudden": [
     {"id": "leukocoria", "weight": 2.8},
-    {"id": "congenital-glaucoma", "weight": 2.0},
+    {"id": "congenital-glaucoma", "weight": 2},
     {"id": "squint", "weight": 1.6},
     {"id": "injury-abuse", "weight": 0.8}
    ],
    "night": [
     {"id": "leukocoria", "weight": 2.8},
-    {"id": "congenital-glaucoma", "weight": 2.0},
+    {"id": "congenital-glaucoma", "weight": 2},
     {"id": "squint", "weight": 1.6},
     {"id": "injury-abuse", "weight": 0.8}
    ],
    "floaters": [
     {"id": "leukocoria", "weight": 2.8},
-    {"id": "congenital-glaucoma", "weight": 2.0},
+    {"id": "congenital-glaucoma", "weight": 2},
     {"id": "squint", "weight": 1.6},
     {"id": "injury-abuse", "weight": 0.8}
    ],
    "whitepupil": [
     {"id": "leukocoria", "weight": 2.8},
-    {"id": "congenital-glaucoma", "weight": 2.0},
+    {"id": "congenital-glaucoma", "weight": 2},
     {"id": "squint", "weight": 1.6},
     {"id": "injury-abuse", "weight": 0.8}
    ],
    "ulcer": [
     {"id": "leukocoria", "weight": 2.8},
-    {"id": "congenital-glaucoma", "weight": 2.0},
+    {"id": "congenital-glaucoma", "weight": 2},
     {"id": "squint", "weight": 1.6},
     {"id": "injury-abuse", "weight": 0.8}
    ],
    "double": [
     {"id": "squint", "weight": 3.4},
-    {"id": "leukocoria", "weight": 2.0},
+    {"id": "leukocoria", "weight": 2},
     {"id": "injury-abuse", "weight": 0.8},
     {"id": "congenital-glaucoma", "weight": 0.6}
    ],
@@ -18957,24 +18973,24 @@ OPD_DATA.add("infantPresentations", {
    ],
    "chemical": [
     {"id": "neonatal-conjunctivitis", "weight": 1.8},
-    {"id": "injury-abuse", "weight": 2.0}
+    {"id": "injury-abuse", "weight": 2}
    ],
    "object": [
-    {"id": "neonatal-conjunctivitis", "weight": 2.0},
+    {"id": "neonatal-conjunctivitis", "weight": 2},
     {"id": "tear-duct-block", "weight": 1.4},
     {"id": "injury-abuse", "weight": 1.2}
    ],
    "arc": [
     {"id": "neonatal-conjunctivitis", "weight": 1.6},
-    {"id": "tear-duct-block", "weight": 1.0}
+    {"id": "tear-duct-block", "weight": 1}
    ],
    "zoster": [
-    {"id": "newborn-herpes", "weight": 4.0},
+    {"id": "newborn-herpes", "weight": 4},
     {"id": "neonatal-conjunctivitis", "weight": 1.4},
     {"id": "newborn-local-infection", "weight": 1.2}
    ],
    "fever": [
-    {"id": "newborn-sepsis", "weight": 1.0}
+    {"id": "newborn-sepsis", "weight": 1}
    ]
   }
  },
@@ -19302,11 +19318,7 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "danger": [
-   {
-    "id": "harm",
-    "ddx": "injury-abuse",
-    "text": "Abuse: any bruise, burn or fracture in a baby who cannot move about"
-   },
+   {"id": "harm", "ddx": "injury-abuse", "text": "Abuse: any bruise, burn or fracture in a baby who cannot move about"},
    {"id": "head", "ddx": "head-injury", "text": "Head injury: sleepy, vomiting, full fontanelle, seizure"},
    {
     "id": "burn",
@@ -19315,11 +19327,7 @@ OPD_DATA.add("infantPresentations", {
     "atSite": true,
     "text": "Any burn: refer now"
    },
-   {
-    "id": "bleed",
-    "ddx": "newborn-bleeding",
-    "text": "Bleeding of the newborn: bruises without an injury, no vitamin K"
-   }
+   {"id": "bleed", "ddx": "newborn-bleeding", "text": "Bleeding of the newborn: bruises without an injury, no vitamin K"}
   ],
   "course": [
    {"from": 0, "text": "every injury at this age goes to a hospital the same day"}
@@ -19329,10 +19337,7 @@ OPD_DATA.add("infantPresentations", {
     "text": "Airway, breathing, warmth, sugar. Undress the baby in a warm room: skin, mouth, ears, fontanelle, every limb",
     "lead": true
    },
-   {
-    "text": "Ask who saw it and when, without blame. What can the baby do at this age? Not roll, not crawl",
-    "lead": true
-   },
+   {"text": "Ask who saw it and when, without blame. What can the baby do at this age? Not roll, not crawl", "lead": true},
    {
     "text": "Any bruise, burn or fracture that the birth does not explain: admit, keep safe. Tell the senior doctor and the police or a child welfare officer today (law of 2011, s.60); helpline 1098",
     "lead": true
@@ -19362,160 +19367,160 @@ OPD_DATA.add("infantPresentations", {
   "extraExam": ["general", "skin", "fontanelle", "head-scalp", "limb", "wound", "burn"],
   "siteDdx": {
    "cut": [
-    {"id": "laceration", "weight": 3.0},
-    {"id": "injury-abuse", "weight": 2.0},
+    {"id": "laceration", "weight": 3},
+    {"id": "injury-abuse", "weight": 2},
     {"id": "newborn-bleeding", "weight": 0.8}
    ],
    "nail": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "crush": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "burn": [
-    {"id": "small-burn", "weight": 4.0},
+    {"id": "small-burn", "weight": 4},
     {"id": "injury-abuse", "weight": 2.4},
     {"id": "newborn-sepsis", "weight": 0.4}
    ],
    "shock": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "fall": [
-    {"id": "head-injury", "weight": 3.0},
+    {"id": "head-injury", "weight": 3},
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.8}
    ],
    "blow": [
     {"id": "injury-abuse", "weight": 3.4},
     {"id": "newborn-bleeding", "weight": 1.6},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "limb-fracture", "weight": 0.8}
    ],
    "assault": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "infected": [
-    {"id": "newborn-local-infection", "weight": 3.0},
+    {"id": "newborn-local-infection", "weight": 3},
     {"id": "newborn-sepsis", "weight": 1.4},
     {"id": "injury-abuse", "weight": 0.6}
    ],
    "dressing": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "graze": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "head": [
     {"id": "head-injury", "weight": 3.6},
     {"id": "injury-abuse", "weight": 2.6},
-    {"id": "newborn-bleeding", "weight": 1.0}
+    {"id": "newborn-bleeding", "weight": 1}
    ],
    "belly": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "chest": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "spine": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "stab": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "broken": [
-    {"id": "limb-fracture", "weight": 3.0},
+    {"id": "limb-fracture", "weight": 3},
     {"id": "injury-abuse", "weight": 2.6}
    ],
    "sprain": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "chemical": [
-    {"id": "small-burn", "weight": 3.0},
+    {"id": "small-burn", "weight": 3},
     {"id": "injury-abuse", "weight": 2.4}
    ],
    "smoke": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "buried": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "needle": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "frost": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "any": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ],
    "hanging": [
     {"id": "injury-abuse", "weight": 2.6},
     {"id": "limb-fracture", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "newborn-bleeding", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.5}
    ]
@@ -19887,11 +19892,7 @@ OPD_DATA.add("infantPresentations", {
   ],
   "danger": [
    {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Neonatal sepsis: feeds less, hot or cold, moves little"},
-   {
-    "id": "tetanus",
-    "ddx": "tetanus",
-    "text": "Tetanus: sucked well, then cannot open the mouth, stiff on touch"
-   },
+   {"id": "tetanus", "ddx": "tetanus", "text": "Tetanus: sucked well, then cannot open the mouth, stiff on touch"},
    {"id": "herpes", "ddx": "mouth-ulcers", "text": "Newborn herpes: blisters or oral ulcers, eyes or skin"},
    {
     "id": "harm",
@@ -19908,18 +19909,12 @@ OPD_DATA.add("infantPresentations", {
    }
   ],
   "course": [
-   {
-    "from": 0,
-    "text": "Candida clears within 7 days of treatment; feeds less or has a fever is sepsis until excluded"
-   }
+   {"from": 0, "text": "Candida clears within 7 days of treatment; feeds less or has a fever is sepsis until excluded"}
   ],
   "do": [
    {"text": "Watch a feed: takes the breast, sucks, swallows?", "lead": true},
    {"text": "Temperature, breaths for a full minute, moves on his own?", "lead": true},
-   {
-    "text": "Look at gums, palate, cheeks, under the tongue and under the upper lip; wipe a white patch",
-    "lead": true
-   },
+   {"text": "Look at gums, palate, cheeks, under the tongue and under the upper lip; wipe a white patch", "lead": true},
    {
     "text": "Undress: blisters, bruises, cord. Vitamin K given?",
     "sites": ["spits", "gums", "ulcer", "knocked", "jawhit", "swell"]
@@ -19959,142 +19954,142 @@ OPD_DATA.add("infantPresentations", {
   "noButton": ["tooth", "knocked", "pulled", "jaw", "lump"],
   "siteDdx": {
    "ulcer": [
-    {"id": "oral-candidiasis", "weight": 3.0},
+    {"id": "oral-candidiasis", "weight": 3},
     {"id": "mouth-ulcers", "weight": 1.1},
     {"id": "natal-tooth", "weight": 0.9},
-    {"id": "mouth-cysts", "weight": 1.0},
-    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "mouth-cysts", "weight": 1},
+    {"id": "newborn-sepsis", "weight": 1},
     {"id": "tetanus", "weight": 0.5}
    ],
    "patch": [
-    {"id": "oral-candidiasis", "weight": 3.0},
+    {"id": "oral-candidiasis", "weight": 3},
     {"id": "mouth-ulcers", "weight": 1.1},
     {"id": "natal-tooth", "weight": 0.9},
-    {"id": "mouth-cysts", "weight": 1.0},
-    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "mouth-cysts", "weight": 1},
+    {"id": "newborn-sepsis", "weight": 1},
     {"id": "tetanus", "weight": 0.5}
    ],
    "tongue": [
-    {"id": "oral-candidiasis", "weight": 3.0},
+    {"id": "oral-candidiasis", "weight": 3},
     {"id": "mouth-ulcers", "weight": 1.1},
     {"id": "natal-tooth", "weight": 0.9},
-    {"id": "mouth-cysts", "weight": 1.0},
-    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "mouth-cysts", "weight": 1},
+    {"id": "newborn-sepsis", "weight": 1},
     {"id": "tetanus", "weight": 0.5}
    ],
    "corner": [
-    {"id": "oral-candidiasis", "weight": 3.0},
+    {"id": "oral-candidiasis", "weight": 3},
     {"id": "mouth-ulcers", "weight": 1.1},
     {"id": "natal-tooth", "weight": 0.9},
-    {"id": "mouth-cysts", "weight": 1.0},
-    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "mouth-cysts", "weight": 1},
+    {"id": "newborn-sepsis", "weight": 1},
     {"id": "tetanus", "weight": 0.5}
    ],
    "breath": [
-    {"id": "oral-candidiasis", "weight": 3.0},
+    {"id": "oral-candidiasis", "weight": 3},
     {"id": "mouth-ulcers", "weight": 1.1},
     {"id": "natal-tooth", "weight": 0.9},
-    {"id": "mouth-cysts", "weight": 1.0},
-    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "mouth-cysts", "weight": 1},
+    {"id": "newborn-sepsis", "weight": 1},
     {"id": "tetanus", "weight": 0.5}
    ],
    "denture": [
-    {"id": "oral-candidiasis", "weight": 3.0},
+    {"id": "oral-candidiasis", "weight": 3},
     {"id": "mouth-ulcers", "weight": 1.1},
     {"id": "natal-tooth", "weight": 0.9},
-    {"id": "mouth-cysts", "weight": 1.0},
-    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "mouth-cysts", "weight": 1},
+    {"id": "newborn-sepsis", "weight": 1},
     {"id": "tetanus", "weight": 0.5}
    ],
    "spits": [
     {"id": "injury-abuse", "weight": 3.4},
-    {"id": "newborn-bleeding", "weight": 2.0},
+    {"id": "newborn-bleeding", "weight": 2},
     {"id": "natal-tooth", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.6}
    ],
    "knocked": [
     {"id": "injury-abuse", "weight": 3.4},
-    {"id": "newborn-bleeding", "weight": 2.0},
+    {"id": "newborn-bleeding", "weight": 2},
     {"id": "natal-tooth", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.6}
    ],
    "broken": [
     {"id": "injury-abuse", "weight": 3.4},
-    {"id": "newborn-bleeding", "weight": 2.0},
+    {"id": "newborn-bleeding", "weight": 2},
     {"id": "natal-tooth", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.6}
    ],
    "jawhit": [
     {"id": "injury-abuse", "weight": 3.4},
-    {"id": "newborn-bleeding", "weight": 2.0},
+    {"id": "newborn-bleeding", "weight": 2},
     {"id": "natal-tooth", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.6}
    ],
    "pulled": [
     {"id": "injury-abuse", "weight": 3.4},
-    {"id": "newborn-bleeding", "weight": 2.0},
+    {"id": "newborn-bleeding", "weight": 2},
     {"id": "natal-tooth", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.6}
    ],
    "open": [
     {"id": "injury-abuse", "weight": 3.4},
-    {"id": "newborn-bleeding", "weight": 2.0},
+    {"id": "newborn-bleeding", "weight": 2},
     {"id": "natal-tooth", "weight": 0.8},
     {"id": "newborn-sepsis", "weight": 0.6}
    ],
    "gums": [
-    {"id": "oral-candidiasis", "weight": 3.0},
+    {"id": "oral-candidiasis", "weight": 3},
     {"id": "mouth-ulcers", "weight": 1.1},
     {"id": "natal-tooth", "weight": 0.9},
     {"id": "mouth-cysts", "weight": 1.4},
-    {"id": "newborn-sepsis", "weight": 1.0},
+    {"id": "newborn-sepsis", "weight": 1},
     {"id": "tetanus", "weight": 0.5},
     {"id": "injury-abuse", "weight": 0.8},
     {"id": "newborn-bleeding", "weight": 0.9}
    ],
    "tooth": [
-    {"id": "natal-tooth", "weight": 4.0},
-    {"id": "mouth-cysts", "weight": 1.0},
+    {"id": "natal-tooth", "weight": 4},
+    {"id": "mouth-cysts", "weight": 1},
     {"id": "oral-candidiasis", "weight": 0.6}
    ],
    "loose": [
-    {"id": "natal-tooth", "weight": 4.0}
+    {"id": "natal-tooth", "weight": 4}
    ],
    "wisdom": [
-    {"id": "natal-tooth", "weight": 3.0},
-    {"id": "mouth-cysts", "weight": 1.0}
+    {"id": "natal-tooth", "weight": 3},
+    {"id": "mouth-cysts", "weight": 1}
    ],
    "sensitive": [
-    {"id": "natal-tooth", "weight": 2.0}
+    {"id": "natal-tooth", "weight": 2}
    ],
    "swell": [
     {"id": "newborn-sepsis", "weight": 2.4},
-    {"id": "injury-abuse", "weight": 2.0},
-    {"id": "mouth-cysts", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 2},
+    {"id": "mouth-cysts", "weight": 1},
     {"id": "natal-tooth", "weight": 0.4},
     {"id": "oral-candidiasis", "weight": 0.4}
    ],
    "gland": [
     {"id": "newborn-sepsis", "weight": 2.4},
-    {"id": "injury-abuse", "weight": 2.0},
-    {"id": "mouth-cysts", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 2},
+    {"id": "mouth-cysts", "weight": 1},
     {"id": "natal-tooth", "weight": 0.4},
     {"id": "oral-candidiasis", "weight": 0.4}
    ],
    "jaw": [
     {"id": "newborn-sepsis", "weight": 2.4},
-    {"id": "injury-abuse", "weight": 2.0},
-    {"id": "mouth-cysts", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 2},
+    {"id": "mouth-cysts", "weight": 1},
     {"id": "natal-tooth", "weight": 0.4},
     {"id": "oral-candidiasis", "weight": 0.4}
    ],
    "lump": [
-    {"id": "mouth-cysts", "weight": 3.0},
+    {"id": "mouth-cysts", "weight": 3},
     {"id": "natal-tooth", "weight": 1.2},
     {"id": "newborn-sepsis", "weight": 0.4}
    ],
    "shut": [
-    {"id": "tetanus", "weight": 4.0},
+    {"id": "tetanus", "weight": 4},
     {"id": "newborn-sepsis", "weight": 1.6}
    ]
   }
@@ -20670,35 +20665,35 @@ OPD_DATA.add("infantPresentations", {
   "extraExam": ["general", "resp-look", "cns", "eyes", "skin", "mouth-ears", "abdomen"],
   "siteDdx": {
    "pesticide": [
-    {"id": "poisoning", "weight": 3.0},
+    {"id": "poisoning", "weight": 3},
     {"id": "newborn-sepsis", "weight": 0.8},
     {"id": "low-sugar", "weight": 0.8},
     {"id": "injury-abuse", "weight": 0.8},
     {"id": "newborn-fits", "weight": 0.4}
    ],
    "medicine": [
-    {"id": "poisoning", "weight": 3.0},
+    {"id": "poisoning", "weight": 3},
     {"id": "newborn-sepsis", "weight": 0.8},
     {"id": "low-sugar", "weight": 0.8},
     {"id": "injury-abuse", "weight": 0.8},
     {"id": "newborn-fits", "weight": 0.4}
    ],
    "plant": [
-    {"id": "poisoning", "weight": 3.0},
+    {"id": "poisoning", "weight": 3},
     {"id": "newborn-sepsis", "weight": 0.8},
     {"id": "low-sugar", "weight": 0.8},
     {"id": "injury-abuse", "weight": 0.8},
     {"id": "newborn-fits", "weight": 0.4}
    ],
    "alcohol": [
-    {"id": "poisoning", "weight": 3.0},
+    {"id": "poisoning", "weight": 3},
     {"id": "newborn-sepsis", "weight": 0.8},
     {"id": "low-sugar", "weight": 0.8},
     {"id": "injury-abuse", "weight": 0.8},
     {"id": "newborn-fits", "weight": 0.4}
    ],
    "household": [
-    {"id": "poisoning", "weight": 3.0},
+    {"id": "poisoning", "weight": 3},
     {"id": "newborn-sepsis", "weight": 0.8},
     {"id": "low-sugar", "weight": 0.8},
     {"id": "injury-abuse", "weight": 0.8},
@@ -20706,14 +20701,14 @@ OPD_DATA.add("infantPresentations", {
     {"id": "kerosene-poisoning", "weight": 1.4}
    ],
    "gas": [
-    {"id": "poisoning", "weight": 3.0},
+    {"id": "poisoning", "weight": 3},
     {"id": "newborn-sepsis", "weight": 0.8},
     {"id": "low-sugar", "weight": 0.8},
     {"id": "injury-abuse", "weight": 0.8},
     {"id": "newborn-fits", "weight": 0.4}
    ],
    "object": [
-    {"id": "poisoning", "weight": 3.0},
+    {"id": "poisoning", "weight": 3},
     {"id": "newborn-sepsis", "weight": 0.8},
     {"id": "low-sugar", "weight": 0.8},
     {"id": "injury-abuse", "weight": 0.8},
@@ -21242,11 +21237,7 @@ OPD_DATA.add("infantPresentations", {
    {"from": 0, "score": 1.5}
   ],
   "danger": [
-   {
-    "id": "sepsis",
-    "ddx": "newborn-sepsis",
-    "text": "Serious infection: fever or cold, feeds less, moves less, seizures"
-   },
+   {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: fever or cold, feeds less, moves less, seizures"},
    {
     "id": "harm",
     "ddx": "injury-abuse",
@@ -21310,22 +21301,22 @@ OPD_DATA.add("infantPresentations", {
     {"id": "injury-abuse", "weight": 0.4}
    ],
    "deaf": [
-    {"id": "congenital-deafness", "weight": 4.0},
+    {"id": "congenital-deafness", "weight": 4},
     {"id": "newborn-sepsis", "weight": 0.6},
     {"id": "ear-infection", "weight": 0.4}
    ],
    "speech": [
-    {"id": "congenital-deafness", "weight": 4.0},
+    {"id": "congenital-deafness", "weight": 4},
     {"id": "newborn-sepsis", "weight": 0.6},
     {"id": "ear-infection", "weight": 0.4}
    ],
    "sudden": [
-    {"id": "congenital-deafness", "weight": 4.0},
+    {"id": "congenital-deafness", "weight": 4},
     {"id": "newborn-sepsis", "weight": 0.6},
     {"id": "ear-infection", "weight": 0.4}
    ],
    "ringing": [
-    {"id": "congenital-deafness", "weight": 4.0},
+    {"id": "congenital-deafness", "weight": 4},
     {"id": "newborn-sepsis", "weight": 0.6},
     {"id": "ear-infection", "weight": 0.4}
    ],
@@ -21342,12 +21333,12 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-local-infection", "weight": 1.6}
    ],
    "blood": [
-    {"id": "injury-abuse", "weight": 3.0},
+    {"id": "injury-abuse", "weight": 3},
     {"id": "newborn-sepsis", "weight": 1.2},
     {"id": "ear-infection", "weight": 1.2}
    ],
    "hit": [
-    {"id": "injury-abuse", "weight": 3.0},
+    {"id": "injury-abuse", "weight": 3},
     {"id": "newborn-sepsis", "weight": 1.2},
     {"id": "ear-infection", "weight": 1.2}
    ],
@@ -21362,13 +21353,13 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 0.6}
    ],
    "object": [
-    {"id": "ear-foreign-body", "weight": 4.0},
+    {"id": "ear-foreign-body", "weight": 4},
     {"id": "ear-insect", "weight": 1.6},
     {"id": "injury-abuse", "weight": 0.6}
    ],
    "insect": [
     {"id": "ear-insect", "weight": 4.4},
-    {"id": "ear-foreign-body", "weight": 1.0}
+    {"id": "ear-foreign-body", "weight": 1}
    ]
   }
  },
@@ -22978,7 +22969,7 @@ OPD_DATA.add("infantPresentations", {
    "limb": [
     {"id": "septic-arthritis", "weight": 2.9},
     {"id": "birth-nerve", "weight": 2.3},
-    {"id": "limb-fracture", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 2},
     {"id": "newborn-sepsis", "weight": 1.9},
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "congenital-syphilis", "weight": 0.8},
@@ -22989,7 +22980,7 @@ OPD_DATA.add("infantPresentations", {
    "leg": [
     {"id": "septic-arthritis", "weight": 2.9},
     {"id": "birth-nerve", "weight": 2.3},
-    {"id": "limb-fracture", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 2},
     {"id": "newborn-sepsis", "weight": 1.9},
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "congenital-syphilis", "weight": 0.8},
@@ -23000,7 +22991,7 @@ OPD_DATA.add("infantPresentations", {
    "drop": [
     {"id": "septic-arthritis", "weight": 2.9},
     {"id": "birth-nerve", "weight": 2.3},
-    {"id": "limb-fracture", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 2},
     {"id": "newborn-sepsis", "weight": 1.9},
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "congenital-syphilis", "weight": 0.8},
@@ -23011,7 +23002,7 @@ OPD_DATA.add("infantPresentations", {
    "hand": [
     {"id": "septic-arthritis", "weight": 2.9},
     {"id": "birth-nerve", "weight": 2.3},
-    {"id": "limb-fracture", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 2},
     {"id": "newborn-sepsis", "weight": 1.9},
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "congenital-syphilis", "weight": 0.8},
@@ -23022,15 +23013,15 @@ OPD_DATA.add("infantPresentations", {
    "cold": [
     {"id": "tight-limb", "weight": 2.4},
     {"id": "septic-arthritis", "weight": 1.4},
-    {"id": "newborn-sepsis", "weight": 2.0},
+    {"id": "newborn-sepsis", "weight": 2},
     {"id": "limb-fracture", "weight": 0.8}
    ],
    "legs": [
     {"id": "newborn-sepsis", "weight": 3.4},
     {"id": "low-sugar", "weight": 2.2},
     {"id": "meningitis-encephalitis", "weight": 1.7},
-    {"id": "floppy-infant", "weight": 2.0},
-    {"id": "spinal-muscular-atrophy", "weight": 1.0},
+    {"id": "floppy-infant", "weight": 2},
+    {"id": "spinal-muscular-atrophy", "weight": 1},
     {"id": "thiamine-deficiency", "weight": 0.8},
     {"id": "botulism", "weight": 0.4},
     {"id": "newborn-fits", "weight": 0.7},
@@ -23045,8 +23036,8 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 3.4},
     {"id": "low-sugar", "weight": 2.2},
     {"id": "meningitis-encephalitis", "weight": 1.7},
-    {"id": "floppy-infant", "weight": 2.0},
-    {"id": "spinal-muscular-atrophy", "weight": 1.0},
+    {"id": "floppy-infant", "weight": 2},
+    {"id": "spinal-muscular-atrophy", "weight": 1},
     {"id": "thiamine-deficiency", "weight": 0.8},
     {"id": "botulism", "weight": 0.4},
     {"id": "newborn-fits", "weight": 0.7},
@@ -23061,8 +23052,8 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-sepsis", "weight": 3.4},
     {"id": "low-sugar", "weight": 2.2},
     {"id": "meningitis-encephalitis", "weight": 1.7},
-    {"id": "floppy-infant", "weight": 2.0},
-    {"id": "spinal-muscular-atrophy", "weight": 1.0},
+    {"id": "floppy-infant", "weight": 2},
+    {"id": "spinal-muscular-atrophy", "weight": 1},
     {"id": "thiamine-deficiency", "weight": 0.8},
     {"id": "botulism", "weight": 0.4},
     {"id": "newborn-fits", "weight": 0.7},
@@ -23080,7 +23071,7 @@ OPD_DATA.add("infantPresentations", {
     {"id": "low-sugar", "weight": 1.7},
     {"id": "meningitis-encephalitis", "weight": 1.4},
     {"id": "septic-arthritis", "weight": 1.2},
-    {"id": "spinal-muscular-atrophy", "weight": 1.0},
+    {"id": "spinal-muscular-atrophy", "weight": 1},
     {"id": "congenital-syphilis", "weight": 0.7},
     {"id": "injury-abuse", "weight": 0.7},
     {"id": "limb-fracture", "weight": 0.5},
@@ -23090,28 +23081,28 @@ OPD_DATA.add("infantPresentations", {
    ],
    "stroke": [
     {"id": "newborn-sepsis", "weight": 2.4},
-    {"id": "meningitis-encephalitis", "weight": 2.0},
+    {"id": "meningitis-encephalitis", "weight": 2},
     {"id": "newborn-fits", "weight": 1.8},
     {"id": "head-injury", "weight": 1.3},
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "birth-nerve", "weight": 1.3},
     {"id": "low-sugar", "weight": 1.2},
     {"id": "floppy-infant", "weight": 0.5},
-    {"id": "septic-arthritis", "weight": 1.0}
+    {"id": "septic-arthritis", "weight": 1}
    ],
    "afterfit": [
     {"id": "newborn-sepsis", "weight": 2.4},
-    {"id": "meningitis-encephalitis", "weight": 2.0},
+    {"id": "meningitis-encephalitis", "weight": 2},
     {"id": "newborn-fits", "weight": 1.8},
     {"id": "head-injury", "weight": 1.3},
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "birth-nerve", "weight": 1.3},
     {"id": "low-sugar", "weight": 1.2},
     {"id": "floppy-infant", "weight": 0.5},
-    {"id": "septic-arthritis", "weight": 1.0}
+    {"id": "septic-arthritis", "weight": 1}
    ],
    "face": [
-    {"id": "birth-facial-palsy", "weight": 3.0},
+    {"id": "birth-facial-palsy", "weight": 3},
     {"id": "newborn-sepsis", "weight": 1.6},
     {"id": "ear-infection", "weight": 0.8},
     {"id": "meningitis-encephalitis", "weight": 0.9},
@@ -23119,12 +23110,12 @@ OPD_DATA.add("infantPresentations", {
     {"id": "injury-abuse", "weight": 0.4}
    ],
    "facenumb": [
-    {"id": "birth-facial-palsy", "weight": 2.0},
+    {"id": "birth-facial-palsy", "weight": 2},
     {"id": "newborn-sepsis", "weight": 1.6},
     {"id": "injury-abuse", "weight": 0.5}
    ],
    "bulb": [
-    {"id": "newborn-sepsis", "weight": 3.0},
+    {"id": "newborn-sepsis", "weight": 3},
     {"id": "low-sugar", "weight": 1.6},
     {"id": "meningitis-encephalitis", "weight": 1.4},
     {"id": "floppy-infant", "weight": 1.5},
@@ -23134,8 +23125,8 @@ OPD_DATA.add("infantPresentations", {
     {"id": "krait-bite", "weight": 0.6}
    ],
    "tetany": [
-    {"id": "newborn-fits", "weight": 2.0},
-    {"id": "tetanus", "weight": 1.0},
+    {"id": "newborn-fits", "weight": 2},
+    {"id": "tetanus", "weight": 1},
     {"id": "low-sugar", "weight": 1.4},
     {"id": "newborn-sepsis", "weight": 1.4}
    ]
@@ -23346,12 +23337,28 @@ OPD_DATA.add("infantPresentations", {
     "clues": [
      {
       "text": "Few wet nappies, little milk, lost weight",
-      "keywords": ["no urine", "no wet nappy", "less urine", "little milk", "not enough milk", "weight loss", "losing weight"]
+      "keywords": [
+       "no urine",
+       "no wet nappy",
+       "less urine",
+       "little milk",
+       "not enough milk",
+       "weight loss",
+       "losing weight"
+      ]
      }
     ],
     "said": [
      {
-      "words": ["no urine", "no wet nappy", "less urine", "little milk", "not enough milk", "weight loss", "losing weight"],
+      "words": [
+       "no urine",
+       "no wet nappy",
+       "less urine",
+       "little milk",
+       "not enough milk",
+       "weight loss",
+       "losing weight"
+      ],
       "add": 1.8
      }
     ]
@@ -23748,23 +23755,11 @@ OPD_DATA.add("infantPresentations", {
    },
    {"id": "sugar", "ddx": "low-sugar", "text": "Hypoglycaemia: RBS at once"},
    {"id": "brain", "ddx": "meningitis-encephalitis", "text": "Meningitis: high cry, full fontanelle, a seizure"},
-   {
-    "id": "yellow",
-    "ddx": "bilirubin-encephalopathy",
-    "text": "Bilirubin encephalopathy: yellow, limp then arched"
-   },
+   {"id": "yellow", "ddx": "bilirubin-encephalopathy", "text": "Bilirubin encephalopathy: yellow, limp then arched"},
    {"id": "milk", "ddx": "mother-medicine", "text": "Opioid in the milk: slow breathing, miosis"},
    {"id": "cold", "ddx": "hypothermia", "text": "Hypothermia: under 35.5 °C, the chest is cold"},
-   {
-    "id": "birth",
-    "ddx": "birth-asphyxia",
-    "text": "Birth asphyxia: did not cry, limp, seizures in the first 3 days"
-   },
-   {
-    "id": "harm",
-    "ddx": "injury-abuse",
-    "text": "Non-accidental injury: a bruise, a full fontanelle, no clear story"
-   },
+   {"id": "birth", "ddx": "birth-asphyxia", "text": "Birth asphyxia: did not cry, limp, seizures in the first 3 days"},
+   {"id": "harm", "ddx": "injury-abuse", "text": "Non-accidental injury: a bruise, a full fontanelle, no clear story"},
    {"id": "gut", "ddx": "volvulus", "text": "Volvulus: bilious vomiting"}
   ],
   "do": [
@@ -23827,12 +23822,12 @@ OPD_DATA.add("infantPresentations", {
    "drowsy": [
     {"id": "newborn-sepsis", "weight": 3.4},
     {"id": "low-sugar", "weight": 2.8},
-    {"id": "meningitis-encephalitis", "weight": 2.0},
+    {"id": "meningitis-encephalitis", "weight": 2},
     {"id": "bilirubin-encephalopathy", "weight": 1.5},
     {"id": "dry-baby", "weight": 1.6},
     {"id": "hypothermia", "weight": 1.3},
-    {"id": "mother-medicine", "weight": 1.0},
-    {"id": "birth-asphyxia", "weight": 1.0},
+    {"id": "mother-medicine", "weight": 1},
+    {"id": "birth-asphyxia", "weight": 1},
     {"id": "newborn-fits", "weight": 1.1},
     {"id": "apnoea-early", "weight": 0.8},
     {"id": "head-injury", "weight": 0.7},
@@ -23846,7 +23841,7 @@ OPD_DATA.add("infantPresentations", {
    ],
    "coma": [
     {"id": "newborn-sepsis", "weight": 3.2},
-    {"id": "low-sugar", "weight": 3.0},
+    {"id": "low-sugar", "weight": 3},
     {"id": "meningitis-encephalitis", "weight": 2.1},
     {"id": "apnoea-early", "weight": 1.4},
     {"id": "birth-asphyxia", "weight": 1.2},
@@ -23855,8 +23850,8 @@ OPD_DATA.add("infantPresentations", {
     {"id": "newborn-fits", "weight": 1.5},
     {"id": "mother-medicine", "weight": 1.1},
     {"id": "injury-abuse", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
-    {"id": "heart-failure", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
+    {"id": "heart-failure", "weight": 1},
     {"id": "volvulus", "weight": 0.7},
     {"id": "dry-baby", "weight": 0.8},
     {"id": "poisoning", "weight": 0.8},
@@ -23870,30 +23865,843 @@ OPD_DATA.add("infantPresentations", {
     {"id": "meningitis-encephalitis", "weight": 2.5},
     {"id": "newborn-sepsis", "weight": 2.3},
     {"id": "birth-asphyxia", "weight": 1.3},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "bilirubin-encephalopathy", "weight": 0.8},
     {"id": "injury-abuse", "weight": 0.9}
    ],
    "confused": [
-    {"id": "newborn-sepsis", "weight": 3.0},
+    {"id": "newborn-sepsis", "weight": 3},
     {"id": "low-sugar", "weight": 2.6},
-    {"id": "meningitis-encephalitis", "weight": 2.0},
-    {"id": "bilirubin-encephalopathy", "weight": 1.0},
-    {"id": "dry-baby", "weight": 1.0},
-    {"id": "hypothermia", "weight": 1.0},
-    {"id": "newborn-fits", "weight": 1.0}
+    {"id": "meningitis-encephalitis", "weight": 2},
+    {"id": "bilirubin-encephalopathy", "weight": 1},
+    {"id": "dry-baby", "weight": 1},
+    {"id": "hypothermia", "weight": 1},
+    {"id": "newborn-fits", "weight": 1}
    ],
    "agitated": [
     {"id": "meningitis-encephalitis", "weight": 2.2},
-    {"id": "low-sugar", "weight": 2.0},
-    {"id": "newborn-sepsis", "weight": 2.0},
-    {"id": "mother-medicine", "weight": 1.0},
-    {"id": "newborn-fits", "weight": 1.0}
+    {"id": "low-sugar", "weight": 2},
+    {"id": "newborn-sepsis", "weight": 2},
+    {"id": "mother-medicine", "weight": 1},
+    {"id": "newborn-fits", "weight": 1}
    ],
    "slow": [
-    {"id": "newborn-sepsis", "weight": 2.0},
+    {"id": "newborn-sepsis", "weight": 2},
     {"id": "floppy-infant", "weight": 1.5}
    ]
   }
+ },
+ "fits": {
+  "title": "Fits or jerks in a young baby",
+  "ages": ["infant"],
+  "ddx": [
+   {
+    "id": "newborn-fits",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Jerks or stiffens",
+      "keywords": [
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit",
+       "jerking",
+       "stiffening",
+       "stiffens",
+       "twitching"
+      ]
+     },
+     {
+      "text": "Lip smacking, cycling, eyes to one side",
+      "keywords": ["lip smacking", "cycling", "eyes to one side", "staring", "eye deviation"]
+     },
+     {
+      "text": "Hard birth, slow to cry",
+      "keywords": ["birth asphyxia", "did not cry at birth", "difficult delivery", "resuscitated"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit",
+       "lip smacking",
+       "cycling",
+       "stiffening",
+       "stiffens"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "newborn-sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Feeds less, or stopped",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     },
+     {
+      "text": "Fever, or cold to touch",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold to touch",
+       "cold body"
+      ]
+     },
+     {
+      "text": "Drowsy, floppy, moves less",
+      "keywords": ["drowsy", "floppy", "lethargic", "less active", "moves less", "limp"]
+     }
+    ]
+   },
+   {
+    "id": "low-sugar",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Jittery, sweaty, floppy",
+      "keywords": ["jittery", "jitteriness", "trembling", "shaking", "sweating", "floppy"]
+     },
+     {
+      "text": "Small, early, or mother with diabetes",
+      "keywords": ["preterm", "premature", "low birth weight", "small baby", "mother diabetic", "diabetic mother", "gdm"]
+     },
+     {
+      "text": "Not fed",
+      "keywords": [
+       "not feeding",
+       "poor feeding",
+       "feeding poorly",
+       "not sucking",
+       "stopped feeding",
+       "stopped sucking",
+       "refusing feeds",
+       "refusing to feed",
+       "refuses to feed",
+       "refusal of feeds",
+       "not feeding well",
+       "feeds less",
+       "reduced feeding",
+       "not taking feeds",
+       "not breastfeeding",
+       "sucks poorly",
+       "refuses to suck",
+       "refusing to suck",
+       "not sucking well",
+       "does not suck"
+      ]
+     }
+    ],
+    "people": [
+     {"toM": 0.3, "add": 0.5}
+    ],
+    "said": [
+     {
+      "words": ["jittery", "jitteriness", "diabetic mother", "mother diabetic", "gdm"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "High cry, irritable, bulging fontanelle",
+      "keywords": ["high pitched cry", "irritable", "shrill cry", "bulging fontanelle"]
+     },
+     {
+      "text": "Fever or seizures",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["bulging fontanelle", "high pitched cry"],
+      "add": 0.6
+     }
+    ]
+   },
+   {
+    "id": "birth-asphyxia",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Did not cry at birth, bagged, long labour",
+      "keywords": [
+       "did not cry at birth",
+       "not cried at birth",
+       "did not cry after birth",
+       "cried late",
+       "delayed cry",
+       "birth asphyxia",
+       "needed bagging",
+       "needed resuscitation",
+       "difficult delivery",
+       "prolonged labour",
+       "hard birth"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "did not cry at birth",
+       "not cried at birth",
+       "did not cry after birth",
+       "cried late",
+       "delayed cry",
+       "birth asphyxia",
+       "needed bagging",
+       "needed resuscitation",
+       "difficult delivery",
+       "prolonged labour",
+       "hard birth"
+      ],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "brief-spell",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Under a minute, now normal",
+      "keywords": ["few seconds", "less than a minute", "1 minute", "one minute", "now normal", "now well", "recovered"]
+     },
+     {
+      "text": "Blue or pale, limp or stiff",
+      "keywords": [
+       "stops breathing",
+       "stopped breathing",
+       "apnoea",
+       "apnea",
+       "turned blue",
+       "turns blue",
+       "blue lips",
+       "blue spell",
+       "blue spells",
+       "cyanosis",
+       "cyanosed",
+       "bluish lips",
+       "pale",
+       "limp",
+       "floppy",
+       "stiff"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["now normal", "now well"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "normal-startle",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Only in sleep, stops on holding",
+      "keywords": [
+       "in sleep",
+       "while sleeping",
+       "during sleep",
+       "stops on holding",
+       "stops when held",
+       "startles",
+       "startle"
+      ]
+     },
+     {
+      "text": "Feeds well",
+      "keywords": ["feeding well", "active", "well baby"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "in sleep",
+       "while sleeping",
+       "during sleep",
+       "stops on holding",
+       "stops when held",
+       "startles",
+       "startle"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "heart-failure",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Blue or grey",
+      "keywords": ["blue", "blue lips", "grey", "cyanosis", "turns blue", "turned blue"]
+     },
+     {
+      "text": "Tires on feeding, a murmur",
+      "keywords": [
+       "tires while feeding",
+       "sweating while feeding",
+       "murmur",
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery"
+      ],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "apnoea-early",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Stops breathing",
+      "keywords": ["stops breathing", "stopped breathing", "apnoea", "apnea"]
+     },
+     {
+      "text": "Born early",
+      "keywords": ["preterm", "premature", "born early"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["stops breathing", "stopped breathing", "apnoea", "apnea"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "pertussis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Coughs, then blue",
+      "keywords": ["cough", "coughing", "bouts of cough"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["cough", "coughing", "bouts of cough"],
+      "add": 1.4
+     }
+    ]
+   },
+   {
+    "id": "infant-reflux",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Milk in the mouth, after a feed",
+      "keywords": [
+       "after feed",
+       "after feeding",
+       "after feeds",
+       "vomits milk",
+       "spits milk",
+       "milk from nose",
+       "choking on feeds"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["after feed", "after feeding", "after feeds"],
+      "add": 1
+     }
+    ]
+   },
+   {
+    "id": "fast-heartbeat",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Palpitations, pale",
+      "keywords": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast",
+       "pale"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "tetanus",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Cannot open the mouth, spasms on touch",
+      "keywords": ["cannot open mouth", "lockjaw", "spasm", "spasms", "stiff on touch"]
+     },
+     {
+      "text": "Home birth, cord treated with something",
+      "keywords": ["home delivery", "home birth", "cord", "umbilical"]
+     }
+    ],
+    "toM": 1.2,
+    "said": [
+     {
+      "words": [
+       "cannot open mouth",
+       "lockjaw",
+       "spasm",
+       "spasms",
+       "tetanus",
+       "stiff on touch",
+       "spasms when touched",
+       "spasms on touch",
+       "spasm on touch",
+       "stiff when touched",
+       "stiffens when touched",
+       "stiffens on touch",
+       "stiff when handled",
+       "stiff on handling",
+       "stiff on being touched"
+      ],
+      "add": 3
+     },
+     {
+      "words": ["cannot suck", "can not suck", "unable to suck", "stopped sucking", "not sucking", "cord cut", "mud"],
+      "add": 1.5
+     }
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall, a bruise, shaken, or no story",
+      "keywords": ["fall", "fell", "dropped", "bruise", "bruises", "shaken"]
+     }
+    ],
+    "said": [
+     {
+      "words": ["shaken", "dropped"],
+      "add": 1.5
+     }
+    ]
+   }
+  ],
+  "danger": [
+   {"id": "fits", "ddx": "newborn-fits", "text": "Seizures: jerks that go on when you hold the limb; sugar first"},
+   {"id": "sepsis", "ddx": "newborn-sepsis", "text": "Serious infection: feeds less, hot or cold, floppy"},
+   {"id": "harm", "ddx": "injury-abuse", "text": "Harm: bruise, tense fontanelle, no story"},
+   {
+    "id": "sugar",
+    "ddx": "low-sugar",
+    "text": "Hypoglycaemia: small, early, or a mother with diabetes; sugar first, in every one"
+   },
+   {"id": "tetanus", "ddx": "tetanus", "text": "Tetanus: cannot suck, stiff on touch, cord treated at home"}
+  ],
+  "course": [
+   {
+    "from": 0,
+    "text": "days 1 to 3: hard birth, hypoglycaemia, bleeding; after day 3: infection, low calcium, tetanus, disorders of birth"
+   }
+  ],
+  "do": [
+   {"text": "RBS now", "lead": true},
+   {"text": "Hold the limb: a jitter stops, a seizure goes on; watch the eyes", "lead": true},
+   {"text": "Temperature, fontanelle, breaths, SpO₂ of hand and foot, femoral pulses", "lead": true},
+   {"text": "Ask for a video; watch a feed"}
+  ],
+  "avoid": "Diazepam for a seizure in the first 4 weeks (tetanus is the exception: the hospital gives it); sending home the same hour after a blue spell",
+  "approach": [
+   {
+    "title": "At this age",
+    "points": [
+     "Any seizure means admission today. Sugar, then the seizure, then infection: treat for meningitis until it is excluded.",
+     "Hold the limb: a jitter stops, a seizure goes on. Jerks only in sleep that stop on waking, in a baby who feeds well, are harmless.",
+     "No diazepam for a seizure in the first 4 weeks: it can stop the breathing. Only tetanus is different, in hospital.",
+     "Under 4 weeks a PHC has no injection for a seizure: sugar, oxygen, warmth, first antibiotics, phone and refer now. From 4 weeks: diazepam (see Treatment), two doses at most."
+    ],
+    "sources": ["imnci-hosp2024", "imnci2025", "neml2025", "guide"]
+   }
+  ],
+  "alsoConsider": "Also consider: intracranial haemorrhage (no vitamin K), low calcium or sodium, a mother on opioids or sedatives, disorders of body chemistry, and spinal muscular atrophy (floppy, bright eyes).",
+  "moreWords": [
+   "jittery",
+   "jerking",
+   "stiffening",
+   "twitching",
+   "jerks in sleep",
+   "fit in a baby",
+   "baby fits",
+   "baby jerks",
+   "cycling movements",
+   "startles",
+   "tetanus",
+   "stiff on touch",
+   "spasms when touched",
+   "spasms on touch",
+   "spasm on touch",
+   "jitteriness",
+   "trembling",
+   "tremor",
+   "tremors",
+   "baby shaking",
+   "shaking of hands",
+   "jerks",
+   "jerks only in sleep",
+   "jerks when sleeping",
+   "abnormal movements",
+   "stiff and arching",
+   "uprolling of eyes",
+   "up rolling of eyes",
+   "eyes rolling up",
+   "eyes rolled up",
+   "rolling up of eyes",
+   "eye rolling",
+   "clusters of sudden bends",
+   "sudden bends",
+   "sudden bending",
+   "sudden bending of body",
+   "bending of body in clusters",
+   "jackknife spasms",
+   "jack knife spasms",
+   "jackknife",
+   "infantile spasms",
+   "infantile spasm",
+   "flexor spasms",
+   "flexor spasm",
+   "head nodding",
+   "nodding spells",
+   "bending spells",
+   "head nodding in clusters",
+   "nodding in clusters",
+   "nodding of head in clusters",
+   "salaam attacks",
+   "salaam spasms",
+   "spasms in clusters",
+   "bends in clusters",
+   "bends in rows",
+   "sudden bends in rows",
+   "stiff when touched",
+   "stiffens when touched",
+   "stiffens on touch",
+   "stiff when handled",
+   "stiff on handling",
+   "stiff on being touched"
+  ],
+  "extraExam": ["general", "fontanelle", "motor", "hydration", "heart", "chest", "cns", "skin"],
+  "siteDdx": {
+   "now": [
+    {"id": "newborn-fits", "weight": 2.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "meningitis-encephalitis", "weight": 1.5},
+    {"id": "low-sugar", "weight": 1.6},
+    {"id": "birth-asphyxia", "weight": 1.2},
+    {"id": "normal-startle", "weight": 1},
+    {"id": "brief-spell", "weight": 0.6},
+    {"id": "heart-failure", "weight": 0.3},
+    {"id": "apnoea-early", "weight": 0.5},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pertussis", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.7},
+    {"id": "fast-heartbeat", "weight": 0.3},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "first": [
+    {"id": "newborn-fits", "weight": 2.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "meningitis-encephalitis", "weight": 1.5},
+    {"id": "low-sugar", "weight": 1.6},
+    {"id": "birth-asphyxia", "weight": 1.2},
+    {"id": "normal-startle", "weight": 1},
+    {"id": "brief-spell", "weight": 0.6},
+    {"id": "heart-failure", "weight": 0.3},
+    {"id": "apnoea-early", "weight": 0.5},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pertussis", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.7},
+    {"id": "fast-heartbeat", "weight": 0.3},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "known": [
+    {"id": "newborn-fits", "weight": 2.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "meningitis-encephalitis", "weight": 1.5},
+    {"id": "low-sugar", "weight": 1.6},
+    {"id": "birth-asphyxia", "weight": 1.2},
+    {"id": "normal-startle", "weight": 1},
+    {"id": "brief-spell", "weight": 0.6},
+    {"id": "heart-failure", "weight": 0.3},
+    {"id": "apnoea-early", "weight": 0.5},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pertussis", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.7},
+    {"id": "fast-heartbeat", "weight": 0.3},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "fever": [
+    {"id": "newborn-fits", "weight": 2.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "meningitis-encephalitis", "weight": 1.5},
+    {"id": "low-sugar", "weight": 1.6},
+    {"id": "birth-asphyxia", "weight": 1.2},
+    {"id": "normal-startle", "weight": 1},
+    {"id": "brief-spell", "weight": 0.6},
+    {"id": "heart-failure", "weight": 0.3},
+    {"id": "apnoea-early", "weight": 0.5},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pertussis", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.7},
+    {"id": "fast-heartbeat", "weight": 0.3},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "preg": [
+    {"id": "newborn-fits", "weight": 2.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "meningitis-encephalitis", "weight": 1.5},
+    {"id": "low-sugar", "weight": 1.6},
+    {"id": "birth-asphyxia", "weight": 1.2},
+    {"id": "normal-startle", "weight": 1},
+    {"id": "brief-spell", "weight": 0.6},
+    {"id": "heart-failure", "weight": 0.3},
+    {"id": "apnoea-early", "weight": 0.5},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pertussis", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.7},
+    {"id": "fast-heartbeat", "weight": 0.3},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "part": [
+    {"id": "newborn-fits", "weight": 2.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "meningitis-encephalitis", "weight": 1.5},
+    {"id": "low-sugar", "weight": 1.6},
+    {"id": "birth-asphyxia", "weight": 1.2},
+    {"id": "normal-startle", "weight": 1},
+    {"id": "brief-spell", "weight": 0.6},
+    {"id": "heart-failure", "weight": 0.3},
+    {"id": "apnoea-early", "weight": 0.5},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pertussis", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.7},
+    {"id": "fast-heartbeat", "weight": 0.3},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "stare": [
+    {"id": "newborn-fits", "weight": 2.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "meningitis-encephalitis", "weight": 1.5},
+    {"id": "low-sugar", "weight": 1.6},
+    {"id": "birth-asphyxia", "weight": 1.2},
+    {"id": "normal-startle", "weight": 1},
+    {"id": "brief-spell", "weight": 0.6},
+    {"id": "heart-failure", "weight": 0.3},
+    {"id": "apnoea-early", "weight": 0.5},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pertussis", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.7},
+    {"id": "fast-heartbeat", "weight": 0.3},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "faint": [
+    {"id": "newborn-fits", "weight": 2.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "meningitis-encephalitis", "weight": 1.5},
+    {"id": "low-sugar", "weight": 1.6},
+    {"id": "birth-asphyxia", "weight": 1.2},
+    {"id": "normal-startle", "weight": 1},
+    {"id": "brief-spell", "weight": 0.6},
+    {"id": "heart-failure", "weight": 0.3},
+    {"id": "apnoea-early", "weight": 0.5},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pertussis", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.7},
+    {"id": "fast-heartbeat", "weight": 0.3},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "crying": [
+    {"id": "newborn-fits", "weight": 2.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "meningitis-encephalitis", "weight": 1.5},
+    {"id": "low-sugar", "weight": 1.6},
+    {"id": "birth-asphyxia", "weight": 1.2},
+    {"id": "normal-startle", "weight": 1},
+    {"id": "brief-spell", "weight": 0.6},
+    {"id": "heart-failure", "weight": 0.3},
+    {"id": "apnoea-early", "weight": 0.5},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pertussis", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.7},
+    {"id": "fast-heartbeat", "weight": 0.3},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "bends": [
+    {"id": "newborn-fits", "weight": 2.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "meningitis-encephalitis", "weight": 1.5},
+    {"id": "low-sugar", "weight": 1.6},
+    {"id": "birth-asphyxia", "weight": 1.2},
+    {"id": "normal-startle", "weight": 1},
+    {"id": "brief-spell", "weight": 0.6},
+    {"id": "heart-failure", "weight": 0.3},
+    {"id": "apnoea-early", "weight": 0.5},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pertussis", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.7},
+    {"id": "fast-heartbeat", "weight": 0.3},
+    {"id": "tetanus", "weight": 0.5}
+   ],
+   "sleep": [
+    {"id": "newborn-fits", "weight": 2.4},
+    {"id": "newborn-sepsis", "weight": 1.6},
+    {"id": "meningitis-encephalitis", "weight": 1.5},
+    {"id": "low-sugar", "weight": 1.6},
+    {"id": "birth-asphyxia", "weight": 1.2},
+    {"id": "normal-startle", "weight": 2.6},
+    {"id": "brief-spell", "weight": 0.6},
+    {"id": "heart-failure", "weight": 0.3},
+    {"id": "apnoea-early", "weight": 0.5},
+    {"id": "infant-reflux", "weight": 0.4},
+    {"id": "pertussis", "weight": 0.4},
+    {"id": "injury-abuse", "weight": 0.7},
+    {"id": "fast-heartbeat", "weight": 0.3},
+    {"id": "tetanus", "weight": 0.5}
+   ]
+  },
+  "sources": ["imnci2025", "imnci-hosp2024", "neml2025", "guide"],
+  "together": [
+   {
+    "all": [
+     ["cannot suck", "can not suck", "unable to suck", "stopped sucking", "not sucking"],
+     ["stiff", "stiffness", "spasm", "spasms"]
+    ],
+    "unless": []
+   }
+  ]
  }
 });

@@ -202,7 +202,15 @@ OPD_DATA.add("infantDdx", {
    "more": [
     {
      "text": "Cyanosis, apnoea or respiratory distress in a baby under 2 months: oxygen, clear the airway, RBS, first injections now (see Treatment), refer now",
-     "sameAs": ["pneumonia", "bronchiolitis", "heart-failure", "choanal-atresia", "apnoea-early", "wet-lung", "brief-spell"],
+     "sameAs": [
+      "pneumonia",
+      "bronchiolitis",
+      "heart-failure",
+      "choanal-atresia",
+      "apnoea-early",
+      "wet-lung",
+      "brief-spell"
+     ],
      "unless": [
       "blue spot",
       "blue spots",
@@ -781,6 +789,22 @@ OPD_DATA.add("infantDdx", {
    },
    {
     "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 25% solution for injection (100mL) plastic bottle",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "No 10% dextrose here (PHC): mix 2 parts of this with 3 parts sterile water, then 2 mL/kg of the mixture IV slowly; check again in 30 minutes",
+     "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
+    },
+    "note": "20 mL + 30 mL makes 50 mL of 10%. Never give it unmixed to a small child.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci-hosp2024", "guide", "imnci2025"]
+   },
+   {
+    "child": true,
     "formulary": "SODIUM CHLORIDE",
     "formulation": "Sodium chloride 0.9% solution for injection (500mL) plastic bottle",
     "classes": [],
@@ -806,7 +830,7 @@ OPD_DATA.add("infantDdx", {
    "urine-symptoms": 1.6,
    "back-pain": 0.8,
    "joint-pain": 1.4,
-   "chest-pain": 1.0,
+   "chest-pain": 1,
    "breathlessness": 1.7,
    "dizziness": 1.6,
    "rash-itch": 0.9,
@@ -818,10 +842,11 @@ OPD_DATA.add("infantDdx", {
    "eye": 0.6,
    "injury": 0.4,
    "mouth": 0.8,
-   "poison": 1.0,
+   "poison": 1,
    "ear": 1.4,
    "limb-weakness": 1.6,
-   "consciousness": 2.6
+   "consciousness": 2.6,
+   "fits": 1.6
   }
  },
  "volvulus": {
@@ -1391,7 +1416,8 @@ OPD_DATA.add("infantDdx", {
    "diarrhoea-vomiting": 1.6,
    "breathlessness": 0.4,
    "dizziness": 0.6,
-   "nose": 0.5
+   "nose": 0.5,
+   "fits": 0.4
   }
  },
  "hirschsprung": {
@@ -1640,10 +1666,7 @@ OPD_DATA.add("infantDdx", {
  "uti": {
   "name": "Urinary tract infection (UTI)",
   "short": "UTI",
-  "ask": [
-   "Fever, poor feeding, vomiting, or yellow for long?",
-   "A boy with a weak stream? The outflow may be blocked."
-  ],
+  "ask": ["Fever, poor feeding, vomiting, or yellow for long?", "A boy with a weak stream? The outflow may be blocked."],
   "tests": [
    {"test": "urine-re", "supports": "Clean catch or catheter, not a bag", "against": ""},
    {"test": "urine-culture", "supports": "Before the antibiotic", "against": ""},
@@ -1720,7 +1743,7 @@ OPD_DATA.add("infantDdx", {
    "Formula, or the mother takes much milk?",
    "Eczema?"
   ],
-  "weights": {"abdominal-pain": 0.9, "diarrhoea-vomiting": 1.0},
+  "weights": {"abdominal-pain": 0.9, "diarrhoea-vomiting": 1},
   "page": "cows-milk-allergy"
  },
  "injury-abuse": {
@@ -1753,7 +1776,16 @@ OPD_DATA.add("infantDdx", {
   "often": "undress the baby and look at all the skin, the mouth and the ears",
   "act": {
    "text": "A bruise or an injury that does not fit in a young baby: admit, keep the baby safe, tell the senior doctor today",
-   "words": ["bruise", "bruises", "shaken", "shaking the baby", "injury"],
+   "words": [
+    "bruise",
+    "bruises",
+    "shaken",
+    "shaking the baby",
+    "injury",
+    "bruising",
+    "bruise on head",
+    "bruises on head"
+   ],
    "more": [
     {
      "text": "Blood from the ear, or a blow to it, in a young baby: head injury and non-accidental injury until excluded. Nothing into the ear, undress, GCS, refer now",
@@ -1926,7 +1958,7 @@ OPD_DATA.add("infantDdx", {
    "abdominal-pain": 0.8,
    "headache": 1.3,
    "back-pain": 0.5,
-   "joint-pain": 1.0,
+   "joint-pain": 1,
    "chest-pain": 0.5,
    "dizziness": 0.6,
    "rash-itch": 0.4,
@@ -1940,7 +1972,8 @@ OPD_DATA.add("infantDdx", {
    "poison": 0.9,
    "ear": 0.3,
    "limb-weakness": 0.8,
-   "consciousness": 0.8
+   "consciousness": 0.8,
+   "fits": 0.7
   }
  },
  "meningitis-encephalitis": {
@@ -2004,7 +2037,8 @@ OPD_DATA.add("infantDdx", {
     "febrile convulsion",
     "febrile seizure",
     "febrile fit"
-   ]
+   ],
+   "sameAs": ["newborn-fits"]
   },
   "avoid": "Waiting for a lumbar puncture before the first injections; steroids at this age",
   "sources": ["imnci2025", "stg2024", "guide"],
@@ -2068,15 +2102,32 @@ OPD_DATA.add("infantDdx", {
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
     "sources": ["guide", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 25% solution for injection (100mL) plastic bottle",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "No 10% dextrose here (PHC): mix 2 parts of this with 3 parts sterile water, then 2 mL/kg of the mixture IV slowly; check again in 30 minutes",
+     "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
+    },
+    "note": "20 mL + 30 mL makes 50 mL of 10%. Never give it unmixed to a small child.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci-hosp2024", "guide", "imnci2025"]
    }
   ],
   "weights": {
    "fever": 2.2,
    "headache": 2.5,
    "diarrhoea-vomiting": 0.7,
-   "dizziness": 1.0,
+   "dizziness": 1,
    "limb-weakness": 0.9,
-   "consciousness": 1.6
+   "consciousness": 1.6,
+   "fits": 1.5
   },
   "page": "meningitis-child"
  },
@@ -2173,7 +2224,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "No other medicine. With a fever, treat as a serious infection until it is excluded.",
-  "weights": {"fever": 1.1, "cough": 2.2, "sore-throat": 0.9, "breathlessness": 1.0, "nose": 3.0},
+  "weights": {"fever": 1.1, "cough": 2.2, "sore-throat": 0.9, "breathlessness": 1, "nose": 3},
   "page": "urti-child"
  },
  "too-warm": {
@@ -3557,7 +3608,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"fever": 0.8, "joint-pain": 2.0, "limb-weakness": 1.6},
+  "weights": {"fever": 0.8, "joint-pain": 2, "limb-weakness": 1.6},
   "page": "bonejoint-child"
  },
  "pneumonia": {
@@ -3812,7 +3863,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"cough": 1.3, "breathlessness": 0.6, "dizziness": 0.6},
+  "weights": {"cough": 1.3, "breathlessness": 0.6, "dizziness": 0.6, "fits": 0.4},
   "page": "pertussis"
  },
  "heart-failure": {
@@ -3885,10 +3936,11 @@ OPD_DATA.add("infantDdx", {
   "weights": {
    "cough": 1,
    "chest-pain": 0.6,
-   "breathlessness": 1.0,
+   "breathlessness": 1,
    "dizziness": 0.7,
    "limb-weakness": 0.4,
-   "consciousness": 0.8
+   "consciousness": 0.8,
+   "fits": 0.3
   }
  },
  "laryngomalacia": {
@@ -4014,7 +4066,26 @@ OPD_DATA.add("infantDdx", {
     "stiff body",
     "body stiff",
     "spasms",
-    "stiffness"
+    "stiffness",
+    "tetanus",
+    "spasms when touched",
+    "spasms on touch",
+    "spasm on touch",
+    "stiff when touched",
+    "stiffens when touched",
+    "stiffens on touch",
+    "stiff when handled",
+    "stiff on handling",
+    "stiff on being touched"
+   ],
+   "more": [
+    {
+     "text": "A newborn who sucked and now cannot open the mouth, or goes stiff on touch: tetanus. Quiet dark room, no oral feeds, refer now, notify",
+     "all": [
+      ["cannot suck", "can not suck", "unable to suck", "stopped sucking", "not sucking"],
+      ["stiff", "stiffness", "spasm", "spasms"]
+     ]
+    }
    ]
   },
   "avoid": "Bright light, noise and handling",
@@ -4030,7 +4101,7 @@ OPD_DATA.add("infantDdx", {
      "text": "15 mg/kg IV once, then 7.5 mg/kg 12-hourly from the next day",
      "calc": {"mgPerKg": 15, "maxMg": 90, "per": "first dose", "roundTo": 5, "perMl": 5}
     },
-    "note": "When the bowel is dying or burst, with ampicillin and gentamicin.",
+    "note": "For tetanus, in hospital, with the immunoglobulin.",
     "link": "#/drug/metronidazole",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -4039,7 +4110,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"sore-throat": 0.5, "dizziness": 0.3, "mouth": 0.3, "ear": 0.1, "limb-weakness": 0.2}
+  "weights": {"sore-throat": 0.5, "dizziness": 0.3, "mouth": 0.3, "ear": 0.1, "limb-weakness": 0.2, "fits": 0.5}
  },
  "hydrocephalus": {
   "name": "Hydrocephalus",
@@ -4343,10 +4414,7 @@ OPD_DATA.add("infantDdx", {
    ["bladder", 2]
   ],
   "look": [
-   {
-    "sys": "msk",
-    "text": "Sac, tuft of hair, red mark or fat lump in the middle line; leg movement, anus, head size"
-   }
+   {"sys": "msk", "text": "Sac, tuft of hair, red mark or fat lump in the middle line; leg movement, anus, head size"}
   ],
   "act": {
    "text": "A sac or swelling in the middle of the back: cover with a clean wet dressing, lie on the tummy, no latex, refer today; if it leaks, first injections now",
@@ -4425,7 +4493,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "Clavicle: pin the sleeve to the vest for 2 weeks. Arm or thigh: splint, and the bone surgeon.",
-  "weights": {"joint-pain": 1.2, "injury": 1.0, "limb-weakness": 1.0}
+  "weights": {"joint-pain": 1.2, "injury": 1, "limb-weakness": 1}
  },
  "birth-nerve": {
   "page": "neonatal-brachial-plexus-palsy",
@@ -4722,7 +4790,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["neml2025", "guide"]
    }
   ],
-  "weights": {"breathlessness": 0.4, "dizziness": 0.4}
+  "weights": {"breathlessness": 0.4, "dizziness": 0.4, "fits": 0.3}
  },
  "pneumothorax": {
   "name": "Pneumothorax",
@@ -4812,7 +4880,7 @@ OPD_DATA.add("infantDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"breathlessness": 0.7, "dizziness": 0.7, "consciousness": 0.8}
+  "weights": {"breathlessness": 0.7, "dizziness": 0.7, "consciousness": 0.8, "fits": 0.5}
  },
  "normal-breathing": {
   "page": "newborn-examination",
@@ -4879,10 +4947,40 @@ OPD_DATA.add("infantDdx", {
     "stiffens",
     "twitching",
     "lip smacking",
-    "cycling"
+    "cycling",
+    "uprolling of eyes",
+    "up rolling of eyes",
+    "eyes rolling up",
+    "eyes rolled up",
+    "rolling up of eyes",
+    "eye rolling",
+    "clusters of sudden bends",
+    "sudden bends",
+    "sudden bending",
+    "sudden bending of body",
+    "bending of body in clusters",
+    "jackknife spasms",
+    "jack knife spasms",
+    "jackknife",
+    "infantile spasms",
+    "infantile spasm",
+    "flexor spasms",
+    "flexor spasm",
+    "head nodding",
+    "nodding spells",
+    "bending spells",
+    "head nodding in clusters",
+    "nodding in clusters",
+    "nodding of head in clusters",
+    "salaam attacks",
+    "salaam spasms",
+    "spasms in clusters",
+    "bends in clusters",
+    "bends in rows",
+    "sudden bends in rows"
    ]
   },
-  "avoid": "Diazepam in the first 4 weeks",
+  "avoid": "Anything by mouth while fitting",
   "sources": ["guide", "imnci2025"],
   "treatment": [
    {
@@ -4899,7 +4997,29 @@ OPD_DATA.add("infantDdx", {
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["guide", "imnci2025"]
+    "sources": ["imnci-hosp2024", "guide", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DIAZEPAM",
+    "formulation": "Diazepam 5mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "Only from 4 weeks of age, and only while fitting: 0.5 mg/kg by the rectum, or 0.3 mg/kg IV very slowly; once more after 10 minutes if still fitting",
+     "calc": {
+      "parts": [
+       {"say": "by the rectum", "mgPerKg": 0.5, "maxMg": 3, "roundTo": 0.1},
+       {"say": "or IV", "mgPerKg": 0.3, "maxMg": 1.8, "roundTo": 0.1}
+      ],
+      "unit": "mg"
+     }
+    },
+    "note": "5 mg in each mL: use a 1 mL syringe. Two doses at most, counting any given before. Watch the breathing, with a bag and mask ready.",
+    "link": "#/drug/diazepam",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null, "minAgeM": 1},
+    "renal": [],
+    "sources": ["imnci-hosp2024", "imnci2025", "neml2025"]
    },
    {
     "child": true,
@@ -4911,11 +5031,27 @@ OPD_DATA.add("infantDdx", {
      "text": "Seizures, after the sugar is treated: 20 mg/kg IV over 20 minutes; still fitting: 10 mg/kg more, once or twice",
      "calc": {"mgPerKg": 20, "maxMg": 120, "per": "dose", "roundTo": 1}
     },
-    "note": "200 mg in each mL: dilute with saline to measure it. At most 40 mg/kg in a day. Watch the breathing. No diazepam in the first 4 weeks.",
-    "link": null,
+    "note": "200 mg in each mL: dilute with saline to measure it. At most 40 mg/kg in a day. Watch the breathing. No diazepam for it in the first 4 weeks.",
+    "link": "#/drug/phenobarbital",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["imnci2025", "guide"]
+    "sources": ["imnci-hosp2024", "guide"]
+   },
+   {
+    "child": true,
+    "formulary": "PHENYTOIN",
+    "formulation": "Phenytoin 50mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Still fitting after 40 mg/kg of phenobarbital: 20 mg/kg in saline IV over 20 to 30 minutes, with the heart watched",
+     "calc": {"mgPerKg": 20, "maxMg": 120, "per": "dose", "roundTo": 1}
+    },
+    "note": "Never in dextrose. Not with heart disease. Phone the newborn unit.",
+    "link": "#/drug/phenytoin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci-hosp2024", "guide"]
    },
    {
     "child": true,
@@ -4931,7 +5067,7 @@ OPD_DATA.add("infantDdx", {
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["imnci2025", "guide"]
+    "sources": ["imnci-hosp2024", "guide"]
    },
    {
     "child": true,
@@ -4940,10 +5076,10 @@ OPD_DATA.add("infantDdx", {
     "classes": ["penicillin"],
     "role": "severe",
     "dose": {
-     "text": "50 mg/kg IM or IV: twice a day in the first week of life, 3 times a day after it",
+     "text": "First dose, before the journey: 50 mg/kg IM or IV",
      "calc": {"mgPerKg": 50, "maxMg": 300, "per": "dose", "roundTo": 5, "perMl": 200}
     },
-    "note": "First dose now, then refer. 500 mg in 2.1 mL of sterile water makes 2.5 mL.",
+    "note": "500 mg in 2.1 mL of sterile water makes 2.5 mL. Going on in hospital until meningitis is excluded: 200 mg/kg a day, that is 100 mg/kg twice a day in the first week of life, about 65 mg/kg 3 times a day after it.",
     "link": "#/drug/ampicillin",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -4953,7 +5089,7 @@ OPD_DATA.add("infantDdx", {
       "text": "NEMF: CrCl 10 to 50, every 6 to 12 hours; under 10, every 12 to 24 hours."
      }
     ],
-    "sources": ["imnci2025"]
+    "sources": ["imnci2025", "imnci-hosp2024"]
    },
    {
     "child": true,
@@ -4976,9 +5112,26 @@ OPD_DATA.add("infantDdx", {
      }
     ],
     "sources": ["imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 25% solution for injection (100mL) plastic bottle",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "No 10% dextrose here (PHC): mix 2 parts of this with 3 parts sterile water, then 2 mL/kg of the mixture IV slowly; check again in 30 minutes",
+     "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
+    },
+    "note": "20 mL + 30 mL makes 50 mL of 10%. Never give it unmixed to a small child.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci-hosp2024", "guide", "imnci2025"]
    }
   ],
-  "weights": {"dizziness": 1.4, "poison": 0.5, "limb-weakness": 0.6, "consciousness": 1.0}
+  "weights": {"dizziness": 1.4, "poison": 0.5, "limb-weakness": 0.6, "consciousness": 1, "fits": 2.4},
+  "unsuitedVerdict": "Under 4 weeks a PHC has no injection for the seizure: sugar, oxygen, warmth, first antibiotics, phone and refer now."
  },
  "low-sugar": {
   "page": "neonatal-hypoglycaemia",
@@ -4994,7 +5147,18 @@ OPD_DATA.add("infantDdx", {
   "exam": ["general", "hydration", "motor"],
   "act": {
    "text": "Drowsy, floppy, jittery or fitting: check the sugar now. Under 45 mg/dL: treat (see Treatment), feed, check again in 30 minutes",
-   "words": ["low sugar", "hypoglycaemia", "hypoglycemia", "jittery", "jitteriness", "trembling", "shaking"],
+   "words": [
+    "low sugar",
+    "hypoglycaemia",
+    "hypoglycemia",
+    "jittery",
+    "jitteriness",
+    "trembling",
+    "shaking",
+    "tremor",
+    "tremors",
+    "sugarlow"
+   ],
    "more": [
     {
      "text": "Floppy or weak baby: RBS at once. Under 45 mg/dL: treat (see Treatment), feed, check again in 30 minutes",
@@ -5068,9 +5232,25 @@ OPD_DATA.add("infantDdx", {
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
     "sources": ["guide", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 25% solution for injection (100mL) plastic bottle",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "No 10% dextrose here (PHC): mix 2 parts of this with 3 parts sterile water, then 2 mL/kg of the mixture IV slowly; check again in 30 minutes",
+     "calc": {"mgPerKg": 2, "maxMg": 12, "per": "dose", "roundTo": 1, "unit": "mL"}
+    },
+    "note": "20 mL + 30 mL makes 50 mL of 10%. Never give it unmixed to a small child.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["imnci-hosp2024", "guide", "imnci2025"]
    }
   ],
-  "weights": {"dizziness": 1.2, "poison": 0.9, "limb-weakness": 1.0, "consciousness": 2.2}
+  "weights": {"dizziness": 1.2, "poison": 0.9, "limb-weakness": 1, "consciousness": 2.2, "fits": 1.6}
  },
  "brief-spell": {
   "page": "brue-sids",
@@ -5091,14 +5271,14 @@ OPD_DATA.add("infantDdx", {
    "text": "A blue, limp or stiff spell under 2 months, even if now normal: sugar and SpO₂ now, ECG, admit today",
    "words": ["now normal", "now well", "recovered"],
    "only": {
-    "complaints": ["dizziness"]
+    "complaints": ["dizziness", "fits"]
    }
   },
   "avoid": "Sending home the same hour",
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Under 2 months: admit and watch SpO₂ and heart for 24 hours; look for infection, reflux, a seizure, the heart and harm.",
-  "weights": {"dizziness": 0.9}
+  "weights": {"dizziness": 0.9, "fits": 0.6}
  },
  "normal-startle": {
   "page": "newborn-examination",
@@ -5116,7 +5296,7 @@ OPD_DATA.add("infantDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Harmless; gone by 3 months. A video helps. Awake, with the eyes moving, or blue: a seizure.",
-  "weights": {"dizziness": 0.9}
+  "weights": {"dizziness": 0.9, "fits": 1}
  },
  "newborn-rash": {
   "page": "neonatal-rashes",
@@ -6023,7 +6203,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "Nothing to give: watch for 24 hours. At a PHC, move early to a hospital with antivenom, while still well.",
-  "weights": {"snake-bite": 3.0},
+  "weights": {"snake-bite": 3},
   "page": "snakebite-adult"
  },
  "pit-viper-bite": {
@@ -12478,7 +12658,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "Wash for 15 minutes and send the patient today to where the vaccine and RIG are kept.",
-  "weights": {"animal-bite": 3.0},
+  "weights": {"animal-bite": 3},
   "page": "rabies-adult"
  },
  "rabies-cat2": {
@@ -12781,7 +12961,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "First injections now, keep warm, sugar, and refer today.",
-  "weights": {"animal-bite": 1.0},
+  "weights": {"animal-bite": 1},
   "page": "animal-bite-wounds"
  },
  "rat-bite": {
@@ -17631,7 +17811,7 @@ OPD_DATA.add("infantDdx", {
    }
   ],
   "noFirstLineVerdict": "Refer now: fluid, sugar and seizures are managed in a NICU. Infection looks the same: treat it too. Hearing, vision and development are followed for years.",
-  "weights": {"consciousness": 0.9}
+  "weights": {"consciousness": 0.9, "fits": 1.2}
  },
  "mother-medicine": {
   "page": "neonatal-abstinence-syndrome",

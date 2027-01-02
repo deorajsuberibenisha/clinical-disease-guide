@@ -1574,7 +1574,15 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "After fatty food",
-      "keywords": ["fatty food", "fatty meal", "fatty foods", "oily food", "after fatty", "after oily", "fried food"]
+      "keywords": [
+       "fatty food",
+       "fatty meal",
+       "fatty foods",
+       "oily food",
+       "after fatty",
+       "after oily",
+       "fried food"
+      ]
      },
      {
       "text": "Goes to the right shoulder or back",
@@ -1756,7 +1764,15 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Hard or rare stools",
-      "keywords": ["constipation", "constipated", "hard stool", "hard stools", "straining", "not opened bowels", "no stool for"]
+      "keywords": [
+       "constipation",
+       "constipated",
+       "hard stool",
+       "hard stools",
+       "straining",
+       "not opened bowels",
+       "no stool for"
+      ]
      },
      {
       "text": "On a medicine that slows the bowel",
@@ -1878,7 +1894,16 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Syncope, or pain at the shoulder tip",
-      "keywords": ["fainted", "fainting", "faint", "collapse", "collapsed", "syncope", "passed out", "shoulder tip"]
+      "keywords": [
+       "fainted",
+       "fainting",
+       "faint",
+       "collapse",
+       "collapsed",
+       "syncope",
+       "passed out",
+       "shoulder tip"
+      ]
      }
     ],
     "days": [
@@ -1895,11 +1920,28 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Dyspareunia, or intermenstrual bleeding",
-      "keywords": ["dyspareunia", "pain on sex", "pain during sex", "painful intercourse", "intermenstrual", "between periods"]
+      "keywords": [
+       "dyspareunia",
+       "pain on sex",
+       "pain during sex",
+       "painful intercourse",
+       "intermenstrual",
+       "between periods"
+      ]
      },
      {
       "text": "New partner, IUD, or a recent delivery or abortion",
-      "keywords": ["new partner", "iud", "iucd", "copper t", "abortion", "miscarriage", "recent delivery", "sti", "std"]
+      "keywords": [
+       "new partner",
+       "iud",
+       "iucd",
+       "copper t",
+       "abortion",
+       "miscarriage",
+       "recent delivery",
+       "sti",
+       "std"
+      ]
      },
      {
       "text": "Tender cervix",
@@ -2053,7 +2095,14 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Burning or frequent urine",
-      "keywords": ["burning urine", "burning micturition", "burning urination", "dysuria", "frequency", "frequent urination"]
+      "keywords": [
+       "burning urine",
+       "burning micturition",
+       "burning urination",
+       "dysuria",
+       "frequency",
+       "frequent urination"
+      ]
      }
     ]
    },
@@ -2089,7 +2138,15 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "On and off for months",
-      "keywords": ["on and off", "off and on", "comes and goes", "intermittent", "recurrent", "for years", "for months"]
+      "keywords": [
+       "on and off",
+       "off and on",
+       "comes and goes",
+       "intermittent",
+       "recurrent",
+       "for years",
+       "for months"
+      ]
      },
      {
       "text": "Better after passing stool",
@@ -2165,7 +2222,13 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Dysphagia, or vomiting old food",
-      "keywords": ["dysphagia", "difficulty swallowing", "trouble swallowing", "vomiting old food", "persistent vomiting"]
+      "keywords": [
+       "dysphagia",
+       "difficulty swallowing",
+       "trouble swallowing",
+       "vomiting old food",
+       "persistent vomiting"
+      ]
      },
      {
       "text": "Anaemia or melaena",
@@ -2186,7 +2249,15 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Sweating or breathlessness",
-      "keywords": ["sweating", "sweaty", "breathless", "breathlessness", "shortness of breath", "sob", "cold sweat"]
+      "keywords": [
+       "sweating",
+       "sweaty",
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "sob",
+       "cold sweat"
+      ]
      },
      {
       "text": "Goes to the arm, jaw or chest",
@@ -2262,7 +2333,15 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Worse on moving or lifting",
-      "keywords": ["worse on bending", "worse on lifting", "lifting", "heavy work", "heavy lifting", "strain", "twisted"]
+      "keywords": [
+       "worse on bending",
+       "worse on lifting",
+       "lifting",
+       "heavy work",
+       "heavy lifting",
+       "strain",
+       "twisted"
+      ]
      },
      {
       "text": "Back pain, or a band round one side",
@@ -2276,7 +2355,17 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Diabetes, or thirst with polyuria",
-      "keywords": ["diabetes", "diabetic", "dm", "t1dm", "t2dm", "polyuria", "polydipsia", "very thirsty", "thirsty"]
+      "keywords": [
+       "diabetes",
+       "diabetic",
+       "dm",
+       "t1dm",
+       "t2dm",
+       "polyuria",
+       "polydipsia",
+       "very thirsty",
+       "thirsty"
+      ]
      },
      {
       "text": "Vomiting",
@@ -2352,7 +2441,14 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Irregular pulse, or a recent MI",
-      "keywords": ["atrial fibrillation", "irregular pulse", "af", "irregularly irregular", "recent heart attack", "recent mi"]
+      "keywords": [
+       "atrial fibrillation",
+       "irregular pulse",
+       "af",
+       "irregularly irregular",
+       "recent heart attack",
+       "recent mi"
+      ]
      },
      {
       "text": "Severe pain with a soft abdomen",
@@ -2518,7 +2614,13 @@ OPD_DATA.add("presentations", {
       "add": -2
      },
      {
-      "words": ["night blindness", "blind at night", "cannot see at night", "can not see at night", "poor vision at night"],
+      "words": [
+       "night blindness",
+       "blind at night",
+       "cannot see at night",
+       "can not see at night",
+       "poor vision at night"
+      ],
       "add": -5
      },
      {
@@ -2633,12 +2735,12 @@ OPD_DATA.add("presentations", {
      "peptic ulcer"
     ],
     "ddx": [
-     {"id": "gastritis-ulcer", "weight": 3.0},
+     {"id": "gastritis-ulcer", "weight": 3},
      {"id": "gord", "weight": 2.8},
      {"id": "biliary", "weight": 2.6},
      {"id": "pancreatitis", "weight": 2.4},
      {"id": "stomach-cancer", "weight": 2.2},
-     {"id": "acute-hepatitis", "weight": 2.0},
+     {"id": "acute-hepatitis", "weight": 2},
      {"id": "heart-attack", "weight": 1.8},
      {"id": "worms", "weight": 1.6},
      {"id": "peritonitis", "weight": 0.4},
@@ -2717,7 +2819,7 @@ OPD_DATA.add("presentations", {
      "rt side of tummy"
     ],
     "ddx": [
-     {"id": "biliary", "weight": 3.0},
+     {"id": "biliary", "weight": 3},
      {"id": "acute-hepatitis", "weight": 2.8},
      {"id": "liver-abscess", "weight": 2.6},
      {"id": "gastritis-ulcer", "weight": 2.4},
@@ -2799,7 +2901,7 @@ OPD_DATA.add("presentations", {
      "lt side of tummy"
     ],
     "ddx": [
-     {"id": "gastritis-ulcer", "weight": 3.0},
+     {"id": "gastritis-ulcer", "weight": 3},
      {"id": "pancreatitis", "weight": 2.8},
      {"id": "kidney-stone", "weight": 2.6},
      {"id": "pneumonia", "weight": 2.4},
@@ -2873,12 +2975,12 @@ OPD_DATA.add("presentations", {
      "entire tummy"
     ],
     "ddx": [
-     {"id": "gastroenteritis", "weight": 3.0},
+     {"id": "gastroenteritis", "weight": 3},
      {"id": "appendicitis", "weight": 2.8},
      {"id": "bowel-obstruction", "weight": 2.6},
      {"id": "worms", "weight": 2.4},
      {"id": "enteric-fever", "weight": 2.2},
-     {"id": "peritonitis", "weight": 2.0},
+     {"id": "peritonitis", "weight": 2},
      {"id": "abdominal-tb", "weight": 1.8},
      {"id": "dka", "weight": 1.6},
      {"id": "dysentery", "weight": 0.4},
@@ -2957,12 +3059,12 @@ OPD_DATA.add("presentations", {
      "rt side of tummy"
     ],
     "ddx": [
-     {"id": "appendicitis", "weight": 3.0},
+     {"id": "appendicitis", "weight": 3},
      {"id": "ectopic-pregnancy", "weight": 2.8},
      {"id": "pid", "weight": 2.6},
      {"id": "ovarian-cyst-torsion", "weight": 2.4},
      {"id": "kidney-stone", "weight": 2.2},
-     {"id": "uti", "weight": 2.0},
+     {"id": "uti", "weight": 2},
      {"id": "enteric-fever", "weight": 1.8},
      {"id": "abdominal-tb", "weight": 1.6},
      {"id": "peritonitis", "weight": 0.4},
@@ -3042,12 +3144,12 @@ OPD_DATA.add("presentations", {
      "lt side of tummy"
     ],
     "ddx": [
-     {"id": "constipation", "weight": 3.0},
+     {"id": "constipation", "weight": 3},
      {"id": "ibs", "weight": 2.8},
      {"id": "kidney-stone", "weight": 2.6},
      {"id": "ectopic-pregnancy", "weight": 2.4},
      {"id": "pid", "weight": 2.2},
-     {"id": "ovarian-cyst-torsion", "weight": 2.0},
+     {"id": "ovarian-cyst-torsion", "weight": 2},
      {"id": "bowel-obstruction", "weight": 1.8},
      {"id": "uti", "weight": 0.4},
      {"id": "gastroenteritis", "weight": 0.4},
@@ -3104,12 +3206,12 @@ OPD_DATA.add("presentations", {
      "period cramps"
     ],
     "ddx": [
-     {"id": "uti", "weight": 3.0},
+     {"id": "uti", "weight": 3},
      {"id": "ectopic-pregnancy", "weight": 2.8},
      {"id": "pid", "weight": 2.6},
      {"id": "period-pain", "weight": 2.4},
      {"id": "constipation", "weight": 2.2},
-     {"id": "urine-retention", "weight": 2.0},
+     {"id": "urine-retention", "weight": 2},
      {"id": "kidney-stone", "weight": 0.4},
      {"id": "appendicitis", "weight": 0.4},
      {"id": "ovarian-cyst-torsion", "weight": 0.4},
@@ -3133,9 +3235,18 @@ OPD_DATA.add("presentations", {
     "buttons": [
      {"label": "Loin", "text": "loin"}
     ],
-    "words": ["loin", "loins", "flank", "flanks", "renal angle", "costovertebral", "cva tenderness", "loin to groin"],
+    "words": [
+     "loin",
+     "loins",
+     "flank",
+     "flanks",
+     "renal angle",
+     "costovertebral",
+     "cva tenderness",
+     "loin to groin"
+    ],
     "ddx": [
-     {"id": "kidney-stone", "weight": 3.0},
+     {"id": "kidney-stone", "weight": 3},
      {"id": "pyelonephritis", "weight": 2.8},
      {"id": "muscle-spine", "weight": 2.6},
      {"id": "aortic-aneurysm", "weight": 2.4},
@@ -3507,7 +3618,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "text": "ECG over 40 with upper abdominal pain",
-    "notBeside": ["chest-pain", "breathlessness", "dizziness"],
+    "notBeside": ["chest-pain", "breathlessness", "dizziness", "fits"],
     "minAgeY": 40,
     "sites": ["upper", "ruq", "luq"],
     "test": "ecg",
@@ -3515,7 +3626,7 @@ OPD_DATA.add("presentations", {
    },
    {
     "text": "RBS when vomiting or unwell",
-    "notBeside": ["dizziness"]
+    "notBeside": ["dizziness", "fits"]
    },
    {"text": "Give pain relief; it does not hide surgical signs"}
   ],

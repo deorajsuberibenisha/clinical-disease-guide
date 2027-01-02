@@ -5373,6 +5373,7 @@ OPD_DATA.add("presentations", {
    "headache",
    "joint-pain",
    "dizziness",
+   "fits",
    "snake-bite",
    "breathlessness"
   ],
@@ -10447,7 +10448,14 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Dandruff, rosacea or styes",
-      "keywords": ["dandruff", "rosacea", "recurrent styes", "recurrent stye", "seborrhoeic dermatitis", "oily skin"]
+      "keywords": [
+       "dandruff",
+       "rosacea",
+       "recurrent styes",
+       "recurrent stye",
+       "seborrhoeic dermatitis",
+       "oily skin"
+      ]
      },
      {
       "text": "Worse in the morning",
@@ -10699,7 +10707,17 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Sun, wind, dust, snow at work",
-      "keywords": ["works in sun", "farmer", "yak herder", "herder", "driver", "sun", "road worker", "dust", "high altitude"]
+      "keywords": [
+       "works in sun",
+       "farmer",
+       "yak herder",
+       "herder",
+       "driver",
+       "sun",
+       "road worker",
+       "dust",
+       "high altitude"
+      ]
      }
     ],
     "days": [
@@ -14144,7 +14162,13 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "The same half gone in both eyes",
-      "keywords": ["half of vision lost", "loss of half of vision", "hemianopia", "one side of vision", "both eyes same side"]
+      "keywords": [
+       "half of vision lost",
+       "loss of half of vision",
+       "hemianopia",
+       "one side of vision",
+       "both eyes same side"
+      ]
      },
      {
       "text": "Hypertension, AF, diabetes",
@@ -14767,7 +14791,14 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Eye turned out or in",
-      "keywords": ["eye turned out", "eye turned in", "squint", "cannot move the eye", "cannot look out", "down and out"]
+      "keywords": [
+       "eye turned out",
+       "eye turned in",
+       "squint",
+       "cannot move the eye",
+       "cannot look out",
+       "down and out"
+      ]
      }
     ]
    },
@@ -14815,7 +14846,13 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Numbness or weakness before, multiple sclerosis",
-      "keywords": ["multiple sclerosis", "numbness", "weakness of legs", "unsteady", "electric shock on bending neck"]
+      "keywords": [
+       "multiple sclerosis",
+       "numbness",
+       "weakness of legs",
+       "unsteady",
+       "electric shock on bending neck"
+      ]
      }
     ],
     "days": [
@@ -15315,7 +15352,15 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Red, hot lid; the eye white, moving freely",
-      "keywords": ["hot", "red and swollen", "warm", "eye movements normal", "eye movements full", "eye white", "vision normal"]
+      "keywords": [
+       "hot",
+       "red and swollen",
+       "warm",
+       "eye movements normal",
+       "eye movements full",
+       "eye white",
+       "vision normal"
+      ]
      },
      {
       "text": "Fever",
@@ -15573,7 +15618,14 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Not vaccinated, or a contact",
-      "keywords": ["not vaccinated", "unvaccinated", "contact with measles", "measles contact", "measles in village", "measles"]
+      "keywords": [
+       "not vaccinated",
+       "unvaccinated",
+       "contact with measles",
+       "measles contact",
+       "measles in village",
+       "measles"
+      ]
      }
     ],
     "days": [
@@ -16656,7 +16708,13 @@ OPD_DATA.add("presentations", {
       "add": -2
      },
      {
-      "words": ["night blindness", "blind at night", "cannot see at night", "can not see at night", "poor vision at night"],
+      "words": [
+       "night blindness",
+       "blind at night",
+       "cannot see at night",
+       "can not see at night",
+       "poor vision at night"
+      ],
       "add": -5
      },
      {
@@ -22978,7 +23036,16 @@ OPD_DATA.add("presentations", {
    }
   ],
   "alsoConsider": "Also consider: leptospirosis or a viral fever with red eyes, reactive arthritis, leprosy, keratoconus, retinitis pigmentosa, central serous retinopathy, raised intracranial pressure, a pituitary tumour, toxoplasmosis or CMV retinitis with HIV, a tumour of the conjunctiva or lid, caterpillar hairs, a leech on the eye, eye worm, carotid-cavernous fistula, pre-eclampsia, functional loss of vision.",
-  "sources": ["stg2024", "neml2025", "hss2019", "guide", "murtagh-ch40", "murtagh-ch65", "ahb2025", "imnci-hosp2024"],
+  "sources": [
+   "stg2024",
+   "neml2025",
+   "hss2019",
+   "guide",
+   "murtagh-ch40",
+   "murtagh-ch65",
+   "ahb2025",
+   "imnci-hosp2024"
+  ],
   "updated": "2026-12-28",
   "review": "2027-12-28",
   "abbr": [

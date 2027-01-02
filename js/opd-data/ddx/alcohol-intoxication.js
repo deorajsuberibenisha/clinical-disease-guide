@@ -156,7 +156,7 @@ OPD_DATA.add("ddx", {
     {
      "text": "Drunk and drowsy or fallen: RBS now, look at the head, on the side, GCS every 30 minutes. Not waking up hour by hour is not alcohol: refer for CT",
      "only": {
-      "complaints": ["dizziness"]
+      "complaints": ["dizziness", "fits"]
      },
      "words": [
       "alcohol intoxication",
@@ -205,7 +205,7 @@ OPD_DATA.add("ddx", {
     {
      "text": "Alcohol and drowsy, unconscious or a seizure: RBS now, look at the head, on the side, GCS every 30 minutes. Not waking up hour by hour is not alcohol: refer for CT",
      "only": {
-      "complaints": ["dizziness"]
+      "complaints": ["dizziness", "fits"]
      },
      "all": [
       [

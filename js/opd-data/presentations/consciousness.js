@@ -143,6 +143,7 @@ OPD_DATA.add("presentations", {
    "fever",
    "headache",
    "dizziness",
+   "fits",
    "poison",
    "injury",
    "snake-bite",
@@ -951,6 +952,52 @@ OPD_DATA.add("presentations", {
     ]
    },
    {
+    "id": "eclampsia",
+    "tag": "Don't miss",
+    "who": "fertile",
+    "pregnant": true,
+    "people": [
+     {"pregnant": true, "add": 1.5}
+    ],
+    "clues": [
+     {
+      "text": "Pregnant or just delivered, and a seizure or high BP",
+      "keywords": [
+       "seizure",
+       "seizures",
+       "siezure",
+       "siezures",
+       "convultion",
+       "convultions",
+       "fiting",
+       "ceizure",
+       "ceizures",
+       "convulsive episode",
+       "convulsive episodes",
+       "convulsion",
+       "convulsions",
+       "convulsed",
+       "convulsing",
+       "fit",
+       "fits",
+       "a fit",
+       "had fit",
+       "had a fit",
+       "had fits",
+       "fitting",
+       "gtcs",
+       "epileptic fit",
+       "epileptic attack",
+       "status epilepticus",
+       "high bp",
+       "bp high",
+       "headache",
+       "blurred vision"
+      ]
+     }
+    ]
+   },
+   {
     "id": "subarachnoid-haemorrhage",
     "tag": "Don't miss",
     "said": [
@@ -966,7 +1013,13 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Sudden severe headache first",
-      "keywords": ["thunderclap", "sudden severe headache", "severe headache suddenly", "worst headache", "severe headache"]
+      "keywords": [
+       "thunderclap",
+       "sudden severe headache",
+       "severe headache suddenly",
+       "worst headache",
+       "severe headache"
+      ]
      }
     ],
     "days": [
@@ -2672,7 +2725,8 @@ OPD_DATA.add("presentations", {
      {"id": "high-calcium", "weight": 0.3},
      {"id": "heart-attack", "weight": 0.3},
      {"id": "pneumonia", "weight": 0.3},
-     {"id": "hypothyroidism", "weight": 0.2}
+     {"id": "hypothyroidism", "weight": 0.2},
+     {"id": "eclampsia", "weight": 1.2}
     ]
    },
    {
@@ -2746,7 +2800,8 @@ OPD_DATA.add("presentations", {
      {"id": "heart-attack", "weight": 0.4},
      {"id": "methanol-poisoning", "weight": 0.3},
      {"id": "krait-bite", "weight": 0.3},
-     {"id": "constipation", "weight": 0.3}
+     {"id": "constipation", "weight": 0.3},
+     {"id": "eclampsia", "weight": 1.2}
     ]
    },
    {
@@ -2817,7 +2872,8 @@ OPD_DATA.add("presentations", {
      {"id": "hypothyroidism", "weight": 0.3},
      {"id": "gastritis-ulcer", "weight": 0.3},
      {"id": "heart-attack", "weight": 0.3},
-     {"id": "b12-deficiency", "weight": 0.2}
+     {"id": "b12-deficiency", "weight": 0.2},
+     {"id": "eclampsia", "weight": 1.2}
     ]
    },
    {
@@ -2876,7 +2932,8 @@ OPD_DATA.add("presentations", {
      {"id": "pyelonephritis", "weight": 0.5},
      {"id": "heat-illness", "weight": 0.4},
      {"id": "scrub-typhus", "weight": 0.4},
-     {"id": "constipation", "weight": 0.4}
+     {"id": "constipation", "weight": 0.4},
+     {"id": "eclampsia", "weight": 1.2}
     ]
    },
    {
@@ -2907,7 +2964,8 @@ OPD_DATA.add("presentations", {
      {"id": "space-occupying-lesion", "weight": 1},
      {"id": "delirium", "weight": 0.9},
      {"id": "high-bp", "weight": 0.6},
-     {"id": "hyperosmolar-state", "weight": 0.4}
+     {"id": "hyperosmolar-state", "weight": 0.4},
+     {"id": "eclampsia", "weight": 2.6}
     ]
    },
    {
@@ -3087,11 +3145,7 @@ OPD_DATA.add("presentations", {
     "text": "Sepsis: tachycardia, hypotension, cold hands; the old may have no fever"
    },
    {"id": "stroke", "ddx": "stroke", "text": "Stroke: sudden, one side, speech that makes no sense"},
-   {
-    "id": "head",
-    "ddx": "head-injury",
-    "text": "Subdural haematoma: a fall, even weeks ago; anticoagulant, alcohol"
-   },
+   {"id": "head", "ddx": "head-injury", "text": "Subdural haematoma: a fall, even weeks ago; anticoagulant, alcohol"},
    {
     "id": "fit",
     "ddx": "nonconvulsive-status",
@@ -3104,11 +3158,7 @@ OPD_DATA.add("presentations", {
     "sites": ["coma", "drowsy", "confused"],
     "text": "Subarachnoid haemorrhage: sudden severe headache first"
    },
-   {
-    "id": "air",
-    "ddx": "hypercapnia",
-    "text": "Hypoxia or hypercapnia: COPD, dust lung, oxygen without a target"
-   },
+   {"id": "air", "ddx": "hypercapnia", "text": "Hypoxia or hypercapnia: COPD, dust lung, oxygen without a target"},
    {
     "id": "dka",
     "ddx": "dka",

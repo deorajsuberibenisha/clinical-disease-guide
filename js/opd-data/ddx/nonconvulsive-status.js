@@ -41,7 +41,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Suspect it in every seizure that leaves them not awake after 30 minutes. Treat as status epilepticus and refer now for an EEG.",
   "sources": ["stg2024", "guide"],
   "short": "Non-convulsive status epilepticus",
-  "weights": {"consciousness": 0.7},
+  "weights": {"consciousness": 0.7, "fits": 0.6},
   "signs": ["non convulsive status", "nonconvulsive status", "ncse"],
   "look": [
    {"sys": "eyes", "text": "Blinking, eyes pulled to one side"},

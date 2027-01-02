@@ -6,7 +6,7 @@ OPD_DATA.add("ddx", {
    "Who saw it? Stiff, then jerking of all limbs for 1 to 2 minutes, eyes open?",
    "Bitten side of the tongue, passed urine, confused or asleep for 30 minutes after?",
    "A few jerks in syncope are common: pale, sweating, awake at once.",
-   "Ara: stopped 6 to 48 hours before? Head injury, fever, pork tapeworm, pregnancy?",
+   "Ara: last drink 8 to 48 hours before? Head injury, fever, pork tapeworm, pregnancy?",
    "Known epilepsy: tablets missed?"
   ],
   "exam": ["general", "cns", "head-scalp", "heart", "fundi", "mouth-ears"],
@@ -31,15 +31,15 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "first-line",
     "dose": {
-     "text": "Only if it goes on for 5 minutes: 10 mg (2 mL) IV over 2 to 5 minutes; once more after 10 minutes",
+     "text": "Only if it goes on for 5 minutes: 10 mg (2 mL) IV over 2 to 5 minutes; once more after 5 to 10 minutes. Aged 65 and over: 5 mg IV each time",
      "calc": null
     },
-    "note": "No vein: the same injection into the rectum, 10 to 20 mg (this guide). Watch the breathing.",
+    "note": "No vein: the same injection into the rectum, 10 to 20 mg (65 and over: 10 mg at most). Two doses at most, counting any given before. Not into the muscle. Watch the breathing.",
     "link": "#/drug/diazepam",
     "avoidIn": {
      "pregnancy": {
       "action": "warn",
-      "text": "Diazepam: NEMF pregnancy category D, but a seizure that does not stop is more dangerous. Pregnant or just delivered: think of eclampsia, and give the magnesium."
+      "text": "Diazepam: NEMF pregnancy category D, but a seizure that does not stop is more dangerous. Pregnant or just delivered: think of eclampsia, and open its card for the magnesium."
      },
      "breastfeeding": {"action": "warn", "text": "Diazepam: the NEMF advises avoiding it in breastfeeding."},
      "minAgeY": null
@@ -47,7 +47,7 @@ OPD_DATA.add("ddx", {
     "renal": [
      {"belowCrcl": 30, "action": "warn", "text": "NEMF: start with small doses in severe renal impairment."}
     ],
-    "sources": ["stg2024", "guide", "neml2025"]
+    "sources": ["stg2024", "guide", "neml2025", "msf-seizures"]
    },
    {
     "formulary": "LEVETIRACETAM",
@@ -55,27 +55,27 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "Still fitting after 2 doses: 60 mg/kg in 100 mL saline IV over 10 to 15 minutes, 4.5 g at most",
+     "text": "Still fitting 5 to 10 minutes after the second diazepam: 60 mg/kg in 100 mL saline IV over 15 minutes, 4.5 g at most",
      "calc": {"mgPerKg": 60, "maxMg": 4500, "per": "dose", "roundTo": 100}
     },
-    "note": "",
+    "note": "Do not wait 30 minutes. Stocked from the district hospital.",
     "link": "#/drug/levetiracetam",
     "avoidIn": {
      "pregnancy": null,
      "breastfeeding": {
       "action": "warn",
-      "text": "Levetiracetam: the NEMF advises avoiding it in breastfeeding; this guide's card calls it compatible."
+      "text": "Levetiracetam: WHO (2023): go on breastfeeding, and watch the baby for sleepiness. The NEMF says avoid."
      },
      "minAgeY": null
     },
     "renal": [
      {
-      "belowCrcl": 50,
+      "belowCrcl": 60,
       "action": "warn",
-      "text": "Levetiracetam: the first dose stays the same; smaller doses after it in renal impairment (this guide's card)."
+      "text": "Levetiracetam: MSF advises a smaller first dose in renal impairment but gives no figure: do not delay, phone for the dose. Smaller doses after it (this guide's card)."
      }
     ],
-    "sources": ["guide", "neml2025"]
+    "sources": ["msf-seizures", "guide", "neml2025"]
    },
    {
     "formulary": "PHENYTOIN",
@@ -83,10 +83,10 @@ OPD_DATA.add("ddx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "Or: 20 mg/kg in saline IV, no faster than 50 mg a minute, 2 g at most, with an ECG running",
+     "text": "Or: 20 mg/kg in 100 mL saline IV, no faster than 50 mg a minute (50 kg: 20 minutes, 75 kg: 30, 100 kg: 40), 2 g at most, with an ECG running",
      "calc": {"mgPerKg": 20, "maxMg": 2000, "per": "dose", "roundTo": 50}
     },
-    "note": "Half that speed in the old or with heart disease. Never in dextrose; not for seizures from alcohol (this guide). The NEMF gives 15 mg/kg.",
+    "note": "Not with a slow pulse or heart block. Half that speed from 65 years or with heart disease. Never in dextrose; not for seizures from alcohol (this guide). The NEMF gives 15 mg/kg.",
     "link": "#/drug/phenytoin",
     "avoidIn": {
      "pregnancy": {
@@ -97,28 +97,38 @@ OPD_DATA.add("ddx", {
      "minAgeY": null
     },
     "renal": [],
-    "sources": ["guide", "stg2024"]
+    "sources": ["guide", "stg2024", "msf-seizures"]
    },
    {
-    "formulary": "MAGNESIUM SULPHATE",
-    "formulation": "Magnesium sulphate 50% injection (2mL) ampoule",
+    "formulary": "PHENOBARBITAL",
+    "formulation": "Phenobarbital 200mg/mL injection (1mL) ampoule",
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "Pregnant, or within 6 weeks of a birth (eclampsia): 4 g (4 ampoules, 8 mL) mixed with 12 mL saline, IV over 5 to 15 minutes, then 1 g an hour",
-     "calc": null
+     "text": "Or: 15 mg/kg in 100 mL saline IV over 15 minutes, 1 g at most, never faster than 100 mg a minute",
+     "calc": {"mgPerKg": 15, "maxMg": 1000, "per": "dose", "roundTo": 50}
     },
-    "note": "Before the other antiepileptics. Watch the knee jerks and the breathing.",
-    "link": "#/drug/magnesium_sulfate",
-    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "note": "After diazepam it can stop the breathing: bag and mask in hand, and someone who stays. Not in severe liver, kidney or breathing failure, or porphyria. The NEMF gives 10 mg/kg.",
+    "link": "#/drug/phenobarbital",
+    "avoidIn": {
+     "pregnancy": {
+      "action": "warn",
+      "text": "Phenobarbital: in a seizure that does not stop, the benefit is greater; the newborn may be sleepy."
+     },
+     "breastfeeding": {
+      "action": "warn",
+      "text": "Phenobarbital: WHO (2023): go on breastfeeding, and watch the baby for sleepiness. The NEMF says avoid."
+     },
+     "minAgeY": null
+    },
     "renal": [
      {
       "belowCrcl": 30,
       "action": "warn",
-      "text": "Magnesium builds up in renal failure: give the first dose, then ask before the infusion."
+      "text": "Phenobarbital: MSF: not in severe renal impairment; the NEMF: no large dose. Choose another."
      }
     ],
-    "sources": ["neml2025", "guide"]
+    "sources": ["msf-seizures", "stg2024", "neml2025"]
    },
    {
     "formulary": "PHENYTOIN",
@@ -134,9 +144,9 @@ OPD_DATA.add("ddx", {
    }
   ],
   "noFirstLineVerdict": null,
-  "sources": ["stg2024", "guide", "neml2025", "murtagh-ch43"],
+  "sources": ["stg2024", "guide", "neml2025", "murtagh-ch43", "msf-seizures"],
   "short": "Seizure (epilepsy)",
-  "weights": {"dizziness": 0.4, "limb-weakness": 0.5, "consciousness": 1.5},
+  "weights": {"dizziness": 0.4, "limb-weakness": 0.5, "consciousness": 1.5, "fits": 2},
   "signs": [
    "seizure",
    "seizures",
@@ -232,7 +242,7 @@ OPD_DATA.add("ddx", {
   ],
   "avoid": null,
   "act": {
-   "text": "A seizure that goes on for 5 minutes, or comes again before they wake, or in pregnancy or after a birth (eclampsia): on the side, clear airway, oxygen, RBS, treat now (see Treatment), refer now",
+   "text": "A seizure that goes on for 5 minutes, or comes again before they wake, or in pregnancy or after a birth (eclampsia): on the side, clear airway, oxygen, RBS, treat now (see Treatment), phone at the first dose, refer now",
    "words": [
     "still fitting",
     "still jerking",
@@ -259,7 +269,16 @@ OPD_DATA.add("ddx", {
     "repeated fits",
     "repeated seizures",
     "back to back seizures",
-    "not regained consciousness"
+    "not regained consciousness",
+    "still shaking all over",
+    "not awake between fits",
+    "fits one after another",
+    "longseizure",
+    "seizure now",
+    "seizures now",
+    "fit now",
+    "fits one after other",
+    "one fit after another"
    ],
    "all": [
     [
@@ -275,23 +294,13 @@ OPD_DATA.add("ddx", {
      "convulsion",
      "convulsions",
      "convulsed",
-     "gtcs"
+     "gtcs",
+     "fit",
+     "had a fit",
+     "fitting",
+     "convulsing"
     ],
     [
-     "pregnant",
-     "pregnancy",
-     "missed period",
-     "missed periods",
-     "amenorrhoea",
-     "upt positive",
-     "positive upt",
-     "pregnancy test positive",
-     "positive pregnancy test",
-     "hyperemesis",
-     "gestation",
-     "delivered",
-     "postpartum",
-     "gave birth",
      "for 5 min",
      "for 5 mins",
      "for 5 minutes",
@@ -530,6 +539,86 @@ OPD_DATA.add("ddx", {
    ],
    "more": [
     {
+     "text": "A seizure that goes on for 5 minutes, or comes again before they wake, or in pregnancy or after a birth (eclampsia): on the side, clear airway, oxygen, RBS, treat now (see Treatment), phone at the first dose, refer now",
+     "all": [
+      [
+       "seizure",
+       "seizures",
+       "siezure",
+       "siezures",
+       "convultion",
+       "convultions",
+       "fits",
+       "a fit",
+       "had fit",
+       "convulsion",
+       "convulsions",
+       "convulsed",
+       "gtcs",
+       "fit",
+       "had a fit",
+       "fitting",
+       "convulsing"
+      ],
+      [
+       "pregnant",
+       "pregnancy",
+       "missed period",
+       "missed periods",
+       "amenorrhoea",
+       "upt positive",
+       "positive upt",
+       "pregnancy test positive",
+       "positive pregnancy test",
+       "hyperemesis",
+       "gestation",
+       "in pregnancy",
+       "during pregnancy",
+       "late pregnancy",
+       "term pregnancy",
+       "weeks pregnant",
+       "months pregnant",
+       "laterpregnancy",
+       "gravid",
+       "antenatal",
+       "anc",
+       "edd",
+       "primi",
+       "primigravida",
+       "in labour",
+       "during labour",
+       "labour pain",
+       "labour pains",
+       "in labor",
+       "during labor",
+       "labor pain",
+       "labor pains",
+       "expecting",
+       "nowpih",
+       "farbyperiod",
+       "recentbirth",
+       "after a birth"
+      ]
+     ],
+     "unless": [
+      "get pregnant",
+      "getting pregnant",
+      "become pregnant",
+      "becoming pregnant",
+      "planning pregnancy",
+      "planning a pregnancy",
+      "trying to conceive",
+      "wants to conceive",
+      "not pregnant",
+      "pregnancy test negative",
+      "negative pregnancy test",
+      "upt negative",
+      "upt neg",
+      "refillonly"
+     ],
+     "sameAs": "eclampsia"
+    },
+    {
      "text": "Drowsy, confused or not awake after a seizure: on the side, clear airway, oxygen, RBS now. Not awake in 30 minutes, or a second fit: status epilepticus, treat now (see Treatment), refer now",
      "all": [
       [
@@ -714,7 +803,8 @@ OPD_DATA.add("ddx", {
       "years ago",
       "years back",
       "years before"
-     ]
+     ],
+     "sameAs": "eclampsia"
     },
     {
      "text": "If still fitting, or not awake between seizures: on the side, clear airway, oxygen, RBS, treat now (see Treatment), refer now",
@@ -866,7 +956,8 @@ OPD_DATA.add("ddx", {
       "years ago",
       "years back",
       "years before"
-     ]
+     ],
+     "sameAs": "eclampsia"
     },
     {
      "text": "Unconscious, cause not known: airway, breathing, neck still, oxygen, RBS now, GCS and pupils. Think of head injury, a seizure, hypoglycaemia, poison, stroke and meningitis. Refer now",
@@ -951,7 +1042,17 @@ OPD_DATA.add("ddx", {
       "years ago",
       "years back",
       "years before"
-     ]
+     ],
+     "sameAs": "eclampsia"
+    },
+    {
+     "text": "Several seizures in one day: this can become status epilepticus. RBS, temperature, which tablets were missed; keep them under watch, phone, refer today",
+     "words": ["fitstoday"],
+     "only": {
+      "complaints": ["fits"]
+     },
+     "unless": ["refillonly"],
+     "sameAs": "eclampsia"
     },
     {
      "text": "Seizure today: awake now? RBS, BP, temperature, a look for a head injury or a stiff neck. First seizure, pregnancy, fever, alcohol, a poison, or not awake: refer today",
@@ -1005,7 +1106,8 @@ OPD_DATA.add("ddx", {
        "unconscious"
       ]
      ],
-     "unless": ["known epilepsy", "known epileptic", "known case of epilepsy"]
+     "unless": ["known epilepsy", "known epileptic", "known case of epilepsy"],
+     "sameAs": "eclampsia"
     },
     {
      "text": "Seizure today: awake now? RBS, BP, temperature, a look for a head injury or a stiff neck. First seizure, pregnancy, fever, alcohol, a poison, or not awake: refer today",
@@ -1079,9 +1181,11 @@ OPD_DATA.add("ddx", {
       "fitting now",
       "still fitting",
       "convulsing now",
-      "had a fit today"
+      "had a fit today",
+      "fittoday"
      ],
-     "unless": ["known epilepsy", "known epileptic", "known case of epilepsy", "no seizure", "no fits"]
+     "unless": ["known epilepsy", "known epileptic", "known case of epilepsy", "no seizure", "no fits"],
+     "sameAs": "eclampsia"
     },
     {
      "text": "Drowsy, confused or not awake after a seizure: on the side, clear airway, oxygen, RBS now. Not awake in 30 minutes, or a second fit: status epilepticus, treat now (see Treatment), refer now",
@@ -1144,7 +1248,8 @@ OPD_DATA.add("ddx", {
        "bitten tongue"
       ]
      ],
-     "unless": ["weeks", "months", "years", "known epilepsy", "no seizure", "no fits", "no fit"]
+     "unless": ["weeks", "months", "years", "known epilepsy", "no seizure", "no fits", "no fit"],
+     "sameAs": "eclampsia"
     },
     {
      "text": "Unconscious, cause not known: airway, breathing, neck still, oxygen, RBS now, GCS and pupils. Think of head injury, a seizure, hypoglycaemia, poison, stroke and meningitis. Refer now",
@@ -1162,9 +1267,93 @@ OPD_DATA.add("ddx", {
       "not responding",
       "no response to pain",
       "responds only to pain"
-     ]
+     ],
+     "sameAs": "eclampsia"
+    },
+    {
+     "text": "Seizure today: awake now? RBS, BP, temperature, a look for a head injury or a stiff neck. First seizure, pregnancy, fever, alcohol, a poison, or not awake: refer today",
+     "all": [
+      [
+       "seizure",
+       "seizures",
+       "siezure",
+       "siezures",
+       "convultion",
+       "convultions",
+       "fits",
+       "a fit",
+       "had fit",
+       "convulsion",
+       "convulsions",
+       "convulsed",
+       "gtcs",
+       "fit",
+       "had a fit",
+       "fitting",
+       "convulsing"
+      ],
+      [
+       "second fit",
+       "second seizure",
+       "second convulsion",
+       "second episode",
+       "second time",
+       "two episodes",
+       "2 episodes",
+       "3 episodes",
+       "three episodes",
+       "two times",
+       "2 times",
+       "3 times",
+       "three times",
+       "twice",
+       "x 2",
+       "x2",
+       "x 3",
+       "x3",
+       "2 fits",
+       "two fits",
+       "3 fits",
+       "three fits",
+       "2 seizures",
+       "two seizures",
+       "3 seizures",
+       "three seizures",
+       "first time",
+       "first episode",
+       "first seizure",
+       "first fit",
+       "first convulsion",
+       "first ever"
+      ]
+     ],
+     "only": {
+      "complaints": ["fits"]
+     },
+     "unless": [
+      "ago",
+      "back",
+      "last week",
+      "last month",
+      "last year",
+      "weeks",
+      "months",
+      "years",
+      "in childhood",
+      "as a child",
+      "known epilepsy",
+      "known epileptic",
+      "epileptic",
+      "refillonly",
+      "no fits",
+      "no seizure",
+      "no seizures",
+      "no fit"
+     ],
+     "sameAs": "eclampsia"
     }
-   ]
+   ],
+   "sameAs": "eclampsia"
   },
   "finds": [
    ["tongue-bite", 3],

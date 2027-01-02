@@ -569,7 +569,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025"]
    }
   ],
-  "weights": {"abdominal-pain": 2.6, "diarrhoea-vomiting": 0.6, "urine-symptoms": 1.0, "back-pain": 0.7},
+  "weights": {"abdominal-pain": 2.6, "diarrhoea-vomiting": 0.6, "urine-symptoms": 1, "back-pain": 0.7},
   "sources": ["stg2024", "imnci2025", "guide"]
  },
  "functional-pain": {
@@ -909,11 +909,7 @@ OPD_DATA.add("childDdx", {
   ],
   "tests": [
    {"test": "ultrasound-abdomen", "supports": "Target sign", "against": "Done well, it excludes it"},
-   {
-    "test": "xray-abdomen",
-    "supports": "Obstruction, or free air",
-    "against": "A normal film does not exclude it"
-   },
+   {"test": "xray-abdomen", "supports": "Obstruction, or free air", "against": "A normal film does not exclude it"},
    {"test": "rbs", "supports": "", "against": ""}
   ],
   "exam": ["general", "abdomen", "abd-look", "rectal", "hydration", "hernia-scars"],
@@ -1169,11 +1165,7 @@ OPD_DATA.add("childDdx", {
    "Vomited green on and off before?"
   ],
   "tests": [
-   {
-    "test": "xray-abdomen",
-    "supports": "Little gas beyond the stomach, or obstruction",
-    "against": "Can be normal"
-   },
+   {"test": "xray-abdomen", "supports": "Little gas beyond the stomach, or obstruction", "against": "Can be normal"},
    {"test": "ultrasound-abdomen", "supports": "Vessels in a whirl", "against": ""},
    {"test": "rbs", "supports": "", "against": ""}
   ],
@@ -2256,7 +2248,13 @@ OPD_DATA.add("childDdx", {
     "sources": ["stg2024", "guide"]
    }
   ],
-  "weights": {"abdominal-pain": 1.2, "diarrhoea-vomiting": 0.3, "urine-symptoms": 0.3, "joint-pain": 0.7, "rash-itch": 0.8},
+  "weights": {
+   "abdominal-pain": 1.2,
+   "diarrhoea-vomiting": 0.3,
+   "urine-symptoms": 0.3,
+   "joint-pain": 0.7,
+   "rash-itch": 0.8
+  },
   "sources": ["guide"]
  },
  "strep-pharyngitis": {
@@ -2627,10 +2625,11 @@ OPD_DATA.add("childDdx", {
   "weights": {
    "abdominal-pain": 1.1,
    "diarrhoea-vomiting": 0.8,
-   "urine-symptoms": 1.0,
+   "urine-symptoms": 1,
    "breathlessness": 0.7,
    "dizziness": 0.5,
-   "consciousness": 1.2
+   "consciousness": 1.2,
+   "fits": 0.3
   }
  },
  "enteric-fever": {
@@ -2769,7 +2768,14 @@ OPD_DATA.add("childDdx", {
    "more": [
     {
      "text": "Upper GI bleed: two IV lines, fluids, blood group and cross-match, refer",
-     "words": ["black stool", "black stools", "black motion", "black motions", "black loose stool", "black loose stools"],
+     "words": [
+      "black stool",
+      "black stools",
+      "black motion",
+      "black motions",
+      "black loose stool",
+      "black loose stools"
+     ],
      "unless": [
       "on iron",
       "taking iron",
@@ -3118,8 +3124,8 @@ OPD_DATA.add("childDdx", {
    "abdominal-pain": 1.9,
    "fever": 2,
    "diarrhoea-vomiting": 0.9,
-   "urine-symptoms": 3.0,
-   "vaginal-discharge": 1.0,
+   "urine-symptoms": 3,
+   "vaginal-discharge": 1,
    "heavy-irregular-periods": 0.3
   }
  },
@@ -8076,7 +8082,8 @@ OPD_DATA.add("childDdx", {
    "dizziness": 0.7,
    "snake-bite": 0.1,
    "poison": 1.6,
-   "consciousness": 1.6
+   "consciousness": 1.6,
+   "fits": 1
   }
  },
  "krait-bite": {
@@ -9953,10 +9960,7 @@ OPD_DATA.add("childDdx", {
  "injury-abuse": {
   "page": "trauma-child",
   "look": [
-   {
-    "sys": "general",
-    "text": "Bruises on the abdomen, tender spleen or liver, injuries that do not fit the story"
-   }
+   {"sys": "general", "text": "Bruises on the abdomen, tender spleen or liver, injuries that do not fit the story"}
   ],
   "signs": [
    "handlebar",
@@ -10075,6 +10079,36 @@ OPD_DATA.add("childDdx", {
        "burns of different ages"
       ]
      ]
+    },
+    {
+     "text": "A seizure with bruises, or a story that does not fit: possible abuse. Airway, RBS, look at all the skin, keep the child safe, admit, refer now",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "words": [
+      "bruise",
+      "bruises",
+      "shaken",
+      "beaten",
+      "no clear story",
+      "burn marks",
+      "bruising",
+      "stepfather",
+      "stepmother",
+      "step father",
+      "hit by father",
+      "hit by mother",
+      "hit by stepfather",
+      "slapped",
+      "burn",
+      "burns",
+      "story changes",
+      "changing story",
+      "story does not fit",
+      "not sure how",
+      "no history",
+      "unknown injury"
+     ]
     }
    ]
   },
@@ -10129,7 +10163,8 @@ OPD_DATA.add("childDdx", {
    "rash-itch": 0.4,
    "eye": 0.2,
    "limb-weakness": 0.5,
-   "consciousness": 0.9
+   "consciousness": 0.9,
+   "fits": 0.6
   }
  },
  "infant-colic": {
@@ -10261,7 +10296,10 @@ OPD_DATA.add("childDdx", {
     "formulation": "Sodium chloride 0.9% solution for injection (500mL) plastic bottle",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "A few drops in each nostril before feeds and sleep, then clear it with a moist wick", "calc": null},
+    "dose": {
+     "text": "A few drops in each nostril before feeds and sleep, then clear it with a moist wick",
+     "calc": null
+    },
     "note": "An older child can rinse with it. At home: half a teaspoon of salt and a pinch of baking soda in 250 mL of boiled, cooled water, fresh every day.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -11185,10 +11223,7 @@ OPD_DATA.add("childDdx", {
    ]
   },
   "look": [
-   {
-    "sys": "skin",
-    "text": "Eschar in the groin, axilla, scalp or behind the ear; lymphadenopathy, liver and spleen"
-   }
+   {"sys": "skin", "text": "Eschar in the groin, axilla, scalp or behind the ear; lymphadenopathy, liver and spleen"}
   ],
   "avoid": "Waiting for the test, and relying on amoxicillin or ceftriaxone",
   "sources": ["guide", "stg2024"],
@@ -11305,6 +11340,44 @@ OPD_DATA.add("childDdx", {
      "very pale",
      "not drinking"
     ]
+   ],
+   "more": [
+    {
+     "text": "A seizure with a fever, from the south, India or a forest: cerebral malaria until excluded. Malaria RDT now, RBS, treat and refer now",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "all": [
+      [
+       "fever",
+       "febrile",
+       "high temperature",
+       "high fever",
+       "fvr",
+       "hot body",
+       "body hot",
+       "hot to touch",
+       "pyrexia",
+       "chills",
+       "rigors"
+      ],
+      [
+       "sarpang",
+       "gelephu",
+       "samtse",
+       "phuentsholing",
+       "samdrup jongkhar",
+       "assam",
+       "manas",
+       "zhemgang",
+       "dagana",
+       "pemagatshel",
+       "india",
+       "malaria",
+       "forest"
+      ]
+     ]
+    }
    ]
   },
   "avoid": "Malaria tablets before a test",
@@ -11447,6 +11520,22 @@ OPD_DATA.add("childDdx", {
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
     "sources": ["who-pocket2013", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 25% solution for injection (100mL) plastic bottle",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "No 10% dextrose here (PHC): mix 2 parts of this with 3 parts sterile water, then 5 mL/kg of the mixture IV; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "20 mL + 30 mL makes 50 mL of 10%. Never give it unmixed to a small child.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci-hosp2024", "imnci2025"]
    }
   ],
   "weights": {
@@ -11455,7 +11544,8 @@ OPD_DATA.add("childDdx", {
    "diarrhoea-vomiting": 0.4,
    "urine-symptoms": 0.3,
    "breathlessness": 0.4,
-   "consciousness": 1.0
+   "consciousness": 1,
+   "fits": 0.6
   }
  },
  "leptospirosis": {
@@ -11635,6 +11725,94 @@ OPD_DATA.add("childDdx", {
    },
    "more": [
     {
+     "text": "Fever and a seizure under 6 months of age is not a febrile convulsion: on the side, oxygen, RBS, malaria RDT; first injection of antibiotic now as for meningitis (see Treatment), refer now",
+     "only": {
+      "complaints": ["fits", "fever"]
+     },
+     "toAgeM": 5,
+     "all": [
+      [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "high fever",
+       "chills",
+       "rigors"
+      ],
+      [
+       "fits",
+       "fit",
+       "fitting",
+       "convulsion",
+       "convulsions",
+       "seizure",
+       "seizures",
+       "had a fit",
+       "jerking of limbs",
+       "jerking movements",
+       "febrile convulsion",
+       "febrile seizure",
+       "febrile fit",
+       "siezure",
+       "siezures",
+       "convultion",
+       "convultions",
+       "fiting",
+       "ceizure",
+       "ceizures",
+       "convulsive episode",
+       "convulsive episodes",
+       "convulsed",
+       "convulsing",
+       "a fit",
+       "had fit",
+       "had fits",
+       "gtcs",
+       "epileptic fit",
+       "epileptic attack",
+       "status epilepticus",
+       "jerking of all limbs",
+       "jerking of all four limbs",
+       "jerking of arms and legs",
+       "jerking of hands and legs",
+       "jerking of body",
+       "jerking of whole body",
+       "jerky movements",
+       "body was jerking",
+       "jerking all over",
+       "tonic clonic",
+       "uprolling of eyes",
+       "up rolling of eyes",
+       "uprolled eyes",
+       "eyes rolled up",
+       "rolling up of eyes",
+       "abnormal body movements",
+       "abnormal body movement",
+       "frothing from mouth",
+       "frothing from the mouth",
+       "froth from mouth",
+       "shaking of whole body",
+       "whole body shaking"
+      ]
+     ],
+     "unless": ["no fits", "no seizure", "no seizures"]
+    },
+    {
+     "text": "Febrile convulsion under 6 months of age: not a simple one. On the side, oxygen, RBS, malaria RDT; first injection of antibiotic now as for meningitis (see Treatment), refer now",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "toAgeM": 5,
+     "words": ["febrile convulsion", "febrile seizure", "febrile fit"]
+    },
+    {
      "text": "Possible meningitis: first injection of antibiotic now (see Treatment), check the RBS and a malaria RDT, and refer",
      "all": [
       ["vomiting", "vomited", "vomits", "vomit"],
@@ -11674,7 +11852,7 @@ OPD_DATA.add("childDdx", {
      ]
     },
     {
-     "text": "Fever and a seizure after 6 years of age is not a febrile convulsion: on the side, oxygen, RBS, malaria RDT; first injection of antibiotic now as for meningitis (see Treatment), refer",
+     "text": "Fever and a seizure from 6 years of age is not a febrile convulsion: on the side, oxygen, RBS, malaria RDT; first injection of antibiotic now as for meningitis (see Treatment), refer",
      "all": [
       [
        "fever",
@@ -11699,12 +11877,11 @@ OPD_DATA.add("childDdx", {
        "had a fit",
        "jerking of limbs",
        "jerking movements",
-       "febrile convulsion",
-       "febrile seizure",
-       "febrile fit"
+       "febrile convulsion"
       ]
      ],
-     "fromAge": 7
+     "fromAge": 6,
+     "unless": ["no fits", "no fit", "no seizure", "no seizures", "no convulsion"]
     },
     {
      "text": "Headache and a seizure: meningitis or raised intracranial pressure until shown otherwise. On the side, oxygen, RBS; with a fever or a stiff neck the first injection of antibiotic now (see Treatment), refer now",
@@ -12833,7 +13010,13 @@ OPD_DATA.add("childDdx", {
        "kernig",
        "brudzinski",
        "headache",
-       "bulging fontanelle"
+       "bulging fontanelle",
+       "full fontanelle",
+       "full fontanel",
+       "fontanelle full",
+       "fontanelle bulging",
+       "full soft spot",
+       "tense fontanelle"
       ]
      ]
     },
@@ -12844,6 +13027,317 @@ OPD_DATA.add("childDdx", {
      },
      "words": ["cerebral malaria", "encephalitis", "meningoencephalitis"],
      "unless": ["years ago"]
+    },
+    {
+     "text": "A seizure with a fever, and drowsy, a stiff neck, a full fontanelle, or over 15 minutes, one-sided or twice: meningitis or cerebral malaria until excluded. RBS, malaria RDT, first antibiotic now (see Treatment), refer now",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "all": [
+      [
+       "fever",
+       "febrile",
+       "high temperature",
+       "high fever",
+       "fvr",
+       "hot body",
+       "body hot",
+       "hot to touch",
+       "pyrexia",
+       "chills",
+       "rigors"
+      ],
+      [
+       "drowsy",
+       "sleepy",
+       "not awake",
+       "stiff neck",
+       "neck stiffness",
+       "bulging fontanelle",
+       "vomiting",
+       "for 15 minutes",
+       "for 20 minutes",
+       "for 30 minutes",
+       "one sided",
+       "one side",
+       "twice",
+       "two times",
+       "fits again",
+       "second fit",
+       "second seizure",
+       "second convulsion",
+       "second episode",
+       "second time",
+       "two episodes",
+       "2 episodes",
+       "3 episodes",
+       "three episodes",
+       "2 times",
+       "3 times",
+       "three times",
+       "x 2",
+       "x2",
+       "x 3",
+       "x3",
+       "2 fits",
+       "two fits",
+       "3 fits",
+       "three fits",
+       "2 seizures",
+       "two seizures",
+       "3 seizures",
+       "three seizures",
+       "jerking of right hand",
+       "jerking of the right hand",
+       "jerking of right arm",
+       "jerking of the right arm",
+       "jerking of right leg",
+       "jerking of the right leg",
+       "jerking of right face",
+       "jerking of the right face",
+       "jerking of right side",
+       "jerking of the right side",
+       "jerking of right side of face",
+       "jerking of the right side of face",
+       "jerking of right side of body",
+       "jerking of the right side of body",
+       "jerking of right limb",
+       "jerking of the right limb",
+       "jerking of left hand",
+       "jerking of the left hand",
+       "jerking of left arm",
+       "jerking of the left arm",
+       "jerking of left leg",
+       "jerking of the left leg",
+       "jerking of left face",
+       "jerking of the left face",
+       "jerking of left side",
+       "jerking of the left side",
+       "jerking of left side of face",
+       "jerking of the left side of face",
+       "jerking of left side of body",
+       "jerking of the left side of body",
+       "jerking of left limb",
+       "jerking of the left limb",
+       "jerking of one hand",
+       "jerking of the one hand",
+       "jerking of one arm",
+       "jerking of the one arm",
+       "jerking of one leg",
+       "jerking of the one leg",
+       "jerking of one face",
+       "jerking of the one face",
+       "jerking of one side",
+       "jerking of the one side",
+       "jerking of one side of face",
+       "jerking of the one side of face",
+       "jerking of one side of body",
+       "jerking of the one side of body",
+       "jerking of one limb",
+       "jerking of the one limb",
+       "jerking of face",
+       "jerking of mouth",
+       "twitching of right hand",
+       "twitching of the right hand",
+       "twitching of right arm",
+       "twitching of the right arm",
+       "twitching of right leg",
+       "twitching of the right leg",
+       "twitching of right face",
+       "twitching of the right face",
+       "twitching of right side",
+       "twitching of the right side",
+       "twitching of right side of face",
+       "twitching of the right side of face",
+       "twitching of right side of body",
+       "twitching of the right side of body",
+       "twitching of right limb",
+       "twitching of the right limb",
+       "twitching of left hand",
+       "twitching of the left hand",
+       "twitching of left arm",
+       "twitching of the left arm",
+       "twitching of left leg",
+       "twitching of the left leg",
+       "twitching of left face",
+       "twitching of the left face",
+       "twitching of left side",
+       "twitching of the left side",
+       "twitching of left side of face",
+       "twitching of the left side of face",
+       "twitching of left side of body",
+       "twitching of the left side of body",
+       "twitching of left limb",
+       "twitching of the left limb",
+       "twitching of one hand",
+       "twitching of the one hand",
+       "twitching of one arm",
+       "twitching of the one arm",
+       "twitching of one leg",
+       "twitching of the one leg",
+       "twitching of one face",
+       "twitching of the one face",
+       "twitching of one side",
+       "twitching of the one side",
+       "twitching of one side of face",
+       "twitching of the one side of face",
+       "twitching of one side of body",
+       "twitching of the one side of body",
+       "twitching of one limb",
+       "twitching of the one limb",
+       "twitching of face",
+       "twitching of mouth",
+       "jerks of right hand",
+       "jerks of the right hand",
+       "jerks of right arm",
+       "jerks of the right arm",
+       "jerks of right leg",
+       "jerks of the right leg",
+       "jerks of right face",
+       "jerks of the right face",
+       "jerks of right side",
+       "jerks of the right side",
+       "jerks of right side of face",
+       "jerks of the right side of face",
+       "jerks of right side of body",
+       "jerks of the right side of body",
+       "jerks of right limb",
+       "jerks of the right limb",
+       "jerks of left hand",
+       "jerks of the left hand",
+       "jerks of left arm",
+       "jerks of the left arm",
+       "jerks of left leg",
+       "jerks of the left leg",
+       "jerks of left face",
+       "jerks of the left face",
+       "jerks of left side",
+       "jerks of the left side",
+       "jerks of left side of face",
+       "jerks of the left side of face",
+       "jerks of left side of body",
+       "jerks of the left side of body",
+       "jerks of left limb",
+       "jerks of the left limb",
+       "jerks of one hand",
+       "jerks of the one hand",
+       "jerks of one arm",
+       "jerks of the one arm",
+       "jerks of one leg",
+       "jerks of the one leg",
+       "jerks of one face",
+       "jerks of the one face",
+       "jerks of one side",
+       "jerks of the one side",
+       "jerks of one side of face",
+       "jerks of the one side of face",
+       "jerks of one side of body",
+       "jerks of the one side of body",
+       "jerks of one limb",
+       "jerks of the one limb",
+       "jerks of face",
+       "jerks of mouth",
+       "one sided jerking",
+       "one side jerking",
+       "jerking on one side",
+       "face twitching",
+       "focal seizure",
+       "focal seizures",
+       "focal fits",
+       "partial seizure",
+       "right side",
+       "left side",
+       "right side only",
+       "left side only",
+       "right arm and leg",
+       "left arm and leg",
+       "left arm jerking",
+       "right arm jerking",
+       "fitstoday",
+       "longseizure",
+       "3 times today"
+      ]
+     ]
+    },
+    {
+     "text": "A seizure with a stiff neck, a full fontanelle, purpura or a high cry: meningitis until excluded, also without a fever. RBS, malaria RDT, first antibiotic now (see Treatment), refer now",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "all": [
+      [
+       "seizure",
+       "seizures",
+       "siezure",
+       "siezures",
+       "convultion",
+       "convultions",
+       "fiting",
+       "ceizure",
+       "ceizures",
+       "convulsive episode",
+       "convulsive episodes",
+       "convulsion",
+       "convulsions",
+       "convulsed",
+       "convulsing",
+       "fit",
+       "fits",
+       "a fit",
+       "had fit",
+       "had a fit",
+       "had fits",
+       "fitting",
+       "gtcs",
+       "epileptic fit",
+       "epileptic attack",
+       "status epilepticus",
+       "jerking of limbs",
+       "jerking of all limbs",
+       "jerking of all four limbs",
+       "jerking of arms and legs",
+       "jerking of hands and legs",
+       "jerking of body",
+       "jerking of whole body",
+       "jerky movements",
+       "jerking movements",
+       "body was jerking",
+       "jerking all over",
+       "tonic clonic",
+       "uprolling of eyes",
+       "up rolling of eyes",
+       "uprolled eyes",
+       "eyes rolled up",
+       "rolling up of eyes",
+       "abnormal body movements",
+       "abnormal body movement",
+       "frothing from mouth",
+       "frothing from the mouth",
+       "froth from mouth",
+       "shaking of whole body",
+       "whole body shaking"
+      ],
+      [
+       "neck stiffness",
+       "stiff neck",
+       "neck stiff",
+       "neck rigidity",
+       "neck is stiff",
+       "bulging fontanelle",
+       "bulging fontanel",
+       "fontanelle bulging",
+       "full fontanelle",
+       "full fontanel",
+       "fontanelle full",
+       "tense fontanelle",
+       "high pitched cry",
+       "purpura",
+       "purpuric",
+       "purpuric rash",
+       "non blanching"
+      ]
+     ],
+     "unless": ["no neck stiffness", "no stiff neck", "neck soft"]
     }
    ]
   },
@@ -12969,6 +13463,22 @@ OPD_DATA.add("childDdx", {
    },
    {
     "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 25% solution for injection (100mL) plastic bottle",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "No 10% dextrose here (PHC): mix 2 parts of this with 3 parts sterile water, then 5 mL/kg of the mixture IV; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "20 mL + 30 mL makes 50 mL of 10%. Never give it unmixed to a small child.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci-hosp2024", "imnci2025"]
+   },
+   {
+    "child": true,
     "formulary": "PARACETAMOL",
     "formulation": "Paracetamol 250mg/5ml syrup (60mL) bottle",
     "classes": ["analgesic"],
@@ -12994,7 +13504,8 @@ OPD_DATA.add("childDdx", {
    "animal-bite": 0.1,
    "ear": 0.3,
    "limb-weakness": 0.6,
-   "consciousness": 2.5
+   "consciousness": 2.5,
+   "fits": 1.2
   }
  },
  "sepsis": {
@@ -13257,9 +13768,32 @@ OPD_DATA.add("childDdx", {
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
     "sources": ["who-pocket2013", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 25% solution for injection (100mL) plastic bottle",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "No 10% dextrose here (PHC): mix 2 parts of this with 3 parts sterile water, then 5 mL/kg of the mixture IV; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "20 mL + 30 mL makes 50 mL of 10%. Never give it unmixed to a small child.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci-hosp2024", "imnci2025"]
    }
   ],
-  "weights": {"fever": 1.7, "joint-pain": 0.3, "breathlessness": 0.8, "rash-itch": 0.5, "consciousness": 2.0}
+  "weights": {
+   "fever": 1.7,
+   "joint-pain": 0.3,
+   "breathlessness": 0.8,
+   "rash-itch": 0.5,
+   "consciousness": 2,
+   "fits": 0.6
+  }
  },
  "febrile-convulsion": {
   "page": "febsz-child",
@@ -13287,10 +13821,7 @@ OPD_DATA.add("childDdx", {
    ["tongue-bite", 1]
   ],
   "look": [
-   {
-    "sys": "cns",
-    "text": "Fully awake within an hour, neck soft, no weakness; then find the source of the fever"
-   }
+   {"sys": "cns", "text": "Fully awake within an hour, neck soft, no weakness; then find the source of the fever"}
   ],
   "signs": [
    "fits",
@@ -13339,10 +13870,10 @@ OPD_DATA.add("childDdx", {
      "febrile fit"
     ]
    ],
-   "toAge": 6
+   "toAge": 5
   },
-  "avoid": "A spoon or cloth in the mouth; daily medicine to prevent seizures",
-  "sources": ["stg2024", "imnci2025", "guide"],
+  "avoid": "A spoon or cloth in the mouth; daily medicine, or diazepam by mouth, to prevent the next seizure (the STG allows it when parents are very worried; WHO advises against it)",
+  "sources": ["stg2024", "imnci2025", "guide", "who-mhgap-epi"],
   "treatment": [
    {
     "child": true,
@@ -13360,7 +13891,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mg"
      }
     },
-    "note": "5 mg in each mL. Watch the breathing, with a bag and mask ready.",
+    "note": "5 mg in each mL. Two doses at most, counting any given before. Still fitting after that: open the card Seizure for the second medicine, and refer now. Watch the breathing, with a bag and mask ready.",
     "link": "#/drug/diazepam",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -13382,7 +13913,23 @@ OPD_DATA.add("childDdx", {
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["who-pocket2013", "imnci2025"]
+    "sources": ["who-pocket2013", "imnci-hosp2024", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 25% solution for injection (100mL) plastic bottle",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "No 10% dextrose here (PHC): mix 2 parts of this with 3 parts sterile water, then 5 mL/kg of the mixture IV; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "20 mL + 30 mL makes 50 mL of 10%. Never give it unmixed to a small child.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci-hosp2024", "imnci2025"]
    },
    {
     "child": true,
@@ -13391,7 +13938,7 @@ OPD_DATA.add("childDdx", {
     "classes": ["analgesic"],
     "role": "first-line",
     "dose": {
-     "text": "15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
+     "text": "Only when fully awake: 15 mg/kg orally every 6 hours when needed; not more than 4 doses a day",
      "calc": {"mgPerKg": 15, "maxMg": 750, "per": "dose", "roundTo": 10, "perMl": 50}
     },
     "note": "For comfort: it does not prevent the next seizure.",
@@ -13401,7 +13948,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 0.7, "consciousness": 0.6}
+  "weights": {"fever": 0.7, "consciousness": 0.6, "fits": 1}
  },
  "kawasaki": {
   "page": "kawasaki-child",
@@ -13430,10 +13977,7 @@ OPD_DATA.add("childDdx", {
    ["eyes-red-sore", 1]
   ],
   "look": [
-   {
-    "sys": "eyes",
-    "text": "Red eyes without pus, red cracked lips, swollen hands and feet, one big cervical node"
-   }
+   {"sys": "eyes", "text": "Red eyes without pus, red cracked lips, swollen hands and feet, one big cervical node"}
   ],
   "signs": ["kawasaki", "strawberry tongue", "peeling of fingertips", "peeling fingertips"],
   "act": {
@@ -13467,11 +14011,7 @@ OPD_DATA.add("childDdx", {
    "A skin sore or furuncle?"
   ],
   "tests": [
-   {
-    "test": "crp",
-    "supports": "Over 20 makes it likely",
-    "against": "Under 20 with a normal WBC makes it unlikely"
-   },
+   {"test": "crp", "supports": "Over 20 makes it likely", "against": "Under 20 with a normal WBC makes it unlikely"},
    {"test": "cbc", "supports": "High WBC", "against": ""},
    {"test": "blood-culture", "supports": "Before the antibiotic", "against": ""},
    {"test": "joint-fluid", "supports": "Pus", "against": ""},
@@ -13829,7 +14369,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"fever": 1, "joint-pain": 2.0, "injury": 0.1, "limb-weakness": 1.0}
+  "weights": {"fever": 1, "joint-pain": 2, "injury": 0.1, "limb-weakness": 1}
  },
  "rheumatic-fever": {
   "page": "rhd-child",
@@ -15072,16 +15612,7 @@ OPD_DATA.add("childDdx", {
    "text": "Severe asthma: cannot talk or drink, indrawing, drowsy, silent chest or SpO₂ below 90%. Oxygen and nebuliser now (see Treatment), and refer",
    "words": ["cannot talk", "unable to talk", "cannot speak", "unable to speak", "silent chest", "talks in words"],
    "all": [
-    [
-     "wheeze",
-     "wheezing",
-     "wheezy",
-     "whistling",
-     "whistling breathing",
-     "chest tightness",
-     "tight chest",
-     "asthma"
-    ],
+    ["wheeze", "wheezing", "wheezy", "whistling", "whistling breathing", "chest tightness", "tight chest", "asthma"],
     ["drowsy", "blue lips", "chest indrawing", "indrawing", "exhausted", "not drinking", "cannot drink"]
    ]
   },
@@ -15221,7 +15752,7 @@ OPD_DATA.add("childDdx", {
   "avoid": "A finger in the mouth without seeing the object; waiting for it to be coughed out",
   "sources": ["guide"],
   "noFirstLineVerdict": "Refer to the national hospital for a rigid bronchoscopy, with oxygen, sitting as the child likes.",
-  "weights": {"cough": 1.1, "chest-pain": 0.4, "breathlessness": 1.0, "poison": 0.4}
+  "weights": {"cough": 1.1, "chest-pain": 0.4, "breathlessness": 1, "poison": 0.4}
  },
  "pertussis": {
   "page": "pertussis",
@@ -15322,10 +15853,7 @@ OPD_DATA.add("childDdx", {
    ["crackles-one", 1]
   ],
   "look": [
-   {
-    "sys": "resp",
-    "text": "Wet cough heard in the room; clubbed fingers and poor growth point to a deeper cause"
-   }
+   {"sys": "resp", "text": "Wet cough heard in the room; clubbed fingers and poor growth point to a deeper cause"}
   ],
   "avoid": "Cough syrups and antihistamines",
   "sources": ["guide"],
@@ -15560,7 +16088,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"cough": 0.8, "breathlessness": 1.0}
+  "weights": {"cough": 0.8, "breathlessness": 1}
  },
  "viral-pharyngitis": {
   "page": "tonsillopharyngitis",
@@ -15782,7 +16310,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"sore-throat": 0.9, "mouth": 1.0}
+  "weights": {"sore-throat": 0.9, "mouth": 1}
  },
  "mouth-ulcers": {
   "page": "stomatitis",
@@ -15992,7 +16520,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025"]
    }
   ],
-  "weights": {"sore-throat": 1, "fever": 0.8, "mouth": 2.0}
+  "weights": {"sore-throat": 1, "fever": 0.8, "mouth": 2}
  },
  "peritonsillar-abscess": {
   "page": "peritonsillar-abscess",
@@ -16824,11 +17352,7 @@ OPD_DATA.add("childDdx", {
    "Under 5 years: headache itself is a warning."
   ],
   "tests": [
-   {
-    "test": "ct-head",
-    "supports": "Mass, or large ventricles; MRI is better for the back of the head",
-    "against": ""
-   }
+   {"test": "ct-head", "supports": "Mass, or large ventricles; MRI is better for the back of the head", "against": ""}
   ],
   "exam": ["general", "growth", "cns", "cranial", "gait", "fundi", "fontanelle"],
   "finds": [
@@ -16970,6 +17494,137 @@ OPD_DATA.add("childDdx", {
        "large head"
       ]
      ]
+    },
+    {
+     "text": "A seizure with a headache for weeks, morning vomiting, ear discharge, cancer, TB or HIV: an abscess, tumour or brain infection until a scan. RBS, temperature, look at the discs, no lumbar puncture first, refer today for a CT head",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "all": [
+      [
+       "seizure",
+       "seizures",
+       "siezure",
+       "siezures",
+       "convultion",
+       "convultions",
+       "fiting",
+       "ceizure",
+       "ceizures",
+       "convulsive episode",
+       "convulsive episodes",
+       "convulsion",
+       "convulsions",
+       "convulsed",
+       "convulsing",
+       "fit",
+       "fits",
+       "a fit",
+       "had fit",
+       "had a fit",
+       "had fits",
+       "fitting",
+       "gtcs",
+       "epileptic fit",
+       "epileptic attack",
+       "status epilepticus",
+       "jerking of limbs",
+       "jerking of all limbs",
+       "jerking of all four limbs",
+       "jerking of arms and legs",
+       "jerking of hands and legs",
+       "jerking of body",
+       "jerking of whole body",
+       "jerky movements",
+       "jerking movements",
+       "body was jerking",
+       "jerking all over",
+       "tonic clonic",
+       "uprolling of eyes",
+       "up rolling of eyes",
+       "uprolled eyes",
+       "eyes rolled up",
+       "rolling up of eyes",
+       "abnormal body movements",
+       "abnormal body movement",
+       "frothing from mouth",
+       "frothing from the mouth",
+       "froth from mouth",
+       "shaking of whole body",
+       "whole body shaking"
+      ],
+      [
+       "headache for weeks",
+       "headache since weeks",
+       "headache for months",
+       "headache since months",
+       "headache for 2 weeks",
+       "headache for 3 weeks",
+       "headache for 4 weeks",
+       "headache for 5 weeks",
+       "headache for 6 weeks",
+       "headache for 8 weeks",
+       "headache for 1 month",
+       "headache for 2 months",
+       "headache for 3 months",
+       "headache for 4 months",
+       "headache for 5 months",
+       "headache for 6 months",
+       "headache since 2 weeks",
+       "headache since 3 weeks",
+       "headache since 4 weeks",
+       "headache since 5 weeks",
+       "headache since 6 weeks",
+       "headache since 8 weeks",
+       "headache since 1 month",
+       "headache since 2 months",
+       "headache since 3 months",
+       "headache since 4 months",
+       "headache since 5 months",
+       "headache since 6 months",
+       "headache x 2 weeks",
+       "headache x 3 weeks",
+       "headache x 4 weeks",
+       "headache x 5 weeks",
+       "headache x 6 weeks",
+       "headache x 8 weeks",
+       "headache x 1 month",
+       "headache x 2 months",
+       "headache x 3 months",
+       "headache x 4 months",
+       "headache x 5 months",
+       "headache x 6 months",
+       "headache 2 weeks",
+       "headache 3 weeks",
+       "headache 2 months",
+       "morning vomiting",
+       "vomiting in the morning",
+       "vomiting in mornings",
+       "vomiting on waking",
+       "morning headache",
+       "ear discharge",
+       "discharging ear",
+       "discharge from ear",
+       "pus from ear",
+       "ear pus",
+       "hiv",
+       "plhiv",
+       "known cancer",
+       "ca lung",
+       "ca breast",
+       "lung cancer",
+       "breast cancer",
+       "on chemotherapy",
+       "headache every morning",
+       "headaches every morning",
+       "vomiting every morning",
+       "vomits every morning",
+       "headache every morning",
+       "headaches every morning",
+       "vomiting every morning",
+       "vomits every morning"
+      ]
+     ]
     }
    ]
   },
@@ -16983,7 +17638,8 @@ OPD_DATA.add("childDdx", {
    "dizziness": 0.7,
    "eye": 0.2,
    "limb-weakness": 0.8,
-   "consciousness": 0.8
+   "consciousness": 0.8,
+   "fits": 0.8
   }
  },
  "hydrocephalus": {
@@ -17083,10 +17739,7 @@ OPD_DATA.add("childDdx", {
    ["injuries-odd", 3]
   ],
   "look": [
-   {
-    "sys": "cns",
-    "text": "GCS, pupils, scalp, behind the ears; a soft swelling at the side of the head in a baby"
-   }
+   {"sys": "cns", "text": "GCS, pupils, scalp, behind the ears; a soft swelling at the side of the head in a baby"}
   ],
   "act": {
    "text": "After a blow to the head: drowsy, vomiting again and again, a seizure, or blood or clear fluid from the ear or nose. Airway, oxygen, neck still, and refer now for a scan",
@@ -17504,6 +18157,26 @@ OPD_DATA.add("childDdx", {
        "dropped"
       ]
      ]
+    },
+    {
+     "text": "A seizure after a fall or a blow to the head: bleeding in the skull until a CT. Neck still, oxygen, GCS and pupils, RBS, refer now",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "words": [
+      "head injury",
+      "hit head",
+      "hit his head",
+      "hit her head",
+      "blow to head",
+      "fell from",
+      "fall from",
+      "fell down stairs",
+      "accident",
+      "rta",
+      "assault",
+      "beaten"
+     ]
     }
    ]
   },
@@ -17538,7 +18211,8 @@ OPD_DATA.add("childDdx", {
    "poison": 0.3,
    "ear": 0.4,
    "limb-weakness": 0.5,
-   "consciousness": 1.6
+   "consciousness": 1.6,
+   "fits": 0.9
   }
  },
  "glomerulonephritis": {
@@ -17560,10 +18234,7 @@ OPD_DATA.add("childDdx", {
   ],
   "exam": ["general", "arms-bp", "face", "jvp-legs", "chest", "fundi", "skin"],
   "look": [
-   {
-    "sys": "cvs",
-    "text": "BP with a child's cuff in every child with a headache; facial puffiness, sores on the skin"
-   }
+   {"sys": "cvs", "text": "BP with a child's cuff in every child with a headache; facial puffiness, sores on the skin"}
   ],
   "tests": [
    {"test": "urine-re", "supports": "Blood, protein, casts", "against": "Normal urine makes it unlikely"},
@@ -17671,7 +18342,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide", "stg2024"]
    }
   ],
-  "weights": {"headache": 0.7, "urine-symptoms": 1.0, "mouth": 0.1}
+  "weights": {"headache": 0.7, "urine-symptoms": 1, "mouth": 0.1}
  },
  "medication-overuse-headache": {
   "page": "medication-overuse-headache",
@@ -17797,7 +18468,14 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Out of the room, high-flow oxygen by mask, and talk to the hospital. A normal SpO₂ does not exclude it.",
-  "weights": {"headache": 0.5, "breathlessness": 0.3, "dizziness": 0.4, "injury": 0.1, "poison": 1.2, "consciousness": 0.7}
+  "weights": {
+   "headache": 0.5,
+   "breathlessness": 0.3,
+   "dizziness": 0.4,
+   "injury": 0.1,
+   "poison": 1.2,
+   "consciousness": 0.7
+  }
  },
  "acute-mountain-sickness": {
   "page": "altitude-adult",
@@ -17809,7 +18487,34 @@ OPD_DATA.add("childDdx", {
   "act": {
    "text": "No further ascent; descend now if unsteady, confused or breathless at rest",
    "words": ["altitude", "trek", "trekking", "laya", "lunana", "high camp"],
-   "settled": ["lives at", "lives in", "living at", "living in", "resident of", "highlander", "yak herder"]
+   "settled": ["lives at", "lives in", "living at", "living in", "resident of", "highlander", "yak herder"],
+   "notIn": ["fits"],
+   "more": [
+    {
+     "text": "A seizure at altitude: swelling of the brain until excluded. Oxygen, RBS, descend now, refer now",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "words": [
+      "altitude",
+      "high altitude",
+      "trek",
+      "trekking",
+      "laya",
+      "lunana",
+      "lingshi",
+      "high camp",
+      "base camp",
+      "4000 m",
+      "4500 m",
+      "5000 m",
+      "snowman",
+      "cordyceps"
+     ],
+     "settled": ["lives at", "lives in", "living at", "living in", "resident of", "highlander", "yak herder"],
+     "unless": ["lives at", "lives in", "living at", "living in", "resident of"]
+    }
+   ]
   },
   "avoid": "Going higher with symptoms",
   "sources": ["guide"],
@@ -17831,7 +18536,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025", "stg2024", "neml2025"]
    }
   ],
-  "weights": {"headache": 0.3, "dizziness": 0.5}
+  "weights": {"headache": 0.3, "dizziness": 0.5, "fits": 0.3}
  },
  "subarachnoid-haemorrhage": {
   "page": "sah-adult",
@@ -17956,7 +18661,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer for a scan and treatment with steroid cover.",
-  "weights": {"headache": 0.3, "dizziness": 0.3, "limb-weakness": 0.4, "consciousness": 0.4}
+  "weights": {"headache": 0.3, "dizziness": 0.3, "limb-weakness": 0.4, "consciousness": 0.4, "fits": 1}
  },
  "cholera": {
   "page": "cholera",
@@ -18458,7 +19163,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Plain water washing, no soap, cotton pants, wipe from front to back, a barrier cream. See again in 2 weeks.",
-  "weights": {"urine-symptoms": 2, "rash-itch": 0.3, "vaginal-discharge": 3.0, "heavy-irregular-periods": 0.5}
+  "weights": {"urine-symptoms": 2, "rash-itch": 0.3, "vaginal-discharge": 3, "heavy-irregular-periods": 0.5}
  },
  "balanitis": {
   "page": "phimosis-child",
@@ -18778,7 +19483,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Refer today. Fluids: replace the loss, no more; stop medicines that hurt the kidney.",
-  "weights": {"urine-symptoms": 0.4, "breathlessness": 0.4, "consciousness": 0.6}
+  "weights": {"urine-symptoms": 0.4, "breathlessness": 0.4, "consciousness": 0.6, "fits": 0.4}
  },
  "epididymo-orchitis": {
   "page": "acute-scrotum-child",
@@ -20075,7 +20780,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Splint, raise, X-ray; plaster for 3 to 6 weeks by the bone.",
-  "weights": {"joint-pain": 1.4, "injury": 1.9, "limb-weakness": 1.0}
+  "weights": {"joint-pain": 1.4, "injury": 1.9, "limb-weakness": 1}
  },
  "sprain": {
   "page": "fractures-child",
@@ -20853,7 +21558,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["neml2025", "guide"]
    }
   ],
-  "weights": {"chest-pain": 0.7, "breathlessness": 0.5, "dizziness": 0.7}
+  "weights": {"chest-pain": 0.7, "breathlessness": 0.5, "dizziness": 0.7, "fits": 0.4}
  },
  "child-heart": {
   "page": "chd-child",
@@ -21037,12 +21742,151 @@ OPD_DATA.add("childDdx", {
     "hit by",
     "playing cards",
     "playing carrom"
-   ]
+   ],
+   "more": [
+    {
+     "text": "Jerks or a collapse on effort, without warning, or with a sudden death in the family: the heart until an ECG says otherwise. ECG today, no sport, refer today",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "words": [
+      "while running",
+      "during effort",
+      "on effort",
+      "while playing",
+      "while swimming",
+      "without warning",
+      "no warning",
+      "sudden death in the family",
+      "while climbing",
+      "while exercising",
+      "while jogging",
+      "while cycling",
+      "while dancing",
+      "while walking uphill",
+      "while climbing uphill",
+      "while climbing stairs",
+      "while playing football",
+      "while playing basketball",
+      "while playing volleyball",
+      "while playing khuru",
+      "while carrying",
+      "while lifting",
+      "while digging",
+      "when running",
+      "when climbing",
+      "when exercising",
+      "when jogging",
+      "when cycling",
+      "when dancing",
+      "when swimming",
+      "when walking uphill",
+      "when climbing uphill",
+      "when climbing stairs",
+      "when playing football",
+      "when playing basketball",
+      "when playing volleyball",
+      "when playing khuru",
+      "when carrying",
+      "when lifting",
+      "when digging",
+      "on running",
+      "on climbing",
+      "on exercising",
+      "on jogging",
+      "on cycling",
+      "on dancing",
+      "on swimming",
+      "on walking uphill",
+      "on climbing uphill",
+      "on climbing stairs",
+      "on carrying",
+      "on lifting",
+      "on digging",
+      "during running",
+      "during climbing",
+      "during exercise",
+      "during exertion",
+      "during football",
+      "during football match",
+      "during a football match",
+      "during basketball",
+      "during volleyball",
+      "during a match",
+      "during the match",
+      "during match",
+      "during a game",
+      "during the game",
+      "during game",
+      "during games",
+      "during sports",
+      "during sport",
+      "during training",
+      "during physical training",
+      "during a race",
+      "during the race",
+      "during race",
+      "during a run",
+      "during marathon",
+      "during swimming",
+      "during dancing",
+      "on exertion",
+      "with exertion",
+      "exertional syncope",
+      "effort syncope",
+      "with effort",
+      "with exercise",
+      "on exercise",
+      "playing football",
+      "playing basketball",
+      "playing volleyball",
+      "while they were playing",
+      "while he was playing",
+      "while she was playing",
+      "while he was running",
+      "while she was running",
+      "on the field",
+      "on the football field",
+      "on football field",
+      "on football ground",
+      "in the race",
+      "in a race",
+      "race",
+      "sports day",
+      "tug of war",
+      "during sports day",
+      "brother died suddenly",
+      "sister died suddenly",
+      "father died suddenly",
+      "after running",
+      "when playing",
+      "after playing",
+      "after football",
+      "after exercise",
+      "after sports",
+      "after a race",
+      "after exertion",
+      "sudden death in family",
+      "family sudden death",
+      "brother died suddenly young",
+      "sister died suddenly young",
+      "father died suddenly young",
+      "mother died suddenly",
+      "mother died suddenly young",
+      "uncle died suddenly",
+      "uncle died suddenly young",
+      "cousin died suddenly",
+      "cousin died suddenly young",
+      "died suddenly"
+     ]
+    }
+   ],
+   "notIn": ["fits"]
   },
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "No sport until an echo is done. Refer; cyanotic spells or syncope: today.",
-  "weights": {"chest-pain": 0.6, "breathlessness": 0.7, "dizziness": 0.9}
+  "weights": {"chest-pain": 0.6, "breathlessness": 0.7, "dizziness": 0.9, "fits": 0.6}
  },
  "chest-injury": {
   "page": "trauma-child",
@@ -21813,16 +22657,7 @@ OPD_DATA.add("childDdx", {
    "text": "Weak child with shallow breathing or a weak cry: the breathing muscles may be failing, even with a normal SpO₂. Nil by mouth, bag and mask ready, refer now",
    "words": ["drooping eyelids", "ptosis"],
    "all": [
-    [
-     "weak legs",
-     "leg weakness",
-     "weakness of legs",
-     "cannot stand",
-     "floppy",
-     "weak cry",
-     "cannot lift",
-     "weakness"
-    ],
+    ["weak legs", "leg weakness", "weakness of legs", "cannot stand", "floppy", "weak cry", "cannot lift", "weakness"],
     [
      "fast breathing",
      "rapid breathing",
@@ -21983,7 +22818,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Explain. Drink 1.5 to 2 L a day, breakfast, some salt. At the warning: sit or lie, legs up, cross and squeeze the legs.",
-  "weights": {"dizziness": 1.9}
+  "weights": {"dizziness": 1.9, "fits": 0.7}
  },
  "postural-hypotension": {
   "page": "syncope-child",
@@ -22164,7 +22999,7 @@ OPD_DATA.add("childDdx", {
   ],
   "act": {
    "text": "Hypoglycaemia: RBS now; low, or no strip, treat at once, orally if awake (sugar water, then food), IV if drowsy (see Treatment). Check again in 15 minutes",
-   "words": ["low sugar", "hypoglycaemia", "hypoglycemia", "low rbs"],
+   "words": ["low sugar", "hypoglycaemia", "hypoglycemia", "low rbs", "sugarlow"],
    "all": [
     ["insulin", "diabetic", "diabetes tablets", "not eaten", "drank alcohol"],
     [
@@ -22266,6 +23101,28 @@ OPD_DATA.add("childDdx", {
        "malnourished"
       ]
      ]
+    },
+    {
+     "text": "A seizure: RBS now, before anything else; no strip: treat as low (see Treatment). Check again in 30 minutes",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "words": [
+      "insulin",
+      "not eaten",
+      "not eating",
+      "did not eat",
+      "sweating",
+      "drank alcohol",
+      "drank ara",
+      "malnourished",
+      "no breakfast",
+      "missed breakfast",
+      "missed meal",
+      "no food since morning",
+      "nothing eaten",
+      "hungry"
+     ]
     }
    ]
   },
@@ -22287,9 +23144,25 @@ OPD_DATA.add("childDdx", {
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
     "sources": ["who-pocket2013", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 25% solution for injection (100mL) plastic bottle",
+    "classes": [],
+    "role": "first-line",
+    "dose": {
+     "text": "No 10% dextrose here (PHC): mix 2 parts of this with 3 parts sterile water, then 5 mL/kg of the mixture IV; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "20 mL + 30 mL makes 50 mL of 10%. Never give it unmixed to a small child.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci-hosp2024", "imnci2025"]
    }
   ],
-  "weights": {"dizziness": 0.9, "poison": 0.9, "limb-weakness": 0.6, "consciousness": 2.4}
+  "weights": {"dizziness": 0.9, "poison": 0.9, "limb-weakness": 0.6, "consciousness": 2.4, "fits": 1.5}
  },
  "epileptic-fit": {
   "page": "epilepsy-child",
@@ -22334,7 +23207,7 @@ OPD_DATA.add("childDdx", {
    "febrile fit"
   ],
   "act": {
-   "text": "Still fitting, or not awake between seizures: on the side, oxygen, check the sugar, stop the seizure now (see Treatment). Over 5 minutes, one-sided, or first seizure without fever: refer today",
+   "text": "Still fitting, or not awake between seizures: on the side, oxygen, check the sugar, stop the seizure now (see Treatment), phone at the first dose. Over 5 minutes, one-sided, or first seizure without fever: refer today",
    "words": [
     "still fitting",
     "still jerking",
@@ -22361,7 +23234,14 @@ OPD_DATA.add("childDdx", {
     "repeated fits",
     "repeated seizures",
     "back to back seizures",
-    "not regained consciousness"
+    "not regained consciousness",
+    "longseizure",
+    "seizure now",
+    "seizures now",
+    "fit now",
+    "fits one after other",
+    "fits one after another",
+    "one fit after another"
    ],
    "more": [
     {
@@ -22704,6 +23584,14 @@ OPD_DATA.add("childDdx", {
      ]
     },
     {
+     "text": "Several seizures in one day: this can become status epilepticus. RBS, temperature, which medicine was missed; keep the child under watch, phone, refer today",
+     "words": ["fitstoday"],
+     "only": {
+      "complaints": ["fits"]
+     },
+     "unless": ["refillonly", "fever"]
+    },
+    {
      "text": "Seizure today: awake now? RBS, temperature, a look for a head injury or a stiff neck. Still fitting: on the side, oxygen, stop it (see Treatment). 5 minutes or longer, one-sided, or first seizure without fever: refer today",
      "words": [
       "seizure today",
@@ -22775,7 +23663,8 @@ OPD_DATA.add("childDdx", {
       "fitting now",
       "still fitting",
       "convulsing now",
-      "had a fit today"
+      "had a fit today",
+      "fittoday"
      ],
      "unless": ["known epilepsy", "no seizure", "no fits"]
     },
@@ -22942,6 +23831,121 @@ OPD_DATA.add("childDdx", {
       "no response to pain",
       "responds only to pain"
      ]
+    },
+    {
+     "text": "Seizure today: awake now? RBS, temperature, a look for a head injury or a stiff neck. Still fitting: on the side, oxygen, stop it (see Treatment). 5 minutes or longer, one-sided, or first seizure without fever: refer today",
+     "all": [
+      [
+       "seizure",
+       "seizures",
+       "siezure",
+       "siezures",
+       "convultion",
+       "convultions",
+       "fiting",
+       "ceizure",
+       "ceizures",
+       "convulsive episode",
+       "convulsive episodes",
+       "convulsion",
+       "convulsions",
+       "convulsed",
+       "convulsing",
+       "fit",
+       "fits",
+       "a fit",
+       "had fit",
+       "had a fit",
+       "had fits",
+       "fitting",
+       "gtcs",
+       "epileptic fit",
+       "epileptic attack",
+       "status epilepticus",
+       "jerking of limbs",
+       "jerking of all limbs",
+       "jerking of all four limbs",
+       "jerking of arms and legs",
+       "jerking of hands and legs",
+       "jerking of body",
+       "jerking of whole body",
+       "jerky movements",
+       "jerking movements",
+       "body was jerking",
+       "jerking all over",
+       "tonic clonic",
+       "uprolling of eyes",
+       "up rolling of eyes",
+       "uprolled eyes",
+       "eyes rolled up",
+       "rolling up of eyes",
+       "abnormal body movements",
+       "abnormal body movement",
+       "frothing from mouth",
+       "frothing from the mouth",
+       "froth from mouth",
+       "shaking of whole body",
+       "whole body shaking"
+      ],
+      [
+       "second fit",
+       "second seizure",
+       "second convulsion",
+       "second episode",
+       "second time",
+       "two episodes",
+       "2 episodes",
+       "3 episodes",
+       "three episodes",
+       "two times",
+       "2 times",
+       "3 times",
+       "three times",
+       "twice",
+       "x 2",
+       "x2",
+       "x 3",
+       "x3",
+       "2 fits",
+       "two fits",
+       "3 fits",
+       "three fits",
+       "2 seizures",
+       "two seizures",
+       "3 seizures",
+       "three seizures",
+       "first time",
+       "first episode",
+       "first seizure",
+       "first fit",
+       "first convulsion",
+       "first ever"
+      ]
+     ],
+     "only": {
+      "complaints": ["fits"]
+     },
+     "unless": [
+      "ago",
+      "back",
+      "last week",
+      "last month",
+      "last year",
+      "weeks",
+      "months",
+      "years",
+      "in childhood",
+      "as a child",
+      "known epilepsy",
+      "known epileptic",
+      "epileptic",
+      "refillonly",
+      "no fits",
+      "no seizure",
+      "no seizures",
+      "no fit",
+      "fever"
+     ]
     }
    ]
   },
@@ -22964,7 +23968,7 @@ OPD_DATA.add("childDdx", {
       "unit": "mg"
      }
     },
-    "note": "5 mg in each mL. Watch the breathing, with a bag and mask ready.",
+    "note": "5 mg in each mL. Two doses at most, counting any given before. Watch the breathing, with a bag and mask ready.",
     "link": "#/drug/diazepam",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
@@ -22979,20 +23983,58 @@ OPD_DATA.add("childDdx", {
     "classes": [],
     "role": "severe",
     "dose": {
-     "text": "Still fitting after 2 doses of diazepam: 40 mg/kg IV over 10 minutes (at most 3 g)",
-     "calc": {"mgPerKg": 40, "maxMg": 3000, "per": "dose", "roundTo": 50, "perMl": 100}
+     "text": "Still fitting 5 to 10 minutes after the second diazepam: 40 mg/kg IV over 10 minutes (at most 3 g)",
+     "calc": {"mgPerKg": 40, "maxMg": 3000, "per": "dose", "roundTo": 10, "perMl": 100}
     },
-    "note": "Watch the breathing. Refer with a nurse, a bag and a mask.",
+    "note": "The mL shown is from the vial. Dilute all of it before giving: each 3 mL from the vial with 17 mL saline (15 mg in each mL), and give the whole mixture over 10 minutes. Watch the breathing. Refer with a nurse, a bag and a mask.",
     "link": "#/drug/levetiracetam",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [
      {
       "belowCrcl": 50,
       "action": "warn",
-      "text": "Levetiracetam: the first dose stays the same; smaller doses after it in renal impairment (this guide's card)."
+      "text": "Levetiracetam: MSF advises a smaller first dose in renal impairment but gives no figure: do not delay, phone for the dose."
      }
     ],
-    "sources": ["guide"]
+    "sources": ["guide", "msf-seizures"]
+   },
+   {
+    "child": true,
+    "formulary": "PHENYTOIN",
+    "formulation": "Phenytoin 50mg/mL injection (2mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Or: 20 mg/kg in saline IV over 20 minutes (over 50 kg: 30 to 40 minutes), at most 2 g, with the heart watched",
+     "calc": {"mgPerKg": 20, "maxMg": 2000, "per": "dose", "roundTo": 10}
+    },
+    "note": "Never in dextrose. No faster than 1 mg/kg a minute, and never over 50 mg a minute. Not with a slow pulse or heart block.",
+    "link": "#/drug/phenytoin",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["msf-seizures", "imnci-hosp2024", "stg2024"]
+   },
+   {
+    "child": true,
+    "formulary": "PHENOBARBITAL",
+    "formulation": "Phenobarbital 200mg/mL injection (1mL) ampoule",
+    "classes": [],
+    "role": "severe",
+    "dose": {
+     "text": "Or: 20 mg/kg in saline IV over 20 minutes, at most 1 g",
+     "calc": {"mgPerKg": 20, "maxMg": 1000, "per": "dose", "roundTo": 10}
+    },
+    "note": "200 mg in each mL: dilute to measure it. After diazepam it can stop the breathing: bag and mask in hand. Not in severe liver, kidney or breathing failure, or porphyria.",
+    "link": "#/drug/phenobarbital",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [
+     {
+      "belowCrcl": 30,
+      "action": "warn",
+      "text": "Phenobarbital: MSF: not in severe renal impairment; the NEMF: no large dose. Choose another."
+     }
+    ],
+    "sources": ["msf-seizures", "imnci-hosp2024", "neml2025"]
    },
    {
     "child": true,
@@ -23008,10 +24050,26 @@ OPD_DATA.add("childDdx", {
     "link": "#/drug/dextrose",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
     "renal": [],
-    "sources": ["who-pocket2013", "imnci2025"]
+    "sources": ["who-pocket2013", "imnci-hosp2024", "imnci2025"]
+   },
+   {
+    "child": true,
+    "formulary": "DEXTROSE",
+    "formulation": "Dextrose 25% solution for injection (100mL) plastic bottle",
+    "classes": [],
+    "role": "alternative",
+    "dose": {
+     "text": "No 10% dextrose here (PHC): mix 2 parts of this with 3 parts sterile water, then 5 mL/kg of the mixture IV; check again in 30 minutes",
+     "calc": {"mgPerKg": 5, "maxMg": 250, "per": "dose", "roundTo": 5, "unit": "mL"}
+    },
+    "note": "20 mL + 30 mL makes 50 mL of 10%. Never give it unmixed to a small child.",
+    "link": "#/drug/dextrose",
+    "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
+    "renal": [],
+    "sources": ["who-pocket2013", "imnci-hosp2024", "imnci2025"]
    }
   ],
-  "weights": {"dizziness": 1, "limb-weakness": 0.6, "consciousness": 1.5}
+  "weights": {"dizziness": 1, "limb-weakness": 0.6, "consciousness": 1.5, "fits": 2}
  },
  "breath-holding": {
   "page": "breath-holding-spells",
@@ -23057,7 +24115,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"dizziness": 1.1}
+  "weights": {"dizziness": 1.1, "fits": 0.8}
  },
  "slow-heartbeat": {
   "page": "arrhythmias-child",
@@ -23769,7 +24827,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Scan first, then the hospital decides on anticoagulant.",
-  "weights": {"dizziness": 0.7, "snake-bite": 0.1, "limb-weakness": 1.6, "consciousness": 0.6}
+  "weights": {"dizziness": 0.7, "snake-bite": 0.1, "limb-weakness": 1.6, "consciousness": 0.6, "fits": 0.5}
  },
  "medicine-dizziness": {
   "page": "poisoning-child",
@@ -23945,7 +25003,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["imnci2025"]
    }
   ],
-  "weights": {"dizziness": 0.4, "consciousness": 0.4}
+  "weights": {"dizziness": 0.4, "consciousness": 0.4, "fits": 0.2}
  },
  "adrenal-crisis": {
   "page": "congenital-adrenal-hyperplasia",
@@ -23995,7 +25053,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["who-pocket2013", "imnci2025"]
    }
   ],
-  "weights": {"dizziness": 0.1, "consciousness": 0.3}
+  "weights": {"dizziness": 0.1, "consciousness": 0.3, "fits": 0.3}
  },
  "scabies": {
   "page": "scabies-adult",
@@ -24039,7 +25097,10 @@ OPD_DATA.add("childDdx", {
     "formulation": "Sulphur sublime 99.9% w/w powder (450g) packet",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "10% ointment (6% under 1 year), whole body once a day for 3 days; again after 1 week", "calc": null},
+    "dose": {
+     "text": "10% ointment (6% under 1 year), whole body once a day for 3 days; again after 1 week",
+     "calc": null
+    },
     "note": "Made up by the pharmacy.",
     "link": "#/drug/sulphur_oint",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -24140,7 +25201,10 @@ OPD_DATA.add("childDdx", {
     "formulation": "Potassium permanganate crystals (450g) packet",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "Oozing skin: soaks in very pale pink water (1 in 10,000) for 10 minutes, twice a day", "calc": null},
+    "dose": {
+     "text": "Oozing skin: soaks in very pale pink water (1 in 10,000) for 10 minutes, twice a day",
+     "calc": null
+    },
     "note": "Crystals burn: mix well, keep away from children.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -24355,7 +25419,7 @@ OPD_DATA.add("childDdx", {
     "sources": ["guide"]
    }
   ],
-  "weights": {"rash-itch": 2.3, "snake-bite": 1.0}
+  "weights": {"rash-itch": 2.3, "snake-bite": 1}
  },
  "impetigo": {
   "page": "ssti-child",
@@ -26897,7 +27961,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Believe her. Treat injuries, HIV prevention within 72 hours, infections, tetanus and hepatitis B, pregnancy prevention within 120 hours if she has begun puberty. She does not go home to an unsafe place.",
-  "weights": {"vaginal-discharge": 0.9, "heavy-irregular-periods": 1.0}
+  "weights": {"vaginal-discharge": 0.9, "heavy-irregular-periods": 1}
  },
  "straddle-injury": {
   "page": "vulvovaginitis-child",
@@ -27103,15 +28167,7 @@ OPD_DATA.add("childDdx", {
    "text": "Thirst, polyuria and losing weight: sugar and ketones now, admit today",
    "words": ["high sugar", "rbs high"],
    "all": [
-    [
-     "thirst",
-     "thirsty",
-     "excessive thirst",
-     "drinking a lot",
-     "polyuria",
-     "passing a lot of urine",
-     "bed wetting"
-    ],
+    ["thirst", "thirsty", "excessive thirst", "drinking a lot", "polyuria", "passing a lot of urine", "bed wetting"],
     ["weight loss", "losing weight", "lost weight", "tired", "vomiting"]
    ]
   },
@@ -27226,7 +28282,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Nothing to give: watch for 24 hours. At a PHC, move early to a hospital with antivenom, while still well.",
-  "weights": {"snake-bite": 3.0}
+  "weights": {"snake-bite": 3}
  },
  "pit-viper-bite": {
   "page": "snakebite-adult",
@@ -30087,7 +31143,10 @@ OPD_DATA.add("childDdx", {
     "formulation": "Chloramphenicol 0.4% eye drop (5mL)",
     "classes": [],
     "role": "first-line",
-    "dose": {"text": "1 drop every 2 to 3 hours while awake for 2 days, then 4 times a day, 7 days in all", "calc": null},
+    "dose": {
+     "text": "1 drop every 2 to 3 hours while awake for 2 days, then 4 times a day, 7 days in all",
+     "calc": null
+    },
     "note": "After the washing.",
     "link": "#/drug/chloramphenicol_eye",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -33262,7 +34321,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Wash for 15 minutes and send the patient today to where the vaccine and RIG are kept.",
-  "weights": {"animal-bite": 3.0}
+  "weights": {"animal-bite": 3}
  },
  "rabies-cat2": {
   "page": "rabies-adult",
@@ -33860,7 +34919,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Open it, wash it, draw round the redness, raise the limb, and look again tomorrow. Refer a hand, a face or a fever.",
-  "weights": {"animal-bite": 1.0}
+  "weights": {"animal-bite": 1}
  },
  "bite-deep": {
   "page": "hand-injuries",
@@ -36169,7 +37228,17 @@ OPD_DATA.add("childDdx", {
      "only": {
       "complaints": ["ear"]
      },
-     "words": ["stiff jaw", "jaw stiff", "locked jaw", "lockjaw", "spasms", "spasm", "stiff body", "body stiff", "tetanus"]
+     "words": [
+      "stiff jaw",
+      "jaw stiff",
+      "locked jaw",
+      "lockjaw",
+      "spasms",
+      "spasm",
+      "stiff body",
+      "body stiff",
+      "tetanus"
+     ]
     },
     {
      "text": "Trismus or spasms: treat as tetanus. Dark quiet room, airway ready, refer now to a hospital with an ICU",
@@ -36265,7 +37334,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Dark, quiet room, touch as little as you can, airway ready, and refer now to a hospital with an ICU.",
-  "weights": {"animal-bite": 0.5, "injury": 0.1, "mouth": 0.3, "ear": 0.1, "limb-weakness": 0.2}
+  "weights": {"animal-bite": 0.5, "injury": 0.1, "mouth": 0.3, "ear": 0.1, "limb-weakness": 0.2, "fits": 0.3}
  },
  "first-years-cycles": {
   "page": "heavy-menstrual-bleeding-adolescent",
@@ -36669,11 +37738,7 @@ OPD_DATA.add("childDdx", {
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 8},
     "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
-     }
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: tranexamic acid builds up in poor renal function: give less."}
     ],
     "sources": ["neml2025", "guide"]
    },
@@ -36796,11 +37861,7 @@ OPD_DATA.add("childDdx", {
     "link": "#/drug/tranexamic_acid",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": 8},
     "renal": [
-     {
-      "belowCrcl": 60,
-      "action": "warn",
-      "text": "NEMF: tranexamic acid builds up in poor renal function: give less."
-     }
+     {"belowCrcl": 60, "action": "warn", "text": "NEMF: tranexamic acid builds up in poor renal function: give less."}
     ],
     "sources": ["neml2025", "guide"]
    },
@@ -37009,7 +38070,10 @@ OPD_DATA.add("childDdx", {
     "formulation": "Sodium chloride 0.9% solution for injection (500mL) plastic bottle",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "A few drops in each nostril before feeds and sleep, then clear it with a moist wick", "calc": null},
+    "dose": {
+     "text": "A few drops in each nostril before feeds and sleep, then clear it with a moist wick",
+     "calc": null
+    },
     "note": "An older child can rinse with it. At home: half a teaspoon of salt and a pinch of baking soda in 250 mL of boiled, cooled water, fresh every day.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -37071,7 +38135,10 @@ OPD_DATA.add("childDdx", {
     "formulation": "Sodium chloride 0.9% solution for injection (500mL) plastic bottle",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "A few drops in each nostril before feeds and sleep, then clear it with a moist wick", "calc": null},
+    "dose": {
+     "text": "A few drops in each nostril before feeds and sleep, then clear it with a moist wick",
+     "calc": null
+    },
     "note": "An older child can rinse with it. At home: half a teaspoon of salt and a pinch of baking soda in 250 mL of boiled, cooled water, fresh every day.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -37485,7 +38552,10 @@ OPD_DATA.add("childDdx", {
     "formulation": "Sodium chloride 0.9% solution for injection (500mL) plastic bottle",
     "classes": [],
     "role": "first-line",
-    "dose": {"text": "A few drops in each nostril before feeds and sleep, then clear it with a moist wick", "calc": null},
+    "dose": {
+     "text": "A few drops in each nostril before feeds and sleep, then clear it with a moist wick",
+     "calc": null
+    },
     "note": "An older child can rinse with it. At home: half a teaspoon of salt and a pinch of baking soda in 250 mL of boiled, cooled water, fresh every day.",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -39857,16 +40927,7 @@ OPD_DATA.add("childDdx", {
      "object left nostril",
      "object one nostril"
     ],
-    [
-     "battery",
-     "button battery",
-     "disc battery",
-     "watch battery",
-     "magnet",
-     "magnets",
-     "button cell",
-     "coin battery"
-    ]
+    ["battery", "button battery", "disc battery", "watch battery", "magnet", "magnets", "button cell", "coin battery"]
    ],
    "only": {
     "complaints": ["nose"]
@@ -46410,7 +47471,10 @@ OPD_DATA.add("childDdx", {
     "formulation": "Chloramphenicol 0.4% eye drop (5mL)",
     "classes": [],
     "role": "first-line",
-    "dose": {"text": "1 drop every 2 to 3 hours while awake for 2 days, then 4 times a day, 7 days in all", "calc": null},
+    "dose": {
+     "text": "1 drop every 2 to 3 hours while awake for 2 days, then 4 times a day, 7 days in all",
+     "calc": null
+    },
     "note": "Wipe the pus away first. 0.4% is the strength in stock; the STG names 0.5%.",
     "link": "#/drug/chloramphenicol_eye",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -46929,11 +47993,7 @@ OPD_DATA.add("childDdx", {
   ],
   "tests": [
    {"test": "fluorescein", "supports": "The spot stains", "against": ""},
-   {
-    "test": "corneal-scraping",
-    "supports": "By the eye team, before more drops if it costs no time",
-    "against": ""
-   }
+   {"test": "corneal-scraping", "supports": "By the eye team, before more drops if it costs no time", "against": ""}
   ],
   "exam": ["general", "eyes", "growth"],
   "look": [
@@ -56853,7 +57913,14 @@ OPD_DATA.add("childDdx", {
      "only": {
       "complaints": ["injury"]
      },
-     "words": ["grease gun", "paint gun", "high pressure injection", "pressure gun", "injection injury", "hydraulic oil"]
+     "words": [
+      "grease gun",
+      "paint gun",
+      "high pressure injection",
+      "pressure gun",
+      "injection injury",
+      "hydraulic oil"
+     ]
     }
    ]
   },
@@ -58147,7 +59214,14 @@ OPD_DATA.add("childDdx", {
   ],
   "act": {
    "text": "Abdominal injury with pain, pallor or haematuria: bleeding inside until shown otherwise. Nil by mouth, IV line, ultrasound, surgeon now; a clear first scan does not exclude it",
-   "words": ["pelvic fracture", "fracture pelvis", "fractured pelvis", "splenic injury", "spleen injury", "liver injury"],
+   "words": [
+    "pelvic fracture",
+    "fracture pelvis",
+    "fractured pelvis",
+    "splenic injury",
+    "spleen injury",
+    "liver injury"
+   ],
    "all": [
     [
      "abdominal injury",
@@ -59602,7 +60676,17 @@ OPD_DATA.add("childDdx", {
      "only": {
       "complaints": ["injury"]
      },
-     "unless": ["years ago", "last year", "months ago", "old scar", "scar", "old burn", "old fracture", "healed", "sunburn"],
+     "unless": [
+      "years ago",
+      "last year",
+      "months ago",
+      "old scar",
+      "scar",
+      "old burn",
+      "old fracture",
+      "healed",
+      "sunburn"
+     ],
      "all": [
       [
        "burn",
@@ -64683,7 +65767,7 @@ OPD_DATA.add("childDdx", {
     {
      "text": "Wild honey, then dizzy, syncope, vomiting or bradycardia: mad honey poisoning. Lie flat, BP, ECG, IV fluids; bradycardia with hypotension: treat now (see Treatment). Watch 24 hours",
      "only": {
-      "complaints": ["dizziness", "diarrhoea-vomiting"]
+      "complaints": ["dizziness", "diarrhoea-vomiting", "fits"]
      },
      "all": [
       ["honey", "wild honey", "mad honey", "cliff honey"],
@@ -65085,7 +66169,7 @@ OPD_DATA.add("childDdx", {
     {
      "text": "Alcohol in a child: RBS now and every hour (hypoglycaemia brings seizures), on the side, warm, breathing, a look at the head. Admit or refer",
      "only": {
-      "complaints": ["dizziness", "diarrhoea-vomiting"]
+      "complaints": ["dizziness", "diarrhoea-vomiting", "fits"]
      },
      "words": [
       "after drinking alcohol",
@@ -65297,7 +66381,7 @@ OPD_DATA.add("childDdx", {
     {
      "text": "Blurred vision after alcohol, or methanol (spirit, sanitiser, unknown alcohol) taken: methanol poisoning until shown otherwise. RBS, breathing rate; treat now (see Treatment); ring JDWNRH and refer now for dialysis",
      "only": {
-      "complaints": ["poison", "eye", "diarrhoea-vomiting", "headache", "dizziness", "abdominal-pain"]
+      "complaints": ["poison", "eye", "diarrhoea-vomiting", "headache", "dizziness", "abdominal-pain", "fits"]
      },
      "words": [],
      "all": [
@@ -69716,7 +70800,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Refer for the cause, and for vitamin D. Milk, egg, small fish with the bones, sun on the skin.",
-  "weights": {"limb-weakness": 0.8}
+  "weights": {"limb-weakness": 0.8, "fits": 0.7}
  },
  "nerve-pressure": {
   "page": "radial-peroneal-nerve-palsy",
@@ -70232,7 +71316,7 @@ OPD_DATA.add("childDdx", {
   "sources": ["guide"],
   "treatment": [],
   "noFirstLineVerdict": "Only on positive signs, after the reflexes, the plantars and the bladder. Say that it is real and that the strength comes back. Physiotherapy, school, see again in 1 week.",
-  "weights": {"limb-weakness": 0.5}
+  "weights": {"limb-weakness": 0.5, "fits": 0.4}
  },
  "delirium": {
   "page": "coma-adult",
@@ -70245,11 +71329,7 @@ OPD_DATA.add("childDdx", {
    "Drinks, passes urine? Diabetes in the family?"
   ],
   "tests": [
-   {
-    "test": "rbs",
-    "supports": "Under 45 mg/dL (malnourished 54), or very high",
-    "against": "Normal: go on looking"
-   },
+   {"test": "rbs", "supports": "Under 45 mg/dL (malnourished 54), or very high", "against": "Normal: go on looking"},
    {"test": "malaria-rdt", "supports": "", "against": ""},
    {"test": "cbc", "supports": "", "against": ""},
    {"test": "rft", "supports": "Low or high sodium, renal failure", "against": ""},
@@ -70580,7 +71660,7 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "A seizure or coma: treat, and refer now; the sodium must rise slowly, at most 10 mmol/L in 24 hours. ORS at the right strength, no plain water.",
-  "weights": {"consciousness": 0.8}
+  "weights": {"consciousness": 0.8, "fits": 0.8}
  },
  "hace": {
   "page": "altitude-adult",
@@ -70937,6 +72017,207 @@ OPD_DATA.add("childDdx", {
    }
   ],
   "noFirstLineVerdict": "Treat as status epilepticus and refer now.",
-  "weights": {"consciousness": 0.7}
+  "weights": {"consciousness": 0.7, "fits": 0.6}
+ },
+ "epilepsy-breakthrough": {
+  "page": "epilepsy-child",
+  "name": "Epilepsy, with a new seizure",
+  "short": "Epilepsy, new seizure",
+  "ask": [
+   "Which medicine, how many mL or tablets, when was the last one? Look at the bottle.",
+   "Ran out, vomited it, or grew out of the dose?",
+   "Fever, loose stools, or poor sleep?"
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "In every seizure", "against": ""},
+   {"test": "eeg", "supports": "If the diagnosis is in doubt", "against": ""}
+  ],
+  "exam": ["general", "cns", "balance", "skin"],
+  "finds": [
+   ["fits-now", 1]
+  ],
+  "look": [
+   {"sys": "cns", "text": "Unsteady, eyes that jerk: too much medicine"},
+   {"sys": "general", "text": "Weigh: the dose grows with the child"}
+  ],
+  "signs": ["known epileptic", "known epilepsy", "known case of epilepsy"],
+  "avoid": "Stopping the medicine suddenly; a second medicine before the first is at the right dose for the weight",
+  "sources": ["guide", "stg2024", "imnci-hosp2024"],
+  "treatment": [],
+  "noFirstLineVerdict": "Missed for a few days: start the same medicine again today, at the dose on the hospital's paper. Missed for longer, above all carbamazepine or lamotrigine: phone the doctor who started it before giving the full dose; it may have to be built up again (rash). Weigh the child and ask whether the dose still fits.",
+  "weights": {"fits": 1.2}
+ },
+ "infantile-spasms": {
+  "page": "infspasm-child",
+  "name": "Infantile epileptic spasms",
+  "short": "Infantile spasms",
+  "ask": [
+   "Sudden bends or stretches of the body for 1 to 2 seconds, in rows, often on waking?",
+   "Stopped smiling or sitting? A hard birth?",
+   "See a phone video."
+  ],
+  "tests": [
+   {"test": "eeg", "supports": "Within days, at JDWNRH", "against": ""},
+   {"test": "rbs", "supports": "", "against": ""},
+   {"test": "calcium", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "cns", "skin", "fontanelle"],
+  "finds": [],
+  "look": [
+   {"sys": "skin", "text": "Pale patches (tuberous sclerosis)"},
+   {"sys": "cns", "text": "Eye contact, head size, tone"}
+  ],
+  "signs": ["infantile spasms", "infantile spasm", "salaam attacks", "jackknife spasms"],
+  "act": {
+   "text": "Sudden bends in clusters in a baby: infantile spasms until an EEG. Save a video, phone the paediatrician today, EEG at JDWNRH within days",
+   "words": [
+    "clusters of sudden bends",
+    "sudden bends",
+    "sudden bending",
+    "sudden bending of body",
+    "bending of body in clusters",
+    "jackknife spasms",
+    "jack knife spasms",
+    "jackknife",
+    "infantile spasms",
+    "infantile spasm",
+    "flexor spasms",
+    "flexor spasm",
+    "head nodding",
+    "nodding spells",
+    "bending spells",
+    "head nodding in clusters",
+    "nodding in clusters",
+    "nodding of head in clusters",
+    "salaam attacks",
+    "salaam spasms",
+    "spasms in clusters"
+   ],
+   "all": [
+    [
+     "bend",
+     "bends",
+     "bending",
+     "bows",
+     "bowing",
+     "nod",
+     "nods",
+     "nodding",
+     "jerk",
+     "jerks",
+     "jerking",
+     "startle",
+     "startles",
+     "startling",
+     "spasm",
+     "spasms",
+     "flexes",
+     "flexion",
+     "head drop",
+     "head drops",
+     "folds",
+     "folding",
+     "sudden bends",
+     "sudden bending",
+     "jackknife"
+    ],
+    [
+     "cluster",
+     "clusters",
+     "in clusters",
+     "in a row",
+     "in rows",
+     "in series",
+     "in groups",
+     "comes in groups",
+     "again and again",
+     "many times",
+     "several times",
+     "repeatedly",
+     "repeated",
+     "on waking",
+     "when waking",
+     "when waking up",
+     "after sleep"
+    ]
+   ]
+  },
+  "avoid": "Calling it colic, reflux or a startle when it comes in rows",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Every week of delay harms the brain. Refer within days; the specialist starts the treatment.",
+  "weights": {"fits": 0.3}
+ },
+ "absence-epilepsy": {
+  "page": "childhood-absence-epilepsy",
+  "name": "Childhood absence epilepsy",
+  "short": "Absence epilepsy",
+  "ask": [
+   "Stops and stares for 5 to 15 seconds, many times a day, then goes on as if nothing happened?",
+   "Does a touch or a call stop it? Then it is daydreaming.",
+   "School work worse?"
+  ],
+  "tests": [
+   {"test": "eeg", "supports": "Settles it: JDWNRH", "against": ""}
+  ],
+  "exam": ["general", "cns"],
+  "finds": [],
+  "look": [
+   {"sys": "cns", "text": "Breathing fast for 3 minutes often brings one on: watch the eyelids"}
+  ],
+  "signs": ["absence seizure", "absence seizures", "petit mal"],
+  "avoid": "Carbamazepine or phenytoin: they make absences worse",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer for an EEG. Until then no cycling in traffic, swimming or climbing alone.",
+  "weights": {"fits": 0.4}
+ },
+ "sleep-epilepsy": {
+  "page": "selects-rolandic-epilepsy",
+  "name": "Self-limited epilepsy of childhood (rolandic)",
+  "short": "Rolandic epilepsy",
+  "ask": [
+   "From sleep or on waking, one side of the face, drooling, cannot speak but hears?",
+   "Well and normal at school?"
+  ],
+  "tests": [
+   {"test": "eeg", "supports": "In sleep: JDWNRH", "against": ""},
+   {"test": "ct-head", "supports": "Weakness, or not the usual story", "against": ""}
+  ],
+  "exam": ["general", "cns"],
+  "finds": [],
+  "look": [
+   {"sys": "cns", "text": "Normal"}
+  ],
+  "signs": ["rolandic epilepsy", "rolandic"],
+  "avoid": "Frightening the family: it goes away by the age of 16",
+  "sources": ["guide"],
+  "treatment": [],
+  "noFirstLineVerdict": "Refer for an EEG. Few seizures often need no medicine.",
+  "weights": {"fits": 0.5}
+ },
+ "harmless-spells": {
+  "page": "tic-disorders",
+  "name": "Tics, night terrors, shuddering or chills",
+  "short": "Tics, night terrors or chills",
+  "ask": [
+   "Awake and answering during it? Can hold it back for a moment: a tic.",
+   "Screams in the first hours of sleep, eyes open, remembers nothing: night terror.",
+   "Shivers as a fever goes up, but answers you: a chill."
+  ],
+  "tests": [
+   {"test": "rbs", "supports": "", "against": ""}
+  ],
+  "exam": ["general", "cns"],
+  "finds": [],
+  "look": [
+   {"sys": "cns", "text": "Normal, and awake at once"}
+  ],
+  "signs": ["night terror", "night terrors"],
+  "avoid": "Epilepsy medicine as a test",
+  "sources": ["guide", "murtagh-ch43"],
+  "treatment": [],
+  "noFirstLineVerdict": "Explain, ask for a video, and see them again. Not sure: refer.",
+  "weights": {"fits": 0.5}
  }
 });

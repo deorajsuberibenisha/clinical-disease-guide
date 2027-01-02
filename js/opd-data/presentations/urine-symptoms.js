@@ -1448,11 +1448,25 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Pain above the pubis",
-      "keywords": ["suprapubic pain", "suprapubic tenderness", "suprapubic", "lower abdominal pain", "pain above the pubis"]
+      "keywords": [
+       "suprapubic pain",
+       "suprapubic tenderness",
+       "suprapubic",
+       "lower abdominal pain",
+       "pain above the pubis"
+      ]
      },
      {
       "text": "The same before",
-      "keywords": ["recurrent uti", "previous uti", "uti before", "similar episode", "same before", "third time", "second time"]
+      "keywords": [
+       "recurrent uti",
+       "previous uti",
+       "uti before",
+       "similar episode",
+       "same before",
+       "third time",
+       "second time"
+      ]
      },
      {
       "text": "Cloudy or smelly urine, or pus cells",
@@ -1701,7 +1715,15 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Loin pain that comes in waves",
-      "keywords": ["loin pain", "flank pain", "colicky", "colic", "cannot keep still", "cannot lie still", "writhing"]
+      "keywords": [
+       "loin pain",
+       "flank pain",
+       "colicky",
+       "colic",
+       "cannot keep still",
+       "cannot lie still",
+       "writhing"
+      ]
      },
      {
       "text": "Stones before",
@@ -1733,7 +1755,15 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Thirst",
-      "keywords": ["thirst", "thirsty", "very thirsty", "polydipsia", "drinking a lot", "drinks a lot", "dry mouth"]
+      "keywords": [
+       "thirst",
+       "thirsty",
+       "very thirsty",
+       "polydipsia",
+       "drinking a lot",
+       "drinks a lot",
+       "dry mouth"
+      ]
      },
      {
       "text": "Weight loss",
@@ -2056,11 +2086,25 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Clean cultures",
-      "keywords": ["cultures negative", "culture negative", "negative culture", "negative cultures", "culture sterile"]
+      "keywords": [
+       "cultures negative",
+       "culture negative",
+       "negative culture",
+       "negative cultures",
+       "culture sterile"
+      ]
      },
      {
       "text": "Months, on and off",
-      "keywords": ["on and off", "off and on", "comes and goes", "intermittent", "recurrent", "for months", "for years"]
+      "keywords": [
+       "on and off",
+       "off and on",
+       "comes and goes",
+       "intermittent",
+       "recurrent",
+       "for months",
+       "for years"
+      ]
      }
     ],
     "days": [
@@ -2137,7 +2181,15 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Hard or rare stools",
-      "keywords": ["constipation", "constipated", "hard stool", "hard stools", "straining", "not opened bowels", "no stool for"]
+      "keywords": [
+       "constipation",
+       "constipated",
+       "hard stool",
+       "hard stools",
+       "straining",
+       "not opened bowels",
+       "no stool for"
+      ]
      }
     ]
    },
@@ -2147,11 +2199,28 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Dyspareunia, or intermenstrual bleeding",
-      "keywords": ["dyspareunia", "pain on sex", "pain during sex", "painful intercourse", "intermenstrual", "between periods"]
+      "keywords": [
+       "dyspareunia",
+       "pain on sex",
+       "pain during sex",
+       "painful intercourse",
+       "intermenstrual",
+       "between periods"
+      ]
      },
      {
       "text": "New partner, IUD, or a recent delivery or abortion",
-      "keywords": ["new partner", "iud", "iucd", "copper t", "abortion", "miscarriage", "recent delivery", "sti", "std"]
+      "keywords": [
+       "new partner",
+       "iud",
+       "iucd",
+       "copper t",
+       "abortion",
+       "miscarriage",
+       "recent delivery",
+       "sti",
+       "std"
+      ]
      },
      {
       "text": "Pain low in the abdomen",
@@ -2331,7 +2400,13 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Not cleared by antibiotics",
-      "keywords": ["not improved", "no improvement", "despite antibiotics", "after antibiotics", "failed treatment"]
+      "keywords": [
+       "not improved",
+       "no improvement",
+       "despite antibiotics",
+       "after antibiotics",
+       "failed treatment"
+      ]
      },
      {
       "text": "HIV",
@@ -2373,7 +2448,16 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Diabetes, hypertension or known renal disease",
-      "keywords": ["diabetes", "diabetic", "hypertension", "htn", "ckd", "kidney disease", "dialysis", "high creatinine"]
+      "keywords": [
+       "diabetes",
+       "diabetic",
+       "hypertension",
+       "htn",
+       "ckd",
+       "kidney disease",
+       "dialysis",
+       "high creatinine"
+      ]
      },
      {
       "text": "Analgesics or herbal medicine",
@@ -2409,7 +2493,11 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Father or brother with it",
-      "keywords": ["family history of prostate cancer", "father had prostate cancer", "brother had prostate cancer"]
+      "keywords": [
+       "family history of prostate cancer",
+       "father had prostate cancer",
+       "brother had prostate cancer"
+      ]
      }
     ],
     "days": [
@@ -2431,7 +2519,13 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "High or twisted testis",
-      "keywords": ["high riding", "high riding testis", "horizontal testis", "absent cremasteric", "cremasteric reflex absent"]
+      "keywords": [
+       "high riding",
+       "high riding testis",
+       "horizontal testis",
+       "absent cremasteric",
+       "cremasteric reflex absent"
+      ]
      }
     ],
     "days": [
@@ -2474,7 +2568,16 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Syncope, or pain at the shoulder tip",
-      "keywords": ["fainted", "fainting", "faint", "collapse", "collapsed", "syncope", "passed out", "shoulder tip"]
+      "keywords": [
+       "fainted",
+       "fainting",
+       "faint",
+       "collapse",
+       "collapsed",
+       "syncope",
+       "passed out",
+       "shoulder tip"
+      ]
      }
     ]
    },
@@ -4402,7 +4505,7 @@ OPD_DATA.add("presentations", {
     "text": "RBS",
     "sites": ["lots"],
     "named": true,
-    "notBeside": ["dizziness"]
+    "notBeside": ["dizziness", "fits"]
    },
    {
     "text": "Rectal examination: size of the prostate, hard lumps, tenderness",

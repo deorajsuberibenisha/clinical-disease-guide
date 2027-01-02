@@ -39,7 +39,15 @@ OPD_DATA.add("childPresentations", {
     "clues": [
      {
       "text": "Hard or rare stools",
-      "keywords": ["constipation", "constipated", "hard stool", "hard stools", "straining", "not opened bowels", "no stool for"]
+      "keywords": [
+       "constipation",
+       "constipated",
+       "hard stool",
+       "hard stools",
+       "straining",
+       "not opened bowels",
+       "no stool for"
+      ]
      },
      {
       "text": "Holds it in, soiling, or blood on the paper",
@@ -1488,11 +1496,7 @@ OPD_DATA.add("childPresentations", {
     "ddx": "intussusception",
     "text": "Intussusception: 3 months to 3 years, bouts of screaming, pale, red jelly stool"
    },
-   {
-    "id": "appendicitis",
-    "ddx": "appendicitis",
-    "text": "Appendicitis: not eating, hurts to walk; often burst under 5"
-   },
+   {"id": "appendicitis", "ddx": "appendicitis", "text": "Appendicitis: not eating, hurts to walk; often burst under 5"},
    {"id": "hernia", "ddx": "stuck-hernia", "text": "Incarcerated hernia: a groin lump that does not go back"},
    {
     "id": "torsion",
@@ -1505,30 +1509,19 @@ OPD_DATA.add("childPresentations", {
    {"id": "dka", "ddx": "dka", "text": "DKA: thirst, polyuria, vomiting, deep (Kussmaul) breathing"},
    {"id": "hsp", "ddx": "hsp", "text": "HSP: purpura on the legs and buttocks, sore ankles"},
    {"id": "injury", "ddx": "injury-abuse", "text": "Injury or abuse: bruises, or a story that does not fit"},
-   {
-    "id": "obstruction",
-    "ddx": "bowel-obstruction",
-    "text": "Bowel obstruction: vomiting, abdominal distension, no stool"
-   },
+   {"id": "obstruction", "ddx": "bowel-obstruction", "text": "Bowel obstruction: vomiting, abdominal distension, no stool"},
    {"id": "battery", "ddx": "swallowed-object", "text": "Swallowed battery or magnets: X-ray at once"},
    {"id": "tumour", "ddx": "abdominal-tumour", "text": "Tumour: a mass; feel it once and refer"}
   ],
   "course": [
    {"from": 0, "to": 3, "text": "rule out a surgical cause first; if unsure, examine again in 6 to 12 hours"},
    {"from": 4, "to": 27, "text": "think of a burst appendix or abscess, enteric fever, hepatitis, UTI"},
-   {
-    "from": 28,
-    "text": "constipation and functional pain are commonest; look for poor growth, night pain, fever and blood"
-   }
+   {"from": 28, "text": "constipation and functional pain are commonest; look for poor growth, night pain, fever and blood"}
   ],
   "do": [
    {"text": "Undress the child: groins, genitals, skin and the nappy", "lead": true},
    {"text": "Weigh and plot; count the breaths; look in the throat", "lead": true},
-   {
-    "text": "Dip the urine",
-    "test": "urine-re",
-    "away": "Send the urine: a child with a UTI may have only abdominal pain"
-   },
+   {"text": "Dip the urine", "test": "urine-re", "away": "Send the urine: a child with a UTI may have only abdominal pain"},
    {"text": "RBS when vomiting, drowsy or breathing deeply"},
    {"text": "Give pain relief by weight; it does not hide surgical signs"}
   ],
@@ -1619,15 +1612,15 @@ OPD_DATA.add("childPresentations", {
   "extraExam": ["general", "growth", "hydration", "abdomen", "hernia-scars", "testes", "rash", "mouth-ears", "chest"],
   "siteDdx": {
    "upper": [
-    {"id": "gastritis-ulcer", "weight": 3.0},
+    {"id": "gastritis-ulcer", "weight": 3},
     {"id": "functional-pain", "weight": 2.6},
     {"id": "acute-hepatitis", "weight": 2.2},
-    {"id": "worms", "weight": 2.0},
+    {"id": "worms", "weight": 2},
     {"id": "pneumonia", "weight": 1.8},
     {"id": "gastroenteritis", "weight": 1.6},
     {"id": "pancreatitis", "weight": 1.6},
     {"id": "biliary", "weight": 1.2},
-    {"id": "constipation", "weight": 1.0},
+    {"id": "constipation", "weight": 1},
     {"id": "volvulus", "weight": 0.9},
     {"id": "dka", "weight": 0.9},
     {"id": "swallowed-object", "weight": 0.8},
@@ -1647,14 +1640,14 @@ OPD_DATA.add("childPresentations", {
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "ruq": [
-    {"id": "acute-hepatitis", "weight": 3.0},
-    {"id": "biliary", "weight": 2.0},
+    {"id": "acute-hepatitis", "weight": 3},
+    {"id": "biliary", "weight": 2},
     {"id": "pneumonia", "weight": 2.2},
     {"id": "pyelonephritis", "weight": 1.6},
     {"id": "intussusception", "weight": 1.5},
     {"id": "gastritis-ulcer", "weight": 1.2},
-    {"id": "worms", "weight": 1.0},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "worms", "weight": 1},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "abdominal-tumour", "weight": 0.9},
     {"id": "appendicitis", "weight": 0.8},
     {"id": "enteric-fever", "weight": 0.7},
@@ -1667,19 +1660,19 @@ OPD_DATA.add("childPresentations", {
    ],
    "luq": [
     {"id": "constipation", "weight": 2.4},
-    {"id": "gastritis-ulcer", "weight": 2.0},
-    {"id": "pneumonia", "weight": 2.0},
+    {"id": "gastritis-ulcer", "weight": 2},
+    {"id": "pneumonia", "weight": 2},
     {"id": "injury-abuse", "weight": 1.6},
     {"id": "kidney-stone", "weight": 1.2},
     {"id": "pyelonephritis", "weight": 1.4},
-    {"id": "abdominal-tumour", "weight": 1.0},
-    {"id": "functional-pain", "weight": 1.0},
+    {"id": "abdominal-tumour", "weight": 1},
+    {"id": "functional-pain", "weight": 1},
     {"id": "pancreatitis", "weight": 1.2},
     {"id": "enteric-fever", "weight": 0.4},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "navel": [
-    {"id": "gastroenteritis", "weight": 3.0},
+    {"id": "gastroenteritis", "weight": 3},
     {"id": "functional-pain", "weight": 2.8},
     {"id": "constipation", "weight": 2.5},
     {"id": "worms", "weight": 2.4},
@@ -1690,8 +1683,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "hsp", "weight": 1.3},
     {"id": "enteric-fever", "weight": 1.2},
     {"id": "pneumonia", "weight": 1.2},
-    {"id": "dysentery", "weight": 1.0},
-    {"id": "dka", "weight": 1.0},
+    {"id": "dysentery", "weight": 1},
+    {"id": "dka", "weight": 1},
     {"id": "volvulus", "weight": 1.1},
     {"id": "bowel-obstruction", "weight": 1.2},
     {"id": "uti", "weight": 0.9},
@@ -1737,15 +1730,15 @@ OPD_DATA.add("childPresentations", {
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "llq": [
-    {"id": "constipation", "weight": 3.0},
+    {"id": "constipation", "weight": 3},
     {"id": "dysentery", "weight": 1.6},
     {"id": "testicular-torsion", "weight": 1.4},
     {"id": "ovarian-cyst-torsion", "weight": 1.6},
     {"id": "uti", "weight": 1.2},
     {"id": "stuck-hernia", "weight": 1.2},
     {"id": "kidney-stone", "weight": 0.8},
-    {"id": "functional-pain", "weight": 1.0},
-    {"id": "gastroenteritis", "weight": 1.0},
+    {"id": "functional-pain", "weight": 1},
+    {"id": "gastroenteritis", "weight": 1},
     {"id": "ectopic-pregnancy", "weight": 0.8},
     {"id": "period-pain", "weight": 0.7},
     {"id": "pyelonephritis", "weight": 0.6},
@@ -1755,16 +1748,16 @@ OPD_DATA.add("childPresentations", {
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "lower": [
-    {"id": "uti", "weight": 3.0},
+    {"id": "uti", "weight": 3},
     {"id": "constipation", "weight": 2.6},
     {"id": "appendicitis", "weight": 1.8},
     {"id": "testicular-torsion", "weight": 1.5},
     {"id": "ovarian-cyst-torsion", "weight": 1.3},
     {"id": "period-pain", "weight": 1.5},
     {"id": "stuck-hernia", "weight": 1.3},
-    {"id": "dysentery", "weight": 1.0},
-    {"id": "gastroenteritis", "weight": 1.0},
-    {"id": "mesenteric-adenitis", "weight": 1.0},
+    {"id": "dysentery", "weight": 1},
+    {"id": "gastroenteritis", "weight": 1},
+    {"id": "mesenteric-adenitis", "weight": 1},
     {"id": "ectopic-pregnancy", "weight": 0.7},
     {"id": "functional-pain", "weight": 0.9},
     {"id": "kidney-stone", "weight": 0.5},
@@ -1774,7 +1767,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "loin": [
-    {"id": "pyelonephritis", "weight": 3.0},
+    {"id": "pyelonephritis", "weight": 3},
     {"id": "kidney-stone", "weight": 2.2},
     {"id": "uti", "weight": 1.6},
     {"id": "injury-abuse", "weight": 1.5},
@@ -2057,7 +2050,19 @@ OPD_DATA.add("childPresentations", {
     "clues": [
      {
       "text": "Field, forest or grass exposure",
-      "keywords": ["field", "forest", "grass", "farm", "farming", "farmer", "firewood", "jungle", "trek", "trekking", "picnic"]
+      "keywords": [
+       "field",
+       "forest",
+       "grass",
+       "farm",
+       "farming",
+       "farmer",
+       "firewood",
+       "jungle",
+       "trek",
+       "trekking",
+       "picnic"
+      ]
      },
      {
       "text": "Eschar (painless black scab)",
@@ -2356,7 +2361,7 @@ OPD_DATA.add("childPresentations", {
      }
     ],
     "fromM": 6,
-    "toM": 72
+    "toM": 71
    },
    {
     "id": "viral-rash",
@@ -2407,7 +2412,14 @@ OPD_DATA.add("childPresentations", {
      },
      {
       "text": "Not vaccinated, or a contact",
-      "keywords": ["not vaccinated", "unvaccinated", "vaccine missed", "not immunised", "not immunized", "contact with measles"]
+      "keywords": [
+       "not vaccinated",
+       "unvaccinated",
+       "vaccine missed",
+       "not immunised",
+       "not immunized",
+       "contact with measles"
+      ]
      }
     ],
     "days": [
@@ -3217,29 +3229,15 @@ OPD_DATA.add("childPresentations", {
     "text": "Severe dengue: abdominal pain, repeated vomiting, bleeding, drowsy as the fever falls"
    },
    {"id": "joint", "ddx": "septic-arthritis", "text": "Pus in a joint: will not walk or use a limb"},
-   {
-    "id": "measles",
-    "ddx": "measles-rubella",
-    "text": "Measles: red eyes, cough, then a rash from the face down"
-   },
+   {"id": "measles", "ddx": "measles-rubella", "text": "Measles: red eyes, cough, then a rash from the face down"},
    {
     "id": "kawasaki",
     "ddx": "kawasaki",
     "minDays": 5,
     "text": "Kawasaki disease: 5 days or more, red eyes, red cracked lips, rash"
    },
-   {
-    "id": "leukaemia",
-    "ddx": "leukaemia",
-    "minDays": 7,
-    "text": "Leukaemia: pale, bruises, bone pain, lymph nodes"
-   },
-   {
-    "id": "tb",
-    "ddx": "pulmonary-tb",
-    "minDays": 14,
-    "text": "TB: 2 weeks or more, not gaining weight, a contact at home"
-   }
+   {"id": "leukaemia", "ddx": "leukaemia", "minDays": 7, "text": "Leukaemia: pale, bruises, bone pain, lymph nodes"},
+   {"id": "tb", "ddx": "pulmonary-tb", "minDays": 14, "text": "TB: 2 weeks or more, not gaining weight, a contact at home"}
   ],
   "course": [
    {
@@ -3252,10 +3250,7 @@ OPD_DATA.add("childPresentations", {
     "to": 13,
     "text": "past most viral fevers: test for scrub typhus, dengue, malaria and typhoid; think of Kawasaki disease and a UTI; 7 days or more needs a hospital look"
    },
-   {
-    "from": 14,
-    "text": "think of TB, typhoid, an abscess, bone infection, leukaemia and juvenile arthritis: refer"
-   }
+   {"from": 14, "text": "think of TB, typhoid, an abscess, bone infection, leukaemia and juvenile arthritis: refer"}
   ],
   "do": [
    {"text": "Danger signs first: drinks? vomits everything? seizures? drowsy?", "lead": true},
@@ -3318,6 +3313,66 @@ OPD_DATA.add("childPresentations", {
    "abdomen",
    "nodes",
    "msk"
+  ],
+  "together": [
+   {
+    "all": [
+     ["fever", "febrile", "high temperature", "high fever", "fvr", "hot body", "body hot", "hot to touch", "pyrexia"],
+     [
+      "seizure",
+      "seizures",
+      "siezure",
+      "siezures",
+      "convultion",
+      "convultions",
+      "fiting",
+      "ceizure",
+      "ceizures",
+      "convulsive episode",
+      "convulsive episodes",
+      "convulsion",
+      "convulsions",
+      "convulsed",
+      "convulsing",
+      "fit",
+      "fits",
+      "a fit",
+      "had fit",
+      "had a fit",
+      "had fits",
+      "fitting",
+      "gtcs",
+      "epileptic fit",
+      "epileptic attack",
+      "status epilepticus",
+      "jerking of limbs",
+      "jerking of all limbs",
+      "jerking of all four limbs",
+      "jerking of arms and legs",
+      "jerking of hands and legs",
+      "jerking of body",
+      "jerking of whole body",
+      "jerky movements",
+      "jerking movements",
+      "body was jerking",
+      "jerking all over",
+      "tonic clonic",
+      "uprolling of eyes",
+      "up rolling of eyes",
+      "uprolled eyes",
+      "eyes rolled up",
+      "rolling up of eyes",
+      "abnormal body movements",
+      "abnormal body movement",
+      "frothing from mouth",
+      "frothing from the mouth",
+      "froth from mouth",
+      "shaking of whole body",
+      "whole body shaking"
+     ]
+    ],
+    "unless": ["no fits", "no seizure", "seizure disorder"]
+   }
   ]
  },
  "cough": {
@@ -3900,29 +3955,12 @@ OPD_DATA.add("childPresentations", {
    {"id": "croup", "ddx": "croup", "text": "Croup: a harsh stridor at rest"},
    {"id": "object", "ddx": "inhaled-object", "text": "Inhaled object: a choking fit, wheeze on one side"},
    {"id": "asthma", "ddx": "asthma", "text": "Severe asthma: cannot talk or drink, silent chest, drowsy"},
-   {
-    "id": "pertussis",
-    "ddx": "pertussis",
-    "text": "Pertussis: bouts, cyanotic spells, a young or unvaccinated child"
-   },
-   {
-    "id": "heart",
-    "ddx": "heart-failure",
-    "text": "Heart failure: sweats with feeds, hepatomegaly, poor weight gain"
-   },
-   {
-    "id": "tb",
-    "ddx": "pulmonary-tb",
-    "minDays": 14,
-    "text": "TB: 2 weeks or more, not gaining weight, a contact at home"
-   }
+   {"id": "pertussis", "ddx": "pertussis", "text": "Pertussis: bouts, cyanotic spells, a young or unvaccinated child"},
+   {"id": "heart", "ddx": "heart-failure", "text": "Heart failure: sweats with feeds, hepatomegaly, poor weight gain"},
+   {"id": "tb", "ddx": "pulmonary-tb", "minDays": 14, "text": "TB: 2 weeks or more, not gaining weight, a contact at home"}
   ],
   "course": [
-   {
-    "from": 0,
-    "to": 13,
-    "text": "most are colds, and last 1 to 2 weeks; tachypnoea, indrawing or stridor changes that"
-   },
+   {"from": 0, "to": 13, "text": "most are colds, and last 1 to 2 weeks; tachypnoea, indrawing or stridor changes that"},
    {
     "from": 14,
     "to": 27,
@@ -4850,22 +4888,14 @@ OPD_DATA.add("childPresentations", {
     "ddx": "epiglottitis",
     "text": "Epiglottitis: high fever, drooling, sits forward; do not look in the throat"
    },
-   {
-    "id": "deep",
-    "ddx": "deep-neck-abscess",
-    "text": "Abscess behind the throat: under 5 years, will not turn the neck"
-   },
+   {"id": "deep", "ddx": "deep-neck-abscess", "text": "Abscess behind the throat: under 5 years, will not turn the neck"},
    {
     "id": "quinsy",
     "ddx": "peritonsillar-abscess",
     "text": "Peritonsillar abscess: worse on one side, cannot open the mouth"
    },
    {"id": "diphtheria", "ddx": "diphtheria", "text": "Diphtheria: grey membrane, swollen neck, vaccines missed"},
-   {
-    "id": "object",
-    "ddx": "swallowed-object",
-    "text": "Something swallowed: a button battery burns within 2 hours"
-   },
+   {"id": "object", "ddx": "swallowed-object", "text": "Something swallowed: a button battery burns within 2 hours"},
    {
     "id": "kawasaki",
     "ddx": "kawasaki",
@@ -4885,10 +4915,7 @@ OPD_DATA.add("childPresentations", {
    }
   ],
   "do": [
-   {
-    "text": "First look from the lap: drools, sits forward, noisy breathing? Then do not touch the throat",
-    "lead": true
-   },
+   {"text": "First look from the lap: drools, sits forward, noisy breathing? Then do not touch the throat", "lead": true},
    {"text": "Otherwise look with a good light: pus, membrane, ulcers, one side pushed in", "lead": true},
    {"text": "Feel the neck; can the child turn the head and open the mouth?", "lead": true},
    {"text": "Rheumatic fever before, or a murmur? Treat every sore throat"}
@@ -5819,11 +5846,7 @@ OPD_DATA.add("childPresentations", {
    }
   ],
   "danger": [
-   {
-    "id": "meningitis",
-    "ddx": "meningitis-encephalitis",
-    "text": "Meningitis: fever, stiff neck, drowsy, vomiting"
-   },
+   {"id": "meningitis", "ddx": "meningitis-encephalitis", "text": "Meningitis: fever, stiff neck, drowsy, vomiting"},
    {
     "id": "pressure",
     "ddx": "space-occupying-lesion",
@@ -5832,11 +5855,7 @@ OPD_DATA.add("childPresentations", {
    {"id": "head", "ddx": "head-injury", "text": "Head injury: ask in every child, and think of harm"},
    {"id": "bp", "ddx": "glomerulonephritis", "text": "Hypertension: facial puffiness, dark urine; measure it"},
    {"id": "shunt", "ddx": "hydrocephalus", "text": "Blocked shunt: headache, vomiting or sleepy"},
-   {
-    "id": "bleed",
-    "ddx": "subarachnoid-haemorrhage",
-    "text": "Intracranial haemorrhage: sudden and the worst ever"
-   }
+   {"id": "bleed", "ddx": "subarachnoid-haemorrhage", "text": "Intracranial haemorrhage: sudden and the worst ever"}
   ],
   "course": [
    {"from": 0, "to": 6, "text": "most are part of a viral fever; look for meningitis and injury"},
@@ -7593,11 +7612,7 @@ OPD_DATA.add("childPresentations", {
     "ddx": "gastroenteritis",
     "text": "Severe dehydration: drowsy, sunken eyes, skin pinch over 2 seconds, cannot drink"
    },
-   {
-    "id": "green",
-    "ddx": "volvulus",
-    "text": "Intestinal obstruction or volvulus: bilious vomiting, abdominal distension"
-   },
+   {"id": "green", "ddx": "volvulus", "text": "Intestinal obstruction or volvulus: bilious vomiting, abdominal distension"},
    {
     "id": "intussusception",
     "ddx": "intussusception",
@@ -7628,10 +7643,7 @@ OPD_DATA.add("childPresentations", {
    }
   ],
   "do": [
-   {
-    "text": "Look at the child, the eyes, the drinking and the skin pinch: no, some or severe dehydration",
-    "lead": true
-   },
+   {"text": "Look at the child, the eyes, the drinking and the skin pinch: no, some or severe dehydration", "lead": true},
    {"text": "Weigh: fluids and zinc go by weight and age", "lead": true},
    {
     "text": "Vomiting without loose stools is not gastroenteritis until urine, sugar, ears, chest, neck and abdomen are clear",
@@ -7708,7 +7720,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "medicine-gut-upset", "weight": 1.2},
     {"id": "toddler-diarrhoea", "weight": 1.3},
     {"id": "dysentery", "weight": 0.8},
-    {"id": "lactose-intolerance", "weight": 1.0},
+    {"id": "lactose-intolerance", "weight": 1},
     {"id": "worms", "weight": 0.8},
     {"id": "milk-allergy", "weight": 0.8},
     {"id": "constipation", "weight": 0.8},
@@ -7741,12 +7753,12 @@ OPD_DATA.add("childPresentations", {
     {"id": "dka", "weight": 1.3},
     {"id": "intussusception", "weight": 1.2},
     {"id": "volvulus", "weight": 1.1},
-    {"id": "bowel-obstruction", "weight": 1.0},
-    {"id": "space-occupying-lesion", "weight": 1.0},
+    {"id": "bowel-obstruction", "weight": 1},
+    {"id": "space-occupying-lesion", "weight": 1},
     {"id": "head-injury", "weight": 0.8},
     {"id": "pertussis", "weight": 0.7},
     {"id": "pneumonia", "weight": 0.9},
-    {"id": "ear-infection", "weight": 1.0},
+    {"id": "ear-infection", "weight": 1},
     {"id": "poisoning", "weight": 0.9},
     {"id": "migraine", "weight": 0.8},
     {"id": "cyclical-vomiting", "weight": 0.8},
@@ -7798,7 +7810,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "amoebic-dysentery", "weight": 1.3},
     {"id": "milk-allergy", "weight": 1.2},
     {"id": "gastroenteritis", "weight": 1.2},
-    {"id": "inflammatory-bowel-disease", "weight": 1.0},
+    {"id": "inflammatory-bowel-disease", "weight": 1},
     {"id": "hus", "weight": 1.3},
     {"id": "hsp", "weight": 0.7},
     {"id": "piles-fissure", "weight": 0.6},
@@ -7815,7 +7827,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "dysentery", "weight": 1.8},
     {"id": "intussusception", "weight": 1.7},
     {"id": "milk-allergy", "weight": 1.2},
-    {"id": "constipation", "weight": 1.0},
+    {"id": "constipation", "weight": 1},
     {"id": "inflammatory-bowel-disease", "weight": 0.9},
     {"id": "hsp", "weight": 0.8},
     {"id": "amoebic-dysentery", "weight": 0.6},
@@ -7857,7 +7869,15 @@ OPD_DATA.add("childPresentations", {
      },
      {
       "text": "Smelly or cloudy urine, or the same before",
-      "keywords": ["smelly urine", "foul smelling urine", "cloudy urine", "pus cells", "recurrent", "uti before", "same before"]
+      "keywords": [
+       "smelly urine",
+       "foul smelling urine",
+       "cloudy urine",
+       "pus cells",
+       "recurrent",
+       "uti before",
+       "same before"
+      ]
      }
     ],
     "people": [
@@ -8553,7 +8573,15 @@ OPD_DATA.add("childPresentations", {
     "clues": [
      {
       "text": "Itching at night, white threads",
-      "keywords": ["itching at night", "anal itching", "itchy bottom", "worms", "threadworm", "white threads", "itching anus"]
+      "keywords": [
+       "itching at night",
+       "anal itching",
+       "itchy bottom",
+       "worms",
+       "threadworm",
+       "white threads",
+       "itching anus"
+      ]
      }
     ]
    },
@@ -8632,17 +8660,8 @@ OPD_DATA.add("childPresentations", {
   "danger": [
    {"id": "uti", "ddx": "uti", "text": "Pyelonephritis: fever without a cause under 2 years; test the urine"},
    {"id": "dka", "ddx": "dka", "text": "Diabetes: thirst, or wet again after being dry; RBS now"},
-   {
-    "id": "nephritis",
-    "ddx": "glomerulonephritis",
-    "text": "Nephritis: facial puffiness, cola urine; measure the BP"
-   },
-   {
-    "id": "torsion",
-    "ddx": "testicular-torsion",
-    "who": "m",
-    "text": "Testicular torsion: 6 hours to save the testis"
-   },
+   {"id": "nephritis", "ddx": "glomerulonephritis", "text": "Nephritis: facial puffiness, cola urine; measure the BP"},
+   {"id": "torsion", "ddx": "testicular-torsion", "who": "m", "text": "Testicular torsion: 6 hours to save the testis"},
    {"id": "valves", "ddx": "urethral-valves", "who": "m", "text": "Valves: a boy with a weak stream since birth"},
    {"id": "tumour", "ddx": "abdominal-tumour", "text": "Kidney tumour: a lump, or blood without pain"},
    {"id": "abuse", "ddx": "genital-ulcer", "text": "Abuse: sores, tears, or a story that does not fit"}
@@ -8730,10 +8749,10 @@ OPD_DATA.add("childPresentations", {
   ],
   "siteDdx": {
    "burn": [
-    {"id": "uti", "weight": 3.0},
+    {"id": "uti", "weight": 3},
     {"id": "vaginitis", "weight": 2.2},
     {"id": "balanitis", "weight": 1.6},
-    {"id": "constipation", "weight": 1.0},
+    {"id": "constipation", "weight": 1},
     {"id": "pyelonephritis", "weight": 0.9},
     {"id": "worms", "weight": 0.7},
     {"id": "kidney-stone", "weight": 0.5},
@@ -8747,14 +8766,14 @@ OPD_DATA.add("childPresentations", {
     {"id": "constipation", "weight": 1.6},
     {"id": "dka", "weight": 1.6},
     {"id": "bed-wetting", "weight": 1.6},
-    {"id": "vaginitis", "weight": 1.0},
+    {"id": "vaginitis", "weight": 1},
     {"id": "kidney-stone", "weight": 0.4},
     {"id": "urethral-valves", "weight": 0.4}
    ],
    "lots": [
-    {"id": "dka", "weight": 3.0},
+    {"id": "dka", "weight": 3},
     {"id": "bed-wetting", "weight": 1.4},
-    {"id": "uti", "weight": 1.0},
+    {"id": "uti", "weight": 1},
     {"id": "kidney-failure", "weight": 0.5}
    ],
    "blood": [
@@ -8763,7 +8782,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "kidney-stone", "weight": 1.2},
     {"id": "hsp", "weight": 0.8},
     {"id": "abdominal-tumour", "weight": 0.9},
-    {"id": "coloured-urine", "weight": 1.0},
+    {"id": "coloured-urine", "weight": 1},
     {"id": "balanitis", "weight": 0.5},
     {"id": "injury-abuse", "weight": 0.5},
     {"id": "hus", "weight": 0.4}
@@ -8792,14 +8811,14 @@ OPD_DATA.add("childPresentations", {
     {"id": "urine-retention", "weight": 1.8},
     {"id": "glomerulonephritis", "weight": 1.4},
     {"id": "kidney-failure", "weight": 1.2},
-    {"id": "nephrotic", "weight": 1.0},
+    {"id": "nephrotic", "weight": 1},
     {"id": "hus", "weight": 0.8},
     {"id": "constipation", "weight": 0.6},
     {"id": "urethral-valves", "weight": 0.6}
    ],
    "discharge": [
-    {"id": "vaginitis", "weight": 3.0},
-    {"id": "balanitis", "weight": 2.0},
+    {"id": "vaginitis", "weight": 3},
+    {"id": "balanitis", "weight": 2},
     {"id": "uti", "weight": 0.8},
     {"id": "genital-ulcer", "weight": 0.8},
     {"id": "injury-abuse", "weight": 0.8},
@@ -8814,15 +8833,15 @@ OPD_DATA.add("childPresentations", {
     {"id": "lichen-sclerosus", "weight": 0.6}
    ],
    "itch": [
-    {"id": "vaginitis", "weight": 3.0},
+    {"id": "vaginitis", "weight": 3},
     {"id": "worms", "weight": 2.2},
-    {"id": "balanitis", "weight": 2.0},
+    {"id": "balanitis", "weight": 2},
     {"id": "uti", "weight": 0.6},
     {"id": "injury-abuse", "weight": 0.4},
     {"id": "lichen-sclerosus", "weight": 0.8}
    ],
    "testis": [
-    {"id": "testicular-torsion", "weight": 3.0},
+    {"id": "testicular-torsion", "weight": 3},
     {"id": "epididymo-orchitis", "weight": 2.2},
     {"id": "stuck-hernia", "weight": 1.6},
     {"id": "hsp", "weight": 0.7},
@@ -8839,7 +8858,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "bed-wetting", "weight": 0.4}
    ],
    "burn-blood": [
-    {"id": "uti", "weight": 3.0},
+    {"id": "uti", "weight": 3},
     {"id": "kidney-stone", "weight": 1.4},
     {"id": "pyelonephritis", "weight": 0.9},
     {"id": "balanitis", "weight": 0.8},
@@ -8847,8 +8866,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "glomerulonephritis", "weight": 0.8}
    ],
    "burn-discharge": [
-    {"id": "vaginitis", "weight": 3.0},
-    {"id": "balanitis", "weight": 2.0},
+    {"id": "vaginitis", "weight": 3},
+    {"id": "balanitis", "weight": 2},
     {"id": "uti", "weight": 1.4},
     {"id": "genital-ulcer", "weight": 0.8},
     {"id": "injury-abuse", "weight": 0.8}
@@ -9063,7 +9082,15 @@ OPD_DATA.add("childPresentations", {
     "clues": [
      {
       "text": "At night, getting worse",
-      "keywords": ["at night", "night pain", "wakes at night", "wakes from sleep", "getting worse", "worsening", "progressive"]
+      "keywords": [
+       "at night",
+       "night pain",
+       "wakes at night",
+       "wakes from sleep",
+       "getting worse",
+       "worsening",
+       "progressive"
+      ]
      },
      {
       "text": "Pale, tired, bruises, losing weight",
@@ -9361,11 +9388,7 @@ OPD_DATA.add("childPresentations", {
    {"id": "cord", "ddx": "cauda-equina", "text": "Cord compression: weak legs, wet or soiled again; today"},
    {"id": "infection", "ddx": "spinal-infection", "text": "Infection: fever, will not sit, stand or bend"},
    {"id": "tb", "ddx": "spinal-tb", "text": "TB of the spine: weeks of pain, a hump, weight loss, TB at home"},
-   {
-    "id": "tumour",
-    "ddx": "spinal-cancer",
-    "text": "Tumour or leukaemia: at night, getting worse, pale, bruises"
-   },
+   {"id": "tumour", "ddx": "spinal-cancer", "text": "Tumour or leukaemia: at night, getting worse, pale, bruises"},
    {"id": "kidney", "ddx": "pyelonephritis", "text": "Pyelonephritis: fever, vomiting, tender loin"}
   ],
   "course": [
@@ -9442,7 +9465,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "spinal-infection", "weight": 1.4},
     {"id": "muscle-spine", "weight": 1.6},
     {"id": "spinal-tb", "weight": 1.2},
-    {"id": "spondylolisthesis", "weight": 1.0},
+    {"id": "spondylolisthesis", "weight": 1},
     {"id": "leukaemia", "weight": 0.9},
     {"id": "spinal-injury", "weight": 0.6}
    ],
@@ -9451,15 +9474,15 @@ OPD_DATA.add("childPresentations", {
     {"id": "curved-spine", "weight": 1.6},
     {"id": "spinal-tb", "weight": 1.5},
     {"id": "pneumonia", "weight": 1.4},
-    {"id": "spinal-cancer", "weight": 1.0},
-    {"id": "spinal-infection", "weight": 1.0},
+    {"id": "spinal-cancer", "weight": 1},
+    {"id": "spinal-infection", "weight": 1},
     {"id": "pyelonephritis", "weight": 0.5},
     {"id": "meningitis-encephalitis", "weight": 0.5},
     {"id": "leukaemia", "weight": 0.5},
     {"id": "spinal-injury", "weight": 0.5}
    ],
    "tail": [
-    {"id": "spinal-injury", "weight": 2.0},
+    {"id": "spinal-injury", "weight": 2},
     {"id": "muscle-spine", "weight": 1.6},
     {"id": "axial-spondyloarthritis", "weight": 0.8},
     {"id": "spinal-infection", "weight": 0.8},
@@ -9468,7 +9491,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "injury-abuse", "weight": 0.8}
    ],
    "injury": [
-    {"id": "spinal-injury", "weight": 3.0},
+    {"id": "spinal-injury", "weight": 3},
     {"id": "muscle-spine", "weight": 1.8},
     {"id": "injury-abuse", "weight": 1.2},
     {"id": "spinal-cancer", "weight": 0.4}
@@ -9770,7 +9793,15 @@ OPD_DATA.add("childPresentations", {
     "clues": [
      {
       "text": "Moves from joint to joint",
-      "keywords": ["joint to joint", "moving from", "migrating", "migratory", "one joint after another", "shifting", "flitting"]
+      "keywords": [
+       "joint to joint",
+       "moving from",
+       "migrating",
+       "migratory",
+       "one joint after another",
+       "shifting",
+       "flitting"
+      ]
      },
      {
       "text": "Sore throat or skin sores weeks before",
@@ -9857,7 +9888,17 @@ OPD_DATA.add("childPresentations", {
     "clues": [
      {
       "text": "Pale, tired, bruises or bleeding",
-      "keywords": ["pale", "pallor", "bruises", "bruising", "gum bleeding", "bleeding gums", "nose bleed", "tired", "petechiae"]
+      "keywords": [
+       "pale",
+       "pallor",
+       "bruises",
+       "bruising",
+       "gum bleeding",
+       "bleeding gums",
+       "nose bleed",
+       "tired",
+       "petechiae"
+      ]
      },
      {
       "text": "Night pain, or pain out of proportion",
@@ -10250,7 +10291,15 @@ OPD_DATA.add("childPresentations", {
     "clues": [
      {
       "text": "Rash on the cheeks, mouth ulcers, hair loss",
-      "keywords": ["butterfly rash", "rash on cheeks", "rash on face", "malar rash", "mouth ulcers", "hair loss", "hair fall"]
+      "keywords": [
+       "butterfly rash",
+       "rash on cheeks",
+       "rash on face",
+       "malar rash",
+       "mouth ulcers",
+       "hair loss",
+       "hair fall"
+      ]
      }
     ],
     "fromM": 84,
@@ -10517,12 +10566,7 @@ OPD_DATA.add("childPresentations", {
     "text": "Septic arthritis or bone: fever, will not stand, cries when it is moved, one sore spot on a bone"
    },
    {"id": "leukaemia", "ddx": "leukaemia", "text": "Leukaemia: pale, bruises, pain at night"},
-   {
-    "id": "slip",
-    "ddx": "slipped-hip",
-    "minAgeM": 108,
-    "text": "Slipped hip: over 9 years, limp, foot turned out"
-   },
+   {"id": "slip", "ddx": "slipped-hip", "minAgeM": 108, "text": "Slipped hip: over 9 years, limp, foot turned out"},
    {
     "id": "rf",
     "ddx": "rheumatic-fever",
@@ -10540,15 +10584,8 @@ OPD_DATA.add("childPresentations", {
     "to": 13,
     "text": "fever with one joint is a septic joint until shown otherwise; after a viral URTI and without fever, an irritable hip"
    },
-   {
-    "from": 14,
-    "to": 41,
-    "text": "2 weeks or more: X-ray both hips, blood count and film, CRP; Perthes, TB, leukaemia"
-   },
-   {
-    "from": 42,
-    "text": "6 weeks or more with a swollen joint is juvenile arthritis: eyes checked by the eye doctor"
-   }
+   {"from": 14, "to": 41, "text": "2 weeks or more: X-ray both hips, blood count and film, CRP; Perthes, TB, leukaemia"},
+   {"from": 42, "text": "6 weeks or more with a swollen joint is juvenile arthritis: eyes checked by the eye doctor"}
   ],
   "do": [
    {"text": "Watch the child walk, run and rise from the floor", "lead": true},
@@ -10746,7 +10783,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "growing-pains", "weight": 1.2},
     {"id": "leukaemia", "weight": 1.2},
     {"id": "hsp", "weight": 1.2},
-    {"id": "dengue", "weight": 1.0},
+    {"id": "dengue", "weight": 1},
     {"id": "septic-arthritis", "weight": 0.8},
     {"id": "reactive-arthritis", "weight": 0.7},
     {"id": "osteomalacia", "weight": 0.6},
@@ -10761,7 +10798,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "jia", "weight": 1.2},
     {"id": "rheumatic-fever", "weight": 1.2},
     {"id": "cellulitis", "weight": 1.2},
-    {"id": "haemarthrosis", "weight": 1.0},
+    {"id": "haemarthrosis", "weight": 1},
     {"id": "transient-synovitis", "weight": 0.8},
     {"id": "joint-tb", "weight": 0.7},
     {"id": "reactive-arthritis", "weight": 0.6},
@@ -10780,7 +10817,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "slipped-hip", "weight": 0.9},
     {"id": "growing-pains", "weight": 1.1},
     {"id": "rheumatic-fever", "weight": 1.1},
-    {"id": "viral-arthritis", "weight": 1.0},
+    {"id": "viral-arthritis", "weight": 1},
     {"id": "haemarthrosis", "weight": 0.8},
     {"id": "leukaemia", "weight": 0.8},
     {"id": "hsp", "weight": 0.7},
@@ -10796,7 +10833,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "limb-fracture", "weight": 1.8},
     {"id": "septic-arthritis", "weight": 1.5},
     {"id": "sprain", "weight": 1.2},
-    {"id": "jia", "weight": 1.0},
+    {"id": "jia", "weight": 1},
     {"id": "viral-arthritis", "weight": 0.9},
     {"id": "cellulitis", "weight": 0.9},
     {"id": "rheumatic-fever", "weight": 0.7},
@@ -10813,7 +10850,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "limb-fracture", "weight": 1.8},
     {"id": "septic-arthritis", "weight": 1.5},
     {"id": "sprain", "weight": 1.2},
-    {"id": "jia", "weight": 1.0},
+    {"id": "jia", "weight": 1},
     {"id": "viral-arthritis", "weight": 0.9},
     {"id": "cellulitis", "weight": 0.9},
     {"id": "rheumatic-fever", "weight": 0.7},
@@ -10829,7 +10866,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "limb-fracture", "weight": 1.8},
     {"id": "septic-arthritis", "weight": 1.5},
     {"id": "sprain", "weight": 1.2},
-    {"id": "jia", "weight": 1.0},
+    {"id": "jia", "weight": 1},
     {"id": "viral-arthritis", "weight": 0.9},
     {"id": "cellulitis", "weight": 0.9},
     {"id": "rheumatic-fever", "weight": 0.7},
@@ -10869,7 +10906,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "limb-fracture", "weight": 1.8},
     {"id": "septic-arthritis", "weight": 1.5},
     {"id": "sprain", "weight": 1.2},
-    {"id": "jia", "weight": 1.0},
+    {"id": "jia", "weight": 1},
     {"id": "viral-arthritis", "weight": 0.9},
     {"id": "cellulitis", "weight": 0.9},
     {"id": "rheumatic-fever", "weight": 0.7},
@@ -10884,7 +10921,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "limb-fracture", "weight": 1.8},
     {"id": "septic-arthritis", "weight": 1.5},
     {"id": "sprain", "weight": 1.2},
-    {"id": "jia", "weight": 1.0},
+    {"id": "jia", "weight": 1},
     {"id": "viral-arthritis", "weight": 0.9},
     {"id": "cellulitis", "weight": 0.9},
     {"id": "rheumatic-fever", "weight": 0.7},
@@ -10899,15 +10936,15 @@ OPD_DATA.add("childPresentations", {
    "heel": [
     {"id": "heel-pain", "weight": 2.4},
     {"id": "sprain", "weight": 1.2},
-    {"id": "limb-fracture", "weight": 1.0},
+    {"id": "limb-fracture", "weight": 1},
     {"id": "jia", "weight": 0.8},
     {"id": "cellulitis", "weight": 0.6},
     {"id": "leukaemia", "weight": 0.4},
     {"id": "guillain-barre", "weight": 0.3}
    ],
    "injury": [
-    {"id": "limb-fracture", "weight": 3.0},
-    {"id": "sprain", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 3},
+    {"id": "sprain", "weight": 2},
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "haemarthrosis", "weight": 0.9},
     {"id": "septic-arthritis", "weight": 0.7},
@@ -10915,8 +10952,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "guillain-barre", "weight": 0.3}
    ],
    "knee-injury": [
-    {"id": "limb-fracture", "weight": 3.0},
-    {"id": "sprain", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 3},
+    {"id": "sprain", "weight": 2},
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "haemarthrosis", "weight": 0.9},
     {"id": "septic-arthritis", "weight": 0.7},
@@ -10925,8 +10962,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "guillain-barre", "weight": 0.3}
    ],
    "foot-injury": [
-    {"id": "limb-fracture", "weight": 3.0},
-    {"id": "sprain", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 3},
+    {"id": "sprain", "weight": 2},
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "haemarthrosis", "weight": 0.9},
     {"id": "septic-arthritis", "weight": 0.7},
@@ -10934,8 +10971,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "guillain-barre", "weight": 0.3}
    ],
    "hand-injury": [
-    {"id": "limb-fracture", "weight": 3.0},
-    {"id": "sprain", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 3},
+    {"id": "sprain", "weight": 2},
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "haemarthrosis", "weight": 0.9},
     {"id": "septic-arthritis", "weight": 0.7},
@@ -10943,8 +10980,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "guillain-barre", "weight": 0.3}
    ],
    "hip-injury": [
-    {"id": "limb-fracture", "weight": 3.0},
-    {"id": "sprain", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 3},
+    {"id": "sprain", "weight": 2},
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "haemarthrosis", "weight": 0.9},
     {"id": "septic-arthritis", "weight": 0.7},
@@ -10954,8 +10991,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "guillain-barre", "weight": 0.3}
    ],
    "shoulder-injury": [
-    {"id": "limb-fracture", "weight": 3.0},
-    {"id": "sprain", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 3},
+    {"id": "sprain", "weight": 2},
     {"id": "injury-abuse", "weight": 1.1},
     {"id": "haemarthrosis", "weight": 0.9},
     {"id": "septic-arthritis", "weight": 0.7},
@@ -10963,10 +11000,10 @@ OPD_DATA.add("childPresentations", {
     {"id": "guillain-barre", "weight": 0.3}
    ],
    "elbow-injury": [
-    {"id": "limb-fracture", "weight": 3.0},
+    {"id": "limb-fracture", "weight": 3},
     {"id": "pulled-elbow", "weight": 1.8},
     {"id": "sprain", "weight": 1.2},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "haemarthrosis", "weight": 0.7},
     {"id": "septic-arthritis", "weight": 0.5},
     {"id": "guillain-barre", "weight": 0.3}
@@ -10978,7 +11015,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "growing-pains", "weight": 1.2},
     {"id": "leukaemia", "weight": 1.2},
     {"id": "hsp", "weight": 1.2},
-    {"id": "dengue", "weight": 1.0},
+    {"id": "dengue", "weight": 1},
     {"id": "septic-arthritis", "weight": 0.8},
     {"id": "reactive-arthritis", "weight": 0.7},
     {"id": "osteomalacia", "weight": 0.6},
@@ -10995,7 +11032,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "growing-pains", "weight": 1.2},
     {"id": "leukaemia", "weight": 1.2},
     {"id": "hsp", "weight": 1.2},
-    {"id": "dengue", "weight": 1.0},
+    {"id": "dengue", "weight": 1},
     {"id": "septic-arthritis", "weight": 0.8},
     {"id": "reactive-arthritis", "weight": 0.7},
     {"id": "osteomalacia", "weight": 0.6},
@@ -11012,7 +11049,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "growing-pains", "weight": 1.2},
     {"id": "leukaemia", "weight": 1.2},
     {"id": "hsp", "weight": 1.2},
-    {"id": "dengue", "weight": 1.0},
+    {"id": "dengue", "weight": 1},
     {"id": "septic-arthritis", "weight": 0.8},
     {"id": "reactive-arthritis", "weight": 0.7},
     {"id": "osteomalacia", "weight": 0.6},
@@ -11029,7 +11066,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "growing-pains", "weight": 1.2},
     {"id": "leukaemia", "weight": 1.2},
     {"id": "hsp", "weight": 1.2},
-    {"id": "dengue", "weight": 1.0},
+    {"id": "dengue", "weight": 1},
     {"id": "septic-arthritis", "weight": 0.8},
     {"id": "reactive-arthritis", "weight": 0.7},
     {"id": "osteomalacia", "weight": 0.6},
@@ -11046,7 +11083,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "growing-pains", "weight": 1.2},
     {"id": "leukaemia", "weight": 1.2},
     {"id": "hsp", "weight": 1.2},
-    {"id": "dengue", "weight": 1.0},
+    {"id": "dengue", "weight": 1},
     {"id": "septic-arthritis", "weight": 0.8},
     {"id": "reactive-arthritis", "weight": 0.7},
     {"id": "osteomalacia", "weight": 0.6},
@@ -11063,7 +11100,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "growing-pains", "weight": 1.2},
     {"id": "leukaemia", "weight": 1.2},
     {"id": "hsp", "weight": 1.2},
-    {"id": "dengue", "weight": 1.0},
+    {"id": "dengue", "weight": 1},
     {"id": "septic-arthritis", "weight": 0.8},
     {"id": "reactive-arthritis", "weight": 0.7},
     {"id": "osteomalacia", "weight": 0.6},
@@ -11080,7 +11117,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "growing-pains", "weight": 1.2},
     {"id": "leukaemia", "weight": 1.2},
     {"id": "hsp", "weight": 1.2},
-    {"id": "dengue", "weight": 1.0},
+    {"id": "dengue", "weight": 1},
     {"id": "septic-arthritis", "weight": 0.8},
     {"id": "reactive-arthritis", "weight": 0.7},
     {"id": "osteomalacia", "weight": 0.6},
@@ -12230,7 +12267,15 @@ OPD_DATA.add("childPresentations", {
     "clues": [
      {
       "text": "A sore button under the nipple",
-      "keywords": ["breast", "nipple", "breast lump", "lump under nipple", "breast pain", "breast swelling", "lump in breast"]
+      "keywords": [
+       "breast",
+       "nipple",
+       "breast lump",
+       "lump under nipple",
+       "breast pain",
+       "breast swelling",
+       "lump in breast"
+      ]
      }
     ],
     "fromM": 84,
@@ -12275,18 +12320,10 @@ OPD_DATA.add("childPresentations", {
     "ddx": "child-heart",
     "text": "Heart: pain or syncope while running, a murmur, a sudden death in the family"
    },
-   {
-    "id": "inflamed",
-    "ddx": "pericarditis",
-    "text": "Myocarditis: after a virus, pale, very tired, palpitations"
-   },
+   {"id": "inflamed", "ddx": "pericarditis", "text": "Myocarditis: after a virus, pale, very tired, palpitations"},
    {"id": "lung", "ddx": "pneumothorax", "text": "Pneumothorax: sudden, one side, hard to breathe"},
    {"id": "pus", "ddx": "pleural-effusion", "text": "Empyema: pneumonia not better after 2 days"},
-   {
-    "id": "battery",
-    "ddx": "swallowed-object",
-    "text": "Battery in the oesophagus: chest pain, drools; X-ray now"
-   }
+   {"id": "battery", "ddx": "swallowed-object", "text": "Battery in the oesophagus: chest pain, drools; X-ray now"}
   ],
   "course": [
    {
@@ -12319,12 +12356,12 @@ OPD_DATA.add("childPresentations", {
   "extraExam": ["general", "heart", "arms-bp", "chest", "chest-wall", "jvp-legs", "abdomen", "growth", "skin"],
   "siteDdx": {
    "tight": [
-    {"id": "asthma", "weight": 2.0},
+    {"id": "asthma", "weight": 2},
     {"id": "chest-wall-pain", "weight": 1.8},
     {"id": "child-heart", "weight": 1.6},
-    {"id": "fast-heartbeat", "weight": 1.0},
+    {"id": "fast-heartbeat", "weight": 1},
     {"id": "anxiety-panic", "weight": 1.2},
-    {"id": "pericarditis", "weight": 1.0},
+    {"id": "pericarditis", "weight": 1},
     {"id": "inhaled-object", "weight": 0.5},
     {"id": "gord", "weight": 0.7},
     {"id": "viral-uri-bronchitis", "weight": 0.8},
@@ -12333,26 +12370,26 @@ OPD_DATA.add("childPresentations", {
     {"id": "kawasaki", "weight": 0.2}
    ],
    "breath": [
-    {"id": "chest-wall-pain", "weight": 2.0},
+    {"id": "chest-wall-pain", "weight": 2},
     {"id": "pneumonia", "weight": 1.9},
     {"id": "pleural-effusion", "weight": 1.4},
     {"id": "pericarditis", "weight": 1.1},
     {"id": "pneumothorax", "weight": 1.1},
-    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "viral-uri-bronchitis", "weight": 1},
     {"id": "pulmonary-tb", "weight": 0.6},
     {"id": "anxiety-panic", "weight": 0.5},
     {"id": "asthma", "weight": 0.5}
    ],
    "burning": [
     {"id": "gord", "weight": 2.4},
-    {"id": "swallowed-object", "weight": 1.0},
+    {"id": "swallowed-object", "weight": 1},
     {"id": "chest-wall-pain", "weight": 1.2},
     {"id": "shingles", "weight": 0.8},
     {"id": "viral-uri-bronchitis", "weight": 0.7},
     {"id": "anxiety-panic", "weight": 0.4}
    ],
    "sore": [
-    {"id": "chest-wall-pain", "weight": 3.0},
+    {"id": "chest-wall-pain", "weight": 3},
     {"id": "chest-injury", "weight": 0.9},
     {"id": "shingles", "weight": 0.7},
     {"id": "breast-bud", "weight": 0.7},
@@ -12361,13 +12398,13 @@ OPD_DATA.add("childPresentations", {
     {"id": "injury-abuse", "weight": 0.4}
    ],
    "injury": [
-    {"id": "chest-injury", "weight": 3.0},
+    {"id": "chest-injury", "weight": 3},
     {"id": "chest-wall-pain", "weight": 1.6},
     {"id": "pneumothorax", "weight": 1.2},
     {"id": "injury-abuse", "weight": 1.2}
    ],
    "breast": [
-    {"id": "breast-bud", "weight": 3.0},
+    {"id": "breast-bud", "weight": 3},
     {"id": "chest-wall-pain", "weight": 1.2},
     {"id": "chest-injury", "weight": 0.5},
     {"id": "shingles", "weight": 0.4}
@@ -12631,7 +12668,14 @@ OPD_DATA.add("childPresentations", {
      },
      {
       "text": "Stridor, at night",
-      "keywords": ["stridor", "noisy breathing", "noise on breathing in", "noisy breathing in", "harsh breathing", "at night"]
+      "keywords": [
+       "stridor",
+       "noisy breathing",
+       "noise on breathing in",
+       "noisy breathing in",
+       "harsh breathing",
+       "at night"
+      ]
      }
     ],
     "fromM": 4,
@@ -13767,14 +13811,8 @@ OPD_DATA.add("childPresentations", {
    {"from": 14, "text": "2 weeks or more: chest X-ray, TB, heart, anaemia, an object in the lung"}
   ],
   "do": [
-   {
-    "text": "Look before you touch: colour, chest drawing in, noise, does the child drink or talk?",
-    "lead": true
-   },
-   {
-    "text": "SpO₂, breaths for a full minute, heart rate; oxygen under 90% (under 94% if very ill)",
-    "lead": true
-   },
+   {"text": "Look before you touch: colour, chest drawing in, noise, does the child drink or talk?", "lead": true},
+   {"text": "SpO₂, breaths for a full minute, heart rate; oxygen under 90% (under 94% if very ill)", "lead": true},
    {"text": "Wheeze, crackles, one side quiet? Liver edge, femoral pulses, palms", "lead": true},
    {"text": "RBS when breathing is deep and the chest is clear"},
    {"text": "Leave the child on the parent's lap"}
@@ -13850,8 +13888,8 @@ OPD_DATA.add("childPresentations", {
    ],
    "wheeze": [
     {"id": "asthma", "weight": 2.2},
-    {"id": "viral-wheeze", "weight": 2.0},
-    {"id": "bronchiolitis", "weight": 2.0},
+    {"id": "viral-wheeze", "weight": 2},
+    {"id": "bronchiolitis", "weight": 2},
     {"id": "inhaled-object", "weight": 1.2},
     {"id": "pneumonia", "weight": 1.2},
     {"id": "anaphylaxis", "weight": 0.8},
@@ -13860,7 +13898,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "pertussis", "weight": 0.3}
    ],
    "effort": [
-    {"id": "asthma", "weight": 2.0},
+    {"id": "asthma", "weight": 2},
     {"id": "anaemia", "weight": 1.8},
     {"id": "child-heart", "weight": 1.3},
     {"id": "heart-failure", "weight": 1.2},
@@ -13874,10 +13912,10 @@ OPD_DATA.add("childPresentations", {
    "flat": [
     {"id": "heart-failure", "weight": 2.2},
     {"id": "asthma", "weight": 1.8},
-    {"id": "child-heart", "weight": 1.0},
-    {"id": "pleural-effusion", "weight": 1.0},
-    {"id": "pericarditis", "weight": 1.0},
-    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "child-heart", "weight": 1},
+    {"id": "pleural-effusion", "weight": 1},
+    {"id": "pericarditis", "weight": 1},
+    {"id": "viral-uri-bronchitis", "weight": 1},
     {"id": "kidney-failure", "weight": 0.8},
     {"id": "rheumatic-fever", "weight": 0.8},
     {"id": "weak-breathing", "weight": 0.4}
@@ -13885,7 +13923,7 @@ OPD_DATA.add("childPresentations", {
    "sigh": [
     {"id": "anxiety-panic", "weight": 2.6},
     {"id": "asthma", "weight": 1.2},
-    {"id": "dka", "weight": 1.0},
+    {"id": "dka", "weight": 1},
     {"id": "anaemia", "weight": 0.8},
     {"id": "child-heart", "weight": 0.6},
     {"id": "fast-heartbeat", "weight": 0.6}
@@ -13893,15 +13931,15 @@ OPD_DATA.add("childPresentations", {
    "noisy": [
     {"id": "croup", "weight": 2.4},
     {"id": "inhaled-object", "weight": 1.9},
-    {"id": "viral-uri-bronchitis", "weight": 1.0},
-    {"id": "epiglottitis", "weight": 1.0},
-    {"id": "anaphylaxis", "weight": 1.0},
+    {"id": "viral-uri-bronchitis", "weight": 1},
+    {"id": "epiglottitis", "weight": 1},
+    {"id": "anaphylaxis", "weight": 1},
     {"id": "deep-neck-abscess", "weight": 0.6},
     {"id": "diphtheria", "weight": 0.6},
     {"id": "asthma", "weight": 0.5}
    ],
    "injury": [
-    {"id": "chest-injury", "weight": 3.0},
+    {"id": "chest-injury", "weight": 3},
     {"id": "pneumothorax", "weight": 1.4},
     {"id": "inhaled-object", "weight": 0.6}
    ]
@@ -14618,6 +14656,19 @@ OPD_DATA.add("childPresentations", {
        "after pain"
       ],
       "add": 2.6
+     },
+     {
+      "words": [
+       "cries then",
+       "cries and",
+       "when he cries",
+       "when she cries",
+       "when crying",
+       "after crying",
+       "blue when angry",
+       "when scolded"
+      ],
+      "add": 2.5
      }
     ]
    },
@@ -15933,11 +15984,7 @@ OPD_DATA.add("childPresentations", {
    },
    {"id": "fit", "ddx": "epileptic-fit", "text": "Fit: jerks, stares, bit the tongue, sleepy after it"},
    {"id": "poison", "ddx": "poisoning", "text": "Poison: sudden, 1 to 5 years, drowsy or unsteady"},
-   {
-    "id": "tumour",
-    "ddx": "space-occupying-lesion",
-    "text": "Tumour: unsteady for weeks, vomits in the morning, squint"
-   },
+   {"id": "tumour", "ddx": "space-occupying-lesion", "text": "Tumour: unsteady for weeks, vomits in the morning, squint"},
    {"id": "stroke", "ddx": "stroke", "text": "Stroke: hemiparesis, face or speech"},
    {"id": "sugar", "ddx": "low-sugar", "text": "Hypoglycaemia: not eaten, ill, sweaty, drowsy"}
   ],
@@ -15955,10 +16002,7 @@ OPD_DATA.add("childPresentations", {
     "notBeside": ["injury"]
    },
    {"text": "RBS now if drowsy, fitting, unsteady or not eating", "lead": true},
-   {
-    "text": "Pulse, murmur, BP lying and after 3 minutes standing; ECG once after any syncopal episode",
-    "lead": true
-   },
+   {"text": "Pulse, murmur, BP lying and after 3 minutes standing; ECG once after any syncopal episode", "lead": true},
    {"text": "Walk heel to toe, finger to nose, eyes, ankle jerks; look in both ears", "lead": true},
    {"text": "Hb when pale"}
   ],
@@ -15998,10 +16042,8 @@ OPD_DATA.add("childPresentations", {
    "weakness",
    "breath holding",
    "holds breath",
-   "staring spells",
    "clumsy",
    "falls often",
-   "blank stare",
    "dizziness, faint or unsteady"
   ],
   "extraExam": ["general", "standing-bp", "heart", "ears", "balance", "gait", "cns", "hydration", "head-scalp", "fundi"],
@@ -16012,7 +16054,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "ear-infection", "weight": 1.4},
     {"id": "vestibular-neuritis", "weight": 1.3},
     {"id": "migraine", "weight": 1.4},
-    {"id": "ear-disease", "weight": 1.0},
+    {"id": "ear-disease", "weight": 1},
     {"id": "space-occupying-lesion", "weight": 0.7},
     {"id": "postural-hypotension", "weight": 0.8},
     {"id": "motion-sickness", "weight": 0.4},
@@ -16025,7 +16067,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "migraine", "weight": 1.8},
     {"id": "ear-infection", "weight": 1.5},
     {"id": "vestibular-neuritis", "weight": 1.4},
-    {"id": "ear-disease", "weight": 1.0},
+    {"id": "ear-disease", "weight": 1},
     {"id": "motion-sickness", "weight": 0.9},
     {"id": "space-occupying-lesion", "weight": 0.8},
     {"id": "poisoning", "weight": 0.7},
@@ -16040,10 +16082,10 @@ OPD_DATA.add("childPresentations", {
    ],
    "standing": [
     {"id": "simple-faint", "weight": 2.2},
-    {"id": "postural-hypotension", "weight": 2.0},
+    {"id": "postural-hypotension", "weight": 2},
     {"id": "anaemia", "weight": 1.8},
     {"id": "gastroenteritis", "weight": 0.9},
-    {"id": "low-sugar", "weight": 1.0},
+    {"id": "low-sugar", "weight": 1},
     {"id": "child-heart", "weight": 0.7},
     {"id": "anxiety-panic", "weight": 0.8},
     {"id": "fast-heartbeat", "weight": 0.5},
@@ -16061,7 +16103,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "epileptic-fit", "weight": 1.6},
     {"id": "breath-holding", "weight": 1.5},
     {"id": "child-heart", "weight": 1.2},
-    {"id": "low-sugar", "weight": 1.0},
+    {"id": "low-sugar", "weight": 1},
     {"id": "fast-heartbeat", "weight": 0.7},
     {"id": "anaemia", "weight": 0.7},
     {"id": "slow-heartbeat", "weight": 0.6},
@@ -16095,7 +16137,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "alcohol-intoxication", "weight": 0.3}
    ],
    "injury": [
-    {"id": "head-injury", "weight": 3.0},
+    {"id": "head-injury", "weight": 3},
     {"id": "epileptic-fit", "weight": 0.8},
     {"id": "bppv", "weight": 0.7},
     {"id": "migraine", "weight": 0.5},
@@ -16105,7 +16147,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "alcohol-intoxication", "weight": 0.3}
    ],
    "stroke": [
-    {"id": "stroke", "weight": 3.0},
+    {"id": "stroke", "weight": 3},
     {"id": "epileptic-fit", "weight": 1.4},
     {"id": "migraine", "weight": 0.9},
     {"id": "space-occupying-lesion", "weight": 1.1},
@@ -16117,7 +16159,27 @@ OPD_DATA.add("childPresentations", {
     {"id": "mad-honey-poisoning", "weight": 0.3},
     {"id": "alcohol-intoxication", "weight": 0.3}
    ]
-  }
+  },
+  "together": [
+   {
+    "all": [
+     ["cryspell"],
+     ["cryspell"]
+    ],
+    "unless": [
+     "cough",
+     "chest",
+     "passing urine",
+     "feeding",
+     "loose stools",
+     "blood in stool",
+     "abdominal pain",
+     "fell",
+     "hip",
+     "knee"
+    ]
+   }
+  ]
  },
  "rash-itch": {
   "ages": ["child"],
@@ -19239,7 +19301,19 @@ OPD_DATA.add("childPresentations", {
     "clues": [
      {
       "text": "Field, forest or grass exposure",
-      "keywords": ["field", "forest", "grass", "farm", "farming", "farmer", "firewood", "jungle", "trek", "trekking", "picnic"]
+      "keywords": [
+       "field",
+       "forest",
+       "grass",
+       "farm",
+       "farming",
+       "farmer",
+       "firewood",
+       "jungle",
+       "trek",
+       "trekking",
+       "picnic"
+      ]
      },
      {
       "text": "Eschar (painless black scab)",
@@ -19773,7 +19847,15 @@ OPD_DATA.add("childPresentations", {
      },
      {
       "text": "Thick nerve, weak hand or foot, painless burns",
-      "keywords": ["thick nerve", "weak hand", "claw hand", "foot drop", "painless burn", "painless burns", "painless wounds"]
+      "keywords": [
+       "thick nerve",
+       "weak hand",
+       "claw hand",
+       "foot drop",
+       "painless burn",
+       "painless burns",
+       "painless wounds"
+      ]
      },
      {
       "text": "Months or years, does not itch",
@@ -20083,26 +20165,10 @@ OPD_DATA.add("childPresentations", {
    }
   ],
   "danger": [
-   {
-    "id": "spots",
-    "ddx": "meningitis-encephalitis",
-    "text": "Meningococcal: fever and non-blanching rash (glass test)"
-   },
-   {
-    "id": "allergy",
-    "ddx": "anaphylaxis",
-    "text": "Severe allergy: urticaria with swollen lips, wheeze, vomiting or floppy"
-   },
-   {
-    "id": "peel",
-    "ddx": "scalded-skin",
-    "text": "Scalded skin or SJS: sore red skin that peels; painful mouth or eyes"
-   },
-   {
-    "id": "blood",
-    "ddx": "leukaemia",
-    "text": "Leukaemia: bruises with pallor, bone pain, lymphadenopathy or splenomegaly"
-   },
+   {"id": "spots", "ddx": "meningitis-encephalitis", "text": "Meningococcal: fever and non-blanching rash (glass test)"},
+   {"id": "allergy", "ddx": "anaphylaxis", "text": "Severe allergy: urticaria with swollen lips, wheeze, vomiting or floppy"},
+   {"id": "peel", "ddx": "scalded-skin", "text": "Scalded skin or SJS: sore red skin that peels; painful mouth or eyes"},
+   {"id": "blood", "ddx": "leukaemia", "text": "Leukaemia: bruises with pallor, bone pain, lymphadenopathy or splenomegaly"},
    {"id": "kd", "ddx": "kawasaki", "text": "Kawasaki: fever 5 days, red eyes, red lips, swollen hands"},
    {"id": "harm", "ddx": "injury-abuse", "text": "Harm: bruises or burns that do not fit the story or the age"}
   ],
@@ -20199,13 +20265,13 @@ OPD_DATA.add("childPresentations", {
     {"id": "molluscum-warts", "weight": 1.3},
     {"id": "prickly-heat", "weight": 1.3},
     {"id": "urticaria", "weight": 1.1},
-    {"id": "chickenpox", "weight": 1.0},
+    {"id": "chickenpox", "weight": 1},
     {"id": "viral-rash", "weight": 0.9},
     {"id": "impetigo", "weight": 0.9},
     {"id": "pityriasis-rosea", "weight": 0.4}
    ],
    "scaly": [
-    {"id": "fungal-skin", "weight": 3.0},
+    {"id": "fungal-skin", "weight": 3},
     {"id": "eczema", "weight": 2.9},
     {"id": "pale-patches", "weight": 1.3},
     {"id": "seborrhoeic-dermatitis", "weight": 1.2},
@@ -20218,7 +20284,7 @@ OPD_DATA.add("childPresentations", {
    ],
    "wheals": [
     {"id": "urticaria", "weight": 3.4},
-    {"id": "bites-stings", "weight": 2.0},
+    {"id": "bites-stings", "weight": 2},
     {"id": "anaphylaxis", "weight": 1.1},
     {"id": "medicine-rash", "weight": 0.9},
     {"id": "viral-rash", "weight": 0.7},
@@ -20226,18 +20292,18 @@ OPD_DATA.add("childPresentations", {
    ],
    "blisters": [
     {"id": "chickenpox", "weight": 2.8},
-    {"id": "impetigo", "weight": 2.0},
+    {"id": "impetigo", "weight": 2},
     {"id": "hfmd", "weight": 1.9},
     {"id": "bites-stings", "weight": 1.3},
     {"id": "contact-dermatitis", "weight": 0.9},
-    {"id": "scalded-skin", "weight": 1.0},
+    {"id": "scalded-skin", "weight": 1},
     {"id": "skin-herpes", "weight": 1.1},
     {"id": "severe-medicine-rash", "weight": 0.8},
     {"id": "shingles", "weight": 0.8},
     {"id": "scabies", "weight": 0.8}
    ],
    "pus": [
-    {"id": "impetigo", "weight": 3.0},
+    {"id": "impetigo", "weight": 3},
     {"id": "boil", "weight": 2.3},
     {"id": "cellulitis", "weight": 1.8},
     {"id": "scabies", "weight": 1.6},
@@ -20254,7 +20320,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "medicine-rash", "weight": 1.1},
     {"id": "scarlet-fever", "weight": 1.1},
     {"id": "meningitis-encephalitis", "weight": 0.9},
-    {"id": "bleeding-rash", "weight": 1.0},
+    {"id": "bleeding-rash", "weight": 1},
     {"id": "dengue", "weight": 0.9},
     {"id": "hsp", "weight": 0.9},
     {"id": "kawasaki", "weight": 0.8},
@@ -20265,15 +20331,15 @@ OPD_DATA.add("childPresentations", {
     {"id": "infectious-mononucleosis", "weight": 0.4}
    ],
    "limb": [
-    {"id": "cellulitis", "weight": 3.0},
+    {"id": "cellulitis", "weight": 3},
     {"id": "bites-stings", "weight": 1.8},
-    {"id": "boil", "weight": 1.0},
+    {"id": "boil", "weight": 1},
     {"id": "flesh-eating", "weight": 0.6},
     {"id": "contact-dermatitis", "weight": 0.4}
    ],
    "purple": [
     {"id": "bleeding-rash", "weight": 2.4},
-    {"id": "hsp", "weight": 2.0},
+    {"id": "hsp", "weight": 2},
     {"id": "meningitis-encephalitis", "weight": 1.4},
     {"id": "leukaemia", "weight": 1.1},
     {"id": "injury-abuse", "weight": 1.1},
@@ -20290,7 +20356,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "eczema", "weight": 0.6}
    ],
    "dark": [
-    {"id": "eczema", "weight": 1.0},
+    {"id": "eczema", "weight": 1},
     {"id": "birthmark", "weight": 1.6},
     {"id": "bites-stings", "weight": 0.9},
     {"id": "fungal-skin", "weight": 0.7},
@@ -20299,10 +20365,10 @@ OPD_DATA.add("childPresentations", {
     {"id": "injury-abuse", "weight": 0.5}
    ],
    "itch-only": [
-    {"id": "scabies", "weight": 2.0},
+    {"id": "scabies", "weight": 2},
     {"id": "eczema", "weight": 1.6},
     {"id": "worms", "weight": 0.9},
-    {"id": "inside-itch", "weight": 1.0},
+    {"id": "inside-itch", "weight": 1},
     {"id": "lice", "weight": 0.8},
     {"id": "urticaria", "weight": 0.8},
     {"id": "prickly-heat", "weight": 0.6},
@@ -20313,7 +20379,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "impetigo", "weight": 1.8},
     {"id": "pale-patches", "weight": 1.6},
     {"id": "viral-rash", "weight": 1.4},
-    {"id": "contact-dermatitis", "weight": 1.0},
+    {"id": "contact-dermatitis", "weight": 1},
     {"id": "measles-rubella", "weight": 0.7},
     {"id": "cellulitis", "weight": 0.7},
     {"id": "fungal-skin", "weight": 0.8},
@@ -20344,9 +20410,9 @@ OPD_DATA.add("childPresentations", {
    "groin": [
     {"id": "nappy-rash", "weight": 2.6},
     {"id": "scabies", "weight": 1.4},
-    {"id": "fungal-skin", "weight": 1.0},
-    {"id": "vaginitis", "weight": 1.0},
-    {"id": "balanitis", "weight": 1.0},
+    {"id": "fungal-skin", "weight": 1},
+    {"id": "vaginitis", "weight": 1},
+    {"id": "balanitis", "weight": 1},
     {"id": "worms", "weight": 0.6},
     {"id": "genital-ulcer", "weight": 0.5},
     {"id": "molluscum-warts", "weight": 0.5},
@@ -20354,9 +20420,9 @@ OPD_DATA.add("childPresentations", {
     {"id": "injury-abuse", "weight": 0.4}
    ],
    "anus": [
-    {"id": "worms", "weight": 3.0},
+    {"id": "worms", "weight": 3},
     {"id": "nappy-rash", "weight": 1.4},
-    {"id": "piles-fissure", "weight": 1.0},
+    {"id": "piles-fissure", "weight": 1},
     {"id": "scabies", "weight": 0.8},
     {"id": "eczema", "weight": 0.4},
     {"id": "genital-ulcer", "weight": 0.3},
@@ -21012,21 +21078,9 @@ OPD_DATA.add("childPresentations", {
    }
   ],
   "danger": [
-   {
-    "id": "harm",
-    "ddx": "sexual-assault",
-    "text": "Abuse: she says so, a tear, sores, warts, gonorrhoea, or fear"
-   },
-   {
-    "id": "object",
-    "ddx": "forgotten-tampon",
-    "text": "Something inside: foul or blood-stained; a battery is an emergency"
-   },
-   {
-    "id": "puberty",
-    "ddx": "early-puberty",
-    "text": "Early puberty: bleeding with breasts or hair before 8 years"
-   },
+   {"id": "harm", "ddx": "sexual-assault", "text": "Abuse: she says so, a tear, sores, warts, gonorrhoea, or fear"},
+   {"id": "object", "ddx": "forgotten-tampon", "text": "Something inside: foul or blood-stained; a battery is an emergency"},
+   {"id": "puberty", "ddx": "early-puberty", "text": "Early puberty: bleeding with breasts or hair before 8 years"},
    {"id": "sugar", "ddx": "diabetes", "text": "Diabetes: candidiasis out of nappies, thirst, losing weight"}
   ],
   "course": [
@@ -21034,10 +21088,7 @@ OPD_DATA.add("childPresentations", {
     "from": 0,
     "text": "most sore vulvas before puberty come from soap, wiping and tight clothes, not from candidiasis or an infection"
    },
-   {
-    "from": 21,
-    "text": "not better after 3 weeks of water-only washing: look for something inside, worms, white skin"
-   }
+   {"from": 21, "text": "not better after 3 weeks of water-only washing: look for something inside, worms, white skin"}
   ],
   "do": [
    {"text": "Mother or a trusted woman stays; explain each step; stop when she says stop", "lead": true},
@@ -21095,9 +21146,9 @@ OPD_DATA.add("childPresentations", {
   },
   "siteDdx": {
    "itchy": [
-    {"id": "vaginitis", "weight": 3.0},
+    {"id": "vaginitis", "weight": 3},
     {"id": "worms", "weight": 2.2},
-    {"id": "thrush", "weight": 1.0},
+    {"id": "thrush", "weight": 1},
     {"id": "eczema", "weight": 0.7},
     {"id": "scabies", "weight": 0.8},
     {"id": "lichen-sclerosus", "weight": 0.8},
@@ -21106,7 +21157,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "sexual-assault", "weight": 0.4}
    ],
    "smell": [
-    {"id": "forgotten-tampon", "weight": 3.0},
+    {"id": "forgotten-tampon", "weight": 3},
     {"id": "vaginitis", "weight": 1.8},
     {"id": "strep-vulva", "weight": 1.2},
     {"id": "sexual-assault", "weight": 0.9},
@@ -21133,15 +21184,15 @@ OPD_DATA.add("childPresentations", {
     {"id": "uti", "weight": 0.5}
    ],
    "watery": [
-    {"id": "vaginitis", "weight": 2.0},
+    {"id": "vaginitis", "weight": 2},
     {"id": "normal-discharge", "weight": 1.6},
-    {"id": "uti", "weight": 1.0},
+    {"id": "uti", "weight": 1},
     {"id": "joined-labia", "weight": 0.7}
    ],
    "pain": [
     {"id": "uti", "weight": 2.6},
     {"id": "vaginitis", "weight": 1.4},
-    {"id": "strep-vulva", "weight": 1.0},
+    {"id": "strep-vulva", "weight": 1},
     {"id": "forgotten-tampon", "weight": 0.8},
     {"id": "sexual-assault", "weight": 0.8},
     {"id": "diabetes", "weight": 0.6}
@@ -21151,19 +21202,19 @@ OPD_DATA.add("childPresentations", {
     {"id": "genital-warts", "weight": 1.5},
     {"id": "urethral-prolapse", "weight": 1.5},
     {"id": "genital-ulcer", "weight": 1.4},
-    {"id": "sexual-assault", "weight": 1.0},
+    {"id": "sexual-assault", "weight": 1},
     {"id": "vaginitis", "weight": 0.8},
     {"id": "lichen-sclerosus", "weight": 0.7},
     {"id": "straddle-injury", "weight": 0.7}
    ],
    "clear": [
     {"id": "normal-discharge", "weight": 2.2},
-    {"id": "vaginitis", "weight": 2.0},
+    {"id": "vaginitis", "weight": 2},
     {"id": "early-puberty", "weight": 0.7},
     {"id": "worms", "weight": 0.5}
    ],
    "sore": [
-    {"id": "vaginitis", "weight": 3.0},
+    {"id": "vaginitis", "weight": 3},
     {"id": "uti", "weight": 1.5},
     {"id": "strep-vulva", "weight": 1.2},
     {"id": "lichen-sclerosus", "weight": 0.8},
@@ -21172,14 +21223,14 @@ OPD_DATA.add("childPresentations", {
     {"id": "genital-ulcer", "weight": 0.5}
    ],
    "wart": [
-    {"id": "genital-warts", "weight": 3.0},
+    {"id": "genital-warts", "weight": 3},
     {"id": "sexual-assault", "weight": 1.6},
     {"id": "genital-ulcer", "weight": 0.5}
    ],
    "down": [
     {"id": "urethral-prolapse", "weight": 2.4},
     {"id": "joined-labia", "weight": 0.8},
-    {"id": "vaginitis", "weight": 1.0},
+    {"id": "vaginitis", "weight": 1},
     {"id": "genital-warts", "weight": 0.8},
     {"id": "sexual-assault", "weight": 0.6}
    ],
@@ -21203,29 +21254,29 @@ OPD_DATA.add("childPresentations", {
     {"id": "vaginitis", "weight": 0.8}
    ],
    "assault": [
-    {"id": "sexual-assault", "weight": 4.0},
+    {"id": "sexual-assault", "weight": 4},
     {"id": "straddle-injury", "weight": 0.8},
     {"id": "genital-ulcer", "weight": 0.6}
    ],
    "itchy-smell": [
     {"id": "vaginitis", "weight": 2.6},
-    {"id": "forgotten-tampon", "weight": 2.0},
+    {"id": "forgotten-tampon", "weight": 2},
     {"id": "worms", "weight": 1.6},
     {"id": "strep-vulva", "weight": 1.1},
     {"id": "sexual-assault", "weight": 0.6}
    ],
    "itchy-yellow": [
     {"id": "vaginitis", "weight": 2.6},
-    {"id": "strep-vulva", "weight": 2.0},
+    {"id": "strep-vulva", "weight": 2},
     {"id": "worms", "weight": 1.6},
-    {"id": "forgotten-tampon", "weight": 1.0},
+    {"id": "forgotten-tampon", "weight": 1},
     {"id": "sexual-assault", "weight": 0.7}
    ],
    "smell-yellow": [
     {"id": "forgotten-tampon", "weight": 2.6},
     {"id": "strep-vulva", "weight": 2.2},
     {"id": "vaginitis", "weight": 1.8},
-    {"id": "sexual-assault", "weight": 1.0}
+    {"id": "sexual-assault", "weight": 1}
    ]
   }
  },
@@ -21993,7 +22044,16 @@ OPD_DATA.add("childPresentations", {
     "clues": [
      {
       "text": "Dark, wood pile, long grass or bedding",
-      "keywords": ["wood pile", "woodpile", "firewood", "long grass", "under the bed", "bedding", "grain store", "in the dark"]
+      "keywords": [
+       "wood pile",
+       "woodpile",
+       "firewood",
+       "long grass",
+       "under the bed",
+       "bedding",
+       "grain store",
+       "in the dark"
+      ]
      },
      {
       "text": "A dog, cat, bat or wild animal possible",
@@ -22795,16 +22855,8 @@ OPD_DATA.add("childPresentations", {
     "sites": ["dead"],
     "text": "skin necrosis shows from day 2 to 5; pus and fever mean infection"
    },
-   {
-    "from": 0,
-    "to": 1,
-    "text": "the first day decides: eyelids, swelling, and whether the blood clots, every 6 hours"
-   },
-   {
-    "from": 1.01,
-    "to": 3.99,
-    "text": "bleeding, kidneys and skin necrosis now; no clotting test yet: do it today"
-   },
+   {"from": 0, "to": 1, "text": "the first day decides: eyelids, swelling, and whether the blood clots, every 6 hours"},
+   {"from": 1.01, "to": 3.99, "text": "bleeding, kidneys and skin necrosis now; no clotting test yet: do it today"},
    {"from": 4, "text": "late trouble: dead or infected skin, kidneys, serum sickness after antivenom"}
   ],
   "do": [
@@ -23071,7 +23123,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "cobra-bite", "weight": 1.5},
     {"id": "russells-viper-bite", "weight": 1.3},
     {"id": "bites-stings", "weight": 1.2},
-    {"id": "unknown-biter", "weight": 1.0},
+    {"id": "unknown-biter", "weight": 1},
     {"id": "anxiety-panic", "weight": 0.4},
     {"id": "bite-kidney", "weight": 0.15},
     {"id": "antivenom-reaction", "weight": 0.12},
@@ -23084,7 +23136,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "tight-limb", "weight": 1.5},
     {"id": "cellulitis", "weight": 1.3},
     {"id": "bites-stings", "weight": 1.2},
-    {"id": "unknown-biter", "weight": 1.0},
+    {"id": "unknown-biter", "weight": 1},
     {"id": "dead-bite", "weight": 0.8},
     {"id": "no-venom", "weight": 0.6},
     {"id": "krait-bite", "weight": 0.4},
@@ -23107,7 +23159,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "krait-bite", "weight": 3.5},
     {"id": "cobra-bite", "weight": 3.2},
     {"id": "russells-viper-bite", "weight": 2.1},
-    {"id": "weak-breathing", "weight": 1.0},
+    {"id": "weak-breathing", "weight": 1},
     {"id": "poisoning", "weight": 0.9},
     {"id": "stroke", "weight": 0.7},
     {"id": "unknown-biter", "weight": 0.6},
@@ -23132,10 +23184,10 @@ OPD_DATA.add("childPresentations", {
    ],
    "urine": [
     {"id": "bite-kidney", "weight": 3.6},
-    {"id": "russells-viper-bite", "weight": 3.0},
+    {"id": "russells-viper-bite", "weight": 3},
     {"id": "krait-bite", "weight": 1.6},
     {"id": "bites-stings", "weight": 1.2},
-    {"id": "pit-viper-bite", "weight": 1.0},
+    {"id": "pit-viper-bite", "weight": 1},
     {"id": "unknown-biter", "weight": 0.7},
     {"id": "cobra-bite", "weight": 0.5},
     {"id": "tight-limb", "weight": 0.4},
@@ -23147,7 +23199,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "pit-viper-bite", "weight": 2.1},
     {"id": "tight-limb", "weight": 1.5},
     {"id": "flesh-eating", "weight": 1.2},
-    {"id": "russells-viper-bite", "weight": 1.0},
+    {"id": "russells-viper-bite", "weight": 1},
     {"id": "cellulitis", "weight": 0.9},
     {"id": "unknown-biter", "weight": 0.5},
     {"id": "bite-kidney", "weight": 0.15},
@@ -23155,14 +23207,14 @@ OPD_DATA.add("childPresentations", {
     {"id": "krait-bite", "weight": 0.1}
    ],
    "eye": [
-    {"id": "venom-eye", "weight": 4.0},
+    {"id": "venom-eye", "weight": 4},
     {"id": "cobra-bite", "weight": 0.8}
    ],
    "unseen": [
     {"id": "unknown-biter", "weight": 3.4},
     {"id": "krait-bite", "weight": 2.5},
     {"id": "pit-viper-bite", "weight": 2.2},
-    {"id": "bites-stings", "weight": 2.0},
+    {"id": "bites-stings", "weight": 2},
     {"id": "no-venom", "weight": 1.9},
     {"id": "cobra-bite", "weight": 1.5},
     {"id": "russells-viper-bite", "weight": 1.3},
@@ -23205,7 +23257,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "bites-stings", "weight": 2.2},
     {"id": "unknown-biter", "weight": 1.5},
     {"id": "no-venom", "weight": 1.2},
-    {"id": "pit-viper-bite", "weight": 1.0},
+    {"id": "pit-viper-bite", "weight": 1},
     {"id": "krait-bite", "weight": 0.8},
     {"id": "cobra-bite", "weight": 0.8},
     {"id": "russells-viper-bite", "weight": 0.8},
@@ -23215,7 +23267,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "tight-limb", "weight": 0.12}
    ],
    "reaction": [
-    {"id": "antivenom-reaction", "weight": 4.0},
+    {"id": "antivenom-reaction", "weight": 4},
     {"id": "anaphylaxis", "weight": 1.5},
     {"id": "russells-viper-bite", "weight": 1.4},
     {"id": "pit-viper-bite", "weight": 1.4},
@@ -23228,7 +23280,7 @@ OPD_DATA.add("childPresentations", {
    "serum": [
     {"id": "serum-sickness", "weight": 3.8},
     {"id": "dead-bite", "weight": 1.2},
-    {"id": "bite-kidney", "weight": 1.0},
+    {"id": "bite-kidney", "weight": 1},
     {"id": "cellulitis", "weight": 0.8},
     {"id": "pit-viper-bite", "weight": 0.4},
     {"id": "russells-viper-bite", "weight": 0.4},
@@ -31517,7 +31569,17 @@ OPD_DATA.add("childPresentations", {
      },
      {
       "text": "Blisters, fever or weakness within a month",
-      "keywords": ["blister", "blisters", "vesicles", "fever", "febrile", "chills", "rigors", "shivering", "high temperature"]
+      "keywords": [
+       "blister",
+       "blisters",
+       "vesicles",
+       "fever",
+       "febrile",
+       "chills",
+       "rigors",
+       "shivering",
+       "high temperature"
+      ]
      }
     ]
    },
@@ -32253,11 +32315,7 @@ OPD_DATA.add("childPresentations", {
     ],
     "text": "Anaphylaxis: urticaria, wheeze or syncope within 30 minutes of RIG"
    },
-   {
-    "id": "harm",
-    "ddx": "human-bite",
-    "text": "Abuse: an adult's teeth, marks elsewhere, or a story that does not fit"
-   }
+   {"id": "harm", "ddx": "human-bite", "text": "Abuse: an adult's teeth, marks elsewhere, or a story that does not fit"}
   ],
   "course": [
    {
@@ -32333,9 +32391,7 @@ OPD_DATA.add("childPresentations", {
     "text": "Head, face, neck or hand: RIG first and into the wound, even when the road is long; a deep bite on the skull: X-ray or refer",
     "notSites": ["whole", "nibble", "human", "rat", "nerve"]
    },
-   {
-    "text": "Alone with the animal, bitten again and again, or a story that does not fit: think of neglect or abuse"
-   },
+   {"text": "Alone with the animal, bitten again and again, or a story that does not fit: think of neglect or abuse"},
    {
     "text": "Back for a later dose: give it today at 2 places (both upper arms; under 2 years both thighs), even if it is late; do not start again. Was RIG given? It can be, up to day 7 after the first dose",
     "words": [
@@ -33290,7 +33346,7 @@ OPD_DATA.add("childPresentations", {
    ],
    "infected": [
     {"id": "bite-infected", "weight": 4.2},
-    {"id": "rabies-cat3", "weight": 3.0},
+    {"id": "rabies-cat3", "weight": 3},
     {"id": "bite-deep", "weight": 2.2},
     {"id": "cellulitis", "weight": 1.7},
     {"id": "flesh-eating", "weight": 0.9},
@@ -33325,10 +33381,10 @@ OPD_DATA.add("childPresentations", {
    ],
    "human": [
     {"id": "human-bite", "weight": 4.2},
-    {"id": "rabies-cat3", "weight": 3.0},
+    {"id": "rabies-cat3", "weight": 3},
     {"id": "bite-wound", "weight": 2.6},
     {"id": "bite-deep", "weight": 2.4},
-    {"id": "rabies-cat2", "weight": 2.0},
+    {"id": "rabies-cat2", "weight": 2},
     {"id": "bite-infected", "weight": 1.2},
     {"id": "tetanus", "weight": 0.6},
     {"id": "rabies-before", "weight": 0.4},
@@ -33337,11 +33393,11 @@ OPD_DATA.add("childPresentations", {
    ],
    "rat": [
     {"id": "rat-bite", "weight": 4.2},
-    {"id": "rabies-cat3", "weight": 3.0},
-    {"id": "rabies-cat2", "weight": 2.0},
+    {"id": "rabies-cat3", "weight": 3},
+    {"id": "rabies-cat2", "weight": 2},
     {"id": "bite-wound", "weight": 1.6},
     {"id": "bite-infected", "weight": 1.1},
-    {"id": "unknown-biter", "weight": 1.0},
+    {"id": "unknown-biter", "weight": 1},
     {"id": "tetanus", "weight": 0.8},
     {"id": "rabies-before", "weight": 0.4},
     {"id": "bite-deep", "weight": 0.3},
@@ -33353,7 +33409,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "monkey-bite", "weight": 3.4},
     {"id": "bite-wound", "weight": 2.7},
     {"id": "rabies-cat2", "weight": 1.4},
-    {"id": "bite-deep", "weight": 1.0},
+    {"id": "bite-deep", "weight": 1},
     {"id": "rabies-before", "weight": 0.4},
     {"id": "bite-infected", "weight": 0.3},
     {"id": "tetanus", "weight": 0.25},
@@ -33361,7 +33417,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "mauling", "weight": 0.1}
    ],
    "wild": [
-    {"id": "rabies-cat3", "weight": 4.0},
+    {"id": "rabies-cat3", "weight": 4},
     {"id": "bite-wound", "weight": 2.4},
     {"id": "bite-deep", "weight": 0.8},
     {"id": "mauling", "weight": 0.6},
@@ -33372,7 +33428,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "rabies-illness", "weight": 0.2}
    ],
    "before": [
-    {"id": "rabies-before", "weight": 5.0},
+    {"id": "rabies-before", "weight": 5},
     {"id": "rabies-cat3", "weight": 2.4},
     {"id": "bite-wound", "weight": 2.2},
     {"id": "rabies-cat2", "weight": 1.4},
@@ -34112,7 +34168,14 @@ OPD_DATA.add("childPresentations", {
     "clues": [
      {
       "text": "Burning, haematuria taken for a period",
-      "keywords": ["burning micturition", "burning urine", "pain on passing urine", "blood in urine", "red urine", "frequency"]
+      "keywords": [
+       "burning micturition",
+       "burning urine",
+       "pain on passing urine",
+       "blood in urine",
+       "red urine",
+       "frequency"
+      ]
      }
     ],
     "said": [
@@ -34135,11 +34198,7 @@ OPD_DATA.add("childPresentations", {
    }
   ],
   "danger": [
-   {
-    "id": "flood",
-    "ddx": "first-years-cycles",
-    "text": "Flooding: a pad an hour, syncope, tachycardia, Hb under 10"
-   },
+   {"id": "flood", "ddx": "first-years-cycles", "text": "Flooding: a pad an hour, syncope, tachycardia, Hb under 10"},
    {
     "id": "clot",
     "ddx": "bleeding-disorder",
@@ -34150,11 +34209,7 @@ OPD_DATA.add("childPresentations", {
     "ddx": "early-pregnancy",
     "text": "Pregnancy, also ectopic: late period, sickness, lower abdominal pain. Under 13 it means abuse"
    },
-   {
-    "id": "harm",
-    "ddx": "sexual-assault",
-    "text": "Abuse: she says so, a tear, fear, or a story that does not fit"
-   },
+   {"id": "harm", "ddx": "sexual-assault", "text": "Abuse: she says so, a tear, fear, or a story that does not fit"},
    {"id": "puberty", "ddx": "early-puberty", "text": "Early puberty: breasts, hair or bleeding before 8 years"},
    {"id": "object", "ddx": "forgotten-tampon", "text": "Something inside: foul, blood-stained, comes back"}
   ],
@@ -34225,7 +34280,7 @@ OPD_DATA.add("childPresentations", {
   "siteLabels": {"between": "Bleeds, but periods have not begun|bleeding periods not begun"},
   "siteDdx": {
    "heavy": [
-    {"id": "first-years-cycles", "weight": 3.0},
+    {"id": "first-years-cycles", "weight": 3},
     {"id": "bleeding-disorder", "weight": 2.2},
     {"id": "anaemia", "weight": 1.4},
     {"id": "early-pregnancy", "weight": 0.7},
@@ -34266,7 +34321,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "ectopic-pregnancy", "weight": 0.9}
    ],
    "pregnant": [
-    {"id": "early-pregnancy", "weight": 4.0},
+    {"id": "early-pregnancy", "weight": 4},
     {"id": "ectopic-pregnancy", "weight": 2.4},
     {"id": "sexual-assault", "weight": 2.6}
    ],
@@ -34276,7 +34331,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "early-pregnancy", "weight": 1.6}
    ],
    "painful": [
-    {"id": "first-years-cycles", "weight": 2.0},
+    {"id": "first-years-cycles", "weight": 2},
     {"id": "period-pain", "weight": 2.4},
     {"id": "bleeding-disorder", "weight": 1.2},
     {"id": "ectopic-pregnancy", "weight": 0.8},
@@ -34298,16 +34353,16 @@ OPD_DATA.add("childPresentations", {
     {"id": "sexual-assault", "weight": 0.6}
    ],
    "later": [
-    {"id": "early-pregnancy", "weight": 4.0},
+    {"id": "early-pregnancy", "weight": 4},
     {"id": "sexual-assault", "weight": 2.6}
    ],
    "birth": [
     {"id": "early-pregnancy", "weight": 3.4},
     {"id": "sexual-assault", "weight": 2.6},
-    {"id": "anaemia", "weight": 1.0}
+    {"id": "anaemia", "weight": 1}
    ],
    "loss": [
-    {"id": "early-pregnancy", "weight": 4.0},
+    {"id": "early-pregnancy", "weight": 4},
     {"id": "ectopic-pregnancy", "weight": 1.4},
     {"id": "sexual-assault", "weight": 2.6},
     {"id": "anaemia", "weight": 0.8}
@@ -34318,7 +34373,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "early-puberty", "weight": 1.2},
     {"id": "straddle-injury", "weight": 1.1},
     {"id": "sexual-assault", "weight": 1.1},
-    {"id": "bleeding-disorder", "weight": 1.0},
+    {"id": "bleeding-disorder", "weight": 1},
     {"id": "urethral-prolapse", "weight": 0.9},
     {"id": "early-pregnancy", "weight": 0.7},
     {"id": "strep-vulva", "weight": 0.5},
@@ -34327,9 +34382,9 @@ OPD_DATA.add("childPresentations", {
     {"id": "bleeding-rash", "weight": 0.5}
    ],
    "late-bleed": [
-    {"id": "early-pregnancy", "weight": 3.0},
+    {"id": "early-pregnancy", "weight": 3},
     {"id": "first-years-cycles", "weight": 2.2},
-    {"id": "ectopic-pregnancy", "weight": 2.0},
+    {"id": "ectopic-pregnancy", "weight": 2},
     {"id": "sexual-assault", "weight": 0.9}
    ],
    "heavy-irregular": [
@@ -39803,7 +39858,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "viral-uri-bronchitis", "weight": 3.2},
     {"id": "allergic-rhinitis", "weight": 2.2},
     {"id": "nonallergic-rhinitis", "weight": 0.7},
-    {"id": "influenza", "weight": 1.0},
+    {"id": "influenza", "weight": 1},
     {"id": "pneumonia", "weight": 0.5},
     {"id": "bronchiolitis", "weight": 0.5},
     {"id": "nasal-foreign-body", "weight": 0.7},
@@ -39814,7 +39869,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "choanal-atresia", "weight": 0.1}
    ],
    "itch": [
-    {"id": "allergic-rhinitis", "weight": 4.0},
+    {"id": "allergic-rhinitis", "weight": 4},
     {"id": "viral-uri-bronchitis", "weight": 1.9},
     {"id": "nonallergic-rhinitis", "weight": 0.9},
     {"id": "adenoids", "weight": 0.6},
@@ -39825,7 +39880,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "viral-uri-bronchitis", "weight": 2.6},
     {"id": "allergic-rhinitis", "weight": 2.3},
     {"id": "adenoids", "weight": 2.5},
-    {"id": "nasal-foreign-body", "weight": 1.0},
+    {"id": "nasal-foreign-body", "weight": 1},
     {"id": "acute-sinusitis", "weight": 0.9},
     {"id": "nonallergic-rhinitis", "weight": 0.8},
     {"id": "choanal-atresia", "weight": 0.3},
@@ -39835,7 +39890,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "bronchiolitis", "weight": 0.4}
    ],
    "thick": [
-    {"id": "viral-uri-bronchitis", "weight": 3.0},
+    {"id": "viral-uri-bronchitis", "weight": 3},
     {"id": "acute-sinusitis", "weight": 2.6},
     {"id": "nasal-foreign-body", "weight": 1.6},
     {"id": "adenoids", "weight": 0.9},
@@ -39848,7 +39903,7 @@ OPD_DATA.add("childPresentations", {
    "oneside": [
     {"id": "nasal-foreign-body", "weight": 4.2},
     {"id": "acute-sinusitis", "weight": 1.5},
-    {"id": "nasal-leech", "weight": 1.0},
+    {"id": "nasal-leech", "weight": 1},
     {"id": "choanal-atresia", "weight": 0.8},
     {"id": "adenoids", "weight": 0.6},
     {"id": "allergic-rhinitis", "weight": 0.5},
@@ -39858,7 +39913,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "septal-haematoma", "weight": 0.3}
    ],
    "bleed": [
-    {"id": "anterior-epistaxis", "weight": 4.0},
+    {"id": "anterior-epistaxis", "weight": 4},
     {"id": "bleeding-rash", "weight": 1.4},
     {"id": "allergic-rhinitis", "weight": 1.2},
     {"id": "posterior-epistaxis", "weight": 1.2},
@@ -39881,17 +39936,17 @@ OPD_DATA.add("childPresentations", {
    "sore": [
     {"id": "nasal-vestibulitis", "weight": 3.6},
     {"id": "sinusitis-spread", "weight": 1.1},
-    {"id": "nasal-foreign-body", "weight": 1.0},
+    {"id": "nasal-foreign-body", "weight": 1},
     {"id": "septal-haematoma", "weight": 0.8},
     {"id": "allergic-rhinitis", "weight": 0.3}
    ],
    "object": [
-    {"id": "nasal-foreign-body", "weight": 5.0},
+    {"id": "nasal-foreign-body", "weight": 5},
     {"id": "nasal-leech", "weight": 0.8}
    ],
    "leech": [
     {"id": "nasal-leech", "weight": 4.4},
-    {"id": "nasal-foreign-body", "weight": 1.0},
+    {"id": "nasal-foreign-body", "weight": 1},
     {"id": "anterior-epistaxis", "weight": 0.6}
    ],
    "drip": [
@@ -39899,7 +39954,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "head-injury", "weight": 1.6},
     {"id": "allergic-rhinitis", "weight": 1.4},
     {"id": "nasal-foreign-body", "weight": 1.2},
-    {"id": "viral-uri-bronchitis", "weight": 1.0}
+    {"id": "viral-uri-bronchitis", "weight": 1}
    ],
    "smell": [
     {"id": "viral-uri-bronchitis", "weight": 2.4},
@@ -39911,16 +39966,16 @@ OPD_DATA.add("childPresentations", {
     {"id": "nasal-foreign-body", "weight": 0.6}
    ],
    "hit": [
-    {"id": "nasal-fracture", "weight": 1.0}
+    {"id": "nasal-fracture", "weight": 1}
    ],
    "fever": [
-    {"id": "dengue", "weight": 1.0}
+    {"id": "dengue", "weight": 1}
    ],
    "headhit": [
-    {"id": "head-injury", "weight": 1.0}
+    {"id": "head-injury", "weight": 1}
    ],
    "injury-bleed": [
-    {"id": "nasal-fracture", "weight": 3.0},
+    {"id": "nasal-fracture", "weight": 3},
     {"id": "anterior-epistaxis", "weight": 2.8},
     {"id": "septal-haematoma", "weight": 2.5},
     {"id": "head-injury", "weight": 2.2},
@@ -39931,13 +39986,13 @@ OPD_DATA.add("childPresentations", {
    "injury-sore": [
     {"id": "nasal-fracture", "weight": 3.2},
     {"id": "septal-haematoma", "weight": 2.9},
-    {"id": "head-injury", "weight": 2.0},
+    {"id": "head-injury", "weight": 2},
     {"id": "csf-rhinorrhoea", "weight": 1.2},
     {"id": "anterior-epistaxis", "weight": 0.8}
    ],
    "injury-blocked": [
     {"id": "septal-haematoma", "weight": 3.7},
-    {"id": "nasal-fracture", "weight": 3.0},
+    {"id": "nasal-fracture", "weight": 3},
     {"id": "head-injury", "weight": 1.8},
     {"id": "csf-rhinorrhoea", "weight": 1.2},
     {"id": "anterior-epistaxis", "weight": 0.8}
@@ -39954,7 +40009,7 @@ OPD_DATA.add("childPresentations", {
    "injury-drip": [
     {"id": "csf-rhinorrhoea", "weight": 3.8},
     {"id": "head-injury", "weight": 2.6},
-    {"id": "viral-uri-bronchitis", "weight": 1.0},
+    {"id": "viral-uri-bronchitis", "weight": 1},
     {"id": "allergic-rhinitis", "weight": 0.8}
    ]
   }
@@ -45056,7 +45111,15 @@ OPD_DATA.add("childPresentations", {
      },
      {
       "text": "Red cracked lips, rash, swollen hands",
-      "keywords": ["red lips", "cracked lips", "strawberry tongue", "swollen hands", "swollen feet", "peeling fingers", "rash"]
+      "keywords": [
+       "red lips",
+       "cracked lips",
+       "strawberry tongue",
+       "swollen hands",
+       "swollen feet",
+       "peeling fingers",
+       "rash"
+      ]
      }
     ],
     "onlyHere": true,
@@ -47341,7 +47404,17 @@ OPD_DATA.add("childPresentations", {
     "clues": [
      {
       "text": "Pale, bruises, tired for weeks",
-      "keywords": ["pale", "pallor", "bruises", "petechiae", "bone pain", "leg pain", "tired", "weight loss", "fever for weeks"]
+      "keywords": [
+       "pale",
+       "pallor",
+       "bruises",
+       "petechiae",
+       "bone pain",
+       "leg pain",
+       "tired",
+       "weight loss",
+       "fever for weeks"
+      ]
      },
      {
       "text": "Eye bulging or red with no cause",
@@ -47970,7 +48043,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "tear-duct-block", "weight": 1.6},
     {"id": "conjunctivitis-allergic", "weight": 1.2},
     {"id": "corneal-ulcer", "weight": 1.3},
-    {"id": "blepharitis", "weight": 1.0},
+    {"id": "blepharitis", "weight": 1},
     {"id": "measles-rubella", "weight": 0.7},
     {"id": "corneal-foreign-body", "weight": 0.8},
     {"id": "preseptal-cellulitis", "weight": 0.6},
@@ -47978,7 +48051,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "itch": [
-    {"id": "conjunctivitis-allergic", "weight": 4.0},
+    {"id": "conjunctivitis-allergic", "weight": 4},
     {"id": "vernal-conjunctivitis", "weight": 2.3},
     {"id": "conjunctivitis-viral", "weight": 1.4},
     {"id": "blepharitis", "weight": 1.4},
@@ -47987,12 +48060,12 @@ OPD_DATA.add("childPresentations", {
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "pain": [
-    {"id": "corneal-foreign-body", "weight": 3.0},
+    {"id": "corneal-foreign-body", "weight": 3},
     {"id": "corneal-abrasion", "weight": 2.6},
     {"id": "corneal-ulcer", "weight": 2.6},
     {"id": "conjunctivitis-viral", "weight": 1.3},
     {"id": "uveitis", "weight": 1.3},
-    {"id": "vernal-conjunctivitis", "weight": 1.0},
+    {"id": "vernal-conjunctivitis", "weight": 1},
     {"id": "herpes-keratitis", "weight": 1.3},
     {"id": "photokeratitis", "weight": 0.8},
     {"id": "congenital-glaucoma", "weight": 0.8},
@@ -48004,7 +48077,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "injury": [
-    {"id": "corneal-abrasion", "weight": 3.0},
+    {"id": "corneal-abrasion", "weight": 3},
     {"id": "corneal-foreign-body", "weight": 2.4},
     {"id": "hyphaema", "weight": 2.6},
     {"id": "open-globe", "weight": 2.6},
@@ -48013,7 +48086,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "lid-laceration", "weight": 1.6},
     {"id": "head-injury", "weight": 1.6},
     {"id": "injury-abuse", "weight": 1.6},
-    {"id": "corneal-ulcer", "weight": 1.0},
+    {"id": "corneal-ulcer", "weight": 1},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "chemical": [
@@ -48026,7 +48099,7 @@ OPD_DATA.add("childPresentations", {
    "lid": [
     {"id": "stye-chalazion", "weight": 3.4},
     {"id": "preseptal-cellulitis", "weight": 2.8},
-    {"id": "sinusitis-spread", "weight": 2.0},
+    {"id": "sinusitis-spread", "weight": 2},
     {"id": "conjunctivitis-allergic", "weight": 1.6},
     {"id": "nephrotic", "weight": 1.4},
     {"id": "blepharitis", "weight": 1.4},
@@ -48042,8 +48115,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "conjunctivitis-allergic", "weight": 2.2},
     {"id": "corneal-foreign-body", "weight": 1.2},
     {"id": "congenital-glaucoma", "weight": 1.1},
-    {"id": "blepharitis", "weight": 1.0},
-    {"id": "vernal-conjunctivitis", "weight": 1.0},
+    {"id": "blepharitis", "weight": 1},
+    {"id": "vernal-conjunctivitis", "weight": 1},
     {"id": "allergic-rhinitis", "weight": 0.9},
     {"id": "corneal-ulcer", "weight": 0.8},
     {"id": "eyesight", "weight": 0.6},
@@ -48052,10 +48125,10 @@ OPD_DATA.add("childPresentations", {
    ],
    "blur": [
     {"id": "eyesight", "weight": 3.4},
-    {"id": "squint", "weight": 2.0},
+    {"id": "squint", "weight": 2},
     {"id": "leukocoria", "weight": 1.3},
     {"id": "uveitis", "weight": 1.1},
-    {"id": "vitamin-a-deficiency", "weight": 1.0},
+    {"id": "vitamin-a-deficiency", "weight": 1},
     {"id": "space-occupying-lesion", "weight": 1.1},
     {"id": "corneal-ulcer", "weight": 0.9},
     {"id": "optic-neuritis", "weight": 0.8},
@@ -48065,12 +48138,12 @@ OPD_DATA.add("childPresentations", {
    ],
    "sudden": [
     {"id": "optic-neuritis", "weight": 2.4},
-    {"id": "space-occupying-lesion", "weight": 2.0},
+    {"id": "space-occupying-lesion", "weight": 2},
     {"id": "leukocoria", "weight": 1.6},
-    {"id": "open-globe", "weight": 1.0},
+    {"id": "open-globe", "weight": 1},
     {"id": "uveitis", "weight": 1.4},
     {"id": "eyesight", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "red": [
@@ -48079,7 +48152,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "conjunctivitis-allergic", "weight": 1.9},
     {"id": "corneal-foreign-body", "weight": 1.4},
     {"id": "corneal-ulcer", "weight": 1.2},
-    {"id": "measles-rubella", "weight": 1.0},
+    {"id": "measles-rubella", "weight": 1},
     {"id": "kawasaki", "weight": 0.8},
     {"id": "vitamin-a-deficiency", "weight": 0.7},
     {"id": "uveitis", "weight": 0.8},
@@ -48091,7 +48164,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "object": [
-    {"id": "corneal-foreign-body", "weight": 4.0},
+    {"id": "corneal-foreign-body", "weight": 4},
     {"id": "corneal-abrasion", "weight": 2.4},
     {"id": "corneal-ulcer", "weight": 1.5},
     {"id": "open-globe", "weight": 1.2},
@@ -48100,27 +48173,27 @@ OPD_DATA.add("childPresentations", {
    ],
    "ulcer": [
     {"id": "corneal-ulcer", "weight": 4.2},
-    {"id": "vitamin-a-deficiency", "weight": 2.0},
-    {"id": "herpes-keratitis", "weight": 2.0},
+    {"id": "vitamin-a-deficiency", "weight": 2},
+    {"id": "herpes-keratitis", "weight": 2},
     {"id": "leukocoria", "weight": 1.6},
     {"id": "corneal-foreign-body", "weight": 1.4},
     {"id": "vernal-conjunctivitis", "weight": 1.2},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "blood": [
-    {"id": "subconjunctival-haemorrhage", "weight": 4.0},
+    {"id": "subconjunctival-haemorrhage", "weight": 4},
     {"id": "leukaemia", "weight": 0.5},
     {"id": "hyphaema", "weight": 1.6},
-    {"id": "conjunctivitis-viral", "weight": 1.0},
+    {"id": "conjunctivitis-viral", "weight": 1},
     {"id": "injury-abuse", "weight": 0.8},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "growth": [
     {"id": "stye-chalazion", "weight": 1.8},
     {"id": "leukocoria", "weight": 1.6},
-    {"id": "conjunctivitis-allergic", "weight": 1.0},
+    {"id": "conjunctivitis-allergic", "weight": 1},
     {"id": "vitamin-a-deficiency", "weight": 1.2},
-    {"id": "corneal-ulcer", "weight": 1.0},
+    {"id": "corneal-ulcer", "weight": 1},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "arc": [
@@ -48133,28 +48206,28 @@ OPD_DATA.add("childPresentations", {
     {"id": "blepharitis", "weight": 2.4},
     {"id": "corneal-abrasion", "weight": 1.4},
     {"id": "conjunctivitis-allergic", "weight": 1.2},
-    {"id": "corneal-ulcer", "weight": 1.0},
+    {"id": "corneal-ulcer", "weight": 1},
     {"id": "tear-duct-block", "weight": 0.8},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "zoster": [
     {"id": "zoster-eye", "weight": 4.4},
-    {"id": "herpes-keratitis", "weight": 2.0},
+    {"id": "herpes-keratitis", "weight": 2},
     {"id": "sinusitis-spread", "weight": 0.5},
     {"id": "preseptal-cellulitis", "weight": 0.8},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "floaters": [
-    {"id": "uveitis", "weight": 2.0},
+    {"id": "uveitis", "weight": 2},
     {"id": "eyesight", "weight": 1.6},
-    {"id": "optic-neuritis", "weight": 1.0},
-    {"id": "leukocoria", "weight": 1.0},
+    {"id": "optic-neuritis", "weight": 1},
+    {"id": "leukocoria", "weight": 1},
     {"id": "space-occupying-lesion", "weight": 0.8},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "double": [
     {"id": "squint", "weight": 3.6},
-    {"id": "eye-nerve-palsy", "weight": 2.0},
+    {"id": "eye-nerve-palsy", "weight": 2},
     {"id": "space-occupying-lesion", "weight": 1.7},
     {"id": "eyesight", "weight": 1.6},
     {"id": "leukocoria", "weight": 1.6},
@@ -48168,41 +48241,41 @@ OPD_DATA.add("childPresentations", {
     {"id": "leukaemia", "weight": 1.4},
     {"id": "congenital-glaucoma", "weight": 1.4},
     {"id": "space-occupying-lesion", "weight": 0.8},
-    {"id": "preseptal-cellulitis", "weight": 1.0},
+    {"id": "preseptal-cellulitis", "weight": 1},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "night": [
-    {"id": "vitamin-a-deficiency", "weight": 4.0},
-    {"id": "eyesight", "weight": 2.0},
+    {"id": "vitamin-a-deficiency", "weight": 4},
+    {"id": "eyesight", "weight": 2},
     {"id": "leukocoria", "weight": 0.6},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "whitepupil": [
-    {"id": "leukocoria", "weight": 5.0},
+    {"id": "leukocoria", "weight": 5},
     {"id": "corneal-ulcer", "weight": 1.2},
     {"id": "vitamin-a-deficiency", "weight": 0.6},
     {"id": "uveitis", "weight": 0.6},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "operated": [
-    {"id": "corneal-ulcer", "weight": 1.0},
+    {"id": "corneal-ulcer", "weight": 1},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "suddenly": [
-    {"id": "optic-neuritis", "weight": 1.0},
+    {"id": "optic-neuritis", "weight": 1},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "hit": [
-    {"id": "corneal-abrasion", "weight": 1.0},
+    {"id": "corneal-abrasion", "weight": 1},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "fever": [
-    {"id": "preseptal-cellulitis", "weight": 1.0},
+    {"id": "preseptal-cellulitis", "weight": 1},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "sudden-blur": [
     {"id": "optic-neuritis", "weight": 2.4},
-    {"id": "space-occupying-lesion", "weight": 2.0},
+    {"id": "space-occupying-lesion", "weight": 2},
     {"id": "uveitis", "weight": 1.4},
     {"id": "eyesight", "weight": 1.4},
     {"id": "leukocoria", "weight": 1.4},
@@ -48227,23 +48300,23 @@ OPD_DATA.add("childPresentations", {
     {"id": "conjunctivitis-allergic", "weight": 2.4},
     {"id": "conjunctivitis-bacterial", "weight": 1.8},
     {"id": "corneal-foreign-body", "weight": 1.6},
-    {"id": "measles-rubella", "weight": 1.0},
-    {"id": "corneal-ulcer", "weight": 1.0},
+    {"id": "measles-rubella", "weight": 1},
+    {"id": "corneal-ulcer", "weight": 1},
     {"id": "tear-duct-block", "weight": 0.8},
     {"id": "kawasaki", "weight": 0.6},
     {"id": "congenital-glaucoma", "weight": 0.6},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "red-itch": [
-    {"id": "conjunctivitis-allergic", "weight": 4.0},
+    {"id": "conjunctivitis-allergic", "weight": 4},
     {"id": "vernal-conjunctivitis", "weight": 2.4},
     {"id": "conjunctivitis-viral", "weight": 1.9},
     {"id": "blepharitis", "weight": 1.2},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "itch-water": [
-    {"id": "conjunctivitis-allergic", "weight": 4.0},
-    {"id": "vernal-conjunctivitis", "weight": 2.0},
+    {"id": "conjunctivitis-allergic", "weight": 4},
+    {"id": "vernal-conjunctivitis", "weight": 2},
     {"id": "conjunctivitis-viral", "weight": 1.8},
     {"id": "allergic-rhinitis", "weight": 1.2},
     {"id": "methanol-poisoning", "weight": 0.3}
@@ -48261,10 +48334,10 @@ OPD_DATA.add("childPresentations", {
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "operated-blur": [
-    {"id": "uveitis", "weight": 2.0},
+    {"id": "uveitis", "weight": 2},
     {"id": "corneal-ulcer", "weight": 1.6},
     {"id": "eyesight", "weight": 1.4},
-    {"id": "leukocoria", "weight": 1.0},
+    {"id": "leukocoria", "weight": 1},
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "operated-sudden": [
@@ -48284,7 +48357,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "methanol-poisoning", "weight": 0.3}
    ],
    "injury-blood": [
-    {"id": "hyphaema", "weight": 3.0},
+    {"id": "hyphaema", "weight": 3},
     {"id": "subconjunctival-haemorrhage", "weight": 2.8},
     {"id": "open-globe", "weight": 2.8},
     {"id": "corneal-abrasion", "weight": 1.8},
@@ -52373,7 +52446,7 @@ OPD_DATA.add("childPresentations", {
   ],
   "siteDdx": {
    "cut": [
-    {"id": "laceration", "weight": 4.0},
+    {"id": "laceration", "weight": 4},
     {"id": "deep-injury", "weight": 2.4},
     {"id": "abrasion", "weight": 1.4},
     {"id": "limb-fracture", "weight": 1.3},
@@ -52392,7 +52465,7 @@ OPD_DATA.add("childPresentations", {
    ],
    "crush": [
     {"id": "fingertip-injury", "weight": 3.2},
-    {"id": "crush-injury", "weight": 3.0},
+    {"id": "crush-injury", "weight": 3},
     {"id": "limb-fracture", "weight": 2.5},
     {"id": "compartment-syndrome", "weight": 1.7},
     {"id": "deep-injury", "weight": 1.6},
@@ -52437,7 +52510,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "contusion", "weight": 3.5},
     {"id": "limb-fracture", "weight": 2.2},
     {"id": "sprain", "weight": 1.4},
-    {"id": "compartment-syndrome", "weight": 1.0},
+    {"id": "compartment-syndrome", "weight": 1},
     {"id": "head-injury", "weight": 0.9},
     {"id": "abdominal-trauma", "weight": 0.9},
     {"id": "chest-injury", "weight": 0.9},
@@ -52461,7 +52534,7 @@ OPD_DATA.add("childPresentations", {
    ],
    "infected": [
     {"id": "wound-infection", "weight": 4.4},
-    {"id": "cellulitis", "weight": 2.0},
+    {"id": "cellulitis", "weight": 2},
     {"id": "puncture-wound", "weight": 1.5},
     {"id": "flesh-eating", "weight": 1.1},
     {"id": "tetanus", "weight": 0.6},
@@ -52473,40 +52546,40 @@ OPD_DATA.add("childPresentations", {
    ],
    "graze": [
     {"id": "abrasion", "weight": 4.2},
-    {"id": "contusion", "weight": 2.0},
-    {"id": "laceration", "weight": 1.0},
-    {"id": "limb-fracture", "weight": 1.0}
+    {"id": "contusion", "weight": 2},
+    {"id": "laceration", "weight": 1},
+    {"id": "limb-fracture", "weight": 1}
    ],
    "head": [
     {"id": "head-injury", "weight": 4.6},
     {"id": "laceration", "weight": 1.6},
-    {"id": "contusion", "weight": 1.0},
-    {"id": "spinal-injury", "weight": 1.0}
+    {"id": "contusion", "weight": 1},
+    {"id": "spinal-injury", "weight": 1}
    ],
    "belly": [
     {"id": "abdominal-trauma", "weight": 4.6},
     {"id": "major-trauma", "weight": 1.8},
     {"id": "contusion", "weight": 1.3},
-    {"id": "chest-injury", "weight": 1.0}
+    {"id": "chest-injury", "weight": 1}
    ],
    "chest": [
     {"id": "chest-injury", "weight": 4.4},
-    {"id": "pneumothorax", "weight": 2.0},
+    {"id": "pneumothorax", "weight": 2},
     {"id": "contusion", "weight": 1.4},
     {"id": "major-trauma", "weight": 1.3},
-    {"id": "abdominal-trauma", "weight": 1.0}
+    {"id": "abdominal-trauma", "weight": 1}
    ],
    "spine": [
     {"id": "spinal-injury", "weight": 4.6},
     {"id": "contusion", "weight": 1.4},
-    {"id": "head-injury", "weight": 1.0}
+    {"id": "head-injury", "weight": 1}
    ],
    "stab": [
     {"id": "major-trauma", "weight": 3.6},
     {"id": "deep-injury", "weight": 2.6},
     {"id": "laceration", "weight": 2.3},
-    {"id": "abdominal-trauma", "weight": 2.0},
-    {"id": "chest-injury", "weight": 2.0},
+    {"id": "abdominal-trauma", "weight": 2},
+    {"id": "chest-injury", "weight": 2},
     {"id": "puncture-wound", "weight": 1.6},
     {"id": "physical-assault", "weight": 1.6},
     {"id": "pneumothorax", "weight": 1.2}
@@ -52515,28 +52588,28 @@ OPD_DATA.add("childPresentations", {
     {"id": "limb-fracture", "weight": 4.6},
     {"id": "contusion", "weight": 1.8},
     {"id": "sprain", "weight": 1.5},
-    {"id": "compartment-syndrome", "weight": 1.0},
+    {"id": "compartment-syndrome", "weight": 1},
     {"id": "septic-arthritis", "weight": 0.5}
    ],
    "sprain": [
-    {"id": "sprain", "weight": 4.0},
+    {"id": "sprain", "weight": 4},
     {"id": "limb-fracture", "weight": 2.4},
-    {"id": "contusion", "weight": 1.0}
+    {"id": "contusion", "weight": 1}
    ],
    "chemical": [
     {"id": "chemical-burn", "weight": 4.8},
-    {"id": "small-burn", "weight": 1.0},
-    {"id": "deep-burn", "weight": 1.0}
+    {"id": "small-burn", "weight": 1},
+    {"id": "deep-burn", "weight": 1}
    ],
    "smoke": [
     {"id": "smoke-inhalation", "weight": 4.6},
-    {"id": "carbon-monoxide", "weight": 3.0},
-    {"id": "deep-burn", "weight": 1.0}
+    {"id": "carbon-monoxide", "weight": 3},
+    {"id": "deep-burn", "weight": 1}
    ],
    "buried": [
     {"id": "crush-injury", "weight": 3.8},
     {"id": "major-trauma", "weight": 3.2},
-    {"id": "limb-fracture", "weight": 2.0},
+    {"id": "limb-fracture", "weight": 2},
     {"id": "compartment-syndrome", "weight": 1.8},
     {"id": "spinal-injury", "weight": 1.6},
     {"id": "chest-injury", "weight": 1.5},
@@ -52562,9 +52635,9 @@ OPD_DATA.add("childPresentations", {
    ],
    "hanging": [
     {"id": "near-hanging", "weight": 4.6},
-    {"id": "spinal-injury", "weight": 2.0},
+    {"id": "spinal-injury", "weight": 2},
     {"id": "physical-assault", "weight": 1.4},
-    {"id": "head-injury", "weight": 1.0}
+    {"id": "head-injury", "weight": 1}
    ]
   }
  },
@@ -55550,7 +55623,7 @@ OPD_DATA.add("childPresentations", {
   "noButton": ["jaw", "patch"],
   "siteDdx": {
    "tooth": [
-    {"id": "toothache", "weight": 4.0},
+    {"id": "toothache", "weight": 4},
     {"id": "dental-abscess", "weight": 2.4},
     {"id": "teething", "weight": 1.4},
     {"id": "tooth-fracture", "weight": 0.7},
@@ -55560,8 +55633,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "deep-neck-abscess", "weight": 0.6}
    ],
    "swell": [
-    {"id": "dental-abscess", "weight": 4.0},
-    {"id": "mumps", "weight": 2.0},
+    {"id": "dental-abscess", "weight": 4},
+    {"id": "mumps", "weight": 2},
     {"id": "sialadenitis", "weight": 1.1},
     {"id": "deep-neck-abscess", "weight": 1.4},
     {"id": "cellulitis", "weight": 0.8},
@@ -55585,17 +55658,17 @@ OPD_DATA.add("childPresentations", {
    ],
    "knocked": [
     {"id": "tooth-avulsion", "weight": 4.6},
-    {"id": "tooth-fracture", "weight": 2.0},
+    {"id": "tooth-fracture", "weight": 2},
     {"id": "laceration", "weight": 1.2},
-    {"id": "head-injury", "weight": 1.0},
-    {"id": "jaw-fracture", "weight": 1.0},
-    {"id": "physical-assault", "weight": 1.0}
+    {"id": "head-injury", "weight": 1},
+    {"id": "jaw-fracture", "weight": 1},
+    {"id": "physical-assault", "weight": 1}
    ],
    "broken": [
     {"id": "tooth-fracture", "weight": 4.2},
     {"id": "toothache", "weight": 1.6},
     {"id": "tooth-avulsion", "weight": 1.6},
-    {"id": "laceration", "weight": 1.0},
+    {"id": "laceration", "weight": 1},
     {"id": "jaw-fracture", "weight": 0.8},
     {"id": "physical-assault", "weight": 0.8}
    ],
@@ -55603,7 +55676,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "tooth-avulsion", "weight": 2.4},
     {"id": "tooth-fracture", "weight": 1.4},
     {"id": "teething", "weight": 1.6},
-    {"id": "gum-disease", "weight": 1.0},
+    {"id": "gum-disease", "weight": 1},
     {"id": "jaw-tumour", "weight": 1.1},
     {"id": "leukaemia", "weight": 0.5},
     {"id": "physical-assault", "weight": 0.5}
@@ -55630,7 +55703,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "physical-assault", "weight": 0.1}
    ],
    "patch": [
-    {"id": "oral-candidiasis", "weight": 4.0},
+    {"id": "oral-candidiasis", "weight": 4},
     {"id": "tongue-variant", "weight": 1.4},
     {"id": "mouth-ulcers", "weight": 1.2},
     {"id": "aphthous-ulcer", "weight": 0.8},
@@ -55644,11 +55717,11 @@ OPD_DATA.add("childPresentations", {
     {"id": "sialadenitis", "weight": 0.5}
    ],
    "jaw": [
-    {"id": "toothache", "weight": 2.0},
+    {"id": "toothache", "weight": 2},
     {"id": "dental-abscess", "weight": 1.6},
     {"id": "mumps", "weight": 1.2},
     {"id": "jaw-fracture", "weight": 0.8},
-    {"id": "ear-infection", "weight": 1.0},
+    {"id": "ear-infection", "weight": 1},
     {"id": "tetanus", "weight": 0.7},
     {"id": "jaw-tumour", "weight": 0.4},
     {"id": "deep-neck-abscess", "weight": 0.5}
@@ -55658,12 +55731,12 @@ OPD_DATA.add("childPresentations", {
     {"id": "tetanus", "weight": 2.3},
     {"id": "peritonsillar-abscess", "weight": 1.6},
     {"id": "deep-neck-abscess", "weight": 1.7},
-    {"id": "jaw-fracture", "weight": 1.0},
+    {"id": "jaw-fracture", "weight": 1},
     {"id": "mumps", "weight": 0.8}
    ],
    "open": [
     {"id": "jaw-fracture", "weight": 2.4},
-    {"id": "deep-neck-abscess", "weight": 1.0}
+    {"id": "deep-neck-abscess", "weight": 1}
    ],
    "jawhit": [
     {"id": "jaw-fracture", "weight": 3.4},
@@ -55678,8 +55751,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "toothache", "weight": 1.4}
    ],
    "sensitive": [
-    {"id": "toothache", "weight": 4.0},
-    {"id": "tooth-fracture", "weight": 1.0},
+    {"id": "toothache", "weight": 4},
+    {"id": "tooth-fracture", "weight": 1},
     {"id": "gum-disease", "weight": 0.6}
    ],
    "tongue": [
@@ -55694,36 +55767,36 @@ OPD_DATA.add("childPresentations", {
    ],
    "corner": [
     {"id": "nutritional-glossitis", "weight": 2.6},
-    {"id": "oral-candidiasis", "weight": 2.0},
+    {"id": "oral-candidiasis", "weight": 2},
     {"id": "skin-herpes", "weight": 1.8},
     {"id": "mouth-ulcers", "weight": 0.8}
    ],
    "denture": [
-    {"id": "traumatic-ulcer", "weight": 3.0},
+    {"id": "traumatic-ulcer", "weight": 3},
     {"id": "oral-candidiasis", "weight": 1.6}
    ],
    "breath": [
     {"id": "gum-disease", "weight": 2.6},
-    {"id": "toothache", "weight": 2.0},
+    {"id": "toothache", "weight": 2},
     {"id": "dental-abscess", "weight": 1.4},
-    {"id": "mouth-ulcers", "weight": 1.0},
-    {"id": "necrotising-gingivitis", "weight": 1.0},
+    {"id": "mouth-ulcers", "weight": 1},
+    {"id": "necrotising-gingivitis", "weight": 1},
     {"id": "acute-sinusitis", "weight": 0.8}
    ],
    "gland": [
     {"id": "mumps", "weight": 3.6},
-    {"id": "sialadenitis", "weight": 2.0},
+    {"id": "sialadenitis", "weight": 2},
     {"id": "dental-abscess", "weight": 1.2},
     {"id": "ear-infection", "weight": 0.8},
     {"id": "deep-neck-abscess", "weight": 0.5},
     {"id": "jaw-tumour", "weight": 0.3}
    ],
    "spits": [
-    {"id": "traumatic-ulcer", "weight": 2.0},
+    {"id": "traumatic-ulcer", "weight": 2},
     {"id": "laceration", "weight": 1.8},
     {"id": "bleeding-rash", "weight": 1.5},
     {"id": "mouth-ulcers", "weight": 1.2},
-    {"id": "tooth-avulsion", "weight": 1.0},
+    {"id": "tooth-avulsion", "weight": 1},
     {"id": "leukaemia", "weight": 0.8},
     {"id": "extraction-bleeding", "weight": 0.8},
     {"id": "dengue", "weight": 0.8},
@@ -57215,7 +57288,15 @@ OPD_DATA.add("childPresentations", {
     "clues": [
      {
       "text": "Fire, smoke",
-      "keywords": ["smoke inhalation", "inhaled smoke", "smoke in the house", "smoke filled room", "house fire", "soot", "fire"]
+      "keywords": [
+       "smoke inhalation",
+       "inhaled smoke",
+       "smoke in the house",
+       "smoke filled room",
+       "house fire",
+       "soot",
+       "fire"
+      ]
      }
     ]
    },
@@ -57733,14 +57814,8 @@ OPD_DATA.add("childPresentations", {
    }
   ],
   "do": [
-   {
-    "text": "Gloves. Airway, breathing, SpO₂, pulse, refill, AVPU, pupils, temperature, RBS. Weigh the child",
-    "lead": true
-   },
-   {
-    "text": "What, how much is missing, when, who else? Send for the bottle, the strip or the plant",
-    "lead": true
-   },
+   {"text": "Gloves. Airway, breathing, SpO₂, pulse, refill, AVPU, pupils, temperature, RBS. Weigh the child", "lead": true},
+   {"text": "What, how much is missing, when, who else? Send for the bottle, the strip or the plant", "lead": true},
    {
     "text": "Pesticide: clothes off, soap and water on skin and hair; staff in gloves and apron, windows open",
     "sites": ["pesticide"],
@@ -58137,15 +58212,15 @@ OPD_DATA.add("childPresentations", {
     {"id": "tricyclic-overdose", "weight": 2.2},
     {"id": "low-sugar", "weight": 2.1},
     {"id": "opioid-overdose", "weight": 2.1},
-    {"id": "sedative-overdose", "weight": 2.0},
+    {"id": "sedative-overdose", "weight": 2},
     {"id": "poisoning", "weight": 1.4},
     {"id": "physical-assault", "weight": 0.3}
    ],
    "plant": [
-    {"id": "mushroom-poisoning", "weight": 3.0},
+    {"id": "mushroom-poisoning", "weight": 3},
     {"id": "datura-poisoning", "weight": 2.5},
-    {"id": "mad-honey-poisoning", "weight": 2.0},
-    {"id": "aconite-poisoning", "weight": 2.0},
+    {"id": "mad-honey-poisoning", "weight": 2},
+    {"id": "aconite-poisoning", "weight": 2},
     {"id": "gastroenteritis", "weight": 1.2},
     {"id": "poisoning", "weight": 1.4},
     {"id": "physical-assault", "weight": 0.3}
@@ -58154,13 +58229,13 @@ OPD_DATA.add("childPresentations", {
     {"id": "alcohol-intoxication", "weight": 3.6},
     {"id": "low-sugar", "weight": 2.8},
     {"id": "methanol-poisoning", "weight": 2.2},
-    {"id": "head-injury", "weight": 1.0},
+    {"id": "head-injury", "weight": 1},
     {"id": "poisoning", "weight": 1.4},
     {"id": "physical-assault", "weight": 0.3}
    ],
    "household": [
     {"id": "kerosene-poisoning", "weight": 3.2},
-    {"id": "corrosive-ingestion", "weight": 3.0},
+    {"id": "corrosive-ingestion", "weight": 3},
     {"id": "poisoning", "weight": 1.4},
     {"id": "physical-assault", "weight": 0.3}
    ],
@@ -58173,7 +58248,7 @@ OPD_DATA.add("childPresentations", {
    ],
    "object": [
     {"id": "swallowed-object", "weight": 4.2},
-    {"id": "inhaled-object", "weight": 2.0},
+    {"id": "inhaled-object", "weight": 2},
     {"id": "corrosive-ingestion", "weight": 0.5},
     {"id": "poisoning", "weight": 1.4},
     {"id": "physical-assault", "weight": 0.3}
@@ -60726,7 +60801,7 @@ OPD_DATA.add("childPresentations", {
    "discharge": [
     {"id": "tetanus", "weight": 0.2},
     {"id": "ear-infection", "weight": 3.6},
-    {"id": "chronic-otitis", "weight": 3.0},
+    {"id": "chronic-otitis", "weight": 3},
     {"id": "otitis-externa", "weight": 1.4},
     {"id": "ear-foreign-body", "weight": 1.1},
     {"id": "cholesteatoma", "weight": 0.9},
@@ -60741,10 +60816,10 @@ OPD_DATA.add("childPresentations", {
    ],
    "deaf": [
     {"id": "glue-ear", "weight": 3.2},
-    {"id": "ear-wax", "weight": 2.0},
+    {"id": "ear-wax", "weight": 2},
     {"id": "congenital-deafness", "weight": 1.8},
     {"id": "chronic-otitis", "weight": 1.4},
-    {"id": "ear-infection", "weight": 1.0},
+    {"id": "ear-infection", "weight": 1},
     {"id": "sudden-deafness", "weight": 0.5},
     {"id": "language-delay", "weight": 0.4},
     {"id": "ototoxicity", "weight": 0.3},
@@ -60763,12 +60838,12 @@ OPD_DATA.add("childPresentations", {
     {"id": "glue-ear", "weight": 2.6},
     {"id": "ear-barotrauma", "weight": 1.4},
     {"id": "ear-infection", "weight": 1.2},
-    {"id": "ear-foreign-body", "weight": 1.0},
+    {"id": "ear-foreign-body", "weight": 1},
     {"id": "otomycosis", "weight": 0.6},
     {"id": "sudden-deafness", "weight": 0.3}
    ],
    "itch": [
-    {"id": "otomycosis", "weight": 2.0},
+    {"id": "otomycosis", "weight": 2},
     {"id": "eczema", "weight": 2.2},
     {"id": "otitis-externa", "weight": 1.8},
     {"id": "ear-wax", "weight": 1.3},
@@ -60790,24 +60865,24 @@ OPD_DATA.add("childPresentations", {
     {"id": "eardrum-perforation", "weight": 0.4}
    ],
    "insect": [
-    {"id": "ear-insect", "weight": 5.0},
-    {"id": "ear-foreign-body", "weight": 1.0},
+    {"id": "ear-insect", "weight": 5},
+    {"id": "ear-foreign-body", "weight": 1},
     {"id": "eardrum-perforation", "weight": 0.3}
    ],
    "swelling": [
-    {"id": "mastoiditis", "weight": 3.0},
+    {"id": "mastoiditis", "weight": 3},
     {"id": "cellulitis", "weight": 1.6},
     {"id": "boil", "weight": 1.4},
     {"id": "mumps", "weight": 1.3},
     {"id": "otitis-externa", "weight": 1.1},
-    {"id": "perichondritis", "weight": 1.0},
+    {"id": "perichondritis", "weight": 1},
     {"id": "ear-haematoma", "weight": 0.9},
     {"id": "physical-assault", "weight": 0.7},
     {"id": "ear-infection", "weight": 0.8},
     {"id": "eczema", "weight": 0.4}
    ],
    "boil": [
-    {"id": "ear-furuncle", "weight": 4.0},
+    {"id": "ear-furuncle", "weight": 4},
     {"id": "boil", "weight": 1.8},
     {"id": "otitis-externa", "weight": 1.4},
     {"id": "mastoiditis", "weight": 0.8},
@@ -60824,13 +60899,13 @@ OPD_DATA.add("childPresentations", {
    ],
    "hit": [
     {"id": "eardrum-perforation", "weight": 3.8},
-    {"id": "physical-assault", "weight": 2.0},
+    {"id": "physical-assault", "weight": 2},
     {"id": "head-injury", "weight": 1.8},
     {"id": "ear-haematoma", "weight": 1.6},
     {"id": "ear-foreign-body", "weight": 0.3}
    ],
    "sudden": [
-    {"id": "sudden-deafness", "weight": 3.0},
+    {"id": "sudden-deafness", "weight": 3},
     {"id": "ear-wax", "weight": 2.2},
     {"id": "glue-ear", "weight": 1.8},
     {"id": "ear-infection", "weight": 1.3},
@@ -64592,10 +64667,7 @@ OPD_DATA.add("childPresentations", {
   ],
   "do": [
    {"text": "Weak, or only painful? Move every joint and press every bone", "lead": true},
-   {
-    "text": "Watch the child walk, run and rise from the floor; then every reflex, plantars, touch",
-    "lead": true
-   },
+   {"text": "Watch the child walk, run and rise from the floor; then every reflex, plantars, touch", "lead": true},
    {
     "text": "Breathing, cough, swallowing; bladder; RBS, potassium",
     "sites": ["legs", "bulb", "proximal"],
@@ -64740,12 +64812,12 @@ OPD_DATA.add("childPresentations", {
     {"id": "functional-weakness", "weight": 0.3}
    ],
    "legs": [
-    {"id": "guillain-barre", "weight": 4.0},
+    {"id": "guillain-barre", "weight": 4},
     {"id": "cauda-equina", "weight": 2.3},
     {"id": "transverse-myelitis", "weight": 1.7},
     {"id": "polio", "weight": 1.7},
     {"id": "low-potassium", "weight": 1.6},
-    {"id": "after-virus-ataxia", "weight": 1.0},
+    {"id": "after-virus-ataxia", "weight": 1},
     {"id": "septic-arthritis", "weight": 0.9},
     {"id": "transient-synovitis", "weight": 0.8},
     {"id": "spinal-tb", "weight": 0.9},
@@ -64777,7 +64849,7 @@ OPD_DATA.add("childPresentations", {
    "limb": [
     {"id": "limb-fracture", "weight": 2.2},
     {"id": "septic-arthritis", "weight": 2.1},
-    {"id": "pulled-elbow", "weight": 2.0},
+    {"id": "pulled-elbow", "weight": 2},
     {"id": "polio", "weight": 1.5},
     {"id": "stroke", "weight": 1.5},
     {"id": "nerve-injury", "weight": 1.2},
@@ -64802,12 +64874,12 @@ OPD_DATA.add("childPresentations", {
     {"id": "head-injury", "weight": 0.3}
    ],
    "drop": [
-    {"id": "nerve-injury", "weight": 3.0},
-    {"id": "nerve-pressure", "weight": 2.0},
+    {"id": "nerve-injury", "weight": 3},
+    {"id": "nerve-pressure", "weight": 2},
     {"id": "lead-poisoning", "weight": 1.4},
     {"id": "polio", "weight": 1.3},
-    {"id": "guillain-barre", "weight": 1.0},
-    {"id": "leprosy", "weight": 1.0},
+    {"id": "guillain-barre", "weight": 1},
+    {"id": "leprosy", "weight": 1},
     {"id": "neuropathy", "weight": 0.7},
     {"id": "cauda-equina", "weight": 0.7},
     {"id": "spinal-cancer", "weight": 0.4},
@@ -64845,7 +64917,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "nerve-injury", "weight": 1.8},
     {"id": "tight-limb", "weight": 1.4},
     {"id": "anxiety-panic", "weight": 1.3},
-    {"id": "ulnar-nerve", "weight": 1.0},
+    {"id": "ulnar-nerve", "weight": 1},
     {"id": "limb-fracture", "weight": 1.2},
     {"id": "leprosy", "weight": 0.9},
     {"id": "low-calcium", "weight": 0.8},
@@ -64859,10 +64931,10 @@ OPD_DATA.add("childPresentations", {
    ],
    "leg": [
     {"id": "nerve-injury", "weight": 1.8},
-    {"id": "nerve-pressure", "weight": 1.0},
+    {"id": "nerve-pressure", "weight": 1},
     {"id": "limb-fracture", "weight": 0.9},
     {"id": "leprosy", "weight": 0.9},
-    {"id": "cauda-equina", "weight": 1.0},
+    {"id": "cauda-equina", "weight": 1},
     {"id": "stroke", "weight": 0.7},
     {"id": "polio", "weight": 0.7},
     {"id": "spinal-cancer", "weight": 0.5},
@@ -64897,7 +64969,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "osteomalacia", "weight": 1.4},
     {"id": "guillain-barre", "weight": 1.3},
     {"id": "low-potassium", "weight": 0.8},
-    {"id": "spinal-muscular-atrophy", "weight": 1.0},
+    {"id": "spinal-muscular-atrophy", "weight": 1},
     {"id": "myasthenia", "weight": 0.8},
     {"id": "spinal-cancer", "weight": 0.6},
     {"id": "thiamine-deficiency", "weight": 0.7},
@@ -64908,17 +64980,17 @@ OPD_DATA.add("childPresentations", {
     {"id": "transient-synovitis", "weight": 0.3}
    ],
    "afterfit": [
-    {"id": "stroke", "weight": 4.0},
+    {"id": "stroke", "weight": 4},
     {"id": "epileptic-fit", "weight": 2.6},
     {"id": "meningitis-encephalitis", "weight": 1.6},
     {"id": "low-sugar", "weight": 1.4},
     {"id": "space-occupying-lesion", "weight": 1.3},
     {"id": "neurocysticercosis", "weight": 1.1},
-    {"id": "head-injury", "weight": 1.0}
+    {"id": "head-injury", "weight": 1}
    ],
    "tetany": [
     {"id": "low-calcium", "weight": 3.2},
-    {"id": "anxiety-panic", "weight": 2.0},
+    {"id": "anxiety-panic", "weight": 2},
     {"id": "tetanus", "weight": 0.9},
     {"id": "low-potassium", "weight": 0.6},
     {"id": "osteomalacia", "weight": 0.6}
@@ -64936,8 +65008,8 @@ OPD_DATA.add("childPresentations", {
     {"id": "muscular-dystrophy", "weight": 1.8},
     {"id": "spinal-muscular-atrophy", "weight": 1.5},
     {"id": "neuropathy", "weight": 1.6},
-    {"id": "polio", "weight": 1.0},
-    {"id": "cerebral-palsy", "weight": 1.0},
+    {"id": "polio", "weight": 1},
+    {"id": "cerebral-palsy", "weight": 1},
     {"id": "nerve-injury", "weight": 0.9},
     {"id": "spinal-cancer", "weight": 0.7},
     {"id": "leprosy", "weight": 0.6}
@@ -66461,11 +66533,7 @@ OPD_DATA.add("childPresentations", {
     "ddx": "intussusception",
     "text": "Intussusception: pale, drowsy between bouts of pain; the stool may be normal"
    },
-   {
-    "id": "poison",
-    "ddx": "poisoning",
-    "text": "Poison: somebody else's tablets, syrup, spray, kerosene, alcohol"
-   },
+   {"id": "poison", "ddx": "poisoning", "text": "Poison: somebody else's tablets, syrup, spray, kerosene, alcohol"},
    {"id": "head", "ddx": "head-injury", "text": "Head injury: a fall, also days ago"},
    {"id": "harm", "ddx": "injury-abuse", "text": "Non-accidental injury: under 2 years, bruises, no clear story"},
    {
@@ -66498,10 +66566,7 @@ OPD_DATA.add("childPresentations", {
   ],
   "do": [
    {"text": "Airway, oxygen, RBS, AVPU, pupils, temperature, refill", "lead": true},
-   {
-    "text": "Undress: purpura, eschar, bruises, needle or bite marks; feel the fontanelle and the abdomen",
-    "lead": true
-   },
+   {"text": "Undress: purpura, eschar, bruises, needle or bite marks; feel the fontanelle and the abdomen", "lead": true},
    {
     "text": "Malaria RDT; antibiotic before the lumbar puncture and the journey",
     "sites": ["coma", "drowsy", "confused", "agitated"],
@@ -66593,12 +66658,12 @@ OPD_DATA.add("childPresentations", {
     {"id": "head-injury", "weight": 2.1},
     {"id": "sepsis", "weight": 1.6},
     {"id": "poisoning", "weight": 1.8},
-    {"id": "malaria", "weight": 1.0},
+    {"id": "malaria", "weight": 1},
     {"id": "dka", "weight": 1.2},
     {"id": "injury-abuse", "weight": 1.2},
     {"id": "delirium", "weight": 1.3},
     {"id": "gastroenteritis", "weight": 0.9},
-    {"id": "nonconvulsive-status", "weight": 1.0},
+    {"id": "nonconvulsive-status", "weight": 1},
     {"id": "opioid-overdose", "weight": 0.9},
     {"id": "sedative-overdose", "weight": 0.9},
     {"id": "pesticide-poisoning", "weight": 0.7},
@@ -66625,7 +66690,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "meningitis-encephalitis", "weight": 2.8},
     {"id": "low-sugar", "weight": 2.6},
     {"id": "sepsis", "weight": 2.3},
-    {"id": "gastroenteritis", "weight": 2.0},
+    {"id": "gastroenteritis", "weight": 2},
     {"id": "head-injury", "weight": 1.7},
     {"id": "delirium", "weight": 1.5},
     {"id": "poisoning", "weight": 1.6},
@@ -66633,7 +66698,7 @@ OPD_DATA.add("childPresentations", {
     {"id": "intussusception", "weight": 1.2},
     {"id": "malaria", "weight": 1.1},
     {"id": "epileptic-fit", "weight": 1.1},
-    {"id": "injury-abuse", "weight": 1.0},
+    {"id": "injury-abuse", "weight": 1},
     {"id": "sedative-overdose", "weight": 0.8},
     {"id": "opioid-overdose", "weight": 0.7},
     {"id": "nonconvulsive-status", "weight": 0.7},
@@ -66691,8 +66756,8 @@ OPD_DATA.add("childPresentations", {
    "agitated": [
     {"id": "meningitis-encephalitis", "weight": 2.4},
     {"id": "datura-poisoning", "weight": 1.5},
-    {"id": "delirium", "weight": 2.0},
-    {"id": "low-sugar", "weight": 2.0},
+    {"id": "delirium", "weight": 2},
+    {"id": "low-sugar", "weight": 2},
     {"id": "poisoning", "weight": 1.6},
     {"id": "epileptic-fit", "weight": 1.1},
     {"id": "nonconvulsive-status", "weight": 0.9},
@@ -66729,5 +66794,2930 @@ OPD_DATA.add("childPresentations", {
     {"id": "carbon-monoxide", "weight": 0.5}
    ]
   }
+ },
+ "fits": {
+  "title": "Fits or seizures in a child",
+  "ages": ["child"],
+  "ddx": [
+   {
+    "id": "epileptic-fit",
+    "tag": "Don't miss",
+    "said": [
+     {
+      "words": ["tongue bite", "bit the tongue", "passed urine", "first seizure", "still fitting"],
+      "add": 0.6
+     }
+    ],
+    "clues": [
+     {
+      "text": "Stiff, then jerks, blue, wet; sleepy after",
+      "keywords": [
+       "bit tongue",
+       "bit the tongue",
+       "bit his tongue",
+       "bit her tongue",
+       "bit my tongue",
+       "bitten tongue",
+       "bitten the tongue",
+       "bitten his tongue",
+       "bitten her tongue",
+       "bitten my tongue",
+       "biting tongue",
+       "biting the tongue",
+       "biting his tongue",
+       "biting her tongue",
+       "biting my tongue",
+       "bite of tongue",
+       "bite of the tongue",
+       "bite of his tongue",
+       "bite of her tongue",
+       "bite of my tongue",
+       "bites tongue",
+       "bites the tongue",
+       "bites his tongue",
+       "bites her tongue",
+       "bites my tongue",
+       "tongue bite",
+       "tongue bites",
+       "tongue bitten",
+       "tongue biting",
+       "tongue is bitten",
+       "tongue was bitten",
+       "passed urine",
+       "sleepy after",
+       "slept after",
+       "drowsy after",
+       "became stiff",
+       "frothing",
+       "turned blue"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "febrile-convulsion",
+    "tag": "Common",
+    "fromM": 6,
+    "toM": 71,
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "high fever",
+       "fvr",
+       "hot body",
+       "body hot",
+       "hot to touch",
+       "pyrexia",
+       "chills",
+       "rigors"
+      ],
+      "add": 4.2,
+      "unless": ["no fever"]
+     }
+    ],
+    "clues": [
+     {
+      "text": "Fever, 6 months to 5 years, under 15 minutes, one only",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "high fever",
+       "fvr",
+       "hot body",
+       "body hot",
+       "hot to touch",
+       "pyrexia",
+       "chills",
+       "rigors",
+       "cold",
+       "cough"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "epilepsy-breakthrough",
+    "tag": "Common",
+    "said": [
+     {
+      "words": [
+       "phenytoin refill",
+       "refill of phenytoin",
+       "phenytoin finished",
+       "phenytoin tab finished",
+       "phenytoin tablets finished",
+       "ran out of phenytoin",
+       "out of phenytoin",
+       "eptoin refill",
+       "refill of eptoin",
+       "eptoin finished",
+       "eptoin tab finished",
+       "eptoin tablets finished",
+       "ran out of eptoin",
+       "out of eptoin",
+       "phenobarbitone refill",
+       "refill of phenobarbitone",
+       "phenobarbitone finished",
+       "phenobarbitone tab finished",
+       "phenobarbitone tablets finished",
+       "ran out of phenobarbitone",
+       "out of phenobarbitone",
+       "phenobarbital refill",
+       "refill of phenobarbital",
+       "phenobarbital finished",
+       "phenobarbital tab finished",
+       "phenobarbital tablets finished",
+       "ran out of phenobarbital",
+       "out of phenobarbital",
+       "phenobarb refill",
+       "refill of phenobarb",
+       "phenobarb finished",
+       "phenobarb tab finished",
+       "phenobarb tablets finished",
+       "ran out of phenobarb",
+       "out of phenobarb",
+       "carbamazepine refill",
+       "refill of carbamazepine",
+       "carbamazepine finished",
+       "carbamazepine tab finished",
+       "carbamazepine tablets finished",
+       "ran out of carbamazepine",
+       "out of carbamazepine",
+       "levetiracetam refill",
+       "refill of levetiracetam",
+       "levetiracetam finished",
+       "levetiracetam tab finished",
+       "levetiracetam tablets finished",
+       "ran out of levetiracetam",
+       "out of levetiracetam",
+       "valproate refill",
+       "refill of valproate",
+       "valproate finished",
+       "valproate tab finished",
+       "valproate tablets finished",
+       "ran out of valproate",
+       "out of valproate",
+       "sodium valproate refill",
+       "refill of sodium valproate",
+       "sodium valproate finished",
+       "sodium valproate tab finished",
+       "sodium valproate tablets finished",
+       "ran out of sodium valproate",
+       "out of sodium valproate",
+       "on phenytoin",
+       "on tab phenytoin",
+       "on syrup phenytoin",
+       "takes phenytoin",
+       "taking phenytoin",
+       "phenytoin regularly",
+       "missed phenytoin",
+       "stopped phenytoin",
+       "on eptoin",
+       "on tab eptoin",
+       "on syrup eptoin",
+       "takes eptoin",
+       "taking eptoin",
+       "eptoin regularly",
+       "missed eptoin",
+       "stopped eptoin",
+       "on phenobarbitone",
+       "on tab phenobarbitone",
+       "on syrup phenobarbitone",
+       "takes phenobarbitone",
+       "taking phenobarbitone",
+       "phenobarbitone regularly",
+       "missed phenobarbitone",
+       "stopped phenobarbitone",
+       "on phenobarbital",
+       "on tab phenobarbital",
+       "on syrup phenobarbital",
+       "takes phenobarbital",
+       "taking phenobarbital",
+       "phenobarbital regularly",
+       "missed phenobarbital",
+       "stopped phenobarbital",
+       "on phenobarb",
+       "on tab phenobarb",
+       "on syrup phenobarb",
+       "takes phenobarb",
+       "taking phenobarb",
+       "phenobarb regularly",
+       "missed phenobarb",
+       "stopped phenobarb",
+       "on carbamazepine",
+       "on tab carbamazepine",
+       "on syrup carbamazepine",
+       "takes carbamazepine",
+       "taking carbamazepine",
+       "carbamazepine regularly",
+       "missed carbamazepine",
+       "stopped carbamazepine",
+       "on levetiracetam",
+       "on tab levetiracetam",
+       "on syrup levetiracetam",
+       "takes levetiracetam",
+       "taking levetiracetam",
+       "levetiracetam regularly",
+       "missed levetiracetam",
+       "stopped levetiracetam",
+       "on valproate",
+       "on tab valproate",
+       "on syrup valproate",
+       "takes valproate",
+       "taking valproate",
+       "valproate regularly",
+       "missed valproate",
+       "stopped valproate",
+       "on sodium valproate",
+       "on tab sodium valproate",
+       "on syrup sodium valproate",
+       "takes sodium valproate",
+       "taking sodium valproate",
+       "sodium valproate regularly",
+       "missed sodium valproate",
+       "stopped sodium valproate",
+       "missed doses",
+       "missed dose",
+       "syrup finished",
+       "out of syrup",
+       "epilepsy",
+       "epileptic",
+       "epilapsy",
+       "epilapsi",
+       "epilapsy medicines",
+       "known epileptic",
+       "known epilepsy",
+       "known case of epilepsy",
+       "seizure disorder",
+       "known seizure disorder",
+       "missed tablets",
+       "missed medicine",
+       "missed medicines",
+       "stopped tablets",
+       "stopped medicine",
+       "stopped medicines",
+       "ran out of tablets",
+       "ran out of medicine",
+       "medicines finished",
+       "medicine finished",
+       "tablets finished",
+       "recurrent seizures",
+       "recurrent fits",
+       "repeated fits for years"
+      ],
+      "add": 3.6
+     },
+     {
+      "words": [
+       "syrup finished",
+       "out of syrup",
+       "missed dose",
+       "missed tablets",
+       "missed medicine",
+       "missed medicines",
+       "missed doses",
+       "stopped tablets",
+       "stopped medicine",
+       "stopped medicines",
+       "ran out of tablets",
+       "ran out of medicine",
+       "medicines finished",
+       "medicine finished",
+       "tablets finished",
+       "not taking tablets",
+       "not taking medicine",
+       "poor compliance"
+      ],
+      "add": 1.2
+     }
+    ],
+    "clues": [
+     {
+      "text": "Known epilepsy; missed or outgrown dose",
+      "keywords": [
+       "phenytoin refill",
+       "refill of phenytoin",
+       "phenytoin finished",
+       "phenytoin tab finished",
+       "phenytoin tablets finished",
+       "ran out of phenytoin",
+       "out of phenytoin",
+       "eptoin refill",
+       "refill of eptoin",
+       "eptoin finished",
+       "eptoin tab finished",
+       "eptoin tablets finished",
+       "ran out of eptoin",
+       "out of eptoin",
+       "phenobarbitone refill",
+       "refill of phenobarbitone",
+       "phenobarbitone finished",
+       "phenobarbitone tab finished",
+       "phenobarbitone tablets finished",
+       "ran out of phenobarbitone",
+       "out of phenobarbitone",
+       "phenobarbital refill",
+       "refill of phenobarbital",
+       "phenobarbital finished",
+       "phenobarbital tab finished",
+       "phenobarbital tablets finished",
+       "ran out of phenobarbital",
+       "out of phenobarbital",
+       "phenobarb refill",
+       "refill of phenobarb",
+       "phenobarb finished",
+       "phenobarb tab finished",
+       "phenobarb tablets finished",
+       "ran out of phenobarb",
+       "out of phenobarb",
+       "carbamazepine refill",
+       "refill of carbamazepine",
+       "carbamazepine finished",
+       "carbamazepine tab finished",
+       "carbamazepine tablets finished",
+       "ran out of carbamazepine",
+       "out of carbamazepine",
+       "levetiracetam refill",
+       "refill of levetiracetam",
+       "levetiracetam finished",
+       "levetiracetam tab finished",
+       "levetiracetam tablets finished",
+       "ran out of levetiracetam",
+       "out of levetiracetam",
+       "valproate refill",
+       "refill of valproate",
+       "valproate finished",
+       "valproate tab finished",
+       "valproate tablets finished",
+       "ran out of valproate",
+       "out of valproate",
+       "sodium valproate refill",
+       "refill of sodium valproate",
+       "sodium valproate finished",
+       "sodium valproate tab finished",
+       "sodium valproate tablets finished",
+       "ran out of sodium valproate",
+       "out of sodium valproate",
+       "on phenytoin",
+       "on tab phenytoin",
+       "on syrup phenytoin",
+       "takes phenytoin",
+       "taking phenytoin",
+       "phenytoin regularly",
+       "missed phenytoin",
+       "stopped phenytoin",
+       "on eptoin",
+       "on tab eptoin",
+       "on syrup eptoin",
+       "takes eptoin",
+       "taking eptoin",
+       "eptoin regularly",
+       "missed eptoin",
+       "stopped eptoin",
+       "on phenobarbitone",
+       "on tab phenobarbitone",
+       "on syrup phenobarbitone",
+       "takes phenobarbitone",
+       "taking phenobarbitone",
+       "phenobarbitone regularly",
+       "missed phenobarbitone",
+       "stopped phenobarbitone",
+       "on phenobarbital",
+       "on tab phenobarbital",
+       "on syrup phenobarbital",
+       "takes phenobarbital",
+       "taking phenobarbital",
+       "phenobarbital regularly",
+       "missed phenobarbital",
+       "stopped phenobarbital",
+       "on phenobarb",
+       "on tab phenobarb",
+       "on syrup phenobarb",
+       "takes phenobarb",
+       "taking phenobarb",
+       "phenobarb regularly",
+       "missed phenobarb",
+       "stopped phenobarb",
+       "on carbamazepine",
+       "on tab carbamazepine",
+       "on syrup carbamazepine",
+       "takes carbamazepine",
+       "taking carbamazepine",
+       "carbamazepine regularly",
+       "missed carbamazepine",
+       "stopped carbamazepine",
+       "on levetiracetam",
+       "on tab levetiracetam",
+       "on syrup levetiracetam",
+       "takes levetiracetam",
+       "taking levetiracetam",
+       "levetiracetam regularly",
+       "missed levetiracetam",
+       "stopped levetiracetam",
+       "on valproate",
+       "on tab valproate",
+       "on syrup valproate",
+       "takes valproate",
+       "taking valproate",
+       "valproate regularly",
+       "missed valproate",
+       "stopped valproate",
+       "on sodium valproate",
+       "on tab sodium valproate",
+       "on syrup sodium valproate",
+       "takes sodium valproate",
+       "taking sodium valproate",
+       "sodium valproate regularly",
+       "missed sodium valproate",
+       "stopped sodium valproate",
+       "missed doses",
+       "missed dose",
+       "syrup finished",
+       "out of syrup",
+       "epilepsy",
+       "epileptic",
+       "epilapsy",
+       "epilapsi",
+       "epilapsy medicines",
+       "known epileptic",
+       "known epilepsy",
+       "known case of epilepsy",
+       "seizure disorder",
+       "known seizure disorder",
+       "missed tablets",
+       "missed medicine",
+       "missed medicines",
+       "stopped tablets",
+       "stopped medicine",
+       "stopped medicines",
+       "ran out of tablets",
+       "ran out of medicine",
+       "medicines finished",
+       "medicine finished",
+       "tablets finished",
+       "recurrent seizures",
+       "recurrent fits",
+       "repeated fits for years",
+       "fits before",
+       "seizures before"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "meningitis-encephalitis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever, headache, vomiting, stiff neck, purpura, seizure",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "stiff neck",
+       "neck stiffness",
+       "neck stiff",
+       "neck rigidity",
+       "photophobia",
+       "purpura",
+       "purple spots",
+       "petechiae",
+       "kernig",
+       "brudzinski",
+       "headache",
+       "vomiting",
+       "bulging fontanelle",
+       "fits",
+       "seizure",
+       "convulsion"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 1.8
+     },
+     {
+      "words": [
+       "stiff neck",
+       "neck stiffness",
+       "neck stiff",
+       "neck rigidity",
+       "photophobia",
+       "purpura",
+       "purple spots",
+       "petechiae",
+       "kernig",
+       "brudzinski",
+       "bulging fontanelle",
+       "purple spots"
+      ],
+      "add": 2
+     },
+     {
+      "words": ["headache", "fits", "seizure", "convulsion"],
+      "add": 0.6
+     },
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "high fever",
+       "fvr",
+       "hot body",
+       "body hot",
+       "hot to touch",
+       "pyrexia",
+       "chills",
+       "rigors"
+      ],
+      "add": 2.2,
+      "unless": ["no fever"]
+     },
+     {
+      "words": [
+       "neck stiffness",
+       "stiff neck",
+       "neck stiff",
+       "neck rigidity",
+       "neck is stiff",
+       "bulging fontanelle",
+       "bulging fontanel",
+       "fontanelle bulging",
+       "full fontanelle",
+       "full fontanel",
+       "fontanelle full",
+       "tense fontanelle",
+       "high pitched cry",
+       "purpura",
+       "purpuric",
+       "purpuric rash",
+       "non blanching"
+      ],
+      "add": 3
+     }
+    ],
+    "days": [
+     {"from": 30, "add": -0.6}
+    ]
+   },
+   {
+    "id": "low-sugar",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Ill and not eaten, thin, insulin, alcohol",
+      "keywords": [
+       "not eaten",
+       "did not eat",
+       "not eating",
+       "insulin",
+       "diabetic",
+       "sweating",
+       "drank alcohol",
+       "drank ara",
+       "malnourished"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "not eaten",
+       "did not eat",
+       "not eating",
+       "insulin",
+       "diabetic",
+       "sweating",
+       "drank alcohol",
+       "drank ara",
+       "malnourished"
+      ],
+      "add": 1.8
+     },
+     {
+      "words": ["not eaten", "insulin", "malnourished"],
+      "add": 1
+     },
+     {
+      "words": ["sugarlow"],
+      "add": 5
+     },
+     {
+      "words": ["no breakfast", "missed breakfast", "missed meal", "no food since morning", "nothing eaten", "hungry"],
+      "add": 1.2
+     }
+    ],
+    "people": [
+     {"toM": 60, "add": 0.4}
+    ],
+    "days": [
+     {"from": 3, "add": -0.9}
+    ]
+   },
+   {
+    "id": "breath-holding",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "After crying, anger or pain",
+      "keywords": [
+       "after crying",
+       "while crying",
+       "when crying",
+       "holds breath",
+       "holding breath",
+       "breath holding",
+       "after scolding",
+       "when angry",
+       "after tantrum",
+       "tantrum",
+       "after hitting head",
+       "after pain"
+      ]
+     },
+     {
+      "text": "Blue or pale, then limp",
+      "keywords": [
+       "stops breathing",
+       "stopped breathing",
+       "apnoea",
+       "apnea",
+       "turned blue",
+       "turns blue",
+       "blue lips",
+       "blue spell",
+       "blue spells",
+       "cyanosis",
+       "cyanosed",
+       "bluish lips",
+       "pale",
+       "limp",
+       "stiff",
+       "went limp"
+      ]
+     }
+    ],
+    "fromM": 5,
+    "toM": 72,
+    "said": [
+     {
+      "words": [
+       "after crying",
+       "while crying",
+       "when crying",
+       "holds breath",
+       "holding breath",
+       "breath holding",
+       "after scolding",
+       "when angry",
+       "after tantrum",
+       "tantrum",
+       "after hitting head",
+       "after pain"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": ["after crying", "while crying", "when crying", "after scolding"],
+      "add": 3
+     }
+    ]
+   },
+   {
+    "id": "head-injury",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "A fall or a blow, also days ago; vomits again and again",
+      "keywords": [
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "fall",
+       "had a fall",
+       "after a fall",
+       "fell from",
+       "dropped",
+       "vomiting"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fell",
+       "fallen",
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "injury",
+       "accident",
+       "knocked",
+       "struck",
+       "rta",
+       "fall",
+       "had a fall",
+       "after a fall",
+       "fell from",
+       "dropped"
+      ],
+      "add": 2.8
+     },
+     {
+      "words": [
+       "head injury",
+       "hit head",
+       "hit his head",
+       "hit her head",
+       "blow to head",
+       "fell from",
+       "fall from",
+       "fell down stairs",
+       "accident",
+       "rta",
+       "assault",
+       "beaten"
+      ],
+      "add": 2
+     }
+    ],
+    "days": [
+     {"from": 60, "add": -0.8}
+    ]
+   },
+   {
+    "id": "infantile-spasms",
+    "tag": "Don't miss",
+    "fromM": 2,
+    "toM": 36,
+    "said": [
+     {
+      "words": [
+       "clusters of sudden bends",
+       "sudden bends",
+       "sudden bending",
+       "sudden bending of body",
+       "bending of body in clusters",
+       "jackknife spasms",
+       "jack knife spasms",
+       "jackknife",
+       "infantile spasms",
+       "infantile spasm",
+       "flexor spasms",
+       "flexor spasm",
+       "head nodding",
+       "nodding spells",
+       "bending spells",
+       "head nodding in clusters",
+       "nodding in clusters",
+       "nodding of head in clusters",
+       "salaam attacks",
+       "salaam spasms",
+       "spasms in clusters",
+       "cluster",
+       "clusters",
+       "in clusters",
+       "in a row",
+       "in rows",
+       "in series",
+       "in groups",
+       "comes in groups",
+       "on waking",
+       "when waking",
+       "when waking up"
+      ],
+      "add": 6
+     }
+    ],
+    "clues": [
+     {
+      "text": "Sudden bends in rows, on waking; stopped smiling",
+      "keywords": [
+       "clusters of sudden bends",
+       "sudden bends",
+       "sudden bending",
+       "sudden bending of body",
+       "bending of body in clusters",
+       "jackknife spasms",
+       "jack knife spasms",
+       "jackknife",
+       "infantile spasms",
+       "infantile spasm",
+       "flexor spasms",
+       "flexor spasm",
+       "head nodding",
+       "nodding spells",
+       "bending spells",
+       "head nodding in clusters",
+       "nodding in clusters",
+       "nodding of head in clusters",
+       "salaam attacks",
+       "salaam spasms",
+       "spasms in clusters",
+       "on waking",
+       "clusters",
+       "in clusters",
+       "stopped smiling"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "absence-epilepsy",
+    "tag": "Common",
+    "fromM": 36,
+    "said": [
+     {
+      "words": [
+       "staring spells",
+       "staring spell",
+       "staring attacks",
+       "stares blankly",
+       "blank stare",
+       "blank spells",
+       "blank spell",
+       "goes blank",
+       "going blank",
+       "went blank",
+       "blank staring",
+       "staring episodes",
+       "staring episode",
+       "blank episodes",
+       "looks blank",
+       "zones out",
+       "zoning out",
+       "daydreaming",
+       "day dreaming",
+       "absence seizure",
+       "absence seizures",
+       "petit mal",
+       "lip smacking",
+       "day dreaming attacks"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": ["many times a day", "at school", "teacher"],
+      "add": 1
+     }
+    ],
+    "clues": [
+     {
+      "text": "Stares for seconds, many times a day",
+      "keywords": [
+       "staring spells",
+       "staring spell",
+       "staring attacks",
+       "stares blankly",
+       "blank stare",
+       "blank spells",
+       "blank spell",
+       "goes blank",
+       "going blank",
+       "went blank",
+       "blank staring",
+       "staring episodes",
+       "staring episode",
+       "blank episodes",
+       "looks blank",
+       "zones out",
+       "zoning out",
+       "daydreaming",
+       "day dreaming",
+       "absence seizure",
+       "absence seizures",
+       "petit mal",
+       "lip smacking",
+       "day dreaming attacks",
+       "many times a day",
+       "few seconds",
+       "at school"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sleep-epilepsy",
+    "tag": "Common",
+    "fromM": 30,
+    "said": [
+     {
+      "words": ["from sleep", "in sleep", "during sleep", "while sleeping", "on waking", "at night"],
+      "add": 2.2
+     },
+     {
+      "words": ["drooling", "cannot speak", "face twitching", "one side of face"],
+      "add": 1.8
+     },
+     {
+      "words": ["face twisted", "mouth pulled", "mouth twitching", "face pulled", "mouth jerking"],
+      "add": 1.6
+     }
+    ],
+    "clues": [
+     {
+      "text": "From sleep; face, drooling, cannot speak",
+      "keywords": [
+       "from sleep",
+       "in sleep",
+       "during sleep",
+       "while sleeping",
+       "on waking",
+       "at night",
+       "drooling",
+       "cannot speak",
+       "face twitching"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "neurocysticercosis",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Pork, pigs at home, or a worm passed",
+      "keywords": ["pork", "pig", "pigs", "tapeworm", "tape worm", "flat worm", "worm", "worms"]
+     }
+    ],
+    "fromM": 24,
+    "said": [
+     {
+      "words": ["pork", "pig", "pigs", "tapeworm", "tape worm", "flat worm", "worm", "worms"],
+      "add": 1.8
+     }
+    ]
+   },
+   {
+    "id": "poisoning",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Tablets, syrup, spray or kerosene in the house",
+      "keywords": [
+       "grandmother",
+       "grandfather",
+       "tablets missing",
+       "swallowed tablets",
+       "swallowed tablet",
+       "took tablets",
+       "ate tablets",
+       "eaten tablets",
+       "empty strip",
+       "empty strips",
+       "cough syrup",
+       "syrup",
+       "poisontaken",
+       "pillstaken",
+       "kerosene",
+       "berries",
+       "seeds"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "grandmother",
+       "grandfather",
+       "tablets missing",
+       "swallowed tablets",
+       "swallowed tablet",
+       "took tablets",
+       "ate tablets",
+       "eaten tablets",
+       "empty strip",
+       "empty strips",
+       "cough syrup",
+       "syrup",
+       "poisontaken",
+       "pillstaken",
+       "kerosene",
+       "berries",
+       "seeds"
+      ],
+      "add": 2.6,
+      "unless": [
+       "epilepsy",
+       "epileptic",
+       "syrup finished",
+       "out of syrup",
+       "on phenytoin",
+       "on tab phenytoin",
+       "on syrup phenytoin",
+       "takes phenytoin",
+       "taking phenytoin",
+       "phenytoin regularly",
+       "missed phenytoin",
+       "stopped phenytoin",
+       "on eptoin",
+       "on tab eptoin",
+       "on syrup eptoin",
+       "takes eptoin",
+       "taking eptoin",
+       "eptoin regularly",
+       "missed eptoin",
+       "stopped eptoin",
+       "on phenobarbitone",
+       "on tab phenobarbitone",
+       "on syrup phenobarbitone",
+       "takes phenobarbitone",
+       "taking phenobarbitone",
+       "phenobarbitone regularly",
+       "missed phenobarbitone",
+       "stopped phenobarbitone",
+       "on phenobarbital",
+       "on tab phenobarbital",
+       "on syrup phenobarbital",
+       "takes phenobarbital",
+       "taking phenobarbital",
+       "phenobarbital regularly",
+       "missed phenobarbital",
+       "stopped phenobarbital",
+       "on phenobarb",
+       "on tab phenobarb",
+       "on syrup phenobarb",
+       "takes phenobarb",
+       "taking phenobarb",
+       "phenobarb regularly",
+       "missed phenobarb",
+       "stopped phenobarb",
+       "on carbamazepine",
+       "on tab carbamazepine",
+       "on syrup carbamazepine",
+       "takes carbamazepine",
+       "taking carbamazepine",
+       "carbamazepine regularly",
+       "missed carbamazepine",
+       "stopped carbamazepine",
+       "on levetiracetam",
+       "on tab levetiracetam",
+       "on syrup levetiracetam",
+       "takes levetiracetam",
+       "taking levetiracetam",
+       "levetiracetam regularly",
+       "missed levetiracetam",
+       "stopped levetiracetam",
+       "on valproate",
+       "on tab valproate",
+       "on syrup valproate",
+       "takes valproate",
+       "taking valproate",
+       "valproate regularly",
+       "missed valproate",
+       "stopped valproate",
+       "on sodium valproate",
+       "on tab sodium valproate",
+       "on syrup sodium valproate",
+       "takes sodium valproate",
+       "taking sodium valproate",
+       "sodium valproate regularly",
+       "missed sodium valproate",
+       "stopped sodium valproate"
+      ]
+     }
+    ],
+    "people": [
+     {"fromM": 10, "toM": 72, "add": 0.6}
+    ],
+    "days": [
+     {"from": 4, "add": -1.2}
+    ]
+   },
+   {
+    "id": "malaria",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever; the south or India in the last months",
+      "keywords": [
+       "sarpang",
+       "gelephu",
+       "samtse",
+       "phuentsholing",
+       "samdrup jongkhar",
+       "assam",
+       "manas",
+       "zhemgang",
+       "dagana",
+       "pemagatshel",
+       "india",
+       "malaria",
+       "forest",
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "sarpang",
+       "gelephu",
+       "samtse",
+       "phuentsholing",
+       "samdrup jongkhar",
+       "assam",
+       "manas",
+       "zhemgang",
+       "dagana",
+       "pemagatshel",
+       "india",
+       "malaria",
+       "forest"
+      ],
+      "add": 2
+     }
+    ],
+    "days": [
+     {"to": 1, "add": -0.3}
+    ]
+   },
+   {
+    "id": "space-occupying-lesion",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Worse over weeks; morning vomiting, unsteady, squint",
+      "keywords": ["morning headache", "morning vomiting", "for weeks", "getting worse", "squint", "unsteady", "headache"]
+     }
+    ],
+    "days": [
+     {"from": 7, "add": 0.8},
+     {"to": 2, "add": -0.4}
+    ],
+    "said": [
+     {
+      "words": ["morning headache", "morning vomiting", "getting worse", "squint", "unsteady"],
+      "add": 1.3
+     },
+     {
+      "words": ["headache every morning", "headaches every morning", "vomiting every morning", "vomits every morning"],
+      "add": 2
+     }
+    ]
+   },
+   {
+    "id": "harmless-spells",
+    "tag": "Common",
+    "said": [
+     {
+      "words": [
+       "screams at night",
+       "screaming at night",
+       "night terror",
+       "shivering",
+       "shivers",
+       "chills",
+       "blinking",
+       "shoulder shrugging",
+       "can stop it"
+      ],
+      "add": 2.2
+     },
+     {
+      "words": [
+       "tic",
+       "tics",
+       "night terror",
+       "night terrors",
+       "screams at night",
+       "screaming at night",
+       "wakes screaming",
+       "night time screaming",
+       "sleep walking",
+       "sleepwalking",
+       "blinking again and again",
+       "eye blinking",
+       "shoulder shrugging"
+      ],
+      "add": 3
+     }
+    ],
+    "clues": [
+     {
+      "text": "Awake during it, or screams in sleep, or shivers with fever",
+      "keywords": [
+       "screams at night",
+       "night terror",
+       "shivering",
+       "shivers",
+       "chills",
+       "blinking",
+       "shoulder shrugging",
+       "can stop it"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "simple-faint",
+    "tag": "Common",
+    "clues": [
+     {
+      "text": "Standing, heat, hunger, blood, pain",
+      "keywords": [
+       "on standing",
+       "standing long",
+       "long standing",
+       "assembly",
+       "at assembly",
+       "school assembly",
+       "standing in line",
+       "standing in sun",
+       "hot day",
+       "crowd",
+       "blood test",
+       "sight of blood",
+       "after injection",
+       "on getting up",
+       "prayer",
+       "standing",
+       "empty stomach",
+       "no breakfast",
+       "hungry",
+       "fasting"
+      ]
+     },
+     {
+      "text": "Pale, sweaty, vision grey, then slid down",
+      "keywords": [
+       "blurred vision",
+       "vision grey",
+       "vision black",
+       "blackout of vision",
+       "sweating",
+       "nausea",
+       "fainted",
+       "faint",
+       "collapsed",
+       "collapse",
+       "passed out",
+       "blackout",
+       "blacked out",
+       "lost consciousness",
+       "loss of consciousness",
+       "syncope"
+      ]
+     },
+     {
+      "text": "Awake within a minute",
+      "keywords": ["woke up", "awake within", "recovered", "few seconds", "1 minute", "one minute"]
+     }
+    ],
+    "fromM": 48,
+    "people": [
+     {"fromM": 96, "add": 0.6}
+    ],
+    "said": [
+     {
+      "words": [
+       "fainted",
+       "faint",
+       "collapsed",
+       "collapse",
+       "passed out",
+       "blackout",
+       "blacked out",
+       "lost consciousness",
+       "loss of consciousness",
+       "syncope"
+      ],
+      "add": 1.2
+     },
+     {
+      "words": [
+       "while running",
+       "while climbing",
+       "while exercising",
+       "while jogging",
+       "while cycling",
+       "while dancing",
+       "while swimming",
+       "while walking uphill",
+       "while climbing uphill",
+       "while climbing stairs",
+       "while playing football",
+       "while playing basketball",
+       "while playing volleyball",
+       "while playing khuru",
+       "while carrying",
+       "while lifting",
+       "while digging",
+       "when running",
+       "when climbing",
+       "when exercising",
+       "when jogging",
+       "when cycling",
+       "when dancing",
+       "when swimming",
+       "when walking uphill",
+       "when climbing uphill",
+       "when climbing stairs",
+       "when playing football",
+       "when playing basketball",
+       "when playing volleyball",
+       "when playing khuru",
+       "when carrying",
+       "when lifting",
+       "when digging",
+       "on running",
+       "on climbing",
+       "on exercising",
+       "on jogging",
+       "on cycling",
+       "on dancing",
+       "on swimming",
+       "on walking uphill",
+       "on climbing uphill",
+       "on climbing stairs",
+       "on carrying",
+       "on lifting",
+       "on digging",
+       "during running",
+       "during climbing",
+       "during exercise",
+       "during exertion",
+       "during football",
+       "during football match",
+       "during a football match",
+       "during basketball",
+       "during volleyball",
+       "during a match",
+       "during the match",
+       "during match",
+       "during a game",
+       "during the game",
+       "during game",
+       "during games",
+       "during sports",
+       "during sport",
+       "during training",
+       "during physical training",
+       "during a race",
+       "during the race",
+       "during race",
+       "during a run",
+       "during marathon",
+       "during swimming",
+       "during dancing",
+       "on exertion",
+       "with exertion",
+       "exertional syncope",
+       "effort syncope",
+       "on effort",
+       "with effort",
+       "with exercise",
+       "on exercise",
+       "playing football",
+       "playing basketball",
+       "playing volleyball",
+       "uphill",
+       "while playing",
+       "while they were playing",
+       "while he was playing",
+       "while she was playing",
+       "while he was running",
+       "while she was running",
+       "on the field",
+       "on the football field",
+       "on football field",
+       "on football ground",
+       "in the race",
+       "in a race",
+       "race",
+       "sports day",
+       "tug of war",
+       "sudden death in family",
+       "sudden death in the family",
+       "brother died suddenly",
+       "sister died suddenly",
+       "father died suddenly",
+       "family sudden death"
+      ],
+      "add": -2.2
+     }
+    ]
+   },
+   {
+    "id": "child-heart",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "While running or swimming",
+      "keywords": [
+       "while running",
+       "while climbing",
+       "while exercising",
+       "while jogging",
+       "while cycling",
+       "while dancing",
+       "while swimming",
+       "while walking uphill",
+       "while climbing uphill",
+       "while climbing stairs",
+       "while playing football",
+       "while playing basketball",
+       "while playing volleyball",
+       "while playing khuru",
+       "while carrying",
+       "while lifting",
+       "while digging",
+       "when running",
+       "when climbing",
+       "when exercising",
+       "when jogging",
+       "when cycling",
+       "when dancing",
+       "when swimming",
+       "when walking uphill",
+       "when climbing uphill",
+       "when climbing stairs",
+       "when playing football",
+       "when playing basketball",
+       "when playing volleyball",
+       "when playing khuru",
+       "when carrying",
+       "when lifting",
+       "when digging",
+       "on running",
+       "on climbing",
+       "on exercising",
+       "on jogging",
+       "on cycling",
+       "on dancing",
+       "on swimming",
+       "on walking uphill",
+       "on climbing uphill",
+       "on climbing stairs",
+       "on carrying",
+       "on lifting",
+       "on digging",
+       "during running",
+       "during climbing",
+       "during exercise",
+       "during exertion",
+       "during football",
+       "during football match",
+       "during a football match",
+       "during basketball",
+       "during volleyball",
+       "during a match",
+       "during the match",
+       "during match",
+       "during a game",
+       "during the game",
+       "during game",
+       "during games",
+       "during sports",
+       "during sport",
+       "during training",
+       "during physical training",
+       "during a race",
+       "during the race",
+       "during race",
+       "during a run",
+       "during marathon",
+       "during swimming",
+       "during dancing",
+       "on exertion",
+       "with exertion",
+       "exertional syncope",
+       "effort syncope",
+       "on effort",
+       "with effort",
+       "with exercise",
+       "on exercise",
+       "playing football",
+       "playing basketball",
+       "playing volleyball",
+       "uphill",
+       "while playing",
+       "while they were playing",
+       "while he was playing",
+       "while she was playing",
+       "while he was running",
+       "while she was running",
+       "on the field",
+       "on the football field",
+       "on football field",
+       "on football ground",
+       "in the race",
+       "in a race",
+       "race",
+       "sports day",
+       "tug of war",
+       "swimming"
+      ]
+     },
+     {
+      "text": "No warning, or lying down",
+      "keywords": ["without warning", "no warning", "lying down", "in sleep"]
+     },
+     {
+      "text": "Known heart disease, or a sudden death in the family",
+      "keywords": [
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery",
+       "sudden death in family",
+       "sudden death in the family",
+       "brother died suddenly",
+       "sister died suddenly",
+       "father died suddenly",
+       "family sudden death",
+       "murmur",
+       "blue lips",
+       "turns blue"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "while running",
+       "while climbing",
+       "while exercising",
+       "while jogging",
+       "while cycling",
+       "while dancing",
+       "while swimming",
+       "while walking uphill",
+       "while climbing uphill",
+       "while climbing stairs",
+       "while playing football",
+       "while playing basketball",
+       "while playing volleyball",
+       "while playing khuru",
+       "while carrying",
+       "while lifting",
+       "while digging",
+       "when running",
+       "when climbing",
+       "when exercising",
+       "when jogging",
+       "when cycling",
+       "when dancing",
+       "when swimming",
+       "when walking uphill",
+       "when climbing uphill",
+       "when climbing stairs",
+       "when playing football",
+       "when playing basketball",
+       "when playing volleyball",
+       "when playing khuru",
+       "when carrying",
+       "when lifting",
+       "when digging",
+       "on running",
+       "on climbing",
+       "on exercising",
+       "on jogging",
+       "on cycling",
+       "on dancing",
+       "on swimming",
+       "on walking uphill",
+       "on climbing uphill",
+       "on climbing stairs",
+       "on carrying",
+       "on lifting",
+       "on digging",
+       "during running",
+       "during climbing",
+       "during exercise",
+       "during exertion",
+       "during football",
+       "during football match",
+       "during a football match",
+       "during basketball",
+       "during volleyball",
+       "during a match",
+       "during the match",
+       "during match",
+       "during a game",
+       "during the game",
+       "during game",
+       "during games",
+       "during sports",
+       "during sport",
+       "during training",
+       "during physical training",
+       "during a race",
+       "during the race",
+       "during race",
+       "during a run",
+       "during marathon",
+       "during swimming",
+       "during dancing",
+       "on exertion",
+       "with exertion",
+       "exertional syncope",
+       "effort syncope",
+       "on effort",
+       "with effort",
+       "with exercise",
+       "on exercise",
+       "playing football",
+       "playing basketball",
+       "playing volleyball",
+       "uphill",
+       "while playing",
+       "while they were playing",
+       "while he was playing",
+       "while she was playing",
+       "while he was running",
+       "while she was running",
+       "on the field",
+       "on the football field",
+       "on football field",
+       "on football ground",
+       "in the race",
+       "in a race",
+       "race",
+       "sports day",
+       "tug of war",
+       "sudden death in family",
+       "sudden death in the family",
+       "brother died suddenly",
+       "sister died suddenly",
+       "father died suddenly",
+       "family sudden death",
+       "fainted while running",
+       "fainted while playing",
+       "collapsed while running",
+       "swimming"
+      ],
+      "add": 2.6
+     },
+     {
+      "words": [
+       "heart disease since birth",
+       "congenital heart",
+       "hole in heart",
+       "hole in the heart",
+       "vsd",
+       "asd",
+       "tof",
+       "tetralogy",
+       "known heart disease",
+       "heart operation",
+       "heart surgery"
+      ],
+      "add": 1.2
+     },
+     {
+      "words": [
+       "while running",
+       "when running",
+       "after running",
+       "during running",
+       "while playing",
+       "when playing",
+       "after playing",
+       "while playing football",
+       "when playing football",
+       "during football",
+       "after football",
+       "during football match",
+       "while exercising",
+       "after exercise",
+       "during exercise",
+       "after sports",
+       "during sports",
+       "after a race",
+       "during a race",
+       "in a race",
+       "while climbing",
+       "while swimming",
+       "on effort",
+       "during effort",
+       "on exertion",
+       "after exertion",
+       "sudden death in the family",
+       "sudden death in family",
+       "family sudden death",
+       "brother died suddenly",
+       "brother died suddenly young",
+       "sister died suddenly",
+       "sister died suddenly young",
+       "father died suddenly",
+       "father died suddenly young",
+       "mother died suddenly",
+       "mother died suddenly young",
+       "uncle died suddenly",
+       "uncle died suddenly young",
+       "cousin died suddenly",
+       "cousin died suddenly young",
+       "died suddenly"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "low-calcium",
+    "tag": "Often missed",
+    "said": [
+     {
+      "words": [
+       "rickets",
+       "bow legs",
+       "cramps",
+       "hand spasm",
+       "bowed legs",
+       "bow leg",
+       "bowlegs",
+       "bent legs",
+       "knock knees",
+       "wide wrists",
+       "delayed walking",
+       "late walking",
+       "carpopedal spasm"
+      ],
+      "add": 1.8
+     }
+    ],
+    "people": [
+     {"toM": 24, "add": 0.4}
+    ],
+    "clues": [
+     {
+      "text": "Under 2 years, rickets, cramps",
+      "keywords": [
+       "rickets",
+       "bow legs",
+       "cramps",
+       "hand spasm",
+       "not in the sun",
+       "bowed legs",
+       "bow leg",
+       "bowlegs",
+       "bent legs",
+       "knock knees",
+       "wide wrists",
+       "delayed walking",
+       "late walking",
+       "carpopedal spasm"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "low-sodium",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Only water during loose stools; a dextrose infusion",
+      "keywords": [
+       "only water",
+       "plain water",
+       "sugar water",
+       "hydrochlorothiazide",
+       "thiazide",
+       "water tablet",
+       "diuretic",
+       "hyponatraemia",
+       "hyponatremia",
+       "low sodium",
+       "sodium low",
+       "drank too much water",
+       "loose stools",
+       "loose stool",
+       "diarrhoea",
+       "vomiting",
+       "siadh",
+       "carbamazepine"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": ["only water", "plain water", "low sodium"],
+      "add": 1.2
+     }
+    ]
+   },
+   {
+    "id": "nonconvulsive-status",
+    "tag": "Often missed",
+    "clues": [
+     {
+      "text": "Not awake 30 minutes after a seizure; stares, blinks",
+      "keywords": [
+       "staring",
+       "staring spells",
+       "staring spell",
+       "blank stare",
+       "blank spells",
+       "lip smacking",
+       "eyelid twitching",
+       "fluttering eyelids",
+       "non convulsive status",
+       "uprolling of eyes",
+       "up rolling of eyes",
+       "uprolling of eyeballs",
+       "uprolled eyes",
+       "rolling up of eyes",
+       "eyes rolled up",
+       "eyes rolling up",
+       "jerking of limbs",
+       "jerking of all limbs",
+       "jerking of all four limbs",
+       "jerking of arms and legs",
+       "jerking of hands and legs",
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had fit",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "tongue bite",
+       "epilepsy",
+       "epileptic",
+       "known epileptic",
+       "after the fit",
+       "post ictal",
+       "postictal"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "staring",
+       "staring spells",
+       "staring spell",
+       "blank stare",
+       "blank spells",
+       "lip smacking",
+       "eyelid twitching",
+       "fluttering eyelids",
+       "non convulsive status"
+      ],
+      "add": 1.5
+     }
+    ],
+    "days": [
+     {"from": 14, "add": -1}
+    ]
+   },
+   {
+    "id": "injury-abuse",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Under 2 years, bruises, a story that does not fit",
+      "keywords": [
+       "bruise",
+       "bruises",
+       "no history",
+       "unknown injury",
+       "beaten",
+       "shaken",
+       "stepfather",
+       "burns of different ages"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "bruise",
+       "bruises",
+       "no history",
+       "unknown injury",
+       "beaten",
+       "shaken",
+       "stepfather",
+       "burns of different ages"
+      ],
+      "add": 2.2
+     }
+    ],
+    "people": [
+     {"toM": 24, "add": 0.6}
+    ]
+   },
+   {
+    "id": "stroke",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Sudden; one side, face, speech",
+      "keywords": [
+       "right side weak",
+       "right side weakness",
+       "right side paralysed",
+       "right side paralyzed",
+       "right side paralysis",
+       "right side not moving",
+       "left side weak",
+       "left side weakness",
+       "left side paralysed",
+       "left side paralyzed",
+       "left side paralysis",
+       "left side not moving",
+       "one side weak",
+       "one side weakness",
+       "one side paralysed",
+       "one side paralyzed",
+       "one side paralysis",
+       "one side not moving",
+       "right sided weakness",
+       "right sided paralysis",
+       "left sided weakness",
+       "left sided paralysis",
+       "one sided weakness",
+       "one sided paralysis",
+       "right side of body weak",
+       "right side of body weakness",
+       "right side of body paralysed",
+       "right side of body paralyzed",
+       "right side of body paralysis",
+       "right side of body not moving",
+       "right side of the body weak",
+       "right side of the body weakness",
+       "right side of the body paralysed",
+       "right side of the body paralyzed",
+       "right side of the body paralysis",
+       "right side of the body not moving",
+       "left side of body weak",
+       "left side of body weakness",
+       "left side of body paralysed",
+       "left side of body paralyzed",
+       "slurred speech",
+       "cannot speak"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "right side weak",
+       "right side weakness",
+       "right side paralysed",
+       "right side paralyzed",
+       "right side paralysis",
+       "right side not moving",
+       "left side weak",
+       "left side weakness",
+       "left side paralysed",
+       "left side paralyzed",
+       "left side paralysis",
+       "left side not moving",
+       "one side weak",
+       "one side weakness",
+       "one side paralysed",
+       "one side paralyzed",
+       "one side paralysis",
+       "one side not moving",
+       "right sided weakness",
+       "right sided paralysis",
+       "left sided weakness",
+       "left sided paralysis",
+       "one sided weakness",
+       "one sided paralysis",
+       "right side of body weak",
+       "right side of body weakness",
+       "right side of body paralysed",
+       "right side of body paralyzed",
+       "right side of body paralysis",
+       "right side of body not moving",
+       "right side of the body weak",
+       "right side of the body weakness",
+       "right side of the body paralysed",
+       "right side of the body paralyzed",
+       "right side of the body paralysis",
+       "right side of the body not moving",
+       "left side of body weak",
+       "left side of body weakness",
+       "left side of body paralysed",
+       "left side of body paralyzed",
+       "slurred speech",
+       "cannot speak"
+      ],
+      "add": 2.4
+     }
+    ],
+    "days": [
+     {"from": 30, "add": -1}
+    ]
+   },
+   {
+    "id": "sepsis",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Fever or cold hands, tachypnoea, not drinking",
+      "keywords": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia",
+       "cold hands",
+       "fast breathing",
+       "not drinking",
+       "mottled",
+       "pale"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "fever",
+       "febrile",
+       "high temperature",
+       "fvr",
+       "temp",
+       "hot to touch",
+       "body hot",
+       "hot body",
+       "body is hot",
+       "pyrexia"
+      ],
+      "add": 1.5
+     },
+     {
+      "words": ["cold hands", "mottled", "fast breathing", "not drinking"],
+      "add": 1.6
+     }
+    ],
+    "days": [
+     {"from": 14, "add": -1}
+    ]
+   },
+   {
+    "id": "fast-heartbeat",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Palpitations before it",
+      "keywords": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ]
+     },
+     {
+      "text": "Pale, chest pain",
+      "keywords": ["pale", "chest pain"]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "palpitation",
+       "palpitations",
+       "heart racing",
+       "racing heart",
+       "fast heart",
+       "fast heartbeat",
+       "heart beating fast",
+       "heart beats fast"
+      ],
+      "add": 2.2
+     }
+    ]
+   },
+   {
+    "id": "kidney-failure",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Oliguria, facial swelling, dark urine",
+      "keywords": [
+       "ckd",
+       "kidney disease",
+       "kidney failure",
+       "renal failure",
+       "dialysis",
+       "missed dialysis",
+       "no urine",
+       "not passing urine",
+       "passing less urine",
+       "anuria",
+       "hiccups",
+       "uraemia",
+       "uremia",
+       "swollen face",
+       "puffy face",
+       "dark urine"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "ckd",
+       "kidney disease",
+       "kidney failure",
+       "renal failure",
+       "dialysis",
+       "missed dialysis",
+       "no urine",
+       "not passing urine",
+       "passing less urine",
+       "anuria",
+       "hiccups",
+       "uraemia",
+       "uremia",
+       "puffy face",
+       "dark urine"
+      ],
+      "add": 2.4
+     }
+    ]
+   },
+   {
+    "id": "tetanus",
+    "tag": "Don't miss",
+    "said": [
+     {
+      "words": ["lockjaw", "cannot open mouth", "spasms on touch", "not vaccinated"],
+      "add": 3
+     }
+    ],
+    "clues": [
+     {
+      "text": "Awake in spasms, cannot open the mouth, not vaccinated",
+      "keywords": ["lockjaw", "cannot open mouth", "spasms on touch", "not vaccinated", "wound"]
+     }
+    ]
+   },
+   {
+    "id": "functional-weakness",
+    "tag": "Common",
+    "fromM": 72,
+    "said": [
+     {
+      "words": ["eyes shut tight", "eyes closed", "after scolding", "exam", "others at school"],
+      "add": 1.8
+     }
+    ],
+    "clues": [
+     {
+      "text": "Eyes shut tight, long, clear at once; worry at school",
+      "keywords": ["eyes shut tight", "eyes closed", "exam", "others at school", "bullying"]
+     }
+    ]
+   },
+   {
+    "id": "dka",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Thirst, polyuria, weight loss, deep (Kussmaul) breathing",
+      "keywords": [
+       "very thirsty",
+       "thirsty",
+       "polyuria",
+       "passing lots of urine",
+       "passing plenty of urine",
+       "weight loss",
+       "deep breathing",
+       "breathing deep",
+       "fast deep breathing",
+       "wetting again"
+      ]
+     }
+    ],
+    "said": [
+     {
+      "words": [
+       "very thirsty",
+       "thirsty",
+       "polyuria",
+       "passing lots of urine",
+       "passing plenty of urine",
+       "weight loss",
+       "deep breathing",
+       "breathing deep",
+       "fast deep breathing",
+       "wetting again"
+      ],
+      "add": 2.7
+     }
+    ],
+    "days": [
+     {"from": 2, "to": 21, "add": 0.3}
+    ]
+   },
+   {
+    "id": "heat-illness",
+    "tag": "Don't miss",
+    "clues": [
+     {
+      "text": "Hot sun, a closed car, hot dry body",
+      "keywords": [
+       "hot sun",
+       "working in sun",
+       "in the sun",
+       "heat",
+       "heatstroke",
+       "heat stroke",
+       "very hot body",
+       "body very hot",
+       "hot day",
+       "sun stroke",
+       "sunstroke"
+      ]
+     }
+    ],
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "hot sun",
+       "working in sun",
+       "in the sun",
+       "heat",
+       "heatstroke",
+       "heat stroke",
+       "very hot body",
+       "body very hot",
+       "hot day",
+       "sun stroke",
+       "sunstroke"
+      ],
+      "add": 3.2
+     }
+    ]
+   },
+   {
+    "id": "acute-mountain-sickness",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "altitude",
+       "high altitude",
+       "trek",
+       "trekking",
+       "laya",
+       "lunana",
+       "lingshi",
+       "high camp",
+       "base camp",
+       "4000 m",
+       "4500 m",
+       "5000 m",
+       "snowman",
+       "cordyceps"
+      ],
+      "add": 3.5,
+      "unless": ["lives at", "lives in", "living at", "living in", "resident of", "highlander", "yak herder"]
+     }
+    ],
+    "clues": [
+     {
+      "text": "Went up high in the last days",
+      "keywords": [
+       "altitude",
+       "high altitude",
+       "trek",
+       "trekking",
+       "laya",
+       "lunana",
+       "lingshi",
+       "high camp",
+       "base camp",
+       "4000 m",
+       "4500 m",
+       "5000 m",
+       "snowman",
+       "cordyceps"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "adrenal-crisis",
+    "tag": "Don't miss",
+    "onlySaid": true,
+    "said": [
+     {
+      "words": [
+       "stopped steroids",
+       "stopped steroid",
+       "stopped prednisolone",
+       "stopped taking prednisolone",
+       "steroids stopped",
+       "prednisolone stopped",
+       "missed prednisolone",
+       "missed steroids",
+       "addison",
+       "addisons",
+       "adrenal insufficiency"
+      ],
+      "add": 3
+     }
+    ],
+    "clues": [
+     {
+      "text": "On steroids, stopped or missed",
+      "keywords": [
+       "stopped steroids",
+       "stopped steroid",
+       "stopped prednisolone",
+       "stopped taking prednisolone",
+       "steroids stopped",
+       "prednisolone stopped",
+       "missed prednisolone",
+       "missed steroids",
+       "addison",
+       "addisons",
+       "adrenal insufficiency",
+       "prednisolone",
+       "steroid",
+       "steroids"
+      ]
+     }
+    ]
+   }
+  ],
+  "testsFrom": [
+   {"from": 0, "score": 2}
+  ],
+  "danger": [
+   {"id": "sugar", "ddx": "low-sugar", "text": "Hypoglycaemia: every child who fits, now"},
+   {
+    "id": "brain",
+    "ddx": "meningitis-encephalitis",
+    "text": "Meningitis, cerebral malaria: fever and drowsy, stiff neck, vomiting, full fontanelle"
+   },
+   {"id": "spasms", "ddx": "infantile-spasms", "text": "Infantile spasms: sudden bends in rows, 3 to 12 months"},
+   {"id": "harm", "ddx": "injury-abuse", "text": "Abuse: bruises, no clear story, a small child"},
+   {"id": "head", "ddx": "head-injury", "text": "Head injury: a fall, vomiting, drowsy"},
+   {"id": "poison", "ddx": "poisoning", "text": "Poison: sudden, 1 to 5 years, tablets or pesticide at home"},
+   {"id": "heart", "ddx": "child-heart", "text": "Heart: on effort, no warning, a sudden death in the family"},
+   {"id": "growth", "ddx": "space-occupying-lesion", "text": "Tumour or abscess: one-sided, morning vomiting, unsteady"}
+  ],
+  "course": [
+   {"from": 0, "to": 1, "text": "a day or less: fever, sugar, infection, injury, poison; then a first epileptic seizure"},
+   {
+    "from": 1.01,
+    "text": "again and again: epilepsy, tapeworm, a scar or a tumour; under 1 year think of spasms; EEG and a scan"
+   }
+  ],
+  "do": [
+   {"text": "Time it, on the side, oxygen, RBS, temperature", "lead": true},
+   {"text": "Weigh, or use the length tape: every dose goes by weight", "lead": true},
+   {
+    "text": "Phone for the ambulance at the first dose: two doses at most",
+    "sites": ["now"],
+    "named": true,
+    "lead": true
+   },
+   {
+    "text": "Who saw it? One side, how long, awake when? A phone video",
+    "notSites": ["now"],
+    "lead": true
+   },
+   {
+    "text": "Neck, fontanelle, skin all over, ears, throat; malaria RDT from a risk area",
+    "sites": ["fever"],
+    "named": true
+   },
+   {
+    "text": "ECG once after a first seizure without fever",
+    "notSites": ["fever", "known", "bends"],
+    "test": "ecg",
+    "away": "No ECG here: send for one"
+   }
+  ],
+  "avoid": [
+   {"text": "Anything in the mouth; holding the child down"},
+   {
+    "text": "A third dose to stop the seizure, or an injection for it into the muscle",
+    "sites": ["now"],
+    "named": true
+   },
+   {
+    "text": "Routine CT or EEG after one short febrile seizure in a child who is well again",
+    "sites": ["fever"],
+    "named": true
+   },
+   {
+    "text": "Daily medicine after one seizure",
+    "notSites": ["known", "bends"]
+   },
+   {
+    "text": "Swimming, bathing or climbing alone until seen",
+    "notSites": ["now", "bends", "fever"]
+   }
+  ],
+  "approach": [
+   {
+    "title": "Fitting now",
+    "points": [
+     "On the side, oxygen, clock. RBS: low, or no strip, treat as low.",
+     "At 5 minutes: first dose by the rectum or IV. Hold the buttocks together for 2 minutes.",
+     "Again once after 10 minutes. Two doses at most, then the second medicine at the hospital.",
+     "Under 4 weeks old: another medicine, see the newborn screen."
+    ],
+    "sources": ["imnci2025", "stg2024", "msf-seizures"]
+   },
+   {
+    "title": "With a fever: simple or not?",
+    "points": [
+     "Simple: 6 months to 5 years, all over, under 15 minutes, once in 24 hours, awake and well within the hour.",
+     "Anything else, or drowsy, vomiting, stiff neck, on antibiotics already: look for meningitis, admit.",
+     "Under 6 months, or over 5 years (60 months): do not call it a simple febrile seizure; look for another cause.",
+     "Comfort medicine does not prevent the next one. Show the family first aid."
+    ],
+    "sources": ["stg2024", "imnci2025", "msf-seizures", "guide"]
+   },
+   {
+    "title": "Without a fever",
+    "points": [
+     "After crying, blue or pale, then limp: breath-holding.",
+     "Bends in rows under 1 year: infantile spasms, EEG within days.",
+     "Stares many times a day: absence. From sleep, face and drooling: rolandic.",
+     "One-sided: tapeworm, a scar, a tumour. Scan."
+    ],
+    "sources": ["guide", "murtagh-ch43"]
+   }
+  ],
+  "alsoConsider": "Also consider: Japanese encephalitis, TB meningitis, brain abscess, Dravet syndrome (long seizures with fever again and again), tuberous sclerosis, juvenile myoclonic epilepsy, high BP from glomerulonephritis, shigella dysentery, lead, metabolic disease, reflux with arching.",
+  "extraExam": ["general", "cns", "neck-stiff", "fontanelle", "skin", "head-scalp", "ears", "heart"],
+  "moreWords": ["fit in a child", "febrile fit", "febrile seizure", "febrile convulsion"],
+  "moreAlone": [
+   "tic",
+   "tics",
+   "night terror",
+   "night terrors",
+   "screams at night",
+   "screaming at night",
+   "wakes screaming",
+   "night time screaming",
+   "sleep walking",
+   "sleepwalking",
+   "blinking again and again",
+   "shoulder shrugging",
+   "eye blinking",
+   "staring",
+   "blank staring",
+   "night jerks",
+   "jerks at night",
+   "jerking",
+   "jerks",
+   "body jerks",
+   "mouth twitching",
+   "mouth jerking",
+   "head drops"
+  ],
+  "noButton": ["preg"],
+  "siteButtons": {"crying": "fit after crying", "bends": "sudden bends in clusters", "sleep": "fit from sleep"},
+  "siteDdx": {
+   "now": [
+    {"id": "epileptic-fit", "weight": 4},
+    {"id": "low-sugar", "weight": 3},
+    {"id": "meningitis-encephalitis", "weight": 2.4},
+    {"id": "febrile-convulsion", "weight": 2},
+    {"id": "head-injury", "weight": 1.5},
+    {"id": "poisoning", "weight": 1.6},
+    {"id": "malaria", "weight": 1.1},
+    {"id": "epilepsy-breakthrough", "weight": 1.6},
+    {"id": "nonconvulsive-status", "weight": 1.2},
+    {"id": "low-sodium", "weight": 1},
+    {"id": "injury-abuse", "weight": 1},
+    {"id": "sepsis", "weight": 0.9},
+    {"id": "low-calcium", "weight": 0.7},
+    {"id": "stroke", "weight": 0.5},
+    {"id": "tetanus", "weight": 0.4},
+    {"id": "kidney-failure", "weight": 0.4},
+    {"id": "dka", "weight": 0.4},
+    {"id": "heat-illness", "weight": 0.3},
+    {"id": "space-occupying-lesion", "weight": 0.5},
+    {"id": "acute-mountain-sickness", "weight": 0.4},
+    {"id": "adrenal-crisis", "weight": 0.4}
+   ],
+   "first": [
+    {"id": "epileptic-fit", "weight": 3.4},
+    {"id": "low-sugar", "weight": 1.8},
+    {"id": "febrile-convulsion", "weight": 1.2},
+    {"id": "neurocysticercosis", "weight": 1.4},
+    {"id": "meningitis-encephalitis", "weight": 1.1},
+    {"id": "head-injury", "weight": 1},
+    {"id": "poisoning", "weight": 1.1},
+    {"id": "breath-holding", "weight": 1},
+    {"id": "simple-faint", "weight": 0.8},
+    {"id": "child-heart", "weight": 0.8},
+    {"id": "low-calcium", "weight": 0.8},
+    {"id": "low-sodium", "weight": 0.8},
+    {"id": "space-occupying-lesion", "weight": 0.9},
+    {"id": "sleep-epilepsy", "weight": 0.9},
+    {"id": "injury-abuse", "weight": 0.6},
+    {"id": "fast-heartbeat", "weight": 0.4},
+    {"id": "harmless-spells", "weight": 0.6},
+    {"id": "acute-mountain-sickness", "weight": 0.4},
+    {"id": "adrenal-crisis", "weight": 0.4}
+   ],
+   "known": [
+    {"id": "epilepsy-breakthrough", "weight": 4},
+    {"id": "epileptic-fit", "weight": 2.2},
+    {"id": "meningitis-encephalitis", "weight": 0.8},
+    {"id": "neurocysticercosis", "weight": 0.9},
+    {"id": "low-sugar", "weight": 1},
+    {"id": "low-sodium", "weight": 0.7},
+    {"id": "poisoning", "weight": 0.5},
+    {"id": "nonconvulsive-status", "weight": 0.7},
+    {"id": "febrile-convulsion", "weight": 0.5},
+    {"id": "space-occupying-lesion", "weight": 0.6}
+   ],
+   "fever": [
+    {"id": "febrile-convulsion", "weight": 3.4},
+    {"id": "meningitis-encephalitis", "weight": 3.2},
+    {"id": "malaria", "weight": 1.8},
+    {"id": "sepsis", "weight": 1.5},
+    {"id": "epileptic-fit", "weight": 1.3},
+    {"id": "low-sugar", "weight": 1.4},
+    {"id": "harmless-spells", "weight": 0.9},
+    {"id": "epilepsy-breakthrough", "weight": 0.8},
+    {"id": "low-sodium", "weight": 0.6},
+    {"id": "poisoning", "weight": 0.5},
+    {"id": "heat-illness", "weight": 0.4},
+    {"id": "tetanus", "weight": 0.3},
+    {"id": "space-occupying-lesion", "weight": 0.5}
+   ],
+   "preg": [
+    {"id": "epileptic-fit", "weight": 2}
+   ],
+   "part": [
+    {"id": "epileptic-fit", "weight": 2.6},
+    {"id": "neurocysticercosis", "weight": 2.2},
+    {"id": "space-occupying-lesion", "weight": 1.6},
+    {"id": "sleep-epilepsy", "weight": 1.4},
+    {"id": "meningitis-encephalitis", "weight": 1.1},
+    {"id": "stroke", "weight": 1.1},
+    {"id": "head-injury", "weight": 1},
+    {"id": "low-sugar", "weight": 1},
+    {"id": "injury-abuse", "weight": 0.7},
+    {"id": "low-calcium", "weight": 0.6},
+    {"id": "harmless-spells", "weight": 0.7},
+    {"id": "epilepsy-breakthrough", "weight": 0.8}
+   ],
+   "stare": [
+    {"id": "absence-epilepsy", "weight": 3.6},
+    {"id": "epileptic-fit", "weight": 1.8},
+    {"id": "nonconvulsive-status", "weight": 1},
+    {"id": "harmless-spells", "weight": 1},
+    {"id": "low-sugar", "weight": 0.9},
+    {"id": "epilepsy-breakthrough", "weight": 1},
+    {"id": "poisoning", "weight": 0.5},
+    {"id": "neurocysticercosis", "weight": 0.6},
+    {"id": "space-occupying-lesion", "weight": 0.5},
+    {"id": "functional-weakness", "weight": 0.5}
+   ],
+   "faint": [
+    {"id": "simple-faint", "weight": 3.2},
+    {"id": "child-heart", "weight": 2.1},
+    {"id": "epileptic-fit", "weight": 1.9},
+    {"id": "breath-holding", "weight": 1.5},
+    {"id": "fast-heartbeat", "weight": 1.2},
+    {"id": "low-sugar", "weight": 1.2},
+    {"id": "functional-weakness", "weight": 0.8},
+    {"id": "poisoning", "weight": 0.5}
+   ],
+   "crying": [
+    {"id": "breath-holding", "weight": 4},
+    {"id": "epileptic-fit", "weight": 1.4},
+    {"id": "child-heart", "weight": 1},
+    {"id": "simple-faint", "weight": 1},
+    {"id": "low-sugar", "weight": 0.6},
+    {"id": "injury-abuse", "weight": 0.6}
+   ],
+   "bends": [
+    {"id": "infantile-spasms", "weight": 5},
+    {"id": "epileptic-fit", "weight": 1.5},
+    {"id": "harmless-spells", "weight": 0.8},
+    {"id": "low-sugar", "weight": 0.8},
+    {"id": "low-calcium", "weight": 0.7}
+   ],
+   "sleep": [
+    {"id": "sleep-epilepsy", "weight": 3.6},
+    {"id": "epileptic-fit", "weight": 2.4},
+    {"id": "harmless-spells", "weight": 1.5},
+    {"id": "low-sugar", "weight": 0.6},
+    {"id": "neurocysticercosis", "weight": 0.8},
+    {"id": "space-occupying-lesion", "weight": 0.6}
+   ]
+  },
+  "sources": ["stg2024", "imnci2025", "imnci-hosp2024", "neml2025", "guide", "msf-seizures", "who-mhgap-epi", "murtagh-ch43"],
+  "together": [
+   {
+    "all": [
+     [
+      "tab finished",
+      "tablet finished",
+      "tabs finished",
+      "medicine finished",
+      "medicines finished",
+      "refill",
+      "follow up",
+      "review"
+     ],
+     ["epilepsy", "epileptic"]
+    ],
+    "unless": [],
+    "site": "known"
+   },
+   {
+    "all": [
+     [
+      "bend",
+      "bends",
+      "bending",
+      "bows",
+      "bowing",
+      "nod",
+      "nods",
+      "nodding",
+      "jerk",
+      "jerks",
+      "jerking",
+      "startle",
+      "startles",
+      "startling",
+      "spasm",
+      "spasms",
+      "flexes",
+      "flexion",
+      "head drop",
+      "head drops",
+      "folds",
+      "folding",
+      "sudden bends",
+      "sudden bending",
+      "jackknife"
+     ],
+     [
+      "cluster",
+      "clusters",
+      "in clusters",
+      "in a row",
+      "in rows",
+      "in series",
+      "in groups",
+      "comes in groups",
+      "again and again",
+      "many times",
+      "several times",
+      "repeatedly",
+      "repeated",
+      "on waking",
+      "when waking",
+      "when waking up",
+      "after sleep"
+     ]
+    ],
+    "unless": [
+     "cough",
+     "fever",
+     "vomiting",
+     "loose stools",
+     "pain",
+     "painful",
+     "stomach",
+     "abdominal",
+     "tummy",
+     "calf",
+     "hamstring",
+     "chest",
+     "back",
+     "neck",
+     "muscle",
+     "writing",
+     "nodding off",
+     "knee",
+     "jaw",
+     "finger",
+     "fracture",
+     "fractures",
+     "itching",
+     "bus"
+    ],
+    "site": "bends",
+    "toAgeM": 36
+   },
+   {
+    "all": [
+     ["jerk", "jerks", "jerking", "jerky"],
+     [
+      "cluster",
+      "clusters",
+      "in clusters",
+      "in a row",
+      "in rows",
+      "in series",
+      "in groups",
+      "comes in groups",
+      "again and again",
+      "many times",
+      "several times",
+      "repeatedly",
+      "repeated",
+      "on waking",
+      "when waking",
+      "when waking up",
+      "after sleep"
+     ]
+    ],
+    "unless": [
+     "cough",
+     "fever",
+     "vomiting",
+     "loose stools",
+     "pain",
+     "painful",
+     "stomach",
+     "abdominal",
+     "tummy",
+     "calf",
+     "hamstring",
+     "chest",
+     "back",
+     "neck",
+     "muscle",
+     "writing",
+     "nodding off",
+     "knee",
+     "jaw",
+     "finger",
+     "fracture",
+     "fractures",
+     "itching",
+     "bus"
+    ]
+   },
+   {
+    "all": [
+     [
+      "stares",
+      "staring",
+      "blank",
+      "looks blank",
+      "goes blank",
+      "daydreaming",
+      "day dreaming",
+      "stops talking",
+      "stopped responding",
+      "does not respond",
+      "does not answer",
+      "not responding"
+     ],
+     [
+      "few seconds",
+      "for seconds",
+      "for 5 seconds",
+      "for 10 seconds",
+      "for 15 seconds",
+      "for 20 seconds",
+      "many times a day",
+      "several times a day"
+     ]
+    ],
+    "unless": [
+     "fever",
+     "head injury",
+     "ear",
+     "ears",
+     "ear discharge",
+     "ear pain",
+     "hearing",
+     "deaf",
+     "exam",
+     "exams",
+     "screen",
+     "tv",
+     "phone",
+     "mobile"
+    ],
+    "site": "stare"
+   },
+   {
+    "all": [
+     ["stares", "staring", "goes blank", "daydreaming", "day dreaming"],
+     ["at school", "in school", "in class", "at class"]
+    ],
+    "unless": [
+     "fever",
+     "head injury",
+     "ear",
+     "ears",
+     "ear discharge",
+     "ear pain",
+     "hearing",
+     "deaf",
+     "exam",
+     "exams",
+     "screen",
+     "tv",
+     "phone",
+     "mobile"
+    ],
+    "site": "stare"
+   },
+   {
+    "all": [
+     ["drooling", "cannot talk", "cannot speak", "in sleep", "at night", "on waking", "from sleep", "during sleep"],
+     [
+      "face twisted",
+      "mouth twisted",
+      "mouth pulled",
+      "mouth pulled to one side",
+      "face pulled",
+      "mouth twitching",
+      "face twitching",
+      "mouth jerking",
+      "facial deviation"
+     ],
+     ["in sleep", "at night", "on waking", "from sleep", "during sleep"]
+    ],
+    "unless": [],
+    "site": "sleep"
+   },
+   {
+    "all": [
+     ["night jerks", "jerks at night"],
+     ["drooling", "face twisted", "cannot speak"]
+    ],
+    "unless": [],
+    "site": "sleep"
+   },
+   {
+    "all": [
+     ["cryspell"],
+     ["jerk", "jerks", "jerking", "fits", "stiff"]
+    ],
+    "unless": [],
+    "site": "crying"
+   }
+  ]
  }
 });

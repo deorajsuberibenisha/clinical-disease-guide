@@ -84,7 +84,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "neml2025"],
   "short": "Heat exhaustion or heat stroke",
-  "weights": {"dizziness": 0.9, "consciousness": 0.4},
+  "weights": {"dizziness": 0.9, "consciousness": 0.4, "fits": 0.3},
   "signs": [
    "heat stroke",
    "heatstroke",

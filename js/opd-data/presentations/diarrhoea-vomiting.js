@@ -646,7 +646,16 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Came on slowly, or comes back",
-      "keywords": ["gradual", "gradually", "slowly", "on and off", "off and on", "comes and goes", "intermittent", "recurrent"]
+      "keywords": [
+       "gradual",
+       "gradually",
+       "slowly",
+       "on and off",
+       "off and on",
+       "comes and goes",
+       "intermittent",
+       "recurrent"
+      ]
      },
      {
       "text": "Tender liver",
@@ -1006,7 +1015,7 @@ OPD_DATA.add("presentations", {
    {
     "id": "vertigo-motion",
     "tag": "Common",
-    "notBeside": ["dizziness"],
+    "notBeside": ["dizziness", "fits"],
     "clues": [
      {
       "text": "Room spinning, or worse on turning the head",
@@ -1024,7 +1033,16 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "In a car or bus",
-      "keywords": ["car", "bus", "travelling", "journey", "winding road", "motion sickness", "car sickness", "travel sickness"]
+      "keywords": [
+       "car",
+       "bus",
+       "travelling",
+       "journey",
+       "winding road",
+       "motion sickness",
+       "car sickness",
+       "travel sickness"
+      ]
      },
      {
       "text": "Ringing or hearing loss",
@@ -1061,7 +1079,15 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "On and off for months",
-      "keywords": ["on and off", "off and on", "comes and goes", "intermittent", "recurrent", "for years", "for months"]
+      "keywords": [
+       "on and off",
+       "off and on",
+       "comes and goes",
+       "intermittent",
+       "recurrent",
+       "for years",
+       "for months"
+      ]
      },
      {
       "text": "Better after passing stool",
@@ -1213,7 +1239,14 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Weight loss in spite of eating well",
-      "keywords": ["weight loss", "lost weight", "losing weight", "good appetite", "increased appetite", "eating well"]
+      "keywords": [
+       "weight loss",
+       "lost weight",
+       "losing weight",
+       "good appetite",
+       "increased appetite",
+       "eating well"
+      ]
      },
      {
       "text": "Neck swelling or staring eyes",
@@ -1231,7 +1264,16 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Pale, bulky, greasy stools",
-      "keywords": ["greasy", "bulky", "fatty stool", "fatty stools", "pale stool", "pale stools", "floating", "floats"]
+      "keywords": [
+       "greasy",
+       "bulky",
+       "fatty stool",
+       "fatty stools",
+       "pale stool",
+       "pale stools",
+       "floating",
+       "floats"
+      ]
      },
      {
       "text": "Weight loss",
@@ -1360,7 +1402,15 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Keeps coming back",
-      "keywords": ["on and off", "off and on", "comes and goes", "intermittent", "recurrent", "relapsing", "repeated dysentery"]
+      "keywords": [
+       "on and off",
+       "off and on",
+       "comes and goes",
+       "intermittent",
+       "recurrent",
+       "relapsing",
+       "repeated dysentery"
+      ]
      }
     ],
     "days": [
@@ -1579,7 +1629,17 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Diabetes, or thirst with polyuria",
-      "keywords": ["diabetes", "diabetic", "dm", "t1dm", "t2dm", "polyuria", "polydipsia", "very thirsty", "thirsty"]
+      "keywords": [
+       "diabetes",
+       "diabetic",
+       "dm",
+       "t1dm",
+       "t2dm",
+       "polyuria",
+       "polydipsia",
+       "very thirsty",
+       "thirsty"
+      ]
      },
      {
       "text": "Vomiting",
@@ -1708,7 +1768,15 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "After fatty food",
-      "keywords": ["fatty food", "fatty meal", "fatty foods", "oily food", "after fatty", "after oily", "fried food"]
+      "keywords": [
+       "fatty food",
+       "fatty meal",
+       "fatty foods",
+       "oily food",
+       "after fatty",
+       "after oily",
+       "fried food"
+      ]
      },
      {
       "text": "Goes to the right shoulder or back",
@@ -1775,7 +1843,14 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Burning or frequent urine",
-      "keywords": ["burning urine", "burning micturition", "burning urination", "dysuria", "frequency", "frequent urination"]
+      "keywords": [
+       "burning urine",
+       "burning micturition",
+       "burning urination",
+       "dysuria",
+       "frequency",
+       "frequent urination"
+      ]
      }
     ]
    },
@@ -1814,7 +1889,16 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Syncope, or pain at the shoulder tip",
-      "keywords": ["fainted", "fainting", "faint", "collapse", "collapsed", "syncope", "passed out", "shoulder tip"]
+      "keywords": [
+       "fainted",
+       "fainting",
+       "faint",
+       "collapse",
+       "collapsed",
+       "syncope",
+       "passed out",
+       "shoulder tip"
+      ]
      }
     ]
    },
@@ -1832,7 +1916,15 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Sweating or breathlessness",
-      "keywords": ["sweating", "sweaty", "breathless", "breathlessness", "shortness of breath", "sob", "cold sweat"]
+      "keywords": [
+       "sweating",
+       "sweaty",
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "sob",
+       "cold sweat"
+      ]
      },
      {
       "text": "On effort",
@@ -1987,7 +2079,16 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Diabetes, hypertension or known renal disease",
-      "keywords": ["diabetes", "diabetic", "hypertension", "htn", "ckd", "kidney disease", "dialysis", "high creatinine"]
+      "keywords": [
+       "diabetes",
+       "diabetic",
+       "hypertension",
+       "htn",
+       "ckd",
+       "kidney disease",
+       "dialysis",
+       "high creatinine"
+      ]
      },
      {
       "text": "Itching or hiccups",
@@ -2024,7 +2125,14 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Weight loss or early fullness",
-      "keywords": ["weight loss", "lost weight", "losing weight", "early satiety", "early fullness", "full after a few"]
+      "keywords": [
+       "weight loss",
+       "lost weight",
+       "losing weight",
+       "early satiety",
+       "early fullness",
+       "full after a few"
+      ]
      }
     ],
     "days": [
@@ -2051,7 +2159,13 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Dysphagia, or vomiting old food",
-      "keywords": ["dysphagia", "difficulty swallowing", "trouble swallowing", "vomiting old food", "persistent vomiting"]
+      "keywords": [
+       "dysphagia",
+       "difficulty swallowing",
+       "trouble swallowing",
+       "vomiting old food",
+       "persistent vomiting"
+      ]
      },
      {
       "text": "Anaemia or melaena",
@@ -2086,7 +2200,15 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Dizzy on standing, very weak",
-      "keywords": ["dizzy on standing", "postural dizziness", "very weak", "low bp", "hypotension", "collapse", "collapsed"]
+      "keywords": [
+       "dizzy on standing",
+       "postural dizziness",
+       "very weak",
+       "low bp",
+       "hypotension",
+       "collapse",
+       "collapsed"
+      ]
      },
      {
       "text": "Darker skin",
@@ -2104,7 +2226,14 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Irregular pulse, or a recent MI",
-      "keywords": ["atrial fibrillation", "irregular pulse", "af", "irregularly irregular", "recent heart attack", "recent mi"]
+      "keywords": [
+       "atrial fibrillation",
+       "irregular pulse",
+       "af",
+       "irregularly irregular",
+       "recent heart attack",
+       "recent mi"
+      ]
      },
      {
       "text": "Severe pain with a soft abdomen",
@@ -2291,7 +2420,13 @@ OPD_DATA.add("presentations", {
       "add": -2
      },
      {
-      "words": ["night blindness", "blind at night", "cannot see at night", "can not see at night", "poor vision at night"],
+      "words": [
+       "night blindness",
+       "blind at night",
+       "cannot see at night",
+       "can not see at night",
+       "poor vision at night"
+      ],
       "add": -5
      },
      {
@@ -3458,11 +3593,7 @@ OPD_DATA.add("presentations", {
     "sites": ["blood"],
     "text": "haemorrhoids are common, but exclude colorectal cancer, inflammatory bowel disease and amoebae"
    },
-   {
-    "from": 0,
-    "to": 13,
-    "text": "usually an infection or food; ask whether it is loose stools, vomiting or both"
-   },
+   {"from": 0, "to": 13, "text": "usually an infection or food; ask whether it is loose stools, vomiting or both"},
    {"from": 14, "text": "longer than most infections: find the cause"}
   ],
   "do": [
@@ -3482,12 +3613,12 @@ OPD_DATA.add("presentations", {
    },
    {
     "text": "RBS when vomiting or unwell",
-    "notBeside": ["dizziness"],
+    "notBeside": ["dizziness", "fits"],
     "sites": ["vomit", "both"]
    },
    {
     "text": "ECG when vomiting from 40",
-    "notBeside": ["chest-pain", "breathlessness", "dizziness"],
+    "notBeside": ["chest-pain", "breathlessness", "dizziness", "fits"],
     "minAgeY": 40,
     "sites": ["vomit", "both"],
     "test": "ecg",

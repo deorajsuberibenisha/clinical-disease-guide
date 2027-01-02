@@ -79,7 +79,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["stg2024", "guide", "neml2025"],
   "short": "Hypoglycaemia",
-  "weights": {"dizziness": 1.2, "poison": 0.8, "limb-weakness": 0.8, "consciousness": 2.4},
+  "weights": {"dizziness": 1.2, "poison": 0.8, "limb-weakness": 0.8, "consciousness": 2.4, "fits": 1.5},
   "signs": [
    "rbs 15",
    "rbs 16",
@@ -869,7 +869,8 @@ OPD_DATA.add("ddx", {
     "hypoglycaemia",
     "hypoglycemia",
     "low sugar",
-    "low blood sugar"
+    "low blood sugar",
+    "sugarlow"
    ],
    "more": [
     {
@@ -1026,6 +1027,31 @@ OPD_DATA.add("ddx", {
        "not eating",
        "missed meal"
       ]
+     ]
+    },
+    {
+     "text": "A seizure with insulin, diabetes tablets, alcohol, sweating or nothing eaten: Hypoglycaemia until the RBS says otherwise. RBS now; no strip: treat as low (see Treatment). Check again after 10 to 15 minutes, admit",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "words": [
+      "insulin",
+      "on insulin",
+      "glipizide",
+      "glimepiride",
+      "gliclazide",
+      "glibenclamide",
+      "diabetes tablets",
+      "sugar tablets",
+      "diabetic",
+      "not eaten",
+      "did not eat",
+      "sweating",
+      "no breakfast",
+      "missed breakfast",
+      "missed meal",
+      "no food since morning",
+      "nothing eaten"
      ]
     }
    ]

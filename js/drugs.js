@@ -248,7 +248,7 @@ labetalol: {
   ci: "<p>Asthma, heart block, decompensated heart failure, bradycardia.</p>",
   adult: "<p>20 mg IV over 2 minutes, then 40–80 mg every 10 minutes to a total of 300 mg; or an infusion of 0.5–2 mg/min.</p>",
   child: "<p>IV bolus <b>0.2–1 mg/kg (max 40 mg per dose)</b>, or infusion <b>0.25–3 mg/kg/h</b>.<sup>AAP 2017</sup> Reduce BP by no more than 25% of the planned reduction over the first 8 hours.</p>",
-  preg: "<p>First-line IV drug for severe hypertension in pregnancy.</p>", bf: "<p>Compatible.</p>",
+  preg: "<p>First-line IV drug for severe hypertension in pregnancy. <b>Bhutan STG in pregnancy:</b> 20 mg, doubled every 30 minutes, 80 mg at most in one dose, 220 mg at most in all.</p>", bf: "<p>Compatible.</p>",
   renal: "<p>No adjustment.</p>", hep: "<p>Reduce the dose; hepatotoxicity is rare.</p>",
   ae: "<p>Hypotension, bradycardia, bronchospasm, scalp tingling.</p>",
   src: "<p>AAP 2017 (acute severe hypertension table); BNF; Bhutan NEML 2025.</p>"

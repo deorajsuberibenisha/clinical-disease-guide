@@ -20,7 +20,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Lie them flat, legs up, until the colour is back. Say it only with a clear trigger, a normal ECG, and a normal heart, BP and sugar. Then: drink 2 to 3 L a day, eat breakfast, stand up slowly; at the first sign sit or lie down, cross the legs and clench the fists. Two faints without a cause: refer.",
   "sources": ["guide", "murtagh-ch43"],
   "short": "Vasovagal syncope",
-  "weights": {"dizziness": 1.6},
+  "weights": {"dizziness": 1.6, "fits": 0.9},
   "signs": [],
   "look": [
    {"sys": "general", "text": "Hurt in the fall? Tongue bitten?"},

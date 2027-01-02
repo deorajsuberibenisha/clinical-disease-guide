@@ -2793,6 +2793,7 @@ OPD_DATA.add("presentations", {
    "poison",
    "ear",
    "dizziness",
+   "fits",
    "joint-pain",
    "chest-pain",
    "eye",
@@ -3522,6 +3523,7 @@ OPD_DATA.add("presentations", {
     "poison",
     "ear",
     "dizziness",
+    "fits",
     "joint-pain",
     "chest-pain",
     "eye",
@@ -5865,7 +5867,15 @@ OPD_DATA.add("presentations", {
       "add": -1.4
      },
      {
-      "words": ["now hands also", "now arms also", "now hands too", "now arms too", "then hands", "then arms", "ascending"],
+      "words": [
+       "now hands also",
+       "now arms also",
+       "now hands too",
+       "now arms too",
+       "then hands",
+       "then arms",
+       "ascending"
+      ],
       "add": -1
      },
      {
@@ -6931,7 +6941,16 @@ OPD_DATA.add("presentations", {
       "add": 1.3
      },
      {
-      "words": ["confused", "confusion", "disoriented", "unsteady", "unsteady gait", "ataxia", "ataxic", "staggering"],
+      "words": [
+       "confused",
+       "confusion",
+       "disoriented",
+       "unsteady",
+       "unsteady gait",
+       "ataxia",
+       "ataxic",
+       "staggering"
+      ],
       "add": 0.7
      },
      {
@@ -8572,7 +8591,15 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "One lid, diplopia, big pupil",
-      "keywords": ["one eyelid", "right eyelid", "left eyelid", "one eye", "double vision", "diplopia", "big pupil"]
+      "keywords": [
+       "one eyelid",
+       "right eyelid",
+       "left eyelid",
+       "one eye",
+       "double vision",
+       "diplopia",
+       "big pupil"
+      ]
      }
     ]
    },
@@ -8712,7 +8739,18 @@ OPD_DATA.add("presentations", {
     "onlyHere": true,
     "said": [
      {
-      "words": ["plaster", "pop", "cast", "after plaster", "tight plaster", "slab", "crush", "crushed", "fracture", "tense"],
+      "words": [
+       "plaster",
+       "pop",
+       "cast",
+       "after plaster",
+       "tight plaster",
+       "slab",
+       "crush",
+       "crushed",
+       "fracture",
+       "tense"
+      ],
       "add": 1.6
      }
     ],
@@ -8948,7 +8986,14 @@ OPD_DATA.add("presentations", {
     "tag": "Often missed",
     "said": [
      {
-      "words": ["twitching", "fasciculation", "fasciculations", "wasting", "motor neurone disease", "motor neuron disease"],
+      "words": [
+       "twitching",
+       "fasciculation",
+       "fasciculations",
+       "wasting",
+       "motor neurone disease",
+       "motor neuron disease"
+      ],
       "add": 1.4
      },
      {
@@ -9120,7 +9165,17 @@ OPD_DATA.add("presentations", {
     "onlyHere": true,
     "said": [
      {
-      "words": ["seizure", "seizures", "fit", "fits", "had a fit", "convulsion", "convulsions", "epilepsy", "epileptic"],
+      "words": [
+       "seizure",
+       "seizures",
+       "fit",
+       "fits",
+       "had a fit",
+       "convulsion",
+       "convulsions",
+       "epilepsy",
+       "epileptic"
+      ],
       "add": 1.4
      }
     ],
@@ -9274,7 +9329,14 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Shocks of pain in the cheek on touching or chewing",
-      "keywords": ["electric shock", "shock like", "stabbing", "on chewing", "on brushing teeth", "on touching face"]
+      "keywords": [
+       "electric shock",
+       "shock like",
+       "stabbing",
+       "on chewing",
+       "on brushing teeth",
+       "on touching face"
+      ]
      }
     ],
     "days": [

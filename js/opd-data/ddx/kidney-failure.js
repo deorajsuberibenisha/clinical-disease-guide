@@ -57,7 +57,8 @@ OPD_DATA.add("ddx", {
    "urine-symptoms": 0.7,
    "breathlessness": 0.4,
    "rash-itch": 0.2,
-   "consciousness": 0.9
+   "consciousness": 0.9,
+   "fits": 0.4
   },
   "signs": [],
   "look": [

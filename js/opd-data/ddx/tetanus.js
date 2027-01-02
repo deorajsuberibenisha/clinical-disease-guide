@@ -74,7 +74,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Dark, quiet room, touch as little as you can, airway ready, and refer now to a hospital with an ICU.",
   "sources": ["stg2024", "guide", "neml2025"],
   "short": "Tetanus",
-  "weights": {"animal-bite": 0.5, "injury": 0.1, "mouth": 0.3, "limb-weakness": 0.15},
+  "weights": {"animal-bite": 0.5, "injury": 0.1, "mouth": 0.3, "limb-weakness": 0.15, "fits": 0.3},
   "signs": [
    "stiff jaw",
    "jaw stiff",
@@ -232,7 +232,17 @@ OPD_DATA.add("ddx", {
      "only": {
       "complaints": ["ear"]
      },
-     "words": ["stiff jaw", "jaw stiff", "locked jaw", "lockjaw", "spasms", "spasm", "stiff body", "body stiff", "tetanus"]
+     "words": [
+      "stiff jaw",
+      "jaw stiff",
+      "locked jaw",
+      "lockjaw",
+      "spasms",
+      "spasm",
+      "stiff body",
+      "body stiff",
+      "tetanus"
+     ]
     },
     {
      "text": "Trismus or spasms: treat as tetanus. Dark quiet room, airway ready, refer now to a hospital with an ICU",

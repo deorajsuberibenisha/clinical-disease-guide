@@ -105,7 +105,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Delirium tremens can kill: admit, quiet lit room, a relative, fluids, potassium; refer with a seizure, fever, or when it does not settle. Later: the de-addiction service.",
   "sources": ["stg2024", "guide", "neml2025"],
   "short": "Alcohol withdrawal, delirium tremens",
-  "weights": {"consciousness": 1.5},
+  "weights": {"consciousness": 1.5, "fits": 1.1},
   "signs": ["delirium tremens", "alcohol withdrawal", "withdrawal seizure"],
   "look": [
    {"sys": "general", "text": "Sweating, coarse tremor, picks at things"},
@@ -233,6 +233,45 @@ OPD_DATA.add("ddx", {
        "chang",
        "home brew"
       ]
+     ]
+    },
+    {
+     "text": "A seizure after stopping alcohol: RBS, temperature, look at the head. Admit and watch for at least 24 hours, treat now (see Treatment): delirium tremens can follow. First seizure, fever or a fall: also a CT",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "words": [
+      "stopped drinking",
+      "stopped alcohol",
+      "stopped ara",
+      "stopping ara",
+      "stopping alcohol",
+      "left alcohol",
+      "quit drinking",
+      "last drink",
+      "no alcohol since",
+      "alcohol withdrawal",
+      "alcohol",
+      "alcoholic",
+      "ara",
+      "drinks daily",
+      "drinks heavily",
+      "heavy drinker",
+      "chronic alcoholic",
+      "bangchang",
+      "home brew"
+     ],
+     "unless": [
+      "occasionally",
+      "occasional",
+      "sometimes",
+      "socially",
+      "social drinker",
+      "stoppedlongago",
+      "no alcohol",
+      "does not drink",
+      "does not take alcohol",
+      "non alcoholic"
      ]
     }
    ]

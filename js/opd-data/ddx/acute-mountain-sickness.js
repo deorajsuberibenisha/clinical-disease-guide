@@ -95,7 +95,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Acetazolamide is stocked from DH up. Stop the ascent, rest, and give paracetamol; go down if it is getting worse. With confusion, unsteadiness or breathlessness at rest, descend now and give dexamethasone and oxygen.",
   "sources": ["stg2024", "guide"],
   "short": "Acute mountain sickness",
-  "weights": {"headache": 2, "diarrhoea-vomiting": 0.3, "dizziness": 0.4},
+  "weights": {"headache": 2, "diarrhoea-vomiting": 0.3, "dizziness": 0.4, "fits": 0.3},
   "signs": [],
   "look": [
    {"sys": "cns", "text": "Unsteady walking, confusion"},
@@ -106,7 +106,34 @@ OPD_DATA.add("ddx", {
   "act": {
    "text": "No further ascent; descend now if unsteady, confused or breathless at rest",
    "words": ["altitude", "trek", "trekking", "laya", "lunana", "high camp"],
-   "settled": ["lives at", "lives in", "living at", "living in", "resident of", "highlander", "yak herder"]
+   "settled": ["lives at", "lives in", "living at", "living in", "resident of", "highlander", "yak herder"],
+   "notIn": ["fits"],
+   "more": [
+    {
+     "text": "A seizure at altitude: swelling of the brain until excluded. Oxygen, RBS, descend now, refer now",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "words": [
+      "altitude",
+      "high altitude",
+      "trek",
+      "trekking",
+      "laya",
+      "lunana",
+      "lingshi",
+      "high camp",
+      "base camp",
+      "4000 m",
+      "4500 m",
+      "5000 m",
+      "snowman",
+      "cordyceps"
+     ],
+     "settled": ["lives at", "lives in", "living at", "living in", "resident of", "highlander", "yak herder"],
+     "unless": ["lives at", "lives in", "living at", "living in", "resident of"]
+    }
+   ]
   },
   "finds": [
    ["heel-toe", 3],

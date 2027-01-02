@@ -52,7 +52,7 @@ mgso4_obs: {
   adult: "<p><b>IM (Pritchard; Bhutan STG):</b> loading 4 g IV over 5 minutes (8 mL of 50% + 12 mL water = 20%) <b>plus</b> 10 g IM (5 g, 10 mL of 50%, deep IM in each buttock, with 1 mL 2% lignocaine); then <b>5 g IM every 4 hours</b> into alternate buttocks. <b>IV (Zuspan):</b> 4 g IV over 5–15 minutes, then 1 g/hour infusion. Recurrent fit: 2 g IV over 5 minutes. Continue for 24 hours after delivery or the last fit, whichever is later.</p>",
   preg: "<p>Indicated.</p>",
   renal: "<p>Urine output under 100 mL in 4 hours: withhold the next IM dose or halve the infusion; check reflexes and breathing hourly.</p>",
-  tox: "<p><b>Before each dose check:</b> knee reflexes present, breathing 12 or more per minute, urine 100 mL or more in the last 4 hours (STG). If breathing fails: stop, support ventilation, give <b>calcium gluconate 10%, 10 mL (1 g) IV over 10 minutes</b>.</p>",
+  tox: "<p><b>Before each dose check:</b> knee reflexes present, breathing 12 or more per minute, urine 100 mL or more in the last 4 hours (STG). The OPD section holds the next dose already below 16 breaths a minute (WHO). If breathing fails: stop, support ventilation, give <b>calcium gluconate 10%, 10 mL (1 g) IV over 10 minutes</b>.</p>",
   ae: "<p>Flushing, warmth, pain at IM sites; toxicity: loss of reflexes, then respiratory depression, then cardiac arrest.</p>",
   src: "<p>Bhutan STG 2024 §11.5; NEMF 2025; WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011, updated 2018); Magpie Trial (Lancet 2002).</p>"
 }

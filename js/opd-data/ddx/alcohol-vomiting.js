@@ -148,7 +148,7 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["dizziness", "diarrhoea-vomiting"]
+    "complaints": ["dizziness", "diarrhoea-vomiting", "fits"]
    },
    "sameAs": ["thiamine-deficiency"]
   },

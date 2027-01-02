@@ -62,7 +62,10 @@ OPD_DATA.add("ddx", {
     "formulation": "Charcoal activated powder (450g) packet",
     "classes": [],
     "role": "alternative",
-    "dose": {"text": "50 g mixed in a glass of water, orally, once, and only within 1 hour of swallowing", "calc": null},
+    "dose": {
+     "text": "50 g mixed in a glass of water, orally, once, and only within 1 hour of swallowing",
+     "calc": null
+    },
     "note": "Awake, sitting up and swallowing well. Never into a drowsy or fitting patient.",
     "link": "#/drug/activated_charcoal",
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -74,7 +77,10 @@ OPD_DATA.add("ddx", {
     "formulation": "Oxygen inhalation (Medical gas) cylinder",
     "classes": [],
     "role": "severe",
-    "dose": {"text": "By mask, 10 to 15 L a minute; bag and mask when the breathing is slow or shallow", "calc": null},
+    "dose": {
+     "text": "By mask, 10 to 15 L a minute; bag and mask when the breathing is slow or shallow",
+     "calc": null
+    },
     "note": "",
     "link": null,
     "avoidIn": {"pregnancy": null, "breastfeeding": null, "minAgeY": null},
@@ -109,7 +115,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "ECG now and every hour, on a monitor for 24 hours. Awake now can mean coma in an hour: do not leave alone. Refer when drowsy, or with any ECG change.",
   "sources": ["stg2024", "guide"],
   "short": "Tricyclic overdose",
-  "weights": {"poison": 1.7, "consciousness": 0.3},
+  "weights": {"poison": 1.7, "consciousness": 0.3, "fits": 0.2},
   "signs": ["wide qrs", "qrs wide"],
   "look": [
    {"sys": "cvs", "text": "Tachycardia, hypotension"},

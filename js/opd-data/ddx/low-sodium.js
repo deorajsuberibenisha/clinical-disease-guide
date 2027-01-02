@@ -47,7 +47,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Stop the diuretic or other cause, no plain water IV fluids, airway, treat a seizure, and refer now when confused, drowsy or fitting: the sodium must rise slowly and be measured.",
   "sources": ["guide", "neml2025"],
   "short": "Hyponatraemia",
-  "weights": {"consciousness": 1.2},
+  "weights": {"consciousness": 1.2, "fits": 0.8},
   "signs": ["hyponatraemia", "hyponatremia", "low sodium", "sodium low", "siadh"],
   "look": [
    {"sys": "general", "text": "Dry, normal or swollen?"},

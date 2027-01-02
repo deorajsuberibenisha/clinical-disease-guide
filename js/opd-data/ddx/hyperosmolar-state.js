@@ -33,7 +33,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Start the fluid and refer now: it needs potassium, sodium and slow correction in a hospital. No insulin before fluid and a potassium. Look for the infection or the infarction behind it.",
   "sources": ["guide", "neml2025"],
   "short": "Hyperosmolar hyperglycaemic state",
-  "weights": {"consciousness": 0.9},
+  "weights": {"consciousness": 0.9, "fits": 0.5},
   "signs": ["hhs", "honk", "hyperosmolar"],
   "look": [
    {"sys": "general", "text": "Very dry, drowsy, no fruity smell"},

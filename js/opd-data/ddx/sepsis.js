@@ -74,7 +74,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Two cannulas, culture, antibiotic, fluid, urine every hour. Drain pus. From a PHC: first dose and fluid, then refer within 1 to 2 hours, with an escort.",
   "sources": ["guide", "neml2025"],
   "short": "Sepsis",
-  "weights": {"consciousness": 1.8},
+  "weights": {"consciousness": 1.8, "fits": 0.5},
   "signs": ["sepsis", "septic", "septic shock", "septicaemia", "septicemia", "qsofa 2", "qsofa 3"],
   "look": [
    {"sys": "cvs", "text": "Tachycardia, hypotension, refill over 3 seconds"},

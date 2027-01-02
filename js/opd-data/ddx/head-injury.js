@@ -119,7 +119,8 @@ OPD_DATA.add("ddx", {
    "poison": 0.3,
    "ear": 0.4,
    "limb-weakness": 0.6,
-   "consciousness": 1.6
+   "consciousness": 1.6,
+   "fits": 1
   },
   "signs": [],
   "look": [
@@ -1760,6 +1761,26 @@ OPD_DATA.add("ddx", {
        "getting worse",
        "unsteady"
       ]
+     ]
+    },
+    {
+     "text": "A seizure after a fall or a blow to the head: bleeding in the skull until a CT. Neck still, oxygen, GCS and pupils, RBS, refer now for a CT head",
+     "only": {
+      "complaints": ["fits"]
+     },
+     "words": [
+      "head injury",
+      "hit head",
+      "hit his head",
+      "hit her head",
+      "blow to head",
+      "fell from",
+      "fall from",
+      "fell down stairs",
+      "accident",
+      "rta",
+      "assault",
+      "beaten"
      ]
     }
    ]

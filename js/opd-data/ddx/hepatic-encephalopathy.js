@@ -91,7 +91,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Treat what set it off: bleeding, infection (tap the ascites), constipation, a diuretic, a sedative. Airway on the side. Refer. Jaundice under 8 weeks with confusion and a high INR is acute liver failure: ring JDWNRH now; lactulose has no proven benefit there.",
   "sources": ["stg2024", "guide", "neml2025"],
   "short": "Hepatic encephalopathy",
-  "weights": {"consciousness": 1.4},
+  "weights": {"consciousness": 1.4, "fits": 0.4},
   "signs": ["hepatic encephalopathy", "liver failure", "asterixis", "flapping tremor", "fulminant hepatitis"],
   "look": [
    {"sys": "general", "text": "Jaundice, flapping hands, sweet breath"},

@@ -1408,6 +1408,7 @@ OPD_DATA.add("presentations", {
    "joint-pain",
    "headache",
    "dizziness",
+   "fits",
    "breathlessness",
    "nose",
    "eye",
@@ -2381,7 +2382,17 @@ OPD_DATA.add("presentations", {
     "tag": "Common",
     "said": [
      {
-      "words": ["blow", "blows", "bruise", "bruises", "bruised", "bruising", "contusion", "contusions", "haematoma"],
+      "words": [
+       "blow",
+       "blows",
+       "bruise",
+       "bruises",
+       "bruised",
+       "bruising",
+       "contusion",
+       "contusions",
+       "haematoma"
+      ],
       "add": 0.8
      },
      {
@@ -2806,7 +2817,14 @@ OPD_DATA.add("presentations", {
       "add": 0.4
      },
      {
-      "words": ["grease gun", "paint gun", "high pressure injection", "pressure gun", "injection injury", "hydraulic oil"],
+      "words": [
+       "grease gun",
+       "paint gun",
+       "high pressure injection",
+       "pressure gun",
+       "injection injury",
+       "hydraulic oil"
+      ],
       "add": -1
      }
     ],
@@ -3982,7 +4000,14 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Weak or numb legs or arms",
-      "keywords": ["weak legs", "weakness of legs", "numb legs", "cannot move legs", "unable to move legs", "tingling"]
+      "keywords": [
+       "weak legs",
+       "weakness of legs",
+       "numb legs",
+       "cannot move legs",
+       "unable to move legs",
+       "tingling"
+      ]
      }
     ]
    },
@@ -4056,7 +4081,13 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "Breathless after a chest injury or stab",
-      "keywords": ["breathless", "breathlessness", "shortness of breath", "difficulty breathing", "stabbed in chest"]
+      "keywords": [
+       "breathless",
+       "breathlessness",
+       "shortness of breath",
+       "difficulty breathing",
+       "stabbed in chest"
+      ]
      }
     ]
    },
@@ -4295,7 +4326,14 @@ OPD_DATA.add("presentations", {
       "add": 1.6
      },
      {
-      "words": ["grease gun", "paint gun", "high pressure injection", "pressure gun", "injection injury", "hydraulic oil"],
+      "words": [
+       "grease gun",
+       "paint gun",
+       "high pressure injection",
+       "pressure gun",
+       "injection injury",
+       "hydraulic oil"
+      ],
       "add": 3
      }
     ],
@@ -4579,7 +4617,14 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Dark urine",
-      "keywords": ["dark urine", "cola coloured urine", "tea coloured urine", "red urine", "less urine", "no urine"]
+      "keywords": [
+       "dark urine",
+       "cola coloured urine",
+       "tea coloured urine",
+       "red urine",
+       "less urine",
+       "no urine"
+      ]
      }
     ],
     "days": [
@@ -5098,7 +5143,15 @@ OPD_DATA.add("presentations", {
      },
      {
       "text": "Fainted, chest pain, palpitation, dark urine",
-      "keywords": ["loss of consciousness", "fainted", "chest pain", "palpitation", "palpitations", "dark urine", "thrown"]
+      "keywords": [
+       "loss of consciousness",
+       "fainted",
+       "chest pain",
+       "palpitation",
+       "palpitations",
+       "dark urine",
+       "thrown"
+      ]
      }
     ]
    },
@@ -5168,7 +5221,15 @@ OPD_DATA.add("presentations", {
     "onlyHere": true,
     "said": [
      {
-      "words": ["stiff jaw", "jaw stiff", "lockjaw", "trismus", "cannot open mouth", "unable to open mouth", "spasms"],
+      "words": [
+       "stiff jaw",
+       "jaw stiff",
+       "lockjaw",
+       "trismus",
+       "cannot open mouth",
+       "unable to open mouth",
+       "spasms"
+      ],
       "add": 4
      }
     ],
@@ -5628,7 +5689,16 @@ OPD_DATA.add("presentations", {
     "clues": [
      {
       "text": "A cut knuckle after a punch",
-      "keywords": ["punched", "punched someone", "hit teeth", "tooth", "teeth", "cut knuckle", "knuckle", "human bite"]
+      "keywords": [
+       "punched",
+       "punched someone",
+       "hit teeth",
+       "tooth",
+       "teeth",
+       "cut knuckle",
+       "knuckle",
+       "human bite"
+      ]
      }
     ],
     "days": [

@@ -133,7 +133,7 @@ OPD_DATA.add("ddx", {
     {
      "text": "Blurred vision after alcohol, or methanol (spirit, sanitiser, unknown alcohol) taken: methanol poisoning until shown otherwise. RBS, breathing rate; treat now (see Treatment); ring JDWNRH and refer now for dialysis",
      "only": {
-      "complaints": ["poison", "eye", "diarrhoea-vomiting", "headache", "dizziness", "abdominal-pain"]
+      "complaints": ["poison", "eye", "diarrhoea-vomiting", "headache", "dizziness", "abdominal-pain", "fits"]
      },
      "words": [],
      "all": [

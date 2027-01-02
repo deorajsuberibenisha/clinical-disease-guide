@@ -100,7 +100,7 @@ OPD_DATA.add("ddx", {
     "pulse deficit"
    ],
    "only": {
-    "complaints": ["back-pain", "chest-pain", "dizziness"]
+    "complaints": ["back-pain", "chest-pain", "dizziness", "fits"]
    },
    "more": [
     {
@@ -110,7 +110,16 @@ OPD_DATA.add("ddx", {
      },
      "all": [
       ["tearing", "tearing pain", "sudden chest pain", "severe chest pain", "severe back pain", "sudden back pain"],
-      ["sudden", "suddenly", "sudden chest pain", "sudden back pain", "tearing", "tearing pain", "cold", "no pulse"]
+      [
+       "sudden",
+       "suddenly",
+       "sudden chest pain",
+       "sudden back pain",
+       "tearing",
+       "tearing pain",
+       "cold",
+       "no pulse"
+      ]
      ],
      "sites": ["limb", "legs", "leg", "stroke", "cold", "hand"]
     }

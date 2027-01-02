@@ -76,7 +76,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Lying back, blow hard into a syringe for 15 seconds, then flat with the legs up. Record an ECG and refer. With syncope or hypotension: a synchronised shock, now.",
   "sources": ["guide", "neml2025"],
   "short": "Tachyarrhythmia (SVT, AF, VT)",
-  "weights": {"chest-pain": 0.6, "breathlessness": 0.6, "dizziness": 0.8},
+  "weights": {"chest-pain": 0.6, "breathlessness": 0.6, "dizziness": 0.8, "fits": 0.5},
   "signs": ["svt", "supraventricular tachycardia", "atrial fibrillation", "sudden palpitations"],
   "look": [
    {"sys": "cvs", "text": "Rate, and regular or not"}
@@ -111,7 +111,7 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["chest-pain", "breathlessness", "dizziness"]
+    "complaints": ["chest-pain", "breathlessness", "dizziness", "fits"]
    }
   },
   "finds": [

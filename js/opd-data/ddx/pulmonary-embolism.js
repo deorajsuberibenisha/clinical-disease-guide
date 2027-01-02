@@ -33,7 +33,10 @@ OPD_DATA.add("ddx", {
     "link": "#/drug/enoxaparin",
     "avoidIn": {
      "pregnancy": null,
-     "breastfeeding": {"action": "warn", "text": "Enoxaparin: the NEMF advises avoiding it in breastfeeding; ask the specialist."},
+     "breastfeeding": {
+      "action": "warn",
+      "text": "Enoxaparin: the NEMF advises avoiding it in breastfeeding; ask the specialist."
+     },
      "minAgeY": null
     },
     "renal": [
@@ -57,7 +60,10 @@ OPD_DATA.add("ddx", {
     "note": "For at least 3 months. Not with bleeding, a metal heart valve or bad liver disease (NEMF). Stocked at RRH and NRH.",
     "link": "#/drug/apixaban",
     "avoidIn": {
-     "pregnancy": {"action": "hide", "text": "Apixaban: not in pregnancy; enoxaparin instead (this guide's clot chapter)."},
+     "pregnancy": {
+      "action": "hide",
+      "text": "Apixaban: not in pregnancy; enoxaparin instead (this guide's clot chapter)."
+     },
      "breastfeeding": {"action": "warn", "text": "Apixaban: no good data in breastfeeding; ask the specialist."},
      "minAgeY": null
     },
@@ -115,7 +121,10 @@ OPD_DATA.add("ddx", {
     "note": "Only in shock from the embolism, by the specialist. Not with a recent stroke, head injury or bleeding. Stocked at RRH and NRH.",
     "link": "#/drug/alteplase",
     "avoidIn": {
-     "pregnancy": {"action": "warn", "text": "Alteplase: NEMF pregnancy category C; only to save the mother's life."},
+     "pregnancy": {
+      "action": "warn",
+      "text": "Alteplase: NEMF pregnancy category C; only to save the mother's life."
+     },
      "breastfeeding": null,
      "minAgeY": null
     },
@@ -201,7 +210,7 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["chest-pain", "breathlessness", "dizziness"]
+    "complaints": ["chest-pain", "breathlessness", "dizziness", "fits"]
    }
   },
   "finds": [

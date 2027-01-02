@@ -29,7 +29,10 @@ OPD_DATA.add("ddx", {
     "formulation": "Chloroquine 150mg tablet",
     "classes": ["antimalarial"],
     "role": "first-line",
-    "dose": {"text": "P. vivax, over 15 years: 4 tablets on day 0, 4 tablets on day 1, 2 tablets on day 2", "calc": null},
+    "dose": {
+     "text": "P. vivax, over 15 years: 4 tablets on day 0, 4 tablets on day 1, 2 tablets on day 2",
+     "calc": null
+    },
     "note": "P. vivax only, with primaquine. The guideline admits every confirmed case for at least 3 days.",
     "link": "#/drug/chloroquine",
     "avoidIn": {
@@ -147,7 +150,8 @@ OPD_DATA.add("ddx", {
    "diarrhoea-vomiting": 0.9,
    "urine-symptoms": 0.2,
    "joint-pain": 0.3,
-   "consciousness": 0.7
+   "consciousness": 0.7,
+   "fits": 0.6
   },
   "signs": [],
   "look": [
@@ -167,6 +171,42 @@ OPD_DATA.add("ddx", {
    ["drowsy", 1],
    ["confused", 1]
   ],
-  "often": "do the RDT or smear whatever the examination shows"
+  "often": "do the RDT or smear whatever the examination shows",
+  "act": {
+   "text": "A seizure with a fever, from the south, India or a forest: cerebral malaria until excluded. Malaria RDT now, RBS, treat and refer now",
+   "only": {
+    "complaints": ["fits"]
+   },
+   "all": [
+    [
+     "fever",
+     "febrile",
+     "high temperature",
+     "high fever",
+     "fvr",
+     "hot body",
+     "body hot",
+     "hot to touch",
+     "pyrexia",
+     "chills",
+     "rigors"
+    ],
+    [
+     "sarpang",
+     "gelephu",
+     "samtse",
+     "phuentsholing",
+     "samdrup jongkhar",
+     "assam",
+     "manas",
+     "zhemgang",
+     "dagana",
+     "pemagatshel",
+     "india",
+     "malaria",
+     "forest"
+    ]
+   ]
+  }
  }
 });

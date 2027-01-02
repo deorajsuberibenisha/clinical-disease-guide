@@ -46,7 +46,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": "Tap in front of the ear: the face twitches. BP cuff above the systolic for 3 minutes: the hand cramps. Refer for the cause and for vitamin D in its active form.",
   "sources": ["guide", "neml2025"],
   "short": "Hypocalcaemia (tetany)",
-  "weights": {"limb-weakness": 0.7},
+  "weights": {"limb-weakness": 0.7, "fits": 0.5},
   "signs": ["hypocalcaemia", "hypocalcemia", "low calcium", "chvostek", "trousseau", "carpopedal spasm", "tetany"],
   "look": [
    {"sys": "cns", "text": "Tap in front of the ear; BP cuff up for 3 minutes"},

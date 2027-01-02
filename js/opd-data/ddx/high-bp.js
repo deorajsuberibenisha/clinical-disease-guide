@@ -31,7 +31,10 @@ OPD_DATA.add("ddx", {
     "note": "Bhutan's protocol v3.5. STG 2024 starts with losartan or enalapril. Not with gout or a low sodium.",
     "link": "#/drug/hydrochlorothiazide",
     "avoidIn": {
-     "pregnancy": {"action": "warn", "text": "Hydrochlorothiazide: not a first choice in pregnancy (this guide's card)."},
+     "pregnancy": {
+      "action": "warn",
+      "text": "Hydrochlorothiazide: not a first choice in pregnancy (this guide's card)."
+     },
      "breastfeeding": {"action": "warn", "text": "Hydrochlorothiazide: passes into milk; the NEMF advises care."},
      "minAgeY": null
     },
@@ -135,7 +138,7 @@ OPD_DATA.add("ddx", {
   "noFirstLineVerdict": null,
   "sources": ["guide", "stg2024", "neml2025"],
   "short": "Hypertension",
-  "weights": {"dizziness": 1.6, "nose": 0.1, "eye": 0.1, "consciousness": 0.4},
+  "weights": {"dizziness": 1.6, "nose": 0.1, "eye": 0.1, "consciousness": 0.4, "fits": 0.4},
   "signs": [
    "bp 160",
    "bp 161",

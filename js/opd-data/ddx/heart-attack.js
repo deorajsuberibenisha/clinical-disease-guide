@@ -189,7 +189,10 @@ OPD_DATA.add("ddx", {
     "link": "#/drug/enoxaparin",
     "avoidIn": {
      "pregnancy": null,
-     "breastfeeding": {"action": "warn", "text": "Enoxaparin: the NEMF advises avoiding it in breastfeeding; ask the specialist."},
+     "breastfeeding": {
+      "action": "warn",
+      "text": "Enoxaparin: the NEMF advises avoiding it in breastfeeding; ask the specialist."
+     },
      "minAgeY": null
     },
     "renal": [
@@ -300,7 +303,7 @@ OPD_DATA.add("ddx", {
     ]
    ],
    "only": {
-    "complaints": ["chest-pain", "breathlessness", "dizziness"],
+    "complaints": ["chest-pain", "breathlessness", "dizziness", "fits"],
     "words": [
      "st elevation",
      "st segment elevation",
