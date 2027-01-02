@@ -863,7 +863,7 @@
     });
     // "vomiting", and only the history has "drank pesticide" or "seizure today"
     list.rules.forEach((r, id) => {
-      if (!(r.told || r.toldBuilt.length) || !more || !/\p{L}/u.test(text) || found.some(f => f.id === id) || (OPD.clueState(ownStory(lately(more)), r.told || []) !== "yes" && !builtIn(ownStory(lately(more)), r.toldBuilt)) || (r.firm && found.some(f => r.firm.behind.has(f.id)))) return;
+      if (!(r.told || r.toldBuilt.length) || !more || !/\p{L}/u.test(text) || found.some(f => f.id === id) || (OPD.clueState(ownStory(lately(more)), r.told || []) !== "yes" && !builtIn(ownStory(lately(more)), r.toldBuilt)) || (r.firm && found.some(f => { const k = (presentations[id].stays || {})[f.id]; return r.firm.behind.has(f.id) && !(k && OPD.sitesOf(presentations[id], ownStory(lately(more)), "").some(x => k.includes(x))); }))) return;
       added.add(id); found.push({ id, title: presentations[id].title, status: "match", days: null });
     });
     const sure = found.filter(f => f.status !== "alone" && !added.has(f.id) && !late.has(f.id)), beside = f => { const r = list.rules.get(f.id) || {}, b = r.behind || (r.firm && named.some(e => e.p.id === f.id && r.firm.words.has(e.p.words.join(" "))) && OPD.clueState(lately(text), r.firm.said) === "yes" && (OPD.clueState(text, r.firm.free) === "yes" ? new Set() : r.firm.behind)); const stays = (presentations[f.id] || {}).stays, kinds = stays && OPD.sitesOf(presentations[f.id], text, ""); return !!b && !sure.some(x => b.has(x.id) && !(stays && (stays[x.id] || []).some(s => kinds.includes(s)))) && !(r.behind && longAgo(text, named.filter(e => e.p.id === f.id))); };     // "stroke 3 years ago, cough": the cough

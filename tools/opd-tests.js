@@ -2396,6 +2396,7 @@ test("limb: an arm not used, heavy, limp or pulled, in every band", () => {
   each(["left arm heavy, sweating", "arm heavy, breathless", "breathless | left arm heavy"], [M70], (r, t) => ok(r.ids[0] === "heart-attack" && /possible MI/.test(r.act), t + ": " + r.ids.slice(0, 2) + " / " + r.act)); });
 test("limb: two complaints that were both typed both open", () => {
   each(["wrist drop, toothache", "numbness of both feet, itching", "weakness of left arm, ear pain", "both legs weak, knee pain", "numbness of both feet, dizziness", "tingling in hands, back pain"], [M33, KID8, null], (r, t) => ok(LIMB.test(r.open) && /\+/.test(r.open), t + ": " + r.open));
+  each(["knee pain | weakness of left arm since morning", "dizziness | weakness of left arm since morning", "toothache | wrist drop"], [M33, KID8, null], (r, t) => ok(LIMB.test(r.open), t + ": " + r.open));
   each(["knee pain | both legs weak since 2 days"], [KID8], (r, t) => ok(/acute flaccid paralysis/.test(r.act), t + ": " + r.act));
   each(["toothache | weakness of left arm since morning", "left sided weakness, dizziness", "dog bite | left sided weakness"], [M33, KID8, null], (r, t) => ok(/stroke|hemiparesis|flaccid/i.test(r.act) && !/Suddenly unsteady/.test(r.act), t + ": " + r.act)); });
 test("limb: in a child, sudden limp weakness is reported the same day", () => {
