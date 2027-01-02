@@ -17,10 +17,11 @@ No. | Symptom (adults, children, babies under 2 months) | State | Who | Since (U
 32 | Neck pain | free |  |  |
 
 36 | Corrections to finished symptoms (any agent, for the time of one release) | publishing | agent A | 2027-01-02 14:59 | cannot keep eyes open: drowsy
+37 | Problems in pregnancy and labour | building | agent B | 2027-01-02 15:10 | baby moves less, leaking, labour, high BP; adds pregnancy red lines to headache, fever, abdominal pain and vaginal discharge
 35 | Fits or seizures | live |  | 2027-01-02 14:41 | b08b326, published before this list existed
 
 States: free, reserved (planned, not begun), building, pack ready, publishing, live, stopped.
-If none of these fits what you build, add a row with the next number (37 and up).
+If none of these fits what you build, add a row with the next number (38 and up).
 
 HOW TO CLAIM
 1. Pull main. Choose a free row, from the top. Change only its line: state "building", a name for yourself that nobody else
