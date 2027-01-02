@@ -2807,7 +2807,8 @@ OPD_DATA.add("presentations", {
    "joint-pain": ["limb", "legs", "drop", "feet", "stroke", "proximal"],
    "chest-pain": ["legs", "feet", "drop", "stroke"],
    "dizziness": ["limb", "hand", "feet", "drop", "cold"],
-   "back-pain": ["hand", "face", "facenumb", "tetany", "stroke"]
+   "back-pain": ["hand", "face", "facenumb", "tetany", "stroke"],
+   "snake-bite": ["face"]
   },
   "told": [
    "cannot get up from squatting acuteweak",
