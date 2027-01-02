@@ -131,7 +131,7 @@ ${tbl(["Test", "Why", "Notes", "Priority"], [
 ${tbl(["Setting", "What to do"], [
 ["BHU or PHC (no nitrofurantoin listed)", "Cystitis: co-trimoxazole or amoxicillin per STG, with clear advice to return if no better in 48 hours; pyelonephritis: first dose of IV ampicillin + gentamicin (or ceftriaxone 250 mg vials as available), then refer"],
 ["District hospital", "Nitrofurantoin for cystitis; urine microscopy; gentamicin or ceftriaxone for pyelonephritis; refer septic or obstructed patients"],
-["Regional or national referral hospital", "Culture-guided therapy; ultrasound/CT; urology for obstruction; meropenem for ESBL sepsis"]])}
+["Regional or national referral hospital", "Culture-guided therapy; ultrasound/CT; urology for obstruction; meropenem for ESBL sepsis (not on NEML 2025: ask the pharmacy)"]])}
 ` },
 
 { id: "drugs", title: "Medicines and doses", html: `
@@ -145,7 +145,7 @@ ${tbl(["Drug", "Adult dose", "Notes"], [
 [dr("ceftriaxone"), "1–2 g IV once daily", "Pyelonephritis, urosepsis"],
 [dr("gentamicin"), "5 mg/kg IV once daily", "Check creatinine; avoid in pregnancy; levels after 48–72 h"],
 [dr("ampicillin"), "1 g IV 6-hourly (with gentamicin)", "STG pyelonephritis regimen; covers enterococcus"],
-[dr("meropenem"), "1 g IV 8-hourly", "ESBL sepsis; reserve"],
+[dr("meropenem"), "1 g IV 8-hourly", "ESBL sepsis; reserve. Not on NEML 2025" + r(6)],
 [dr("paracetamol"), "1 g 6-hourly, max 4 g/day", "Pain and fever"]])}
 ` },
 

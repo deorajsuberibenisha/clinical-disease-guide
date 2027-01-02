@@ -18,7 +18,7 @@ sections: [
 <div><h4>Add</h4><p>Rifaximin.</p></div>
 <div><h4>Avoid</h4><p>Sedatives.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Alcohol-related cirrhosis is common in Bhutan — any confused cirrhotic patient needs a search for infection (SBP tap), GI bleed, constipation and electrolyte problems ${LB.loc()}. Lactulose is widely available; teach families to titrate to 2–3 soft stools daily ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>Alcohol-related cirrhosis is common in Bhutan — any confused cirrhotic patient needs a search for infection (SBP tap), GI bleed, constipation and electrolyte problems ${LB.loc()}. Lactulose is listed down to district hospitals; rifaximin is not on NEML 2025 ${r(6)}. Teach families to titrate to 2–3 soft stools daily ${LB.loc()}.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Overview", html: `
@@ -51,7 +51,7 @@ ${tbl(["West Haven grade", "Features"], [["Covert/minimal", "Normal exam; abnorm
 ` },
 
 { id: "manage", title: "Management", html: `
-<ul><li>Treat precipitant (antibiotics, stop bleeding, correct K⁺/fluids, stop sedatives/diuretics).${r(1)}</li><li>Lactulose 20–30 mL 2–4 times daily (NG/enema if needed), titrate to 2–3 soft stools/day.</li><li>Add rifaximin for recurrence (and in acute episodes per ACG).${r(2)}</li><li>Grade III–IV: airway protection, ICU.</li><li>Nutrition: do not restrict protein (1.2–1.5 g/kg/day), late-evening snack.</li><li>Transplant referral after first overt episode.</li></ul>
+<ul><li>Treat precipitant (antibiotics, stop bleeding, correct K⁺/fluids, stop sedatives/diuretics).${r(1)}</li><li>Lactulose 20–30 mL 2–4 times daily (NG/enema if needed), titrate to 2–3 soft stools/day. This is for cirrhosis. Do not use it in <a href="#/d/acute-liver-failure-adult">acute liver failure</a>: no proven benefit, and it can swell the bowel.${r(4, 5)}</li><li>Add rifaximin for recurrence (and in acute episodes per ACG).${r(2)}</li><li>Grade III–IV: airway protection, ICU.</li><li>Nutrition: do not restrict protein (1.2–1.5 g/kg/day), late-evening snack.</li><li>Transplant referral after first overt episode.</li></ul>
 ` },
 
 { id: "drugs", title: "Medicines", html: `
@@ -96,7 +96,10 @@ ${qa("Specialist", "Secondary prophylaxis after recurrence?", "Add rifaximin to 
 <ol>
 <li id="ref-1">AASLD/EASL. Hepatic encephalopathy in chronic liver disease 2014 (via search summary). <a href="https://www.aasld.org/sites/default/files/2022-07/Hepatic%20Encephalopathy%20in%20Chronic%20Liver%20Disease%202014.pdf" target="_blank" rel="noopener">AASLD</a></li>
 <li id="ref-2">ACG. Practical guide to hepatic encephalopathy (EBGI, 2026) (via search summary). <a href="https://gi.org/journals-publications/ebgi/sierra_duong_apr2026/" target="_blank" rel="noopener">ACG</a></li>
-<li id="ref-3">Overt hepatic encephalopathy pharmacotherapy review (via search summary). <a href="https://medicine.missouri.edu/sites/default/files/Overt%20Hepatic%20Encephalopathy%20Pharmacotherapy%20Review.pdf" target="_blank" rel="noopener">Missouri</a></li></ol>
+<li id="ref-3">Overt hepatic encephalopathy pharmacotherapy review (via search summary). <a href="https://medicine.missouri.edu/sites/default/files/Overt%20Hepatic%20Encephalopathy%20Pharmacotherapy%20Review.pdf" target="_blank" rel="noopener">Missouri</a></li>
+<li id="ref-4">Pan JJ, Fontana RJ. CAQ Corner: Acute liver failure management and liver transplantation. <i>Liver Transpl</i> 2022;28(10):1664–1673. <a href="https://doi.org/10.1002/lt.26503" target="_blank" rel="noopener">doi:10.1002/lt.26503</a></li>
+<li id="ref-5">Merck Manual Professional Edition. Acute liver failure. <a href="https://www.merckmanuals.com/professional/hepatic-and-biliary-disorders/approach-to-the-patient-with-liver-disease/acute-liver-failure" target="_blank" rel="noopener">merckmanuals.com</a></li>
+<li id="ref-6">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li></ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `

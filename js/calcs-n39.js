@@ -100,9 +100,9 @@
       if (t === "pa" && !atyp) L.push("Pallid spells: <b>ECG</b> to exclude long QT (Leung).");
       if (c("snore")) L.push("Snoring with pauses: assess for obstructive sleep apnoea (Merck).");
       if (!isNaN(w)) {
-        const d = Math.round(3 * w * 10) / 10;
-        L.push(`<b>Iron</b>: elemental iron 3 mg/kg/day = <b>${d} mg once daily for 12 weeks</b> (Leung)${!isNaN(h) && h < 11 ? " — Hb below 11 g/dL: treat iron deficiency anaemia fully (Anaemia in children page)" : ""}.`);
-      } else L.push("Enter weight for the iron dose (3 mg/kg/day elemental iron for 12 weeks).");
+        const d = Math.round(Math.min(3 * w, 60) * 10) / 10;
+        L.push(`<b>Iron</b>: elemental iron 3 mg/kg/day = <b>${d} mg once daily for 12 weeks</b> (Leung)${3 * w > 60 ? "; 60 mg is the most" : ""}. One Bhutan tablet has 60 mg of elemental iron${!isNaN(h) && h < 11 ? " — Hb below 11 g/dL: treat iron deficiency anaemia fully (Anaemia in children page)" : ""}.`);
+      } else L.push("Enter weight for the iron dose (3 mg/kg/day elemental iron, maximum 60 mg, for 12 weeks).");
       L.push("Parents: lay the child on the side, nothing in the mouth, do not shake; carry on normally afterwards. No anti-epileptic drugs (Leung).");
       out.innerHTML = ul(L);
     };

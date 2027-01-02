@@ -35,7 +35,7 @@ sections: [
 <div><h4>Nocardia treatment</h4><p>Cotrimoxazole ± amikacin/carbapenem; 6–24 months.</p></div>
 <div><h4>Tell the lab</h4><p>Special methods; Nocardia cultures held ≥ 14 days (CDC).</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>No Bhutan STG section. NEML has the main drugs: <b>benzylpenicillin</b>, <b>phenoxymethylpenicillin</b>, <b>amoxicillin</b>, <b>cotrimoxazole</b>, <b>doxycycline</b>, <b>ceftriaxone</b>, <b>meropenem</b>. In Bhutan a chronic lung mass or discharging neck sinus is usually tested for TB — if AFB smears are negative or a "TB" fails to respond, ask the lab for Gram and modified acid-fast stains and a prolonged culture.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>No Bhutan STG section. NEML has the main drugs: <b>benzylpenicillin</b>, <b>phenoxymethylpenicillin</b>, <b>amoxicillin</b>, <b>cotrimoxazole</b>, <b>doxycycline</b>, <b>ceftriaxone</b>. Meropenem and imipenem are not on NEML 2025, and amikacin is listed only for drug-resistant TB at referral hospitals ${r(1)}: for severe nocardiosis, start cotrimoxazole and call the referral hospital. In Bhutan a chronic lung mass or discharging neck sinus is usually tested for TB — if AFB smears are negative or a "TB" fails to respond, ask the lab for Gram and modified acid-fast stains and a prolonged culture.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "The disease", html: `
@@ -107,8 +107,8 @@ ${tbl(["Test", "Note"], [
 [dr("benzylpenicillin"), "Actinomycosis induction", "18–24 million units/day IV, 2–6 weeks (Valour); NEML 5 million IU vial"],
 [dr("amoxicillin"), "Actinomycosis step-down", "Months; dose per formulary"],
 [dr("cotrimoxazole"), "Nocardiosis first line", "Every 6–12 h (Merck); mg/kg dose not in sources read; NEML"],
-[dr("meropenem"), "Severe nocardiosis (with TMP-SMX)", "NEML"],
-["Amikacin", "Severe nocardiosis", "Kidney and hearing monitoring"]])}` },
+[dr("meropenem"), "Severe nocardiosis (with TMP-SMX)", "Not on NEML 2025 " + r(1) + "; ask the referral hospital pharmacy"],
+["Amikacin", "Severe nocardiosis", "Listed for drug-resistant TB only " + r(1) + ". Kidney and hearing monitoring"]])}` },
 
 { id: "populations", title: "Special groups", html: `
 ${tbl(["Group", "Point"], [
@@ -170,7 +170,7 @@ ${qa("Specialist", "Actinomycosis IV penicillin dose?", "18–24 million units/d
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [
-["Bhutan STG / NEML", "<span class='pass'>Checked</span>", "No section; drugs on NEML"],
+["Bhutan STG / NEML", "<span class='pass'>Checked</span>", "No section. Main drugs on NEML; meropenem and imipenem are not"],
 ["Merck actinomycosis + nocardiosis", "<span class='pass'>Read directly</span>", ""],
 ["CDC nocardiosis", "<span class='pass'>Read directly</span>", "Jan 2025"],
 ["DermNet", "<span class='pass'>Read directly</span>", "Old (2010/2014)"],

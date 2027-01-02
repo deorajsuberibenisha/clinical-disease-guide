@@ -60,7 +60,7 @@
         }
         if (!isNaN(w) && !isNaN(p)) {
           const pmn = w * p / 100;
-          L.push(`Neutrophils ≈ <b>${Math.round(pmn)}/µL</b>${pmn >= 250 ? " — <b>SBP</b>: IV ceftriaxone + albumin (1.5 g/kg day 1, 1 g/kg day 3); exclude secondary peritonitis if polymicrobial/very high" : " — no SBP"}.`);
+          L.push(`Neutrophils ≈ <b>${Math.round(pmn)}/µL</b>${pmn >= 250 ? " — <b>SBP</b>: IV ceftriaxone + albumin (1.5 g/kg day 1, 1 g/kg day 3; at most about 150 g and 100 g); exclude secondary peritonitis if polymicrobial/very high" : " — no SBP"}.`);
         }
         if (!isNaN(vol) && vol > 0) {
           if (vol > 5) L.push(`Large-volume paracentesis ${vol} L: give <b>albumin ${Math.round(vol * 8)} g</b> (8 g per litre removed).`);

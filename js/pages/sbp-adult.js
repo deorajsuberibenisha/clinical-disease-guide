@@ -7,7 +7,7 @@
    prophylaxis in variceal bleeding) citing AASLD 2021 (Biggins, Hepatology 2021;74:1014); NICE NG50 §1.8 (updated Sept 2023, read 28 Nov 2026:
    do not routinely give primary prophylaxis; consider only if ascitic protein ≤15 g/L, Child–Pugh >9 or MELD >16, or infection would jeopardise
    transplant/TIPS; follow local microbiology; continue until ascites resolves); NEML 2025 (ceftriaxone 1 g, cefotaxime 1 g, ciprofloxacin 500 mg tab
-   and IV, norfloxacin 400 mg, human albumin 20% 100 mL, piperacillin–tazobactam and meropenem at referral level). The EASL 2018 guideline web page
+   and IV, norfloxacin 400 mg, human albumin 20% 100 mL; piperacillin–tazobactam and meropenem not listed). The EASL 2018 guideline web page
    returned a bot check — not bypassed, not read. Ceftriaxone dose and secondary-prophylaxis doses are standard — marked. */
 (function () {
 const P = (id, t) => `<a href="#/d/${id}">${t}</a>`;
@@ -29,7 +29,7 @@ sections: [
 <div><h4>Treat</h4><p>IV ${dr("ceftriaxone")} (or cefotaxime) ≥ 5 days + IV albumin 1.5 g/kg day 1 and 1 g/kg day 3 ${r(1)}.</p></div>
 <div><h4>Prevent</h4><p>After SBP: long-term ${dr("ciprofloxacin")} or norfloxacin. Primary prophylaxis only for high-risk patients (NICE) ${r(1)} ${r(2)}.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Ceftriaxone, cefotaxime, ciprofloxacin, norfloxacin and human albumin 20% are on the NEML ${r(3)}. Alcohol-related cirrhosis is common in Bhutan — see ${P("cirrhosis-adult", "Cirrhosis")} and ${P("alcohol-adult", "Alcohol")}. A tap needs only a green needle and a syringe — do it at the district hospital ${LB.loc()}.</p>`)}
+${box("bt", "Bhutan note", `<p>Ceftriaxone, cefotaxime, ciprofloxacin, norfloxacin and human albumin 20% are on the NEML ${r(3)}. Albumin, cefotaxime and the 1 g ceftriaxone vial are for national and regional referral hospitals only; a district has the 250 mg ceftriaxone vial (8 vials = 2 g). At a district: tap, give the first ceftriaxone dose, and refer for albumin. Alcohol-related cirrhosis is common in Bhutan — see ${P("cirrhosis-adult", "Cirrhosis")} and ${P("alcohol-adult", "Alcohol")}. A tap needs only a green needle and a syringe — do it at the district hospital ${LB.loc()}.</p>`)}
 ` },
 
 { id: "overview", title: "Definitions", html: `
@@ -86,8 +86,8 @@ ${tbl(["Condition", "Clue"], [
 <h3>Treatment ${r(1)}</h3>
 <ul>
 <li>Community-acquired: ${dr("ceftriaxone")} IV (commonly 1–2 g daily) or cefotaxime, at least 5 days and until ascitic neutrophils &lt;250 ${LB.exp("CEFTRIAXONE DOSE STANDARD")}.</li>
-<li>Hospital-acquired or recent antibiotics: ${dr("piptazo", "piperacillin–tazobactam")} or ${dr("meropenem")} per local resistance.</li>
-<li><b>Albumin</b> 1.5 g/kg IV on day 1 and 1 g/kg on day 3 (reduces hepatorenal syndrome and death).</li>
+<li>Hospital-acquired or recent antibiotics: ${dr("piptazo", "piperacillin–tazobactam")} or ${dr("meropenem")} per local resistance. Neither is on NEML 2025 ${r(3)}: ask the referral hospital pharmacy.</li>
+<li><b>Albumin</b> 1.5 g/kg IV on day 1 and 1 g/kg on day 3, at most about 150 g and 100 g ${LB.exp()} (reduces hepatorenal syndrome and death).</li>
 <li>Hold beta-blockers if mean arterial pressure &lt;65 mmHg; stop diuretics and nephrotoxins (NSAIDs) during acute kidney injury ${r(1)} ${LB.exp("DIURETICS — STANDARD")}.</li>
 <li>Repeat the tap at 48 h if not improving — consider resistant organisms or secondary peritonitis ${LB.exp("STANDARD")}.</li>
 </ul>
@@ -103,7 +103,7 @@ ${tbl(["Condition", "Clue"], [
 ${tbl(["Drug", "Use", "NEML 2025"], [
 [dr("ceftriaxone"), "First-line treatment " + r(1), "1 g injection"],
 ["Cefotaxime", "Alternative " + r(1), "1 g injection"],
-["Human albumin 20%", "1.5 g/kg day 1, 1 g/kg day 3 " + r(1), "100 mL bottle (20 g)"],
+["Human albumin 20%", "1.5 g/kg day 1 (max about 150 g), 1 g/kg day 3 (max about 100 g) " + r(1), "100 mL bottle (20 g)"],
 [dr("ciprofloxacin"), "Prophylaxis " + r(1), "500 mg tab, IV"],
 ["Norfloxacin", "Prophylaxis " + r(1), "400 mg tab"]
 ])}

@@ -18,7 +18,7 @@ sections: [
 <div><h4>&gt; 100</h4><p>Leukaemia/MPN.</p></div>
 <div><h4>Reactive</h4><p>Most cases.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Peripheral smear review is available at district hospital laboratories; flow cytometry and marrow at the national referral hospital, with many cases referred to India ${LB.loc()}. Eosinophilia in Bhutan: think worms (Strongyloides, hookworm), filariasis ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>Peripheral smear review is available at district hospital laboratories; flow cytometry and marrow at the national referral hospital, with many cases referred to India ${LB.loc()}. Eosinophilia in Bhutan: think worms (Strongyloides, hookworm) ${LB.loc()}.</p><p>Filariasis: WHO's 2024 report does not name Bhutan among the countries with lymphatic filariasis; India, Nepal and Bangladesh are named ${r(3)}. No survey from Bhutan was found, so ask about living or working in those countries; do not rule it out by address alone.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Causes", html: `
@@ -95,7 +95,8 @@ ${qa("Specialist", "Film clue to malignancy?", "Monomorphic cells (blasts); pleo
 { id: "refs", title: "References", html: `
 <ol>
 <li id="ref-1">Riley LK, Rupert J. Evaluation of patients with leukocytosis. Am Fam Physician 2015;92(11):1004–11 (via search summary). <a href="https://www.aafp.org/pubs/afp/issues/2015/1201/p1004.html" target="_blank" rel="noopener">aafp.org</a></li>
-<li id="ref-2">AMBOSS. Leukocytosis (red flags; via search summary). <a href="https://www.amboss.com/us/knowledge/leukocytosis" target="_blank" rel="noopener">amboss.com</a></li></ol>
+<li id="ref-2">AMBOSS. Leukocytosis (red flags; via search summary). <a href="https://www.amboss.com/us/knowledge/leukocytosis" target="_blank" rel="noopener">amboss.com</a></li>
+<li id="ref-3">World Health Organization. Global programme to eliminate lymphatic filariasis: progress report, 2024. <i>Wkly Epidemiol Rec</i> 2025;100(40):439–449 (Table 1). <a href="https://www.who.int/publications/i/item/who-wer10040-439-449" target="_blank" rel="noopener">WHO</a></li></ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `

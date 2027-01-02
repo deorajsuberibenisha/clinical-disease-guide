@@ -72,15 +72,15 @@ window.EXTRA_CALCS = Object.assign(window.EXTRA_CALCS || {}, {
       if (ph >= 7.3) { out.innerHTML = "pH 7.3 or above: this is not DKA by pH. Check bicarbonate (under 18 mmol/L) and ketones before using this plan."; return; }
       const w = Math.min(w0, 75), sev = ph < 7.1 ? "severe" : ph < 7.2 ? "moderate" : "mild", def = ph < 7.1 ? 10 : 5;
       const hs = w <= 10 ? 100 * w : w <= 20 ? 1000 + 50 * (w - 10) : 1500 + 20 * (w - 20);   // Holliday–Segar mL/day
-      const bolus = shock ? 0 : 10 * w;   // BSPED 2021: a non-shock 10 mL/kg bolus is subtracted from the deficit; shock boluses are not
+      const bolus = shock ? 0 : Math.min(10 * w, 500);   // BSPED 2021: a non-shock 10 mL/kg bolus is subtracted from the deficit; shock boluses are not
       const deficit = def * 10 * w, rate = (Math.max(deficit - bolus, 0) / 48) + (hs / 24);
       out.innerHTML = `<ul style="margin:0;padding-left:18px">
         <li><b>${sev[0].toUpperCase() + sev.slice(1)} DKA</b> (pH ${ph}); estimated deficit <b>${def}%</b> = <b>${Math.round(deficit)} mL</b>${w0 > 75 ? " (weight capped at 75 kg)" : ""}.</li>
-        <li><b>Bolus:</b> ${shock ? `<b>${Math.round(20 * w)} mL</b> 0.9% saline (20 mL/kg) rapidly for shock, reassess; repeat 10 mL/kg if still shocked and call PICU` : `<b>${Math.round(10 * w)} mL</b> 0.9% saline (10 mL/kg) over 30–60 min`}.</li>
-        <li><b>Then:</b> remaining deficit (${shock ? "full deficit" : "deficit minus the 10 mL/kg bolus"}) over 48 h + maintenance (Holliday–Segar ${Math.round(hs)} mL/day) = <b>${Math.round(rate)} mL/hour</b> of 0.9% saline with <b>KCl 40 mmol/L</b> (once K⁺ is known and under 5.5 and the child passes urine).</li>
-        <li><b>Insulin:</b> start <b>1–2 hours after</b> fluids begin: soluble insulin <b>${U.round(0.05 * w, 2)}–${U.round(0.1 * w, 2)} units/hour</b> (0.05–0.1 unit/kg/h). <b>No bolus.</b></li>
+        <li><b>Bolus:</b> ${shock ? `<b>${Math.min(Math.round(20 * w), 1000)} mL</b> 0.9% saline (20 mL/kg, max 1 litre) rapidly for shock, reassess; repeat 10 mL/kg (max 500 mL) if still shocked and call PICU` : `<b>${Math.round(bolus)} mL</b> 0.9% saline (10 mL/kg, max 500 mL) over 30–60 min`}.</li>
+        <li><b>Then:</b> remaining deficit (${shock ? "full deficit" : "deficit minus that bolus"}) over 48 h + maintenance (Holliday–Segar ${Math.round(hs)} mL/day) = <b>${Math.round(rate)} mL/hour</b> of 0.9% saline with <b>KCl 40 mmol/L</b> (once K⁺ is known and under 5.5 and the child passes urine).</li>
+        <li><b>Insulin:</b> start <b>1–2 hours after</b> fluids begin, and <b>only if potassium is above 3.3 mmol/L</b> (if lower, give potassium first and wait): soluble insulin <b>${U.round(0.05 * w, 2)}–${U.round(0.1 * w, 2)} units/hour</b> (0.05–0.1 unit/kg/h). <b>No bolus.</b></li>
         <li>Add glucose (5% then 10%) to the fluid when glucose falls below about 250 mg/dL (14 mmol/L); keep insulin running.</li></ul>
-        <p class="warn" style="margin:8px 0 0">Cerebral oedema warning signs: headache, slowing heart rate, rising BP, irritability or drowsiness. Treat at once: mannitol 0.5–1 g/kg or 3% saline 2.5–5 mL/kg over 10–15 min.</p>`;
+        <p class="warn" style="margin:8px 0 0">Cerebral oedema warning signs: headache, slowing heart rate, rising BP, irritability or drowsiness. Treat at once: mannitol 0.5–1 g/kg (max 50 g) or 3% saline 2.5–5 mL/kg (max 250 mL) over 10–15 min.</p>`;
     });
   },
 

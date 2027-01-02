@@ -14,12 +14,12 @@ sections: [
 <div class="glance">
 <div><h4>Recognise</h4><p>Fever (or low temperature) + lethargy, fast breathing, fast weak pulse, capillary refill over 3 s, cold or mottled skin, poor urine, purpura.</p></div>
 <div><h4>Antibiotic</h4><p>Within <b>1 hour</b> in shock: ${dr("ceftriaxone", "ceftriaxone")} 80–100 mg/kg IV/IO (max 4 g/day), or ${dr("ampicillin", "ampicillin")} + ${dr("gentamicin", "gentamicin")}. Add ${dr("cloxacillin", "cloxacillin")} if staphylococcal or shock.</p></div>
-<div><h4>Fluid</h4><p>${dr("ringer_lactate", "Ringer's lactate")} or NS <b>10–20 mL/kg</b> over 5–20 min (IMNCI), reassess after each: up to 40 mL/kg (no PICU) or 40–60 mL/kg (PICU available).</p></div>
+<div><h4>Fluid</h4><p>${dr("ringer_lactate", "Ringer's lactate")} or NS <b>10–20 mL/kg</b> (max 1 litre a bolus) over 5–20 min (IMNCI), reassess after each: up to 40 mL/kg (no PICU) or 40–60 mL/kg (PICU available).</p></div>
 <div><h4>No boluses if</h4><p>Not hypotensive and no ICU (SSC 2026, strong; FEAST). Severe malnutrition: 15 mL/kg over 1 hour only.</p></div>
 <div><h4>Vasoactive</h4><p>Persistent shock after 40 mL/kg: ${dr("adrenaline_inf", "adrenaline")} or ${dr("noradrenaline", "noradrenaline")} 0.05–0.3 µg/kg/min, peripheral or IO.</p></div>
 <div><h4>Check</h4><p>Glucose (treat if under 54 mg/dL), calcium, lactate, cultures; oxygen to SpO₂ ≥94% during resuscitation.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>The Bhutan <b>Hospital-based IMNCI 3rd ed. (2024)</b> covers shock (10–20 mL/kg isotonic crystalloid over 5–10 min if hypotensive, 5–20 min if compensated, slower over 60 min for febrile, malnourished or anaemic children) and septicaemia (ampicillin 50 mg/kg 6-hourly + gentamicin 7.5 mg/kg daily, or ceftriaxone 80–100 mg/kg daily, for 7–10 days; cloxacillin 25 mg/kg 6-hourly for staphylococcal sepsis or septic shock). The 2025 Bhutan Sepsis Quick Guide is for adults; there is no separate Bhutan paediatric sepsis protocol.${r(1, 2)} ${LB.bt()}</p>`)}
+${box("bt", "Bhutan note", `<p>The Bhutan <b>Hospital-based IMNCI 3rd ed. (2024)</b> covers shock (10–20 mL/kg isotonic crystalloid over 5–10 min if hypotensive, 5–20 min if compensated, slower over 60 min for febrile, malnourished or anaemic children) and septicaemia (ampicillin 50 mg/kg 6-hourly + gentamicin 7.5 mg/kg daily, or ceftriaxone 80–100 mg/kg daily, for 7–10 days; cloxacillin 25 mg/kg 6-hourly for staphylococcal sepsis or septic shock). Maximum doses: ceftriaxone 4 g a day, ampicillin and cloxacillin 2 g a dose, gentamicin 320 mg a day.${r(10)} The 2025 Bhutan Sepsis Quick Guide is for adults; there is no separate Bhutan paediatric sepsis protocol.${r(1, 2)} ${LB.bt()}</p>`)}
 ` },
 
 { id: "overview", title: "Definitions and burden", html: `
@@ -85,7 +85,7 @@ ${tbl(["Mimic", "Clue"], [
 ["Intussusception, volvulus, NEC", "Surgical abdomen"],
 ["Poisoning, anaphylaxis, non-accidental injury", "History, context"]])}
 <h3>A typical case</h3>
-<p>A 3-year-old girl (14 kg) from Sarpang has had fever for 2 days and is now drowsy with cold hands, capillary refill 4 seconds, HR 170, RR 48, BP 88/50, and a few purpuric spots on her legs. This is <b>compensated septic shock with possible meningococcal disease</b>. Give oxygen, place an IV or IO line, check glucose, take a blood culture, give <b>ceftriaxone 1.4 g IV</b> (100 mg/kg) at once, and a <b>Ringer's lactate bolus of 140–280 mL (10–20 mL/kg)</b> over 5–20 minutes, then reassess liver size, crackles, pulse and capillary refill before any further bolus. If shock persists after 40 mL/kg, start adrenaline 0.05–0.1 µg/kg/min peripherally and contact the referral PICU.</p>
+<p>A 3-year-old girl (14 kg) from Sarpang has had fever for 2 days and is now drowsy with cold hands, capillary refill 4 seconds, HR 170, RR 48, BP 88/50, and a few purpuric spots on her legs. This is <b>compensated septic shock with possible meningococcal disease</b>. Give oxygen, place an IV or IO line, check glucose, take a blood culture, give <b>ceftriaxone 1.4 g IV</b> (100 mg/kg) at once. <b>Fluid depends on the hospital.</b> She is not hypotensive (limit at 3 years: 76). <b>No ICU: no bolus</b>, only maintenance fluid, and arrange transfer now (SSC 2026, FEAST). <b>PICU available:</b> Ringer's lactate 140–280 mL (10–20 mL/kg), slowly, over 60 minutes because she has a fever (Bhutan IMNCI), then reassess liver size, crackles, pulse and capillary refill. If her blood pressure falls, treat as hypotensive shock. If shock persists after 40 mL/kg, start adrenaline 0.05–0.1 µg/kg/min peripherally and contact the referral PICU.</p>
 ` },
 
 { id: "invest", title: "Investigations", html: `
@@ -115,11 +115,11 @@ ${tbl(["Situation", "Where"], [
 ${box("red", "Resuscitation steps (do several at once)", `<ol>
 <li><b>Airway and oxygen</b> (SpO₂ ≥94% during resuscitation); keep the child warm.</li>
 <li><b>Access:</b> IV, or <b>intraosseous</b> within 90 seconds if IV fails.</li>
-<li><b>Glucose:</b> if under 54 mg/dL (3 mmol/L), give 10% dextrose 5 mL/kg.</li>
+<li><b>Glucose:</b> if under 54 mg/dL (3 mmol/L), give 10% dextrose 5 mL/kg (max 250 mL).${r(12)}</li>
 <li><b>Bloods and cultures</b> without delaying antibiotics.</li>
 <li><b>Antibiotics within 1 hour</b> in shock (see below); within 3 hours in sepsis without shock after rapid assessment.</li>
 <li><b>Fluids by setting:</b>
-<ul><li>Hypotensive shock, or PICU available: ${dr("ringer_lactate", "Ringer's lactate")} or NS <b>10–20 mL/kg</b> over 5–10 min (hypotensive) or 5–20 min (compensated), reassessing after each: up to <b>40 mL/kg</b> without PICU, <b>40–60 mL/kg</b> in the first hour where PICU is available.</li>
+<ul><li>Hypotensive shock, or PICU available: ${dr("ringer_lactate", "Ringer's lactate")} or NS <b>10–20 mL/kg</b> (max 500 mL at 10 mL/kg, 1 litre at 20 mL/kg)${r(11)} over 5–10 min (hypotensive) or 5–20 min (compensated), reassessing after each: up to <b>40 mL/kg</b> without PICU, <b>40–60 mL/kg</b> in the first hour where PICU is available.</li>
 <li>Poor perfusion <b>without hypotension and no ICU</b>: <b>no boluses</b>; maintenance fluids (SSC 2026, FEAST).</li>
 <li>Febrile, anaemic or malnourished children: give boluses <b>more slowly (over 60 minutes)</b> (IMNCI).</li></ul></li>
 <li><b>Stop fluids</b> if liver enlarges, crackles appear, breathing worsens or SpO₂ falls.</li></ol>`)}
@@ -127,11 +127,11 @@ ${box("red", "Resuscitation steps (do several at once)", `<ol>
 <h3>B. Antibiotics (IMNCI 2024)</h3>
 ${tbl(["Choice", "Dose", "Duration / note"], [
 [dr("ceftriaxone", "Ceftriaxone"), "80–100 mg/kg IV once daily (or divided 12-hourly), max 4 g/day; meningitis 100 mg/kg/day", "7–10 days; first choice in shock or suspected meningitis"],
-[dr("ampicillin", "Ampicillin") + " + " + dr("gentamicin", "gentamicin"), "Ampicillin 50 mg/kg IV 6-hourly + gentamicin 7.5 mg/kg IV once daily", "7–10 days"],
-["Add " + dr("cloxacillin", "cloxacillin"), "25 mg/kg IV 6-hourly (50 mg/kg in severe staphylococcal infection)", "Skin/bone source, pneumatoceles, or septic shock"],
+[dr("ampicillin", "Ampicillin") + " + " + dr("gentamicin", "gentamicin"), "Ampicillin 50 mg/kg IV 6-hourly (max 2 g a dose) + gentamicin 7.5 mg/kg IV once daily (max 320 mg until a blood level guides the dose). 20 kg: ampicillin 1 g, gentamicin 150 mg" + r(10), "7–10 days. Gentamicin: if the child is obese, use lean weight; check creatinine and levels"],
+["Add " + dr("cloxacillin", "cloxacillin"), "25 mg/kg IV 6-hourly (50 mg/kg in severe staphylococcal infection), max 2 g a dose", "Skin/bone source, pneumatoceles, or septic shock"],
 ["Add " + dr("vancomycin", "vancomycin"), "15 mg/kg IV 6-hourly, each dose over at least 1 hour. Maximum 500 mg a dose (2 g a day) until a blood level guides the dose; Melbourne allows up to 750 mg a dose, so ask the specialist early for a child over 33 kg. 20 kg: 300 mg" + r(7, 8, 9), "Suspected MRSA or resistant pneumococcal meningitis (referral). Bhutan's books differ: the 2018 antibiotic guideline gives 6-hourly for MRSA meningitis and bone infection; the 2022 formulary gives 8-hourly, up to 2 g a day. Check creatinine, and the level before the 5th dose. Kidney injury: give the first dose in full, then ask the specialist; later doses need longer gaps, by level" + r(7, 8, 9)],
-["Add " + dr("azithromycin", "azithromycin") + " or " + dr("doxycycline", "doxycycline"), "Azithromycin 10 mg/kg IV daily; doxycycline 2.2 mg/kg BD", "Scrub typhus or leptospirosis suspected"],
-["Hospital-acquired, neutropenic, malnourished not responding", dr("piptazo", "Piperacillin–tazobactam") + " 100 mg/kg 8-hourly or " + dr("meropenem", "meropenem") + " 20 mg/kg 8-hourly", "Specialist; de-escalate on culture"]])}
+["Add " + dr("azithromycin", "azithromycin") + " or " + dr("doxycycline", "doxycycline"), "Azithromycin 10 mg/kg IV daily (max 500 mg); doxycycline 2.2 mg/kg BD (max 100 mg a dose)" + r(10, 12), "Scrub typhus or leptospirosis suspected"],
+["Hospital-acquired, neutropenic, malnourished not responding", dr("piptazo", "Piperacillin–tazobactam") + " 100 mg/kg of piperacillin 6-hourly (8-hourly under 6 months), max 4 g of piperacillin (one 4.5 g vial) a dose; 20 kg: 2 g of piperacillin = 2.25 g of the vial powder. Or " + dr("meropenem", "meropenem") + " 20 mg/kg 8-hourly (max 1 g); meningitis 40 mg/kg 8-hourly (max 2 g)" + r(10, 12), "Specialist; de-escalate on culture. Neither is on NEML 2025" + r(7) + ": ask the referral hospital pharmacy"]])}
 <p class="qn">IMNCI 2024 §11.7; NEMF 2022.${r(1, 7)}</p>
 
 <h3>C. Vasoactives when fluids are not enough</h3>
@@ -148,15 +148,15 @@ ${tbl(["Choice", "Dose", "Duration / note"], [
 { id: "drugs", title: "Medicines and doses", html: `
 ${tbl(["Drug", "Dose", "Notes", "Bhutan (NEML 2025)"], [
 [dr("ceftriaxone", "Ceftriaxone"), "80–100 mg/kg daily (max 4 g/day)", "Avoid with IV calcium in neonates", "250 mg to PHC; 1 g NRH/RRH"],
-[dr("ampicillin", "Ampicillin"), "50 mg/kg 6-hourly", "With gentamicin", "Listed"],
-[dr("gentamicin", "Gentamicin"), "7.5 mg/kg once daily", "Kidney function", "Listed"],
-[dr("cloxacillin", "Cloxacillin"), "25–50 mg/kg 6-hourly", "Staphylococcal", "Listed"],
+[dr("ampicillin", "Ampicillin"), "50 mg/kg 6-hourly (max 2 g a dose)", "With gentamicin", "Listed"],
+[dr("gentamicin", "Gentamicin"), "7.5 mg/kg once daily (max 320 mg until levels guide the dose)", "Kidney function; lean weight if obese", "Listed"],
+[dr("cloxacillin", "Cloxacillin"), "25–50 mg/kg 6-hourly (max 2 g a dose)", "Staphylococcal", "Listed"],
 [dr("vancomycin", "Vancomycin"), "15 mg/kg 6-hourly over at least 1 hour (max 2 g a day until levels guide the dose)", "MRSA; levels and kidney function", "NRH/RRH"],
-[dr("ringer_lactate", "Ringer's lactate"), "10–20 mL/kg boluses", "Reassess each", "To PHC"],
+[dr("ringer_lactate", "Ringer's lactate"), "10–20 mL/kg boluses (max 1 litre each)", "Reassess each", "To PHC"],
 [dr("adrenaline_inf", "Adrenaline"), "0.05–0.3 µg/kg/min", "Cold shock", "To PHC (ampoules)"],
 [dr("noradrenaline", "Noradrenaline"), "0.05–0.3 µg/kg/min", "Warm shock", "NRH/RRH/DH"],
 [dr("hydrocortisone_iv", "Hydrocortisone"), "2 mg/kg (max 100 mg)", "Adrenal insufficiency only", "NRH/RRH/DH"],
-["10% dextrose", "5 mL/kg", "Glucose under 54 mg/dL", "Listed"]])}
+["10% dextrose", "5 mL/kg (max 250 mL)", "Glucose under 54 mg/dL", "Listed"]])}
 ` },
 
 { id: "populations", title: "Special situations", html: `
@@ -198,7 +198,7 @@ ${box("red", "Tell parents to return at once if", `<ul><li>The child becomes dro
 ${F.chart("Child with suspected septic shock", [
 F.s("Oxygen · IV/IO · glucose · cultures · <b>antibiotic within 1 h</b>"), F.a,
 F.d("Hypotensive, or PICU available?"), F.a,
-F.b([["Yes", F.s("10–20 mL/kg bolus over 5–20 min; reassess; up to 40 (no PICU) or 40–60 mL/kg")], ["No (normotensive, no ICU)", F.s("No boluses; maintenance fluid; refer")]]), F.a,
+F.b([["Yes", F.s("10–20 mL/kg bolus (max 1 litre) over 5–20 min; reassess; up to 40 (no PICU) or 40–60 mL/kg")], ["No (normotensive, no ICU)", F.s("No boluses; maintenance fluid; refer")]]), F.a,
 F.d("Still in shock, or fluid overload?"), F.a,
 F.b([["Yes", F.e("Adrenaline or noradrenaline 0.05–0.3 µg/kg/min (peripheral/IO); PICU")], ["No", F.ok("Monitor; source control; review cultures at 48 h")]])])}
 ` },
@@ -212,7 +212,7 @@ ${tbl(["Mistake", "Better"], [["Waiting for a BP drop to diagnose shock", "Treat
 <div class="qgroup"><h3>Questions</h3>
 ${qa("Student", "How does IMNCI define shock?", "Cold hands with capillary refill over 3 seconds and a fast, weak pulse.")}
 ${qa("Intern/MO", "What bolus volume is used for shock in a 12 kg child, and how fast?", "10–20 mL/kg = 120–240 mL Ringer's lactate or saline over 5–10 minutes if hypotensive, 5–20 minutes if compensated (over 60 minutes if febrile, malnourished or anaemic), then reassess.")}
-${qa("Intern/MO", "Which antibiotics are first line for septicaemia in IMNCI?", "Ampicillin 50 mg/kg 6-hourly plus gentamicin 7.5 mg/kg daily, or ceftriaxone 80–100 mg/kg daily, for 7–10 days; add cloxacillin for staphylococcal sepsis or septic shock.")}
+${qa("Intern/MO", "Which antibiotics are first line for septicaemia in IMNCI?", "Ampicillin 50 mg/kg 6-hourly (max 2 g a dose) plus gentamicin 7.5 mg/kg daily (max 320 mg), or ceftriaxone 80–100 mg/kg daily (max 4 g), for 7–10 days; add cloxacillin for staphylococcal sepsis or septic shock.")}
 ${qa("Specialist", "What did FEAST show?", "In African children with severe febrile illness and impaired perfusion but no hypotension, without ICU, fluid boluses increased 48-hour mortality compared with no bolus.")}
 ${qa("Specialist", "Define septic shock by the Phoenix criteria.", "Suspected infection with a Phoenix score of 2 or more and at least 1 cardiovascular point (hypotension for age, lactate ≥5 mmol/L, or vasoactive medication).")}
 ${qa("Viva", "How do you make up an adrenaline infusion for a child simply?", "0.3 mg/kg in 50 mL: 1 mL/h delivers 0.1 µg/kg/min.")}
@@ -230,6 +230,9 @@ ${qa("Viva", "How do you make up an adrenaline infusion for a child simply?", "0
 <li id="ref-7">Ministry of Health, Bhutan. National Essential Medicines Formulary 2022 and NEML 2025.</li>
 <li id="ref-8">Ministry of Health, Bhutan. National Antibiotic Guideline 2018: child doses for MRSA bone infection (page 40) and MRSA meningitis (page 45); Quick Guide to Sepsis Management 2025, §4.4 (adult guide: full doses for the first 24 hours whatever the kidney function).</li>
 <li id="ref-9">Royal Children's Hospital Melbourne. Clinical Practice Guideline: vancomycin. <a href="https://www.rch.org.au/clinicalguide/guideline_index/vancomycin/" target="_blank" rel="noopener">rch.org.au</a></li>
+<li id="ref-10">Royal Children's Hospital Melbourne. Clinical Practice Guideline: antimicrobial guidelines. <a href="https://www.rch.org.au/clinicalguide/guideline_index/antibiotics/" target="_blank" rel="noopener">rch.org.au</a></li>
+<li id="ref-11">Inwald DP, Canter R, Woolfall K, et al. Restricted fluid bolus volume in early septic shock: results of the Fluids in Shock pilot trial. Arch Dis Child. 2019;104:426-431. <a href="https://doi.org/10.1136/archdischild-2018-314924" target="_blank" rel="noopener">doi</a></li>
+<li id="ref-12">US product labels: doxycycline hyclate (children); dextrose injection (low blood sugar); meropenem (children, meningitis 40 mg/kg, maximum 2 g). <a href="https://dailymed.nlm.nih.gov/dailymed/" target="_blank" rel="noopener">DailyMed</a></li>
 </ol>
 ` },
 

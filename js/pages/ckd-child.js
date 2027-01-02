@@ -161,7 +161,7 @@ ${box("bt", "Bhutan reality", `<p>Paediatric nephrology expertise is concentrate
 <li>Correct 25-OH vitamin D deficiency; ${dr("calcitriol")} for hypocalcaemia or rising PTH (specialist).</li>
 <li>Watch for slipped capital femoral epiphysis (hip or knee pain, limp) and bowing.</li></ul>
 <h3>4. Anaemia</h3>
-<ul><li>Iron first (${dr("ferrous", "oral iron")} 3 mg/kg/day elemental; ${dr("iron_sucrose", "IV iron")} if iron deficiency persists on oral iron, using thresholds set by the paediatric nephrologist; KDIGO 2026).</li>
+<ul><li>Iron first (${dr("ferrous", "oral iron")} 3 mg/kg/day elemental, at most 120 mg a day unless the specialist orders more; ${dr("iron_sucrose", "IV iron")} if iron deficiency persists on oral iron, using thresholds set by the paediatric nephrologist; KDIGO 2026).</li>
 <li>${dr("epoetin", "ESA")} with an <b>individualised Hb target</b>: KDIGO 2026 found the optimal target in children unknown (the 2012 guideline had suggested 11–12 g/dL).</li></ul>
 <h3>5. Other</h3>
 <ul><li><b>Vaccinations:</b> complete the national schedule early. Give <b>live vaccines (MR, varicella) before transplant</b>, because they cannot be given afterwards. Use the hepatitis B schedule with antibody checks; pneumococcal and influenza vaccines.</li>
@@ -181,11 +181,11 @@ ${tbl(["Drug", "Child dose", "Max / notes"], [
 [dr("enalapril"), "0.08 mg/kg once daily (up to 5 mg)", "Max 0.6 mg/kg/day (≤40 mg); avoid if eGFR under 30"],
 [dr("losartan"), "Age 6+: 0.7 mg/kg once daily (up to 50 mg)", "Max 1.4 mg/kg/day (≤100 mg)"],
 [dr("amlodipine"), "1–5 y: 0.1 mg/kg/day · 6 y+: 2.5 mg/day", "Max 0.6 mg/kg/day (≤5 mg) / 10 mg"],
-[dr("furosemide"), "0.5–1 mg/kg per dose", "Oedema, hypertension with overload"],
+[dr("furosemide"), "0.5–1 mg/kg per dose, 8-hourly as needed (max 40 mg a dose; IV at most 6 mg/kg a day)", "Oedema, hypertension with overload. Higher doses: specialist only"],
 [dr("sodium_bicarbonate"), "1–2 mmol/kg/day divided", "Titrate to HCO₃⁻ ≥22"],
-[dr("ferrous"), "3 mg/kg/day elemental iron", "Range 2–6 mg/kg/day"],
+[dr("ferrous"), "3 mg/kg/day elemental iron, in 1–2 doses. 20 kg: 60 mg = 1 Bhutan tablet. 40 kg or more: 120 mg = 1 tablet twice a day", "Range 2–6 mg/kg/day. At most 120 mg a day, the Bhutan adult dose" + r(12) + ". Child kidney sources allow 200 mg, or 150–300 mg, a day" + r(11, 13) + ": specialist only. KDIGO 2026 gives no child dose by mouth"],
 [dr("iron_sucrose"), "0.5 mg/kg IV (max 100 mg) every 2–4 weeks", "Age 2+; label schedule"],
-[dr("epoetin"), "Weight-based, specialist", "Hb range 11–12 g/dL"],
+[dr("epoetin"), "Weight-based, specialist", "Hb target set for each child (KDIGO 2026). Reduce or stop the dose as Hb nears 12 g/dL"],
 [dr("calcium_carbonate"), "By phosphate content of feeds", "Specialist and dietitian"],
 [dr("sevelamer"), "Age 6+: BSA 0.75–1.2 m²: 800 mg three times daily; ≥1.2 m²: 1.6 g three times daily", "Titrate"],
 [dr("calcitriol"), "Specialist, PTH-guided", "Monitor Ca and PO₄"],
@@ -307,6 +307,9 @@ ${qa("Viva", "At what age should transition planning start?", "Around 11–14 ye
 <li id="ref-8">ICMR STW Chronic Kidney Disease, July 2026 (paediatric points: modified Schwartz, BP under 90th centile, protein for growth).</li>
 <li id="ref-9">Kliegman RM et al. <i>Nelson Textbook of Pediatrics</i>, 22nd ed. 2024 — chapters on CKD, CAKUT and end-stage kidney disease (foundational; local copies are excerpts only).</li>
 <li id="ref-10">Bhutan STG 2024; Bhutan NEML 2025.</li>
+<li id="ref-11">Park MJ, Cho MH. Anemia in children with chronic kidney disease. <i>Child Kidney Dis</i> 2023;27:82–88. <a href="https://doi.org/10.3339/ckd.23.016" target="_blank" rel="noopener">doi:10.3339/ckd.23.016</a></li>
+<li id="ref-12">Ministry of Health, Bhutan. National Essential Medicines Formulary 2022: ferrous sulphate + folic acid tablet (60 mg + 0.4 mg); adult dose 1 tablet every 12 hours.</li>
+<li id="ref-13">NHS Greater Glasgow and Clyde. Anaemia in children with chronic kidney disease (047), reviewed 2022. <a href="https://www.clinicalguidelines.scot.nhs.uk/ggc-paediatric-guidelines/ggc-paediatric-guidelines/kidney-diseases/anaemia-in-children-with-chronic-kidney-disease-047/" target="_blank" rel="noopener">clinicalguidelines.scot.nhs.uk</a></li>
 </ol>
 ` },
 

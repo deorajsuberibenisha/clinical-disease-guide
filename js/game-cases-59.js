@@ -135,9 +135,9 @@
           { t: "Haemolysis", ok: false, why: "ALT 620 is liver cell injury." }
         ] },
       { type: "choose", tag: "Day 3", scene: "<p><b>Day 3:</b> she is drowsy, INR 2.1, with a flap.</p>", q: "Now?", sec: "manage",
-        teach: "INR rise or confusion = acute liver failure: transfer to a liver/transplant-capable centre; consider a 3-day acetylcysteine course in DILI liver failure (especially early encephalopathy); lactulose; vitamin K; avoid sedatives.",
+        teach: "INR rise or confusion = acute liver failure: transfer to a liver/transplant-capable centre; consider a 3-day acetylcysteine course in DILI liver failure (especially early encephalopathy); vitamin K; avoid sedatives; no lactulose (it is for cirrhosis).",
         options: [
-          { t: "Acute liver failure: urgent transfer; consider acetylcysteine; lactulose; vitamin K; no sedatives", ok: true, why: "Early encephalopathy benefits most.", ref: "AASLD" },
+          { t: "Acute liver failure: urgent transfer; consider acetylcysteine; vitamin K; no sedatives", ok: true, why: "Early encephalopathy benefits most.", ref: "AASLD" },
           { t: "Continue observation on the ward", ok: false, harm: 30, why: "Liver failure needs a specialist centre." },
           { t: "Sedate for agitation", ok: false, harm: 30, pit: "sedate", why: "Sedation worsens encephalopathy." },
           { t: "Restart rifampicin", ok: false, harm: 35, pit: "rechallenge", why: "Never during liver failure." }

@@ -88,7 +88,7 @@
       const a = U.num(U.$("[data-k=age]", el)), c = k => U.$(`[data-k=${k}]`, el).checked, out = U.$(".out", el);
       if (!(a > 0)) { out.textContent = "Enter age."; return; }
       const s = (a >= 86 ? 4 : a >= 66 ? 3 : 0) + ["m", "hb", "amt", "inst", "co", "ca"].filter(c).length;
-      out.innerHTML = `<p style="margin:0">NHFS <b>${s}</b>/10 — higher scores predict higher 30-day and 1-year mortality (score 5+ marks a high-risk patient); use it to guide orthogeriatric input and discussions with family, not to deny surgery.</p><ul style="margin:6px 0 0;padding-left:18px"><li>Analgesia now: paracetamol + fascia iliaca block (bupivacaine 0.25% up to 2 mg/kg); cautious opioids.</li><li>Surgery within 36 h; correct only what delays safely (anticoagulation, severe anaemia, uncontrolled heart failure).</li><li>Delirium prevention, pressure care, VTE prophylaxis, mobilise the day after surgery, bone protection and falls assessment.</li></ul>`;
+      out.innerHTML = `<p style="margin:0">NHFS <b>${s}</b>/10 — higher scores predict higher 30-day and 1-year mortality (score 5+ marks a high-risk patient); use it to guide orthogeriatric input and discussions with family, not to deny surgery.</p><ul style="margin:6px 0 0;padding-left:18px"><li>Analgesia now: paracetamol + fascia iliaca block (bupivacaine 0.25% up to 2 mg/kg, never above 150 mg = 60 mL of 0.25%); cautious opioids.</li><li>Surgery within 36 h; correct only what delays safely (anticoagulation, severe anaemia, uncontrolled heart failure).</li><li>Delirium prevention, pressure care, VTE prophylaxis, mobilise the day after surgery, bone protection and falls assessment.</li></ul>`;
     });
   },
 

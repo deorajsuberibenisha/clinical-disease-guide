@@ -90,7 +90,7 @@ ${tbl(["Test", "Note"], [
 { id: "manage", title: "Management", html: `
 <ul>
 <li>Assess and treat dehydration and malnutrition (STG)${r(1)} — see ${dr("ors", "ORS")}; pregnant women and infants dehydrate easily (Merck).</li>
-<li><b>Bhutan</b>: ${dr("metronidazole")} 400 mg 8-hourly for 5 days (STG). Child 5 mg/kg 8-hourly for 5 days (hospital IMNCI 2024).${r(4)}</li>
+<li><b>Bhutan</b>: ${dr("metronidazole")} 400 mg 8-hourly for 5 days (STG). Child 5 mg/kg 8-hourly for 5 days, never above 400 mg a dose (hospital IMNCI 2024).${r(4)}</li>
 <li><b>Alternatives</b> (not on NEML): tinidazole 2 g once with food (children &gt; 3 years 50 mg/kg, max 2 g); nitazoxanide every 12 hours for 3 days (FDA labels).${r(3)}</li>
 <li>Avoid alcohol with metronidazole/tinidazole (FDA label: 3 days after tinidazole).</li>
 <li>Persisting symptoms: retest — treatment failure and resistance occur with every drug (Merck); consider lactose intolerance.</li>
@@ -99,7 +99,7 @@ ${tbl(["Test", "Note"], [
 ` },
 
 { id: "drugs", title: "Medicines", html: `${tbl(["Medicine", "Dose", "Source / notes"], [
-[dr("metronidazole"), "Adult 400 mg 8-hourly × 5 days; child 5 mg/kg 8-hourly × 5 days", "Adult: Bhutan STG; Merck 5–7 days; NEML. Child: Bhutan hospital IMNCI 2024; the WHO Pocket Book 2013 gives 7.5 mg/kg × 7 days"],
+[dr("metronidazole"), "Adult 400 mg 8-hourly × 5 days; child 5 mg/kg 8-hourly × 5 days, never above the adult 400 mg a dose", "Adult: Bhutan STG; Merck 5–7 days; NEML. Child: Bhutan hospital IMNCI 2024; the WHO Pocket Book 2013 gives 7.5 mg/kg × 7 days"],
 ["Tinidazole", "2 g once with food; child &gt; 3 y 50 mg/kg once (max 2 g)", "FDA label; Merck single dose; not on NEML"],
 ["Nitazoxanide", "1–3 y 100 mg; 4–11 y 200 mg; ≥ 12 y 500 mg — every 12 h × 3 days", "FDA label; Merck 3 days; not on NEML"]])}` },
 

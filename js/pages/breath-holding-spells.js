@@ -29,10 +29,10 @@ sections: [
 <div><h4>Two types</h4><p><b>Cyanotic</b> (blue, after crying or anger — common) and <b>pallid</b> (pale, after pain or fright).</p></div>
 <div><h4>Key clue</h4><p>Always a trigger, then crying, then colour change, <b>then</b> limpness or stiffening.</p></div>
 <div><h4>Outlook</h4><p>Stop by age 4 in over half and by 8 in almost all; no brain damage; not epilepsy.</p></div>
-<div><h4>Treat</h4><p>Reassure; lay the child on the side; check haemoglobin; <b>iron</b> 3 mg/kg/day for 12 weeks.</p></div>
+<div><h4>Treat</h4><p>Reassure; lay the child on the side; check haemoglobin; <b>iron</b> 3 mg/kg once a day, maximum 60 mg, for 12 weeks.</p></div>
 <div><h4>Investigate</h4><p>ECG for pallid, frequent or atypical spells; EEG only if seizure features.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Bhutan STG 2024 has no section. Iron deficiency is common in young children, and the peak age of breath-holding spells (6–24 months) overlaps with the peak of iron deficiency anaemia (Leung). NEML 2025 has ferrous sulphate + folic acid tablets; a paediatric iron syrup is not listed, so dose a crushed tablet carefully by weight or use what the hospital stocks (see the Anaemia in children page). Do not start anti-epileptic drugs for typical spells. ${LB.bt()}</p>`)}
+${box("bt", "Bhutan note", `<p>Bhutan STG 2024 has no section. Iron deficiency is common in young children, and the peak age of breath-holding spells (6–24 months) overlaps with the peak of iron deficiency anaemia (Leung). NEML 2025 has ferrous sulphate + folic acid tablets; a paediatric iron syrup is not listed, so dose a crushed tablet carefully by weight (one tablet has 60 mg of elemental iron${r(4)}; 10 kg needs 30 mg, half a tablet) or use what the hospital stocks (see the Anaemia in children page). Do not start anti-epileptic drugs for typical spells. ${LB.bt()}</p>`)}
 ` },
 
 { id: "overview", title: "Types", html: `
@@ -53,7 +53,7 @@ ${F.chart("Cyanotic spell", [F.s("Upsetting event"), F.a, F.e("Crying → forced
 { id: "conflicts", title: "Where guidance differs", html: `
 ${tbl(["Point", "Merck 2025", "Leung 2019", "This guide"], [
 ["Iron without anaemia", "Responds even without anaemia", "Similar response in one study; needs RCTs", "Check Hb and ferritin; give iron if deficient; consider if frequent spells"],
-["Iron dose", "Not given", "Elemental 3 mg/kg/day once daily for 12 weeks (Jain)", "3 mg/kg/day for 12 weeks"],
+["Iron dose", "Not given", "Elemental 3 mg/kg/day once daily for 12 weeks (Jain)", "3 mg/kg once a day, maximum 60 mg, for 12 weeks. The maximum is this app's safety limit: one Bhutan tablet"],
 ["Cold cloth to the face", "May interrupt a spell at onset", "—", "Optional; never shake or put water in the mouth"],
 ["Testing", "ECG + EEG for recurrent pallid spells", "ECG for frequent or atypical pallid spells", "ECG for any pallid or atypical spell"]])}
 ` },
@@ -95,7 +95,7 @@ ${tbl(["Condition", "Clue"], [
 ` },
 
 { id: "staging", title: "Spell check and iron dose tool", html: `
-<p>Enter the features and the child's weight; the tool checks for typical features and warning signs and calculates the iron dose (3 mg/kg/day elemental iron).</p>
+<p>Enter the features and the child's weight; the tool checks for typical features and warning signs and calculates the iron dose (3 mg/kg/day elemental iron, maximum 60 mg).</p>
 <div class="calc" data-calc="bhscheck"></div>
 ` },
 
@@ -111,7 +111,7 @@ ${tbl(["Condition", "Clue"], [
 <li><b>Reassure</b> with a clear explanation — this is the cornerstone of treatment (Leung).${r(2)}</li>
 <li>Avoid reinforcing the behaviour: after recovery, carry on normally; do not give in to demands to prevent a spell (Merck). Be consistent with discipline.</li>
 <li>Avoid known triggers where reasonable, but do not overprotect.</li>
-<li><b>Iron</b>: elemental iron 3 mg/kg/day once daily for 12 weeks; in one study 73% stopped completely (Leung). Treat iron deficiency anaemia fully (Anaemia in children page).</li>
+<li><b>Iron</b>: elemental iron 3 mg/kg once a day, maximum 60 mg, for 12 weeks (11 kg: 33 mg; 20 kg or more: 60 mg); in one study 73% stopped completely (Leung). Treat iron deficiency anaemia fully (Anaemia in children page).</li>
 <li>Treat obstructive sleep apnoea if present (Merck).</li>
 <li><b>No anti-epileptic drugs</b> for breath-holding spells (Leung).</li>
 </ul>
@@ -121,7 +121,7 @@ ${tbl(["Condition", "Clue"], [
 
 { id: "drugs", title: "Medicines", html: `
 ${tbl(["Medicine", "Dose", "Notes"], [
-[dr("ferrous"), "Elemental iron 3 mg/kg/day once daily for 12 weeks (Leung; same as the iron-deficiency treatment dose on the Anaemia in children page)", "Dark stools, constipation; keep out of reach — iron overdose is dangerous"],
+[dr("ferrous"), "Elemental iron 3 mg/kg once a day, maximum 60 mg, for 12 weeks (Leung; same as the iron-deficiency treatment dose on the Anaemia in children page)", "Dark stools, constipation; keep out of reach — iron overdose is dangerous"],
 ["Atropine, piracetam", "Specialist use only for severe pallid spells (Leung)", "Not for routine use"],
 ["Anti-epileptic drugs", "Not indicated (Leung)", "—"]])}
 ` },
@@ -152,7 +152,7 @@ ${fig({ title: "A crying infant", src: "images/crying-infant.jpg", mod: "Photogr
 ` },
 
 { id: "flows", title: "Clinical flowchart", html: `
-${F.chart("Child stops breathing and loses consciousness", [F.d("Clear trigger, crying or pain first, colour change before stiffening, recovery < 1 min?"), F.a, F.b([["No", F.e("Atypical: ECG + EEG; specialist")], ["Yes", F.s("Breath-holding spell")]]), F.a, F.d("Pallid type or family history of sudden death?"), F.a, F.b([["Yes", F.e("ECG (QTc)")], ["No", F.ok("Reassure, Hb, iron 3 mg/kg/day × 12 weeks")]])])}
+${F.chart("Child stops breathing and loses consciousness", [F.d("Clear trigger, crying or pain first, colour change before stiffening, recovery < 1 min?"), F.a, F.b([["No", F.e("Atypical: ECG + EEG; specialist")], ["Yes", F.s("Breath-holding spell")]]), F.a, F.d("Pallid type or family history of sudden death?"), F.a, F.b([["Yes", F.e("ECG (QTc)")], ["No", F.ok("Reassure, Hb, iron 3 mg/kg/day (max 60 mg) × 12 weeks")]])])}
 ` },
 
 { id: "pearls", title: "Clinical pearls and common mistakes", html: `
@@ -175,13 +175,14 @@ ${qa("Specialist", "Which test is needed in pallid or atypical spells?", "ECG wi
 <li id="ref-1">Sulkes SB. Breath-holding spells. Merck Manual Professional Version. 2025. <a href="https://www.merckmanuals.com/professional/pediatrics/behavioral-problems-in-children/breath-holding-spells" target="_blank" rel="noopener">merckmanuals.com</a></li>
 <li id="ref-2">Leung AKC, Leung AAM, Wong AHC, Hon KL. Breath-holding spells in pediatrics: a narrative review of the current evidence. Curr Pediatr Rev 2019;15(1):22-29. <a href="https://doi.org/10.2174/1573396314666181113094047" target="_blank" rel="noopener">doi:10.2174/1573396314666181113094047</a></li>
 <li id="ref-3">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
+<li id="ref-4">Ministry of Health, Bhutan. National Essential Medicines Formulary 2022: ferrous sulphate + folic acid tablet (60 mg + 0.4 mg).</li>
 </ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [
 ["Merck 2025", "<span class='pass'>Read directly</span>", "Full chapter"],
 ["Leung 2019", "<span class='pass'>Read directly</span>", "Full text PMC6696822"],
-["Iron 3 mg/kg/day", "<span class='pass'>2 sources</span>", "Leung (Jain study) + iron-deficiency dose on Anaemia in children page; duration 12 weeks from Leung only"],
+["Iron 3 mg/kg/day", "<span class='pass'>2 sources</span>", "Leung (Jain study) + iron-deficiency dose on Anaemia in children page; duration 12 weeks from Leung only. The 60 mg maximum is the app's safety limit, as on the anaemia page"],
 ["Age and prognosis", "<span class='pass'>2 sources</span>", "Merck + Leung"],
 ["Atropine, piracetam doses", "<span class='unv'>Not read</span>", "Specialist only; not given here"],
 ["Bhutan STG", "<span class='pass'>Checked</span>", "No section; NEML 2025 checked"],

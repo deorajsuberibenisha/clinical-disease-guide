@@ -29,7 +29,7 @@ sections: [
 <div><h4>Low risk</h4><p>MASCC ≥ 21 → oral/outpatient option.</p></div>
 <div><h4>Persistent fever</h4><p>Day 4–7: think fungus (Merck).</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>No neutropenic sepsis section in the Bhutan STG 2024 ${r(3)}. Chemotherapy is given mainly at JDWNRH (Thimphu), and patients go home to districts where the first fever will be seen at a BHU or district hospital ${LB.loc()}. Piperacillin-tazobactam and meropenem are <b>not on the Bhutan NEML 2025</b> ${r(5)}; where they are not stocked, give ${dr("ceftriaxone")} + ${dr("gentamicin")} (aminoglycoside for Pseudomonas cover; ${dr("vancomycin")} and liposomal amphotericin B are on the NEML) ${LB.exp()} — the first dose <b>before</b> referral, take blood cultures if possible, and phone the oncology team. Every chemotherapy patient should carry a card saying "neutropenic risk — antibiotics within 1 hour" ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>No neutropenic sepsis section in the Bhutan STG 2024 ${r(3)}. Chemotherapy is given mainly at JDWNRH (Thimphu), and patients go home to districts where the first fever will be seen at a BHU or district hospital ${LB.loc()}. Piperacillin-tazobactam and meropenem are <b>not on the Bhutan NEML 2025</b> ${r(5)}; where they are not stocked, give ${dr("ceftriaxone")} 2 g + ${dr("gentamicin")} 5 mg/kg IV (adult first doses; 2 g = 8 vials of 250 mg) (aminoglycoside for Pseudomonas cover; ${dr("vancomycin")} and liposomal amphotericin B are on the NEML) ${LB.exp()} — the first dose <b>before</b> referral, take blood cultures if possible, and phone the oncology team. Every chemotherapy patient should carry a card saying "neutropenic risk — antibiotics within 1 hour" ${LB.loc()}.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "The condition", html: `
@@ -91,7 +91,7 @@ ${tbl(["Test", "Point"], [
 <h4>First hour</h4>
 <ol>
 <li>Triage as an emergency; ABC; IV access; blood cultures (do not delay antibiotics).</li>
-<li>${dr("piptazo")} 4.5 g IV (child 90 mg/kg, max 4.5 g) — within 1 hour (NICE) ${r(1)}.</li>
+<li>${dr("piptazo")} 4.5 g IV (child: 100 mg/kg of piperacillin, max 4 g of piperacillin = one 4.5 g vial${r(6)}) — within 1 hour (NICE) ${r(1)}.</li>
 <li>Sepsis signs or shock: fluids per sepsis-adult/sepsis-child; add ${dr("gentamicin")}; add ${dr("vancomycin")} if line infection, MRSA, skin/soft tissue infection or Gram-positive in blood (Merck) ${r(2)}.</li>
 <li>Penicillin allergy (non-severe): ${dr("meropenem")}; severe allergy: discuss with microbiology ${LB.exp()}.</li>
 </ol>
@@ -117,7 +117,7 @@ ${tbl(["Test", "Point"], [
 
 { id: "drugs", title: "Medicines", html: `
 ${tbl(["Drug", "Dose", "Note"], [
-[dr("piptazo"), "4.5 g IV every 6–8 h (child 90 mg/kg every 6–8 h)", "First line (NICE)"],
+[dr("piptazo"), "4.5 g IV every 6–8 h. Child: 100 mg/kg of piperacillin every 6 h (every 8 h under 6 months), max 4 g of piperacillin a dose. 20 kg: 2 g of piperacillin = 2.25 g of the vial powder" + r(6), "First line (NICE)"],
 [dr("meropenem"), "1 g IV every 8 h (child 20 mg/kg)", "ESBL risk, allergy, deterioration"],
 [dr("gentamicin"), "5–7 mg/kg IV once daily", "Shock — monitor levels/kidneys"],
 [dr("vancomycin"), "15–20 mg/kg IV every 8–12 h", "Only for specific Gram-positive indications (Merck)"],
@@ -185,6 +185,7 @@ ${qa("Specialist", "What MASCC score is low risk and what does it allow?", "≥ 
 <li id="ref-3">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024 (no neutropenic sepsis section).</li>
 <li id="ref-4">Klastersky J, et al. The MASCC risk index. J Clin Oncol 2000;18:3038–51 (not read directly).</li>
 <li id="ref-5">Department of Medical Supplies and Health Technology, Bhutan. National Essential Medicines List 2025 (piperacillin-tazobactam, meropenem, G-CSF not listed).</li>
+<li id="ref-6">Royal Children's Hospital Melbourne. Clinical Practice Guideline: antimicrobial guidelines. <a href="https://www.rch.org.au/clinicalguide/guideline_index/antibiotics/" target="_blank" rel="noopener">rch.org.au</a></li>
 </ol>
 ` },
 

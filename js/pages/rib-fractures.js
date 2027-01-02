@@ -82,7 +82,7 @@ ${tbl(["Test", "Use"], [
 <ul>
 <li>ABC; oxygen; treat pneumothorax/haemothorax with chest drain (see trauma-adult).</li>
 <li>Analgesia: regular ${dr("paracetamol")} + ${dr("ibuprofen")} (if no contraindication) ± ${dr("tramadol")} or ${dr("morphine")} ${LB.exp()}.</li>
-<li>Intercostal nerve block with ${dr("bupivacaine")} or epidural if unable to cough despite analgesia (Merck) ${r(1)}.</li>
+<li>Intercostal nerve block with ${dr("bupivacaine")} or epidural if unable to cough despite analgesia (Merck) ${r(1)}. Most bupivacaine: 2 mg/kg, never above 150 mg, counting <b>all levels together</b>.${r(4)}</li>
 <li>Deep breathing, incentive spirometry, cough with pillow splinting, early mobilisation (Merck).</li>
 <li>No strapping (Merck).</li>
 <li>Flail chest: oxygen, analgesia, ventilation if needed; surgical fixation in selected cases (Merck) ${r(2)}.</li>
@@ -95,7 +95,7 @@ ${tbl(["Drug", "Dose", "Note"], [
 [dr("ibuprofen"), "400 mg three times daily", "Avoid in kidney disease, older frail " + LB.exp()],
 [dr("tramadol"), "50–100 mg 6-hourly", "Nausea, confusion in elderly"],
 [dr("morphine"), "2.5–5 mg oral/IV titrated", "Monitor breathing"],
-[dr("bupivacaine"), "0.25–0.5%, 3–5 mL per level (max 2 mg/kg)", "Intercostal block " + LB.exp()]])}
+[dr("bupivacaine"), "0.25–0.5%, 3–5 mL per level. Total over ALL levels: max 2 mg/kg, never above 150 mg" + r(4), "Intercostal block " + LB.exp() + ". 50 kg: 100 mg = 20 mL of 0.5%, so 4 levels of 5 mL. 80 kg: 2 × 80 = 160 mg, so stop at 150 mg = 30 mL of 0.5%"]])}
 ` },
 
 { id: "populations", title: "Special groups", html: `
@@ -144,6 +144,7 @@ ${qa("Specialist", "Options when analgesics fail?", "Intercostal block or epidur
 <li id="ref-1">Merck Manual Professional Version. Rib fracture. <a href="https://www.merckmanuals.com/professional/injuries-poisoning/thoracic-trauma/rib-fracture" target="_blank" rel="noopener">merckmanuals.com</a></li>
 <li id="ref-2">Merck Manual Professional Version. Flail chest. <a href="https://www.merckmanuals.com/professional/injuries-poisoning/thoracic-trauma/flail-chest" target="_blank" rel="noopener">merckmanuals.com</a></li>
 <li id="ref-3">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024, 13.2 Fractures and dislocations; National Essential Medicines List 2025.</li>
+<li id="ref-4">Ministry of Health, Bhutan. National Essential Medicines Formulary 2022 (bupivacaine: at most 150 mg) and 2016 edition (2 mg/kg without adrenaline).</li>
 </ol>
 ` },
 

@@ -17,7 +17,7 @@ sections: [
 <div><h4>Infants</h4><p>Bulging fontanelle, irritability, vomiting, poor feeding; think <b>abusive head trauma</b>.</p></div>
 <div><h4>STG</h4><p>Oxygen, head up 15–30°, IV saline, one stat antibiotic dose before transfer, refer immediately with an escort. It does not ask for a course.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>STG §12.1.4 (acute brain injury in children) asks for oxygen, IV normal saline, a stat antibiotic and immediate escorted referral. CT and neurosurgery are mainly at the national referral hospital, so PECARN helps decide who must travel and who can be observed safely. ${LB.bt()}</p>`)}
+${box("bt", "Bhutan note", `<p>STG §12.1.4 (acute brain injury in children) asks for oxygen, IV normal saline, a stat antibiotic and immediate escorted referral. CT and neurosurgery are mainly at the national referral hospital, so PECARN helps decide who must travel and who can be observed safely.</p><p>Mannitol 20% and 3% saline are listed only for regional and national referral hospitals ${r(12)}. A district may have neither: head up 30°, oxygen, protect the airway, keep the blood pressure normal, treat fits, and do not delay transfer. ${LB.bt()}</p>`)}
 ` },
 
 { id: "overview", title: "Causes and injury patterns", html: `
@@ -66,13 +66,13 @@ ${tbl(["Consider", "Why"], [["Abusive head trauma", "Infants: unexplained or inc
 { id: "manage", title: "Management", html: `
 <h3>A. Minor injury</h3>
 <ul><li>PECARN very low risk: discharge with advice; intermediate: observe 4–6 hours (CT if symptoms persist or worsen).</li>
-<li>${dr("paracetamol")} 15 mg/kg for pain.</li></ul>
+<li>${dr("paracetamol")} 15 mg/kg 6-hourly for pain (max 1 g a dose, 4 g a day).${r(7)}</li></ul>
 <h3>B. Moderate or severe injury</h3>
 <ol><li>Airway (intubation by a skilled person if GCS 8 or less), oxygen to SpO₂ 94–98%.</li>
-<li>Avoid hypotension: 0.9% saline 10–20 mL/kg boluses; maintain BP for age.</li>
+<li>Avoid hypotension: 0.9% saline 10–20 mL/kg boluses (max 1 litre each${r(8)}); maintain BP for age.</li>
 <li>Glucose 4–10 mmol/L; treat seizures (see epilepsy, children).</li>
 <li>Head up 30°, neutral neck; avoid fever.</li>
-<li>Herniation: ${dr("hypertonic_saline", "3% saline")} 3–5 mL/kg over 10–20 minutes, or ${dr("mannitol")} 0.5–1 g/kg; urgent neurosurgery.</li>
+<li>Herniation: ${dr("hypertonic_saline", "3% saline")} 3–5 mL/kg (max 250 mL) over 10–20 minutes, or ${dr("mannitol")} 0.5–1 g/kg (max 50 g);${r(9, 10)} urgent neurosurgery.</li>
 <li>${dr("tranexamic_acid")} 15 mg/kg (max 1 g) within 3 hours is used by many trauma services (evidence extrapolated from adults).</li>
 <li>Open or penetrating skull fracture: antibiotic (e.g. ceftriaxone); tetanus prophylaxis.</li>
 <li>Closed basal skull fracture, with or without CSF leak: no routine antibiotic course, because trials do not show that it prevents meningitis.${r(5)} The STG asks for one stat dose before a child with brain injury is referred: give it, or ask the receiving doctor.${r(4)} Fever with neck stiffness or new drowsiness: treat as meningitis at once.</li>
@@ -83,11 +83,11 @@ ${tbl(["Consider", "Why"], [["Abusive head trauma", "Infants: unexplained or inc
 
 { id: "drugs", title: "Medicines and doses", html: `
 ${tbl(["Drug", "Child dose", "Notes"], [
-[dr("hypertonic_saline"), "3%: 3–5 mL/kg over 10–20 min", "Herniation"],
-[dr("mannitol"), "0.5–1 g/kg over 15–20 min", "Avoid in hypotension"],
+[dr("hypertonic_saline"), "3%: 3–5 mL/kg (max 250 mL) over 10–20 min. 20 kg: 60–100 mL", "Herniation"],
+[dr("mannitol"), "0.5–1 g/kg (max 50 g) over 15–20 min", "Avoid in hypotension"],
 [dr("tranexamic_acid"), "15 mg/kg (max 1 g) within 3 h", "Extrapolated from adult data"],
-[dr("paracetamol"), "15 mg/kg 6-hourly", "Analgesia"],
-[dr("levetiracetam"), "20–40 mg/kg IV load", "Seizures"]])}
+[dr("paracetamol"), "15 mg/kg 6-hourly, max 1 g a dose; max 60 mg/kg a day, never over 4 g. IV at 10 kg or less: 7.5 mg/kg, max 30 mg/kg a day" + r(7, 11), "Analgesia"],
+[dr("levetiracetam"), "40 mg/kg IV over 5–15 minutes (max 3 g). 20 kg: 800 mg", "Seizures"]])}
 ` },
 
 { id: "populations", title: "Infants and adolescents", html: `
@@ -139,6 +139,12 @@ ${qa("Intern/MO", "Name features suggesting abusive head trauma.", "Inconsistent
 <li id="ref-4">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024, §12.1.4 Acute brain injury.</li>
 <li id="ref-5">Ratilal BO, Costa J, Pappamikail L, Sampaio C. Antibiotic prophylaxis for preventing meningitis in patients with basilar skull fractures. <i>Cochrane Database Syst Rev</i> 2015;(4):CD004884. <a href="https://doi.org/10.1002/14651858.CD004884.pub4" target="_blank" rel="noopener">doi:10.1002/14651858.CD004884.pub4</a></li>
 <li id="ref-6">Emergency Medical Services Division, Ministry of Health, Bhutan. Clinical Orientation Manual 2018, chapter 11 (head injury).</li>
+<li id="ref-7">Royal Children's Hospital Melbourne. Clinical Practice Guideline: acute pain management. <a href="https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/" target="_blank" rel="noopener">rch.org.au</a></li>
+<li id="ref-8">Inwald DP, Canter R, Woolfall K, et al. Restricted fluid bolus volume in early septic shock: results of the Fluids in Shock pilot trial. Arch Dis Child. 2019;104:426-431. <a href="https://doi.org/10.1136/archdischild-2018-314924" target="_blank" rel="noopener">doi</a></li>
+<li id="ref-9">Lui A, Kumar KK, Grant GA. Management of severe traumatic brain injury in pediatric patients. Front Toxicol. 2022;4:910972. <a href="https://doi.org/10.3389/ftox.2022.910972" target="_blank" rel="noopener">doi</a></li>
+<li id="ref-10">Children's Hospital Colorado. Clinical pathway: diabetic ketoacidosis (mannitol 1 g/kg, maximum 50 g). <a href="https://www.childrenscolorado.org/globalassets/healthcare-professionals/clinical-pathways/diabetic-ketoacidosis.pdf" target="_blank" rel="noopener">childrenscolorado.org</a></li>
+<li id="ref-11">Paracetamol 10 mg/mL solution for infusion: UK product information. <a href="https://www.medicines.org.uk/emc/product/15148/smpc" target="_blank" rel="noopener">medicines.org.uk</a></li>
+<li id="ref-12">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
 </ol>
 ` },
 

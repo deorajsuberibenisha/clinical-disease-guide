@@ -18,7 +18,7 @@ sections: [
 <div><h4>Thrill</h4><p>Saphena varix.</p></div>
 <div><h4>Irreducible</h4><p>Emergency.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Hernia repair is done at district hospitals with surgeons; refer femoral hernias promptly; consider filariasis and STI-related nodes in southern districts, and TB psoas abscess ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>Hernia repair is done at district hospitals with surgeons; refer femoral hernias promptly; consider STI-related nodes and TB psoas abscess ${LB.loc()}.</p><p>Filariasis: WHO's 2024 report does not name Bhutan among the countries with lymphatic filariasis; India, Nepal and Bangladesh are named ${r(4)}. No survey from Bhutan was found, so ask about living or working in those countries; do not rule it out by address alone.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Overview", html: `
@@ -55,7 +55,7 @@ ${box("bt", "Bhutan note", `<p>Hernia repair is done at district hospitals with 
 ` },
 
 { id: "drugs", title: "Medicines", html: `
-<p>Analgesia; ${dr("doxycycline")} (LGV); ${dr("albendazole")} with DEC/ivermectin per filariasis programme.</p>
+<p>Analgesia; ${dr("doxycycline")} (LGV); ${dr("albendazole")} with DEC or ivermectin only for proven filariasis, with specialist advice.</p>
 ` },
 
 { id: "populations", title: "Special groups", html: `
@@ -96,7 +96,8 @@ ${qa("Specialist", "Femoral hernia management?", "Urgent repair.")}
 <ol>
 <li id="ref-1">HerniaSurge Group. International guidelines for groin hernia management (2018) (recalled, not searched this batch). <a href="https://pubmed.ncbi.nlm.nih.gov/29330835/" target="_blank" rel="noopener">PubMed</a></li>
 <li id="ref-2">NICE NG12. Suspected cancer: lymphadenopathy (recalled). <a href="https://www.nice.org.uk/guidance/ng12" target="_blank" rel="noopener">NICE</a></li>
-<li id="ref-3">WHO. Lymphatic filariasis (recalled). <a href="https://www.who.int/news-room/fact-sheets/detail/lymphatic-filariasis" target="_blank" rel="noopener">WHO</a></li></ol>
+<li id="ref-3">WHO. Lymphatic filariasis (recalled). <a href="https://www.who.int/news-room/fact-sheets/detail/lymphatic-filariasis" target="_blank" rel="noopener">WHO</a></li>
+<li id="ref-4">World Health Organization. Global programme to eliminate lymphatic filariasis: progress report, 2024. <i>Wkly Epidemiol Rec</i> 2025;100(40):439–449 (Table 1). <a href="https://www.who.int/publications/i/item/who-wer10040-439-449" target="_blank" rel="noopener">WHO</a></li></ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `

@@ -8,7 +8,7 @@ paracetamol: {
   ind: "<p>First-line pain relief and fever control, including before a surgical diagnosis is made: early analgesia does not hide appendicitis or delay the decision to operate.</p>",
   ci: "<p>Severe liver impairment; use the lower dose in chronic alcohol use, malnutrition and weight under 50 kg.</p>",
   adult: "<p><b>1 g every 4–6 hours</b> by mouth or IV (IV over 15 minutes), <b>maximum 4 g in 24 hours</b>. Weight under 50 kg, or risk factors for liver toxicity: <b>15 mg/kg per dose, maximum 60 mg/kg/day</b> (3 g/day).</p>",
-  child: "<p><b>15 mg/kg per dose every 4–6 hours</b>, maximum 4 doses (60 mg/kg) a day and never more than 1 g per dose. <b>IV under 10 kg: 7.5–10 mg/kg per dose</b> (maximum 30 mg/kg/day). Rectal: same per-dose amount when oral is impossible.</p>",
+  child: "<p><b>15 mg/kg per dose every 4–6 hours</b>, maximum 4 doses (60 mg/kg) a day and never more than 1 g per dose. <b>IV at 10 kg or less: 7.5 mg/kg per dose</b> (maximum 30 mg/kg/day). Rectal: same per-dose amount when oral is impossible.</p>",
   neo: "<p>Term neonates: 10–15 mg/kg every 6–8 hours orally (maximum 60 mg/kg/day); IV 7.5 mg/kg every 8 hours (specialist).</p>",
   preg: "<p>Analgesic of choice in pregnancy.</p>", bf: "<p>Compatible.</p>",
   renal: "<p>CrCl under 30 mL/min: give at least 6 hours apart.</p>",

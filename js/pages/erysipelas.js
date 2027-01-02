@@ -18,7 +18,7 @@ sections: [
 <div><h4>Entry</h4><p>Toe-web tinea.</p></div>
 <div><h4>Danger</h4><p>Necrotising fasciitis.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>In Bhutan, farmers and people working barefoot or in wet boots often have toe-web tinea and cracked heels that let streptococci in; treat at the BHU with oral ${dr("amoxicillin")} or penicillin V, refer to the district hospital for IV ${dr("benzylpenicillin")} if febrile and unwell, and consider monthly ${dr("benzathine_pen")} for frequent recurrences in lymphoedema (including filarial lymphoedema in southern districts) ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>In Bhutan, farmers and people working barefoot or in wet boots often have toe-web tinea and cracked heels that let streptococci in; treat at the BHU with oral ${dr("amoxicillin")} or penicillin V, refer to the district hospital for IV ${dr("benzylpenicillin")} if febrile and unwell, and consider monthly ${dr("benzathine_pen")} for frequent recurrences in lymphoedema ${LB.loc()}.</p><p>Filarial lymphoedema: WHO's 2024 report does not name Bhutan among the countries with lymphatic filariasis; India, Nepal and Bangladesh are named ${r(3)}. No survey from Bhutan was found, so ask about living or working in those countries; do not rule it out by address alone.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Overview", html: `
@@ -95,7 +95,8 @@ ${qa("Specialist", "Milian ear sign?", "Ear involvement — favours erysipelas o
 { id: "refs", title: "References", html: `
 <ol>
 <li id="ref-1">StatPearls. Erysipelas (IDSA 2014 summary, Cochrane prophylaxis) (via search summary). <a href="https://www.statpearls.com/point-of-care/21289" target="_blank" rel="noopener">StatPearls</a></li>
-<li id="ref-2">NICE NG141 Cellulitis and erysipelas: antimicrobial prescribing (via search summary). <a href="https://nice.org.uk/guidance/ng141/resources/visual-summary-pdf-6908401837" target="_blank" rel="noopener">NICE</a></li></ol>
+<li id="ref-2">NICE NG141 Cellulitis and erysipelas: antimicrobial prescribing (via search summary). <a href="https://nice.org.uk/guidance/ng141/resources/visual-summary-pdf-6908401837" target="_blank" rel="noopener">NICE</a></li>
+<li id="ref-3">World Health Organization. Global programme to eliminate lymphatic filariasis: progress report, 2024. <i>Wkly Epidemiol Rec</i> 2025;100(40):439–449 (Table 1). <a href="https://www.who.int/publications/i/item/who-wer10040-439-449" target="_blank" rel="noopener">WHO</a></li></ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `

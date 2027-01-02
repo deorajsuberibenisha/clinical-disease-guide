@@ -21,14 +21,14 @@ sections: [
 { id: "glance", title: "At a glance", html: `
 <p class="lead">Calculate the <b>maximum dose in mL</b> before injecting ${LB.exp()}. Toxicity: agitation, seizures, arrhythmia, collapse — may occur some time after injection (AAGBI).${r(1)} <b>Stop</b>, help, oxygen/airway, IV access, benzodiazepine for seizures, <b>20% lipid 1.5 mL/kg</b> then 15 mL/kg/h; CPR may need > 1 hour (AAGBI).${r(1)}</p>
 <div class="glance">
-<div><h4>Lignocaine</h4><p>3 mg/kg.</p></div>
-<div><h4>With adrenaline</h4><p>7 mg/kg.</p></div>
-<div><h4>Bupivacaine</h4><p>2 mg/kg.</p></div>
+<div><h4>Lignocaine</h4><p>Plain 3 mg/kg, max 200 mg.</p></div>
+<div><h4>With adrenaline</h4><p>7 mg/kg, max 500 mg.</p></div>
+<div><h4>Bupivacaine</h4><p>2 mg/kg, max 150 mg.</p></div>
 <div><h4>Warning</h4><p>Tingling lips.</p></div>
 <div><h4>Rescue</h4><p>Lipid 20%.</p></div>
 <div><h4>Arrest</h4><p>Long CPR.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>NEML 2025 lists lignocaine 2% (plain and with adrenaline), ${dr("bupivacaine")} 0.5% and ${dr("lipid_emulsion")} 20% ${r(2)}. Every operating theatre, labour room and emergency department using blocks should keep a labelled lipid rescue pack ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>NEML 2025 lists lignocaine 2% (plain and with adrenaline), ${dr("bupivacaine")} 0.5% and ${dr("lipid_emulsion")} 20% ${r(2)}. <b>Lipid emulsion is listed for national and regional referral hospitals only</b>: check your stock before any large block. If there is none: stop injecting, give oxygen, stop fits with a benzodiazepine, start CPR if needed, and call the referral hospital at once. Where it is stocked, every operating theatre, labour room and emergency department using blocks should keep a labelled lipid rescue pack ${LB.loc()}.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Maximum doses (standard limits)", html: `
@@ -36,7 +36,7 @@ ${tbl(["Drug", "Max dose", "1% = 10 mg/mL"], [
 ["Lignocaine plain", "3 mg/kg (max 200 mg)", "70 kg: 20 mL of 1%; 10 mL of 2%"],
 ["Lignocaine + adrenaline", "7 mg/kg (max 500 mg)", "70 kg: 24.5 mL of 2%"],
 ["Bupivacaine", "2 mg/kg (max 150 mg)", "70 kg: 28 mL of 0.5% (cap 30 mL)"]])}
-<p>Limits are approximate and site-dependent ${LB.exp()}.</p>
+<p>These are the Bhutan formulary limits.${r(3)} They are the total for all injections together. 80 kg, plain lignocaine: 3 × 80 = 240 mg, so stop at 200 mg = 20 mL of 1% or 10 mL of 2%. Use less where the blood supply is rich, such as the ribs ${LB.exp()}.</p>
 ` },
 
 { id: "patho", title: "Mechanism", html: `
@@ -94,7 +94,7 @@ ${tbl(["Drug", "Dose", "Note"], [
 [dr("lipid_emulsion"), "20%: 1.5 mL/kg over 1 min; 15 mL/kg/h; max 12 mL/kg", "AAGBI"],
 [dr("midazolam"), "1–2 mg IV increments", "Seizures"],
 [dr("diazepam"), "5 mg IV increments", "Seizures"],
-[dr("bupivacaine"), "Max 2 mg/kg", "Most cardiotoxic"]])}
+[dr("bupivacaine"), "Max 2 mg/kg, never above 150 mg", "Most cardiotoxic"]])}
 ` },
 
 { id: "populations", title: "Special groups", html: `
@@ -133,7 +133,7 @@ ${tbl(["Mistake", "Why harmful", "Prevention"], [
 ` },
 
 { id: "qbank", title: "Question bank", html: `
-${qa("Student", "Max plain lignocaine dose?", "3 mg/kg, max 200 mg (expert).")}
+${qa("Student", "Max plain lignocaine dose?", "3 mg/kg, max 200 mg (Bhutan formulary).")}
 ${qa("Intern/MO", "Lipid bolus dose?", "20% 1.5 mL/kg over 1 min (AAGBI).")}
 ${qa("Specialist", "Maximum cumulative lipid?", "12 mL/kg (AAGBI).")}
 ` },
@@ -142,13 +142,14 @@ ${qa("Specialist", "Maximum cumulative lipid?", "12 mL/kg (AAGBI).")}
 <ol>
 <li id="ref-1">Association of Anaesthetists (AAGBI). Quick Reference Handbook 3-10: Local anaesthetic toxicity (reproduced by NHS Lothian). <a href="https://www.rightdecisions.scot.nhs.uk/sjh-theatres-and-anaesthetics/anaesthetic-emergencies/3-10-local-anaesthetic-toxicity/" target="_blank" rel="noopener">rightdecisions.scot.nhs.uk</a></li>
 <li id="ref-2">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
+<li id="ref-3">Ministry of Health, Bhutan. National Essential Medicines Formulary 2022 (lignocaine: at most 200 mg plain, 500 mg with adrenaline; bupivacaine: at most 150 mg) and 2016 edition (lignocaine 3 mg/kg plain; bupivacaine 2 mg/kg).</li>
 </ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [
 ["AAGBI QRH 3-10", "<span class='pass'>Read directly</span>", "Steps, lipid regimen"],
 ["NEML 2025", "<span class='pass'>Checked</span>", "LA, lipid listed"],
-["Max dose figures", "<span class='warn'>Expert / standard limits</span>", "Marked"],
+["Max dose figures", "<span class='pass'>Checked</span>", "Bhutan formulary 2016 and 2022"],
 ["Calculator", "<span class='pass'>Tested</span>", "lasttox"]], "qc")}` }
 ]
 });

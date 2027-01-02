@@ -27,7 +27,7 @@ sections: [
 <p class="lead">Good symptom care keeps patients on schedule and alive. The two priorities are <b>preventing nausea and vomiting</b> and treating <b>fever during neutropenia</b> as an emergency ${r(1)} ${r(2)}.</p>
 <div class="glance">
 <div><h4>Nausea</h4><p>Match prophylaxis to the regimen. Without an NK1 antagonist (as in Bhutan): ondansetron + dexamethasone + <b>olanzapine</b> for highly emetogenic chemotherapy ${r(1)}.</p></div>
-<div><h4>Fever</h4><p>Unwell or temperature &gt;38 °C on chemotherapy → treat as neutropenic sepsis: cultures, IV ${dr("piptazo", "piperacillin–tazobactam")} immediately ${r(2)} ${P("fever-approach", "Fever approach")}.</p></div>
+<div><h4>Fever</h4><p>Unwell or temperature &gt;38 °C on chemotherapy → treat as neutropenic sepsis: cultures, IV ${dr("piptazo", "piperacillin–tazobactam")} immediately (not stocked: ceftriaxone + gentamicin) ${r(2)} ${P("fever-approach", "Fever approach")}.</p></div>
 <div><h4>Mouth, gut</h4><p>Mouth care, nystatin/fluconazole for thrush; loperamide and fluids for diarrhoea (exclude infection); laxatives with opioids/antiemetics ${LB.exp("STANDARD")}.</p></div>
 <div><h4>Leaks</h4><p>Pain or swelling at the drip site → stop the infusion, aspirate, elevate, call oncology (extravasation) ${LB.exp("STANDARD")}.</p></div>
 </div>
@@ -96,7 +96,7 @@ ${tbl(["Symptom on chemotherapy", "Also consider"], [
 </ul>
 <h3>Neutropenic sepsis ${r(2)}</h3>
 <ul>
-<li>Suspect in anyone unwell on anticancer treatment; refer immediately; give IV piperacillin–tazobactam without waiting for the count.</li>
+<li>Suspect in anyone unwell on anticancer treatment; refer immediately; give IV piperacillin–tazobactam without waiting for the count. If it is not stocked (it is not on NEML 2025 ${r(3)}), give ${dr("ceftriaxone")} 2 g + ${dr("gentamicin")} 5 mg/kg IV now (adult first doses; 2 g = 8 vials of 250 mg): see ${P("febrile-neutropenia", "Febrile neutropenia")}.</li>
 <li>Confirm: neutrophils ≤0.5 ×10⁹/L with temperature &gt;38 °C or sepsis signs; risk-stratify — low risk may complete treatment as outpatient.</li>
 <li>Prevention: fluoroquinolone (ciprofloxacin) prophylaxis when significant neutropenia is expected; no routine G-CSF.</li>
 </ul>
@@ -117,7 +117,7 @@ ${tbl(["Drug", "Use", "NEML 2025"], [
 [dr("olanzapine"), "10 mg in HEC regimens " + r(1), "10 mg tablet"],
 [dr("dexamethasone"), "Antiemetic backbone " + r(1), "Tablet, injection"],
 [dr("metoclopramide"), "Breakthrough nausea " + LB.exp("STANDARD"), "Tablet, injection"],
-[dr("piptazo", "Piperacillin–tazobactam"), "Neutropenic sepsis " + r(2), "Referral hospitals"],
+[dr("piptazo", "Piperacillin–tazobactam"), "Neutropenic sepsis " + r(2), "Not on NEML 2025 " + r(3) + "; ask the referral hospital pharmacy"],
 [dr("loperamide"), "Diarrhoea (no infection) " + LB.exp("STANDARD"), "Listed"],
 ["Aprepitant / palonosetron", "Best HEC regimens " + r(1), "Not found " + r(3)]
 ])}
@@ -141,7 +141,7 @@ ${tbl(["Situation", "What to do"], [
 { id: "images", title: "Images", html: `<p>No licensed image used.</p>` },
 
 { id: "flows", title: "Flowchart", html: `
-${F.chart("Patient on chemotherapy, unwell", [F.d("Fever or sepsis signs?"), F.a, F.b([["Yes", F.e("Neutropenic sepsis: cultures, IV piperacillin–tazobactam now")], ["No", F.s("Nausea / mouth / bowel / fatigue — symptom plan; review next cycle")]])])}
+${F.chart("Patient on chemotherapy, unwell", [F.d("Fever or sepsis signs?"), F.a, F.b([["Yes", F.e("Neutropenic sepsis: cultures, IV piperacillin–tazobactam now (not stocked: ceftriaxone + gentamicin now)")], ["No", F.s("Nausea / mouth / bowel / fatigue — symptom plan; review next cycle")]])])}
 ` },
 
 { id: "pearls", title: "Pearls and pitfalls", html: `

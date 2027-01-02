@@ -63,7 +63,7 @@ mannitol: {
   ind: "<p>Raised intracranial pressure with signs of herniation (large haemorrhage or malignant MCA infarction with falling consciousness, unequal pupils), as a bridge to decompression; head injury with herniation.</p>",
   ci: "<p>Anuria, severe dehydration, pulmonary oedema, active intracranial bleeding (relative; used in practice as a bridge), serum osmolality over 320 mOsm/kg.</p>",
   adult: "<p><b>0.25–1 g/kg IV over 20–30 minutes</b> (20% solution = 0.2 g/mL: a 60 kg adult at 0.5 g/kg = 30 g = 150 mL), repeated every 4–8 hours if needed (NEMF 0.25–2 g/kg). Insert a urinary catheter.</p>",
-  child: "<p>0.25–1 g/kg IV over 20–30 min (specialist); NEMF lists paediatric dosing.</p>",
+  child: "<p>0.25–1 g/kg (maximum 50 g) IV over 20–30 min (specialist); NEMF lists paediatric dosing.</p>",
   preg: "<p>Use only if clearly needed.</p>", bf: "<p>Probably compatible.</p>",
   renal: "<p class='warn'>Can cause AKI; stop if osmolar gap over 20 or osmolality over 320 mOsm/kg.</p>", hep: "<p>No change.</p>",
   ae: "<p>Dehydration, hypotension, electrolyte disturbance (high or low sodium, low potassium), AKI, rebound oedema, fluid overload (initially).</p>",

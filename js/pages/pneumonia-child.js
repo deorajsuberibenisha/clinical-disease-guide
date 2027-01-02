@@ -15,7 +15,7 @@ sections: [
 <div><h4>Diagnose</h4><p>Cough or difficult breathing <b>+</b> fast breathing (≥50/min at 2–11 months; ≥40/min at 1–5 years; ≥60/min under 2 months) or chest indrawing.</p></div>
 <div><h4>Severe = danger signs</h4><p>Unable to drink/breastfeed, vomiting everything, convulsions, lethargy, stridor in a calm child — or SpO₂ &lt;90% — means <b>severe pneumonia</b>: admit.</p></div>
 <div><h4>Non-severe (home)</h4><p>Oral ${dr("amoxicillin")} <b>40 mg/kg per dose twice daily for 5 days</b>. With chest indrawing it is always 5 days. Review after 3 days.</p></div>
-<div><h4>Severe (hospital)</h4><p>${dr("ampicillin")} 50 mg/kg 6-hourly (or benzylpenicillin) <b>+</b> ${dr("gentamicin")} 7.5 mg/kg once daily, for at least 5 days.</p></div>
+<div><h4>Severe (hospital)</h4><p>${dr("ampicillin")} 50 mg/kg 6-hourly (max 2 g a dose; or benzylpenicillin) <b>+</b> ${dr("gentamicin")} 7.5 mg/kg once daily (max 320 mg), for at least 5 days.</p></div>
 <div><h4>Oxygen</h4><p>Give when SpO₂ is <b>below 90%</b>; aim to keep it above 90% (ideally ≥92%).</p></div>
 <div><h4>Red flags</h4><ul><li>Any danger sign or stridor</li><li>SpO₂ &lt;90%, grunting, cyanosis</li><li>No improvement in 48 h</li></ul></div>
 <div><h4>Always</h4><p>Count the rate over a full minute when calm; think TB and HIV if not improving; check the vaccination record.</p></div>
@@ -300,7 +300,7 @@ ${qa("Intern/MO", "What makes a child's pneumonia severe?", "Any general danger 
 ${qa("Intern/MO", "A 3-year-old has fast breathing but no indrawing and no danger signs. Classify and manage.", "Non-severe pneumonia: oral amoxicillin 40 mg/kg per dose twice daily, review after 3 days. Give 5 days (Bhutan IMNCI 2025); WHO accepts 3 days for fast breathing alone where HIV prevalence is low. If there were chest indrawing, it would be 5 days in every setting.")}
 </div>
 <div class="qgroup"><h3>Treatment</h3>
-${qa("Intern/MO", "Antibiotics for severe pneumonia in a child?", "Ampicillin 50 mg/kg IV/IM every 6 hours (or benzylpenicillin 50,000 U/kg) plus gentamicin 7.5 mg/kg once daily, for at least 5 days. If no better at 48 hours: ceftriaxone 80 mg/kg once daily, or cloxacillin + gentamicin if staphylococcus is likely.")}
+${qa("Intern/MO", "Antibiotics for severe pneumonia in a child?", "Ampicillin 50 mg/kg IV/IM (max 2 g a dose) every 6 hours (or benzylpenicillin 50,000 U/kg) plus gentamicin 7.5 mg/kg once daily (max 320 mg), for at least 5 days. If no better at 48 hours: ceftriaxone 80 mg/kg once daily, or cloxacillin + gentamicin if staphylococcus is likely.")}
 ${qa("Intern/MO", "When do you give oxygen to a child with pneumonia?", "When SpO₂ is below 90%; aim to keep it above 90% (ideally 92% or more).")}
 ${qa("Intern/MO", "A child with severe pneumonia has pneumatocoeles and is not better after 48 h. What do you do?", "Suspect staphylococcus: cloxacillin 50 mg/kg every 6 hours plus gentamicin, total about 3 weeks.")}
 ${qa("Specialist", "Why is the WHO high-dose amoxicillin (40 mg/kg/dose BD) preferred over lower doses?", "Rising pneumococcal resistance means higher amoxicillin exposures are needed to reliably clear non-severe pneumonia.")}

@@ -245,7 +245,7 @@
         ] }
     ],
     debrief: `<ul><li><b>Short, externally rotated leg</b> after a fall = hip fracture until proven otherwise.</li>
-      <li><b>Analgesia:</b> paracetamol + fascia iliaca block (bupivacaine ≤ 2 mg/kg).</li>
+      <li><b>Analgesia:</b> paracetamol + fascia iliaca block (bupivacaine ≤ 2 mg/kg, never above 150 mg).</li>
       <li><b>Surgery within 36 h</b> (transfer); operate even with dementia.</li>
       <li><b>After:</b> mobilise day 1, VTE prophylaxis, delirium care, bone protection, falls review.</li></ul>`
   });

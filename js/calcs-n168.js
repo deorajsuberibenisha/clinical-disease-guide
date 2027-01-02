@@ -102,7 +102,7 @@
     nh3check(el, U) {
       el.innerHTML = `<h4>Raised ammonia — cause and action</h4>
 <div class="row">${num("nh3", "Ammonia (µmol/L)", "e.g. 120")}${sel("gcs", "Conscious level", [["a", "Alert / mild confusion"], ["d", "Drowsy"], ["c", "Coma / seizures"]])}</div>
-<div class="checks">${chk("liver", "Known cirrhosis / liver failure")}${chk("vpa", "On valproate")}${chk("prot", "Recent protein load / TPN / steroids / surgery / postpartum")}${chk("uti", "Urinary retention / UTI (Proteus)")}${chk("gib", "GI bleed")}${chk("const", "Constipation")}${chk("tour", "Sample taken with tourniquet / delayed")}</div>
+<div class="checks">${chk("liver", "Known cirrhosis")}${chk("alf", "Acute liver failure (no known cirrhosis)")}${chk("vpa", "On valproate")}${chk("prot", "Recent protein load / TPN / steroids / surgery / postpartum")}${chk("uti", "Urinary retention / UTI (Proteus)")}${chk("gib", "GI bleed")}${chk("const", "Constipation")}${chk("tour", "Sample taken with tourniquet / delayed")}</div>
 <div class="out" aria-live="polite"></div>`;
       const out = U.$(".out", el);
       const go = () => {
@@ -113,12 +113,13 @@
         if (n <= 50) { L.push("Ammonia within/near normal (&lt; ~50 µmol/L): look for other causes of encephalopathy."); out.innerHTML = ul(L); return; }
         L.push(`Ammonia ${n} µmol/L — ${n > 200 ? "severely" : n > 100 ? "markedly" : "mildly"} raised.`);
         if (lvl === "c" || n > 200) L.push("<b>Severe: ICU, airway protection, urgent haemodialysis/haemofiltration</b> while treating the cause.");
-        if (g("liver")) L.push("Hepatic encephalopathy: lactulose to 2–3 soft stools/day, rifaximin; find precipitant (infection, bleed, drugs, constipation, electrolytes).");
+        if (g("liver")) L.push("Hepatic encephalopathy in cirrhosis: lactulose to 2–3 soft stools/day, rifaximin; find precipitant (infection, bleed, drugs, constipation, electrolytes).");
+        if (g("alf")) L.push("<b>Acute liver failure: no lactulose</b> (no proven benefit, can swell the bowel). Glucose, no sedatives, urgent ICU and liver team.");
         if (g("vpa")) L.push("Valproate: stop it, check level and LFTs, levocarnitine (specialist), switch antiseizure drug.");
-        if (!g("liver") && (g("prot") || (!g("vpa") && !g("uti")))) L.push("No liver disease: <b>screen for urea cycle disorder</b> (plasma amino acids, urine orotic acid) — stop protein 24–48 h, IV 10% dextrose, metabolic team.");
+        if (!g("liver") && !g("alf") && (g("prot") || (!g("vpa") && !g("uti")))) L.push("No liver disease: <b>screen for urea cycle disorder</b> (plasma amino acids, urine orotic acid) — stop protein 24–48 h, IV 10% dextrose, metabolic team.");
         if (g("uti")) L.push("Urease-producing UTI with retention: catheterise, antibiotics.");
         if (g("gib")) L.push("GI bleed: treat bleed; protein load from blood.");
-        if (g("const")) L.push("Treat constipation (lactulose/enemas).");
+        if (g("const")) L.push(g("alf") ? "Constipation: ask the liver team; avoid lactulose." : "Treat constipation (lactulose/enemas).");
         out.innerHTML = ul(L);
       };
       wire(el, go);

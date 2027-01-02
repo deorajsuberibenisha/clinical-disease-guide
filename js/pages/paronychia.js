@@ -77,7 +77,7 @@ ${tbl(["Condition", "Clue"], [
 <h3>1. Acute paronychia without pus</h3>
 <ul><li>Warm water soaks 10–15 minutes three to four times a day (Merck).</li><li>Oral antibiotic against staphylococci and streptococci: <b>cloxacillin 500 mg 6-hourly</b> or <b>cefalexin 500 mg 6-hourly</b> (adult) for 5–7 days; Merck quotes cephalexin 250 mg four times daily. Children: cloxacillin or cefalexin 12.5 mg/kg 6-hourly. Penicillin allergy or MRSA concern: cotrimoxazole (Merck).</li><li>Paracetamol or ibuprofen; elevate the hand.</li></ul>
 <h3>2. Acute paronychia with pus (drainage)</h3>
-<ol><li>Digital (ring) block with plain lidocaine (no adrenaline needed).</li><li>Slide a blade (No. 11), elevator or small artery forceps flat along the nail, under the swollen fold, to lift it and let pus out — <b>no skin incision is needed</b> (Merck).</li><li>Pus under the nail: remove the overlying part of the nail.</li><li>Send pus for culture; leave a thin gauze wick for 24–48 hours; then soaks (Merck).</li><li>Antibiotic as above if cellulitis extends beyond the fold, or diabetes.</li></ol>
+<ol><li>Digital (ring) block with plain lidocaine (no adrenaline needed): at most 3 mg/kg, never above 200 mg.${r(6)}</li><li>Slide a blade (No. 11), elevator or small artery forceps flat along the nail, under the swollen fold, to lift it and let pus out — <b>no skin incision is needed</b> (Merck).</li><li>Pus under the nail: remove the overlying part of the nail.</li><li>Send pus for culture; leave a thin gauze wick for 24–48 hours; then soaks (Merck).</li><li>Antibiotic as above if cellulitis extends beyond the fold, or diabetes.</li></ol>
 <h3>3. Chronic paronychia</h3>
 <ul><li>The key is <b>avoiding water and irritants</b>: rubber gloves over cotton gloves for wet work, dry hands thoroughly, emollient; do not push back or cut cuticles (Merck; STG: keep hands warm and dry).</li><li>Topical steroid (e.g., betamethasone 0.05% twice daily for 2–4 weeks) or tacrolimus 0.1% ointment (Merck first line).</li><li>Add <b>miconazole 2% cream twice daily</b> into the fold when Candida is likely (STG); oral fluconazole only when yeast colonisation is a concern (Merck).</li><li>Takes weeks to months; the cuticle must regrow. Refer to dermatology if no improvement after 3 months, or a single nail with a mass.</li></ul>
 <h3>4. Ingrown toenail</h3>
@@ -94,7 +94,7 @@ ${tbl(["Medicine (NEML)", "Dose", "Use"], [
 ["Miconazole", "2% cream into the fold twice daily for weeks", "Chronic paronychia with Candida (STG)"],
 ["Betamethasone", "0.05% cream twice daily, 2–4 weeks", "Chronic paronychia (Merck)"],
 ["Tacrolimus 0.1% ointment", "Twice daily", "Chronic paronychia, specialist (Merck; NEML specialist level)"],
-["Lidocaine", "1–2% plain, ring block, max 3 mg/kg", "Drainage, partial nail avulsion"]])}
+["Lidocaine", "1–2% plain, ring block, max 3 mg/kg and never above 200 mg" + r(6) + ". 10 kg: 30 mg = 1.5 mL of 2%. 80 kg: 200 mg = 10 mL of 2% or 20 mL of 1%; a finger needs far less", "Drainage, partial nail avulsion"]])}
 <p>Antibiotic choices from STG 2024 and Merck; dose amounts from the app's drug cards and NEML strengths.${r(1)}${r(4)}${r(5)}</p>
 ` },
 
@@ -129,7 +129,7 @@ ${tbl(["Situation", "What to do"], [
 ` },
 
 { id: "flows", title: "Clinical flowchart", html: `
-${F.chart("Painful nail fold", [F.d("Vesicles?"), F.a, F.b([["Yes", F.e("Herpetic whitlow — no incision")], ["No", F.d("Sudden (days) or slow (weeks)?")]]), F.a, F.b([["Days", F.d("Pus or fluctuance?")], ["Weeks, no pus", F.ok("Chronic paronychia: dry hands, steroid ± miconazole")]]), F.a, F.b([["Yes", F.s("Lift fold to drain, culture, wick + antibiotic")], ["No", F.s("Soaks + cloxacillin/cefalexin")]]), F.a, F.d("Pulp tense or finger held bent?"), F.a, F.e("Felon / tenosynovitis → urgent surgery")])}
+${F.chart("Painful nail fold", [F.d("Vesicles?"), F.a, F.b([["Yes", F.e("Herpetic whitlow — no incision")], ["No", F.d("Sudden (days) or slow (weeks)?")]]), F.a, F.b([["Days", F.d("Pus or fluctuance?")], ["Weeks, no pus", F.ok("Chronic paronychia: dry hands, steroid ± miconazole")]]), F.a, F.b([["Yes", F.s("Lift fold to drain, culture, wick; antibiotic if cellulitis or diabetes")], ["No", F.s("Soaks + cloxacillin/cefalexin")]]), F.a, F.d("Pulp tense or finger held bent?"), F.a, F.e("Felon / tenosynovitis → urgent surgery")])}
 ` },
 
 { id: "pearls", title: "Clinical pearls and common mistakes", html: `
@@ -156,6 +156,7 @@ ${qa("Specialist", "Recurrent ingrown toenail: definitive treatment?", "Partial 
 <li id="ref-3">Lipner S. Ingrown Toenail. Merck Manual Professional Version. Full review October 2025. <a href="https://www.merckmanuals.com/professional/dermatologic-disorders/nail-disorders/ingrown-toenail" target="_blank" rel="noopener">merckmanuals.com</a></li>
 <li id="ref-4">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024 — §16.1 Fungal skin infection (chronic paronychia) and §16.1.2 Bacterial skin infection.</li>
 <li id="ref-5">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
+<li id="ref-6">Ministry of Health, Bhutan. National Essential Medicines Formulary 2022 (plain lignocaine: at most 200 mg; child 3 mg/kg) and 2016 edition (3 mg/kg plain).</li>
 </ol>
 ` },
 

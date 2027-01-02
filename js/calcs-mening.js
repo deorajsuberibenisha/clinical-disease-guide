@@ -51,20 +51,20 @@ window.EXTRA_CALCS = Object.assign(window.EXTRA_CALCS || {}, {
       if (!(w > 0) || w > 100) { out.textContent = "Enter the weight."; return; }
       const r0 = v => Math.round(v), r5 = v => Math.round(v / 5) * 5, r1 = v => Math.round(v * 10) / 10, cap = Math.min;
       const L = [];
-      if (sh) L.push(`<b>Shock:</b> ${r0(10 * w)} mL (10 mL/kg) Ringer's lactate or 0.9% saline over 5–10 minutes, reassess, repeat to 40 mL/kg; inotropes if still shocked (see <a href="#/d/sepsis-child">sepsis</a>).`);
+      if (sh) L.push(`<b>Shock:</b> ${cap(r0(10 * w), 500)} mL (10 mL/kg, max 500 mL) Ringer's lactate or 0.9% saline over 5–10 minutes, reassess, repeat to 40 mL/kg; inotropes if still shocked (see <a href="#/d/sepsis-child">sepsis</a>).`);
       if (age === "n") {
         L.push(`<b>Ampicillin ${r5(100 * w)} mg IV</b> (100 mg/kg per dose for meningitis; 12-hourly in week 1, 8-hourly in weeks 2–4) <b>plus gentamicin ${r1(5 * w)} mg IV</b> once daily (5 mg/kg). Or <b>cefotaxime ${r5(50 * w)} mg IV</b> (50 mg/kg; 12-hourly in week 1, 6–8-hourly after) with ampicillin. Avoid ceftriaxone in jaundiced or preterm babies.`);
         L.push("No dexamethasone in neonates. Duration: GBS 14 days, gram-negative 21 days (specialist).");
       } else {
         if (age === "i") L.push(`<b>Cefotaxime ${cap(r5(50 * w), 2000)} mg IV every 6 hours</b> (50 mg/kg) <b>plus ampicillin ${cap(r5(50 * w), 2000)} mg IV every 6 hours</b> (Listeria and group B streptococcus), or ceftriaxone ${cap(r5(100 * w), 4000)} mg once daily (if not jaundiced) plus ampicillin.`);
-        else L.push(`<b>Ceftriaxone ${cap(r5(100 * w), 4000)} mg IV once daily</b> (100 mg/kg, max 4 g), or ${cap(r5(50 * w), 2000)} mg 12-hourly (WHO). Bhutan STG first-level option: ampicillin ${cap(r5(50 * w), 2000)} mg IV/IM 6-hourly + gentamicin ${cap(r0(7.5 * w), 400)} mg once daily (7.5 mg/kg; good urine output), then refer.`);
+        else L.push(`<b>Ceftriaxone ${cap(r5(100 * w), 4000)} mg IV once daily</b> (100 mg/kg, max 4 g), or ${cap(r5(50 * w), 2000)} mg 12-hourly (WHO). Bhutan STG first-level option: ampicillin ${cap(r5(50 * w), 2000)} mg IV/IM 6-hourly + gentamicin ${cap(r0(7.5 * w), 320)} mg once daily (7.5 mg/kg, max 320 mg; good urine output), then refer.`);
         if (age === "o") L.push(`<b>Dexamethasone ${cap(r1(0.15 * w), 10)} mg IV every 6 hours for 4 days</b> (0.15 mg/kg, max 10 mg), with or before the first antibiotic dose (not after 12 hours; not if antibiotics were given in the days before, or in cerebral malaria).`);
         else L.push("Dexamethasone: no clear evidence under 3 months; not routinely given.");
       }
       L.push(`<b>Seizures:</b> diazepam ${cap(r1(0.3 * w), 10)} mg IV slowly (0.3 mg/kg) or ${cap(r1(0.5 * w), 10)} mg rectally (0.5 mg/kg), or midazolam ${cap(r1(0.3 * w), 10)} mg buccal; repeat once after 5–10 minutes, then phenytoin or levetiracetam (see status epilepticus).`);
       const mf = w <= 10 ? w * 100 : w <= 20 ? 1000 + (w - 10) * 50 : 1500 + (w - 20) * 20;
       L.push(`<b>Fluids:</b> full maintenance ${r0(mf)} mL/day ≈ ${r0(cap(mf / 24, 100))} mL/hour (0.9% saline with 5% dextrose) once not shocked; restrict to two-thirds only with low sodium (SIADH) or signs of raised pressure. Check glucose; NG feeds if unconscious (STG).`);
-      L.push(`<b>Raised pressure</b> (falling GCS, abnormal pupils, bradycardia with hypertension): head up 30°, mannitol ${r1(0.5 * w)} g IV over 20 minutes (0.5 g/kg = ${r1(2.5 * w)} mL of 20%), urgent senior and ICU help.`);
+      L.push(`<b>Raised pressure</b> (falling GCS, abnormal pupils, bradycardia with hypertension): head up 30°, mannitol ${cap(r1(0.5 * w), 50)} g IV over 20 minutes (0.5 g/kg, max 50 g = ${cap(r1(2.5 * w), 250)} mL of 20%), urgent senior and ICU help.`);
       L.push(`Paracetamol ${cap(r5(15 * w), 1000)} mg (15 mg/kg) 6-hourly for fever.`);
       out.innerHTML = `<ul style="margin:0;padding-left:18px">${L.map(x => `<li>${x}</li>`).join("")}</ul><p class="warn" style="margin:8px 0 0">Blood culture first, but never delay antibiotics for an LP or a CT. Check doses against the chapter and BNFc/NEMF.</p>`;
     };

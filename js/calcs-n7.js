@@ -39,10 +39,10 @@
       else if (inr >= 1.5 && enc > 0) L.push(`<b>Acute liver failure</b> (INR ${inr}, encephalopathy grade ${enc}). Contact ICU and a transplant-capable centre; <b>transfer early</b>.`);
       else if (inr >= 1.5) L.push("INR ≥1.5 without encephalopathy: <b>severe acute liver injury</b> — admit, check mental state at least every few hours; act at first confusion.");
       else L.push("Enter INR and encephalopathy grade.");
-      if (!c("chronic") && (inr >= 1.5 || c("pcm"))) {
+      if (c("pcm") || (!c("chronic") && inr >= 1.5)) {
         let n = "<b>Acetylcysteine</b> 150 → 50 → 100 mg/kg over 1, 4 and 16 h";
         if (wt > 0) { const w = Math.min(wt, 110); n += ` = ${Math.round(w * 150)} mg, ${Math.round(w * 50)} mg, ${Math.round(w * 100)} mg (weight capped at 110 kg)`; }
-        L.push(n + (c("pcm") ? "." : " — recommended for non-paracetamol ALF in adults too."));
+        L.push(n + (c("pcm") ? "." : " — for adults with other causes too: same start, then go on at 6.25 mg/kg/h until 72 h in all" + (wt > 0 ? ` (${Math.round(Math.min(wt, 110) * 6.25)} mg/h)` : "") + ". Children: only if paracetamol may be involved."));
       }
       if (glu > 0 && glu < 4) L.push(`Glucose ${glu} mmol/L: <b>treat now</b> and start a 10% dextrose infusion; check glucose frequently.`);
       else L.push("Glucose checks frequently; 10% dextrose infusion if low (encephalopathy hides hypoglycaemia).");
@@ -104,7 +104,7 @@
     const go = () => {
       const g = k => U.$(`[data-k=${k}]`, el), c = k => g(k).checked, risk = g("risk").value, nk1 = g("nk1").value === "y", t = U.num(g("t")), anc = U.num(g("anc")), ancKnown = g("anc").value !== "", out = U.$(".out", el);
       const L = [];
-      if (t > 38 || c("unwell")) L.push(`<b>Possible neutropenic sepsis — emergency</b>: blood cultures, IV <b>piperacillin–tazobactam immediately</b> (do not wait for the count)${ancKnown ? (anc <= 0.5 ? `; neutrophils ${anc} confirm neutropenic sepsis — risk-stratify` : `; neutrophils ${anc} — not neutropenic, but still treat sepsis`) : ""}.`);
+      if (t > 38 || c("unwell")) L.push(`<b>Possible neutropenic sepsis — emergency</b>: blood cultures, IV <b>piperacillin–tazobactam immediately</b> (do not wait for the count; it is not on NEML 2025: if not stocked, give ceftriaxone + gentamicin IV now, before referral. Adult: 2 g + 5 mg/kg. Child: 80 mg/kg, max 2 g, + 7.5 mg/kg, max 320 mg)${ancKnown ? (anc <= 0.5 ? `; neutrophils ${anc} confirm neutropenic sepsis — risk-stratify` : `; neutrophils ${anc} — not neutropenic, but still treat sepsis`) : ""}.`);
       if (risk === "h") L.push(nk1 ? "HEC with NK1 available: follow the MASCC/ESMO 2023 best regimen (NK1 antagonist + 5-HT3 + dexamethasone ± olanzapine) per oncology protocol." : "HEC without NK1: <b>ondansetron + dexamethasone + olanzapine 10 mg</b> before chemotherapy; <b>olanzapine + dexamethasone on days 2–4</b>.");
       else if (risk === "m") L.push(nk1 ? "MEC: per oncology protocol (MASCC/ESMO 2023)." : "MEC without NK1: no MASCC alternative recommendation is possible — use the oncology unit's protocol (commonly 5-HT3 antagonist + dexamethasone).");
       else L.push("Low/minimal risk: single antiemetic or none, per protocol.");

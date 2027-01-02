@@ -13,7 +13,7 @@ sections: [
 <p class="lead">In young children meningitis rarely looks like the textbook. A baby may only be feverish, floppy, irritable when handled and feeding poorly. The neck may be soft. Think of it early, give the first antibiotic dose without waiting for the lumbar puncture, and follow every survivor for hearing and development.</p>
 <div class="glance">
 <div><h4>Suspect</h4><ul><li>Infant: fever or low temperature, irritability, poor feeding, bulging fontanelle, seizures, high-pitched cry</li><li>Older child: headache, vomiting, neck stiffness, drowsiness, rash</li></ul></div>
-<div><h4>Antibiotics (over 3 months)</h4><p>${dr("ceftriaxone")} 100 mg/kg once daily (max 4 g). STG first-level: ${dr("ampicillin")} 50 mg/kg 6-hourly + ${dr("gentamicin")} 7.5 mg/kg daily, then refer.</p></div>
+<div><h4>Antibiotics (over 3 months)</h4><p>${dr("ceftriaxone")} 100 mg/kg once daily (max 4 g). STG first-level: ${dr("ampicillin")} 50 mg/kg 6-hourly (max 2 g a dose) + ${dr("gentamicin")} 7.5 mg/kg daily (max 320 mg), then refer.</p></div>
 <div><h4>Young infants</h4><p>Under 3 months: ${dr("cefotaxime")} + ampicillin (Listeria, GBS). Neonates: ampicillin + gentamicin or cefotaxime.</p></div>
 <div><h4>Dexamethasone</h4><p>Over 3 months: 0.15 mg/kg (max 10 mg) 6-hourly for 4 days, with the first antibiotic dose. Not in neonates.</p></div>
 <div><h4>Fluids</h4><p>Full maintenance — do not restrict routinely. Correct shock first.</p></div>
@@ -113,7 +113,7 @@ ${tbl(["Age", "White cells (/µL)", "Protein (g/L)", "CSF:blood glucose"], [
 <ul><li>Over 3 months: ${dr("ceftriaxone")} 100 mg/kg once daily (max 4 g), or 50 mg/kg 12-hourly.</li>
 <li>1–3 months: ${dr("cefotaxime")} 50 mg/kg 6-hourly + ${dr("ampicillin")} 50 mg/kg 6-hourly.</li>
 <li>Neonates: ampicillin 100 mg/kg per dose (meningitis dose) + ${dr("gentamicin")} 5 mg/kg daily, or cefotaxime + ampicillin.</li>
-<li>STG first-level: ampicillin 50 mg/kg 6-hourly + gentamicin 7.5 mg/kg once daily (good urine output), then refer.</li></ul></li>
+<li>STG first-level: ampicillin 50 mg/kg 6-hourly (max 2 g a dose) + gentamicin 7.5 mg/kg once daily (max 320 mg) (good urine output), then refer.</li></ul></li>
 <li>${dr("dexamethasone")} 0.15 mg/kg (max 10 mg) 6-hourly for 4 days, over 3 months, with or before the first antibiotic (not after 12 hours; not in neonates, cerebral malaria or after antibiotic pre-treatment).${r(2, 5)}</li>
 <li>Encephalitis features: add ${dr("aciclovir")} (neonates 20 mg/kg 8-hourly; 3 months–11 years 500 mg/m² 8-hourly). Possible scrub typhus: ${dr("doxycycline")} (2.2 mg/kg twice daily, max 100 mg).</li></ol>
 <h3>B. Supportive care</h3>
@@ -231,7 +231,7 @@ ${tbl(["Mistake", "Why harmful", "Prevention"], [
 { id: "qbank", title: "Question bank", html: `
 ${qa("Student", "Why is neck stiffness often absent in infants?", "The open fontanelle and sutures let pressure dissipate, and infants show irritability, poor feeding and a bulging fontanelle instead.")}
 ${qa("Student", "Which organisms cause neonatal meningitis?", "Group B streptococcus, E. coli and other gram-negatives, and Listeria.")}
-${qa("Intern/MO", "What is the STG first-level antibiotic regimen for childhood meningitis?", "Ampicillin 50 mg/kg 6-hourly plus gentamicin 7.5 mg/kg once daily, then refer.")}
+${qa("Intern/MO", "What is the STG first-level antibiotic regimen for childhood meningitis?", "Ampicillin 50 mg/kg 6-hourly (max 2 g a dose) plus gentamicin 7.5 mg/kg once daily (max 320 mg), then refer.")}
 ${qa("Intern/MO", "Who gets dexamethasone, and at what dose?", "Children over 3 months with bacterial meningitis: 0.15 mg/kg (max 10 mg) 6-hourly for 4 days, with or before the first antibiotic dose.")}
 ${qa("Intern/MO", "List contraindications to an immediate LP in a child.", "Signs of raised pressure, shock, extensive purpura, within 30 minutes of a seizure or still convulsing, coagulopathy or low platelets, skin infection at the site.")}
 ${qa("Specialist", "What are the components of the Bacterial Meningitis Score?", "Positive CSF Gram stain (2), CSF neutrophils 1000/µL or more, CSF protein 80 mg/dL or more, blood neutrophils 10,000/µL or more, seizure at or before presentation (1 each).")}

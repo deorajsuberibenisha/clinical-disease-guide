@@ -18,19 +18,20 @@
       const child = w < 40;
       const cef = child ? `${Math.min(2000, Math.round(30 * w))} mg` : w > 120 ? "3 g" : "2 g";
       let ab = pa ? `<b>Clindamycin</b> ${child ? Math.min(900, Math.round(10 * w)) + " mg" : "600–900 mg"} IV 8-hourly (not on NEML; vancomycin alternative)` : `<b>Cefazolin ${cef} IV 8-hourly</b> (or ceftriaxone if cefazolin unavailable)`;
-      if (gr === "3" || vas) ab += ` <b>+ gentamicin ${Math.round(5 * w)} mg IV once daily</b> (5 mg/kg)` + (gr === "3" ? "; farm/soil contamination: add benzylpenicillin or metronidazole for clostridia" : "");
+      if (gr === "3" || vas) ab += ` <b>+ gentamicin ${Math.round(5 * w)} mg IV once daily</b> (5 mg/kg; lean weight if obese; check kidney function)` + (gr === "3" ? "; farm/soil contamination: add benzylpenicillin or metronidazole for clostridia" : "");
       out.innerHTML = `<p style="margin:0">Gustilo grade <b>${grade}</b>.</p><ul style="margin:6px 0 0;padding-left:18px"><li>${ab} — first dose <b>within 1 hour</b>; continue 24 h after wound closure (up to 72 h for grade III).</li><li>Tetanus: toxoid if not boosted in 5 years; add tetanus immunoglobulin for dirty wounds in the unimmunised.</li><li>Photograph, remove gross contamination, saline-soaked dressing, splint, check pulses and sensation before and after; theatre debridement within 12–24 h (immediately if heavily contaminated or vascular injury).</li></ul><p class="warn" style="margin:8px 0 0">Shock: 20 mL/kg fluid (STG) and look for pelvic or femoral bleeding. Pain out of proportion or on passive stretch: compartment syndrome.</p>`;
     });
   },
 
-  kocher(el, U) {
+  septichip(el, U) {
     el.innerHTML = `<h4>Septic hip in a limping child (Kocher criteria)</h4><div class="checks">${chk("a", "Cannot bear weight")}${chk("b", "Fever over 38.5 °C")}${chk("c", "ESR over 40 mm/h")}${chk("d", "WBC over 12,000/µL")}</div><div class="row" style="margin-top:8px"><label>Weight (kg)<input type="number" step="any" data-k="wt" placeholder="for doses"></label></div><div class="out" aria-live="polite"></div>`;
     const go = () => {
       const n = ["a", "b", "c", "d"].filter(k => U.$(`[data-k=${k}]`, el).checked).length, w = U.num(U.$("[data-k=wt]", el));
       const P = ["very low (under 1%)", "low (about 3%)", "moderate (about 40%)", "high (about 93%)", "very high (over 99%)"];
       let t = `<p style="margin:0">${n} of 4 criteria: probability of septic arthritis <b>${P[n]}</b> in the original study; later studies found lower figures, so use clinical judgement and CRP over 20 mg/L as a fifth marker.</p>`;
       t += n >= 2 ? "<p style='margin:6px 0 0'><b>Urgent ultrasound and aspiration/orthopaedic drainage</b>; blood culture; start antibiotics after aspiration (do not delay if septic).</p>" : "<p style='margin:6px 0 0'>Transient synovitis more likely: rest, NSAID, review in 24–48 h; return if fever or worse.</p>";
-      if (w > 0) t += `<p style="margin:6px 0 0">Doses: <b>cloxacillin ${Math.min(2000, Math.round(50 * w))} mg IV 6-hourly</b> (50 mg/kg, max 2 g) or <b>cefazolin ${Math.min(2000, Math.round(50 * w))} mg IV 8-hourly</b>; under 5 years add Kingella/Hib cover with <b>ceftriaxone ${Math.min(2000, Math.round(50 * w))} mg IV daily</b> (or use ceftriaxone ${Math.min(4000, Math.round(100 * w))} mg/day alone). Switch to oral when afebrile and CRP falling.</p>`;
+      if (Number.isFinite(w) && (w < 3 || w > 120)) t += "<p class='warn' style='margin:6px 0 0'>Check the weight: doses are shown only for 3 to 120 kg. Newborns need newborn doses.</p>";
+      else if (w >= 3) t += `<p style="margin:6px 0 0">Doses: <b>cloxacillin ${Math.min(2000, Math.round(50 * w))} mg IV 6-hourly</b> (50 mg/kg, max 2 g) or <b>cefazolin ${Math.min(2000, Math.round(50 * w))} mg IV 8-hourly</b> (50 mg/kg, max 2 g); under 5 years add Kingella/Hib cover with <b>ceftriaxone ${Math.min(2000, Math.round(50 * w))} mg IV once daily</b> (50 mg/kg, max 2 g), or use ceftriaxone alone, ${Math.min(4000, Math.round(100 * w))} mg once daily (100 mg/kg, max 4 g). Switch to oral when afebrile and CRP falling.</p>`;
       U.$(".out", el).innerHTML = t;
     };
     el.addEventListener("input", go); go();

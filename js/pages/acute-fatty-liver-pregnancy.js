@@ -55,7 +55,10 @@ ${box("bt", "Bhutan note", `<p>Check blood glucose and coagulation in any late-p
 ` },
 
 { id: "drugs", title: "Medicines", html: `
-<p>${dr("dextrose")}; ${dr("vitamin_k")}; ${dr("tranexamic_acid")}; ${dr("oxytocin")}; ${dr("labetalol")}; ${dr("lactulose")}; FFP, cryoprecipitate (plain text).</p>
+<p>${dr("dextrose")} 10%; ${dr("vitamin_k")}; ${dr("oxytocin")} after the birth; FFP and cryoprecipitate for delivery or bleeding.</p>
+<p>${dr("tranexamic_acid")}: for postpartum haemorrhage only. Its label says not to give it when there is active clotting inside the vessels (DIC), which is common here, so decide with the senior team ${r(6)}.</p>
+<p>High blood pressure: ${dr("hydralazine_iv", "hydralazine IV")} is the safer choice ${LB.exp()}. The labetalol label says to stop it if there is jaundice or liver injury ${r(7)}.</p>
+<p>Do not give lactulose: it has not been shown to help in acute liver failure and can swell the bowel ${r(4, 5)}.</p>
 ` },
 
 { id: "populations", title: "Special groups", html: `
@@ -96,7 +99,11 @@ ${qa("Specialist", "Fetal enzyme defect?", "LCHAD deficiency.")}
 <ol>
 <li id="ref-1">AFLP review (PMC5889153) (via search summary). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5889153" target="_blank" rel="noopener">PMC</a></li>
 <li id="ref-2">AFLP review (PMC9423005) (via search summary). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9423005" target="_blank" rel="noopener">PMC</a></li>
-<li id="ref-3">StatPearls. Acute fatty liver of pregnancy (via search summary). <a href="https://www.statpearls.com/point-of-care/21646" target="_blank" rel="noopener">StatPearls</a></li></ol>
+<li id="ref-3">StatPearls. Acute fatty liver of pregnancy (via search summary). <a href="https://www.statpearls.com/point-of-care/21646" target="_blank" rel="noopener">StatPearls</a></li>
+<li id="ref-4">Pan JJ, Fontana RJ. CAQ Corner: Acute liver failure management and liver transplantation. <i>Liver Transpl</i> 2022;28(10):1664–1673. <a href="https://doi.org/10.1002/lt.26503" target="_blank" rel="noopener">doi:10.1002/lt.26503</a></li>
+<li id="ref-5">Merck Manual Professional Edition. Acute liver failure. <a href="https://www.merckmanuals.com/professional/hepatic-and-biliary-disorders/approach-to-the-patient-with-liver-disease/acute-liver-failure" target="_blank" rel="noopener">merckmanuals.com</a></li>
+<li id="ref-6">US prescribing information: tranexamic acid injection (2024): not to be used with active intravascular clotting. <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00630e54-0e84-465d-96a5-63486c87dcd9" target="_blank" rel="noopener">DailyMed</a></li>
+<li id="ref-7">US prescribing information: labetalol injection: stop if jaundice or liver injury. <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b96ddc9-d0c3-488a-a113-66491fd3d899" target="_blank" rel="noopener">DailyMed</a></li></ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `

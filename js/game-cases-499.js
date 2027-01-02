@@ -222,7 +222,7 @@
      "multi": true,
      "q": "168, confirmed. What do you do today? Select all.",
      "sec": "manage",
-     "teach": "Stop valproate (and topiramate, with a neurologist). Levetiracetam instead (e.g. 1,000 mg load, then 500–1,000 mg × 2; STANDARD). Levocarnitine 50 mg/kg/day (STANDARD). Lactulose. Glucose drip. Coma, very high or rising: dialysis.",
+     "teach": "Stop valproate (and topiramate, with a neurologist). Levetiracetam instead (e.g. 1,000 mg load, then 500–1,000 mg × 2; STANDARD). Levocarnitine 50 mg/kg/day (STANDARD). Glucose drip. No lactulose: she has no cirrhosis. Coma, very high or rising: dialysis.",
      "options": [
       {
        "t": "Stop valproate",

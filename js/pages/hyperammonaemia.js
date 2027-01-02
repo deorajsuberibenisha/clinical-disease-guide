@@ -15,10 +15,10 @@ sections: [
 <div><h4>Commonest</h4><p>Liver disease.</p></div>
 <div><h4>Drug</h4><p>Valproate.</p></div>
 <div><h4>Sample</h4><p>No tourniquet, on ice.</p></div>
-<div><h4>Treat</h4><p>Cause, lactulose.</p></div>
+<div><h4>Treat</h4><p>Treat the cause. Lactulose only in cirrhosis.</p></div>
 <div><h4>Severe</h4><p>Dialysis.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Ammonia testing is limited to JDWNRH; the sample must reach the lab on ice within 30 minutes ${LB.loc()}. Lactulose and rifaximin are available; in a patient on valproate with unexplained drowsiness, stop valproate and seek advice even without a level ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>Ammonia testing is limited to JDWNRH; the sample must reach the lab on ice within 30 minutes ${LB.loc()}. Lactulose is listed down to district hospitals; rifaximin is not on NEML 2025 ${r(6)}. In a patient on valproate with unexplained drowsiness, stop valproate and seek advice even without a level ${LB.loc()}.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Overview", html: `
@@ -51,11 +51,11 @@ ${box("bt", "Bhutan note", `<p>Ammonia testing is limited to JDWNRH; the sample 
 ` },
 
 { id: "manage", title: "Management", html: `
-<ul><li>Treat precipitant: stop valproate/offending drug; treat infection, GI bleed, constipation; correct electrolytes.</li><li>Lactulose titrated to 2–3 soft stools/day; rifaximin for recurrent HE.</li><li>Suspected UCD: stop protein 24–48 h, give IV dextrose (stop catabolism), levocarnitine for valproate toxicity, scavengers per metabolic team.${r(2)}</li><li>Severe (coma, very high levels, rising): haemodialysis/haemofiltration.${r(1)}</li><li>Airway protection, ICP precautions in acute liver failure.</li></ul>
+<ul><li>Treat precipitant: stop valproate/offending drug; treat infection, GI bleed, constipation; correct electrolytes.</li><li><b>Cirrhosis:</b> lactulose to 2–3 soft stools a day; rifaximin if it comes back.</li><li><b>Acute liver failure:</b> no lactulose. It has not been shown to help and can swell the bowel.${r(5)} See <a href="#/d/acute-liver-failure-adult">acute liver failure</a>.</li><li><b>Urea cycle disorder:</b> lactulose is not the treatment.${r(4)} Use the steps below.</li><li>Suspected UCD: stop protein 24–48 h, give IV dextrose (stop catabolism), levocarnitine for valproate toxicity, scavengers per metabolic team.${r(2)}</li><li>Severe (coma, very high levels, rising): haemodialysis/haemofiltration.${r(1)}</li><li>Airway protection, ICP precautions in acute liver failure.</li></ul>
 ` },
 
 { id: "drugs", title: "Drugs", html: `
-<p>${dr("lactulose")}; ${dr("rifaximin")}; ${dr("dextrose")}; levocarnitine and sodium benzoate (plain text, specialist).</p>
+<p>Cirrhosis only: ${dr("lactulose")}; ${dr("rifaximin")}. Urea cycle disorder: ${dr("dextrose")}; levocarnitine and sodium benzoate (plain text, specialist).</p>
 ` },
 
 { id: "populations", title: "Special groups", html: `
@@ -79,7 +79,7 @@ ${tbl(["Situation", "Approach"], [["Epileptic on valproate, drowsy, normal LFTs,
 ` },
 
 { id: "flows", title: "Clinical flowchart", html: `
-${F.chart("Encephalopathy + high ammonia", [F.s("Liver disease? Drugs? Infection? Protein load?"), F.a, F.d("Coma or level very high/rising?"), F.b([["Yes", F.e("ICU, haemodialysis, treat cause")], ["No", F.e("Lactulose, stop drug, treat precipitant; UCD screen if no liver disease")]])])}
+${F.chart("Encephalopathy + high ammonia", [F.s("Liver disease? Drugs? Infection? Protein load?"), F.a, F.d("Coma or level very high/rising?"), F.b([["Yes", F.e("ICU, haemodialysis, treat cause")], ["No", F.e("Stop the drug, treat the trigger. Cirrhosis: lactulose. Acute liver failure: no lactulose. No liver disease: UCD screen")]])])}
 ` },
 
 { id: "pearls", title: "Clinical pearls and common mistakes", html: `
@@ -96,7 +96,10 @@ ${qa("Specialist", "Commonest adult urea cycle disorder?", "Ornithine transcarba
 <ol>
 <li id="ref-1">Vivekananda U, et al. Hyperammonaemic encephalopathy in adults. Pract Neurol 2021 (via search summary). <a href="https://pn.bmj.com/content/21/1/36.full.pdf" target="_blank" rel="noopener">Pract Neurol</a></li>
 <li id="ref-2">Drug-induced hyperammonaemia (PubMed 37164630) (via search summary). <a href="https://pubmed.ncbi.nlm.nih.gov/37164630/" target="_blank" rel="noopener">PubMed</a></li>
-<li id="ref-3">Non-hepatic hyperammonaemia review (PMC8169478) (via search summary). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8169478" target="_blank" rel="noopener">PMC</a></li></ol>
+<li id="ref-3">Non-hepatic hyperammonaemia review (PMC8169478) (via search summary). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8169478" target="_blank" rel="noopener">PMC</a></li>
+<li id="ref-4">Savy N, Brossier D, Brunel-Guitton C, et al. Acute pediatric hyperammonemia: current diagnosis and management strategies. <i>Hepat Med</i> 2018;10:105–115. <a href="https://doi.org/10.2147/HMER.S140711" target="_blank" rel="noopener">doi:10.2147/HMER.S140711</a></li>
+<li id="ref-5">Pan JJ, Fontana RJ. CAQ Corner: Acute liver failure management and liver transplantation. <i>Liver Transpl</i> 2022;28(10):1664–1673. <a href="https://doi.org/10.1002/lt.26503" target="_blank" rel="noopener">doi:10.1002/lt.26503</a></li>
+<li id="ref-6">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li></ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `

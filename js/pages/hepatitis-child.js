@@ -15,7 +15,7 @@ sections: [
 <div><h4>Hepatitis A (and E)</h4><p>Fever, vomiting, dark urine, jaundice; supportive care; off school until 7 days after jaundice (STG).</p></div>
 <div><h4>Prevent hepatitis B</h4><p>${dr("hepb_vaccine")} birth dose within 24 h for all; plus ${dr("hbig")} if mother HBsAg positive.</p></div>
 <div><h4>Liver failure</h4><p>INR 1.5 or more with encephalopathy, or 2 or more without; low glucose; refer urgently.</p></div>
-<div><h4>Painkiller</h4><p>${dr("paracetamol")} 10–15 mg/kg, no more than 4 doses a day, for short periods; avoid NSAIDs and herbal remedies.</p></div>
+<div><h4>Painkiller</h4><p>${dr("paracetamol")} 10–15 mg/kg (max 1 g a dose), no more than 4 doses a day, for short periods; avoid NSAIDs and herbal remedies.</p></div>
 <div><h4>Baby jaundiced over 2 weeks</h4><p>Check stool and urine colour and split bilirubin: <b>pale stools = biliary atresia until proven otherwise</b> — refer before 60 days.</p></div>
 <div><h4>Chronic B in children</h4><p>Specialist follow-up; tenofovir from 2 years when criteria are met (WHO 2024).</p></div>
 </div>
@@ -44,7 +44,7 @@ F.e("Cirrhosis and liver cancer in adult life — sometimes in adolescence")])}
 
 { id: "conflicts", title: "Where guidelines disagree", html: `
 ${tbl(["Topic", "Bhutan STG 2024", "International", "This guide and why"], [
-["Paracetamol in acute hepatitis", "Adult STG advises avoiding paracetamol", "Paracetamol at normal doses for short periods is safe; NSAIDs carry bleeding and kidney risks", "Paracetamol 10–15 mg/kg, maximum 4 doses/day, short course"],
+["Paracetamol in acute hepatitis", "Adult STG advises avoiding paracetamol", "Paracetamol at normal doses for short periods is safe; NSAIDs carry bleeding and kidney risks", "Paracetamol 10–15 mg/kg (max 1 g), maximum 4 doses/day, short course"],
 ["Treating chronic HBV in children", "Not addressed", "WHO 2024: tenofovir from 2 years (or entecavir) for those meeting adult-type criteria (fibrosis, raised ALT with high DNA, family history)", "Paediatric hepatology referral"],
 ["School exclusion (hepatitis A)", "2 weeks before to 7 days after jaundice", "7 days after jaundice onset (CDC, UKHSA)", "As STG"]])}
 ` },
@@ -91,11 +91,13 @@ ${tbl(["Test", "Why", "Notes", "Priority"], [
 
 { id: "manage", title: "Management", html: `
 <h3>A. Acute viral hepatitis</h3>
-<ul><li>Home care if alert, drinking and INR normal: fluids, normal diet as tolerated, rest as wished. ${dr("paracetamol")} 10–15 mg/kg up to 4 times a day for a few days only; no NSAIDs, herbal or traditional remedies.${r(3)}</li>
+<ul><li>Home care if alert, drinking and INR normal: fluids, normal diet as tolerated, rest as wished. ${dr("paracetamol")} 10–15 mg/kg (max 1 g a dose) up to 4 times a day for a few days only; no NSAIDs, herbal or traditional remedies.${r(3)}</li>
 <li>Review LFT and INR within a few days; sooner if worse.</li>
 <li>Hepatitis A: exclude from school until 7 days after jaundice; handwashing after the toilet and nappies; vaccinate close contacts where hepatitis A vaccine is available (not on NEML).</li></ul>
 <h3>B. Acute liver failure</h3>
-<ul><li>Urgent transfer to a referral hospital with PICU. Meanwhile: check glucose hourly (10% dextrose infusion), ${dr("vitamin_k")} 0.3 mg/kg IV (max 10 mg), avoid sedatives, treat infection, restrict protein only if encephalopathic, careful fluids.</li></ul>
+<ul><li>Urgent transfer to a referral hospital with PICU. Meanwhile: check glucose hourly (10% dextrose infusion), ${dr("vitamin_k")} 0.3 mg/kg IV (max 10 mg), avoid sedatives, treat infection, restrict protein only if encephalopathic, careful fluids.</li>
+<li>Do not start lactulose before transfer. Some centres use it, but there is little evidence that it helps in acute liver failure ${r(7)}, and it can swell the bowel ${r(8)}. The liver team decides.</li>
+<li>${dr("acetylcysteine")}: only if paracetamol may be involved. In a trial of 184 children with other causes, fewer survived without a transplant on it (35% against 53%), and the youngest did worst ${r(6)}. Do not copy the adult advice.</li></ul>
 <h3>C. Preventing hepatitis B at birth</h3>
 <ol><li>Every baby: monovalent ${dr("hepb_vaccine")} within 24 hours of birth (ideally within 12).</li>
 <li>Mother HBsAg positive: also ${dr("hbig")} 100–200 IU IM in the other thigh within 12–24 hours.</li>
@@ -114,12 +116,12 @@ ${tbl(["Setting", "What to do"], [
 
 { id: "drugs", title: "Medicines and doses", html: `
 ${tbl(["Drug", "Child dose", "Notes"], [
-[dr("paracetamol"), "10–15 mg/kg up to 4 times daily, short course", "Avoid NSAIDs"],
+[dr("paracetamol"), "10–15 mg/kg (max 1 g a dose) up to 4 times daily; max 60 mg/kg a day, never over 4 g; short course", "Avoid NSAIDs. No paracetamol in liver failure"],
 [dr("hepb_vaccine"), "Birth dose within 24 h, then pentavalent schedule", "All babies"],
 [dr("hbig"), "100–200 IU IM within 12–24 h of birth", "Mother HBsAg positive"],
 [dr("vitamin_k"), "0.3 mg/kg IV (max 10 mg)", "Coagulopathy"],
 [dr("tenofovir_hbv"), "From 2 years: weight-based or 300 mg tablet at 35 kg and over", "Specialist"],
-[dr("lactulose"), "By age, to 2–3 soft stools a day", "Encephalopathy (specialist)"]])}
+[dr("lactulose"), "Specialist sets the dose, to 2–3 soft stools a day", "Encephalopathy in chronic liver disease only. Not routine in acute liver failure " + r(7, 8)]])}
 ` },
 
 { id: "populations", title: "Neonates, adolescents and special groups", html: `
@@ -193,6 +195,9 @@ ${qa("Specialist", "Why is the timing of biliary atresia diagnosis important?", 
 <li id="ref-3">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024, §12.4.10 Viral hepatitis (children); NEML 2025.</li>
 <li id="ref-4">World Health Organization. Updated recommendations on treatment of adolescents and children with chronic HCV infection. Geneva: WHO; 2022. <a href="https://www.who.int/publications/i/item/9789240052734" target="_blank" rel="noopener">who.int</a></li>
 <li id="ref-5">Bhutan Clinical Reference app: Acute viral hepatitis; Hepatitis A and E; Hepatitis B (topic pages, Nov 2026).</li>
+<li id="ref-6">Squires RH, Dhawan A, Alonso E, et al. Intravenous N-acetylcysteine in pediatric patients with nonacetaminophen acute liver failure: a placebo-controlled clinical trial. <i>Hepatology</i> 2013;57(4):1542–1549 (summary read). <a href="https://doi.org/10.1002/hep.26001" target="_blank" rel="noopener">doi:10.1002/hep.26001</a></li>
+<li id="ref-7">Ascher Bartlett JM, Yanni G, Kwon Y, Emamaullee J. Pediatric acute liver failure: reexamining key clinical features, current management, and research prospects. <i>Liver Transpl</i> 2022;28(11):1776–1784. <a href="https://doi.org/10.1002/lt.26500" target="_blank" rel="noopener">doi:10.1002/lt.26500</a></li>
+<li id="ref-8">Pan JJ, Fontana RJ. CAQ Corner: Acute liver failure management and liver transplantation. <i>Liver Transpl</i> 2022;28(10):1664–1673. <a href="https://doi.org/10.1002/lt.26503" target="_blank" rel="noopener">doi:10.1002/lt.26503</a></li>
 </ol>
 ` },
 

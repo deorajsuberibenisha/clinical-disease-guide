@@ -307,7 +307,7 @@
           { t: "Keep lipid locked in the pharmacy store", ok: false, harm: 15, pit: "rescue", why: "That is why it could not be found." }
         ] }
     ],
-    debrief: `<ul><li>Max doses: <b>lignocaine 3 mg/kg (7 mg/kg with adrenaline)</b>, bupivacaine 2 mg/kg; 2% = 20 mg/mL → 15 kg child: <b>45 mg = 2.25 mL</b>.</li>
+    debrief: `<ul><li>Max doses: <b>lignocaine 3 mg/kg, at most 200 mg (with adrenaline 7 mg/kg, at most 500 mg)</b>, bupivacaine 2 mg/kg, at most 150 mg; 2% = 20 mg/mL → 15 kg child: <b>45 mg = 2.25 mL</b>.</li>
       <li><b>Convert mg/kg to mL before injecting</b>; aspirate, inject slowly.</li>
       <li>LAST: stop, help, oxygen, benzodiazepine, <b>20% lipid 1.5 mL/kg then 15 mL/kg/h (max 12 mL/kg)</b>; CPR may need >1 h.</li>
       <li>Labelled lipid packs in ED, theatre and labour room.</li></ul>`

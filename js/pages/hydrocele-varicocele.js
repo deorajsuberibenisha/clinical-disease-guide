@@ -23,7 +23,7 @@ sections: [
 <div><h4>Operate</h4><p>Hydrocele persisting after 1–2 years, hernia, large/symptomatic adult hydrocele. Varicocele with a small testis (difference over 2 mL or 20%) or infertility with abnormal semen (EAU).</p></div>
 <div><h4>Never</h4><p>Sclerosants in children's hydroceles (chemical peritonitis) (EAU).</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Bhutan STG 2024 and NEML 2025 have no hydrocele or varicocele sections; repair is done by general surgeons at district and referral hospitals and paediatric surgery at JDWNRH. Scrotal ultrasound is available at regional and referral hospitals. Lymphatic filariasis (a cause of adult hydrocele in South Asia) is not considered endemic in Bhutan, but ask about time spent in endemic areas of India. ${LB.bt()} ${LB.loc()}</p>`)}
+${box("bt", "Bhutan note", `<p>Bhutan STG 2024 and NEML 2025 have no hydrocele or varicocele sections; repair is done by general surgeons at district and referral hospitals and paediatric surgery at JDWNRH. Scrotal ultrasound is available at regional and referral hospitals. Lymphatic filariasis is a cause of adult hydrocele in South Asia. WHO's 2024 report does not name Bhutan, but no survey was found, so do not rule it out by address: ask about time spent in endemic areas of India. ${LB.bt()} ${LB.loc()}</p>`)}
 ` },
 
 { id: "overview", title: "Telling scrotal swellings apart", html: `
@@ -86,7 +86,7 @@ ${tbl(["Condition", "Clue"], [
 ${tbl(["Medicine (NEML)", "Dose", "Use"], [
 [dr("paracetamol"), "Adult 1 g 6-hourly (max 4 g/day); child 15 mg/kg 6-hourly", "Ache, after surgery"],
 [dr("ibuprofen"), "Adult 400 mg 8-hourly with food; child 10 mg/kg 8-hourly (over 3 months)", "Ache, after surgery"],
-["Lidocaine", "Local/cord block for adult hydrocele surgery, max 3 mg/kg plain", "Surgery"]])}
+["Lidocaine, plain", "Local/cord block for adult hydrocele surgery: max 3 mg/kg, never above 200 mg in total" + r(6) + ". 60 kg: 180 mg = 9 mL of 2% or 18 mL of 1%. 80 kg: 200 mg = 10 mL of 2% or 20 mL of 1%", "Surgery"]])}
 <p>No medicine treats hydrocele or varicocele; treatment is observation or surgery (EAU, Merck).${r(1)}${r(4)}</p>
 ` },
 
@@ -148,6 +148,7 @@ ${qa("Specialist", "Adolescent varicocele indication for surgery?", "Persistent 
 <li id="ref-3">European Association of Urology. Guidelines on Sexual and Reproductive Health — Male infertility (varicocele recommendations). <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/male-infertility" target="_blank" rel="noopener">uroweb.org</a></li>
 <li id="ref-4">Maddukuri G. Painless Scrotal Mass. Merck Manual Professional Version. Full review September 2024. <a href="https://www.merckmanuals.com/professional/genitourinary-disorders/symptoms-of-genitourinary-disorders/painless-scrotal-mass" target="_blank" rel="noopener">merckmanuals.com</a></li>
 <li id="ref-5">Merck Manual Professional Version. Testicular and Scrotal Anomalies (congenital hydrocele). <a href="https://www.merckmanuals.com/professional/pediatrics/congenital-anomalies-of-the-kidney-and-urinary-tract/testicular-and-scrotal-anomalies" target="_blank" rel="noopener">merckmanuals.com</a></li>
+<li id="ref-6">Ministry of Health, Bhutan. National Essential Medicines Formulary 2022 (plain lignocaine: at most 200 mg) and 2016 edition (3 mg/kg plain).</li>
 </ol>
 ` },
 

@@ -74,7 +74,7 @@
           { t: "Strap the chest after all", ok: false, harm: 20, pit: "strap", why: "Strapping causes pneumonia." }
         ] },
       { type: "choose", tag: "Max dose", q: "Bupivacaine maximum is 2 mg/kg. She weighs 50 kg.", sec: "drugs",
-        teach: "Bupivacaine 0.25–0.5%, 3–5 mL per level, maximum 2 mg/kg (50 kg = 100 mg).",
+        teach: "Bupivacaine 0.25–0.5%, 3–5 mL per level, maximum 2 mg/kg and never above 150 mg, all levels together (50 kg = 100 mg).",
         options: [
           { t: "100 mg in total", ok: true, why: "2 mg/kg × 50 kg = 100 mg.", ref: "Chapter (expert opinion)" },
           { t: "1,000 mg", ok: false, harm: 35, pit: "dose-error", why: "That is ten times the maximum and can cause fatal toxicity." },
@@ -114,7 +114,7 @@
           { t: "A brachial plexus injury", ok: false, harm: 10, why: "That goes with first and second rib fractures." }
         ] }
     ],
-    debrief: "<ul><li>Check for pneumothorax, haemothorax, flail and abdominal injury.</li><li>Older adults with multiple fractures: admit (up to 20% mortality).</li><li>Regular paracetamol 1 g QDS ± ibuprofen (not in the frail) ± titrated morphine; intercostal block with bupivacaine (max 2 mg/kg).</li><li>Never strap; deep breathing, spirometry, pillow cough, mobilise.</li><li>Flail: oxygen, analgesia, ICU. Children: think abuse. Lower ribs: liver, spleen, kidney.</li></ul>"
+    debrief: "<ul><li>Check for pneumothorax, haemothorax, flail and abdominal injury.</li><li>Older adults with multiple fractures: admit (up to 20% mortality).</li><li>Regular paracetamol 1 g QDS ± ibuprofen (not in the frail) ± titrated morphine; intercostal block with bupivacaine (max 2 mg/kg, never above 150 mg, all levels together).</li><li>Never strap; deep breathing, spirometry, pillow cough, mobilise.</li><li>Flail: oxygen, analgesia, ICU. Children: think abuse. Lower ribs: liver, spleen, kidney.</li></ul>"
   });
 
   /* ===================== 2. Hypoglycaemia in a toddler ===================== */

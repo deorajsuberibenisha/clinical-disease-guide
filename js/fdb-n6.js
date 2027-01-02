@@ -47,7 +47,7 @@ FDB_M("sodium-chloride", {
   inn: "Sodium chloride (0.9% and hypertonic 3%)", atc: "B05XA03", cls: "IV crystalloid; hypertonic saline",
   risk: "High-alert medication (sodium chloride for injection, hypertonic, greater than 0.9%) [ISMP]",
   linked: [["Shock — adults", "Fluid resuscitation [UNVERIFIED-KNOWLEDGE]", "shock-adult"], ["Sodium disorders — adults", "3% for severe symptomatic hyponatraemia [BT-NEML]", "sodium-adult"], ["Raised ICP — children", "3% saline [BT-NEML]", "icp-child"], ["Head injury — adults", "Hypertonic saline [BT-NEML]", "headinjury-adult"]],
-  forms: ["Injection 0.9% (100 mL, 500 mL, 1 L); 3% and 5% hypertonic; also 3% eye drops [FDA] [BT-NEML].", "Bhutan: sodium chloride 0.9% (100 mL, 500 mL, 1 L), 3% hypertonic injection (500 mL), 3% eye drops (5 mL); dextrose-saline (NEML 2025) [BT-NEML]."],
+  forms: ["Injection 0.9% (100 mL, 500 mL, 1 L); 3% and 5% hypertonic; also 3% eye drops [FDA] [BT-NEML].", "Bhutan: sodium chloride 0.9% (100 mL, 500 mL, 1 L), 3% hypertonic injection (100 mL; regional and national referral hospitals only), 3% eye drops (5 mL); dextrose-saline (NEML 2025) [BT-NEML]."],
   moa: "Replaces extracellular water and sodium; hypertonic saline raises plasma sodium and draws water out of the brain [FDA] [BT-NEML].",
   pk: ["3% contains 513 mmol/L each of sodium and chloride, osmolarity about 1,030 mOsm/L [FDA] [BT-NEML]."],
   ind: { adult: ["0.9%: water and electrolyte replacement; peri-operative fluid; drug diluent [FDA] [BT-NEML].", "3%: hyponatraemic seizures; cerebral oedema and raised intracranial pressure (Bhutan NEMF) [BT-NEML]; severe hyponatraemia and hypochloraemia [FDA].", "3% eye drops: corneal oedema after cataract surgery [BT-NEML]."], paed: ["Same [BT-NEML]."] },

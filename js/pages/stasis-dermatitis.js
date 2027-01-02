@@ -30,7 +30,7 @@ sections: [
 <div><h4>Avoid</h4><p>Multiple creams — contact allergy is common.</p></div>
 <div><h4>Complications</h4><p>Ulcers, cellulitis, lipodermatosclerosis.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>No Bhutan STG section. Common in people who stand all day (shopkeepers, cooks, farmers) and after DVT. Compression stockings may be limited — firm crepe bandaging and elevation help. NEML: betamethasone 0.05%, white soft paraffin, ${dr("cloxacillin")}. Check for filarial lymphoedema in endemic southern districts.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>No Bhutan STG section. Common in people who stand all day (shopkeepers, cooks, farmers) and after DVT. Compression stockings may be limited — firm crepe bandaging and elevation help. NEML: betamethasone 0.05%, white soft paraffin, ${dr("cloxacillin")}. </p><p>Filarial lymphoedema: WHO's 2024 report does not name Bhutan among the countries with lymphatic filariasis; India, Nepal and Bangladesh are named ${r(4)}. No survey from Bhutan was found, so ask about living or working in those countries; do not rule it out by address alone.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "The disease", html: `
@@ -152,6 +152,7 @@ ${qa("Specialist", "Common topical sensitisers in leg dermatitis?", "Lanolin/woo
 <li id="ref-1">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024; National Essential Medicines List 2025.</li>
 <li id="ref-2">Merck Manual Professional. Stasis Dermatitis. Apr 2025. <a href="https://www.merckmanuals.com/professional/dermatologic-disorders/dermatitis/stasis-dermatitis" target="_blank" rel="noopener">merckmanuals.com</a></li>
 <li id="ref-3">MedlinePlus Medical Encyclopedia. Stasis dermatitis and ulcers. <a href="https://medlineplus.gov/ency/article/000834.htm" target="_blank" rel="noopener">medlineplus.gov</a></li>
+<li id="ref-4">World Health Organization. Global programme to eliminate lymphatic filariasis: progress report, 2024. <i>Wkly Epidemiol Rec</i> 2025;100(40):439–449 (Table 1). <a href="https://www.who.int/publications/i/item/who-wer10040-439-449" target="_blank" rel="noopener">WHO</a></li>
 </ol>
 ` },
 

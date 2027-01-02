@@ -29,7 +29,7 @@
         const band = s >= 8 ? "≥8: strongly predictive of NSTI" : s >= 6 ? "6–7: suspicious for NSTI" : "≤5: lower probability — but a low score does NOT rule out NSTI";
         L.push(`LRINEC <b>${s}/13</b> — ${band}.`);
       } else if (have) L.push(`LRINEC needs all 6 results (${have}/6 entered).`);
-      if (hard || flags) L.push("Antibiotics: vancomycin + piperacillin–tazobactam or meropenem, or vancomycin + ceftriaxone + metronidazole; add clindamycin for toxin. Bhutan NEML has ceftriaxone, metronidazole, vancomycin, benzylpenicillin.");
+      if (hard || flags) L.push("Antibiotics: vancomycin + piperacillin–tazobactam or meropenem, or vancomycin + ceftriaxone + metronidazole; add clindamycin for toxin. Bhutan NEML 2025 has ceftriaxone, metronidazole, vancomycin, benzylpenicillin; not piperacillin–tazobactam, meropenem or clindamycin.");
       if (!L.length) L.push("Tick findings and/or enter all six lab values.");
       out.innerHTML = `<ul style="margin:0;padding-left:18px">${L.map(x => `<li>${x}</li>`).join("")}</ul>`;
     };

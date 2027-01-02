@@ -100,7 +100,7 @@ ${num("wt", "Weight (kg)", "e.g. 50")}${num("cd4", "CD4 (cells/µL)", "e.g. 40")
           if (g("iud") || s === "aab") L.push("Pelvic disease with IUD: remove the IUD (Merck).");
         } else {
           L.push(g("sulfa") ? "Sulfa allergy: use amikacin, imipenem/meropenem, minocycline or linezolid combinations (Merck) — specialist." : "Cotrimoxazole every 6–12 hours depending on extent (Merck); mg/kg dose not in sources read — use formulary.");
-          if (s === "ncns" || g("immuno") || s === "npul" && g("immuno")) L.push("Severe, CNS or immunocompromised: <b>add amikacin, imipenem or meropenem</b> until susceptibilities are known (Merck). CNS mortality up to 80% (CDC).");
+          if (s === "ncns" || g("immuno") || s === "npul" && g("immuno")) L.push("Severe, CNS or immunocompromised: <b>add amikacin, imipenem or meropenem</b> until susceptibilities are known (Merck). In Bhutan amikacin is listed for drug-resistant TB only, and the other two are not on NEML 2025: call the referral hospital now. CNS mortality up to 80% (CDC).");
           if (s === "npul") L.push("Lung nocardia: MRI brain — brain abscess in about 37% (Merck).");
           if (s === "nskin") L.push(g("immuno") ? "Skin disease in immunocompromised host: combination therapy; image for spread (Merck)." : "Skin only: cotrimoxazole; duration often 6–24 months for cutaneous disease (Merck); DermNet 6 weeks for minor infection.");
           L.push("Send for susceptibility testing — N. farcinica often resists cotrimoxazole (CDC). Drain abscesses that do not respond.");

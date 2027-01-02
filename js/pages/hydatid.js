@@ -41,7 +41,7 @@ ${F.chart("A slowly growing cyst", [F.s("Eggs swallowed → embryo crosses the g
 { id: "conflicts", title: "Where guidance differs", html: `
 ${tbl(["Topic", "Bhutan STG 2024", "Bhutan zoonoses guideline (WHO-based)", "FDA albendazole label", "This guide"], [
 ["Who gets albendazole alone", "All (refer)", "CE1/CE3a under 5 cm, CE2/CE3b 5 cm or less, inoperable cases", "Liver, lung and peritoneal CE", "By stage, per the national guideline " + r(2)],
-["Albendazole dose", "400 mg 12-hourly", "10–15 mg/kg/day in 2 doses, up to 400 mg twice daily, with a fatty meal", "60 kg+: 400 mg twice daily; under 60 kg: 15 mg/kg/day in 2 doses, max 800 mg/day", "Weight-based in children; 400 mg twice daily in adults " + r(2, 4)],
+["Albendazole dose", "400 mg 12-hourly", "10–15 mg/kg/day in 2 doses, up to 400 mg twice daily, with a fatty meal", "60 kg+: 400 mg twice daily; under 60 kg: 15 mg/kg/day in 2 doses, max 800 mg/day", "Adult and child by weight: under 60 kg, 7.5 mg/kg twice daily (max 400 mg a dose); 60 kg or more, 400 mg twice daily " + r(2, 4)],
 ["Schedule and length", "3 months", "Continuously — no monthly breaks — for at least 3–6 months", "28-day cycles with 14 days off, 3 cycles", "Continuous, as in the national guideline " + r(2)],
 ["Lung cysts", "Not separated", "Surgery; no albendazole before surgery (rupture risk); after surgery only if spillage", "—", "Refer for surgery " + r(2)],
 ["Inactive cysts (CE4/CE5)", "Not separated", "No treatment; ultrasound follow-up", "—", "Watch and wait " + r(2)]

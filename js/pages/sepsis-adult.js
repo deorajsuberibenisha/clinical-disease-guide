@@ -152,7 +152,7 @@ ${tbl(["Source", "Community-acquired", "Hospital-acquired"], [
 ["<b>CNS</b>", "Ceftriaxone 2 g 12-hourly (or benzylpenicillin 4 MU 4-hourly); add ampicillin 2 g 4-hourly if Listeria risk (age over 50, pregnancy, immunosuppressed)", "Meropenem 2 g 8-hourly"],
 ["<b>Tropical (scrub typhus, leptospirosis)</b>", "Azithromycin 500 mg IV daily or doxycycline 100 mg BD (add to the above)", "—"],
 ["<b>Penicillin anaphylaxis</b>", "Ciprofloxacin 400 mg IV 8-hourly (± other agents by source)", ""]])}
-<p class="qn">Give the full dose for the first 24 hours whatever the kidney function; adjust from day 2. Meropenem and clindamycin were not found on NEML 2025; oral azithromycin is not listed, IV is (to DH).${r(1, 4)}</p>
+<p class="qn">Give the full dose for the first 24 hours whatever the kidney function; adjust from day 2. Piperacillin–tazobactam, meropenem and clindamycin were not found on NEML 2025; oral azithromycin is not listed, IV is (to DH).${r(1, 4)}</p>
 ${box("bt", "At a PHC (Bhutan flowchart)", `<p>NEWS ≥5 → two large cannulas, <b>NS or RL 300–500 mL over 15–30 minutes</b>, <b>ceftriaxone 2 g IV</b> (or ampicillin 2 g + gentamicin 5 mg/kg ± metronidazole 500 mg), oxygen to SpO₂ ≥94%, CBC and electrolytes if available, and <b>consult and refer within 1–2 hours</b>.${r(1)}</p>`)}
 
 <h3>E. Source control</h3>
@@ -167,7 +167,7 @@ ${box("bt", "At a PHC (Bhutan flowchart)", `<p>NEWS ≥5 → two large cannulas,
 { id: "drugs", title: "Medicines and doses", html: `
 ${tbl(["Drug", "Adult dose", "Notes", "Bhutan (NEML 2025)"], [
 [dr("ceftriaxone", "Ceftriaxone"), "2 g IV daily (2 g 12-hourly in CNS)", "First-line community sepsis", "1 g NRH/RRH; 250 mg to PHC"],
-[dr("piptazo", "Piperacillin–tazobactam"), "4.5 g stat, then 4.5 g 8-hourly over 4 h", "Hospital-acquired, abdominal", "Referral level"],
+[dr("piptazo", "Piperacillin–tazobactam"), "4.5 g stat, then 4.5 g 8-hourly over 4 h", "Hospital-acquired, abdominal", "Not found on NEML 2025"],
 [dr("meropenem", "Meropenem"), "2 g stat, then 1 g 8-hourly over 3 h", "Reserve", "Not found on NEML 2025"],
 [dr("vancomycin", "Vancomycin"), "25–30 mg/kg load, then 15 mg/kg 12-hourly", "MRSA", "NRH/RRH"],
 [dr("gentamicin", "Gentamicin"), "5–7 mg/kg once daily", "Kidney function, levels", "Listed"],
@@ -260,7 +260,7 @@ ${qa("Viva", "What did SSC 2026 change on screening?", "It recommends NEWS/NEWS2
 ${tbl(["Check", "Result", "Note"], [
 ["Bhutan Quick Guide to Sepsis Management 2025", "<span class='pass'>Verified</span>", "Read from the PDF, including flowcharts"],
 ["SSC 2026 adult recommendations", "<span class='pass'>Checked</span>", "From SCCM recommendation listing; doses not in the summary taken from SSC 2021 / Bhutan guide"],
-["NEML 2025 availability", "<span class='pass'>Checked</span>", "Meropenem and clindamycin not found"],
+["NEML 2025 availability", "<span class='pass'>Checked</span>", "Piperacillin–tazobactam, meropenem and clindamycin not found"],
 ["NEWS2 and infusion calculators", "<span class='pass'>Checked</span>", "Hand-tested"],
 ["Bhutan sepsis incidence/mortality data", "<span class='warn'>Evidence gap</span>", "No national figures found"]], "qc")}
 ` }

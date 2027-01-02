@@ -478,7 +478,7 @@
      "tag": "Drain",
      "q": "How do you drain it best?",
      "sec": "glance",
-     "teach": "Numb (block around the ear, lidocaine up to 3 mg/kg plain = 220 mg, 22 mL of 1%: far less needed; STANDARD), small cut in the fold, press out, wash. Needle only: comes back often.",
+     "teach": "Numb (block around the ear, plain lidocaine 3 mg/kg would be 220 mg, so stop at the 200 mg limit = 20 mL of 1%: far less needed; STANDARD), small cut in the fold, press out, wash. Needle only: comes back often.",
      "options": [
       {
        "t": "Numb it, make a small cut hidden in the fold, press everything out and rinse",

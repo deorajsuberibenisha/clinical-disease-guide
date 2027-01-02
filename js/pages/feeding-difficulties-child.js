@@ -86,7 +86,7 @@ ${tbl(["Condition", "Page"], [
 
 { id: "drugs", title: "Medicines", html: `
 ${tbl(["Drug", "Use", "Note"], [
-[dr("ferrous"), "Iron deficiency", "3 mg/kg/day " + LB.exp()],
+[dr("ferrous"), "Iron deficiency", "3 mg/kg of elemental iron once a day, maximum 60 mg (one Bhutan tablet). 10 kg: 30 mg. See <a href='#/d/anaemia-child'>Anaemia in children</a>"],
 [dr("albendazole"), "Deworming", "Per national programme " + LB.loc()],
 ["Appetite stimulants (cyproheptadine)", "Not recommended", LB.exp()]])}
 ` },

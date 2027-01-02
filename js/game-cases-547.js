@@ -612,7 +612,7 @@
      "multi": true,
      "q": "What do you plan for the coming year? Select all.",
      "sec": "presentation",
-     "teach": "IRON 3 mg/kg = ~100 mg elemental/day, 3 months after Hb normal; B12. ULTRASOUND at vomiting/early fullness; endoscopy/US once ~6 months. MOOD, bullied, safety at home. SCHOOL: cap allowed. RELAPSE is normal: come without shame. Skin: pickers same. Mother: visit/return? BFRB groups.",
+     "teach": "IRON 60 mg elemental once a day = 1 tablet (severe anaemia: twice a day, never above 120 mg), 3 months after Hb normal; B12. ULTRASOUND at vomiting/early fullness; endoscopy/US once ~6 months. MOOD, bullied, safety at home. SCHOOL: cap allowed. RELAPSE is normal: come without shame. Skin: pickers same. Mother: visit/return? BFRB groups.",
      "options": [
       {
        "t": "Give iron until months after the blood is normal",

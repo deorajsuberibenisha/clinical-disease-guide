@@ -32,7 +32,7 @@ hypertonic_saline: {
   moa: "<p>Draws water out of the brain into the blood, lowering intracranial pressure; also expands circulating volume (unlike mannitol, it does not cause diuresis and hypotension).</p>",
   ind: "<p>Raised intracranial pressure or signs of herniation in traumatic brain injury; preferred over mannitol in hypotension.</p>",
   adult: "<p>3%: 250 mL (about 3–5 mL/kg) IV over 10–20 minutes; check sodium (keep under about 155 mmol/L).</p>",
-  child: "<p>3%: 3–5 mL/kg IV over 10–20 minutes; infusion 0.1–1 mL/kg/hour in PICU.</p>",
+  child: "<p>3%: 3–5 mL/kg (maximum 250 mL) IV over 10–20 minutes; infusion 0.1–1 mL/kg/hour in PICU.</p>",
   ae: "<p>Hypernatraemia, phlebitis (use a large vein), fluid overload.</p>",
   src: "<p>Brain Trauma Foundation 4th ed. (2016); paediatric TBI guidelines (Kochanek 2019).</p>"
 }

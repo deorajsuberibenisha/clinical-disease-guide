@@ -847,7 +847,7 @@
      "tag": "Sedation",
      "q": "What sedation do you give for the reduction (68 kg)?",
      "sec": "drugs",
-     "teach": "Ketamine 1–1.5 mg/kg IV = 68–102 mg by trained staff with monitoring; or morphine 0.1 mg/kg ≈ 7 mg + intra-articular lidocaine. Gentle traction with the arm bent across, then slow outward turning. Max lidocaine 3 mg/kg = 204 mg = 20 mL of 1%.",
+     "teach": "Ketamine 1–1.5 mg/kg IV = 68–102 mg by trained staff with monitoring; or morphine 0.1 mg/kg ≈ 7 mg + intra-articular lidocaine. Gentle traction with the arm bent across, then slow outward turning. Max plain lidocaine: 3 mg/kg would be 204 mg, so stop at the 200 mg limit = 20 mL of 1%.",
      "options": [
       {
        "t": "Ketamine 70–100 mg IV with a trained person, oxygen and monitoring; gentle traction then slow outward turning",

@@ -17,7 +17,7 @@ sections: [
 <div><h4>Score</h4><p><b>Paediatric Appendicitis Score</b>: 0–3 low, 4–6 ultrasound and observe, 7–10 surgeon now.</p></div>
 <div><h4>Image</h4><p><b>Ultrasound first.</b> MRI if unclear; CT only when nothing else answers the question.</p></div>
 <div><h4>Treat</h4><p>Nil by mouth, IV fluids, analgesia (morphine is safe), antibiotics, appendicectomy within 24 hours.</p></div>
-<div><h4>Antibiotics</h4><p>${dr("ceftriaxone")} 80 mg/kg daily + ${dr("metronidazole")} 7.5 mg/kg 8-hourly (WHO AWaRe).</p></div>
+<div><h4>Antibiotics</h4><p>${dr("ceftriaxone")} 80 mg/kg daily (max 2 g) + ${dr("metronidazole")} 7.5 mg/kg 8-hourly (max 500 mg) (WHO AWaRe).</p></div>
 <div><h4>Always check</h4><p>Testes (torsion), chest (pneumonia), urine, glucose, and in adolescent girls a pregnancy test.</p></div>
 </div>
 ${box("bt", "Bhutan note", `<p>The STG approach (nil by mouth, IV fluids, IV ampicillin + metronidazole, refer) applies to children with weight-based doses. Paediatric surgery is centred at the national referral hospital; general surgeons operate on older children in regional and district hospitals. ${LB.bt()}</p>`)}
@@ -47,7 +47,7 @@ F.ok("Early recognition and surgery prevent most complications")])}
 
 { id: "conflicts", title: "Where guidelines disagree", html: `
 ${tbl(["Topic", "Bhutan STG 2024", "International (WSES 2020, WHO AWaRe 2022)", "This guide"], [
-["Antibiotics", "IV ampicillin + metronidazole (adult doses given)", "Ceftriaxone + metronidazole, or amoxicillin–clavulanate (weight-based)", "<b>Ceftriaxone 80 mg/kg + metronidazole 7.5 mg/kg</b>; ampicillin + metronidazole, plus gentamicin if complicated, when ceftriaxone is unavailable " + LB.loc()],
+["Antibiotics", "IV ampicillin + metronidazole (adult doses given)", "Ceftriaxone + metronidazole, or amoxicillin–clavulanate (weight-based)", "<b>Ceftriaxone 80 mg/kg (max 2 g) + metronidazole 7.5 mg/kg (max 500 mg)</b>; ampicillin + metronidazole, plus gentamicin if complicated, when ceftriaxone is unavailable " + LB.loc()],
 ["Score", "Not mentioned", "PAS or pARC in children; Alvarado less accurate", "PAS"],
 ["Imaging", "Ultrasound", "Ultrasound first; MRI next; low-dose CT only if needed", "Ultrasound; refer for MRI/CT only if it changes management"],
 ["Antibiotics-only treatment", "Not mentioned", "An option for uncomplicated appendicitis without appendicolith, with shared decision-making (about two-thirds avoid surgery at one year)", "Surgery is standard in Bhutan; antibiotics alone only in specialist care with follow-up"]])}
@@ -113,10 +113,10 @@ ${tbl(["PAS", "Probability", "What to do"], [
 <h3>A. First orders (any facility)</h3>
 <div class="calc" data-calc="appxchild"></div>
 <ol><li><b>Nil by mouth</b>; IV access; bloods including group and save, glucose.</li>
-<li><b>Shock</b> (poor perfusion): ${dr("ringer_lactate", "Ringer's lactate")} or 0.9% saline 10 mL/kg over 5–10 minutes, reassess, repeat; senior help (see <a href="#/d/sepsis-child">sepsis in children</a>).</li>
+<li><b>Shock</b> (poor perfusion): ${dr("ringer_lactate", "Ringer's lactate")} or 0.9% saline 10 mL/kg (max 500 mL${r(12)}) over 5–10 minutes, reassess, repeat; senior help (see <a href="#/d/sepsis-child">sepsis in children</a>).</li>
 <li><b>Maintenance fluid:</b> isotonic fluid (0.9% saline with 5% dextrose, or Ringer's lactate) by the Holliday–Segar formula; check sodium and glucose daily.</li>
-<li><b>Analgesia:</b> ${dr("paracetamol")} 15 mg/kg; ${dr("morphine")} 0.1 mg/kg IV titrated for moderate to severe pain. Pain relief does not hide the diagnosis.</li>
-<li><b>Antibiotics:</b> ${dr("ceftriaxone")} 80 mg/kg once daily (max 2 g) + ${dr("metronidazole")} 7.5 mg/kg 8-hourly (max 500 mg); or ${dr("coamoxiclav")} 30 mg/kg 8-hourly. STG alternative: ${dr("ampicillin")} 50 mg/kg 6-hourly (max 2 g) + metronidazole, adding ${dr("gentamicin")} 7.5 mg/kg daily if complicated.${r(7)}</li>
+<li><b>Analgesia:</b> ${dr("paracetamol")} 15 mg/kg 6-hourly (max 1 g a dose, 4 g a day; IV at 10 kg or less: 7.5 mg/kg); ${dr("morphine")} 0.1 mg/kg IV (max 5 mg a dose) titrated for moderate to severe pain. Pain relief does not hide the diagnosis.</li>
+<li><b>Antibiotics:</b> ${dr("ceftriaxone")} 80 mg/kg once daily (max 2 g) + ${dr("metronidazole")} 7.5 mg/kg 8-hourly (max 500 mg); or ${dr("coamoxiclav")} 25 mg/kg of amoxicillin 8-hourly (max 1 g; 12-hourly under 3 months). STG alternative: ${dr("ampicillin")} 50 mg/kg 6-hourly (max 2 g) + metronidazole, adding ${dr("gentamicin")} 7.5 mg/kg daily (max 320 mg) if complicated.${r(7, 9)}</li>
 <li>Antiemetic: ${dr("ondansetron")} 0.15 mg/kg (max 4 mg).</li></ol>
 
 <h3>B. Uncomplicated appendicitis</h3>
@@ -138,12 +138,12 @@ ${tbl(["Situation", "What to do"], [
 { id: "drugs", title: "Medicines and doses", html: `
 ${tbl(["Drug", "Child dose", "Notes"], [
 [dr("ceftriaxone"), "80 mg/kg IV once daily (max 2 g)", "With metronidazole"],
-[dr("metronidazole"), "7.5 mg/kg IV 8-hourly (max 500 mg); oral the same", "Anaerobic cover"],
-[dr("coamoxiclav"), "30 mg/kg (amoxicillin component) IV 8-hourly (max 1 g); oral to complete", "Single-agent option; oral step-down"],
+[dr("metronidazole"), "7.5 mg/kg IV 8-hourly (max 500 mg); oral 7.5 mg/kg 8-hourly (max 400 mg)", "Anaerobic cover"],
+[dr("coamoxiclav"), "25 mg/kg of amoxicillin IV 8-hourly (max 1 g); 12-hourly under 3 months or under 4 kg. 20 kg: 500 mg. Oral to complete (tablets and syrup are not on NEML 2025: check stock)" + r(9), "Single-agent option; oral step-down"],
 [dr("ampicillin"), "50 mg/kg IV 6-hourly (max 2 g)", "STG; weak against many E. coli"],
-[dr("gentamicin"), "7.5 mg/kg IV once daily (short course)", "Complicated cases if no ceftriaxone; check kidney function"],
-[dr("paracetamol"), "15 mg/kg 6-hourly (IV under 10 kg: 10 mg/kg); max 60 mg/kg/day", "First-line analgesic"],
-[dr("morphine"), "0.1 mg/kg IV over 5 minutes, titrated", "Monitor sedation and breathing"],
+[dr("gentamicin"), "7.5 mg/kg IV once daily, max 320 mg until a blood level guides the dose (short course)" + r(9), "Complicated cases if no ceftriaxone; check kidney function; lean weight if obese"],
+[dr("paracetamol"), "15 mg/kg 6-hourly, max 1 g a dose; max 60 mg/kg a day, never over 4 g. <b>IV at 10 kg or less:</b> 7.5 mg/kg 6-hourly, max 30 mg/kg a day. 8 kg: 60 mg IV" + r(10, 11), "First-line analgesic"],
+[dr("morphine"), "0.1 mg/kg IV over 5 minutes (max 5 mg a dose), titrated", "Monitor sedation and breathing"],
 [dr("ondansetron"), "0.15 mg/kg (max 4 mg)", "Nausea and vomiting"]])}
 ` },
 
@@ -231,6 +231,10 @@ ${qa("Viva", "What is mesenteric adenitis and why does it matter?", "Inflamed me
 <li id="ref-6">Sawyer RG, Claridge JA, Nathens AB et al. Trial of short-course antimicrobial therapy for intraabdominal infection (STOP-IT). <i>N Engl J Med</i> 2015;372:1996–2005. <a href="https://doi.org/10.1056/NEJMoa1411162" target="_blank" rel="noopener">doi:10.1056/NEJMoa1411162</a></li>
 <li id="ref-7">World Health Organization. The WHO AWaRe (Access, Watch, Reserve) antibiotic book. Geneva: WHO; 2022 (acute appendicitis, children). <a href="https://www.who.int/publications/i/item/9789240062382" target="_blank" rel="noopener">who.int</a></li>
 <li id="ref-8">Bhutan Clinical Reference app: Acute appendicitis; Paediatric Appendicitis Score (topic and tool pages, Nov 2026).</li>
+<li id="ref-9">Royal Children's Hospital Melbourne. Clinical Practice Guideline: antimicrobial guidelines. <a href="https://www.rch.org.au/clinicalguide/guideline_index/antibiotics/" target="_blank" rel="noopener">rch.org.au</a></li>
+<li id="ref-10">Paracetamol 10 mg/mL solution for infusion: UK product information. <a href="https://www.medicines.org.uk/emc/product/15148/smpc" target="_blank" rel="noopener">medicines.org.uk</a></li>
+<li id="ref-11">Royal Children's Hospital Melbourne. Clinical Practice Guideline: acute pain management. <a href="https://www.rch.org.au/clinicalguide/guideline_index/Acute_pain_management/" target="_blank" rel="noopener">rch.org.au</a></li>
+<li id="ref-12">Inwald DP, Canter R, Woolfall K, et al. Restricted fluid bolus volume in early septic shock: results of the Fluids in Shock pilot trial. Arch Dis Child. 2019;104:426-431. <a href="https://doi.org/10.1136/archdischild-2018-314924" target="_blank" rel="noopener">doi</a></li>
 </ol>
 ` },
 

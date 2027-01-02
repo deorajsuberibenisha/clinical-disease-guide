@@ -25,7 +25,7 @@ FDB_M("ferrous-sulfate", {
   monitor: ["Haemoglobin and ferritin response [UNVERIFIED-KNOWLEDGE]."],
   local: notBT("NEML has ferrous sulfate + folic acid."),
   calc: [
-    { drug: "ferrous-sulfate", indication_id: "ida_child", label: "Iron deficiency — child 3–6 mg/kg/day elemental iron", route: "PO", population: { min_age_months: 1, max_age_months: 216, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 3, value_max: 6, unit: "mg", per: "day" }, interval_h: 12, divided_doses: 2, caps: { unit: "mg" }, weight_basis: "actual", formulations: [], rounding: "Exact mL", renal: [], flags: [], sources: ["Harriet Lane"] },
+    { drug: "ferrous-sulfate", indication_id: "ida_child", label: "Iron deficiency — child 3–6 mg/kg/day elemental iron", route: "PO", population: { min_age_months: 1, max_age_months: 216, min_weight_kg: null, max_weight_kg: null }, basis: "mg_per_kg", dose: { value: 3, value_max: 6, unit: "mg", per: "day" }, interval_h: 12, divided_doses: 2, caps: { max_daily: 120, unit: "mg" }, weight_basis: "actual", formulations: [], rounding: "Exact mL", renal: [], flags: ["mg = elemental iron", "Never above 120 mg a day, the Bhutan adult dose"], sources: ["Harriet Lane"] },
     { drug: "ferrous-sulfate", indication_id: "adult", label: "Supplement — 325 mg (65 mg iron) once daily", route: "PO", population: ADULT,
       basis: "fixed", dose: { value: 325, unit: "mg", per: "dose" }, interval_h: 24, caps: { max_single: 325, max_daily: 325, unit: "mg" }, weight_basis: "NEP",
       formulations: [{ form: "tablet", strength: 325, unit: "mg", whole: true }], rounding: "1 tablet after a meal",
@@ -36,7 +36,7 @@ FDB_M("ferrous-sulfate", {
     cautionTitle: "Iron poisoning in children",
     caution: "WARNING: Accidental overdose of iron-containing products is a leading cause of fatal poisoning in children under 6. Keep this product out of reach of children. In case of accidental overdose, call a doctor or Poison Control Center immediately [FDA].",
     adult: [{ ind: "Iron supplement", text: "325 mg once daily.", calc: ["adult"] }],
-    child: [{ ind: "Iron-deficiency anaemia", text: "3–6 mg/kg/day of elemental iron in 2–3 doses (ferrous sulfate is 20% iron). Premature infants 2–4 mg/kg/day.", calc: ["ida_child"] }, { ind: "Prevention", text: "Premature 2 mg/kg/day; term infant 1–2 mg/kg/day of elemental iron (maximum 15 mg/day)." }] }
+    child: [{ ind: "Iron-deficiency anaemia", text: "3–6 mg/kg/day of elemental iron in 2–3 doses, never above 120 mg a day, the Bhutan adult dose (ferrous sulfate is 20% iron). Premature infants 2–4 mg/kg/day.", calc: ["ida_child"] }, { ind: "Prevention", text: "Premature 2 mg/kg/day; term infant 1–2 mg/kg/day of elemental iron (maximum 15 mg/day)." }] }
 });
 
 FDB_M("calcitonin-salmon", {

@@ -31,7 +31,7 @@ sections: [
 <div><h4>Danger</h4><p>Hepatocellular injury with jaundice (Hy's law: ALT &gt;3×ULN + bilirubin &gt;2.5 mg/dL) carries high mortality; INR rise or confusion = acute liver failure ${r(1)} ${r(2)}.</p></div>
 <div><h4>Act</h4><p>Stop the suspect drug(s); test for viral hepatitis; admit if vomiting, INR high or confused; NAC for paracetamol and consider in DILI liver failure ${r(1)} ${r(2)}.</p></div>
 </div>
-${box("bt", "Anti-TB drugs", `<p>The Bhutan TB guideline's stop rules (ALT ≥5×ULN, or ≥3×ULN with symptoms/jaundice) and the one-drug-at-a-time reintroduction are on the TB page: ${P("tb-adult", "Tuberculosis → DILI section")}. Acetylcysteine injection, vitamin K and lactulose are on the NEML ${r(3)}.</p>`)}
+${box("bt", "Anti-TB drugs", `<p>The Bhutan TB guideline's stop rules (ALT ≥5×ULN, or ≥3×ULN with symptoms/jaundice) and the one-drug-at-a-time reintroduction are on the TB page: ${P("tb-adult", "Tuberculosis → DILI section")}. Acetylcysteine injection (to district hospitals) and vitamin K are on the NEML ${r(3)}.</p>`)}
 ` },
 
 { id: "overview", title: "Types and culprits", html: `
@@ -92,9 +92,9 @@ ${tbl(["Condition", "Clue"], [
 <ul>
 <li><b>Stop the suspect drug(s) early</b> — most recover ${r(2)}.</li>
 <li>Admit if severe vomiting, dehydration, coagulopathy or confusion; transfer to a liver/transplant-capable centre if acute liver failure ${r(1)}.</li>
-<li>${dr("acetylcysteine")}: paracetamol toxicity (always); consider a 3-day course in adults with DILI-related acute liver failure, especially early encephalopathy ${r(1)} ${r(2)}.</li>
+<li>${dr("acetylcysteine")}: paracetamol toxicity (always); consider a 3-day course in adults with DILI-related acute liver failure, especially early encephalopathy ${r(1)} ${r(2)}. Dose: see <a href="#/d/acute-liver-failure-adult">acute liver failure</a>.</li>
 <li>Steroids: DRESS, autoimmune-like DILI, checkpoint-inhibitor hepatitis — specialist ${r(1)}.</li>
-<li>Supportive: fluids, ${dr("vitamin_k")} for raised INR, ${dr("lactulose")} if encephalopathic, avoid sedatives ${LB.exp("STANDARD")}.</li>
+<li>Supportive: fluids, ${dr("vitamin_k")} for raised INR, avoid sedatives ${LB.exp("STANDARD")}. Do not give lactulose in acute liver failure: it has not been shown to help and can swell the bowel ${r(4, 5)}. It is for encephalopathy in cirrhosis.</li>
 <li>Do not rechallenge, except planned reintroduction of essential drugs such as anti-TB treatment ${r(1)} ${r(2)}.</li>
 <li>Record the reaction clearly and report it (pharmacovigilance) ${LB.loc()}.</li>
 </ul>
@@ -104,7 +104,7 @@ ${tbl(["Condition", "Clue"], [
 ${tbl(["Drug", "Use", "NEML 2025"], [
 [dr("acetylcysteine"), "Paracetamol toxicity; DILI liver failure (adults) " + r(1), "200 mg/mL injection"],
 [dr("vitamin_k", "Vitamin K (phytomenadione)"), "Raised INR " + LB.exp("STANDARD"), "10 mg/mL injection"],
-[dr("lactulose"), "Encephalopathy " + LB.exp("STANDARD"), "10 g/15 mL"],
+[dr("lactulose"), "Encephalopathy in cirrhosis only. Not for acute liver failure " + r(4, 5), "10 g/15 mL"],
 [dr("prednisolone"), "DRESS / autoimmune-like DILI (specialist) " + r(1), "5 mg, 20 mg"]
 ])}
 ` },
@@ -151,6 +151,8 @@ ${qa("Specialist", "Role of NAC in non-paracetamol DILI?", "A 3-day course may i
 <li id="ref-1">Fontana RJ, et al. AASLD practice guidance on drug, herbal, and dietary supplement-induced liver injury. Hepatology 2023;77(3):1036–65. doi:10.1002/hep.32689. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9936988/" target="_blank" rel="noopener">PMC9936988</a></li>
 <li id="ref-2">Merck Manual Professional Edition. Liver injury caused by drugs (full review Nov 2024, updated Mar 2026).</li>
 <li id="ref-3">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
+<li id="ref-4">Pan JJ, Fontana RJ. CAQ Corner: Acute liver failure management and liver transplantation. <i>Liver Transpl</i> 2022;28(10):1664–1673. <a href="https://doi.org/10.1002/lt.26503" target="_blank" rel="noopener">doi:10.1002/lt.26503</a></li>
+<li id="ref-5">Merck Manual Professional Edition. Acute liver failure. <a href="https://www.merckmanuals.com/professional/hepatic-and-biliary-disorders/approach-to-the-patient-with-liver-disease/acute-liver-failure" target="_blank" rel="noopener">merckmanuals.com</a></li>
 </ol>
 ` },
 

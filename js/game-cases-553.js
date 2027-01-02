@@ -294,7 +294,7 @@
      "multi": true,
      "q": "He's well again. What do you plan? Select all.",
      "sec": "pearls",
-     "teach": "MRI at 3–6 months, then 6–12-monthly for ≥ 3–5 years: returns/rest ~1 in 5 (more if in the skull). Rest without trouble: watch. IRON: Hb 8.9: 3 mg/kg = 135 mg/day, 3 months + stool colour. HEARING again. Nose: saline rinse, no blowing 2 weeks. Bleeds: lean forward, pinch 10–15 min, come. School.",
+     "teach": "MRI at 3–6 months, then 6–12-monthly for ≥ 3–5 years: returns/rest ~1 in 5 (more if in the skull). Rest without trouble: watch. IRON: Hb 8.9: 3 mg/kg would be 135 mg, so stop at 60 mg/day (1 tablet), 3 months + stool colour. HEARING again. Nose: saline rinse, no blowing 2 weeks. Bleeds: lean forward, pinch 10–15 min, come. School.",
      "options": [
       {
        "t": "An MRI after some months and then regularly for years",

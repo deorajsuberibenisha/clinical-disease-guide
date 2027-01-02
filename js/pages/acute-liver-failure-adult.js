@@ -31,7 +31,7 @@ sections: [
 <div><h4>Do not</h4><p>Give FFP just to "correct" INR (only for bleeding or procedures); give lactulose in ALF; sedate ${r(1)}.</p></div>
 <div><h4>Transfer</h4><p>Early — deterioration is fast. Transplant is the definitive treatment for those who do not recover ${r(1)}.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Hepatitis E (waterborne outbreaks) and hepatitis B are key causes; <b>hepatitis E in late pregnancy</b> can be fulminant ${r(1)} ${P("hepatitis-adult", "Viral hepatitis")}. Acetylcysteine, mannitol, phenytoin and 10% dextrose are on the NEML ${r(2)}. Liver transplantation requires referral abroad — discuss early ${LB.loc()}.</p>`)}
+${box("bt", "Bhutan note", `<p>Hepatitis E (waterborne outbreaks) and hepatitis B are key causes; <b>hepatitis E in late pregnancy</b> can be fulminant ${r(1)} ${P("hepatitis-adult", "Viral hepatitis")}. Acetylcysteine and 10% dextrose are on the NEML down to district hospitals. Mannitol 20% and 3% saline are for regional and national referral hospitals only ${r(2)}. A district may have neither: head up 30°, protect the airway, give oxygen, check glucose, treat fits, and do not delay transfer to look for them. Liver transplantation requires referral abroad — discuss early ${LB.loc()}.</p>`)}
 ` },
 
 { id: "overview", title: "Definitions and causes", html: `
@@ -54,7 +54,7 @@ ${tbl(["Common ACLF triggers", "Examples"], [["Alcohol binge, infection (SBP), G
 { id: "conflicts", title: "Where guidance differs", html: `
 ${tbl(["Topic", "ACG 2023 (via Merck)", "EASL 2017 (via Merck)", "This guide"], [
 ["Antimicrobial prophylaxis", "Not routine", "In transplant-listed with SIRS, shock or grade 3–4", "Treat at first sign of infection " + r(1)],
-["NAC in non-paracetamol ALF", "Recommended", "Recommended", "Give (adults) " + r(1)],
+["NAC in non-paracetamol ALF", "Recommended", "Recommended", "Give to adults, best in grade 1–2 " + r(1, 3) + ". More lived without a transplant (40% against 27%), but overall survival was not clearly better. Not for children " + r(5)],
 ["Lactulose", "No benefit in ALF", "—", "Avoid in ALF (useful in cirrhosis) " + r(1)]
 ])}
 ` },
@@ -100,7 +100,8 @@ ${tbl(["Condition", "Clue"], [
 <h3>Everyone with ALF ${r(1)}</h3>
 <ul>
 <li>ICU at (or in contact with) a transplant-capable centre; transfer early.</li>
-<li>${dr("acetylcysteine")} for paracetamol (150 → 50 → 100 mg/kg over 1, 4, 16 h — see ${P("poisoning-adult", "Poisoning")}) and for other causes.</li>
+<li>${dr("acetylcysteine")} for paracetamol (150 → 50 → 100 mg/kg over 1, 4, 16 h — see ${P("poisoning-adult", "Poisoning")}).</li>
+<li>Other causes in adults: the same start, but go on to 72 hours in all. 150 mg/kg over 1 hour, 12.5 mg/kg an hour for 4 hours, then 6.25 mg/kg an hour for 67 hours ${r(4)}. Above 110 kg, calculate with 110 kg. Worked sum, 60 kg: 9000 mg; then 750 mg an hour (3000 mg); then 375 mg an hour (25,125 mg). It helps most in grade 1–2 encephalopathy ${r(3)}. That is about 93 vials of 400 mg: check the stock.</li>
 <li>Glucose: 10% dextrose infusion; check frequently (encephalopathy masks hypoglycaemia).</li>
 <li>Circulation: IV fluids; noradrenaline if hypotension persists; creatinine (not urea) for kidney function.</li>
 <li>Brain: head up 30°, early intubation for grade 3–4; avoid sedatives; ${dr("mannitol")} 0.5–1 g/kg for raised ICP (not with AKI); ${dr("phenytoin")} for seizures; renal replacement for high ammonia.</li>
@@ -115,15 +116,15 @@ ${tbl(["Condition", "Clue"], [
 
 { id: "drugs", title: "Medicines", html: `
 ${tbl(["Drug", "Use", "NEML 2025"], [
-[dr("acetylcysteine"), "Paracetamol and non-paracetamol ALF " + r(1), "200 mg/mL injection"],
-[dr("mannitol"), "Raised ICP 0.5–1 g/kg " + r(1), "20% solution"],
+[dr("acetylcysteine"), "Paracetamol ALF (21 hours); other causes in adults (72 hours) " + r(1, 4), "200 mg/mL injection"],
+[dr("mannitol"), "Raised ICP 0.5–1 g/kg " + r(1), "20% solution, regional and national referral hospitals only " + r(2)],
 [dr("phenytoin"), "Seizures " + r(1), "Injection, tablet"],
 [dr("vitamin_k", "Vitamin K"), "Exclude vitamin K deficiency " + LB.exp("STANDARD"), "10 mg/mL"],
 [dr("lactulose"), "Encephalopathy in cirrhosis/ACLF only " + r(1), "10 g/15 mL"]
 ])}
 ` },
 
-{ id: "populations", title: "Special groups", html: `<ul><li><b>Pregnancy:</b> hepatitis E, AFLP, HELLP — delivery is the treatment for AFLP/HELLP ${r(1)} ${P("preeclampsia-preg", "Pre-eclampsia/HELLP")}.</li><li><b>Children:</b> paediatric ALF differs (metabolic causes; NAC less helpful in non-paracetamol ALF) — paediatric liver centre ${LB.exp("STANDARD")}.</li><li><b>Prognosis:</b> worse if age &lt;10 or &gt;40, deep encephalopathy, high INR, idiosyncratic drugs or Wilson ${r(1)}.</li></ul>` },
+{ id: "populations", title: "Special groups", html: `<ul><li><b>Pregnancy:</b> hepatitis E, AFLP, HELLP — delivery is the treatment for AFLP/HELLP ${r(1)} ${P("preeclampsia-preg", "Pre-eclampsia/HELLP")}.</li><li><b>Children:</b> paediatric ALF differs (metabolic causes). Acetylcysteine only if paracetamol may be involved: in a trial of other causes, fewer children survived without a transplant on it (35% against 53%) ${r(5)}. Call a paediatric liver centre ${LB.exp("STANDARD")}.</li><li><b>Prognosis:</b> worse if age &lt;10 or &gt;40, deep encephalopathy, high INR, idiosyncratic drugs or Wilson ${r(1)}.</li></ul>` },
 
 { id: "scenarios", title: "Hard situations", html: `
 ${tbl(["Situation", "What to do"], [
@@ -164,6 +165,9 @@ ${qa("Specialist", "Ammonia level linked with cerebral oedema?", "Above about 15
 <ol>
 <li id="ref-1">Merck Manual Professional Edition. Acute liver failure (full review Aug 2025, updated May 2026), citing Shingina A, et al. ACG Acute Liver Failure Guidelines, Am J Gastroenterol 2023;118(7):1128–53, and EASL 2017.</li>
 <li id="ref-2">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
+<li id="ref-3">Lee WM, Hynan LS, Rossaro L, et al. Intravenous N-acetylcysteine improves transplant-free survival in early stage non-acetaminophen acute liver failure. <i>Gastroenterology</i> 2009;137(3):856–864 (summary read). <a href="https://doi.org/10.1053/j.gastro.2009.06.006" target="_blank" rel="noopener">doi:10.1053/j.gastro.2009.06.006</a></li>
+<li id="ref-4">Jiang SX, Hussaini T, Yoshida EM. N-acetylcysteine for non-acetaminophen induced acute liver failure: a review. <i>Saudi J Gastroenterol</i> 2022;28(2):85–91. <a href="https://doi.org/10.4103/sjg.sjg_406_21" target="_blank" rel="noopener">doi:10.4103/sjg.sjg_406_21</a></li>
+<li id="ref-5">Squires RH, Dhawan A, Alonso E, et al. Intravenous N-acetylcysteine in pediatric patients with nonacetaminophen acute liver failure: a placebo-controlled clinical trial. <i>Hepatology</i> 2013;57(4):1542–1549 (summary read). <a href="https://doi.org/10.1002/hep.26001" target="_blank" rel="noopener">doi:10.1002/hep.26001</a></li>
 </ol>
 ` },
 

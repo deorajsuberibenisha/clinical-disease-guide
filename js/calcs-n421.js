@@ -67,7 +67,7 @@
         const sev = a < 30 || w >= 10 ? "severe" : g("clot") || g("blood") ? "moderate" : "mild";
         L.push("Grade: " + sev + ".");
         if (g("afb")) L.push("Urine AFB: treat genitourinary TB.");
-        if (g("fil")) L.push("Filarial infection: antifilarial treatment per national programme.");
+        if (g("fil")) L.push("Filarial infection: antifilarial treatment with specialist advice.");
         L.push("High-protein, low-fat diet with MCT; high fluids.");
         if (g("clot")) L.push("Clots: catheter/washout if retention.");
         if (sev === "severe" || g("fail")) L.push("Refer urology: renal pelvic sclerotherapy or lymphatic disconnection.");

@@ -15,8 +15,8 @@
       else if (c("mixed")) L.push(`Neutrophils ${pmn}/mm³ with mixed organisms/free air: <b>suspect secondary peritonitis</b> — urgent surgical review and imaging; broad antibiotics covering anaerobes.`);
       else if (pmn > 250) {
         L.push(`Ascitic neutrophils <b>${pmn}/mm³ (&gt;250) = SBP</b>.`);
-        L.push(c("hosp") ? "Hospital-acquired/recent antibiotics: <b>piperacillin–tazobactam or meropenem</b> per local resistance." : "Start <b>IV ceftriaxone</b> (or cefotaxime) for at least 5 days and until neutrophils &lt;250.");
-        if (wt > 0) { const d1 = Math.round(wt * 1.5), d3 = Math.round(wt); L.push(`Albumin: <b>${d1} g on day 1</b> (${Math.round(d1 / 20)} × 100 mL bottles of 20%) and <b>${d3} g on day 3</b> (${Math.round(d3 / 20)} bottles).`); }
+        L.push(c("hosp") ? "Hospital-acquired/recent antibiotics: <b>piperacillin–tazobactam or meropenem</b> per local resistance. Neither is on NEML 2025: if not stocked, start IV ceftriaxone now and call the referral hospital (expert advice)." : "Start <b>IV ceftriaxone</b> (or cefotaxime) for at least 5 days and until neutrophils &lt;250.");
+        if (wt > 0) { const d1 = Math.min(150, Math.round(wt * 1.5)), d3 = Math.min(100, Math.round(wt)); L.push(`Albumin: <b>${d1} g on day 1</b> (${Math.round(d1 / 20)} × 100 mL bottles of 20%) and <b>${d3} g on day 3</b> (${Math.round(d3 / 20)} bottles). At most about 150 g and 100 g.`); }
         else L.push("Albumin 1.5 g/kg day 1 and 1 g/kg day 3 — enter weight for the dose.");
         if (c("map")) L.push("MAP &lt;65: hold the beta-blocker until SBP has cleared.");
         L.push("Afterwards: <b>secondary prophylaxis</b> (ciprofloxacin or norfloxacin) while ascites persists.");

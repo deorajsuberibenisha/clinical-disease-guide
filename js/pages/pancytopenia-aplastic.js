@@ -89,7 +89,7 @@ ${tbl(["Condition", "Clue"], [
 { id: "manage", title: "Management", html: `
 <h3>Supportive care (all causes)</h3>
 <ul>
-<li>Fever with neutrophils &lt;0.5 ×10⁹/L: blood cultures, broad-spectrum IV antibiotics within 1 hour (e.g. ${dr("piptazo", "piperacillin–tazobactam")}) ${LB.exp("STANDARD")} ${P("fever-approach", "Fever approach")}.</li>
+<li>Fever with neutrophils &lt;0.5 ×10⁹/L: blood cultures, broad-spectrum IV antibiotics within 1 hour (e.g. ${dr("piptazo", "piperacillin–tazobactam")}) ${LB.exp("STANDARD")} ${P("fever-approach", "Fever approach")}. If it is not stocked (it is not on NEML 2025 ${r(3)}), give ${dr("ceftriaxone")} 2 g + ${dr("gentamicin")} 5 mg/kg IV now (adult first doses; 2 g = 8 vials of 250 mg): see ${P("febrile-neutropenia", "Febrile neutropenia")}.</li>
 <li>Platelets: prophylactic if &lt;10 ×10⁹/L, &lt;20 with fever/sepsis, &lt;50 with bleeding ${r(2)}.</li>
 <li>Red cells for symptomatic anaemia; irradiated/leucodepleted products where available for transplant candidates ${LB.exp("STANDARD")}.</li>
 <li>${dr("tranexamic_acid", "Tranexamic acid")} and menstrual suppression for mucosal bleeding ${LB.exp("STANDARD")}; no IM injections, aspirin or NSAIDs.</li>
@@ -108,7 +108,7 @@ ${tbl(["Condition", "Clue"], [
 { id: "drugs", title: "Medicines", html: `
 ${tbl(["Drug", "Use", "NEML 2025"], [
 [dr("ciclosporin", "Cyclosporine"), "Part of IST (specialist) " + r(1), "25/50/100 mg (up to NRH) " + r(3)],
-[dr("piptazo", "Piperacillin–tazobactam"), "Febrile neutropenia " + LB.exp("STANDARD"), "Referral hospitals"],
+[dr("piptazo", "Piperacillin–tazobactam"), "Febrile neutropenia " + LB.exp("STANDARD"), "Not on NEML 2025 " + r(3) + "; ask the referral hospital pharmacy"],
 [dr("tranexamic_acid", "Tranexamic acid"), "Mucosal bleeding " + LB.exp("STANDARD"), "Tablet, injection"],
 ["ATG, eltrombopag", "IST " + r(1), "Not listed " + r(3)]
 ])}

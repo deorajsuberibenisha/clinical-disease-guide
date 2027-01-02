@@ -11,7 +11,7 @@ aciclovir: {
   ind: "<p><b>Suspected herpes simplex (HSV) encephalitis</b>: start on suspicion (fever with confusion, behaviour change, seizures or focal signs) without waiting for PCR or imaging. Neonatal HSV; severe varicella or zoster in the immunocompromised.</p>",
   ci: "<p>Hypersensitivity to aciclovir or valaciclovir.</p>",
   adult: "<p><b>HSV encephalitis: 10 mg/kg IV every 8 hours</b>, each dose infused over 1 hour, for <b>14–21 days</b> (21 days if immunocompromised). Use ideal body weight in obesity. Stop only if HSV PCR on CSF taken after 72 hours of symptoms is negative and another diagnosis is made (specialist decision).</p>",
-  child: "<p><b>3 months–11 years: 500 mg/m² IV every 8 hours</b> (approximately 10–15 mg/kg every 8 hours) for at least 14–21 days. 12 years and over: as adult.</p>",
+  child: "<p><b>Herpes encephalitis, 3 months–11 years: 20 mg/kg IV every 8 hours</b> (Bhutan formulary), or 500 mg/m² every 8 hours, for 14–21 days. Each dose over 1 hour; keep well hydrated and check creatinine. 12 years and over: as adult.</p>",
   neo: "<p><b>20 mg/kg IV every 8 hours</b>: 14 days for skin–eye–mouth disease, <b>21 days for CNS or disseminated disease</b>; repeat CSF PCR at the end of CNS treatment (specialist care).</p>",
   preg: "<p>Use when indicated: no increase in birth defects in large registries.</p>", bf: "<p>Compatible.</p>",
   renal: "<p>Crystal nephropathy risk: keep well hydrated and infuse slowly. Adjust IV dose: CrCl 25–50: every 12 hours; 10–25: every 24 hours; under 10: half dose every 24 hours.</p>",

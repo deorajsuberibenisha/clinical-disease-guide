@@ -114,7 +114,7 @@
           { t: "Extract the tooth now without anaesthetic", ok: false, harm: 25, why: "Anaesthesia first; drain." }
         ] },
       { type: "choose", tag: "Dose & drain", q: "Lignocaine 2% with adrenaline, 60 kg.", sec: "manage", heal: 15,
-        teach: "Max lignocaine with adrenaline 7 mg/kg (max 500 mg): 60 × 7 = 420 mg = 21 mL of 2% (20 mg/mL); plain 5 mg/kg (max 300 mg). Block away from pus (IANB), aspirate, incise 1–2 cm to bone, open haemostat, irrigate, drain; warm salt-water rinses, ibuprofen, amoxicillin; review in 1–2 days.",
+        teach: "Max lignocaine with adrenaline 7 mg/kg (max 500 mg): 60 × 7 = 420 mg = 21 mL of 2% (20 mg/mL); plain 3 mg/kg (max 200 mg). Block away from pus (IANB), aspirate, incise 1–2 cm to bone, open haemostat, irrigate, drain; warm salt-water rinses, ibuprofen, amoxicillin; review in 1–2 days.",
         options: [
           { t: "Max 420 mg (21 mL of 2%); inferior alveolar block, aspirate, incise to bone, haemostat, irrigate; amoxicillin, review 1–2 days", ok: true, why: "Safe dose and correct technique.", ref: "Merck" },
           { t: "Max 420 mL of 2%", ok: false, harm: 35, pit: "dose-error", why: "mg confused with mL — toxic." },

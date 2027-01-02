@@ -93,7 +93,7 @@ ${tbl(["Condition", "Clue"], [
 <ul>
 <li>${dr("dexamethasone")} for symptomatic oedema (e.g. 8–16 mg daily, then the lowest effective dose) with PPI and glucose checks; avoid before biopsy if lymphoma is suspected ${LB.exp("DOSE STANDARD")}.</li>
 <li>Seizures: ${dr("levetiracetam")} (fewer interactions) or ${dr("phenytoin")} ${LB.exp("STANDARD")}; status epilepticus pathway as usual.</li>
-<li>Impending herniation: head up, ${dr("mannitol")}, urgent neurosurgery ${LB.exp("STANDARD")}.</li>
+<li>Impending herniation: head up, ${dr("mannitol")}, urgent neurosurgery ${LB.exp("STANDARD")}. Mannitol is for regional and national referral hospitals only ${r(3)}; a district must not delay transfer to look for it.</li>
 <li>Driving advice after seizures; VTE prophylaxis when immobile ${LB.exp("STANDARD")}.</li>
 </ul>
 <h3>Specialist treatment ${r(2)}</h3>
@@ -110,7 +110,7 @@ ${tbl(["Drug", "Use", "NEML 2025"], [
 [dr("dexamethasone"), "Symptomatic oedema " + LB.exp("STANDARD"), "4 mg tab, 4 mg/mL inj"],
 [dr("levetiracetam"), "Tumour-related seizures " + LB.exp("STANDARD"), "500 mg tab (DH), 100 mg/mL inj (MDR-TB use)"],
 [dr("phenytoin"), "Seizures (interactions) " + LB.exp("STANDARD"), "100 mg tab, 50 mg/mL inj"],
-[dr("mannitol"), "Herniation bridge " + LB.exp("STANDARD"), "20% solution"],
+[dr("mannitol"), "Herniation bridge " + LB.exp("STANDARD"), "20% solution, regional and national referral hospitals only " + r(3)],
 ["Temozolomide", "Glioma " + r(2), "Not listed"]
 ])}
 ` },

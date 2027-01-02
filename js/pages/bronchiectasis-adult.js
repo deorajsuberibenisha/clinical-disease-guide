@@ -132,7 +132,7 @@ ${tbl(["Patient", "BTS 2019 first choice", "Alternatives"], [
 <li>${D("colistin", "Colistin")} and ${D("tobramycin", "tobramycin")} by nebuliser — not standard in Bhutan; referral centre only.</li>
 <li>${D("salbutamol", "Salbutamol")} MDI 2 puffs 8-hourly and as needed — NEML ${r(1, 4)}.</li>
 <li>Deriphyllin (etofylline + theophylline) SR 300 mg once daily — STG ${r(1)}; no monograph in this database; watch for interactions with ciprofloxacin and macrolides (theophylline levels rise) ${LB.exp()}.</li>
-<li>Hypertonic saline for nebulisation — NEML 2025 lists sodium chloride 3% only as a 100 mL solution for injection (DH with ophthalmologist), not a nebuliser product; see ${D("sodium-chloride", "sodium chloride")} ${r(4)} ${LB.loc()}.</li>
+<li>Hypertonic saline for nebulisation — NEML 2025 lists sodium chloride 3% only as a 100 mL solution for injection (regional and national referral hospitals only), not a nebuliser product; see ${D("sodium-chloride", "sodium chloride")} ${r(4)} ${LB.loc()}.</li>
 </ul>` },
 { id: "populations", title: "Special situations", html: `${tbl(["Group", "What changes"], [
 ["Post-TB lung", "Commonest cause in Bhutan; recheck sputum AFB/GeneXpert at any change — new TB, relapse or NTM can hide in old damage " + r(1) + " " + LB.loc()],

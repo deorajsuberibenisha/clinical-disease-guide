@@ -115,7 +115,7 @@ ${tbl(["Child", "Ultrasound", "DMSA (4–6 months later)", "MCUG / VCUG"], [
 <li>Switch to an oral drug by culture after 48–72 hours afebrile (specialist decision); <b>about 10 days in total</b>. Ultrasound during admission or within 6 weeks.</li></ol>
 <h3>B. Febrile UTI, 3 months and over</h3>
 <ul><li><b>Well, drinking, able to take oral medicine:</b> ${dr("cefixime")} 8 mg/kg once daily (max 400 mg) or ${dr("cefalexin")} 25 mg/kg three times daily (50–100 mg/kg/day), <b>7–10 days</b>.${r(1, 3)}</li>
-<li><b>Vomiting, unwell or septic:</b> ${dr("ceftriaxone")} 75 mg/kg IV/IM once daily (max 2 g), or (STG) ampicillin 50 mg/kg 6-hourly + gentamicin 7.5 mg/kg once daily with adequate urine output. Switch to oral when afebrile 24–48 hours; 7–10 days total. Oral and IV routes give equal outcomes in children who can take oral medicine (Cochrane).</li>
+<li><b>Vomiting, unwell or septic:</b> ${dr("ceftriaxone")} 75 mg/kg IV/IM once daily (max 2 g), or (STG) ampicillin 50 mg/kg 6-hourly (max 2 g a dose) + gentamicin 7.5 mg/kg once daily (max 320 mg) with adequate urine output. Switch to oral when afebrile 24–48 hours; 7–10 days total. Oral and IV routes give equal outcomes in children who can take oral medicine (Cochrane).</li>
 <li>Bhutan STG drugs (${dr("amoxicillin")} 15 mg/kg TDS or ${dr("cotrimoxazole")} 8 mg TMP/kg/day) when culture shows sensitivity.</li>
 <li>Paracetamol 15 mg/kg 6-hourly; fluids; ${dr("ondansetron")} 0.15 mg/kg (max 4 mg) for troublesome vomiting.</li>
 <li>Review at 48 hours: if still febrile, admit, check culture, ultrasound for obstruction or abscess.</li></ul>

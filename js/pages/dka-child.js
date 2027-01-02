@@ -17,12 +17,12 @@ sections: [
 <div class="glance">
 <div><h4>Suspect</h4><p>Vomiting with deep fast breathing, weight loss, bed-wetting, thirst; abdominal pain; drowsiness; candidal nappy rash in infants. <b>Check glucose in every sick child who is breathing fast without a chest cause.</b></p></div>
 <div><h4>Diagnose</h4><p>Glucose over 200 mg/dL (11 mmol/L) + pH under 7.3 or bicarbonate under 18 + ketones (blood 3 mmol/L or more, or urine 2+).</p></div>
-<div><h4>Circulation</h4><p>Shock: 0.9% saline 20 mL/kg, reassess. No shock: 10 mL/kg over 30–60 minutes (ISPAD 2022 allows 10–20 mL/kg over 20–30 minutes).</p></div>
+<div><h4>Circulation</h4><p>Shock: 0.9% saline 20 mL/kg (max 1 litre), reassess. No shock: 10 mL/kg (max 500 mL) over 30–60 minutes (ISPAD 2022 allows 10–20 mL/kg over 20–30 minutes).</p></div>
 <div><h4>Deficit</h4><p>Assume 5–10% (ICMR: 3, 6 or 9%) and replace evenly over 24–48 h with maintenance. Use the calculator.</p></div>
 <div><h4>Insulin</h4><p>${dr("insulin_soluble")} 0.05–0.1 unit/kg/h, started <b>at least 1 hour after</b> fluids, <b>no bolus</b>, only once potassium is above 3.3.</p></div>
-<div><h4>Brain</h4><p>Headache, slowing pulse, rising BP, falling GCS, incontinence: ${dr("mannitol")} 0.5–1 g/kg or ${dr("hypertonic_saline", "3% saline")} 2.5–5 mL/kg at once, before any scan.</p></div>
+<div><h4>Brain</h4><p>Headache, slowing pulse, rising BP, falling GCS, incontinence: ${dr("mannitol")} 0.5–1 g/kg (max 50 g) or ${dr("hypertonic_saline", "3% saline")} 2.5–5 mL/kg (max 250 mL) at once, before any scan.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>STG 5.4 makes hydration the mainstay, starting with a 20 mL/kg bolus and maintenance, with referral to a higher centre. The Hospital IMNCI 3rd edition (2024) lists DKA only as a metabolic cause of fast breathing. There is no national paediatric DKA protocol, so this chapter follows ICMR 2022 (India) and ISPAD 2022. ISPAD published a new edition in December 2026; what is known of it is under "Where guidance differs". A practical point: a 20 mL/kg bolus is right for a shocked child, but a child who is not shocked should get 10 mL/kg and slow deficit replacement. Children are cared for at JDWNRH and regional referral hospitals. Soluble insulin, KCl, mannitol and 0.9% saline are on NEML 2025. Blood ketone meters are scarce, so use urine ketones with venous gas or serum bicarbonate. ${LB.bt()}</p>`)}
+${box("bt", "Bhutan note", `<p>STG 5.4 makes hydration the mainstay, starting with a 20 mL/kg bolus and maintenance, with referral to a higher centre. The Hospital IMNCI 3rd edition (2024) lists DKA only as a metabolic cause of fast breathing. There is no national paediatric DKA protocol, so this chapter follows ICMR 2022 (India) and ISPAD 2022. ISPAD published a new edition in December 2026; what is known of it is under "Where guidance differs". A practical point: a 20 mL/kg bolus is right for a shocked child, but a child who is not shocked should get 10 mL/kg and slow deficit replacement. Children are cared for at JDWNRH and regional referral hospitals. Soluble insulin, KCl and 0.9% saline are on NEML 2025; mannitol 20% and 3% saline are for regional and national referral hospitals only.${r(6)} Blood ketone meters are scarce, so use urine ketones with venous gas or serum bicarbonate. ${LB.bt()}</p>`)}
 ` },
 
 { id: "overview", title: "What it is and who is at risk", html: `
@@ -62,7 +62,7 @@ ${tbl(["Topic", "Bhutan STG", "ICMR 2022", "ISPAD 2022 / BSPED", "This guide and
 ["Fluid type", "—", "0.9% for 5–6 h, then 0.45% if Na rising", "0.45–0.9% saline or balanced; no goal of raising sodium (ISPAD 2022)", "0.9% saline with KCl; Ringer lactate acceptable"],
 ["Insulin", "—", "0.05–0.1 unit/kg/h, 1 h after fluids, no bolus", "0.05–0.1 unit/kg/h, 1–2 h after fluids, no bolus", "Same; 0.05 in young children and mild DKA"],
 ["Delay insulin if K under", "—", "3.3", "ISPAD: replace K first if hypokalaemic", "3.3"],
-["Mannitol dose", "—", "0.25–1 g/kg over 20 min", "0.5–1 g/kg over 10–15 min", "0.5–1 g/kg"]])}
+["Mannitol dose", "—", "0.25–1 g/kg over 20 min", "0.5–1 g/kg over 10–15 min", "0.5–1 g/kg (max 50 g)"]])}
 <p><b>ISPAD 2026 (published 3 December 2026).</b> Its summary lists these changes from 2022: more treatment options for mild DKA and for hyperosmolar DKA; basal insulin given early, while the IV insulin is still running, to ease the change to SC insulin; continuous glucose monitoring as an extra aid; and, for HHS, a venous pH above 7.30 and 0.45% to 0.9% saline. Only the summary could be read, so the doses in this chapter are still those of ICMR 2022 and ISPAD 2022. Check the full guideline before changing local practice.${r(7)}</p>
 ` },
 
@@ -113,8 +113,8 @@ ${tbl(["Test", "When", "Why"], [
 { id: "manage", title: "Management", html: `
 <h3>A. Resuscitation</h3>
 <ul><li>Airway, breathing; oxygen if shocked; NG tube if vomiting and drowsy.</li>
-<li><b>Shock</b> (weak pulses, hypotension, prolonged CRT with altered consciousness): 0.9% saline 20 mL/kg rapidly, reassess, and repeat 10 mL/kg if needed. Call PICU.</li>
-<li><b>No shock:</b> 10 mL/kg 0.9% saline over 30–60 minutes (ISPAD: 10–20 mL/kg over 20–30 minutes).</li></ul>
+<li><b>Shock</b> (weak pulses, hypotension, prolonged CRT with altered consciousness): 0.9% saline 20 mL/kg (max 1 litre) rapidly, reassess, and repeat 10 mL/kg (max 500 mL) if needed.${r(11)} Call PICU.</li>
+<li><b>No shock:</b> 10 mL/kg (max 500 mL) 0.9% saline over 30–60 minutes (ISPAD: 10–20 mL/kg over 20–30 minutes).</li></ul>
 <h3>B. Deficit and maintenance</h3>
 <ul><li>Replace the deficit (5–10%) <b>evenly over 24–48 hours</b> plus maintenance. Do not add urine output to the replacement volume.</li>
 <li>0.9% saline (or Ringer lactate) for at least the first 4–6 hours; then 0.45–0.9% saline according to sodium.</li>
@@ -140,7 +140,7 @@ ${tbl(["Criteria (Muir 2004)", "Features"], [
 ["Major", "Altered or fluctuating consciousness; sustained heart-rate fall over 20/min not due to better volume or sleep; age-inappropriate incontinence"],
 ["Minor", "Vomiting; headache; lethargy; diastolic BP over 90 mmHg; age under 5"],
 ["Treat if", "One diagnostic, or two major, or one major plus two minor criteria"]])}
-<ol><li>Treat <b>at once</b>, before imaging: ${dr("mannitol")} 0.5–1 g/kg IV over 10–20 minutes (repeat after 30 min–2 h if no response) <b>or</b> ${dr("hypertonic_saline", "3% saline")} 2.5–5 mL/kg over 10–15 minutes.</li>
+<ol><li>Treat <b>at once</b>, before imaging: ${dr("mannitol")} 0.5–1 g/kg (max 50 g) IV over 10–20 minutes (repeat after 30 min–2 h if no response) <b>or</b> ${dr("hypertonic_saline", "3% saline")} 2.5–5 mL/kg (max 250 mL) over 10–15 minutes.${r(9, 10)}</li>
 <li>Head up 30°, reduce fluid rate by a third, avoid hypotension.</li>
 <li>Intubate if failing airway; avoid hyperventilation unless herniating.</li>
 <li>CT only after stabilisation, to exclude thrombosis or haemorrhage.${r(1, 4)}</li></ol>
@@ -150,19 +150,19 @@ ${tbl(["Criteria (Muir 2004)", "Features"], [
 <li>ISPAD 2026 also recommends giving basal insulin early, while the IV insulin is still running, to make this change easier. Its dose and timing could not be read, so agree them with the paediatric diabetes team.${r(7)} Keep checking glucose hourly: in one study of early glargine, low glucose was more common while the infusion was running and less common after it stopped.${r(8)}</li></ul>
 <h3>H. Working in Bhutan</h3>
 ${tbl(["Setting", "What to do"], [
-["BHU or PHC", "Glucose and urine ketones in any vomiting, breathless or drowsy child. Shock: 20 mL/kg 0.9% saline; no shock: 10 mL/kg, then maintenance. Refer urgently with a nurse. No insulin without a potassium result unless told to by a referral-hospital doctor"],
-["District hospital", "Electrolytes; insulin infusion with a syringe pump (or SC hourly analogue for mild DKA); hourly neuro checks; refer under-5s, severe DKA, or any neurological sign"],
+["BHU or PHC", "Glucose and urine ketones in any vomiting, breathless or drowsy child. Shock: 20 mL/kg 0.9% saline (max 1 litre); no shock: 10 mL/kg (max 500 mL), then maintenance. Refer urgently with a nurse. No insulin without a potassium result unless told to by a referral-hospital doctor"],
+["District hospital", "Electrolytes; insulin infusion with a syringe pump (or SC hourly analogue for mild DKA); hourly neuro checks; refer under-5s, severe DKA, or any neurological sign. Mannitol and 3% saline may not be stocked: ask the pharmacy early. If the brain swells and you have neither, put the head up 30°, cut the fluid rate by a third, avoid low blood pressure, support the airway, and call and transfer at once"],
 ["Referral hospital (JDWNRH, regional)", "PICU; blood gas, ketone meter; diabetes education; registration with the paediatric diabetes clinic"]])}
 ` },
 
 { id: "drugs", title: "Medicines and doses (children)", html: `
 ${tbl(["Drug", "Dose", "Notes"], [
 [dr("insulin_soluble"), "0.05–0.1 unit/kg/h IV; no bolus", "Start 1 h after fluids; K above 3.3"],
-["0.9% saline", "Shock 20 mL/kg; otherwise 10 mL/kg; then by calculator", "—"],
+["0.9% saline", "Shock 20 mL/kg (max 1 litre); otherwise 10 mL/kg (max 500 mL); then by calculator", "—"],
 [dr("kcl"), "40 mmol/L of fluid (adjust by table)", "Maximum about 0.5 mmol/kg/h"],
 [dr("dextrose"), "5% when glucose under 250 mg/dL; 10% under 150", "Added to saline"],
-[dr("mannitol"), "0.5–1 g/kg over 10–20 min", "Cerebral oedema"],
-[dr("hypertonic_saline", "3% saline"), "2.5–5 mL/kg over 10–15 min", "Alternative to mannitol"],
+[dr("mannitol"), "0.5–1 g/kg (max 50 g) over 10–20 min", "Cerebral oedema"],
+[dr("hypertonic_saline", "3% saline"), "2.5–5 mL/kg (max 250 mL) over 10–15 min", "Alternative to mannitol"],
 [dr("sodium_bicarbonate"), "Only pH under 6.9 with cardiovascular compromise", "Specialist"]])}
 ` },
 
@@ -209,7 +209,7 @@ ${fig({ title: "Urine strips for glucose and ketones", src: "images/urine-ketone
 ${F.chart("Child with suspected DKA", [
 F.s("Glucose over 200 + ketones + pH under 7.3 or HCO3 under 18"), F.a,
 F.d("Shock?"), F.a,
-F.b([["Yes", F.e("0.9% saline 20 mL/kg, reassess, PICU")], ["No", F.s("10 mL/kg over 30–60 min")]]), F.a,
+F.b([["Yes", F.e("0.9% saline 20 mL/kg (max 1 litre), reassess, PICU")], ["No", F.s("10 mL/kg (max 500 mL) over 30–60 min")]]), F.a,
 F.s("Deficit + maintenance evenly over 48 h; KCl 40 mmol/L"), F.a,
 F.s("After 1 h, K over 3.3: insulin 0.05–0.1 unit/kg/h, no bolus"), F.a,
 F.s("Glucose under 250: add dextrose, keep insulin"), F.a,
@@ -248,6 +248,9 @@ ${qa("Specialist", "Give the Muir criteria that trigger treatment for cerebral o
 <li id="ref-6">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
 <li id="ref-7">Glaser N, Novoa-Medina Y, Alonso GT et al. ISPAD Clinical Practice Consensus Guidelines 2026: diabetic ketoacidosis and hyperglycemic hyperosmolar state. <i>Horm Res Paediatr</i> 2026 (published online 3 December 2026; summary read, full text not accessible). <a href="https://doi.org/10.1159/hrp/adaag078" target="_blank" rel="noopener">doi:10.1159/hrp/adaag078</a></li>
 <li id="ref-8">Ohman-Hanson R, Alonso GT, Pyle L, McDonough R, Clements M. Management of diabetic ketoacidosis in children: does early insulin glargine help improve outcomes? <i>J Diabetes</i> 2024;16(8):e13597. <a href="https://doi.org/10.1111/1753-0407.13597" target="_blank" rel="noopener">doi:10.1111/1753-0407.13597</a></li>
+<li id="ref-9">Lui A, Kumar KK, Grant GA. Management of severe traumatic brain injury in pediatric patients. Front Toxicol. 2022;4:910972. <a href="https://doi.org/10.3389/ftox.2022.910972" target="_blank" rel="noopener">doi</a></li>
+<li id="ref-10">Children's Hospital Colorado. Clinical pathway: diabetic ketoacidosis (mannitol 1 g/kg, maximum 50 g). <a href="https://www.childrenscolorado.org/globalassets/healthcare-professionals/clinical-pathways/diabetic-ketoacidosis.pdf" target="_blank" rel="noopener">childrenscolorado.org</a></li>
+<li id="ref-11">Inwald DP, Canter R, Woolfall K, et al. Restricted fluid bolus volume in early septic shock: results of the Fluids in Shock pilot trial. Arch Dis Child. 2019;104:426-431. <a href="https://doi.org/10.1136/archdischild-2018-314924" target="_blank" rel="noopener">doi</a></li>
 </ol>
 ` },
 

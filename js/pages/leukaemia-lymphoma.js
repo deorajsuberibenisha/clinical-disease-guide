@@ -94,7 +94,7 @@ ${tbl(["Condition", "Clue"], [
 { id: "manage", title: "Management", html: `
 <h3>While waiting for specialist care</h3>
 <ul>
-<li><b>Neutropenic fever</b> (temperature ≥ 38 °C with low neutrophils, or a patient on chemotherapy with fever): cultures, then broad-spectrum IV antibiotics within 1 hour (e.g. ${dr("piptazo", "piperacillin–tazobactam")}) ${LB.exp("STANDARD — SEE FEVER APPROACH")}. See ${P("fever-approach", "Fever approach")} and ${P("sepsis-adult", "Sepsis")}.</li>
+<li><b>Neutropenic fever</b> (temperature ≥ 38 °C with low neutrophils, or a patient on chemotherapy with fever): cultures, then broad-spectrum IV antibiotics within 1 hour (e.g. ${dr("piptazo", "piperacillin–tazobactam")}) ${LB.exp("STANDARD — SEE FEVER APPROACH")}. If it is not stocked (it is not on NEML 2025 ${r(4)}), give ${dr("ceftriaxone")} 2 g + ${dr("gentamicin")} 5 mg/kg IV now (adult first doses; 2 g = 8 vials of 250 mg): see ${P("febrile-neutropenia", "Febrile neutropenia")}. See ${P("fever-approach", "Fever approach")} and ${P("sepsis-adult", "Sepsis")}.</li>
 <li><b>Bleeding</b>: platelet and plasma transfusion as needed; avoid IM injections, aspirin and NSAIDs ${LB.exp("STANDARD")}.</li>
 <li><b>Anaemia</b>: transfuse if symptomatic; very high white count — transfuse cautiously (leukostasis) ${LB.exp("STANDARD")}.</li>
 <li><b>Tumour lysis prevention</b>: IV fluids and ${dr("allopurinol")} before chemotherapy; monitor potassium, phosphate, uric acid, creatinine ${LB.exp("STANDARD")}.</li>
@@ -113,8 +113,8 @@ ${tbl(["Condition", "Clue"], [
 { id: "drugs", title: "Medicines", html: `
 ${tbl(["Drug", "Use", "NEML 2025"], [
 [dr("allopurinol"), "Tumour lysis prevention " + LB.exp("STANDARD"), "100 mg " + r(4)],
-[dr("piptazo", "Piperacillin–tazobactam"), "Neutropenic fever " + LB.exp("STANDARD"), "Listed (referral hospitals)"],
-[dr("meropenem"), "Neutropenic fever, resistant organisms " + LB.exp("STANDARD"), "Listed (referral hospitals)"],
+[dr("piptazo", "Piperacillin–tazobactam"), "Neutropenic fever " + LB.exp("STANDARD"), "Not on NEML 2025 " + r(4) + "; ask the referral hospital pharmacy"],
+[dr("meropenem"), "Neutropenic fever, resistant organisms " + LB.exp("STANDARD"), "Not on NEML 2025 " + r(4) + "; ask the referral hospital pharmacy"],
 ["Imatinib", "CML (oncologist) " + r(2), "Not found " + r(4)],
 ["Chemotherapy", "Oncology/haematology only", "Several agents listed (e.g. cyclophosphamide)"]
 ])}

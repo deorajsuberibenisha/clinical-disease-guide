@@ -92,7 +92,7 @@
         const p = v("pmn"), sa = v("salb"), aa = v("aalb"), pr = v("prot"), vol = v("vol"), w = v("wt"), L = [];
         if ((n(p) && (p < 0 || p > 100000)) || (n(sa) && (sa < 5 || sa > 60)) || (n(aa) && (aa < 0 || aa > 60)) || (n(pr) && (pr < 0 || pr > 100)) || (n(vol) && (vol < 0 || vol > 30)) || !n(w) || w < 20 || w > 250) return null;
         if (g("dic")) L.push("DIC/fibrinolysis: correct before paracentesis (otherwise routine INR/platelet correction is not needed).");
-        if (n(p)) L.push(p >= 250 ? "Neutrophils " + p + ": SPONTANEOUS BACTERIAL PERITONITIS — IV third-generation cephalosporin + albumin " + (1.5 * w).toFixed(0) + " g day 1 and " + w.toFixed(0) + " g day 3." : "Neutrophils " + p + ": no SBP.");
+        if (n(p)) L.push(p >= 250 ? "Neutrophils " + p + ": SPONTANEOUS BACTERIAL PERITONITIS — IV third-generation cephalosporin + albumin " + Math.min(150, 1.5 * w).toFixed(0) + " g day 1 and " + Math.min(100, w).toFixed(0) + " g day 3." : "Neutrophils " + p + ": no SBP.");
         if (n(sa) && n(aa)) { const s = sa - aa; L.push("SAAG " + s.toFixed(0) + " g/L: " + (s >= 11 ? "portal hypertension (cirrhosis, heart failure, Budd-Chiari)." : "non-portal — malignancy, TB (send ADA, cytology), pancreatitis, nephrotic.")); }
         if (n(pr) && g("cirr") && pr < 15) L.push("Ascitic protein < 15 g/L in cirrhosis: higher SBP risk — consider primary prophylaxis per specialist.");
         if (n(vol)) L.push(vol > 5 ? "Drained " + vol + " L: give human albumin " + (8 * vol).toFixed(0) + " g (8 g/L) to prevent circulatory dysfunction." : "Drained " + vol + " L (≤ 5 L): albumin not routinely needed (consider if AKI/ACLF).");

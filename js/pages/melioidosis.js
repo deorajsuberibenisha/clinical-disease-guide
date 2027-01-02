@@ -117,7 +117,7 @@ ${tbl(["Weight", "Dose every 12 hours"], [
 
 { id: "drugs", title: "Medicines", html: `${tbl(["Medicine", "Dose (source)", "Bhutan"], [
 ["Ceftazidime", "50 mg/kg (max 2 g) IV 8-hourly (Dance); 6–8-hourly (CDC)", "Not found on NEML 2025"],
-[dr("meropenem"), "25 mg/kg (max 1 g) IV 8-hourly (Dance; CDC 8-hourly)", "Referral hospitals (Sepsis Quick Guide)"],
+[dr("meropenem"), "25 mg/kg (max 1 g) IV 8-hourly (Dance; CDC 8-hourly)", "Not found on NEML 2025; used at referral hospitals (Sepsis Quick Guide)"],
 [dr("cotrimoxazole"), "Weight bands above, 12-hourly, ≥ 12 weeks (Dance; CDC)", "NEML"],
 [dr("folic_acid"), "With co-trimoxazole (CDC)", "NEML 5 mg"],
 [dr("coamoxiclav"), "20/5 mg/kg 8-hourly (Dance)", "NEML"],

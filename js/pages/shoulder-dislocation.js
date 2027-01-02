@@ -77,7 +77,7 @@ ${tbl(["View", "Use"], [
 
 { id: "manage", title: "Management", html: `
 <h4>Analgesia/sedation</h4>
-<ul><li>IV ${dr("morphine")} or intra-articular ${dr("bupivacaine")}/lidocaine; procedural sedation with ${dr("ketamine")} or ${dr("midazolam")} where trained (see procedural-sedation) ${LB.exp()}.</li></ul>
+<ul><li>IV ${dr("morphine")} or intra-articular lidocaine (volume in the medicines table). If ${dr("bupivacaine")} is used instead: never above 2 mg/kg or 150 mg; procedural sedation with ${dr("ketamine")} or ${dr("midazolam")} where trained (see procedural-sedation) ${LB.exp()}.</li></ul>
 <h4>Reduction techniques (Merck)</h4>
 <ul>
 <li>External rotation (Hennepin): elbow at side flexed 90°, slowly rotate outward.</li>
@@ -92,7 +92,7 @@ ${tbl(["View", "Use"], [
 { id: "drugs", title: "Medicines", html: `
 ${tbl(["Drug", "Dose", "Note"], [
 [dr("morphine"), "0.1 mg/kg IV titrated", "Analgesia"],
-["Lidocaine 1%", "10–20 mL intra-articular", "Intra-articular block " + LB.exp()],
+["Lidocaine 1%, plain", "10–20 mL intra-articular; never above 3 mg/kg or 200 mg. 50 kg: 150 mg = 15 mL", "Intra-articular block " + LB.exp() + ". Limit: <a href='#/d/local-anaesthetic-toxicity'>Local anaesthetic toxicity</a>"],
 [dr("ketamine"), "1–1.5 mg/kg IV", "Sedation (trained staff) " + LB.exp()],
 [dr("midazolam"), "0.05 mg/kg IV", "Sedation; respiratory depression " + LB.exp()]])}
 ` },

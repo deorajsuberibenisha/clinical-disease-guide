@@ -18,7 +18,7 @@ sections: [
 <div><h4>Success</h4><p>&gt; 70%.</p></div>
 <div><h4>Refractory</h4><p>Sclerotherapy.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>In Bhutan, lymphatic filariasis is reported in southern foothill districts; check filarial antigen/night smear in chyluria and treat per national guidance (e.g. ${dr("albendazole")} combinations), advise a low-fat high-protein diet, and refer refractory cases to urology at JDWNRH ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>WHO's 2024 report does not name Bhutan among the countries with lymphatic filariasis; India, Nepal and Bangladesh are named ${r(3)}. No survey from Bhutan was found, so ask about living or working in those countries; do not rule it out by address alone. In chyluria, do a night blood smear, and a filarial antigen test if you can get one. Treat proven filariasis with specialist advice: diethylcarbamazine is not on NEML 2025 ${r(4)}. Advise a low-fat high-protein diet, and refer refractory cases to urology at JDWNRH ${LB.loc()}.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Overview", html: `
@@ -95,7 +95,9 @@ ${qa("Specialist", "Second-line treatment?", "Renal pelvic instillation scleroth
 { id: "refs", title: "References", html: `
 <ol>
 <li id="ref-1">Chyluria: what does the clinician need to know? (via search summary). <a href="https://doaj.org/article/557fbc8fd26f432b8b71d183a37ccb76" target="_blank" rel="noopener">DOAJ</a></li>
-<li id="ref-2">Chyluria review (via search summary). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7366404" target="_blank" rel="noopener">PMC</a></li></ol>
+<li id="ref-2">Chyluria review (via search summary). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7366404" target="_blank" rel="noopener">PMC</a></li>
+<li id="ref-3">World Health Organization. Global programme to eliminate lymphatic filariasis: progress report, 2024. <i>Wkly Epidemiol Rec</i> 2025;100(40):439–449 (Table 1). <a href="https://www.who.int/publications/i/item/who-wer10040-439-449" target="_blank" rel="noopener">WHO</a></li>
+<li id="ref-4">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li></ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `

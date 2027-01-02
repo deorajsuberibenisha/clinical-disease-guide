@@ -64,8 +64,8 @@ window.EXTRA_CALCS = Object.assign(window.EXTRA_CALCS || {}, {
         L.push(`<b>Ampicillin ${cap(r5(50 * w), 2000)} mg IV</b> (50 mg/kg) every 6–8 hours by age <b>plus gentamicin ${r0((neo ? 5 : 7.5) * w)} mg IV</b> once daily (${neo ? "5 mg/kg in the first month; interval by gestational age on neonatal advice" : "7.5 mg/kg after the first month"}). Alternative: cefotaxime ${cap(r5(50 * w), 2000)} mg IV 6–8-hourly. Avoid ceftriaxone in jaundiced or premature babies.`);
         L.push("Total about 10 days (switch to oral by culture after 48–72 hours afebrile, on specialist advice). Ultrasound of kidneys and bladder during the illness or within 6 weeks.");
       } else if (pic === "s") {
-        L.push(`<b>Ceftriaxone ${cap(r5(75 * w), 2000)} mg IV/IM</b> once daily (75 mg/kg, max 2 g). Bhutan STG option: ampicillin ${cap(r5(50 * w), 2000)} mg IV 6-hourly + gentamicin ${cap(r0(7.5 * w), 400)} mg IV once daily (7.5 mg/kg; check urine output and creatinine).`);
-        L.push(`Septic or shocked: fluid bolus ${r0(10 * w)} mL (10 mL/kg) and follow the <a href="#/d/sepsis-child">sepsis chapter</a>.`);
+        L.push(`<b>Ceftriaxone ${cap(r5(75 * w), 2000)} mg IV/IM</b> once daily (75 mg/kg, max 2 g). Bhutan STG option: ampicillin ${cap(r5(50 * w), 2000)} mg IV 6-hourly + gentamicin ${cap(r0(7.5 * w), 320)} mg IV once daily (7.5 mg/kg, max 320 mg; check urine output and creatinine).`);
+        L.push(`Septic or shocked: fluid bolus ${cap(r0(10 * w), 500)} mL (10 mL/kg, max 500 mL) and follow the <a href="#/d/sepsis-child">sepsis chapter</a>.`);
         L.push(`When afebrile 24–48 hours and drinking: switch to oral cefixime ${cap(r5(8 * w), 400)} mg once daily (or by culture); <b>7–10 days in total</b>.`);
       } else if (pic === "f") {
         L.push(`<b>Cefixime ${cap(r5(8 * w), 400)} mg orally once daily</b> (8 mg/kg/day, max 400 mg) for 7–10 days. Or <b>cefalexin ${cap(r5(25 * w), 1000)} mg three times daily</b> (25 mg/kg per dose).`);

@@ -154,7 +154,7 @@
         ] }
     ],
     debrief: `<ul><li>Short, rotated leg with normal X-ray → repeat/CT.</li>
-      <li><b>Paracetamol + fascia iliaca block</b> (bupivacaine ≤2 mg/kg); no traction.</li>
+      <li><b>Paracetamol + fascia iliaca block</b> (bupivacaine ≤2 mg/kg, never above 150 mg); no traction.</li>
       <li><b>Surgery within 36 h</b>; vitamin K for warfarin (INR &lt;1.5–2).</li>
       <li>Weight-bear day 1, enoxaparin, delirium care; vitamin D + alendronate; falls review.</li></ul>`
   });

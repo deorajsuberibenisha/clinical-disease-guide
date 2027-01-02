@@ -1407,7 +1407,7 @@
      "multi": true,
      "q": "What do you do while arranging transfer? Select all.",
      "sec": "manage",
-     "teach": "Glucose monitoring (10% dextrose if low), vitamin K 10 mg IV, lactulose, avoid sedatives, treat infection, careful fluids.",
+     "teach": "Glucose monitoring (10% dextrose if low), vitamin K 10 mg IV, avoid sedatives, treat infection, careful fluids. No lactulose: it is for cirrhosis.",
      "options": [
       {
        "t": "10% dextrose now, with frequent glucose checks",
@@ -1423,9 +1423,10 @@
       },
       {
        "t": "Lactulose 15–30 mL two or three times daily",
-       "ok": true,
-       "why": "It treats the encephalopathy.",
-       "ref": "Hepatitis chapter, drugs"
+       "ok": false,
+       "harm": 25,
+       "pit": "drug",
+       "why": "Lactulose is for encephalopathy in cirrhosis. In acute liver failure it has not been shown to help, and it can swell the bowel."
       },
       {
        "t": "Diazepam to calm her",
@@ -1553,6 +1554,6 @@
      ]
     }
    ],
-   "debrief": "<ul><li><b>Every jaundiced pregnant woman</b>: admit, INR, glucose. Hepatitis E can be fulminant.</li><li>Confusion or INR ≥ 1.5 = acute liver failure: glucose, vitamin K, lactulose, no sedatives, urgent ICU transfer.</li><li>Avoid early induction in liver failure.</li><li>HBV DNA > 200,000 IU/mL: tenofovir from 28 weeks; HBIG + vaccine within 24 h of birth.</li></ul>"
+   "debrief": "<ul><li><b>Every jaundiced pregnant woman</b>: admit, INR, glucose. Hepatitis E can be fulminant.</li><li>Confusion or INR ≥ 1.5 = acute liver failure: glucose, vitamin K, no sedatives, no lactulose, urgent ICU transfer.</li><li>Avoid early induction in liver failure.</li><li>HBV DNA > 200,000 IU/mL: tenofovir from 28 weeks; HBIG + vaccine within 24 h of birth.</li></ul>"
   });
 })();

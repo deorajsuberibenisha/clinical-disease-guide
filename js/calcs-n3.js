@@ -92,7 +92,7 @@
     const go = () => {
       const g = k => U.$(`[data-k=${k}]`, el), c = k => g(k).checked, child = g("pt").value === "c", age = U.num(g("age")), out = U.$(".out", el);
       const L = [];
-      if (c("neut")) L.push("<b>Neutropenic fever — emergency</b>: blood cultures, broad-spectrum IV antibiotics within 1 hour (e.g. piperacillin–tazobactam), sepsis care.");
+      if (c("neut")) L.push(`<b>Neutropenic fever — emergency</b>: blood cultures, broad-spectrum IV antibiotics within 1 hour (e.g. piperacillin–tazobactam; not on NEML 2025: if not stocked, ${child ? "first doses for a child: ceftriaxone 80 mg/kg (max 2 g) + gentamicin 7.5 mg/kg (max 320 mg) IV" : "adult first doses: ceftriaxone 2 g + gentamicin 5 mg/kg IV"}), sepsis care.`);
       if (child && (c("pet") || c("hsm"))) L.push("<b>Immediate specialist assessment for leukaemia</b> (same day) — paediatrician/oncology at JDWNRH.");
       const leuk = ["pal", "fev", "bru", "pet", "hsm", "ln"].some(c) || (child && c("bone"));
       if (leuk) L.push("<b>Very urgent FBC with blood film</b> (same day if possible) — look for blasts and cytopenias.");

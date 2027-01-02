@@ -211,7 +211,7 @@ FDB_M("erlotinib", {
 FDB_M("ertapenem", {
   inn: "Ertapenem", atc: "J01DH03", cls: "Carbapenem antibacterial",
   linked: [],
-  forms: ["Powder for injection 1 g vial (IV or IM) [FDA].", "Bhutan: not on the NEML (meropenem is the NEML carbapenem) [BT-NEML] [UNVERIFIED-KNOWLEDGE]."],
+  forms: ["Powder for injection 1 g vial (IV or IM) [FDA].", "Bhutan: not on NEML 2025; no carbapenem is listed [BT-NEML]."],
   moa: "Inhibits bacterial cell-wall synthesis by binding penicillin-binding proteins [FDA] [UNVERIFIED-KNOWLEDGE].",
   pk: ["Renally excreted — 500 mg daily when CrCl 30 or less [FDA] [UNVERIFIED-KNOWLEDGE]."],
   ind: { adult: ["Complicated intra-abdominal, skin and soft-tissue (incl. diabetic foot without osteomyelitis), community-acquired pneumonia, complicated UTI, acute pelvic infections [FDA] [UNVERIFIED-KNOWLEDGE].", "Prophylaxis after elective colorectal surgery [FDA]."], paed: ["From 3 months (treatment) [FDA]."] },

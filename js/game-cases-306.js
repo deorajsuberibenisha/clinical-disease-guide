@@ -397,7 +397,7 @@
           { t: "CT is never useful", ok: false, harm: 5, why: "MRI is preferred, but imaging is what matters." }
         ] },
       { type: "choose", tag: "Treatment", q: "Which regimen?", sec: "manage",
-        teach: "Nocardiosis: co-trimoxazole every 6–12 h by extent; add amikacin, imipenem or meropenem for immunocompromised, disseminated or CNS disease until susceptibilities are known; months of treatment (6–24 months by site). Meropenem and co-trimoxazole are on the NEML.",
+        teach: "Nocardiosis: co-trimoxazole every 6–12 h by extent; add amikacin, imipenem or meropenem for immunocompromised, disseminated or CNS disease until susceptibilities are known; months of treatment (6–24 months by site). Co-trimoxazole is on the NEML; meropenem is not.",
         options: [
           { t: "Co-trimoxazole plus meropenem, adjusted to susceptibilities, for many months", ok: true, why: "Combination therapy covers CNS and disseminated disease in an immunosuppressed host.", ref: "Merck 2025" },
           { t: "Co-trimoxazole for 2 weeks", ok: false, harm: 20, pit: "short-course", why: "Nocardiosis relapses after short courses; it needs many months." },

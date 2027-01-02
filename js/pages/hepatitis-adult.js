@@ -102,7 +102,9 @@ ${tbl(["Test", "Why", "Notes", "Priority"], [
 <li>Review every few days with LFT and INR until improving. Admit if any danger sign.</li>
 <li>Hepatitis A and E: stay away from food handling, school or work until 7 days after jaundice; handwashing; notify clusters.</li></ul>
 <h3>B. Acute liver failure</h3>
-<ul><li>Refer urgently. Meanwhile: glucose monitoring (10% dextrose if low), ${dr("vitamin_k")} 10 mg IV, avoid sedatives, treat infection, careful fluids. Do not give lactulose, by mouth or enema: it has not been shown to help in acute liver failure and can swell the bowel.${r(8, 9)} It is for encephalopathy in cirrhosis. See <a href="#/d/acute-liver-failure-adult">acute liver failure</a>. Pregnant women with hepatitis E: obstetric ICU, avoid early induction.</li></ul>
+<ul><li>Refer urgently. Meanwhile: glucose monitoring (10% dextrose if low), ${dr("vitamin_k")} 10 mg IV, avoid sedatives, treat infection, careful fluids. Do not give lactulose, by mouth or enema: it has not been shown to help in acute liver failure and can swell the bowel.${r(8, 9)} It is for encephalopathy in cirrhosis. See <a href="#/d/acute-liver-failure-adult">acute liver failure</a>. Pregnant women with hepatitis E: obstetric ICU, avoid early induction.</li>
+<li>${dr("acetylcysteine")} IV: start it in an adult with acute liver failure, also when the cause is not paracetamol. It helps most in early confusion (grade 1–2): 52% against 30% survived without a transplant. No gain was seen in grade 3–4, and overall survival was not clearly better ${r(10)}. Call the liver team, but do not wait for grade 3.</li>
+<li>Dose for a cause other than paracetamol, 72 hours in all: 150 mg/kg over 1 hour, then 12.5 mg/kg an hour for 4 hours, then 6.25 mg/kg an hour for 67 hours ${r(11)}. Above 110 kg, calculate with 110 kg. Worked sum, 60 kg: 9000 mg over 1 hour; 750 mg an hour for 4 hours (3000 mg); then 375 mg an hour for 67 hours (25,125 mg). Always dilute; watch for wheeze and low pressure. Paracetamol overdose: see <a href="#/d/poisoning-adult">poisoning</a>.</li></ul>
 <h3>C. Chronic hepatitis B</h3>
 <ul><li>Assess: HBeAg, HBV DNA, ALT, APRI, ultrasound, HIV/HCV/HDV tests.</li>
 <li>Treat by WHO 2024 criteria (calculator): ${dr("tenofovir_hbv")} 300 mg once daily, usually lifelong; creatinine and phosphate yearly. <b>Never stop in cirrhosis</b> (fatal flare).${r(2)}</li>
@@ -126,6 +128,7 @@ ${tbl(["Drug", "Adult dose", "Notes"], [
 [dr("hepb_vaccine"), "3 doses (0, 1, 6 months)", "Contacts, health workers"],
 [dr("hbig"), "500 IU IM within 24 h of exposure", "Post-exposure, non-immune"],
 [dr("vitamin_k"), "10 mg IV", "Coagulopathy in liver failure"],
+[dr("acetylcysteine"), "150 mg/kg over 1 hour, then 12.5 mg/kg/hour for 4 hours, then 6.25 mg/kg/hour for 67 hours", "Adult acute liver failure not due to paracetamol, best in grade 1–2 encephalopathy" + r(10, 11)],
 [dr("lactulose"), "15–30 mL two or three times daily", "Encephalopathy in cirrhosis only. Not for acute liver failure" + r(8, 9)],
 ["Sofosbuvir + daclatasvir / velpatasvir", "12 weeks (programme)", "Hepatitis C; not on NEML 2025"],
 ["Avoid", "NSAIDs, alcohol, herbal remedies, sedatives", "—"]])}
@@ -214,6 +217,8 @@ ${qa("Specialist", "How is hepatitis C treated?", "Pangenotypic DAAs such as sof
 <li id="ref-7">Bhutan Clinical Reference app: Hepatitis B; Hepatitis A and E; Acute viral hepatitis (topic pages, Nov 2026).</li>
 <li id="ref-8">Fernández J, Bassegoda O, Toapanta D, Bernal W. Acute liver failure: a practical update. <i>JHEP Rep</i> 2024;6(9):101131. <a href="https://doi.org/10.1016/j.jhepr.2024.101131" target="_blank" rel="noopener">doi:10.1016/j.jhepr.2024.101131</a></li>
 <li id="ref-9">Pan JJ, Fontana RJ. CAQ Corner: Acute liver failure management and liver transplantation. <i>Liver Transpl</i> 2022;28(10):1664–1673. <a href="https://doi.org/10.1002/lt.26503" target="_blank" rel="noopener">doi:10.1002/lt.26503</a></li>
+<li id="ref-10">Lee WM, Hynan LS, Rossaro L, et al. Intravenous N-acetylcysteine improves transplant-free survival in early stage non-acetaminophen acute liver failure. <i>Gastroenterology</i> 2009;137(3):856–864 (summary read). <a href="https://doi.org/10.1053/j.gastro.2009.06.006" target="_blank" rel="noopener">doi:10.1053/j.gastro.2009.06.006</a></li>
+<li id="ref-11">Jiang SX, Hussaini T, Yoshida EM. N-acetylcysteine for non-acetaminophen induced acute liver failure: a review. <i>Saudi J Gastroenterol</i> 2022;28(2):85–91. <a href="https://doi.org/10.4103/sjg.sjg_406_21" target="_blank" rel="noopener">doi:10.4103/sjg.sjg_406_21</a></li>
 </ol>
 ` },
 

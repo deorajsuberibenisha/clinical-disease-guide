@@ -89,7 +89,7 @@
       });
     },
     scrotswcalc(el, U) {
-      build(el, U, "Scrotal swelling: hydrocele vs varicocele planner", [["age", "Age (years)", "e.g. 30"], ["size", "Testicular volume difference (%) or 0", "e.g. 25"]], [["trans", "Transilluminates, cannot get above it? (no)"], ["bag", "'Bag of worms', larger on standing, reduces lying"], ["right", "Right-sided or non-reducing varicocele"], ["pain", "Dragging pain"], ["infert", "Subfertility"], ["firm", "Hard testicular mass / testis not palpable"], ["inf", "Infant with communicating (fluctuating) hydrocele"]], (v, g) => {
+      build(el, U, "Scrotal swelling: hydrocele vs varicocele planner", [["age", "Age (years)", "e.g. 30"], ["size", "Testicular volume difference (%) or 0", "e.g. 25"]], [["trans", "Transilluminates, and you can get above it"], ["bag", "'Bag of worms', larger on standing, reduces lying"], ["right", "Right-sided or non-reducing varicocele"], ["pain", "Dragging pain"], ["infert", "Subfertility"], ["firm", "Hard testicular mass / testis not palpable"], ["inf", "Infant with communicating (fluctuating) hydrocele"]], (v, g) => {
         const a = v("age"), s = v("size"), L = [];
         if (!n(a) || a < 0 || a > 110 || !n(s) || s < 0 || s > 100) return null;
         if (g("firm")) L.push("Testis not felt separately or hard mass: urgent ultrasound — exclude tumour (hydrocele can be secondary).");
@@ -114,8 +114,8 @@
         const chronic = d >= 42;
         if (g("herpes")) { L.push("Herpetic whitlow: do NOT incise; aciclovir if early/severe; cover lesion."); return L; }
         if (!chronic) {
-          L.push(g("abscess") ? "Acute paronychia with abscess: incision/drainage (lift eponychium), warm soaks; antibiotics only if cellulitis." : "Acute paronychia: warm soaks 3–4×/day, topical antiseptic; review 2–3 days.");
-          if (g("spread") || g("diab")) L.push("Oral flucloxacillin (clarithromycin if penicillin-allergic; co-amoxiclav if finger-sucking/bite).");
+          L.push(g("abscess") ? "Acute paronychia with pus: lift the nail fold off the nail to let the pus out (no skin incision), send pus for culture, wick 24–48 h, then soaks. Antibiotic if cellulitis spreads beyond the fold, or diabetes." : "Acute paronychia without pus: warm soaks 3–4×/day and oral cloxacillin or cefalexin 500 mg 6-hourly (adult) for 5–7 days; review in 2–3 days.");
+          if (g("spread") || g("diab")) L.push("Oral cloxacillin or cefalexin 500 mg 6-hourly (adult) for 5–7 days. Penicillin allergy: cotrimoxazole. Finger-sucking or bite: co-amoxiclav.");
         } else {
           L.push("Chronic paronychia (> 6 weeks): irritant/eczema — keep dry, cotton-under-rubber gloves, emollients; potent topical steroid ± topical antifungal.");
           if (g("drug")) L.push("Drug-induced: discuss with prescriber; topical steroid, silver nitrate for granulation.");

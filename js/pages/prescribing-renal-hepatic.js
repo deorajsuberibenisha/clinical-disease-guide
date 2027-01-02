@@ -76,7 +76,7 @@ ${tbl(["Drug", "Toxicity"], [
 <ul>
 <li>Start low, go slow; extend interval for renally cleared antibiotics ${LB.exp()}.</li>
 <li>Avoid nephrotoxic combinations (NSAID + ACEi + diuretic) ${LB.exp()}.</li>
-<li>Liver: ${dr("paracetamol")} max 2–3 g/day; avoid sedatives; ${dr("lactulose")} if encephalopathy risk ${LB.exp()}.</li>
+<li>Liver: ${dr("paracetamol")} max 2–3 g/day; avoid sedatives; ${dr("lactulose")} if encephalopathy risk in cirrhosis, not in <a href="#/d/acute-liver-failure-adult">acute liver failure</a> ${LB.exp()}.</li>
 <li>Recalculate when creatinine changes.</li>
 </ul>
 ` },
