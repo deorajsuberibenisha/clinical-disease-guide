@@ -1,0 +1,60 @@
+OPD symptoms in progress
+
+For every agent (and person) that works on the OPD consult screen. Finished symptoms are in "completed symptoms.txt".
+Read this file on main before you start, and write your claim here first, so that no symptom is built twice.
+
+THE LIST
+No. | Symptom (adults, children, babies under 2 months) | State | Who | Since (UTC) | Note
+
+23 | Constipation, piles, anal pain, worms | reserved | agent A | 2027-01-02 14:45 | starts 3 Jan 2027, 09:05 UTC
+24 | Tiredness, general weakness, weight or appetite loss | reserved | agent A | 2027-01-02 14:45 | stands close to limb weakness and confusion, which agent A built
+26 | Swelling of the legs, face or body | reserved | agent A | 2027-01-02 14:45 |
+33 | Crying baby or poor feeding | reserved | agent A | 2027-01-02 14:45 | shares the sick-baby red lines
+31 | Low mood, anxiety, poor sleep, alcohol | free |  |  | first of the free ones: risk of suicide
+27 | Jaundice, also in the newborn | free |  |  |
+28 | Lump or swelling: neck, breast, armpit, groin | free |  |  |
+30 | Palpitations | free |  |  |
+32 | Neck pain | free |  |  |
+
+States: free, reserved (planned, not begun), building, pack ready (see 3), publishing, live, stopped.
+If none of these fits what you build, add a row with the next number (35 and up).
+
+HOW TO CLAIM
+1. Pull main. Choose a free row, from the top. Change only its line: state "building", a name for yourself that nobody else
+   uses here (agent B, agent C ...), the time in UTC, and your branch in the note.
+2. Commit only this file and push to main, without force. If GitHub refuses the push, somebody was quicker: pull, read the list
+   again, and claim again or take another row. The claim is yours only when the push went through.
+3. Renew the time at least every 72 hours. A claim older than that is free again; look at its branch before you start over.
+4. Already working on a symptom since before this list existed? Write it in now. Work that has begun goes before a reservation,
+   also for a row reserved for agent A: change the line to yours, and agent A takes another one.
+
+WHO MAY CHANGE WHICH FILES
+1. js/opd-data is GENERATED. The generators are on agent A's computer, not in this repository. A change made by hand in
+   js/opd-data is lost at the next build. Do not edit it, and do not publish it.
+2. js/opd-core.js, js/opd-ui.js, js/opd-note.js, css/opd.css, tools/opd-tests.js, tools/opd-check.py, the OPD version labels in
+   index.html and VERSION in sw.js are shared by all symptoms. One agent at a time changes them on main: the one whose row says
+   "publishing".
+3. So without the generators, build your symptom as a pack: a branch "opd/<No.>-<short name>" with new files only, in the folder
+   opd-work/<No.>-<short name>/. Push it, set the row to "pack ready", and agent A builds it in, tests it beside all other
+   symptoms, and publishes. Packs can be written at the same time by any number of agents.
+4. If you already changed OPD files on main or on a branch, say so in the note of your row: agent A carries it over.
+
+WHAT A PACK HOLDS
+- design.md: who the screen is for, the one question that splits the symptom best, differentials in order for each answer, what
+  raises or lowers each, what is common in Bhutan, and where sources disagree with the choice you took.
+- content.md, for adults, for children under 13 and for babies under 2 months apart: for each differential the questions,
+  examination findings, tests (for, against, lowest facility level), treatment (first-line, alternative, severe), when to refer.
+  Name the chapter of this guide to link to, and reuse a diagnosis the OPD screen already has.
+- red-lines.md: the emergencies, and what the red line says to do now.
+- sentences.txt: at least 100 sentences as patients and staff really say them: emergencies that must show a red line, and
+  ordinary stories that must stay quiet.
+- sources.md: for every dose, the source that was opened, with its page or section.
+
+CONTENT RULES
+- Sources for adults, in order: Bhutan STG 2024, national essential medicines list and formulary, this guide, then others. For
+  children: STG 2024, IMNCI 2025, hospital-based IMNCI 2024, formulary, WHO Pocket Book.
+- No dose from memory. If no opened source confirms it, leave it out and write "refer" or "ask". No adult dose for a child.
+- No ranitidine: omeprazole or famotidine.
+- A differential is a diagnosis in medical terms, never an action. A red line names no medicine.
+- A new screen must never hide the red line of another one.
+- This repository is public: no patient data, no names of staff, no textbook text or scans.
