@@ -843,7 +843,7 @@ OPD_DATA.add("childPresentations", {
       ]
      }
     ],
-    "fromM": 48,
+    "fromM": 36,
     "days": [
      {"from": 28, "add": 0.4}
     ]
@@ -13469,6 +13469,27 @@ OPD_DATA.add("childPresentations", {
   ],
   "alsoConsider": "Also consider: big tonsils (snores), a vascular ring, cystic fibrosis, foam or powder breathed in, a chest mass, scoliosis, and long-standing lung damage after measles or TB.",
   "moreWords": ["fast breathing", "hard breathing", "difficulty in breathing", "chest indrawing", "grunting"],
+  "moreAlone": [
+   "turned blue",
+   "turns blue",
+   "turning blue",
+   "went blue",
+   "goes blue",
+   "going blue",
+   "became blue",
+   "becomes blue",
+   "looks blue",
+   "blue spell",
+   "blue spells",
+   "blue episode",
+   "blue lips",
+   "lips blue",
+   "lips turned blue",
+   "lips went blue",
+   "bluish lips",
+   "face turned blue",
+   "central cyanosis"
+  ],
   "extraExam": ["general", "chest", "heart", "jvp-legs", "neck", "mouth-ears", "abdomen", "growth", "skin", "hydration"],
   "siteDdx": {
    "sudden": [
@@ -52371,6 +52392,9 @@ OPD_DATA.add("childPresentations", {
       ],
       "add": -2.4
      }
+    ],
+    "days": [
+     {"from": 21, "add": -1.6}
     ]
    },
    {
@@ -52470,6 +52494,10 @@ OPD_DATA.add("childPresentations", {
     ],
     "people": [
      {"fromM": 6, "toM": 72, "add": 0.5}
+    ],
+    "days": [
+     {"to": 10, "add": 0.3},
+     {"from": 21, "add": -1.6}
     ]
    },
    {
@@ -52522,6 +52550,10 @@ OPD_DATA.add("childPresentations", {
       ],
       "add": 3
      }
+    ],
+    "days": [
+     {"to": 10, "add": 0.2},
+     {"from": 15, "add": -1.6}
     ]
    },
    {
@@ -52839,6 +52871,9 @@ OPD_DATA.add("childPresentations", {
       ],
       "add": 1
      }
+    ],
+    "days": [
+     {"from": 3, "add": -1.2}
     ]
    },
    {
@@ -52980,6 +53015,9 @@ OPD_DATA.add("childPresentations", {
       ],
       "add": 0.8
      }
+    ],
+    "days": [
+     {"from": 15, "add": -2}
     ]
    },
    {
@@ -53290,6 +53328,9 @@ OPD_DATA.add("childPresentations", {
       ],
       "add": 1.2
      }
+    ],
+    "days": [
+     {"from": 14, "add": 0.5}
     ]
    },
    {
@@ -53438,6 +53479,9 @@ OPD_DATA.add("childPresentations", {
       ],
       "add": 1
      }
+    ],
+    "days": [
+     {"from": 14, "add": -1.4}
     ]
    },
    {
@@ -54457,6 +54501,10 @@ OPD_DATA.add("childPresentations", {
       ],
       "add": 2.2
      }
+    ],
+    "days": [
+     {"to": 7, "add": -0.6},
+     {"from": 21, "add": 0.9}
     ]
    },
    {
@@ -55230,35 +55278,6 @@ OPD_DATA.add("childPresentations", {
     {"id": "extraction-bleeding", "weight": 0.8},
     {"id": "dengue", "weight": 0.8},
     {"id": "physical-assault", "weight": 0.7}
-   ]
-  },
-  "days": {
-   "mouth-ulcers": [
-    {"to": 10, "add": 0.3},
-    {"from": 21, "add": -1.6}
-   ],
-   "hfmd": [
-    {"to": 10, "add": 0.2},
-    {"from": 15, "add": -1.6}
-   ],
-   "leukaemia": [
-    {"from": 14, "add": 0.5}
-   ],
-   "tooth-avulsion": [
-    {"from": 3, "add": -1.2}
-   ],
-   "jaw-tumour": [
-    {"to": 7, "add": -0.6},
-    {"from": 21, "add": 0.9}
-   ],
-   "dengue": [
-    {"from": 14, "add": -1.4}
-   ],
-   "dental-abscess": [
-    {"from": 21, "add": -1.6}
-   ],
-   "mumps": [
-    {"from": 15, "add": -2}
    ]
   }
  },

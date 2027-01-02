@@ -125,7 +125,7 @@ OPD_DATA.add("ddx", {
    "text": "Jaundice or oliguria with a fever: LFT, RFT and a malaria RDT, and refer",
    "words": ["jaundice", "jaundiced", "icterus", "yellow eyes", "oliguria", "anuria", "little urine", "dark urine"],
    "only": {
-    "complaints": ["fever", "headache", "abdominal-pain"],
+    "complaints": ["fever"],
     "words": ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo", "chills", "rigors"]
    }
   },

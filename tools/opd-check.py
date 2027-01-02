@@ -41,7 +41,9 @@ def banded(data, band):
     ddx = {i: {**keep({**data["ddx"].get(i, {}), **elder.get(i, {})}, NOT_FOR_CHILD), **x} for i, x in data[band + "Ddx"].items()}
     out = {}
     for pid, x in data[band + "Presentations"].items():
-        p = {**keep(data["presentations"].get(pid), NOT_FOR_CHILD_P), **keep(x, ["siteDdx", "moreWords", "siteLabels", "noButton"])}
+        p = {**keep(data["presentations"].get(pid), NOT_FOR_CHILD_P), **keep(x, ["siteDdx", "moreWords", "moreAlone", "siteLabels", "noButton"])}
+        if x.get("moreAlone") is not None:      # words that open this age group's screen only when they stand alone
+            p["alone"] = [*(p.get("alone") or []), *x["moreAlone"]]
         if p.get("sites"):
             p["sites"] = [{**s, "ddx": (x.get("siteDdx") or {}).get(s["id"], [])} for s in p["sites"]]
         out[pid] = p
@@ -210,6 +212,15 @@ def check(root):
         for o in f.get("off") or []:
             if o.lower() not in phrases:
                 err(f"{w}: takes out \"{o}\", which is not in the normal text of {f['line']}")
+        for other, off in (f.get("also") or {}).items():      # the same fact under another heading
+            there = data["exam"].get(other)
+            if not there or other == f["line"] or not off:
+                err(f"{w}: also: {other} must be another examination line, with its phrases")
+                continue
+            theirs = {x.strip().lower() for n in [there.get("normal")] + [(there.get(b) or {}).get("normal") for b in ("child", "infant")] for x in (n or "").split(",")}
+            for o in off:
+                if o.lower() not in theirs:
+                    err(f"{w}: takes out \"{o}\", which is not in the normal text of {other}")
 
     for cid, c in data["allergyClasses"].items():
         sources(f"allergyClasses/{cid}", c)
@@ -283,8 +294,9 @@ def check(root):
                     err(f"{w}: act.ticked is true or left out")
                 if act.get("accident", True) not in (True, "any"):
                     err(f"{w}: act.accident is true, any or left out")
-                if act.get("sameAs") is not None and act["sameAs"] not in D:
-                    err(f"{w}: act.sameAs: unknown ddx {act['sameAs']}")
+                for other in [act["sameAs"]] if isinstance(act.get("sameAs"), str) else act.get("sameAs") or []:
+                    if other not in D:
+                        err(f"{w}: act.sameAs: unknown ddx {other}")
             who(w, d)
             if d.get("ageUp") is not None and not (number(d["ageUp"].get("from")) and number(d["ageUp"].get("add"))):
                 err(f"{w}: ageUp needs from and add")

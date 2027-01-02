@@ -121,7 +121,8 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["fever", "headache"],
     "words": ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo"]
-   }
+   },
+   "unless": ["hay fever"]
   },
   "finds": [
    ["tq-pos", 3],

@@ -267,8 +267,6 @@ OPD_DATA.add("ddx", {
   "act": {
    "text": "Upper GI bleed: two IV lines, fluids, blood group and cross-match, refer",
    "words": [
-    "black stool",
-    "black stools",
     "black tarry stool",
     "tarry stool",
     "tarry stools",
@@ -284,11 +282,70 @@ OPD_DATA.add("ddx", {
     "coffee grounds",
     "vomiting with blood",
     "blood in vomitus",
-    "blood in the vomit",
-    "black motion",
-    "black motions",
-    "black loose stool",
-    "black loose stools"
+    "blood in the vomit"
+   ],
+   "more": [
+    {
+     "text": "Upper GI bleed: two IV lines, fluids, blood group and cross-match, refer",
+     "words": ["black stool", "black stools", "black motion", "black motions", "black loose stool", "black loose stools"],
+     "unless": [
+      "on iron",
+      "taking iron",
+      "takes iron",
+      "started iron",
+      "iron syrup",
+      "iron folic acid",
+      "ifa tablets",
+      "ferrous",
+      "ferrous sulphate",
+      "ferrous sulfate",
+      "bismuth"
+     ]
+    },
+    {
+     "text": "Upper GI bleed: two IV lines, fluids, blood group and cross-match, refer",
+     "words": [],
+     "all": [
+      ["black stool", "black stools", "black motion", "black motions", "black loose stool", "black loose stools"],
+      [
+       "fainted",
+       "fainting",
+       "syncope",
+       "collapsed",
+       "collapse",
+       "passed out",
+       "blackout",
+       "blacked out",
+       "loss of consciousness",
+       "lost consciousness",
+       "loc",
+       "unconscious",
+       "hypotension",
+       "hypotensive",
+       "low bp",
+       "bp low",
+       "bp falling",
+       "in shock",
+       "bp 50",
+       "bp 60",
+       "bp 70",
+       "bp 80",
+       "dizzy",
+       "dizziness",
+       "giddiness",
+       "pale",
+       "pallor",
+       "breathless",
+       "sweating",
+       "cold sweat",
+       "weak pulse",
+       "fast pulse",
+       "epigastric pain",
+       "burning pain",
+       "vomiting"
+      ]
+     ]
+    }
    ]
   },
   "finds": [

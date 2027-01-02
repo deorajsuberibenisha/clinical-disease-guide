@@ -152,13 +152,19 @@
     Object.entries(data.presentations).forEach(([id, p]) => {
       const x = (data[band + "Presentations"] || {})[id], base = without(p, NOT_FOR_CHILD_P);
       const none = { ddx: [], danger: [], course: [], do: [], avoid: [], approach: [], redFlags: [], extraExam: [] };
-      presentations[id] = x ? { ...none, ...base, ...without(x, ["siteDdx", "moreWords", "siteLabels", "noButton"]), synonyms: [...(x.title && x.title !== p.title ? [p.title] : []), ...(p.synonyms || []), ...(x.moreWords || [])] } : { ...none, ...base, unwritten: true };
+      presentations[id] = x ? { ...none, ...base, ...without(x, ["siteDdx", "moreWords", "moreAlone", "siteLabels", "noButton"]), synonyms: [...(x.title && x.title !== p.title ? [p.title] : []), ...(p.synonyms || []), ...(x.moreWords || [])], ...(x.moreAlone && { alone: [...(p.alone || []), ...x.moreAlone], lent: x.moreAlone }) } : { ...none, ...base, unwritten: true };
       // a baby cannot point: the place is read when it is typed, but there are no buttons to ask for it
       // noButton: places a child is not asked about (on a contraceptive), still read when typed; siteLabels: a child's own words for a button ("button" or "button|words for the note")
       if (p.sites) presentations[id].sites = p.sites.map(s => {
         const mine = ((x && x.siteDdx) || {})[s.id] || [], hide = ((x && x.noButton) || []).includes(s.id), label = (((x && x.siteLabels) || {})[s.id] || "").split("|").filter(Boolean);
         return { ...s, ddx: mine, ...((band === "infant" || hide) && { buttons: [] }), ...(label.length && band === "child" && s.buttons && { label: label[0], buttons: s.buttons.map(b => ({ ...b, label: label[0], ...(label[1] && { text: label[1] }) })), ...(label[1] && { words: [...(s.words || []), label[1]] }) }) };
       });
+    });
+    // moreAlone: this age's own words for a screen; one that another screen has already stays there
+    Object.entries(presentations).filter(([, p]) => p.lent).forEach(([id, p]) => {
+      const theirs = new Set(Object.entries(presentations).filter(([i]) => i !== id).flatMap(([, o]) => [o.title, ...(o.synonyms || []), ...(o.alone || [])]).map(OPD.normalise)), lent = new Set(p.lent);
+      p.alone = p.alone.filter(t => !lent.has(t) || !theirs.has(OPD.normalise(t)));
+      delete p.lent;
     });
     return (had[band] = { ...data, exam, ddx, presentations });
   };
@@ -381,7 +387,7 @@
   const NOT_COMPLAINTS = ["snake like", "snake shaped", "like a snake", "snake phobia", "snake gourd",
     ...["fear of", "afraid of", "scared of", "scared by", "frightened of", "frightened by", "chased by", "phobia of", "dreams of", "saw", "killed"].flatMap(a => ["", "a ", "the "].flatMap(b => ["snake", "snakes", "cobra", "krait", "viper"].map(c => `${a} ${b}${c}`))),     // a snake that did not bite
     ...["difficulty breathing", "difficulty in breathing", "breathing difficulty", "unable to breathe", "cannot breathe", "trouble breathing"].flatMap(a => [`${a} through nose`, `${a} through the nose`, `${a} from nose`]),
-    ...["cold"].flatMap(c => [...["hand", "hands", "foot", "feet", "finger", "fingers", "toe", "toes", "leg", "legs", "arm", "arms", "limb", "limbs", "extremity", "extremities", "periphery", "peripheries", "skin", "body", "sweat", "sweats", "sweating", "clammy", "and clammy", "and sweaty", "and pale", "and blue", "and numb", "to touch", "on touch", "to the touch", "intolerance", "sensation", "sensitivity", "exposure", "weather", "season", "climate", "place", "places", "wind", "air", "water", "bath", "drink", "drinks", "food", "foods", "milk", "ice", "compress", "sponging", "store", "chain", "nodule", "nodules", "abscess", "abscesses", "sore", "sores", "urticaria", "induced", "morning", "mornings", "night", "nights", "winter", "winters", "stone", "floor", "shivers", "war"].map(x => `${c} ${x}`),
+    ...["cold"].flatMap(c => [...["hand", "hands", "foot", "feet", "finger", "fingers", "toe", "toes", "leg", "legs", "arm", "arms", "limb", "limbs", "extremity", "extremities", "periphery", "peripheries", "skin", "body", "sweat", "sweats", "sweating", "clammy", "pale", "blue", "numb", "white", "pale leg", "and clammy", "and sweaty", "and pale", "and blue", "and numb", "to touch", "on touch", "to the touch", "intolerance", "sensation", "sensitivity", "exposure", "weather", "season", "climate", "place", "places", "wind", "air", "water", "bath", "drink", "drinks", "food", "foods", "milk", "ice", "compress", "sponging", "store", "chain", "nodule", "nodules", "abscess", "abscesses", "sore", "sores", "urticaria", "induced", "morning", "mornings", "night", "nights", "winter", "winters", "stone", "floor", "shivers", "war"].map(x => `${c} ${x}`),
       ...["feels", "feel", "feeling", "felt", "is", "very", "ice", "goes", "turns", "went", "turned", "becomes", "became", "gets", "in the", "in", "to the", "to", "on exposure to", "exposure to", "exposed to", "by", "from the", "hot and", "hot or", "hot", "body", "hands", "feet", "legs", "extremities", "peripheries", "skin", "hands are", "feet are", "limb", "leg", "foot", "hand"].map(x => `${x} ${c}`)]),     // cold, and not a cold
     "fit for", "fit to", "fit and well", "medically fit", "physically fit", "feels fit", "looks fit", "fit and healthy", "not fit", "keep fit", "keeps fit", "rheumatic fever", "hay fever", "yellow fever", "burn scar", "old burn", "old burns", "old burn scar", "hair fall", "hair falling", "falling hair", "falling of hair", "rain fall", "rectal prolapse", "rectum prolapse", "prolapse rectum", "prolapse of rectum", "prolapse of the rectum", "prolapsed rectum", "prolapsed piles", "prolapse piles", "mitral valve prolapse", "collapsed lung", "collapse of lung", "lung collapse", "electrolyte imbalance", "hormonal imbalance",
     ...["throat", "eye", "eyes", "nose", "ear", "ears"].flatMap(a => [`itchy ${a}`, `itching ${a}`, `itch in the ${a}`, `itching in ${a}`, `itching in the ${a}`, `itching of ${a}`, `itching of the ${a}`, `${a} itching`, `${a} itchy`, `${a} itch`]),     // not of the skin
@@ -685,7 +691,18 @@
      came after it; weak: a bare "injury", which needs more than vomiting; faint, after, sick, soft, giddy: the signs; notAfter: "hair" + "fall"; high: "fell off the" + "motorbike";
      site: the site of the head, named too; own: the causes that show a screen looks after the body itself */
   const LONG_AGO = /\b(?:\d+|one|two|three|four|five|six|several|many|few|a) (?:years?|yrs?) (?:ago|back|before|earlier)\b|\blast year\b|\bchildhood\b|\b(?:in|since|year) (?:19|20)\d\d\b|\b(?:[3-9]|1\d|three|four|five|six|several|many|few) months? (?:ago|back|before|earlier)\b/;
-  const lately = text => clausesOf(text).map(c => c.words.join(" ")).filter(t => !LONG_AGO.test(t)).join(". ");
+  const sentencesIn = s => tidy(s).split(/[.;:!?\n\r]+|\bbut\b/i);
+  // without what was long ago; the commas stay, so "no vomiting, seizure or fever" is still denied
+  const lately = text => sentencesIn(text).map(s => s.split(",").filter(c => !LONG_AGO.test(wordsOf(c).join(" "))).join(",")).join(". ");
+  // without an old illness, and without what a relative had ("father had black stool, vomited and died"), up to the words that come back to the patient
+  const AN_OLD_ONE = /\b(?:past|previous|previously|prior|known case|k c o)\b|(?<!\b(?:years?|yrs?|y|months?|weeks?|days?) )\bold (?!man\b|woman\b|lady\b|male\b|female\b|boy\b|girl\b)/;
+  const FAMILY = "(?:fathers?|mothers?|parents?|brothers?|sisters?|siblings?|husband|wife|sons?|daughters?|uncle|aunt|cousins?|grand(?:father|mother|parents?|son|daughter)|friends?|neighbou?rs?|relatives?|family|family members?)";
+  const KIN_HAD = new RegExp(`(?<!\\bby (?:(?:the|his|her|my) )?)\\b${FAMILY} (?:also )?(?:had|has|have|having|died|diagnosed|suffers?|suffered|suffering|was|were|is|got|with)\\b|\\bfamily (?:history|hx|h o)\\b`);
+  const THE_PATIENT = /\b(?:baby|infant|newborn|child|boy|girl|patient|pt|he|she|him|herself|himself|now|today|since|yesterday)\b/;
+  const ownStory = text => sentencesIn(text).map(s => {
+    let kin = false;
+    return s.split(",").filter(c => { const w = wordsOf(c).join(" "); if (THE_PATIENT.test(w)) kin = false; else if (KIN_HAD.test(w)) kin = true; else if (AN_OLD_ONE.test(w)) return false; return !kin; }).join(",");
+  }).join(". ");
   const DAYS_LONG = /\b(?:[2-9]|\d\d+|two|three|four|five|few|several) (?:d|days?|wks?|weeks?)\b/, TODAY = /\b(?:today|now|just|this (?:morning|afternoon|evening)|(?:\d+|one|two|few) (?:h|hrs?|hours?|mins?|minutes?))\b/;
   const CAME_FROM = new Set(["after", "since", "following", "post", "from", "due", "because", "when", "while", "during"]), OLD_ONE = new Set(["previous", "past", "prior"]);
   const oldOne = (w, i, fell) => w.slice(Math.max(0, i - 3), i).some(x => OLD_ONE.has(x)) || (!fell && w[i - 1] === "old" && !/^(?:years?|yrs?|y|months?|o)$/.test(w[i - 2] || ""));     // "old injury", not "72 year old fell"
@@ -802,7 +819,7 @@
       named.push(...ev.filter(e => e.t === "c"));
     });
     const ruleOf = (e, k) => (list.rules.get(e.p.id) || {})[k] || new Set(), since = id => named.filter(e => e.p.id === id).reduce((a, e) => (e.days == null ? a : Math.max(a ?? 0, e.days)), null);
-    const takenBy = (p, days) => named.find(e => e.p.id !== p.id && (ruleOf(e, "takes").has(p.words.join(" ")) || ((ruleOf(e, "takesNew").has(p.words.join(" ")) || (e.p.status === "match" && ruleOf(e, "takesFrom").has(p.id))) && (days == null || days <= (since(e.p.id) ?? 14)))));
+    const taken = [], takenBy = (p, days) => named.find(e => e.p.id !== p.id && (ruleOf(e, "takes").has(p.words.join(" ")) || ((ruleOf(e, "takesNew").has(p.words.join(" ")) || (e.p.status === "match" && ruleOf(e, "takesFrom").has(p.id))) && (days == null || days <= (since(e.p.id) ?? 14)))));
     list.rules.forEach((r, id) => {
       const clue = r.firm && more && !named.some(e => e.p.id === id) && named.find(e => r.takes.has(e.p.words.join(" ")));
       if (clue && OPD.clueState(more, r.firm.said) === "yes") named.push({ p: { id, title: presentations[id].title, status: "alone", words: [] }, days: clue.days });
@@ -817,7 +834,7 @@
     named.forEach(({ p, days }) => {
       if (p.status === "planned") { if (!later.includes(p.title)) later.push(p.title); return; }
       const by = takenBy(p, days);
-      if (by) { if (by.days == null) by.days = days; const f = found.find(x => x.id === by.p.id); if (f && f.days == null) f.days = days; return; }
+      if (by) { if (ruleOf(by, "takesFrom").has(p.id) && !taken.some(x => x.id === p.id)) taken.push({ id: p.id, title: p.title, status: p.status, days }); if (by.days == null) by.days = days; const f = found.find(x => x.id === by.p.id); if (f && f.days == null) f.days = days; return; }
       const had = found.find(f => f.id === p.id);
       if (!had) { found.push({ id: p.id, title: p.title, status: p.status, days, ...(p.site ? { site: p.site } : {}) }); if (p.own) ownTime.add(p.id); }
       else { if (p.site) had.site = p.site; if (ownTime.has(p.id) && !p.own) { had.days = days; ownTime.delete(p.id); } else if (had.days == null && (!p.own || ownTime.has(p.id))) had.days = days; if (p.status === "match" || had.status === "alone") had.status = p.status; }
@@ -839,7 +856,9 @@
     const sure = found.filter(f => f.status !== "alone" && !added.has(f.id)), beside = f => { const r = list.rules.get(f.id) || {}, b = r.behind || (r.firm && named.some(e => e.p.id === f.id && r.firm.words.has(e.p.words.join(" "))) && OPD.clueState(lately(text), r.firm.said) === "yes" && (OPD.clueState(text, r.firm.free) === "yes" ? new Set() : r.firm.behind)); return !!b && !sure.some(x => b.has(x.id)); };
     // also: a cold that stands behind a fever; the fever then knows of it (a "beside" rule of a differential)
     const hidden = f => found.filter(x => x.status === "alone" && ((list.rules.get(x.id) || {}).behind || new Set()).has(f.id)).map(x => x.id), with_ = f => { const h = hidden(f); return h.length ? { ...f, also: h } : f; };
-    return { found: sure.length ? found.filter(f => f.status !== "alone" || beside(f)).map(f => (f.status === "alone" ? { ...f, status: "match" } : with_(f))) : found.map(f => ({ ...f, status: "match" })), planned: later, named, times };
+    const keep = sure.length ? found.filter(f => f.status !== "alone" || beside(f)) : found;
+    // rest: what was named, but gave way to the complaint beside it, or is part of it
+    return { found: keep.map(f => (sure.length && f.status !== "alone" ? with_(f) : { ...f, status: "match" })), rest: [...found.filter(f => !keep.includes(f)), ...taken.filter(t => !found.some(f => f.id === t.id))], planned: later, named, times };
   }
 
   OPD.daysLabel = d => {
@@ -880,21 +899,38 @@
   const COLD_PART = new Set("hand hands foot feet extremity extremities limb limbs leg legs arm arms finger fingers toe toes body skin to sweat sweats peripheries".split(" "));
   // "fell ill", "falls asleep": no fall
   const A_FALL = new Set(["fall", "falls", "fell", "fallen"]), NO_FALL = new Set(["ill", "sick", "unwell", "asleep"]);
+  // a list of keywords is split once and kept by its first word: some hold hundreds, and each is asked for on every keystroke
+  const keyed = new WeakMap(), noKeys = { n: 0 };
+  const keysOf = keywords => {
+    if (!keywords) return noKeys;
+    const had = keyed.get(keywords);
+    if (had && had.of === keywords.length) return had;
+    const kws = keywords.map(wordsOf).filter(k => k.length), first = new Map(), one = new Map();
+    kws.forEach(k => { if (!first.has(k[0])) first.set(k[0], []); first.get(k[0]).push(k); if (k.length === 1) one.set(k[0], [k]); });
+    const out = { of: keywords.length, n: kws.length, first, one, illness: kws.some(k => k[0] === "runny" && k[1] === "nose") };
+    keyed.set(keywords, out);
+    return out;
+  };
+  // "no urine problem", "no urine complaints": it is the problem that is denied, not the urine
+  const DENIES = new Set(["no", "not", "without", "nil"]), A_PROBLEM = new Set(["problem", "problems", "complaint", "complaints", "issue", "issues", "symptom", "symptoms", "trouble", "troubles"]);
+  const ES = /(?:s|x|z|ch|sh|o)$/;
   OPD.clueState = (text, keywords) => {
-    const kws = (keywords || []).map(wordsOf).filter(k => k.length);
-    if (!kws.length) return null;
-    const illness = kws.some(k => k[0] === "runny" && k[1] === "nose");
+    const K = keysOf(keywords);
+    if (!K.n) return null;
     let sawNeg = false;
     for (const { words: w, denied } of clausesOf(text)) {
-      for (const k of kws) {
-        const last = k.length - 1;
-        for (let i = 0; i + last < w.length; i++) {
+      for (let i = 0; i < w.length; i++) {
+        const x0 = w[i], lists = K.first.get(x0), many = x0.length > 1 && x0.endsWith("s"), single = many && K.one.get(x0.slice(0, -1)), es = many && x0.endsWith("es") && ES.test(x0.slice(0, -2)) && K.one.get(x0.slice(0, -2));     // rashes, but not "hives" for HIV
+        if (!lists && !single && !es) continue;
+        for (const k of es ? [...(lists || []), ...(single || []), ...es] : single ? [...(lists || []), ...single] : lists) {
+          const last = k.length - 1;
+          if (i + last >= w.length) continue;
           let hit = true;
-          for (let j = 0; j <= last && hit; j++) {
+          for (let j = 1; j <= last && hit; j++) {
             const x = w[i + j], y = k[j];
-            hit = x === y || (j === last && (x === y + "s" || (x === y + "es" && /(?:s|x|z|ch|sh|o)$/.test(y))));     // rashes, but not "hives" for HIV
+            hit = x === y || (j === last && (x === y + "s" || (x === y + "es" && ES.test(y))));
           }
-          if (!hit || (illness && !last && k[0] === "cold" && COLD_PART.has(w[i + 1])) || (!last && A_FALL.has(k[0]) && NO_FALL.has(w[i + 1]))) continue;
+          if (!hit || (K.illness && !last && k[0] === "cold" && COLD_PART.has(w[i + 1])) || (!last && A_FALL.has(k[0]) && NO_FALL.has(w[i + 1])) || (DENIES.has(k[0]) && A_PROBLEM.has(w[i + last + 1]))) continue;
           if (denied[i] === "maybe") continue;
           // "non" negates only the word right after it: "non-smoker" is negated, "non-blanching rash" is still a rash
           if (denied[i] || w[i - 1] === "non" || deniedAfter(w, i + last + 1)) sawNeg = true;
@@ -958,21 +994,74 @@
   };
 
   // the complaints typed, each with the sites named for it when its file has any. more: the history and findings a site may be in
-  OPD.readComplaints = (cc, more, data, pt = null) => {
-    const r = OPD.parseComplaints(cc, data.presentations, OPD.PLANNED, pt, more);
-    r.found.forEach(f => { const p = data.presentations[f.id]; if (p.sites) f.sites = OPD.sitesOf(p, cc, more); if (f.site) { if (!f.sites.includes(f.site)) f.sites.push(f.site); delete f.site; }
-      // those weeks are the pregnancy, not how long she has bled
-      if (f.days != null && (p.sites || []).some(s => f.sites.includes(s.id) && (s.words || []).includes("laterpregnancy")) && [...String(cc || "").matchAll(WEEKS_ALONE)].some(m => m[1] * 7 === f.days)) f.days = null; });
+  const typedOnes = (cc, more, data, pt) => {
+    const r = readText(cc, data.presentations, OPD.PLANNED, pt, more);
+    r.found.forEach(f => withSites(f, cc, more, data));
     return r;
+  };
+  function withSites(f, cc, more, data) {
+    const p = data.presentations[f.id];
+    if (p.sites) f.sites = OPD.sitesOf(p, cc, more);
+    if (f.site) { if (!f.sites.includes(f.site)) f.sites.push(f.site); delete f.site; }
+    // those weeks are the pregnancy, not how long she has bled
+    if (f.days != null && (p.sites || []).some(s => f.sites.includes(s.id) && (s.words || []).includes("laterpregnancy")) && [...String(cc || "").matchAll(WEEKS_ALONE)].some(m => m[1] * 7 === f.days)) f.days = null;
+    return f;
+  }
+  /* No danger is lost because of what stands beside it. A complaint that gave way to another one ("cough, left sided weakness"), and one that only the
+     history has ("itching", then "black stool since 2 days"), is read once more by itself. Its screen opens too when it brings an urgent line that the open
+     screens lack, and for nothing else. Not what was long ago or what a relative had, one that is part of a complaint that is open (takesFrom), or stands behind it for its danger words
+     (firm.behind), or an injury beside a screen that has injuries of its own, only when that one shows no urgent line at all. Once there is an urgent line, and
+     for a complaint that always gives way to the one that is open (behind), a new line has to rest on the words that name the screen: "drowsy" with a meningitis does not bring in the line of a dry child. */
+  const SAME_DANGER = [["dka", "diabetes"], ["severe-medicine-rash", "mouth-ulcers"], ["abdominal-trauma", "injury-abuse"], ["newborn-herpes", "mouth-ulcers"], ["leukaemia", "bleeding-rash"], ["methanol-poisoning", "toxic-optic-neuropathy"], ["epiglottitis", "airway-block"], ["spinal-injury", "cauda-equina"], ["sinusitis-spread", "cellulitis"]], NO_HURRY = new Set(["pulmonary-tb", "measles-rubella", "influenza"]);     // their lines ask for the same thing; NO_HURRY: a test or a notice today, not a reason to open one more screen
+  function hiddenOnes(cc, more, r, data, pt, ctx) {
+    const P = data.presentations, story = ownStory(lately(more)), raw = cc + "\n" + more, own = cc + "\n" + story, open = r.found.filter(f => !P[f.id].unwritten);
+    const again = /\p{L}/u.test(story) ? readText(own, P, OPD.PLANNED, pt) : r;
+    const partOf = f => open.some(o => (P[o.id].takesFrom || []).includes(f.id)), givesWay = f => partOf(f) || open.some(o => (P[f.id].behind || []).includes(o.id)), hurt = f => !!P[f.id].accident && open.some(o => (P[o.id].ddx || []).some(d => P[f.id].accident.own.includes(d.id))), stands = f => partOf(f) || hurt(f) || open.some(o => ((P[f.id].firm || {}).behind || []).includes(o.id)) && OPD.clueState(own, P[f.id].firm.free || []) !== "yes";
+    const names = id => again.named.filter(e => e.p.id === id && e.p.words.length).map(e => ` ${e.p.words.join(" ")} `);
+    const wordings = u => [u.line, ...(((data.ddx[u.d.id] || {}).act || {}).more || []).filter(x => x !== u.line && x.text === u.line.text && x.all && x.all.every(l => OPD.clueState(own, l) === "yes"))];     // the same line, said in another way
+    const rests = (f, u) => { const n = names(f.id); return !n.length || wordings(u).flatMap(x => [x.words, ...(x.all || [])]).some(l => (l || []).some(k => { const w = ` ${wordsOf(k).join(" ")} `; return n.some(x => x.includes(w) || w.includes(x)) && OPD.clueState(own, [k]) === "yes"; })); };
+    const maybe = [...(again === r ? [] : again.found), ...again.rest].filter(f => !P[f.id].unwritten && !r.found.some(o => o.id === f.id)).map(f => withSites({ ...f, status: "match" }, cc, more, data));
+    if (!maybe.length) return [];
+    const look = (list, text) => { const A = OPD.assemble(list, data, text, pt, ctx); return { A, lines: OPD.urgentLines(A, list, data, { ...ctx, text, pt }) }; };
+    const causes = f => [...(P[f.id].ddx || []), ...(P[f.id].sites || []).flatMap(x => x.ddx || [])].filter(d => OPD.fitsAge(d, pt)).map(d => d.id);
+    const known = new Set(open.flatMap(causes)), said = words => OPD.clueState(own, words) === "yes";     // known: a cause that an open screen lists has its own rules there for when to be urgent
+    // first only the words of the lines that could be new: most of what is typed stops here
+    const could = f => causes(f).some(id => { const a = (data.ddx[id] || {}).act; return a && (!known.has(id) || partOf(f)) && !NO_HURRY.has(id) && [a, ...(a.more || [])].some(x => said(x.words) || (x.all && x.all.every(said)) || x.accident || (x.ticked && ctx.pregnant)); });
+    const quiet = id => NO_HURRY.has(id) || (id === "dengue" && (!said(["fever", "febrile", "fvr", "temp", "high temp", "high temperature", "pyrexia"]) || said(["evening fever", "weight loss", "night sweats"])));     // pain in the abdomen is a warning sign only with a fever, and not with one of weeks
+    const some = maybe.filter(could);
+    if (!some.length) return [];
+    const was = open.length ? look(open, raw) : { A: { ddx: [] }, lines: [] };
+    was.A.ddx.forEach(d => known.add(d.id));
+    let now = was.lines, all = open;
+    const ready = some.filter(f => !now.length || !stands(f)).map(f => ({ ...f, hidden: true })), has = (list, h) => list.some(u => u.d.id === h.d.id);
+    const same = (a, b) => a.line.text === b.line.text || SAME_DANGER.some(g => g.includes(a.d.id) && g.includes(b.d.id));
+    const brings = (list, f) => list.some(u => (!known.has(u.d.id) || (f ? partOf(f) : ready.some(partOf))) && !quiet(u.d.id) && !has(now, u) && !now.some(h => same(h, u)) && (!f || (!now.length && !givesWay(f)) || rests(f, u)));
+    const baby = !!pt && OPD.bandOf(pt) === "infant", kept = (list, h) => has(list, h) || !baby && list.some(u => [].concat(h.line.sameAs || []).includes(u.d.id));     // or the line that takes its place: cauda equina for a full bladder. Not in a young baby, whose general line (oxygen, sugar, first injections) fits every cause
+    if (!ready.length || !brings(look([...open, ...ready], own).lines)) return [];
+    return ready.filter(f => {
+      const then = look([...all, f], own).lines;
+      if (!brings(then, f) || !now.every(h => kept(then, h)) && !now.every(h => kept(look([...all, f], raw).lines, h))) return false;
+      all = [...all, f]; now = [...now, ...then.filter(u => !has(now, u))];
+      return true;
+    });
+  }
+  let lastRead = null;     // the same text is asked for more than once for each keystroke
+  OPD.readComplaints = (cc, more, data, pt = null, { pregnant = false } = {}) => {
+    const key = JSON.stringify([cc, more, pt, pregnant]);
+    if (!lastRead || lastRead.key !== key || lastRead.data !== data) {
+      const r = typedOnes(cc, more, data, pt);
+      lastRead = { key, data, out: { found: [...r.found, ...(/\p{L}/u.test(cc || "") ? hiddenOnes(String(cc), String(more || ""), r, data, pt, { pregnant }) : [])], planned: r.planned } };
+    }
+    return { found: lastRead.out.found.map(f => ({ ...f, ...(f.sites && { sites: [...f.sites] }) })), planned: [...lastRead.out.planned] };
   };
 
   /* a tapped site goes right after the complaint it belongs to: "abdominal pain (right lower) x3d". When the complaint
      is misspelt, or the words around it would then be read differently, it goes at the end instead. */
   OPD.addSite = (cc, siteText, data, pt = null) => {
-    const cur = String(cc || "").trimEnd(), was = OPD.readComplaints(cur, "", data, pt).found;
+    const cur = String(cc || "").trimEnd(), was = typedOnes(cur, "", data, pt).found;
     const owns = f => ((data.presentations[f.id] || {}).sites || []).some(s => (s.buttons || []).some(b => b.text === siteText)), mine = was.find(f => owns(f) && !f.sites.length) || was.find(owns);
     if (!mine) return `${cur}, ${siteText}`;
-    const good = t => { const now = OPD.readComplaints(t, "", data, pt).found;
+    const good = t => { const now = typedOnes(t, "", data, pt).found;
       return now.some(f => f.id === mine.id && f.sites.length) && now.length === was.length && now.every((f, i) => f.id === was[i].id && f.days === was[i].days); };
     const p = data.presentations[mine.id], low = cur.toLowerCase(), names = [p.title, ...(p.synonyms || []), ...(p.abbr || []), ...(p.alsoCovers || [])]
       .map(wordsOf).filter(w => w.length && w.every(x => low.includes(x))).sort((a, b) => b.length - a.length);     // only names that are there: a pattern for each of thousands froze the first tap for seconds
@@ -1146,7 +1235,7 @@
   const readsAs = (text, id, data, pt) => {
     if (!checked.has(data)) checked.set(data, new Map());
     const seen = checked.get(data), key = [text, pt && pt.sex, pt && pt.ageY != null && Math.floor(pt.ageY / 5)].join("|");
-    if (!seen.has(key)) seen.set(key, OPD.readComplaints(text, "", data, pt).found.some(f => f.id === id));
+    if (!seen.has(key)) seen.set(key, typedOnes(text, "", data, pt).found.some(f => f.id === id));
     return seen.get(key);
   };
   OPD.suggest = (text, caret, data, pt = null) => {
@@ -1180,7 +1269,7 @@
     }
     return none;
   };
-  const readTail = (t, data, pt) => OPD.readComplaints(t, "", data, pt).found.length > 0;
+  const readTail = (t, data, pt) => typedOnes(t, "", data, pt).found.length > 0;
   // one letter wrong so far: "diah" for "diarrhoea", "feav" for "fever"
   const misses = (q, name) => name.split(" ").some(y => y.length >= 4 && y[0] === q[0] && [0, -1, 1].some(d => q.length + d >= 3 && q.length + d <= y.length && edits(q, y.slice(0, q.length + d), 1) <= 1)) || (heard(q) !== q && name.split(" ").some(y => y === heard(q)));
 
@@ -1210,7 +1299,7 @@
      A line's normal text is a list of short phrases; a finding names the phrases it contradicts (off). Picking a finding puts
      it first and takes those phrases out; picking it again puts them back. What is picked is read from the text itself, so
      a finding the doctor typed, or added to ("epigastric mass 4 cm"), counts too, and nothing else has to be saved. */
-  const PROPER = /^(?:[A-Z][A-Z0-9]|[A-Z]\d|(?:Kernig|Brudzinski|Murphy|McBurney|Rovsing|Dix|Romberg|Babinski|Koplik|Bitot|Trousseau|Nikolsky|Kussmaul|Virchow|Phalen|Tinel|Lasegue|Janeway|Osler|Roth|Gottron|Cullen|Harrison|Straight|Cushingoid|Christmas)\b)/;
+  const PROPER = /^(?:[A-Z][A-Z0-9]|[A-Z]\d|(?:Kernig|Brudzinski|Murphy|McBurney|Rovsing|Dix|Romberg|Babinski|Koplik|Bitot|Trousseau|Nikolsky|Kussmaul|Virchow|Phalen|Tinel|Lasegue|Janeway|Osler|Roth|Gottron|Cullen|Harrison|Straight|Cushingoid|Christmas|Moro|Weber|Rinne)\b)/;
   const upper1 = t => t.charAt(0).toUpperCase() + t.slice(1), lower1 = t => (PROPER.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
   const cutBox = t => String(t || "").split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
   // plain: the same finding in plain words ("blue nails"); typed or saved that way, it counts as well
@@ -1240,6 +1329,35 @@
     }
     return parts.length ? upper1([parts[0], ...parts.slice(1)].map(lower1).join(", ")) : "";
   };
+  /* also: a finding can contradict a normal phrase of another line ("both calves very tender", and "calves soft and not tender" under the legs).
+     Whatever fills or changes a box ends here, so that the note never says both. Gives a new set of boxes. */
+  const sameIn = (list, x) => (list || []).some(o => OPD.normalise(o) === OPD.normalise(x));
+  const boxText = parts => (parts.length ? upper1([parts[0], ...parts.slice(1)].map(lower1).join(", ")) : "");
+  OPD.settleExam = (exam, data) => {
+    const out = { ...exam };
+    OPD.pickedAll(exam, data).forEach(id => Object.entries((data.findings[id] || {}).also || {}).forEach(([line, off]) => {
+      const parts = cutBox(out[line]), left = parts.filter(x => !sameIn(off, x));
+      if (left.length < parts.length) out[line] = boxText(left);
+    }));
+    return out;
+  };
+  OPD.pickInExam = (exam, id, data) => {
+    const f = data.findings[id], out = { ...exam, [f.line]: OPD.pickFinding(exam[f.line], id, data) }, picked = OPD.pickedAll(out, data);
+    // taken back: its phrases return to the other lines that still hold a normal phrase, unless another finding speaks against them
+    if (!picked.has(id)) Object.entries(f.also || {}).forEach(([line, off]) => {
+      const normal = cutBox((data.exam[line] || {}).normal), parts = cutBox(out[line]), rank = x => normal.findIndex(y => sameIn([y], x));
+      if (!parts.some(x => rank(x) >= 0)) return;
+      const against = [...picked].flatMap(p => { const o = data.findings[p] || {}; return [...(o.line === line ? o.off || [] : []), ...((o.also || {})[line] || [])]; });
+      normal.forEach((x, i) => {
+        if (!sameIn(off, x) || sameIn(against, x) || sameIn(parts, x)) return;
+        const before = parts.findIndex(y => rank(y) > i);
+        parts.splice(before < 0 ? parts.length : before, 0, x);
+      });
+      out[line] = boxText(parts);
+    });
+    return OPD.settleExam(out, data);
+  };
+  OPD.fillNormal = (exam, ids, data) => OPD.settleExam({ ...exam, ...Object.fromEntries(ids.map(id => [id, data.exam[id].normal])) }, data);
 
   /* ---------- the allergy box ----------
      Read with more suspicion than the history: a medicine named there is an allergy ("yes") unless the words around it
@@ -1371,13 +1489,15 @@
       });
       (p.approach || []).forEach(b => approach.push({ pres: pid, presTitle: p.title, title: b.title, points: b.points || [], sources: b.sources || [] }));
     });
+    const pressed = id => OPD.urgentLines({ ddx: [{ id, score: 1 }] }, found, data, { text, pt, pregnant }).length > 0;
     const ddx = [...byId.values()].map(e => {
       const d = data.ddx[e.id];
       const placed = found.map(f => !!(f.sites && f.sites.length));
       const w = found.map((f, i) => {
         const here = placed[i] ? siteWeight(data.presentations[f.id], f.sites, e.id) : null;
-        if (here != null || (placed[i] && e.listed.has(f.id))) return here || 0;
-        return d.weights && d.weights[f.id] != null ? d.weights[f.id] : e.listed.has(f.id) ? 2 : 0;
+        const part = f.hidden ? .5 : 1;     // a screen that only a danger opened: what was typed still leads the list
+        if (here != null || (placed[i] && e.listed.has(f.id))) return part * (here || 0);
+        return part * (d.weights && d.weights[f.id] != null ? d.weights[f.id] : e.listed.has(f.id) ? 2 : 0);
       });
       // "cough" typed as the complaint must not count again as the clue "cough or breathlessness"
       const lit = e.clues.filter(c => c.state === "yes" && (c.minDays != null || c.told || OPD.clueState(text, (c.keywords || []).filter(k => !own.has(OPD.normalise(k)))) === "yes"));
@@ -1387,7 +1507,8 @@
       const older = d.ageUp && pt && pt.ageY != null && pt.ageY >= d.ageUp.from && w.some(x => x > 0) ? d.ageUp.add : 0, out = ruledOut(d, text), against = !!d.against && OPD.clueState(text, d.against) === "yes";
       const score = w.reduce((a, b) => a + b, 0) + Math.min(3, lit.length) + Math.max(sign ? 3 : 0, Math.min(4, points)) + e.add + older - (young ? 2 : 0) - (out ? 2 : 0) - (against ? 2 : 0);
       return { ...e, score, least: Math.max(0, Math.min(...w)), lit: !out && (sign || hit || lit.length > 0), young: !!young, off: (e.onlySaid && !sign && !hit && !lit.length && !e.beside) || (placed.some(Boolean) && !w.some(x => x > 0) && (out || !(sign || hit || (lit.length && !e.onlyHere)))), out, fits: found.filter((f, i) => w[i] > 0).map(f => f.id) };
-    }).filter(e => !e.off).sort((a, b) => b.score - a.score || b.least - a.least || a.first - b.first)
+    }).map(e => (e.off && !e.out && pressed(e.id) ? { ...e, off: false, lit: true, score: Math.max(1, e.score) } : e))     // its urgent line holds: on the list, whatever site was named
+      .filter(e => !e.off).sort((a, b) => b.score - a.score || b.least - a.least || a.first - b.first)
       .map(({ listed, add, first, least, off, onlyHere, onlySaid, beside, noSigns, out, ...d }) => (out ? { ...d, out } : d));
     // "ectopic pregnancy stays in the first four for lower abdominal pain in a woman of childbearing age"; when she is
     // pregnant, also while no site has been given (pinned with pregnant: only when she is; least: not below this score)
@@ -1414,11 +1535,9 @@
     return out;
   };
 
-  OPD.buildBrief = (A, complaints, data, ctx = {}) => {
-    const found = (complaints || []).map(asFound).filter(f => data.presentations[f.id]), text = ctx.text || "", pt = ctx.pt || null;
-    const lead = A.ddx.slice(0, 6), entry = d => data.ddx[d.id];
-
-    // something said or found makes this urgent: do it first
+  // the urgent lines of the causes in the picture, the likeliest first: [{ d, line }]
+  OPD.urgentLines = (A, complaints, data, ctx = {}) => {
+    const found = (complaints || []).map(asFound).filter(f => data.presentations[f.id]), text = ctx.text || "", pt = ctx.pt || null, entry = d => data.ddx[d.id];
     const says = words => OPD.clueState(text, words) === "yes", sites = found.flatMap(f => f.sites || []);
     // act.words: any of them; act.all: one from every list, at one of act.sites, in a patient of the sex act.sex
     // act.settled: not when one of these is said and every complaint is 2 weeks old or more ("lives in Laya", breathless for a year)
@@ -1429,14 +1548,25 @@
     // act.fromAge, act.toAge: only in a patient known to be of that age (an infection from sex in a girl of 16); act.toAgeM: the same in months (pus from the eyes of a newborn)
     const ofAge = a => (a.fromAge == null && a.toAge == null && a.toAgeM == null) || (!!pt && pt.ageY != null && (a.toAgeM == null || (pt.ageM != null && pt.ageM <= a.toAgeM)) && (a.fromAge == null || pt.ageY >= a.fromAge) && (a.toAge == null || pt.ageY <= a.toAge));
     // act.aged: only once this complaint is so many days old (an ulcer in the mouth of 3 weeks), as read from its own time and not from any "8 weeks" in the note
+    // a woman, though the box for the sex is still empty
+    const aWoman = () => OPD.showPregnancyToggles(pt) && says(["pregnant", "in pregnancy", "missed period", "missed periods", "late period", "period is late", "bleeding pv", "pv bleeding", "vaginal bleeding"]);
     // act.accident: only once an accident is told with a danger sign of the head ("any": also with a headache or dizziness only), see accidentIn
     // act.notIn: another line of the same cause is for these complaints; act.ticked: a woman ticked as pregnant counts as one said to be
     const told = (a, words) => says(words) || (!!a.ticked && !!ctx.pregnant && (words || []).includes("pregnant"));
-    const pressing = a => (!a.only || allowed(a.only)) && (!a.accident || found.some(f => f.accident === "danger" || (a.accident === "any" && f.accident === "mild"))) && !(a.notIn && found.some(f => a.notIn.includes(f.id))) && ofAge(a) && !lacks(a.needs) && !(a.aged && !found.some(f => a.aged[f.id] != null && f.days >= a.aged[f.id])) && !(a.unless && says(a.unless)) && !(a.settled && says(a.settled) && found.every(f => f.days != null && f.days >= 14)) && (told(a, a.words) || (!!a.all && a.all.every(x => told(a, x)) && (!a.sites || a.sites.some(s => sites.includes(s))) && (!a.sex || (!!pt && pt.sex === a.sex))) || (!!a.accident && !a.all && !(a.words || []).length));
-    // act.unless: not once one of these is said (drooling from pesticide is not epiglottitis); act.sameAs: that cause's line already says it
+    const pressing = a => (!a.only || allowed(a.only)) && (!a.accident || found.some(f => f.accident === "danger" || (a.accident === "any" && f.accident === "mild"))) && !(a.notIn && found.some(f => a.notIn.includes(f.id))) && ofAge(a) && !lacks(a.needs) && !(a.aged && !found.some(f => a.aged[f.id] != null && f.days >= a.aged[f.id])) && !(a.unless && says(a.unless)) && !(a.settled && says(a.settled) && found.every(f => f.days != null && f.days >= 14)) && (told(a, a.words) || (!!a.all && a.all.every(x => told(a, x)) && (!a.sites || a.sites.some(s => sites.includes(s))) && (!a.sex || (!!pt && pt.sex === a.sex) || (a.sex === "f" && !(pt && pt.sex) && aWoman()))) || (!!a.accident && !a.all && !(a.words || []).length));
+    // act.unless: not once one of these is said (drooling from pesticide is not epiglottitis); act.sameAs: the line of that cause (or of one of these) already says it
     // act.more: other urgent lines of the same cause, each with its own words; the first that is met is shown
     const lineOf = d => { const a = entry(d).act; return a && [a, ...(a.more || [])].find(pressing); };
-    const urgent = A.ddx.filter(d => d.score > 0 && !d.out && lineOf(d)).filter((d, i, all) => !all.some(o => o.id === lineOf(d).sameAs)).slice(0, 3), act = [...urgent.map(d => lineOf(d).text), ...OPD.always(text, data)];
+    const lit = A.ddx.filter(d => d.score > 0 && !d.out).map(d => ({ d, line: lineOf(d) })).filter(u => u.line);
+    return lit.filter(u => !lit.some(o => [].concat(u.line.sameAs || []).includes(o.d.id)));
+  };
+
+  OPD.buildBrief = (A, complaints, data, ctx = {}) => {
+    const found = (complaints || []).map(asFound).filter(f => data.presentations[f.id]), text = ctx.text || "", pt = ctx.pt || null;
+    const lead = A.ddx.slice(0, 6), entry = d => data.ddx[d.id];
+
+    // something said or found makes this urgent: do it first. One more line is shown when a danger opened a screen of its own, so that it pushes nothing out
+    const says = words => OPD.clueState(text, words) === "yes", sites = found.flatMap(f => f.sites || []), shown = OPD.urgentLines(A, found, data, ctx).slice(0, found.some(f => f.hidden) ? 4 : 3), urgent = shown.map(u => u.d), act = [...shown.map(u => u.line.text), ...OPD.always(text, data)];
     // calm: a reassuring line, left out once something urgent is suspected; unless: left out once one of these words is said
     const quiet = x => !(x.calm && urgent.length) && !(x.unless && says(x.unless));
 

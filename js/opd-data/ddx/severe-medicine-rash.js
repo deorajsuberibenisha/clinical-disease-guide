@@ -352,6 +352,46 @@ OPD_DATA.add("ddx", {
      ]
     },
     {
+     "text": "Blisters or peeling, a raw mouth and a fever: possible SJS or TEN. Ask for every medicine of the last 8 weeks, stop it, refer today",
+     "words": [],
+     "only": {
+      "complaints": ["rash-itch", "eye"]
+     },
+     "fromAge": 13,
+     "all": [
+      ["blisters", "blister", "blistering", "bullae", "peeling", "skin peeling", "skin coming off"],
+      [
+       "mouth sores",
+       "mouth sore",
+       "sores in the mouth",
+       "sores in mouth",
+       "sore mouth",
+       "mouth ulcers",
+       "mouth ulcer",
+       "raw lips",
+       "crusted lips",
+       "sore lips",
+       "lips peeling",
+       "red eyes",
+       "sore eyes",
+       "eyes red",
+       "genital sores",
+       "genital ulcers"
+      ],
+      ["fever", "febrile", "fvr", "temp", "high temp", "pyrexia", "puo", "fuo"]
+     ],
+     "unless": [
+      "chickenpox",
+      "chicken pox",
+      "varicella",
+      "hand foot and mouth",
+      "hand foot mouth",
+      "hfmd",
+      "shingles",
+      "zoster"
+     ]
+    },
+    {
      "text": "Raw mouth with a rash, red eyes or genital ulcers after a medicine: SJS or TEN. Stop every medicine that could have done it, refer today",
      "only": {
       "complaints": ["mouth"]

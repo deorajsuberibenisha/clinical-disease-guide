@@ -103,8 +103,9 @@ OPD_DATA.add("ddx", {
     "distended bladder"
    ],
    "only": {
-    "complaints": ["urine-symptoms"]
-   }
+    "complaints": ["urine-symptoms", "abdominal-pain"]
+   },
+   "sameAs": ["cauda-equina", "gastroenteritis"]
   },
   "ageUp": {"from": 50, "add": 0.6},
   "finds": [

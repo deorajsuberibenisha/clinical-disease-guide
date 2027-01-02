@@ -22,6 +22,13 @@ OPD_DATA.add("presentations", {
    "abdominal discomfort",
    "abdominal ache",
    "gut pain",
+   "rigid abdomen",
+   "abdomen rigid",
+   "abdomen is rigid",
+   "abdominal rigidity",
+   "rigidity of abdomen",
+   "board like abdomen",
+   "board like rigidity",
    "epigastric pain",
    "suprapubic pain",
    "periumbilical pain"

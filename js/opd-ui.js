@@ -251,7 +251,7 @@
     // what was found on examination counts as a clue too; the ready-made normal sentences do not
     const found1 = id => OPD.foundText(c.exam, id, data), lines = Object.keys(c.exam).filter(id => data.exam[id]), findings = lines.map(found1);
     const more = [c.hpi, ...lines.filter(id => ["abdomen", "repro"].includes(data.exam[id].system)).map(found1)].filter(Boolean).join("\n");
-    const parsed = OPD.readComplaints(c.cc, more, data, S.pt), { lines: cc, says } = OPD.complaintLines(c.cc, more, data, S.pt);
+    const parsed = OPD.readComplaints(c.cc, more, data, S.pt, { pregnant: OPD.showPregnancyToggles(S.pt) && !!c.pregnant }), { lines: cc, says } = OPD.complaintLines(c.cc, more, data, S.pt);
     const found = parsed.found.filter(f => !data.presentations[f.id].unwritten), unwritten = parsed.found.filter(f => !found.includes(f));
     const text = [c.cc, ...CLUE_FIELDS.map(k => c[k]), ...findings].filter(Boolean).join("\n");
     const said = [c.cc, ...CLUE_FIELDS.map(k => c[k]), ...lines.map(id => OPD.ownWords(c.exam, id, data))].filter(Boolean).join("\n");
@@ -447,7 +447,8 @@
     testList(S, V).forEach(r => add(r.test.sources));
     T.groups.forEach(g => g.options.forEach(o => add(o.option.sources)));
     if (V.found.length) OPD.contextAlerts(S.consult, data.alerts).forEach(a => add(a.sources));
-    if (OPD.always(V.text, data).length) Object.values(data.alerts).filter(a => a.always).forEach(a => add(a.sources));
+    const shown = OPD.always(V.text, data);
+    Object.values(data.alerts || {}).filter(a => a.always && shown.includes(a.text)).forEach(a => add(a.sources));
     if (!ids.length) return "";
     return `<details class="opd-card opd-refs" data-opd-fold="refs"><summary>Sources</summary>
       <p class="opd-small">Medicines follow the NEML 2025 level lists${S.fac.fac === "THC" ? " (it has no THC level, so THC uses the PHC list)" : ""}; tests follow the MoH Health Service Standard 2019. Your own store or laboratory may differ.</p>
@@ -933,21 +934,21 @@
       if (!line) return;
       // an empty box is filled with the normal finding; what is there stays. The list opens, and closes on the next press
       const fill = !String(c.exam[id] || "").trim() && !!line.normal;
-      if (fill) { c.exam[id] = line.normal; save(S); }
+      if (fill) { c.exam = OPD.fillNormal(c.exam, [id], S.data); save(S); }
       const any = S.root.querySelector(`[data-opd-finds="${CSS.escape(id)}"] [data-opd-find]`);
       S.list = any && (fill || S.list !== id) ? id : null;
       S.held = S.list ? { id, h: S.root.querySelector(`[data-opd-exam="${CSS.escape(id)}"]`).offsetHeight } : null;
     } else if ("opdTypeit" in d) { typeVital(S, S.dial.k); return;
     } else if ("opdDialclear" in d) { clearVital(S); return;
     } else if (d.opdSetnormal) {
-      c.exam[d.opdSetnormal] = S.data.exam[d.opdSetnormal].normal;
+      c.exam = OPD.fillNormal(c.exam, [d.opdSetnormal], S.data);
       save(S);
     } else if (d.opdFind) {
-      const f = S.data.findings[d.opdFind];
-      c.exam[f.line] = OPD.pickFinding(c.exam[f.line], d.opdFind, S.data);
+      c.exam = OPD.pickInExam(c.exam, d.opdFind, S.data);
       save(S);
     } else if (d.opdAllnormal) {      // only the parts of the ordinary examination, and only the empty boxes
-      Object.entries(S.data.exam).filter(([id, x]) => x.system === d.opdAllnormal && x.core && x.normal && S.root.querySelector(`[data-opd-exam="${CSS.escape(id)}"]`) && !String(c.exam[id] || "").trim()).forEach(([id, x]) => { c.exam[id] = x.normal; });
+      const empty = Object.entries(S.data.exam).filter(([id, x]) => x.system === d.opdAllnormal && x.core && x.normal && S.root.querySelector(`[data-opd-exam="${CSS.escape(id)}"]`) && !String(c.exam[id] || "").trim()).map(([id]) => id);
+      c.exam = OPD.fillNormal(c.exam, empty, S.data);
       save(S);
     } else if (d.opdMode) {
       if ((d.opdMode === "child") === (S.band !== "adult")) return;

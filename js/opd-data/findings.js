@@ -12,12 +12,18 @@ OPD_DATA.add("findings", {
  "drowsy": {
   "line": "general",
   "text": "drowsy",
-  "off": ["alert", "alert and active", "plays or is easily consoled", "drinks well", "sucks well"]
+  "off": ["alert", "alert and active", "plays or is easily consoled", "drinks well", "sucks well"],
+  "also": {
+   "cns": ["GCS 15", "alert", "wakes easily"]
+  }
  },
  "confused": {
   "line": "general",
   "text": "confused",
-  "off": ["alert", "alert and active"]
+  "off": ["alert", "alert and active"],
+  "also": {
+   "cns": ["GCS 15", "orientated", "alert", "wakes easily"]
+  }
  },
  "restless": {
   "line": "general",
@@ -40,13 +46,20 @@ OPD_DATA.add("findings", {
   "line": "general",
   "text": "cold and diaphoretic",
   "plain": "cold and sweating",
-  "off": ["comfortable at rest", "no diaphoresis", "plays or is easily consoled"]
+  "off": ["comfortable at rest", "no diaphoresis", "plays or is easily consoled"],
+  "also": {
+   "hands": ["warm and well perfused"]
+  }
  },
  "wasted": {
   "line": "general",
   "text": "cachectic",
   "plain": "wasted",
-  "off": ["well nourished"]
+  "off": ["well nourished"],
+  "also": {
+   "growth": ["no visible wasting"],
+   "motor": ["no wasting"]
+  }
  },
  "overweight": {
   "line": "general",
@@ -72,7 +85,10 @@ OPD_DATA.add("findings", {
  "no-sentences": {
   "line": "general",
   "text": "cannot finish a sentence",
-  "off": ["comfortable at rest", "plays or is easily consoled"]
+  "off": ["comfortable at rest", "plays or is easily consoled"],
+  "also": {
+   "resp-look": ["breathing quiet and easy"]
+  }
  },
  "washerwoman": {
   "line": "general",
@@ -84,7 +100,10 @@ OPD_DATA.add("findings", {
   "line": "general",
   "text": "altered behaviour or dysarthria",
   "plain": "odd behaviour or slurred speech",
-  "off": ["alert", "alert and active"]
+  "off": ["alert", "alert and active"],
+  "also": {
+   "cns": ["orientated", "speech normal", "alert", "speech normal for the age"]
+  }
  },
  "clear-between": {
   "line": "general",
@@ -95,7 +114,10 @@ OPD_DATA.add("findings", {
   "line": "general",
   "text": "walks bent over and slowly",
   "off": ["comfortable at rest", "plays or is easily consoled"],
-  "fromM": 18
+  "fromM": 18,
+  "also": {
+   "gait": ["gait normal", "walks and reaches normally for the age", "steady"]
+  }
  },
  "well-moves": {"line": "general", "text": "moves freely when not watched"},
  "hot-dry": {
@@ -140,7 +162,10 @@ OPD_DATA.add("findings", {
  "cold-hands": {
   "line": "hands",
   "text": "cold and clammy",
-  "off": ["warm and well perfused"]
+  "off": ["warm and well perfused"],
+  "also": {
+   "general": ["no diaphoresis"]
+  }
  },
  "clubbing": {
   "line": "hands",
@@ -160,8 +185,21 @@ OPD_DATA.add("findings", {
   "off": ["no asterixis"]
  },
  "fine-tremor": {"line": "hands", "text": "fine tremor"},
- "warm-sweaty": {"line": "hands", "text": "warm and sweaty"},
- "pale-palms": {"line": "hands", "text": "palmar pallor", "plain": "pale palms"},
+ "warm-sweaty": {
+  "line": "hands",
+  "text": "warm and sweaty",
+  "also": {
+   "general": ["no diaphoresis"]
+  }
+ },
+ "pale-palms": {
+  "line": "hands",
+  "text": "palmar pallor",
+  "plain": "pale palms",
+  "also": {
+   "face": ["no pallor"]
+  }
+ },
  "spoon-nails": {"line": "hands", "text": "koilonychia", "plain": "spoon-shaped nails"},
  "palmar-red": {"line": "hands", "text": "palmar erythema", "plain": "red palms"},
  "tar": {"line": "hands", "text": "nicotine staining", "plain": "nicotine stains"},
@@ -186,12 +224,18 @@ OPD_DATA.add("findings", {
   "line": "face",
   "text": "central cyanosis",
   "plain": "blue lips and tongue",
-  "off": ["no central cyanosis"]
+  "off": ["no central cyanosis"],
+  "also": {
+   "hands": ["no cyanosis"]
+  }
  },
  "dry-tongue": {
   "line": "face",
   "text": "dry tongue",
-  "off": ["tongue moist"]
+  "off": ["tongue moist"],
+  "also": {
+   "hydration": ["mouth moist"]
+  }
  },
  "puffy": {
   "line": "face",
@@ -203,7 +247,10 @@ OPD_DATA.add("findings", {
   "line": "face",
   "text": "angioedema of the face or lips",
   "plain": "swollen face or lips",
-  "off": ["no facial oedema"]
+  "off": ["no facial oedema"],
+  "also": {
+   "mouth-genitals": ["lips and tongue not swollen"]
+  }
  },
  "plethora": {"line": "face", "text": "plethoric face", "plain": "dark red face"},
  "smooth-tongue": {"line": "face", "text": "glossitis", "plain": "sore smooth tongue"},
@@ -230,7 +277,10 @@ OPD_DATA.add("findings", {
  "mouth-dry": {
   "line": "hydration",
   "text": "mouth dry",
-  "off": ["mouth moist"]
+  "off": ["mouth moist"],
+  "also": {
+   "face": ["tongue moist"]
+  }
  },
  "pinch-slow": {
   "line": "hydration",
@@ -259,13 +309,19 @@ OPD_DATA.add("findings", {
  "wasting": {
   "line": "growth",
   "text": "visible severe wasting",
-  "off": ["no visible wasting"]
+  "off": ["no visible wasting"],
+  "also": {
+   "general": ["well nourished"]
+  }
  },
  "both-feet": {
   "line": "growth",
   "text": "bilateral pedal oedema",
   "plain": "swelling of both feet",
-  "off": ["no bilateral pedal oedema"]
+  "off": ["no bilateral pedal oedema"],
+  "also": {
+   "jvp-legs": ["no ankle or sacral oedema", "no pedal oedema"]
+  }
  },
  "short": {
   "line": "growth",
@@ -332,7 +388,11 @@ OPD_DATA.add("findings", {
   "line": "pulse",
   "text": "radio-femoral delay",
   "plain": "femoral pulse late or weak",
-  "off": ["no radio-femoral delay"]
+  "off": ["no radio-femoral delay"],
+  "also": {
+   "arms-bp": ["radial and femoral pulses equal"],
+   "jvp-legs": ["femoral pulses felt and equal"]
+  }
  },
  "paradox": {
   "line": "pulse",
@@ -348,7 +408,11 @@ OPD_DATA.add("findings", {
  "pulses-unequal": {
   "line": "arms-bp",
   "text": "radial or femoral pulses unequal",
-  "off": ["radial and femoral pulses equal"]
+  "off": ["radial and femoral pulses equal"],
+  "also": {
+   "pulse": ["no radio-femoral delay"],
+   "jvp-legs": ["femoral pulses felt and equal"]
+  }
  },
  "bp-drop": {
   "line": "standing-bp",
@@ -487,30 +551,47 @@ OPD_DATA.add("findings", {
   "line": "jvp-legs",
   "text": "bilateral pitting pedal oedema",
   "plain": "pitting oedema of both legs",
-  "off": ["no ankle or sacral oedema", "no pedal oedema"]
+  "off": ["no ankle or sacral oedema", "no pedal oedema"],
+  "also": {
+   "growth": ["no bilateral pedal oedema"]
+  }
  },
  "one-calf": {
   "line": "jvp-legs",
   "text": "unilateral calf swelling and tenderness",
   "plain": "one calf swollen and tender",
-  "off": ["calves soft and not tender"]
+  "off": ["calves soft and not tender"],
+  "also": {
+   "calves": ["no calf tenderness", "muscles not swollen"]
+  }
  },
  "no-foot-pulses": {
   "line": "jvp-legs",
   "text": "pedal pulses absent",
   "plain": "foot pulses not felt",
-  "off": ["pedal pulses felt"]
+  "off": ["pedal pulses felt"],
+  "also": {
+   "limb": ["pulses felt"]
+  }
  },
  "weak-femorals": {
   "line": "jvp-legs",
   "text": "femoral pulses weak or unequal",
-  "off": ["pedal pulses felt", "femoral pulses felt and equal"]
+  "off": ["pedal pulses felt", "femoral pulses felt and equal"],
+  "also": {
+   "pulse": ["no radio-femoral delay"],
+   "arms-bp": ["radial and femoral pulses equal"]
+  }
  },
  "cold-leg": {
   "line": "jvp-legs",
   "text": "cold pale leg (ischaemia)",
   "plain": "cold pale leg",
-  "off": ["pedal pulses felt"]
+  "off": ["pedal pulses felt"],
+  "also": {
+   "limb": ["skin warm"],
+   "skin-feel": ["normal temperature"]
+  }
  },
  "varicose": {"line": "jvp-legs", "text": "varicose veins"},
  "fast-breathing": {
@@ -529,7 +610,10 @@ OPD_DATA.add("findings", {
   "line": "resp-look",
   "text": "dyspnoea at rest",
   "plain": "breathless at rest",
-  "off": ["breathing quiet and easy"]
+  "off": ["breathing quiet and easy"],
+  "also": {
+   "general": ["comfortable at rest", "plays or is easily consoled"]
+  }
  },
  "neck-muscles": {
   "line": "resp-look",
@@ -576,13 +660,19 @@ OPD_DATA.add("findings", {
   "line": "resp-look",
   "text": "reduced chest movement on one side",
   "plain": "one side moves less",
-  "off": ["both sides move equally"]
+  "off": ["both sides move equally"],
+  "also": {
+   "resp-feel": ["expansion equal"]
+  }
  },
  "flail": {
   "line": "resp-look",
   "text": "flail segment",
   "plain": "a segment moves inward on breathing in",
-  "off": ["both sides move equally"]
+  "off": ["both sides move equally"],
+  "also": {
+   "resp-feel": ["expansion equal"]
+  }
  },
  "chest-hole": {"line": "resp-look", "text": "open wound of the chest wall"},
  "pain-breath": {
@@ -620,7 +710,10 @@ OPD_DATA.add("findings", {
   "line": "resp-feel",
   "text": "expansion reduced on one side",
   "plain": "expansion less on one side",
-  "off": ["expansion equal"]
+  "off": ["expansion equal"],
+  "also": {
+   "resp-look": ["both sides move equally"]
+  }
  },
  "stony": {
   "line": "resp-tap",
@@ -749,7 +842,10 @@ OPD_DATA.add("findings", {
  "gcs-low": {
   "line": "cns",
   "text": "GCS below 15",
-  "off": ["GCS 15", "alert", "wakes easily"]
+  "off": ["GCS 15", "alert", "wakes easily"],
+  "also": {
+   "general": ["alert", "alert and active"]
+  }
  },
  "disorientated": {
   "line": "cns",
@@ -776,7 +872,10 @@ OPD_DATA.add("findings", {
  "moves-touched": {
   "line": "cns",
   "text": "moves only when touched or not at all",
-  "off": ["GCS 15", "orientated", "alert", "wakes easily", "moves all limbs"]
+  "off": ["GCS 15", "orientated", "alert", "wakes easily", "moves all limbs"],
+  "also": {
+   "general": ["alert", "alert and active"]
+  }
  },
  "fits-now": {
   "line": "cns",
@@ -788,7 +887,10 @@ OPD_DATA.add("findings", {
   "line": "neck-stiff",
   "text": "neck stiffness",
   "plain": "neck stiff",
-  "off": ["neck supple", "Kernig sign negative"]
+  "off": ["neck supple", "Kernig sign negative"],
+  "also": {
+   "neck": ["moves freely"]
+  }
  },
  "kernig": {
   "line": "neck-stiff",
@@ -805,7 +907,10 @@ OPD_DATA.add("findings", {
   "line": "neck-stiff",
   "text": "bulging fontanelle",
   "plain": "fontanelle bulging",
-  "off": ["neck supple", "fontanelle flat"]
+  "off": ["neck supple", "fontanelle flat"],
+  "also": {
+   "fontanelle": ["flat and soft"]
+  }
  },
  "ptosis": {
   "line": "cranial",
@@ -823,30 +928,45 @@ OPD_DATA.add("findings", {
   "line": "cranial",
   "text": "ptosis with a dilated pupil",
   "plain": "drooping lid with a large pupil",
-  "off": ["pupils equal and reacting", "no ptosis"]
+  "off": ["pupils equal and reacting", "no ptosis"],
+  "also": {
+   "eyes": ["pupils equal and reacting"]
+  }
  },
  "horner": {
   "line": "cranial",
   "text": "ptosis with miosis (Horner)",
   "plain": "drooping lid with a small pupil",
-  "off": ["pupils equal and reacting", "no ptosis"]
+  "off": ["pupils equal and reacting", "no ptosis"],
+  "also": {
+   "eyes": ["pupils equal and reacting"]
+  }
  },
  "pupils-pin": {
   "line": "cranial",
   "text": "pinpoint pupils",
-  "off": ["pupils equal and reacting"]
+  "off": ["pupils equal and reacting"],
+  "also": {
+   "eyes": ["pupils equal and reacting"]
+  }
  },
  "pupils-wide": {
   "line": "cranial",
   "text": "dilated pupils",
   "plain": "wide pupils",
-  "off": ["pupils equal and reacting"]
+  "off": ["pupils equal and reacting"],
+  "also": {
+   "eyes": ["pupils equal and reacting"]
+  }
  },
  "pupil-one": {
   "line": "cranial",
   "text": "unilateral dilated sluggish pupil",
   "plain": "one pupil larger and slow",
-  "off": ["pupils equal and reacting"]
+  "off": ["pupils equal and reacting"],
+  "also": {
+   "eyes": ["pupils equal and reacting"]
+  }
  },
  "sixth": {
   "line": "cranial",
@@ -899,7 +1019,10 @@ OPD_DATA.add("findings", {
   "line": "motor",
   "text": "paraparesis",
   "plain": "both legs weak",
-  "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
+  "off": ["power 5/5 in all limbs", "moves all limbs with full power"],
+  "also": {
+   "leg-nerves": ["walks on heels and toes"]
+  }
  },
  "arm-root": {
   "line": "motor",
@@ -911,7 +1034,10 @@ OPD_DATA.add("findings", {
   "line": "motor",
   "text": "ascending weakness",
   "plain": "weakness that climbs from the legs",
-  "off": ["power 5/5 in all limbs", "moves all limbs with full power"]
+  "off": ["power 5/5 in all limbs", "moves all limbs with full power"],
+  "also": {
+   "leg-nerves": ["walks on heels and toes"]
+  }
  },
  "wrist-drop": {
   "line": "motor",
@@ -962,7 +1088,10 @@ OPD_DATA.add("findings", {
  "wasting-limb": {
   "line": "motor",
   "text": "muscle wasting",
-  "off": ["no wasting"]
+  "off": ["no wasting"],
+  "also": {
+   "msk-look": ["no wasting"]
+  }
  },
  "jerky": {
   "line": "motor",
@@ -981,7 +1110,10 @@ OPD_DATA.add("findings", {
   "line": "sensory",
   "text": "glove and stocking loss",
   "plain": "reduced in the feet and hands",
-  "off": ["light touch and pinprick normal"]
+  "off": ["light touch and pinprick normal"],
+  "also": {
+   "leg-nerves": ["sensation intact in the feet and perineum"]
+  }
  },
  "numb-side": {
   "line": "sensory",
@@ -999,13 +1131,19 @@ OPD_DATA.add("findings", {
   "line": "sensory",
   "text": "sensory level on the trunk",
   "plain": "lost below a level on the trunk",
-  "off": ["light touch and pinprick normal"]
+  "off": ["light touch and pinprick normal"],
+  "also": {
+   "leg-nerves": ["sensation intact in the feet and perineum"]
+  }
  },
  "numb-seat": {
   "line": "sensory",
   "text": "saddle anaesthesia",
   "plain": "numb between the legs",
-  "off": ["light touch and pinprick normal"]
+  "off": ["light touch and pinprick normal"],
+  "also": {
+   "leg-nerves": ["sensation intact in the feet and perineum"]
+  }
  },
  "numb-median": {
   "line": "sensory",
@@ -1017,13 +1155,19 @@ OPD_DATA.add("findings", {
   "line": "gait",
   "text": "ataxic broad-based gait",
   "plain": "unsteady and broad-based",
-  "off": ["gait normal", "walks and reaches normally for the age", "steady"]
+  "off": ["gait normal", "walks and reaches normally for the age", "steady"],
+  "also": {
+   "balance": ["tandem gait steady"]
+  }
  },
  "heel-toe": {
   "line": "gait",
   "text": "impaired tandem gait",
   "plain": "cannot walk heel to toe",
-  "off": ["gait normal", "walks and reaches normally for the age", "steady"]
+  "off": ["gait normal", "walks and reaches normally for the age", "steady"],
+  "also": {
+   "balance": ["tandem gait steady"]
+  }
  },
  "past-point": {
   "line": "gait",
@@ -1034,7 +1178,10 @@ OPD_DATA.add("findings", {
  "romberg": {
   "line": "gait",
   "text": "Romberg sign positive",
-  "off": ["Romberg sign negative", "steady"]
+  "off": ["Romberg sign negative", "steady"],
+  "also": {
+   "balance": ["Romberg negative"]
+  }
  },
  "shuffling": {
   "line": "gait",
@@ -1056,12 +1203,19 @@ OPD_DATA.add("findings", {
  "foot-drop": {
   "line": "gait",
   "text": "foot drop",
-  "off": ["gait normal", "walks and reaches normally for the age", "steady"]
+  "off": ["gait normal", "walks and reaches normally for the age", "steady"],
+  "also": {
+   "motor": ["power 5/5 in all limbs", "moves all limbs with full power"],
+   "leg-nerves": ["walks on heels and toes"]
+  }
  },
  "no-stand": {
   "line": "gait",
   "text": "cannot stand without help",
-  "off": ["gait normal", "walks and reaches normally for the age", "steady"]
+  "off": ["gait normal", "walks and reaches normally for the age", "steady"],
+  "also": {
+   "balance": ["Romberg negative"]
+  }
  },
  "slr": {
   "line": "leg-nerves",
@@ -1079,35 +1233,53 @@ OPD_DATA.add("findings", {
   "line": "leg-nerves",
   "text": "weak great toe extension (L5)",
   "plain": "big toe weak going up",
-  "off": ["walks on heels and toes"]
+  "off": ["walks on heels and toes"],
+  "also": {
+   "motor": ["power 5/5 in all limbs", "moves all limbs with full power"]
+  }
  },
  "heel-weak": {
   "line": "leg-nerves",
   "text": "weak plantar flexion (S1)",
   "plain": "cannot stand on the toes of one foot",
-  "off": ["walks on heels and toes"]
+  "off": ["walks on heels and toes"],
+  "also": {
+   "motor": ["power 5/5 in all limbs", "moves all limbs with full power"]
+  }
  },
  "ankle-jerk": {
   "line": "leg-nerves",
   "text": "ankle jerk absent on one side",
-  "off": ["knee and ankle jerks equal"]
+  "off": ["knee and ankle jerks equal"],
+  "also": {
+   "motor": ["reflexes equal"]
+  }
  },
  "knee-jerk": {
   "line": "leg-nerves",
   "text": "knee jerk absent on one side",
-  "off": ["knee and ankle jerks equal"]
+  "off": ["knee and ankle jerks equal"],
+  "also": {
+   "motor": ["reflexes equal"]
+  }
  },
  "saddle": {
   "line": "leg-nerves",
   "text": "saddle anaesthesia",
   "plain": "numb between the legs",
-  "off": ["sensation intact in the feet and perineum"]
+  "off": ["sensation intact in the feet and perineum"],
+  "also": {
+   "sensory": ["light touch and pinprick normal"]
+  }
  },
  "both-weak": {
   "line": "leg-nerves",
   "text": "paraparesis",
   "plain": "both legs weak",
-  "off": ["walks on heels and toes"]
+  "off": ["walks on heels and toes"],
+  "also": {
+   "motor": ["power 5/5 in all limbs", "moves all limbs with full power"]
+  }
  },
  "dix": {
   "line": "balance",
@@ -1137,13 +1309,19 @@ OPD_DATA.add("findings", {
  "no-stand-b": {
   "line": "balance",
   "text": "cannot stand without help",
-  "off": ["Romberg negative"]
+  "off": ["Romberg negative"],
+  "also": {
+   "gait": ["gait normal", "Romberg sign negative", "walks and reaches normally for the age", "steady"]
+  }
  },
  "patch-numb": {
   "line": "skin-nerves",
   "text": "anaesthetic patch",
   "plain": "no feeling in the patch",
-  "off": ["light touch intact in every patch"]
+  "off": ["light touch intact in every patch"],
+  "also": {
+   "sensory": ["light touch and pinprick normal"]
+  }
  },
  "nerve-thick": {
   "line": "skin-nerves",
@@ -1186,9 +1364,19 @@ OPD_DATA.add("findings", {
  "flank-bruise": {
   "line": "abd-look",
   "text": "periumbilical or flank ecchymosis",
-  "plain": "bruising round the navel or in the flanks"
+  "plain": "bruising round the navel or in the flanks",
+  "also": {
+   "skin": ["no petechiae or ecchymoses"]
+  }
  },
- "band-blisters": {"line": "abd-look", "text": "unilateral dermatomal vesicles", "plain": "blisters in a band on one side"},
+ "band-blisters": {
+  "line": "abd-look",
+  "text": "unilateral dermatomal vesicles",
+  "plain": "blisters in a band on one side",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
  "navel-red": {
   "line": "abd-look",
   "text": "umbilical erythema or discharge",
@@ -1201,7 +1389,14 @@ OPD_DATA.add("findings", {
   "plain": "shiny red skin over a tight abdomen",
   "off": ["not distended"]
  },
- "belt-bruise": {"line": "abd-look", "text": "abdominal wall bruising", "plain": "bruise on the abdominal wall"},
+ "belt-bruise": {
+  "line": "abd-look",
+  "text": "abdominal wall bruising",
+  "plain": "bruise on the abdominal wall",
+  "also": {
+   "skin": ["no petechiae or ecchymoses"]
+  }
+ },
  "epi-tender": {
   "line": "abdomen",
   "text": "epigastric tenderness",
@@ -1328,13 +1523,19 @@ OPD_DATA.add("findings", {
   "line": "abdomen",
   "text": "tender hepatomegaly",
   "plain": "tender enlarged liver",
-  "off": ["not tender", "liver and spleen not felt", "liver and spleen not enlarged"]
+  "off": ["not tender", "liver and spleen not felt", "liver and spleen not enlarged"],
+  "also": {
+   "abd-tap": ["liver span normal"]
+  }
  },
  "liver-big": {
   "line": "abdomen",
   "text": "hepatomegaly",
   "plain": "enlarged liver",
-  "off": ["liver and spleen not felt", "liver and spleen not enlarged"]
+  "off": ["liver and spleen not felt", "liver and spleen not enlarged"],
+  "also": {
+   "abd-tap": ["liver span normal"]
+  }
  },
  "liver-hard": {
   "line": "abdomen",
@@ -1451,7 +1652,11 @@ OPD_DATA.add("findings", {
   "line": "abd-tap",
   "text": "tense and hyperresonant",
   "plain": "tight and drum-like",
-  "off": ["tympanic"]
+  "off": ["tympanic"],
+  "also": {
+   "abd-look": ["not distended"],
+   "abdomen": ["soft"]
+  }
  },
  "liver-dull-lost": {
   "line": "abd-tap",
@@ -1462,7 +1667,10 @@ OPD_DATA.add("findings", {
  "liver-span": {
   "line": "abd-tap",
   "text": "liver span increased",
-  "off": ["liver span normal"]
+  "off": ["liver span normal"],
+  "also": {
+   "abdomen": ["liver and spleen not felt", "liver and spleen not enlarged"]
+  }
  },
  "pubis-dull": {
   "line": "abd-tap",
@@ -1659,7 +1867,10 @@ OPD_DATA.add("findings", {
   "line": "testes",
   "text": "tender irreducible inguinal hernia",
   "plain": "tender lump in the groin that does not go back",
-  "off": ["no scrotal swelling"]
+  "off": ["no scrotal swelling"],
+  "also": {
+   "hernia-scars": ["no groin or umbilical hernia"]
+  }
  },
  "urethral-pus": {
   "line": "penis",
@@ -1932,7 +2143,10 @@ OPD_DATA.add("findings", {
   "line": "breasts",
   "text": "axillary lymphadenopathy",
   "plain": "enlarged armpit gland",
-  "off": ["axillary nodes not palpable"]
+  "off": ["axillary nodes not palpable"],
+  "also": {
+   "nodes": ["no axillary or inguinal lymphadenopathy"]
+  }
  },
  "breast-bud": {
   "line": "breasts",
@@ -1989,7 +2203,10 @@ OPD_DATA.add("findings", {
   "line": "msk-look",
   "text": "periarticular muscle wasting",
   "plain": "thin muscles above the joint",
-  "off": ["no wasting"]
+  "off": ["no wasting"],
+  "also": {
+   "motor": ["no wasting"]
+  }
  },
  "foot-out": {
   "line": "msk-look",
@@ -2008,7 +2225,14 @@ OPD_DATA.add("findings", {
   "text": "tophi at the ears or fingers or elbows",
   "plain": "chalky lumps at the ears or fingers or elbows"
  },
- "neck-tilt": {"line": "msk-look", "text": "torticollis", "plain": "head held to one side"},
+ "neck-tilt": {
+  "line": "msk-look",
+  "text": "torticollis",
+  "plain": "head held to one side",
+  "also": {
+   "neck": ["moves freely"]
+  }
+ },
  "hot-joint": {
   "line": "msk-feel",
   "text": "hot",
@@ -2029,13 +2253,19 @@ OPD_DATA.add("findings", {
   "line": "msk-feel",
   "text": "joint effusion",
   "plain": "fluid in the joint",
-  "off": ["no effusion"]
+  "off": ["no effusion"],
+  "also": {
+   "msk-look": ["no swelling"]
+  }
  },
  "tense-blood": {
   "line": "msk-feel",
   "text": "tense effusion within hours",
   "plain": "tight swelling that came within hours",
-  "off": ["no effusion"]
+  "off": ["no effusion"],
+  "also": {
+   "msk-look": ["no swelling"]
+  }
  },
  "bone-tender": {
   "line": "msk-feel",
@@ -2164,7 +2394,10 @@ OPD_DATA.add("findings", {
   "line": "limb",
   "text": "distal sensory loss",
   "plain": "numb beyond the injury",
-  "off": ["light touch intact"]
+  "off": ["light touch intact"],
+  "also": {
+   "sensory": ["light touch and pinprick normal"]
+  }
  },
  "weak-beyond": {
   "line": "limb",
@@ -2249,7 +2482,10 @@ OPD_DATA.add("findings", {
   "line": "back",
   "text": "spinal bruising or swelling",
   "plain": "bruise or swelling over the spine",
-  "off": ["no gibbus or swelling"]
+  "off": ["no gibbus or swelling"],
+  "also": {
+   "skin": ["no petechiae or ecchymoses"]
+  }
  },
  "ribs-spine": {"line": "back", "text": "rib and tibial tenderness", "plain": "tender ribs and shins"},
  "wall-spot": {
@@ -2267,7 +2503,10 @@ OPD_DATA.add("findings", {
  "wall-bruise": {
   "line": "chest-wall",
   "text": "bruise",
-  "off": ["no bruise"]
+  "off": ["no bruise"],
+  "also": {
+   "skin": ["no petechiae or ecchymoses"]
+  }
  },
  "crackling": {
   "line": "chest-wall",
@@ -2279,24 +2518,36 @@ OPD_DATA.add("findings", {
   "line": "calves",
   "text": "marked bilateral calf tenderness",
   "plain": "both calves very tender",
-  "off": ["no calf tenderness"]
+  "off": ["no calf tenderness"],
+  "also": {
+   "jvp-legs": ["calves soft and not tender"]
+  }
  },
  "muscles-tense": {
   "line": "calves",
   "text": "muscles swollen and tense",
-  "off": ["muscles not swollen"]
+  "off": ["muscles not swollen"],
+  "also": {
+   "jvp-legs": ["calves soft and not tender"]
+  }
  },
  "eschar": {
   "line": "skin",
   "text": "eschar (black scab)",
   "plain": "black scab like a cigarette burn",
-  "off": ["no eschar in the axillae or groins or at the waist"]
+  "off": ["no eschar in the axillae or groins or at the waist"],
+  "also": {
+   "rash": ["no eschar"]
+  }
  },
  "petechiae": {
   "line": "skin",
   "text": "petechiae (non-blanching)",
   "plain": "small red spots that do not fade",
-  "off": ["no petechiae or ecchymoses"]
+  "off": ["no petechiae or ecchymoses"],
+  "also": {
+   "rash": ["rash blanches on pressure"]
+  }
  },
  "bruises": {
   "line": "skin",
@@ -2339,13 +2590,23 @@ OPD_DATA.add("findings", {
   "line": "skin",
   "text": "palpable purpura on the legs and buttocks",
   "plain": "raised purple spots on the legs and buttocks",
-  "off": ["no rash", "no petechiae or ecchymoses"]
+  "off": ["no rash", "no petechiae or ecchymoses"],
+  "also": {
+   "rash": ["rash blanches on pressure"]
+  }
  },
  "dark-folds": {"line": "skin", "text": "hyperpigmented creases or folds", "plain": "dark creases or folds"},
  "striae": {"line": "skin", "text": "purple striae", "plain": "purple stretch marks"},
  "bite-mark": {"line": "skin", "text": "bite mark"},
  "tick": {"line": "skin", "text": "tick attached"},
- "boils": {"line": "skin", "text": "furuncle or pustules", "plain": "boil or pus spots"},
+ "boils": {
+  "line": "skin",
+  "text": "furuncle or pustules",
+  "plain": "boil or pus spots",
+  "also": {
+   "rash": ["no pus"]
+  }
+ },
  "wound": {
   "line": "skin",
   "text": "portal of entry (wound or ulcer)",
@@ -2419,212 +2680,570 @@ OPD_DATA.add("findings", {
   "line": "rash",
   "text": "non-blanching petechiae or purpura",
   "plain": "spots do not fade on pressing",
-  "off": ["rash blanches on pressure"]
+  "off": ["rash blanches on pressure"],
+  "also": {
+   "skin": ["no petechiae or ecchymoses", "no rash"]
+  }
  },
  "raised-purple": {
   "line": "rash",
   "text": "palpable purpura",
   "plain": "raised purple spots",
-  "off": ["rash blanches on pressure"]
+  "off": ["rash blanches on pressure"],
+  "also": {
+   "skin": ["no petechiae or ecchymoses", "no rash"]
+  }
  },
- "burrow": {"line": "rash", "text": "papules with burrows", "plain": "small bumps with burrows"},
- "wheals": {"line": "rash", "text": "wheals with central pallor", "plain": "raised itchy wheals with pale middles"},
- "ring": {"line": "rash", "text": "annular plaque with a scaly raised edge", "plain": "ring with a scaly raised edge"},
+ "burrow": {
+  "line": "rash",
+  "text": "papules with burrows",
+  "plain": "small bumps with burrows",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "wheals": {
+  "line": "rash",
+  "text": "wheals with central pallor",
+  "plain": "raised itchy wheals with pale middles",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "ring": {
+  "line": "rash",
+  "text": "annular plaque with a scaly raised edge",
+  "plain": "ring with a scaly raised edge",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
  "silver": {
   "line": "rash",
   "text": "erythematous plaques with silvery scale",
-  "plain": "thick red patches with silver scale"
+  "plain": "thick red patches with silver scale",
+  "also": {
+   "skin": ["no rash"]
+  }
  },
- "greasy": {"line": "rash", "text": "greasy yellow scale"},
- "weepy": {"line": "rash", "text": "weeping crusted erythema", "plain": "red and wet with crusts"},
- "thick-dry": {"line": "rash", "text": "lichenified excoriated skin", "plain": "dry thick skin with scratch marks"},
+ "greasy": {
+  "line": "rash",
+  "text": "greasy yellow scale",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "weepy": {
+  "line": "rash",
+  "text": "weeping crusted erythema",
+  "plain": "red and wet with crusts",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "thick-dry": {
+  "line": "rash",
+  "text": "lichenified excoriated skin",
+  "plain": "dry thick skin with scratch marks",
+  "also": {
+   "skin": ["no excoriations", "no rash"]
+  }
+ },
  "golden": {
   "line": "rash",
   "text": "honey-coloured crusts",
-  "off": ["no pus"]
+  "off": ["no pus"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "vesicles-group": {
   "line": "rash",
   "text": "grouped vesicles",
   "plain": "small blisters in a group",
-  "off": ["no blisters or desquamation"]
+  "off": ["no blisters or desquamation"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "vesicles-band": {
   "line": "rash",
   "text": "unilateral dermatomal vesicles",
   "plain": "blisters in a band on one side",
-  "off": ["no blisters or desquamation"]
+  "off": ["no blisters or desquamation"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "crops": {
   "line": "rash",
   "text": "papules and vesicles and crusts together",
   "plain": "spots and blisters and crusts together",
-  "off": ["no blisters or desquamation"]
+  "off": ["no blisters or desquamation"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "tense-blisters": {
   "line": "rash",
   "text": "tense bullae",
   "plain": "large tight blisters",
-  "off": ["no blisters or desquamation"]
+  "off": ["no blisters or desquamation"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "loose-blisters": {
   "line": "rash",
   "text": "flaccid bullae with erosions",
   "plain": "loose blisters and raw skin",
-  "off": ["skin not painful", "no blisters or desquamation"]
+  "off": ["skin not painful", "no blisters or desquamation"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "dusky": {
   "line": "rash",
   "text": "dusky painful skin",
-  "off": ["skin not painful"]
+  "off": ["skin not painful"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "peels": {
   "line": "rash",
   "text": "Nikolsky sign positive",
   "plain": "skin peels on rubbing",
-  "off": ["skin not painful", "no blisters or desquamation"]
+  "off": ["skin not painful", "no blisters or desquamation"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "eschar-swelling": {
   "line": "rash",
   "text": "painless eschar with marked oedema",
   "plain": "painless black centre with much swelling",
-  "off": ["no eschar"]
+  "off": ["no eschar"],
+  "also": {
+   "skin": ["no eschar in the axillae or groins or at the waist", "no rash"]
+  }
  },
  "black-scab": {
   "line": "rash",
   "text": "eschar (black scab)",
   "plain": "black scab like a cigarette burn",
-  "off": ["no eschar"]
+  "off": ["no eschar"],
+  "also": {
+   "skin": ["no eschar in the axillae or groins or at the waist", "no rash"]
+  }
  },
- "morbilli": {"line": "rash", "text": "confluent erythematous macules", "plain": "flat red spots that run together"},
- "herald": {"line": "rash", "text": "herald patch", "plain": "one larger oval patch with a scaly edge"},
+ "morbilli": {
+  "line": "rash",
+  "text": "confluent erythematous macules",
+  "plain": "flat red spots that run together",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "herald": {
+  "line": "rash",
+  "text": "herald patch",
+  "plain": "one larger oval patch with a scaly edge",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
  "fine-scale": {
   "line": "rash",
   "text": "hypopigmented or brown patches with fine scale",
-  "plain": "pale or brown patches with fine scale on stretching"
+  "plain": "pale or brown patches with fine scale on stretching",
+  "also": {
+   "skin": ["no rash"]
+  }
  },
- "milk-white": {"line": "rash", "text": "depigmented patch with a sharp edge", "plain": "milk-white patch with a sharp edge"},
- "brown-cheek": {"line": "rash", "text": "uniform hyperpigmented patches", "plain": "even brown patches"},
+ "milk-white": {
+  "line": "rash",
+  "text": "depigmented patch with a sharp edge",
+  "plain": "milk-white patch with a sharp edge",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "brown-cheek": {
+  "line": "rash",
+  "text": "uniform hyperpigmented patches",
+  "plain": "even brown patches",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
  "pale-numb": {
   "line": "rash",
   "text": "hypopigmented or coppery hairless patch",
-  "plain": "pale or coppery dry patch without hair"
+  "plain": "pale or coppery dry patch without hair",
+  "also": {
+   "skin": ["no rash"]
+  }
  },
- "coppery": {"line": "rash", "text": "coppery macules", "plain": "coppery spots"},
- "umbil-ulcer": {"line": "rash", "text": "painless ulcer with a raised edge", "plain": "painless sore with a raised edge"},
- "rolled": {"line": "rash", "text": "pearly or indurated edge", "plain": "pearly or hard edge"},
- "comedones": {"line": "rash", "text": "comedones and pustules", "plain": "blackheads and pus spots"},
+ "coppery": {
+  "line": "rash",
+  "text": "coppery macules",
+  "plain": "coppery spots",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "umbil-ulcer": {
+  "line": "rash",
+  "text": "painless ulcer with a raised edge",
+  "plain": "painless sore with a raised edge",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "rolled": {
+  "line": "rash",
+  "text": "pearly or indurated edge",
+  "plain": "pearly or hard edge",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "comedones": {
+  "line": "rash",
+  "text": "comedones and pustules",
+  "plain": "blackheads and pus spots",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
  "flush": {
   "line": "rash",
   "text": "malar erythema and papules without comedones",
-  "plain": "red cheeks and small bumps without blackheads"
+  "plain": "red cheeks and small bumps without blackheads",
+  "also": {
+   "skin": ["no rash"]
+  }
  },
- "tiny-bumps": {"line": "rash", "text": "tiny clear or red papules", "plain": "tiny clear or red bumps"},
- "punctum": {"line": "rash", "text": "central punctum or linear lesions", "plain": "central point or marks in a line"},
+ "tiny-bumps": {
+  "line": "rash",
+  "text": "tiny clear or red papules",
+  "plain": "tiny clear or red bumps",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "punctum": {
+  "line": "rash",
+  "text": "central punctum or linear lesions",
+  "plain": "central point or marks in a line",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
  "drug-patch": {
   "line": "rash",
   "text": "recurrent fixed round dusky patch",
-  "plain": "one round dark patch that comes back at the same place"
+  "plain": "one round dark patch that comes back at the same place",
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "pus-spots": {
   "line": "rash",
   "text": "pustules",
   "plain": "pus spots",
-  "off": ["no pus"]
+  "off": ["no pus"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "fluctuant": {
   "line": "rash",
   "text": "fluctuant abscess",
   "plain": "soft swelling full of pus",
-  "off": ["no pus"]
+  "off": ["no pus"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "spread-red": {
   "line": "rash",
   "text": "spreading erythema with a raised warm edge",
   "plain": "spreading redness with a raised hot edge",
-  "off": ["skin not painful"]
+  "off": ["skin not painful"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "flesh-pain": {
   "line": "rash",
   "text": "pain far beyond the erythema",
   "plain": "pain far beyond the red edge",
-  "off": ["skin not painful"]
+  "off": ["skin not painful"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "all-red": {
   "line": "rash",
   "text": "erythema and scaling of over 90% of the skin",
-  "plain": "over nine tenths of the skin red and scaling"
+  "plain": "over nine tenths of the skin red and scaling",
+  "also": {
+   "skin": ["no rash"]
+  }
  },
- "lines-scratch": {"line": "rash", "text": "excoriations only", "plain": "only scratch marks"},
- "shape": {"line": "rash", "text": "shape of the contactant", "plain": "shape of what touched the skin"},
- "sandpaper": {"line": "rash", "text": "sandpaper texture", "plain": "rough like sandpaper"},
- "white-in-mouth": {"line": "rash", "text": "rash after Koplik spots", "plain": "rash follows white grains inside the cheeks"},
- "tears-target": {"line": "rash", "text": "target lesions", "plain": "target-like rings"},
- "napkin": {"line": "rash", "text": "erythema with satellite lesions", "plain": "red with small spots at the edge"},
- "bruise-ages": {"line": "rash", "text": "bruises of differing ages", "plain": "bruises of different ages"},
- "webs": {"line": "rash-where", "text": "finger webs and wrists and waist and genitals"},
- "flexures": {"line": "rash-where", "text": "elbow and knee flexures", "plain": "elbow and knee folds"},
- "extensor": {"line": "rash-where", "text": "extensor surfaces and lower back", "plain": "elbows and knees and lower back"},
+ "lines-scratch": {
+  "line": "rash",
+  "text": "excoriations only",
+  "plain": "only scratch marks",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "shape": {
+  "line": "rash",
+  "text": "shape of the contactant",
+  "plain": "shape of what touched the skin",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "sandpaper": {
+  "line": "rash",
+  "text": "sandpaper texture",
+  "plain": "rough like sandpaper",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "white-in-mouth": {
+  "line": "rash",
+  "text": "rash after Koplik spots",
+  "plain": "rash follows white grains inside the cheeks",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "tears-target": {
+  "line": "rash",
+  "text": "target lesions",
+  "plain": "target-like rings",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "napkin": {
+  "line": "rash",
+  "text": "erythema with satellite lesions",
+  "plain": "red with small spots at the edge",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "bruise-ages": {
+  "line": "rash",
+  "text": "bruises of differing ages",
+  "plain": "bruises of different ages",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "webs": {
+  "line": "rash-where",
+  "text": "finger webs and wrists and waist and genitals",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "flexures": {
+  "line": "rash-where",
+  "text": "elbow and knee flexures",
+  "plain": "elbow and knee folds",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "extensor": {
+  "line": "rash-where",
+  "text": "extensor surfaces and lower back",
+  "plain": "elbows and knees and lower back",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
  "face-down": {
   "line": "rash-where",
   "text": "cephalocaudal from the ears and face",
-  "plain": "from behind the ears and the face downward"
+  "plain": "from behind the ears and the face downward",
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "trunk-out": {
   "line": "rash-where",
   "text": "trunk first then the limbs (centrifugal)",
-  "plain": "trunk first and then the limbs"
+  "plain": "trunk first and then the limbs",
+  "also": {
+   "skin": ["no rash"]
+  }
  },
- "palms": {"line": "rash-where", "text": "palms and soles"},
+ "palms": {
+  "line": "rash-where",
+  "text": "palms and soles",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
  "light": {
   "line": "rash-where",
   "text": "photodistributed (face and neck and hands)",
-  "plain": "face and neck and hands and stops at the collar and cuffs"
+  "plain": "face and neck and hands and stops at the collar and cuffs",
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "covered": {
   "line": "rash-where",
   "text": "neck and back and covered flexures",
-  "plain": "neck and back and folds under clothes"
+  "plain": "neck and back and folds under clothes",
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "seb": {
   "line": "rash-where",
   "text": "eyebrows and nasolabial folds and behind the ears",
-  "plain": "eyebrows and beside the nose and behind the ears"
+  "plain": "eyebrows and beside the nose and behind the ears",
+  "also": {
+   "skin": ["no rash"]
+  }
  },
- "groin-toes": {"line": "rash-where", "text": "groin or toe webs", "plain": "groin or between the toes"},
+ "groin-toes": {
+  "line": "rash-where",
+  "text": "groin or toe webs",
+  "plain": "groin or between the toes",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
  "ribs": {
   "line": "rash-where",
   "text": "Christmas-tree pattern on the trunk",
-  "plain": "along the ribs like a fir tree"
+  "plain": "along the ribs like a fir tree",
+  "also": {
+   "skin": ["no rash"]
+  }
  },
- "legs-buttocks": {"line": "rash-where", "text": "legs and buttocks"},
- "one-side-band": {"line": "rash-where", "text": "unilateral dermatomal", "plain": "one side in a band"},
- "cheeks": {"line": "rash-where", "text": "both cheeks"},
- "belly-marks": {"line": "rash-where", "text": "in the abdominal striae", "plain": "in the stretch marks of the belly"},
- "one-limb": {"line": "rash-where", "text": "one limb"},
- "over-10": {"line": "rash-where", "text": "over 10% of the body surface", "plain": "over a tenth of the skin"},
- "nappy": {"line": "rash-where", "text": "napkin area", "plain": "nappy area"},
- "nappy-folds": {"line": "rash-where", "text": "napkin area with the flexures", "plain": "nappy area with the folds"},
- "mouth-hands-feet": {"line": "rash-where", "text": "mouth and hands and feet"},
- "beard": {"line": "rash-where", "text": "scalp or beard"},
+ "legs-buttocks": {
+  "line": "rash-where",
+  "text": "legs and buttocks",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "one-side-band": {
+  "line": "rash-where",
+  "text": "unilateral dermatomal",
+  "plain": "one side in a band",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "cheeks": {
+  "line": "rash-where",
+  "text": "both cheeks",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "belly-marks": {
+  "line": "rash-where",
+  "text": "in the abdominal striae",
+  "plain": "in the stretch marks of the belly",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "one-limb": {
+  "line": "rash-where",
+  "text": "one limb",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "over-10": {
+  "line": "rash-where",
+  "text": "over 10% of the body surface",
+  "plain": "over a tenth of the skin",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "nappy": {
+  "line": "rash-where",
+  "text": "napkin area",
+  "plain": "nappy area",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "nappy-folds": {
+  "line": "rash-where",
+  "text": "napkin area with the flexures",
+  "plain": "nappy area with the folds",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "mouth-hands-feet": {
+  "line": "rash-where",
+  "text": "mouth and hands and feet",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
+ "beard": {
+  "line": "rash-where",
+  "text": "scalp or beard",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
  "burrows": {
   "line": "scabies-places",
   "text": "burrows in the finger webs or wrists",
-  "off": ["no burrows in the finger webs or wrists"]
+  "off": ["no burrows in the finger webs or wrists"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "waist-bumps": {
   "line": "scabies-places",
   "text": "papules at the waist or buttocks",
   "plain": "bumps at the waist or buttocks",
-  "off": ["none at the waist or buttocks"]
+  "off": ["none at the waist or buttocks"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
  "genital-bumps": {
   "line": "scabies-places",
   "text": "papules on the genitals or nipples",
   "plain": "bumps on the genitals or nipples",
-  "off": ["none on the genitals or nipples"]
+  "off": ["none on the genitals or nipples"],
+  "also": {
+   "skin": ["no rash"]
+  }
  },
- "infant-soles": {"line": "scabies-places", "text": "papules on the palms and soles", "plain": "bumps on the palms and soles"},
+ "infant-soles": {
+  "line": "scabies-places",
+  "text": "papules on the palms and soles",
+  "plain": "bumps on the palms and soles",
+  "also": {
+   "skin": ["no rash"]
+  }
+ },
  "tq-pos": {
   "line": "tourniquet",
   "text": "positive",
@@ -2676,10 +3295,27 @@ OPD_DATA.add("findings", {
   "line": "bite-limb",
   "text": "distal pulse absent",
   "plain": "no pulse beyond the bite",
-  "off": ["pulses felt"]
+  "off": ["pulses felt"],
+  "also": {
+   "limb": ["pulses felt"]
+  }
  },
- "node-bite": {"line": "bite-limb", "text": "tender regional lymph nodes", "plain": "tender nodes above the bite"},
- "bruise-bite": {"line": "bite-limb", "text": "ecchymosis round the bite", "plain": "bruising round the bite"},
+ "node-bite": {
+  "line": "bite-limb",
+  "text": "tender regional lymph nodes",
+  "plain": "tender nodes above the bite",
+  "also": {
+   "nodes": ["no axillary or inguinal lymphadenopathy"]
+  }
+ },
+ "bruise-bite": {
+  "line": "bite-limb",
+  "text": "ecchymosis round the bite",
+  "plain": "bruising round the bite",
+  "also": {
+   "skin": ["no petechiae or ecchymoses"]
+  }
+ },
  "row-marks": {
   "line": "bite-limb",
   "text": "linear or multiple marks",
@@ -2843,14 +3479,27 @@ OPD_DATA.add("findings", {
  "bruise-big": {
   "line": "wound",
   "text": "contusion or haematoma with intact skin",
-  "plain": "bruise or haematoma without a wound"
+  "plain": "bruise or haematoma without a wound",
+  "also": {
+   "skin": ["no petechiae or ecchymoses"]
+  }
  },
  "marks-hand": {
   "line": "wound",
   "text": "fingertip bruises or bruises of different ages",
-  "plain": "finger marks or bruises of different ages"
+  "plain": "finger marks or bruises of different ages",
+  "also": {
+   "skin": ["no petechiae or ecchymoses"]
+  }
  },
- "marks-neck": {"line": "wound", "text": "ligature or finger marks on the neck", "plain": "marks round the neck"},
+ "marks-neck": {
+  "line": "wound",
+  "text": "ligature or finger marks on the neck",
+  "plain": "marks round the neck",
+  "also": {
+   "skin": ["no petechiae or ecchymoses"]
+  }
+ },
  "burn-shallow": {
   "line": "burn",
   "text": "superficial partial-thickness burn (blisters with a moist pink painful base)",
@@ -2896,25 +3545,37 @@ OPD_DATA.add("findings", {
   "line": "nodes",
   "text": "hard left supraclavicular node",
   "plain": "hard node above the left collarbone",
-  "off": ["no cervical lymphadenopathy"]
+  "off": ["no cervical lymphadenopathy"],
+  "also": {
+   "neck": ["no swelling"]
+  }
  },
  "matted": {
   "line": "nodes",
   "text": "matted cervical nodes",
   "plain": "matted nodes in the neck",
-  "off": ["no cervical lymphadenopathy"]
+  "off": ["no cervical lymphadenopathy"],
+  "also": {
+   "neck": ["no swelling"]
+  }
  },
  "front-tender": {
   "line": "nodes",
   "text": "tender anterior cervical nodes",
   "plain": "tender nodes at the front of the neck",
-  "off": ["no cervical lymphadenopathy"]
+  "off": ["no cervical lymphadenopathy"],
+  "also": {
+   "neck": ["no swelling", "not tender"]
+  }
  },
  "back-neck": {
   "line": "nodes",
   "text": "posterior cervical nodes",
   "plain": "nodes at the back of the neck",
-  "off": ["no cervical lymphadenopathy"]
+  "off": ["no cervical lymphadenopathy"],
+  "also": {
+   "neck": ["no swelling"]
+  }
  },
  "behind-ears": {
   "line": "nodes",
@@ -2926,31 +3587,48 @@ OPD_DATA.add("findings", {
   "line": "nodes",
   "text": "generalised lymphadenopathy",
   "plain": "nodes in the neck and armpits and groins",
-  "off": ["no cervical lymphadenopathy", "no axillary or inguinal lymphadenopathy"]
+  "off": ["no cervical lymphadenopathy", "no axillary or inguinal lymphadenopathy"],
+  "also": {
+   "neck": ["no swelling"],
+   "breasts": ["axillary nodes not palpable"],
+   "vulva": ["no inguinal lymphadenopathy"]
+  }
  },
  "axilla-hard": {
   "line": "nodes",
   "text": "hard axillary node",
   "plain": "hard node in the armpit",
-  "off": ["no axillary or inguinal lymphadenopathy"]
+  "off": ["no axillary or inguinal lymphadenopathy"],
+  "also": {
+   "breasts": ["axillary nodes not palpable"]
+  }
  },
  "groin-tender": {
   "line": "nodes",
   "text": "tender inguinal nodes",
   "plain": "tender nodes in the groin",
-  "off": ["no axillary or inguinal lymphadenopathy"]
+  "off": ["no axillary or inguinal lymphadenopathy"],
+  "also": {
+   "vulva": ["no inguinal lymphadenopathy"]
+  }
  },
  "near-eschar": {
   "line": "nodes",
   "text": "tender nodes near an eschar",
   "plain": "tender nodes near a black scab",
-  "off": ["no axillary or inguinal lymphadenopathy"]
+  "off": ["no axillary or inguinal lymphadenopathy"],
+  "also": {
+   "skin": ["no eschar in the axillae or groins or at the waist"]
+  }
  },
  "hard-neck": {
   "line": "nodes",
   "text": "hard cervical node",
   "plain": "hard node in the neck",
-  "off": ["no cervical lymphadenopathy"]
+  "off": ["no cervical lymphadenopathy"],
+  "also": {
+   "neck": ["no swelling"]
+  }
  },
  "big-hot": {"line": "nodes", "text": "large inflamed tender node", "plain": "large hot tender node"},
  "small-shotty": {
@@ -2980,7 +3658,10 @@ OPD_DATA.add("findings", {
   "line": "neck",
   "text": "upper cervical joint tenderness",
   "plain": "tender upper neck joints",
-  "off": ["not tender"]
+  "off": ["not tender"],
+  "also": {
+   "head-scalp": ["no upper cervical tenderness"]
+  }
  },
  "neck-lump": {
   "line": "neck",
@@ -3047,7 +3728,10 @@ OPD_DATA.add("findings", {
   "line": "ears",
   "text": "mastoid bruising or haemotympanum",
   "plain": "bruise behind the ear or blood in the canal",
-  "off": ["both ear canals clear", "no mastoid swelling"]
+  "off": ["both ear canals clear", "no mastoid swelling"],
+  "also": {
+   "skin": ["no petechiae or ecchymoses"]
+  }
  },
  "fungus": {
   "line": "ears",
@@ -3159,7 +3843,10 @@ OPD_DATA.add("findings", {
   "line": "nose-sinuses",
   "text": "epistaxis",
   "plain": "nose bleeding",
-  "off": ["no discharge or polyps"]
+  "off": ["no discharge or polyps"],
+  "also": {
+   "bleeding-points": ["no bleeding from the gums or nose"]
+  }
  },
  "little": {
   "line": "nose-sinuses",
@@ -3276,7 +3963,10 @@ OPD_DATA.add("findings", {
   "line": "mouth-ears",
   "text": "trismus",
   "plain": "cannot open the mouth fully",
-  "off": ["mouth opening normal"]
+  "off": ["mouth opening normal"],
+  "also": {
+   "teeth": ["mouth opens three fingers"]
+  }
  },
  "bulge": {
   "line": "mouth-ears",
@@ -3293,7 +3983,10 @@ OPD_DATA.add("findings", {
  "mouth-ulcers": {
   "line": "mouth-ears",
   "text": "mouth ulcers",
-  "off": ["no ulcers or white plaques"]
+  "off": ["no ulcers or white plaques"],
+  "also": {
+   "mouth-genitals": ["no ulcers or blisters"]
+  }
  },
  "koplik": {
   "line": "mouth-ears",
@@ -3310,11 +4003,21 @@ OPD_DATA.add("findings", {
  "gum-bleed": {
   "line": "mouth-ears",
   "text": "bleeding gums",
-  "off": ["teeth and gums healthy"]
+  "off": ["teeth and gums healthy"],
+  "also": {
+   "teeth": ["no bleeding"],
+   "bleeding-points": ["no bleeding from the gums or nose"]
+  }
  },
  "tongue-bite": {"line": "mouth-ears", "text": "lateral tongue bite", "plain": "bite on the side of the tongue"},
  "gum-black": {"line": "mouth-ears", "text": "gum hyperpigmentation", "plain": "dark patches on the gums"},
- "tongue-swollen": {"line": "mouth-ears", "text": "swollen tongue"},
+ "tongue-swollen": {
+  "line": "mouth-ears",
+  "text": "swollen tongue",
+  "also": {
+   "mouth-genitals": ["lips and tongue not swollen"]
+  }
+ },
  "grey-patches": {
   "line": "mouth-ears",
   "text": "mucous patches",
@@ -3325,7 +4028,10 @@ OPD_DATA.add("findings", {
   "line": "mouth-ears",
   "text": "vesicles or ulcers of the posterior pharynx",
   "plain": "small blisters or ulcers at the back of the throat",
-  "off": ["no ulcers or white plaques"]
+  "off": ["no ulcers or white plaques"],
+  "also": {
+   "mouth-genitals": ["no ulcers or blisters"]
+  }
  },
  "palate-spots": {"line": "mouth-ears", "text": "palatal petechiae", "plain": "red spots on the palate"},
  "tooth-abscess": {
@@ -3338,73 +4044,110 @@ OPD_DATA.add("findings", {
   "line": "teeth",
   "text": "deep dental caries",
   "plain": "deep cavity in a tooth",
-  "off": ["dentition intact and firm"]
+  "off": ["dentition intact and firm"],
+  "also": {
+   "mouth-ears": ["teeth and gums healthy"]
+  }
  },
  "tooth-tap": {
   "line": "teeth",
   "text": "one tooth tender to percussion",
   "plain": "one tooth tender when tapped",
-  "off": ["none tender to percussion"]
+  "off": ["none tender to percussion"],
+  "also": {
+   "mouth-ears": ["teeth and gums healthy"]
+  }
  },
  "gum-abscess": {
   "line": "teeth",
   "text": "gingival swelling with pus beside a tooth",
   "plain": "swollen gum with pus beside a tooth",
-  "off": ["gingivae pink without swelling or pus"]
+  "off": ["gingivae pink without swelling or pus"],
+  "also": {
+   "mouth-ears": ["teeth and gums healthy"]
+  }
  },
  "cheek-abscess": {
   "line": "teeth",
   "text": "warm tender facial swelling over a carious tooth",
   "plain": "hot sore cheek swelling over a bad tooth",
-  "off": ["gingivae pink without swelling or pus"]
+  "off": ["gingivae pink without swelling or pus"],
+  "also": {
+   "face": ["no facial oedema"]
+  }
  },
  "gum-red": {
   "line": "teeth",
   "text": "red swollen gingival margins that bleed on probing",
   "plain": "red swollen gum edges that bleed when touched",
-  "off": ["gingivae pink without swelling or pus", "no bleeding"]
+  "off": ["gingivae pink without swelling or pus", "no bleeding"],
+  "also": {
+   "mouth-ears": ["teeth and gums healthy"],
+   "bleeding-points": ["no bleeding from the gums or nose"]
+  }
  },
  "tartar": {
   "line": "teeth",
   "text": "calculus with periodontal pockets and mobile teeth",
   "plain": "tartar with pockets and loose teeth",
-  "off": ["dentition intact and firm"]
+  "off": ["dentition intact and firm"],
+  "also": {
+   "mouth-ears": ["teeth and gums healthy"]
+  }
  },
  "gum-flap": {
   "line": "teeth",
   "text": "inflamed operculum over the lower third molar",
   "plain": "red flap of gum over the last lower molar",
-  "off": ["gingivae pink without swelling or pus"]
+  "off": ["gingivae pink without swelling or pus"],
+  "also": {
+   "mouth-ears": ["teeth and gums healthy"]
+  }
  },
  "gum-grey": {
   "line": "teeth",
   "text": "punched-out necrotic interdental papillae",
   "plain": "grey ulcers cut out between the teeth",
-  "off": ["gingivae pink without swelling or pus"]
+  "off": ["gingivae pink without swelling or pus"],
+  "also": {
+   "mouth-ears": ["teeth and gums healthy"]
+  }
  },
  "gum-grown": {
   "line": "teeth",
   "text": "gingival hyperplasia",
   "plain": "gums grown over the teeth",
-  "off": ["gingivae pink without swelling or pus"]
+  "off": ["gingivae pink without swelling or pus"],
+  "also": {
+   "mouth-ears": ["teeth and gums healthy"]
+  }
  },
  "tooth-gone": {
   "line": "teeth",
   "text": "avulsed tooth with a fresh socket",
   "plain": "tooth missing from a fresh socket",
-  "off": ["dentition intact and firm"]
+  "off": ["dentition intact and firm"],
+  "also": {
+   "mouth-ears": ["teeth and gums healthy"]
+  }
  },
  "tooth-moved": {
   "line": "teeth",
   "text": "luxated or mobile tooth",
   "plain": "tooth loose or pushed out of place",
-  "off": ["dentition intact and firm"]
+  "off": ["dentition intact and firm"],
+  "also": {
+   "mouth-ears": ["teeth and gums healthy"]
+  }
  },
  "tooth-broken": {
   "line": "teeth",
   "text": "crown fracture",
   "plain": "broken crown",
-  "off": ["dentition intact and firm"]
+  "off": ["dentition intact and firm"],
+  "also": {
+   "mouth-ears": ["teeth and gums healthy"]
+  }
  },
  "pulp-red": {
   "line": "teeth",
@@ -3424,13 +4167,19 @@ OPD_DATA.add("findings", {
   "line": "teeth",
   "text": "trismus (under three fingers)",
   "plain": "opens less than three fingers",
-  "off": ["mouth opens three fingers"]
+  "off": ["mouth opens three fingers"],
+  "also": {
+   "mouth-ears": ["mouth opening normal"]
+  }
  },
  "jaw-out": {
   "line": "teeth",
   "text": "mandible protruded and mouth locked open",
   "plain": "chin forward and mouth stuck open",
-  "off": ["mouth opens three fingers"]
+  "off": ["mouth opens three fingers"],
+  "also": {
+   "mouth-ears": ["mouth opening normal"]
+  }
  },
  "bands": {
   "line": "teeth",
@@ -3448,22 +4197,34 @@ OPD_DATA.add("findings", {
   "line": "teeth",
   "text": "indurated tender submandibular swelling",
   "plain": "hard sore swelling below the jaw",
-  "off": ["no submandibular swelling"]
+  "off": ["no submandibular swelling"],
+  "also": {
+   "neck": ["no swelling"]
+  }
  },
  "ulcer-round": {
   "line": "teeth",
   "text": "aphthous ulcer with a yellow base and a red halo",
-  "plain": "small round ulcer with a yellow base and a red edge"
+  "plain": "small round ulcer with a yellow base and a red edge",
+  "also": {
+   "mouth-ears": ["no ulcers or white plaques"]
+  }
  },
  "ulcer-sharp": {
   "line": "teeth",
   "text": "traumatic ulcer beside a sharp tooth or denture",
-  "plain": "ulcer beside a sharp tooth or denture"
+  "plain": "ulcer beside a sharp tooth or denture",
+  "also": {
+   "mouth-ears": ["no ulcers or white plaques"]
+  }
  },
  "patch-stays": {
   "line": "teeth",
   "text": "leukoplakia or erythroplakia that does not wipe off",
-  "plain": "white or red patch that does not wipe off"
+  "plain": "white or red patch that does not wipe off",
+  "also": {
+   "mouth-ears": ["no ulcers or white plaques"]
+  }
  },
  "lace": {
   "line": "teeth",
@@ -3504,19 +4265,28 @@ OPD_DATA.add("findings", {
   "line": "mouth-genitals",
   "text": "oral and genital mucosal erosions",
   "plain": "raw lips and mouth and genitals",
-  "off": ["no ulcers or blisters"]
+  "off": ["no ulcers or blisters"],
+  "also": {
+   "mouth-ears": ["no ulcers or white plaques"]
+  }
  },
  "eyes-red-sore": {
   "line": "mouth-genitals",
   "text": "red painful eyes (conjunctivitis)",
   "plain": "red sore eyes",
-  "off": ["eyes not red"]
+  "off": ["eyes not red"],
+  "also": {
+   "eyes": ["not red"]
+  }
  },
  "lips-swollen": {
   "line": "mouth-genitals",
   "text": "angioedema of the lips or tongue",
   "plain": "swollen lips or tongue",
-  "off": ["lips and tongue not swollen"]
+  "off": ["lips and tongue not swollen"],
+  "also": {
+   "face": ["no facial oedema"]
+  }
  },
  "sore-gen": {
   "line": "mouth-genitals",
@@ -3563,24 +4333,36 @@ OPD_DATA.add("findings", {
   "line": "eyes",
   "text": "conjunctival suffusion without discharge",
   "plain": "red eyes without discharge",
-  "off": ["not red", "no conjunctival suffusion"]
+  "off": ["not red", "no conjunctival suffusion"],
+  "also": {
+   "mouth-genitals": ["eyes not red"]
+  }
  },
  "red-both": {
   "line": "eyes",
   "text": "bilateral red watering eyes",
   "plain": "both eyes red and watering",
-  "off": ["not red"]
+  "off": ["not red"],
+  "also": {
+   "mouth-genitals": ["eyes not red"]
+  }
  },
  "red-one": {
   "line": "eyes",
   "text": "one red painful eye",
-  "off": ["not red"]
+  "off": ["not red"],
+  "also": {
+   "mouth-genitals": ["eyes not red"]
+  }
  },
  "hazy": {
   "line": "eyes",
   "text": "hazy cornea with a mid-dilated pupil",
   "plain": "hazy cornea with a mid-sized slow pupil",
-  "off": ["cornea clear", "pupils equal and reacting", "red reflex seen in both eyes"]
+  "off": ["cornea clear", "pupils equal and reacting", "red reflex seen in both eyes"],
+  "also": {
+   "cranial": ["pupils equal and reacting"]
+  }
  },
  "stain": {
   "line": "eyes",
@@ -3605,24 +4387,36 @@ OPD_DATA.add("findings", {
   "line": "eyes",
   "text": "red watering eye with ptosis",
   "plain": "red watering eye with a drooping lid",
-  "off": ["not red"]
+  "off": ["not red"],
+  "also": {
+   "cranial": ["no ptosis"]
+  }
  },
  "tiny-pupils": {
   "line": "eyes",
   "text": "miosis",
   "plain": "small pupils",
-  "off": ["pupils equal and reacting"]
+  "off": ["pupils equal and reacting"],
+  "also": {
+   "cranial": ["pupils equal and reacting"]
+  }
  },
  "raccoon": {
   "line": "eyes",
   "text": "bilateral periorbital ecchymosis",
   "plain": "bruising round both eyes",
-  "off": ["no eyelid oedema"]
+  "off": ["no eyelid oedema"],
+  "also": {
+   "skin": ["no petechiae or ecchymoses"]
+  }
  },
  "uveitis": {
   "line": "eyes",
   "text": "red eye with a small irregular pupil",
-  "off": ["not red", "pupils equal and reacting"]
+  "off": ["not red", "pupils equal and reacting"],
+  "also": {
+   "cranial": ["pupils equal and reacting"]
+  }
  },
  "white-reflex": {
   "line": "eyes",
@@ -3865,7 +4659,10 @@ OPD_DATA.add("findings", {
   "line": "head-scalp",
   "text": "upper cervical tenderness",
   "plain": "upper neck tender",
-  "off": ["no upper cervical tenderness"]
+  "off": ["no upper cervical tenderness"],
+  "also": {
+   "neck": ["not tender"]
+  }
  },
  "nits": {
   "line": "scalp-nails",
@@ -3899,13 +4696,19 @@ OPD_DATA.add("findings", {
   "line": "fontanelle",
   "text": "sunken fontanelle",
   "plain": "soft spot sunken",
-  "off": ["flat and soft"]
+  "off": ["flat and soft"],
+  "also": {
+   "neck-stiff": ["fontanelle flat"]
+  }
  },
  "font-tense": {
   "line": "fontanelle",
   "text": "bulging tense fontanelle",
   "plain": "soft spot bulging and tense",
-  "off": ["flat and soft"]
+  "off": ["flat and soft"],
+  "also": {
+   "neck-stiff": ["fontanelle flat"]
+  }
  },
  "head-large": {
   "line": "fontanelle",

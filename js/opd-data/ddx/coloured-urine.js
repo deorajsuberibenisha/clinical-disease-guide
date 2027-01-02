@@ -103,7 +103,8 @@ OPD_DATA.add("ddx", {
    ],
    "only": {
     "complaints": ["urine-symptoms"]
-   }
+   },
+   "sameAs": "crush-injury"
   },
   "finds": [
    ["muscles-tense", 3],

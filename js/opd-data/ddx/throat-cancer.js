@@ -177,12 +177,14 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["ear"]
    },
+   "sameAs": "nasopharyngeal-cancer",
    "more": [
     {
      "text": "Ear pain with a hoarse voice, dysphagia or a neck lump for weeks: cancer of the throat until ENT has looked. Refer now, no more antibiotics",
      "only": {
       "complaints": ["ear"]
      },
+     "sameAs": "nasopharyngeal-cancer",
      "fromAge": 35,
      "aged": {"ear": 15},
      "words": [

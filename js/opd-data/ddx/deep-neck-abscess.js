@@ -521,7 +521,33 @@ OPD_DATA.add("ddx", {
    "only": {
     "complaints": ["mouth"]
    },
-   "unless": ["teething", "years ago", "last year", "months ago", "since childhood"]
+   "unless": [
+    "teething",
+    "years ago",
+    "last year",
+    "months ago",
+    "since childhood",
+    "hives",
+    "urticaria",
+    "urticria",
+    "wheals",
+    "welts",
+    "itching all over",
+    "swollen lips",
+    "lips swollen",
+    "lip swelling",
+    "swelling of lips",
+    "swelling of the lips",
+    "stung",
+    "sting",
+    "stings",
+    "bee sting",
+    "bee stings",
+    "wasp sting",
+    "wasp stings",
+    "hornet sting",
+    "hornet stings"
+   ]
   },
   "finds": [
    ["floor-hard", 3],

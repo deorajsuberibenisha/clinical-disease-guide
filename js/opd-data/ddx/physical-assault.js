@@ -471,8 +471,6 @@ OPD_DATA.add("ddx", {
        "gender based violence",
        "violence at home",
        "husband drunk",
-       "husband",
-       "partner",
        "beaten",
        "beaten up",
        "assault",

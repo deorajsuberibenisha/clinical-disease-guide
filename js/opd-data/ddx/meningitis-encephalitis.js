@@ -162,9 +162,6 @@ OPD_DATA.add("ddx", {
     {
      "text": "Purpura with a fever: possible meningococcal infection. First antibiotic now, before the journey (see Treatment), mask, refer now",
      "words": ["meningococcal", "meningococcaemia", "meningococcemia"],
-     "only": {
-      "complaints": ["rash-itch"]
-     },
      "all": [
       [
        "purple",
@@ -237,6 +234,32 @@ OPD_DATA.add("ddx", {
        "bothered by light",
        "pain on looking at light"
       ]
+     ]
+    },
+    {
+     "text": "Possible meningitis: first antibiotic dose now (see Treatment), check the RBS and a malaria RDT, and refer",
+     "only": {
+      "complaints": ["fever", "headache"]
+     },
+     "all": [
+      [
+       "fever",
+       "febrile",
+       "fvr",
+       "temp",
+       "high temp",
+       "pyrexia",
+       "puo",
+       "fuo",
+       "headache",
+       "head ache",
+       "headaches",
+       "severe headache",
+       "head pain",
+       "pain in head",
+       "pain in the head"
+      ],
+      ["neck stiffness", "stiff neck", "neck stiff", "neck rigidity"]
      ]
     },
     {
