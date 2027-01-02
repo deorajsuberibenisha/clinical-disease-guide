@@ -16,7 +16,7 @@ No. | Symptom (adults, children, babies under 2 months) | State | Who | Since (U
 30 | Palpitations | free |  |  |
 32 | Neck pain | free |  |  |
 
-36 | Corrections to finished symptoms (any agent, for the time of one release) | free |  |  |
+36 | Corrections to finished symptoms (any agent, for the time of one release) | publishing | agent A | 2027-01-02 14:59 | cannot keep eyes open: drowsy
 35 | Fits or seizures | live |  | 2027-01-02 14:41 | b08b326, published before this list existed
 
 States: free, reserved (planned, not begun), building, pack ready, publishing, live, stopped.
