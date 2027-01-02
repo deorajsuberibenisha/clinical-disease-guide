@@ -34,7 +34,7 @@ ${tbl(["Question", "Figure"], [
 ["How often is it missed?", "All 17 South Asian patients in a Canadian series were first given another diagnosis. In 76% it was asthma" + r(12)]])}
 <p>It matters for three reasons. It is curable with a short, cheap course. Untreated, it can scar the lungs. And the wrong treatment, a steroid for "bad asthma", can be dangerous if the patient also carries <a href="#/d/strongyloidiasis">Strongyloides</a>.</p>
 <h3>Is filariasis present in Bhutan?</h3>
-<p>The guide page on <a href="#/d/unilateral-leg-swelling">one-sided leg swelling</a> speaks of an elimination target in southern Bhutan. The WHO-based review of 2020 does not list Bhutan among the endemic countries.${r(24)} No survey result for Bhutan was found in this search. So do not rule the disease out by address. Ask about stays in India and the southern border towns.</p>
+<p>The WHO-based review of 2020 does not list Bhutan among the endemic countries.${r(24)} No survey result for Bhutan was found in this search. So do not rule the disease out by address. Ask about stays in India and the southern border towns.</p>
 ` },
 
 { id: "patho", title: "Pathophysiology and natural history", html: `

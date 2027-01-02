@@ -6,7 +6,7 @@
    = 3rd-generation cephalosporin + metronidazole, add cotrimoxazole + voriconazole if severely immunocompromised; post-neurosurgical =
    carbapenem + vancomycin or linezolid; 6–8 weeks; oral consolidation after ≥6 weeks IV not routine; glucocorticoids for severe oedema/impending
    herniation; no primary anti-epileptic prophylaxis); NEML 2025 (ceftriaxone 1 g/250 mg inj, metronidazole 5 mg/mL IV and 400 mg tab, vancomycin
-   500 mg inj, meropenem at referral hospitals, dexamethasone, phenytoin and levetiracetam). Doses (ceftriaxone 2 g 12-hourly, metronidazole
+   500 mg inj, meropenem not on the list, dexamethasone, phenytoin and levetiracetam). Doses (ceftriaxone 2 g 12-hourly, metronidazole
    500 mg 8-hourly; child doses), sources of infection and the cyanotic heart disease link are standard — marked. Covers remaining-list item
    'Brain abscess'. */
 (function () {
@@ -29,7 +29,7 @@ sections: [
 <div><h4>Antibiotics</h4><p>${dr("ceftriaxone")} + ${dr("metronidazole")} for community-acquired; meropenem + vancomycin after neurosurgery; 6–8 weeks ${r(1)}.</p></div>
 <div><h4>Steroids</h4><p>${dr("dexamethasone")} only for severe oedema or herniation risk ${r(1)}.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>CT and neurosurgery are at JDWNRH and regional referral hospitals ${LB.loc()}. Ceftriaxone and IV metronidazole are on the NEML; vancomycin and meropenem are at referral level ${r(2)}. In Bhutan also think of <b>TB (tuberculoma)</b> and <b>neurocysticercosis</b> — see ${P("neurocysticercosis", "Neurocysticercosis")}.</p>`)}
+${box("bt", "Bhutan note", `<p>CT and neurosurgery are at JDWNRH and regional referral hospitals ${LB.loc()}. Ceftriaxone and IV metronidazole are on the NEML; vancomycin is listed for regional and national referral hospitals only ${r(2)}. Meropenem is not on the NEML 2025 ${r(2)}, but the Bhutan sepsis guide 2025 uses it ${r(3)}: ask the referral hospital pharmacy if it is in stock. In Bhutan also think of <b>TB (tuberculoma)</b> and <b>neurocysticercosis</b> — see ${P("neurocysticercosis", "Neurocysticercosis")}.</p>`)}
 ` },
 
 { id: "overview", title: "Sources", html: `
@@ -106,8 +106,8 @@ ${tbl(["Condition", "Clue"], [
 ${tbl(["Drug", "Use", "NEML 2025"], [
 [dr("ceftriaxone"), "Empirical, community-acquired " + r(1), "1 g, 250 mg injection"],
 [dr("metronidazole"), "Anaerobes " + r(1), "5 mg/mL IV, 400 mg tab"],
-[dr("meropenem"), "Post-neurosurgical " + r(1), "Referral hospitals"],
-[dr("vancomycin"), "Post-neurosurgical / MRSA " + r(1), "500 mg injection"],
+[dr("meropenem"), "Post-neurosurgical " + r(1), "Not listed; ask the referral hospital pharmacy"],
+[dr("vancomycin"), "Post-neurosurgical / MRSA " + r(1), "500 mg injection (regional and national referral hospitals)"],
 [dr("dexamethasone"), "Severe oedema only " + r(1), "4 mg/mL injection"]
 ])}
 ` },
@@ -153,6 +153,7 @@ ${qa("Specialist", "When can antibiotics wait for aspiration?", "Non-severe dise
 <ol>
 <li id="ref-1">Bodilsen J, et al. European Society of Clinical Microbiology and Infectious Diseases guidelines on diagnosis and treatment of brain abscess in children and adults. Clin Microbiol Infect 2024;30(1):66–89. doi:10.1016/j.cmi.2023.08.016</li>
 <li id="ref-2">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
+<li id="ref-3">Ministry of Health, Bhutan. Quick Guide to Sepsis Management, 1st edition, 2025.</li>
 </ol>
 ` },
 

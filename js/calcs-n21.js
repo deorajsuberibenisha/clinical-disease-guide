@@ -37,6 +37,7 @@
       } else {
         if (c("chemo")) L.push("<b>Anagen effluvium</b> — expected after chemo/radiation; usually regrows.");
         if (c("trig") || pull > 6) L.push(`<b>Telogen effluvium</b>${pull > 6 ? " (pull test positive)" : ""} — trigger 3–4 months earlier; check Hb/ferritin, TSH; reassure: regrows over months.`);
+        if (pull >= 3 && pull <= 6) L.push("Pull test " + pull + " hairs: above normal (2 or fewer). Repeat in other places; more than 4–6 is clearly positive.");
         if (c("crown")) L.push(f ? "<b>Female-pattern hair loss</b> — topical minoxidil (2% BD or 5% foam OD); check iron, ferritin, thyroid ± vitamin D." : "<b>Male-pattern hair loss</b> — no tests needed; topical minoxidil 5% BD and/or finasteride 1 mg daily; ≥6 months to judge.");
       }
       if (!L.length) L.push("Tick findings. Decide: patchy or diffuse; scarring or not.");

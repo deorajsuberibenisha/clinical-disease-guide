@@ -14,7 +14,7 @@ sections: [
 <div class="glance">
 <div><h4>Define it (WHO 2024)</h4><p>6–23 months under 105 g/L; 2–4 years under 110; 5–11 years under 115; 12–14 years under 120 — plus altitude adjustment.</p></div>
 <div><h4>Common causes</h4><p>Low-iron diet, early or excess cow's milk, hookworm, chronic infection, malaria (travel), SAM.</p></div>
-<div><h4>Treat</h4><p>${dr("ferrous")} 3 mg/kg/day elemental iron (up to 6 in severe cases) for 3 months after Hb normalises; ${dr("albendazole")} from 12 months.</p></div>
+<div><h4>Treat</h4><p>${dr("ferrous")} 3 mg/kg elemental iron once a day, maximum 60 mg (one 200 mg ferrous sulfate tablet), for 3 months after Hb normalises; ${dr("albendazole")} from 12 months.</p></div>
 <div><h4>Suspect something else</h4><p>Jaundice or big spleen (haemolysis, thalassaemia), low white cells or platelets (marrow), no response to iron.</p></div>
 <div><h4>Transfuse</h4><p>Hb under 40 g/L, or under 60 g/L with breathing difficulty, heart failure, shock or severe malaria (WHO).</p></div>
 <div><h4>Prevent</h4><p>Delayed cord clamping, iron-rich complementary foods from 6 months, iron supplements where anaemia is common.</p></div>
@@ -43,7 +43,7 @@ F.b([["Yes", F.ok("Stores maintained")], ["No (or cow's milk, worms)", F.e("Iron
 { id: "conflicts", title: "Where guidelines disagree", html: `
 ${tbl(["Topic", "Bhutan STG 2024", "International", "This guide and why"], [
 ["Cutoffs", "Normal range for age and sex", "WHO 2024: new child cutoffs (6–23 months now under 105 g/L) and altitude adjustment", "WHO 2024 (calculator)"],
-["Iron dose", "Iron supplements (dose not stated)", "3 mg/kg/day elemental (BNFc, AAP; range 2–6)", "3 mg/kg/day"],
+["Iron dose (elemental)", "STG: dose not stated. IMNCI 2024: 4–8 mg/kg/day. Formulary 2022: 1–2 mg/kg/day, maximum 15 mg" + r(2, 7), "India 2022: 2–3 mg/kg/day. Melbourne: 3–6 mg/kg/day, the higher end if severe" + r(8, 9), "3 mg/kg once a day, maximum 60 mg. Bhutan's own books disagree; 3 mg/kg works well and upsets the stomach less" + r(8)],
 ["Transfusion threshold", "Hb at least 7 g/dL (adult wording)", "WHO Pocket Book: children Hb under 4 g/dL, or under 6 g/dL with distress, heart failure or severe malaria", "WHO child thresholds"]])}
 ` },
 
@@ -57,7 +57,7 @@ ${tbl(["Feature", "Points to", "Comment"], [
 ["Breathlessness, fast pulse, gallop, enlarged liver", "Heart failure from severe anaemia", "Emergency"]])}
 ${box("red", "Danger signs", `<ul><li>Severe palmar pallor with fast breathing, lethargy or poor feeding</li><li>Heart failure: fast breathing, gallop rhythm, enlarged liver, oedema</li><li>Hb under 40 g/L, or under 60 g/L with distress</li><li>Bleeding, bruising, very low white cells or platelets</li></ul>`)}
 <h3>The typical patient</h3>
-<p>A 20-month-old boy from Bumthang is brought for poor appetite. He drinks over 1 litre of cow's milk a day and eats little else. Pale palms, no jaundice, spleen not felt. Hb 9.2 g/dL, MCV 62. Bumthang lies around 2600 m, so the altitude adjustment is 18 g/L — his adjusted Hb is 74 g/L: moderate anaemia (WHO 2024, 70–94 g/L at this age). <b>This is iron-deficiency anaemia from excess cow's milk.</b> He needs milk cut to under 500 mL a day, iron-rich foods, iron 3 mg/kg/day (about 33 mg elemental iron for 11 kg), albendazole 400 mg, and a Hb check in 4 weeks.</p>
+<p>A 20-month-old boy from Bumthang is brought for poor appetite. He drinks over 1 litre of cow's milk a day and eats little else. Pale palms, no jaundice, spleen not felt. Hb 9.2 g/dL, MCV 62. Bumthang lies around 2600 m, so the altitude adjustment is 18 g/L — his adjusted Hb is 74 g/L: moderate anaemia (WHO 2024, 70–94 g/L at this age). <b>This is iron-deficiency anaemia from excess cow's milk.</b> He needs milk cut to under 500 mL a day, iron-rich foods, iron 3 mg/kg/day (about 33 mg elemental iron for 11 kg), albendazole 200 mg (half a 400 mg tablet, as he is under 2 years), and a Hb check in 4 weeks.</p>
 ` },
 
 { id: "ddx", title: "Differential diagnosis", html: `
@@ -89,7 +89,7 @@ ${tbl(["Test", "Why", "Notes", "Priority"], [
 
 { id: "manage", title: "Management", html: `
 <h3>A. Iron-deficiency anaemia</h3>
-<ul><li>${dr("ferrous")} <b>3 mg/kg/day elemental iron</b> once daily (up to 6 mg/kg/day in severe anaemia; maximum 200 mg/day), between meals with water or juice, not milk or tea. Continue for 3 months after Hb is normal. Use paediatric drops or syrup where available; the Bhutan adult IFA tablet contains 65 mg elemental iron.${r(1, 4)}</li>
+<ul><li>${dr("ferrous")} <b>3 mg/kg/day elemental iron</b> once daily, maximum 60 mg a day. 10 kg: 30 mg; 20 kg or more: 60 mg. In severe anaemia, up to 6 mg/kg/day in 2 doses, maximum 120 mg a day, which is the adult dose in the Bhutan formulary.${r(4, 7, 8, 9)} Give between meals with water or juice, not milk or tea. Continue for 3 months after Hb is normal. Use paediatric drops or syrup where available; one Bhutan iron-folate tablet is 200 mg of ferrous sulfate, which is only about 60 mg of elemental iron. Doses here are elemental iron, not tablet weight: read the syrup label the same way.${r(2, 7)}</li>
 <li>${dr("albendazole")}: 12–23 months 200 mg, 2 years and over 400 mg once.</li>
 <li>Diet: iron-rich foods (meat, liver, eggs, pulses, green leafy vegetables) with vitamin C; limit cow's milk to under 500 mL/day after 12 months; no cow's milk as the main drink before 12 months.</li>
 <li>Recheck Hb at 4 weeks (expect a rise of at least 10 g/L); no rise → adherence, ongoing loss, infection, thalassaemia trait.</li>
@@ -110,7 +110,7 @@ ${tbl(["Setting", "What to do"], [
 
 { id: "drugs", title: "Medicines and doses", html: `
 ${tbl(["Drug", "Child dose", "Notes"], [
-[dr("ferrous"), "3 mg/kg/day elemental iron (max 6 mg/kg/day; 200 mg/day)", "3 months after Hb normal"],
+[dr("ferrous"), "3 mg/kg elemental iron once a day, maximum 60 mg. Severe: up to 6 mg/kg/day in 2 doses, maximum 120 mg a day", "3 months after Hb normal. 200 mg ferrous sulfate tablet = about 60 mg elemental iron"],
 [dr("albendazole"), "12–23 months 200 mg; 2 years+ 400 mg once", "Worms"],
 [dr("folic_acid"), "500 micrograms/kg daily (max 5 mg)", "Haemolysis or folate deficiency"],
 [dr("iron_sucrose"), "Specialist only (max 7 mg/kg per dose)", "Malabsorption, intolerance"],
@@ -175,7 +175,7 @@ ${tbl(["Mistake", "Why harmful", "Prevention"], [
 
 { id: "qbank", title: "Question bank", html: `
 ${qa("Student", "What is the WHO 2024 Hb cutoff for children aged 6–23 months?", "Below 105 g/L at sea level, adjusted for altitude.")}
-${qa("Intern/MO", "What is the treatment dose of iron in children?", "3 mg/kg/day elemental iron (up to 6 mg/kg/day), for 3 months after Hb normalises.")}
+${qa("Intern/MO", "What is the treatment dose of iron in children?", "3 mg/kg elemental iron once a day, maximum 60 mg, for 3 months after Hb normalises. Severe anaemia: up to 6 mg/kg/day, maximum 120 mg a day.")}
 ${qa("Intern/MO", "When should a child with anaemia be transfused (WHO)?", "Hb under 4 g/dL, or under 6 g/dL with respiratory distress, heart failure, shock, impaired consciousness or high malaria parasitaemia.")}
 ${qa("Specialist", "How do you distinguish thalassaemia trait from iron deficiency?", "Thalassaemia trait has normal ferritin, high red cell count and a low MCV out of proportion to Hb; confirm with electrophoresis.")}
 ` },
@@ -188,6 +188,9 @@ ${qa("Specialist", "How do you distinguish thalassaemia trait from iron deficien
 <li id="ref-4">Baker RD, Greer FR; Committee on Nutrition, AAP. Diagnosis and prevention of iron deficiency and iron-deficiency anemia in infants and young children (0–3 years). <i>Pediatrics</i> 2010;126:1040–1050. <a href="https://doi.org/10.1542/peds.2010-2576" target="_blank" rel="noopener">doi:10.1542/peds.2010-2576</a></li>
 <li id="ref-5">World Health Organization. Pocket Book of Hospital Care for Children, 2nd ed. Geneva: WHO; 2013 (severe anaemia and transfusion). <a href="https://www.who.int/publications/i/item/978-92-4-154837-3" target="_blank" rel="noopener">who.int</a></li>
 <li id="ref-6">World Health Organization. Guideline: daily iron supplementation in infants and children. Geneva: WHO; 2016. <a href="https://www.who.int/publications/i/item/9789241549523" target="_blank" rel="noopener">who.int</a></li>
+<li id="ref-7">Ministry of Health, Bhutan. National Essential Medicines Formulary 2022: ferrous sulphate + folic acid tablet (60 mg + 0.4 mg).</li>
+<li id="ref-8">Chandra J, Dewan P, Kumar P, et al. Diagnosis, treatment and prevention of nutritional anemia in children: recommendations of the Indian Academy of Pediatrics. <i>Indian Pediatr</i> 2022;59:782–801. <a href="https://doi.org/10.1007/s13312-022-2622-2" target="_blank" rel="noopener">doi:10.1007/s13312-022-2622-2</a></li>
+<li id="ref-9">Royal Children's Hospital Melbourne. Clinical Practice Guideline: iron deficiency. <a href="https://www.rch.org.au/clinicalguide/guideline_index/Iron_Deficiency/" target="_blank" rel="noopener">rch.org.au</a></li>
 </ol>
 ` },
 

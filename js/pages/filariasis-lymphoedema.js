@@ -29,7 +29,7 @@ sections: [
 <div><h4>Diagnose</h4><p>Night blood (concentrate) for microfilariae; rapid antigen test; ultrasound ${r(1)}.</p></div>
 <div><h4>Treat</h4><p>DEC 6 mg/kg once (or 2 mg/kg TDS × 12 days); doxycycline 200 mg/day 4–6 weeks; skin care, compression, exercise ${r(1)} ${r(2)}.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Endemicity of filariasis in Bhutan's southern districts ${LB.exp("BHUTAN LF STATUS — NOT FOUND IN SOURCES READ")}; people who have lived or worked in endemic parts of India are at risk ${LB.loc()}. In Bhutan most limb lymphoedema follows cancer surgery, infection, venous disease or immobility — the STG palliative chapter sets out skin care, compression, massage and exercise ${r(2)}. DEC is not on the NEML 2025; albendazole and doxycycline are ${r(3)}.</p>`)}
+${box("bt", "Bhutan note", `<p>WHO's 2024 report names nine countries of its South-East Asia Region with filariasis, and Bhutan is not one of them ${r(4)}; no survey from Bhutan was found; people who have lived or worked in endemic parts of India are at risk ${LB.loc()}. In Bhutan most limb lymphoedema follows cancer surgery, infection, venous disease or immobility — the STG palliative chapter sets out skin care, compression, massage and exercise ${r(2)}. DEC is not on the NEML 2025; albendazole and doxycycline are ${r(3)}.</p>`)}
 ` },
 
 { id: "overview", title: "Causes of lymphoedema", html: `
@@ -158,10 +158,11 @@ ${qa("Specialist", "Treatment of tropical pulmonary eosinophilia?", "DEC 2 mg/kg
 <li id="ref-1">Merck Manual Professional. Bancroftian and Brugian lymphatic filariasis. Aug 2026. <a href="https://www.merckmanuals.com/professional/infectious-diseases/nematodes-roundworms/bancroftian-lymphatic-filariasis-and-brugian-lymphatic-filariasis" target="_blank" rel="noopener">merckmanuals.com</a></li>
 <li id="ref-2">Ministry of Health, Bhutan. Standard Treatment Guidelines — palliative care, lymphoedema (Table 18.4).</li>
 <li id="ref-3">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
+<li id="ref-4">World Health Organization. Global programme to eliminate lymphatic filariasis: progress report, 2024. Wkly Epidemiol Rec 2025;100(40):439–449 (Table 1). <a href="https://www.who.int/publications/i/item/who-wer10040-439-449" target="_blank" rel="noopener">WHO</a></li>
 </ol>
 ` },
 
-{ id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [["Merck LF", "<span class='pass'>Read</span>", "Aug 2026"], ["Bhutan STG lymphoedema", "<span class='pass'>Read</span>", "Table 18.4"], ["Bhutan LF endemicity", "<span class='unv'>Not found</span>", "Marked"], ["WHO MDA guideline", "<span class='unv'>Not read</span>", "—"]], "qc")}` }
+{ id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [["Merck LF", "<span class='pass'>Read</span>", "Aug 2026"], ["Bhutan STG lymphoedema", "<span class='pass'>Read</span>", "Table 18.4"], ["Bhutan LF endemicity", "<span class='pass'>Checked</span>", "Not on the WHO 2024 list; no survey from Bhutan found"], ["WHO MDA guideline", "<span class='unv'>Not read</span>", "—"]], "qc")}` }
 ]
 });
 })();

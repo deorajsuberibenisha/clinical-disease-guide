@@ -33,7 +33,7 @@ vancomycin: {
   elderly: "<p>Higher nephrotoxicity; check levels.</p>",
   inter: "<p>Aminoglycosides, piperacillin–tazobactam, loop diuretics, contrast: more kidney injury.</p>",
   ae: "<p>Infusion reaction ('red man' flushing) if infused fast: slow the infusion; nephrotoxicity; ototoxicity; neutropenia.</p>",
-  mon: "<p>Creatinine every 1–2 days; trough before the 4th dose.</p>",
+  mon: "<p>Creatinine every 1–2 days; trough before the 4th dose (child on 6-hourly doses: before the 5th).</p>",
   src: "<p>Bhutan Quick Guide to Sepsis Management 2025; ASHP/IDSA vancomycin consensus 2020; BNF.</p>"
 },
 

@@ -136,8 +136,9 @@ ${box("amber", "Before choosing antibiotics alone", `<p>An appendicolith roughly
 
 <h3>C. Complicated appendicitis</h3>
 <ul><li><b>Generalised peritonitis or sepsis:</b> resuscitate (see <a href="#/d/sepsis-adult">sepsis</a>), antibiotics within the hour, emergency appendicectomy with peritoneal washout.</li>
-<li><b>Phlegmon (mass) without abscess:</b> non-operative care with IV antibiotics, fluids and analgesia; operate if not improving.</li>
-<li><b>Abscess:</b> antibiotics plus percutaneous (image-guided) drainage for collections over about 3 cm; laparoscopic surgery by experienced surgeons is an alternative. Interval appendicectomy is not routine in adults under 40 who recover; do it for recurrent symptoms.</li>
+<li><b>Phlegmon (mass) without abscess:</b> non-operative care with IV antibiotics, fluids and analgesia; operate if not improving. From age 35 a tumour may be hidden here too: see <a href="#/d/appendix-mass">appendix mass</a> for the later operation and colon check.</li>
+<li><b>Abscess:</b> antibiotics plus percutaneous (image-guided) drainage for collections over about 3 cm; laparoscopic surgery by experienced surgeons is an alternative under 35.</li>
+<li><b>Later operation after an abscess treated without surgery:</b> from age <b>35</b>, plan appendicectomy 6–12 weeks later, because a tumour may be hidden (WSES 2025). Under 35 it is not routine; do it for recurrent symptoms or if the scan stays unclear. From 40, WSES 2020 also advises colonoscopy and a CT with contrast.${r(13, 14, 1)}</li>
 <li><b>Antibiotics after source control:</b> about <b>4 days</b> is as good as longer courses (STOP-IT); switch to oral once eating and afebrile.${r(8)}</li></ul>
 
 <h3>D. After appendicectomy</h3>
@@ -194,7 +195,7 @@ ${tbl(["Complication", "Recognition", "Management"], [
 { id: "followup", title: "Follow-up and counselling", html: `
 <ul><li>Wound review at 7–10 days (sutures out if non-absorbable); normal activity in 1–2 weeks after laparoscopy, 2–4 weeks after open surgery (no heavy lifting for about 4 weeks after open surgery).</li>
 <li>Read the histology: an unexpected tumour (neuroendocrine tumour, adenocarcinoma, mucinous neoplasm) needs specialist follow-up.</li>
-<li>After non-operative treatment: review at 2–4 weeks; in adults over 40, arrange colonoscopy or CT to exclude a tumour.</li></ul>
+<li>After non-operative treatment: review at 2–4 weeks. From age 40, arrange colonoscopy and CT to exclude a tumour (WSES 2020). After an abscess, from age 35, plan appendicectomy at 6–12 weeks (WSES 2025); if that is not possible, refer and keep up follow-up.${r(1, 13, 14)}</li></ul>
 ${box("green", "What to tell the patient", `<ul><li>"Your appendix is inflamed. Removing it is the usual cure, and you can live normally without it."</li><li>Do not eat or drink until the surgeon has seen you.</li><li>After surgery: keep the wound clean and dry for 48 hours, then shower normally.</li><li>If you were treated with antibiotics instead of surgery, finish every tablet and come back at once if the pain returns.</li></ul>`)}
 ${box("red", "Come back at once if", `<ul><li>Fever, increasing pain or swelling of the abdomen</li><li>The wound becomes red, hot or discharges pus</li><li>Repeated vomiting, or you cannot pass wind or stool</li></ul>`)}
 ` },
@@ -230,7 +231,7 @@ F.e("Refer with a note: times, score, doses, pregnancy test result")])}
 <li>Vomiting before the pain, and diarrhoea as the main symptom, point away from appendicitis, but a pelvic appendix can cause diarrhoea.</li>
 <li><b>Give analgesia early.</b> It makes the examination easier, not misleading.</li>
 <li>A normal white count does not exclude appendicitis, especially early.</li>
-<li>Over 40 with a mass or abscess: think of cancer and arrange colonoscopy later.</li></ul>
+<li>35 or over with an abscess, or 40 or over with any appendicitis treated without surgery: think of a hidden tumour and book the follow-up before discharge.</li></ul>
 ${tbl(["Mistake", "Why harmful", "Prevention"], [
 ["Missing ectopic pregnancy", "Life-threatening bleed", "hCG in all women of reproductive age"],
 ["Labelling as gastroenteritis without re-examining", "Perforation at home", "Re-examine; clear return advice"],
@@ -262,7 +263,9 @@ ${qa("Viva", "Why does the pain move from the centre to the right iliac fossa?",
 <li id="ref-8">Sawyer RG, Claridge JA, Nathens AB et al. Trial of short-course antimicrobial therapy for intraabdominal infection (STOP-IT). <i>N Engl J Med</i> 2015;372:1996–2005. <a href="https://doi.org/10.1056/NEJMoa1411162" target="_blank" rel="noopener">doi:10.1056/NEJMoa1411162</a></li>
 <li id="ref-9">Gorter RR, Eker HH, Gorter-Stam MAW et al. Diagnosis and management of acute appendicitis. EAES consensus development conference 2015. <i>Surg Endosc</i> 2016;30:4668–4690. <a href="https://doi.org/10.1007/s00464-016-5245-7" target="_blank" rel="noopener">doi:10.1007/s00464-016-5245-7</a></li>
 <li id="ref-10">Bhutan Clinical Reference app: Acute appendicitis; Appendicular lump and abscess (topic pages, Nov 2026), used as a local synthesis of the STG and WSES.</li>
-<li id="ref-12">Manterola C, Vial M, Moraga J, Astudillo P. Analgesia in patients with acute abdominal pain. <i>Cochrane Database Syst Rev</i> 2011;(1):CD005660. <a href="https://doi.org/10.1002/14651858.CD005660.pub3" target="_blank" rel="noopener">doi:10.1002/14651858.CD005660.pub3</a></li>
+<li id="ref-12" value="12">Manterola C, Vial M, Moraga J, Astudillo P. Analgesia in patients with acute abdominal pain. <i>Cochrane Database Syst Rev</i> 2011;(1):CD005660. <a href="https://doi.org/10.1002/14651858.CD005660.pub3" target="_blank" rel="noopener">doi:10.1002/14651858.CD005660.pub3</a></li>
+<li id="ref-13">Podda M, et al. Diagnosis and treatment of acute appendicitis: 2025 edition of the World Society of Emergency Surgery Jerusalem guidelines. <i>JAMA Surg</i> 2026;161:283–295 (abstract read). <a href="https://doi.org/10.1001/jamasurg.2025.6218" target="_blank" rel="noopener">doi:10.1001/jamasurg.2025.6218</a></li>
+<li id="ref-14">Giuffrida M, et al. African Delphi consensus on the WSES Jerusalem guidelines for appendicitis. <i>J Clin Med</i> 2026;15:9432 (prints recommendations 13 and 14 of the 2025 guideline). <a href="https://doi.org/10.3390/jcm15239432" target="_blank" rel="noopener">doi:10.3390/jcm15239432</a></li>
 </ol>
 ` },
 

@@ -102,7 +102,7 @@ ${tbl(["Test", "Why", "Notes", "Priority"], [
 <li>Review every few days with LFT and INR until improving. Admit if any danger sign.</li>
 <li>Hepatitis A and E: stay away from food handling, school or work until 7 days after jaundice; handwashing; notify clusters.</li></ul>
 <h3>B. Acute liver failure</h3>
-<ul><li>Refer urgently. Meanwhile: glucose monitoring (10% dextrose if low), ${dr("vitamin_k")} 10 mg IV, lactulose, avoid sedatives, treat infection, careful fluids. Pregnant women with hepatitis E: obstetric ICU, avoid early induction.</li></ul>
+<ul><li>Refer urgently. Meanwhile: glucose monitoring (10% dextrose if low), ${dr("vitamin_k")} 10 mg IV, avoid sedatives, treat infection, careful fluids. Do not give lactulose, by mouth or enema: it has not been shown to help in acute liver failure and can swell the bowel.${r(8, 9)} It is for encephalopathy in cirrhosis. See <a href="#/d/acute-liver-failure-adult">acute liver failure</a>. Pregnant women with hepatitis E: obstetric ICU, avoid early induction.</li></ul>
 <h3>C. Chronic hepatitis B</h3>
 <ul><li>Assess: HBeAg, HBV DNA, ALT, APRI, ultrasound, HIV/HCV/HDV tests.</li>
 <li>Treat by WHO 2024 criteria (calculator): ${dr("tenofovir_hbv")} 300 mg once daily, usually lifelong; creatinine and phosphate yearly. <b>Never stop in cirrhosis</b> (fatal flare).${r(2)}</li>
@@ -126,7 +126,7 @@ ${tbl(["Drug", "Adult dose", "Notes"], [
 [dr("hepb_vaccine"), "3 doses (0, 1, 6 months)", "Contacts, health workers"],
 [dr("hbig"), "500 IU IM within 24 h of exposure", "Post-exposure, non-immune"],
 [dr("vitamin_k"), "10 mg IV", "Coagulopathy in liver failure"],
-[dr("lactulose"), "15–30 mL two or three times daily", "Encephalopathy"],
+[dr("lactulose"), "15–30 mL two or three times daily", "Encephalopathy in cirrhosis only. Not for acute liver failure" + r(8, 9)],
 ["Sofosbuvir + daclatasvir / velpatasvir", "12 weeks (programme)", "Hepatitis C; not on NEML 2025"],
 ["Avoid", "NSAIDs, alcohol, herbal remedies, sedatives", "—"]])}
 ` },
@@ -212,6 +212,8 @@ ${qa("Specialist", "How is hepatitis C treated?", "Pangenotypic DAAs such as sof
 <li id="ref-5">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024, §4.5 Acute viral hepatitis; §12.4.10 Viral hepatitis (children); NEML 2025.</li>
 <li id="ref-6">World Health Organization. Updated recommendations on treatment of adolescents and children with chronic HCV infection, and HCV simplified service delivery and diagnostics. Geneva: WHO; 2022. <a href="https://www.who.int/publications/i/item/9789240052734" target="_blank" rel="noopener">who.int</a></li>
 <li id="ref-7">Bhutan Clinical Reference app: Hepatitis B; Hepatitis A and E; Acute viral hepatitis (topic pages, Nov 2026).</li>
+<li id="ref-8">Fernández J, Bassegoda O, Toapanta D, Bernal W. Acute liver failure: a practical update. <i>JHEP Rep</i> 2024;6(9):101131. <a href="https://doi.org/10.1016/j.jhepr.2024.101131" target="_blank" rel="noopener">doi:10.1016/j.jhepr.2024.101131</a></li>
+<li id="ref-9">Pan JJ, Fontana RJ. CAQ Corner: Acute liver failure management and liver transplantation. <i>Liver Transpl</i> 2022;28(10):1664–1673. <a href="https://doi.org/10.1002/lt.26503" target="_blank" rel="noopener">doi:10.1002/lt.26503</a></li>
 </ol>
 ` },
 

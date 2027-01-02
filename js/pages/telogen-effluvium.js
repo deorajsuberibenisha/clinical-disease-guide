@@ -64,7 +64,7 @@ F.b([["Yes", F.ok("Month 3–6: shedding stops. Short new hairs at the front")],
 
 { id: "conflicts", title: "Where guidelines disagree", html: `
 ${tbl(["Question", "What the sources say", "What to do here"], [
-["What is a normal pull test?", "Older teaching, also on the app's " + P("hair-loss", "hair loss") + " page: abnormal above 4–6 hairs. Study of 181 people: normal is 2 or fewer, and washing does not matter" + r(3), "0–2 normal. 3–6 doubtful: repeat in other places. More than 6 clearly abnormal"],
+["What is a normal pull test?", "Older teaching: abnormal above 4–6 hairs. Our " + P("hair-loss", "hair loss") + " page gives both limits. Study of 181 people: normal is 2 or fewer, and washing does not matter" + r(3), "0–2 normal. 3–6 doubtful: repeat in other places. More than 6 clearly abnormal"],
 ["Which ferritin is low?", "Below 30 µg/L is iron deficiency" + r(19) + ". Some hair doctors aim for above 40, 60 or 70" + r(1, 20), "Treat below 30. At 30–70 the benefit for hair is not proven"],
 ["Does low iron cause the shedding?", "381 women: iron lack was no more common with chronic shedding than in others" + r(4) + ". A pooled study found lower ferritin in women with hair loss" + r(21), "Treat the iron lack for its own sake. Do not promise hair"],
 ["Iron dose", "Older hair review: 60 mg iron three or four times a day" + r(1) + ". Merck now: 65 mg once every other day, because more is not absorbed" + r(19), "Use the newer low dose"],

@@ -93,14 +93,15 @@
   }
   ,
   lamaxdose(el, U) {
-    el.innerHTML = `<h4>Dental local anaesthetic maximum dose (Merck 2025)</h4><div class="row"><label>Weight (kg)<input type="number" data-k="wt" min="3" max="200" step="0.5"></label>${sel("ag", "Agent", [["la", "Lidocaine 2% + adrenaline"], ["l", "Lidocaine 2% plain"], ["b", "Bupivacaine 0.5% plain"]])}${sel("ad", "Adrenaline strength", [["80000", "1:80,000 (Bhutan NEML cartridge)"], ["100000", "1:100,000"], ["200000", "1:200,000"]])}<label>Cartridge volume (mL, optional)<input type="number" data-k="cv" min="0.5" max="5" step="0.1"></label><label>Already given (mL)<input type="number" data-k="giv" min="0" max="50" step="0.1"></label></div><div class="checks">${chk("card", "Cardiac disease")}</div><div class="out" aria-live="polite"></div>`;
+    el.innerHTML = `<h4>Dental local anaesthetic maximum dose (Bhutan formulary limits; adrenaline limits from Merck 2025)</h4><div class="row"><label>Weight (kg)<input type="number" data-k="wt" min="3" max="200" step="0.5"></label>${sel("ag", "Agent", [["la", "Lidocaine 2% + adrenaline"], ["l", "Lidocaine 2% plain"], ["b", "Bupivacaine 0.5% plain"]])}${sel("ad", "Adrenaline strength", [["80000", "1:80,000 (Bhutan NEML cartridge)"], ["100000", "1:100,000"], ["200000", "1:200,000"]])}<label>Cartridge volume (mL, optional)<input type="number" data-k="cv" min="0.5" max="5" step="0.1"></label><label>Already given (mL)<input type="number" data-k="giv" min="0" max="50" step="0.1"></label></div><div class="checks">${chk("card", "Cardiac disease")}</div><div class="out" aria-live="polite"></div>`;
     const go = () => {
       const g = k => U.$(`[data-k=${k}]`, el), c = k => g(k).checked, out = U.$(".out", el), L = [];
       const wt = parseFloat(g("wt").value), ag = g("ag").value, ad = +g("ad").value, cv = parseFloat(g("cv").value), giv = parseFloat(g("giv").value) || 0;
       if (isNaN(wt)) { out.innerHTML = "Enter weight."; return; }
-      const P = { la: [7, 500, 20, "lidocaine with adrenaline"], l: [5, 300, 20, "lidocaine plain"], b: [2, 175, 5, "bupivacaine plain"] }[ag];
+      if (wt < 3 || wt > 200 || giv < 0) { out.innerHTML = "Check the numbers: weight 3 to 200 kg, and no minus values."; return; }
+      const P = { la: [7, 500, 20, "lidocaine with adrenaline"], l: [3, 200, 20, "lidocaine plain"], b: [2, 150, 5, "bupivacaine plain"] }[ag];
       const mg = Math.min(P[0] * wt, P[1]), ml = mg / P[2];
-      L.push(`<b>Maximum ${P[3]}: ${mg.toFixed(0)} mg = ${ml.toFixed(1)} mL</b> (${P[0]} mg/kg, ceiling ${P[1]} mg; ${P[2]} mg/mL).` + (!isNaN(cv) ? ` ≈ ${(ml / cv).toFixed(1)} cartridges of ${cv} mL.` : ""));
+      L.push(`<b>Maximum ${P[3]}: ${mg.toFixed(0)} mg = ${ml.toFixed(1)} mL</b> (${P[0]} mg/kg, ceiling ${P[1]} mg; ${P[2]} mg/mL).` + (cv > 0 ? ` ≈ ${(ml / cv).toFixed(1)} cartridges of ${cv} mL.` : ""));
       let lim = ml;
       if (ag === "la") {
         const adPerMl = 1000 / ad; // mg per mL

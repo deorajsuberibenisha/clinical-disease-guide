@@ -116,7 +116,7 @@ ${tbl(["PAS", "Probability", "What to do"], [
 <li><b>Shock</b> (poor perfusion): ${dr("ringer_lactate", "Ringer's lactate")} or 0.9% saline 10 mL/kg over 5–10 minutes, reassess, repeat; senior help (see <a href="#/d/sepsis-child">sepsis in children</a>).</li>
 <li><b>Maintenance fluid:</b> isotonic fluid (0.9% saline with 5% dextrose, or Ringer's lactate) by the Holliday–Segar formula; check sodium and glucose daily.</li>
 <li><b>Analgesia:</b> ${dr("paracetamol")} 15 mg/kg; ${dr("morphine")} 0.1 mg/kg IV titrated for moderate to severe pain. Pain relief does not hide the diagnosis.</li>
-<li><b>Antibiotics:</b> ${dr("ceftriaxone")} 80 mg/kg once daily (max 2 g) + ${dr("metronidazole")} 7.5 mg/kg 8-hourly (max 500 mg); or ${dr("coamoxiclav")} 30 mg/kg 8-hourly. STG alternative: ${dr("ampicillin")} 50 mg/kg 6-hourly + metronidazole, adding ${dr("gentamicin")} 7.5 mg/kg daily if complicated.${r(7)}</li>
+<li><b>Antibiotics:</b> ${dr("ceftriaxone")} 80 mg/kg once daily (max 2 g) + ${dr("metronidazole")} 7.5 mg/kg 8-hourly (max 500 mg); or ${dr("coamoxiclav")} 30 mg/kg 8-hourly. STG alternative: ${dr("ampicillin")} 50 mg/kg 6-hourly (max 2 g) + metronidazole, adding ${dr("gentamicin")} 7.5 mg/kg daily if complicated.${r(7)}</li>
 <li>Antiemetic: ${dr("ondansetron")} 0.15 mg/kg (max 4 mg).</li></ol>
 
 <h3>B. Uncomplicated appendicitis</h3>

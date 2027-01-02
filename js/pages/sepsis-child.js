@@ -129,7 +129,7 @@ ${tbl(["Choice", "Dose", "Duration / note"], [
 [dr("ceftriaxone", "Ceftriaxone"), "80–100 mg/kg IV once daily (or divided 12-hourly), max 4 g/day; meningitis 100 mg/kg/day", "7–10 days; first choice in shock or suspected meningitis"],
 [dr("ampicillin", "Ampicillin") + " + " + dr("gentamicin", "gentamicin"), "Ampicillin 50 mg/kg IV 6-hourly + gentamicin 7.5 mg/kg IV once daily", "7–10 days"],
 ["Add " + dr("cloxacillin", "cloxacillin"), "25 mg/kg IV 6-hourly (50 mg/kg in severe staphylococcal infection)", "Skin/bone source, pneumatoceles, or septic shock"],
-["Add " + dr("vancomycin", "vancomycin"), "15 mg/kg IV 6-hourly", "Suspected MRSA or resistant pneumococcal meningitis (referral)"],
+["Add " + dr("vancomycin", "vancomycin"), "15 mg/kg IV 6-hourly, each dose over at least 1 hour. Maximum 500 mg a dose (2 g a day) until a blood level guides the dose; Melbourne allows up to 750 mg a dose, so ask the specialist early for a child over 33 kg. 20 kg: 300 mg" + r(7, 8, 9), "Suspected MRSA or resistant pneumococcal meningitis (referral). Bhutan's books differ: the 2018 antibiotic guideline gives 6-hourly for MRSA meningitis and bone infection; the 2022 formulary gives 8-hourly, up to 2 g a day. Check creatinine, and the level before the 5th dose. Kidney injury: give the first dose in full, then ask the specialist; later doses need longer gaps, by level" + r(7, 8, 9)],
 ["Add " + dr("azithromycin", "azithromycin") + " or " + dr("doxycycline", "doxycycline"), "Azithromycin 10 mg/kg IV daily; doxycycline 2.2 mg/kg BD", "Scrub typhus or leptospirosis suspected"],
 ["Hospital-acquired, neutropenic, malnourished not responding", dr("piptazo", "Piperacillin–tazobactam") + " 100 mg/kg 8-hourly or " + dr("meropenem", "meropenem") + " 20 mg/kg 8-hourly", "Specialist; de-escalate on culture"]])}
 <p class="qn">IMNCI 2024 §11.7; NEMF 2022.${r(1, 7)}</p>
@@ -151,7 +151,7 @@ ${tbl(["Drug", "Dose", "Notes", "Bhutan (NEML 2025)"], [
 [dr("ampicillin", "Ampicillin"), "50 mg/kg 6-hourly", "With gentamicin", "Listed"],
 [dr("gentamicin", "Gentamicin"), "7.5 mg/kg once daily", "Kidney function", "Listed"],
 [dr("cloxacillin", "Cloxacillin"), "25–50 mg/kg 6-hourly", "Staphylococcal", "Listed"],
-[dr("vancomycin", "Vancomycin"), "15 mg/kg 6-hourly", "MRSA", "NRH/RRH"],
+[dr("vancomycin", "Vancomycin"), "15 mg/kg 6-hourly over at least 1 hour (max 2 g a day until levels guide the dose)", "MRSA; levels and kidney function", "NRH/RRH"],
 [dr("ringer_lactate", "Ringer's lactate"), "10–20 mL/kg boluses", "Reassess each", "To PHC"],
 [dr("adrenaline_inf", "Adrenaline"), "0.05–0.3 µg/kg/min", "Cold shock", "To PHC (ampoules)"],
 [dr("noradrenaline", "Noradrenaline"), "0.05–0.3 µg/kg/min", "Warm shock", "NRH/RRH/DH"],
@@ -228,6 +228,8 @@ ${qa("Viva", "How do you make up an adrenaline infusion for a child simply?", "0
 <li id="ref-5">Maitland K, Kiguli S, Opoka RO, et al. Mortality after fluid bolus in African children with severe infection (FEAST). N Engl J Med 2011;364:2483–2495. <a href="https://doi.org/10.1056/NEJMoa1101549" target="_blank" rel="noopener">doi:10.1056/NEJMoa1101549</a></li>
 <li id="ref-6">World Health Organization. Pocket book of hospital care for children, 2nd ed. 2013; Updated guideline: paediatric emergency triage, assessment and treatment (ETAT). 2016.</li>
 <li id="ref-7">Ministry of Health, Bhutan. National Essential Medicines Formulary 2022 and NEML 2025.</li>
+<li id="ref-8">Ministry of Health, Bhutan. National Antibiotic Guideline 2018: child doses for MRSA bone infection (page 40) and MRSA meningitis (page 45); Quick Guide to Sepsis Management 2025, §4.4 (adult guide: full doses for the first 24 hours whatever the kidney function).</li>
+<li id="ref-9">Royal Children's Hospital Melbourne. Clinical Practice Guideline: vancomycin. <a href="https://www.rch.org.au/clinicalguide/guideline_index/vancomycin/" target="_blank" rel="noopener">rch.org.au</a></li>
 </ol>
 ` },
 

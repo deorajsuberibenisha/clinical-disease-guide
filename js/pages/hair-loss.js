@@ -14,7 +14,7 @@
    acetonide 2.5–5 mg/mL, 0.1–3 mL every 4–8 weeks (adults, treatment of choice); clobetasol 0.05% BD ~4 weeks; anthralin; minoxidil; topical
    immunotherapy; JAK inhibitors; methotrexate 15–25 mg weekly refractory; hairpieces).
    Bhutan STG 2024 superficial fungal infections: tinea capitis = patchy hair loss with scaling; KOH mount (grep, read). NEML 2025: griseofulvin 250 mg,
-   clobetasol 0.05% (RRH), betamethasone (RRH), triamcinolone 40 mg/mL (DH) listed; minoxidil and finasteride not found. Child griseofulvin dose: see
+   clobetasol 0.05% (RRH), betamethasone (RRH), triamcinolone 40 mg/mL (DH) listed; finasteride 5 mg (DH, for prostate) listed; minoxidil and finasteride 1 mg not found. Child griseofulvin dose: see
    fungal-skin page / drug card. */
 (function () {
 const P = (id, t) => `<a href="#/d/${id}">${t}</a>`;
@@ -36,7 +36,7 @@ sections: [
 <div><h4>Red flags</h4><p>Virilisation in women; systemic illness or possible poisoning; scarring ${r(1)}.</p></div>
 <div><h4>Treat</h4><p>Cause first; minoxidil for pattern loss; steroid for areata; oral antifungal for tinea capitis ${r(1)} ${r(2)} ${r(3)}.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>The STG lists patchy hair loss with scaling as tinea capitis; confirm with KOH mount ${r(3)}. Griseofulvin is on the NEML 2025; clobetasol and betamethasone are supplied to referral hospitals; minoxidil and finasteride were not found ${r(4)}. Tight hair styles (traction) and post-partum shedding are common complaints ${LB.loc()}.</p>`)}
+${box("bt", "Bhutan note", `<p>The STG lists patchy hair loss with scaling as tinea capitis; confirm with KOH mount ${r(3)}. Griseofulvin is on the NEML 2025; clobetasol and betamethasone are supplied to referral hospitals; minoxidil and the 1 mg finasteride hair tablet are not listed; finasteride 5 mg is listed down to district hospitals, for an enlarged prostate ${r(4)}. Tight hair styles (traction) and post-partum shedding are common complaints ${LB.loc()}.</p>`)}
 ` },
 
 { id: "overview", title: "Types and causes", html: `
@@ -67,7 +67,7 @@ ${tbl(["Topic", "Position"], [
 <ul>
 <li>History: onset, shedding vs thinning, patchy vs diffuse, itch/scale, hair care (braids, heat), drugs, illness/delivery 3–4 months ago, diet, thyroid symptoms, menstrual/virilisation, family history ${r(1)}.</li>
 <li>Examination: pattern, scarring, scale, broken hairs, part width, pull test, nails (pitting in areata), whole skin, thyroid ${r(1)} ${r(2)}.</li>
-<li>Pull test: ~40 hairs gently pulled in 3 areas; &gt;4–6 hairs per pull = active shedding ${r(1)}.</li>
+<li>Pull test: ~40 hairs gently pulled in 3 areas; 2 hairs or fewer per pull is normal ${r(1)} ${r(5)}; 3 or more is above normal, so repeat in other places; &gt;4–6 hairs per pull = active shedding ${r(1)}.</li>
 </ul>
 <h3>The typical patient</h3>
 <p>A 29-year-old woman delivered 4 months ago and now finds handfuls of hair on her pillow; the scalp is normal and the pull test is positive. → Telogen effluvium: reassure that it regrows over months; check haemoglobin/ferritin and thyroid if symptoms ${r(1)}.</p>
@@ -120,7 +120,7 @@ ${tbl(["Finding", "Think of"], [
 { id: "drugs", title: "Medicines", html: `
 ${tbl(["Drug", "Use", "NEML 2025 " + r(4)], [
 ["Minoxidil (topical/oral)", "Pattern loss; adjunct in areata " + r(1), "Not found"],
-["Finasteride 1 mg", "Male pattern loss " + r(1), "Not found"],
+["Finasteride 1 mg", "Male pattern loss " + r(1), "1 mg not listed. 5 mg is listed (DH), for enlarged prostate"],
 ["Triamcinolone acetonide", "Intralesional, alopecia areata " + r(2), "40 mg/mL listed (DH)"],
 ["Clobetasol 0.05%", "Topical, alopecia areata " + r(2), "Listed (RRH)"],
 ["Griseofulvin", "Tinea capitis " + r(3), "250 mg listed"]
@@ -164,7 +164,7 @@ ${tbl(["Mistake", "Why harmful", "Prevention"], [
 { id: "qbank", title: "Question bank", html: `
 ${qa("Intern/MO", "Hair shedding 3 months after typhoid fever — diagnosis?", "Telogen effluvium.")}
 ${qa("Intern/MO", "Characteristic hairs at the edge of alopecia areata patches?", "Short broken 'exclamation-mark' hairs.")}
-${qa("Registrar", "Positive pull test?", "More than 4–6 hairs per pull of ~40 hairs.")}
+${qa("Registrar", "Positive pull test?", "More than 4–6 hairs per pull of ~40 hairs. Normal is 2 or fewer, so 3 or more is already above normal: repeat in other places.")}
 ${qa("Specialist", "First-line treatment of limited alopecia areata in adults?", "Intralesional triamcinolone acetonide (2.5–5 mg/mL every 4–8 weeks).")}
 ` },
 
@@ -174,10 +174,11 @@ ${qa("Specialist", "First-line treatment of limited alopecia areata in adults?",
 <li id="ref-2">Merck Manual Professional. Alopecia areata. Last updated Sept 2026. <a href="https://www.merckmanuals.com/professional/dermatologic-disorders/hair-disorders/alopecia-areata" target="_blank" rel="noopener">merckmanuals.com</a></li>
 <li id="ref-3">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024, superficial fungal infections (tinea capitis).</li>
 <li id="ref-4">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li>
+<li id="ref-5">McDonald KA, et al. Hair pull test: evidence-based update and revision of guidelines. J Am Acad Dermatol 2017;76:472–7. <a href="https://doi.org/10.1016/j.jaad.2016.10.002" target="_blank" rel="noopener">doi</a></li>
 </ol>
 ` },
 
-{ id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [["Merck alopecia + areata", "<span class='pass'>Read</span>", "Sept 2026"], ["Bhutan STG tinea", "<span class='pass'>Read</span>", "Patchy loss with scale"], ["Minoxidil/finasteride doses", "<span class='unv'>Single source</span>", "Merck only; not on NEML"], ["Griseofulvin child dose", "<span class='unv'>Not on this page</span>", "Use drug card / fungal page"]], "qc")}` }
+{ id: "qc", title: "Quality check and review status", html: `${tbl(["Check", "Result", "Note"], [["Merck alopecia + areata", "<span class='pass'>Read</span>", "Sept 2026"], ["Bhutan STG tinea", "<span class='pass'>Read</span>", "Patchy loss with scale"], ["Minoxidil/finasteride doses", "<span class='unv'>Single source</span>", "Merck only; minoxidil and finasteride 1 mg not on NEML"], ["Griseofulvin child dose", "<span class='unv'>Not on this page</span>", "Use drug card / fungal page"]], "qc")}` }
 ]
 });
 })();

@@ -34,13 +34,14 @@
         if (!n(w) || w < 3 || w > 250 || !n(c) || c <= 0 || c > 10 || (n(vol) && (vol < 0 || vol > 500))) return null;
         const drugs = [g("lido") && "lido", g("bupi") && "bupi", g("prilo") && "prilo"].filter(Boolean);
         if (drugs.length !== 1) { L.push("Select one local anaesthetic."); return L; }
-        const d = drugs[0], mgkg = d === "lido" ? (g("adr") ? 7 : 3) : d === "bupi" ? (g("adr") ? 2.5 : 2) : (g("adr") ? 8 : 6);
-        let max = mgkg * w; const cap = d === "bupi" ? 150 : d === "lido" ? (g("adr") ? 500 : 300) : 600;
+        const d = drugs[0], mgkg = d === "lido" ? (g("adr") ? 7 : 3) : d === "bupi" ? (g("adr") ? 2.5 : 2) : 6;
+        let max = mgkg * w; const cap = d === "bupi" ? 150 : d === "lido" ? (g("adr") ? 500 : 200) : 400;
         if (max > cap) max = cap;
         if (g("frail")) max *= 0.7;
         const mgml = c * 10, mlmax = max / mgml;
-        L.push("Maximum " + max.toFixed(0) + " mg (" + mgkg + " mg/kg" + (g("frail") ? ", reduced ~30%" : "") + ") = " + mlmax.toFixed(1) + " mL of " + c + "% (" + mgml + " mg/mL).");
+        L.push("Maximum " + max.toFixed(0) + " mg (" + mgkg + " mg/kg, never above " + cap + " mg" + (g("frail") ? ", reduced ~30%" : "") + ") = " + mlmax.toFixed(1) + " mL of " + c + "% (" + mgml + " mg/mL).");
         if (n(vol)) L.push(vol > mlmax ? "Planned " + vol + " mL EXCEEDS the maximum — reduce volume or concentration." : "Planned " + vol + " mL (" + (vol * mgml).toFixed(0) + " mg) is within the limit.");
+        if (d === "prilo") { const b = Math.min(3 * w, 240); L.push("This limit is for a nerve block or the skin. BIER BLOCK IS LOWER: 3 mg/kg of plain 0.5% = " + b.toFixed(0) + " mg = " + (b / 5).toFixed(0) + " mL of 0.5% (never above 240 mg). No adrenaline and no preservative."); }
         L.push("Aspirate, inject incrementally, monitor ≥ 30 min; have 20% lipid emulsion available (1.5 mL/kg bolus for LAST).");
         return L;
       });

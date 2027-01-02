@@ -15,7 +15,7 @@ sections: [
 <div><h4>PECARN</h4><p>High risk (altered mental state, skull fracture signs) → CT. Intermediate → observe or CT. Very low → no CT.</p></div>
 <div><h4>Severe injury</h4><p>Airway, oxygen, BP for age, glucose, head up 30°, ${dr("hypertonic_saline", "3% saline")} for herniation, refer.</p></div>
 <div><h4>Infants</h4><p>Bulging fontanelle, irritability, vomiting, poor feeding; think <b>abusive head trauma</b>.</p></div>
-<div><h4>STG</h4><p>Oxygen, IV saline, stat antibiotic (open or basal fracture), refer immediately with an escort.</p></div>
+<div><h4>STG</h4><p>Oxygen, head up 15–30°, IV saline, one stat antibiotic dose before transfer, refer immediately with an escort. It does not ask for a course.</p></div>
 </div>
 ${box("bt", "Bhutan note", `<p>STG §12.1.4 (acute brain injury in children) asks for oxygen, IV normal saline, a stat antibiotic and immediate escorted referral. CT and neurosurgery are mainly at the national referral hospital, so PECARN helps decide who must travel and who can be observed safely. ${LB.bt()}</p>`)}
 ` },
@@ -38,7 +38,7 @@ F.ok("Same goals as adults, with age-specific blood pressure and fluids")])}
 { id: "conflicts", title: "Where guidance differs", html: `
 ${tbl(["Topic", "Bhutan STG", "International (PECARN, NICE NG232)", "This guide"], [
 ["Imaging decision", "Refer", "PECARN or NICE child CT rules", "PECARN " + LB.loc()],
-["Antibiotics", "Stat antibiotic", "Not routine; consider in open or basal fracture per local policy", "Give for open or basal fractures only"]])}
+["Antibiotics", "Stat dose of any available antibiotic before referral, for every acute brain injury; fracture type not stated" + r(4) + ". Emergency manual 2018: first-generation cephalosporin for a penetrating injury, heavy dirt or a CSF leak" + r(6), "Cochrane 2015: 5 trials, 208 people with a basal fracture. No clear fall in meningitis or death, with or without a CSF leak" + r(5), "Open or penetrating wound: treat. Closed basal fracture: no routine course, even with a leak; watch for fever. One stat dose before a long transfer follows the STG. See <a href=\"#/d/skull-base-fracture\">skull base fracture</a>"]])}
 ` },
 
 { id: "presentation", title: "Assessment", html: `
@@ -74,7 +74,8 @@ ${tbl(["Consider", "Why"], [["Abusive head trauma", "Infants: unexplained or inc
 <li>Head up 30°, neutral neck; avoid fever.</li>
 <li>Herniation: ${dr("hypertonic_saline", "3% saline")} 3–5 mL/kg over 10–20 minutes, or ${dr("mannitol")} 0.5–1 g/kg; urgent neurosurgery.</li>
 <li>${dr("tranexamic_acid")} 15 mg/kg (max 1 g) within 3 hours is used by many trauma services (evidence extrapolated from adults).</li>
-<li>Open or basal skull fracture: antibiotic per STG (e.g. ceftriaxone); tetanus prophylaxis.</li>
+<li>Open or penetrating skull fracture: antibiotic (e.g. ceftriaxone); tetanus prophylaxis.</li>
+<li>Closed basal skull fracture, with or without CSF leak: no routine antibiotic course, because trials do not show that it prevents meningitis.${r(5)} The STG asks for one stat dose before a child with brain injury is referred: give it, or ask the receiving doctor.${r(4)} Fever with neck stiffness or new drowsiness: treat as meningitis at once.</li>
 <li>Refer immediately with an escort (STG).</li></ol>
 <h3>C. Suspected abuse</h3>
 <p>Admit, protect, document carefully, involve senior paediatrics and child protection services.</p>
@@ -136,6 +137,8 @@ ${qa("Intern/MO", "Name features suggesting abusive head trauma.", "Inconsistent
 <li id="ref-2">National Institute for Health and Care Excellence. Head injury: assessment and early management (NG232). 2023. <a href="https://www.nice.org.uk/guidance/ng232" target="_blank" rel="noopener">nice.org.uk</a></li>
 <li id="ref-3">Kochanek PM, Tasker RC, Carney N et al. Guidelines for the management of pediatric severe traumatic brain injury, third edition. <i>Pediatr Crit Care Med</i> 2019;20(3S Suppl 1):S1–S82. <a href="https://doi.org/10.1097/PCC.0000000000001735" target="_blank" rel="noopener">doi:10.1097/PCC.0000000000001735</a></li>
 <li id="ref-4">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024, §12.1.4 Acute brain injury.</li>
+<li id="ref-5">Ratilal BO, Costa J, Pappamikail L, Sampaio C. Antibiotic prophylaxis for preventing meningitis in patients with basilar skull fractures. <i>Cochrane Database Syst Rev</i> 2015;(4):CD004884. <a href="https://doi.org/10.1002/14651858.CD004884.pub4" target="_blank" rel="noopener">doi:10.1002/14651858.CD004884.pub4</a></li>
+<li id="ref-6">Emergency Medical Services Division, Ministry of Health, Bhutan. Clinical Orientation Manual 2018, chapter 11 (head injury).</li>
 </ol>
 ` },
 

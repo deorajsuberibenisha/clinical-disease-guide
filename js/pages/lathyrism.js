@@ -183,7 +183,7 @@ ${box("red", "Baclofen: never stop suddenly", `<p>Sudden stopping can cause hall
 <li><b>Child, 20 kg.</b> The tablet is not suitable. Ask the child specialist about a liquid.</li></ul>
 <h3>The evidence in lathyrism itself</h3>
 <p>One blinded Ethiopian trial gave tolperisone 150 mg twice a day or a dummy tablet to 72 patients for 12 weeks. Of those on the drug, 75% felt better against 39%. Stiffness fell and walking was faster, mostly in milder stages.${r(19)} It is not on our list, and the summary gives no long-term result. Baclofen, diazepam and tizanidine have no trial in lathyrism that we could find; their use rests on other causes of stiffness.</p>
-<p>The daily top dose of baclofen on our ${P("spasticity-management", "spasticity page")} is 100–120 mg. The labels read for this page stop at 80 mg (US), or 100 mg outside hospital (UK), so this page uses the lower figure.</p>
+<p>Our ${P("spasticity-management", "spasticity page")} uses the same top dose of baclofen, 80 mg a day. The labels read for this page stop at 80 mg (US), or 100 mg outside hospital (UK), so this page uses the lower figure.</p>
 <h3>Not useful</h3>
 <p>Steroids, antibiotics and repeated vitamin injections have no proven place. Give ${dr("vitamin_b12", "vitamin B12")} only when lack is found or cannot be excluded soon.</p>
 ` },

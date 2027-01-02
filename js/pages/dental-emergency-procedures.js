@@ -52,7 +52,7 @@ sections: [
 
 { id: "glance", title: "At a glance", html: `
 <div class="glance">
-<div><h4>Max dose</h4><p>Lidocaine plain 5 mg/kg (max 300 mg); with adrenaline 7 mg/kg (max 500 mg); 2% = 20 mg/mL ${r(1)}.</p></div>
+<div><h4>Max dose</h4><p>Lidocaine plain 3 mg/kg (max 200 mg, Bhutan formulary ${r(7)}; Merck allows 5 mg/kg, max 300 mg); with adrenaline 7 mg/kg (max 500 mg); 2% = 20 mg/mL ${r(1)}.</p></div>
 <div><h4>Heart patients</h4><p>Adrenaline-containing solution ≤ 3.5 mL of 1:100,000 (Merck) or plain ${r(1)} ${r(5)}.</p></div>
 <div><h4>Abscess</h4><p>Block away from pus; aspirate, 1–2 cm incision to bone, open haemostat, irrigate, drain; review 1–2 days ${r(1)}.</p></div>
 <div><h4>Send to ED/OMFS</h4><p>High fever, tachycardia, stridor, muffled voice, skin involvement, irradiated jaw, near tumour or fracture ${r(1)} ${r(2)}.</p></div>
@@ -141,9 +141,9 @@ ${tbl(["Finding", "Action"], [
 ` },
 
 { id: "drugs", title: "Medicines", html: `${tbl(["Medicine", "Dose / note"], [
-["Lidocaine (lignocaine) 2% plain", "5 mg/kg, max 300 mg " + r(1)],
+["Lidocaine (lignocaine) 2% plain", "3 mg/kg, max 200 mg (Bhutan formulary " + r(7) + "). Merck allows 5 mg/kg, max 300 mg " + r(1)],
 ["Lidocaine 2% + adrenaline", "7 mg/kg, max 500 mg; NEML 1:80,000 cartridge " + r(1) + " " + LB.loc()],
-["Bupivacaine 0.5% plain", "2 mg/kg, max 175 mg; longer action " + r(1)],
+["Bupivacaine 0.5% plain", "2 mg/kg, max 150 mg (Bhutan formulary " + r(7) + "; Merck 175 mg); longer action " + r(1)],
 ["Topical lidocaine 5% / benzocaine 20%", "Absorbed — count it; benzocaine → methaemoglobinaemia " + r(1)],
 [dr("amoxicillin"), "STG 250–500 mg 8-hourly × 5 days " + r(6)],
 [dr("ibuprofen") + ", " + dr("paracetamol"), "Analgesia " + r(1) + " " + r(6)]
@@ -207,6 +207,7 @@ ${qa("Specialist", "Absolute contraindications to emergency extraction?", "Heavi
 <li id="ref-4">Merck Manual Professional. How To Do a Mental Nerve Block; Infraorbital Nerve Block (Intraoral); Supraperiosteal Infiltration. May 2025. <a href="https://www.merckmanuals.com/professional/dental-disorders/how-to-do-dental-procedures/how-to-do-a-mental-nerve-block" target="_blank" rel="noopener">merckmanuals.com</a></li>
 <li id="ref-5">Merck Manual Professional. Systemic Disorders and the Mouth. Sulyanto R. Jun 2026. <a href="https://www.merckmanuals.com/professional/dental-disorders/approach-to-the-dental-patient/systemic-disorders-and-the-mouth" target="_blank" rel="noopener">merckmanuals.com</a></li>
 <li id="ref-6">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024. 17.1 Toothache; National Essential Medicines List (dental cartridge).</li>
+<li id="ref-7">Ministry of Health, Bhutan. National Essential Medicines Formulary 2022 (lignocaine max 200 mg, 500 mg with adrenaline; bupivacaine max 150 mg) and 2016 edition (lignocaine 3 mg/kg plain).</li>
 </ol>
 ` },
 

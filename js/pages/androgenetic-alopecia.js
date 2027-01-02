@@ -23,7 +23,7 @@ sections: [
 <div><h4>When to judge</h4><p>After at least 6 months. Early extra shedding can happen.${r(1, 9)}</p></div>
 <div><h4>Not this disease</h4><p>Sudden or patchy loss, scale, pain, or a shiny bare scalp.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>The Standard Treatment Guidelines 2024 have no section on pattern hair loss.${r(10)} In the 2025 medicines list, minoxidil, dutasteride and the 1 mg finasteride tablet are not listed at any level. Finasteride <b>5 mg</b> is listed down to district hospitals, for an enlarged prostate. Spironolactone 25 mg is also listed down to district level.${r(11)} The older page on ${P("hair-loss", "hair loss")} says finasteride is not in the list. That is true only of the 1 mg hair tablet. Most patients pay for treatment themselves, so tell them the yearly cost before they start. Local practice may differ.</p>`)}
+${box("bt", "Bhutan note", `<p>The Standard Treatment Guidelines 2024 have no section on pattern hair loss.${r(10)} In the 2025 medicines list, minoxidil, dutasteride and the 1 mg finasteride tablet are not listed at any level. Finasteride <b>5 mg</b> is listed down to district hospitals, for an enlarged prostate. Spironolactone 25 mg is also listed down to district level.${r(11)} See also ${P("hair-loss", "hair loss")}. Most patients pay for treatment themselves, so tell them the yearly cost before they start. Local practice may differ.</p>`)}
 ` },
 
 { id: "overview", title: "What it is, who gets it, and why it matters", html: `

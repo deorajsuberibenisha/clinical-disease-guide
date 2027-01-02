@@ -18,7 +18,7 @@ sections: [
 <div><h4>Trauma + pain</h4><p>Compartment.</p></div>
 <div><h4>Chronic</h4><p>Venous, lymphatic.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>Doppler ultrasound is available at most regional and many district hospitals; D-dimer availability varies — where it is unavailable, use Wells with ultrasound; lymphatic filariasis has been targeted for elimination in southern Bhutan but chronic lymphoedema persists ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>Doppler ultrasound is available at most regional and many district hospitals; D-dimer availability varies — where it is unavailable, use Wells with ultrasound; chronic lymphoedema needs long-term skin care and follow-up ${LB.loc()}.</p><p><b>Filariasis:</b> WHO's 2024 report names nine countries of its South-East Asia Region with lymphatic filariasis, and Bhutan is not one of them.${r(4,5)} India, Nepal and Bangladesh are (WHO counted Bangladesh as cleared by October 2024, but an old infection can still cause swelling). No survey from Bhutan was found, so ask about living or working in those countries; do not rule it out by address alone.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Overview", html: `
@@ -96,7 +96,9 @@ ${qa("Specialist", "Negative scan, positive D-dimer?", "Repeat scan 6–8 days."
 <ol>
 <li id="ref-1">NICE NG158. Venous thromboembolic diseases (via search summary). <a href="https://www.nice.org.uk/guidance/ng158/chapter/recommendations" target="_blank" rel="noopener">NICE</a></li>
 <li id="ref-2">NICE QS201. Statement 3: Wells score and ultrasound (via search summary). <a href="https://www.nice.org.uk/guidance/qs201/chapter/quality-statement-3-proximal-leg-vein-ultrasound-scan-for-a-likely-deep-vein-thrombosis-wells" target="_blank" rel="noopener">NICE</a></li>
-<li id="ref-3">NICE NG158 visual summary (via search summary). <a href="https://nice.org.uk/guidance/ng158/resources/visual-summary-pdf-11193380893" target="_blank" rel="noopener">NICE</a></li></ol>
+<li id="ref-3">NICE NG158 visual summary (via search summary). <a href="https://nice.org.uk/guidance/ng158/resources/visual-summary-pdf-11193380893" target="_blank" rel="noopener">NICE</a></li>
+<li id="ref-4">World Health Organization. Global programme to eliminate lymphatic filariasis: progress report, 2024. Wkly Epidemiol Rec 2025;100(40):439–449 (Table 1). <a href="https://www.who.int/publications/i/item/who-wer10040-439-449" target="_blank" rel="noopener">WHO</a></li>
+<li id="ref-5">Kapa DR, Mohamed AJ. Progress and impact of 20 years of a lymphatic filariasis elimination programme in South-East Asia. Int Health 2020;13:S17–21. <a href="https://doi.org/10.1093/inthealth/ihaa056" target="_blank" rel="noopener">doi</a></li></ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `

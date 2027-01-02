@@ -78,10 +78,10 @@
       });
     },
     repecalc(el, U) {
-      build(el, U, "Re-expansion pulmonary oedema", [["days", "Days of lung collapse before drainage", "e.g. 8"], ["vol", "Volume drained (mL)", "e.g. 1800"], ["spo2", "Oxygen saturation (%)", "e.g. 88"], ["mins", "Minutes since drainage", "e.g. 40"]], [["cough", "Persistent cough or chest tightness during drainage"], ["unilat", "Oedema confined to the DRAINED side"], ["smoke", "Smoking history"], ["effusion", "Large pleural effusion rather than pneumothorax"], ["clamped", "Drain clamped intermittently"], ["diuresed", "Diuretic already given"]], (v, g) => {
+      build(el, U, "Re-expansion pulmonary oedema", [["days", "Days of lung collapse before drainage", "e.g. 8"], ["vol", "Fluid drained (mL; 0 if air only)", "e.g. 1800"], ["spo2", "Oxygen saturation (%)", "e.g. 88"], ["mins", "Minutes since drainage", "e.g. 40"]], [["cough", "Persistent cough or chest tightness during drainage"], ["unilat", "Oedema confined to the DRAINED side"], ["smoke", "Smoking history"], ["effusion", "Drain is for FLUID (effusion). Leave empty if it is for air (pneumothorax)"], ["clamped", "Drain is clamped now"], ["diuresed", "Diuretic already given"]], (v, g) => {
         const d = v("days"), vol = v("vol"), sp = v("spo2"), m = v("mins"), L = [];
         if (!n(d) || d < 0 || d > 400 || !n(vol) || vol < 0 || vol > 15000 || !n(sp) || sp < 30 || sp > 100 || !n(m) || m < 0 || m > 5000) return null;
-        if (g("cough")) L.push("PERSISTENT COUGH OR CHEST TIGHTNESS DURING DRAINAGE: that is the warning sign, and drainage should stop at that moment. This complication is caused by the operator, not the disease.");
+        if (g("cough")) L.push("PERSISTENT COUGH OR CHEST TIGHTNESS DURING DRAINAGE: that is the warning sign. " + (g("effusion") ? "Stop and clamp the drain now." : "With a pneumothorax stop any suction, give oxygen and call a senior, but do not clamp a bubbling drain.") + " This complication is caused by the operator, not the disease.");
         if (vol > 1500) L.push("Volume drained " + vol + " mL: above the 1 to 1.5 litre limit advised for a single sitting. It is mostly described after drainage of more than about a litre.");
         else if (vol > 1000) L.push("Volume drained " + vol + " mL: at the limit. Stop here rather than draining to dryness.");
         else L.push("Volume drained " + vol + " mL: within the usual limit for one sitting.");
@@ -92,7 +92,7 @@
         if (g("unilat")) L.push("OEDEMA CONFINED TO THE DRAINED SIDE: that confirms the diagnosis, since unilateral oedema is otherwise rare. Symptoms appear within the first hour and worsen over 24 to 48 hours.");
         L.push("Saturation " + sp + "% at " + m + " minutes. " + (sp < 92 ? "Give high-flow oxygen with continuous positive airway pressure; ventilate if oxygenation fails." : "Continue oxygen and close monitoring through the next 24 to 48 hours."));
         L.push(g("diuresed") ? "DIURETIC GIVEN: watch for hypotension. The oedema is permeability-driven and the patient may be hypovolaemic because fluid has shifted into the lung." : "Use a diuretic cautiously if at all — assess volume status first, since aggressive diuresis causes hypotension here.");
-        L.push(g("clamped") ? "Drain clamped intermittently: correct after a long-collapsed lung." : "After a long-collapsed lung, clamp the drain intermittently rather than allowing free and rapid re-expansion. Prevention deserves the emphasis, since mortality is appreciable in severe cases.");
+        L.push(g("effusion") ? "Drain for FLUID: clamp after 1 to 1.5 litres, or at once for repeated cough or chest pain, and let the rest out later in steps. If the drain bubbles, air is leaking: do not keep it clamped." : "Drain for AIR: do not clamp a bubbling drain, even after a long collapse, because this can cause a tension pneumothorax. No routine suction at the start. The drain must be open and working before CPAP." + (g("clamped") ? " THE DRAIN IS CLAMPED NOW: if it was bubbling, or the patient is worse, unclamp it at once and call a senior." : ""));
         return L;
       });
     },

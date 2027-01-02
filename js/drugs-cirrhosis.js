@@ -64,7 +64,7 @@ lactulose: {
   bt: "Listed: 10 g/15 mL solution, 100 mL bottle (NRH/RRH/DH).",
   moa: "<p>Colonic bacteria break lactulose down into acids. The acid traps ammonia as ammonium (which cannot be absorbed) and the laxative effect clears nitrogen-producing bacteria from the gut. This is why it treats and prevents hepatic encephalopathy.</p>",
   ind: "<p>Treatment of overt hepatic encephalopathy; secondary prevention after a first episode; constipation.</p>",
-  ci: "<p>Bowel obstruction; galactosaemia.</p>",
+  ci: "<p>Bowel obstruction; galactosaemia. <b>Do not use for acute liver failure</b> (no known liver disease before), by mouth or enema: no proven benefit, and it can swell the bowel. The doses here are for encephalopathy in cirrhosis.</p>",
   adult: "<p><b>Acute encephalopathy:</b> 25–30 mL orally (or by nasogastric tube) every 1–2 hours until a soft stool is passed, then <b>15–30 mL two to three times daily</b>, adjusted to <b>2–3 soft stools a day</b> (STG and NEMF: 30 mL 8-hourly). In coma: <b>lactulose enema</b> 300 mL in 700 mL water, retained 30–60 minutes, every 4–6 hours.</p><p><b>Prevention after an episode:</b> continue indefinitely, titrated to 2–3 soft stools.</p>",
   child: "<p>Encephalopathy (12–17 years): as adult. Younger children: specialist dosing (about 1–2 mL/kg/day in divided doses).</p><p><b>Harriet Lane:</b> encephalopathy: infants 2.5–10 mL/day, children 40–90 mL/day, in 3–4 doses, aiming for 2–3 soft stools. Constipation: 1.5–3 mL/kg/day (maximum 90 mL).</p>",
   preg: "<p>Safe.</p>", bf: "<p>Safe.</p>",

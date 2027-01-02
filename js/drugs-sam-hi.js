@@ -28,7 +28,7 @@ f75: {
 },
 hypertonic_saline: {
   name: "Hypertonic saline (3%)", cls: "Osmotic therapy",
-  bt: "Prepared from 0.9% saline and concentrated sodium chloride where 3% is not stocked; specialist use",
+  bt: "Listed: 3% solution, 100 mL bottle (NRH/RRH). A district hospital may not have it: ask the pharmacy, and do not delay transfer. Specialist use",
   moa: "<p>Draws water out of the brain into the blood, lowering intracranial pressure; also expands circulating volume (unlike mannitol, it does not cause diuresis and hypotension).</p>",
   ind: "<p>Raised intracranial pressure or signs of herniation in traumatic brain injury; preferred over mannitol in hypotension.</p>",
   adult: "<p>3%: 250 mL (about 3–5 mL/kg) IV over 10–20 minutes; check sodium (keep under about 155 mmol/L).</p>",

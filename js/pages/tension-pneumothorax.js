@@ -258,7 +258,7 @@ ${tbl(["Complication", "How it happens", "Prevent or treat"], [
 ["Tension returns", "Needle kinks or falls out", "Early drain; stay beside the patient"],
 ["Bleeding from a vessel", "Needle too near the breastbone or under the rib", "Stay outside the mid-clavicular line, above the rib"],
 ["Injury to heart, lung, liver or spleen", "Long needle, wrong angle, too low", "Right site, 90 degrees, stop when air comes"],
-["Lung swelling after re-expansion", "Lung was down for days", "Cough and low oxygen, usually in the first hour. Oxygen; do not clamp a pneumothorax drain" + r(4) + ". The app's <a href=\"#/d/re-expansion-pulmonary-oedema\">page on this</a> mentions short clamping after long collapse; do not do this while the drain bubbles, as tension can return"],
+["Lung swelling after re-expansion", "Lung was down for days", "Cough and low oxygen, usually in the first hour. Oxygen; do not clamp a pneumothorax drain" + r(4) + ". Clamping in steps is only for a drain that is letting out fluid: see the app's <a href=\"#/d/re-expansion-pulmonary-oedema\">page on this</a>"],
 ["Infection or empyema", "Hurried opening", "Clean technique in hospital; one antibiotic dose after injury" + r(19)],
 ["Drain outside the triangle", "Inexperience", "Check landmarks; ask for help"],
 ["Large continuing bubbles", "Torn airway or lung hole", "Second drain, surgeon; see <a href=\"#/d/thoracic-trauma\">chest trauma</a>"]])}

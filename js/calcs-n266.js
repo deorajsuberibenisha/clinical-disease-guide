@@ -98,8 +98,8 @@
         if (g("contract")) L.push("Early contracture: serial casting ± botulinum toxin.");
         if (g("focal")) L.push("Focal: botulinum toxin A to target muscles (effect 1–2 weeks, lasts ~3 months; repeat ≥ 12 weeks) + physio/splint.");
         if (g("general") || (!g("focal") && m >= 2)) {
-          let t = "Generalised: baclofen 5 mg tds, increase by 5 mg every 3 days (max 100 mg/day)";
-          if (e < 50) t += " — REDUCE dose in renal impairment (eGFR " + e + "; accumulation, encephalopathy)";
+          let t = "Generalised: baclofen 5 mg tds, increase by 5 mg a dose every 3 days if needed (max 80 mg/day; UK label up to 100 mg/day)";
+          if (e < 50) t += " — DO NOT USE THIS DOSE in renal impairment (eGFR " + e + "): give only about 5 mg a DAY, and avoid if severe (accumulation, encephalopathy, coma)";
           L.push(t + "; never stop abruptly.");
           L.push(g("liver") ? "Avoid tizanidine and dantrolene (hepatotoxic); gabapentin for spasms/pain is an option." : "Alternatives/add-on: tizanidine 2 mg nocte (LFT monitoring), gabapentin, diazepam at night short-term.");
         }

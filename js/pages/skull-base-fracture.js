@@ -62,7 +62,7 @@ ${tbl(["Question", "Bhutan documents", "Trials and other guidelines", "This page
 ["Evidence on the other side", "Not discussed", "One older pooled analysis of leak patients found meningitis in 2.5% with antibiotics and 10% without", "These were mostly not trials. The larger Cochrane review did not confirm it. One trial showed the nose germs became more resistant."],
 ["When to repair a leak", "Not stated", "IDSA: more than 7 days. Korean review: more than 10 days", "Tell the neurosurgeon at the start; plan repair from day 7"],
 ["Stomach tube", "Emergency manual lists a nasogastric tube in severe head injury, without a warning", "Nasal tube contraindicated in skull base fracture", "Use the mouth, not the nose, until CT excludes a front base fracture"]])}
-<p>Sources for this table: ${r(1, 2, 4, 5, 6, 11)}. Our ${P("headinjury-child", "head injury in children")} page follows the STG and gives an antibiotic for a basal fracture. This page differs because the trial evidence does not support a course, and it asks for more careful watching instead.</p>
+<p>Sources for this table: ${r(1, 2, 4, 5, 6, 11)}. Our ${P("headinjury-child", "head injury in children")} page says the same: no routine course for a closed fracture, treat an open wound, and one stat dose before transfer as the STG asks.</p>
 ` },
 
 { id: "presentation", title: "Symptoms and signs", html: `

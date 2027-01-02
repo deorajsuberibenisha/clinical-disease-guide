@@ -301,11 +301,11 @@ iron_sucrose: {
 ferrous: {
   name: "Ferrous sulphate (oral iron)", cls: "Oral iron",
   bt: "Listed — ferrous sulphate 200 mg + folic acid 0.4 mg tablet; down to PHC",
-  moa: "<p>Replaces iron. 200 mg ferrous sulphate contains about 65 mg elemental iron.</p>",
+  moa: "<p>Replaces iron. 200 mg ferrous sulphate contains about 60–65 mg elemental iron (Bhutan's medicine books count it as 60 mg).</p>",
   ind: "<p>First-line iron replacement in non-dialysis CKD and in children (KDIGO 2012; ICMR 2026).</p>",
   ci: "<p>Iron overload; repeated transfusion.</p>",
   adult: "<p>One tablet once daily, or on alternate days (better absorption and fewer side effects). Take apart from phosphate binders and calcium.</p>",
-  child: "<p><b>3 mg/kg/day of elemental iron</b> (range 2–6), once daily or in divided doses. Use a paediatric syrup where available.</p>",
+  child: "<p><b>3 mg/kg of elemental iron once a day, maximum 60 mg</b>. Severe anaemia: up to 6 mg/kg/day in 2 doses, maximum 120 mg a day. Use a paediatric syrup where available.</p>",
   preg: "<p>Safe.</p>", bf: "<p>Safe.</p>",
   inter: "<p>Phosphate binders, calcium, antacids, tetracyclines and quinolones reduce absorption: separate by 2 hours.</p>",
   ae: "<p>Constipation, nausea, black stools.</p>",

@@ -18,7 +18,7 @@ sections: [
 <div><h4>CPP</h4><p>60–70.</p></div>
 <div><h4>Surgery</h4><p>EVD, evacuate.</p></div>
 </div>
-${box("bt", "Bhutan note", `<p>In Bhutan, neurosurgery and ICP monitoring are available only at JDWNRH — start head-up positioning, airway protection and mannitol at the district or regional hospital and transfer early with a doctor escort ${LB.loc()}.</p>${LB.bt()}`)}
+${box("bt", "Bhutan note", `<p>In Bhutan, neurosurgery and ICP monitoring are available only at JDWNRH — transfer early with a doctor escort ${LB.loc()}.</p><p><b>District hospital:</b> head up 30°, protect the airway, give oxygen, keep systolic BP above 100 with 0.9% saline, check glucose, treat fits ${r(4)}. Mannitol 20% and 3% saline are listed only for regional and national referral hospitals ${r(5)}. A district may have neither: ask the pharmacy early, and do not delay transfer to look for them.</p><p><b>Regional hospital:</b> give mannitol or 3% saline if there are herniation signs, then transfer.</p>${LB.bt()}`)}
 ` },
 
 { id: "overview", title: "Overview", html: `
@@ -56,6 +56,7 @@ ${box("bt", "Bhutan note", `<p>In Bhutan, neurosurgery and ICP monitoring are av
 
 { id: "drugs", title: "Medicines", html: `
 <p>${dr("mannitol")}; ${dr("hypertonic_saline")}; ${dr("dexamethasone")} (tumour/abscess only); ${dr("levetiracetam")}.</p>
+<p>NEML 2025: mannitol 20% (350 mL) and 3% saline (100 mL) are for regional and national referral hospitals only ${r(5)}.</p>
 ` },
 
 { id: "populations", title: "Special groups", html: `
@@ -96,7 +97,9 @@ ${qa("Specialist", "CPP target in TBI?", "60–70 mmHg.")}
 <ol>
 <li id="ref-1">Brain Trauma Foundation. Guidelines 4th edition (2016) (recalled, not searched). <a href="https://braintrauma.org/" target="_blank" rel="noopener">BTF</a></li>
 <li id="ref-2">Hawryluk GWJ et al. SIBICC consensus (2019) (recalled). <a href="https://pubmed.ncbi.nlm.nih.gov/31659383/" target="_blank" rel="noopener">PubMed</a></li>
-<li id="ref-3">Neurocritical Care Society. ENLS ICP protocol (recalled). <a href="https://www.neurocriticalcare.org/" target="_blank" rel="noopener">NCS</a></li></ol>
+<li id="ref-3">Neurocritical Care Society. ENLS ICP protocol (recalled). <a href="https://www.neurocriticalcare.org/" target="_blank" rel="noopener">NCS</a></li>
+<li id="ref-4">Ministry of Health, Bhutan. Standard Treatment Guidelines 2024, emergency patient assessment and §1.5.1 Head injury.</li>
+<li id="ref-5">Ministry of Health, Bhutan. National Essential Medicines List 2025.</li></ol>
 ` },
 
 { id: "qc", title: "Quality check and review status", html: `
